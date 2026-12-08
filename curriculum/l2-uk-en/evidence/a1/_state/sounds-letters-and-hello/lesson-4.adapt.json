@@ -1,0 +1,177 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 1,
+    "slug": "sounds-letters-and-hello",
+    "n": 4
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "К",
+      "Л",
+      "М",
+      "О",
+      "Т"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml": "eecf652a468979301424fcf82f8f2177c88e4c2b4ed6ecd1a718e8e267022de0",
+    "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md": "13114589fb1a190760930d5ad012d1e6fb9c92adfc2e27de64e690724411aa74"
+  },
+  "blocks": [
+    {
+      "id": "P1-L4-B1",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        130,
+        137
+      ]
+    },
+    {
+      "id": "P1-L4-B2",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "step": "s1"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 11
+      }
+    },
+    {
+      "id": "P1-L4-B3",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "step": "s1"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 12
+      }
+    },
+    {
+      "id": "P1-L4-B4",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "step": "s1"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 20
+      }
+    },
+    {
+      "id": "P1-L4-B5",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s2"
+      },
+      "lines": [
+        105,
+        111
+      ]
+    },
+    {
+      "id": "P1-L4-B6",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "step": "s2"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 15
+      }
+    },
+    {
+      "id": "P1-L4-B7",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-4",
+        "n": 5
+      }
+    },
+    {
+      "id": "P1-L4-B8",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "item": {
+        "activity": "act-6",
+        "n": 2
+      }
+    },
+    {
+      "id": "P1-L4-B9",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 11
+      }
+    },
+    {
+      "id": "P1-L4-B10",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 12
+      }
+    },
+    {
+      "id": "P1-L4-B11",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 20
+      }
+    },
+    {
+      "id": "P1-L4-B12",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a5"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 15
+      }
+    },
+    {
+      "id": "P1-L4-B13",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a5"
+      },
+      "item": {
+        "activity": "act-2",
+        "n": 4
+      }
+    }
+  ],
+  "fixes": {
+    "D2": "Teach only the three letters in the plan for this lesson. Use previously taught shapes for practice. Leave other alphabet print out.",
+    "D3": "Keep the undecodable greeting by ear. Do not isolate or print new letters from that word.",
+    "D6": "Explain that the third letter model says its name before the example. For each of the three letter questions ask which small letter the recording models. Keep the first two questions' gap and options identical. Name earlier lesson numbers only in the reading activity. Keep the written and spoken examples only in the Practice activity's model examples. The engine has one Practice row per example in the plan's order and mounts its bound clip with credit. Do not repeat the example answers in the instruction or prompt. Do not send the learner to a quiz or the Lesson tab for assigned Practice playback. a4: Use five numbered Practice items. After playing 1 to 3, write the capital and small shapes of each letter. After playing 4 and 5, write each whole word. Keep the letter and animal names out of the directions. Open each Check only after writing and compare the letters from left to right. Model examples in the plan's row order, for the hidden examples array only: [\"П п\", \"І і\", \"И и\", \"кит\", \"кіт\"]. a6: Give five voice responses with a model inside each numbered Practice item. Echo the letters in 1 to 3. Say each complete word in 4 and 5 and compare its middle vowel with playback. Offer a phone or computer recorder as optional. Keep the targets behind Check until the learner has spoken. Model examples in the plan's row order, for the hidden examples array only: [\"і\", \"и\", \"п\", \"кіт\", \"кит\"].",
+    "D8": "Use the word-store stress in decodable print. Avoid sample Ukrainian names in print. Keep any name work oral and model-based.",
+    "D10": "Use each evidence-bound Anna Ohoiko or owner-approved Ukrainian Lessons clip with its player credit. Treat old video links as source locators, not new playback models.",
+    "D11": "Use only the intended model and the plan’s acquired letters. Before the comparison activity, show each complete decodable label as ordinary running text in the teaching step. Give the English meaning separately and let the engine apply the verified stress. Gloss markup alone does not establish a taught form. Leave untaught examples, spellings and terminology out of the page and its activities.",
+    "D12": "Defer spelling and euphony rules. Ask the learner to use the current sound, read a label or take a conversational turn."
+  }
+}

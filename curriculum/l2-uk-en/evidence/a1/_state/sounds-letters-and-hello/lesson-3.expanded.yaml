@@ -1,0 +1,1362 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 3
+  slug: sounds-letters-and-hello
+units:
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Lesson 1.2 showed you three uppercase letters and their three lowercase partners. Each of these clips starts with
+    the letter name and then gives an example word. Listen for the first sound in that word, then connect it to the shapes
+    you see.
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Play the clip and try saying just the sound that starts the example word.
+- activity: null
+  block: 2
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Т т
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' are the uppercase and lowercase shapes for the letter you just heard. Touch the tip of your tongue just behind your
+    upper teeth, then let it go in a quick release.'
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Play the next clip. Once the letter name is over, say just the first sound of the example word.
+- activity: null
+  block: 4
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: К к
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' are the two shapes for this letter. Try the opening sound again and feel the quick release farther back in your
+    mouth.'
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Play the third clip. Pick out the sound at the start of the example word and say it on its own.
+- activity: null
+  block: 6
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Л л
+- activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' are the two shapes for this letter. Echo the opening sound with the front of your tongue touching just behind your
+    upper teeth. Feel how the sound can continue while your tongue stays there.'
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'The sounds you know from '
+- activity: null
+  block: 7
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: А а
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 7
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: О о
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' are vowels. Say each one and let the air flow through an open mouth. The sounds you''ve met with '
+- activity: null
+  block: 7
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: М м
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ', '
+- activity: null
+  block: 7
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Т т
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ', '
+- activity: null
+  block: 7
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: К к
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 7
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Л л
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' are consonants. With these sounds, your lips or tongue narrow or close part of the opening. Try the sound of '
+- activity: null
+  block: 7
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: а
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ', then close your lips and hum the sound of '
+- activity: null
+  block: 7
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: м
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' to feel the difference.'
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: For these labels, read from left to right. Find the first vowel and slide the consonant just before it into that vowel.
+    Say the two sounds together in one beat, or syllable. Do the same at each vowel.
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play the family label from Lesson 1.2. Tap once for each beat as you listen.
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'In '
+- activity: null
+  block: 2
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: мама
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ', join the lip hum to '
+- activity: null
+  block: 2
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ', then repeat the same pair.
+
+    The small mark above a vowel shows the stronger beat. That extra strength is called stress.
+
+    Play the recording again and tap the first beat a little more firmly. Say both beats with the speaker.
+
+
+    '
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play the second family label and follow it with two taps.
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'In '
+- activity: null
+  block: 4
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: тато
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ', start both beats with the quick release near your teeth.
+
+    Join it to '
+- activity: null
+  block: 4
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' in the first beat and '
+- activity: null
+  block: 4
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: о
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' in the second.
+
+    Tap the first beat firmly as you play the recording again, then read the whole label aloud.
+
+
+    '
+- activity: null
+  block: 4
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-101}}'
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: '
+
+    '
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play the drink label. Tap along from the first beat to the last.
+- activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'In '
+- activity: null
+  block: 6
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: молоко
+- activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ', join '
+- activity: null
+  block: 6
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: м
+- activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' to the first '
+- activity: null
+  block: 6
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: о
+- activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ', '
+- activity: null
+  block: 6
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: л
+- activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' to the second, and '
+- activity: null
+  block: 6
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: к
+- activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' to the third.
+
+    As you echo this recording, round your lips for the vowel in each of its three beats.
+
+    Tap the last beat a little more firmly and say the whole label with the same beat standing out.
+
+
+    '
+- activity: null
+  block: 6
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-323}}'
+- activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: '
+
+    '
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Replay the three letter clips. After each one, find the letter for the first sound of the example word. Copy its uppercase
+    and lowercase shapes and say that sound once more.
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Play each clip. Listen past the letter name and choose the letter for the first sound of the example word.
+- activity: a2
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: s1
+  tab: vpravy
+  text: Which letter matches the first sound of the example word?
+- activity: a2
+  block: opt_0
+  item: 0
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Т
+- activity: a2
+  block: opt_1
+  item: 0
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: К
+- activity: a2
+  block: opt_2
+  item: 0
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Л
+- activity: a2
+  block: explanation
+  item: 0
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Echo the start of the word and feel how your tongue can stay up as the sound continues.
+- activity: a2
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: The quick release near your teeth for this letter is missing at the start of this word.
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: The brief release at the back of your mouth for this letter is missing at the start of this word.
+- activity: a2
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This letter matches the opening sound you can hold with the tip of your tongue up.
+- activity: a2
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: s1
+  tab: vpravy
+  text: Which letter matches the first sound of the example word?
+- activity: a2
+  block: opt_0
+  item: 1
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: К
+- activity: a2
+  block: opt_1
+  item: 1
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Т
+- activity: a2
+  block: opt_2
+  item: 1
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Л
+- activity: a2
+  block: explanation
+  item: 1
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Echo the start of the word and feel the quick release just behind your upper teeth.
+- activity: a2
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: The release for this letter is farther back in the mouth than the one at the start of the word.
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This letter matches the short release near your teeth at the start of the word.
+- activity: a2
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This letter goes with a held sound, and what opens the word is a quick release.
+- activity: a2
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: s1
+  tab: vpravy
+  text: Which letter matches the first sound of the example word?
+- activity: a2
+  block: opt_0
+  item: 2
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: К
+- activity: a2
+  block: opt_1
+  item: 2
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Л
+- activity: a2
+  block: opt_2
+  item: 2
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Т
+- activity: a2
+  block: explanation
+  item: 2
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Echo the opening sound and feel the brief release at the back of your mouth.
+- activity: a2
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This letter matches the quick release at the back of the mouth at the start of the word.
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: The held sound with the tongue up for this letter is missing at the start of the word.
+- activity: a2
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: The release for this letter is closer to the teeth than the one at the start of the word.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: Play the three label recordings in order. Point to each vowel as you read its beat and tap a little more firmly on
+    the marked one. Copy each label, then read it back with the recording. For the third label, echo one beat at a time before
+    you read all three together.
+- activity: a3
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: мама
+- activity: a3
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: тато
+- activity: a3
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: молоко
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Play each clip before you choose. In the first three, listen for the first sound of the word after the letter name.
+    In the last two, listen to the whole label and choose its meaning. One of the family labels is from Lesson 1.2.
+- activity: a4
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which letter matches the first sound of the example word?
+- activity: a4
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Т
+- activity: a4
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: К
+- activity: a4
+  block: opt_2
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Л
+- activity: a4
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Replay the start of the example word and copy the short release at the back of your mouth.
+- activity: a4
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The release for this letter is near the teeth, farther forward than the opening sound here.
+- activity: a4
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This letter fits the quick release toward the back of the mouth that opens the word.
+- activity: a4
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The hold you get with this letter is missing from the brief opening sound in the clip.
+- activity: a4
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which letter matches the first sound of the example word?
+- activity: a4
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Т
+- activity: a4
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: К
+- activity: a4
+  block: opt_2
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Л
+- activity: a4
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Repeat just the first sound and feel the tip of your tongue release behind your upper teeth.
+- activity: a4
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This letter fits the quick release behind the upper teeth at the start of the word.
+- activity: a4
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The release for this letter is farther back in the mouth than the opening sound in the clip.
+- activity: a4
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The hold you get with this letter is missing from the quick release in the clip.
+- activity: a4
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which letter matches the first sound of the example word?
+- activity: a4
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Т
+- activity: a4
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: К
+- activity: a4
+  block: opt_2
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Л
+- activity: a4
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Say the opening sound slowly and feel where your tongue rests as the sound continues.
+- activity: a4
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The sound for this letter has a brief release near the teeth, which you do not hear at the start of the word.
+- activity: a4
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The release at the back of the mouth for this letter is missing at the start of the word.
+- activity: a4
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This letter fits the opening sound you can hold with the front of your tongue up.
+- activity: a4
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: What does the label you hear mean?
+- activity: a4
+  block: opt_0
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: mom
+- activity: a4
+  block: opt_1
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: dad
+- activity: a4
+  block: explanation
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Listen to the two beats again and notice that the same pair of sounds repeats.
+- activity: a4
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This meaning goes with the family label from Lesson 1.2, whose first beat repeats.
+- activity: a4
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The label for this meaning changes its vowel in the second beat, while the clip repeats the same pair of sounds.
+- activity: a4
+  block: prompt
+  item: 4
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: What does the label you hear mean?
+- activity: a4
+  block: opt_0
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: mom
+- activity: a4
+  block: opt_1
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: dad
+- activity: a4
+  block: explanation
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Listen for the same quick release at the start of both beats and the vowel change in the second.
+- activity: a4
+  block: option_why_0
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The label for this meaning repeats its first beat, while the clip changes its vowel in the second.
+- activity: a4
+  block: option_why_1
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This meaning goes with the family label that changes its vowel on the second beat.
+- activity: a5
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Play the clip in each row. For 1 to 3, listen for the start of the word after the letter name and write the letter
+    in uppercase and lowercase. For 4 and 5, listen and write the full label. Write the ordinary letters. Use Check to compare
+    your writing with the model, then read back what you wrote. Use the mark in the model as a guide to the stronger beat.
+- activity: a5
+  block: opt_0
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: К к
+- activity: a5
+  block: opt_1
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Т т
+- activity: a5
+  block: opt_2
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Л л
+- activity: a5
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a5
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a6
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: For the first two questions, play the clip and listen for the sound at the start of the example word. For the next
+    three, read the labels and choose the one that fits the situation.
+- activity: a6
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which letter matches the first sound of the example word?
+- activity: a6
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: К
+- activity: a6
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Л
+- activity: a6
+  block: opt_2
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Т
+- activity: a6
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Listen after the letter name and echo the quick release at the back of your mouth.
+- activity: a6
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This letter fits the short release at the back of the mouth at the start of the word.
+- activity: a6
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The held sound for this letter is missing at the start of the word.
+- activity: a6
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The release for this letter is closer to the teeth than the opening sound in the clip.
+- activity: a6
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which letter matches the first sound of the example word?
+- activity: a6
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: т
+- activity: a6
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: л
+- activity: a6
+  block: opt_2
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: к
+- activity: a6
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: After the letter name, listen for the opening sound you can hold with the front of your tongue up.
+- activity: a6
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The quick release near the teeth for this letter is missing at the start of the word.
+- activity: a6
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This lowercase letter represents the opening sound you can hold with your tongue up.
+- activity: a6
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The brief release at the back of the mouth for this letter is missing at the start of the word.
+- activity: a6
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: You're adding a caption under a photo of your father. Which label fits?
+- activity: a6
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a6
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a6
+  block: opt_2
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a6
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Say the two beats with the stress on the first beat, where you see the mark.
+- activity: a6
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label refers to a different person in the family.
+- activity: a6
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This family label belongs under the photo of your father.
+- activity: a6
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label names something you drink.
+- activity: a6
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: You're adding a caption under a photo of your mother. Which label fits?
+- activity: a6
+  block: opt_0
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a6
+  block: opt_1
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a6
+  block: opt_2
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a6
+  block: explanation
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Say the same pair twice and put the stress on the first beat.
+- activity: a6
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label names something you can pour into a glass.
+- activity: a6
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label refers to a different person in the family.
+- activity: a6
+  block: option_why_2
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This family label belongs under the photo of your mother.
+- activity: a6
+  block: prompt
+  item: 4
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: You're labeling a dairy carton of the white drink you pour over cereal. Which label fits?
+- activity: a6
+  block: opt_0
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a6
+  block: opt_1
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a6
+  block: opt_2
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a6
+  block: explanation
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Say all three beats with the stress on the last beat.
+- activity: a6
+  block: option_why_0
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label would identify your mother in a family photo.
+- activity: a6
+  block: option_why_1
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label fits the drink in the carton.
+- activity: a6
+  block: option_why_2
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label would identify your father in a family photo.
+- activity: a7
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Play recordings 1 and 2 and echo each beat as you hear it. Play 3 and 4 and say each word smoothly in one breath.
+    For 5, recall both words and say them one after the other. Record yourself if you want to hear them back. Use the players
+    in this set to compare your sounds and where each word has its stronger beat.
+- activity: a7
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a7
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a7
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a7
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a7
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: тато, молоко
+- activity: null
+  block: core_W-101
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: тато
+- activity: null
+  block: core_W-323
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: молоко
+- activity: null
+  block: res_T-102
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 13
+- activity: null
+  block: res_T-103
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Zabolotnyi, «Ukrainska mova», grade 5, 2022, p. 90
+- activity: null
+  block: res_V-128
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Letter t
+- activity: null
+  block: res_V-137
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Letter k
+- activity: null
+  block: res_V-138
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Letter l
+- activity: null
+  block: res_V-139
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Mom
+- activity: null
+  block: res_V-140
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Dad
+- activity: null
+  block: res_V-141
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Milk

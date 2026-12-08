@@ -1,0 +1,159 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 1,
+    "slug": "sounds-letters-and-hello",
+    "n": 6
+  },
+  "prior": {
+    "letters": [
+      "І",
+      "А",
+      "И",
+      "К",
+      "Л",
+      "М",
+      "О",
+      "П",
+      "Т"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml": "eecf652a468979301424fcf82f8f2177c88e4c2b4ed6ecd1a718e8e267022de0",
+    "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md": "13114589fb1a190760930d5ad012d1e6fb9c92adfc2e27de64e690724411aa74"
+  },
+  "blocks": [
+    {
+      "id": "P1-L6-B1",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        105,
+        126
+      ]
+    },
+    {
+      "id": "P1-L6-B2",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        217,
+        236
+      ]
+    },
+    {
+      "id": "P1-L6-B3",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        247,
+        283
+      ]
+    },
+    {
+      "id": "P1-L6-B4",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        315,
+        328
+      ]
+    },
+    {
+      "id": "P1-L6-B5",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "step": "s1"
+      },
+      "item": {
+        "activity": "act-5",
+        "n": 5
+      }
+    },
+    {
+      "id": "P1-L6-B6",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "step": "s1"
+      },
+      "item": {
+        "activity": "act-10",
+        "n": 2
+      }
+    },
+    {
+      "id": "P1-L6-B7",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a1"
+      },
+      "item": {
+        "activity": "act-5",
+        "n": 1
+      }
+    },
+    {
+      "id": "P1-L6-B8",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a1"
+      },
+      "item": {
+        "activity": "act-5",
+        "n": 3
+      }
+    },
+    {
+      "id": "P1-L6-B9",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a1"
+      },
+      "item": {
+        "activity": "act-5",
+        "n": 5
+      }
+    },
+    {
+      "id": "P1-L6-B10",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-2",
+        "n": 3
+      }
+    },
+    {
+      "id": "P1-L6-B11",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-10",
+        "n": 2
+      }
+    }
+  ],
+  "fixes": {
+    "D4": "Give a credited spoken model, both conversational roles, and a learner’s own reply. Keep the script out of every printed field.",
+    "D5": "Keep the register consistent in each scene. The friend hears the familiar greeting and check-in. The acquaintance hears a general polite greeting, the polite name question and the polite goodbye. With V-144 supply the answer opening only; the learner gives their own name aloud after it. Use V-145 for the question.",
+    "D6": "Put four inline practice sets before the final meet-and-label task. Give a1 five guided situational prompts with players. Give a2 four listening choices with a single neutral stem and the plan's matching option pairs. Give a3 five guided own-voice turns and a4 five notebook rows. The third notebook row is guided recall of the drink label from L1.3 followed by comparison with the clip. The other four prompts contain only the operation and number before listening. For the hidden a4 examples print the ordinary forms of W-081, W-101, W-323, W-203 and W-324 in that order. The two guided speech sets use their assigned models with English role cues. Keep each phrase and personal name in audio or learner speech. Do not invent a recording of a complete name reply.",
+    "D8": "Use the word-store stress in decodable print. Avoid sample Ukrainian names in print. Keep any name work oral and model-based.",
+    "D9": "The scored picture-label items have one neutral cue, a matched-source audio host and the declared English choices. Keep the key out of the cue and directions. Situational first-meeting rehearsal is guided and unscored.",
+    "D10": "Use each evidence-bound Anna Ohoiko or owner-approved Ukrainian Lessons clip with its player credit. Treat old video links as source locators, not new playback models.",
+    "D11": "Use only the intended model and the plan’s acquired letters. Leave untaught examples, spellings and terminology out of the page and its activities.",
+    "D12": "Defer spelling and euphony rules. Ask the learner to use the current sound, read a label or take a conversational turn."
+  }
+}

@@ -2341,3 +2341,24 @@
   id: W-321
   lemma: двері
   pos: noun
+- allocated_at_build: 96102fdbb912aa29f1d46526e2d7601624d67c957e92faf06c23621466971879
+  entry:
+    entry_id: 370584
+    source: vesum
+  id: W-322
+  lemma: справа
+  pos: noun
+- allocated_at_build: 96102fdbb912aa29f1d46526e2d7601624d67c957e92faf06c23621466971879
+  entry:
+    entry_id: 206584
+    source: vesum
+  id: W-323
+  lemma: молоко
+  pos: noun
+- allocated_at_build: 96102fdbb912aa29f1d46526e2d7601624d67c957e92faf06c23621466971879
+  entry:
+    entry_id: 165070
+    source: vesum
+  id: W-324
+  lemma: кит
+  pos: noun

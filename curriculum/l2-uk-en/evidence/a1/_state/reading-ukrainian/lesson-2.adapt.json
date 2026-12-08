@@ -1,0 +1,116 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 2,
+    "slug": "reading-ukrainian",
+    "n": 2
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "М",
+      "О",
+      "Т",
+      "К",
+      "Л",
+      "И",
+      "І",
+      "П",
+      "У",
+      "Р",
+      "В"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md": "e17e5632803ac56eafc1dbf4faff0fea7212bea32c48f18a2167f129f4723ee7",
+    "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml": "eecf652a468979301424fcf82f8f2177c88e4c2b4ed6ecd1a718e8e267022de0",
+    "curriculum/l2-uk-en/a1-v1/reading-ukrainian/activities.yaml": "85d205aa217ad9783f79566803944a66ca6255ff461d508a2de16747e28d03f9"
+  },
+  "blocks": [
+    {
+      "id": "P2-L2-B1",
+      "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        76,
+        89
+      ]
+    },
+    {
+      "id": "P2-L2-B2",
+      "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md",
+      "target": {
+        "step": "s2"
+      },
+      "lines": [
+        129,
+        145
+      ]
+    },
+    {
+      "id": "P2-L2-B3",
+      "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md",
+      "target": {
+        "activity": "a4"
+      },
+      "lines": [
+        208,
+        229
+      ]
+    },
+    {
+      "id": "P2-L2-B4",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 7
+      }
+    },
+    {
+      "id": "P2-L2-B5",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 18
+      }
+    },
+    {
+      "id": "P2-L2-B6",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 22
+      }
+    },
+    {
+      "id": "P2-L2-B7",
+      "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 1
+      }
+    }
+  ],
+  "fixes": {
+    "P2-D1": "Print only acquired letters at each step. Leave untaught examples, vocabulary and answer text out.",
+    "P2-D2": "Keep joined-sound statements specific to the prepared examples. Defer any prefix-boundary claim until supported and taught.",
+    "P2-D3": "Play audio first. Give five items in each workbook set, five notebook prompts with available on-page model answers, and five speaking prompts with playback comparison.",
+    "D12": " Start each scored letter question with neutral wording. Use the same three alternatives and the mixed clip order declared in the plan. Learners can play Activities controls before choosing. Give no response keys beside numbered notebook or voice prompts; place the comparison after the attempt.",
+    "audio-dependence": "Keep the clip next to its prompt and put every comparison form only in the hidden examples. The writer's order for the five notebook models is [\"С с\", \"Е е\", \"Н н\", \"весна\", \"син\"] and the own-voice order is [\"с\", \"е\", \"н\", \"весна\", \"син\"]. Keep those words and letters out of instructions that precede an audio response."
+  }
+}

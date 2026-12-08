@@ -2,82 +2,181 @@ request_schema: 1
 module: a1/reading-ukrainian
 texts:
 - id: T-001
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0084}
-  span: {first_words: 'Т т', last_words: '— На .'}
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0084
+  span:
+    first_words: Т т
+    last_words: — На .
   supports: 'Primer part 1 printed page 86: Т sound, CV and VC rows, and a syllabified first word.'
 - id: T-002
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0088}
-  span: {first_words: 'Е е Бачу Е', last_words: 'При-ле-ті-ли , , .'}
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0088
+  span:
+    first_words: Е е Бачу Е
+    last_words: При-ле-ті-ли , , .
   supports: 'Primer part 1 printed page 90: Е sound, reading rows and word-to-text progression.'
 - id: T-003
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0091}
-  span: {first_words: 'Евеліна дивилася', last_words: 'білі сніжинки.'}
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0091
+  span:
+    first_words: Евеліна дивилася
+    last_words: білі сніжинки.
   supports: 'Primer part 1 printed page 93: decodable personal name for Е, used only as decoding material.'
 - id: T-004
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0092}
-  span: {first_words: 'Д д', last_words: 'дро-ва'}
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0092
+  span:
+    first_words: Д д
+    last_words: дро-ва
   supports: 'Primer part 1 printed page 94: Д sound and decodable word дах in reading list.'
 - id: T-005
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0096}
-  span: {first_words: 'З з', last_words: 'Зи-ма в лі-сі.'}
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0096
+  span:
+    first_words: З з
+    last_words: Зи-ма в лі-сі.
   supports: 'Primer part 1 printed page 98: З sound and first decodable word зима.'
 - id: T-006
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0104}
-  span: {first_words: 'Б б', last_words: 'б у з о к'}
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0104
+  span:
+    first_words: Б б
+    last_words: б у з о к
   supports: 'Primer part 1 printed page 106: Б sound and letters for білка and бузок before the reading passage.'
 - id: T-007
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0003}
-  span: {first_words: 'Г г', last_words: 'іг'}
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0003
+  span:
+    first_words: Г г
+    last_words: іг
   supports: 'Primer part 2 printed page 4: Г glyph and sound [г], distinct from the next page group for Ґ.'
 - id: T-008
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0005}
-  span: {first_words: 'Що тобі відомо', last_words: 'гарбуз по городу»?'}
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0005
+  span:
+    first_words: Що тобі відомо
+    last_words: гарбуз по городу»?
   supports: 'Primer part 2 printed page 6: whole decodable word гарбуз in the reading-page prompt.'
 - id: T-009
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0007}
-  span: {first_words: 'Бачу Ґ, ґ (ґе).', last_words: 'ґрати ґава ґрунт'}
-  supports: 'Primer part 2 printed page 8: Ґ sound [ґ] contrasted with Г and decodable ґава; ґедзик is excluded by дз.'
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0007
+  span:
+    first_words: Бачу Ґ, ґ (ґе).
+    last_words: ґрати ґава ґрунт
+  supports: 'Primer part 2 printed page 8: Ґ sound [ґ] contrasted with Г and decodable ґава; ґедзик is excluded
+    by дз.'
 - id: T-010
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0011}
-  span: {first_words: 'Ч ч Бачу Ч', last_words: 'че твер'}
-  supports: 'Primer part 2 printed page 12: Ч sound, CV rows and decodable plural чоботи in the word-building row.'
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0011
+  span:
+    first_words: Ч ч Бачу Ч
+    last_words: че твер
+  supports: 'Primer part 2 printed page 12: Ч sound, CV rows and decodable plural чоботи in the word-building
+    row.'
 - id: T-011
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0015}
-  span: {first_words: 'Й й', last_words: 'чай- гай- чай-'}
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0015
+  span:
+    first_words: Й й
+    last_words: чай- гай- чай-
   supports: 'Primer part 2 printed page 16: Й sound, final-letter reading pattern and чай.'
 - id: T-012
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0019}
-  span: {first_words: 'Х х', last_words: 'х м і л ь'}
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0019
+  span:
+    first_words: Х х
+    last_words: х м і л ь
   supports: 'Primer part 2 printed page 20: Х glyph and [х], with decodable хліб; ь word withheld.'
 - id: T-013
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0023}
-  span: {first_words: 'Ж ж', last_words: "Ж\nаж\nож\nуж\nиж\nіж"}
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0023
+  span:
+    first_words: Ж ж
+    last_words: 'Ж
+
+      аж
+
+      ож
+
+      уж
+
+      иж
+
+      іж'
   supports: 'Primer part 2 printed page 24: Ж sound and decodable жито.'
 - id: T-014
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0027}
-  span: {first_words: 'Ш ш', last_words: "Ш\nаш\nош\nуш\nиш\nіш"}
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0027
+  span:
+    first_words: Ш ш
+    last_words: 'Ш
+
+      аш
+
+      ош
+
+      уш
+
+      иш
+
+      іш'
   supports: 'Primer part 2 printed page 28: Ш sound and spelling of комиш in its key-word row.'
 - id: T-015
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0029}
-  span: {first_words: 'Прочитай речення.', last_words: '— Ви не бачили жабок?'}
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0029
+  span:
+    first_words: Прочитай речення.
+    last_words: — Ви не бачили жабок?
   supports: 'Primer part 2 printed page 30: whole short sentences for reading aloud, not recomposed fragments.'
 - id: T-016
-  source: {table: textbooks, chunk_id: ulp-1-00-lesson-notes_l0010_w001}
-  span: {first_words: 'Here is my story about', last_words: 'My mom is also a teacher. A literature teacher.'}
+  source:
+    table: textbooks
+    chunk_id: ulp-1-00-lesson-notes_l0010_w001
+  span:
+    first_words: Here is my story about
+    last_words: My mom is also a teacher. A literature teacher.
   supports: 'ULP Season 1 lesson 10: short first-person recap story aligned with English.'
 - id: T-017
-  source: {table: textbooks, chunk_id: ulp-1-00-lesson-notes_l0010_w002}
-  span: {first_words: 'Запитання — questions', last_words: '7.    Так, у тебе є дві бабусі. Вони пенсіонерки.'}
-  supports: 'ULP Season 1 lesson 10: whole Ukrainian-only recap questions and source answers, including open questions and an affirmative
-    response.'
+  source:
+    table: textbooks
+    chunk_id: ulp-1-00-lesson-notes_l0010_w002
+  span:
+    first_words: Запитання — questions
+    last_words: 7.    Так, у тебе є дві бабусі. Вони пенсіонерки.
+  supports: 'ULP Season 1 lesson 10: whole Ukrainian-only recap questions and source answers, including open questions
+    and an affirmative response.'
 - id: T-018
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0105}
-  span: {first_words: 'Прочитай слова. Скільки', last_words: 'над'}
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0105
+  span:
+    first_words: Прочитай слова. Скільки
+    last_words: над
   supports: 'Primer part 1 printed page 107: the Б-page read list of short decodable words, including зуб.'
 - id: T-019
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0021}
-  span: {first_words: '-хи', last_words: 'горох'}
-  supports: 'Primer part 2 printed page 22: Х syllables and a read list of decodable Х words after the Х key-word page.'
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0021
+  span:
+    first_words: -хи
+    last_words: горох
+  supports: 'Primer part 2 printed page 22: Х syllables and a read list of decodable Х words after the Х key-word
+    page.'
 - id: T-020
   source:
     table: textbooks
@@ -85,13 +184,19 @@ texts:
   span:
     first_words: Бачу Ґ, ґ (ґе). Чую [ґ].
     last_words: Бачу Ґ, ґ (ґе). Чую [ґ].
-  supports: 'Current primer printed p.8: Ґ has the explicit [ґ] sound model. Contrast with the Г model T-007 and recordings V-009/V-002.
-    Modern Pravopys 2019 §6 independently corroborates the norm; Antonenko-Davydovych is not a phonetics authority.'
+  supports: 'Current primer printed p.8: Ґ has the explicit [ґ] sound model. Contrast with the Г model T-007 and
+    recordings V-009/V-002. Modern Pravopys 2019 §6 independently corroborates the norm; Antonenko-Davydovych
+    is not a phonetics authority.'
 - id: T-021
-  source: {table: textbooks, chunk_id: uni-ukrmova-orthography-strokal-2021_s0431}
-  span: {first_words: 'Сполучення Lе', last_words: 'теóрія.'}
-  supports: 'Strokal, orthography manual p. 233, § 21: Latin e is written е, Latin t (th) is written т, Latin g and h are written г (ґ for
-    an imitated g), and English h is written х in some words; the Latin-shaped Е, Т and Х are checked against these correspondences.'
+  source:
+    table: textbooks
+    chunk_id: uni-ukrmova-orthography-strokal-2021_s0431
+  span:
+    first_words: Сполучення Lе
+    last_words: теóрія.
+  supports: 'Strokal, orthography manual p. 233, § 21: Latin e is written е, Latin t (th) is written т, Latin
+    g and h are written г (ґ for an imitated g), and English h is written х in some words; the Latin-shaped Е,
+    Т and Х are checked against these correspondences.'
 - id: T-022
   source:
     table: textbooks
@@ -99,8 +204,8 @@ texts:
   span:
     first_words: Т т
     last_words: Т т
-  supports: Exact capital/small heading for taught letter Т; listening target and visible-glyph discrimination only, not a whole-word
-    recording.
+  supports: Exact capital/small heading for taught letter Т; listening target and visible-glyph
+    discrimination only, not a whole-word recording.
 - id: T-023
   source:
     table: textbooks
@@ -108,8 +213,8 @@ texts:
   span:
     first_words: Е е
     last_words: Е е
-  supports: Exact capital/small heading for taught letter Е; listening target and visible-glyph discrimination only, not a whole-word
-    recording.
+  supports: Exact capital/small heading for taught letter Е; listening target and visible-glyph
+    discrimination only, not a whole-word recording.
 - id: T-024
   source:
     table: textbooks
@@ -117,8 +222,8 @@ texts:
   span:
     first_words: Д д
     last_words: Д д
-  supports: Exact capital/small heading for taught letter Д; listening target and visible-glyph discrimination only, not a whole-word
-    recording.
+  supports: Exact capital/small heading for taught letter Д; listening target and visible-glyph
+    discrimination only, not a whole-word recording.
 - id: T-025
   source:
     table: textbooks
@@ -126,8 +231,8 @@ texts:
   span:
     first_words: З з
     last_words: З з
-  supports: Exact capital/small heading for taught letter З; listening target and visible-glyph discrimination only, not a whole-word
-    recording.
+  supports: Exact capital/small heading for taught letter З; listening target and visible-glyph
+    discrimination only, not a whole-word recording.
 - id: T-026
   source:
     table: textbooks
@@ -135,8 +240,8 @@ texts:
   span:
     first_words: Б б
     last_words: Б б
-  supports: Exact capital/small heading for taught letter Б; listening target and visible-glyph discrimination only, not a whole-word
-    recording.
+  supports: Exact capital/small heading for taught letter Б; listening target and visible-glyph
+    discrimination only, not a whole-word recording.
 - id: T-027
   source:
     table: textbooks
@@ -144,8 +249,8 @@ texts:
   span:
     first_words: Г г
     last_words: Г г
-  supports: Exact capital/small heading for taught letter Г; listening target and visible-glyph discrimination only, not a whole-word
-    recording.
+  supports: Exact capital/small heading for taught letter Г; listening target and visible-glyph
+    discrimination only, not a whole-word recording.
 - id: T-028
   source:
     table: textbooks
@@ -153,8 +258,8 @@ texts:
   span:
     first_words: Ґ ґ
     last_words: Ґ ґ
-  supports: Exact capital/small heading for taught letter Ґ; listening target and visible-glyph discrimination only, not a whole-word
-    recording.
+  supports: Exact capital/small heading for taught letter Ґ; listening target and visible-glyph
+    discrimination only, not a whole-word recording.
 - id: T-029
   source:
     table: textbooks
@@ -162,8 +267,8 @@ texts:
   span:
     first_words: Ч ч
     last_words: Ч ч
-  supports: Exact capital/small heading for taught letter Ч; listening target and visible-glyph discrimination only, not a whole-word
-    recording.
+  supports: Exact capital/small heading for taught letter Ч; listening target and visible-glyph
+    discrimination only, not a whole-word recording.
 - id: T-030
   source:
     table: textbooks
@@ -171,8 +276,8 @@ texts:
   span:
     first_words: Й й
     last_words: Й й
-  supports: Exact capital/small heading for taught letter Й; listening target and visible-glyph discrimination only, not a whole-word
-    recording.
+  supports: Exact capital/small heading for taught letter Й; listening target and visible-glyph
+    discrimination only, not a whole-word recording.
 - id: T-031
   source:
     table: textbooks
@@ -180,8 +285,8 @@ texts:
   span:
     first_words: Х х
     last_words: Х х
-  supports: Exact capital/small heading for taught letter Х; listening target and visible-glyph discrimination only, not a whole-word
-    recording.
+  supports: Exact capital/small heading for taught letter Х; listening target and visible-glyph
+    discrimination only, not a whole-word recording.
 - id: T-032
   source:
     table: textbooks
@@ -189,8 +294,8 @@ texts:
   span:
     first_words: Ж ж
     last_words: Ж ж
-  supports: Exact capital/small heading for taught letter Ж; listening target and visible-glyph discrimination only, not a whole-word
-    recording.
+  supports: Exact capital/small heading for taught letter Ж; listening target and visible-glyph
+    discrimination only, not a whole-word recording.
 - id: T-033
   source:
     table: textbooks
@@ -198,8 +303,8 @@ texts:
   span:
     first_words: Ш ш
     last_words: Ш ш
-  supports: Exact capital/small heading for taught letter Ш; listening target and visible-glyph discrimination only, not a whole-word
-    recording.
+  supports: Exact capital/small heading for taught letter Ш; listening target and visible-glyph
+    discrimination only, not a whole-word recording.
 - id: T-034
   source:
     table: textbooks
@@ -207,8 +312,8 @@ texts:
   span:
     first_words: Настала весна.
     last_words: Прилетіли птахи.
-  supports: 'Primer printed p.111 (chunk title p.113): two complete connected sentences, fully decodable with 25 letters; excludes the next
-    sentence whose shore form has unresolved stress.'
+  supports: 'Primer printed p.111 (chunk title p.113): two complete connected sentences, fully decodable with
+    25 letters; excludes the next sentence whose shore form has unresolved stress.'
 - id: T-035
   source:
     table: textbooks
@@ -216,8 +321,8 @@ texts:
   span:
     first_words: грати кава грім
     last_words: ґрати ґава ґрунт
-  supports: Complete six-word Г/Ґ comparison row, matching EX-004; print discrimination and offline read-aloud, never a recording of
-    this row.
+  supports: Complete six-word Г/Ґ comparison row, matching EX-004; print discrimination and offline
+    read-aloud, never a recording of this row.
 - id: T-036
   source:
     table: textbooks
@@ -225,7 +330,8 @@ texts:
   span:
     first_words: Ми прилетіли додому!
     last_words: Ми прилетіли додому!
-  supports: Whole sourced decodable sentence, unchanged; scored printed comprehension and offline read-aloud, not a listening target.
+  supports: Whole sourced decodable sentence, unchanged; scored printed comprehension and offline
+    read-aloud, not a listening target.
 - id: T-037
   source:
     table: textbooks
@@ -233,7 +339,8 @@ texts:
   span:
     first_words: Ви не бачили жабок?
     last_words: Ви не бачили жабок?
-  supports: Whole sourced decodable sentence, unchanged; scored printed comprehension and offline read-aloud, not a listening target.
+  supports: Whole sourced decodable sentence, unchanged; scored printed comprehension and offline
+    read-aloud, not a listening target.
 - id: T-039
   source:
     table: textbooks
@@ -241,17 +348,20 @@ texts:
   span:
     first_words: Хто неправильно поділив слово
     last_words: льованого предмета на склади?
-  supports: 'Primer printed p.15: find the incorrect analysis and repair it. Model methodology only; the fresh tasks correct source-symbol
-    assignments or vowel counts, never invent misspelled Ukrainian words or untaught cluster boundaries.'
+  supports: 'Primer printed p.15: find the incorrect analysis and repair it. Model methodology only; the fresh
+    tasks correct source-symbol assignments or vowel counts, never invent misspelled Ukrainian words or untaught
+    cluster boundaries.'
 - id: T-040
   source:
     table: textbooks
     chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0012
   span:
     first_words: 'Мовні звуки: голосні та приголосні'
-    last_words: "Вимов приголосні звуки в словах — назвах\nпредметів."
-  supports: 'Primer printed p.13: vowel [•] and consonant [–] categories; classify already taught single-sound letters, not silent signs
-    or two-sound vowel letters.'
+    last_words: 'Вимов приголосні звуки в словах — назвах
+
+      предметів.'
+  supports: 'Primer printed p.13: vowel [•] and consonant [–] categories; classify already taught single-sound
+    letters, not silent signs or two-sound vowel letters.'
 - id: T-038
   source:
     table: textbooks
@@ -259,8 +369,8 @@ texts:
   span:
     first_words: А а
     last_words: А а
-  supports: Exact capital/small heading for taught letter А; listening target and visible-glyph discrimination only, not a whole-word
-    recording.
+  supports: Exact capital/small heading for taught letter А; listening target and visible-glyph
+    discrimination only, not a whole-word recording.
 - id: T-041
   source:
     table: textbooks
@@ -276,7 +386,8 @@ texts:
   span:
     first_words: Зи-ма
     last_words: Зи-ма
-  supports: Exact source segmentation of the recycled winter word; two different source syllables for assembly.
+  supports: Exact source segmentation of the recycled winter word; two different source syllables for
+    assembly.
 - id: T-043
   source:
     table: textbooks
@@ -284,8 +395,8 @@ texts:
   span:
     first_words: У слові стільки складів
     last_words: звуків.
-  supports: The explicit vowel-nucleus syllable-count rule, without any instruction to divide clusters. Methodology explains only; English scaffolding teaches
-    the rule before scoring.
+  supports: The explicit vowel-nucleus syllable-count rule, without any instruction to divide clusters.
+    Methodology explains only; English scaffolding teaches the rule before scoring.
 - id: T-044
   source:
     table: textbooks
@@ -293,322 +404,820 @@ texts:
   span:
     first_words: хто
     last_words: хто
-  supports: ULP 1-07 nearest vocabulary placement for the D3 memorized who-question chunk serving D4; premium notes are explains-only, never displayed.
-exercises:
-- id: X-001
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0084}
-  span: {first_words: "та\nто\nту\nти\nті", last_words: "ат\nот\nут\nит\nіт"}
-  pattern: 'Read a new consonant in CV and VC rows, then read a short decodable word and copy the model offline.'
-- id: X-002
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0007}
-  span: {first_words: 'грати кава грім', last_words: 'ґрати ґава ґрунт'}
-  pattern: 'Compare Г and Ґ in displayed word pairs, then select the written word matching the heard sound.'
-- id: X-003
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0029}
-  span: {first_words: 'Прочитай речення.', last_words: '— Ви не бачили жабок?'}
-  pattern: 'Read whole short sourced sentences aloud, then answer a source-hosted comprehension question.'
-- id: X-004
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0077}
-  span: {first_words: 'Перепиши в зошит.', last_words: 'Панас ловив лини.'}
-  pattern: 'Copy a printed model into a notebook; fresh tasks restrict models to the 25 taught letters.'
-- id: X-005
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0027}
-  span: {first_words: '«Збери» слова', last_words: 'на склади слово, у якому дві'}
-  pattern: 'Assemble a decodable written word from known letters; vary the workbook decision from sound selection.'
-- id: X-006
-  source:
-    table: textbooks
-    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0014
-  span:
-    first_words: Хто неправильно поділив слово
-    last_words: льованого предмета на склади?
-  pattern: Find an incorrect language-mechanics analysis, then select its correction against the taught source model.
-- id: X-007
+  supports: ULP 1-07 nearest vocabulary placement for the D3 memorized who-question chunk serving D4;
+    premium notes are explains-only, never displayed.
+- id: T-102
   source:
     table: textbooks
     chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0012
   span:
-    first_words: Вимов перший звук у словах — назвах предметів.
-    last_words: '[ • ] [ • ]'
-  pattern: Classify the taught sound represented by a letter using the primer vowel and consonant symbols.
-examples:
-- id: EX-001
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0029}
-  span: {first_words: 'Ми прилетіли', last_words: 'додому!'}
-  words: [W-006, W-113, W-114]
-- id: EX-002
-  source: {table: textbooks, chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0029}
-  span: {first_words: 'Ви не бачили', last_words: 'жабок?'}
-  words: [W-007, W-061, W-087, W-115]
-- id: EX-003
+    first_words: 'Мовні звуки: голосні та приголосні'
+    last_words: Який у тебе сьогодні настрій? Вибери.
+  supports: Begin with hearing and saying a sound, then connect it with its visible letter; adapt the
+    operation to adult communication.
+- id: T-103
   source:
     table: textbooks
-    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0105
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0069
   span:
-    first_words: 'зуб
-
-      бак
-
-      біб'
-    last_words: 'лід
-
-      бук
-
-      над'
-  words:
-  - W-118
-  - W-145
-  - W-146
-  - W-147
-  - W-148
-  - W-035
-- id: EX-004
-  source:
-    table: textbooks
-    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0007
-  span:
-    first_words: грати кава грім
-    last_words: ґрати ґава ґрунт
-  words:
-  - W-149
-  - W-151
-  - W-152
-  - W-150
-  - W-107
-  - W-153
-
+    first_words: Вимову одного
+    last_words: називають наголошеним,
+  supports: Stress is audible prominence; first model it by ear, and display stress marking only after the
+    target word is decodable.
 videos:
-- id: V-001
-  url: https://www.youtube.com/watch?v=m-jcLR_gK0k
-  channel: Ukrainian Lessons Podcast
-  use: Pronunciation model for Т. Pronunciation model for Т before CV and VC reading. Scored segment is the publisher-labelled native
-    letter-sound demonstration; exact playback/timecode confirmation remains driver-owned.
+- id: V-450
+  url: /audio/a1/reading-ukrainian/letter-u.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
   models:
     letters:
-    - Т
+    - У
     words: []
     segment:
-- id: V-002
-  url: https://www.youtube.com/watch?v=gNjHqjTW9WQ
-  channel: Ukrainian Lessons Podcast
-  use: Pronunciation model for Ґ. Pronunciation model for Ґ after hearing Г from the primer. Scored segment is the publisher-labelled
-    native letter-sound demonstration; exact playback/timecode confirmation remains driver-owned.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3. Full-file SHA-256
+    4d28705334cec9b95c0f342cf468e9214960bd5244278123c50d9c56f0187657. Publisher page credit Anna Ohoiko.
+- id: V-451
+  url: /audio/a1/reading-ukrainian/letter-r.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
   models:
     letters:
-    - Ґ
+    - Р
     words: []
     segment:
-- id: V-003
-  url: https://www.youtube.com/watch?v=aq0cjB90s3w
-  channel: Ukrainian Lessons Podcast
-  use: Pronunciation model for Й. Pronunciation model for Й in short final-letter reading. Scored segment is the publisher-labelled
-    native letter-sound demonstration; exact playback/timecode confirmation remains driver-owned.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/21_r_ryba.mp3. Full-file SHA-256
+    e0066219536170728cb9d8cd9063b0a05a106edcaea9ea8ceef0cb10705d3075. Publisher page credit Anna Ohoiko.
+- id: V-452
+  url: /audio/a1/reading-ukrainian/letter-v.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
   models:
     letters:
-    - Й
+    - В
     words: []
     segment:
-- {id: V-004, url: 'https://www.ukrainianlessons.com/episode10/', channel: Ukrainian Lessons Podcast, use: 'ULP 1-10 public episode: the by-ear first-person review story and
-    its first three questions and spoken answers, modeled in public transcript ext-ulp_youtube-294. T-016/T-017 premium notes are grounding only, never learner-facing source
-    text.'}
-- id: V-005
-  url: https://www.youtube.com/watch?v=KFlsroBW0dk
-  channel: Ukrainian Lessons Podcast
-  use: Pronunciation model for Е. Pronunciation model for Е before its sound rows. Scored segment is the publisher-labelled native
-    letter-sound demonstration; exact playback/timecode confirmation remains driver-owned.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_v_valiza.mp3. Full-file SHA-256
+    9334d674d4f07eb1bb7acb25e7fa6550df6dbf7f2dd2ab9cec7541f736dab006. Publisher page credit Anna Ohoiko.
+- id: V-453
+  url: /audio/a1/reading-ukrainian/letter-e.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
   models:
     letters:
     - Е
     words: []
     segment:
-- id: V-006
-  url: https://www.youtube.com/watch?v=g4Bh-lqzd48
-  channel: Ukrainian Lessons Podcast
-  use: Pronunciation model for Д. Pronunciation model for Д before its sound rows. Scored segment is the publisher-labelled native
-    letter-sound demonstration; exact playback/timecode confirmation remains driver-owned.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhiіa.mp3. Full-file SHA-256
+    0c4e45281cafa97b8ebe41572875cc08a7f6115690d87423240630152ac44d12. Publisher page credit Anna Ohoiko.
+- id: V-454
+  url: /audio/a1/reading-ukrainian/letter-n.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  models:
+    letters:
+    - Н
+    words: []
+    segment:
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3. Full-file SHA-256
+    6a7696925445eade19f709f90bb150b132bd2479726c5926fc1b28835f86730c. Publisher page credit Anna Ohoiko.
+- id: V-455
+  url: /audio/a1/reading-ukrainian/letter-s.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  models:
+    letters:
+    - С
+    words: []
+    segment:
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/22_s_sumka.mp3. Full-file SHA-256
+    47471fd10cb87331cd707e5629614989649eb3b63da8bf5b248bb36350af39c2. Publisher page credit Anna Ohoiko.
+- id: V-456
+  url: /audio/a1/reading-ukrainian/letter-d.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
   models:
     letters:
     - Д
     words: []
     segment:
-- id: V-007
-  url: https://www.youtube.com/watch?v=BhASNxitC1A
-  channel: Ukrainian Lessons Podcast
-  use: Pronunciation model for З. Pronunciation model for З before its sound rows. Scored segment is the publisher-labelled native
-    letter-sound demonstration; exact playback/timecode confirmation remains driver-owned.
-  models:
-    letters:
-    - З
-    words: []
-    segment:
-- id: V-008
-  url: https://www.youtube.com/watch?v=V1hxBE_JbGg
-  channel: Ukrainian Lessons Podcast
-  use: Pronunciation model for Б. Pronunciation model for Б before its word row. Scored segment is the publisher-labelled native
-    letter-sound demonstration; exact playback/timecode confirmation remains driver-owned.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_d_derevo.mp3. Full-file SHA-256
+    323dd68ba5cd1a02c578307f2974560e016a73a4205842dee9f39f9f4e035ee9. Publisher page credit Anna Ohoiko.
+- id: V-457
+  url: /audio/a1/reading-ukrainian/letter-b.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
   models:
     letters:
     - Б
     words: []
     segment:
-- id: V-009
-  url: https://www.youtube.com/watch?v=gVnclpSI0DU
-  channel: Ukrainian Lessons Podcast
-  use: Pronunciation model for Г. Pronunciation model for Г before the Г/Ґ contrast. Scored segment is the publisher-labelled native
-    letter-sound demonstration; exact playback/timecode confirmation remains driver-owned.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_b_baraban.mp3. Full-file SHA-256
+    9a250c117ffd7bad9c1709347e0ac93537be4fd56848b6b378e306139710651f. Publisher page credit Anna Ohoiko.
+- id: V-458
+  url: /audio/a1/reading-ukrainian/letter-z.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  models:
+    letters:
+    - З
+    words: []
+    segment:
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/10_z_zub.mp3. Full-file SHA-256
+    922209e1284f455d80bb6717d83d75c7c293234248cabd7ae8b2ddd8bea28f5a. Publisher page credit Anna Ohoiko.
+- id: V-459
+  url: /audio/a1/reading-ukrainian/letter-h.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
   models:
     letters:
     - Г
     words: []
     segment:
-- id: V-010
-  url: https://www.youtube.com/watch?v=UsJkbdsY2RA
-  channel: Ukrainian Lessons Podcast
-  use: Pronunciation model for Ч. Pronunciation model for Ч before its sound rows. Scored segment is the publisher-labelled native
-    letter-sound demonstration; exact playback/timecode confirmation remains driver-owned.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_h_horikh.mp3. Full-file SHA-256
+    8b50780b7bacffd230322355938d4f2dfbf5bd9fc185ab8ea89f40514355108f. Publisher page credit Anna Ohoiko.
+- id: V-460
+  url: /audio/a1/reading-ukrainian/letter-g.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
   models:
     letters:
-    - Ч
+    - Ґ
     words: []
     segment:
-- id: V-011
-  url: https://www.youtube.com/watch?v=vpr58zJSJKc
-  channel: Ukrainian Lessons Podcast
-  use: Pronunciation model for Х. Pronunciation model for Х before its sound rows. Scored segment is the publisher-labelled native
-    letter-sound demonstration; exact playback/timecode confirmation remains driver-owned.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_g_gudzyk.mp3. Full-file SHA-256
+    800b3309dc837eaa793b8b33f2c50279a5595d6d6ec1c2af007caffd3bfc3d1a. Publisher page credit Anna Ohoiko.
+- id: V-461
+  url: /audio/a1/reading-ukrainian/letter-kh.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
   models:
     letters:
     - Х
     words: []
     segment:
-- id: V-012
-  url: https://www.youtube.com/watch?v=dIrGVcqPwqM
-  channel: Ukrainian Lessons Podcast
-  use: Pronunciation model for Ж. Pronunciation model for Ж before its sound rows. Scored segment is the publisher-labelled native
-    letter-sound demonstration; exact playback/timecode confirmation remains driver-owned.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/26_h_hlib.mp3. Full-file SHA-256
+    45c1949cec65c4208b182e1d4c6cbc6b4b17be7c2b04a0992a7afbe63e732fbd. Publisher page credit Anna Ohoiko.
+- id: V-462
+  url: /audio/a1/reading-ukrainian/letter-f.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  models:
+    letters:
+    - Ф
+    words: []
+    segment:
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/25_f_fotoaparat.mp3. Full-file SHA-256
+    761a93adcaa0e4382d76a65da8b65d92719ad32d9b71e5bc2829bcf1b47faa5a. Publisher page credit Anna Ohoiko.
+- id: V-463
+  url: /audio/a1/reading-ukrainian/letter-ts.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  models:
+    letters:
+    - Ц
+    words: []
+    segment:
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/27_ts_tsukerka.mp3. Full-file SHA-256
+    2fb3af0843a51756cc0fb3dd9f5236db22c77ed430e685c54745fc056bd31344. Publisher page credit Anna Ohoiko.
+- id: V-464
+  url: /audio/a1/reading-ukrainian/letter-zh.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
   models:
     letters:
     - Ж
     words: []
     segment:
-- id: V-013
-  url: https://www.youtube.com/watch?v=1D-6MIw3OXY
-  channel: Ukrainian Lessons Podcast
-  use: Pronunciation model for Ш. Pronunciation model for Ш before its sound rows. Scored segment is the publisher-labelled native
-    letter-sound demonstration; exact playback/timecode confirmation remains driver-owned.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_zh_zhaba.mp3. Full-file SHA-256
+    04ada7fe593b6513bd20febc28532ba28d6f4a1e17b6af26e590ea900250e9bd. Publisher page credit Anna Ohoiko.
+- id: V-465
+  url: /audio/a1/reading-ukrainian/letter-ch.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  models:
+    letters:
+    - Ч
+    words: []
+    segment:
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/28_ch_chai.mp3. Full-file SHA-256
+    d737cb87cdd3943e79bb4948f24a90f08951717b8c0bd86fc8e11d1cfa727e8a. Publisher page credit Anna Ohoiko.
+- id: V-466
+  url: /audio/a1/reading-ukrainian/letter-sh.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
   models:
     letters:
     - Ш
     words: []
     segment:
-- id: V-014
-  url: https://www.ukrainianlessons.com/episode2/
-  channel: Ukrainian Lessons Podcast
-  use: 'Intact formal greeting in ULP 1-02, publisher repeat-after-me excerpt 04:35–04:39. Source transcript ext-ulp_youtube-302 establishes the target; the free publisher
-    podcast recording establishes the bounded playback clock. Play only this excerpt, never the whole episode as the greeting model.'
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/29_sh_shapka.mp3. Full-file SHA-256
+    913010d96de86a7929abf78980ec1da357ddd1275797a7a431e46b60d7855c87. Publisher page credit Anna Ohoiko.
+- id: V-467
+  url: /audio/a1/reading-ukrainian/letter-shch.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  models:
+    letters:
+    - Щ
+    words: []
+    segment:
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/30_sch_schitka.mp3. Full-file SHA-256
+    502cc1a99918af4d027fd1406df825a266061a5ae4d026f99a22aef2bff04fce. Publisher page credit Anna Ohoiko.
+- id: V-468
+  url: /audio/a1/reading-ukrainian/letter-yot.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  models:
+    letters:
+    - Й
+    words: []
+    segment:
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/14_y_yoha.mp3. Full-file SHA-256
+    3b3cf0bad1dc5717bfa6eb33cbcdbe8c2cbb848f6ed4e436274546d77a163039. Publisher page credit Anna Ohoiko.
+- id: V-469
+  url: /audio/a1/reading-ukrainian/letter-ya.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  models:
+    letters:
+    - Я
+    words: []
+    segment:
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3. Full-file SHA-256
+    e6aa571f87476392bb4d1bdd946a108e6d3915ba8227cfaa7dba6bbab9ecf984. Publisher page credit Anna Ohoiko.
+- id: V-470
+  url: /audio/a1/reading-ukrainian/letter-yu.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  models:
+    letters:
+    - Ю
+    words: []
+    segment:
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/31_yu_yupiter.mp3. Full-file SHA-256
+    85811b300ca578cf2d396c6c378904d048f7c5ba23759e01ec3cbb89a2f4592f. Publisher page credit Anna Ohoiko.
+- id: V-471
+  url: /audio/a1/reading-ukrainian/word-hand.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-body/
   models:
     letters: []
     words:
-    - W-075
-    - W-076
-    segment: 04:35–04:39
-- {id: V-015, url: 'https://www.youtube.com/watch?v=ksXIXj7CXwc', channel: Ukrainian Lessons Podcast, use: 'Full alphabet pronunciation video, identified by the publisher’s
-    public alphabet guide and public transcript ext-ulp_youtube-304: whole-word models for W-118, W-109 and W-110. Restrict each excerpt to letters already taught; this is
-    not evidence for the other primer word lists or whole sentences.'}
-- id: V-016
-  url: https://www.youtube.com/watch?v=hvB3VpcR3ZE
-  channel: Ukrainian Lessons
-  use: Previously taught А native sound, publisher-paired to the А heading; contrasts with new Т without reading an untaught letter.
+    - W-084
+    segment: 0–1.242250
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/12/19_ruka.mp3. Full-file SHA-256
+    596a5646089e9daa97693073dc2f3354c1c72f219a854bf486f8404009160113. Publisher page credit Ukrainian
+    Lessons team.
+- id: V-472
+  url: /audio/a1/reading-ukrainian/word-coffee.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-drinks/
   models:
-    letters:
-    - А
-    words: []
-    segment:
+    letters: []
+    words:
+    - W-151
+    segment: 0–1.137781
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/07/3_kava.mp3. Full-file SHA-256
+    9d776fc136cb2f7786ade9f65e9ba314d5dfe6f7f598fdd562ac83f10e939628. Publisher page credit Ukrainian
+    Lessons team.
+- id: V-473
+  url: /audio/a1/reading-ukrainian/word-son.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  models:
+    letters: []
+    words:
+    - W-158
+    segment: 0–0.842381
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/71_syn.mp3. Full-file SHA-256
+    06eebe8432c55eac16bc1f7935d279e7bbab3906b540d76e87a8d31765daeb0e. Publisher page credit Anna Ohoiko.
+- id: V-474
+  url: /audio/a1/reading-ukrainian/word-spring.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-spring/
+  models:
+    letters: []
+    words:
+    - W-160
+    segment: 0–1.358344
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2017/01/1_vesna.mp3. Full-file SHA-256
+    555abadb32e9a91b0844dccc8b9353610e33ea17ca129ebe54c5d4ab685b9428. Publisher page credit Ukrainian
+    Lessons team.
+- id: V-475
+  url: /audio/a1/reading-ukrainian/word-sister.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-family/
+  models:
+    letters: []
+    words:
+    - W-206
+    segment: 0–1.590563
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/6_sestra.mp3. Full-file SHA-256
+    d3959699d230ee1d96e577b780b078fff5f039dd834475c419c8dbae90691d89. Publisher page credit Ukrainian
+    Lessons team.
+- id: V-476
+  url: /audio/a1/reading-ukrainian/word-tooth-excerpt.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  models:
+    letters: []
+    words:
+    - W-118
+    segment: 0–0.770000
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/10_z_zub.mp3. Full-file SHA-256
+    6515c3948afbbc99ab8426ec2a963af47966f399d44ef5e5494c6686354d21cd. Publisher page credit Anna Ohoiko.
+    Source full-file SHA-256 922209e1284f455d80bb6717d83d75c7c293234248cabd7ae8b2ddd8bea28f5a. Excerpt
+    1.10–1.87 seconds after the letter cue.
+- id: V-477
+  url: /audio/a1/reading-ukrainian/word-brother.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-family/
+  models:
+    letters: []
+    words:
+    - W-239
+    segment: 0–1.590563
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/7_brat.mp3. Full-file SHA-256
+    3497c23b92a65f6f677b397a88fecff15a5015c932b26c7fc5d230b4c4b22151. Publisher page credit Ukrainian
+    Lessons team.
+- id: V-478
+  url: /audio/a1/reading-ukrainian/word-winter.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-seasons/
+  models:
+    letters: []
+    words:
+    - W-104
+    segment: 0–1.126156
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/07/4-zyma.mp3. Full-file SHA-256
+    1608166239116755f8480a6fe9709d33c79bb208ad375bba859a30e18f46da49. Publisher page credit Ukrainian
+    Lessons team.
+- id: V-479
+  url: /audio/a1/reading-ukrainian/word-pumpkin.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-autumn/
+  models:
+    letters: []
+    words:
+    - W-106
+    segment: 0–1.787938
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2017/01/6_garbuz.mp3. Full-file SHA-256
+    d36a1d7aa1db6d3ff449bce2bb8422e497504e529e01979ae940b6ce5f71f6aa. Publisher page credit Ukrainian
+    Lessons team.
+- id: V-480
+  url: /audio/a1/reading-ukrainian/word-crow.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/h-g/
+  models:
+    letters: []
+    words:
+    - W-107
+    segment: 0–0.673379
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2018/09/33_gava.mp3. Full-file SHA-256
+    8943386083af9cb56a25d6eb85d622ce3f88b635d53fd47c89e8e118e5473110. Publisher page credit Anna Ohoiko.
+- id: V-481
+  url: /audio/a1/reading-ukrainian/word-bread.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-food/
+  models:
+    letters: []
+    words:
+    - W-110
+    segment: 0–0.628980
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/22_khlib.mp3. Full-file SHA-256
+    4906a45dde46eff99e231130256252e44e8152c7efd24b6b694ebbef4f409ba1. Publisher page credit Anna Ohoiko.
+- id: V-482
+  url: /audio/a1/reading-ukrainian/word-phone.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-language/
+  models:
+    letters: []
+    words:
+    - W-207
+    segment: 0–0.998118
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/44_telefon.mp3. Full-file SHA-256
+    f3dcdf39536e6ce05482e8cba2610b48fbfe7ba15f52dd61572bda657f5fc8c9. Publisher page credit Anna Ohoiko.
+- id: V-483
+  url: /audio/a1/reading-ukrainian/word-this.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-language/
+  models:
+    letters: []
+    words:
+    - W-286
+    segment: 0–0.785760
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/39_tse.mp3. Full-file SHA-256
+    2c17d51bc8be3e864fc19dd8672b2efb7c9fba6fcbb67a1837dc7eb1c3263119. Publisher page credit Anna Ohoiko.
+- id: V-484
+  url: /audio/a1/reading-ukrainian/word-book.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Milana Sribniak
+    url: https://www.ukrainianlessons.com/winter-holiday-vocabulary/
+  models:
+    letters: []
+    words:
+    - W-204
+    segment: 0–1.815805
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2026/12/%D0%9A%D0%BD%D0%B8%D0%B6%D0%BA%D0%B0.mp3.
+    Full-file SHA-256 1051e3e286af8adcb5e19f1bdb930ef7d57aa88edc3bad4dcedd65e7fdef6023. Publisher page
+    credit Milana Sribniak.
+- id: V-485
+  url: /audio/a1/reading-ukrainian/word-pen.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-education/
+  models:
+    letters: []
+    words:
+    - W-221
+    segment: 0–0.770181
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/55_ruchka.mp3. Full-file SHA-256
+    0b2d20e8ff38bb67646b378bb53b8a5de95d5bd313d00df95b50d2493c84f34d. Publisher page credit Anna Ohoiko.
+- id: V-486
+  url: /audio/a1/reading-ukrainian/word-board.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-education/
+  models:
+    letters: []
+    words:
+    - W-257
+    segment: 0–0.843537
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/63_doshka.mp3. Full-file SHA-256
+    65aa08b2a6a49daee5c7f175b59302667d0bbb88236c81e914584604142b7bb1. Publisher page credit Anna Ohoiko.
+- id: V-487
+  url: /audio/a1/reading-ukrainian/word-rain.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-spring/
+  models:
+    letters: []
+    words:
+    - W-130
+    segment: 0–1.369969
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2017/01/9_doshch.mp3. Full-file SHA-256
+    60ac4d3365b560f485983f366c035f2f9b6a9e61d002231c539b5c3f8575fbf8. Publisher page credit Ukrainian
+    Lessons team.
+- id: V-488
+  url: /audio/a1/reading-ukrainian/word-tea.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-drinks/
+  models:
+    letters: []
+    words:
+    - W-109
+    segment: 0–0.963625
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/07/1_chaj.mp3. Full-file SHA-256
+    fcfb3d79a205531d2c34f0bb97625ed890cce1b190dce12e7e39f755636b1775. Publisher page credit Ukrainian
+    Lessons team.
+- id: V-489
+  url: /audio/a1/reading-ukrainian/word-i-pronoun.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  models:
+    letters: []
+    words:
+    - W-001
+    segment: 0–0.958594
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/48_ya.mp3. Full-file SHA-256
+    baf69847523c37f838ff6f6208a3d1cd1067ad822639d1f8204cebf04c860283. Publisher page credit Anna Ohoiko.
+- id: V-490
+  url: /audio/a1/reading-ukrainian/word-backpack.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Milana Sribniak
+    url: https://www.ukrainianlessons.com/winter-holiday-vocabulary/
+  models:
+    letters: []
+    words:
+    - W-211
+    segment: 0–1.950317
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2026/12/%D0%A0%D1%8E%D0%BA%D0%B7%D0%B0%D0%BA.mp3.
+    Full-file SHA-256 66c08e4107fbd04722d04af8a175997f7a6c0bf1d834b696d7c483447ebec76a. Publisher page
+    credit Milana Sribniak.
+- id: V-491
+  url: /audio/a1/sounds-letters-and-hello/mom.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-family/
+  models:
+    letters: []
+    words:
+    - W-081
+    segment: 0–1.497688
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/4_mama.mp3.
+    Full-file SHA-256 a2d6e86bd0de7ca39421ddc680d4703705045a0a6f373875335bfbe0b056f22e. Publisher page credit:
+    Ukrainian Lessons team.'
+- id: V-492
+  url: /audio/a1/sounds-letters-and-hello/dad.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-family/
+  models:
+    letters: []
+    words:
+    - W-101
+    segment: 0–1.428031
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/5_tato.mp3.
+    Full-file SHA-256 178971732ecd6454cfc784e4fa2f82dcaa027bc6245593a0435538f605b0ecec. Publisher page credit:
+    Ukrainian Lessons team.'
+- id: V-493
+  url: /audio/a1/sounds-letters-and-hello/milk.mp3
+  channel: Ukrainian Lessons (padded with silence)
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-food/
+  models:
+    letters: []
+    words:
+    - W-323
+    segment: 0–0.674580
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/51_moloko.mp3.
+    Full-file SHA-256 e73115fb196690f0e54fb5052eaa8ed6f491bed918d9b44391141d0a71a0a8b8. Publisher page credit:
+    Anna Ohoiko.'
+standard:
+- id: S-401
+  lines: 571-572
+- id: S-403
+  lines: 362-365
 unsupported:
-- id: U-001
-  claim: 'An English-speaker description of the sounds Ж, Ш, Ч, Х and Й (an English sound comparison or a typical English-reader difficulty
-    for each). The sources give each Ukrainian sound (primer "Чую [ж]" lines, T-010 to T-014) and a native pronunciation video per letter
-    (V-003, V-010 to V-013), and T-021 shows only that English h is written х in some borrowed words; no textbook record describes these
-    five sounds for an English speaker, so the plan teaches them by the native model and states no English comparison.'
+- claim: An English-speaker description of the sounds Ж, Ш, Ч, Х and Й (an English sound comparison or a
+    typical English-reader difficulty for each). The sources give each Ukrainian sound (primer "Чую [ж]"
+    lines, T-010 to T-014) and a native pronunciation video per letter (V-003, V-010 to V-013), and T-021
+    shows only that English h is written х in some borrowed words; no textbook record describes these five
+    sounds for an English speaker, so the plan teaches them by the native model and states no English
+    comparison.
+  id: U-001
+  resolved_by: 'Not taught as an English-comparison claim, because no source supports one. The five letters are
+    taught from the native audio models instead: Ж by V-012, Ш by V-013, Ч by V-010, Х by V-011 and Й by V-003
+    (Ukrainian Lessons "Ukrainian Alphabet: How to pronounce <letter> in Ukrainian").
+
+
+    Current r6 disposition: preserved historical negative search. The replacement plan makes no English sound-equivalence
+    claim. T-402 and T-403 ground the printed comparisons. V-402 through V-409 are optional publisher letter models.'
   searches:
-  - {tool: 'sqlite textbooks (source_file ulp-1..6-00-lesson-notes, anna-ohoiko-1000-words-2nd-ed, anna-ohoiko-500-verbs, pohribnyi-ukrainska-literaturna-vymova-1992,
-      private-teacher-lessons-a)', query: 'regex pleasure|measure|vision|shop|church|cheese|Bach|loch|boy|yes|like the English|pronounced
-      like|sounds like near Ж Ш Ч Х Й Г'}
-  - {tool: 'sqlite textbooks (ulp, anna-ohoiko, private-teacher)', query: 'regex ʃ|ʒ|tʃ|[x]|[j]|ɦ|zh|kh|sh|ch|voiced|voiceless|дзвінк|глух'}
-  - {tool: 'sqlite textbooks (all subjects)', query: 'like the English | as in the English | in English words | English sound | Latin letter
-      | English g | English h | [h] | [g]'}
-  - {tool: 'sqlite textbooks (pohribnyi-ukrainska-literaturna-vymova-1992)', query: 'шиплячі | [ж] | [ш] | [ч] | [х] | [й] | глотков | задньоязик
-      (hits are OCR-garbled and give no English comparison)'}
-  - {tool: 'sqlite external_articles (ulp_youtube, ukrainianlessons.com, talkukrainian.com, opentext.ku.edu)', query: 'titles Pronunciation|Alphabet|How
-      to pronounce; text pleasure|shop|church|Bach|loch|boy|yes (the per-letter video transcripts hold only example words; the talkukrainian
-      alphabet table of English equivalents is not in the stored text; external_articles is not a T- source table)'}
-  - {tool: 'mcp sources search_sources', query: 'вимова звуків ж ш ч х й для англомовних'}
-  - {tool: 'sqlite textbooks (source_file ulp-1..6-00-lesson-notes)', query: 'text like %ronunciation% (Pronunciation Trainer sections cover
-      only the sound и, soft consonants, rolled Р and question words; none covers Ж, Ш, Ч, Х or Й)'}
-  resolved_by: 'Not taught as an English-comparison claim, because no source supports one. The five letters are taught from the native audio
-    models instead: Ж by V-012, Ш by V-013, Ч by V-010, Х by V-011 and Й by V-003 (Ukrainian Lessons "Ukrainian Alphabet: How to pronounce
-    <letter> in Ukrainian").'
-- id: U-002
-  claim: No confirmed free recording covers all exact whole-word choices required by lessons 1 s3/a8, 3 s3/a7 and 4 a10. Public letter
-    videos use different example words. V-014 supports W-074, V-004 supports W-081/W-101, and V-015 supports W-118/W-109/W-110; these
-    do not establish the remaining word sets. Lesson 3 a4 also needs exact primer Г/Ґ syllable recordings. Each remaining required word
-    or syllable needs an exact-form recording before a by-ear item can be written.
-  searches:
-  - tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript corpus scan
-    query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources, ulp-articles-index,
-      ulp-article-mappings and trusted_sources; 480 ULP public corpus rows. See _requests/listening-sources.md for exact requirements
-      and rejected partial matches.
-  - tool: sources.search_external + tracked docs/resources catalogs (round 2)
-    query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see revise-a1-p1-p3.md for queries,
-      returned locators, rejected partial matches and search_resources unavailability.
-  resolved_by: |
-    authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly permitted print conversion, not evidence that an audio recording exists.
+  - query: regex pleasure|measure|vision|shop|church|cheese|Bach|loch|boy|yes|like the English|pronounced
+      like|sounds like near Ж Ш Ч Х Й Г
+    tool: sqlite textbooks (source_file ulp-1..6-00-lesson-notes, anna-ohoiko-1000-words-2nd-ed,
+      anna-ohoiko-500-verbs, pohribnyi-ukrainska-literaturna-vymova-1992, private-teacher-lessons-a)
+  - query: regex ʃ|ʒ|tʃ|[x]|[j]|ɦ|zh|kh|sh|ch|voiced|voiceless|дзвінк|глух
+    tool: sqlite textbooks (ulp, anna-ohoiko, private-teacher)
+  - query: like the English | as in the English | in English words | English sound | Latin letter | English
+      g | English h | [h] | [g]
+    tool: sqlite textbooks (all subjects)
+  - query: шиплячі | [ж] | [ш] | [ч] | [х] | [й] | глотков | задньоязик (hits are OCR-garbled and give no
+      English comparison)
+    tool: sqlite textbooks (pohribnyi-ukrainska-literaturna-vymova-1992)
+  - query: titles Pronunciation|Alphabet|How to pronounce; text pleasure|shop|church|Bach|loch|boy|yes (the
+      per-letter video transcripts hold only example words; the talkukrainian alphabet table of English
+      equivalents is not in the stored text; external_articles is not a T- source table)
+    tool: sqlite external_articles (ulp_youtube, ukrainianlessons.com, talkukrainian.com, opentext.ku.edu)
+  - query: вимова звуків ж ш ч х й для англомовних
+    tool: mcp sources search_sources
+  - query: text like %ronunciation% (Pronunciation Trainer sections cover only the sound и, soft consonants,
+      rolled Р and question words; none covers Ж, Ш, Ч, Х or Й)
+    tool: sqlite textbooks (source_file ulp-1..6-00-lesson-notes)
+- claim: No confirmed free recording covers all exact whole-word choices required by lessons 1 s3/a8, 3
+    s3/a7 and 4 a10. Public letter videos use different example words. V-014 supports W-074, V-004 supports
+    W-081/W-101, and V-015 supports W-118/W-109/W-110; these do not establish the remaining word sets.
+    Lesson 3 a4 also needs exact primer Г/Ґ syllable recordings. Each remaining required word or syllable
+    needs an exact-form recording before a by-ear item can be written.
+  id: U-002
+  resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly
+    permitted print conversion, not evidence that an audio recording exists.
+
     mode: audio-to-print
+
     lessons: [1, 3, 4]
-    records: ['T-001', 'T-002', 'T-007', 'T-009', 'T-019', 'T-035', 'EX-004']
-    words: ['W-074', 'W-081', 'W-082', 'W-101', 'W-102', 'W-103', 'W-106', 'W-107', 'W-108', 'W-109', 'W-110', 'W-117']
-    replacement: Exact plan steps and scored activity ids are in the coverage/conversion ledger in _requests/revise-a1-p1-p3.md; print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching step.
-    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner production offline; no machine speaking or acoustic equivalence claim.
-    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent playback proof inferred from resolved status.
-- id: U-003
-  claim: No confirmed free recording says either whole primer sentence EX-001 or EX-002 required by lesson 5 s3/a7. Printed T-015 and
-    X-003 establish reading material, not recorded speech. V-004 supplies the recap story and questions only.
+
+    records: [''T-001'', ''T-002'', ''T-007'', ''T-009'', ''T-019'', ''T-035'', ''EX-004'']
+
+    words: [''W-074'', ''W-081'', ''W-082'', ''W-101'', ''W-102'', ''W-103'', ''W-106'', ''W-107'', ''W-108'',
+    ''W-109'', ''W-110'', ''W-117'']
+
+    replacement: Exact plan steps and scored activity ids are in the coverage/conversion ledger in _requests/revise-a1-p1-p3.md;
+    print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching
+    step.
+
+    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner
+    production offline; no machine speaking or acoustic equivalence claim.
+
+    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent
+    playback proof inferred from resolved status.
+
+
+
+    Current r6 disposition: preserved historical missing-recording obligation. Retired by-ear whole-word and primer-syllable
+    tasks are retired. Learners practise acquired print with worked cues. The publisher clips model letters. T-402
+    and T-403 provide print and pronunciation evidence.'
   searches:
-  - tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript corpus scan
-    query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources, ulp-articles-index,
-      ulp-article-mappings and trusted_sources; 480 ULP public corpus rows. See _requests/listening-sources.md for exact requirements
-      and rejected partial matches.
-  - tool: sources.search_external + tracked docs/resources catalogs (round 2)
-    query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see revise-a1-p1-p3.md for queries,
-      returned locators, rejected partial matches and search_resources unavailability.
-  resolved_by: |
-    authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly permitted print conversion, not evidence that an audio recording exists.
+  - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources,
+      ulp-articles-index, ulp-article-mappings and trusted_sources; 480 ULP public corpus rows. See
+      _requests/listening-sources.md for exact requirements and rejected partial matches.
+    tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript
+      corpus scan
+  - query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see
+      revise-a1-p1-p3.md for queries, returned locators, rejected partial matches and search_resources
+      unavailability.
+    tool: sources.search_external + tracked docs/resources catalogs (round 2)
+- claim: No confirmed free recording says either whole primer sentence EX-001 or EX-002 required by lesson 5
+    s3/a7. Printed T-015 and X-003 establish reading material, not recorded speech. V-004 supplies the recap
+    story and questions only.
+  id: U-003
+  resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly
+    permitted print conversion, not evidence that an audio recording exists.
+
     mode: audio-to-print
+
     lessons: [5]
-    records: ['T-036', 'T-037', 'EX-001', 'EX-002']
-    words: ['W-006', 'W-007', 'W-061', 'W-087', 'W-113', 'W-114', 'W-115']
-    replacement: Exact plan steps and scored activity ids are in the coverage/conversion ledger in _requests/revise-a1-p1-p3.md; print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching step.
-    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner production offline; no machine speaking or acoustic equivalence claim.
-    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent playback proof inferred from resolved status.
-- id: U-004
-  claim: The complete T-018 and X-002 rows are bound to word records by EX-003 and EX-004. Lesson 2 s3/a5 still lacks
-    W-145/W-146/W-147/W-148 in its core/incidental/recycled allowlist, and lesson 3 s2 lacks W-149/W-150/W-151/W-152/W-153. W-035 is
-    the existing base preposition. The pack and word store cannot change the frozen plan allowlists; the plan author must admit all
-    nine new incidental decoding records before the complete rows can pass inventory checks.
+
+    records: [''T-036'', ''T-037'', ''EX-001'', ''EX-002'']
+
+    words: [''W-006'', ''W-007'', ''W-061'', ''W-087'', ''W-113'', ''W-114'', ''W-115'']
+
+    replacement: Exact plan steps and scored activity ids are in the coverage/conversion ledger in _requests/revise-a1-p1-p3.md;
+    print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching
+    step.
+
+    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner
+    production offline; no machine speaking or acoustic equivalence claim.
+
+    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent
+    playback proof inferred from resolved status.
+
+
+
+    Current r6 disposition: preserved historical absence of whole-primer-sentence recordings. The new practical
+    recap selects useful labels and a supported hand-printed badge from admitted print models.'
   searches:
-  - tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript corpus scan
-    query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources, ulp-articles-index,
-      ulp-article-mappings and trusted_sources; 480 ULP public corpus rows. See _requests/listening-sources.md for exact requirements
-      and rejected partial matches.
-  - tool: sources.search_external + tracked docs/resources catalogs (round 2)
-    query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see revise-a1-p1-p3.md for queries,
-      returned locators, rejected partial matches and search_resources unavailability.
-  resolved_by: |
-    authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly permitted print conversion, not evidence that an audio recording exists.
+  - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources,
+      ulp-articles-index, ulp-article-mappings and trusted_sources; 480 ULP public corpus rows. See
+      _requests/listening-sources.md for exact requirements and rejected partial matches.
+    tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript
+      corpus scan
+  - query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see
+      revise-a1-p1-p3.md for queries, returned locators, rejected partial matches and search_resources
+      unavailability.
+    tool: sources.search_external + tracked docs/resources catalogs (round 2)
+- claim: The complete T-018 and X-002 rows are bound to word records by EX-003 and EX-004. Lesson 2 s3/a5
+    still lacks W-145/W-146/W-147/W-148 in its core/incidental/recycled allowlist, and lesson 3 s2 lacks
+    W-149/W-150/W-151/W-152/W-153. W-035 is the existing base preposition. The pack and word store cannot
+    change the frozen plan allowlists; the plan author must admit all nine new incidental decoding records
+    before the complete rows can pass inventory checks.
+  id: U-004
+  resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly
+    permitted print conversion, not evidence that an audio recording exists.
+
     mode: complete-row word admission
+
     lessons: [2, 3]
-    records: ['T-018', 'X-002', 'EX-003', 'EX-004']
-    words: ['W-145', 'W-146', 'W-147', 'W-148', 'W-149', 'W-150', 'W-151', 'W-152', 'W-153', 'W-035', 'W-107', 'W-118']
-    replacement: Exact plan steps and scored activity ids are in the coverage/conversion ledger in _requests/revise-a1-p1-p3.md; print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching step.
-    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner production offline; no machine speaking or acoustic equivalence claim.
-    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent playback proof inferred from resolved status.
+
+    records: [''T-018'', ''X-002'', ''EX-003'', ''EX-004'']
+
+    words: [''W-145'', ''W-146'', ''W-147'', ''W-148'', ''W-149'', ''W-150'', ''W-151'', ''W-152'', ''W-153'',
+    ''W-035'', ''W-107'', ''W-118'']
+
+    replacement: Exact plan steps and scored activity ids are in the coverage/conversion ledger in _requests/revise-a1-p1-p3.md;
+    print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching
+    step.
+
+    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner
+    production offline; no machine speaking or acoustic equivalence claim.
+
+    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent
+    playback proof inferred from resolved status.
+
+
+
+    Current r6 disposition: preserved historical complete-row inventory obligation. The replacement does not print
+    or score those complete retired rows. Current selected word records and acquired letters are declared in each
+    new lesson; source theory stays teacher evidence unless an explicit acquired-print selector is declared.'
+  searches:
+  - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources,
+      ulp-articles-index, ulp-article-mappings and trusted_sources; 480 ULP public corpus rows. See
+      _requests/listening-sources.md for exact requirements and rejected partial matches.
+    tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript
+      corpus scan
+  - query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see
+      revise-a1-p1-p3.md for queries, returned locators, rejected partial matches and search_resources
+      unavailability.
+    tool: sources.search_external + tracked docs/resources catalogs (round 2)

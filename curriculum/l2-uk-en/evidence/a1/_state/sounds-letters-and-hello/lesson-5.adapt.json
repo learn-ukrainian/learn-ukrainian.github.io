@@ -1,0 +1,158 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 1,
+    "slug": "sounds-letters-and-hello",
+    "n": 5
+  },
+  "prior": {
+    "letters": [
+      "І",
+      "А",
+      "И",
+      "К",
+      "Л",
+      "М",
+      "О",
+      "П",
+      "Т"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml": "eecf652a468979301424fcf82f8f2177c88e4c2b4ed6ecd1a718e8e267022de0",
+    "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md": "13114589fb1a190760930d5ad012d1e6fb9c92adfc2e27de64e690724411aa74"
+  },
+  "blocks": [
+    {
+      "id": "P1-L5-B1",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        221,
+        226
+      ]
+    },
+    {
+      "id": "P1-L5-B2",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s2"
+      },
+      "lines": [
+        232,
+        234
+      ]
+    },
+    {
+      "id": "P1-L5-B3",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s2"
+      },
+      "lines": [
+        267,
+        283
+      ]
+    },
+    {
+      "id": "P1-L5-B4",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a1"
+      },
+      "item": {
+        "activity": "act-9",
+        "n": 3
+      }
+    },
+    {
+      "id": "P1-L5-B5",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a1"
+      },
+      "item": {
+        "activity": "act-9",
+        "n": 4
+      }
+    },
+    {
+      "id": "P1-L5-B6",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "item": {
+        "activity": "act-5",
+        "n": 3
+      }
+    },
+    {
+      "id": "P1-L5-B7",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "item": {
+        "activity": "act-5",
+        "n": 4
+      }
+    },
+    {
+      "id": "P1-L5-B8",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "item": {
+        "activity": "act-9",
+        "n": 4
+      }
+    },
+    {
+      "id": "P1-L5-B9",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a5"
+      },
+      "item": {
+        "activity": "act-9",
+        "n": 3
+      }
+    },
+    {
+      "id": "P1-L5-B10",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a5"
+      },
+      "item": {
+        "activity": "act-9",
+        "n": 2
+      }
+    },
+    {
+      "id": "P1-L5-B11",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a4"
+      },
+      "item": {
+        "activity": "act-5",
+        "n": 3
+      }
+    }
+  ],
+  "fixes": {
+    "D4": "Give a credited spoken model, both conversational roles, and a learner’s own reply. Keep the script out of every printed field.",
+    "D5": "Keep the polite register across both roles. Model the question with V-145 and the opening of a reply with V-144. The learner completes the frame aloud with their own name, then takes the asking role. There is no model recording of a complete reply. Use English role labels. Model the general polite greeting as available at any hour and distinguish the morning and evening alternatives.",
+    "D8": "Use the word-store stress in decodable print. Avoid sample Ukrainian names in print. Keep any name work oral and model-based.",
+    "D9": "For every scored player, use the same short English instruction. Let the lesson plan provide the three equivalent greeting choices or the two equivalent name-turn choices. Do not tell the learner which greeting or turn a recording models until after selection. Do not copy model dialogue or nearby translations into the quiz.",
+    "D10": "Use each evidence-bound Anna Ohoiko or owner-approved Ukrainian Lessons clip with its player credit. Treat old video links as source locators, not new playback models.",
+    "D11": "Use only the intended model and the plan’s acquired letters. Leave untaught examples, spellings and terminology out of the page and its activities.",
+    "D6": "Use the locked listening hosts with a single neutral stem per quiz. Never translate or name the keyed clip in the stem or adjacent directions. Let the engine use its parallel English options. Keep feedback after selection. Use the exact attached players in the two in-place role rows and five own-voice rows. In the five numbered notebook rows use the ordinary complete words for W-081, W-101, W-323, W-203 and W-324 as hidden examples only, in that order. In the four dictation rows, withhold the letters and meaning until after playback. Reveal the spelling with Check after the response. Keep greetings, names and the reply frame out of printed fields, including example fields. In a6, row 3 alone is guided recall of the drink label from Lesson 1.3. Its player is for comparison after recall. The other four prompts require listening and give no word-specific clue. Keep the five actual comparison words in Check-only examples."
+  }
+}

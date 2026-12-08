@@ -2,100 +2,40 @@ arc_schema: 1
 level: a1
 source:
   path: docs/epics/fresh-build-a1-arc.md
-  sha256: 9b4f2e6cfb81fc62d46208e219311dc98bb3deeb6416101781f9efe8b03d5373
-est_lessons_total: 162
+  sha256: b274dc0bd791a1053e600381a82e52b4e7bc2d1e5539608531fa73ee80cc3506
+est_lessons_total: 166
 positions:
 - position: 1
-  slug: introduction-to-ukrainian
-  est_lessons: 2
-  job: 'Orient yourself in English: language identity, brief history, where spoken, alphabet overview, study method and outcomes'
-  inventory_text: Overview only; no acquired letters
-  phase: A1.1
-  skills_text: —
-  skills: []
-  standard_line_refs: []
-  letters: []
-  band_key: a1-orientation
-- position: 2
   slug: sounds-letters-and-hello
-  est_lessons: 5
-  job: Greet and take a first spoken turn; connect useful words with letters and supported writing
-  inventory_text: 'Unscored full printed alphabet reference (§13); **12 letters**: А Е И І О М Н В П Р Т Я; hear word stress in recorded speech (`:586`); preview descriptions of statement, question and exclamation contours without scoring (`:596`, §13)'
+  est_lessons: 6
+  job: Greet a friend, take both turns of a brief exchange and read the first short words
+  inventory_text: '**9 letters**: А М О Т К Л И І П; hear greetings and practise the first three groups of letter sounds'
   phase: A1.1
-  skills_text: Li, S, W (supported copying)
+  skills_text: Li, S, R, W
   skills:
   - Li
   - S
+  - R
   - W
-  standard_line_refs:
-  - - 586
-    - 586
-  - - 596
-    - 596
+  standard_line_refs: []
   letters:
   - А
-  - Е
-  - И
-  - І
-  - О
   - М
-  - Н
-  - В
-  - П
-  - Р
+  - О
   - Т
-  - Я
-- position: 3
-  slug: who-am-i
-  est_lessons: 4
-  job: Introduce yourself and ask identity; common professions and two fixed origin replies (§13)
-  inventory_text: '**9 letters**: Д З К Л С У Х ь Г; hard/soft contrast and hardness before [е]; introduce voiced/voiceless base-pair families д–т, з–с, г–х; recycle stress and intonation; syllables (`:588`)'
-  phase: A1.1
-  skills_text: Li, S, W (`:485`)
-  skills:
-  - Li
-  - S
-  - W
-  standard_line_refs:
-  - - 588
-    - 588
-  - - 485
-    - 485
-  letters:
-  - Д
-  - З
   - К
   - Л
-  - С
-  - У
-  - Х
-  - ь
-  - Г
-- position: 4
-  slug: my-family
-  est_lessons: 4
-  job: Introduce people in a chosen family photo or equivalent using supported possessive phrases
-  inventory_text: '**5 letters**: Б Й Ї Ю Є; apostrophe; continue voiced/voiceless base-pair family б–п; recycle stress and intonation'
-  phase: A1.1
-  skills_text: Li, S, W (captions)
-  skills:
-  - Li
-  - S
-  - W
-  standard_line_refs: []
-  letters:
-  - Б
-  - Й
-  - Ї
-  - Ю
-  - Є
-- position: 5
+  - И
+  - І
+  - П
+  band_key: a1-orientation
+- position: 2
   slug: reading-ukrainian
-  est_lessons: 5
-  job: Complete the alphabet through useful labels and short exchanges; decode unfamiliar combinations of taught letters
-  inventory_text: '**7 letters**: Ґ Ж Ч Ш Щ Ц Ф; дж and дз; complete voiced/voiceless base-pair families ґ–к, ж–ш, дж–ч, дз–ц; alphabet order, first letter-name instruction and first modelled handwritten forms (`:571-572`, §13)'
+  est_lessons: 8
+  job: Hear, recognise and read short words with the next groups of letters
+  inventory_text: '**21 letters**: У Р В Е Н С Д Б З Г Ґ Х Ф Ц Ж Ч Ш Щ Й Я Ю; identify the syllables in a short familiar word'
   phase: A1.1
-  skills_text: Li, S, R, W (match printed/handwritten capitals and small letters; use capitals in Київ/київський and Україна/українець; complete writing own and other names/surnames; copy familiar labels; `:343-344`, `:362-365`)
+  skills_text: Li, S, R, W (`:571-572`)
   skills:
   - Li
   - S
@@ -104,45 +44,96 @@ positions:
   standard_line_refs:
   - - 571
     - 572
-  - - 343
-    - 344
-  - - 362
-    - 365
   letters:
+  - У
+  - Р
+  - В
+  - Е
+  - Н
+  - С
+  - Д
+  - Б
+  - З
+  - Г
   - Ґ
+  - Х
+  - Ф
+  - Ц
   - Ж
   - Ч
   - Ш
   - Щ
-  - Ц
-  - Ф
-- position: 6
-  slug: first-conversations
+  - Й
+  - Я
+  - Ю
+- position: 3
+  slug: special-signs
   est_lessons: 3
-  job: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and belongings; practise stressed/unstressed [е], [и] and recognise the pitch movement of a recorded formal question
-  inventory_text: null
+  job: Read two more letter shapes, a softened ending and a word with an apostrophe
+  inventory_text: '**3 letters**: Є Ї Ь; apostrophe'
   phase: A1.1
-  skills_text: Li, S, R, W (`:459`, `:239-243`, `:268-270`, `:410-432`, `:578-579`)
+  skills_text: Li, S, R, W (`:588`)
   skills:
   - Li
   - S
   - R
   - W
   standard_line_refs:
-  - - 459
-    - 459
-  - - 239
-    - 243
-  - - 268
-    - 270
-  - - 410
-    - 432
-  - - 578
-    - 579
+  - - 588
+    - 588
+  letters:
+  - Є
+  - Ї
+  - Ь
+- position: 4
+  slug: stress-and-melody
+  est_lessons: 3
+  job: Hear a strong syllable and distinguish the sound of a statement and a question
+  inventory_text: Stress and intonation in short recorded models
+  phase: A1.1
+  skills_text: Li, S (`:586`, `:596`)
+  skills:
+  - Li
+  - S
+  standard_line_refs:
+  - - 586
+    - 586
+  - - 596
+    - 596
+  letters: []
+- position: 5
+  slug: who-am-i
+  est_lessons: 4
+  job: Exchange names, introduce someone and say what you do and where you are from
+  inventory_text: Names, introductions and short occupation and origin replies
+  phase: A1.1
+  skills_text: Li, S, R, W (`:485`)
+  skills:
+  - Li
+  - S
+  - R
+  - W
+  standard_line_refs:
+  - - 485
+    - 485
+  letters: []
+- position: 6
+  slug: my-family
+  est_lessons: 3
+  job: Name people in a family photo, say whose relation someone is and ask who is in the family
+  inventory_text: null
+  phase: A1.1
+  skills_text: Li, S, R, W
+  skills:
+  - Li
+  - S
+  - R
+  - W
+  standard_line_refs: []
 - position: 7
   slug: checkpoint-first-contact
   est_lessons: 2
-  job: Complete an integrated first-contact task with previously introduced language
+  job: Read a short first-contact card and take both turns of a new introduction
   inventory_text: null
   phase: A1.1
   skills_text: Li, S, R, W

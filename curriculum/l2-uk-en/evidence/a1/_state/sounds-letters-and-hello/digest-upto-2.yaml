@@ -1,0 +1,20 @@
+digest_schema: 1
+generator_version: '3'
+lessons:
+- dialogue: null
+  grammar:
+    encountered_unexplained: []
+    taught: []
+  lesson: 1
+  names: []
+  occurrences: []
+level: a1
+plan_sha256: bbf3378a6f54ad65970b24392f0dbcedbc46be9128b640d2985c89625fcf8f15
+slug: sounds-letters-and-hello
+sources:
+- lesson: 1
+  mdx_sha256: 479770aeaba2b91b242085d61cd0e7ce01fa3852665ff94117eabd1095058cc1
+  observed_sha256: d9778246f8822f19702a24e22738cbb69468096d61b4021ed03c2550f7717019
+  provenance_sha256: df896ee66b2fa9e85db08660ce508be9542edc19232271f2501daac0a8d35a37
+  resolutions_sha256: 6298dbb1bc92416e403c90181d26f563b02377c2b5f95f7457df97cb5ea56a7c
+up_to: 2

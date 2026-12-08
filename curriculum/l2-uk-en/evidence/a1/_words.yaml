@@ -1,10 +1,10 @@
 built_with:
   kaikki_attribution: Wiktionary via Kaikki.org, CC BY-SA 3.0
   kaikki_content_sha256: f46d122c51fda2c6972674a544583c9137efb3ace435256dbe37abf6f8a3e5d3
-  mcp_commit: d28e2f7948e67a4a22f5b142ae6997a23b682762
+  mcp_commit: d9cab9946a2c9c9cf8444178388aca40fd946a0e
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: f644e49a105684caa530a51f246d6f0a5432bf201f886eb47d347c15721dd198
+  sources_db: afce0bed9df47f9bac7bbf9c3b4b9e31a890669d26844a7be62c973ee9f08b2a
   sources_db_scheme: rows-v2
   trie: c84b7add428b9fc1698b3abdac5a13f53361114d687eaa9b5e6116f1ca4fbbec
   ulif_forms: 7487d5ea22eb68949087667f5a84edd7c9f897ddf78be61a8cef5fe1e0a28493
@@ -35719,3 +35719,430 @@ words:
     - 1
     row_sha256: 76e76b525c0fa56e8b8bc284695b07f483b21f785035b94c72b2d882937913bc
     source: ulif
+- cefr:
+    level: A2
+    row_id: 966
+    row_sha256: e3c6b00fd070dac6a0ebd65fb4788b1f9354e7b2199092b5e7d0405b0e62b684
+    source: puls
+  entry:
+    entry_id: 370584
+    source: vesum
+  forms:
+  - form: справі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́ві
+    tags: noun:inanim:f:v_dav
+  - form: справо
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́во
+    tags: noun:inanim:f:v_kly
+  - form: справі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́ві
+    tags: noun:inanim:f:v_mis
+  - form: справа
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́ва
+    tags: noun:inanim:f:v_naz
+  - form: справою
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́вою
+    tags: noun:inanim:f:v_oru
+  - form: справи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́ви
+    tags: noun:inanim:f:v_rod
+  - form: справу
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́ву
+    tags: noun:inanim:f:v_zna
+  - form: справам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́вам
+    tags: noun:inanim:p:v_dav
+  - form: справи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́ви
+    tags: noun:inanim:p:v_kly
+  - form: справах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́вах
+    tags: noun:inanim:p:v_mis
+  - form: справи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́ви
+    tags: noun:inanim:p:v_naz
+  - form: справами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́вами
+    tags: noun:inanim:p:v_oru
+  - form: справ
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: справ
+    tags: noun:inanim:p:v_rod
+  - form: справи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́ви
+    tags: noun:inanim:p:v_zna
+  gloss_en: affair
+  gloss_ref:
+    id: 55
+    row_sha256: c1431b2a89fb1b7136f17fd5485c1b496715a6972f58806a7e0fcf1fae6beadb
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-322
+  lemma: справа
+  meaning: affair
+  note: Use the plural only inside the spoken check-in, whose English meaning comes from its audio source.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif: pending
+- cefr:
+    level: A1
+    row_id: 3149
+    row_sha256: 5d91fa467c367d5d05f5170d07fa75bda05e3f0291afeb40d67612169da4fdb0
+    source: puls
+  entry:
+    entry_id: 206584
+    source: vesum
+  forms:
+  - form: молоку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: молоку́
+    tags: noun:inanim:n:v_dav
+  - form: молоко
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: молоко́
+    tags: noun:inanim:n:v_kly
+  - form: молоку
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: молоку́
+    tags: noun:inanim:n:v_mis
+  - form: молоці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: молоці́
+    tags: noun:inanim:n:v_mis
+  - form: молоко
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: молоко́
+    tags: noun:inanim:n:v_naz
+  - form: молоком
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: молоко́м
+    tags: noun:inanim:n:v_oru
+  - form: молока
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: молока́
+    tags: noun:inanim:n:v_rod
+  - form: молоко
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: молоко́
+    tags: noun:inanim:n:v_zna
+  gloss_en: milk
+  gloss_ref:
+    id: 2384
+    row_sha256: 043f9223d99b8e3636c89a482a8099c9ad18138107de50a1348937b257959f8c
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-323
+  lemma: молоко
+  meaning: milk
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - молоко́
+    - 1
+    row_sha256: 104154466e0115e6087f433e8027c54aedcd1cbd991ed4b5203e89f7112d2739
+    source: ulif
+- cefr:
+    level: B1
+    row_id: 3811
+    row_sha256: ee34263a62e7d01cd08285f8aa4dbfd5f924e000e99c5d7b284bd8511de4efa4
+    source: puls
+  entry:
+    entry_id: 165070
+    source: vesum
+  forms:
+  - form: китові
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Animacy=Anim
+      - Case=Dat
+      - Gender=Masc
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: кито́ві
+      unstressed_form: китові
+      vesum: &id058
+        lemma: кит
+        pos: noun
+        tags: noun:anim:m:v_dav
+      vowel_index: 3
+      vowel_indices:
+      - 3
+    - override_applied: false
+      required_tags:
+      - Case=Dat
+      - Gender=Masc
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: ки́тові
+      unstressed_form: китові
+      vesum: *id058
+      vowel_index: 1
+      vowel_indices:
+      - 1
+    stress_source: pending
+    tags: noun:anim:m:v_dav
+  - form: киту
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Animacy=Anim
+      - Case=Dat
+      - Gender=Masc
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: киту́
+      unstressed_form: киту
+      vesum: &id059
+        lemma: кит
+        pos: noun
+        tags: noun:anim:m:v_dav
+      vowel_index: 3
+      vowel_indices:
+      - 3
+    - override_applied: false
+      required_tags:
+      - Case=Dat
+      - Gender=Masc
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: ки́ту
+      unstressed_form: киту
+      vesum: *id059
+      vowel_index: 1
+      vowel_indices:
+      - 1
+    stress_source: pending
+    tags: noun:anim:m:v_dav
+  - form: ките
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ки́те
+    tags: noun:anim:m:v_kly
+  - form: китові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: кито́ві
+    tags: noun:anim:m:v_mis
+  - form: киту
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ки́ту
+    tags: noun:anim:m:v_mis
+  - form: киті
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Animacy=Anim
+      - Case=Loc
+      - Gender=Masc
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: киті́
+      unstressed_form: киті
+      vesum: &id060
+        lemma: кит
+        pos: noun
+        tags: noun:anim:m:v_mis
+      vowel_index: 3
+      vowel_indices:
+      - 3
+    - override_applied: false
+      required_tags:
+      - Case=Loc
+      - Gender=Masc
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: ки́ті
+      unstressed_form: киті
+      vesum: *id060
+      vowel_index: 1
+      vowel_indices:
+      - 1
+    stress_source: pending
+    tags: noun:anim:m:v_mis
+  - form: кит
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: кит
+    tags: noun:anim:m:v_naz
+  - form: китом
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Animacy=Anim
+      - Case=Ins
+      - Gender=Masc
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: кито́м
+      unstressed_form: китом
+      vesum: &id061
+        lemma: кит
+        pos: noun
+        tags: noun:anim:m:v_oru
+      vowel_index: 3
+      vowel_indices:
+      - 3
+    - override_applied: false
+      required_tags:
+      - Case=Ins
+      - Gender=Masc
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: ки́том
+      unstressed_form: китом
+      vesum: *id061
+      vowel_index: 1
+      vowel_indices:
+      - 1
+    stress_source: pending
+    tags: noun:anim:m:v_oru
+  - form: кита
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: кита́
+    tags: noun:anim:m:v_rod
+  - form: кита
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: кита́
+    tags: noun:anim:m:v_zna
+  - form: китам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: кита́м
+    tags: noun:anim:p:v_dav
+  - form: кити
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: кити́
+    tags: noun:anim:p:v_kly
+  - form: китах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: кита́х
+    tags: noun:anim:p:v_mis
+  - form: кити
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: кити́
+    tags: noun:anim:p:v_naz
+  - form: китами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: кита́ми
+    tags: noun:anim:p:v_oru
+  - form: китів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: киті́в
+    tags: noun:anim:p:v_rod
+  - form: кити
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: кити́
+    tags: noun:anim:p:v_zna
+  - form: китів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: киті́в
+    tags: noun:anim:p:v_zna
+  gloss_en: whale
+  gloss_ref:
+    id: 8618
+    row_sha256: db0b6cfeb0cd8893335db682cdaf651749d1a991daaa98355100f8cae3d96b59
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-324
+  lemma: кит
+  meaning: whale
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif: pending

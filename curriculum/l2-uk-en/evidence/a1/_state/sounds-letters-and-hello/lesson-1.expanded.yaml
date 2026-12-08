@@ -1,0 +1,1118 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 1
+  slug: sounds-letters-and-hello
+units:
+- activity: null
+  block: video_lead_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: A friend waves from the doorway. Play what they say.
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: That's a friendly hi. Wave back and echo what you heard.
+- activity: null
+  block: video_lead_0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Two friends have just greeted each other. Play the first friend's turn.
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: The first friend is asking how the other is doing.
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play the other friend's reply.
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: The second friend says they're doing very well. Replay the two clips in order. Say the whole question after the first
+    clip and the whole reply after the second.
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: A shopkeeper has helped you find what you need. Play what you say as you leave.
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: That's a polite goodbye. Replay the shop clip and imagine saying it after your friend's question. It would end the
+    conversation while your friend is still waiting for an answer. Now replay the two friends' turns and say the reply aloud.
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Use the clip above for the first turn. Take the second from memory.
+- activity: a1
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: vpravy
+  text: Wave back to your friend and echo the greeting once.
+- activity: a1
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s1
+  tab: vpravy
+  text: Lower your hand and pause. Wave and say the greeting again without playing the clip.
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: Play all three clips, then choose what you would say.
+- activity: a2
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: Your friend has just asked how you're doing, and you're having a good day. Which clip is your turn?
+- activity: a2
+  block: opt_0
+  item: 0
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 1
+- activity: a2
+  block: opt_1
+  item: 0
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 2
+- activity: a2
+  block: opt_2
+  item: 0
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 3
+- activity: a2
+  block: explanation
+  item: 0
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: The reply tells your friend how things are going for you.
+- activity: a2
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This opens a conversation with a friend, and yours is already underway.
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This is the positive reply your friend is waiting to hear.
+- activity: a2
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This closes a conversation politely and leaves your friend's question unanswered.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Play all three clips for each scene. Choose the one that fits this moment in the conversation.
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: You and a friend have just greeted each other. Which clip gives your friend a chance to tell you about their day?
+- activity: a3
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a3
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a3
+  block: opt_2
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Ask the question first and leave a pause for your friend to answer.
+- activity: a3
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This tells your friend how you're doing when it's your turn to answer.
+- activity: a3
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This would bring the conversation to a close just as you're settling in to talk.
+- activity: a3
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This invites your friend to tell you how things are going.
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Your teacher has answered your last question on a call. You're about to hang up. Which clip fits your turn?
+- activity: a3
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a3
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a3
+  block: opt_2
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Use the polite closing when you're ready to end the call.
+- activity: a3
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This closes the call politely after your teacher has finished speaking.
+- activity: a3
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This invites another turn just as you're about to hang up.
+- activity: a3
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is an informal way to open a conversation, and the call is ending.
+- activity: a3
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: You open the door and see a friend waving from the step. Which clip would you say as you wave back?
+- activity: a3
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a3
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a3
+  block: opt_2
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a3
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The informal greeting fits the moment when you first see your friend.
+- activity: a3
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This answers a check-in, and your friend has only waved.
+- activity: a3
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the friendly opening that goes with waving back.
+- activity: a3
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This invites your friend to tell you how they're doing once you've greeted each other.
+- activity: a3
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A friend has just checked in with you after your first day at a new job. It went well. Which clip fits your reply?
+- activity: a3
+  block: opt_0
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a3
+  block: opt_1
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a3
+  block: opt_2
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a3
+  block: explanation
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Your friend asked about you, so use the positive reply.
+- activity: a3
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This starts a check-in of your own while your friend is still waiting for your answer.
+- activity: a3
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This ends the exchange while your friend's question is still open.
+- activity: a3
+  block: option_why_2
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This lets your friend know things are going well for you.
+- activity: a3
+  block: prompt
+  item: 4
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: The shopkeeper has handed back the bag you brought in for repair. You're on your way out. What do you say?
+- activity: a3
+  block: opt_0
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a3
+  block: opt_1
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a3
+  block: opt_2
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a3
+  block: explanation
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Now that you've collected the bag, the polite farewell ends the exchange.
+- activity: a3
+  block: option_why_0
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the informal opening you heard between friends, and you're about to leave the shop.
+- activity: a3
+  block: option_why_1
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This fits when you take the last turn before leaving the shop.
+- activity: a3
+  block: option_why_2
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This opens a check-in and would invite the shopkeeper to keep talking.
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Take each turn aloud. For the middle cues, play both friends.
+- activity: a4
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A friend waves from the doorway. Wave back and say the greeting.
+- activity: a4
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: You're the first friend. Ask how the other friend is doing, then pause for their turn.
+- activity: a4
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: You're the second friend. Give the positive reply.
+- activity: a4
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Swap roles. The second friend asks the same question. The first friend answers. Say both turns aloud.
+- activity: a4
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: You're leaving a shop after talking with the shopkeeper. End the exchange politely.
+- activity: a5
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Listen to all three clips. Choose what you'd say next in each scene.
+- activity: a5
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: You spot a friend in the park. They look up and wave. Which clip goes with waving back before you catch up?
+- activity: a5
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a5
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a5
+  block: opt_2
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a5
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Start with the short greeting as you reach your friend.
+- activity: a5
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This asks about your friend once the conversation has started.
+- activity: a5
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is a friendly first turn when you meet.
+- activity: a5
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is for parting, and you've just arrived.
+- activity: a5
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A friend gets in touch to see how you're doing after your trip. The trip went well. Which clip would you say next?
+- activity: a5
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a5
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a5
+  block: opt_2
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a5
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Use the positive reply to tell your friend things are going well.
+- activity: a5
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This gives your friend the positive answer they were waiting for.
+- activity: a5
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This asks about your friend before you've answered their question.
+- activity: a5
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This ends the conversation while your friend is still waiting to hear about you.
+- activity: a5
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: You and a friend have just said hello at the bus stop. It's your turn to get them talking about how things are going.
+    Which clip comes next?
+- activity: a5
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a5
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a5
+  block: opt_2
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a5
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Take the questioning turn, then let your friend answer.
+- activity: a5
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This would repeat the greeting you've already exchanged.
+- activity: a5
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This asks the question that hands the next turn to your friend.
+- activity: a5
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This says you're doing well before your friend has asked about you.
+- activity: a5
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A stallholder has given you your change, and you pick up your apples to leave. Which clip comes next?
+- activity: a5
+  block: opt_0
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a5
+  block: opt_1
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a5
+  block: opt_2
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a5
+  block: explanation
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The sale is finished, so use the polite farewell.
+- activity: a5
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This opens an informal exchange, and you've reached the end of the sale.
+- activity: a5
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This closes the exchange politely as you leave.
+- activity: a5
+  block: option_why_2
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This answers a question about how you're doing, and the stallholder has just handed you your change.
+- activity: a5
+  block: prompt
+  item: 4
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A friend spots you across the hall and greets you. What do you call back?
+- activity: a5
+  block: opt_0
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a5
+  block: opt_1
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a5
+  block: opt_2
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a5
+  block: explanation
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: You can return the same friendly greeting.
+- activity: a5
+  block: option_why_0
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This closes a conversation when your friend has just started one.
+- activity: a5
+  block: option_why_1
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This answers a question your friend hasn't asked yet.
+- activity: a5
+  block: option_why_2
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This returns your friend's greeting and opens the conversation.
+- activity: a6
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Hear all three clips before deciding which one fits the person and the moment.
+- activity: a6
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A friend comes over and spots you on the stairs. Which clip would you call out first?
+- activity: a6
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a6
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a6
+  block: opt_2
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a6
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: You take the first turn with a casual greeting when your friend arrives.
+- activity: a6
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This takes a closing turn, and your friend has just arrived.
+- activity: a6
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This opens the exchange with a casual greeting for your friend.
+- activity: a6
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This would be your turn after a question about how you're doing.
+- activity: a6
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: The person at the ticket counter has handed you your tickets and is waiting for you to move aside. What do you say
+    as you go?
+- activity: a6
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a6
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a6
+  block: opt_2
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a6
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Your last turn at the counter is a good place for the polite farewell.
+- activity: a6
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This starts a check-in that would give the person at the counter another turn.
+- activity: a6
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This answers a question about you, and the person at the counter has simply handed you your tickets.
+- activity: a6
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This lets you close the exchange politely before you move away.
+- activity: a6
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: You and your friend have exchanged greetings and sat down together. Which clip invites your friend to talk about how
+    things are going?
+- activity: a6
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a6
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a6
+  block: opt_2
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a6
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: You ask the question and your friend gets the next turn.
+- activity: a6
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This invites your friend to tell you how they're doing.
+- activity: a6
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This takes a closing turn when the two of you have just sat down to talk.
+- activity: a6
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the greeting you've already exchanged.
+- activity: a6
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Your friend has just asked about you. You feel good and want to give a short answer. Which clip fits?
+- activity: a6
+  block: opt_0
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a6
+  block: opt_1
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a6
+  block: opt_2
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a6
+  block: explanation
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The question was your friend's turn, and the positive reply is yours.
+- activity: a6
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This closes the conversation before you've answered.
+- activity: a6
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This gives the short positive answer your friend is waiting for.
+- activity: a6
+  block: option_why_2
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This starts a question of your own while your friend is still waiting for your reply.
+- activity: a6
+  block: prompt
+  item: 4
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: You've asked a shopkeeper for help and are about to leave. Outside, the friend you came with has time to catch up.
+    Which clip gives your friend a turn to tell you about their day?
+- activity: a6
+  block: opt_0
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a6
+  block: opt_1
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a6
+  block: opt_2
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a6
+  block: explanation
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Use the polite closing with the shopkeeper. Outside, ask the question and give your friend the next turn.
+- activity: a6
+  block: option_why_0
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is your polite last turn with the shopkeeper before you leave.
+- activity: a6
+  block: option_why_1
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is how you greet a friend when you first meet, and you've come to the shop together.
+- activity: a6
+  block: option_why_2
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This gives your friend a turn to tell you how they're doing.
+- activity: null
+  block: audio_V-105
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Hello
+- activity: null
+  block: audio_V-135
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Check in
+- activity: null
+  block: audio_V-136
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Very good
+- activity: null
+  block: audio_V-120
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Goodbye
+- activity: null
+  block: res_T-106
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Avramenko, «Ukrainska mova», grade 8, 2025, p. 80
+- activity: null
+  block: res_V-105
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Hello
+- activity: null
+  block: res_V-135
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Check in
+- activity: null
+  block: res_V-136
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Very good
+- activity: null
+  block: res_V-120
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Goodbye

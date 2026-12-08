@@ -1,0 +1,138 @@
+---
+title: "Say hi and ask how someone is"
+description: ""
+sidebar:
+  order: 1
+  label: "01. Say hi and ask how someone is"
+pipeline: v7
+build_status: draft
+evidence:
+  lessons_lock_sha256: "02672203ed8b17c6b5acdf383e76fc4aa8aaa08a046043c28c1f1d5ef63c18f8"
+  lesson_entry_sha256: "63c4b5e9b310ad8566ccdf0e6cda377a3392b69f8261042d0e317ab0566ffeb0"
+immersion: "a1-m01-03"
+job: "Greet a friend, ask how they are, and answer that question aloud."
+prev: "/a1/sounds-letters-and-hello/"
+next: "/a1/sounds-letters-and-hello/2/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/hello.mp3"} aria-label="Play audio" />
+
+[Audio: Anna Ohoiko, Ukrainian Lessons](https://www.ukrainianlessons.com/ph-essential/)
+
+You just heard a friendly hi. Picture a friend waving at the door. Wave back and echo the whole greeting.
+
+<Observe client:only='react' examples={JSON.parse(`["You open the door and wave to a friend.", "Your friend opens the door and waves first."]`)} prompt={"Can you say the greeting at each wave with the player quiet?"} instruction={"Replay the greeting. Wave and echo it as soon as the clip ends. Pause, picture the wave again, and say the greeting on your own."} />
+
+Two friends have just greeted each other. Listen to the first friend.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/check-in.mp3"} aria-label="Play audio" />
+
+[Audio: Anna Ohoiko, Ukrainian Lessons](https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/)
+
+That&#x27;s your friend asking how you&#x27;re doing.
+
+Now listen to the other friend.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/very-good.mp3"} aria-label="Play audio" />
+
+[Audio: Anna Ohoiko, Ukrainian Lessons](https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/)
+
+The other friend says they&#x27;re doing very well. Replay the question and answer it aloud. Then ask the question yourself and play the reply.
+
+You&#x27;ve finished talking with a shopkeeper and are about to leave. Play the clip.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/goodbye.mp3"} aria-label="Play audio" />
+
+[Audio: Anna Ohoiko, Ukrainian Lessons](https://www.ukrainianlessons.com/ph-essential/)
+
+You heard a polite goodbye to say as you leave.
+
+Imagine a friend asks how you&#x27;re doing and you say the line from the shop. Replay that clip and hear how it closes the conversation. To repair the reply, replay the second clip in the friends&#x27; exchange and echo it. That line tells your friend how you&#x27;re doing.
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "A friend has just asked how you're doing. You've had a good day. Which clip fits your turn?", "options": [{"text": "Clip 1", "correct": false}, {"text": "Clip 2", "correct": true}, {"text": "Clip 3", "correct": false}], "explanation": "The reply fits because it tells your friend that things are going well.", "kind": "listening", "option_why": ["This greeting starts an exchange, and your friend has already spoken to you.", "This reply tells your friend how you're doing and fits a good day.", "This polite closing would end the exchange with your friend's question still unanswered."], "options_from": "clips", "optionWhy": ["This greeting starts an exchange, and your friend has already spoken to you.", "This reply tells your friend how you're doing and fits a good day.", "This polite closing would end the exchange with your friend's question still unanswered."], "option_media": [{"kind": "audio", "src": "/audio/a1/sounds-letters-and-hello/hello.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-essential/"}}, {"kind": "audio", "src": "/audio/a1/sounds-letters-and-hello/very-good.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/"}}, {"kind": "audio", "src": "/audio/a1/sounds-letters-and-hello/goodbye.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-essential/"}}]}]`)} instruction={"Play every clip before you choose. Say your choice aloud after you submit."} />
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+*No vocabulary for this module.*
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+*(див. вкладку «Урок» — see the Lesson tab)*
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "You and a friend have already greeted each other at the bus stop. Your friend has just finished a long shift. Which clip invites them to talk?", "options": [{"text": "Clip 1", "correct": false}, {"text": "Clip 2", "correct": false}, {"text": "Clip 3", "correct": true}], "explanation": "The check-in gives your friend a turn to tell you how they're doing after work.", "kind": "listening", "option_why": ["This clip tells someone that you're doing well and leaves your friend without a question to answer.", "This polite closing would end the chat just as you're making time to talk.", "This question gives your friend a chance to say how they're doing."], "options_from": "clips", "optionWhy": ["This clip tells someone that you're doing well and leaves your friend without a question to answer.", "This polite closing would end the chat just as you're making time to talk.", "This question gives your friend a chance to say how they're doing."], "option_media": [{"kind": "audio", "src": "/audio/a1/sounds-letters-and-hello/very-good.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/"}}, {"kind": "audio", "src": "/audio/a1/sounds-letters-and-hello/goodbye.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-essential/"}}, {"kind": "audio", "src": "/audio/a1/sounds-letters-and-hello/check-in.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/"}}]}, {"question": "You've finished a call with your teacher and your finger is on the button to hang up. Which clip fits your last turn?", "options": [{"text": "Clip 1", "correct": true}, {"text": "Clip 2", "correct": false}, {"text": "Clip 3", "correct": false}], "explanation": "The polite closing fits just before you hang up.", "kind": "listening", "option_why": ["This line closes the call politely after you've finished talking.", "This question invites another reply when the call is about to end.", "This greeting fits when the teacher first answers the call."], "options_from": "clips", "optionWhy": ["This line closes the call politely after you've finished talking.", "This question invites another reply when the call is about to end.", "This greeting fits when the teacher first answers the call."], "option_media": [{"kind": "audio", "src": "/audio/a1/sounds-letters-and-hello/goodbye.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-essential/"}}, {"kind": "audio", "src": "/audio/a1/sounds-letters-and-hello/check-in.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/"}}, {"kind": "audio", "src": "/audio/a1/sounds-letters-and-hello/hello.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-essential/"}}]}]`)} instruction={"Read each situation and play every clip before you choose."} />
+
+<Observe client:only='react' examples={JSON.parse(`["First note. Picture a friend whose voice you haven't heard in a while.", "Second note. Imagine you're that friend and things are going well."]`)} prompt={"On playback, can you hear the greeting and question in the first note and a reply that fits in the second?"} instruction={"Pick a friend to speak to. Record one voice note in which you greet them and ask how they're doing. Record a second note as that friend, giving a possible reply. Replay both notes alongside the greeting and the two clips from the friends' exchange."} />
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Avramenko, «Ukrainska mova», grade 8, 2025, p. 80**
+
+**📺 Videos:**
+- 📺 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/hello.mp3) — Ukrainian Lessons
+- 📺 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/check-in.mp3) — Ukrainian Lessons
+- 📺 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/very-good.mp3) — Ukrainian Lessons
+- 📺 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/goodbye.mp3) — Ukrainian Lessons
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />

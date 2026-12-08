@@ -1,0 +1,114 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: a1-24-a1-1-l1-3
+  attempt_id: first-seat-1
+  manifest_sha256: 97bba6d89e927a6dadd55f8f797bdf0373f5d835a45b022970d7b49b40428db6
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "fa1556e033818ed9132c6616ac65f078232f97adc8bb7639a0cc10eb9118bdb7"
+checks:
+  job:
+  - F-1
+  language: clean
+  learner_fit:
+  - F-2
+  activity:
+  - F-3
+  evidence_use: clean
+  english: clean
+  fact: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+  teacher_review_vs_ulp: clean
+  engine_or_gate:
+  - F-4
+findings:
+- id: F-1
+  status: active
+  locations:
+  - tab: urok
+    quote: Find the first vowel and say it with the consonant just before it.
+  - tab: urok
+    quote: Find the three vowels.
+  dimension: job
+  severity: MAJOR
+  claim: 'The lesson''s central decoding procedure (join each vowel with the consonant
+    before it, the plan''s job "Join the sounds around each vowel") depends on the
+    learner telling vowels from consonants, but neither this lesson nor lessons 1–2
+    ever says which of the six known letters (А, О vs М, Т, К, Л) are vowels; the
+    learner is left to guess by Latin look-alikes. The cited grade-1 primer page (T-102,
+    chunk 1-klas-bukvar-zaharijchuk-2025-1_s0012) explicitly separates голосні and
+    приголосні before blending. Fix: in s2, before "Read мама", one plain sentence
+    naming А and О as the open vowel sounds that carry each beat and М, Т, К, Л as
+    the consonants joined to them.'
+  expected: 'Мовні звуки: голосні та приголосні'
+  evidence:
+    receipt: rr-0d4f631923cbb051e410
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - tab: urok
+    quote: One beat stands out in each word.
+  - tab: urok
+    quote: Read молоко in three beats.
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'The engine prints stress marks on ма́ма, та́то and молоко́, but the lesson
+    never tells the learner that the mark sits on the vowel of the beat that stands
+    out. A first-week learner sees an unexplained diacritic. Because the mark is printed
+    in the Урок and Словник tabs, the workbook beat quiz a4 can be answered by looking
+    at the mark instead of listening. T-103 (chunk 5-klas-ukrmova-zabolotnyi-2023_s0069)
+    defines the stressed syllable as the one said with more force. Fix: one sentence
+    in s2 linking the printed mark to the firmer tap.'
+  expected: Склад, на який падає наголос, називають наголошеним
+  evidence:
+    receipt: rr-2b9b42b1b55bddec834d
+  could_be_a_gate: 'no'
+- id: F-3
+  status: active
+  locations: []
+  scope:
+    tab: vpravy
+    activity: a5
+  dimension: activity
+  severity: MINOR
+  claim: 'a5''s examples array holds the English sentence "Check the letters in order
+    from left to right." next to молоко, so it shows as an example card, not an instruction.
+    The Observe component also shows the model молоко at the start, while the instruction
+    says "Keep the printed model covered", so writing from the recording becomes copying.
+    Fix: move the checking sentence into the instruction or prompt, and hide or reveal
+    the model so the label is written from sound.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-f6318f9ceda4946adcdd
+      outcome: hits_but_no_support
+  could_be_a_gate: yes — reject English-only strings inside an observe activity's
+    examples array
+- id: F-4
+  status: active
+  locations:
+  - tab: resursy
+    quote: Ukrainian Lessons
+  dimension: engine_or_gate
+  severity: MINOR
+  claim: 'The Resources tab lists the six audio records as six identical lines "Ukrainian
+    Lessons — Ukrainian Lessons" under "Videos", each linking only to a local mp3.
+    It drops the author credit (Anna Ohoiko / Ukrainian Lessons team) and the publisher
+    pages the V- records carry. The catalogue gives a real title for the source page
+    (resource 517). The learner cannot tell the clips apart or find the source. Fix
+    in the renderer: list audio as audio, with a distinguishing label and the credited
+    publisher page.'
+  expected: Alphabet — Ukrainian Phrasebook for Helping Refugees
+  evidence:
+    receipt: rr-f6318f9ceda4946adcdd
+  could_be_a_gate: yes — fail a Resources tab whose entries have identical title and
+    channel text or lack the record's audio_source credit

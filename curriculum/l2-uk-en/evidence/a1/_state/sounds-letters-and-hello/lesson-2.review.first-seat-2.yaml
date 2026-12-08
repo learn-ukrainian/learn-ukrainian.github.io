@@ -1,0 +1,125 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: a1-24-a1-1-l1-2
+  attempt_id: first-seat-2
+  manifest_sha256: 0789b5cc67417bdc74651d51915bed4cd6bb2bbe9aecbb3c781173529e9aac54
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "db698f741b6e527e30c37e332e8a73a6cab501bf2b38b6af7cd05a8d7140a4db"
+checks:
+  job:
+  - F-1
+  language: clean
+  learner_fit: clean
+  activity:
+  - F-2
+  - F-3
+  evidence_use: clean
+  english: clean
+  fact: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+  teacher_review_vs_ulp: clean
+  engine_or_gate:
+  - F-4
+findings:
+- id: F-1
+  status: active
+  locations:
+  - tab: urok
+    quote: Listen to the sound at the start of each clip and say it back.
+  - tab: urok
+    quote: For А а, open your mouth and hold the sound. For О о, round your lips and
+      hold the sound.
+  dimension: job
+  severity: MAJOR
+  claim: 'Step s1 plays three audio players (letter-a, letter-m, letter-o) one after
+    another, with no letter heading or label on any of them. The letters appear only
+    afterwards, in prose ordered А, О, then М in a separate paragraph, which is not
+    the А, М, О order of the players. The learner is never shown which recording goes
+    with which printed letter. That sound-to-shape link is the job of s1 ("Hear and
+    write three letters"), and quiz a2 tests it directly. The publisher''s own alphabet
+    resource puts each recording under its letter heading: search_resources receipt
+    rr-2ab593c8afc56104ec0d, catalogue id 751 "ULP alphabet — М м", letter_evidence
+    locator "h2:М м -> iframe". Fix: regenerate s1 so each recording sits next to
+    its own capital/small pair, or is introduced by it.'
+  evidence:
+    receipt: rr-2ab593c8afc56104ec0d
+  could_be_a_gate: yes — a script could require each letter-model video block in a
+    letter-teaching step to be adjacent to a prose or table span naming its models.letters
+    glyph
+- id: F-2
+  status: active
+  locations:
+  - tab: vpravy
+    activity: a4
+    item: 0
+    quote: Which beat sounds stronger in the recording?
+  - tab: urok
+    quote: Tap twice as you say it, with a stronger first beat like the recording.
+  dimension: activity
+  severity: MINOR
+  claim: 'The key of the workbook stress quiz a4 is correct (verify_stress rr-12a3b7815efc81362cd8:
+    ма́ма, vowel_index 1, first syllable). However, the Lesson tab already says "a
+    stronger first beat" in plain words and prints ма́ма with the stress mark. With
+    only two options, the learner can answer by remembering or scrolling back to that
+    sentence without listening. The plan asks for "a supported practice attempt" by
+    ear. Fix: keep the urok teaching on the tapping procedure and leave the identification
+    of the strong beat to the listening item.'
+  evidence:
+    receipt: rr-12a3b7815efc81362cd8
+  could_be_a_gate: 'no'
+- id: F-3
+  status: active
+  locations:
+  - tab: urok
+    quote: Try holding the sound you hear at the start of the clip.
+  - tab: vpravy
+    activity: a2
+    item: 2
+    quote: Which capital letter matches the sound you hear first?
+  dimension: activity
+  severity: MINOR
+  claim: The М recording (17_m_morkva.mp3) gives the letter and then an example word.
+    If the letter is spoken by its name, the first sound heard is a vowel, not [м].
+    In that case the instruction "hold the sound you hear at the start of the clip"
+    and the a2 item 2 prompt "the sound you hear first" point the learner to the wrong
+    sound. The А and О clips have no such problem, because their letter name is the
+    sound. No ledgered tool records what the clip actually says first, so this cannot
+    be settled from sources here. It needs a playback check by the driver. If the
+    clip opens with the letter name, the prompt should point to the first sound of
+    the example word, as the plan's V-124 use line does.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-2ab593c8afc56104ec0d
+      outcome: hits_but_no_support
+    - receipt: rr-21e36dce23c121c737c3
+      outcome: hits_but_no_support
+  could_be_a_gate: 'no'
+- id: F-4
+  status: active
+  locations:
+  - tab: resursy
+    quote: Ukrainian Lessons
+  dimension: engine_or_gate
+  severity: MINOR
+  claim: 'The Resources tab lists four audio-only mp3 files under "📺 Videos". All
+    four have the same title, "Ukrainian Lessons — Ukrainian Lessons", and link to
+    local mp3 paths rather than the publisher pages. The learner can''t tell them
+    apart or find the source page. The catalogue already holds distinguishing titles
+    for these publisher items: the search_resources receipt rr-2ab593c8afc56104ec0d
+    returns "ULP alphabet — М м" with its publisher locator. The renderer should label
+    each audio record by its letter or word model and publisher page, and list it
+    as audio rather than video.'
+  evidence:
+    receipt: rr-2ab593c8afc56104ec0d
+  could_be_a_gate: yes — a script could reject duplicate resource-link titles and
+    audio URLs listed under the Videos heading
