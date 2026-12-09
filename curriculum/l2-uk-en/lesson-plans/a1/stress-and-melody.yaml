@@ -3,7 +3,7 @@ module: stress-and-melody
 level: a1
 sequence: 4
 slug: stress-and-melody
-version: '7.0'
+version: '8.0'
 title: Read familiar words and exchanges
 subtitle: Recorded examples, printed labels and punctuation
 overview_en: Find the stress mark on мама, тато and молоко. Read Це мама. and Це мама? and notice the
@@ -101,8 +101,9 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Follow the four familiar marked labels in print. Locate the mark in the worked food label as it
-      moves from fully marked print to an unmarked card. Play or echo the optional recordings.
+    focus: In the stress lesson, the first exercise shows the four example words with their stress marks only;
+      the same food word then appears without marks in the next exercise, where Check shows where the stress falls.
+      Play or echo the optional recordings.
     targets:
     - W-081
     - W-101
