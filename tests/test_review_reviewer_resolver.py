@@ -1688,7 +1688,7 @@ _HIGH_DENOMINATOR = {
 
 @pytest.mark.parametrize("key", sorted(_HIGH_DENOMINATOR))
 def test_high_risk_resolves_to_sol_or_opus(key, review_candidate_catalog):
-    """Sol and Opus precede Neon, which can review only for enabled profiles."""
+    """Sol and Opus precede Neon, with native Grok as a catalog-gated fallback."""
     author, sol, profile = key
     snapshot = _SOL_UNAVAILABLE if sol == "unavailable" else None
     resolution = resolve_reviewer(
@@ -1697,10 +1697,17 @@ def test_high_risk_resolves_to_sol_or_opus(key, review_candidate_catalog):
     expected = _HIGH_DENOMINATOR[key]
     assert {entry.name for entry in resolution.trace} <= _HIGH_SEATS
     if expected == "gemini-4-neon" and profile not in review_candidate_catalog["gemini-4-neon-high"]["review_profiles"]:
-        assert resolution.selected is None
         neon = next(entry for entry in resolution.trace if entry.name == "gemini-4-neon-high")
         assert neon.status == "excluded"
         assert neon.reason.startswith("review profile exclusion:")
+        grok = expanded_legacy_view()["review_scheduler"]["endpoints"]["grok"]
+        if grok["formal_review_eligible"]:
+            assert resolution.selected is not None
+            assert resolution.selected.name == "grok-4.7-native"
+            assert resolution.selected.concrete_model == "grok-4.7"
+            assert resolution.selected.transport == "native_grok"
+        else:
+            assert resolution.selected is None
         return
 
     assert resolution.selected is not None
