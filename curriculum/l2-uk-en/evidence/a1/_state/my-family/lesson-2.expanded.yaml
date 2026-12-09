@@ -10,22 +10,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: 'You will read written cards that describe family photos. Each description tells you who speaks, who listens and whose
-    relative is in the photo. The heading '
-- activity: null
-  block: 0
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: Ім’я
-- activity: null
-  block: 0
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: ' means “name.” Look at the names before you choose a caption.'
+  text: Read who speaks, who listens and whose relative is described on each family-photo card.
 - activity: null
   block: 1
   item: null
@@ -159,7 +144,63 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' (your sister).'
+  text: ' (your sister). In these examples, the dad and brother captions use '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: мій
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' or '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: твій
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '. The mom and sister captions use '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: моя
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' or '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: твоя
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
 - activity: null
   block: video_lead_4
   item: null
@@ -194,23 +235,205 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: A longer conversation about a family photo is available in Resources for optional listening.
+  text: For optional practice with possessives, open Possessives (episode 7) under Videos on the Resources tab.
+- activity: null
+  block: table_6_0_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Card
+- activity: null
+  block: table_6_0_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Ім’я
+- activity: null
+  block: table_6_0_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (speaker’s name)'
+- activity: null
+  block: table_6_0_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Listener
+- activity: null
+  block: table_6_0_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Relative shown
+- activity: null
+  block: table_6_0_4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Caption to read
+- activity: null
+  block: table_6_1_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '1'
+- activity: null
+  block: table_6_1_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Nina
+- activity: null
+  block: table_6_1_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Ivan
+- activity: null
+  block: table_6_1_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Nina’s father
+- activity: null
+  block: table_6_1_4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: мій тато
+- activity: null
+  block: table_6_2_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '2'
+- activity: null
+  block: table_6_2_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Nina
+- activity: null
+  block: table_6_2_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Ivan
+- activity: null
+  block: table_6_2_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Nina’s mother
+- activity: null
+  block: table_6_2_4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: моя мама
+- activity: null
+  block: table_6_3_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '3'
+- activity: null
+  block: table_6_3_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Ivan
+- activity: null
+  block: table_6_3_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Nina
+- activity: null
+  block: table_6_3_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Nina’s father
+- activity: null
+  block: table_6_3_4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: твій тато
+- activity: null
+  block: table_6_4_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '4'
+- activity: null
+  block: table_6_4_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Ivan
+- activity: null
+  block: table_6_4_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Nina
+- activity: null
+  block: table_6_4_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Nina’s mother
+- activity: null
+  block: table_6_4_4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: твоя мама
 - activity: a1
   block: instruction
   item: null
   role: instruction
   step: s1
   tab: urok
-  text: Look back at the parents’ photo description. On row one, Nina shows her own father to Ivan. On row two, Nina shows
-    her own mother to Ivan. On row three, Ivan speaks to Nina about her father. On row four, he speaks to Nina about her mother.
-    Point to the relationship in each written cue and read its whole caption.
+  text: Read the four numbered cards in the table just above. Start with Nina as the speaker. Point to her relative and read
+    the complete caption. Then switch to Ivan as the speaker and read the caption he says to Nina. Use Check on the matching
+    card number to compare each caption.
 - activity: a1
   block: prompt
   item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: On which rows does the caption talk about the listener’s relative?
+  text: In cards 3 and 4, Ivan is speaking to Nina about her relatives.
 - activity: a1
   block: opt_0
   item: null
@@ -478,7 +701,8 @@ units:
   step: null
   tab: vpravy
   text: Rewrite each complete caption so it fits the named speaker. Use the printed relationship to decide which first word
-    belongs in the caption.
+    belongs in the caption. Type the ordinary Ukrainian spelling. The marks in the comparison show which part of the word
+    to emphasise.
 - activity: a3
   block: prompt
   item: 0

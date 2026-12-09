@@ -827,7 +827,7 @@ spans:
   text: зима́ (winter)
 - activity: null
   block: video_lead_3
-  end: 91
+  end: 50
   is_key: null
   item: null
   option_origin: null
@@ -840,7 +840,71 @@ spans:
   start: 14
   step: s2
   tab: urok
-  text: . Look at the vowels in print. Play the label if you want to hear both parts.
+  text: '. The two printed vowel letters are '
+- activity: null
+  block: video_lead_3
+  end: 51
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 50
+  step: s2
+  tab: urok
+  text: и
+- activity: null
+  block: video_lead_3
+  end: 56
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 3
+  start: 51
+  step: s2
+  tab: urok
+  text: ' and '
+- activity: null
+  block: video_lead_3
+  end: 57
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 4
+  start: 56
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: video_lead_3
+  end: 127
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 5
+  start: 57
+  step: s2
+  tab: urok
+  text: . Point to them from left to right. Play the label to hear both parts.
 - activity: null
   block: video_lead_4
   end: 7
@@ -859,7 +923,7 @@ spans:
   text: молоко́
 - activity: null
   block: video_lead_4
-  end: 88
+  end: 32
   is_key: null
   item: null
   option_origin: null
@@ -872,7 +936,39 @@ spans:
   start: 7
   step: s2
   tab: urok
-  text: ' (milk). Find the three vowels in print. Listen if you want to compare the label.'
+  text: ' (milk). Find the letter '
+- activity: null
+  block: video_lead_4
+  end: 33
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 32
+  step: s2
+  tab: urok
+  text: о
+- activity: null
+  block: video_lead_4
+  end: 85
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 3
+  start: 33
+  step: s2
+  tab: urok
+  text: ' three times. Play the word to hear the three parts.'
 - activity: null
   block: video_lead_5
   end: 16
@@ -891,7 +987,7 @@ spans:
   text: сестра́ (sister)
 - activity: null
   block: video_lead_5
-  end: 67
+  end: 139
   is_key: null
   item: null
   option_origin: null
@@ -904,7 +1000,8 @@ spans:
   start: 16
   step: s2
   tab: urok
-  text: . Read the label and compare it with the recording.
+  text: . Follow the printed letters while you play the model. Say the word with the recording, then look back at the printed
+    word.
 - activity: null
   block: video_lead_6
   end: 11
@@ -923,7 +1020,7 @@ spans:
   text: зуб (tooth)
 - activity: null
   block: video_lead_6
-  end: 62
+  end: 103
   is_key: null
   item: null
   option_origin: null
@@ -936,7 +1033,7 @@ spans:
   start: 11
   step: s2
   tab: urok
-  text: . Read the label and compare it with the recording.
+  text: . Play the model and follow the printed letters. Echo the word, then look back at the print.
 - activity: a1
   block: instruction
   end: 127
@@ -1117,7 +1214,7 @@ spans:
   text: ' (coffee)'
 - activity: a2
   block: instruction
-  end: 258
+  end: 334
   is_key: null
   item: null
   option_origin: null
@@ -1130,76 +1227,12 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Use the letter pairs on the Lesson tab. On row one, choose the capital with the raised tip. On row two, find the
-    capital with the flat top. On row three, find the capital with the crossing lines. On rows four and five, find the corresponding
-    small shapes of '
-- activity: a2
-  block: instruction
-  end: 259
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 258
-  step: null
-  tab: vpravy
-  text: Ґ
-- activity: a2
-  block: instruction
-  end: 264
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 259
-  step: null
-  tab: vpravy
-  text: ' and '
-- activity: a2
-  block: instruction
-  end: 265
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 264
-  step: null
-  tab: vpravy
-  text: Г
-- activity: a2
-  block: instruction
-  end: 305
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 4
-  start: 265
-  step: null
-  tab: vpravy
-  text: . Use the recordings as optional models.
+  text: Use the printed pairs on the Lesson tab. For row 1, point to the capital with the raised tip. For row 2, find the
+    capital with the flat top. For row 3, find the capital with the crossing lines. For row 4, find the small form with the
+    raised tip. For row 5, find the small form with the flat top. Use any recording you want as a model.
 - activity: a2
   block: prompt
-  end: 50
+  end: 70
   is_key: null
   item: null
   option_origin: null
@@ -1212,7 +1245,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Open Check to compare the shape after each choice.
+  text: Use Check on the same row number to compare the letter you pointed to.
 - activity: a2
   block: opt_0
   end: 1
@@ -2015,7 +2048,7 @@ spans:
   text: This label means coffee.
 - activity: a4
   block: instruction
-  end: 17
+  end: 355
   is_key: null
   item: null
   option_origin: null
@@ -2028,139 +2061,12 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Look at the pair '
-- activity: a4
-  block: instruction
-  end: 20
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 17
-  step: null
-  tab: vpravy
-  text: Х х
-- activity: a4
-  block: instruction
-  end: 104
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 20
-  step: null
-  tab: vpravy
-  text: '. The capital comes first. Write both shapes in this order on the first three rows: '
-- activity: a4
-  block: instruction
-  end: 105
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 104
-  step: null
-  tab: vpravy
-  text: Х
-- activity: a4
-  block: instruction
-  end: 107
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 4
-  start: 105
-  step: null
-  tab: vpravy
-  text: ', '
-- activity: a4
-  block: instruction
-  end: 108
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 5
-  start: 107
-  step: null
-  tab: vpravy
-  text: Ґ
-- activity: a4
-  block: instruction
-  end: 110
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 6
-  start: 108
-  step: null
-  tab: vpravy
-  text: ', '
-- activity: a4
-  block: instruction
-  end: 111
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 7
-  start: 110
-  step: null
-  tab: vpravy
-  text: Г
-- activity: a4
-  block: instruction
-  end: 284
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 8
-  start: 111
-  step: null
-  tab: vpravy
-  text: . For the last two rows, find the sister and tooth labels on the Lesson tab. Read each model, cover it and write the
-    word. Use the recordings if you want to check its sound.
+  text: Use each large and small pair on the Lesson tab as a model. Write the pair with crossing lines for row 1, the pair
+    with raised tips for row 2 and the pair with flat tops for row 3. For row 4, follow the print as you say the sister label,
+    cover it and write it from memory. For row 5, do the same for the tooth label. Use the recordings as optional models.
 - activity: a4
   block: prompt
-  end: 50
+  end: 66
   is_key: null
   item: null
   option_origin: null
@@ -2173,7 +2079,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Open Check and compare each letter with the model.
+  text: Use Check on the same row number to compare the letters you wrote.
 - activity: a4
   block: opt_0
   end: 3
@@ -2256,7 +2162,7 @@ spans:
   text: зуб
 - activity: a5
   block: instruction
-  end: 141
+  end: 234
   is_key: null
   item: null
   option_origin: null
@@ -2269,11 +2175,11 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Look back at the printed winter and milk labels. Point to each vowel in order. Open Check to compare the print. Either
-    recording is optional.
+  text: Use the printed winter label on the Lesson tab for row 1 and the milk label for row 2. Point to each printed vowel
+    in order. Check the same row number to see the vowels and their count. Play either recording to compare the whole word.
 - activity: a5
   block: prompt
-  end: 43
+  end: 75
   is_key: null
   item: null
   option_origin: null
@@ -2286,7 +2192,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: How many vowels did you find in each label?
+  text: Count the vowel letters you pointed to, then compare your count with Check.
 - activity: a5
   block: opt_0
   end: 5
@@ -2305,7 +2211,7 @@ spans:
   text: зима́
 - activity: a5
   block: opt_0
-  end: 14
+  end: 38
   is_key: null
   item: null
   option_origin: null
@@ -2318,7 +2224,71 @@ spans:
   start: 5
   step: null
   tab: vpravy
-  text: ' (winter)'
+  text: ' (winter) has two vowel letters, '
+- activity: a5
+  block: opt_0
+  end: 39
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 38
+  step: null
+  tab: vpravy
+  text: и
+- activity: a5
+  block: opt_0
+  end: 44
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 3
+  start: 39
+  step: null
+  tab: vpravy
+  text: ' and '
+- activity: a5
+  block: opt_0
+  end: 45
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 4
+  start: 44
+  step: null
+  tab: vpravy
+  text: а
+- activity: a5
+  block: opt_0
+  end: 46
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 5
+  start: 45
+  step: null
+  tab: vpravy
+  text: .
 - activity: a5
   block: opt_1
   end: 7
@@ -2337,7 +2307,7 @@ spans:
   text: молоко́
 - activity: a5
   block: opt_1
-  end: 14
+  end: 40
   is_key: null
   item: null
   option_origin: null
@@ -2350,7 +2320,103 @@ spans:
   start: 7
   step: null
   tab: vpravy
-  text: ' (milk)'
+  text: ' (milk) has three vowel letters, '
+- activity: a5
+  block: opt_1
+  end: 41
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 40
+  step: null
+  tab: vpravy
+  text: о
+- activity: a5
+  block: opt_1
+  end: 43
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 3
+  start: 41
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a5
+  block: opt_1
+  end: 44
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 4
+  start: 43
+  step: null
+  tab: vpravy
+  text: о
+- activity: a5
+  block: opt_1
+  end: 50
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 5
+  start: 44
+  step: null
+  tab: vpravy
+  text: ', and '
+- activity: a5
+  block: opt_1
+  end: 51
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 6
+  start: 50
+  step: null
+  tab: vpravy
+  text: о
+- activity: a5
+  block: opt_1
+  end: 52
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 7
+  start: 51
+  step: null
+  tab: vpravy
+  text: .
 - activity: a7
   block: instruction
   end: 84

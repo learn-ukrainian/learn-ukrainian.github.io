@@ -95,6 +95,10 @@ adapt:
       disposition: new
       fixes: []
       sources: []
+    /steps/0/blocks/7:
+      disposition: new
+      fixes: []
+      sources: []
   selection:
     path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-2.adapt.json
     sha256: c3a4249169646fbae8c8aec940da870502d8194c48a5ebc6052f66ebadd737d0
@@ -106,7 +110,7 @@ provenance_schema: 1
 spans:
 - activity: null
   block: 0
-  end: 156
+  end: 87
   is_key: null
   item: null
   option_origin: null
@@ -119,40 +123,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'You will read written cards that describe family photos. Each description tells you who speaks, who listens and whose
-    relative is in the photo. The heading '
-- activity: null
-  block: 0
-  end: 161
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 156
-  step: s1
-  tab: urok
-  text: Ім’я́
-- activity: null
-  block: 0
-  end: 222
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 161
-  step: s1
-  tab: urok
-  text: ' means “name.” Look at the names before you choose a caption.'
+  text: Read who speaks, who listens and whose relative is described on each family-photo card.
 - activity: null
   block: 1
   end: 79
@@ -444,7 +415,7 @@ spans:
   text: твоя́ сестра́
 - activity: null
   block: 3
-  end: 216
+  end: 269
   is_key: null
   item: null
   option_origin: null
@@ -457,7 +428,135 @@ spans:
   start: 201
   step: s1
   tab: urok
-  text: ' (your sister).'
+  text: ' (your sister). In these examples, the dad and brother captions use '
+- activity: null
+  block: 3
+  end: 272
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 9
+  start: 269
+  step: s1
+  tab: urok
+  text: мій
+- activity: null
+  block: 3
+  end: 276
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 10
+  start: 272
+  step: s1
+  tab: urok
+  text: ' or '
+- activity: null
+  block: 3
+  end: 280
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 11
+  start: 276
+  step: s1
+  tab: urok
+  text: твій
+- activity: null
+  block: 3
+  end: 314
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 12
+  start: 280
+  step: s1
+  tab: urok
+  text: '. The mom and sister captions use '
+- activity: null
+  block: 3
+  end: 318
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 13
+  start: 314
+  step: s1
+  tab: urok
+  text: моя́
+- activity: null
+  block: 3
+  end: 322
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 14
+  start: 318
+  step: s1
+  tab: urok
+  text: ' or '
+- activity: null
+  block: 3
+  end: 327
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 15
+  start: 322
+  step: s1
+  tab: urok
+  text: твоя́
+- activity: null
+  block: 3
+  end: 328
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 16
+  start: 327
+  step: s1
+  tab: urok
+  text: .
 - activity: null
   block: video_lead_4
   end: 11
@@ -524,7 +623,7 @@ spans:
   text: ' means “child.” Play the caption if you want to hear it.'
 - activity: null
   block: 5
-  end: 92
+  end: 103
   is_key: null
   item: null
   option_origin: null
@@ -537,10 +636,426 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: A longer conversation about a family photo is available in Resources for optional listening.
+  text: For optional practice with possessives, open Possessives (episode 7) under Videos on the Resources tab.
+- activity: null
+  block: table_6_0_0
+  end: 4
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Card
+- activity: null
+  block: table_6_0_1
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Ім’я́
+- activity: null
+  block: table_6_0_1
+  end: 22
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 1
+  start: 5
+  step: s1
+  tab: urok
+  text: ' (speaker’s name)'
+- activity: null
+  block: table_6_0_2
+  end: 8
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Listener
+- activity: null
+  block: table_6_0_3
+  end: 14
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Relative shown
+- activity: null
+  block: table_6_0_4
+  end: 15
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Caption to read
+- activity: null
+  block: table_6_1_0
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: '1'
+- activity: null
+  block: table_6_1_1
+  end: 4
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Nina
+- activity: null
+  block: table_6_1_2
+  end: 4
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Ivan
+- activity: null
+  block: table_6_1_3
+  end: 13
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Nina’s father
+- activity: null
+  block: table_6_1_4
+  end: 9
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: мій та́то
+- activity: null
+  block: table_6_2_0
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: '2'
+- activity: null
+  block: table_6_2_1
+  end: 4
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Nina
+- activity: null
+  block: table_6_2_2
+  end: 4
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Ivan
+- activity: null
+  block: table_6_2_3
+  end: 13
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Nina’s mother
+- activity: null
+  block: table_6_2_4
+  end: 10
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: моя́ ма́ма
+- activity: null
+  block: table_6_3_0
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: '3'
+- activity: null
+  block: table_6_3_1
+  end: 4
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Ivan
+- activity: null
+  block: table_6_3_2
+  end: 4
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Nina
+- activity: null
+  block: table_6_3_3
+  end: 13
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Nina’s father
+- activity: null
+  block: table_6_3_4
+  end: 10
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: твій та́то
+- activity: null
+  block: table_6_4_0
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: '4'
+- activity: null
+  block: table_6_4_1
+  end: 4
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Ivan
+- activity: null
+  block: table_6_4_2
+  end: 4
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Nina
+- activity: null
+  block: table_6_4_3
+  end: 13
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Nina’s mother
+- activity: null
+  block: table_6_4_4
+  end: 11
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: твоя́ ма́ма
 - activity: a1
   block: instruction
-  end: 313
+  end: 274
   is_key: null
   item: null
   option_origin: null
@@ -553,12 +1068,12 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Look back at the parents’ photo description. On row one, Nina shows her own father to Ivan. On row two, Nina shows
-    her own mother to Ivan. On row three, Ivan speaks to Nina about her father. On row four, he speaks to Nina about her mother.
-    Point to the relationship in each written cue and read its whole caption.
+  text: Read the four numbered cards in the table just above. Start with Nina as the speaker. Point to her relative and read
+    the complete caption. Then switch to Ivan as the speaker and read the caption he says to Nina. Use Check on the matching
+    card number to compare each caption.
 - activity: a1
   block: prompt
-  end: 66
+  end: 63
   is_key: null
   item: null
   option_origin: null
@@ -571,7 +1086,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: On which rows does the caption talk about the listener’s relative?
+  text: In cards 3 and 4, Ivan is speaking to Nina about her relatives.
 - activity: a1
   block: opt_0
   end: 9
@@ -1167,7 +1682,7 @@ spans:
   text: Ivan calls him his own father.
 - activity: a3
   block: instruction
-  end: 139
+  end: 247
   is_key: null
   item: null
   option_origin: null
@@ -1181,7 +1696,8 @@ spans:
   step: null
   tab: vpravy
   text: Rewrite each complete caption so it fits the named speaker. Use the printed relationship to decide which first word
-    belongs in the caption.
+    belongs in the caption. Type the ordinary Ukrainian spelling. The marks in the comparison show which part of the word
+    to emphasise.
 - activity: a3
   block: prompt
   end: 73

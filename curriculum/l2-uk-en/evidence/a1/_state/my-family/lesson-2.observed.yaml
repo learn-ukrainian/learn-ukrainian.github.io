@@ -8,31 +8,31 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 3
+      urok: 5
       vpravy: 1
     tags: adj:f:v_kly:pron:pos
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 3
+      urok: 5
       vpravy: 1
     tags: adj:f:v_naz:pron:pos
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 4
+      urok: 6
       vpravy: 3
     tags: adj:m:v_kly:pron:pos
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 4
+      urok: 6
       vpravy: 3
     tags: adj:m:v_naz:pron:pos
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 4
+      urok: 6
       vpravy: 3
     tags: adj:m:v_zna:rinanim:pron:pos
   id: W-010
@@ -41,31 +41,31 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 3
+      urok: 5
       vpravy: 1
     tags: adj:f:v_kly:pron:pos
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 3
+      urok: 5
       vpravy: 1
     tags: adj:f:v_naz:pron:pos
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 3
+      urok: 5
       vpravy: 3
     tags: adj:m:v_kly:pron:pos
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 3
+      urok: 5
       vpravy: 3
     tags: adj:m:v_naz:pron:pos
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 3
+      urok: 5
       vpravy: 3
     tags: adj:m:v_zna:rinanim:pron:pos
   id: W-011
@@ -74,7 +74,7 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 4
+      urok: 6
       vpravy: 2
     tags: noun:anim:f:v_naz
   id: W-081
@@ -83,7 +83,7 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 4
+      urok: 6
       vpravy: 6
     tags: noun:anim:m:v_naz
   id: W-101
