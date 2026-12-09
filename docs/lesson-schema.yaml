@@ -2,7 +2,7 @@ schema_version: "1.0"
 generator_version: "1.0.0"
 generated_from:
   components_dir: site/src/components/{*.tsx, *.astro}
-  components_sha256: 363c6592e634a235d049ae74f68872dc1d5d949fd3ec0add06030a126099cdba
+  components_sha256: 24d3a7ce76cc83c15cbe26b5c999c21dc867e3ae91a3fd3a4da001da16c3ac12
   config_tables_sha256: 630f93d171d2daa5a6b90fc452350fe1915a503db02207c72716ad38e570bad1
   lesson_contract_sha256: aa26f331d9277420224d39028ebaa1ebee39b7590a62d53764366a88afdf067b
 components:
@@ -1959,6 +1959,10 @@ components:
         type: string
         description: Source lemma used for pronunciation playback.
         ukrainian_text: 'true'
+      - name: pronunciationSide
+        type: '''front'' | ''back'''
+        description: pronunciationSide prop.
+        ukrainian_text: 'false'
       - name: back
         type: string
         description: back prop.
@@ -2095,7 +2099,7 @@ components:
     props:
       required:
       - name: item
-        type: PracticeStressItem
+        type: Pick<PracticeStressItem, 'stressed' | 'unstressed' | 'stressIndex' | 'nuclei'>
         description: item prop.
         ukrainian_text: 'false'
       - name: selectedPosition
@@ -2109,7 +2113,7 @@ components:
       optional: []
     nested_types: {}
     example:
-      item: <PracticeStressItem>
+      item: <Pick<PracticeStressItem, 'stressed' | 'unstressed' | 'stressIndex' | 'nuclei'>>
       selectedPosition: <number | null>
       answerLocked: false
     deprecated: false

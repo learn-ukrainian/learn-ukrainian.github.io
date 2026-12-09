@@ -21,6 +21,7 @@ import pytest
 from scripts.audit import check_teacher_deck as checker
 from scripts.lexicon import teacher_deck
 from scripts.lexicon import teacher_deck_shard as shard
+from scripts.lexicon.runner.ulif_dictua_parse import ULIF_FORMS_PARSER_VERSION
 from scripts.lexicon.sync_teacher_table_deck import (
     TeacherTableRow,
     build_deck_entries,
@@ -445,6 +446,30 @@ def _hashes(world: dict[str, Path]) -> dict[str, str]:
 def test_refresh_builds_a_checked_deck_and_reruns_byte_identically(
     world: dict[str, Path], capsys: pytest.CaptureFixture[str]
 ) -> None:
+    with sqlite3.connect(world["sources"]) as conn:
+        conn.executescript(
+            """
+            ALTER TABLE ulif_dictua_entries ADD COLUMN canonical_headword TEXT;
+            CREATE TABLE ulif_forms_build (id INTEGER, state TEXT, parser_version TEXT, source_fingerprint TEXT);
+            CREATE TABLE ulif_forms (
+                id INTEGER, entry_id INTEGER, entry_key TEXT, form_unstressed TEXT,
+                stress_vowel_indices TEXT, grammatical_tags TEXT, dual_stress_flag INTEGER,
+                source_page_sha256 TEXT, source_entry_fingerprint TEXT, is_lemma INTEGER
+            );
+            """
+        )
+        conn.execute(
+            "INSERT INTO ulif_forms_build VALUES (1, 'complete', ?, 'fixture')", (ULIF_FORMS_PARSER_VERSION,)
+        )
+        conn.execute("UPDATE ulif_dictua_entries SET canonical_headword = ? WHERE normalized_query = ?", ("прочита́ти", "прочитати"))
+        conn.execute(
+            """
+            INSERT INTO ulif_forms
+            SELECT 1, id, 'прочитати#1', normalized_query, '[6]', '["verb", "perf", "inf"]', 0,
+                   'fixture-page', 'fixture-entry', 1
+            FROM ulif_dictua_entries WHERE normalized_query = 'прочитати'
+            """
+        )
     assert _refresh(world) == 0
     first_output = capsys.readouterr().out
     assert "table: 17 rows, 17 distinct source keys, 16 entries, 1 merged" in first_output
@@ -461,6 +486,14 @@ def test_refresh_builds_a_checked_deck_and_reruns_byte_identically(
     read, read_pf = entries["читати"], entries["прочитати"]
     assert (read["aspect"]["value"], read["aspect"]["basis"]) == ("imperf", "vesum-only")
     assert (read_pf["aspect"]["value"], read_pf["aspect"]["basis"]) == ("perf", "agree")
+    assert read_pf["flashcardStress"] == {
+        "stressed": "Прочита́ти",
+        "unstressed": "Прочитати",
+        "stressIndex": 6,
+        "nuclei": [{"index": 2, "label": "о"}, {"index": 4, "label": "и"}, {"index": 6, "label": "а"}, {"index": 8, "label": "и"}],
+        "source": "ULIF",
+    }
+    assert read_pf["cards"]["grammar"] is None
     assert read["aspectPartners"] == [read_pf["entryId"]] and read["conflicts"] == []
     assert read["cards"]["production"]["choice"]["prompt"] == "To read (impf.)"
     assert read_pf["cards"]["production"]["choice"]["prompt"] == "To read (pf.)"
@@ -635,7 +668,9 @@ def test_checker_table_comparison_catches_a_changed_meaning(world: dict[str, Pat
     assert _refresh(world) == 0
 
     def change_meaning(deck: dict) -> None:
-        deck["entries"][0]["teacherEn"] = "Kitten"
+        verb = next(entry for entry in deck["entries"] if entry["key"] == "писати")
+        verb["teacherEn"] = verb["uk"]
+        verb["en"] = f"{verb['uk']} (impf.)"
 
     planted = tmp_path / "meaning"
     shutil.copytree(world["out"], planted)
@@ -645,6 +680,7 @@ def test_checker_table_comparison_catches_a_changed_meaning(world: dict[str, Pat
     code, report = _check(planted, world)
     assert code == 1
     assert "manifest hash/size mismatch" in report and "!= table meanings" in report
+    assert "recognition meaning is not the teacher's English" in report
 
 
 def test_checker_matrix_and_residual_lists(world: dict[str, Path]) -> None:

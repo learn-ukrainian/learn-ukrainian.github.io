@@ -76,10 +76,10 @@ def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def ingest(docx: Path, sources_db: Path) -> str:
+def ingest(docx: Path, sources_db: Path, appendix_heading: str) -> str:
     """Load the dated lessons into *sources_db*; replace the source only when it changed."""
 
-    lessons = parse_docx(docx).lessons
+    lessons = parse_docx(docx, allow_repeated_dates=True, appendix_heading=appendix_heading).lessons
     refuse_writable_corpus_database(sources_db.resolve().as_uri() + "?mode=rw", uri=True)
     conn = sqlite3.connect(sources_db.resolve().as_uri() + "?mode=rw", uri=True, timeout=30)
     try:
@@ -447,7 +447,7 @@ def refresh(args: argparse.Namespace) -> int:
         lines.append(recovered)
     docx_sha, rows = extract_teacher_rows(args.docx, args.heading)
     if not args.skip_ingest:
-        lines.append(ingest(args.docx, args.sources_db))
+        lines.append(ingest(args.docx, args.sources_db, args.heading))
 
     previous_files, previous_basis = previous_published_set(out_dir, args.pointer, args.repo)
     previous_deck = json.loads(previous_files[shard.DECK_FILE]) if shard.DECK_FILE in previous_files else {}

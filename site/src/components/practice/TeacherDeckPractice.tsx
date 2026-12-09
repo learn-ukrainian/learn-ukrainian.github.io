@@ -8,11 +8,13 @@
  * continuity and migration live in `lib/lexicon/teacher-deck-srs.ts`.
  */
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { seededRandom } from '../../../../packages/activity-kit/src/components/utils';
 import ReportProblemAction from './ReportProblemAction';
 import { teacherReport } from '../../lib/lexicon/practice-report-selection';
 import MatchUp from '../MatchUp';
 import PracticeFlashcard from '../PracticeFlashcard';
 import PracticeStress from '../PracticeStress';
+import PronunciationPlayer from '../PronunciationPlayer';
 import ChromeText, { ChromeDual } from '../../lib/i18n/ChromeText';
 import type { ChromeLocale } from '../../lib/i18n/chrome';
 import {
@@ -28,6 +30,7 @@ import {
   type TeacherCardKind,
   type TeacherDeck,
   type TeacherDeckEntry,
+  type TeacherFlashcardStress,
 } from '../../lib/lexicon/teacher-deck';
 import { teacherOptionDisplay } from '../../lib/lexicon/teacher-deck-options';
 import {
@@ -82,7 +85,20 @@ export interface TeacherDeckPracticeProps {
   now?: () => number;
 }
 
-type Phase = 'overview' | 'session' | 'matching';
+type Phase = 'overview' | 'session' | 'matching' | 'round';
+type RoundOrder = 'shuffled' | 'newest';
+type RoundMode = 'uk-en' | 'en-uk' | 'stress';
+
+interface RoundCursor {
+  version: string;
+  seed: number;
+  index: number;
+}
+
+interface PracticeRound extends RoundCursor {
+  storageKey: string;
+  entries: TeacherDeckEntry[];
+}
 
 interface ObjectiveAnswer {
   slot: DeckQueueSlot;
@@ -93,11 +109,55 @@ interface ObjectiveAnswer {
 function normalizeAttempt(value: string): string {
   return value
     .normalize('NFC')
-    .replace(/́/g, '')
+    .replace(/[\u0300\u0301]/g, '')
     .replace(/[’ʼ`‘]/g, "'")
     .replace(/\s+/g, ' ')
     .trim()
     .toLocaleLowerCase('uk');
+}
+
+function teacherStress(deck: TeacherDeck, entry: TeacherDeckEntry): TeacherFlashcardStress | null {
+  const atlasStress = entryGrammarItems(deck, entry).find((item) => item.mode === 'stress');
+  const stress = atlasStress?.item ?? entry.flashcardStress;
+  return stress && normalizeAttempt(stress.stressed) === normalizeAttempt(entry.uk) ? stress : null;
+}
+
+function flashcardUkrainian(deck: TeacherDeck, entry: TeacherDeckEntry): string {
+  return teacherStress(deck, entry)?.stressed ?? entry.uk.replace(/[\u0300\u0301]/g, '');
+}
+
+function readRoundCursor(storage: StorageLike, key: string, deckVersion: string, size: number): RoundCursor | null {
+  try {
+    const raw = storage.getItem(key);
+    if (!raw) return null;
+    const cursor: unknown = JSON.parse(raw);
+    if (typeof cursor !== 'object' || cursor === null ||
+        !('version' in cursor) || cursor.version !== deckVersion ||
+        !('seed' in cursor) || !('index' in cursor)) return null;
+    const { version, seed, index } = cursor;
+    if (typeof seed !== 'number' || !Number.isSafeInteger(seed) ||
+        typeof index !== 'number' || !Number.isInteger(index) || index < 0 || index > size) return null;
+    return { version, seed, index };
+  } catch {
+    return null;
+  }
+}
+
+function orderedEntries(eligible: TeacherDeckEntry[], order: RoundOrder, seed: number): TeacherDeckEntry[] {
+  const entries = eligible.slice();
+  if (order === 'newest') return entries.sort((a, b) => b.firstSeen - a.firstSeen);
+
+  const random = seededRandom(seed);
+  for (let i = entries.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    const entry = entries[i];
+    const other = entries[j];
+    if (entry && other) {
+      entries[i] = other;
+      entries[j] = entry;
+    }
+  }
+  return entries;
 }
 
 export default function TeacherDeckPractice({
@@ -124,6 +184,9 @@ export default function TeacherDeckPractice({
   const [progress, setProgress] = useState<DeckProgress | null>(null);
   const [plan, setPlan] = useState<DeckPlan | null>(null);
   const [phase, setPhase] = useState<Phase>('overview');
+  const [roundOrder, setRoundOrder] = useState<RoundOrder>('shuffled');
+  const [roundMode, setRoundMode] = useState<RoundMode>('uk-en');
+  const [round, setRound] = useState<PracticeRound | null>(null);
   const [answer, setAnswer] = useState<ObjectiveAnswer | null>(null);
   // Blocked localStorage falls back to session-only memory: warn like CEFR practice does.
   const [storageFailed, setStorageFailedState] = useState(() => !storageProp && isPracticeStorageEphemeral());
@@ -195,6 +258,17 @@ export default function TeacherDeckPractice({
     return counts;
   }, [deck]);
 
+  const stressItems = useMemo(() => {
+    const items = new Map<string, TeacherFlashcardStress>();
+    if (deck) {
+      for (const entry of deck.entries) {
+        const stress = teacherStress(deck, entry);
+        if (stress) items.set(entry.entryId, stress);
+      }
+    }
+    return items;
+  }, [deck]);
+
   const matchingPairs = useMemo(
     () => (deck && progress ? pickMatchingRound(deck, progress, matchingSeed) : []),
     [deck, matchingSeed, progress],
@@ -221,6 +295,38 @@ export default function TeacherDeckPractice({
     if (!planned) return;
     setAnswer(null);
     setPhase('session');
+  };
+
+  const roundKey = `lu-teacher-round:${deckId}:${deck?.deckVersion ?? ''}:${roundOrder}:${roundMode}`;
+  const saveRoundCursor = ({ version, seed, index }: RoundCursor) => {
+    try {
+      storage.setItem(roundKey, JSON.stringify({ version, seed, index }));
+    } catch {
+      setStorageFailed(true);
+    }
+  };
+
+  const startRound = () => {
+    if (!deck?.entries.length) return;
+    const eligible = roundMode === 'stress' ? deck.entries.filter((entry) => stressItems.has(entry.entryId)) : deck.entries;
+    if (!eligible.length) return;
+    const saved = storageFailedRef.current && round?.storageKey === roundKey && round.version === deck.deckVersion
+      ? round
+      : readRoundCursor(storage, roundKey, deck.deckVersion, eligible.length);
+    const cursor = saved && saved.index < eligible.length
+      ? saved
+      : { version: deck.deckVersion, seed: Math.floor(Math.random() * 2 ** 32), index: 0 };
+    saveRoundCursor(cursor);
+    setRound({ ...cursor, storageKey: roundKey, entries: orderedEntries(eligible, roundOrder, cursor.seed) });
+    setPhase('round');
+  };
+
+  const advanceRound = () => {
+    if (!round || !deck || round.version !== deck.deckVersion) return;
+    const saved = readRoundCursor(storage, roundKey, deck.deckVersion, round.entries.length);
+    const index = Math.max(round.index + 1, saved?.seed === round.seed ? saved.index : 0);
+    if (!saved || saved.seed === round.seed) saveRoundCursor({ ...round, index });
+    setRound({ ...round, index });
   };
 
   const rate = (slot: DeckQueueSlot, rating: PracticeRating) => {
@@ -253,7 +359,7 @@ export default function TeacherDeckPractice({
       headingRef.current?.focus();
     }
     previousPhaseRef.current = phase;
-  }, [phase, current?.slotId, answer, matchingComplete]);
+  }, [phase, current?.slotId, answer, matchingComplete, round?.index]);
 
   const title = (
     <h2 ref={headingRef} tabIndex={-1} data-testid="practice-daily-deck-title">
@@ -295,6 +401,49 @@ export default function TeacherDeckPractice({
       <ChromeDual uk={STORAGE_WARNING.uk} en={STORAGE_WARNING.en} />
     </p>
   ) : null;
+
+  if (phase === 'round' && deck && round) {
+    const entry = round.entries[round.index];
+    const ukFirst = roundMode === 'uk-en';
+    const uk = entry ? flashcardUkrainian(deck, entry) : '';
+    const stress = entry && roundMode === 'stress' ? stressItems.get(entry.entryId) : undefined;
+    return (
+      <div
+        className="teacher-deck lexicon-practice-stage-shell"
+        data-testid={roundMode === 'stress' ? 'teacher-deck-stress-round' : 'teacher-deck-flashcard-round'}
+      >
+        <h2 ref={headingRef} tabIndex={-1}>
+          {roundMode === 'stress' ? <ChromeDual uk="Наголос" en="Stress" /> : <ChromeDual uk="Картки" en="Flashcards" />}
+        </h2>
+        <button type="button" className="btn" onClick={() => setPhase('overview')}>
+          <ChromeText k="practice.backToModes" />
+        </button>
+        {storageNotice}
+        {entry ? (
+          <>
+            <p>{round.index + 1} / {round.entries.length}</p>
+            {stress ? (
+              <StressRoundCard key={entry.entryId} item={stress} chromeLocale={chromeLocale} onAdvance={advanceRound} />
+            ) : (
+              <PracticeFlashcard
+                key={entry.entryId}
+                card={{
+                  front: ukFirst ? uk : entry.en,
+                  back: ukFirst ? entry.en : uk,
+                  pronunciationLemma: uk,
+                  pronunciationSide: ukFirst ? 'front' : 'back',
+                }}
+                onAdvance={advanceRound}
+                chromeLocale={chromeLocale}
+              />
+            )}
+          </>
+        ) : (
+          <p role="status"><ChromeDual uk="Усі картки переглянуто." en="You’ve reviewed every card." /></p>
+        )}
+      </div>
+    );
+  }
 
   if (phase === 'matching') {
     return (
@@ -435,6 +584,38 @@ export default function TeacherDeckPractice({
       {title}
       {deckSwitcher}
       {storageNotice}
+      <fieldset className="teacher-deck-settings">
+        <legend><ChromeDual uk="Картки" en="Flashcards" /></legend>
+        <label>
+          <ChromeDual uk="Порядок" en="Order" />
+          <select
+            value={roundOrder}
+            onChange={(event) => setRoundOrder(event.target.value === 'newest' ? 'newest' : 'shuffled')}
+          >
+            <option value="shuffled">{chromeLocale === 'uk' ? 'Випадковий' : 'Shuffled'}</option>
+            <option value="newest">{chromeLocale === 'uk' ? 'Спочатку нові' : 'Newest first'}</option>
+          </select>
+        </label>
+        <label>
+          <ChromeDual uk="Режим" en="Mode" />
+          <select
+            value={roundMode}
+            onChange={(event) => {
+              const mode = event.target.value;
+              if (mode === 'uk-en' || mode === 'en-uk' || mode === 'stress') setRoundMode(mode);
+            }}
+          >
+            <option value="uk-en">{chromeLocale === 'uk' ? 'УКР → АНГЛ' : 'UK → EN'}</option>
+            <option value="en-uk">{chromeLocale === 'uk' ? 'АНГЛ → УКР' : 'EN → UK'}</option>
+            {stressItems.size > 0 && <option value="stress">{chromeLocale === 'uk' ? 'Наголос' : 'Stress'}</option>}
+          </select>
+        </label>
+        <button type="button" className="btn btn-accent" disabled={!deck.entries.length} onClick={startRound}>
+          {roundMode === 'stress'
+            ? <ChromeDual uk="Тренувати наголос" en="Practice stress" />
+            : <ChromeText k="practice.startFlashcardsCta" />}
+        </button>
+      </fieldset>
       <div className="k3-stats" data-testid="teacher-deck-stats" role="group">
         <div className="k3-stat">
           <span className="k3-stat-value" data-testid="teacher-deck-due">{stats?.dueBacklog ?? 0}</span>
@@ -554,6 +735,34 @@ function readSettingsInput(settings: DeckSettings, defaults: DeckSettings): Deck
   };
 }
 
+function StressRoundCard({ item, chromeLocale, onAdvance }: {
+  item: TeacherFlashcardStress;
+  chromeLocale: ChromeLocale;
+  onAdvance(): void;
+}) {
+  const [selected, setSelected] = useState<number | null>(null);
+  const next = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (selected !== null) next.current?.focus();
+  }, [selected]);
+
+  return (
+    <div className="lexicon-stress">
+      <p className="lexicon-choice-prompt mc-q"><ChromeDual uk="Де наголос?" en="Where is the stress?" /></p>
+      <PracticeStress item={item} selectedPosition={selected} answerLocked={selected !== null} onSelect={setSelected} />
+      {selected !== null && (
+        <div className="teacher-deck-actions">
+          <PronunciationPlayer lemma={item.stressed} locale={chromeLocale} />
+          <button ref={next} type="button" className="btn btn-accent" onClick={onAdvance}>
+            <ChromeText k="practice.next" />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // --------------------------------------------------------------------------- one slot
 
 interface TeacherSlotProps {
@@ -579,22 +788,36 @@ function TeacherSlot({ deck, entry, slot, card, now, answer, chromeLocale, onRat
   const locked = answer?.slot.slotId === slot.slotId;
   const intervals = useMemo(() => previewDeckIntervals(card, now()), [card, now]);
 
-  if (presentation.type === 'recognition-flashcard') {
-    return (
-      <div data-testid="teacher-deck-recognition-flashcard">
-        <PracticeFlashcard
-          card={{ front: entry.uk, pronunciationLemma: entry.multiword ? undefined : entry.uk, back: entry.en }}
-          ratingLabels={RATING_LABELS}
-          intervalPreviews={intervals}
-          onRate={onRate}
+  const renderFlashcard = (direction: 'recognition' | 'production') => {
+    const uk = flashcardUkrainian(deck, entry);
+    if (direction === 'production') {
+      return (
+        <ProductionFlashcard
+          entry={entry}
+          ukrainian={uk}
+          intervals={intervals}
           chromeLocale={chromeLocale}
+          onRate={onRate}
         />
-      </div>
+      );
+    }
+    return (
+      <PracticeFlashcard
+        card={{ front: uk, pronunciationLemma: uk, back: entry.en }}
+        ratingLabels={RATING_LABELS}
+        intervalPreviews={intervals}
+        onRate={onRate}
+        chromeLocale={chromeLocale}
+      />
     );
+  };
+
+  if (presentation.type === 'recognition-flashcard') {
+    return <div data-testid="teacher-deck-recognition-flashcard">{renderFlashcard('recognition')}</div>;
   }
 
   if (presentation.type === 'production-flashcard') {
-    return <ProductionFlashcard entry={entry} intervals={intervals} chromeLocale={chromeLocale} onRate={onRate} />;
+    return renderFlashcard('production');
   }
 
   if (presentation.type === 'recognition-choice' || presentation.type === 'production-choice') {
@@ -610,15 +833,7 @@ function TeacherSlot({ deck, entry, slot, card, now, answer, chromeLocale, onRat
     }));
     // A shortened gloss must never make two answers look identical.
     if (new Set(options.map((option) => option.display)).size !== options.length) {
-      return presentation.type === 'recognition-choice'
-        ? <PracticeFlashcard
-            card={{ front: entry.uk, pronunciationLemma: entry.multiword ? undefined : entry.uk, back: entry.en }}
-            ratingLabels={RATING_LABELS}
-            intervalPreviews={intervals}
-            onRate={onRate}
-            chromeLocale={chromeLocale}
-          />
-        : <ProductionFlashcard entry={entry} intervals={intervals} chromeLocale={chromeLocale} onRate={onRate} />;
+      return renderFlashcard(presentation.type === 'recognition-choice' ? 'recognition' : 'production');
     }
     return (
       <ChoiceStage
@@ -871,11 +1086,13 @@ function ChoiceStage({
 /** EN→UK recall: the learner types an attempt (or gives up) before the answer shows, then self-rates. */
 function ProductionFlashcard({
   entry,
+  ukrainian,
   intervals,
   chromeLocale,
   onRate,
 }: {
   entry: TeacherDeckEntry;
+  ukrainian: string;
   intervals: Record<PracticeRating, string>;
   chromeLocale: ChromeLocale;
   onRate: (rating: PracticeRating) => void;
@@ -948,7 +1165,8 @@ function ProductionFlashcard({
         </form>
       ) : (
         <div className="teacher-deck-reveal" data-testid="teacher-deck-revealed">
-          <p className="flashcard-word" lang="uk" data-testid="teacher-deck-answer">{entry.uk}</p>
+          <p className="flashcard-word" lang="uk" data-testid="teacher-deck-answer">{ukrainian}</p>
+          <PronunciationPlayer lemma={ukrainian} locale={chromeLocale} />
           {revealed.attempt ? (
             <p className={matches ? 'correct' : 'wrong'} data-testid="teacher-deck-attempt-result">
               <ChromeDual uk="Ваша відповідь:" en="Your answer:" /> <span lang="uk">{revealed.attempt}</span>{' '}

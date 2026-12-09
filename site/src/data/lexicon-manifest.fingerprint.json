@@ -399,11 +399,11 @@
       },
       {
         "path": "scripts/lexicon/teacher_deck.py",
-        "sha256": "47384a49b2dbcbbfefc45a1c08058c31718b267c88dc865e1cf7cd91713ad084"
+        "sha256": "e633e96d311fe3742fb1c921b1d098cae6b12784935cdb3b907a404202d4c3ae"
       },
       {
         "path": "scripts/lexicon/teacher_deck_shard.py",
-        "sha256": "14a19694ee16e5cec4a920d35a6d7e065f319c3a8a7220a3eea32a129474f229"
+        "sha256": "0ed48d526ed310f45728dc00073804f6dc433574b899b22eda235ee5075cec90"
       },
       {
         "path": "scripts/lexicon/thin_page_report.py",

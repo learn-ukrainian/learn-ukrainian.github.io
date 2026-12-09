@@ -25,7 +25,7 @@ from collections.abc import Callable, Collection, Iterable, Sequence
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from lu_machinery.lib.readonly_sqlite import SQLiteConnection
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
@@ -65,6 +65,9 @@ from scripts.ingest.private_teacher_lessons_ingest import SOURCE_FILE as TEACHER
 from scripts.lexicon.build_teacher_deck_cloze import contains_private_teacher_name
 from scripts.lexicon.sync_teacher_table_deck import DECK_ID, normalize_uk_key
 from scripts.practice.extract_textbook_error_corrections import is_intentional_error_context
+from scripts.verification.stress import _classify_invalid, _strip_stress
+from scripts.verification.ulif_stress import readings as ulif_stress_readings
+from scripts.wiki.sources_db import using_connection
 
 SCHEMA = "atlas-practice-teacher-deck"
 CLOZE_SCHEMA = "atlas-practice-teacher-cloze"
@@ -1339,6 +1342,23 @@ def _with_source_aspect(entry: dict[str, Any], sources: AspectSources) -> dict[s
     return derived
 
 
+def _ulif_flashcard_stress(
+    form: str, analyzer: FormAnalyzer, verifier: VesumVerifier
+) -> dict[str, Any] | None:
+    """Use a checked ULIF stress only when it covers every analysis of this form."""
+    bare = _strip_stress(form)
+    if _classify_invalid(bare):
+        return None
+    analyses = analyzer.analyses(bare)
+    matches = ulif_stress_readings(bare, supplied=set(), lemma=None, vesum=analyses)
+    if len(matches) != 1 or any(analysis not in matches[0]["vesum_analyses"] for analysis in analyses):
+        return None
+    return _stress_payload(
+        {"lemma": bare, "enrichment": {"stress": {"form": matches[0]["stressed_form"], "source": "ULIF"}}},
+        verifier=verifier,
+    )
+
+
 def build_teacher_deck(entries: list[dict[str, Any]], inputs: TeacherDeckInputs) -> TeacherDeckBuild:
     atlas_by_key, atlas_metadata = read_atlas_articles(inputs.atlas_db)
     verifier = RealVesumVerifier(inputs.vesum_db)
@@ -1449,6 +1469,16 @@ def build_teacher_deck(entries: list[dict[str, Any]], inputs: TeacherDeckInputs)
 
     sources_conn = _ro_connect(inputs.sources_db)
     try:
+        atlas_stress_ids = {item["entryId"] for item in mode_items["stress"]}
+        # _ro_connect opens a native SQLite connection through open_readonly.
+        with using_connection(cast(sqlite3.Connection, sources_conn)):
+            flashcard_stress = {
+                entry_id: stressed
+                for entry_id, entry in by_id.items()
+                if entry_id not in atlas_stress_ids
+                and not entry["multiword"]
+                and (stressed := _ulif_flashcard_stress(str(entry["uk"]), analyzer, verifier)) is not None
+            }
         lesson_sentences, lesson_screen = screen_lesson_sentences(teacher_lesson_sentences(sources_conn), reviews)
         cloze_items, no_cloze, public_lessons, textbook_used = build_cloze(
             ctx, senses, lesson_sentences, sources_conn, analyzer, frozenset(reviews.withheld)
@@ -1517,6 +1547,7 @@ def build_teacher_deck(entries: list[dict[str, Any]], inputs: TeacherDeckInputs)
                 "entryId": entry_id,
                 "key": entry["key"],
                 "uk": entry["uk"],
+                "flashcardStress": flashcard_stress.get(entry_id),
                 "en": entry["en"],
                 "teacherEn": entry["teacherEn"],
                 "aspect": entry["aspect"],
