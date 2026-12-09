@@ -6,70 +6,145 @@ observed_schema: 1
 records:
 - forms:
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 0
       urok: 1
       vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 0
+      vpravy: 2
     tags: noun:inanim:f:v_naz
   id: W-104
-  role: recycled
+  role: incidental
 - forms:
   - count_by_tab:
       resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 1
       slovnyk: 1
-      urok: 3
-      vpravy: 2
+      urok: 0
+      vpravy: 0
     tags: noun:inanim:m:v_naz
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 1
-      urok: 3
-      vpravy: 2
+      urok: 0
+      vpravy: 0
     tags: noun:inanim:m:v_zna
   id: W-106
-  role: drilled
+  role: incidental
 - forms:
   - count_by_tab:
       resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 1
       slovnyk: 1
-      urok: 3
-      vpravy: 2
+      urok: 0
+      vpravy: 1
+    tags: noun:anim:f:v_naz
+  id: W-107
+  role: incidental
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 2
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 1
+      vpravy: 1
     tags: noun:inanim:m:v_naz
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 1
-      urok: 3
-      vpravy: 2
+      urok: 1
+      vpravy: 1
     tags: noun:inanim:m:v_zna
   id: W-110
-  role: drilled
+  role: incidental
 - forms:
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 0
       urok: 1
       vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 0
+      vpravy: 1
+    tags: noun:inanim:m:v_naz
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 0
+      vpravy: 1
+    tags: noun:inanim:m:v_zna
+  id: W-118
+  role: incidental
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 2
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 1
+      vpravy: 4
     tags: noun:inanim:f:v_naz
   id: W-151
-  role: recycled
+  role: incidental
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 0
+      vpravy: 1
+    tags: noun:anim:f:v_naz
+  id: W-206
+  role: incidental
 - forms:
   - count_by_tab:
       resursy: 1
       slovnyk: 0
       urok: 1
-      vpravy: 0
+      vpravy: 2
     tags: noun:inanim:n:v_kly
   - count_by_tab:
       resursy: 1
       slovnyk: 0
       urok: 1
-      vpravy: 0
+      vpravy: 2
     tags: noun:inanim:n:v_naz
   - count_by_tab:
       resursy: 1
       slovnyk: 0
       urok: 1
-      vpravy: 0
+      vpravy: 2
     tags: noun:inanim:n:v_zna
   id: W-323
   role: recycled

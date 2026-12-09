@@ -106,41 +106,11 @@ learner_state:
     W-081:
       lesson: 2
       position: 1
-    W-084:
-      lesson: 1
-      position: 2
     W-101:
       lesson: 3
       position: 1
-    W-104:
-      lesson: 3
-      position: 2
-    W-118:
-      lesson: 3
-      position: 2
-    W-151:
-      lesson: 1
-      position: 2
-    W-158:
-      lesson: 2
-      position: 2
-    W-160:
-      lesson: 2
-      position: 2
     W-203:
       lesson: 4
-      position: 1
-    W-206:
-      lesson: 2
-      position: 2
-    W-236:
-      lesson: 1
-      position: 1
-    W-239:
-      lesson: 3
-      position: 2
-    W-279:
-      lesson: 1
       position: 1
     W-287:
       lesson: 5
@@ -163,10 +133,13 @@ learner_state:
     W-323:
       lesson: 3
       position: 1
-    W-324:
-      lesson: 4
+    W-326:
+      lesson: 1
       position: 1
-  cumulative_core_count: 22
+    W-327:
+      lesson: 1
+      position: 1
+  cumulative_core_count: 13
   grammar_ids: {}
   lesson_n: 4
   letters:

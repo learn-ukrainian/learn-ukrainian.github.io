@@ -10,304 +10,325 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: Play the three recordings in order. Listen to the letter name in each clip, then echo the first sound of the example
-    word.
+  text: Play the first sound model. The recording gives the letter name and an example word. Echo the first sound in the example.
 - activity: null
-  block: 3
+  block: 1
   item: null
   role: phonetics
   step: s1
   tab: urok
   text: Г г
 - activity: null
-  block: 3
+  block: 1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: ' match the first recording. The sound keeps flowing with your voice on. '
+  text: . Trace the flat top of each shape.
 - activity: null
-  block: 3
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Optional pronunciation video for '
+- activity: null
+  block: video_lead_2
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Г г
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Play the next sound model and echo the first sound in its example word.
+- activity: null
+  block: 4
   item: null
   role: phonetics
   step: s1
   tab: urok
   text: Ґ ґ
 - activity: null
-  block: 3
+  block: 4
   item: null
   role: narration
   step: s1
   tab: urok
-  text: ' match the second. Look for the little upturn at the end of the top stroke. Listen for a brief release as the example
-    word begins. '
+  text: '. Find the short tip that turns up at the end of the top line. Compare it with the flat top of '
 - activity: null
-  block: 3
+  block: 4
   item: null
   role: phonetics
   step: s1
   tab: urok
-  text: Х х
+  text: Г г
 - activity: null
-  block: 3
+  block: 4
   item: null
   role: narration
   step: s1
   tab: urok
-  text: ' match the third. The two strokes cross, and you can keep the air moving with your voice off.'
-- activity: null
-  block: video_lead_4
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: Listen to the start of the crow word. Echo just the quick opening sound you heard in the second letter clip.
+  text: .
 - activity: null
   block: video_lead_5
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Play the two food labels. Listen for the opening sound in each.
+  text: 'Optional pronunciation video for '
+- activity: null
+  block: video_lead_5
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Ґ ґ
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Play the last sound model and echo the first sound in its example word.
 - activity: null
   block: 7
   item: null
-  role: quoted_term
+  role: phonetics
   step: s1
   tab: urok
-  text: гарбуз
+  text: Х х
 - activity: null
   block: 7
   item: null
   role: narration
   step: s1
   tab: urok
-  text: ' starts with the sound from the first letter clip. '
+  text: '. Trace the two crossing lines and find the small form at the start of '
 - activity: null
   block: 7
   item: null
-  role: quoted_term
+  role: gloss_ref
   step: s1
   tab: urok
-  text: хліб
+  text: '{{gloss:W-110}}'
 - activity: null
   block: 7
   item: null
   role: narration
   step: s1
   tab: urok
-  text: ' starts with the sound from the third. Point to the first letter of each label, then read the whole label aloud.'
+  text: .
 - activity: null
-  block: video_lead_0
+  block: video_lead_8
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Optional pronunciation video for '
+- activity: null
+  block: video_lead_8
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Х х
+- activity: null
+  block: video_lead_8
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: video_lead_9
+  item: null
+  role: gloss_ref
+  step: s1
+  tab: urok
+  text: '{{gloss:W-106}}'
+- activity: null
+  block: video_lead_9
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: . Point to the first letter. Play the word to hear the sound at the beginning.
+- activity: null
+  block: video_lead_10
+  item: null
+  role: gloss_ref
+  step: s1
+  tab: urok
+  text: '{{gloss:W-151}}'
+- activity: null
+  block: video_lead_10
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: . Look at the first letter while you listen.
+- activity: null
+  block: video_lead_11
+  item: null
+  role: gloss_ref
+  step: s1
+  tab: urok
+  text: '{{gloss:W-107}}'
+- activity: null
+  block: video_lead_11
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: . Look at the tip on the first letter while you listen to this word.
+- activity: null
+  block: 12
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: The coffee and crow labels end with the same three letters. Compare their first letters in print. The one with the
+    raised tip starts the crow label.
+- activity: null
+  block: 0
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Replay the crow word and listen for the brief release.
+  text: 'Start with the vowel in '
+- activity: null
+  block: 0
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-110}}'
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: '. There is one vowel, so read the whole label in one beat. Now find both vowels in '
+- activity: null
+  block: 0
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-151}}'
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: . Read the first two letters together, then the last two. Say the two parts smoothly as one word. Read the models
+    once, then use the recordings to compare.
 - activity: null
   block: video_lead_1
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Play the first food label and tap the two beats you hear.
+  text: Listen to the complete bread label and read it again.
 - activity: null
   block: video_lead_2
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Play the second food label and tap its single beat.
+  text: Listen to the complete coffee label and read it again.
 - activity: null
-  block: 3
+  block: video_lead_3
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-104}}'
+- activity: null
+  block: video_lead_3
   item: null
   role: narration
   step: s2
   tab: urok
-  text: 'In '
+  text: . Look at the vowels in print. Play the label if you want to hear both parts.
 - activity: null
-  block: 3
+  block: video_lead_4
   item: null
   role: quoted_term
   step: s2
   tab: urok
-  text: гарбуз
-- activity: null
-  block: 3
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ', find the two vowel letters. Slide from '
-- activity: null
-  block: 3
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: г
-- activity: null
-  block: 3
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ' into '
-- activity: null
-  block: 3
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: а
-- activity: null
-  block: 3
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ', then add '
-- activity: null
-  block: 3
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: р
-- activity: null
-  block: 3
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ' to finish the first part. Blend the last three letters around '
-- activity: null
-  block: 3
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: у
-- activity: null
-  block: 3
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ' for the second part. Join the two parts and replay the whole word to compare. In '
-- activity: null
-  block: 3
-  item: null
-  role: quoted_term
-  step: s2
-  tab: urok
-  text: хліб
-- activity: null
-  block: 3
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ', carry the first two sounds straight into '
-- activity: null
-  block: 3
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: і
-- activity: null
-  block: 3
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ' and finish with '
-- activity: null
-  block: 3
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: б
-- activity: null
-  block: 3
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: .
+  text: молоко
 - activity: null
   block: video_lead_4
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Play three familiar words in order.
+  text: ' (milk). Find the three vowels in print. Listen if you want to compare the label.'
 - activity: null
-  block: 7
+  block: video_lead_5
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-206}}'
+- activity: null
+  block: video_lead_5
   item: null
   role: narration
   step: s2
   tab: urok
-  text: 'Read '
+  text: . Read the label and compare it with the recording.
 - activity: null
-  block: 7
+  block: video_lead_6
   item: null
-  role: quoted_term
+  role: gloss_ref
   step: s2
   tab: urok
-  text: зима
+  text: '{{gloss:W-118}}'
 - activity: null
-  block: 7
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ', '
-- activity: null
-  block: 7
-  item: null
-  role: quoted_term
-  step: s2
-  tab: urok
-  text: кава
-- activity: null
-  block: 7
+  block: video_lead_6
   item: null
   role: narration
   step: s2
   tab: urok
-  text: ', and '
-- activity: null
-  block: 7
-  item: null
-  role: quoted_term
-  step: s2
-  tab: urok
-  text: молоко
-- activity: null
-  block: 7
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ' in recording order. Replay each clip and point to the letters as you say the word.'
+  text: . Read the label and compare it with the recording.
 - activity: a1
   block: instruction
   item: null
   role: instruction
   step: s1
   tab: urok
-  text: Replay each letter clip. Echo the opening sound right after the example word. Trace the matching capital and small
-    form.
+  text: Look back at the three printed pairs. Echo each first sound after its recording. Trace the large and small shape for
+    each pair.
 - activity: a1
   block: prompt
   item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: Which pair has the little upturn at the top?
+  text: Which pair has a tip that turns up at the end of its top line?
 - activity: a1
   block: opt_0
   item: null
@@ -335,1007 +356,749 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: Read each label slowly. Cover it and say the whole word, then uncover it and read it again. Replay the matching food
-    clip and picture the letters in order before you try writing them.
+  text: Read the bread and coffee labels above. Cover one model at a time and say it. Play the matching recording if you wish.
+    Open Check to compare.
 - activity: a0
   block: prompt
   item: null
   role: item_prompt
   step: s2
   tab: urok
-  text: Can you read each label in one smooth attempt?
+  text: Which label fits into a single beat?
 - activity: a0
   block: opt_0
   item: null
-  role: item_prompt
-  step: s2
-  tab: urok
-  text: гарбуз
-- activity: a0
-  block: opt_1
-  item: null
-  role: item_prompt
+  role: quoted_term
   step: s2
   tab: urok
   text: хліб
+- activity: a0
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: ' (bread)'
+- activity: a0
+  block: opt_1
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: кава
+- activity: a0
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: ' (coffee)'
 - activity: a2
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Play the clip for each question before choosing a letter. Replay it if you need to hear the start of the example again.
+  text: 'Use the letter pairs on the Lesson tab. On row one, choose the capital with the raised tip. On row two, find the
+    capital with the flat top. On row three, find the capital with the crossing lines. On rows four and five, find the corresponding
+    small shapes of '
 - activity: a2
-  block: prompt
-  item: 0
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: Which capital letter does the recording model?
-- activity: a2
-  block: opt_0
-  item: 0
-  role: item_option
-  step: null
-  tab: vpravy
-  text: Г
-- activity: a2
-  block: opt_1
-  item: 0
-  role: item_option
+  block: instruction
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
   text: Ґ
 - activity: a2
-  block: opt_2
-  item: 0
-  role: item_option
-  step: null
-  tab: vpravy
-  text: Х
-- activity: a2
-  block: explanation
-  item: 0
+  block: instruction
+  item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Listen for the quick release and look for the upturned tip.
+  text: ' and '
 - activity: a2
-  block: option_why_0
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The flat top goes with the flowing sound you make with your voice on.
-- activity: a2
-  block: option_why_1
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The upturned tip goes with the quick release you heard.
-- activity: a2
-  block: option_why_2
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The crossing strokes go with the sound made with a steady flow of air and your voice off.
-- activity: a2
-  block: prompt
-  item: 1
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: Which capital letter does the recording model?
-- activity: a2
-  block: opt_0
-  item: 1
-  role: item_option
+  block: instruction
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
   text: Г
 - activity: a2
-  block: opt_1
-  item: 1
-  role: item_option
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: . Use the recordings as optional models.
+- activity: a2
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Open Check to compare the shape after each choice.
+- activity: a2
+  block: opt_0
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
   text: Ґ
 - activity: a2
-  block: opt_2
-  item: 1
-  role: item_option
-  step: null
-  tab: vpravy
-  text: Х
-- activity: a2
-  block: explanation
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: Listen for the flowing sound with your voice on and look for the flat top.
-- activity: a2
-  block: option_why_0
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The flat top goes with the flowing sound you heard.
-- activity: a2
-  block: option_why_1
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The upturned tip goes with the sound that begins with a quick release.
-- activity: a2
-  block: option_why_2
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The crossing strokes go with the sound you make with your voice off.
-- activity: a2
-  block: prompt
-  item: 2
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: Which capital letter does the recording model?
-- activity: a2
-  block: opt_0
-  item: 2
-  role: item_option
+  block: opt_1
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
   text: Г
 - activity: a2
-  block: opt_1
-  item: 2
-  role: item_option
-  step: null
-  tab: vpravy
-  text: Ґ
-- activity: a2
   block: opt_2
-  item: 2
-  role: item_option
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
   text: Х
 - activity: a2
-  block: explanation
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: Listen for the steady rush of air and look for the two strokes that cross.
-- activity: a2
-  block: option_why_0
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The flat top goes with the flowing sound you make with your voice on.
-- activity: a2
-  block: option_why_1
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The upturned tip goes with the sound that begins with a quick release.
-- activity: a2
-  block: option_why_2
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The crossing strokes go with the steady air sound you heard.
-- activity: a2
-  block: prompt
-  item: 3
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: Which small letter does the recording model?
-- activity: a2
-  block: opt_0
-  item: 3
-  role: item_option
-  step: null
-  tab: vpravy
-  text: г
-- activity: a2
-  block: opt_1
-  item: 3
-  role: item_option
+  block: opt_3
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
   text: ґ
 - activity: a2
-  block: opt_2
-  item: 3
-  role: item_option
-  step: null
-  tab: vpravy
-  text: х
-- activity: a2
-  block: explanation
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: Listen for the quick release and find the small form with an upturned tip.
-- activity: a2
-  block: option_why_0
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The small form with a flat top goes with the flowing sound you make with your voice on.
-- activity: a2
-  block: option_why_1
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The small form with an upturned tip goes with the quick release you heard.
-- activity: a2
-  block: option_why_2
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The small form with crossing strokes goes with the sound you make with your voice off.
-- activity: a2
-  block: prompt
-  item: 4
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: Which small letter does the recording model?
-- activity: a2
-  block: opt_0
-  item: 4
-  role: item_option
+  block: opt_4
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
   text: г
-- activity: a2
-  block: opt_1
-  item: 4
-  role: item_option
-  step: null
-  tab: vpravy
-  text: ґ
-- activity: a2
-  block: opt_2
-  item: 4
-  role: item_option
-  step: null
-  tab: vpravy
-  text: х
-- activity: a2
-  block: explanation
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: Listen for the flowing sound with your voice on and find the small form with a flat top.
-- activity: a2
-  block: option_why_0
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The small form with a flat top goes with the flowing sound you heard.
-- activity: a2
-  block: option_why_1
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The small form with an upturned tip goes with the sound that begins with a quick release.
-- activity: a2
-  block: option_why_2
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The small form with crossing strokes goes with the sound you make with your voice off.
 - activity: a3
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Read the printed choices and pick the label that fits each scene.
+  text: Choose a full printed label for each written cue. The Lesson tab has the four labels next to their English meanings.
 - activity: a3
   block: prompt
   item: 0
   role: item_prompt
   step: null
   tab: vpravy
-  text: A grocer puts a big orange pumpkin in a crate. Which label goes on the crate?
+  text: A basket filled with bread. Which label fits?
 - activity: a3
   block: opt_0
   item: 0
-  role: item_option
-  step: null
-  tab: vpravy
-  text: гарбуз
-- activity: a3
-  block: opt_1
-  item: 0
-  role: item_option
-  step: null
-  tab: vpravy
-  text: зима
-- activity: a3
-  block: opt_2
-  item: 0
-  role: item_option
-  step: null
-  tab: vpravy
-  text: молоко
-- activity: a3
-  block: explanation
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'Start the crate label with '
-- activity: a3
-  block: explanation
-  item: 0
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: г
-- activity: a3
-  block: explanation
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' and read through both beats.'
-- activity: a3
-  block: option_why_0
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label starting with '
-- activity: a3
-  block: option_why_0
-  item: 0
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: г
-- activity: a3
-  block: option_why_0
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' names the pumpkin in the crate.'
-- activity: a3
-  block: option_why_1
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label starting with '
-- activity: a3
-  block: option_why_1
-  item: 0
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: з
-- activity: a3
-  block: option_why_1
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' names a season.'
-- activity: a3
-  block: option_why_2
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label starting with '
-- activity: a3
-  block: option_why_2
-  item: 0
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: м
-- activity: a3
-  block: option_why_2
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' belongs on a carton of milk.'
-- activity: a3
-  block: prompt
-  item: 1
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: A baker takes a loaf out of the oven. Which label goes on the bag for the loaf?
-- activity: a3
-  block: opt_0
-  item: 1
   role: item_option
   step: null
   tab: vpravy
   text: кава
 - activity: a3
   block: opt_1
-  item: 1
+  item: 0
   role: item_option
   step: null
   tab: vpravy
   text: хліб
 - activity: a3
   block: opt_2
-  item: 1
-  role: item_option
-  step: null
-  tab: vpravy
-  text: гарбуз
-- activity: a3
-  block: explanation
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'Find the crossing strokes of '
-- activity: a3
-  block: explanation
-  item: 1
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: х
-- activity: a3
-  block: explanation
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' at the start of the loaf label and read it in one beat.'
-- activity: a3
-  block: option_why_0
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label starting with '
-- activity: a3
-  block: option_why_0
-  item: 1
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: к
-- activity: a3
-  block: option_why_0
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' belongs on a pot of coffee.'
-- activity: a3
-  block: option_why_1
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label starting with '
-- activity: a3
-  block: option_why_1
-  item: 1
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: х
-- activity: a3
-  block: option_why_1
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' names the loaf.'
-- activity: a3
-  block: option_why_2
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label starting with '
-- activity: a3
-  block: option_why_2
-  item: 1
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: г
-- activity: a3
-  block: option_why_2
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' names the pumpkin.'
-- activity: a3
-  block: prompt
-  item: 2
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: A wall calendar groups December, January, and February under one season heading. Which heading fits?
-- activity: a3
-  block: opt_0
-  item: 2
+  item: 0
   role: item_option
   step: null
   tab: vpravy
   text: молоко
 - activity: a3
-  block: opt_1
-  item: 2
-  role: item_option
+  block: explanation
+  item: 0
+  role: quoted_term
   step: null
   tab: vpravy
   text: хліб
 - activity: a3
-  block: opt_2
-  item: 2
-  role: item_option
-  step: null
-  tab: vpravy
-  text: зима
-- activity: a3
   block: explanation
-  item: 2
+  item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: 'The winter heading starts with '
+  text: ' (bread) starts with the crossing lines of '
 - activity: a3
   block: explanation
-  item: 2
+  item: 0
   role: phonetics
   step: null
   tab: vpravy
-  text: з
+  text: х
 - activity: a3
   block: explanation
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' and ends with '
-- activity: a3
-  block: explanation
-  item: 2
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: а
-- activity: a3
-  block: explanation
-  item: 2
+  item: 0
   role: instruction
   step: null
   tab: vpravy
   text: .
 - activity: a3
   block: option_why_0
-  item: 2
+  item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: 'The label ending in '
-- activity: a3
-  block: option_why_0
-  item: 2
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: о
-- activity: a3
-  block: option_why_0
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' names the drink in a milk carton.'
+  text: This label means coffee.
 - activity: a3
   block: option_why_1
-  item: 2
+  item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: The word with crossing strokes at the start names bread.
+  text: This is the printed label for bread.
 - activity: a3
   block: option_why_2
-  item: 2
+  item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: 'The word starting with '
-- activity: a3
-  block: option_why_2
-  item: 2
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: з
-- activity: a3
-  block: option_why_2
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' names the season shown on the calendar.'
+  text: This label means milk.
 - activity: a3
   block: prompt
-  item: 3
+  item: 1
   role: item_prompt
   step: null
   tab: vpravy
-  text: At a cafe, a server sets out a pot of freshly brewed coffee. Which label belongs by the pot?
+  text: A photo of a snowy winter day. Which label fits?
 - activity: a3
   block: opt_0
-  item: 3
+  item: 1
   role: item_option
   step: null
   tab: vpravy
-  text: кава
+  text: молоко
 - activity: a3
   block: opt_1
-  item: 3
+  item: 1
   role: item_option
   step: null
   tab: vpravy
-  text: гарбуз
+  text: хліб
 - activity: a3
   block: opt_2
-  item: 3
+  item: 1
   role: item_option
   step: null
   tab: vpravy
   text: зима
 - activity: a3
   block: explanation
-  item: 3
-  role: instruction
+  item: 1
+  role: quoted_term
   step: null
   tab: vpravy
-  text: 'The pot label starts with '
+  text: зима
 - activity: a3
   block: explanation
-  item: 3
-  role: phonetics
+  item: 1
+  role: instruction
   step: null
   tab: vpravy
-  text: к
+  text: ' (winter) starts with '
 - activity: a3
   block: explanation
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' and has '
-- activity: a3
-  block: explanation
-  item: 3
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: а
-- activity: a3
-  block: explanation
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' in both beats.'
-- activity: a3
-  block: option_why_0
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label starting with '
-- activity: a3
-  block: option_why_0
-  item: 3
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: к
-- activity: a3
-  block: option_why_0
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' names the coffee in the pot.'
-- activity: a3
-  block: option_why_1
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label starting with '
-- activity: a3
-  block: option_why_1
-  item: 3
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: г
-- activity: a3
-  block: option_why_1
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' belongs on the pumpkin crate.'
-- activity: a3
-  block: option_why_2
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label starting with '
-- activity: a3
-  block: option_why_2
-  item: 3
+  item: 1
   role: phonetics
   step: null
   tab: vpravy
   text: з
 - activity: a3
-  block: option_why_2
-  item: 3
+  block: explanation
+  item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: ' belongs on the winter calendar page.'
+  text: ', as shown in the print model.'
+- activity: a3
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label means milk.
+- activity: a3
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label means bread.
+- activity: a3
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the printed label for winter.
 - activity: a3
   block: prompt
-  item: 4
+  item: 2
   role: item_prompt
   step: null
   tab: vpravy
-  text: At the dairy counter, you need a carton of milk for your cereal. Which label should you look for?
+  text: A cup of coffee. Which label fits?
 - activity: a3
   block: opt_0
-  item: 4
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: кава
+- activity: a3
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: хліб
+- activity: a3
+  block: opt_2
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: зима
+- activity: a3
+  block: explanation
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: кава
+- activity: a3
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' (coffee) starts with '
+- activity: a3
+  block: explanation
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: к
+- activity: a3
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: . The crow label has a different first letter.
+- activity: a3
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the printed label for coffee.
+- activity: a3
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label means bread.
+- activity: a3
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label means winter.
+- activity: a3
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A carton of milk. Which label fits?
+- activity: a3
+  block: opt_0
+  item: 3
   role: item_option
   step: null
   tab: vpravy
   text: хліб
 - activity: a3
   block: opt_1
-  item: 4
+  item: 3
   role: item_option
   step: null
   tab: vpravy
   text: молоко
 - activity: a3
   block: opt_2
-  item: 4
+  item: 3
   role: item_option
   step: null
   tab: vpravy
   text: кава
 - activity: a3
   block: explanation
-  item: 4
-  role: instruction
+  item: 3
+  role: quoted_term
   step: null
   tab: vpravy
-  text: 'On the carton label, look for '
+  text: молоко
 - activity: a3
   block: explanation
-  item: 4
-  role: phonetics
+  item: 3
+  role: instruction
   step: null
   tab: vpravy
-  text: о
+  text: ' (milk) starts with '
 - activity: a3
   block: explanation
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' three times.'
-- activity: a3
-  block: option_why_0
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label starting with '
-- activity: a3
-  block: option_why_0
-  item: 4
+  item: 3
   role: phonetics
   step: null
   tab: vpravy
-  text: х
+  text: м
+- activity: a3
+  block: explanation
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' and has three printed vowels.'
 - activity: a3
   block: option_why_0
-  item: 4
+  item: 3
   role: instruction
   step: null
   tab: vpravy
-  text: ' belongs on the loaf bag.'
+  text: This label means bread.
 - activity: a3
   block: option_why_1
-  item: 4
+  item: 3
   role: instruction
   step: null
   tab: vpravy
-  text: 'The label with three instances of '
-- activity: a3
-  block: option_why_1
-  item: 4
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: о
-- activity: a3
-  block: option_why_1
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' identifies the milk.'
+  text: This is the printed label for milk.
 - activity: a3
   block: option_why_2
-  item: 4
+  item: 3
   role: instruction
   step: null
   tab: vpravy
-  text: 'The label starting with '
-- activity: a3
-  block: option_why_2
-  item: 4
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: к
-- activity: a3
-  block: option_why_2
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' names the coffee.'
+  text: This label means coffee.
 - activity: a4
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: For rows 1–3, play each clip and write the capital and small letter in your notebook. For rows 4–5, write the two
-    food labels from memory in the order you practised them. Select Check after each attempt and read back what you wrote.
+  text: 'Look at the pair '
 - activity: a4
-  block: prompt
-  item: null
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: Which stroke or letter would you change after checking?
-- activity: a4
-  block: opt_0
-  item: null
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: Ґ ґ
-- activity: a4
-  block: opt_1
-  item: null
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: Г г
-- activity: a4
-  block: opt_2
+  block: instruction
   item: null
   role: phonetics
   step: null
   tab: vpravy
   text: Х х
 - activity: a4
-  block: opt_3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: '. The capital comes first. Write both shapes in this order on the first three rows: '
+- activity: a4
+  block: instruction
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Х
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a4
+  block: instruction
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Ґ
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a4
+  block: instruction
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Г
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: . For the last two rows, find the sister and tooth labels on the Lesson tab. Read each model, cover it and write the
+    word. Use the recordings if you want to check its sound.
+- activity: a4
+  block: prompt
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: гарбуз
+  text: Open Check and compare each letter with the model.
+- activity: a4
+  block: opt_0
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Х х
+- activity: a4
+  block: opt_1
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Ґ ґ
+- activity: a4
+  block: opt_2
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Г г
+- activity: a4
+  block: opt_3
+  item: null
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: сестра
 - activity: a4
   block: opt_4
   item: null
-  role: item_prompt
+  role: quoted_term
   step: null
   tab: vpravy
-  text: хліб
+  text: зуб
 - activity: a5
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Play each clip. In rows 1–3, echo the opening sound of the example word. In rows 4–5, say the whole word. Replay each
-    clip to compare it with your attempt before you select Check. If you like, record your attempt with your device's voice
-    recorder and play it back.
+  text: Look back at the printed winter and milk labels. Point to each vowel in order. Open Check to compare the print. Either
+    recording is optional.
 - activity: a5
   block: prompt
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: How closely did your opening sound match the recording?
+  text: How many vowels did you find in each label?
 - activity: a5
   block: opt_0
   item: null
-  role: phonetics
+  role: quoted_term
   step: null
   tab: vpravy
-  text: ґ
+  text: зима
+- activity: a5
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' (winter)'
 - activity: a5
   block: opt_1
   item: null
-  role: phonetics
+  role: quoted_term
   step: null
   tab: vpravy
-  text: г
+  text: молоко
 - activity: a5
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' (milk)'
+- activity: a7
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Repair the first letter on the crow label. Use the letter pairs from the Lesson tab.
+- activity: a7
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'Coffee is labelled '
+- activity: a7
+  block: prompt
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: кава
+- activity: a7
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: '. The crow’s tag also says '
+- activity: a7
+  block: prompt
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: кава
+- activity: a7
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: . Which capital has the small form that repairs the first letter of the crow label?
+- activity: a7
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Г
+- activity: a7
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Х
+- activity: a7
   block: opt_2
-  item: null
-  role: phonetics
+  item: 0
+  role: item_option
   step: null
   tab: vpravy
-  text: х
-- activity: a5
-  block: opt_3
-  item: null
-  role: item_prompt
+  text: Ґ
+- activity: a7
+  block: explanation
+  item: 0
+  role: instruction
   step: null
   tab: vpravy
-  text: гарбуз
-- activity: a5
-  block: opt_4
-  item: null
-  role: item_prompt
+  text: 'The label for coffee is '
+- activity: a7
+  block: explanation
+  item: 0
+  role: quoted_term
   step: null
   tab: vpravy
-  text: хліб
+  text: кава
+- activity: a7
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: '. The label for the crow is '
+- activity: a7
+  block: explanation
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: ґава
+- activity: a7
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: . Look for the raised tip on its first letter.
+- activity: a7
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The small form of this capital has a flat top.
+- activity: a7
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The small form of this capital has crossing lines.
+- activity: a7
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The small form of this capital has the raised tip in the crow model.
 - activity: null
-  block: core_W-106
+  block: inc_W-106
   item: null
   role: record_print
   step: null
   tab: slovnyk
   text: гарбуз
 - activity: null
-  block: core_W-110
+  block: inc_W-107
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: ґава
+- activity: null
+  block: inc_W-151
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: кава
+- activity: null
+  block: inc_W-206
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: сестра
+- activity: null
+  block: inc_W-104
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: зима
+- activity: null
+  block: inc_W-118
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: зуб
+- activity: null
+  block: inc_W-110
   item: null
   role: record_print
   step: null
@@ -1356,47 +1119,40 @@ units:
   tab: resursy
   text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 2, 2025, p. 8
 - activity: null
+  block: res_T-012
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 2, 2025, p. 20
+- activity: null
+  block: res_T-035
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 2, 2025, p. 8
+- activity: null
   block: res_V-459
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: № 1
+  text: Г г
 - activity: null
   block: res_V-460
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: № 2
+  text: Ґ ґ
 - activity: null
   block: res_V-461
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: № 3
-- activity: null
-  block: res_V-479
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 4
-- activity: null
-  block: res_V-481
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 5
-- activity: null
-  block: res_V-478
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: зима (winter)
+  text: Х х
 - activity: null
   block: res_V-472
   item: null
@@ -1405,6 +1161,55 @@ units:
   tab: resursy
   text: кава (coffee)
 - activity: null
+  block: res_V-480
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: ґава (crow)
+- activity: null
+  block: res_V-479
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: гарбуз (pumpkin)
+- activity: null
+  block: res_V-503
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce Г in Ukrainian'
+- activity: null
+  block: res_V-504
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce Ґ in Ukrainian'
+- activity: null
+  block: res_V-505
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce Х in Ukrainian'
+- activity: null
+  block: res_V-481
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: хліб (bread)
+- activity: null
+  block: res_V-478
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: зима (winter)
+- activity: null
   block: res_V-493
   item: null
   role: record_print
@@ -1412,9 +1217,16 @@ units:
   tab: resursy
   text: молоко (milk)
 - activity: null
-  block: res_V-480
+  block: res_V-476
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Crow
+  text: зуб (tooth)
+- activity: null
+  block: res_V-475
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: сестра (sister)

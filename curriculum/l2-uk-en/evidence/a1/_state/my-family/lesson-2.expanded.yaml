@@ -1,0 +1,593 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 2
+  slug: my-family
+units:
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'You will read written cards that describe family photos. Each description tells you who speaks, who listens and whose
+    relative is in the photo. The heading '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Ім’я
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' means “name.” Look at the names before you choose a caption.'
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Nina shows Ivan a photo of her own parents. She points to her father and reads '
+- activity: null
+  block: 1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: мій тато
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (my dad). She points to her mother and reads '
+- activity: null
+  block: 1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: моя мама
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (my mom). The person speaking is describing her own relatives.'
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Ivan looks at the same photo and speaks directly to Nina. He reads '
+- activity: null
+  block: 2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: твій тато
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (your dad) and '
+- activity: null
+  block: 2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: твоя мама
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (your mom). The people in the photo stay the same. Ivan uses the wording for your because he is speaking to Nina
+    about her relatives.'
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Nina now shows Ivan a photo of her own brother and sister. Nina says '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: мій брат
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (my brother) and '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: моя сестра
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (my sister). Ivan speaks directly to Nina and says '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: твій брат
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (your brother) and '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: твоя сестра
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (your sister).'
+- activity: null
+  block: video_lead_4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це мій син.
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' “This is my son.” The speaker is pointing out their own child. '
+- activity: null
+  block: video_lead_4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: дитина
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' means “child.” Play the caption if you want to hear it.'
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: A longer conversation about a family photo is available in Resources for optional listening.
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Look back at the parents’ photo description. On row one, Nina shows her own father to Ivan. On row two, Nina shows
+    her own mother to Ivan. On row three, Ivan speaks to Nina about her father. On row four, he speaks to Nina about her mother.
+    Point to the relationship in each written cue and read its whole caption.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: On which rows does the caption talk about the listener’s relative?
+- activity: a1
+  block: opt_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: мій тато
+- activity: a1
+  block: opt_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: моя мама
+- activity: a1
+  block: opt_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: твій тато
+- activity: a1
+  block: opt_3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: твоя мама
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Choose the first part of each caption. Read who is speaking, who is listening and whose relative is in the photo before
+    you choose.
+- activity: a2
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'Nina shows Ivan a photo of her own brother. Complete her caption. ___ '
+- activity: a2
+  block: prompt
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: брат
+- activity: a2
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: твій
+- activity: a2
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: мій
+- activity: a2
+  block: explanation
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: мій брат
+- activity: a2
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: . Nina is talking about her own brother.
+- activity: a2
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The man would have to be Ivan’s brother for Nina to use this option.
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Nina calls him her own brother.
+- activity: a2
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'Ivan speaks to Nina. The photo shows Nina’s father. Complete Ivan’s caption. ___ '
+- activity: a2
+  block: prompt
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a2
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: твій
+- activity: a2
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: мій
+- activity: a2
+  block: explanation
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: твій тато
+- activity: a2
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: . Ivan is talking directly to the person whose father is in the photo.
+- activity: a2
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Nina is listening, and it is her father.
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Ivan would use this option for his own father.
+- activity: a2
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'Nina speaks to Ivan. The photo shows Ivan’s brother. Complete Nina’s caption. ___ '
+- activity: a2
+  block: prompt
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: брат
+- activity: a2
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: мій
+- activity: a2
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: твій
+- activity: a2
+  block: explanation
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: твій брат
+- activity: a2
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: . Nina is talking directly to Ivan about his brother.
+- activity: a2
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Nina would use this option for her own brother.
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Ivan is listening, and it is his brother.
+- activity: a2
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'Ivan speaks to Nina. The photo shows Ivan’s father. Complete Ivan’s caption. ___ '
+- activity: a2
+  block: prompt
+  item: 3
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a2
+  block: opt_0
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: мій
+- activity: a2
+  block: opt_1
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: твій
+- activity: a2
+  block: explanation
+  item: 3
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: мій тато
+- activity: a2
+  block: explanation
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: . Ivan is talking about his own father.
+- activity: a2
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Ivan would use this option for Nina’s father.
+- activity: a2
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Ivan calls him his own father.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Rewrite each complete caption so it fits the named speaker. Use the printed relationship to decide which first word
+    belongs in the caption.
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'Ivan speaks to Nina about a photo of Nina’s mother. The old caption says '
+- activity: a3
+  block: prompt
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: моя мама
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: .
+- activity: a3
+  block: answer
+  item: 0
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: твоя мама
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Nina is listening, and the photo shows her mother. The caption speaks directly to Nina.
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'Nina speaks to Ivan about a photo of her own father. The old caption says '
+- activity: a3
+  block: prompt
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: твій тато
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: .
+- activity: a3
+  block: answer
+  item: 1
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: мій тато
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Nina is speaking about her own father. The caption describes her relative.
+- activity: null
+  block: core_W-010
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: мій
+- activity: null
+  block: core_W-011
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: твій
+- activity: null
+  block: res_T-308
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Літвінова, «Українська мова», 6 клас, 2023, с. 259
+- activity: null
+  block: res_T-312
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Большакова, «Українська мова та читання», 2 клас, ч. 1, 2019, с. 92
+- activity: null
+  block: res_V-352
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Possessives (episode 7)
+- activity: null
+  block: res_V-353
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: це (this), мій (my), син (son)

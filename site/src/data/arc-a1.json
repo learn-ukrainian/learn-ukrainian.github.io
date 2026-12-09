@@ -229,7 +229,8 @@
       "est_lessons": 3,
       "lessons": 3,
       "built_lessons": [
-        1
+        1,
+        2
       ],
       "lesson_numbers": [
         1,
