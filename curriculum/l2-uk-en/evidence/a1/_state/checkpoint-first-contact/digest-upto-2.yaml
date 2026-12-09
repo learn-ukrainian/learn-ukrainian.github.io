@@ -1,0 +1,924 @@
+digest_schema: 1
+generator_version: '4'
+lessons:
+- dialogue: null
+  grammar:
+    encountered_unexplained: []
+    taught: []
+  lesson: 1
+  names:
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz:prop:fname
+    length: 4
+    locator:
+      activity: null
+      block: bilingual_2_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 11
+    pos: noun
+    question_ref: null
+    record: W-093
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz:prop:fname
+    length: 4
+    locator:
+      activity: null
+      block: table_1_1_1
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-093
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz:prop:fname
+    length: 4
+    locator:
+      activity: a1
+      block: opt_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 11
+    pos: noun
+    question_ref: null
+    record: W-093
+    span_ref: null
+    span_source: writer_prose
+  occurrences:
+  - chosen_by: question
+    forms:
+    - noun:inanim:n:v_naz:pron:dem
+    - noun:inanim:n:v_zna:pron:dem
+    length: 2
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: question:codex@gpt-6.2-sol:Q-003
+    record: W-286
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: question
+    forms:
+    - noun:inanim:n:v_naz:pron:dem
+    - noun:inanim:n:v_zna:pron:dem
+    length: 2
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 3
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: question:codex@gpt-6.2-sol:Q-003
+    record: W-286
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 3
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 3
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 4
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 3
+      step: s1
+      tab: urok
+    offset: 3
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 3
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 7
+    pos: noun
+    question_ref: null
+    record: W-158
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 3
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 3
+      step: s1
+      tab: urok
+    offset: 8
+    pos: noun
+    question_ref: null
+    record: W-158
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:s:v_rod:pron:pers:1
+    - noun:anim:s:v_zna:pron:pers:1
+    length: 4
+    locator:
+      activity: null
+      block: bilingual_2_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-296
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - verb:imperf:inf
+    length: 5
+    locator:
+      activity: null
+      block: bilingual_2_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 5
+    pos: verb
+    question_ref: null
+    record: W-296
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:s:v_naz:pron:pers:1
+    length: 1
+    locator:
+      activity: null
+      block: bilingual_2_1
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-001
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 7
+    locator:
+      activity: null
+      block: bilingual_2_1
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 2
+    pos: noun
+    question_ref: null
+    record: W-226
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: question
+    forms:
+    - noun:inanim:n:v_naz:pron:dem
+    - noun:inanim:n:v_zna:pron:dem
+    length: 2
+    locator:
+      activity: null
+      block: bilingual_2_2
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: question:codex@gpt-6.2-sol:Q-001
+    record: W-286
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 3
+    locator:
+      activity: null
+      block: bilingual_2_2
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 3
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 3
+    locator:
+      activity: null
+      block: bilingual_2_2
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 7
+    pos: noun
+    question_ref: null
+    record: W-158
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:s:v_naz:pron:pers:1
+    length: 1
+    locator:
+      activity: null
+      block: bilingual_6_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-001
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 9
+    locator:
+      activity: null
+      block: bilingual_6_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 2
+    pos: noun
+    question_ref: null
+    record: W-227
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:s:v_naz:pron:pers:1
+    length: 1
+    locator:
+      activity: null
+      block: bilingual_6_1
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-001
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 5
+    locator:
+      activity: null
+      block: bilingual_6_1
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 2
+    pos: noun
+    question_ref: null
+    record: W-245
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:s:v_naz:pron:pers:1
+    length: 1
+    locator:
+      activity: null
+      block: bilingual_6_2
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-001
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 7
+    locator:
+      activity: null
+      block: bilingual_6_2
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 2
+    pos: noun
+    question_ref: null
+    record: W-246
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: bilingual_6_3
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-239
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:n:v_kly
+    - noun:inanim:n:v_naz
+    - noun:inanim:n:v_rod
+    - noun:inanim:n:v_zna
+    length: 4
+    locator:
+      activity: null
+      block: table_1_1_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-190
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: video_lead_0
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: video_lead_4
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 6
+    locator:
+      activity: null
+      block: video_lead_5
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-206
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:s:v_naz:pron:pers:1
+    length: 1
+    locator:
+      activity: a1
+      block: opt_0
+      item: null
+      span: 2
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-001
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: question
+    forms:
+    - noun:inanim:n:v_naz:pron:dem
+    - noun:inanim:n:v_zna:pron:dem
+    length: 2
+    locator:
+      activity: a1
+      block: opt_0
+      item: null
+      span: 4
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: question:codex@gpt-6.2-sol:Q-004
+    record: W-286
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:s:v_rod:pron:pers:1
+    - noun:anim:s:v_zna:pron:pers:1
+    length: 4
+    locator:
+      activity: a1
+      block: opt_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-296
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 7
+    locator:
+      activity: a1
+      block: opt_0
+      item: null
+      span: 2
+      step: s1
+      tab: urok
+    offset: 2
+    pos: noun
+    question_ref: null
+    record: W-226
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 3
+    locator:
+      activity: a1
+      block: opt_0
+      item: null
+      span: 4
+      step: s1
+      tab: urok
+    offset: 3
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - verb:imperf:inf
+    length: 5
+    locator:
+      activity: a1
+      block: opt_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 5
+    pos: verb
+    question_ref: null
+    record: W-296
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 3
+    locator:
+      activity: a1
+      block: opt_0
+      item: null
+      span: 4
+      step: s1
+      tab: urok
+    offset: 7
+    pos: noun
+    question_ref: null
+    record: W-158
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:s:v_naz:pron:pers:1
+    length: 1
+    locator:
+      activity: a2
+      block: explanation
+      item: 0
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-001
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 9
+    locator:
+      activity: a2
+      block: explanation
+      item: 0
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 2
+    pos: noun
+    question_ref: null
+    record: W-227
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:s:v_naz:pron:pers:1
+    length: 1
+    locator:
+      activity: a2
+      block: explanation
+      item: 1
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-001
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 5
+    locator:
+      activity: a2
+      block: explanation
+      item: 1
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 2
+    pos: noun
+    question_ref: null
+    record: W-245
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:s:v_naz:pron:pers:1
+    length: 1
+    locator:
+      activity: a2
+      block: explanation
+      item: 2
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-001
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 7
+    locator:
+      activity: a2
+      block: explanation
+      item: 2
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 2
+    pos: noun
+    question_ref: null
+    record: W-246
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: question
+    forms:
+    - noun:inanim:n:v_naz:pron:dem
+    - noun:inanim:n:v_zna:pron:dem
+    length: 2
+    locator:
+      activity: a3
+      block: answer
+      item: 0
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: question:codex@gpt-6.2-sol:Q-005
+    record: W-286
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 3
+    locator:
+      activity: a3
+      block: answer
+      item: 0
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 3
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 3
+    locator:
+      activity: a3
+      block: answer
+      item: 0
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 7
+    pos: noun
+    question_ref: null
+    record: W-158
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: question
+    forms:
+    - noun:inanim:n:v_naz:pron:dem
+    - noun:inanim:n:v_zna:pron:dem
+    length: 2
+    locator:
+      activity: a3
+      block: explanation
+      item: 0
+      span: 1
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: question:codex@gpt-6.2-sol:Q-006
+    record: W-286
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 3
+    locator:
+      activity: a3
+      block: explanation
+      item: 0
+      span: 1
+      step: null
+      tab: vpravy
+    offset: 3
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: a3
+      block: explanation
+      item: 0
+      span: 1
+      step: null
+      tab: vpravy
+    offset: 7
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: question
+    forms:
+    - noun:inanim:n:v_naz:pron:dem
+    - noun:inanim:n:v_zna:pron:dem
+    length: 2
+    locator:
+      activity: a3
+      block: answer
+      item: 1
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: question:codex@gpt-6.2-sol:Q-007
+    record: W-286
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 4
+    locator:
+      activity: a3
+      block: answer
+      item: 1
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 3
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: a3
+      block: answer
+      item: 1
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 8
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+level: a1
+slug: checkpoint-first-contact
+sources:
+- lesson: 1
+  mdx_sha256: 21e087a38f4ce2df83b960c0cc6e811dc14e0ee09cd81b8f191fc8e41ec4760e
+  observed_sha256: 645cffcb03061ebe8172b981e3de1c6c85574b7357fa5c8185d2e3c6efd7d1f5
+  provenance_sha256: a16cd5a99260b26a9e6cf25341b08c446cc7cf25f10560c4aafe76d0e2e42b23
+  resolutions_sha256: e7e0b245b0b6c9ce7f2ed3967bd0bec567e90fd4d0bc1e41b0fbf3f553c3c2eb
+up_to: 2

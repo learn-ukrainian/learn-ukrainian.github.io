@@ -1,0 +1,49 @@
+blocked_by: []
+diff: null
+digest_generator_version: '4'
+inputs:
+  activity_data: []
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
+  gate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/lesson-2.gates.yaml
+    sha256: f3fc1d66411bda54796bccd031a33081621e13bb25497aad975c62cb4f576cc5
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/lesson-2.learner-state.yaml
+    sha256: 328d887b31df4babc673d6f2869a356e68609475650900a820dd56be50bb6f51
+  lesson:
+    path: site/src/content/docs/a1/checkpoint-first-contact/2.mdx
+    sha256: 4a393cf76c1cc944120c91587062b144bebde0f837c4a3d0a72073e2dfee318b
+  provenance:
+    path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/lesson-2.provenance.yaml
+    sha256: 8009f693ed7b57009a7e3dbf90a507d2d75e2d05be37c8c1431742a17197253b
+  slice:
+    path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/lesson-2.inputs.3196d41c5776aa24581cc668be6c7d6592720ee990b6b66744a35a17fbfcdba9.yaml
+    sha256: 3196d41c5776aa24581cc668be6c7d6592720ee990b6b66744a35a17fbfcdba9
+  style_card:
+    path: docs/style-cards/a1.md
+    sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+kind: lesson
+learner_state:
+  sha256: 68ad494aaf7bbdfbb8898300ce6313ce147a6ee81d9bd453bd7c536815896c64
+  source: planned_state
+lesson: 2
+lesson_kind: lesson
+lesson_lock_entry:
+  entry_sha256: 4c473c31b4570e06d6c067c845845176cebce89fd7e29fb7dde17063de3b2099
+  lesson: 2
+  path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/lessons.lock.yaml
+level: a1
+manifest_schema: 2
+module_digest:
+  path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/digest-upto-2.yaml
+  sha256: d1de29ec2255b3a5b64ade6dacdb3b31a34c965584aba5f2e590bff28d2d2aa4
+previous_attempt: null
+recap: false
+review_eligible: true
+slug: checkpoint-first-contact
+upstream_lessons:
+- n: 1
+  path: site/src/content/docs/a1/checkpoint-first-contact/1.mdx
+  sha256: 21e087a38f4ce2df83b960c0cc6e811dc14e0ee09cd81b8f191fc8e41ec4760e

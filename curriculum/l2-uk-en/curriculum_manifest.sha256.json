@@ -13989,6 +13989,10 @@
       "sha256": "21e087a38f4ce2df83b960c0cc6e811dc14e0ee09cd81b8f191fc8e41ec4760e"
     },
     {
+      "path": "site/src/content/docs/a1/checkpoint-first-contact/2.mdx",
+      "sha256": "4a393cf76c1cc944120c91587062b144bebde0f837c4a3d0a72073e2dfee318b"
+    },
+    {
       "path": "site/src/content/docs/a1/checkpoint-first-contact/index.mdx",
       "sha256": "0b50fa79cdb1736e22df8136be06513deb1ec04dacdc07c41d0c7f33a676d20d"
     },
