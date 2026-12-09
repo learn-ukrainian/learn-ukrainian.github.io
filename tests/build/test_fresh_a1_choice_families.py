@@ -536,9 +536,11 @@ def test_listening_letters_with_video_host_admitted_across_plan_schema_and_resol
     )
     assert row["status"] == "passed", row
 
-    assembled = check_5_assembly(draft, plan, pack, words, "a1", "fixture-module", 2, repo_root=tmp_path)
+    assembled = check_5_assembly(
+        draft, plan, pack, words, "a1", "fixture-module", 2, repo_root=tmp_path, known_letters=allowlist.letters,
+    )
     assert assembled.passed, assembled.reason
-    rows, _ = materialize_activities(draft, lesson, pack, words, repo_root=tmp_path)
+    rows, _ = materialize_activities(draft, lesson, pack, words, repo_root=tmp_path, known_letters=allowlist.letters)
     parser = ActivityParser()
     props = component_props_from_jsx(parser.to_mdx([parser._parse_activity({**rows[0], "type": "quiz"})]))
     assert props["questions"][0]["options"] == [

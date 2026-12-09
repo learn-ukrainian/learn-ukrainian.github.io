@@ -997,6 +997,7 @@ def assemble_expanded_document(
     ear_only_words: frozenset[str] = frozenset(),
     adapt_letters: Set[str] | None = None,
     adapt_word_ids: Set[str] = frozenset(),
+    known_letters: Set[str] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Assemble lesson draft into expanded document and provenance structures.
 
@@ -1365,7 +1366,9 @@ def assemble_expanded_document(
     }
 
     try:
-        activities, resolved_choices = materialize_activities(draft, lesson_entry, pack, words_store, repo_root=repo_root)
+        activities, resolved_choices = materialize_activities(
+            draft, lesson_entry, pack, words_store, repo_root=repo_root, known_letters=known_letters,
+        )
     except ChoiceError as error:
         raise AssemblerError(error.code, error.detail, layer=error.layer) from error
     for act in activities:
@@ -2017,6 +2020,7 @@ def check_5_assembly(
     ear_only_words: frozenset[str] = frozenset(),
     adapt_letters: Set[str] | None = None,
     adapt_word_ids: Set[str] = frozenset(),
+    known_letters: Set[str] | None = None,
 ) -> CheckResult:
     """Check 5: Assemble draft to expanded document, validate schema and accent ban.
 
@@ -2035,6 +2039,7 @@ def check_5_assembly(
             draft, plan, pack, words_store, level, slug, lesson_n,
             repo_root=repo_root, ear_only_words=ear_only_words,
             adapt_letters=adapt_letters, adapt_word_ids=adapt_word_ids,
+            known_letters=known_letters,
         )
     except AssemblerError as exc:
         return CheckResult(
@@ -3100,6 +3105,7 @@ def check_9_stress_and_render(
     evidence_dir: Path | None = None,
     ear_only_words: frozenset[str] = frozenset(),
     adapt_word_ids: Set[str] = frozenset(),
+    known_letters: Set[str] | None = None,
 ) -> CheckResult:
     """Check 9: Apply stress, build Slovnyk and Resursy, verify locks, render MDX."""
     try:
@@ -3321,7 +3327,9 @@ def check_9_stress_and_render(
                 )
 
     try:
-        choices, resolved_choices = materialize_activities(draft, lesson_entry, pack, words_store, repo_root=repo_root)
+        choices, resolved_choices = materialize_activities(
+            draft, lesson_entry, pack, words_store, repo_root=repo_root, known_letters=known_letters,
+        )
     except ChoiceError as error:
         return CheckResult(check=9, passed=False, reason=str(error), layer="writer", code=error.code)
     try:
@@ -3811,7 +3819,10 @@ def assemble_lesson(
         }
 
     # Check 5: Assembly
-    c5 = check_5_assembly(draft, plan, pack, words_store, level, slug, lesson_n, output_dir=state_dir, repo_root=root)
+    c5 = check_5_assembly(
+        draft, plan, pack, words_store, level, slug, lesson_n, output_dir=state_dir, repo_root=root,
+        known_letters=allowlist.letters,
+    )
     if not c5.passed:
         return {"ok": False, "failure": c5.to_dict()}
 
@@ -3897,6 +3908,7 @@ def assemble_lesson(
         site_dir=target_site_dir,
         plans_dir=plans_dir,
         evidence_dir=evidence_dir,
+        known_letters=allowlist.letters,
     )
     if not c9.passed:
         return {"ok": False, "failure": c9.to_dict()}
