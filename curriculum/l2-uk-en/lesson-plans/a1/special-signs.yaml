@@ -2,6 +2,8 @@ arc_ref:
   level: a1
   position: 3
 changelog:
+- '17.0 (2026-12-09), #8397: Model the full colour-word contrast by example and elicit three written endings
+  from their meaning cues.'
 - '16.0 (2026-12-09), #8397: Compare soft and hard final consonants in the independent writing cards and check
   the new letters and both signs in the recap.'
 - '15.0 (2026-12-09), #8397: Make each soft-sign choice independent before the recap and use familiar written
@@ -191,13 +193,14 @@ lessons:
     practice:
     - a5
     teach: Read the raccoon and food labels as the two worked openings. Contrast initial Є in the first
-      label with final є in синє. In this colour word, є after the consonant stands for the single vowel
-      [е]. Compare the food and colour labels in print before trying another card. The exact raccoon and
-      food recordings are optional. Play the exact colour clip if you would like to hear the final sound.
-      Work the two starting-letter choices on the printed models before the quiz. Show the food label once
-      in the familiar printed frame Це їжа. Use синє only for the colour form in the source example. Show
-      синій as the Словник headword glossed blue, with синє as the form used here. Both are supported by
-      the same word record.
+      label with final є in синє. Point to н in this colour word. The є shows that н sounds soft and that
+      one vowel [е] follows. Hear that soft version of н in the optional colour clip, and follow the two
+      printed letters in the worked word. Compare the food and colour labels in print before trying
+      another card. The exact raccoon and food recordings are optional. Play the exact colour clip if you
+      would like to hear the final sound. Work the two starting-letter choices on the printed models
+      before the quiz. Show the food label once in the familiar printed frame Це їжа. Use синє only for
+      the colour form in the source example. Show синій as the Словник headword glossed blue, with синє as
+      the form used here.
     uses:
       grammar: []
       vocabulary:
@@ -235,26 +238,26 @@ lessons:
     targets:
     - W-177
     type: observe
-  - focus: Sort the printed day and lynx labels under Ends in ь. Put the familiar rice, father, mother and
-      milk labels under Other ending. Work one example of each group before the independent sort. Reveal
-      the final letters in Check.
+  - focus: 'Show three separate English meaning cues for day, cat and father. Ask the learner to write each
+      full Ukrainian label from its cue. Show the written ending guide beside the cues: a soft final consonant
+      on the day card, a hard final consonant on the cat card, and a final vowel on the father card. Do not
+      supply letter tiles, a finished Ukrainian label or audio. The only model answers are the three taught
+      labels. After the response, show the full word and explain the final sign or the ending without a sign.'
     id: a3
     learner_reads: []
     placement: workbook
     targets:
     - W-076
-    - W-178
-    - W-177
+    - W-203
     - W-101
-    - W-081
-    - W-323
-    type: group-sort
+    type: translate
+    item_kinds: []
   - focus: 'Show four meaning cues for day, rice, cat and father. Show the start of each label with a sign slot
       at the end. Keep the same two choices on every card: add ь or leave the slot empty. Give the printed ending
       cue for each: soft final consonant for day, hard final consonant for rice and cat, and final vowel for
-      father. Work the rice and lynx contrast first with the complete words in the lesson. For the four new
-      cards, have the learner use each cue to choose independently and write the complete word. Show the four
-      full spellings and explain the final sign after writing, in Check. Keep the exercise in print.'
+      father. Work the rice and lynx contrast first with the complete words in the lesson. For the four cards,
+      have the learner use each cue to choose independently and write the complete word. Show the four full
+      spellings and explain the final sign after writing, in Check. Keep the exercise in print.'
     id: a4
     learner_reads: []
     placement: workbook
@@ -265,10 +268,10 @@ lessons:
     - W-101
     type: observe
     practice:
-    - guided: true
-    - guided: true
-    - guided: true
-    - guided: true
+    - {}
+    - {}
+    - {}
+    - {}
   consolidation:
   - a3
   - a4
@@ -339,8 +342,9 @@ lessons:
       two existing label clips and the publisher’s soft-sign model are optional. Work the finished daytime
       greeting and point to ь after its last consonant. Model adding ь after н in the standalone day
       label. Show the same two choices for a familiar label that already ends with a vowel. Leave its gap
-      empty. Keep the two choices available for each later card. Point to the single vowel at the end of
-      the earlier colour model after showing both kinds of consonant ending.
+      empty. Keep the two choices available for each later card. Compare the soft н in the earlier colour
+      word with the soft final н in the day label. In the colour word, є shows the soft consonant and the
+      vowel [е]. In the day label, ь shows the soft consonant at the end and adds no sound.
     uses:
       grammar: []
       vocabulary:
@@ -562,4 +566,4 @@ sequence: 3
 slug: special-signs
 subtitle: Read Є and Ї, the soft sign and the apostrophe
 title: Read letters and spelling signs
-version: '16.0'
+version: '17.0'

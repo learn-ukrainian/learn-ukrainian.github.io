@@ -3,22 +3,25 @@ module: stress-and-melody
 level: a1
 sequence: 4
 slug: stress-and-melody
-version: '4.0'
+version: '5.0'
 title: Read familiar words and exchanges
 subtitle: Recorded examples, printed labels and punctuation
-overview_en: Read familiar family and cafe labels. Match a written question or statement to a situation.
-  Put the lines of a short exchange in order and write a reply.
-focus: Use familiar print to read labels and take a turn in a brief exchange.
+overview_en: Find the stress mark on мама, тато and молоко. Read Це мама. and Це мама? and notice the
+  difference in print. Put Привіт!, Як справи? and Дуже добре! in order. Choose a greeting and write your
+  own checking question.
+focus: Read a stress mark in a familiar word. Use punctuation and a greeting to take a written turn.
 objectives:
-- Match a familiar printed label to its meaning.
-- Distinguish a written question from a statement using its punctuation.
-- Read and respond to a familiar greeting and check-in.
+- Recognise which vowel carries the visible stress mark in a familiar printed label.
+- Use a full stop, question mark or exclamation mark with a worked written example.
+- Choose a greeting for the person on a card and write a short checking question.
 connects_to:
 - who-am-i
 prerequisites:
 - special-signs
 register: Bilingual support beside each model, instruction, option and explanation.
 changelog:
+- '5.0 (2026-12-09), #8397: Read visible stress marks, use credited check-in examples, and choose a greeting
+  and question for a new situation.'
 - '4.0 (2026-12-09), #8397: Write the missing turns in a new chat card before transferring a written question
   to the photo recap.'
 - '3.0 (2026-12-09), #8397: Retain the module as a short reading bridge. Model sound by example and use written
@@ -35,9 +38,9 @@ lessons:
   slug: hear-the-strong-syllable
   title: Read familiar labels
   kind: teach
-  job: Read familiar family and cafe labels and match them to the right card.
-  rationale: The labels can be read with the letters already taught. The exact recording and printed model
-    provide optional pronunciation support.
+  job: Find the printed stress mark in familiar labels and use it to read each label.
+  rationale: Contrasting a mark on the first vowel with a mark on the last vowel makes the cue useful
+    beyond one word.
   inventory:
     grammar: []
     vocabulary:
@@ -50,12 +53,15 @@ lessons:
       recycled:
       - W-081
       - W-101
+      - W-323
   steps:
   - id: s1
     kind: teach
-    teach: Show four familiar labels for mother, father, sister and coffee with their meaning cues. Point
-      to the printed form as you show how to read the first label. Show the familiar printed stress marks
-      beside the exact recordings. Offer one listen and an optional echo for each model.
+    teach: Start with the exact recordings of мама and молоко and show both written models. Put a finger
+      under ма in мама and under ко at the end of молоко. The short mark over a vowel shows the syllable
+      with more emphasis. Use its visible place in both models. Work тато as one more first-vowel example.
+      Play the exact coffee and sister recordings with their printed meanings as two optional examples.
+      Learners can echo what they hear. Keep the accent visible during the independent reading task.
     introduces:
       grammar: []
       letters: []
@@ -65,14 +71,15 @@ lessons:
       vocabulary:
       - W-081
       - W-101
+      - W-323
     evidence:
     - S-101
     - T-103
     - V-139
     - V-140
-    - V-472
-    - V-475
+    - V-408
     - V-403
+    - V-475
     practice:
     - a1
     needs: []
@@ -83,13 +90,12 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Follow each printed label while playing its exact recording. Compare the printed form and
-      meaning cue, and try an optional echo.
+    focus: Follow three familiar labels in print, point to each marked vowel and compare its position with
+      the worked word. The three recordings are optional.
     targets:
     - W-081
-    - W-206
     - W-101
-    - W-151
+    - W-323
     learner_reads: []
     practice:
     - host:
@@ -98,47 +104,64 @@ lessons:
       guided: true
     - host:
         kind: video
-        ref: V-475
-      guided: true
-    - host:
-        kind: video
         ref: V-140
       guided: true
     - host:
         kind: video
-        ref: V-472
+        ref: V-408
       guided: true
   - id: a2
-    type: match-up
+    type: quiz
     placement: workbook
-    focus: Match each of four printed labels to its English meaning. Begin with the printed labels and
-      show playback after Check as optional review.
+    focus: Keep the engine-marked spellings visible on all option cards. In the first two items choose the
+      word whose mark is over its first vowel. In the third choose the word whose mark is over its last
+      vowel. Explain the visible location in Check. Keep the work entirely in print.
     targets:
     - W-081
     - W-101
-    - W-151
-    - W-206
+    - W-323
     learner_reads: []
+    item_kinds:
+    - kind: vocabulary
+      options_from: words
+      target_record: W-081
+      option_records:
+      - W-081
+      - W-323
+    - kind: vocabulary
+      options_from: words
+      target_record: W-101
+      option_records:
+      - W-323
+      - W-101
+    - kind: vocabulary
+      options_from: words
+      target_record: W-323
+      option_records:
+      - W-101
+      - W-323
+      - W-081
   - id: a3
     type: observe
     placement: workbook
-    focus: Choose two written labels for a photo album or a cafe card. Copy each next to the right cue
-      before opening Check. Compare the order of the letters.
+    focus: Write a family photo label and a shopping label on two cards. Use the meaning cues for father
+      and milk. Keep the marked reference spellings visible, then compare the vowel marked in each copy
+      with Check.
     targets:
-    - W-206
-    - W-081
+    - W-101
+    - W-323
     learner_reads: []
   videos:
   - evidence: V-139
-    use: Play this credited model in its planned row.
+    use: Hear the first-syllable stress in the label for mother.
   - evidence: V-140
-    use: Play this credited model in its planned row.
-  - evidence: V-472
-    use: Play this credited model in its planned row.
-  - evidence: V-475
-    use: Play this credited model in its planned row.
+    use: Hear the first-syllable stress in the label for father.
+  - evidence: V-408
+    use: Hear the final-syllable stress in the label for milk.
   - evidence: V-403
-    use: Listen to the complete coffee label and follow it in print.
+    use: Hear the first-syllable stress in the optional coffee example.
+  - evidence: V-475
+    use: Hear the final-syllable stress in the optional sister example.
   practice:
     vocabulary: core
     stress: []
@@ -148,15 +171,13 @@ lessons:
   title: Say it or ask it in print
   kind: teach
   job: Read the same words as a written statement and a written question.
-  rationale: One cafe pair makes the written difference visible. Familiar object labels let the learner
-    transfer the punctuation choice to a new pair.
+  rationale: One photo pair makes the written difference visible. A new picture lets the learner use both
+    final marks on a second pair.
   inventory:
     grammar: []
     vocabulary:
       core: []
-      incidental:
-      - lemma: кава
-        evidence: W-151
+      incidental: []
       recycled:
       - W-286
       - W-081
@@ -164,9 +185,10 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Read Це кава. as the server’s label and Це кава? as the guest checking the drink. Point to the
-      full stop and the question mark. Then show a written model where a peer identifies the mother in a
-      photo. Copy a new written question about the father from the same labelled photo.
+    teach: Play the credited portrait question and answer as examples. Read Це мама. as someone
+      identifying a person in a photo and Це мама? as someone checking. Point to the full stop and the
+      question mark. Then show a written model of the same exchange using the father picture. Work one
+      written match before the learner tries a different card.
     introduces:
       grammar: []
       letters: []
@@ -192,10 +214,10 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Point to the printed line that fits the person checking the drink. Then point to the printed
-      line that labels it. Compare the final marks with the displayed models.
+    focus: Point to the printed mother line that fits the person checking the photo. Then point to the
+      line that identifies her. Compare the final marks.
     targets:
-    - W-151
+    - W-081
     - W-286
     learner_reads: []
     practice:
@@ -204,31 +226,29 @@ lessons:
   - id: a2
     type: match-up
     placement: workbook
-    focus: Match four short printed lines, a coffee statement and question and a mother statement and
-      question, to written cues that say whether the speaker is identifying or checking. Keep the final
-      marks visible.
+    focus: Match four short printed lines to their written cues. One person is checking the mother photo
+      and another identifies her. Do the same for the father photo. Keep the final marks visible.
     targets:
-    - W-151
-    - W-286
     - W-081
+    - W-286
+    - W-101
     learner_reads: []
   - id: a3
-    type: observe
+    type: translate
     placement: workbook
-    focus: Label the father in a photo with a written statement. On the second line write the matching
-      checking question. Open Check after placing punctuation on both lines.
+    focus: Write two lines about the father in a new photo. In one cue the person is checking who it is.
+      In the other the person knows who it is. Use the same worked words with the correct final mark and
+      Check both whole lines.
     targets:
     - W-286
     - W-101
     learner_reads: []
-    practice:
-    - guided: true
-    - guided: true
+    item_kinds: []
   videos:
   - evidence: V-404
-    use: Listen to one short identification question.
+    use: Listen to the portrait question from the workbook.
   - evidence: V-405
-    use: Listen to a short model answer.
+    use: Listen to the recorded answer identifying the person.
   practice:
     vocabulary: core
     stress: []
@@ -238,30 +258,29 @@ lessons:
   title: Finish a short written exchange
   kind: teach
   job: Put a greeting, check-in and reply in order and complete a new written exchange.
-  rationale: The learner can reuse the familiar greeting and check-in, then transfer the punctuation
-    choice to an object in a different setting.
+  rationale: Order a known check-in and then use the previously taught greeting and checking patterns for
+    a different person and setting.
   inventory:
     grammar: []
     vocabulary:
       core: []
-      incidental:
-      - evidence: W-053
-        lemma: а
-      - lemma: кава
-        evidence: W-151
+      incidental: []
       recycled:
       - W-074
       - W-326
       - W-327
       - W-286
-      - W-101
+      - W-287
+      - W-323
   steps:
   - id: s1
     kind: teach
-    teach: Read Привіт!, Як справи? and Дуже добре! as three turns between peers. Identify the turn that
-      asks a question and the turn that answers it. Read the cafe label and the checking question from the
-      last lesson. Show the question mark and full stop before the learner writes a line for a new
-      setting.
+    teach: 'Play the three credited short turns in their order: Привіт!, Як справи? and Дуже добре!. Follow
+      the same three lines in print. Offer an echo. Point to the exclamation mark on the warm reply. Compare
+      it with the same words written with a full stop as a straightforward reply. Compare Привіт! for a peer
+      with Добрий день! for an unfamiliar adult. Show one checking question about whether an unfamiliar item
+      is what the label requested. Use the known pointing frame and the question mark. Offer the two free episodes
+      as optional related listening.'
     introduces:
       grammar: []
       letters: []
@@ -273,11 +292,16 @@ lessons:
       - W-326
       - W-327
       - W-286
-      - W-101
+      - W-287
+      - W-323
     evidence:
     - S-102
     - T-104
     - T-105
+    - V-409
+    - V-410
+    - V-411
+    - V-412
     - V-406
     - V-407
     practice:
@@ -285,8 +309,7 @@ lessons:
     needs: []
   - id: s2
     kind: recap
-    teach: Read a fresh written exchange and choose an appropriate reply. Finish with punctuation
-      appropriate to the line you add.
+    teach: Use the earlier greeting choices and the written checking pattern in one new situation.
     introduces:
       grammar: []
       letters: []
@@ -294,11 +317,10 @@ lessons:
     uses:
       grammar: []
       vocabulary:
-      - W-101
       - W-074
-      - W-326
-      - W-327
+      - W-287
       - W-286
+      - W-323
     evidence:
     - S-102
     practice: []
@@ -306,15 +328,15 @@ lessons:
     task:
       id: finish-an-exchange-on-a-card
       action: read_and_use
-      context_en: A peer sends a short check-in and an unfamiliar family photo. The father is labelled on
-        the photo.
-      instruction_en: Read the greeting and check-in. Write the familiar positive reply. Then read the
-        father label on the photo and write the checking question asking whether the picture shows the
-        person named on the label. Open Check after writing both lines.
+      context_en: At a cafe, a server you have never met brings an unlabelled drink. Your order card says
+        milk.
+      instruction_en: Write the greeting that fits an unfamiliar adult. Then ask in writing whether the
+        drink is milk. Use the whole pointing pattern and its written question mark. Compare both lines
+        with Check.
       response_mode: written
       success_criteria_en:
-      - Your first line replies to the check-in.
-      - Your next line checks whether the photo shows the named person and ends with a question mark.
+      - The greeting addresses an unfamiliar adult.
+      - The second line asks whether the drink is milk and ends with a question mark.
       learner_reads: []
   consolidation:
   - a2
@@ -323,43 +345,58 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Read the greeting, check-in and response in order. Point to the question mark and find the
-      reply under it.
+    focus: Read the greeting, check-in and response in order. Replay any of the three exact recordings to
+      follow the same words. Point to the final mark on the question and on its warm reply.
     targets:
     - W-074
     - W-326
     - W-327
     learner_reads: []
     practice:
-    - guided: true
-    - guided: true
-    - guided: true
+    - host:
+        kind: video
+        ref: V-409
+      guided: true
+    - host:
+        kind: video
+        ref: V-410
+      guided: true
+    - host:
+        kind: video
+        ref: V-411
+      guided: true
   - id: a2
     type: order
     placement: workbook
-    focus: 'Order the four printed lines as a short cafe exchange: greeting, check-in, reply and the statement
-      naming the drink. Give the check after the full order.'
+    focus: 'Order just the three printed turns of the check-in between peers. Begin with the greeting, then
+      the question and the reply. Reveal the completed check-in after ordering.'
     targets:
     - W-074
     - W-326
     - W-327
-    - W-286
-    - W-151
     learner_reads: []
   - id: a3
     type: observe
     placement: workbook
-    focus: Show a new peer chat card with the check-in visible and two blank lines. Write the greeting
-      before the question and the familiar positive reply after it. Open Check once both lines are
-      written.
+    focus: Show two new reply cards with the final mark blank. On one card the speaker asks how a peer is
+      doing. On the other the speaker replies warmly that they are doing well. Write each line with the
+      mark that fits. Check both written marks afterward.
     targets:
-    - W-074
+    - W-326
     - W-327
     learner_reads: []
     practice:
     - guided: true
     - guided: true
   videos:
+  - evidence: V-409
+    use: Hear the greeting that starts the check-in between peers.
+  - evidence: V-410
+    use: Hear the short check-in question as a whole.
+  - evidence: V-411
+    use: Hear the warm reply to the check-in.
+  - evidence: V-412
+    use: Hear the greeting that suits an unfamiliar adult.
   - evidence: V-406
     use: Optional Resources. Informal greeting and check-in in Ukrainian Lessons episode 1.
   - evidence: V-407

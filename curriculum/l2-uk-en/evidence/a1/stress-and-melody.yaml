@@ -302,3 +302,82 @@ videos:
     author: Anna Ohoiko, Ukrainian Lessons
     url: https://www.ukrainianlessons.com/episode2/
   use: Optional Resources. Formal greetings and farewells in Ukrainian Lessons episode 2.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-food/
+  channel: Ukrainian Lessons (padded with silence)
+  checked:
+  id: V-408
+  models:
+    letters: []
+    segment: 0–0.674580
+    words:
+    - W-323
+  url: /audio/a1/sounds-letters-and-hello/milk.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/51_moloko.mp3.
+    Full-file SHA-256 e73115fb196690f0e54fb5052eaa8ed6f491bed918d9b44391141d0a71a0a8b8. Publisher page credit:
+    Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+  id: V-409
+  models:
+    letters: []
+    segment: 0–0.711678
+    words:
+    - W-074
+  url: /audio/a1/sounds-letters-and-hello/hello.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3.
+    Full-file SHA-256 9ad59ddaab7ee8360310eee4d8f9d3784ed71c54e6233be26550ce1943528a0b. Publisher page credit:
+    Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/
+  channel: Ukrainian Lessons
+  checked:
+  id: V-410
+  models:
+    letters: []
+    segment: 0–1.060000
+    words:
+    - W-326
+  title: How are you?
+  url: /audio/a1/sounds-letters-and-hello/check-in.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/5-yak-spravy.mp3,
+    source interval 0.62–1.68 s. Source SHA-256 3ad1bb4db079b41d1810452a7709068e94b8376d57498d2d5d1510da7f04c1cb.
+    Excerpt SHA-256 9c0d9f823fa5f2c7c57828923348b7c7460ec62a863d3c7cb8750b9564a7cb6c. Publisher page credit:
+    Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/
+  channel: Ukrainian Lessons
+  checked:
+  id: V-411
+  models:
+    letters: []
+    segment: 0–1.310000
+    words:
+    - W-327
+  title: Very well
+  url: /audio/a1/sounds-letters-and-hello/very-good.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/6-duzhe-dobre.mp3,
+    source interval 0.47–1.78 s. Source SHA-256 4e97f7acd5aa900d0a06c21236798e79eb670fd1882095294e89d857c5a08422.
+    Excerpt SHA-256 fe9e0f20d712c6982a61e79ed075808b68a8deef9f043773e7e9910e1b6d8004. Publisher page credit:
+    Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons (padded with silence)
+  checked:
+  id: V-412
+  models:
+    letters: []
+    segment: 0–1.278118
+    words:
+    - W-287
+  url: /audio/a1/sounds-letters-and-hello/good-day.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3.
+    Full-file SHA-256 7648d1def9d8e000922a493b83055bef5adf84f018f05299e6320e9d6d8f8e4b. Publisher page credit:
+    Anna Ohoiko.'

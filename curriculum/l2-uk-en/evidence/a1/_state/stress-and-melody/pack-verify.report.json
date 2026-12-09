@@ -9,7 +9,7 @@
     "texts_count": 5,
     "unsupported_open_count": 0,
     "unsupported_resolved_count": 3,
-    "videos_count": 11
+    "videos_count": 16
   },
   "errors": [],
   "kind": "pack-verify",
@@ -17,11 +17,11 @@
   "not_checked": [],
   "pack": {
     "path": "curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml",
-    "sha256": "a8e263bde77347537db12dd59848269b070aa9431c61d6510c7a395a4260e9d3"
+    "sha256": "b494ae1c0148394dadd95a1213dbac94f2d0a0663d037527c42040ba1123da66"
   },
   "pack_lock": {
     "path": "curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml.lock",
-    "sha256": "216bb491f208948a2fcf4742b121f6383a9020f1bf26dcf5c7879940d50a8670"
+    "sha256": "33d6a60dff86deb7e7b88049cb3dc75d9d0f3e01e018cc92f892e0d7faf07fb4"
   },
   "report_schema": 1,
   "reports": [],
