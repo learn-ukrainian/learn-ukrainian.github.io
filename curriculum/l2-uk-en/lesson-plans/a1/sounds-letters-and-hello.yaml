@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 1
 slug: sounds-letters-and-hello
-version: '46.0'
+version: '47.0'
 title: Ukrainian sounds and first greetings
 subtitle: Everyday greetings, three sets of letters, and short labels
 focus: A first spoken exchange, the first nine letters, a name exchange, and short labels.
@@ -22,6 +22,7 @@ overview_en: Hear greetings for morning, daytime and evening, a friendly check-i
   Match А, М, О, Т, К, Л, И, І and П to their sounds. Read the labels for mom, dad, milk and cat. Compare the
   cat and whale recordings to hear the middle vowels. Ask someone their name and give your own.
 changelog:
+- '47.0 (2026-12-09), #8397: Score choices from print and keep the recordings for guided practice.'
 - '46.0 (2026-12-09), #8397: Restore Anna Ohoiko’s optional video links for the letters this module introduces.'
 - 45.0 (2026-12-08) binds whole greetings, varies letter and word practice, and gives the recap a real labelling
   task.
@@ -182,69 +183,52 @@ lessons:
     - W-074
     learner_reads: []
   - id: a2
-    type: quiz
+    type: observe
     placement: inline
-    focus: Play the clips and choose what you would say after a friend asks about you. Name the function of each
-      line in English feedback after selection.
+    focus: Read the situation before trying the reply to a friend aloud. Play the credited recording to
+      compare. Keep the guidance in English and practise without a score.
     targets:
     - W-327
     learner_reads: []
-    item_kinds:
-    - kind: listening
-      options_from: clips
-      target_record: W-327
-      option_records:
-      - V-105
-      - V-136
-      - V-120
+    practice:
+    - host:
+        kind: video
+        ref: V-136
+      guided: true
   - id: a3
-    type: quiz
+    type: observe
     placement: workbook
-    focus: Choose the spoken line that fits each of five moments. You want to ask how a friend is after saying
-      hello, end a call with a teacher, greet a friend who just arrived, respond when a friend asks how you are,
-      or say goodbye to a shopkeeper. After each choice, explain the cue in English.
+    focus: Read each of the five situations in order and try the line aloud. Ask how a friend is after
+      saying hello, end a call with a teacher, greet a friend who just arrived, respond when a friend
+      asks how you are, or say goodbye to a shopkeeper. Play the matching recording to compare each
+      line. Keep the guidance in English and practise without a score.
     targets:
     - W-326
     - W-290
     - W-074
     - W-327
     learner_reads: []
-    item_kinds:
-    - kind: listening
-      options_from: clips
-      target_record: W-326
-      option_records:
-      - V-136
-      - V-120
-      - V-135
-    - kind: listening
-      options_from: clips
-      target_record: W-290
-      option_records:
-      - V-120
-      - V-135
-      - V-105
-    - kind: listening
-      options_from: clips
-      target_record: W-074
-      option_records:
-      - V-136
-      - V-105
-      - V-135
-    - kind: listening
-      options_from: clips
-      target_record: W-327
-      option_records:
-      - V-135
-      - V-120
-      - V-136
-    - kind: listening
-      options_from: clips
-      target_record: W-290
-      option_records:
-      - V-105
-      - V-120
-      - V-135
+    practice:
+    - host:
+        kind: video
+        ref: V-135
+      guided: true
+    - host:
+        kind: video
+        ref: V-120
+      guided: true
+    - host:
+        kind: video
+        ref: V-105
+      guided: true
+    - host:
+        kind: video
+        ref: V-136
+      guided: true
+    - host:
+        kind: video
+        ref: V-120
+      guided: true
   - id: a4
     type: observe
     placement: workbook
@@ -261,8 +245,8 @@ lessons:
   - id: a5
     type: observe
     placement: workbook
-    focus: Rehearse the two turns of a friendly check-in. Try asking and then use Check to hear the question. On
-      the next row answer aloud and compare with the reply. Switch roles and put both turns together without reading.
+    focus: Use printed situation cues for the question and reply in a friendly check-in. Try each turn
+      aloud, then compare it with its guided recording. Switch roles and put both turns together.
     targets:
     - W-326
     - W-327
@@ -271,51 +255,42 @@ lessons:
     - host:
         kind: video
         ref: V-135
+      guided: true
     - host:
         kind: video
         ref: V-136
+      guided: true
     - {}
   - id: a6
-    type: quiz
+    type: observe
     placement: workbook
-    focus: Four audio choices. Choose what to say when a friend sits next to you at a club, you leave a counter
-      after being helped, you want to check in after greeting a friend at a bus stop, and a friend has just asked
-      how you are. Give feedback on which person has the next turn and what that turn does.
+    focus: Read the four situations in order. A friend sits next to you at a club, you leave a counter
+      after being helped, you want to check in after greeting a friend at a bus stop, and a friend has
+      just asked how you are. Say each next turn and play the matching recording to compare. Keep the
+      guidance in English and practise without a score.
     targets:
     - W-074
     - W-290
     - W-326
     - W-327
     learner_reads: []
-    item_kinds:
-    - kind: listening
-      options_from: clips
-      target_record: W-074
-      option_records:
-      - V-120
-      - V-105
-      - V-136
-    - kind: listening
-      options_from: clips
-      target_record: W-290
-      option_records:
-      - V-135
-      - V-136
-      - V-120
-    - kind: listening
-      options_from: clips
-      target_record: W-326
-      option_records:
-      - V-135
-      - V-120
-      - V-105
-    - kind: listening
-      options_from: clips
-      target_record: W-327
-      option_records:
-      - V-120
-      - V-136
-      - V-135
+    practice:
+    - host:
+        kind: video
+        ref: V-105
+      guided: true
+    - host:
+        kind: video
+        ref: V-120
+      guided: true
+    - host:
+        kind: video
+        ref: V-135
+      guided: true
+    - host:
+        kind: video
+        ref: V-136
+      guided: true
   videos:
   - evidence: V-105
     use: Model the friendly opening by ear.
@@ -415,37 +390,28 @@ lessons:
   - id: a2
     type: quiz
     placement: inline
-    focus: Three sound-to-capital questions. Use the same stem for all three and the first sound of the example word
-      after its letter name.
+    focus: Use printed small letters as cues and choose the matching capitals in the declared order. The
+      three recordings are optional models.
     targets: []
     learner_reads: []
     item_kinds:
-    - kind: listening
+    - kind: letter
       options_from: letters
-      target_record: М
-      host:
-        kind: video
-        ref: V-124
+      target_record: V-124
       option_records:
       - А
       - О
       - М
-    - kind: listening
+    - kind: letter
       options_from: letters
-      target_record: А
-      host:
-        kind: video
-        ref: V-121
+      target_record: V-121
       option_records:
       - М
       - А
       - О
-    - kind: listening
+    - kind: letter
       options_from: letters
-      target_record: О
-      host:
-        kind: video
-        ref: V-127
+      target_record: V-127
       option_records:
       - О
       - М
@@ -459,67 +425,53 @@ lessons:
     - W-081
     learner_reads: []
   - id: a4
-    type: quiz
+    type: observe
     placement: workbook
-    focus: Three sound-to-print questions. Hear the example-word opening and choose its small letter from the same
-      three options.
+    focus: Read the printed capital, then write its small form. Open Check to compare the small letter.
+      The three recordings are optional models.
     targets: []
     learner_reads: []
-    item_kinds:
-    - kind: listening
-      options_from: letters
-      target_record: а
-      host:
+    practice:
+    - host:
         kind: video
         ref: V-121
-      option_records:
-      - м
-      - а
-      - о
-    - kind: listening
-      options_from: letters
-      target_record: о
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-127
-      option_records:
-      - о
-      - а
-      - м
-    - kind: listening
-      options_from: letters
-      target_record: м
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-124
-      option_records:
-      - а
-      - м
-      - о
+      guided: true
   - id: a5
     type: observe
     placement: workbook
-    focus: Play the three numbered recordings and write the corresponding capital and small shapes together. Use
-      the declared order and reveal each handwritten pair only after the learner opens Check. Practise reading the
-      complete word in the next exercise.
+    focus: Show a printed letter before each response. Write both cases, then open Check to compare the
+      handwritten pair. The three recordings are guided models. Practise reading the complete word in
+      the next exercise.
     practice:
     - host:
         kind: video
         ref: V-127
+      guided: true
     - host:
         kind: video
         ref: V-121
+      guided: true
     - host:
         kind: video
         ref: V-124
+      guided: true
     targets: []
     learner_reads: []
   - id: a6
     type: observe
     placement: workbook
-    focus: Read the whole family label from print. Point to the two matching pairs of letters and read each pair.
-      If the two pairs sound different, find the mismatch and read the complete label again. Then play the whole-word
-      model to check.
+    focus: Keep the complete family label and its English gloss visible before the exercise. Read the
+      label from print. Point to the two matching pairs of letters and read each pair. If they sound
+      different, find the mismatch and read the complete label again. Then play the whole-word model to
+      check.
     targets:
     - W-081
     learner_reads: []
@@ -537,15 +489,19 @@ lessons:
     - host:
         kind: video
         ref: V-121
+      guided: true
     - host:
         kind: video
         ref: V-124
+      guided: true
     - host:
         kind: video
         ref: V-127
+      guided: true
     - host:
         kind: video
         ref: V-139
+      guided: true
     targets:
     - W-081
     learner_reads: []
@@ -674,37 +630,28 @@ lessons:
   - id: a2
     type: quiz
     placement: inline
-    focus: Choose the letter matching the start of the example word after the letter name. Phrase all three questions
-      the same way.
+    focus: Use printed small letters as cues and choose the matching capitals in the declared order. The
+      three recordings are optional models.
     targets: []
     learner_reads: []
     item_kinds:
-    - kind: listening
+    - kind: letter
       options_from: letters
-      target_record: Л
-      host:
-        kind: video
-        ref: V-138
+      target_record: V-138
       option_records:
       - Т
       - К
       - Л
-    - kind: listening
+    - kind: letter
       options_from: letters
-      target_record: Т
-      host:
-        kind: video
-        ref: V-128
+      target_record: V-128
       option_records:
       - К
       - Т
       - Л
-    - kind: listening
+    - kind: letter
       options_from: letters
-      target_record: К
-      host:
-        kind: video
-        ref: V-137
+      target_record: V-137
       option_records:
       - К
       - Л
@@ -722,46 +669,48 @@ lessons:
   - id: a4
     type: quiz
     placement: workbook
-    focus: Hear each of the two family labels and choose its meaning from the same two choices. Explain the meaning
-      after selection.
+    focus: Read the English meaning in each cue and choose the matching printed family label from the
+      two choices. Explain the meaning after selection. The corresponding recordings are optional
+      models.
     targets:
     - W-081
     - W-101
     learner_reads: []
+    options:
+    - мама
+    - тато
     item_kinds:
-    - kind: listening
-      options_from: glosses
+    - kind: vocabulary
+      options_from: words
       target_record: W-081
-      host:
-        kind: video
-        ref: V-139
       option_records:
       - W-081
       - W-101
-    - kind: listening
-      options_from: glosses
+    - kind: vocabulary
+      options_from: words
       target_record: W-101
-      host:
-        kind: video
-        ref: V-140
       option_records:
       - W-081
       - W-101
   - id: a5
     type: observe
     placement: workbook
-    focus: Play each numbered clip and listen for the first sound in the example word. Write both cases of its letter
-      before opening Check. In the label exercise, use print to read and choose the label that fits a new scene.
+    focus: Show a printed letter before each response. Write both cases, then open Check to compare the
+      pair. The three recordings are guided models. In the label exercise, read and choose the printed
+      label that fits a new scene.
     practice:
     - host:
         kind: video
         ref: V-137
+      guided: true
     - host:
         kind: video
         ref: V-128
+      guided: true
     - host:
         kind: video
         ref: V-138
+      guided: true
     targets: []
     learner_reads: []
   - id: a6
@@ -806,15 +755,19 @@ lessons:
     - host:
         kind: video
         ref: V-140
+      guided: true
     - host:
         kind: video
         ref: V-141
+      guided: true
     - host:
         kind: video
         ref: V-140
+      guided: true
     - host:
         kind: video
         ref: V-141
+      guided: true
     targets:
     - W-101
     - W-323
@@ -937,83 +890,63 @@ lessons:
   - id: a2
     type: quiz
     placement: inline
-    focus: Give the same neutral consonant frame in both prompts. The answer is the middle letter heard in the clip.
-      Put the complete label only in feedback.
+    focus: Use the two complete worked labels as printed cues and choose the capital matching each
+      middle letter. Explain the middle-letter contrast after selection. The whale and cat recordings
+      are optional models.
     targets: []
     learner_reads: []
     item_kinds:
-    - kind: listening
+    - kind: letter
       options_from: letters
-      target_record: И
-      host:
-        kind: video
-        ref: V-143
+      target_record: V-143
       option_records:
       - И
       - І
-    - kind: listening
+    - kind: letter
       options_from: letters
-      target_record: І
-      host:
-        kind: video
-        ref: V-142
+      target_record: V-142
       option_records:
       - И
       - І
   - id: a3
-    type: quiz
+    type: observe
     placement: workbook
-    focus: Hear the three letter models and choose each small form. Use the same three alternatives and the same
-      neutral cue.
+    focus: Read the printed capital, then write its small form. Open Check to compare the small letter.
+      The three recordings are optional models.
     targets: []
     learner_reads: []
-    item_kinds:
-    - kind: listening
-      options_from: letters
-      target_record: п
-      host:
+    practice:
+    - host:
         kind: video
         ref: V-131
-      option_records:
-      - и
-      - п
-      - і
-    - kind: listening
-      options_from: letters
-      target_record: і
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-122
-      option_records:
-      - і
-      - и
-      - п
-    - kind: listening
-      options_from: letters
-      target_record: и
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-126
-      option_records:
-      - п
-      - і
-      - и
+      guided: true
   - id: a4
     type: observe
     placement: workbook
-    focus: Play the three numbered recordings and write the corresponding capital and small shapes together. Use
-      the declared order and show each pair only after Check. The picture-label exercise practises reading the cat
+    focus: Show a printed letter before each response. Write both cases, then open Check to compare the
+      pair. The three recordings are guided models. The picture-label exercise practises reading the cat
       word.
     practice:
     - host:
         kind: video
         ref: V-126
+      guided: true
     - host:
         kind: video
         ref: V-131
+      guided: true
     - host:
         kind: video
         ref: V-122
+      guided: true
     targets: []
     learner_reads: []
   - id: a5
@@ -1065,15 +998,19 @@ lessons:
     - host:
         kind: video
         ref: V-122
+      guided: true
     - host:
         kind: video
         ref: V-126
+      guided: true
     - host:
         kind: video
         ref: V-131
+      guided: true
     - host:
         kind: video
         ref: V-142
+      guided: true
     targets:
     - W-203
     learner_reads: []
@@ -1205,9 +1142,11 @@ lessons:
     - host:
         kind: video
         ref: V-118
+      guided: true
     - host:
         kind: video
         ref: V-117
+      guided: true
   - id: a2
     type: observe
     placement: inline
@@ -1227,46 +1166,28 @@ lessons:
         ref: V-144
       guided: true
   - id: a3
-    type: quiz
+    type: observe
     placement: workbook
-    focus: Play each recording and choose which greeting you heard. Use the same short cue and three
-      English choices in every row. Give the meaning in the feedback after selection.
+    focus: Read the English meaning of each greeting in order and try saying the greeting aloud. Play
+      the matching recording to compare. Keep the guidance in English and practise without a score.
     targets:
     - W-288
     - W-287
     - W-289
     learner_reads: []
-    item_kinds:
-    - kind: listening
-      options_from: glosses
-      target_record: W-289
-      option_records:
-      - W-288
-      - W-287
-      - W-289
-      host:
+    practice:
+    - host:
         kind: video
         ref: V-119
-    - kind: listening
-      options_from: glosses
-      target_record: W-287
-      option_records:
-      - W-288
-      - W-287
-      - W-289
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-117
-    - kind: listening
-      options_from: glosses
-      target_record: W-288
-      option_records:
-      - W-288
-      - W-287
-      - W-289
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-118
+      guided: true
   - id: a4
     type: observe
     placement: workbook
@@ -1300,43 +1221,34 @@ lessons:
         ref: V-145
       guided: true
   - id: a5
-    type: quiz
+    type: observe
     placement: workbook
-    focus: Choose the greeting for each first meeting. The three peers arrive just before a morning class, just
-      after lunch, and for an evening class, in that order. Play all three audio choices under neutral labels. After
-      the answer, explain the time cue.
+    focus: Read the three situations in order. Meet a peer before morning class, just after lunch, and
+      for evening class. Say the greeting that fits each time and play the matching recording to
+      compare. Keep the guidance in English and practise without a score.
     targets:
     - W-288
     - W-287
     - W-289
     learner_reads: []
-    item_kinds:
-    - kind: listening
-      options_from: clips
-      target_record: W-288
-      option_records:
-      - V-117
-      - V-118
-      - V-119
-    - kind: listening
-      options_from: clips
-      target_record: W-287
-      option_records:
-      - V-117
-      - V-118
-      - V-119
-    - kind: listening
-      options_from: clips
-      target_record: W-289
-      option_records:
-      - V-117
-      - V-118
-      - V-119
+    practice:
+    - host:
+        kind: video
+        ref: V-118
+      guided: true
+    - host:
+        kind: video
+        ref: V-117
+      guided: true
+    - host:
+        kind: video
+        ref: V-119
+      guided: true
   - id: a6
     type: observe
     placement: workbook
-    focus: Use four numbered rows. In every row, play the recording, write the word, then press Check to compare
-      letters. Give no word, gloss or letter before playback and keep each written model behind Check.
+    focus: Use four numbered listen-and-repeat rows. Play each credited word and echo it aloud. Use
+      Check to compare with the written model.
     targets:
     - W-081
     - W-101
@@ -1347,15 +1259,19 @@ lessons:
     - host:
         kind: video
         ref: V-139
+      guided: true
     - host:
         kind: video
         ref: V-140
+      guided: true
     - host:
         kind: video
         ref: V-141
+      guided: true
     - host:
         kind: video
         ref: V-142
+      guided: true
   videos:
   - evidence: V-118
     use: Model the morning greeting.
@@ -1503,43 +1419,45 @@ lessons:
     - host:
         kind: video
         ref: V-105
+      guided: true
     - host:
         kind: video
         ref: V-117
+      guided: true
     - host:
         kind: video
         ref: V-136
+      guided: true
     - host:
         kind: video
         ref: V-145
+      guided: true
     - host:
         kind: video
         ref: V-120
+      guided: true
   - id: a2
     type: quiz
     placement: inline
-    focus: Listen to the two family labels and choose what each names. Use the same two meanings and matching credits.
-      Explain the answer after selection.
+    focus: Read each English meaning and choose the matching printed family label. Explain the answer
+      after selection. The two credited recordings are optional models.
     targets:
     - W-081
     - W-101
     learner_reads: []
+    options:
+    - мама
+    - тато
     item_kinds:
-    - kind: listening
-      options_from: glosses
+    - kind: vocabulary
+      options_from: words
       target_record: W-101
-      host:
-        kind: video
-        ref: V-140
       option_records:
       - W-081
       - W-101
-    - kind: listening
-      options_from: glosses
+    - kind: vocabulary
+      options_from: words
       target_record: W-081
-      host:
-        kind: video
-        ref: V-139
       option_records:
       - W-081
       - W-101
@@ -1561,18 +1479,23 @@ lessons:
     - host:
         kind: video
         ref: V-105
+      guided: true
     - host:
         kind: video
         ref: V-135
+      guided: true
     - host:
         kind: video
         ref: V-136
+      guided: true
     - host:
         kind: video
         ref: V-145
+      guided: true
     - host:
         kind: video
         ref: V-144
+      guided: true
   - id: a4
     type: observe
     placement: inline
