@@ -303,13 +303,12 @@ jobs:
       # anonymous lookup there shares the runner's rate limit and failed deploy
       # run 48376166217. Hydrate here with the job's read-only token; Build Site
       # then finds every pinned file already hydrated and makes no API call.
+      # #13846: site/package.json `hydrate:release-assets` is the one list of
+      # release downloads, and `npm run hydrate` calls it; add new ones there.
       - name: Hydrate Atlas release assets (authenticated)
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          node ./scripts/hydrate-manifest.mjs
-          node ./scripts/hydrate-practice-deck.mjs
-          node ./scripts/hydrate-teacher-deck.mjs
+        run: npm run hydrate:release-assets
 
       # #5274: normal build leaves BUILD_ETYMOLOGY_ROUTES off (~296 MB). build:full
       # prerenders ~25k standalone etymology pages and blew the 1 GiB Pages budget.
