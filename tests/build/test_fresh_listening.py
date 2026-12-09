@@ -335,7 +335,7 @@ def test_scored_clip_title_hidden_on_resources():
     titles = [
         "Dictation answer", "Option answer", "Other option", "Guided model", "Duplicate title",
         "After-Check answer", "Feature host answer", "Recap object", "Legacy host answer", "Unused clip",
-        "Teaching model", "Warm-up video", "Comparison model",
+        "Teaching model", "Warm-up video", "Comparison model", "Letter answer",
     ]
     clips = []
     for number, title in enumerate(titles, 1):
@@ -349,6 +349,7 @@ def test_scored_clip_title_hidden_on_resources():
     clips[10]["models"] = {"letters": [], "words": ["W-11"], "segment": None}
     clips[7]["models"] = {"letters": [], "words": ["W-8"], "segment": None}
     clips[12]["models"] = {"letters": [], "words": ["W-13"], "segment": None}
+    clips[13]["models"] = {"letters": ["Ч"], "words": [], "segment": None}
     lesson = {
         "videos": [{"evidence": clip["id"]} for clip in clips],
         "activities": [
@@ -361,6 +362,8 @@ def test_scored_clip_title_hidden_on_resources():
             {"id": "a3", "type": "observe", "practice": [{"guided": True}, {"guided": True}]},
             {"id": "a4", "item_kinds": [
                 {"kind": "feature", "options_from": "syllable-counts", "host": {"kind": "video", "ref": "V-7"}},
+                # A letter item keys on its target clip's modelled letter; the clip is bound only as the target.
+                {"kind": "letter", "options_from": "letters", "target_record": "V-14", "option_records": ["Ч", "Ш"]},
             ]},
             {"id": "a5"},
         ],
@@ -382,15 +385,15 @@ def test_scored_clip_title_hidden_on_resources():
     entries = assemble.build_resursy_entries(lesson, pack, adapt_letters=set(), scored_urls=scored)
     rendered = format_resources_for_mdx({"audio": [entry for _, _, entry in entries]})
     # Resources numbers each entry by its citation order: step evidence (V-11, V-8, V-12, V-13), then the videos.
-    order = ["V-11", "V-8", "V-12", "V-13", "V-1", "V-2", "V-3", "V-4", "V-5", "V-6", "V-7", "V-9", "V-10"]
+    order = ["V-11", "V-8", "V-12", "V-13", "V-1", "V-2", "V-3", "V-4", "V-5", "V-6", "V-7", "V-9", "V-10", "V-14"]
     assert [rid for rid, _, _ in entries] == order
-    for number in (1, 2, 3, 5, 6, 7, 8, 9):
+    for number in (1, 2, 3, 5, 6, 7, 8, 9, 14):
         url = clips[number - 1]["url"]
         assert f'<a href={{"{url}"}}>№ {order.index(f"V-{number}") + 1}</a>' in rendered
         assert titles[number - 1] not in rendered
     for number in (4, 10, 11, 12, 13):
         assert f'<a href={{"/audio/a1/clip-{number}.mp3"}}>{titles[number - 1]}</a>' in rendered
-    assert rendered.count('<a href={"https://example.test/credits"}>Audio: Speaker, Audio publisher</a>') == 13
+    assert rendered.count('<a href={"https://example.test/credits"}>Audio: Speaker, Audio publisher</a>') == 14
 
     # The comparison clip and the legacy item host are bound only through the draft; the plan alone cannot name them.
     assert scored_listening_urls(lesson, pack) == scored - {clips[5]["url"], clips[8]["url"]}

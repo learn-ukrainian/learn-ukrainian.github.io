@@ -386,11 +386,13 @@ def scored_listening_urls(
 
     A clip is scored when a scored item on the page binds it:
     - the host of a practice row the plan does not mark as guided (a dictation);
-    - the host of any planned choice item, and every clip option of an ``options_from: clips`` item;
+    - every clip a choice item names, planned or declared in the draft: its host, its ``target_record``
+      (a letter item derives its key from that clip's ``models.letters``) and its ``option_records``;
     - the after-Check comparison clip of a hostless practice row, matched on the draft's example;
     - a clip cited by a step that carries a recap or checkpoint ``task`` whose ``models.words`` name a word
-      the step uses, since the task's answer may be that word;
-    - the host of a legacy choice item declared in the draft.
+      the step uses, since the task's answer may be that word.
+
+    Record ids that name no pack video (words, letters, images) drop out of the URL lookup.
     """
     refs: set[str] = set()
     videos_by_id = {
@@ -407,6 +409,11 @@ def scored_listening_urls(
         if host.get("kind") == "video":
             refs.add(host["ref"])
 
+    def add_item(item: dict[str, Any]) -> None:
+        add_host(item)
+        named = [item.get("target_record"), *(item.get("option_records") or [])]
+        refs.update(ref for ref in named if isinstance(ref, str))
+
     for activity in lesson.get("activities") or []:
         examples = draft_activities.get(activity.get("id"), {}).get("examples")
         for index, row in enumerate(activity.get("practice") or []):
@@ -418,9 +425,7 @@ def scored_listening_urls(
             elif row.get("guided") is not True:
                 add_host(row)
         for item in activity.get("item_kinds") or []:
-            add_host(item)
-            if item.get("options_from") == "clips":
-                refs.update(item["option_records"])
+            add_item(item)
 
     for step in lesson.get("steps") or []:
         if not isinstance(step, dict) or "task" not in step:
@@ -434,7 +439,7 @@ def scored_listening_urls(
     for activity in draft_activities.values():
         for item in activity.get("items") or []:
             if isinstance(item, dict):
-                add_host(item)
+                add_item(item)
 
     return {record["url"] for record in videos_by_id.values() if record["id"] in refs}
 
