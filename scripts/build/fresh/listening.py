@@ -44,6 +44,20 @@ def matching_model(target_ref: str | None, video: dict, words: dict) -> bool:
     return error is None
 
 
+def clip_models_text(video: dict, text: Any, words: dict) -> bool:
+    """Whether a clip's declared models say exactly this printed text (stress marks, case and punctuation aside)."""
+    vid = video.get("id")
+    models = video.get("models")
+    if not isinstance(vid, str) or not isinstance(models, dict) or not isinstance(text, str):
+        return False
+    wanted = _print_tokens(text)
+    for target in [*(models.get("words") or []), *(models.get("letters") or [])]:
+        value, error = model_target(target, vid, {"videos": [video]}, words) if isinstance(target, str) else (None, "")
+        if error is None and wanted and _print_tokens(str(value)) == wanted:
+            return True
+    return False
+
+
 def model_target(
     target_ref: str | None, video_ref: str, pack: dict[str, Any], words: dict[str, Any]
 ) -> tuple[str | None, str | None]:
@@ -170,7 +184,11 @@ def ear_taught_clip_words(
     pack: dict[str, Any] | None,
     words: dict[str, Any] | None,
 ) -> set[str]:
-    """Word IDs taught by ear through a cited clip whose models.words names them (video block or listening item)."""
+    """Word IDs taught by ear through a cited clip whose models.words names them.
+
+    The clip may be a video block, a bound listening item, or a clip bound to an observe practice row
+    (the plan's row host, or the draft's after-Check comparison clip on a hostless row).
+    """
     if not draft or not pack:
         return set()
     cited_videos = {
@@ -193,6 +211,15 @@ def ear_taught_clip_words(
         ):
             credited.add(target_rid)
 
+    def credit_modeled_words(ref: Any) -> None:
+        if not isinstance(ref, str) or ref not in cited_videos or ref not in videos_by_id:
+            return
+        models = videos_by_id[ref].get("models")
+        model_words = models.get("words") if isinstance(models, dict) else None
+        if isinstance(model_words, list):
+            for wid in model_words:
+                credit_from_clip(ref, wid)
+
     for step in draft.get("steps") or []:
         for block in step.get("blocks") or []:
             if not isinstance(block, dict) or block.get("kind") != "video":
@@ -204,11 +231,7 @@ def ear_taught_clip_words(
             if isinstance(target, str):
                 credit_from_clip(ref, target)
             else:
-                models = videos_by_id[ref].get("models")
-                model_words = models.get("words") if isinstance(models, dict) else None
-                if isinstance(model_words, list):
-                    for wid in model_words:
-                        credit_from_clip(ref, wid)
+                credit_modeled_words(ref)
 
     planned_acts = {
         act["id"]: act for act in lesson.get("activities") or [] if isinstance(act, dict) and isinstance(act.get("id"), str)
@@ -218,6 +241,15 @@ def ear_taught_clip_words(
             continue
         plan_act = planned_acts.get(act.get("id", "")) or {}
         typ = plan_act.get("type")
+        rows = plan_act.get("practice")
+        if typ == "observe" and isinstance(rows, list):
+            compare = act.get("compare")
+            for index, row in enumerate(rows):
+                host = row.get("host") if isinstance(row, dict) else None
+                if isinstance(host, dict) and host.get("kind") == "video":
+                    credit_modeled_words(host.get("ref"))
+                elif isinstance(compare, list) and index < len(compare):
+                    credit_modeled_words(compare[index])
         declarations = plan_act.get("item_kinds") or []
         raw_items = act.get("items") or []
         choice_items = (
@@ -438,8 +470,8 @@ def printed_listening_target(
     A clip-backed practice row is a dictation by default. Its model is the answer, hidden until
     Check, and nothing else on the same tab may print it. The plan may explicitly mark a row as
     guided practice, so it has no answer to protect. Only guided rows may show their credit before
-    Check. A listening quiz item prints its key among its options, so only its own question and
-    player label are checked. ``activity_jsx`` maps
+    Check; an after-Check comparison clip and its credit appear only with the model. A listening
+    quiz item prints its key among its options, so only its own question and player label are checked. ``activity_jsx`` maps
     each activity id to its component JSX as it stands in ``mdx``.
     """
     # Imported here: the page reader pulls in the MDX generator, which imports this module's users.
@@ -465,7 +497,7 @@ def printed_listening_target(
         for line, tag, props in placed.values()
         if tag == "Observe"
         for index, row in enumerate(props.get("practice") or [])
-        if isinstance(row, dict) and row.get("guided") is not True
+        if isinstance(row, dict) and (row.get("guided") is not True or row.get("afterCheck") is True)
     }
 
     for activity in lesson.get("activities") or []:

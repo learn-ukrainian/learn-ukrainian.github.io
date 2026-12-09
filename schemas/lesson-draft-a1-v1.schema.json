@@ -751,6 +751,13 @@
             }
           ]
         },
+        "compare": {
+          "anyOf": [
+            {
+              "$ref": "activities-a1.schema.json#/definitions/observe-a1/properties/compare"
+            }
+          ]
+        },
         "correctIndices": {
           "anyOf": [
             {
