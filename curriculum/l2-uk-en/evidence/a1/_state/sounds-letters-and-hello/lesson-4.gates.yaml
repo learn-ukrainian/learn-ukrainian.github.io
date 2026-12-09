@@ -136,7 +136,7 @@ checks:
         layer: null
         passed: true
         step: mdx_compile.1
-      - detail: page compiled with Astro MDX; all 11 JSON.parse(`…`) island prop(s) evaluate
+      - detail: page compiled with Astro MDX; all 12 JSON.parse(`…`) island prop(s) evaluate
         layer: null
         passed: true
         step: mdx_compile.2

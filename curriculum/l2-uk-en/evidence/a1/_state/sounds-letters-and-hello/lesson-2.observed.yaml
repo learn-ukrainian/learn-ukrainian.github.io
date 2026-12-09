@@ -13,14 +13,8 @@ records:
     tags: base
   - count_by_tab:
       resursy: 0
-      slovnyk: 0
-      urok: 0
-      vpravy: 2
-    tags: noun:anim:f:v_kly:short
-  - count_by_tab:
-      resursy: 0
       slovnyk: 1
-      urok: 2
+      urok: 1
       vpravy: 2
     tags: noun:anim:f:v_naz
   id: W-081

@@ -103,13 +103,13 @@ learner_state:
     W-074:
       lesson: 1
       position: 1
-    W-236:
-      lesson: 1
-      position: 1
-    W-279:
-      lesson: 1
-      position: 1
     W-290:
+      lesson: 1
+      position: 1
+    W-326:
+      lesson: 1
+      position: 1
+    W-327:
       lesson: 1
       position: 1
   cumulative_core_count: 4

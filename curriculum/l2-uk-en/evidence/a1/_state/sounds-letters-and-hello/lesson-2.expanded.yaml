@@ -10,15 +10,8 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: Each clip says the letter name first and an example word second. Listen for the first sound of the example word. Echo
-    just that sound, then look at the two shapes that write it.
-- activity: null
-  block: 2
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: 'The pointed '
+  text: Set out a pen and paper. In each recording, you hear the letter name first and then an example word. Listen for the
+    first sound of that word. Say that sound by itself, then look at the two ways to write its letter.
 - activity: null
   block: 2
   item: null
@@ -32,7 +25,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' is the capital. The rounded '
+  text: ' is the capital and '
 - activity: null
   block: 2
   item: null
@@ -46,14 +39,8 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' is the small letter. Let your jaw drop and keep your lips relaxed as you echo the sound.'
-- activity: null
-  block: 4
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: 'The capital '
+  text: ' is the small letter. Listen for the first sound of the example word. Let your jaw drop and hold that sound. Trace
+    both shapes on paper.'
 - activity: null
   block: 4
   item: null
@@ -67,7 +54,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' has a dip between its upright sides. The small '
+  text: ' is the capital and '
 - activity: null
   block: 4
   item: null
@@ -81,14 +68,8 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' keeps that shape at a smaller size. Bring your lips together and hum as you echo the sound.'
-- activity: null
-  block: 6
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: 'The capital '
+  text: ' is the small letter. Listen for the first sound of the example word. Close your lips and hum that sound. Trace both
+    shapes on paper.'
 - activity: null
   block: 6
   item: null
@@ -102,7 +83,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' and the small '
+  text: ' is the capital and '
 - activity: null
   block: 6
   item: null
@@ -116,21 +97,15 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' both have a round outline. Round your lips as you echo the sound.'
+  text: ' is the small letter. Listen for the first sound of the example word. Round your lips and hold that sound. Trace
+    both shapes on paper.'
 - activity: null
   block: video_lead_0
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Listen to the whole word once.
-- activity: null
-  block: 1
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: 'Read '
+  text: Play the whole word and tap once for each beat you hear.
 - activity: null
   block: 1
   item: null
@@ -144,32 +119,32 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' from left to right. Join the sounds of the first two letters in one beat. The next two letters make the same blend.
-    Now say both beats together.'
+  text: ' has four letters in two matching pairs. Start at the left. Begin the first pair with closed lips, then open your
+    mouth into the next sound in one beat. Say the second pair the same way, then join the two beats without a pause.'
 - activity: null
   block: 2
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Stress is the extra emphasis you hear on one beat. Replay the word and tap once for each beat, with a firmer tap on
-    the first. The mark over the first vowel shows where you hear that emphasis.
+  text: Listen again and notice how the first beat stands out. That stronger beat carries the stress. Tap a little more firmly
+    on the first beat as you say the whole word.
 - activity: null
   block: 3
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Copy the four small letters in order, two at a time. Cover the model, write the word from memory and say it in two
-    beats. Uncover the model and check the shape and order of each letter.
+  text: Copy the four small letters from left to right with no space between the pairs. Cover the model, write the word from
+    memory and say it in two beats. Uncover the model and compare the letters in order. Play the recording again to check
+    which beat you made stronger.
 - activity: a1
   block: instruction
   item: null
   role: instruction
   step: s1
   tab: urok
-  text: Get a pen and paper. Point to each capital and find its small form. Say the sound once, then copy both shapes side
-    by side.
+  text: For each capital, point to its matching small letter. Say the sound once, then copy both shapes side by side.
 - activity: a1
   block: letter_0_upper
   item: null
@@ -218,14 +193,14 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: Play each clip and listen for the first sound of its example word.
+  text: Play each clip. Wait for the example word and choose the capital for its first sound.
 - activity: a2
   block: prompt
   item: 0
   role: item_prompt
   step: s1
   tab: urok
-  text: Which capital letter matches the first sound of the example word?
+  text: Which capital matches the first sound of the example word?
 - activity: a2
   block: opt_0
   item: 0
@@ -253,35 +228,35 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: Replay the start and feel your lips meet as you echo the hum.
+  text: The example begins with a hum you can make with your lips together.
 - activity: a2
   block: option_why_0
   item: 0
   role: instruction
   step: s1
   tab: urok
-  text: The hum at the start rules out the sound made with an open mouth.
+  text: This letter goes with the open sound you make by dropping your jaw.
 - activity: a2
   block: option_why_1
   item: 0
   role: instruction
   step: s1
   tab: urok
-  text: The hum at the start rules out the sound made with rounded lips.
+  text: This letter goes with the sound you make with rounded lips.
 - activity: a2
   block: option_why_2
   item: 0
   role: instruction
   step: s1
   tab: urok
-  text: This capital matches the hum made with both lips together.
+  text: This letter matches the hum at the start of the example word.
 - activity: a2
   block: prompt
   item: 1
   role: item_prompt
   step: s1
   tab: urok
-  text: Which capital letter matches the first sound of the example word?
+  text: Which capital matches the first sound of the example word?
 - activity: a2
   block: opt_0
   item: 1
@@ -309,35 +284,35 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: Echo just the beginning and feel your jaw drop.
+  text: The example begins with the open sound you can hold with your jaw lowered.
 - activity: a2
   block: option_why_0
   item: 1
   role: instruction
   step: s1
   tab: urok
-  text: The open sound at the start rules out the hum made with closed lips.
+  text: This letter goes with a hum made with your lips closed.
 - activity: a2
   block: option_why_1
   item: 1
   role: instruction
   step: s1
   tab: urok
-  text: This capital matches the open sound made with relaxed lips.
+  text: This letter matches the open sound at the start of the example word.
 - activity: a2
   block: option_why_2
   item: 1
   role: instruction
   step: s1
   tab: urok
-  text: The relaxed lips rule out the sound made with rounded lips.
+  text: This letter goes with the sound you make with rounded lips.
 - activity: a2
   block: prompt
   item: 2
   role: item_prompt
   step: s1
   tab: urok
-  text: Which capital letter matches the first sound of the example word?
+  text: Which capital matches the first sound of the example word?
 - activity: a2
   block: opt_0
   item: 2
@@ -365,52 +340,45 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: Hold the opening sound for a moment and feel your lips round.
+  text: The example begins with the sound you make by rounding your lips.
 - activity: a2
   block: option_why_0
   item: 2
   role: instruction
   step: s1
   tab: urok
-  text: This capital matches the sound made with rounded lips.
+  text: This letter matches the rounded sound at the start of the example word.
 - activity: a2
   block: option_why_1
   item: 2
   role: instruction
   step: s1
   tab: urok
-  text: The rounded sound at the start rules out the hum made with closed lips.
+  text: This letter goes with a hum made with your lips closed.
 - activity: a2
   block: option_why_2
   item: 2
   role: instruction
   step: s1
   tab: urok
-  text: The rounded lips rule out the wider, unrounded sound.
+  text: This letter goes with the open sound you make by dropping your jaw.
 - activity: a3
   block: instruction
   item: null
   role: instruction
   step: s2
   tab: urok
-  text: On the first line, blend each pair of letters into one beat. On the second line, read the whole word with the recording
-    and tap both beats. Let the mark above the vowel guide your firmer tap.
+  text: Replay the whole-word model above. Point to the first two letters and blend them, then do the same with the last two.
+    Read the word in one go and tap once per beat. Let the printed stress mark show you where to tap more firmly.
 - activity: a3
   block: prompt
   item: null
   role: item_prompt
   step: s2
   tab: urok
-  text: Which beat gets the firmer tap?
+  text: Does your firmer tap land on the beat that stands out in the recording?
 - activity: a3
   block: opt_0
-  item: null
-  role: item_prompt
-  step: s2
-  tab: urok
-  text: мама
-- activity: a3
-  block: opt_1
   item: null
   role: item_prompt
   step: s2
@@ -422,119 +390,119 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Play each clip and choose the capital or small letter requested in the question.
+  text: Play each recording and listen for the first sound of the example word. Choose the small letter that matches.
 - activity: a4
   block: prompt
   item: 0
   role: item_prompt
   step: null
   tab: vpravy
-  text: Which capital letter matches the first sound of the example word?
+  text: Which small letter matches the first sound of the example word?
 - activity: a4
   block: opt_0
   item: 0
   role: item_option
   step: null
   tab: vpravy
-  text: А
+  text: м
 - activity: a4
   block: opt_1
   item: 0
   role: item_option
   step: null
   tab: vpravy
-  text: О
+  text: а
 - activity: a4
   block: opt_2
   item: 0
   role: item_option
   step: null
   tab: vpravy
-  text: М
+  text: о
 - activity: a4
   block: explanation
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: Echo the first sound with rounded lips, then look for the round capital.
+  text: The word starts with an open sound. Try holding it with your jaw lowered.
 - activity: a4
   block: option_why_0
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: The rounded lips rule out the wider, unrounded sound.
+  text: This small letter goes with the hum you make with closed lips.
 - activity: a4
   block: option_why_1
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: This capital matches the sound made with rounded lips.
+  text: This small letter matches the open sound you hear first.
 - activity: a4
   block: option_why_2
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: The rounded sound at the start rules out the hum made with closed lips.
+  text: This small letter goes with the sound you make by rounding your lips.
 - activity: a4
   block: prompt
   item: 1
   role: item_prompt
   step: null
   tab: vpravy
-  text: Which capital letter matches the first sound of the example word?
+  text: Which small letter matches the first sound of the example word?
 - activity: a4
   block: opt_0
   item: 1
   role: item_option
   step: null
   tab: vpravy
-  text: О
+  text: о
 - activity: a4
   block: opt_1
   item: 1
   role: item_option
   step: null
   tab: vpravy
-  text: М
+  text: а
 - activity: a4
   block: opt_2
   item: 1
   role: item_option
   step: null
   tab: vpravy
-  text: А
+  text: м
 - activity: a4
   block: explanation
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: Echo the hum, then look for the capital with a dip between its sides.
+  text: Round your lips as you echo the first sound you hear in the example word.
 - activity: a4
   block: option_why_0
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: The hum at the start rules out the sound made with rounded lips.
+  text: This small letter matches the rounded sound you hear first.
 - activity: a4
   block: option_why_1
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: This capital matches the hum made with both lips together.
+  text: This small letter goes with the open sound made with your jaw lowered.
 - activity: a4
   block: option_why_2
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: The hum at the start rules out the sound made with an open mouth.
+  text: This small letter goes with the hum you make with closed lips.
 - activity: a4
   block: prompt
   item: 2
@@ -548,14 +516,14 @@ units:
   role: item_option
   step: null
   tab: vpravy
-  text: м
+  text: а
 - activity: a4
   block: opt_1
   item: 2
   role: item_option
   step: null
   tab: vpravy
-  text: а
+  text: м
 - activity: a4
   block: opt_2
   item: 2
@@ -569,156 +537,43 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Open your mouth to echo the first sound, then find its small letter.
+  text: Bring your lips together to echo the hum at the start of the example word.
 - activity: a4
   block: option_why_0
   item: 2
   role: instruction
   step: null
   tab: vpravy
-  text: The open sound at the start rules out the hum made with closed lips.
+  text: This small letter goes with the open sound made with your jaw lowered.
 - activity: a4
   block: option_why_1
   item: 2
   role: instruction
   step: null
   tab: vpravy
-  text: This small letter matches the open sound made with relaxed lips.
+  text: This small letter matches the hum you hear first.
 - activity: a4
   block: option_why_2
   item: 2
   role: instruction
   step: null
   tab: vpravy
-  text: The relaxed lips rule out the sound made with rounded lips.
-- activity: a4
-  block: prompt
-  item: 3
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: Which small letter matches the first sound of the example word?
-- activity: a4
-  block: opt_0
-  item: 3
-  role: item_option
-  step: null
-  tab: vpravy
-  text: о
-- activity: a4
-  block: opt_1
-  item: 3
-  role: item_option
-  step: null
-  tab: vpravy
-  text: а
-- activity: a4
-  block: opt_2
-  item: 3
-  role: item_option
-  step: null
-  tab: vpravy
-  text: м
-- activity: a4
-  block: explanation
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: Round your lips to echo the sound, then find its small round letter.
-- activity: a4
-  block: option_why_0
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: This small letter matches the sound made with rounded lips.
-- activity: a4
-  block: option_why_1
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The rounded lips rule out the wider, unrounded sound.
-- activity: a4
-  block: option_why_2
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The rounded sound at the start rules out the hum made with closed lips.
-- activity: a4
-  block: prompt
-  item: 4
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: Which small letter matches the first sound of the example word?
-- activity: a4
-  block: opt_0
-  item: 4
-  role: item_option
-  step: null
-  tab: vpravy
-  text: а
-- activity: a4
-  block: opt_1
-  item: 4
-  role: item_option
-  step: null
-  tab: vpravy
-  text: м
-- activity: a4
-  block: opt_2
-  item: 4
-  role: item_option
-  step: null
-  tab: vpravy
-  text: о
-- activity: a4
-  block: explanation
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: Hum the first sound, then find the small letter with upright sides.
-- activity: a4
-  block: option_why_0
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The hum at the start rules out the sound made with an open mouth.
-- activity: a4
-  block: option_why_1
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: This small letter matches the hum made with both lips together.
-- activity: a4
-  block: option_why_2
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The hum at the start rules out the sound made with rounded lips.
+  text: This small letter goes with the sound you make by rounding your lips.
 - activity: a5
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: In rows 1–3, play each clip, listen for the first sound of the example word, and write its capital and small letter
-    in your notebook. In row 4, write the blend from memory. In row 5, write the whole word from memory, then replay its clip.
-    Press Check after each attempt. If the model shows a stress mark, leave it off in your notebook.
+  text: Play the three numbered clips in order. Listen to the start of each example word and write the capital and small letter
+    side by side. Open Check after you write each pair.
 - activity: a5
   block: prompt
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Do your letter shapes and their order match each model?
+  text: Compare both shapes with the model. If one differs, listen again and rewrite the pair before moving on.
 - activity: a5
   block: opt_0
   item: null
@@ -740,324 +595,73 @@ units:
   step: null
   tab: vpravy
   text: М м
-- activity: a5
-  block: opt_3
-  item: null
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: ма
-- activity: a5
-  block: opt_4
-  item: null
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: мама
 - activity: a6
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Play the clip in each question. Focus on the beginning of the example word and select the letter in the requested
-    case.
+  text: Open Check to see the label. Read it aloud from print before playing the recording. Point to the first pair of letters
+    and then the second pair and read each one. If they sound different, compare the letters to find where your reading changed.
+    Read the whole label again, then play the recording in this row to check it.
 - activity: a6
   block: prompt
-  item: 0
+  item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Which small letter matches the first sound of the example word?
+  text: Can you keep the sounds the same in both pairs and still make the first beat stronger?
 - activity: a6
   block: opt_0
-  item: 0
-  role: item_option
-  step: null
-  tab: vpravy
-  text: а
-- activity: a6
-  block: opt_1
-  item: 0
-  role: item_option
-  step: null
-  tab: vpravy
-  text: м
-- activity: a6
-  block: opt_2
-  item: 0
-  role: item_option
-  step: null
-  tab: vpravy
-  text: о
-- activity: a6
-  block: explanation
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: Listen for the hum as the example word begins and find its small letter.
-- activity: a6
-  block: option_why_0
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The hum at the start rules out the sound made with an open mouth.
-- activity: a6
-  block: option_why_1
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: This small letter matches the hum made with both lips together.
-- activity: a6
-  block: option_why_2
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The hum at the start rules out the sound made with rounded lips.
-- activity: a6
-  block: prompt
-  item: 1
+  item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Which small letter matches the first sound of the example word?
+  text: мама (
 - activity: a6
   block: opt_0
-  item: 1
-  role: item_option
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
-  text: а
+  text: м а
 - activity: a6
-  block: opt_1
-  item: 1
-  role: item_option
-  step: null
-  tab: vpravy
-  text: м
-- activity: a6
-  block: opt_2
-  item: 1
-  role: item_option
-  step: null
-  tab: vpravy
-  text: о
-- activity: a6
-  block: explanation
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: Echo the opening sound with rounded lips and choose its small letter.
-- activity: a6
-  block: option_why_0
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The rounded lips rule out the wider, unrounded sound.
-- activity: a6
-  block: option_why_1
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The rounded sound at the start rules out the hum made with closed lips.
-- activity: a6
-  block: option_why_2
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: This small letter matches the sound made with rounded lips.
-- activity: a6
-  block: prompt
-  item: 2
+  block: opt_0
+  item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Which small letter matches the first sound of the example word?
+  text: ' + '
 - activity: a6
   block: opt_0
-  item: 2
-  role: item_option
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
-  text: а
+  text: м а
 - activity: a6
-  block: opt_1
-  item: 2
-  role: item_option
-  step: null
-  tab: vpravy
-  text: м
-- activity: a6
-  block: opt_2
-  item: 2
-  role: item_option
-  step: null
-  tab: vpravy
-  text: о
-- activity: a6
-  block: explanation
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: Echo the sound with your jaw lowered and choose its small letter.
-- activity: a6
-  block: option_why_0
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: This small letter matches the open sound made with relaxed lips.
-- activity: a6
-  block: option_why_1
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The open sound at the start rules out the hum made with closed lips.
-- activity: a6
-  block: option_why_2
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The relaxed lips rule out the sound made with rounded lips.
-- activity: a6
-  block: prompt
-  item: 3
+  block: opt_0
+  item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Which capital letter matches the first sound of the example word?
-- activity: a6
-  block: opt_0
-  item: 3
-  role: item_option
-  step: null
-  tab: vpravy
-  text: А
-- activity: a6
-  block: opt_1
-  item: 3
-  role: item_option
-  step: null
-  tab: vpravy
-  text: М
-- activity: a6
-  block: opt_2
-  item: 3
-  role: item_option
-  step: null
-  tab: vpravy
-  text: О
-- activity: a6
-  block: explanation
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: Echo the hum at the start and match it to its capital.
-- activity: a6
-  block: option_why_0
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The hum at the start rules out the sound made with an open mouth.
-- activity: a6
-  block: option_why_1
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: This capital matches the hum made with both lips together.
-- activity: a6
-  block: option_why_2
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The hum at the start rules out the sound made with rounded lips.
-- activity: a6
-  block: prompt
-  item: 4
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: Which capital letter matches the first sound of the example word?
-- activity: a6
-  block: opt_0
-  item: 4
-  role: item_option
-  step: null
-  tab: vpravy
-  text: А
-- activity: a6
-  block: opt_1
-  item: 4
-  role: item_option
-  step: null
-  tab: vpravy
-  text: М
-- activity: a6
-  block: opt_2
-  item: 4
-  role: item_option
-  step: null
-  tab: vpravy
-  text: О
-- activity: a6
-  block: explanation
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: Round your lips as you echo the first sound and match it to its capital.
-- activity: a6
-  block: option_why_0
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The rounded lips rule out the wider, unrounded sound.
-- activity: a6
-  block: option_why_1
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The rounded sound at the start rules out the hum made with closed lips.
-- activity: a6
-  block: option_why_2
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: This capital matches the sound made with rounded lips.
+  text: )
 - activity: a7
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: In rows 1–3, play each clip and echo just the first sound of its example word. In row 4, recall the blend and say
-    it. In row 5, say the whole word, then replay the clip and compare your two beats with the speaker's. You can record your
-    voice on your device and listen back. Press Check to reveal the print after each spoken attempt.
+  text: Play the first three clips in order and echo only the first sound of each example word. On the fourth row, listen
+    to the whole word. Say it and compare your two beats with the recording. After each response, open Check to see the written
+    model.
 - activity: a7
   block: prompt
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Does your stronger beat land in the same place as the speaker's?
+  text: If you like, record the whole word on your device. Play it back and listen for which beat stands out.
 - activity: a7
   block: opt_0
   item: null
@@ -1081,13 +685,6 @@ units:
   text: о
 - activity: a7
   block: opt_3
-  item: null
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: ма
-- activity: a7
-  block: opt_4
   item: null
   role: item_prompt
   step: null

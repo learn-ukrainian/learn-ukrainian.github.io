@@ -56,62 +56,8 @@ lessons:
     - noun:anim:f:v_naz
     length: 4
     locator:
-      activity: a3
-      block: opt_1
-      item: null
-      span: 0
-      step: s2
-      tab: urok
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-081
-    role: drilled
-    span_ref: null
-    span_source: writer_prose
-  - chosen_by: resolver
-    forms:
-    - noun:anim:f:v_kly:short
-    length: 2
-    locator:
-      activity: a5
-      block: opt_3
-      item: null
-      span: 0
-      step: null
-      tab: vpravy
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-081
-    role: drilled
-    span_ref: null
-    span_source: writer_prose
-  - chosen_by: resolver
-    forms:
-    - noun:anim:f:v_naz
-    length: 4
-    locator:
-      activity: a5
-      block: opt_4
-      item: null
-      span: 0
-      step: null
-      tab: vpravy
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-081
-    role: drilled
-    span_ref: null
-    span_source: writer_prose
-  - chosen_by: resolver
-    forms:
-    - noun:anim:f:v_kly:short
-    length: 2
-    locator:
-      activity: a7
-      block: opt_3
+      activity: a6
+      block: opt_0
       item: null
       span: 0
       step: null
@@ -129,7 +75,7 @@ lessons:
     length: 4
     locator:
       activity: a7
-      block: opt_4
+      block: opt_3
       item: null
       span: 0
       step: null
@@ -383,10 +329,10 @@ sources:
   provenance_sha256: 3a598568406943bcda19d519b54a60dbd7d6c385dfba62a031c9107fc7501f80
   resolutions_sha256: 0fb703cb2d14d36bb56205e2e03db93d33fc01c47adde0be8303e5d321fb8830
 - lesson: 2
-  mdx_sha256: 52b04c5d7c38d83a8065fb154e41ce4dd5fff40c15a587ce41dd29c68231e58d
-  observed_sha256: be8e6d04245d184555e39d6568fcac7f8d084a836ecaef2ecdc00231ed66c0fc
-  provenance_sha256: 99095ffbafd5b86a1d03e83b883fcc3bd44b4691153f15c59e49c57b075d9fc4
-  resolutions_sha256: df9d05afb7c818eff672dca60288b49b72c6c6648a2fe1491dfb126d94c84b31
+  mdx_sha256: 23f1d441943a07969ebd93a9c14462efd3dc81e3ac5e4f24532370b8ddbc240b
+  observed_sha256: b0c912730a5c3fb04869a22afcdec5d0087b2106042b18bc1f1043743c0c9e23
+  provenance_sha256: eb25e22a6df67489b65571d9ff9e25e466c658d7f07a9e633163ae45579f96be
+  resolutions_sha256: 878fc93a23197081d2c99e8ca374772d86043172c6ad121184bcafb07e7c32a1
 - lesson: 3
   mdx_sha256: 0e2d2337b76ecbfc7190c6a4b735be3f6eddb70393e2d52ae18da3b84777581f
   observed_sha256: 3d0d7c02df03648449e06820f34fe007d177e9d6011fc9836587e87f736ef826

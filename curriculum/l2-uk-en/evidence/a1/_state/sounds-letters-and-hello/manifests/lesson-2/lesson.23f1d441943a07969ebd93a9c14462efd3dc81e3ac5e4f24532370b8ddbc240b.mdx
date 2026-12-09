@@ -1,0 +1,144 @@
+---
+title: "Read your first word"
+description: ""
+sidebar:
+  order: 2
+  label: "02. Read your first word"
+pipeline: v7
+build_status: draft
+evidence:
+  lesson_entry_sha256: "e27eec457998968f63ef5deb2654c0ceb6d0bf03fd7624adb7873fbe2a418665"
+immersion: "a1-m01-03"
+job: "Hear and write three letters, then join the sounds to read and copy one whole word."
+prev: "/a1/sounds-letters-and-hello/1/"
+next: "/a1/sounds-letters-and-hello/3/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+Set out a pen and paper. In each recording, you hear the letter name first and then an example word. Listen for the first sound of that word. Say that sound by itself, then look at the two ways to write its letter.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/letter-a.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+А is the capital and а is the small letter. Listen for the first sound of the example word. Let your jaw drop and hold that sound. Trace both shapes on paper.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/letter-m.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+М is the capital and м is the small letter. Listen for the first sound of the example word. Close your lips and hum that sound. Trace both shapes on paper.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/letter-o.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+О is the capital and о is the small letter. Listen for the first sound of the example word. Round your lips and hold that sound. Trace both shapes on paper.
+
+<LetterGrid client:only='react' letters={JSON.parse(`[{"lower": "а", "upper": "А"}, {"lower": "м", "upper": "М"}, {"lower": "о", "upper": "О"}]`)} instruction={"For each capital, point to its matching small letter. Say the sound once, then copy both shapes side by side."} />
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which capital matches the first sound of the example word?", "options": [{"text": "А", "correct": false}, {"text": "О", "correct": false}, {"text": "М", "correct": true}], "explanation": "The example begins with a hum you can make with your lips together.", "kind": "listening", "option_why": ["This letter goes with the open sound you make by dropping your jaw.", "This letter goes with the sound you make with rounded lips.", "This letter matches the hum at the start of the example word."], "host": {"kind": "video", "ref": "V-124", "url": "/audio/a1/sounds-letters-and-hello/letter-m.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["This letter goes with the open sound you make by dropping your jaw.", "This letter goes with the sound you make with rounded lips.", "This letter matches the hum at the start of the example word."]}, {"question": "Which capital matches the first sound of the example word?", "options": [{"text": "М", "correct": false}, {"text": "А", "correct": true}, {"text": "О", "correct": false}], "explanation": "The example begins with the open sound you can hold with your jaw lowered.", "kind": "listening", "option_why": ["This letter goes with a hum made with your lips closed.", "This letter matches the open sound at the start of the example word.", "This letter goes with the sound you make with rounded lips."], "host": {"kind": "video", "ref": "V-121", "url": "/audio/a1/sounds-letters-and-hello/letter-a.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["This letter goes with a hum made with your lips closed.", "This letter matches the open sound at the start of the example word.", "This letter goes with the sound you make with rounded lips."]}, {"question": "Which capital matches the first sound of the example word?", "options": [{"text": "О", "correct": true}, {"text": "М", "correct": false}, {"text": "А", "correct": false}], "explanation": "The example begins with the sound you make by rounding your lips.", "kind": "listening", "option_why": ["This letter matches the rounded sound at the start of the example word.", "This letter goes with a hum made with your lips closed.", "This letter goes with the open sound you make by dropping your jaw."], "host": {"kind": "video", "ref": "V-127", "url": "/audio/a1/sounds-letters-and-hello/letter-o.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["This letter matches the rounded sound at the start of the example word.", "This letter goes with a hum made with your lips closed.", "This letter goes with the open sound you make by dropping your jaw."]}]`)} instruction={"Play each clip. Wait for the example word and choose the capital for its first sound."} />
+
+Play the whole word and tap once for each beat you hear.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/mom.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+ма́ма (mom) has four letters in two matching pairs. Start at the left. Begin the first pair with closed lips, then open your mouth into the next sound in one beat. Say the second pair the same way, then join the two beats without a pause.
+
+Listen again and notice how the first beat stands out. That stronger beat carries the stress. Tap a little more firmly on the first beat as you say the whole word.
+
+Copy the four small letters from left to right with no space between the pairs. Cover the model, write the word from memory and say it in two beats. Uncover the model and compare the letters in order. Play the recording again to check which beat you made stronger.
+
+<Observe client:only='react' examples={JSON.parse(`["ма́ма"]`)} prompt={"Does your firmer tap land on the beat that stands out in the recording?"} instruction={"Replay the whole-word model above. Point to the first two letters and blend them, then do the same with the last two. Read the word in one go and tap once per beat. Let the printed stress mark show you where to tap more firmly."} />
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+<VocabCard client:only="react" words={JSON.parse(`[{"word":"ма́ма","translation":"mom","pos":"noun","forms":["ма́ма"],"atlas_href":"/lexicon/мама/"}]`)} />
+
+<FlashcardDeck client:only="react" cards={JSON.parse(`[{"front":"ма́ма","back":"mom"}]`)} />
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which small letter matches the first sound of the example word?", "options": [{"text": "м", "correct": false}, {"text": "а", "correct": true}, {"text": "о", "correct": false}], "explanation": "The word starts with an open sound. Try holding it with your jaw lowered.", "kind": "listening", "option_why": ["This small letter goes with the hum you make with closed lips.", "This small letter matches the open sound you hear first.", "This small letter goes with the sound you make by rounding your lips."], "host": {"kind": "video", "ref": "V-121", "url": "/audio/a1/sounds-letters-and-hello/letter-a.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["This small letter goes with the hum you make with closed lips.", "This small letter matches the open sound you hear first.", "This small letter goes with the sound you make by rounding your lips."]}, {"question": "Which small letter matches the first sound of the example word?", "options": [{"text": "о", "correct": true}, {"text": "а", "correct": false}, {"text": "м", "correct": false}], "explanation": "Round your lips as you echo the first sound you hear in the example word.", "kind": "listening", "option_why": ["This small letter matches the rounded sound you hear first.", "This small letter goes with the open sound made with your jaw lowered.", "This small letter goes with the hum you make with closed lips."], "host": {"kind": "video", "ref": "V-127", "url": "/audio/a1/sounds-letters-and-hello/letter-o.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["This small letter matches the rounded sound you hear first.", "This small letter goes with the open sound made with your jaw lowered.", "This small letter goes with the hum you make with closed lips."]}, {"question": "Which small letter matches the first sound of the example word?", "options": [{"text": "а", "correct": false}, {"text": "м", "correct": true}, {"text": "о", "correct": false}], "explanation": "Bring your lips together to echo the hum at the start of the example word.", "kind": "listening", "option_why": ["This small letter goes with the open sound made with your jaw lowered.", "This small letter matches the hum you hear first.", "This small letter goes with the sound you make by rounding your lips."], "host": {"kind": "video", "ref": "V-124", "url": "/audio/a1/sounds-letters-and-hello/letter-m.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["This small letter goes with the open sound made with your jaw lowered.", "This small letter matches the hum you hear first.", "This small letter goes with the sound you make by rounding your lips."]}]`)} instruction={"Play each recording and listen for the first sound of the example word. Choose the small letter that matches."} />
+
+<Observe client:only='react' examples={JSON.parse(`["О о", "А а", "М м"]`)} prompt={"Compare both shapes with the model. If one differs, listen again and rewrite the pair before moving on."} instruction={"Play the three numbered clips in order. Listen to the start of each example word and write the capital and small letter side by side. Open Check after you write each pair."} practice={JSON.parse(`[{"audio": {"src": "/audio/a1/sounds-letters-and-hello/letter-o.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/letter-a.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/letter-m.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}]`)} />
+
+<Observe client:only='react' examples={JSON.parse(`["ма́ма (м а + м а)"]`)} prompt={"Can you keep the sounds the same in both pairs and still make the first beat stronger?"} instruction={"Open Check to see the label. Read it aloud from print before playing the recording. Point to the first pair of letters and then the second pair and read each one. If they sound different, compare the letters to find where your reading changed. Read the whole label again, then play the recording in this row to check it."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/mom.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}}]`)} />
+
+<Observe client:only='react' examples={JSON.parse(`["а", "м", "о", "ма́ма"]`)} prompt={"If you like, record the whole word on your device. Play it back and listen for which beat stands out."} instruction={"Play the first three clips in order and echo only the first sound of each example word. On the fourth row, listen to the whole word. Say it and compare your two beats with the recording. After each response, open Check to see the written model."} practice={JSON.parse(`[{"audio": {"src": "/audio/a1/sounds-letters-and-hello/letter-a.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/letter-m.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/letter-o.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/mom.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}}]`)} />
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Zabolotnyi, «Ukrainska mova», grade 5, 2022, p. 90**
+- 📚 **Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 13**
+
+**🎧 Audio:**
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/letter-a.mp3"}>№ 1</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/letter-m.mp3"}>№ 2</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/letter-o.mp3"}>№ 3</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/mom.mp3"}>№ 4</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />
