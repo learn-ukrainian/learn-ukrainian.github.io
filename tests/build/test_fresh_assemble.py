@@ -2842,7 +2842,9 @@ def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
     """Defect class: a practice model printed beside its clip before the learner checks, or a practice clip
     that is not a cited, credited, locally served pack audio record (synthetic, uncited or unattributed audio);
     a planned one-row practice that no draft can satisfy, or a plan/draft row-count mismatch reported as a
-    terminal pack failure instead of a writer retry naming the activity and both counts.
+    terminal pack failure instead of a writer retry naming the activity and both counts; an after-Check
+    comparison clip that plays before Check, binds to a hosted row, binds a clip that does not say the row's
+    model, or turns a cited clip that is not local audio into a pack failure.
     """
     from copy import deepcopy
     from types import SimpleNamespace
@@ -2902,11 +2904,10 @@ def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
     assert result.passed, result.to_dict()
     observe = next(line for line in result.artifacts["mdx"].splitlines() if line.startswith("<Observe "))
     practice = json.loads(re.search(r"practice=\{JSON\.parse\(`(.*?)`\)\}", observe).group(1))
-    assert practice == [
-        {"audio": {"src": "/audio/a1/letter-a.mp3",
-                   "credit": {"text": "Audio: Speaker, Audio publisher", "url": "https://example.test/credits"}}},
-        {},
-    ]
+    heard = {"audio": {"src": "/audio/a1/letter-a.mp3",
+                       "credit": {"text": "Audio: Speaker, Audio publisher", "url": "https://example.test/credits"}}}
+    # The hostless second row says "А", which the cited clip models: it plays that clip only after Check (#8397).
+    assert practice == [heard, {**heard, "afterCheck": True}]
 
     guided = deepcopy(plan)
     guided["lessons"][0]["activities"][0]["practice"][0]["guided"] = True
@@ -2914,7 +2915,7 @@ def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
     assert guided_result.passed, guided_result.to_dict()
     guided_observe = next(line for line in guided_result.artifacts["mdx"].splitlines() if line.startswith("<Observe "))
     guided_practice = json.loads(re.search(r"practice=\{JSON\.parse\(`(.*?)`\)\}", guided_observe).group(1))
-    assert guided_practice == [{**practice[0], "guided": True}, {}]
+    assert guided_practice == [{**heard, "guided": True}, {**heard, "afterCheck": True}]
 
     plain = deepcopy(plan)
     del plain["lessons"][0]["activities"][0]["practice"]
@@ -2981,6 +2982,22 @@ def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
     assert json.loads(re.search(r"practice=\{JSON\.parse\(`(.*?)`\)\}", single_observe).group(1)) == [
         {**practice[0], "guided": True}
     ]
+
+    # A hostless row gets no clip when no cited clip says its example, and a cited clip that is not locally
+    # served audio (even checked remote audio) is never bound after Check, so it cannot turn a writable row
+    # into a pack failure.
+    unheard = deepcopy(draft)
+    unheard["activities"][0]["examples"] = ["А а", "А а"]
+    unheard_result = render(unheard, plan, pack)
+    assert unheard_result.passed, unheard_result.to_dict()
+    unheard_observe = next(line for line in unheard_result.artifacts["mdx"].splitlines() if line.startswith("<Observe "))
+    assert json.loads(re.search(r"practice=\{JSON\.parse\(`(.*?)`\)\}", unheard_observe).group(1)) == [heard, {}]
+    hostless = deepcopy(plan["lessons"][0])
+    hostless["activities"][0]["practice"] = [{}, {}]
+    video_pack = deepcopy(pack)
+    video_pack["videos"][0].update(url="https://example.test/letter-a.mp3", checked={"content_type": "audio/mpeg"})
+    unbound, _ = materialize_activities(draft, hostless, video_pack, words, repo_root=tmp_path)
+    assert unbound[0]["practice"] == [{}, {}]
 
 
 def test_numeric_options_share_declared_drill_range():

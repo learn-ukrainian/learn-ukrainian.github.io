@@ -3328,7 +3328,8 @@ def check_9_stress_and_render(
             act_payload["title"] = act_payload["instruction"]
         act_payload["title"] = mdx_safe_text(act_payload["title"])
         if "practice" in act_payload:
-            # Only the plan can permit a credit to appear before Check.
+            # Only the plan can permit a credit to appear before Check. A comparison clip the draft binds
+            # to a hostless row plays only after Check, with the model.
             page_practice: list[dict[str, Any]] = []
             for entry, planned in zip(act_payload["practice"], plan_act["practice"], strict=True):
                 row: dict[str, Any] = {"guided": True} if planned.get("guided") is True else {}
@@ -3339,6 +3340,8 @@ def check_9_stress_and_render(
                     except (KeyError, ValueError) as exc:
                         return CheckResult(check=9, passed=False, reason=f"practice_clip_credit_missing: {exc}", layer="pack")
                     row["audio"] = {"src": clip["src"], "credit": clip_credit}
+                    if entry.get("after_check") is True:
+                        row["afterCheck"] = True
                 page_practice.append(row)
             act_payload["practice"] = page_practice
         # The parser already preserves host metadata in each quiz question. Resolve
