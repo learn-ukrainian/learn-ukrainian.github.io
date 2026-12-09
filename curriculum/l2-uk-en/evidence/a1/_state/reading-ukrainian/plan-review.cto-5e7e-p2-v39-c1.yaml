@@ -1,0 +1,73 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-reading-ukrainian-plan
+  attempt_id: cto-5e7e-p2-v39-c1
+  manifest_sha256: 1a77769c7fe37fd754ad853271f9769cf9fdc80161fe2b2d97bc59a8fdd5d712
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "cca7ec5ae4e056add15d6d89c534f76cd69bf6258d07ef107be6588ab487353c"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-01
+  activities:
+  - F-02
+  evidence_fit: clean
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 8
+    step: s1
+    quote: Show the morning and evening greetings and farewell as complete lines
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'Two position-1 core items are recycled nowhere in this eight-lesson module:
+    the daytime greeting W-287 «Добрий день!» and W-203 кіт. The plan-validate report
+    lists both as earlier_core_not_recycled. The recap asks the learner to choose
+    a greeting that fits the clock, which is the natural place for the daytime greeting,
+    but L8 shows only the morning and evening greetings. Both words are attested and
+    fully decodable by L8: verify_words rr-3bb16eca38c8ca6b4b86 finds добрий, день
+    and кіт, and Й arrives in L7. Fix: add «Добрий день!» as a clock option in L8
+    s1/s2, and recycle кіт in one of the label drills.'
+  evidence:
+    receipt: rr-3bb16eca38c8ca6b4b86
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    activity: a2
+    quote: Try each matching recording if helpful.
+  - lesson: 2
+    activity: a2
+    quote: Try each matching recording if helpful.
+  dimension: activity
+  severity: MINOR
+  claim: 'In L1–L5, the a2 workbook rows give the recording as the only cue, yet the
+    focus says the recording is optional (''if helpful''). The plan never says what
+    visible cue a row shows when the learner skips the audio, so a writer could build
+    rows the learner cannot complete in print. The primer pattern this plan follows
+    pairs each letter task with a visible picture or word cue (search_text rr-76a0a5f74bcd99abd2b9:
+    no direct support for an audio-only row). Fix: name the printed cue for each row,
+    for example a capital-to-small match or a picture with its initial letter, and
+    keep the clip as optional support.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-76a0a5f74bcd99abd2b9
+      outcome: hits_but_no_support

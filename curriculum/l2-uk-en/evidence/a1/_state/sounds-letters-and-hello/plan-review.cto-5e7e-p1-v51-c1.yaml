@@ -1,0 +1,160 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-sounds-letters-and-hello-plan
+  attempt_id: cto-5e7e-p1-v51-c1
+  manifest_sha256: fe98b41b411e83561dd4954f8bf94c6c0b731a4ac93e28eb51d120ebb17a3823
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "1b5670468743435af9e6f472d4178deedb861af5e193748f095b72b7d37a9ed3"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  - F-3
+  - F-4
+  - F-5
+  evidence_fit:
+  - F-6
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only:
+  - F-2
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 2
+    activity: a6
+    quote: find the mismatch and read the complete label again
+  dimension: activity
+  severity: MINOR
+  claim: The self-check tells the learner to treat any difference in sound between
+    the two identical letter pairs of мама as a misreading. The word is stressed on
+    the first syllable, so the two pairs really do differ in prominence. Lesson 2
+    step s2 itself teaches the learner to tap the stronger first beat. As written,
+    the check pushes the learner to read both syllables evenly. Restate it as a letter-shape
+    check, or contrast the stressed first pair with the weaker second pair.
+  evidence:
+    receipt: rr-5d32b0dbd996af909f9b
+  expected: ма́ма
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    activity: a3
+    quote: Use the printed stress mark as a pronunciation cue.
+  dimension: activities_taught_only
+  severity: MINOR
+  claim: Lesson 2 activity a3 treats the printed stress mark as a known cue. Lesson
+    2 step s2 only teaches tapping the stronger beat and never introduces the mark.
+    Lesson 3 step s2 is the step that explicitly connects the mark to the stressed
+    vowel. Either s2 introduces the mark on мама, or a3 should rely on the tapped
+    beat and the recording only. This also bears on sequencing.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-ed3ffced67d8a8183dcc
+      outcome: hits_but_no_support
+    - receipt: rr-5d32b0dbd996af909f9b
+      outcome: hits_but_no_support
+  could_be_a_gate: 'no'
+- id: F-3
+  status: active
+  locations:
+  - lesson: 4
+    activity: a3
+    quote: Read the printed capital, then write its small form.
+  - lesson: 4
+    activity: a4
+    quote: Write both cases, then open Check to compare the pair.
+  dimension: activity
+  severity: MINOR
+  claim: 'In lesson 4, workbook activities a3 and a4 do the same thing one after the
+    other: copy letter forms from a printed cue, using the same three recordings.
+    Unlike lesson 2 activity a5 and lesson 3 activity a5, activity a4 has dropped
+    the hear-then-point-to-the-shape step, so the repetition adds count without progression.
+    Restore the sound-to-shape operation in a4, or merge the two.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-0aca74449caeb9e0fffe
+      outcome: hits_but_no_support
+  could_be_a_gate: 'no'
+- id: F-4
+  status: active
+  locations:
+  - lesson: 1
+    activity: a3
+    quote: Play the matching recording to compare each line.
+  - lesson: 1
+    activity: a6
+    quote: Say each next turn and play the matching recording to compare.
+  dimension: activity
+  severity: MINOR
+  claim: 'Lesson 1 workbook activities a3 and a6 are the same operation: read an English
+    situation, say the matching phrase, then compare with the recording. Both mix
+    the same four phrases (five situations, then four). No later task adds anything
+    such as a longer chain of turns, so the second activity repeats rather than progresses.
+    Activity a6 could become a two-turn mini-exchange, with greeting followed by check-in
+    or reply followed by goodbye, to give a visible step up.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-9c53afbcc64e9f49e7b9
+      outcome: hits_but_no_support
+  could_be_a_gate: 'no'
+- id: F-5
+  status: active
+  locations:
+  - lesson: 6
+    activity: a4
+    quote: offer its credited clip for comparison.
+  - lesson: 1
+    activity: a4
+    quote: Tell the learner to open the Lesson tab and replay the four displayed models
+      for comparison.
+  dimension: plan_defect
+  severity: MINOR
+  claim: 'Two activities promise a model to compare against but bind no recording.
+    In lesson 6, activity a4 offers the credited clip for each label, but both practice
+    rows are bare `guided: true` with no host reference; the matching recordings are
+    V-139 for mom and V-141 for milk. In lesson 1, activity a4 has no practice hosts
+    at all and sends the learner to the Lesson tab instead. Lesson 1 activity a5 also
+    has an empty third practice row (`{}`). The writer cannot reliably attach the
+    intended models, so the recordings should be bound in the plan.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-2d7ff0d95e1469c048b5
+      outcome: hits_but_no_support
+  could_be_a_gate: yes — a guided practice row whose activity focus promises a clip
+    or recording must carry a host ref, and no practice row may be empty
+- id: F-6
+  status: active
+  locations:
+  - lesson: 5
+    step: s2
+    quote: Play the polite name question and the opening of the reply in that order.
+  dimension: evidence_use
+  severity: MINOR
+  claim: Lesson 5 step s2 cites T-106. That quote covers only greeting, thanks and
+    farewell formulas (Добрий день! Щиро дякую! До побачення!), not asking for or
+    giving a name. The name exchange therefore rests on the recordings V-144 and V-145
+    alone. Anna Ohoiko's OHO A1 workbook (chunk owned-oho-a1-workbook_f1_p0039_c0001)
+    presents this exchange directly and would be a better textual anchor for the pack-builder
+    to add. This is reported as an evidence gap, not as a demand for new content.
+  evidence:
+    receipt: rr-3604e5b42a15897bfe4b
+  expected: Як вас зва́ти?
+  could_be_a_gate: 'no'

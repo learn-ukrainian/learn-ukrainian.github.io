@@ -1,0 +1,57 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-who-am-i-plan
+  attempt_id: cto-5e7e-p5-v26-c1
+  manifest_sha256: 1ec10e5a9589966c9745e0def01dd23fef3c8964cd780bcc924438b8107548c0
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "3fbc541d4912faa13358d436aeed8ba947ee9be9c5c50d9c1ec00d5a75f229fb"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  evidence_fit: clean
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: say Як вас звати? once, then compare it with the exact recording
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'Lesson 1''s only new core item, the peer question Як тебе звати? (W-329),
+    has no exact recorded model in the plan or the evidence pack. The lesson''s spoken
+    rehearsal therefore practises the recycled adult question Як вас звати? (W-298,
+    core at position 1), and a1 only says to read the peer question with its own cue.
+    The learner never hears or says the item that the lesson exists to teach. The
+    other three lessons each pair their new question or role word with an exact clip
+    (V-254, V-255, V-257). A catalogue search finds free-audio ULP introduction episodes,
+    such as FMU 1-21 ''How to introduce yourself in Ukrainian'', but no exact clip
+    bound to Як тебе звати?. This is a pack-builder task: bind an exact credited peer-question
+    clip, or record the D5 owner decision on another audio source. Then the L1 spoken
+    turn can rehearse the peer question. This also touches standard_and_ulp (the arc
+    job ''Exchange names'' includes speaking).'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-523bc5d144dd254b3bb5
+      outcome: hits_but_no_support
+  could_be_a_gate: yes — a script could flag any lesson core formula record that no
+    plan-cited audio record lists in models.words

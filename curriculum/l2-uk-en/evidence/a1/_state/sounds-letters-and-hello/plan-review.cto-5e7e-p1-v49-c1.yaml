@@ -1,0 +1,110 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-sounds-letters-and-hello-plan
+  attempt_id: cto-5e7e-p1-v49-c1
+  manifest_sha256: 435d047e2768f27d570ef493b345ccaa6eae2095a2ce596468af82a087f18d0e
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "99ea8eb211f0986ee185f06122757be75e1977124ffed334000ac260ce069712"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-1
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-2
+  evidence_fit: clean
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - field: overview_en
+    quote: Compare the cat and whale recordings to hear the middle vowels.
+  - field: objectives
+    quote: Hear which of two middle vowels a label has and read and write the cat
+      label.
+  - lesson: 4
+    step: s2
+    quote: Play the two credited recordings if helpful and compare the tongue position
+      in the recordings.
+  - lesson: 4
+    activity: a2
+    quote: The whale and cat recordings are optional models.
+  dimension: job
+  severity: MAJOR
+  claim: 'The overview and the fourth objective promise that the learner hears which
+    of the two middle vowels (И/І) a label has, and lesson 4''s job says the vowels
+    are compared by ear. The plan never puts that listening into a required step.
+    In s2 the cat/whale recordings are played only ''if helpful''. In a2 they are
+    optional. The whale recording V-143 is in no practice row of any activity (a6
+    echoes only V-122, V-126, V-131 and V-142). So no step has the learner hear the
+    cat and whale words side by side, and none asks them to decide which vowel a heard
+    label contains. Lesson 4 therefore does not deliver the by-ear И/І contrast that
+    the module title, overview and objective describe. That contrast is the module''s
+    first entry in the arc''s pronunciation strand (D5 names и). The textbook norm
+    makes [і] a vowel that is always pronounced clearly, and lists [и] separately
+    among the vowels that shift when unstressed. That is why the contrast has to be
+    heard, not only seen in print. Fix: add a guided by-ear row that plays V-142 and
+    V-143 in sequence and asks which middle vowel each word has, revealing the print
+    afterwards. Alternatively, narrow the overview, the objective and the job to what
+    the plan actually practises. This also bears on the activities check.'
+  evidence:
+    receipt: rr-0f9ab9a3759492d209e2
+  expected: Завжди чітко треба вимовляти [і], [у], [а].
+  could_be_a_gate: yes — every video an overview/objective names as compared must
+    appear in at least one non-optional practice row
+- id: F-2
+  status: active
+  locations:
+  - lesson: 4
+    activity: a3
+    quote: Read the printed capital, then write its small form.
+  - lesson: 4
+    activity: a4
+    quote: Write both cases, then open Check to compare the pair.
+  - lesson: 4
+    activity: a5
+    quote: a cat photo
+  - lesson: 1
+    activity: a6
+    quote: Say each next turn and play the matching recording to compare.
+  - lesson: 5
+    activity: a5
+    quote: Say the greeting that fits each time and play the matching recording to
+      compare.
+  dimension: activity
+  severity: MINOR
+  claim: 'The activity report gives a module workbook observe share of 0.85 and a
+    longest same-type run of 8. Several of those repeats add count without adding
+    a step of progression. (1) In lesson 4, a3 (printed capital → write the small
+    form) and a4 (printed letter → write both cases) are the same copying operation
+    on the same three letters. Lesson 2 already does case matching four times (a1,
+    a2, a4, a5). (2) In lesson 1, a6 repeats a3''s operation: read an English situation,
+    say the turn, compare with the recording, using the same four phrases. In lesson
+    5, a5 repeats a3 the same way. The new scenes give some transfer, but the task
+    does not change. (3) In lesson 4''s a5 picture quiz, the cat item''s distractors
+    are мама and молоко. The worked contrast кит is not a distractor, so the lesson''s
+    only printed word-level choice does not test the И/І distinction the lesson teaches.
+    Suggested fix: merge the duplicate copy rows. Turn one repeated situation run
+    into a find-and-fix or a different task, such as ordering the turns of the exchange.
+    Add кит as the distractor in the cat item, an R-19 engaging model.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-0f9ab9a3759492d209e2
+      outcome: hits_but_no_support
+  could_be_a_gate: 'no'

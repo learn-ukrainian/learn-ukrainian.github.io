@@ -1,0 +1,139 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-my-family-plan
+  attempt_id: cto-5e7e-p6-v24-c1
+  manifest_sha256: 1ea1dcfde4534d1adca4580659bf535fa810d610e1a13a845b5928494e05371e
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "ff7c9c31625d3f4c3672e4e84338b2d8e78fbfded777738ba5f0eadd1bbc4075"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-4
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing:
+  - F-3
+  inventory: clean
+  activities:
+  - F-1
+  - F-2
+  evidence_fit: clean
+  standard_and_ulp:
+  - F-5
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    activity: a3
+    quote: write their labels from the supplied
+  - lesson: 2
+    activity: a3
+    quote: Rewrite the whole caption to fit each speaker.
+  - lesson: 3
+    activity: a3
+    quote: Write the fitting reply, then ask the same question back
+  dimension: activity
+  severity: MINOR
+  claim: 'The declared activity types do not match what the learner does. Lesson 1
+    a3 asks the learner to write labels and press Check, but it is typed observe.
+    The plan schema''s A1 type table lists observe as unscored, with no response opportunity,
+    so the module''s only lesson-1 written production would render without a check.
+    Lesson 2 a3 is a find-and-fix task (captions written from the wrong viewpoint,
+    then rewritten), and lesson 3 a3 asks for a reply plus a return question. Neither
+    is a translation, yet both are typed translate. Retype lesson 1 a3 as a scored
+    type and lesson 2 a3 as error-correction. Lesson 2 a3 is the module''s R-19 find-and-fix
+    model, so labelling it correctly matters. Retype lesson 3 a3 to a type that fits
+    two written turns. This is a contract judgement: no Sources tool covers the schema,
+    so the ledgered search below is cited only to satisfy the receipt rule.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-a03ccd3f17ec51e7fbf2
+      outcome: hits_but_no_support
+  could_be_a_gate: yes — flag unscored types (observe, phrase-table, letter-grid,
+    watch-and-repeat) whose focus asks for written production or a Check
+- id: F-2
+  status: active
+  locations:
+  - lesson: 3
+    step: s2
+    quote: ask the same question back about the other photo
+  dimension: recap
+  severity: MINOR
+  claim: 'All three expected recap lines appear verbatim in the s1 models: Ні., Це
+    твій брат? and Це твій тато. The instruction then tells the learner to compare
+    against those models. Line 2 needs no decision at all. Panas asks Mariia about
+    a brother, and Mariia asks back about Panas''s brother, so the return question
+    is the same string Це твій брат?. A3 already rehearses the same answer-and-ask-back
+    move, which leaves the father caption as the only new choice in the recap. Make
+    the second card show Panas''s sister, so the return becomes Це твоя сестра? and
+    needs a gender and viewpoint choice. Alternatively, vary a3 so that the recap
+    is not its duplicate.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-8ec9cd4f46b0b7eff6fc
+      outcome: hits_but_no_support
+- id: F-3
+  status: active
+  locations:
+  - lesson: 3
+    step: s1
+    quote: Read У тебе є брат? and the answer Так, у мене є брат.
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'Lesson 3 s1 stacks seven moves: the son-caption replay, the brother exchange,
+    the sister exchange with both replies, the return-question model, the мій/твій
+    тато contrast, and the У тебе є possession contrast with a pointing-by-cue discrimination.
+    OHO teaches the possession question as its own structure. Its chunk owned-oho-a1-workbook_f1_p0041_c0001
+    describes у + genitive pronoun + є, and that structure carries its own answers
+    (Так, є / Ні, немає). In this plan, no activity in a1–a3 and nothing in the recap
+    practises or checks the possession contrast. тебе is also left unbound, because
+    W-301 binds only У мене є. A1 learners will see two near-identical questions and
+    practise only one of them. Either give a2 one discrimination item (photo question
+    versus possession question, each with its taught answer) and bind тебе, or mark
+    the contrast as optional exposure. This finding also touches activities_taught_only.'
+  evidence:
+    receipt: rr-8ec9cd4f46b0b7eff6fc
+- id: F-4
+  status: active
+  locations:
+  - field: overview_en
+    quote: Read family labels on a photo.
+  dimension: job
+  severity: MINOR
+  claim: 'overview_en states the captions and exchange concretely, but its first sentence
+    says only ''family labels''. It does not name the six labels the module actually
+    teaches: сім''я, дитина, сестра, брат, син, донька (all VESUM-attested, marker-free
+    nominatives). Check 2 requires the overview to state concretely which words are
+    taught. Name the labels.'
+  evidence:
+    receipt: rr-a03ccd3f17ec51e7fbf2
+- id: F-5
+  status: active
+  locations: []
+  scope:
+    lesson: 1
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'Revision r6(a) of the accepted arc assigns these family-module items to
+    this module: бабуся, дідусь, чоловік, дружина, діти, домашня тварина / пес / кіт,
+    наш and ваш. This plan teaches only parents, siblings, дитина, син and донька,
+    and records no reassignment of the rest. OHO glosses бабуся and дідусь as early
+    as Урок 10 (chunk owned-oho-a1-workbook_f1_p0204_c0001). The pack has no records
+    for these words. The driver should either name the later owning position for the
+    dropped ledger items or have the pack builder add records. This finding does not
+    ask for the words to be added to this module''s already full lessons.'
+  evidence:
+    receipt: rr-dd18d24e47b0c76e3292

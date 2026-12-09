@@ -2,7 +2,7 @@ built_with:
   mcp_commit: a6f590084d4b0e54d02ca484198d3a2cc49ffb78
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 17f574db02cbbbf4117e9f11a13029551c71a6436f88c1930d87f969214b9cbf
+  sources_db: 2a684cfcc850422a0e2d5404fe5e66400fc91143e42c0d8d521f5cf04a74a04b
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -165,6 +165,19 @@ texts:
     section_id: 39064
   supports: Shows the written contrast of a statement and question with the same words. Use the same
     contrast with the family-photo captions.
+- id: T-314
+  quote: У тебе є кіт?
+  sha256: 8777addae68aad98ed6efcdc9a8108aa9da3a2a51583ebf72a06603959ed2e32
+  source:
+    author: zaharijchuk
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0031
+    file: 1-klas-bukvar-zaharijchuk-2025-1
+    grade: '1'
+    kind: textbook
+    page: 35
+    row_sha256: aacd306f9e8daffb55d499f60a7cf249348fd05cde872e0c87fd27aba1f31882
+    section_id: 12982
+  supports: Gives the whole possession-question opening. The worked exchange uses the already known brother label.
 unsupported:
 - claim: 'L6.1 exact recording dependency: an exact short family-photo exchange.'
   id: U-601

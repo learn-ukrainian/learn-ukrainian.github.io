@@ -107,6 +107,14 @@ texts:
     first_words: Мій тато завжди
     last_words: Мій тато завжди
   supports: Gives the father caption opening. Show only the first two words to the learner.
+- id: T-314
+  source:
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0031
+    table: textbooks
+  span:
+    first_words: У тебе є кіт?
+    last_words: У тебе є кіт?
+  supports: Gives the whole possession-question opening. The worked exchange uses the already known brother label.
 videos:
 - id: V-301
   url: https://www.youtube.com/watch?v=LARvKb7D38M

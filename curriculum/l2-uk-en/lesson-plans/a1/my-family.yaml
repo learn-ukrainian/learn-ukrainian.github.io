@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 6
 slug: my-family
-version: '21.0'
+version: '24.0'
 title: Read and write family captions
 subtitle: Family labels, whole captions and a short sibling exchange
 overview_en: Read family labels on a photo. Use whole captions such as мій тато and твоя сестра. Ask a
@@ -21,6 +21,9 @@ prerequisites:
 - who-am-i
 register: Ukrainian-first examples with short English scenario cues and glosses where they help.
 changelog:
+- '24.0 (2026-12-09), #8397: Bind the existing verb record for the fixed possession question, with CTO
+  small-fix approval.'
+- '23.0 (2026-12-09), #8397: Contrast the fixed possession exchange with the worked photo question.'
 - '21.0 (2026-12-09), #8397: Name the listener on photo cards and use the taught pointing and possessive frames
   for a short sibling exchange.'
 - '20.0 (2026-12-09), #8397: Model family words in an adult photo, choose whole captions by viewpoint, and write
@@ -384,7 +387,11 @@ lessons:
         lemma: ні
         forms:
         - part
-      incidental: []
+      incidental:
+      - evidence: W-301
+        lemma: У мене є...
+      - evidence: W-267
+        lemma: бути
       recycled:
       - W-239
       - W-206
@@ -404,6 +411,14 @@ lessons:
       photo. Work Це твоя сестра? and show both possible replies, Так, це моя сестра. and Ні. Use the
       pictured relationship and the named people to work an example before the independent tasks. Model
       returning either question by pointing to a different photo while the speaker and listener switch.
+      Before the recap, show a card marked as Nina’s father. Nina says Це мій тато. to Ivan. On the same
+      card, Ivan says Це твій тато. to Nina. Name each speaker and listener above the whole caption,
+      and keep the full stop in both captions. Next, show one printed contrast from T-314 and T-309.
+      Read У тебе є брат? and the answer Так, у мене є брат. Explain that this asks whether the
+      classmate has a brother. The earlier photo question asks whether the pictured person is their
+      brother. Bind the affirmative opening to W-301 and the verb in the question to W-267. Read the
+      two questions together. Point to the photo question when the learner hears the cue about the
+      pictured person, and to the possession question when they hear the cue about having a brother.
     introduces:
       grammar: []
       letters: []
@@ -420,9 +435,13 @@ lessons:
       - W-081
       - W-011
       - W-158
+      - W-101
     evidence:
     - T-308
+    - T-312
     - T-313
+    - T-309
+    - T-314
     - V-351
     - V-353
     practice:
@@ -457,12 +476,14 @@ lessons:
     task:
       id: answer-and-caption-a-family-photo
       action: read_and_use
-      context_en: Two new named classmates are sharing photos. One classmate asks the other whether the
-        person in the first photo is their sibling. Give the relationship in that photo. On the second
-        card show the first speaker’s photo, mark its father portrait and name both speakers.
-      instruction_en: Answer the sibling question for the first photo. Ask the same written question back,
-        this time about the other photo. Then write a whole caption for the father in the second photo.
-        Choose the caption from the named speaker’s viewpoint toward the named listener.
+      context_en: Panas and Mariia are looking at two family photo cards. In the first, Panas asks
+        whether the man in Mariia’s photo is her brother. The card identifies him as Mariia’s father.
+        In the second, Mariia is speaking to Panas about his photo. The card shows his brother and marks
+        his father’s portrait.
+      instruction_en: In your notebook, write three lines as Mariia. Answer Panas’s question, ask the
+        same question back about the other photo, and write a whole caption for the father. Compare
+        the first two lines with the worked sibling exchange above. Compare your last line with the
+        two worked father captions, using the speaker and listener on the second card.
       response_mode: written
       success_criteria_en:
       - The reply identifies the pictured sibling or says no, according to the given fact.
@@ -512,7 +533,8 @@ lessons:
     placement: workbook
     focus: 'Use a new pair of named adult classmates and two photos. One asks whether the person shown in the
       listener’s photo is their sister. Write the fitting reply, then ask the same question back about the other
-      photo. Show the two written turns in Check.'
+      photo. Point to the worked sibling question on the Lesson tab if a model is needed. Show the two
+      written turns in Check.'
     targets:
     - W-206
     - W-096
@@ -553,4 +575,4 @@ lessons:
     - T-313
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/my-family.yaml
-  sha256: f7eccc8a3a7e6045dc5810d5c0ec2695802bee1eb250aadce621bf805999667d
+  sha256: f88ca53e1a5044b0b55baee15153a81ec1b4c301c2931376ed3e766ed477d51e

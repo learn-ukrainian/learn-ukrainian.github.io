@@ -1,0 +1,136 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-sounds-letters-and-hello-plan
+  attempt_id: cto-5e7e-p1-v50-c1
+  manifest_sha256: 6a1119735dafe00e65b9bd04103c8e32e9d66c1b670341d89877eacd556372d2
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: claude
+  prompt_sha256: "691cadc21624504012f83e66315655873abdd640062916bac74789d0eda552ed"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  - F-2
+  evidence_fit:
+  - F-3
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose:
+  - F-4
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 4
+    activity: a2
+    quote: Use the two complete worked labels as printed cues
+  dimension: activity
+  severity: MAJOR
+  claim: 'Lesson 4''s job is the и/і middle-vowel contrast between the cat and whale
+    labels. No scored activity checks that contrast. In a2 the cue is the complete
+    printed label, so the middle letter is already visible. The learner only maps
+    a visible small и or і to its capital, which is a case-matching task the learner
+    already did in lessons 2 and 3 (a2), not a vowel discrimination. In a5 the cat
+    item''s distractors are мама and молоко, never кит, so it can be answered without
+    telling и from і. The ear comparison in s2 is guided only. The result is that
+    the learner gets no feedback-bearing check on the distinction the lesson exists
+    to teach. Ohoiko''s own workbook scores this contrast with minimal pairs (''underline
+    the word you hear'': дим / дім, кінь / кинь), and a grade-3 textbook gives КІТ
+    — КИТ as an example where changing one letter changes the meaning. Fix in the
+    plan: make a2 (or one a5 item) a picture or English-gloss cue that must be matched
+    to кіт or кит as printed options. Both are decodable with the letters taught by
+    lesson 4 (к, і, и, т). Alternatively, use the V-142 or V-143 audio as the cue
+    with the two printed labels as options.'
+  evidence:
+    receipt: rr-cacc4b7923592579190a
+  could_be_a_gate: yes — for a lesson whose job names a minimal pair, check that at
+    least one scored item has both members of the pair among its options
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    activity: a6
+    quote: Read the four situations in order.
+  - lesson: 5
+    activity: a5
+    quote: Read the three situations in order.
+  dimension: activity
+  severity: MINOR
+  claim: 'Lessons 1 and 5 are made up entirely of observe activities. Their workbooks
+    repeat one operation on the same items with no stated progression: read an English
+    situation, say the line, then play the recording to compare. In lesson 1, a6 covers
+    the same four phrases (W-074, W-290, W-326, W-327) with the same operation as
+    a3 and a5. In lesson 5, a5 is the same English-cue-to-greeting task over W-288,
+    W-287 and W-289 as a3. This is the drag direction of the sizing check as well:
+    one workbook activity in each lesson could be folded into its neighbour. The OHO
+    unit on the same topic varies the operation instead: underline the word you hear,
+    complete by choosing a letter, tongue twisters, record yourself and compare. Fix:
+    replace one duplicate in each lesson with a different operation on the same audio.
+    Examples are a heard-choice step (which of two recorded lines fits the situation,
+    with the answer revealed) or a sequencing step that puts the friend exchange or
+    the time-of-day greetings in order.'
+  evidence:
+    receipt: rr-cacc4b7923592579190a
+  could_be_a_gate: 'no'
+- id: F-3
+  status: active
+  locations:
+  - lesson: 5
+    step: s2
+    quote: Play the polite name question and the opening of the reply in that order.
+  dimension: evidence_use
+  severity: MINOR
+  claim: 'L5 s2 teaches the name exchange (Як вас звати? / Мене звати...) and cites
+    T-106 as its textbook evidence. T-106 quotes only greeting, thanks and farewell
+    formulas (Добрий день! Щиро дякую! До побачення!). It says nothing about asking
+    for or giving a name. Its ''supports'' line also adds ''a purpose'', which the
+    quote does not contain. Because coverage is deterministic (R-28), the writer must
+    cite T-106 in this step. That ties the name-exchange teaching to a quote that
+    does not support it. Direct support exists in the corpus: ULP lesson 3 notes (ulp-1-00-lesson-notes_l0003_w005)
+    model ''Як вас зва́ти?'' answered by ''Мене́ зва́ти А́нна'', and OHO A1 p. 39
+    (owned-oho-a1-workbook_f1_p0039_c0001) presents ''Мене́ зва́ти…'' and ''Як вас
+    зва́ти?''. The pack builder should add one of these as a T-record for L5 s2.'
+  evidence:
+    receipt: rr-fc4087e6c047c38982cc
+  could_be_a_gate: 'no'
+- id: F-4
+  status: active
+  locations:
+  - lesson: 2
+    activity: a5
+    quote: complete word in the next exercise
+  - lesson: 3
+    activity: a5
+    quote: read and choose the printed label that fits a new scene
+  - lesson: 4
+    activity: a4
+    quote: The picture-label exercise practises reading the cat
+  dimension: no_filler_prose
+  severity: MINOR
+  claim: 'Three activity focus fields end with a sentence about a different exercise
+    rather than an instruction for their own task. L2 a5 refers to ''the next exercise'',
+    and L4 a4 refers to ''the picture-label exercise''. L3 a5 is a letter-copy activity,
+    but its last sentence (''In the label exercise, read and choose the printed label...'')
+    describes a6. This invites the writer to put a label-reading instruction inside
+    a letter-copying activity. Rule 6 bans sentences about what other lessons or exercises
+    will do. In the OHO workbook each instruction describes only its own task. Fix:
+    delete these three sentences, since the exercises they describe have their own
+    focus fields.'
+  evidence:
+    receipt: rr-cacc4b7923592579190a
+  could_be_a_gate: yes — flag activity focus sentences that mention another exercise
+    ('next exercise', 'the … exercise') rather than this activity's operation

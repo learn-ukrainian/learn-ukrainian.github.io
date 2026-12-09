@@ -1,0 +1,48 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-special-signs-plan
+  attempt_id: cto-5e7e-p3-v23-c1
+  manifest_sha256: e8f9f9ce917ad6eb7ec3b3ef3a66daa57ffe4303c8e6919e8365183a5862226a
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "ed4d66f73aceed205cc80888f057044b241dcfa91a1d609dd451bf98e4ea96e7"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-1
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit: clean
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 2
+    field: title
+    quote: Read a soft ending
+  dimension: job
+  severity: MINOR
+  claim: Lesson 2's title says only 'Read', but its job is to 'Use the soft sign to
+    finish a familiar label', and its independent workbook card a3 asks the learner
+    to write день, кіт, тато and Добрий день! from cues. Pravopys 2019 §26 (receipt
+    rr-7d5031cf2c95f5b6f3ae) defines ь as the written mark of softness, and lesson
+    3 is already titled 'Read and write an apostrophe'. R-07 (title equals job) points
+    to a matching title such as 'Read and write a soft ending'. No learner content
+    is wrong.
+  evidence:
+    receipt: rr-7d5031cf2c95f5b6f3ae

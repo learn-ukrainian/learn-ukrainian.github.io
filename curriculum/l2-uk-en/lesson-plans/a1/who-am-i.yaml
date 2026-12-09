@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 5
 slug: who-am-i
-version: '25.0'
+version: '26.0'
 title: Read and write first introductions
 subtitle: Names, occupations and where someone is from
 overview_en: Choose Як тебе звати? or Як вас звати? and reply with Мене звати… . Ask Хто це? about a photo
@@ -22,6 +22,7 @@ prerequisites:
 - stress-and-melody
 register: Ukrainian-first models and practice with A1 English scenario cues and brief glosses.
 changelog:
+- '26.0 (2026-12-09), #8397: Use the English first-name field cue in the recap context.'
 - '25.0 (2026-12-09), #8397: Match complete questions to their settings and give the first-name heading a practical
   use.'
 - '24.0 (2026-12-09), #8397: Give each first-contact job a short spoken rehearsal, then vary and extend the
@@ -669,7 +670,7 @@ lessons:
       id: finish-an-introduction-card
       action: read_and_use
       context_en: Two adult classmates who already use informal address are meeting. The card gives one
-        classmate’s first name in the Ім’я field, work or study activity and one of the modelled
+        classmate’s first name in the first-name field, work or study activity and one of the modelled
         countries, and names a second person to identify.
       instruction_en: Write the name question that fits the classmate, then write the reply from the name
         on the first card. Read the printed origin question and write the matching reply. Add one line
