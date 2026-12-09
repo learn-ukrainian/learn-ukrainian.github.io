@@ -1471,7 +1471,7 @@ def build_teacher_deck(entries: list[dict[str, Any]], inputs: TeacherDeckInputs)
     try:
         atlas_stress_ids = {item["entryId"] for item in mode_items["stress"]}
         # _ro_connect opens a native SQLite connection through open_readonly.
-        with using_connection(cast(sqlite3.Connection, sources_conn)):
+        with using_connection(cast("sqlite3.Connection", sources_conn)):
             flashcard_stress = {
                 entry_id: stressed
                 for entry_id, entry in by_id.items()

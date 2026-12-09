@@ -403,7 +403,7 @@
       },
       {
         "path": "scripts/lexicon/teacher_deck_shard.py",
-        "sha256": "0ed48d526ed310f45728dc00073804f6dc433574b899b22eda235ee5075cec90"
+        "sha256": "b48bf4d171b17156d8f72dacc1720a96b102e5964c9d4f566de2fd7dd564bfe3"
       },
       {
         "path": "scripts/lexicon/thin_page_report.py",
