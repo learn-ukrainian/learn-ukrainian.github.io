@@ -35,16 +35,16 @@ checks:
         rendered_and_playable: not_available_at_this_stage
         response_opportunities: not_available_at_this_stage
       - explanation_coverage:
-          explained: 4
-          total: 4
+          explained: 2
+          total: 2
         n: 6
         planned_workbook: 0
         rendered_and_playable: not_available_at_this_stage
         response_opportunities:
           by_type:
             observe: 0
-            quiz: 4
-          total: 4
+            quiz: 2
+          total: 2
       module:
         explanation_coverage: not_available_at_this_stage
         inline_activities: 16
@@ -65,15 +65,15 @@ checks:
   details:
     not_checked:
     - lesson_structural_minimums_not_calibrated
-    ukrainian_share: 0.006553
-    ukrainian_tokens: 5
-    urok_tokens: 763
+    ukrainian_share: 0.005025
+    ukrainian_tokens: 4
+    urok_tokens: 796
   status: passed
 - check: 7
   details:
     open_questions: 0
     requirement_receipts: []
-    tokens: 797
+    tokens: 819
   status: passed
 - check: 8
   details:
@@ -145,11 +145,11 @@ checks:
         passed: true
         reason: lesson_tabs_present
         step: fresh_tabs.6
-      - detail: page compiled with Astro MDX; all 6 JSON.parse(`…`) island prop(s) evaluate
+      - detail: page compiled with Astro MDX; all 7 JSON.parse(`…`) island prop(s) evaluate
         layer: null
         passed: true
         step: mdx_compile.1
-      - detail: page compiled with Astro MDX; all 11 JSON.parse(`…`) island prop(s) evaluate
+      - detail: page compiled with Astro MDX; all 12 JSON.parse(`…`) island prop(s) evaluate
         layer: null
         passed: true
         step: mdx_compile.2
