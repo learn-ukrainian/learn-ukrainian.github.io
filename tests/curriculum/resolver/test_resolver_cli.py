@@ -201,3 +201,51 @@ def test_cli_stale_questions_and_token_failures(lesson_tree, synthetic_vesum):
     failed = _cli(lesson_tree, synthetic_vesum, "resolve")
     assert failed.returncode == 1 and "lemma_outside_state: 'глорт'" in failed.stderr
     assert _cli(lesson_tree, synthetic_vesum, "questions").returncode == 1
+
+
+def test_cli_video_title_uses_only_its_declared_letter_and_checks_learner_state(lesson_tree, synthetic_vesum):
+    title = "How to pronounce А"
+    pack = {"videos": [
+        {"id": "V-1", "title": title, "models": {"letters": ["А"]}},
+        {"id": "V-2", "title": title},
+    ]}
+    pack_path = lesson_tree["evidence"] / f"{SLUG}.yaml"
+    lock.write(pack_path, lock.yaml_bytes(pack))
+    resource = {
+        "tab": "resursy", "activity": None, "item": None, "block": "res_V-1",
+        "role": "record_print", "text": title,
+    }
+    expanded = lesson_tree["state"] / "lesson-1.expanded.yaml"
+    doc = {"lesson": {"level": LEVEL, "slug": SLUG, "n": N}, "units": [resource]}
+    _write_yaml(expanded, doc)
+
+    outside = _cli(lesson_tree, synthetic_vesum, "resolve", "--json")
+    assert outside.returncode == 1, outside.stderr
+    assert [(f["token"], f["code"]) for f in json.loads(outside.stdout)["failures"]] == [
+        ("А", codes.LETTER_OUTSIDE_STATE),
+    ]
+
+    plan_path = lesson_tree["plans"] / f"{SLUG}.yaml"
+    plan = yaml.safe_load(plan_path.read_text(encoding="utf-8"))
+    plan["lessons"][0]["inventory"]["phonetics"] = {"letters": ["А"]}
+    _write_yaml(plan_path, plan)
+    taught = _cli(lesson_tree, synthetic_vesum, "resolve", "--json")
+    assert taught.returncode == 0, taught.stderr
+    taught_stream = json.loads(taught.stdout)
+    assert next(t["class"] for t in taught_stream["tokens"] if t["token"] == "А") == codes.LETTER_OR_SYLLABLE
+
+    resource["text"] += " глорт а"
+    _write_yaml(expanded, doc)
+    failed = _cli(lesson_tree, synthetic_vesum, "resolve", "--json")
+    assert failed.returncode == 1, failed.stderr
+    assert [(f["token"], f["code"]) for f in json.loads(failed.stdout)["failures"]] == [
+        ("глорт", codes.LEMMA_OUTSIDE_STATE), ("а", codes.LEMMA_OUTSIDE_STATE),
+    ]
+
+    resource.update(block="res_V-2", text=title)
+    _write_yaml(expanded, doc)
+    undeclared = _cli(lesson_tree, synthetic_vesum, "resolve", "--json")
+    assert undeclared.returncode == 1, undeclared.stderr
+    assert [(f["token"], f["code"]) for f in json.loads(undeclared.stdout)["failures"]] == [
+        ("А", codes.LEMMA_OUTSIDE_STATE),
+    ]

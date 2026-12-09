@@ -143,6 +143,8 @@ class Allowlist:
     #: A `kind: about` lesson teaches no vocabulary: its quoted-term spans may print VESUM-attested,
     #: English-glossed display Ukrainian that no record holds (stream.py, `about_display`).
     display_terms: bool = False
+    #: Declared single-letter spellings in the module's video records, keyed by evidence ID.
+    video_letters: dict[str, tuple[str, ...]] = field(default_factory=dict)
 
     @classmethod
     def from_records(
@@ -156,6 +158,7 @@ class Allowlist:
         label: str = "allowlist",
         formula_parts: dict[str, dict[str, Any]] | None = None,
         display_terms: bool = False,
+        video_letters: dict[str, tuple[str, ...]] | None = None,
     ) -> Allowlist:
         by_id: dict[str, dict[str, Any]] = {}
         for record in records:
@@ -187,6 +190,7 @@ class Allowlist:
             label,
             ordered_parts,
             display_terms,
+            video_letters or {},
         )
 
     @classmethod
@@ -226,4 +230,6 @@ class Allowlist:
         if self.display_terms:
             # Only about lessons carry the key, so every other lesson's digest is unchanged.
             body["display_terms"] = True
+        if self.video_letters:
+            body["video_letters"] = self.video_letters
         return canonical_sha256(body)
