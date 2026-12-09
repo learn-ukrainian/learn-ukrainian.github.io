@@ -48,6 +48,14 @@ def _in_letter_model(text: str, token: Token) -> bool:
 def classify_unit(unit: Unit, allowlist: Allowlist) -> list[Classified]:
     if unit.role == "gloss_ref":
         return _gloss_refs(unit, allowlist)
+    model_letters: tuple[str, ...] = ()
+    if (
+        unit.tab == "resursy"
+        and unit.role == "record_print"
+        and isinstance(unit.block, str)
+        and unit.block.startswith("res_V-")
+    ):
+        model_letters = allowlist.video_letters.get(unit.block.removeprefix("res_"), ())
     out = []
     for token in tokenize(unit.text):
         if unit.role in codes.SKIPPED_ROLES:
@@ -57,8 +65,10 @@ def classify_unit(unit: Unit, allowlist: Allowlist) -> list[Classified]:
         elif token.kind != "cyrillic":
             message = f"mixed-script or unknown letters in {token.text!r}"
             out.append(Classified(unit, token, codes.SENTENCE_TOKEN, codes.UNCLASSIFIABLE, message))
-        elif unit.role == "phonetics" or (
-            unit.role == "record_print" and allowlist.letters and _in_letter_model(unit.text, token)
+        elif (
+            unit.role == "phonetics"
+            or token.text in model_letters  # Match the declared spelling, including case.
+            or (unit.role == "record_print" and allowlist.letters and _in_letter_model(unit.text, token))
         ):
             outside = sorted({ch for ch in token.lookup.lower() if ch.isalpha()} - allowlist.letters)
             if outside:
