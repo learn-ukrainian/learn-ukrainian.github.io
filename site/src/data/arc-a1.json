@@ -226,7 +226,9 @@
       "is_checkpoint": false,
       "est_lessons": 3,
       "lessons": 3,
-      "built_lessons": [],
+      "built_lessons": [
+        1
+      ],
       "lesson_numbers": [
         1,
         2,
