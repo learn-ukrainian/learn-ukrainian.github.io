@@ -282,13 +282,13 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: site/src/data/lexicon-manifest.json
-          key: proof13848-lexicon-manifest-${{ hashFiles('site/src/data/lexicon-manifest.pointer.json') }}
+          key: lexicon-manifest-${{ hashFiles('site/src/data/lexicon-manifest.pointer.json') }}
       - name: Restore Atlas practice and teacher decks
         id: atlas-decks-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: site/public/lexicon/practice-*.json
-          key: proof13848-atlas-decks-${{ hashFiles('site/src/data/lexicon-practice-deck.pointer.json', 'site/src/data/lexicon-teacher-deck.pointer.json') }}
+          key: atlas-decks-${{ hashFiles('site/src/data/lexicon-practice-deck.pointer.json', 'site/src/data/lexicon-teacher-deck.pointer.json') }}
       - name: Download and verify the pinned release assets
         working-directory: site
         env:
