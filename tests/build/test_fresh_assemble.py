@@ -1165,6 +1165,85 @@ def test_assemble_refuses_site_write_on_open_or_failed_stream(tmp_path, monkeypa
     assert (site_dir / "1.mdx").is_file()
 
 
+def test_formula_headword_printed_unstressed_on_slovnyk_card(tmp_path, monkeypatch):
+    """Defect class: a formula's Slovnyk card and inline gloss print its bare text, dropping the stress the
+    resolver gave its own Slovnyk unit (`У ме́не є...`: ULIF `до ме́не`, Oho! A1 p. 41 `у ме́не`)."""
+    from scripts.curriculum.evidence import formulas
+
+    def form(text: str, tags: str, stressed: str) -> dict[str, Any]:
+        return {"form": text, "tags": tags, "stress_source": "ulif", "markers": [], "learner": True, "stressed": stressed}
+
+    u = make_word_record(1, "у", "prep", forms=[form("у", "prep", "у")])
+    ya = make_word_record(2, "я", forms=[form("мене", "noun:anim:s:v_rod:pron:pers:1", "мене́")])
+    ye = make_word_record(3, "є", "verb", forms=[form("є", "verb:imperf:pres:s:1", "є")])
+    frame = {
+        "id": "W-4",
+        "kind": "formula",
+        "text": "У мене є...",
+        "parts": [{"word": "W-1", "form": "У"}, {"word": "W-2", "form": "мене"}, {"word": "W-3", "form": "є"}],
+        "entry": {"source": "formula"},
+        "gloss_en": "I have...",
+        "gloss_source": "textbook",
+        "gloss_basis": {"binding": "_sense_bindings.yaml#W-4", "method": "formula_row.v1"},
+        "gloss_ref": {
+            "evidence_id": "textbook:synthetic-formula-row",
+            "receipt_sha256": "1" * 64,
+            "row_sha256": "2" * 64,
+            "span": "I have...",
+        },
+    }
+    frame["definition_sha256"] = formulas.definition_digest(frame)
+    words_store = make_words_store(words=[u, ya, ye, frame])
+    step = {
+        "id": "s1",
+        "kind": "teach",
+        "teach": "Teach",
+        "introduces": {"letters": [], "grammar": [], "vocabulary": ["W-4"]},
+        "uses": {"grammar": [], "vocabulary": []},
+        "evidence": [],
+        "practice": [],
+    }
+    lesson = make_plan_lesson(1, [step])
+    lesson["inventory"]["vocabulary"]["core"] = [{"lemma": "У мене є...", "evidence": "W-4", "forms": []}]
+    plan = make_plan(lessons=[lesson])
+    draft = make_draft(
+        steps=[{"id": "s1", "blocks": [{"kind": "prose", "text": "Say {{gloss:W-4}}", "explains": ["W-4"]}]}],
+        lesson_lock_entry_sha256="abc" * 21 + "a",
+    )
+    exp_doc, _ = assemble_expanded_document(draft, plan, pack := make_pack(), words_store, "a1", "sample-slug", 1)
+    card = next(i for i, unit in enumerate(exp_doc["units"]) if unit.get("block") == "core_W-4")
+    selected = {"record": "W-4", "stressed": "ме́не"}
+    tokens = [{"unit_index": card, "offset": 2, "token": "мене", "class": "resolved", "selected": selected}]
+    stream = type("MockStream", (), {"tokens": tokens, "failures": []})()
+
+    monkeypatch.setattr(
+        "scripts.build.fresh.assemble.planned_state",
+        lambda *args, **kwargs: type("State", (), {"cumulative_core_count": 5, "waiver": None})(),
+    )
+    monkeypatch.setattr(lesson_lock, "check_lesson_lock", lambda *args, **kwargs: (True, ""))
+    monkeypatch.setattr(
+        lesson_lock,
+        "compute_lesson_lock",
+        lambda *args, **kwargs: {"lessons": [{"n": 1, "entry_sha256": "abc" * 21 + "a"}]},
+    )
+    res = check_9_stress_and_render(
+        exp_doc,
+        draft,
+        plan,
+        pack,
+        words_store,
+        stream,
+        "a1",
+        "sample-slug",
+        1,
+        output_dir=tmp_path / "state",
+        site_dir=tmp_path / "site",
+    )
+    assert res.passed is True, res.reason
+    assert [item["lemma"] for item in res.artifacts["vocab_items"]] == ["У ме́не є..."]
+    assert "Say У ме́не є... (I have...)" in res.artifacts["mdx"]
+
+
 def test_slovnyk_selected_sense_and_forms_and_pending_stress(monkeypatch):
     """Major 5: Selected sense, taught forms, lemma stress from lemma form, pending prints no stress."""
     monkeypatch.setattr("scripts.build.fresh.assemble.atlas_href_for", lambda lemma, **_sense: f"/lexicon/{lemma}/")
