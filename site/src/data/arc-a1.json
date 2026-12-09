@@ -193,7 +193,8 @@
       "lessons": 4,
       "built_lessons": [
         1,
-        2
+        2,
+        3
       ],
       "lesson_numbers": [
         1,
@@ -272,7 +273,9 @@
       "is_checkpoint": true,
       "est_lessons": 2,
       "lessons": 2,
-      "built_lessons": [],
+      "built_lessons": [
+        1
+      ],
       "lesson_numbers": [
         1,
         2
