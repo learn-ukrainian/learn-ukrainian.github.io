@@ -57,9 +57,9 @@ Unchanged inputs give byte-identical files (`no-op: artifacts unchanged`).
 | `coverage.json` | `atlas-practice-teacher-coverage` | no | eligibility counts and residual lists with reasons |
 
 The refresh also writes `lesson-sentence-review.json` (`teacher-lesson-sentence-review`) next to these
-files: the **language-review queue**. It is a local artifact only — never in the manifest, the package
-or the release. It lists every *served* teacher-lesson cloze item whose sentence has no record in the
-review ledger yet (below), one row per item (cloze id, entry, sentence, `sentenceSha256`, lesson date),
+files: the **language-review queue**. It stays local and is excluded from the manifest and release package.
+It lists every served teacher-lesson cloze item that still needs approval, one row per item
+(cloze id, entry, sentence, `sentenceSha256`, `presentationSha256`, lesson date),
 with its counts against all served lesson items and deterministic flags —
 `proper_noun_tokens` (capitalised tokens not at the sentence start, and tokens VESUM tags
 `prop`/`fname`/`lname`/`pname`), `vesum_unknown_tokens` (tokens unknown to VESUM's normative `forms`
@@ -69,8 +69,9 @@ the privacy scan decide. `--publish` refuses while the queue is not empty.
 
 ### Lesson-sentence screening and the review ledger
 
-Lesson sentences pass two gates **before** up to three are selected per entry, so a screened-out
-sentence can be replaced by the next candidate:
+The generator selects up to three clozes per entry. Fragment screening runs before selection.
+New language-review withholds run after slots are assigned, so a rejected item leaves its slot
+empty and the retained clozes keep their prompts, answers and options.
 
 1. **Fragment rules** (deterministic, re-implemented by the checker) reject worksheet debris: the
    outline arrow `→`; slash alternatives between words (`слово/слово`); a parenthesis holding a
@@ -83,10 +84,14 @@ sentence can be replaced by the next candidate:
    (`atlas-practice-teacher-withheld`, committed): `withheld[]` records
    `{sentenceSha256, code, reviewer, reviewedAt}` with `code` `ERR` (incorrect Ukrainian), `AMBIG`
    (more than one option fits), `FRAG` (not a usable sentence) or `PRIV` (private detail), and
-   `kept[]` records `{sentenceSha256, reviewer, reviewedAt}` for sentences reviewed and accepted.
+   New withheld rows carry `dropAfterSelection: true`. Historical rows without that field keep the
+   selection they established. New `kept[]` rows add `presentationSha256s` to
+   `{sentenceSha256, reviewer, reviewedAt}`. Each presentation digest hashes the complete cloze
+   item as compact, key-sorted UTF-8 JSON. A changed item with a previously approved sentence
+   goes back into the queue when its presentation digest lacks approval.
    `sentenceSha256` is the SHA-256 of the NFC-normalised sentence with whitespace collapsed; the file
-   never holds sentence text. Withheld sentences are never served (from lessons or textbooks); kept
-   ones leave the review queue. Record a review result with:
+   carries hashes and review metadata. Withheld sentences are excluded from lessons and textbooks.
+   Record a review result with:
 
 ```bash
 .venv/bin/python -m scripts.lexicon.teacher_deck record-review --queue data/lexicon/teacher-deck/lesson-sentence-review.json \
@@ -97,7 +102,14 @@ sentence can be replaced by the next candidate:
 `--results` is `clozeId<TAB>code` per withheld item; every queue item in `--positions` that is not
 listed is recorded as kept. One sentence withheld under several codes keeps the gravest
 (`PRIV` > `ERR` > `AMBIG` > `FRAG`); a withheld record is never downgraded to kept. The refresh prints
-how many lesson sentences each fragment rule and each withheld code screened out.
+how many lesson sentences matched each fragment rule and each withheld code.
+
+Use `refresh --reuse-published-cloze` to refresh the vocabulary while keeping the clozes read from
+the verified release pointer. Generated clozes need an exact ledger approval to join that set.
+An approved generated cloze takes precedence when it occupies a published item's slot or uses
+the same sentence for the same entry. The ledger's `withheldPresentations` map records individual
+presentation digests as `superseded` or `incompatible`. The independent checker validates the
+retained items against the refreshed vocabulary and sources before upload.
 
 The first sync assigns `firstSeen`; later refreshes read the previous deck from the local set or,
 on a fresh machine, from the published asset. `npm run hydrate` runs

@@ -379,7 +379,9 @@ def world(tmp_path: Path) -> dict[str, Path]:
     }
 
 
-def _write_ledger(path: Path, withheld: dict[str, str], kept: tuple[str, ...] = ()) -> None:
+def _write_ledger(
+    path: Path, withheld: dict[str, str], kept: tuple[str, ...] = (), *, drop_after_selection: bool = True
+) -> None:
     """Ledger fixture from sentences (hashed here, as the committed file never holds text)."""
 
     stamp = {"reviewer": "fixture", "reviewedAt": "2026-09-27"}
@@ -387,7 +389,13 @@ def _write_ledger(path: Path, withheld: dict[str, str], kept: tuple[str, ...] = 
         "schema": shard.WITHHELD_SCHEMA,
         "schemaVersion": 1,
         "withheld": [
-            {"sentenceSha256": shard.sentence_sha256(text), "code": code, **stamp} for text, code in withheld.items()
+            {
+                "sentenceSha256": shard.sentence_sha256(text),
+                "code": code,
+                **stamp,
+                **({"dropAfterSelection": True} if drop_after_selection else {}),
+            }
+            for text, code in withheld.items()
         ],
         "kept": [{"sentenceSha256": shard.sentence_sha256(text), **stamp} for text in kept],
     }
@@ -570,23 +578,46 @@ def test_refresh_builds_a_checked_deck_and_reruns_byte_identically(
 
 
 def test_refresh_reports_meaning_changes_and_keeps_order_keys(
-    world: dict[str, Path], capsys: pytest.CaptureFixture[str]
+    world: dict[str, Path], tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     assert _refresh(world) == 0
     capsys.readouterr()
-    changed = [(uk, "Dwelling" if uk == "Будинок" else en) for uk, en in TABLE] + [("Лампа", "Lamp")]
+    changed = [*TABLE, ("Лампа", "Lamp")]
     changed.insert(0, changed.pop(3))  # move Стіл to the top of the table
     _write_docx(world["docx"], changed)
-    assert _refresh(world, "--skip-ingest") == 0
+    docx = world["docx"].read_bytes()
+    override_path = tmp_path / "approved-glosses.json"
+    overrides = {
+        "docxSha256": hashlib.sha256(docx).hexdigest(),
+        "source": "fixture approval",
+        "rows": [{"row": next(i for i, (uk, _) in enumerate(changed, 1) if uk == "Будинок"), "en": "Dwelling"}],
+    }
+    override_path.write_text(json.dumps(overrides), encoding="utf-8")
+    flag = ("--gloss-overrides", str(override_path))
+    assert _refresh(world, "--skip-ingest", *flag) == 0
     output = capsys.readouterr().out
     assert "added entries: 1\n  Лампа = Lamp" in output
     assert "Будинок: en: 'House' -> 'Dwelling'" in output
     deck = json.loads((world["out"] / shard.DECK_FILE).read_text(encoding="utf-8"))
     order = {entry["key"]: entry["firstSeen"] for entry in deck["entries"]}
     assert order["стіл"] == 4 and order["лампа"] == max(order.values())
+    assert world["docx"].read_bytes() == docx
+    assert _check(world["out"], world, *flag)[0] == 0
+    code, report = _check(world["out"], world)
+    assert code == 1 and "!= table meanings" in report
+
+    before = _hashes(world)
+    overrides["docxSha256"] = "0" * 64
+    override_path.write_text(json.dumps(overrides), encoding="utf-8")
+    assert _refresh(world, "--skip-ingest", *flag) != 0
+    assert "approved for a different DOCX" in capsys.readouterr().err
+    assert _check(world["out"], world, *flag)[0] != 0
+    assert _hashes(world) == before
 
 
-def _plant(world: dict[str, Path], tmp_path: Path, name: str, mutate, *, with_sources: bool = False) -> tuple[int, str]:
+def _plant(
+    world: dict[str, Path], tmp_path: Path, name: str, mutate, *, with_sources: bool = False, publication: bool = False
+) -> tuple[int, str]:
     planted = tmp_path / "planted"
     shutil.copytree(world["out"], planted)
     payload = json.loads((planted / name).read_text(encoding="utf-8"))
@@ -598,6 +629,8 @@ def _plant(world: dict[str, Path], tmp_path: Path, name: str, mutate, *, with_so
         if record["path"] == name:
             record.update(sha256=hashlib.sha256(data).hexdigest(), bytes=len(data))
     (planted / shard.MANIFEST_FILE).write_text(json.dumps(manifest), encoding="utf-8")
+    if publication:
+        return _check(planted, world, "--publication")
     return _check(planted, world if with_sources else None)
 
 
@@ -1169,7 +1202,7 @@ EXTRA_LESSON = (
 )
 
 
-def test_withheld_and_fragment_sentences_are_never_selected_and_a_replacement_is(
+def test_withheld_and_fragment_sentences_are_never_served(
     world: dict[str, Path], capsys: pytest.CaptureFixture[str]
 ) -> None:
     _write_docx(world["docx"], TABLE, [*LESSONS, EXTRA_LESSON])
@@ -1186,30 +1219,72 @@ def test_withheld_and_fragment_sentences_are_never_selected_and_a_replacement_is
     served = {item["sentence"].replace(shard.BLANK, item["form"], 1): item for item in cloze["cloze"]}
     cat = entries_by_key(world)["кіт"]
     cat_sentences = [s for s, item in served.items() if item["entryId"] == cat["entryId"]]
-    # The withheld newest sentence is skipped before selection: the third slot goes to the
-    # next candidate (Олена …), which the 3-sentence cap excluded before.
-    assert cat_sentences == ["Кіт лежить біля вікна.", "Мій кіт любить молоко.", "Олена купила кота 12 травня."]
+    assert cat_sentences == ["Кіт лежить біля вікна.", "Мій кіт любить молоко."]
     assert "Кіт спить на столі." not in served and "Наш кіт спить на дивані." not in served
     review = json.loads((world["out"] / shard.REVIEW_FILE).read_text(encoding="utf-8"))
     # "Кіт лежить біля вікна." is already kept: only unreviewed served sentences are queued.
     assert sorted(row["sentence"] for row in review["sentences"]) == [
         "Мій кіт любить молоко.",
-        "Олена купила кота 12 травня.",
         "Я п'ю зелений чай щоранку.",
     ]
-    assert review["counts"]["servedLessonItems"] == 4
+    assert review["counts"]["servedLessonItems"] == 3
     code, report = _check(world["out"], world)
     assert code == 0, report  # a local build may serve unreviewed sentences: they are the review queue
     # Publication mode derives every served lesson sentence itself and needs a kept record for each.
     code, report = _check(world["out"], world, "--publication")
     unreviewed = re.findall(r"ERROR (\S+): serves a teacher-lesson sentence with no language-review record", report)
-    assert code == 1 and len(unreviewed) == 3, report
+    assert code == 1 and len(unreviewed) == 2, report
     assert set(unreviewed) == {row["clozeId"] for row in review["sentences"]}
 
 
 def entries_by_key(world: dict[str, Path]) -> dict[str, dict]:
     deck = json.loads((world["out"] / shard.DECK_FILE).read_text(encoding="utf-8"))
     return {entry["key"]: entry for entry in deck["entries"]}
+
+
+def test_approved_cloze_presentation_survives_a_withhold(
+    world: dict[str, Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    FakeGh(monkeypatch)
+    _write_docx(world["docx"], TABLE, [*LESSONS, EXTRA_LESSON])
+    _review_all(world, tmp_path / "review")
+    cloze_path = world["out"] / shard.CLOZE_FILE
+    assert _refresh(world, "--publish") == 0
+    before = json.loads(cloze_path.read_bytes())["cloze"]
+    rejected = shard.sentence_sha256("Наш кіт спить на дивані.")
+    ledger_path = world["withheld"]
+    ledger = json.loads(ledger_path.read_bytes())
+    ledger["kept"] = [row for row in ledger["kept"] if row["sentenceSha256"] != rejected]
+    ledger["withheld"].append(
+        {
+            "sentenceSha256": rejected,
+            "code": "ERR",
+            "reviewer": "test reviewer",
+            "reviewedAt": "2026-09-27",
+            "dropAfterSelection": True,
+        }
+    )
+    ledger_path.write_text(json.dumps(ledger), encoding="utf-8")
+
+    assert _refresh(world) == 0
+    after = json.loads(cloze_path.read_bytes())["cloze"]
+    expected = [
+        item
+        for item in before
+        if shard.sentence_sha256(item["sentence"].replace(shard.BLANK, item["form"], 1)) != rejected
+    ]
+    assert len(expected) < len(before)
+    assert after == expected
+    assert _check(world["out"], world, "--publication")[0] == 0
+    assert _refresh(world, "--reuse-published-cloze") == 0
+    assert json.loads(cloze_path.read_bytes())["cloze"] == expected
+
+    def reorder_approved_options(cloze: dict) -> None:
+        item = next(row for row in cloze["cloze"] if row["source"] == "teacher-lesson")
+        item["options"].reverse()
+
+    code, report = _plant(world, tmp_path, shard.CLOZE_FILE, reorder_approved_options, publication=True)
+    assert code == 1 and "no exact language approval" in report
 
 
 def test_publication_check_passes_only_when_every_served_lesson_sentence_is_kept(
@@ -1338,7 +1413,12 @@ def _review_queue(tmp_path: Path) -> tuple[Path, Path]:
         {"clozeId": f"c{i}", "sentence": text.replace(form, shard.BLANK, 1), "form": form}
         for i, (text, form) in enumerate(zip(sentences, forms, strict=True))
     ]
-    queue = {"sentences": [{"clozeId": f"c{i}", "sentence": text} for i, text in enumerate(sentences)]}
+    queue = {
+        "sentences": [
+            {"clozeId": item["clozeId"], "sentence": text, "presentationSha256": shard.presentation_sha256(item)}
+            for item, text in zip(items, sentences, strict=True)
+        ]
+    }
     (tmp_path / "queue.json").write_text(json.dumps(queue), encoding="utf-8")
     (tmp_path / "cloze.json").write_text(json.dumps({"cloze": items}), encoding="utf-8")
     return tmp_path / "queue.json", tmp_path / "cloze.json"
@@ -1359,7 +1439,7 @@ def test_record_review_folds_results_into_a_text_free_ledger(tmp_path: Path) -> 
     ]
     assert [row["sentenceSha256"] for row in payload["kept"]] == [shard.sentence_sha256("Я п'ю зелений чай щоранку.")]
     reviews = shard.read_sentence_reviews(ledger)
-    assert not reviews.reviewed(shard.sentence_sha256("Мій кіт спить."))  # position 3 was not reviewed
+    assert shard.sentence_sha256("Мій кіт спить.") not in reviews.kept  # position 3 was not reviewed
 
     (tmp_path / "part2.tsv").write_text("c1\tERR\n", encoding="utf-8")
     assert teacher_deck.main(["record-review", *common, "--results", str(tmp_path / "part2.tsv"),
@@ -1787,7 +1867,9 @@ def test_checker_preserves_ledger_review_guards(
         ledger["kept"].append({"sentenceSha256": "not-a-hash", "reviewer": "fixture", "reviewedAt": "2026-09-27"})
     else:
         record = ledger["kept"][0]
-        ledger["withheld"].append({**record, "code": "ERR"})
+        ledger["withheld"].append(
+            {name: record[name] for name in ("sentenceSha256", "reviewer", "reviewedAt")} | {"code": "ERR"}
+        )
         if damage == "served-withheld":
             ledger["kept"].remove(record)
     world["withheld"].write_text(json.dumps(ledger), encoding="utf-8")

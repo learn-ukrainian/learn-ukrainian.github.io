@@ -215,13 +215,14 @@ class ChoiceRecords:
         self.images = {image["id"]: image for image in pack.get("images") or []}
         self.texts = {record["id"]: record for record in pack.get("texts") or []}
         self.steps = {step["id"]: step for step in lesson.get("steps") or []}
-        self.letters = {
+        lesson_letters = {
             letter.casefold(): letter
             for letter in ((lesson.get("inventory") or {}).get("phonetics") or {}).get("letters") or []
         }
-        for letter in known_letters or ():
-            if isinstance(letter, str) and letter:
-                self.letters.setdefault(letter.casefold(), letter.upper() if len(letter) == 1 else letter)
+        self.letters = lesson_letters if known_letters is None else {
+            letter.casefold(): lesson_letters.get(letter.casefold(), letter.upper() if len(letter) == 1 else letter)
+            for letter in known_letters if isinstance(letter, str) and letter
+        }
 
     def word(self, ref: str | None, *, cited: bool = True) -> dict:
         if ref is None or ref not in self.word_records or (cited and ref not in self.cited):
@@ -547,23 +548,7 @@ def materialize_activities(
         "options_from" in item for act in activities for item in act.get("items") or [] if isinstance(item, dict)
     ) and not any("practice" in planned.get(act.get("id"), {}) for act in activities if isinstance(act, dict)):
         return activities, {}
-    effective_letters: Iterable[str] | None = known_letters
-    if effective_letters is None:
-        # Listening/letters items may include letters acquired in earlier lessons or positions;
-        # plan-validate (C18 + R2) and check 7 (allowlist.letters) enforce cumulative decodability.
-        listening_pool = [
-            opt
-            for act in lesson.get("activities") or []
-            if any(
-                isinstance(decl, dict) and decl.get("kind") == "listening" and decl.get("options_from") == "letters"
-                for decl in act.get("item_kinds") or []
-            )
-            for opt in act.get("options") or []
-            if isinstance(opt, str) and opt.casefold() in LETTER_SOUNDS
-        ]
-        if listening_pool:
-            effective_letters = listening_pool
-    records = ChoiceRecords(lesson, pack, words, repo_root=repo_root, known_letters=effective_letters)
+    records = ChoiceRecords(lesson, pack, words, repo_root=repo_root, known_letters=known_letters)
     materialized = []
     resolved = {}
     for activity in activities:
