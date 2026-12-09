@@ -335,7 +335,7 @@ def test_scored_clip_title_hidden_on_resources():
     titles = [
         "Dictation answer", "Option answer", "Other option", "Guided model", "Duplicate title",
         "After-Check answer", "Feature host answer", "Recap object", "Legacy host answer", "Unused clip",
-        "Teaching model", "Warm-up video",
+        "Teaching model", "Warm-up video", "Comparison model",
     ]
     clips = []
     for number, title in enumerate(titles, 1):
@@ -348,6 +348,7 @@ def test_scored_clip_title_hidden_on_resources():
     clips[5]["models"] = {"letters": [], "words": ["W-6"], "segment": None}
     clips[10]["models"] = {"letters": [], "words": ["W-11"], "segment": None}
     clips[7]["models"] = {"letters": [], "words": ["W-8"], "segment": None}
+    clips[12]["models"] = {"letters": [], "words": ["W-13"], "segment": None}
     lesson = {
         "videos": [{"evidence": clip["id"]} for clip in clips],
         "activities": [
@@ -365,8 +366,9 @@ def test_scored_clip_title_hidden_on_resources():
         ],
         "steps": [
             {"id": "s1", "kind": "practice", "evidence": ["V-11"]},
-            # A task step binds the clips that model a word it uses; its model-less warm-up keeps its title.
-            {"id": "s2", "kind": "recap", "evidence": ["V-8", "V-12", "W-6"], "task": {"id": "label"},
+            # A task step binds the clips that model a word it uses. Its model-less warm-up and a comparison
+            # clip modelling a word the step does not use keep their titles.
+            {"id": "s2", "kind": "recap", "evidence": ["V-8", "V-12", "V-13", "W-6"], "task": {"id": "label"},
              "uses": {"vocabulary": ["W-8"]}},
         ],
     }
@@ -379,16 +381,16 @@ def test_scored_clip_title_hidden_on_resources():
     scored = scored_listening_urls(lesson, pack, draft, words)
     entries = assemble.build_resursy_entries(lesson, pack, adapt_letters=set(), scored_urls=scored)
     rendered = format_resources_for_mdx({"audio": [entry for _, _, entry in entries]})
-    # Resources numbers each entry by its citation order: step evidence (V-11, V-8, V-12), then the plan's videos.
-    order = ["V-11", "V-8", "V-12", "V-1", "V-2", "V-3", "V-4", "V-5", "V-6", "V-7", "V-9", "V-10"]
+    # Resources numbers each entry by its citation order: step evidence (V-11, V-8, V-12, V-13), then the videos.
+    order = ["V-11", "V-8", "V-12", "V-13", "V-1", "V-2", "V-3", "V-4", "V-5", "V-6", "V-7", "V-9", "V-10"]
     assert [rid for rid, _, _ in entries] == order
     for number in (1, 2, 3, 5, 6, 7, 8, 9):
         url = clips[number - 1]["url"]
         assert f'<a href={{"{url}"}}>№ {order.index(f"V-{number}") + 1}</a>' in rendered
         assert titles[number - 1] not in rendered
-    for number in (4, 10, 11, 12):
+    for number in (4, 10, 11, 12, 13):
         assert f'<a href={{"/audio/a1/clip-{number}.mp3"}}>{titles[number - 1]}</a>' in rendered
-    assert rendered.count('<a href={"https://example.test/credits"}>Audio: Speaker, Audio publisher</a>') == 12
+    assert rendered.count('<a href={"https://example.test/credits"}>Audio: Speaker, Audio publisher</a>') == 13
 
     # The comparison clip and the legacy item host are bound only through the draft; the plan alone cannot name them.
     assert scored_listening_urls(lesson, pack) == scored - {clips[5]["url"], clips[8]["url"]}
