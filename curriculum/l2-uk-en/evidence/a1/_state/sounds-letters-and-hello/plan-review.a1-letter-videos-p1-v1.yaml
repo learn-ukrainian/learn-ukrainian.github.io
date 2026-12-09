@@ -1,0 +1,53 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-letter-videos-p1-contract1
+  attempt_id: a1-letter-videos-p1-v1
+  manifest_sha256: fe7750a7d9ba6525f11ea9208982e0685f12ebb8f5df1ac0cd35094eefc64224
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "33e219fada43af1f540dc5b7996d35367484bee8b49832a03fb7bccad353ae88"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit:
+  - F-1
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 2
+    field: videos
+    quote: Optional overview of the whole alphabet.
+  dimension: plan_defect
+  severity: MINOR
+  claim: Lesson 2 lists the optional whole-alphabet overview (V-149) and playlist
+    (V-150) as lesson videos, but no step's evidence includes them. Step s1 includes
+    only the per-letter links V-146 to V-148. The writer therefore has no step to
+    anchor these links to, and nothing states whether they belong before or after
+    the three taught letters. Because the overview prints all 33 letters, an early
+    or inline placement would clash with s1's rule to use only these three letters.
+    The fix is to add V-149 and V-150 to s1 evidence or to a resources-only placement.
+    This also touches sequencing.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-7ae3534e0e4048cd5609
+      outcome: hits_but_no_support
+  could_be_a_gate: yes — check that every lesson-level video evidence id appears in
+    at least one step's evidence list

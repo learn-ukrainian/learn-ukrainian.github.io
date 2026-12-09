@@ -793,3 +793,167 @@ videos:
   url: /audio/a1/sounds-letters-and-hello/ask-name.mp3
   use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3.
     Full-file SHA-256 430ef142be97b3c4d877dbdc8147ac0657b0a84eb412dadcdcd0453e94097a43. Publisher page credit: Anna Ohoiko.'
+- id: V-146
+  url: https://www.youtube.com/watch?v=hvB3VpcR3ZE
+  title: 'Ukrainian Alphabet: How to pronounce А in Ukrainian'
+  channel: Anna Ohoiko · Ukrainian Lessons
+  use: Optional pronunciation model for А а.
+  checked:
+    http_status: 200
+    final_url: https://www.youtube.com/watch?v=hvB3VpcR3ZE
+    content_type: application/json
+    date: '2026-12-09'
+  models:
+    letters:
+    - А
+    segment:
+    words: []
+- id: V-147
+  url: https://www.youtube.com/watch?v=Ez95H4ibuJo
+  title: 'Ukrainian Alphabet: How to pronounce М in Ukrainian'
+  channel: Anna Ohoiko · Ukrainian Lessons
+  use: Optional pronunciation model for М м.
+  checked:
+    http_status: 200
+    final_url: https://www.youtube.com/watch?v=Ez95H4ibuJo
+    content_type: application/json
+    date: '2026-12-09'
+  models:
+    letters:
+    - М
+    segment:
+    words: []
+- id: V-148
+  url: https://www.youtube.com/watch?v=gJFxRIPRZbI
+  title: 'Ukrainian Alphabet: How to pronounce О in Ukrainian'
+  channel: Anna Ohoiko · Ukrainian Lessons
+  use: Optional pronunciation model for О о.
+  checked:
+    http_status: 200
+    final_url: https://www.youtube.com/watch?v=gJFxRIPRZbI
+    content_type: application/json
+    date: '2026-12-09'
+  models:
+    letters:
+    - О
+    segment:
+    words: []
+- id: V-149
+  url: https://www.youtube.com/watch?v=ksXIXj7CXwc
+  title: How to Read Ukrainian Alphabet 🇺🇦 Ukrainian Pronunciation Practice 🇺🇦 Ukrainian Letters and
+    Sounds
+  channel: Anna Ohoiko · Ukrainian Lessons
+  use: Optional full-alphabet reference.
+  checked:
+    http_status: 200
+    final_url: https://www.youtube.com/watch?v=ksXIXj7CXwc
+    content_type: application/json
+    date: '2026-12-09'
+  models:
+    letters: []
+    segment:
+    words: []
+- id: V-150
+  url: https://www.youtube.com/playlist?list=PLpkSIXDyaJi3mlJlKXWKhdiJZj67fPXQV
+  title: Ukrainian Alphabet
+  channel: Anna Ohoiko · Ukrainian Lessons
+  use: Optional full-alphabet reference.
+  checked:
+    http_status: 200
+    final_url: https://www.youtube.com/playlist?list=PLpkSIXDyaJi3mlJlKXWKhdiJZj67fPXQV&cbrd=1&ucbcb=1
+    content_type: text/html
+    date: '2026-12-09'
+  models:
+    letters: []
+    segment:
+    words: []
+- id: V-151
+  url: https://www.youtube.com/watch?v=m-jcLR_gK0k
+  title: 'Ukrainian Alphabet: How to pronounce Т in Ukrainian'
+  channel: Anna Ohoiko · Ukrainian Lessons
+  use: Optional pronunciation model for Т т.
+  checked:
+    http_status: 200
+    final_url: https://www.youtube.com/watch?v=m-jcLR_gK0k
+    content_type: application/json
+    date: '2026-12-09'
+  models:
+    letters:
+    - Т
+    segment:
+    words: []
+- id: V-152
+  url: https://www.youtube.com/watch?v=J7sGEI4-xJo
+  title: 'Ukrainian Alphabet: How to pronounce К in Ukrainian'
+  channel: Anna Ohoiko · Ukrainian Lessons
+  use: Optional pronunciation model for К к.
+  checked:
+    http_status: 200
+    final_url: https://www.youtube.com/watch?v=J7sGEI4-xJo
+    content_type: application/json
+    date: '2026-12-09'
+  models:
+    letters:
+    - К
+    segment:
+    words: []
+- id: V-153
+  url: https://www.youtube.com/watch?v=v6-3Xg52Buk
+  title: 'Ukrainian Alphabet: How to pronounce Л in Ukrainian'
+  channel: Anna Ohoiko · Ukrainian Lessons
+  use: Optional pronunciation model for Л л.
+  checked:
+    http_status: 200
+    final_url: https://www.youtube.com/watch?v=v6-3Xg52Buk
+    content_type: application/json
+    date: '2026-12-09'
+  models:
+    letters:
+    - Л
+    segment:
+    words: []
+- id: V-154
+  url: https://www.youtube.com/watch?v=W-1rCu0indE
+  title: 'Ukrainian Alphabet: How to pronounce И in Ukrainian'
+  channel: Anna Ohoiko · Ukrainian Lessons
+  use: Optional pronunciation model for И и.
+  checked:
+    http_status: 200
+    final_url: https://www.youtube.com/watch?v=W-1rCu0indE
+    content_type: application/json
+    date: '2026-12-09'
+  models:
+    letters:
+    - И
+    segment:
+    words: []
+- id: V-155
+  url: https://www.youtube.com/watch?v=Z9TH0H4ShGo
+  title: 'Ukrainian Alphabet: How to pronounce І in Ukrainian'
+  channel: Anna Ohoiko · Ukrainian Lessons
+  use: Optional pronunciation model for І і.
+  checked:
+    http_status: 200
+    final_url: https://www.youtube.com/watch?v=Z9TH0H4ShGo
+    content_type: application/json
+    date: '2026-12-09'
+  models:
+    letters:
+    - І
+    segment:
+    words: []
+- id: V-156
+  url: https://www.youtube.com/watch?v=JksSjjxyW5Y
+  title: 'Ukrainian Alphabet: How to pronounce П in Ukrainian'
+  channel: Anna Ohoiko · Ukrainian Lessons
+  use: Optional pronunciation model for П п.
+  checked:
+    http_status: 200
+    final_url: https://www.youtube.com/watch?v=JksSjjxyW5Y
+    content_type: application/json
+    date: '2026-12-09'
+  models:
+    letters:
+    - П
+    segment:
+    words: []

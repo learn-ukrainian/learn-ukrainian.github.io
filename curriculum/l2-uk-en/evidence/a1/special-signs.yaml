@@ -2057,16 +2057,15 @@ unsupported:
     tool: blind read-only listening
   status: resolved
 videos:
-- channel: Ukrainian Lessons
+- channel: Anna Ohoiko · Ukrainian Lessons
   checked:
-    content_type: text/html
-    date: '2026-10-02'
-    final_url: https://www.youtube.com/watch?v=cJlal8XKBxo
     http_status: 200
+    final_url: https://www.youtube.com/watch?v=cJlal8XKBxo
+    content_type: application/json
+    date: '2026-12-09'
   id: V-001
   url: https://www.youtube.com/watch?v=cJlal8XKBxo
-  use: Optional publisher model of the soft sign after a consonant. Content verified against the
-    publisher’s soft-sign section and its linked video.
+  use: Optional pronunciation model for Ь ь.
   audio_source:
     author: Anna Ohoiko, Ukrainian Lessons
     url: https://www.ukrainianlessons.com/ukrainian-alphabet/
@@ -2075,6 +2074,7 @@ videos:
     - Ь
     segment:
     words: []
+  title: 'Ukrainian Alphabet: How to pronounce Ь in Ukrainian'
 - channel: Ukrainian Lessons Podcast
   checked:
     content_type: text/html
@@ -2157,12 +2157,12 @@ videos:
   id: V-007
   url: https://www.ukrainianlessons.com/episode15/
   use: Listen to the hard and soft consonant examples with your teacher.
-- channel: Ukrainian Lessons
+- channel: Anna Ohoiko · Ukrainian Lessons
   checked:
-    content_type: text/html
-    date: '2026-10-02'
-    final_url: https://www.youtube.com/watch?v=UcjdjQXhAY8
     http_status: 200
+    final_url: https://www.youtube.com/watch?v=UcjdjQXhAY8
+    content_type: application/json
+    date: '2026-12-09'
   id: V-008
   models:
     letters:
@@ -2170,8 +2170,8 @@ videos:
     segment:
     words: []
   url: https://www.youtube.com/watch?v=UcjdjQXhAY8
-  use: Dedicated Ї sound model; publisher catalogue evidence in docs/resources/ulp-alphabet.yaml. No word
-    or letter-name claim.
+  use: Optional pronunciation model for Ї ї.
+  title: 'Ukrainian Alphabet: How to pronounce Ї in Ukrainian'
 - channel: Ukrainian Lessons Podcast
   checked:
     content_type: text/html
@@ -2183,12 +2183,12 @@ videos:
   use: Pronunciation model for Я. Full-alphabet video, publisher-labelled Я sound demonstration only; not
     its letter name or a complete primer word. Driver must confirm segment playback and exact timecode
     independently.
-- channel: Ukrainian Lessons
+- channel: Anna Ohoiko · Ukrainian Lessons
   checked:
-    content_type: text/html
-    date: '2026-10-02'
-    final_url: https://www.youtube.com/watch?v=O0bwRyyBQSc
     http_status: 200
+    final_url: https://www.youtube.com/watch?v=O0bwRyyBQSc
+    content_type: application/json
+    date: '2026-12-09'
   id: V-010
   models:
     letters:
@@ -2196,8 +2196,8 @@ videos:
     segment:
     words: []
   url: https://www.youtube.com/watch?v=O0bwRyyBQSc
-  use: Dedicated Є sound model; publisher catalogue evidence in docs/resources/ulp-alphabet.yaml. No word
-    or letter-name claim.
+  use: Optional pronunciation model for Є є.
+  title: 'Ukrainian Alphabet: How to pronounce Є in Ukrainian'
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html

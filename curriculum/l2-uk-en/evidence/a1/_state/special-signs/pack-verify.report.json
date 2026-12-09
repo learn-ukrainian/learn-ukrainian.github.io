@@ -17,11 +17,11 @@
   "not_checked": [],
   "pack": {
     "path": "curriculum/l2-uk-en/evidence/a1/special-signs.yaml",
-    "sha256": "e298f8428f4d68744d94b70683282527d3250130beadf42818299acae989fdd0"
+    "sha256": "a5d1a59a3fe50ca82fd6acc7511b6019acbdbd071a83b9c6d1dcdd0a6c5242e4"
   },
   "pack_lock": {
     "path": "curriculum/l2-uk-en/evidence/a1/special-signs.yaml.lock",
-    "sha256": "f39800bf6a2059bf3c35290416f1989e66e4f69d7cb785785f99ae64e972a75d"
+    "sha256": "2b19b25b5b7b0296bbc06457261be8d9fd0a073f322105037319c8d138ddd512"
   },
   "report_schema": 1,
   "reports": [],
