@@ -40,7 +40,32 @@ CHOICE_ACTIVITIES = REQUIRED_CHOICE_ACTIVITIES | OPTIONAL_CHOICE_ACTIVITIES
 
 
 class ChoiceError(ValueError):
-    """A stable reason for an unrepresentable or unbound choice."""
+    """A stable reason for an unrepresentable or unbound choice.
+
+    ``str()`` is the stable code. ``layer`` names who must act (the pack by default); ``detail`` says why.
+    """
+
+    layer = "pack"
+
+    def __init__(self, code: str, detail: str = "could not bind a planned choice") -> None:
+        super().__init__(code)
+        self.code = code
+        self.detail = detail
+
+
+class PracticeCountMismatch(ChoiceError):
+    """A valid plan and draft disagree on an observe activity's rows: the writer must supply one example per row."""
+
+    layer = "writer"
+
+    def __init__(self, activity: str, planned: int, drafted: int) -> None:
+        super().__init__(
+            "practice_count_mismatch",
+            f"activity {activity} plans {planned} practice row(s) but the draft has {drafted} example(s)",
+        )
+        self.activity = activity
+        self.planned = planned
+        self.drafted = drafted
 
 
 def source_kinds(activity_type: str, source: str) -> frozenset[str]:
@@ -255,7 +280,8 @@ class ChoiceRecords:
         """The planned practice entries bound to the draft's examples, one to one and in order."""
         resolved = self.practice_plan(activity)
         if resolved is not None and (not isinstance(examples, list) or len(examples) != len(resolved)):
-            raise ChoiceError("practice_count_mismatch")
+            drafted = len(examples) if isinstance(examples, list) else 0
+            raise PracticeCountMismatch(str(activity.get("id")), len(resolved), drafted)
         return resolved
 
     def image(self, ref: str | None) -> tuple[dict, dict]:
