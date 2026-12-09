@@ -357,3 +357,20 @@ videos:
   use: Yabluko Elementary, recording 37, lesson 2, opening exercise. The opening question and reply model
     adult register. Link to the official player as optional practice.
   checked:
+- id: V-257
+  url: /audio/a1/who-am-i/ulp-peer-origin-question.mp3
+  channel: Ukrainian Lessons
+  checked:
+  audio_source:
+    author: Ukrainian Lessons, article by Ivanna Voitsekhovych
+    url: https://www.ukrainianlessons.com/small-talk-in-ukrainian/
+  models:
+    letters: []
+    words:
+    - W-328
+    segment: 0–1.290068
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/1.-zvidky-ty.mp3. The audio button
+    for the first question is paired with the printed line Звідки ти? Publisher-page SHA-256
+    7cf121cf69b2742e0be53a42b939ae049c2b92243b86f3a5ca75f3d78f905c5e. MP3 SHA-256
+    893d8789f019b291956629f774b1430768ab146c0a20c14074acc094cd52ecfb.

@@ -88,17 +88,17 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "058d11508162b870d0a29fc57819432cbd2716413bdc1db1b8cca071029ce996",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "bc8082e918f11de5a9c2b0a141a09d45acf5e73b9c9014fe0455811750856d66",
-    "curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml": "f93ed3fd2b459438f000014ea37631258d16c181f48ced83a060fa1570970028",
-    "curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml.lock": "900d9f92c40412e60d818640f39d8dfee7e3632e729fdedd6e208e7ec42f4638",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "3782812e5df1fa5d8469a4860d24479f86b6da431fc264c9a7e5dde16b253ea1",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "5a4ba21042adc003feb63c7467a3cb2c429dd13240daecee581aa4e3afc4fe2e",
+    "curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml": "64e6cda68afbb7b2d19493eaacd85dce3ffdec677c974fb007625c26644f0272",
+    "curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml.lock": "1e80fc5c57a4474e826dff74301ef7f064139503e08bce69993eb0304987cf25",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "628c68ad0038e9560ccaf018211b4f7f7b90be34bb197c4b8fd95ac765675e93",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/stress-and-melody.yaml": "a7122860a37234c51243edfbb1e6eed413e8603d88615add7d91e935f7708263",
     "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "05310fb2504708030afc88872fade1cf0c59a75328635d40057f3c7567e272ca",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "eb0ece4aa164d807ae1d961c8fbdf09e65aa0b360613e946fbfbccb3cf2e3f89",
-    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "0a40e65a3efd768fd255d86e3effcaf0e5f77902f07213b7d776158f8ea2b83a",
-    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "c71767718888efddeb21cc60764d3ee7cfb5bcefa78ca5fe15a91b350c0a686c",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "9a5aa6e53d1f008ecf1b333001999524116d5c44a294b91768d36d114ad0538f",
+    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "0e5acf7187ec88a89b9bd023f5d49c8bb8e50552614c6c6127081dea89bf1108",
     "docs/epics/fresh-build-a1-arc.md": "6247ec792964a706b57060c6ed3987095862a9ee9f3c0c65057e3d0b619bf730",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -130,12 +130,6 @@
       "lesson": null,
       "message": "no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
       "step": null
-    },
-    {
-      "code": "pending_promotion",
-      "lesson": null,
-      "message": "evidence_ref.sha256 is 4a4d54ac94b32b9c88f648b78e11b972814ba6bc5dc0a4016d69cd56a60f0cf0 and the provisional pack's sha256 is f93ed3fd2b459438f000014ea37631258d16c181f48ced83a060fa1570970028; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
-      "step": null
     }
   ],
   "notes": [
@@ -154,25 +148,31 @@
     {
       "code": "a1_choice_checked",
       "lesson": 1,
-      "message": "a2 (quiz) item 1: vocabulary/words can be built from the planned records",
+      "message": "a2 (quiz) item 1: feature/syllable-numbers can be built from the planned records",
       "step": "s1"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 1,
-      "message": "a2 (quiz) item 2: vocabulary/words can be built from the planned records",
+      "message": "a2 (quiz) item 2: feature/syllable-numbers can be built from the planned records",
       "step": "s1"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 1,
-      "message": "a2 (quiz) item 3: vocabulary/words can be built from the planned records",
+      "message": "a2 (quiz) item 3: feature/syllable-numbers can be built from the planned records",
+      "step": "s1"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a2 (quiz) item 4: feature/syllable-numbers can be built from the planned records",
       "step": "s1"
     },
     {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "9 of 21 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-076 'день' (position 3), W-121 'їжа' (position 3), W-126 'синій' (position 3), W-139 \"м'яч\" (position 3), W-177 'рис' (position 3), W-203 'кіт' (position 1), W-283 \"п'ять\" (position 3), W-296 'Мене звати...' (position 1) (#9487 C6)",
+      "message": "7 of 21 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-076 'день' (position 3), W-126 'синій' (position 3), W-139 \"м'яч\" (position 3), W-177 'рис' (position 3), W-203 'кіт' (position 1), W-283 \"п'ять\" (position 3) (#9487 C6)",
       "step": null
     },
     {

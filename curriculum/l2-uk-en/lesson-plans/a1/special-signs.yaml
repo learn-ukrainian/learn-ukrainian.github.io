@@ -2,6 +2,8 @@ arc_ref:
   level: a1
   position: 3
 changelog:
+- '19.0 (2026-12-09), #8397: Show why the hard consonant stays separate in the two apostrophe words, then let
+  learners repair the printed tags.'
 - '18.0 (2026-12-09), #8397: Move from supported ending choices to separate written labels and keep the independent
   spelling choices on taught forms.'
 - '17.0 (2026-12-09), #8397: Model the full colour-word contrast by example and elicit three written endings
@@ -386,11 +388,11 @@ lessons:
     - W-139
     - W-283
     type: order
-  - focus: Show the ball and number pictures and the colour swatch from the earlier model. Put the gap
-      before я in the first two labels and before є in the colour form. Show [йа] as the written two-sound
-      cue on the ball and number cards. Show the written soft н + [е] cue on the colour card. Choose
-      apostrophe or leave each gap empty. Keep the final ь visible in the number label. Reveal the three
-      full forms in Check.
+  - focus: The printed ball, five and blue tags need their spelling checked. Put one repair gap before я
+      or є and keep the final ь on five. On the first two tags, write the cue as hard м or п, separate
+      from [йа]. For blue, show soft н joined to [е]. Repair each tag by putting an apostrophe in the gap
+      or leaving the gap empty. Reveal each complete spelling and explain the choice from the hard or soft
+      consonant and the following sounds.
     id: a4
     learner_reads: []
     placement: workbook
@@ -482,15 +484,14 @@ lessons:
     practice:
     - a1
     - a2
-    teach: Read the printed ball, five and backpack labels with their meanings. Put the sounds written
-      with я [йа] on the far side of the apostrophe in the ball and number words. Work м + apostrophe + я
-      and п + apostrophe + я. After р in the backpack label, ю gives [у] and the р is soft. Show the
-      joined pair рю in the printed model, with no apostrophe. Put ь after the last consonant of the
-      number label. Point out both sign positions on that same label. The recordings are optional. For
-      independent work, supply the written sound cues in each card so choosing a spelling does not require
-      playback. Put the already-modelled ball label into the familiar printed frame Це м’яч. Use that same
-      frame when writing identification lines. In the earlier colour label синє, є shows the soft н and
-      the vowel [е]. Point to the two letters without a sign between them before the written choice.
+    teach: Read the printed labels for ball and five with their meanings. In those two words, м and п
+      stand for hard sounds made with the lips. The hard consonant stays separate from the two sounds
+      [йа]. Place the apostrophe directly after that hard consonant and before я. Work through м’яч and
+      п’ять. Put ь after the last consonant of п’ять and point to both marks in that word. Compare the
+      earlier colour word синє. Here є shows soft н plus one vowel [е]. Keep н and є together without an
+      apostrophe. Read the unfamiliar backpack label as an extra example of soft р next to ю, with no
+      apostrophe. The clips are optional. Put the ball label into the familiar printed frame Це м’яч.
+      Supply the sound cues in print for the later spelling work.
     uses:
       grammar: []
       vocabulary:
@@ -515,16 +516,17 @@ lessons:
       id: write-signs-on-shelf-labels
       instruction_en: In the earlier food label, mark the letter at the start that has two dots. In the
         colour word, mark its last letter. Make an independent spelling decision for each new picture tag
-        and write its complete label. Use the same two signs on every card when needed. A card may use
-        neither sign even if another already does. Write the ball label back in the familiar pointing
-        frame and complete the daytime greeting with its last letter before opening Check.
+        and write its complete label. Use the printed hard consonant plus [йа] cue for the ball and number
+        tags. Decide whether each sign is needed and where it goes. A card may use neither sign even if
+        another already does. Write the ball label back in the familiar pointing frame and complete the
+        daytime greeting with its last letter before opening Check.
       learner_reads: []
       response_mode: written
       success_criteria_en:
       - The food label starts with Ї and the colour word ends in є.
-      - The ball tag has one apostrophe in front of я and no final ь. The pointing line identifies its
-        picture.
-      - The five tag has an apostrophe in front of я and ends in ь.
+      - The ball tag separates hard м from [йа] with an apostrophe and has no final ь. The pointing line
+        identifies its picture.
+      - The five tag separates hard п from [йа] with an apostrophe and ends in ь.
       - The mother and father tags end in their ordinary vowels.
       - The daytime greeting ends in ь.
     uses:
@@ -566,4 +568,4 @@ sequence: 3
 slug: special-signs
 subtitle: Read Є and Ї, the soft sign and the apostrophe
 title: Read letters and spelling signs
-version: '18.0'
+version: '19.0'

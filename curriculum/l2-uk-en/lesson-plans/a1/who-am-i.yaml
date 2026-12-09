@@ -3,12 +3,12 @@ module: who-am-i
 level: a1
 sequence: 5
 slug: who-am-i
-version: '22.0'
+version: '23.0'
 title: Read and write first introductions
 subtitle: Names, occupations and where someone is from
 overview_en: Choose Як тебе звати? or Як вас звати? and reply with Мене звати… . Ask Хто це? about a photo
   and write Це plus a name. Use студент/студентка, лікар/лікарка and викладач/викладачка in introductions.
-  Ask a peer Звідки ти? and write Я з України or Я з Канади.
+  Ask a peer Звідки ти? and write a whole place reply, such as Я з України or Я з Канади.
 focus: Read and complete brief introductions and profile cards.
 objectives:
 - Choose an appropriate written name question and complete the reply.
@@ -21,6 +21,8 @@ prerequisites:
 - stress-and-melody
 register: Ukrainian-first models and practice with A1 English scenario cues and brief glosses.
 changelog:
+- '23.0 (2026-12-09), #8397: Model the recorded peer question in the lesson, add whole origin replies and collect
+  new written name and portrait answers.'
 - '22.0 (2026-12-09), #8397: Give register and role choices independent written cues and place portrait and
   origin work in short peer exchanges.'
 - '21.0 (2026-12-09), #8397: Complete each portrait caption independently from its printed name cue.'
@@ -90,6 +92,9 @@ lessons:
       - W-290
       - W-296
       - W-298
+      - W-288
+      - W-326
+      - W-327
   steps:
   - id: s1
     kind: teach
@@ -97,7 +102,9 @@ lessons:
       new peer. Model Добрий день! and Як вас звати? for an unfamiliar adult. Use the same opening Мене
       звати… for the reply. Show the complete written exchange before the independent choice. Offer the
       exact greeting, adult question and reply opening clips only as optional models. The two credited
-      external resources are available after the worked exchange.
+      external resources are available after the worked exchange. Show the familiar morning greeting in an
+      early adult meeting. In the peer meeting, bring back Як справи? and Дуже добре! after the name
+      reply. Practise both exchanges as complete models before the written name replies.
     introduces:
       grammar: []
       letters: []
@@ -111,6 +118,9 @@ lessons:
       - W-290
       - W-296
       - W-298
+      - W-288
+      - W-326
+      - W-327
     evidence:
     - T-205
     - V-105
@@ -187,18 +197,17 @@ lessons:
       - W-298
       - W-329
   - id: a3
-    type: observe
+    type: translate
     placement: workbook
-    focus: Choose the name question for each new role card. Write a reply giving a name from each card,
-      then compare the register and the reply opening in Check.
+    focus: On two cards a new peer and an unfamiliar adult have each asked a name question. The situation
+      and both questions are already written. Supply a complete name reply from each card’s new name.
+      Reveal the two finished replies after writing.
     targets:
     - W-296
     - W-298
     - W-329
     learner_reads: []
-    practice:
-    - guided: true
-    - guided: true
+    item_kinds: []
   videos:
   - evidence: V-105
     use: Play this exact credited model in the named row.
@@ -308,9 +317,9 @@ lessons:
   - id: a2
     type: translate
     placement: workbook
-    focus: Give three English scene cues for three separate written lines. Ask who is in an unfamiliar
-      photo. Identify Nina in a second named photo. Ask a new peer their name. Write the taught whole line
-      for each cue and open Check afterward.
+    focus: Give two English situation cues. Ask who is in a photo on the first card. Ask a new peer their
+      name directly on the second card. Write each taught question from the cue without supplied word
+      tiles. Show the questions in Check.
     targets:
     - W-162
     - W-286
@@ -318,17 +327,15 @@ lessons:
     learner_reads: []
     item_kinds: []
   - id: a3
-    type: observe
+    type: translate
     placement: workbook
-    focus: Choose a new portrait from the supplied cards. Write the caption using the name on the card.
-      Check the name against the caption after writing.
+    focus: Two different portrait cards are missing their captions. Read the name on each and write a
+      complete line with Це to identify each person. The caption speaks about the person in the photo.
+      Show the complete caption after the answer.
     targets:
-    - W-190
     - W-286
     learner_reads: []
-    practice:
-    - guided: true
-    - guided: true
+    item_kinds: []
   videos:
   - evidence: V-251
     use: Optional Resources. Hear introductions and names in episode 3.
@@ -451,9 +458,9 @@ lessons:
   - id: a2
     type: match-up
     placement: workbook
-    focus: Match six different adult profiles to six written replies. Identify each person’s activity and
-      whether the person uses the man’s or woman’s form in English. Do not print the Ukrainian role on the
-      profile. Check the role and form together.
+    focus: Match six different adult profiles to six Ukrainian first-person replies. Give each profile the
+      person’s name or a clear portrait and a short English cue for their work or studies. Use the person
+      and their activity to choose the whole reply. Reveal the completed pair and the reason in Check.
     targets:
     - W-226
     - W-227
@@ -525,7 +532,15 @@ lessons:
       - evidence: W-328
         lemma: Звідки ти?
         forms: []
-      incidental: []
+      - evidence: W-021
+        lemma: з
+        forms:
+        - prep
+      incidental:
+      - evidence: W-330
+        lemma: Америка
+      - evidence: W-331
+        lemma: Австралія
       recycled:
       - W-001
       - W-296
@@ -536,12 +551,20 @@ lessons:
       - W-243
       - W-244
       - W-329
+      - W-226
+      - W-227
+      - W-245
+      - W-246
   steps:
   - id: s1
     kind: teach
-    teach: Show two adult classmates who are already using informal address. Read Звідки ти? in a short
-      peer exchange. Read Я з України. and Я з Канади. as complete replies and place each beside its
-      country cue. Use a known name reply before the place reply on the written meeting card.
+    teach: Open with the exact credited recording Звідки ти? and match it to the printed question. Echoing
+      is optional. Show two adult classmates who are already using informal address. Read Я з України. and
+      Я з Канади. as complete replies, with both country cards visible. Point to з and give its meaning,
+      from, only as part of the complete lines. Use the same whole phrase to read Я з Америки. and Я з
+      Австралії. as optional replies from the supported place bank. Give each place meaning beside its
+      complete phrase. Leave all four written replies available as a reference, then show how the earlier
+      name reply fits before the place reply.
     introduces:
       grammar: []
       letters: []
@@ -549,6 +572,7 @@ lessons:
       - W-183
       - W-195
       - W-328
+      - W-021
     uses:
       grammar: []
       vocabulary:
@@ -566,6 +590,7 @@ lessons:
     - T-208
     - V-253
     - T-218
+    - V-257
     practice:
     - a1
     needs: []
@@ -587,6 +612,15 @@ lessons:
       - W-244
       - W-296
       - W-329
+      - W-001
+      - W-021
+      - W-328
+      - W-183
+      - W-195
+      - W-226
+      - W-227
+      - W-245
+      - W-246
     evidence:
     - T-204
     practice: []
@@ -594,8 +628,9 @@ lessons:
     task:
       id: finish-an-introduction-card
       action: read_and_use
-      context_en: Adult classmates who already use informal address exchange names and places of origin.
-        The card gives one classmate’s name, role and country and a second person to identify.
+      context_en: Two adult classmates who already use informal address are meeting. The card gives one
+        classmate’s name, work or study activity and one of the modelled countries, and names a second
+        person to identify.
       instruction_en: Read the peer name and place questions. Write the replies with the supplied name and
         origin. Add the role line using the supplied activity and person. Identify the second person in a
         short caption using their name.
@@ -612,25 +647,49 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Two guided response models. Read the question on both rows. Match each place card to its entire
-      origin reply, then say the same short reply.
+    focus: Replay the exact peer origin question with its printed line. Follow two worked replies with
+      their place cards, then compare the two extra whole replies in the place bank. The question may be
+      echoed. Read the written answers silently or aloud as preferred.
     targets:
     - W-183
     - W-195
     - W-328
     learner_reads: []
     practice:
-    - guided: true
+    - host:
+        kind: video
+        ref: V-257
+      guided: true
     - guided: true
   - id: a2
-    type: match-up
+    type: quiz
     placement: workbook
-    focus: Match each of two place cards to its complete printed origin reply. Present both whole replies
-      in the same style, with the key after the choice.
+    focus: Give three independent cards for adult peers. Each needs either a question to ask someone’s
+      name or a question to ask where they are from. Choose the suitable whole question on each card.
+      Reveal the question and explain what information it requests.
     targets:
-    - W-183
-    - W-195
+    - W-328
+    - W-329
     learner_reads: []
+    item_kinds:
+    - kind: vocabulary
+      options_from: words
+      target_record: W-328
+      option_records:
+      - W-329
+      - W-328
+    - kind: vocabulary
+      options_from: words
+      target_record: W-329
+      option_records:
+      - W-329
+      - W-328
+    - kind: vocabulary
+      options_from: words
+      target_record: W-328
+      option_records:
+      - W-328
+      - W-329
   - id: a3
     type: translate
     placement: workbook
@@ -641,12 +700,16 @@ lessons:
     - W-296
     - W-328
     - W-195
+    - W-021
+    - W-001
     learner_reads: []
     item_kinds: []
   videos:
   - evidence: V-253
     use: Optional Resources. Hear a conversation about where people come from in Ukrainian Lessons episode
       4.
+  - evidence: V-257
+    use: Hear the exact informal origin question in the opening, with its printed line.
   practice:
     vocabulary: core
     stress: []
@@ -666,10 +729,10 @@ lessons:
       gender: m
       evidence: W-093
     register: informal
-    target_grammar: Use the whole peer origin question and one of the two taught place replies.
+    target_grammar: Use the whole peer origin question with one of the taught whole place replies.
     evidence:
     - T-208
     - T-218
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml
-  sha256: b0926b8f6f3b84fdb3224fbc2809abe868b519403e0f9c3f9e1d548868e8f1a6
+  sha256: 9c322f5c5fe2279f5201a8ab90dc36a6ba8994c32621b21e0fc06891bc057d39

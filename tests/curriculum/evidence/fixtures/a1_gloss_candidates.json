@@ -10870,6 +10870,100 @@
         "subject": "ukrmova",
         "page": 8
       }
+    },
+    "W-330": {
+      "lemma": "Америка",
+      "pos": "noun",
+      "rows": [
+        {
+          "id": 1097,
+          "word": "Аме́рика",
+          "pos": "noun",
+          "translations": "[\"United States of America (a country in North America) (proper noun)\", \"America (two continents, North America and South America) (proper noun)\", \"Americas (North and South America) (proper noun)\", \"America (the United States of America, a country in North America) (proper noun)\", \"USA (United States of America) (proper noun)\", \"the United States (proper noun)\"]",
+          "text": "Аме́рика (noun): United States of America (a country in North America) (proper noun); America (two continents, North America and South America) (proper noun); Americas (North and South America) (proper noun); America (the United States of America, a country in North America) (proper noun); USA (United States of America) (proper noun)",
+          "source": "dmklinger UK→EN"
+        }
+      ],
+      "kaikki": null,
+      "ulif_entries": [
+        {
+          "id": 2521,
+          "normalized_query": "америка",
+          "homonym_index": 1,
+          "canonical_headword": "Аме́рика",
+          "grammatical_label": "іменник жіночого роду",
+          "sense_gloss": "(множина вживається через наявність відокремлених регіонів: Північна, Південна і Центральна Америка)",
+          "content_sha256": "71253a3fe4c6802df35cc132ba58b050d09ecc9c42612c38d345268a9ccbd707",
+          "register_position": "148:15",
+          "homonym_checked": 1,
+          "raw_response_ref": "sha256:4d011d1cb84ce8c2742fb7a59d63b785e78aafb0a68149634b6a40ad7711370a",
+          "retrieved_at": "2026-09-22T08:28:01.232438+00:00",
+          "response_sha256": "4d011d1cb84ce8c2742fb7a59d63b785e78aafb0a68149634b6a40ad7711370a",
+          "parser_version": "ulif-dictua-v2",
+          "status": "ok",
+          "sections": [
+            {
+              "id": 11708,
+              "entry_id": 2521,
+              "kind": "paradigm",
+              "source_order": 0,
+              "sense_or_group_id": "paradigm:1",
+              "payload_json": "{\"raw_html\": \"<table align=\\\"center\\\" border=\\\"1\\\" width=\\\"51%\\\">\\n<tr class=\\\"td_style\\\">\\n<td width=\\\"23%\\\">\\r\\n      відмінок</td>\\n<td width=\\\"40%\\\">\\r\\n     однина</td>\\n<td width=\\\"37%\\\">\\r\\n     множина</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n      називний</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n   Аме́рика</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    Аме́рики</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n     родовий</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    Аме́рики</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n   Аме́рик</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n     давальний</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    Аме́риці</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n   Аме́рикам</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n   знахідний</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n   Аме́рику</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    Аме́рики</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n      орудний</td>\\n<td align=\\\"left\\\" class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    Аме́рикою</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    Аме́риками</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n     місцевий</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n   на/в Аме́риці</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    на/в Аме́риках</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"23%\\\">кличний </td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    Аме́рико*</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    Аме́рики*</td>\\n</tr>\\n</table>\", \"raw_response_ref\": \"sha256:073c3ca3af144071634950e2185dad83e7c379f831299d3360a6b92a6691b1ba\", \"rows\": [[\"відмінок\", \"однина\", \"множина\"], [\"називний\", \"Аме́рика\", \"Аме́рики\"], [\"родовий\", \"Аме́рики\", \"Аме́рик\"], [\"давальний\", \"Аме́риці\", \"Аме́рикам\"], [\"знахідний\", \"Аме́рику\", \"Аме́рики\"], [\"орудний\", \"Аме́рикою\", \"Аме́риками\"], [\"місцевий\", \"на/в Аме́риці\", \"на/в Аме́риках\"], [\"кличний\", \"Аме́рико*\", \"Аме́рики*\"]], \"sense_or_group_id\": \"paradigm:1\", \"source_order\": 0}"
+            },
+            {
+              "id": 11709,
+              "entry_id": 2521,
+              "kind": "phraseology",
+              "source_order": 0,
+              "sense_or_group_id": "phraseology:1",
+              "payload_json": "{\"citations\": [\"Ірина Вільде\", \"В . Бабляк\", \"П . Загребельний\", \"З газети\"], \"raw_html\": \"<p><b><a onclick=\\\"href='dictua.aspx?uid=19949'\\\">відкрива́ти</a> / <a onclick=\\\"href='dictua.aspx?uid=19953'\\\">відкри́ти</a> <a onclick=\\\"href='dictua.aspx?uid=2352'\\\">Аме́рику</a>,</b> <i><a onclick=\\\"href='dictua.aspx?uid=?'\\\">ірон</a>. </i><a onclick=\\\"href='dictua.aspx?uid=29967'\\\">Говорити</a> <a onclick=\\\"href='dictua.aspx?uid=!'\\\">чи</a> <a onclick=\\\"href='dictua.aspx?uid=95298'\\\">оголошувати</a> <a onclick=\\\"href='dictua.aspx?uid=132371'\\\">про</a> <a onclick=\\\"href='dictua.aspx?uid=166030'\\\">те</a>, <a onclick=\\\"href='dictua.aspx?uid=377627'\\\">що</a> <a onclick=\\\"href='dictua.aspx?uid=13896'\\\">всім</a> <a onclick=\\\"href='dictua.aspx?uid=32701'\\\">давно</a> <a onclick=\\\"href='dictua.aspx?uid=20465'\\\">відоме</a>. <i>— <a onclick=\\\"href='dictua.aspx?uid=99669'\\\">Орисю</a>, <a onclick=\\\"href='dictua.aspx?uid=99534'\\\">організація</a> <a onclick=\\\"href='dictua.aspx?uid=154908'\\\">служниць</a> <a onclick=\\\"href='dictua.aspx?uid=59187'\\\">існує</a> <a onclick=\\\"href='dictua.aspx?uid=13966'\\\">вже</a> <a onclick=\\\"href='dictua.aspx?uid=36130'\\\">добрих</a> <a onclick=\\\"href='dictua.aspx?uid=167693'\\\">тридцять</a> <a onclick=\\\"href='dictua.aspx?uid=141090'\\\">років</a>, <a onclick=\\\"href='dictua.aspx?uid=!'\\\">а</a> <a onclick=\\\"href='dictua.aspx?uid=165093'\\\">ти</a> <a onclick=\\\"href='dictua.aspx?uid=76029'\\\">нам</a> <a onclick=\\\"href='dictua.aspx?uid=169191'\\\">тут</a> <b><a onclick=\\\"href='dictua.aspx?uid=19949'\\\">відкриваєш</a> <a onclick=\\\"href='dictua.aspx?uid=2352'\\\">Америку</a></b> </i>(<a onclick=\\\"href='dictua.aspx?uid=59067'\\\">Ірина</a> <a onclick=\\\"href='dictua.aspx?uid=?'\\\">Вільде</a>); <i>“<a onclick=\\\"href='dictua.aspx?uid=165093'\\\">Тобі</a>, <a onclick=\\\"href='dictua.aspx?uid=77612'\\\">можливо</a>, <a onclick=\\\"href='dictua.aspx?uid=91453'\\\">нудно</a> <a onclick=\\\"href='dictua.aspx?uid=182309'\\\">читати</a> <a onclick=\\\"href='dictua.aspx?uid=179933'\\\">ці</a> <a onclick=\\\"href='dictua.aspx?uid=148188'\\\">рядки</a>. <a onclick=\\\"href='dictua.aspx?uid=77457'\\\">Мовляв</a>, <a onclick=\\\"href='dictua.aspx?uid=?'\\\">Люба</a> <b><a onclick=\\\"href='dictua.aspx?uid=19949'\\\">відкриває</a> <a onclick=\\\"href='dictua.aspx?uid=2352'\\\">Америку</a>...</b> <a onclick=\\\"href='dictua.aspx?uid=132371'\\\">про</a> <a onclick=\\\"href='dictua.aspx?uid=2352'\\\">Америку</a>. <a onclick=\\\"href='dictua.aspx?uid=91426'\\\">Ну</a>, <a onclick=\\\"href='dictua.aspx?uid=85871'\\\">не</a> <a onclick=\\\"href='dictua.aspx?uid=11373'\\\">буду</a>. <a onclick=\\\"href='dictua.aspx?uid=1843'\\\">Але</a> <a onclick=\\\"href='dictua.aspx?uid=187650'\\\">я</a> <a onclick=\\\"href='dictua.aspx?uid=109428'\\\">пишу</a>, <a onclick=\\\"href='dictua.aspx?uid=377627'\\\">що</a> <a onclick=\\\"href='dictua.aspx?uid=148631'\\\">сама</a> <a onclick=\\\"href='dictua.aspx?uid=6294'\\\">бачила</a>...” </i>(<a onclick=\\\"href='dictua.aspx?uid=!'\\\">В</a>. <a onclick=\\\"href='dictua.aspx?uid=?'\\\">Бабляк</a>); <i>— <a onclick=\\\"href='dictua.aspx?uid=132371'\\\">Про</a> <a onclick=\\\"href='dictua.aspx?uid=179933'\\\">це</a> <a onclick=\\\"href='dictua.aspx?uid=29967'\\\">говорить</a> <a onclick=\\\"href='dictua.aspx?uid=169771'\\\">увесь</a> <a onclick=\\\"href='dictua.aspx?uid=43945'\\\">завод</a>,— <a onclick=\\\"href='dictua.aspx?uid=125449'\\\">посміхаюся</a> <a onclick=\\\"href='dictua.aspx?uid=29245'\\\">гірко</a> <a onclick=\\\"href='dictua.aspx?uid=187650'\\\">я</a>.— <a onclick=\\\"href='dictua.aspx?uid=163552'\\\">Теж</a> <a onclick=\\\"href='dictua.aspx?uid=187650'\\\">мені</a> <b><a onclick=\\\"href='dictua.aspx?uid=19953'\\\">відкрив</a> <a onclick=\\\"href='dictua.aspx?uid=2352'\\\">Америку</a></b> </i>(<a onclick=\\\"href='dictua.aspx?uid=?'\\\">П</a>. <a onclick=\\\"href='dictua.aspx?uid=44714'\\\">Загребельний</a>). <b><a onclick=\\\"href='dictua.aspx?uid=19958'\\\">відкриття́</a> <a onclick=\\\"href='dictua.aspx?uid=2352'\\\">Аме́рики</a>.</b><i> <a onclick=\\\"href='dictua.aspx?uid=119128'\\\">Покепкувати</a> <a onclick=\\\"href='dictua.aspx?uid=79204'\\\">на</a> <a onclick=\\\"href='dictua.aspx?uid=148669'\\\">самому</a> <a onclick=\\\"href='dictua.aspx?uid=127241'\\\">початку</a> <a onclick=\\\"href='dictua.aspx?uid=!'\\\">з</a> “<a onclick=\\\"href='dictua.aspx?uid=21193'\\\">відсталості</a>” <a onclick=\\\"href='dictua.aspx?uid=67371'\\\">критики</a> — <a onclick=\\\"href='dictua.aspx?uid=!'\\\">то</a> <a onclick=\\\"href='dictua.aspx?uid=55799'\\\">значить</a> <a onclick=\\\"href='dictua.aspx?uid=100403'\\\">особливо</a> <a onclick=\\\"href='dictua.aspx?uid=110941'\\\">підкреслити</a> <a onclick=\\\"href='dictua.aspx?uid=11696'\\\">важливість</a> <a onclick=\\\"href='dictua.aspx?uid=23194'\\\">власного</a> <a onclick=\\\"href='dictua.aspx?uid=38103'\\\">дослідження</a>. <a onclick=\\\"href='dictua.aspx?uid=52701'\\\">Звідси</a> <a onclick=\\\"href='dictua.aspx?uid=127346'\\\">починається</a> <b>“<a onclick=\\\"href='dictua.aspx?uid=19958'\\\">відкриття</a> <a onclick=\\\"href='dictua.aspx?uid=2352'\\\">Америки</a>”,</b> <a onclick=\\\"href='dictua.aspx?uid=165833'\\\">тобто</a> <a onclick=\\\"href='dictua.aspx?uid=162647'\\\">таке</a> <a onclick=\\\"href='dictua.aspx?uid=158678'\\\">становище</a>, <a onclick=\\\"href='dictua.aspx?uid=64011'\\\">коли</a> <a onclick=\\\"href='dictua.aspx?uid=63698'\\\">кожен</a> <a onclick=\\\"href='dictua.aspx?uid=128013'\\\">прагне</a> <a onclick=\\\"href='dictua.aspx?uid=163505'\\\">творити</a> <a onclick=\\\"href='dictua.aspx?uid=150050'\\\">свою</a> <a onclick=\\\"href='dictua.aspx?uid=23194'\\\">власну</a> <a onclick=\\\"href='dictua.aspx?uid=65466'\\\">концепцію</a> </i>(<a onclick=\\\"href='dictua.aspx?uid=!'\\\">З</a> <a onclick=\\\"href='dictua.aspx?uid=26778'\\\">газети</a>).</p>\", \"raw_response_ref\": \"sha256:8dfae7eb1b5ad60faeb991f7faaca0bf3f63d808f4e89536ab2e2706bfa44b16\", \"register_labels\": [], \"sense_or_group_id\": \"phraseology:1\", \"source_order\": 0, \"terms\": [{\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=19949'\\\">відкрива́ти</a> / <a onclick=\\\"href='dictua.aspx?uid=19953'\\\">відкри́ти</a> <a onclick=\\\"href='dictua.aspx?uid=2352'\\\">Аме́рику</a>,</b>\", \"text\": \"відкрива́ти / відкри́ти Аме́рику ,\"}, {\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=19949'\\\">відкриваєш</a> <a onclick=\\\"href='dictua.aspx?uid=2352'\\\">Америку</a></b>\", \"text\": \"відкриваєш Америку\"}, {\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=19949'\\\">відкриває</a> <a onclick=\\\"href='dictua.aspx?uid=2352'\\\">Америку</a>...</b>\", \"text\": \"відкриває Америку ...\"}, {\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=19953'\\\">відкрив</a> <a onclick=\\\"href='dictua.aspx?uid=2352'\\\">Америку</a></b>\", \"text\": \"відкрив Америку\"}, {\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=19958'\\\">відкриття́</a> <a onclick=\\\"href='dictua.aspx?uid=2352'\\\">Аме́рики</a>.</b>\", \"text\": \"відкриття́ Аме́рики .\"}, {\"raw_html\": \"<b>“<a onclick=\\\"href='dictua.aspx?uid=19958'\\\">відкриття</a> <a onclick=\\\"href='dictua.aspx?uid=2352'\\\">Америки</a>”,</b>\", \"text\": \"“ відкриття Америки ”,\"}], \"text\": \"відкрива́ти / відкри́ти Аме́рику , ірон . Говорити чи оголошувати про те , що всім давно відоме . — Орисю , організація служниць існує вже добрих тридцять років , а ти нам тут відкриваєш Америку ( Ірина Вільде ); “ Тобі , можливо , нудно читати ці рядки . Мовляв , Люба відкриває Америку ... про Америку . Ну , не буду . Але я пишу , що сама бачила ...” ( В . Бабляк ); — Про це говорить увесь завод ,— посміхаюся гірко я .— Теж мені відкрив Америку ( П . Загребельний ). відкриття́ Аме́рики . Покепкувати на самому початку з “ відсталості ” критики — то значить особливо підкреслити важливість власного дослідження . Звідси починається “ відкриття Америки ”, тобто таке становище , коли кожен прагне творити свою власну концепцію ( З газети ).\"}"
+            }
+          ]
+        }
+      ]
+    },
+    "W-331": {
+      "lemma": "Австралія",
+      "pos": "noun",
+      "rows": [
+        {
+          "id": 3980,
+          "word": "Австра́лія",
+          "pos": "noun",
+          "translations": "[\"Commonwealth of Australia (proper noun)\", \"Australia (a country in Oceania) (proper noun)\", \"Australia (a continent) (proper noun)\"]",
+          "text": "Австра́лія (noun): Commonwealth of Australia (proper noun); Australia (a country in Oceania) (proper noun); Australia (a continent) (proper noun)",
+          "source": "dmklinger UK→EN"
+        }
+      ],
+      "kaikki": null,
+      "ulif_entries": [
+        {
+          "id": 1831,
+          "normalized_query": "австралія",
+          "homonym_index": 1,
+          "canonical_headword": "Австра́лія",
+          "grammatical_label": "іменник жіночого роду",
+          "sense_gloss": "",
+          "content_sha256": "31667d3b7366e5865c829589fe0289d5ef454285c61a3a842b15059912e75292",
+          "register_position": "28:23",
+          "homonym_checked": 1,
+          "raw_response_ref": "sha256:7b4c3ca589a9ba6ee7eb167b0af33bc9dc2bce66a4f7383c9c8af85145236547",
+          "retrieved_at": "2026-09-22T07:30:16.833397+00:00",
+          "response_sha256": "7b4c3ca589a9ba6ee7eb167b0af33bc9dc2bce66a4f7383c9c8af85145236547",
+          "parser_version": "ulif-dictua-v2",
+          "status": "ok",
+          "sections": [
+            {
+              "id": 8598,
+              "entry_id": 1831,
+              "kind": "paradigm",
+              "source_order": 0,
+              "sense_or_group_id": "paradigm:1",
+              "payload_json": "{\"raw_html\": \"<table align=\\\"center\\\" border=\\\"1\\\" width=\\\"51%\\\">\\n<tr class=\\\"td_style\\\">\\n<td width=\\\"23%\\\">\\r\\n      відмінок</td>\\n<td width=\\\"40%\\\">\\r\\n     однина</td>\\n<td width=\\\"37%\\\">\\r\\n     множина</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n      називний</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n   Австра́лія</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n     </td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n     родовий</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    Австра́лії</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    </td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n     давальний</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    Австра́лії</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    </td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n   знахідний</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n   Австра́лію</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n     </td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n      орудний</td>\\n<td align=\\\"left\\\" class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    Австра́лією</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n     </td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n     місцевий</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n   на/в Австра́лії</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n     </td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"23%\\\">кличний </td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    Австра́ліє*</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n     </td>\\n</tr>\\n</table>\", \"raw_response_ref\": \"sha256:e25180876f4441aae9d97a9c30cab8f135121d739907792e79d5e2fa1edfc4f5\", \"rows\": [[\"відмінок\", \"однина\", \"множина\"], [\"називний\", \"Австра́лія\", \"\"], [\"родовий\", \"Австра́лії\", \"\"], [\"давальний\", \"Австра́лії\", \"\"], [\"знахідний\", \"Австра́лію\", \"\"], [\"орудний\", \"Австра́лією\", \"\"], [\"місцевий\", \"на/в Австра́лії\", \"\"], [\"кличний\", \"Австра́ліє*\", \"\"]], \"sense_or_group_id\": \"paradigm:1\", \"source_order\": 0}"
+            }
+          ]
+        }
+      ]
     }
   }
 }

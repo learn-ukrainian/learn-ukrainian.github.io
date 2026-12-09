@@ -286,7 +286,8 @@ videos:
     words:
     - W-286
     segment: 0–1.90
-  use: Oho! workbook track 15.2, 18.00–19.90 seconds. Unit 15, p. 45, question example.
+  use: 'Oho! workbook track 15.2, 18.00–19.90 seconds. Unit 15, p. 45, question example. Verified words in this
+    question clip: Це Марина? (Is this Marina?)'
 - id: V-405
   url: /audio/a1/stress-and-melody/oho-identification-answer.mp3
   channel: Ukrainian Lessons
@@ -299,7 +300,8 @@ videos:
     words:
     - W-286
     segment: 0–3.26
-  use: Oho! workbook track 15.2, 24.86–28.12 seconds. Unit 15, pp. 45–46, answer to the question.
+  use: 'Oho! workbook track 15.2, 24.86–28.12 seconds. Unit 15, pp. 45–46, answer to the question. Verified
+    words in this answer clip: Так, це Марина. (Yes, this is Marina.)'
 - id: V-406
   url: https://www.ukrainianlessons.com/episode1/
   channel: Ukrainian Lessons
@@ -395,3 +397,18 @@ videos:
   use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3.
     Full-file SHA-256 7648d1def9d8e000922a493b83055bef5adf84f018f05299e6320e9d6d8f8e4b. Publisher page credit:
     Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-food/
+  channel: Ukrainian Lessons
+  checked:
+  id: V-303
+  models:
+    letters: []
+    segment: 0–0.756599
+    words:
+    - W-121
+  url: /audio/a1/special-signs/word-food.mp3
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/21_yizha.mp3. Original SHA-256
+    078d024057ae3112d0935a213e98a06c08ae73841f65bb7720c7c49943eb7e37.

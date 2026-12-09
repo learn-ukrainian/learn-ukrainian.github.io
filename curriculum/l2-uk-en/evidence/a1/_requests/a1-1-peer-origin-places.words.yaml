@@ -1,0 +1,11 @@
+request_schema: 1
+level: a1
+words:
+- lemma: Америка
+  pos: noun
+  want: new
+  note: Place in an optional whole peer origin reply.
+- lemma: Австралія
+  pos: noun
+  want: new
+  note: Place in an optional whole peer origin reply.

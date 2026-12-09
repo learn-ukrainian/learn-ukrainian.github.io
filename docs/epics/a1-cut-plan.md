@@ -59,7 +59,7 @@ Totals: 129 lessons; 142 defects (pedagogy 87, language 25, activity key 17, fac
 | P3 | special-signs (1432, 11) | L3.1 Read Є and Ї; L3.2 Read a soft ending with Ь; L3.3 Read and write an apostrophe | 2 / 0 / 0 / 0 |
 | P4 | stress-and-melody (1591, 11) | L4.1 Read familiar labels; L4.2 Write punctuation in a short exchange | 1 / 0 / 1 / 1 |
 | P5 | who-am-i (1853, 10) | L5.1 Exchange names; L5.2 Introduce someone; L5.3 Say what you do; L5.4 Say where you are from | 1 / 2 / 1 / 0 |
-| P6 | my-family (1735, 10) | L6.1 Name people in a family photo; L6.2 Say whose family member it is; L6.3 Ask who is in the family | 2 / 1 / 0 / 1 |
+| P6 | my-family (1735, 10) | L6.1 Name people in a family photo; L6.2 Say whose family member it is; L6.3 Ask if it is someone’s sibling | 2 / 1 / 0 / 1 |
 | P7 | checkpoint-first-contact (1869, 9) | L7.1 Read a first-contact card; L7.2 Meet someone new | 2 / 1 / 0 / 0 |
 | | **A1.2** | | |
 | P8 | things-have-gender (2344, 11) | L8.1 Label things around you; L8.2 Say what is yours | 1 / 2 / 1 / 0 |
@@ -237,7 +237,7 @@ Lessons:
 
 - L6.1 “Name people in a family photo” — job: identify a close family member in a photo. From `module.md:46–78,85–118`, `act-2` items 1–8 and W5 items 2–4. New: a four-turn photo exchange, listening choices by picture, and written labels.
 - L6.2 “Say whose family member it is” — job: choose a possessive by the person being described. From `module.md:167–202`, `act-4` items 1–8 and W5 items 1 and 5. New: one worked speaker swap to show that the noun controls the form, followed by an own-photo response. Keep neuter and plural as a few model phrases here.
-- L6.3 “Ask who is in the family” — job: ask and answer whether someone has a sibling. From `module.md:23–45,132–163,213–249`, `act-1` items 1–3 and `act-3` items 1–6. New: a short yes/no information gap and a written family line, followed by a recap mixing family identification and possession.
+- L6.3 “Ask if it is someone’s sibling” — job: ask and answer whether the person in a photo is a brother or sister. From `module.md:23–45,132–163,213–249`, `act-1` items 1–3 and `act-3` items 1–6. New: a short yes/no information gap and a written family line, followed by a recap mixing family identification and possession.
 
 Kept: **Use the current version as the base.** The snapshot has the same lesson, vocabulary and resources. The current activities retain useful support and the October correction to the exercise that formerly treated valid **Я маю брата** as an error. | Improved: Divide the two dialogues by job, simplify the instructions, and credit Episodes 6 and 7 at their listening tasks. | Dropped: Scored patronymics, untaught negative genitive, and the extended kinship and register list.
 

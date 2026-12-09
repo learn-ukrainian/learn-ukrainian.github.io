@@ -2415,3 +2415,17 @@
   - form: звати
     word: W-270
   text: Як тебе звати?
+- allocated_at_build: debf94944badc33523271dad995b961e7ec4c42f3807f5a2db39d685ad30dfec
+  entry:
+    entry_id: 6806
+    source: vesum
+  id: W-330
+  lemma: Америка
+  pos: noun
+- allocated_at_build: debf94944badc33523271dad995b961e7ec4c42f3807f5a2db39d685ad30dfec
+  entry:
+    entry_id: 1405
+    source: vesum
+  id: W-331
+  lemma: Австралія
+  pos: noun

@@ -110,19 +110,19 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "058d11508162b870d0a29fc57819432cbd2716413bdc1db1b8cca071029ce996",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "bc8082e918f11de5a9c2b0a141a09d45acf5e73b9c9014fe0455811750856d66",
-    "curriculum/l2-uk-en/evidence/a1/my-family.yaml": "8303b5605f0cece8241e080f443231c1872f53d7f49ec77651c4924eededcdf0",
-    "curriculum/l2-uk-en/evidence/a1/my-family.yaml.lock": "20257bff1640f1cac39bc18bb7f88753e031ffd5b367bbc0f17a235a4b4328c5",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "3782812e5df1fa5d8469a4860d24479f86b6da431fc264c9a7e5dde16b253ea1",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "5a4ba21042adc003feb63c7467a3cb2c429dd13240daecee581aa4e3afc4fe2e",
+    "curriculum/l2-uk-en/evidence/a1/my-family.yaml": "f7eccc8a3a7e6045dc5810d5c0ec2695802bee1eb250aadce621bf805999667d",
+    "curriculum/l2-uk-en/evidence/a1/my-family.yaml.lock": "45dced410ef6a6c2f96529edf139f8ad82e61fe2baf90e139b6dd1b80be47adb",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "628c68ad0038e9560ccaf018211b4f7f7b90be34bb197c4b8fd95ac765675e93",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
-    "curriculum/l2-uk-en/lesson-plans/a1/_scope/my-family.yaml": "37be67fb534e23b5b967f8ac5505bda542752322e5cde2fe0b20c463418398cf",
-    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "7380adabc233c7b62bf244895ca94ea4a995dec5ec41269e26cc10e0351fd796",
+    "curriculum/l2-uk-en/lesson-plans/a1/_scope/my-family.yaml": "491b0118ecf7a67ea2620a96ec3220433e5f176facee1828015f52203f1912ca",
+    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "9f24882ece2da6b95c540b0e60cd563c5c9a7522a7e3aa67e8fb7f3765f05d9d",
     "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "05310fb2504708030afc88872fade1cf0c59a75328635d40057f3c7567e272ca",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "eb0ece4aa164d807ae1d961c8fbdf09e65aa0b360613e946fbfbccb3cf2e3f89",
-    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "0a40e65a3efd768fd255d86e3effcaf0e5f77902f07213b7d776158f8ea2b83a",
-    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "c71767718888efddeb21cc60764d3ee7cfb5bcefa78ca5fe15a91b350c0a686c",
-    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "96abd1ea3bed38ae3736c3694acb0e46bfdcf0a0455b54e3c400a45045ddf102",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "9a5aa6e53d1f008ecf1b333001999524116d5c44a294b91768d36d114ad0538f",
+    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "0e5acf7187ec88a89b9bd023f5d49c8bb8e50552614c6c6127081dea89bf1108",
+    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "a13a1556558ed84b1c18ef655f7637e86469ad1f6bf5f86d011e07301cd05626",
     "docs/epics/fresh-build-a1-arc.md": "6247ec792964a706b57060c6ed3987095862a9ee9f3c0c65057e3d0b619bf730",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -156,15 +156,9 @@
       "step": null
     },
     {
-      "code": "pending_promotion",
-      "lesson": null,
-      "message": "evidence_ref.sha256 is c0658ed6a1777ab755d549c46be3f28d0e627f2793814cbdbd1bc6a965c51ecc and the provisional pack's sha256 is 8303b5605f0cece8241e080f443231c1872f53d7f49ec77651c4924eededcdf0; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
-      "step": null
-    },
-    {
       "code": "mechanical_rule_not_checked",
       "lesson": null,
-      "message": "gate M5 was not checked: core word records carry no CEFR level: W-138, W-301",
+      "message": "gate M5 was not checked: core word records carry no CEFR level: W-138",
       "step": null
     }
   ],
@@ -208,14 +202,8 @@
     {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "28 of 33 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-074 'привіт' (position 1), W-076 'день' (position 3), W-121 'їжа' (position 3), W-126 'синій' (position 3), W-139 \"м'яч\" (position 3), W-177 'рис' (position 3), W-183 'Україна' (position 5), W-195 'Канада' (position 5), W-203 'кіт' (position 1), W-226 'студент' (position 5), W-227 'студентка' (position 5), W-243 'викладач' (position 5), W-244 'викладачка' (position 5), W-245 'лікар' (position 5), W-246 'лікарка' (position 5), W-283 \"п'ять\" (position 3), W-287 'Добрий день!' (position 1), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-290 'До побачення!' (position 1), W-296 'Мене звати...' (position 1), W-298 'Як вас звати?' (position 1), W-323 'молоко' (position 1), W-326 'Як справи?' (position 1), W-327 'Дуже добре!' (position 1), W-328 'Звідки ти?' (position 5), W-329 'Як тебе звати?' (position 5) (#9487 C6)",
+      "message": "29 of 34 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-021 'з' (position 5), W-074 'привіт' (position 1), W-076 'день' (position 3), W-121 'їжа' (position 3), W-126 'синій' (position 3), W-139 \"м'яч\" (position 3), W-177 'рис' (position 3), W-183 'Україна' (position 5), W-195 'Канада' (position 5), W-203 'кіт' (position 1), W-226 'студент' (position 5), W-227 'студентка' (position 5), W-243 'викладач' (position 5), W-244 'викладачка' (position 5), W-245 'лікар' (position 5), W-246 'лікарка' (position 5), W-283 \"п'ять\" (position 3), W-287 'Добрий день!' (position 1), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-290 'До побачення!' (position 1), W-296 'Мене звати...' (position 1), W-298 'Як вас звати?' (position 1), W-323 'молоко' (position 1), W-326 'Як справи?' (position 1), W-327 'Дуже добре!' (position 1), W-328 'Звідки ти?' (position 5), W-329 'Як тебе звати?' (position 5) (#9487 C6)",
       "step": null
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 3,
-      "message": "C29: W-301 У мене є...: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
-      "step": "s1"
     },
     {
       "code": "closed_class_a1",

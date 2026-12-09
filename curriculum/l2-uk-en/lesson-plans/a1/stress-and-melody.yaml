@@ -3,7 +3,7 @@ module: stress-and-melody
 level: a1
 sequence: 4
 slug: stress-and-melody
-version: '6.0'
+version: '7.0'
 title: Read familiar words and exchanges
 subtitle: Recorded examples, printed labels and punctuation
 overview_en: Find the stress mark on мама, тато and молоко. Read Це мама. and Це мама? and notice the
@@ -11,7 +11,8 @@ overview_en: Find the stress mark on мама, тато and молоко. Read �
   own checking question.
 focus: Read a stress mark in a familiar word. Use punctuation and a greeting to take a written turn.
 objectives:
-- Recognise which vowel carries the visible stress mark in a familiar printed label.
+- Read the stress marks on familiar labels and identify where the mark belongs on those same labels from
+  print.
 - Use a full stop, question mark or exclamation mark with a worked written example.
 - Choose a greeting for the person on a card and write a short checking question.
 connects_to:
@@ -20,6 +21,8 @@ prerequisites:
 - special-signs
 register: Bilingual support beside each model, instruction, option and explanation.
 changelog:
+- '7.0 (2026-12-09), #8397: Use unmarked print to retrieve taught stress positions and make the portrait models
+  and optional listening check explicit.'
 - '6.0 (2026-12-09), #8397: Combine punctuation and exchange into one lesson and use the marked order label
   in the written recap.'
 - '5.0 (2026-12-09), #8397: Read visible stress marks, use credited check-in examples, and choose a greeting
@@ -40,7 +43,8 @@ lessons:
   slug: hear-the-strong-syllable
   title: Read familiar labels
   kind: teach
-  job: Find the printed stress mark in familiar labels and use it to read each label.
+  job: Read four familiar labels with stress marks, then identify the marked syllable from earlier print
+    models.
   rationale: Contrasting a mark on the first vowel with a mark on the last vowel makes the cue useful
     beyond one word.
   inventory:
@@ -56,14 +60,17 @@ lessons:
       - W-081
       - W-101
       - W-323
+      - W-121
   steps:
   - id: s1
     kind: teach
-    teach: Start with the exact recordings of мама and молоко and show both written models. Put a finger
-      under ма in мама and under ко at the end of молоко. The short mark over a vowel shows the syllable
-      with more emphasis. Use its visible place in both models. Work тато as one more first-vowel example.
-      Play the exact coffee and sister recordings with their printed meanings as two optional examples.
-      Learners can echo what they hear. Keep the accent visible during the independent reading task.
+    teach: Play the exact mother and milk labels alongside their marked print models. Show how the short
+      mark over a vowel tells you which syllable to emphasise. Work the first syllable in мама and the
+      last in молоко. Repeat the operation with the marked first syllables in тато and їжа. For an
+      example, first show the marked food label and then show the same label without its mark. Pick the
+      first syllable box and restore the printed mark in Check. Offer the father, food, coffee and sister
+      recordings for optional replay or echo. Keep the written mark models available for a learner who
+      wants to look back.
     introduces:
       grammar: []
       letters: []
@@ -74,6 +81,7 @@ lessons:
       - W-081
       - W-101
       - W-323
+      - W-121
     evidence:
     - S-101
     - T-103
@@ -82,6 +90,7 @@ lessons:
     - V-408
     - V-403
     - V-475
+    - V-303
     practice:
     - a1
     needs: []
@@ -92,12 +101,13 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Follow three familiar labels in print, point to each marked vowel and compare its position with
-      the worked word. The three recordings are optional.
+    focus: Follow the four familiar marked labels in print. Locate the mark in the worked food label as it
+      moves from fully marked print to an unmarked card. Play or echo the optional recordings.
     targets:
     - W-081
     - W-101
     - W-323
+    - W-121
     learner_reads: []
     practice:
     - host:
@@ -112,37 +122,35 @@ lessons:
         kind: video
         ref: V-408
       guided: true
+    - host:
+        kind: video
+        ref: V-303
+      guided: true
   - id: a2
     type: quiz
     placement: workbook
-    focus: Keep the engine-marked spellings visible on all option cards. In the first two items choose the
-      word whose mark is over its first vowel. In the third choose the word whose mark is over its last
-      vowel. Explain the visible location in Check. Keep the work entirely in print.
+    focus: Show four separate unmarked written labels. For each, use the earlier marked examples to choose
+      the number of the stressed syllable. Keep playback out of the exercise. After each choice reveal the
+      complete marked form.
     targets:
     - W-081
     - W-101
     - W-323
+    - W-121
     learner_reads: []
     item_kinds:
-    - kind: vocabulary
-      options_from: words
+    - kind: feature
+      options_from: syllable-numbers
       target_record: W-081
-      option_records:
-      - W-081
-      - W-323
-    - kind: vocabulary
-      options_from: words
+    - kind: feature
+      options_from: syllable-numbers
       target_record: W-101
-      option_records:
-      - W-323
-      - W-101
-    - kind: vocabulary
-      options_from: words
+    - kind: feature
+      options_from: syllable-numbers
       target_record: W-323
-      option_records:
-      - W-101
-      - W-323
-      - W-081
+    - kind: feature
+      options_from: syllable-numbers
+      target_record: W-121
   - id: a3
     type: translate
     placement: workbook
@@ -167,6 +175,8 @@ lessons:
     use: Hear the first-syllable stress in the optional coffee example.
   - evidence: V-475
     use: Hear the final-syllable stress in the optional sister example.
+  - evidence: V-303
+    use: Hear the first-syllable example from the previous module.
   practice:
     vocabulary: core
     stress: []
@@ -196,14 +206,17 @@ lessons:
       - W-289
       - W-290
       - W-298
+      - W-296
   steps:
   - id: s1
     kind: teach
-    teach: Start with the exact Oho! portrait question and answer. Put the question mark beside the
-      question clip and the full stop beside the answer clip. Play the clips and offer an echo alongside
-      the matching mark. Read Це тато. as an identification and Це тато? as a check about the same person.
-      Read both lines whole. Invite learners to echo the question after hearing the example. Work one
-      photo pair before independent written use.
+    teach: Start with the exact Oho! portrait question Це Марина? and reply Так, це Марина. Their meanings
+      are Is this Marina? and Yes, this is Marina. Explain in English that Marina is the name on the
+      portrait and that the first word of the recorded reply means yes. These clips are examples only.
+      Place both visible marks beside their matching lines. Give one optional listening and echo turn
+      where the learner tries pointing to the appropriate end mark before revealing the caption. Read Це
+      тато. as an identification and Це тато? as a check about the same person. Work the two printed lines
+      before independent written use.
     introduces:
       grammar: []
       letters: []
@@ -228,7 +241,8 @@ lessons:
       mark on the warm reply Дуже добре! and compare it with a straightforward reply ending in a full stop.
       Compare the peer greeting Привіт! with Добрий день! for an unfamiliar adult. Read the known morning and
       evening greetings and farewell. Model the question mark on the known formal name question. The two free
-      episodes are optional related listening.'
+      episodes are optional related listening. Read the familiar whole name reply with a supplied name after
+      the adult name question.'
     introduces:
       grammar: []
       letters: []
@@ -244,6 +258,7 @@ lessons:
       - W-289
       - W-290
       - W-298
+      - W-296
     evidence:
     - S-102
     - T-105
@@ -302,9 +317,9 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Play the two recorded portrait lines. For each, follow its worked card and point to its final
-      mark. Echo each whole example if helpful. Then read the two printed father lines and compare their
-      final marks.
+    focus: Play the two recorded portrait lines as optional guided practice. Try pointing to the final
+      mark for each and open Check to reveal its printed caption. Then echo either line if helpful. Read
+      the two printed father lines and compare their final marks.
     targets:
     - W-286
     - W-101
@@ -333,8 +348,8 @@ lessons:
     type: translate
     placement: workbook
     focus: For a fresh mother photo, write the two complete lines that the earlier father model shows how
-      to form. In the first cue the speaker checks who it is. In the second the speaker identifies the
-      person. Check the two final marks after writing.
+      to form. In the first cue the speaker checks whether the person in the picture is their mother. In
+      the second the speaker identifies the person. Check the two final marks after writing.
     targets:
     - W-286
     - W-081
@@ -376,12 +391,13 @@ lessons:
   - id: a6
     type: translate
     placement: workbook
-    focus: Give two new reception cues. Write the familiar whole question asking an unfamiliar adult’s
-      name, and the familiar warm farewell as a separate line. Choose both final marks after reading the
-      cues. Check each whole line.
+    focus: At a reception, write the familiar question asking an unfamiliar adult’s name, followed by the
+      familiar name-reply opening with the supplied name. Write the farewell on a separate card for
+      leaving. Choose the end mark for each line and compare the complete lines in Check.
     targets:
     - W-298
     - W-290
+    - W-296
     learner_reads: []
     item_kinds: []
   videos:
@@ -408,4 +424,4 @@ lessons:
   closes_with_recap: true
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml
-  sha256: 4a4d54ac94b32b9c88f648b78e11b972814ba6bc5dc0a4016d69cd56a60f0cf0
+  sha256: 64e6cda68afbb7b2d19493eaacd85dce3ffdec677c974fb007625c26644f0272

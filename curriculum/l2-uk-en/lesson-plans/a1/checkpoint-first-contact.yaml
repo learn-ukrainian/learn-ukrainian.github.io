@@ -3,12 +3,12 @@ module: checkpoint-first-contact
 level: a1
 sequence: 7
 slug: checkpoint-first-contact
-version: '13.0'
+version: '14.0'
 title: First contact checkpoint
 subtitle: A short card and a first meeting
 overview_en: Read a first-person introduction with Мене звати…, a role and a family caption. Choose Як
-  тебе звати? or Як вас звати? for a new meeting. Use Звідки ти? and a taught place reply with a peer.
-  Write one family detail with У мене є… .
+  тебе звати? or Як вас звати? for a new meeting. Use Звідки ти? and a taught place reply with a peer. Use
+  the earlier photo question and reply to identify a sibling.
 focus: Use earlier role, family, name and place patterns in two short written tasks.
 objectives:
 - Read a first-person introduction and write a role and a family caption that fit the person.
@@ -25,6 +25,8 @@ prerequisites:
 - my-family
 register: Ukrainian-first model and turns, with concise English side support for directions and criteria.
 changelog:
+- '14.0 (2026-12-09), #8397: Keep first contact on taught sibling-photo language and bring back an earlier greeting
+  in its correct setting.'
 - '13.0 (2026-12-09), #8397: Check role and viewpoint in a short introduction, then use different written questions
   for a peer and an adult.'
 - '12.0 (2026-12-09), #8397: Name the exact reading and written responses collected on the two checkpoint cards.'
@@ -212,12 +214,15 @@ lessons:
       - W-328
       - W-239
       - W-206
-      - W-301
       - W-096
       - W-062
       - W-326
       - W-327
       - W-290
+      - W-286
+      - W-010
+      - W-011
+      - W-288
   steps:
   - id: s1
     kind: practice
@@ -225,8 +230,10 @@ lessons:
       side by side, with the exact adult question and reply opening available to play. Offer a read-aloud
       of both written roles after the model. Compare whether each version has its greeting, question and
       reply. Recall the check-in and warm reply with their optional recordings. Only the peer conversation
-      uses the previously taught peer place question. Read the whole place reply, sibling reply and
-      goodbye before the independent written tasks.
+      uses the previously taught peer place question. Read the whole place reply. Recall the worked
+      question Це твій брат? and the whole answer Так, це мій брат. when the person in the photo is a
+      brother. Bring back the morning greeting at the welcome table and the familiar farewell before the
+      written tasks.
     introduces:
       grammar: []
       letters: []
@@ -248,16 +255,18 @@ lessons:
     task:
       id: finish-a-written-first-meeting
       action: read_and_use
-      context_en: At a welcome table, Nina meets an unfamiliar adult. Later Ivan talks to a classmate who
-        uses informal address. The second profile gives a country and a sibling fact.
+      context_en: In the morning, Nina meets an unfamiliar adult at a welcome table. Later Ivan talks to a
+        classmate who uses informal address. The second card gives the classmate’s country and labels the
+        person pictured in their photo.
       instruction_en: Write the greeting and the name question that fit each person. Write the unfamiliar
-        adult’s name reply. On the peer card, use the written questions and supplied facts to write the
-        place and sibling replies. Add a familiar farewell.
+        adult’s name reply. On the peer card, use the written origin and photo questions and supplied
+        facts to write the place reply and identify the sibling. Add a familiar farewell.
       response_mode: written
       success_criteria_en:
       - The two greetings and name questions fit the peer and the unfamiliar adult respectively.
       - The adult name reply fits the supplied name.
-      - The peer place and sibling replies fit the given facts and the exchange ends with a farewell.
+      - The peer place reply and sibling identification fit the two supplied facts and the exchange ends
+        with a farewell.
       learner_reads: []
   consolidation:
   - a2
@@ -297,9 +306,10 @@ lessons:
   - id: a2
     type: quiz
     placement: workbook
-    focus: 'Choose the complete written name question independently on three new cards. Two cards name unfamiliar
-      adults in different settings. The third names a peer who has invited informal address. Offer both complete
-      questions each time.'
+    focus: 'Each of three new greeting cards has a name question to proofread. The first card addresses an unfamiliar
+      adult at a welcome table, the second a new instructor and the third a peer who has invited informal address.
+      Select the complete wording that belongs on each card. In Check, explain which questions needed to change
+      and why.'
     targets:
     - W-298
     - W-329
