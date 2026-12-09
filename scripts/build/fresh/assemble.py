@@ -1834,7 +1834,7 @@ def assemble_expanded_document(
     resources = build_resursy_entries(
         lesson_entry, pack, repo_root=repo_root,
         adapt_letters=adapt_letters, adapt_word_ids=adapt_word_ids, words_store=words_store,
-        scored_urls=scored_listening_urls(lesson_entry, pack, draft.get("activities") or []),
+        scored_urls=scored_listening_urls(lesson_entry, pack, draft, words_store),
     )
     for cid, clip in ear_vocabulary_entries(
         draft, pack, resources, ear_only_words,
@@ -3226,7 +3226,7 @@ def check_9_stress_and_render(
         return CheckResult(check=9, passed=False, reason=f"planned state computation failed: {exc}", layer="plan")
 
     prior, cumulative, by_step = taught_letters(p_state, lesson_entry) if adapt else (set(), set(), {})
-    scored_urls = scored_listening_urls(lesson_entry, pack, draft.get("activities") or [])
+    scored_urls = scored_listening_urls(lesson_entry, pack, draft, words_store)
     resursy_entries = build_resursy_entries(
         lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root,
         adapt_letters=cumulative if adapt else None, adapt_word_ids=adapt_word_ids, words_store=words_store,

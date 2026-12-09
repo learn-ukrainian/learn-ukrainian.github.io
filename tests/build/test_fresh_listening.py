@@ -11,7 +11,7 @@ import yaml
 
 from scripts.build.fresh import assemble, runner
 from scripts.build.fresh.draft_schema import validate_draft
-from scripts.build.fresh.listening import model_target, printed_listening_target
+from scripts.build.fresh.listening import model_target, printed_listening_target, scored_listening_urls
 from scripts.curriculum.evidence import lesson_lock
 from scripts.curriculum.resolver.inputs import Allowlist
 from scripts.generate_mdx.resources import format_resources_for_mdx
@@ -327,33 +327,76 @@ def test_listening_renderer_keeps_host_beside_options_and_is_shippable(tmp_path:
 
 
 def test_scored_clip_title_hidden_on_resources():
-    """A learner cannot read a scored listening answer in a Resources link."""
-    titles = ["Dictation answer", "Option answer", "Other option", "Guided model", "Duplicate title"]
+    """A learner cannot read a scored answer in a Resources link, whichever route binds its clip.
+
+    Defect class: a binding route missing from ``scored_listening_urls`` leaves that clip's model text
+    and meaning in Resources (the L1.6 after-Check milk clip and recap cat clip).
+    """
+    titles = [
+        "Dictation answer", "Option answer", "Other option", "Guided model", "Duplicate title",
+        "After-Check answer", "Feature host answer", "Recap object", "Legacy host answer", "Unused clip",
+        "Teaching model", "Warm-up video", "Comparison model", "Letter answer",
+    ]
     clips = []
     for number, title in enumerate(titles, 1):
-        url = f"/audio/a1/clip-{number if number < 5 else 1}.mp3"
+        url = f"/audio/a1/clip-{number if number != 5 else 1}.mp3"
         clip = make_video_record(number, url, "Audio publisher")
         clip.update(title=title, audio_source={"author": "Speaker", "url": "https://example.test/credits"})
         clips.append(clip)
+    milk = make_word_record(6, "молоко")
+    words = make_words_store(words=[milk, make_word_record(11, "мама")])
+    clips[5]["models"] = {"letters": [], "words": ["W-6"], "segment": None}
+    clips[10]["models"] = {"letters": [], "words": ["W-11"], "segment": None}
+    clips[7]["models"] = {"letters": [], "words": ["W-8"], "segment": None}
+    clips[12]["models"] = {"letters": [], "words": ["W-13"], "segment": None}
+    clips[13]["models"] = {"letters": ["Ч"], "words": [], "segment": None}
     lesson = {
         "videos": [{"evidence": clip["id"]} for clip in clips],
         "activities": [
-            {"practice": [
+            {"id": "a1", "practice": [
                 {"host": {"kind": "video", "ref": "V-1"}},
                 {"host": {"kind": "video", "ref": "V-4"}, "guided": True},
             ]},
-            {"item_kinds": [{"kind": "listening", "options_from": "clips", "option_records": ["V-2", "V-3"]}]},
+            {"id": "a2", "item_kinds": [{"kind": "listening", "options_from": "clips", "option_records": ["V-2", "V-3"]}]},
+            # A guided hostless row plays its comparison clip after Check: the clip says the written answer.
+            {"id": "a3", "type": "observe", "practice": [{"guided": True}, {"guided": True}]},
+            {"id": "a4", "item_kinds": [
+                {"kind": "feature", "options_from": "syllable-counts", "host": {"kind": "video", "ref": "V-7"}},
+                # A letter item keys on its target clip's modelled letter; the clip is bound only as the target.
+                {"kind": "letter", "options_from": "letters", "target_record": "V-14", "option_records": ["Ч", "Ш"]},
+            ]},
+            {"id": "a5"},
+        ],
+        "steps": [
+            {"id": "s1", "kind": "practice", "evidence": ["V-11"]},
+            # A task step binds the clips that model a word it uses. Its model-less warm-up and a comparison
+            # clip modelling a word the step does not use keep their titles.
+            {"id": "s2", "kind": "recap", "evidence": ["V-8", "V-12", "V-13", "W-6"], "task": {"id": "label"},
+             "uses": {"vocabulary": ["W-8"]}},
         ],
     }
+    draft = {"activities": [
+        {"id": "a3", "examples": ["Своє слово", "молоко́"]},
+        {"id": "a5", "items": [{"kind": "image", "host": {"kind": "video", "ref": "V-9"}}]},
+    ]}
+    pack = make_pack(videos=clips)
 
-    entries = assemble.build_resursy_entries(lesson, make_pack(videos=clips), adapt_letters=set())
+    scored = scored_listening_urls(lesson, pack, draft, words)
+    entries = assemble.build_resursy_entries(lesson, pack, adapt_letters=set(), scored_urls=scored)
     rendered = format_resources_for_mdx({"audio": [entry for _, _, entry in entries]})
-    for number in (1, 2, 3, 5):
+    # Resources numbers each entry by its citation order: step evidence (V-11, V-8, V-12, V-13), then the videos.
+    order = ["V-11", "V-8", "V-12", "V-13", "V-1", "V-2", "V-3", "V-4", "V-5", "V-6", "V-7", "V-9", "V-10", "V-14"]
+    assert [rid for rid, _, _ in entries] == order
+    for number in (1, 2, 3, 5, 6, 7, 8, 9, 14):
         url = clips[number - 1]["url"]
-        assert f'<a href={{"{url}"}}>№ {number}</a>' in rendered
+        assert f'<a href={{"{url}"}}>№ {order.index(f"V-{number}") + 1}</a>' in rendered
         assert titles[number - 1] not in rendered
-    assert '<a href={"/audio/a1/clip-4.mp3"}>Guided model</a>' in rendered
-    assert rendered.count('<a href={"https://example.test/credits"}>Audio: Speaker, Audio publisher</a>') == 5
+    for number in (4, 10, 11, 12, 13):
+        assert f'<a href={{"/audio/a1/clip-{number}.mp3"}}>{titles[number - 1]}</a>' in rendered
+    assert rendered.count('<a href={"https://example.test/credits"}>Audio: Speaker, Audio publisher</a>') == 14
+
+    # The comparison clip and the legacy item host are bound only through the draft; the plan alone cannot name them.
+    assert scored_listening_urls(lesson, pack) == scored - {clips[5]["url"], clips[8]["url"]}
 
 
 def test_formula_record_as_listening_video_target_admitted_by_model_target_and_check_4():
