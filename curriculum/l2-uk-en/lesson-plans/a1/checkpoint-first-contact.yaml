@@ -3,7 +3,7 @@ module: checkpoint-first-contact
 level: a1
 sequence: 7
 slug: checkpoint-first-contact
-version: '14.0'
+version: '15.0'
 title: First contact checkpoint
 subtitle: A short card and a first meeting
 overview_en: Read a first-person introduction with Мене звати…, a role and a family caption. Choose Як
@@ -25,6 +25,7 @@ prerequisites:
 - my-family
 register: Ukrainian-first model and turns, with concise English side support for directions and criteria.
 changelog:
+- '15.0 (2026-12-09), #8397: Use the previously taught formal farewell in the encounter with an unfamiliar adult.'
 - '14.0 (2026-12-09), #8397: Keep first contact on taught sibling-photo language and bring back an earlier greeting
   in its correct setting.'
 - '13.0 (2026-12-09), #8397: Check role and viewpoint in a short introduction, then use different written questions
@@ -232,8 +233,8 @@ lessons:
       reply. Recall the check-in and warm reply with their optional recordings. Only the peer conversation
       uses the previously taught peer place question. Read the whole place reply. Recall the worked
       question Це твій брат? and the whole answer Так, це мій брат. when the person in the photo is a
-      brother. Bring back the morning greeting at the welcome table and the familiar farewell before the
-      written tasks.
+      brother. Bring back the morning greeting for the unfamiliar adult at the welcome table. Close that
+      model with the previously taught formal farewell До побачення! before the written tasks.
     introduces:
       grammar: []
       letters: []
@@ -259,14 +260,14 @@ lessons:
         classmate who uses informal address. The second card gives the classmate’s country and labels the
         person pictured in their photo.
       instruction_en: Write the greeting and the name question that fit each person. Write the unfamiliar
-        adult’s name reply. On the peer card, use the written origin and photo questions and supplied
-        facts to write the place reply and identify the sibling. Add a familiar farewell.
+        adult’s name reply. Close the adult exchange with the previously taught formal farewell. On the
+        peer card, use the written origin and photo questions and supplied facts to write the place reply
+        and identify the sibling.
       response_mode: written
       success_criteria_en:
       - The two greetings and name questions fit the peer and the unfamiliar adult respectively.
-      - The adult name reply fits the supplied name.
-      - The peer place reply and sibling identification fit the two supplied facts and the exchange ends
-        with a farewell.
+      - The adult name reply fits the supplied name and the exchange ends with the formal farewell.
+      - The peer place reply and sibling identification fit the two supplied facts.
       learner_reads: []
   consolidation:
   - a2

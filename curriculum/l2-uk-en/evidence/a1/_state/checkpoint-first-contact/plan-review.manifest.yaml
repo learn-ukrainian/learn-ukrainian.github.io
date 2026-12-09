@@ -13,7 +13,7 @@ inputs:
     sha256: be4eecdac744da1c82c417a9d0682fb954af25c41cd12c40fdb0ffee88ff9dcf
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/checkpoint-first-contact.yaml
-    sha256: 6070955876ea58ea8b6cfd841f534186256370fb6cb66c10beb6b7aba811c0ae
+    sha256: 0618559998d8d759b4eb0ea1b245156cbca9228d22d42b447703af051831c6e5
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: 5fa5aebb0f02bbded16ded3210c7eb8af6a28562ddefee2509a2057e943b2526

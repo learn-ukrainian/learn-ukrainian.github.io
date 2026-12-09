@@ -2,6 +2,8 @@ arc_ref:
   level: a1
   position: 3
 changelog:
+- '20.0 (2026-12-09), #8397: Keep the worked soft endings within the familiar labels and recover the sign independently
+  in the daytime greeting.'
 - '19.0 (2026-12-09), #8397: Show why the hard consonant stays separate in the two apostrophe words, then let
   learners repair the printed tags.'
 - '18.0 (2026-12-09), #8397: Move from supported ending choices to separate written labels and keep the independent
@@ -230,23 +232,18 @@ lessons:
     targets:
     - W-177
     type: observe
-  - focus: Use the two printed labels to show the ending. Trace the sign that goes after the consonant in
-      the animal name. Say the same two words after hearing the models. Follow the same ending contrast in
-      the second pair from the primer and find the sign in the familiar daytime greeting.
+  - focus: Read the rice and lynx labels with their pictures. Trace the sign that goes after the consonant
+      in the animal name. Point to the same final sign in the familiar printed daytime greeting. The two
+      recordings are for listening and echoing.
     id: a2
-    learner_reads:
-    - ref: T-001
-      words:
-      - син
-      - синь
-      - тінь
+    learner_reads: []
     placement: inline
     targets:
     - W-177
     type: observe
-  - focus: 'Show the two printed stems for rice and lynx with their meanings. Give both the two possible endings:
-      add ь or leave the gap empty. Work through the hard and soft ending cues in print. Let the learner write
-      the two labels with that support, then reveal both in Check.'
+  - focus: 'Show two guided models with the full rice and lynx labels, their meanings and their hard or soft
+      ending cues. Compare the two endings in print and trace the final sign on the complete animal label. Open
+      Check to compare where the sign is printed.'
     id: a4
     learner_reads: []
     placement: workbook
@@ -257,11 +254,10 @@ lessons:
     practice:
     - guided: true
     - guided: true
-  - focus: 'Show three separate English meaning cues for day, cat and father. Ask the learner to write each
-      full Ukrainian label from its cue. Show the written ending guide beside the cues: a soft final consonant
-      on the day card, a hard final consonant on the cat card, and a final vowel on the father card. Do not
-      supply letter tiles, a finished Ukrainian label or audio. The only model answers are the three taught
-      labels. After the response, show the full word and explain the final sign or the ending without a sign.'
+  - focus: 'Use four independent written cues: the meaning of the word for day, a picture of a cat, a picture
+      of a father and a daytime greeting to an unfamiliar adult. Write the three labels and the whole known
+      greeting from the cues. Leave the worked models available for review away from the response card. Reveal
+      the complete spellings and explain the final sign or ordinary ending for each.'
     id: a3
     learner_reads: []
     placement: workbook
@@ -269,6 +265,7 @@ lessons:
     - W-076
     - W-203
     - W-101
+    - W-287
     type: translate
     item_kinds: []
   consolidation:
@@ -293,8 +290,6 @@ lessons:
       incidental:
       - lemma: рись
         evidence: W-178
-      - lemma: тінь
-        evidence: W-120
       recycled:
       - W-101
       - W-287
@@ -336,14 +331,14 @@ lessons:
       lynx labels with their meanings. At the end of a word, ь follows the letter for a soft consonant. It
       shows softness and has no separate sound. The printed rice and lynx labels have the same last
       consonant letter. The soft ending of the lynx label has ь. The hard ending of the rice label has no
-      sign. Trace the sign in that position. The primer’s shadow label is an extra example. Work a
-      two-column sort with the final sign in the day label and the final vowel in the father label. The
-      two existing label clips and the publisher’s soft-sign model are optional. Work the finished daytime
-      greeting and point to ь after its last consonant. Model adding ь after н in the standalone day
-      label. Show the same two choices for a familiar label that already ends with a vowel. Leave its gap
-      empty. Keep the two choices available for each later card. Compare the soft н in the earlier colour
-      word with the soft final н in the day label. In the colour word, є shows the soft consonant and the
-      vowel [е]. In the day label, ь shows the soft consonant at the end and adds no sound.
+      sign. Trace the sign in that position. Work a two-column sort with the final sign in the day label
+      and the final vowel in the father label. The two existing label clips and the publisher’s soft-sign
+      model are optional. Work the finished daytime greeting and point to ь after its last consonant.
+      Model adding ь after н in the standalone day label. Show the same two choices for a familiar label
+      that already ends with a vowel. Leave its gap empty. Keep the two choices available for each later
+      card. Compare the soft н in the earlier colour word with the soft final н in the day label. In the
+      colour word, є shows the soft consonant and the vowel [е]. In the day label, ь shows the soft
+      consonant at the end and adds no sound.
     uses:
       grammar: []
       vocabulary:
@@ -568,4 +563,4 @@ sequence: 3
 slug: special-signs
 subtitle: Read Є and Ї, the soft sign and the apostrophe
 title: Read letters and spelling signs
-version: '19.0'
+version: '20.0'

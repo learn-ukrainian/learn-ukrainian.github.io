@@ -1,0 +1,33 @@
+inputs:
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/plan-review.learner-state.yaml
+    sha256: b7210ad0d6c70ea5ddf7713de524f6a8bba8d8d3b830a9b9c143e63a45c1517c
+  pack:
+    path: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml
+    sha256: 9c322f5c5fe2279f5201a8ab90dc36a6ba8994c32621b21e0fc06891bc057d39
+  pack_lock:
+    path: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml.lock
+    sha256: 421e2664123be022313560e534d779faaafa15fd7bde61560ea9554428ae6cc6
+  pack_verify_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/pack-verify.report.json
+    sha256: cd3fbe628a238ef970cfd367d5ef5e93aa9730362bce1689c2ca752e9e9c14e7
+  plan:
+    path: curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml
+    sha256: e0d633ff74bc0daf37158bc93cef7cad219ab7770f75976a19c8a3b9eef60fa2
+  requirements:
+    path: docs/epics/fresh-build-requirements.md
+    sha256: 5fa5aebb0f02bbded16ded3210c7eb8af6a28562ddefee2509a2057e943b2526
+  scope:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml
+    sha256: ebab8e87dd2d8b4170c1d657c7d1adb1a98b2134009b035320ec1bdb59d176da
+  shared_context:
+    path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/plan-review.shared-context.1b586fdbbc8adf51d4ab0c5f878eccbf95a23c748d91a6cc8791028cad87fbe4.yaml
+    sha256: 1b586fdbbc8adf51d4ab0c5f878eccbf95a23c748d91a6cc8791028cad87fbe4
+kind: plan
+learner_state:
+  sha256: e2f3d7ca50fe17001c866a50df9dcf6a84fc76b0db1bf80c6ff05b158f9b78e7
+  source: planned_state
+level: a1
+manifest_schema: 2
+position: 5
+slug: who-am-i

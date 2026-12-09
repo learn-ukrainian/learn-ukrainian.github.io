@@ -3,12 +3,13 @@ module: who-am-i
 level: a1
 sequence: 5
 slug: who-am-i
-version: '23.0'
+version: '24.0'
 title: Read and write first introductions
 subtitle: Names, occupations and where someone is from
 overview_en: Choose Як тебе звати? or Як вас звати? and reply with Мене звати… . Ask Хто це? about a photo
-  and write Це plus a name. Use студент/студентка, лікар/лікарка and викладач/викладачка in introductions.
-  Ask a peer Звідки ти? and write a whole place reply, such as Я з України or Я з Канади.
+  and use Це plus a name to introduce someone nearby. Use студент/студентка, лікар/лікарка and
+  викладач/викладачка in introductions. Ask a peer Звідки ти? and write a whole place reply, such as Я з
+  України or Я з Канади.
 focus: Read and complete brief introductions and profile cards.
 objectives:
 - Choose an appropriate written name question and complete the reply.
@@ -21,6 +22,8 @@ prerequisites:
 - stress-and-melody
 register: Ukrainian-first models and practice with A1 English scenario cues and brief glosses.
 changelog:
+- '24.0 (2026-12-09), #8397: Give each first-contact job a short spoken rehearsal, then vary and extend the
+  written tasks.'
 - '23.0 (2026-12-09), #8397: Model the recorded peer question in the lesson, add whole origin replies and collect
   new written name and portrait answers.'
 - '22.0 (2026-12-09), #8397: Give register and role choices independent written cues and place portrait and
@@ -95,16 +98,19 @@ lessons:
       - W-288
       - W-326
       - W-327
+      - W-289
   steps:
   - id: s1
     kind: teach
-    teach: Read two complete first meetings with different people. Model Привіт! and Як тебе звати? for a
-      new peer. Model Добрий день! and Як вас звати? for an unfamiliar adult. Use the same opening Мене
-      звати… for the reply. Show the complete written exchange before the independent choice. Offer the
-      exact greeting, adult question and reply opening clips only as optional models. The two credited
-      external resources are available after the worked exchange. Show the familiar morning greeting in an
-      early adult meeting. In the peer meeting, bring back Як справи? and Дуже добре! after the name
-      reply. Practise both exchanges as complete models before the written name replies.
+    teach: 'Read two complete first meetings with different people. Model Привіт! and Як тебе звати? for a new
+      peer. Model Добрий день! and Як вас звати? for an unfamiliar adult. Use the same opening Мене звати… for
+      the reply. Show the complete written exchange before the independent choice. Offer the exact greeting,
+      adult question and reply opening clips only as optional models. The two credited external resources are
+      available after the worked exchange. Show the familiar morning and evening greetings in meetings at the
+      two times. In the peer meeting, bring back Як справи? and Дуже добре! after the name reply. Practise both
+      exchanges as complete models before the written name replies. End the model with a separate unscored direction
+      to take the adult’s role: say Як вас звати? once, then compare it with the exact recording. Keep the earlier
+      greeting and reply visible for the full spoken turn.'
     introduces:
       grammar: []
       letters: []
@@ -121,6 +127,7 @@ lessons:
       - W-288
       - W-326
       - W-327
+      - W-289
     evidence:
     - T-205
     - V-105
@@ -139,9 +146,9 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Four audio-backed guided rows. Rehearse the peer greeting, adult greeting, exact adult name
-      question and start of the reply. Print each matching line with the existing credited clip. Present
-      the full-phrase peer question as a separate print model with the social cue.
+    focus: Follow the credited peer greeting, adult greeting, exact adult name question and reply opening,
+      with each matching written line. Take the adult’s role and say the exact name question once. Replay
+      the question to compare. Read the peer question with its own cue.
     targets:
     - W-074
     - W-287
@@ -170,9 +177,10 @@ lessons:
   - id: a2
     type: quiz
     placement: workbook
-    focus: Use three separate name situations. Show an unfamiliar lecturer, a new classmate who uses the
-      peer form, and an unfamiliar adult at a reception. Offer both complete name questions on each card.
-      Give the answer and reason after each independent choice.
+    focus: Three written name-question cards need proofreading. The first uses the peer form to address a
+      new instructor. The second addresses a new peer who uses informal address. The third is for an
+      unfamiliar adult at a reception. Choose which complete written question belongs on each card. Reveal
+      which cues required a change and why.
     targets:
     - W-298
     - W-329
@@ -246,12 +254,12 @@ lessons:
     - T-205
 - n: 2
   slug: introduce-someone
-  title: Identify a person in a photo
+  title: Identify and introduce someone
   kind: teach
-  job: Ask who is in a photo, write a name caption, and distinguish that question from asking someone’s
-    name directly.
-  rationale: A photo question identifies someone absent. An earlier name exchange gives the learner a
-    reason to choose the right question.
+  job: Ask who is in a photo, answer with a known name and use the same short line to introduce a person
+    who is present.
+  rationale: Use the same short identification when looking at a portrait and introducing a person to
+    someone else. The direct name question has a different purpose.
   inventory:
     grammar: []
     vocabulary:
@@ -269,14 +277,18 @@ lessons:
       - W-286
       - W-329
       - W-296
+      - W-081
+      - W-101
   steps:
   - id: s1
     kind: teach
-    teach: Read Хто це? under a portrait and show the name field. Read the complete answer with the name
-      from the card. Use a second person to work a second caption. Then cover the models and read the new
-      portrait card. Contrast the photo question with the known peer name question and the start of its
-      reply. In one example the person is in a picture. In the other you are asking them directly. Read
-      both short exchanges.
+    teach: Play the exact question Хто це? beside a portrait. Read the full line identifying the pictured
+      person by name, and recognise the familiar mother and father labels on other portraits. Work a
+      second scene where a classmate introduces Maria to another adult using the same form Це Марія. Keep
+      both meanings and settings visible. Compare Хто це? about someone else with the name question
+      addressed directly to a peer. End the worked exercise with a separate unscored speaking direction.
+      Say the photo question and its short reply. Compare the question with the exact recording and the
+      reply with the model in print.
     introduces:
       grammar: []
       letters: []
@@ -289,6 +301,8 @@ lessons:
       - W-286
       - W-329
       - W-296
+      - W-081
+      - W-101
     evidence:
     - T-205
     - V-251
@@ -303,37 +317,42 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Point to the question on each worked portrait. Follow the answer with the name included. Read a
-      second model and compare the two names.
+    focus: Follow the recorded question and printed reply on one portrait. Say the whole question and
+      named identification once. Replay the exact question and check the written reply. Then read the
+      introduction line in the second scene where the classmate is present.
     targets:
     - W-162
     - W-190
     - W-286
     learner_reads: []
     practice:
-    - guided: true
+    - host:
+        kind: video
+        ref: V-254
+      guided: true
     - guided: true
     - guided: true
   - id: a2
-    type: translate
+    type: order
     placement: workbook
-    focus: Give two English situation cues. Ask who is in a photo on the first card. Ask a new peer their
-      name directly on the second card. Write each taught question from the cue without supplied word
-      tiles. Show the questions in Check.
+    focus: Rebuild two written questions from scrambled word tiles. In the first situation someone wants
+      to know who is in a photograph. In the second someone is asking a peer their name. Use the scene and
+      printed words to put each complete question in order, and reveal both only in Check.
     targets:
     - W-162
     - W-286
     - W-329
     learner_reads: []
-    item_kinds: []
   - id: a3
     type: translate
     placement: workbook
-    focus: Two different portrait cards are missing their captions. Read the name on each and write a
-      complete line with Це to identify each person. The caption speaks about the person in the photo.
-      Show the complete caption after the answer.
+    focus: Write two full lines with Це. A named profile supplies someone to introduce to another person
+      in the first scene. The second card shows a parent in a photo and tells you which parent it is.
+      Write the named introduction and the separate family caption before opening Check.
     targets:
     - W-286
+    - W-081
+    - W-101
     learner_reads: []
     item_kinds: []
   videos:
@@ -359,8 +378,8 @@ lessons:
       gender: m
       evidence: W-100
     register: informal
-    target_grammar: Identify a person in a photo, then contrast this with the already taught peer name
-      question.
+    target_grammar: Identify someone in a photo with Це plus a name. Use the same short line to introduce
+      someone who is present.
     evidence:
     - T-205
 - n: 3
@@ -405,9 +424,12 @@ lessons:
   - id: s1
     kind: teach
     teach: Use a peer exchange between Nina and Ivan to show the three ways to add a work or study line
-      with Я. Work the student, doctor and lecturer pairs separately. For each pair, the woman uses the
-      form ending in ка, and the man uses the other taught form. Read the whole lines and show each
-      person’s role in English. Use the exact two physician clips as optional models.
+      with Я. Work the student, doctor and college teacher pairs separately. For each pair, the woman uses
+      the form ending in ка, and the man uses the other taught form. Read the whole lines and show each
+      person’s role in English. Use the exact two physician clips as optional models. In the English role
+      cards, describe the teacher as someone teaching at a college or university. Finish with an unscored
+      speaking direction. Pick one of the worked role cards and say the full line with Я. Compare it with
+      the written model and replay the recorded doctor word if that is the card chosen.
     introduces:
       grammar: []
       letters: []
@@ -438,8 +460,9 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Read the six worked role replies. Point to the role on each card and then read the whole
-      matching line with Я. Keep the written models available in this step.
+    focus: Read the six worked role replies. Play the exact male and female example words for doctor.
+      Choose one adult profile from the worked examples and say the whole introduction with Я once.
+      Compare it with the whole written line.
     targets:
     - W-226
     - W-227
@@ -451,7 +474,10 @@ lessons:
     practice:
     - guided: true
     - guided: true
-    - guided: true
+    - host:
+        kind: video
+        ref: V-255
+      guided: true
     - guided: true
     - guided: true
     - guided: true
@@ -558,13 +584,15 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Open with the exact credited recording Звідки ти? and match it to the printed question. Echoing
-      is optional. Show two adult classmates who are already using informal address. Read Я з України. and
-      Я з Канади. as complete replies, with both country cards visible. Point to з and give its meaning,
-      from, only as part of the complete lines. Use the same whole phrase to read Я з Америки. and Я з
-      Австралії. as optional replies from the supported place bank. Give each place meaning beside its
-      complete phrase. Leave all four written replies available as a reference, then show how the earlier
-      name reply fits before the place reply.
+    teach: Open with the exact credited recording Звідки ти? and match it to the printed question. Show
+      two adult classmates who are already using informal address. Read Я з України. and Я з Канади. as
+      complete replies, with both country cards visible. Point to з and give its meaning, from, only as
+      part of the complete lines. Use the same whole phrase to read Я з Америки. and Я з Австралії. as
+      optional replies from the supported place bank. Give each place meaning beside its complete phrase.
+      Leave all four written replies available as a reference, then show how the earlier name reply fits
+      before the place reply. End with a separate unscored speaking direction. Ask the peer where they are
+      from, then take the other role and say one of the whole country replies from the place cards.
+      Compare the question with the recording and the reply with the matching written line.
     introduces:
       grammar: []
       letters: []
@@ -631,14 +659,17 @@ lessons:
       context_en: Two adult classmates who already use informal address are meeting. The card gives one
         classmate’s name, work or study activity and one of the modelled countries, and names a second
         person to identify.
-      instruction_en: Read the peer name and place questions. Write the replies with the supplied name and
-        origin. Add the role line using the supplied activity and person. Identify the second person in a
-        short caption using their name.
+      instruction_en: Write the name question that fits the classmate, then write the reply from the name
+        on the first card. Read the printed origin question and write the matching reply. Add one line
+        that fits the supplied work or study activity. Write the short photo question about the second
+        person and the caption giving their name. For an extra line, use a name or supported country you
+        choose.
       response_mode: written
       success_criteria_en:
-      - The name and place replies fit the card.
+      - The name question fits the peer and the reply fits the supplied name.
+      - The whole place reply matches the country on the card.
       - The role line fits the person on the meeting card.
-      - The identification caption gives the second person’s name.
+      - The photo question asks who the person is and the caption gives their name.
       learner_reads: []
   consolidation:
   - a2
@@ -648,8 +679,8 @@ lessons:
     type: observe
     placement: inline
     focus: Replay the exact peer origin question with its printed line. Follow two worked replies with
-      their place cards, then compare the two extra whole replies in the place bank. The question may be
-      echoed. Read the written answers silently or aloud as preferred.
+      their place cards, then compare two more replies in the place bank. Say the question and one
+      complete reply once. Compare the question with the recording and the reply with the written model.
     targets:
     - W-183
     - W-195
