@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 5
 slug: who-am-i
-version: '24.0'
+version: '25.0'
 title: Read and write first introductions
 subtitle: Names, occupations and where someone is from
 overview_en: Choose Як тебе звати? or Як вас звати? and reply with Мене звати… . Ask Хто це? about a photo
@@ -22,6 +22,8 @@ prerequisites:
 - stress-and-melody
 register: Ukrainian-first models and practice with A1 English scenario cues and brief glosses.
 changelog:
+- '25.0 (2026-12-09), #8397: Match complete questions to their settings and give the first-name heading a practical
+  use.'
 - '24.0 (2026-12-09), #8397: Give each first-contact job a short spoken rehearsal, then vary and extend the
   written tasks.'
 - '23.0 (2026-12-09), #8397: Model the recorded peer question in the lesson, add whole origin replies and collect
@@ -279,16 +281,20 @@ lessons:
       - W-296
       - W-081
       - W-101
+      - W-298
   steps:
   - id: s1
     kind: teach
-    teach: Play the exact question Хто це? beside a portrait. Read the full line identifying the pictured
-      person by name, and recognise the familiar mother and father labels on other portraits. Work a
-      second scene where a classmate introduces Maria to another adult using the same form Це Марія. Keep
-      both meanings and settings visible. Compare Хто це? about someone else with the name question
-      addressed directly to a peer. End the worked exercise with a separate unscored speaking direction.
-      Say the photo question and its short reply. Compare the question with the exact recording and the
-      reply with the model in print.
+    teach: 'Show a filled name badge with the heading Ім’я and the name Марія in that field. Explain that the
+      heading means first name. Show an empty badge and point to the field where the first name belongs. Play
+      the exact question Хто це? beside a portrait. Read the full line identifying the pictured person by name,
+      and recognise the familiar mother and father labels on other portraits. Work a second scene where a classmate
+      introduces Maria to another adult using the same form Це Марія. Keep both meanings and settings visible.
+      Compare Хто це? about someone else with the name question addressed directly to a peer. End the worked
+      exercise with a separate unscored speaking direction. Say the photo question and its short reply. Compare
+      the question with the exact recording and the reply with the model in print. Review the earlier adult
+      name question once. Show three complete questions and relate each to its situation: asking about a person
+      in a photo, asking a peer their name, and asking an unfamiliar adult their name.'
     introduces:
       grammar: []
       letters: []
@@ -303,6 +309,7 @@ lessons:
       - W-296
       - W-081
       - W-101
+      - W-298
     evidence:
     - T-205
     - V-251
@@ -333,26 +340,29 @@ lessons:
     - guided: true
     - guided: true
   - id: a2
-    type: order
+    type: match-up
     placement: workbook
-    focus: Rebuild two written questions from scrambled word tiles. In the first situation someone wants
-      to know who is in a photograph. In the second someone is asking a peer their name. Use the scene and
-      printed words to put each complete question in order, and reveal both only in Check.
+    focus: 'Match each of the three complete printed questions to its written situation: asking who is in a
+      photo, asking a peer their name, or asking an unfamiliar adult their name. Print each complete question
+      as a single choice. After matching, show why each question asks the right person for the right information.'
     targets:
     - W-162
     - W-286
     - W-329
+    - W-298
     learner_reads: []
   - id: a3
     type: translate
     placement: workbook
-    focus: Write two full lines with Це. A named profile supplies someone to introduce to another person
-      in the first scene. The second card shows a parent in a photo and tells you which parent it is.
-      Write the named introduction and the separate family caption before opening Check.
+    focus: Read the field heading Ім’я on the first card, copy the supplied first name into that field and
+      write the complete Це line that introduces the person. On the second card a pictured parent is
+      identified by the given relationship. Write the separate family caption. Show completed examples for
+      each card after both responses.
     targets:
     - W-286
     - W-081
     - W-101
+    - W-190
     learner_reads: []
     item_kinds: []
   videos:
@@ -592,7 +602,9 @@ lessons:
       Leave all four written replies available as a reference, then show how the earlier name reply fits
       before the place reply. End with a separate unscored speaking direction. Ask the peer where they are
       from, then take the other role and say one of the whole country replies from the place cards.
-      Compare the question with the recording and the reply with the matching written line.
+      Compare the question with the recording and the reply with the matching written line. Point to the
+      familiar Ім’я field on the example meeting card and read the first name before giving the whole name
+      reply.
     introduces:
       grammar: []
       letters: []
@@ -657,8 +669,8 @@ lessons:
       id: finish-an-introduction-card
       action: read_and_use
       context_en: Two adult classmates who already use informal address are meeting. The card gives one
-        classmate’s name, work or study activity and one of the modelled countries, and names a second
-        person to identify.
+        classmate’s first name in the Ім’я field, work or study activity and one of the modelled
+        countries, and names a second person to identify.
       instruction_en: Write the name question that fits the classmate, then write the reply from the name
         on the first card. Read the printed origin question and write the matching reply. Add one line
         that fits the supplied work or study activity. Write the short photo question about the second

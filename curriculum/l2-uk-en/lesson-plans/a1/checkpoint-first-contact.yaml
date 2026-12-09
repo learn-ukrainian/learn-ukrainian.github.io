@@ -3,7 +3,7 @@ module: checkpoint-first-contact
 level: a1
 sequence: 7
 slug: checkpoint-first-contact
-version: '15.0'
+version: '16.0'
 title: First contact checkpoint
 subtitle: A short card and a first meeting
 overview_en: Read a first-person introduction with Мене звати…, a role and a family caption. Choose Як
@@ -25,6 +25,8 @@ prerequisites:
 - my-family
 register: Ukrainian-first model and turns, with concise English side support for directions and criteria.
 changelog:
+- '16.0 (2026-12-09), #8397: Match the daytime greeting to the exact model and bring back the taught place and
+  son captions.'
 - '15.0 (2026-12-09), #8397: Use the previously taught formal farewell in the encounter with an unfamiliar adult.'
 - '14.0 (2026-12-09), #8397: Keep first contact on taught sibling-photo language and bring back an earlier greeting
   in its correct setting.'
@@ -83,13 +85,15 @@ lessons:
       - W-010
       - W-011
       - W-286
+      - W-158
   steps:
   - id: s1
     kind: practice
     teach: Start with an optional replay of a familiar family label. Read a short first-person
-      introduction by Ivan using a name, a familiar student role and one whole caption about his family
-      photo. Show Ivan’s photo and Nina’s reply in a worked speaker contrast. Use only the earlier profile
-      and caption patterns. The free episode gives a longer optional example of introducing yourself.
+      introduction by Ivan using a name, a familiar student role and one whole caption identifying his son
+      from the earlier family lesson. Show Ivan’s photo and Nina’s reply in a worked speaker contrast. Use
+      only the earlier profile and caption patterns. The free episode gives a longer optional example of
+      introducing yourself.
     introduces:
       grammar: []
       letters: []
@@ -131,7 +135,7 @@ lessons:
     - W-296
     - W-226
     - W-010
-    - W-239
+    - W-158
     learner_reads: []
     practice:
     - guided: true
@@ -168,12 +172,13 @@ lessons:
   - id: a3
     type: translate
     placement: workbook
-    focus: Use two new written photo cues. Nina describes her mother. A classmate talks to Ivan about his
-      father. Write the whole caption for each speaker and compare the viewpoint after both answers.
+    focus: Use two new written photo cues. Nina describes her son from her own viewpoint. A classmate
+      talks directly to Ivan about Ivan’s father. Write the whole caption for each speaker and compare the
+      viewpoint after both answers.
     targets:
     - W-010
     - W-011
-    - W-081
+    - W-158
     - W-101
     learner_reads: []
     item_kinds: []
@@ -223,7 +228,7 @@ lessons:
       - W-286
       - W-010
       - W-011
-      - W-288
+      - W-021
   steps:
   - id: s1
     kind: practice
@@ -231,9 +236,10 @@ lessons:
       side by side, with the exact adult question and reply opening available to play. Offer a read-aloud
       of both written roles after the model. Compare whether each version has its greeting, question and
       reply. Recall the check-in and warm reply with their optional recordings. Only the peer conversation
-      uses the previously taught peer place question. Read the whole place reply. Recall the worked
-      question Це твій брат? and the whole answer Так, це мій брат. when the person in the photo is a
-      brother. Bring back the morning greeting for the unfamiliar adult at the welcome table. Close that
+      uses the previously taught peer place question. Read the whole place reply Я з Канади. with the
+      place printed on the model card. Show Я з України. on the other card. Recall the worked question Це
+      твій брат? and the whole answer Так, це мій брат. when the person in the photo is a brother. Use the
+      exact earlier greeting Добрий день! for the unfamiliar adult at the midday welcome table. Close that
       model with the previously taught formal farewell До побачення! before the written tasks.
     introduces:
       grammar: []
@@ -256,16 +262,18 @@ lessons:
     task:
       id: finish-a-written-first-meeting
       action: read_and_use
-      context_en: In the morning, Nina meets an unfamiliar adult at a welcome table. Later Ivan talks to a
-        classmate who uses informal address. The second card gives the classmate’s country and labels the
-        person pictured in their photo.
-      instruction_en: Write the greeting and the name question that fit each person. Write the unfamiliar
-        adult’s name reply. Close the adult exchange with the previously taught formal farewell. On the
-        peer card, use the written origin and photo questions and supplied facts to write the place reply
-        and identify the sibling.
+      context_en: At midday, Nina meets an unfamiliar adult at a welcome table. Later Ivan talks to a
+        classmate who uses informal address. The second card gives the classmate’s country as Ukraine or
+        Canada and labels the person pictured in their photo.
+      instruction_en: Use the previously taught daytime greeting for the adult and the previously taught
+        peer greeting for the other card. Write the name question that fits each person. Write the
+        unfamiliar adult’s name reply. Close the adult exchange with the previously taught formal
+        farewell. On the peer card, use the written origin and photo questions and supplied facts to write
+        the place reply and identify the sibling.
       response_mode: written
       success_criteria_en:
-      - The two greetings and name questions fit the peer and the unfamiliar adult respectively.
+      - The adult greeting uses the daytime model and the name question addresses an unfamiliar adult. The
+        peer greeting and name question address a peer.
       - The adult name reply fits the supplied name and the exchange ends with the formal farewell.
       - The peer place reply and sibling identification fit the two supplied facts.
       learner_reads: []

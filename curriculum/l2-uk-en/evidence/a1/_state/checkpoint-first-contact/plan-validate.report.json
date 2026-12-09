@@ -89,13 +89,13 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "628c68ad0038e9560ccaf018211b4f7f7b90be34bb197c4b8fd95ac765675e93",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/checkpoint-first-contact.yaml": "e695ef74a9ee5af4c8c5af38d3afa6e1071177a9cfaf0e82988d85160abc272c",
-    "curriculum/l2-uk-en/lesson-plans/a1/checkpoint-first-contact.yaml": "0618559998d8d759b4eb0ea1b245156cbca9228d22d42b447703af051831c6e5",
+    "curriculum/l2-uk-en/lesson-plans/a1/checkpoint-first-contact.yaml": "da93b62bb4ffd7de4f296e4556aeaf115dd2a1ba47424535d8ae85348c63a516",
     "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "9f24882ece2da6b95c540b0e60cd563c5c9a7522a7e3aa67e8fb7f3765f05d9d",
     "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "05310fb2504708030afc88872fade1cf0c59a75328635d40057f3c7567e272ca",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "eb0ece4aa164d807ae1d961c8fbdf09e65aa0b360613e946fbfbccb3cf2e3f89",
     "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "eed37769b9cfdb84872ce8cbcf0e50919d6b9bcc130ec4efde23b0816c0dfce1",
     "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "0e5acf7187ec88a89b9bd023f5d49c8bb8e50552614c6c6127081dea89bf1108",
-    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "e0d633ff74bc0daf37158bc93cef7cad219ab7770f75976a19c8a3b9eef60fa2",
+    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "38fe03617561e9e35db8a1bd4bb916207c22c8c070a0c5f1d08ca6dc6da08e48",
     "docs/epics/fresh-build-a1-arc.md": "6247ec792964a706b57060c6ed3987095862a9ee9f3c0c65057e3d0b619bf730",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -187,7 +187,7 @@
     {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "17 of 44 core records of earlier positions appear in no recycled list of this module: W-021 'з' (position 5), W-076 'день' (position 3), W-121 'їжа' (position 3), W-126 'синій' (position 3), W-138 \"сім'я\" (position 6), W-139 \"м'яч\" (position 3), W-158 'син' (position 6), W-162 'хто' (position 5), W-177 'рис' (position 3), W-202 'дитина' (position 6), W-203 'кіт' (position 1), W-229 'донька' (position 6), W-243 'викладач' (position 5), W-244 'викладачка' (position 5), W-283 \"п'ять\" (position 3), W-289 'Добрий вечір!' (position 1), W-323 'молоко' (position 1) (#9487 C6)",
+      "message": "16 of 44 core records of earlier positions appear in no recycled list of this module: W-076 'день' (position 3), W-121 'їжа' (position 3), W-126 'синій' (position 3), W-138 \"сім'я\" (position 6), W-139 \"м'яч\" (position 3), W-162 'хто' (position 5), W-177 'рис' (position 3), W-202 'дитина' (position 6), W-203 'кіт' (position 1), W-229 'донька' (position 6), W-243 'викладач' (position 5), W-244 'викладачка' (position 5), W-283 \"п'ять\" (position 3), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-323 'молоко' (position 1) (#9487 C6)",
       "step": null
     }
   ],
