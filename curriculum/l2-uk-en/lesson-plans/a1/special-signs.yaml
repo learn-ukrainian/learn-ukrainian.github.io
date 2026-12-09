@@ -2,6 +2,8 @@ arc_ref:
   level: a1
   position: 3
 changelog:
+- '15.0 (2026-12-09), #8397: Make each soft-sign choice independent before the recap and use familiar written
+  frames around the new labels.'
 - '14.0 (2026-12-09), #8397: Use written sound cues in the letter choice and add an independent written soft
   ending alongside familiar no-sign words.'
 - '13.0 (2026-12-09), #8397: Compare look-alike letters directly, model the soft sign for self-study, and apply
@@ -93,13 +95,15 @@ lessons:
       - Е
       - Є
   - focus: Put the printed letters of the food and colour labels in order from their picture cues. Compare
-      each complete label in Check.
+      each complete label in Check. In Check show the whole printed food example and put the colour form
+      синє under its dictionary headword синій.
     id: a3
     learner_reads: []
     placement: workbook
     targets:
     - W-121
     - W-126
+    - W-286
     type: anagram
   consolidation:
   - a2
@@ -124,7 +128,8 @@ lessons:
       incidental:
       - lemma: єнот
         evidence: W-127
-      recycled: []
+      recycled:
+      - W-286
   job: Recognise the two letters and read short printed labels that use them.
   kind: teach
   n: 1
@@ -158,9 +163,9 @@ lessons:
     - a1
     teach: Show the capital and small pairs for Є and Ї and trace them. At the start of the worked labels
       the first begins with [йе] and the second with [йі]. Ї always stands for [йі]. Read the beginning
-      from each printed example, with the credited alphabet recordings optional. Set the two forms of Є
-      beside the familiar forms of Е to show which side is open. Set Ї beside І to show its two dots. Keep
-      these letter pairs visible on the worked cards.
+      from each printed example, with the credited alphabet recordings optional. Compare Є with Е in the
+      alphabet print model and trace both forms. Set Ї beside І and point to the two dots on Ї. Keep these
+      letter pairs visible on the worked cards.
     uses:
       grammar: []
       vocabulary: []
@@ -187,10 +192,14 @@ lessons:
       label with final є in синє. In the colour word it follows a soft consonant and represents the vowel
       [е]. Compare the food and colour labels in print before trying another card. The exact raccoon and
       food recordings are optional. Play the exact colour clip if you would like to hear the final sound.
-      Work the two starting-letter choices on the printed models before the quiz.
+      Work the two starting-letter choices on the printed models before the quiz. Show the food label once
+      in the familiar printed frame Це їжа. Use синє only for the colour form in the source example. Show
+      синій as the Словник headword glossed blue, with синє as the form used here. Both are supported by
+      the same word record.
     uses:
       grammar: []
-      vocabulary: []
+      vocabulary:
+      - W-286
   title: Read Є and Ї
   videos:
   - evidence: V-301
@@ -238,17 +247,20 @@ lessons:
     - W-081
     - W-323
     type: group-sort
-  - focus: 'Show two cards with a meaning cue and the letters for each label out of order. Make the day tag
-      first. Place its last letter after the final consonant, then write the complete word in your notebook
-      before Check. Use the second card to arrange the letters of the father label and write its ending. Show
-      both full words in Check. Use no recording in this exercise.'
+  - focus: 'Show the day and father meaning cues and their printed labels with a gap at the very end. Give both
+      cards the same options: add ь or leave the gap empty. Use the printed model rule to make each choice independently
+      and write the two complete labels before opening Check. The day tag takes ь after н. The father tag ends
+      with о and takes no sign. Reveal that comparison in Check only. Keep both cards sound-free.'
     id: a4
     learner_reads: []
     placement: workbook
     targets:
     - W-076
     - W-101
-    type: order
+    type: observe
+    practice:
+    - guided: true
+    - guided: true
   consolidation:
   - a3
   - a4
@@ -314,9 +326,9 @@ lessons:
       ending and has no separate sound. Trace the sign in that position. The primer’s shadow label is an
       extra example. Work a two-column sort with the final sign in the day label and the final vowel in
       the father label. The two existing label clips and the publisher’s soft-sign model are optional.
-      Work the finished daytime greeting and point to ь after its last consonant. Then show the standalone
-      day label as four letter tiles, put the first three in place, and model finishing the word with ь.
-      Use an ordinary vowel ending for the familiar mother label.
+      Work the finished daytime greeting and point to ь after its last consonant. Model adding ь after н
+      in the standalone day label. Show the same two choices for a familiar label that already ends with a
+      vowel. Leave its gap empty. Keep the two choices available for each later card.
     uses:
       grammar: []
       vocabulary:
@@ -418,6 +430,8 @@ lessons:
       - W-126
       - W-287
       - W-101
+      - W-081
+      - W-286
   job: Place the apostrophe in a printed label and distinguish its position from the final soft sign.
   kind: teach
   n: 3
@@ -459,10 +473,12 @@ lessons:
       joined pair рю in the printed model, with no apostrophe. Put ь after the last consonant of the
       number label. Point out both sign positions on that same label. The recordings are optional. For
       independent work, supply the written sound cues in each card so choosing a spelling does not require
-      playback.
+      playback. Put the already-modelled ball label into the familiar printed frame Це м’яч. Use that same
+      frame when writing identification lines.
     uses:
       grammar: []
-      vocabulary: []
+      vocabulary:
+      - W-286
   - evidence:
     - T-014
     - T-015
@@ -476,20 +492,21 @@ lessons:
     practice: []
     task:
       action: select_for_context
-      context_en: An afternoon display has picture cards for a ball, a box marked five and a father. Read
-        the tags already on the food shelf and blue tray. Finish the three new tags and the daytime
-        greeting.
+      context_en: An afternoon display has picture cards for a ball, a box marked five, a father and a
+        mother. Read the labels on the food shelf and the blue colour swatch. Finish the new picture tags
+        and the daytime greeting.
       id: write-signs-on-shelf-labels
-      instruction_en: Read the earlier food and colour labels to find the shelf and tray. Use the picture
-        cues to write the remaining labels. Decide which needs only an apostrophe, which needs both signs,
-        and which needs neither. Complete the daytime greeting with its last letter. Compare your display
-        with Check.
+      instruction_en: Read the earlier food and colour forms to find their cues. Make an independent
+        spelling decision for each new picture tag and write its complete label. Use the same two signs on
+        every card when needed. A card may use neither sign even if another already does. Write the ball
+        label back in the familiar pointing frame and complete the daytime greeting with its last letter
+        before opening Check.
       learner_reads: []
       response_mode: written
       success_criteria_en:
-      - The ball tag has one apostrophe in front of я.
+      - The ball tag has one apostrophe in front of я and the pointing line identifies its picture.
       - The five tag has an apostrophe in front of я and ends in ь.
-      - The father tag has neither sign.
+      - The mother and father tags end in their ordinary vowels.
       - The daytime greeting ends in ь.
     uses:
       grammar: []
@@ -501,6 +518,8 @@ lessons:
       - W-287
       - W-121
       - W-126
+      - W-081
+      - W-286
   title: Read and write an apostrophe
   videos:
   - evidence: V-306
@@ -528,4 +547,4 @@ sequence: 3
 slug: special-signs
 subtitle: Read Є and Ї, the soft sign and the apostrophe
 title: Read letters and spelling signs
-version: '14.0'
+version: '15.0'

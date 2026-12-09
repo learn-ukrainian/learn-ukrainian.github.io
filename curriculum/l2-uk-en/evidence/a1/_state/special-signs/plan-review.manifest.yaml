@@ -13,7 +13,7 @@ inputs:
     sha256: a3146786713ac408a38486c49bda25f7c627bcc79c551c632bdc9caebaf9ddd2
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml
-    sha256: b92ca8fd1ef15886160c28d388874ad374b38d0bab23abf01efa18e5c40c5a11
+    sha256: 1c2e5220a99ac9fbe9eb09d048d39d8abec4f00cedb306da7ff4a63591082f02
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: 5fa5aebb0f02bbded16ded3210c7eb8af6a28562ddefee2509a2057e943b2526
@@ -21,8 +21,8 @@ inputs:
     path: curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml
     sha256: 3493b7d73b29a34dddb2e985c152f409f3ea1636964d6dd7ac42bb39bda436be
   shared_context:
-    path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/plan-review.shared-context.4f8e7759c46af4851b271dd26f9cb07b08fc5cb6a795b586efa091dd2a5271d2.yaml
-    sha256: 4f8e7759c46af4851b271dd26f9cb07b08fc5cb6a795b586efa091dd2a5271d2
+    path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/plan-review.shared-context.2fa25b46b1779676ddb0e5a1feb0b2f81cb02ea17a91e6dadf620d9ec7899788.yaml
+    sha256: 2fa25b46b1779676ddb0e5a1feb0b2f81cb02ea17a91e6dadf620d9ec7899788
 kind: plan
 learner_state:
   sha256: 4af92c72b1df56db05c68aa863c39dea9c1058f46c8dd43799ada2ef265b1e4d

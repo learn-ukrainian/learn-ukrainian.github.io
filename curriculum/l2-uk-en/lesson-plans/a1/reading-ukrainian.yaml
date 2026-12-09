@@ -3,7 +3,7 @@ module: reading-ukrainian
 level: a1
 sequence: 2
 slug: reading-ukrainian
-version: '36.0'
+version: '37.0'
 title: Read more Ukrainian letters
 subtitle: Seven sets of letters and a reading recap
 focus: Match capital and small letters, read short labels one syllable at a time, and read familiar
@@ -19,6 +19,8 @@ prerequisites:
 - sounds-letters-and-hello
 register: neutral
 changelog:
+- '37.0 (2026-12-09), #8397: Keep syllable sources with the workbook, read a complete word with the new letter
+  at its end, and rotate the printed workbook operations.'
 - '36.0 (2026-12-09), #8397: Match the written jobs to the workbook, repair three consonant spellings from print,
   and keep the first-meeting recap on the card.'
 - '35.0 (2026-12-09), #8397: Align guided print and word rows with their targets, show stress on one worked
@@ -570,9 +572,9 @@ lessons:
   slug: hear-d-b-z
   title: Read a winter label
   kind: teach
-  job: Read the winter and family labels and find where the new consonants appear.
-  rationale: Use the same consonant at the beginning of a syllable and inside a label. Then compare a
-    consonant at the end of one label and the beginning of another.
+  job: Read winter, family and object labels and point to each new letter in a written word.
+  rationale: Begin with Д in a primer syllable, then read it at the end of the ice label. Compare Б at the
+    beginning of the brother label and at the end of the tooth label.
   inventory:
     phonetics:
       letters:
@@ -598,6 +600,8 @@ lessons:
         evidence: W-239
       - lemma: зуб
         evidence: W-118
+      - lemma: лід
+        evidence: W-147
       recycled: []
   steps:
   - id: s1
@@ -630,7 +634,9 @@ lessons:
       excerpt of the word in the tooth model. Let learners find Б at the end of the tooth label and at the
       start of the brother label, and З at the start of the winter label. Make one worked blend with the
       first new label. Give the learner a supported read-aloud attempt, then connect it to spelling from
-      audio. Keep the English meaning beside each new reading example.
+      audio. Keep the English meaning beside each new reading example. Show the primer’s printed ice label
+      beside its meaning. Point to Д at the end and compare its position with the earlier syllable до.
+      Keep the ice label in print.
     introduces:
       letters: []
       grammar: []
@@ -646,6 +652,7 @@ lessons:
     - V-473
     - V-472
     - V-474
+    - T-018
     practice:
     - a0
     needs: []
@@ -667,11 +674,15 @@ lessons:
   - id: a0
     type: observe
     placement: inline
-    focus: Read the two worked labels. Cover each model and try it aloud before the larger drill.
+    focus: Read the winter and brother labels and point to З and Б in each word. Then read the printed ice
+      label with its meaning and point to the last letter Д.
     targets:
     - W-104
     - W-239
-    learner_reads: []
+    learner_reads:
+    - ref: T-018
+      words:
+      - лід
   - id: a2
     type: observe
     placement: workbook
@@ -701,13 +712,11 @@ lessons:
         ref: V-456
       guided: true
   - id: a3
-    type: quiz
+    type: anagram
     placement: workbook
-    focus: Five printed label choices with different English situations. Use the planned key order, bind
-      the answer to the visible object or role in the scene, and give the key after selection. Include a
-      short reading cue that distinguishes the correct label. Supply a short printed reference card with
-      English meanings for the model labels. Use the item to check recognition of the complete printed
-      form.
+    focus: Use the five worked winter, family and tooth cards with their English meanings. Cover the
+      written label and put its individual letters in order. Reveal the complete spelling one card at a
+      time.
     targets:
     - W-104
     - W-239
@@ -715,42 +724,6 @@ lessons:
     - W-206
     - W-158
     learner_reads: []
-    item_kinds:
-    - kind: vocabulary
-      options_from: words
-      target_record: W-104
-      option_records:
-      - W-104
-      - W-118
-      - W-158
-    - kind: vocabulary
-      options_from: words
-      target_record: W-239
-      option_records:
-      - W-206
-      - W-239
-      - W-104
-    - kind: vocabulary
-      options_from: words
-      target_record: W-118
-      option_records:
-      - W-158
-      - W-239
-      - W-118
-    - kind: vocabulary
-      options_from: words
-      target_record: W-206
-      option_records:
-      - W-206
-      - W-104
-      - W-118
-    - kind: vocabulary
-      options_from: words
-      target_record: W-158
-      option_records:
-      - W-239
-      - W-158
-      - W-206
   - id: a4
     type: observe
     placement: workbook
@@ -1723,13 +1696,11 @@ lessons:
       - W-109
       - W-211
   - id: a3
-    type: quiz
+    type: match-up
     placement: workbook
-    focus: Five printed label choices with different English situations. Use the planned key order, bind
-      the answer to the visible object or role in the scene, and give the key after selection. Include a
-      short reading cue that distinguishes the correct label. Supply a short printed reference card with
-      English meanings for the model labels. Use the item to check recognition of the complete printed
-      form.
+    focus: Match the written labels to five cards showing tea, a backpack, the speaker pointing to
+      themself, a pen and rain. Supply the short English meanings. Check all five full words after
+      matching.
     targets:
     - W-109
     - W-211
@@ -1737,42 +1708,6 @@ lessons:
     - W-221
     - W-130
     learner_reads: []
-    item_kinds:
-    - kind: vocabulary
-      options_from: words
-      target_record: W-109
-      option_records:
-      - W-109
-      - W-001
-      - W-130
-    - kind: vocabulary
-      options_from: words
-      target_record: W-211
-      option_records:
-      - W-221
-      - W-211
-      - W-109
-    - kind: vocabulary
-      options_from: words
-      target_record: W-001
-      option_records:
-      - W-130
-      - W-211
-      - W-001
-    - kind: vocabulary
-      options_from: words
-      target_record: W-221
-      option_records:
-      - W-221
-      - W-109
-      - W-001
-    - kind: vocabulary
-      options_from: words
-      target_record: W-130
-      option_records:
-      - W-211
-      - W-130
-      - W-221
   - id: a4
     type: observe
     placement: workbook
@@ -1931,9 +1866,7 @@ lessons:
       - W-289
       - W-290
     evidence:
-    - V-485
-    - V-487
-    - T-043
+    - S-403
     practice: []
     needs: []
     task:
