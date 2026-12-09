@@ -2954,7 +2954,20 @@ def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
     with pytest.raises(AssemblerError) as assembled:
         render(extra, plan, pack)
     assert (assembled.value.code, assembled.value.layer) == ("practice_count_mismatch", "writer")
-    assert "activity a1 plans 2 practice row(s) but the draft has 3 example(s)" in str(assembled.value)
+    assert assembled.value.__cause__ is not None
+    assert (assembled.value.__cause__.activity, assembled.value.__cause__.planned, assembled.value.__cause__.drafted) == (
+        "a1", 2, 3
+    )
+    # The Check 5 gate row keeps the stable code and the activity, not the check number.
+    gate_draft = deepcopy(extra)
+    del gate_draft["inputs"]["adapt_sha256"]
+    gate = check_5_assembly(
+        gate_draft, plan, pack, words, "a1", "sample-slug", 1, repo_root=tmp_path,
+        ear_only_words=frozenset({"W-1"}), adapt_letters=frozenset({"а"}),
+    )
+    assert (gate.passed, gate.check, gate.code, gate.layer, gate.activity) == (
+        False, 5, "practice_count_mismatch", "writer", "a1"
+    )
 
     # One planned guided row binds exactly one example: the draft schema, the assembler and the page agree.
     one_row = deepcopy(guided)

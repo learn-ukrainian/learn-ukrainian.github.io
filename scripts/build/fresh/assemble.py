@@ -2017,7 +2017,14 @@ def check_5_assembly(
             adapt_letters=adapt_letters, adapt_word_ids=adapt_word_ids,
         )
     except AssemblerError as exc:
-        return CheckResult(check=5, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer)
+        return CheckResult(
+            check=5,
+            passed=False,
+            reason=f"{exc.code}: {exc.message}",
+            layer=exc.layer,
+            code=exc.code,
+            activity=getattr(exc.__cause__, "activity", None),
+        )
     except Exception as exc:
         return CheckResult(check=5, passed=False, reason=f"assembly raised: {exc}", layer="writer")
 
@@ -3067,7 +3074,7 @@ def check_9_stress_and_render(
     try:
         arc_position = plan_arc_position(plan)
     except AssemblerError as exc:
-        return CheckResult(check=9, passed=False, reason=str(exc), layer=exc.layer)
+        return CheckResult(check=9, passed=False, reason=str(exc), layer=exc.layer, code=exc.code)
     try:
         stressed_doc = apply_stress(expanded_doc, stream)
     except Exception as exc:
@@ -3277,7 +3284,7 @@ def check_9_stress_and_render(
     try:
         choices, resolved_choices = materialize_activities(draft, lesson_entry, pack, words_store, repo_root=repo_root)
     except ChoiceError as error:
-        return CheckResult(check=9, passed=False, reason=str(error), layer="writer")
+        return CheckResult(check=9, passed=False, reason=str(error), layer="writer", code=error.code)
     try:
         apply_choice_stress(stressed_doc, resolved_choices)
     except AssemblerError as exc:
@@ -3497,7 +3504,7 @@ def check_9_stress_and_render(
             )
         )
     except AssemblerError as exc:
-        return CheckResult(check=9, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer)
+        return CheckResult(check=9, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer, code=exc.code)
 
     if adapt:
         spans = source_prov.get("spans", []) if source_prov is not None else []
@@ -3574,7 +3581,9 @@ def check_9_stress_and_render(
                 prov_bytes = lock.yaml_bytes(final_prov_doc)
                 lock.write(prov_path, prov_bytes)
         except AssemblerError as exc:
-            return CheckResult(check=9, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer)
+            return CheckResult(
+                check=9, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer, code=exc.code
+            )
         except Exception as exc:
             return CheckResult(check=9, passed=False, reason=f"provenance finalization failed: {exc}", layer="writer")
 
