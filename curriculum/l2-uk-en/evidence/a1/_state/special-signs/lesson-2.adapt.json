@@ -1,0 +1,138 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 3,
+    "slug": "special-signs",
+    "n": 2
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "М",
+      "О",
+      "Т",
+      "К",
+      "Л",
+      "И",
+      "І",
+      "П",
+      "У",
+      "Р",
+      "В",
+      "Е",
+      "Н",
+      "С",
+      "Д",
+      "Б",
+      "З",
+      "Г",
+      "Ґ",
+      "Х",
+      "Ф",
+      "Ц",
+      "Ж",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Й",
+      "Я",
+      "Ю",
+      "Є",
+      "Ї"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/special-signs/module.md": "fdd0721e7c538697d59d2a67bf5af278d9873b4eebc8f66b37145ba02c4ff7fe",
+    "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml": "5fe52a747c4709b2d9cc0bd9be88bd8c4346f1c2c2e3d78dac7a0f02d41a8092"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        71,
+        101
+      ],
+      "id": "P3-L2-B1"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/module.md",
+      "target": {
+        "activity": "a3"
+      },
+      "lines": [
+        174,
+        191
+      ],
+      "id": "P3-L2-B2"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a1"
+      },
+      "item": {
+        "activity": "act-2",
+        "field": "pairs",
+        "n": 1
+      },
+      "id": "P3-L2-B3"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-2",
+        "field": "pairs",
+        "n": 2
+      },
+      "id": "P3-L2-B4"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-2",
+        "field": "pairs",
+        "n": 3
+      },
+      "id": "P3-L2-B5"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "field": "items",
+        "n": 2
+      },
+      "id": "P3-L2-B6"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "lines": [
+        277,
+        283
+      ],
+      "id": "P3-L2-B7"
+    }
+  ],
+  "fixes": {
+    "P3-D1": "Let the learner hear the credited hard-final and soft-final pair before explaining the silent final letter. Teach soft endings separately from the apostrophe.",
+    "P3-D2": "Use the short rice and lynx models in two written and two voiced guided rows. They use different speakers and are never scored as a blind pair. Give on-page correction with exact written labels.",
+    "D6": "In practice vary the listening and production cue while conserving the same taught pair. Give on-page correction without requiring a tutor or adding an extra vowel.",
+    "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Check the precise pronunciation in each letter position before accepting its source. For the soft ending and apostrophe, make the paired choice depend on the actual contrast. Keep writing models behind a separate check. Put the two actual source clips with the guided comparison of hard and soft endings. Use the existing credited Ukrainian Lessons recording for W-177 and the untrimmed Lingua Libre clip for W-178. Attach the visible point-of-use credit “рись — Tohaomg, Lingua Libre, via Wikimedia Commons, CC BY-SA 4.0” and link it to the Commons file page in open-audio-candidates.yaml. Compare the spoken endings with print after playback. Use the two clips for guided listening, echoing and comparing spelling. Different credits and timing make this pair unsuitable for scoring by ear. Make any scored choice in this lesson a reading choice on already taught print."
+  }
+}

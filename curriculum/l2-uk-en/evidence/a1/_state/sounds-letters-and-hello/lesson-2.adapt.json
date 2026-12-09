@@ -1,0 +1,194 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 1,
+    "slug": "sounds-letters-and-hello",
+    "n": 2
+  },
+  "prior": {
+    "letters": [],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml": "eecf652a468979301424fcf82f8f2177c88e4c2b4ed6ecd1a718e8e267022de0",
+    "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md": "13114589fb1a190760930d5ad012d1e6fb9c92adfc2e27de64e690724411aa74"
+  },
+  "blocks": [
+    {
+      "id": "P1-L2-B1",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        83,
+        86
+      ]
+    },
+    {
+      "id": "P1-L2-B2",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        132,
+        136
+      ]
+    },
+    {
+      "id": "P1-L2-B3",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s2"
+      },
+      "lines": [
+        105,
+        109
+      ]
+    },
+    {
+      "id": "P1-L2-B4",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s2"
+      },
+      "lines": [
+        115,
+        124
+      ]
+    },
+    {
+      "id": "P1-L2-B5",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s2"
+      },
+      "lines": [
+        173,
+        182
+      ]
+    },
+    {
+      "id": "P1-L2-B6",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 1
+      }
+    },
+    {
+      "id": "P1-L2-B7",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 17
+      }
+    },
+    {
+      "id": "P1-L2-B8",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 19
+      }
+    },
+    {
+      "id": "P1-L2-B9",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "item": {
+        "activity": "act-2",
+        "n": 3
+      }
+    },
+    {
+      "id": "P1-L2-B10",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a4"
+      },
+      "item": {
+        "activity": "act-8",
+        "n": 1,
+        "field": "pairs"
+      }
+    },
+    {
+      "id": "P1-L2-B11",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a4"
+      },
+      "item": {
+        "activity": "act-8",
+        "n": 2,
+        "field": "pairs"
+      }
+    },
+    {
+      "id": "P1-L2-B12",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a4"
+      },
+      "item": {
+        "activity": "act-8",
+        "n": 4,
+        "field": "pairs"
+      }
+    },
+    {
+      "id": "P1-L2-B13",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a5"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 17
+      }
+    },
+    {
+      "id": "P1-L2-B14",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a6"
+      },
+      "item": {
+        "activity": "act-2",
+        "n": 3
+      }
+    },
+    {
+      "id": "P1-L2-B15",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a7"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 17
+      }
+    }
+  ],
+  "fixes": {
+    "D2": "Teach only the three letters in the plan for this lesson. In s1 identify the capital and small shapes directly next to each individual letter recording before moving to the next recording. Keep the plan order. Use the same example-word onset cue for all three letters. In s2 show the complete first word as ordinary running text with its English meaning before practice. Cite only the assigned evidence in teaching blocks. Leave other alphabet print out.",
+    "D6": "Explain before the first letter question that the model says the letter name first and then an example word. Listen for its first sound. Introduce paper and pen before copying. Explain stress and beats on the guided full-word model. In a5 use three numbered Practice rows. Play the bound clips in their declared order and reveal each pair of letter cases only after Check. In a6 read the whole label from print, compare the two matching pairs, and play the attached model to check the complete word. In a7 use four responses in the declared order. Echo the opening sound in each of the first three clips. On the fourth, listen to and say the whole word, then compare its beats. Offer optional device recording. Keep the written models behind Check in the writing and listening rows. Use the bound in-row players and credits.",
+    "D8": "Use the word-store stress in decodable print. Avoid sample Ukrainian names in print. Keep any name work oral and model-based.",
+    "D10": "Use each evidence-bound Anna Ohoiko or owner-approved Ukrainian Lessons clip with its player credit. Treat old video links as source locators, not new playback models.",
+    "D11": "Use only the intended model and the plan’s acquired letters. Leave untaught examples, spellings and terminology out of the page and its activities.",
+    "D12": "Defer spelling and euphony rules. Ask the learner to use the current sound, read a label or take a conversational turn."
+  }
+}

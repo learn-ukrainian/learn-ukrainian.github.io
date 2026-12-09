@@ -1,0 +1,1066 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 1
+  slug: reading-ukrainian
+units:
+- activity: null
+  block: video_lead_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Listen to the letter name and the example word. Echo the first sound of the word.
+- activity: null
+  block: 1
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: У у
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' are the two shapes for the vowel you just heard. Round your lips and keep the air flowing as you say it. Listen
+    for that same vowel after the first sound of the hand label.'
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Listen to the letter name and the example word. Echo the first sound of the word.
+- activity: null
+  block: 3
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Р р
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' match the first consonant in this example. Listen to the start again and echo it with the vowel that follows.'
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Listen to the letter name and the example word. Echo the first sound of the word.
+- activity: null
+  block: 5
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: В в
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' match the first consonant in this example. Replay the two consonant clips and listen to how the examples begin differently.'
+- activity: null
+  block: video_lead_0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play the whole label once. Listen for the rounded vowel near the start.
+- activity: null
+  block: 1
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-084}}'
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: '. Say the sounds for '
+- activity: null
+  block: 1
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: р
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 1
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: у
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' together. Then join the sounds for '
+- activity: null
+  block: 1
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: к
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 1
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: . Say the two parts in one go and replay the clip to check.
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play the whole label once. Listen for the sound just before the last vowel.
+- activity: null
+  block: 3
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-151}}'
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: '. Find '
+- activity: null
+  block: 3
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: в
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' in the third spot. Read the label aloud in two parts, then say it again in one go. Replay the model to compare.'
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: After checking both spellings, replay each clip and tap once for each part you hear. Then read both words from your
+    notebook.
+- activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: For an optional handwriting comparison, find the same label in the sample by Natalia Pendiur and Anna Ohoiko, Ukrainian
+    Lessons. [Ukrainian Handwriting Book sample, page 44](https://www.ukrainianlessons.com/wp-content/uploads/2023/04/Sample-Ukrainian-Handwriting-Book.pdf#page=10).
+- activity: null
+  block: video_lead_7
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Listen to the whole label, then read it aloud below.
+- activity: null
+  block: 8
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: молоко
+- activity: null
+  block: 8
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' has the same round letter in each of its three parts. Follow those letters from left to right as you read, then
+    replay the clip.'
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Replay the three letter clips in order. Echo the first sound of each example word as soon as the clip ends. Trace
+    the matching capital and small shape with your finger.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Which sound can you hold with your lips rounded?
+- activity: a1
+  block: opt_0
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: У у
+- activity: a1
+  block: opt_1
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Р р
+- activity: a1
+  block: opt_2
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: В в
+- activity: a0
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: Read each label with its model. Cover the label, say it aloud, then uncover it and read it again. Replay its whole-word
+    clip to compare.
+- activity: a0
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Where in each label do you see a letter from the three clips?
+- activity: a0
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: рука
+- activity: a0
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: кава
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Play each clip before you choose.
+- activity: a2
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which capital letter does the recording model?
+- activity: a2
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: У
+- activity: a2
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Р
+- activity: a2
+  block: opt_2
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: В
+- activity: a2
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Replay the first consonant model from the lesson and match its capital shape.
+- activity: a2
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This shape matches the vowel model.
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This shape matches the first consonant model you heard in the lesson.
+- activity: a2
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This shape matches the second consonant model you heard in the lesson.
+- activity: a2
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which capital letter does the recording model?
+- activity: a2
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: У
+- activity: a2
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Р
+- activity: a2
+  block: opt_2
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: В
+- activity: a2
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Listen for the example word that begins with the vowel.
+- activity: a2
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This shape matches the vowel model.
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This shape matches the first consonant model you heard in the lesson.
+- activity: a2
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This shape matches the second consonant model you heard in the lesson.
+- activity: a2
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which capital letter does the recording model?
+- activity: a2
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: У
+- activity: a2
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Р
+- activity: a2
+  block: opt_2
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: В
+- activity: a2
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Replay the second consonant model from the lesson and match its capital shape.
+- activity: a2
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This shape matches the vowel model.
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This shape matches the first consonant model you heard in the lesson.
+- activity: a2
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This shape matches the second consonant model you heard in the lesson.
+- activity: a2
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which small letter does the recording model?
+- activity: a2
+  block: opt_0
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: у
+- activity: a2
+  block: opt_1
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: р
+- activity: a2
+  block: opt_2
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: в
+- activity: a2
+  block: explanation
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Replay the first consonant model from the lesson and match its small shape.
+- activity: a2
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the small form of the vowel model.
+- activity: a2
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the small form of the first consonant model.
+- activity: a2
+  block: option_why_2
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the small form of the second consonant model.
+- activity: a2
+  block: prompt
+  item: 4
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which small letter does the recording model?
+- activity: a2
+  block: opt_0
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: у
+- activity: a2
+  block: opt_1
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: р
+- activity: a2
+  block: opt_2
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: в
+- activity: a2
+  block: explanation
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Listen for the vowel at the start of the example word.
+- activity: a2
+  block: option_why_0
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the small form of the vowel model.
+- activity: a2
+  block: option_why_1
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the small form of the first consonant model.
+- activity: a2
+  block: option_why_2
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the small form of the second consonant model.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Read all three labels and choose the one that fits the scene.
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: An anatomy card has an arrow pointing to the palm and fingers. Which label goes by the arrow?
+- activity: a3
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: рука
+- activity: a3
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a3
+  block: opt_2
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The forked small letter comes second in the label by the arrow.
+- activity: a3
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label names the part the arrow points to.
+- activity: a3
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label would go beneath a photo of someone's mother.
+- activity: a3
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label belongs on a carton in the fridge.
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A barista sets a cup of black coffee on the counter. Which label goes beside the cup?
+- activity: a3
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a3
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: кава
+- activity: a3
+  block: opt_2
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: рука
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Find the small shape with two rounded parts in the third spot of the cup's label.
+- activity: a3
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label identifies a father in a photo.
+- activity: a3
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label names what's in the cup.
+- activity: a3
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label would go by the palm and fingers on a diagram.
+- activity: a3
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A child points to her mother in a family photo. Which label goes beneath the person she's pointing to?
+- activity: a3
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a3
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: кава
+- activity: a3
+  block: opt_2
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a3
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The same two letters repeat in the same order in the label below her.
+- activity: a3
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label belongs on a milk carton.
+- activity: a3
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label belongs beside a cup of coffee.
+- activity: a3
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The label fits the person the child points to in the photo.
+- activity: a3
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A child is making a name badge for his father at a family picnic. Which label fits his father?
+- activity: a3
+  block: opt_0
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a3
+  block: opt_1
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: рука
+- activity: a3
+  block: opt_2
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a3
+  block: explanation
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The first letter returns in third place, and the badge label ends in a round letter.
+- activity: a3
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label fits the parent who will wear the badge.
+- activity: a3
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label belongs next to the palm and fingers on a diagram.
+- activity: a3
+  block: option_why_2
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label would fit the child's mother.
+- activity: a3
+  block: prompt
+  item: 4
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A grocery shelf card goes beneath cartons of plain cow's milk. Which label belongs on the card?
+- activity: a3
+  block: opt_0
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: кава
+- activity: a3
+  block: opt_1
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a3
+  block: opt_2
+  item: 4
+  role: item_option
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a3
+  block: explanation
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Follow the three round letters from left to right in the shelf label.
+- activity: a3
+  block: option_why_0
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label belongs beside a drink made from roasted beans.
+- activity: a3
+  block: option_why_1
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label fits what is inside the cartons.
+- activity: a3
+  block: option_why_2
+  item: 4
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label identifies a father in a family photo.
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Play each of the first three clips and write both shapes for the letter you hear, capital first. On row 4, write the
+    hand label from memory. On row 5, write the coffee label from memory. Use Check on each row after you write.
+- activity: a4
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Does every letter in your notebook match the model in the same position?
+- activity: a4
+  block: opt_0
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Р р
+- activity: a4
+  block: opt_1
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: У у
+- activity: a4
+  block: opt_2
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: В в
+- activity: a4
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: рука
+- activity: a4
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: кава
+- activity: a5
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: On the first three rows, play the clip and echo the sound at the start of its example word. On rows 4 and 5, say the
+    hand and coffee labels aloud in that order, then play each clip to compare. If you use your device's voice recorder, play
+    back your attempt before replaying the model. Use Check after each attempt.
+- activity: a5
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which sound would you repeat after listening again?
+- activity: a5
+  block: opt_0
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: р
+- activity: a5
+  block: opt_1
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: у
+- activity: a5
+  block: opt_2
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: в
+- activity: a5
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: рука
+- activity: a5
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: кава
+- activity: a6
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: Play each clip. Write the familiar label and read your own writing aloud. Then select Check on that row to compare
+    it with the model.
+- activity: a6
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Do the letters in your notebook match the model in the same order?
+- activity: a6
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: тато
+- activity: a6
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: мама
+- activity: null
+  block: core_W-084
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: рука
+- activity: null
+  block: core_W-151
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: кава
+- activity: null
+  block: res_T-102
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 13
+- activity: null
+  block: res_V-450
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 1
+- activity: null
+  block: res_V-451
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 2
+- activity: null
+  block: res_V-452
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 3
+- activity: null
+  block: res_V-471
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 4
+- activity: null
+  block: res_V-472
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 5
+- activity: null
+  block: res_V-491
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 6
+- activity: null
+  block: res_V-492
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 7
+- activity: null
+  block: res_V-493
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: молоко (milk)

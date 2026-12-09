@@ -1,0 +1,219 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 3,
+    "slug": "special-signs",
+    "n": 3
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "М",
+      "О",
+      "Т",
+      "К",
+      "Л",
+      "И",
+      "І",
+      "П",
+      "У",
+      "Р",
+      "В",
+      "Е",
+      "Н",
+      "С",
+      "Д",
+      "Б",
+      "З",
+      "Г",
+      "Ґ",
+      "Х",
+      "Ф",
+      "Ц",
+      "Ж",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Й",
+      "Я",
+      "Ю",
+      "Є",
+      "Ї",
+      "Ь"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/special-signs/module.md": "fdd0721e7c538697d59d2a67bf5af278d9873b4eebc8f66b37145ba02c4ff7fe",
+    "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml": "5fe52a747c4709b2d9cc0bd9be88bd8c4346f1c2c2e3d78dac7a0f02d41a8092"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        55,
+        67
+      ],
+      "id": "P3-L3-B1"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        105,
+        170
+      ],
+      "id": "P3-L3-B2"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/module.md",
+      "target": {
+        "activity": "a3"
+      },
+      "lines": [
+        174,
+        191
+      ],
+      "id": "P3-L3-B3"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a1"
+      },
+      "item": {
+        "activity": "act-1",
+        "field": "items",
+        "n": 1
+      },
+      "id": "P3-L3-B4"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a1"
+      },
+      "item": {
+        "activity": "act-1",
+        "field": "items",
+        "n": 2
+      },
+      "id": "P3-L3-B5"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "field": "items",
+        "n": 1
+      },
+      "id": "P3-L3-B6"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "field": "items",
+        "n": 3
+      },
+      "id": "P3-L3-B7"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "field": "items",
+        "n": 4
+      },
+      "id": "P3-L3-B8"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-4",
+        "field": "items",
+        "n": 1
+      },
+      "id": "P3-L3-B9"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-4",
+        "field": "items",
+        "n": 3
+      },
+      "id": "P3-L3-B10"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "lines": [
+        211,
+        216
+      ],
+      "id": "P3-L3-B11"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "lines": [
+        217,
+        222
+      ],
+      "id": "P3-L3-B12"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "lines": [
+        223,
+        228
+      ],
+      "id": "P3-L3-B13"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "lines": [
+        235,
+        240
+      ],
+      "id": "P3-L3-B14"
+    }
+  ],
+  "fixes": {
+    "P3-D1": "Play the two recorded apostrophe labels. Compare the backpack label as the taught joined model. Show the difference in position with short examples. The apostrophe does not add a syllable or count as a letter.",
+    "P3-D2": "Have the learner hear, write and compare the short labels with displayed models. Put the soft sign and apostrophe in the final practice only after the learner has practised each independently.",
+    "D6": "Use the planned four guided spelling comparisons with exact audio and four guided spoken comparisons. Give a learner-chosen two-label application using the signs already taught.",
+    "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Check the precise pronunciation in each letter position before accepting its source. For the soft ending and apostrophe, make the paired choice depend on the actual contrast. Keep writing models behind a separate check. Use the two credited recordings of apostrophe examples with bound Practice playback and after-attempt spellings. Score only comparisons whose recordings give no speaker, timing or source clue; guide the remaining examples with playback and copying. Reuse the previously taught soft-ending clip only for guided comparison. Preserve the full Commons author, source link and licence from L3.2."
+  }
+}

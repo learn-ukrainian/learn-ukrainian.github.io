@@ -1,0 +1,101 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 5,
+    "slug": "who-am-i",
+    "n": 4
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "Б",
+      "В",
+      "Г",
+      "Ґ",
+      "Д",
+      "Е",
+      "Є",
+      "Ж",
+      "З",
+      "И",
+      "І",
+      "Ї",
+      "Й",
+      "К",
+      "Л",
+      "М",
+      "Н",
+      "О",
+      "П",
+      "Р",
+      "С",
+      "Т",
+      "У",
+      "Ф",
+      "Х",
+      "Ц",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Ь",
+      "Ю",
+      "Я"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/who-am-i/module.md": "88fab706b85edb51fe38ac539f7ba7f5ae0e0b6e2cffe1d70c0cd07a3c51bbfe",
+    "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml": "81a98293a69d1fc735000e687f462022d0e171ffe76894e8a6f498f9272b835a"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        247,
+        286
+      ],
+      "id": "P5-L4-B1"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/module.md",
+      "target": {
+        "activity": "a4"
+      },
+      "lines": [
+        292,
+        318
+      ],
+      "id": "P5-L4-B2"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "lines": [
+        254,
+        260
+      ],
+      "id": "P5-L4-B3"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "lines": [
+        341,
+        349
+      ],
+      "id": "P5-L4-B4"
+    }
+  ],
+  "fixes": {
+    "P5-D1": "Teach two origin replies as written whole frames with guided speaking. Keep the two separate recorded replies optional, with a related credited publisher link. Save the case rule for its lesson.",
+    "D6": "Use two guided whole phrases, two guided place-card reply rows, two guided rows that produce the question and the answer, and one optional pointer. The name-and-origin card ends with both speakers asking and answering.",
+    "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Do not give away register, identity, occupation or origin in the direction beside a scored clip. A role cue can guide a learner's own spoken answer after the recorded example."
+  }
+}

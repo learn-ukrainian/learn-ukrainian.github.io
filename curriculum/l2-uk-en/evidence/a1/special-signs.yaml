@@ -238,6 +238,10 @@ standard:
   text: '      4.1.1. Український алфавіт. Друковані та писані літери. Великі і малі
 
     літери: Київ, київський, Олена, олівець, Україна, українець.'
+- file_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
+  id: S-002
+  lines: 574-575
+  text: "     4.1.2. Апостроф: дев’ять, м’яч, п’ять.\n     4.1.3. М’який знак: Львів, шість."
 texts:
 - id: T-001
   quote: 'тин [–• – ] син [–• – ] рис [–• – ]
@@ -1982,6 +1986,18 @@ unsupported:
       returned locators, rejected partial matches and search_resources unavailability.
     tool: sources.search_external + tracked docs/resources catalogs (round 2)
   status: resolved
+- claim: L3.1 still needs a clean native recording of the exact post-consonant form in the blue label (W-126).
+  id: U-008
+  resolved_by: The credited publisher page appears in Resources as optional alphabet practice. Learners compare the exact
+    after-consonant form in print. The unavailable exact recording stays outside listening and dictation.
+  searches:
+  - query: Exact form search and the publisher transcript of ULP 1-25.
+    tool: Sources
+  - query: Commons, Tatoeba, Lingopolo, LibriVox and publisher audio.
+    tool: public catalogue search
+  - query: Two public-domain recitation crops and one contextual control. Final vowel and primary crop refused.
+    tool: blind read-only listening
+  status: resolved
 videos:
 - channel: Ukrainian Lessons Podcast
   checked:
@@ -2178,3 +2194,124 @@ videos:
     words: []
   url: https://www.youtube.com/watch?v=yhSAf41LX8I
   use: Dedicated Я sound model; publisher letter binding in docs/resources/ulp-alphabet.yaml.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons (padded with silence)
+  checked: null
+  id: V-301
+  models:
+    letters:
+    - Є
+    segment: 0–2.007891
+    words:
+    - W-127
+  title: Letter recording
+  url: /audio/a1/special-signs/letter-ye.mp3
+  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_ye_yenot.mp3. Original
+    SHA-256 a1e9a613eeb6804818d2f776bbb7e6f6eeaffd8d2edc5bc3b29229111caa9586.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons (padded with silence)
+  checked: null
+  id: V-302
+  models:
+    letters:
+    - Ї
+    segment: null
+    words: []
+  title: Letter recording
+  url: /audio/a1/special-signs/letter-yi.mp3
+  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yi_yizhak.mp3. Original
+    SHA-256 5455275ed992f1170641893171a502065935f66db408231603e8336b5303eb68.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-food/
+  channel: Ukrainian Lessons
+  checked: null
+  id: V-303
+  models:
+    letters: []
+    segment: 0–0.756599
+    words:
+    - W-121
+  url: /audio/a1/special-signs/word-food.mp3
+  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/21_yizha.mp3. Original
+    SHA-256 078d024057ae3112d0935a213e98a06c08ae73841f65bb7720c7c49943eb7e37.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-food/
+  channel: Ukrainian Lessons
+  checked: null
+  id: V-305
+  models:
+    letters: []
+    segment: 0–0.619864
+    words:
+    - W-177
+  url: /audio/a1/special-signs/word-rice.mp3
+  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/38_rys.mp3. Original SHA-256
+    012d4c6a34b386f371dd79368d2a1067adac6c64bc6fcc3db57820d3cc89357a.
+- audio_source:
+    author: Tohaomg
+    url: https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D1%80%D0%B8%D1%81%D1%8C.wav
+  channel: Lingua Libre via Wikimedia Commons (CC BY-SA 4.0, unmodified)
+  checked: null
+  id: V-306
+  models:
+    letters: []
+    segment: 0–0.968000
+    words:
+    - W-178
+  url: /audio/a1/open/lynx.wav
+  use: Guided comparison only. License https://creativecommons.org/licenses/by-sa/4.0/. This speaker differs from the rice
+    recording.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-education/
+  channel: Ukrainian Lessons
+  checked: null
+  id: V-307
+  models:
+    letters: []
+    segment: 0–0.745760
+    words:
+    - W-139
+  url: /audio/a1/special-signs/word-ball.mp3
+  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/92_miach.mp3. Original
+    SHA-256 03545cb7263de2e4d0be03056f7c5a39757b6857115a530369bd82ef70f913c0.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-numbers/
+  channel: Ukrainian Lessons
+  checked: null
+  id: V-308
+  models:
+    letters: []
+    segment: 0–0.680567
+    words:
+    - W-283
+  url: /audio/a1/special-signs/word-five.mp3
+  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_piat.mp3. Original SHA-256
+    c23069f2f3403bff2fc093bd7c9c8ddea61a2ec08806b086c89675ae758f31a6.
+- audio_source:
+    author: Milana Sribniak
+    url: https://www.ukrainianlessons.com/winter-holiday-vocabulary/
+  channel: Ukrainian Lessons (padded with silence)
+  checked: null
+  id: V-309
+  models:
+    letters: []
+    segment: 0–1.950317
+    words:
+    - W-211
+  url: /audio/a1/reading-ukrainian/word-backpack.mp3
+  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2026/12/%D0%A0%D1%8E%D0%BA%D0%B7%D0%B0%D0%BA.mp3.
+    Full-file SHA-256 66c08e4107fbd04722d04af8a175997f7a6c0bf1d834b696d7c483447ebec76a. Publisher page credit Milana Sribniak.
+- channel: Anna Ohoiko, Ukrainian Lessons
+  checked: null
+  id: V-316
+  title: Alphabet pronunciation (publisher page)
+  url: https://www.ukrainianlessons.com/ph-alphabet/
+  use: Optional related alphabet pronunciation practice. The page does not give the exact after-consonant blue label.

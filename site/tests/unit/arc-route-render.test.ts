@@ -42,7 +42,7 @@ function preserveRender(name: string, html: string) {
 }
 
 describe('production arc route rendering', () => {
-  it.each(['special-signs', 'stress-and-melody'])('renders the recorded retired notice for %s', async (slug) => {
+  it.each(['introduction-to-ukrainian', 'first-conversations'])('renders the recorded retired notice for %s', async (slug) => {
     const html = await renderPage('retired', slug);
     const window = new Window();
     const doc = new window.DOMParser().parseFromString(html, 'text/html');

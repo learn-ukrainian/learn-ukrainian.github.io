@@ -6,10 +6,10 @@
     "exercises_count": 0,
     "notes_count": 0,
     "standard_count": 0,
-    "texts_count": 6,
+    "texts_count": 2,
     "unsupported_open_count": 0,
-    "unsupported_resolved_count": 0,
-    "videos_count": 4
+    "unsupported_resolved_count": 1,
+    "videos_count": 5
   },
   "errors": [],
   "kind": "pack-verify",
@@ -17,11 +17,11 @@
   "not_checked": [],
   "pack": {
     "path": "curriculum/l2-uk-en/evidence/a1/checkpoint-first-contact.yaml",
-    "sha256": "5c3eb847cd1cf1aabd10753a72cc345d3a5bb66953dffec7ffddd3ab21769b81"
+    "sha256": "c6e438acf920b813da7cfb416d3c10506c6ca1c2380839a37466df29b0834d22"
   },
   "pack_lock": {
     "path": "curriculum/l2-uk-en/evidence/a1/checkpoint-first-contact.yaml.lock",
-    "sha256": "95874197ac8ab03838821ad5bf1a66619a075fac09825cab84eaadc296f936f8"
+    "sha256": "6189842b57af3f935239917398dc5882e18d5b0ed73cf2ca463593605ccf7964"
   },
   "report_schema": 1,
   "reports": [],

@@ -1,0 +1,604 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 6
+  slug: sounds-letters-and-hello
+units:
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: A greeting gets the exchange started. With a friend, you can follow it with a check-in. With someone you're meeting
+    for the first time, try the polite greeting and ask their name. Give the other person time to answer before you go on.
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Before the choices, play these four recordings and echo each whole word once.
+- activity: null
+  block: 8
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Each notebook clip gives you one whole label. Leave a little space beside each attempt so you can write it again after
+    checking.
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Use these players if you want to hear a particular turn again. Try your turn from memory first. If you replay a question,
+    let it finish before you take the answering turn.
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: A friend has just arrived. Wave and greet them.
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Ask how your friend is doing, then pause for their turn.
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Take your friend's part and say the positive reply.
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Someone new comes over. Open with the general polite greeting.
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Ask the person their name and give them a moment to answer.
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Switch roles. Echo the start of the reply and add your own name aloud.
+- activity: null
+  block: video_lead_7
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: You're ready to leave. End the exchange politely.
+- activity: null
+  block: 8
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: If you get stuck reading a label back, tap along with its recording in the notebook practice. Try reading it again
+    from your notebook, moving your finger under the letters as you go.
+- activity: null
+  block: recap_context_en
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: Choose a familiar friend arriving or a new acquaintance during the day.
+- activity: null
+  block: recap_instruction_en
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: Greet the person. For a friend, ask how they are and practise the reply. For a new acquaintance, exchange names and
+    use the polite goodbye. Then read two cards from the taught set, hide them, and write the labels from their recordings.
+- activity: null
+  block: recap_response_mode
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: 'Response: spoken'
+- activity: null
+  block: recap_criterion_0
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: The greeting fits your relationship to the person.
+- activity: null
+  block: recap_criterion_1
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: The second turn fits the question. You can play both roles.
+- activity: null
+  block: recap_criterion_2
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: You keep the letter forms and vowel contrast when you copy the two labels.
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Play and echo each turn. In row 1, greet a friend who waves to you. In row 2, greet someone you've just met. In row
+    3, imagine your friend has asked how you're doing and give the positive reply. In row 4, ask the new acquaintance their
+    name. In row 5, say goodbye as you leave.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Can you say the two greetings again with the players paused?
+- activity: a1
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: A wave from a friend
+- activity: a1
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: A first encounter
+- activity: a1
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Things are going well
+- activity: a1
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: The name question
+- activity: a1
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Parting politely
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Play each clip, then choose its meaning.
+- activity: a2
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: What does this word mean?
+- activity: a2
+  block: opt_0
+  item: 0
+  role: item_option
+  step: s1
+  tab: urok
+  text: mom
+- activity: a2
+  block: opt_1
+  item: 0
+  role: item_option
+  step: s1
+  tab: urok
+  text: dad
+- activity: a2
+  block: explanation
+  item: 0
+  role: instruction
+  step: s1
+  tab: urok
+  text: Replay the word and listen to how the vowel changes from the first beat to the second.
+- activity: a2
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: s1
+  tab: urok
+  text: This choice goes with the word that repeats its first beat, while the recording changes vowels.
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: s1
+  tab: urok
+  text: This choice goes with the word that starts both beats the same way and changes the vowel in the second.
+- activity: a2
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: What does this word mean?
+- activity: a2
+  block: opt_0
+  item: 1
+  role: item_option
+  step: s1
+  tab: urok
+  text: mom
+- activity: a2
+  block: opt_1
+  item: 1
+  role: item_option
+  step: s1
+  tab: urok
+  text: dad
+- activity: a2
+  block: explanation
+  item: 1
+  role: instruction
+  step: s1
+  tab: urok
+  text: Replay the word and listen to how the whole first beat repeats.
+- activity: a2
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: s1
+  tab: urok
+  text: This choice goes with the word in which the same pair of sounds makes both beats.
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: s1
+  tab: urok
+  text: This choice goes with the word that changes vowels, while the recording repeats the same beat.
+- activity: a2
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: What does this word mean?
+- activity: a2
+  block: opt_0
+  item: 2
+  role: item_option
+  step: s1
+  tab: urok
+  text: cat
+- activity: a2
+  block: opt_1
+  item: 2
+  role: item_option
+  step: s1
+  tab: urok
+  text: whale
+- activity: a2
+  block: explanation
+  item: 2
+  role: instruction
+  step: s1
+  tab: urok
+  text: Replay the clip and echo just the middle sound, then say the whole word.
+- activity: a2
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: s1
+  tab: urok
+  text: This choice goes with the label whose middle vowel you practised with your tongue a little higher.
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: s1
+  tab: urok
+  text: This choice matches the middle vowel you hear, the one you practised with your tongue a little lower.
+- activity: a2
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: What does this word mean?
+- activity: a2
+  block: opt_0
+  item: 3
+  role: item_option
+  step: s1
+  tab: urok
+  text: cat
+- activity: a2
+  block: opt_1
+  item: 3
+  role: item_option
+  step: s1
+  tab: urok
+  text: whale
+- activity: a2
+  block: explanation
+  item: 3
+  role: instruction
+  step: s1
+  tab: urok
+  text: Listen to the sound between the first and last sounds, then echo the whole word.
+- activity: a2
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: s1
+  tab: urok
+  text: This choice matches the middle vowel you hear, the one you practised with your tongue a little higher.
+- activity: a2
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: s1
+  tab: urok
+  text: This choice goes with the label whose middle vowel you practised with your tongue a little lower.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Use the player in each row. Greet your friend in row 1, then ask how they're doing in row 2. Switch roles and give
+    the reply in row 3. For a first meeting, imagine you've already greeted the other person. In row 4, ask their name. In
+    row 5, take their part. Echo the whole reply opening, then say your own name.
+- activity: a3
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: If you record both roles on your device, can you hear the reply come right after each question?
+- activity: a3
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Opening with a friend
+- activity: a3
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: The friend's check-in
+- activity: a3
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: The other friend's turn
+- activity: a3
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Meeting someone new
+- activity: a3
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Personal reply
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Play the clip in each row and write the word you hear. After each attempt, press Check and compare your letters from
+    left to right.
+- activity: a4
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Which two labels will you take into the meeting task? Read them back from your notebook.
+- activity: a4
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: мама
+- activity: a4
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: тато
+- activity: a4
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: молоко
+- activity: a4
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: кіт
+- activity: a4
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: кит
+- activity: null
+  block: audio_V-105
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Hi
+- activity: null
+  block: audio_V-135
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: How are you?
+- activity: null
+  block: audio_V-136
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Very well
+- activity: null
+  block: audio_V-117
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Hello
+- activity: null
+  block: audio_V-145
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: What's your name?
+- activity: null
+  block: audio_V-144
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: My name is
+- activity: null
+  block: audio_V-120
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Goodbye
+- activity: null
+  block: res_T-106
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Avramenko, «Ukrainska mova», grade 8, 2025, p. 80
+- activity: null
+  block: res_V-105
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 1
+- activity: null
+  block: res_V-135
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 2
+- activity: null
+  block: res_V-136
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 3
+- activity: null
+  block: res_V-120
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 4
+- activity: null
+  block: res_V-117
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 5
+- activity: null
+  block: res_V-144
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 6
+- activity: null
+  block: res_V-145
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 7
+- activity: null
+  block: res_V-139
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 8
+- activity: null
+  block: res_V-140
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 9
+- activity: null
+  block: res_V-141
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 10
+- activity: null
+  block: res_V-142
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 11
+- activity: null
+  block: res_V-143
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 12

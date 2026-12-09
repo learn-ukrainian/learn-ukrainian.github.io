@@ -101,8 +101,9 @@ def test_gold_activity_payloads_and_render(gold, tmp_path):
 def _approved_a1_route_membership():
     active = {position.slug for position in load_arc("a1")}
     inventory = yaml.safe_load(Path("curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml").read_text())
-    retired = {entry["slug"] for entry in inventory["routes"]}
-    assert retired == {"special-signs", "stress-and-melody"}
+    latest = {entry["slug"]: entry for entry in inventory["routes"]}
+    retired = {slug for slug, entry in latest.items() if "old_position" in entry}
+    assert retired == {"introduction-to-ukrainian", "first-conversations"}
     assert active.isdisjoint(retired)
     return active, retired
 
@@ -119,8 +120,8 @@ def _assert_a1_module_route_metadata(arc):
         if slug in retired:
             assert set(data) == {"title", "arc_kind", "arc_level", "arc_slug"}
             assert data["title"] == {
-                "special-signs": "Retired · Special signs",
-                "stress-and-melody": "Retired · Stress and melody",
+                "introduction-to-ukrainian": "Retired · Introduction to ukrainian",
+                "first-conversations": "Retired · First conversations",
             }[slug]
 
 

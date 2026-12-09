@@ -1,0 +1,1020 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 4
+  slug: sounds-letters-and-hello
+units:
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Listen to each sound and say it once before you copy its letter. You can hold each of the two vowels for a moment.
+    For the consonant here, your lips meet and then open.
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Listen for the vowel on the strong second beat of the spoken example. Say just that vowel. In '
+- activity: null
+  block: video_lead_1
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: И и
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ', follow the stroke that rises from left to right between the two uprights.'
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Listen to the vowel at the start of the clip and echo it. Compare '
+- activity: null
+  block: video_lead_2
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: І і
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' as you copy them. Put the dot over the small form.'
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'The recording gives the name of '
+- activity: null
+  block: video_lead_3
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: П п
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' before the example. Listen for the quick release at the start of the example. Close your lips and release them without
+    humming. As you copy, join the two uprights at the top.'
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'Read '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: кіт
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: кит
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' side by side. Both start with '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: К
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' and end with '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: Т
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: . Only the middle letter changes.
+- activity: null
+  block: 1
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-203}}'
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 1
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-324}}'
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' name different animals.'
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play the cat label. Say it slowly and listen for the sound in the middle.
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play the whale label. Listen for what changes in the middle.
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Replay the labels and echo them in order. For the middle sound in the cat label, the back of your tongue rises higher.
+    Keep it a little lower for the middle sound in the whale label. Read the cat label aloud and write it once. Check that
+    the middle letter matches the sound you heard.
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Point to each vowel shape as you say its sound. Play the consonant clip again, close your lips and release them, then
+    find and copy both forms of that letter.
+- activity: a1
+  block: letter_0_upper
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: И
+- activity: a1
+  block: letter_0_lower
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: и
+- activity: a1
+  block: letter_1_upper
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: І
+- activity: a1
+  block: letter_1_lower
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: і
+- activity: a1
+  block: letter_2_upper
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: П
+- activity: a1
+  block: letter_2_lower
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: п
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: Play each clip and choose the letter for the sound in the middle.
+- activity: a2
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: 'Which letter fills the middle of '
+- activity: a2
+  block: prompt
+  item: 0
+  role: phonetics
+  step: s2
+  tab: urok
+  text: К
+- activity: a2
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: ' … '
+- activity: a2
+  block: prompt
+  item: 0
+  role: phonetics
+  step: s2
+  tab: urok
+  text: Т
+- activity: a2
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: ' in this clip?'
+- activity: a2
+  block: opt_0
+  item: 0
+  role: item_option
+  step: s2
+  tab: urok
+  text: И
+- activity: a2
+  block: opt_1
+  item: 0
+  role: item_option
+  step: s2
+  tab: urok
+  text: І
+- activity: a2
+  block: explanation
+  item: 0
+  role: instruction
+  step: s2
+  tab: urok
+  text: 'You heard '
+- activity: a2
+  block: explanation
+  item: 0
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: кит
+- activity: a2
+  block: explanation
+  item: 0
+  role: instruction
+  step: s2
+  tab: urok
+  text: . Listen again for the middle sound made with the tongue a little lower.
+- activity: a2
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: s2
+  tab: urok
+  text: This letter matches the middle sound you hear when the tongue stays a little lower.
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: s2
+  tab: urok
+  text: This letter belongs with the higher tongue position in the other recording.
+- activity: a2
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: 'Which letter fills the middle of '
+- activity: a2
+  block: prompt
+  item: 1
+  role: phonetics
+  step: s2
+  tab: urok
+  text: К
+- activity: a2
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: ' … '
+- activity: a2
+  block: prompt
+  item: 1
+  role: phonetics
+  step: s2
+  tab: urok
+  text: Т
+- activity: a2
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: ' in this clip?'
+- activity: a2
+  block: opt_0
+  item: 1
+  role: item_option
+  step: s2
+  tab: urok
+  text: И
+- activity: a2
+  block: opt_1
+  item: 1
+  role: item_option
+  step: s2
+  tab: urok
+  text: І
+- activity: a2
+  block: explanation
+  item: 1
+  role: instruction
+  step: s2
+  tab: urok
+  text: 'You heard '
+- activity: a2
+  block: explanation
+  item: 1
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: кіт
+- activity: a2
+  block: explanation
+  item: 1
+  role: instruction
+  step: s2
+  tab: urok
+  text: . Listen again for the middle sound made with the tongue higher.
+- activity: a2
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: s2
+  tab: urok
+  text: This letter belongs with the slightly lower tongue position in the other recording.
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: s2
+  tab: urok
+  text: This letter matches the middle sound you hear when the tongue rises higher.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Play each recording and choose the small letter it models.
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which small letter does this recording model?
+- activity: a3
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: и
+- activity: a3
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: п
+- activity: a3
+  block: opt_2
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: і
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: At the start of the spoken example, the lips meet and open in a quick release.
+- activity: a3
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The shape with the rising stroke goes with a vowel you can hold.
+- activity: a3
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The shape joined at the top goes with the quick release you hear.
+- activity: a3
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The dotted shape goes with a vowel you can hold.
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which small letter does this recording model?
+- activity: a3
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: і
+- activity: a3
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: и
+- activity: a3
+  block: opt_2
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: п
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Listen for the first vowel in the clip and notice how high your tongue is when you echo it.
+- activity: a3
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The dotted shape goes with the higher of the two vowel sounds.
+- activity: a3
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The rising stroke belongs to the vowel made with the tongue a little lower.
+- activity: a3
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The shape joined at the top goes with a quick release of the lips.
+- activity: a3
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which small letter does this recording model?
+- activity: a3
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: п
+- activity: a3
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: і
+- activity: a3
+  block: opt_2
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: и
+- activity: a3
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Listen for the vowel on the stronger second beat of the example.
+- activity: a3
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The shape joined at the top belongs with the brief release of the lips.
+- activity: a3
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The dotted shape belongs with the vowel made with the tongue higher.
+- activity: a3
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The shape with the rising stroke goes with the vowel made with the tongue a little lower.
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Play each numbered recording and write the capital and small forms together. Select Check after you write both.
+- activity: a4
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: After you check, which strokes would you change on your copy?
+- activity: a4
+  block: opt_0
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: И и
+- activity: a4
+  block: opt_1
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: І і
+- activity: a4
+  block: opt_2
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: П п
+- activity: a5
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Read the labels and choose the one that fits each picture.
+- activity: a5
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A photo shows a cat curled up on a chair. Which label goes beside the animal?
+- activity: a5
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a5
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a5
+  block: opt_2
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: кіт
+- activity: a5
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: 'Put '
+- activity: a5
+  block: explanation
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: кіт
+- activity: a5
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' beside the animal so the label points to the cat on the chair.'
+- activity: a5
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label points to the mother in a family photo.
+- activity: a5
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label identifies what is inside a milk carton.
+- activity: a5
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label identifies the animal curled up on the chair.
+- activity: a5
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: In a family photo, the child stands between both parents. Which label goes beside the mother?
+- activity: a5
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: кіт
+- activity: a5
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a5
+  block: opt_2
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a5
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: 'Place '
+- activity: a5
+  block: explanation
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a5
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' by the mother so the label picks her out in the group.'
+- activity: a5
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label would point to a cat in the photo.
+- activity: a5
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label picks out the mother standing beside the child.
+- activity: a5
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label picks out the other parent, the father.
+- activity: a5
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: In a family photo, the child stands between both parents. Which label goes beside the father?
+- activity: a5
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a5
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a5
+  block: opt_2
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a5
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: 'Place '
+- activity: a5
+  block: explanation
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a5
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' by the father so the label picks him out in the group.'
+- activity: a5
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label picks out the other parent, the mother.
+- activity: a5
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label identifies a carton by what is inside it.
+- activity: a5
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label picks out the father standing beside the child.
+- activity: a5
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A carton of milk sits on a shelf. Which label tells you what is inside?
+- activity: a5
+  block: opt_0
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a5
+  block: opt_1
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a5
+  block: opt_2
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: кіт
+- activity: a5
+  block: explanation
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: 'Put '
+- activity: a5
+  block: explanation
+  item: 3
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a5
+  block: explanation
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' on the carton to identify its contents.'
+- activity: a5
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label identifies the milk inside the carton.
+- activity: a5
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label belongs beside the father in a family photo.
+- activity: a5
+  block: option_why_2
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label belongs beside a cat in a photo.
+- activity: a6
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Play the first three recordings one at a time and echo the sound each models. For the last recording, echo the whole
+    label. Play it again and compare your middle sound with the recording.
+- activity: a6
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: On the last recording, does the middle sound you say match the one you hear?
+- activity: a6
+  block: opt_0
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: И и
+- activity: a6
+  block: opt_1
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: І і
+- activity: a6
+  block: opt_2
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: П п
+- activity: a6
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: кіт
+- activity: null
+  block: core_W-203
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: кіт
+- activity: null
+  block: inc_W-324
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: кит
+- activity: null
+  block: res_T-102
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 13
+- activity: null
+  block: res_T-115
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Karaman, «Ukrainska mova», grade 10, 2018, p. 42
+- activity: null
+  block: res_V-126
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 1
+- activity: null
+  block: res_V-122
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 2
+- activity: null
+  block: res_V-131
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 3
+- activity: null
+  block: res_V-142
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 4
+- activity: null
+  block: res_V-143
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 5

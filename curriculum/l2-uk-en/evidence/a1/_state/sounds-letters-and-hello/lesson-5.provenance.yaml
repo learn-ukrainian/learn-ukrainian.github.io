@@ -1,0 +1,1909 @@
+adapt:
+  fixes:
+    D10: Use each evidence-bound Anna Ohoiko or owner-approved Ukrainian Lessons clip with its player credit. Treat old video
+      links as source locators, not new playback models.
+    D11: Use only the intended model and the plan’s acquired letters. Leave untaught examples, spellings and terminology out
+      of the page and its activities.
+    D4: Give a credited spoken model, both conversational roles, and a learner’s own reply. Keep the script out of every printed
+      field.
+    D5: Keep the polite register across both roles. Model the question with V-145 and the opening of a reply with V-144, both
+      credited Ukrainian Lessons models for guided practice. Play the whole reply opener, then give the learner a turn to
+      add their own name and take the asking role. There is no model recording of a complete reply. Use English role labels.
+      Model the general polite greeting as available at any hour and distinguish the morning and evening alternatives.
+    D6: Use the locked listening hosts with a single neutral stem per quiz. Never translate or name the keyed clip in the
+      stem or adjacent directions. Let the engine use its parallel English options. Keep feedback after selection. Use the
+      exact attached players in the two in-place role rows and five own-voice rows. In the five numbered notebook rows use
+      the ordinary complete words for W-081, W-101, W-323, W-203 and W-324 as hidden examples only, in that order. In all
+      five dictation rows, withhold the letters and meaning until after playback. Reveal the spelling with Check after the
+      response. Keep greetings, names and the reply frame out of printed fields, including example fields. In a6, have learners
+      play the recording before writing in every row. Give no word-specific clue. Keep the five actual comparison words in
+      Check-only examples.
+    D8: Use the word-store stress in decodable print. Avoid sample Ukrainian names in print. Keep any name work oral and model-based.
+    D9: a1 and a2 are guided Observe rows, with two models each. Score only the three time-of-day greetings in a3 and a5.
+      Follow the declared playback order and use the same brief stem and the same three English options across every scored
+      row. Keep the key and any answer-specific fact, gloss, or cue out of the visible scored-tab instructions, stems and
+      examples. Reveal feedback only after selection.
+  lineage:
+    /activities/0:
+      disposition: replaced
+      fixes:
+      - D6
+      - D9
+      sources:
+      - id: P1-L5-B4
+        lines:
+        - 370
+        - 378
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+      - id: P1-L5-B5
+        lines:
+        - 379
+        - 387
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/0/examples/0:
+      disposition: adapted
+      fixes:
+      - D9
+      sources:
+      - id: P1-L5-B4
+        lines:
+        - 370
+        - 378
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/0/examples/1:
+      disposition: replaced
+      fixes:
+      - D9
+      sources:
+      - id: P1-L5-B5
+        lines:
+        - 379
+        - 387
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/1:
+      disposition: new
+      fixes:
+      - D4
+      - D5
+      - D6
+      - D8
+      - D9
+      sources: []
+    /activities/1/examples/0:
+      disposition: new
+      fixes:
+      - D5
+      sources: []
+    /activities/1/examples/1:
+      disposition: new
+      fixes:
+      - D4
+      - D5
+      - D8
+      sources: []
+    /activities/2:
+      disposition: replaced
+      fixes:
+      - D6
+      - D9
+      sources:
+      - id: P1-L5-B6
+        lines:
+        - 254
+        - 259
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+      - id: P1-L5-B7
+        lines:
+        - 260
+        - 265
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+      - id: P1-L5-B8
+        lines:
+        - 379
+        - 387
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/2/items/0:
+      disposition: adapted
+      fixes:
+      - D6
+      - D9
+      sources:
+      - id: P1-L5-B8
+        lines:
+        - 379
+        - 387
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/2/items/1:
+      disposition: replaced
+      fixes:
+      - D6
+      - D9
+      sources:
+      - id: P1-L5-B6
+        lines:
+        - 254
+        - 259
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/2/items/2:
+      disposition: replaced
+      fixes:
+      - D6
+      - D9
+      sources:
+      - id: P1-L5-B7
+        lines:
+        - 260
+        - 265
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/3:
+      disposition: replaced
+      fixes:
+      - D4
+      - D5
+      - D6
+      - D8
+      sources:
+      - id: P1-L5-B11
+        lines:
+        - 254
+        - 259
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/3/examples/0:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/3/examples/1:
+      disposition: replaced
+      fixes:
+      - D5
+      sources:
+      - id: P1-L5-B11
+        lines:
+        - 254
+        - 259
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/3/examples/2:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/3/examples/3:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/3/examples/4:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/4:
+      disposition: adapted
+      fixes:
+      - D6
+      - D9
+      sources:
+      - id: P1-L5-B9
+        lines:
+        - 370
+        - 378
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+      - id: P1-L5-B10
+        lines:
+        - 361
+        - 369
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/4/items/0:
+      disposition: adapted
+      fixes:
+      - D6
+      - D9
+      sources:
+      - id: P1-L5-B10
+        lines:
+        - 361
+        - 369
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/4/items/1:
+      disposition: adapted
+      fixes:
+      - D6
+      - D9
+      sources:
+      - id: P1-L5-B9
+        lines:
+        - 370
+        - 378
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/4/items/2:
+      disposition: new
+      fixes:
+      - D6
+      - D9
+      sources: []
+    /activities/5:
+      disposition: new
+      fixes:
+      - D6
+      - D8
+      - D11
+      sources: []
+    /activities/5/examples/0:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /activities/5/examples/1:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /activities/5/examples/2:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /activities/5/examples/3:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /activities/5/examples/4:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /steps/0/blocks/0:
+      disposition: adapted
+      fixes:
+      - D5
+      - D11
+      sources:
+      - id: P1-L5-B1
+        lines:
+        - 221
+        - 226
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/0/blocks/1:
+      disposition: adapted
+      fixes:
+      - D10
+      sources:
+      - id: P1-L5-B1
+        lines:
+        - 221
+        - 226
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/0/blocks/2:
+      disposition: adapted
+      fixes:
+      - D5
+      - D10
+      sources:
+      - id: P1-L5-B1
+        lines:
+        - 221
+        - 226
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/0/blocks/3:
+      disposition: adapted
+      fixes:
+      - D10
+      sources:
+      - id: P1-L5-B1
+        lines:
+        - 221
+        - 226
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/0/blocks/4:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/1/blocks/0:
+      disposition: adapted
+      fixes:
+      - D4
+      - D5
+      sources:
+      - id: P1-L5-B2
+        lines:
+        - 232
+        - 234
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+      - id: P1-L5-B3
+        lines:
+        - 267
+        - 283
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/1/blocks/1:
+      disposition: replaced
+      fixes:
+      - D5
+      - D10
+      sources:
+      - id: P1-L5-B2
+        lines:
+        - 232
+        - 234
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+      - id: P1-L5-B3
+        lines:
+        - 267
+        - 283
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/1/blocks/2:
+      disposition: replaced
+      fixes:
+      - D4
+      - D5
+      - D8
+      - D10
+      sources:
+      - id: P1-L5-B2
+        lines:
+        - 232
+        - 234
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+      - id: P1-L5-B3
+        lines:
+        - 267
+        - 283
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/1/blocks/3:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/1/blocks/4:
+      disposition: new
+      fixes: []
+      sources: []
+  selection:
+    path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-5.adapt.json
+    sha256: 86cad05d10ae9174bcc9d2bc272045048fd54fab102434c065cb13fc993da86e
+lesson:
+  level: a1
+  n: 5
+  slug: sounds-letters-and-hello
+provenance_schema: 1
+spans:
+- activity: null
+  block: 0
+  end: 264
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Imagine a classmate comes up to your desk for the first time. Start with a polite greeting. You can use the general
+    greeting at any hour, or choose the greeting for a morning or evening arrival. Listen to each model once, then replay
+    it and say the greeting aloud.
+- activity: null
+  block: video_lead_1
+  end: 54
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: It's early morning and a classmate stops at your desk.
+- activity: null
+  block: video_lead_2
+  end: 94
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: It's the middle of the day and a classmate stops at your desk. Listen to the general greeting.
+- activity: null
+  block: video_lead_3
+  end: 61
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: It's evening and a classmate stops at your desk before class.
+- activity: null
+  block: 0
+  end: 185
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: At the same desk, greet your classmate and then ask their name politely. Listen to how the two turns fit together.
+    The asker finishes the question, and the responder answers right away.
+- activity: null
+  block: video_lead_1
+  end: 61
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Asker. Play the polite question and listen to the whole turn.
+- activity: null
+  block: video_lead_2
+  end: 104
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Responder. Play the whole reply opener. When the clip ends, echo the opener and add your own name aloud.
+- activity: null
+  block: 4
+  end: 106
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: For the notebook practice, give each response its own line so you can compare it with one model at a time.
+- activity: a1
+  block: instruction
+  end: 139
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: A classmate arrives at your desk early in the morning in row 1 and during the day in row 2. Play the model in each
+    row, then echo it aloud.
+- activity: a1
+  block: prompt
+  end: 72
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Say each greeting again as if your classmate has just reached your desk.
+- activity: a1
+  block: opt_0
+  end: 15
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Morning arrival
+- activity: a1
+  block: opt_1
+  end: 15
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Daytime arrival
+- activity: a2
+  block: instruction
+  end: 120
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: In row 1, play and echo the polite question. In row 2, play the whole reply opener, echo it and add your own name
+    aloud.
+- activity: a2
+  block: prompt
+  end: 114
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Switch roles. Ask first from memory, then play row 1 to compare. Take the answering turn again with your own name.
+- activity: a2
+  block: opt_0
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Asker
+- activity: a2
+  block: opt_1
+  end: 9
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Responder
+- activity: a3
+  block: instruction
+  end: 49
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Play each clip, then choose the matching meaning.
+- activity: a3
+  block: prompt
+  end: 28
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Which greeting did you hear?
+- activity: a3
+  block: opt_0
+  end: 12
+  is_key: false
+  item: 0
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-288
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: good morning
+- activity: a3
+  block: opt_1
+  end: 5
+  is_key: false
+  item: 0
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-287
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: hello
+- activity: a3
+  block: opt_2
+  end: 12
+  is_key: true
+  item: 0
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-289
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: good evening
+- activity: a3
+  block: explanation
+  end: 86
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Use the greeting you heard when a classmate arrives at your desk before evening class.
+- activity: a3
+  block: option_why_0
+  end: 59
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice matches the model for an early morning arrival.
+- activity: a3
+  block: option_why_1
+  end: 71
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice matches the general greeting model you can use at any hour.
+- activity: a3
+  block: option_why_2
+  end: 66
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice matches the greeting you heard for an evening arrival.
+- activity: a3
+  block: prompt
+  end: 28
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Which greeting did you hear?
+- activity: a3
+  block: opt_0
+  end: 12
+  is_key: false
+  item: 1
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-288
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: good morning
+- activity: a3
+  block: opt_1
+  end: 5
+  is_key: true
+  item: 1
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-287
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: hello
+- activity: a3
+  block: opt_2
+  end: 12
+  is_key: false
+  item: 1
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-289
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: good evening
+- activity: a3
+  block: explanation
+  end: 98
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: You can use the greeting you heard whenever you meet someone at your desk, regardless of the hour.
+- activity: a3
+  block: option_why_0
+  end: 65
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice matches the model specifically for a morning arrival.
+- activity: a3
+  block: option_why_1
+  end: 51
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice matches the general greeting you heard.
+- activity: a3
+  block: option_why_2
+  end: 66
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice matches the model specifically for an evening arrival.
+- activity: a3
+  block: prompt
+  end: 28
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Which greeting did you hear?
+- activity: a3
+  block: opt_0
+  end: 12
+  is_key: true
+  item: 2
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-288
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: good morning
+- activity: a3
+  block: opt_1
+  end: 5
+  is_key: false
+  item: 2
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-287
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: hello
+- activity: a3
+  block: opt_2
+  end: 12
+  is_key: false
+  item: 2
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-289
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: good evening
+- activity: a3
+  block: explanation
+  end: 83
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Use the greeting you heard when a classmate reaches your desk early in the morning.
+- activity: a3
+  block: option_why_0
+  end: 73
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice matches the greeting you heard for the early morning arrival.
+- activity: a3
+  block: option_why_1
+  end: 64
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice matches the separate model for the general greeting.
+- activity: a3
+  block: option_why_2
+  end: 63
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice matches the model for arrival before evening class.
+- activity: a4
+  block: instruction
+  end: 362
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Imagine a first meeting at your desk before evening class. In rows 1 and 2, play and echo the greeting and the polite
+    question. In row 3, play and echo the whole reply opener, then add your own name aloud. In rows 4 and 5, take the lead
+    again. Say the greeting, then ask the question. Try both turns from memory, then replay the greeting and question to compare.
+- activity: a4
+  block: prompt
+  end: 153
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: If you like, use your device to record the five turns. On playback, listen for a greeting before the question and
+    your name right after the reply opener.
+- activity: a4
+  block: opt_0
+  end: 16
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Evening greeting
+- activity: a4
+  block: opt_1
+  end: 16
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Asker's question
+- activity: a4
+  block: opt_2
+  end: 41
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Responder's opening followed by your name
+- activity: a4
+  block: opt_3
+  end: 18
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Starter's greeting
+- activity: a4
+  block: opt_4
+  end: 18
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Starter's question
+- activity: a5
+  block: instruction
+  end: 49
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Play each clip, then choose the matching meaning.
+- activity: a5
+  block: prompt
+  end: 28
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Which greeting did you hear?
+- activity: a5
+  block: opt_0
+  end: 12
+  is_key: false
+  item: 0
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-288
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: good morning
+- activity: a5
+  block: opt_1
+  end: 5
+  is_key: true
+  item: 0
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-287
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: hello
+- activity: a5
+  block: opt_2
+  end: 12
+  is_key: false
+  item: 0
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-289
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: good evening
+- activity: a5
+  block: explanation
+  end: 63
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: The greeting in this clip works at a first meeting at any hour.
+- activity: a5
+  block: option_why_0
+  end: 69
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice belongs to the model for greeting someone in the morning.
+- activity: a5
+  block: option_why_1
+  end: 54
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice matches the all-hour greeting in the clip.
+- activity: a5
+  block: option_why_2
+  end: 69
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice belongs to the model for greeting someone in the evening.
+- activity: a5
+  block: prompt
+  end: 28
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Which greeting did you hear?
+- activity: a5
+  block: opt_0
+  end: 12
+  is_key: true
+  item: 1
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-288
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: good morning
+- activity: a5
+  block: opt_1
+  end: 5
+  is_key: false
+  item: 1
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-287
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: hello
+- activity: a5
+  block: opt_2
+  end: 12
+  is_key: false
+  item: 1
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-289
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: good evening
+- activity: a5
+  block: explanation
+  end: 89
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: The greeting in this clip fits the classmate who comes to your desk early in the morning.
+- activity: a5
+  block: option_why_0
+  end: 53
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice matches the morning greeting in the clip.
+- activity: a5
+  block: option_why_1
+  end: 50
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice belongs to the general greeting model.
+- activity: a5
+  block: option_why_2
+  end: 50
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice belongs to the evening greeting model.
+- activity: a5
+  block: prompt
+  end: 28
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Which greeting did you hear?
+- activity: a5
+  block: opt_0
+  end: 12
+  is_key: false
+  item: 2
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-288
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: good morning
+- activity: a5
+  block: opt_1
+  end: 5
+  is_key: false
+  item: 2
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-287
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: hello
+- activity: a5
+  block: opt_2
+  end: 12
+  is_key: true
+  item: 2
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-289
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: good evening
+- activity: a5
+  block: explanation
+  end: 75
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: The greeting in this clip fits the first meeting just before evening class.
+- activity: a5
+  block: option_why_0
+  end: 50
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice belongs to the morning greeting model.
+- activity: a5
+  block: option_why_1
+  end: 55
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice belongs to the greeting model for any hour.
+- activity: a5
+  block: option_why_2
+  end: 53
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This choice matches the evening greeting in the clip.
+- activity: a6
+  block: instruction
+  end: 118
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: In each row, play the recording and write the word. Then press Check to see the written model and compare the letters.
+- activity: a6
+  block: prompt
+  end: 88
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: If your spelling differs from the model, replay the clip and try writing the word again.
+- activity: a6
+  block: opt_0
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: ма́ма
+- activity: a6
+  block: opt_1
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: та́то
+- activity: a6
+  block: opt_2
+  end: 7
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: молоко́
+- activity: a6
+  block: opt_3
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: кіт
+- activity: a6
+  block: opt_4
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: кит
+- activity: null
+  block: audio_V-118
+  end: 12
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-118
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: Good morning
+- activity: null
+  block: audio_V-117
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-117
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: Hello
+- activity: null
+  block: audio_V-119
+  end: 12
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-119
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: Good evening
+- activity: null
+  block: audio_V-145
+  end: 17
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-145
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: What's your name?
+- activity: null
+  block: audio_V-144
+  end: 10
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-144
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: My name is
+- activity: null
+  block: res_T-106
+  end: 49
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: resource
+  record_side: null
+  ref: T-106
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Avramenko, «Ukrainska mova», grade 8, 2025, p. 80
+- activity: null
+  block: res_V-118
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-118
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: № 1
+- activity: null
+  block: res_V-117
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-117
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: № 2
+- activity: null
+  block: res_V-119
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-119
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: № 3
+- activity: null
+  block: res_V-144
+  end: 10
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-144
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: My name is
+- activity: null
+  block: res_V-145
+  end: 17
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-145
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: What's your name?
+- activity: null
+  block: res_V-139
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-139
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: № 6
+- activity: null
+  block: res_V-140
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-140
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: № 7
+- activity: null
+  block: res_V-141
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-141
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: № 8
+- activity: null
+  block: res_V-142
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-142
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: № 9
+- activity: null
+  block: res_V-143
+  end: 4
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-143
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: № 10

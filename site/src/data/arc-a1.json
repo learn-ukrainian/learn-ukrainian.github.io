@@ -3,100 +3,12 @@
   "positions": [
     {
       "position": 1,
-      "slug": "introduction-to-ukrainian",
-      "phase": "A1.1",
-      "title_uk": null,
-      "title_en": "Introduction to Ukrainian",
-      "job": "Orient yourself in English: language identity, brief history, where spoken, alphabet overview, study method and outcomes",
-      "overview_en": null,
-      "skills": [],
-      "is_checkpoint": false,
-      "est_lessons": 2,
-      "lessons": null,
-      "built_lessons": [],
-      "lesson_numbers": [],
-      "lesson_titles": [],
-      "scope": null,
-      "state": "planned",
-      "previous_edition_href": null
-    },
-    {
-      "position": 2,
       "slug": "sounds-letters-and-hello",
       "phase": "A1.1",
-      "title_uk": null,
+      "title_uk": "Ukrainian sounds and first greetings",
       "title_en": "Sounds, letters and hello",
-      "job": "Greet and take a first spoken turn; connect useful words with letters and supported writing",
-      "overview_en": null,
-      "skills": [
-        "Li",
-        "S",
-        "W"
-      ],
-      "is_checkpoint": false,
-      "est_lessons": 5,
-      "lessons": null,
-      "built_lessons": [],
-      "lesson_numbers": [],
-      "lesson_titles": [],
-      "scope": null,
-      "state": "planned",
-      "previous_edition_href": "/a1-v1/sounds-letters-and-hello/"
-    },
-    {
-      "position": 3,
-      "slug": "who-am-i",
-      "phase": "A1.1",
-      "title_uk": null,
-      "title_en": "Who am I?",
-      "job": "Introduce yourself and ask identity; common professions and two fixed origin replies (§13)",
-      "overview_en": null,
-      "skills": [
-        "Li",
-        "S",
-        "W"
-      ],
-      "is_checkpoint": false,
-      "est_lessons": 4,
-      "lessons": null,
-      "built_lessons": [],
-      "lesson_numbers": [],
-      "lesson_titles": [],
-      "scope": null,
-      "state": "planned",
-      "previous_edition_href": "/a1-v1/who-am-i/"
-    },
-    {
-      "position": 4,
-      "slug": "my-family",
-      "phase": "A1.1",
-      "title_uk": null,
-      "title_en": "My family",
-      "job": "Introduce people in a chosen family photo or equivalent using supported possessive phrases",
-      "overview_en": null,
-      "skills": [
-        "Li",
-        "S",
-        "W"
-      ],
-      "is_checkpoint": false,
-      "est_lessons": 4,
-      "lessons": null,
-      "built_lessons": [],
-      "lesson_numbers": [],
-      "lesson_titles": [],
-      "scope": null,
-      "state": "planned",
-      "previous_edition_href": "/a1-v1/my-family/"
-    },
-    {
-      "position": 5,
-      "slug": "reading-ukrainian",
-      "phase": "A1.1",
-      "title_uk": null,
-      "title_en": "Reading Ukrainian",
-      "job": "Complete the alphabet through useful labels and short exchanges; decode unfamiliar combinations of taught letters",
-      "overview_en": null,
+      "job": "Greet a friend, take both turns of a brief exchange and read the first short words",
+      "overview_en": "Hear greetings for morning, daytime and evening, a friendly check-in and reply, and a polite goodbye. Match А, М, О, Т, К, Л, И, І and П to their sounds. Read the labels for mom, dad, milk and cat. Compare the cat and whale recordings to hear the middle vowels. Ask someone their name and give your own.",
       "skills": [
         "Li",
         "S",
@@ -104,23 +16,99 @@
         "W"
       ],
       "is_checkpoint": false,
-      "est_lessons": 5,
-      "lessons": null,
-      "built_lessons": [],
-      "lesson_numbers": [],
-      "lesson_titles": [],
-      "scope": null,
+      "est_lessons": 6,
+      "lessons": 6,
+      "built_lessons": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "lesson_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "lesson_titles": [
+        "Say hi and ask how someone is",
+        "Read your first word",
+        "Read a word one syllable at a time",
+        "Read the cat and the whale",
+        "Greet someone and give your name",
+        "Meet someone and read a few words"
+      ],
+      "scope": {
+        "letters": 9,
+        "grammar_points": 0,
+        "core_lemmas": 13
+      },
+      "state": "built",
+      "previous_edition_href": "/a1-v1/sounds-letters-and-hello/"
+    },
+    {
+      "position": 2,
+      "slug": "reading-ukrainian",
+      "phase": "A1.1",
+      "title_uk": "Read more Ukrainian letters",
+      "title_en": "Reading Ukrainian",
+      "job": "Hear, recognise and read short words with the next groups of letters",
+      "overview_en": "Hear and read the letter groups У Р В, Е Н С, Д Б З, Г Ґ Х, Ф Ц Ж, Ч Ш Щ and Й Я Ю. Read “рука” (hand), “кава” (coffee), “хліб” (bread), “телефон” (phone), “ручка” (pen) and “чай” (tea). Count vowel beats in short words and read a greeting and name exchange first learned by ear.",
+      "skills": [
+        "Li",
+        "S",
+        "R",
+        "W"
+      ],
+      "is_checkpoint": false,
+      "est_lessons": 8,
+      "lessons": 8,
+      "built_lessons": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lesson_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "lesson_titles": [
+        "Read with three new letters",
+        "Read spring and family labels",
+        "Read a winter label",
+        "Hear three different consonants",
+        "Read a phone and book label",
+        "Hear the difference in pen, board and rain",
+        "Read labels and familiar greetings",
+        "Hear the beats and read the word"
+      ],
+      "scope": {
+        "letters": 21,
+        "grammar_points": 0,
+        "core_lemmas": 18
+      },
       "state": "planned",
       "previous_edition_href": "/a1-v1/reading-ukrainian/"
     },
     {
-      "position": 6,
-      "slug": "first-conversations",
+      "position": 3,
+      "slug": "special-signs",
       "phase": "A1.1",
-      "title_uk": null,
-      "title_en": "First conversations",
-      "job": "Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and belongings; practise stressed/unstressed [е], [и] and recognise the pitch movement of a recorded formal question",
-      "overview_en": null,
+      "title_uk": "Read letters and spelling signs",
+      "title_en": "Special signs",
+      "job": "Read two more letter shapes, a softened ending and a word with an apostrophe",
+      "overview_en": "Hear and read Є and Ї in short words, including “їжа” (food). Hear how the soft sign changes the final consonant in the rice and lynx models. Write the apostrophe in the labels for a ball and the number five.",
       "skills": [
         "Li",
         "S",
@@ -129,22 +117,142 @@
       ],
       "is_checkpoint": false,
       "est_lessons": 3,
-      "lessons": null,
+      "lessons": 3,
       "built_lessons": [],
-      "lesson_numbers": [],
-      "lesson_titles": [],
-      "scope": null,
+      "lesson_numbers": [
+        1,
+        2,
+        3
+      ],
+      "lesson_titles": [
+        "Read Є and Ї",
+        "Read a soft ending with Ь",
+        "Read and write an apostrophe"
+      ],
+      "scope": {
+        "letters": 3,
+        "grammar_points": 0,
+        "core_lemmas": 6
+      },
       "state": "planned",
-      "previous_edition_href": null
+      "previous_edition_href": "/a1-v1/special-signs/"
+    },
+    {
+      "position": 4,
+      "slug": "stress-and-melody",
+      "phase": "A1.1",
+      "title_uk": "Stress and melody",
+      "title_en": "Stress and melody",
+      "job": "Hear a strong syllable and distinguish the sound of a statement and a question",
+      "overview_en": "Hear the strong beat in the labels for mom, dad, sister and coffee. Read “Це кава.” as a statement and “Це кава?” as a question. Use the familiar greeting, check-in and reply in a short exchange between peers.",
+      "skills": [
+        "Li",
+        "S"
+      ],
+      "is_checkpoint": false,
+      "est_lessons": 3,
+      "lessons": 3,
+      "built_lessons": [],
+      "lesson_numbers": [
+        1,
+        2,
+        3
+      ],
+      "lesson_titles": [
+        "Hear the strong syllable",
+        "Say it or ask it",
+        "Hear the shape of an exchange"
+      ],
+      "scope": {
+        "letters": 0,
+        "grammar_points": 0,
+        "core_lemmas": 0
+      },
+      "state": "planned",
+      "previous_edition_href": "/a1-v1/stress-and-melody/"
+    },
+    {
+      "position": 5,
+      "slug": "who-am-i",
+      "phase": "A1.1",
+      "title_uk": "Who am I?",
+      "title_en": "Who am I?",
+      "job": "Exchange names, introduce someone and say what you do and where you are from",
+      "overview_en": "Ask a peer or an unfamiliar adult their name. Use “Хто це?” to ask who is in a portrait. Say that you are a student or a doctor, then use “Звідки ти?” to ask where a peer is from and answer with Ukraine or Canada.",
+      "skills": [
+        "Li",
+        "S",
+        "R",
+        "W"
+      ],
+      "is_checkpoint": false,
+      "est_lessons": 4,
+      "lessons": 4,
+      "built_lessons": [],
+      "lesson_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lesson_titles": [
+        "Exchange names",
+        "Introduce someone",
+        "Say what you do",
+        "Say where you are from"
+      ],
+      "scope": {
+        "letters": 0,
+        "grammar_points": 0,
+        "core_lemmas": 9
+      },
+      "state": "planned",
+      "previous_edition_href": "/a1-v1/who-am-i/"
+    },
+    {
+      "position": 6,
+      "slug": "my-family",
+      "phase": "A1.1",
+      "title_uk": "My family",
+      "title_en": "My family",
+      "job": "Name people in a family photo, say whose relation someone is and ask who is in the family",
+      "overview_en": "Label a mother, father, brother or sister in a family photo. Use “мій тато” and “моя мама” to say whose relative you mean. Ask a peer whether they have a brother or sister and give the short yes or no reply that fits your card.",
+      "skills": [
+        "Li",
+        "S",
+        "R",
+        "W"
+      ],
+      "is_checkpoint": false,
+      "est_lessons": 3,
+      "lessons": 3,
+      "built_lessons": [],
+      "lesson_numbers": [
+        1,
+        2,
+        3
+      ],
+      "lesson_titles": [
+        "Name people in a family photo",
+        "Say whose family member it is",
+        "Ask who is in the family"
+      ],
+      "scope": {
+        "letters": 0,
+        "grammar_points": 0,
+        "core_lemmas": 5
+      },
+      "state": "planned",
+      "previous_edition_href": "/a1-v1/my-family/"
     },
     {
       "position": 7,
       "slug": "checkpoint-first-contact",
       "phase": "A1.1",
-      "title_uk": null,
+      "title_uk": "First contact checkpoint",
       "title_en": "Checkpoint: first contact",
-      "job": "Complete an integrated first-contact task with previously introduced language",
-      "overview_en": null,
+      "job": "Read a short first-contact card and take both turns of a new introduction",
+      "overview_en": "Read the name, country of origin and sibling label on an identity card. Complete a second card. Greet a partner, exchange names and countries with the familiar questions, and answer a question about a brother or sister before saying goodbye.",
       "skills": [
         "Li",
         "S",
@@ -153,11 +261,21 @@
       ],
       "is_checkpoint": true,
       "est_lessons": 2,
-      "lessons": null,
+      "lessons": 2,
       "built_lessons": [],
-      "lesson_numbers": [],
-      "lesson_titles": [],
-      "scope": null,
+      "lesson_numbers": [
+        1,
+        2
+      ],
+      "lesson_titles": [
+        "Read a first-contact card",
+        "Meet someone new"
+      ],
+      "scope": {
+        "letters": 0,
+        "grammar_points": 0,
+        "core_lemmas": 0
+      },
       "state": "planned",
       "previous_edition_href": "/a1-v1/checkpoint-first-contact/"
     },
@@ -1190,12 +1308,12 @@
   ],
   "retired": [
     {
-      "slug": "special-signs",
-      "old_position": 3
+      "slug": "introduction-to-ukrainian",
+      "old_position": 1
     },
     {
-      "slug": "stress-and-melody",
-      "old_position": 4
+      "slug": "first-conversations",
+      "old_position": 6
     }
   ]
 }

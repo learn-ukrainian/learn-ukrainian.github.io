@@ -1,0 +1,151 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-29-a1-1-rebuild-p1
+  attempt_id: p1-v45-contract1
+  manifest_sha256: 1bc21a4c20cc8e381252af1c9c18ec61377f255756bf3342b39e98db4f6205f5
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "9fc569ec15ece44549201d55da2c026e2b4cd64ee2e421489aba3af75dfbdf5d"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-5
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing:
+  - F-4
+  inventory: clean
+  activities:
+  - F-1
+  - F-2
+  - F-3
+  evidence_fit: clean
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose:
+  - F-6
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    activity: a3
+    quote: Choose the spoken line that fits each of five moments.
+  - lesson: 1
+    activity: a6
+    quote: Four audio choices.
+  dimension: activity
+  severity: MINOR
+  claim: Lesson 1 workbook quizzes a3 and a6 use the same operation (choose a clip
+    for an English situation). They test the same four targets (W-074, W-326, W-327,
+    W-290) with the same four clips. a6 only reshuffles the settings and adds turn-taking
+    feedback. This adds items without a stated progression. a6 should change the operation,
+    for example by ordering a two-turn exchange or answering the played question,
+    instead of repeating situation-to-clip selection.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-f595b3b3d1c593750cd5
+      outcome: no_hits
+- id: F-2
+  status: active
+  locations: []
+  scope:
+    lesson: 4
+  dimension: activity
+  severity: MINOR
+  claim: 'The module never uses R-19''s find-and-fix model, even though lesson 4''s
+    кіт/кит minimal pair makes one natural: spot the label whose middle vowel does
+    not match the recording. Lesson 4''s workbook consists of a sound-to-letter quiz,
+    copying, a picture-label quiz and echoing. A find-and-fix item would also make
+    the И/І contrast productive rather than recognition-only. The primer search found
+    no explicit ''find the error'' model to cite, so this is a design judgement.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-785993bcae08e3480250
+      outcome: hits_but_no_support
+- id: F-3
+  status: active
+  locations:
+  - lesson: 5
+    activity: a1
+    quote: Echo the first greeting when a classmate arrives early
+  dimension: activity
+  severity: MINOR
+  claim: Lesson 5 step s1 introduces three time-of-day greetings (W-288, W-287, W-289).
+    Its only inline practice, a1, rehearses the morning and daytime greetings and
+    leaves out the evening greeting. The learner first uses the evening greeting in
+    a workbook quiz (a3) and a workbook echo (a4). The inline practice should cover
+    all three greetings introduced in the step.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-c5550b9b04f0d3edae3b
+      outcome: no_hits
+- id: F-4
+  status: active
+  locations:
+  - lesson: 6
+    activity: a2
+    quote: Listen to the two family labels and choose what each names.
+  - lesson: 6
+    activity: a3
+    quote: Use five guided spoken prompts with the model in the same row.
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'The recap repeats earlier work more than it recombines it. a2 repeats lesson
+    3 a4 exactly: the same hosts V-139 and V-140, the same two gloss options and the
+    same operation. a1 and a3 are both five guided echo turns and share V-105, V-136
+    and V-145. One of a1/a3 could be dropped, and a2 could be replaced with a mixed
+    listen-and-label item that brings back молоко or кіт, which this recap otherwise
+    never practises by ear.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-39a5f2bee163672d2d95
+      outcome: no_hits
+- id: F-5
+  status: active
+  locations:
+  - field: overview_en
+    quote: Hear greetings for morning, daytime and evening
+  dimension: job
+  severity: MINOR
+  claim: 'overview_en does not name the informal ''hi'' greeting (W-074), even though
+    it is lesson 1''s first core item and is recycled in the recap. It also says ''Hear''
+    greetings, although lessons 1, 5 and 6 have the learner say and exchange them
+    aloud (R-07: overview states concretely what is taught).'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-c5550b9b04f0d3edae3b
+      outcome: no_hits
+- id: F-6
+  status: active
+  locations:
+  - lesson: 2
+    activity: a5
+    quote: Practise reading the complete word in the next exercise.
+  - lesson: 3
+    activity: a5
+    quote: In the label exercise, use print to read and choose the label that fits
+      a new scene.
+  - lesson: 4
+    activity: a4
+    quote: The picture-label exercise practises reading the cat
+  dimension: no_filler_prose
+  severity: MINOR
+  claim: Three activity focus fields contain a sentence describing what a different
+    exercise does rather than an instruction for this one. Rule 6 bans sentences about
+    what lessons will do. In lesson 3 a5 the sentence also gives a writer an instruction
+    ('choose the label that fits a new scene') that a5's dictation operation cannot
+    carry, which could pull a6's task into a5.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-785993bcae08e3480250
+      outcome: hits_but_no_support

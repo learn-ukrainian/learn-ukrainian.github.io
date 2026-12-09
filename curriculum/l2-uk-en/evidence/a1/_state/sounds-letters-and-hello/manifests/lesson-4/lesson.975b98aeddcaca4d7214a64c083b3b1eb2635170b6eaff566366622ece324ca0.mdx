@@ -1,0 +1,153 @@
+---
+title: "Read the cat and the whale"
+description: ""
+sidebar:
+  order: 4
+  label: "04. Read the cat and the whale"
+pipeline: v7
+build_status: draft
+evidence:
+  lessons_lock_sha256: "a1299c8a892f193e7b23061ecc09660be6785df4e65ef9f7ee716988597d82bf"
+  lesson_entry_sha256: "7413e4b8f66e7bd647ff5436850a4fe56f60b8ac6cb244587b7f958e707f244d"
+immersion: "a1-m01-03"
+job: "Hear the vowel that changes cat to whale, read either label, and copy it."
+prev: "/a1/sounds-letters-and-hello/3/"
+next: "/a1/sounds-letters-and-hello/5/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+Listen to the sound at the start. In the example that follows, listen for it again on the stressed second syllable.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/letter-y.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+
+Read И и as you echo the vowel from the start of the clip. Copy the two forms and follow the sloping line in each one with your pencil.
+
+Listen to the first sound. Say it once, then go back and say the first sound from the previous clip.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/letter-i.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+
+І і shows the vowel from the second clip. Copy both forms. Put the dot above the small form.
+
+Play the start of the clip and echo the first sound.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/letter-p.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+
+П п marks the sound you make by closing your lips and releasing them. In each printed form, a line across the top joins the two sides. Copy the capital and the small form.
+
+<LetterGrid client:only='react' letters={JSON.parse(`[{"lower": "м", "upper": "М"}, {"lower": "и", "upper": "И"}, {"lower": "т", "upper": "Т"}, {"lower": "п", "upper": "П"}, {"lower": "к", "upper": "К"}, {"lower": "і", "upper": "І"}]`)} instruction={"Replay the first two clips. For each one, point to both shapes for the vowel as you say its sound. Play the third clip, close your lips and release them as you echo the first sound, then find and copy both shapes for that letter."} />
+
+Play the first whole-word model.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/cat.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}>Audio: Iryna Podoliak, Ukrainian Lessons</a>
+
+кіт has і in the middle. Picture a cat curled up on a chair. Read the label aloud in one beat.
+
+Play the second whole-word model.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/whale.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}>Audio: Iryna Podoliak, Ukrainian Lessons</a>
+
+кит has и in the middle. Picture a whale coming up for air. Read the label aloud in one beat.
+
+The two labels begin and end with the same written letters. Point to the middle letter in each label as you play the models again, then say both words and listen for the difference between the vowels.
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Play the clip. Which letter fills the gap in К □ Т?", "options": [{"text": "И", "correct": false}, {"text": "І", "correct": true}], "explanation": "кіт is the complete label. Listen again and say the word with the vowel from the second letter clip.", "kind": "listening", "option_why": ["И marks the other vowel and would give the whale label.", "І marks the vowel you hear between the two outer letters in this clip."], "host": {"kind": "video", "ref": "V-142", "url": "/audio/a1/sounds-letters-and-hello/cat.mp3", "label": "Ukrainian Lessons", "credit": {"text": "Audio: Iryna Podoliak, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}}, "options_from": "letters", "optionWhy": ["И marks the other vowel and would give the whale label.", "І marks the vowel you hear between the two outer letters in this clip."]}, {"question": "Play the next clip. Which letter fills the gap in К □ Т?", "options": [{"text": "И", "correct": true}, {"text": "І", "correct": false}], "explanation": "кит is the complete label. Listen again and say the word with the vowel from the first letter clip.", "kind": "listening", "option_why": ["И marks the middle sound in this recording.", "І would put the vowel from the cat label in the gap."], "host": {"kind": "video", "ref": "V-143", "url": "/audio/a1/sounds-letters-and-hello/whale.mp3", "label": "Ukrainian Lessons", "credit": {"text": "Audio: Iryna Podoliak, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}}, "options_from": "letters", "optionWhy": ["И marks the middle sound in this recording.", "І would put the vowel from the cat label in the gap."]}]`)} instruction={"Look at the gap while the clip plays. Choose the letter you hear in the middle, then read the complete label in the feedback."} />
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+<VocabCard client:only="react" words={JSON.parse(`[{"word":"кіт","translation":"cat","pos":"noun","forms":["кіт"],"atlas_href":"/lexicon/кіт/"},{"word":"кит","translation":"whale","pos":"noun","forms":["кит"],"atlas_href":"/lexicon/кит/"}]`)} />
+
+<FlashcardDeck client:only="react" cards={JSON.parse(`[{"front":"кіт","back":"cat"},{"front":"кит","back":"whale"}]`)} />
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which letter fills the gap in К □ Т?", "options": [{"text": "И", "correct": false}, {"text": "І", "correct": true}, {"text": "П", "correct": false}], "explanation": "кіт is the complete label. Say it slowly and listen for the sound between the first and last sounds.", "kind": "listening", "option_why": ["И would give the vowel heard in the whale clip.", "І matches the vowel in the middle of this recording.", "П marks the sound made by closing and releasing your lips, and the gap here is for a vowel."], "host": {"kind": "video", "ref": "V-142", "url": "/audio/a1/sounds-letters-and-hello/cat.mp3", "label": "Ukrainian Lessons", "credit": {"text": "Audio: Iryna Podoliak, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}}, "options_from": "letters", "optionWhy": ["И would give the vowel heard in the whale clip.", "І matches the vowel in the middle of this recording.", "П marks the sound made by closing and releasing your lips, and the gap here is for a vowel."]}, {"question": "Which letter fills the gap in К □ Т?", "options": [{"text": "П", "correct": false}, {"text": "И", "correct": true}, {"text": "І", "correct": false}], "explanation": "кит is the complete label. Replay the word and echo its middle sound.", "kind": "listening", "option_why": ["П marks a lip release, while the middle of this word has a vowel.", "И matches the middle sound in this recording.", "І would give the vowel heard in the cat clip."], "host": {"kind": "video", "ref": "V-143", "url": "/audio/a1/sounds-letters-and-hello/whale.mp3", "label": "Ukrainian Lessons", "credit": {"text": "Audio: Iryna Podoliak, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}}, "options_from": "letters", "optionWhy": ["П marks a lip release, while the middle of this word has a vowel.", "И matches the middle sound in this recording.", "І would give the vowel heard in the cat clip."]}, {"question": "Which small letter matches the sound at the very start of the clip?", "options": [{"text": "і", "correct": true}, {"text": "и", "correct": false}, {"text": "п", "correct": false}], "explanation": "Echo the opening vowel as you point to the small letter with the dot.", "kind": "listening", "option_why": ["і is the small dotted letter for this opening sound.", "и marks the vowel from the other vowel clip.", "п marks a lip release, while this clip opens with a vowel."], "host": {"kind": "video", "ref": "V-122", "url": "/audio/a1/sounds-letters-and-hello/letter-i.mp3", "label": "Ukrainian Lessons", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["і is the small dotted letter for this opening sound.", "и marks the vowel from the other vowel clip.", "п marks a lip release, while this clip opens with a vowel."]}, {"question": "Which small letter matches the opening sound you hear?", "options": [{"text": "п", "correct": false}, {"text": "і", "correct": false}, {"text": "и", "correct": true}], "explanation": "The opening sound comes back in the strong second beat of the example. Listen for it in both places.", "kind": "listening", "option_why": ["п marks the sound you make with a lip release, while this opening sound is a vowel.", "і marks the vowel from the clip with the small dotted letter.", "и is the small form for the sound at the start of this clip."], "host": {"kind": "video", "ref": "V-126", "url": "/audio/a1/sounds-letters-and-hello/letter-y.mp3", "label": "Ukrainian Lessons", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["п marks the sound you make with a lip release, while this opening sound is a vowel.", "і marks the vowel from the clip with the small dotted letter.", "и is the small form for the sound at the start of this clip."]}, {"question": "Which small letter matches the first sound in the clip?", "options": [{"text": "и", "correct": false}, {"text": "п", "correct": true}, {"text": "і", "correct": false}], "explanation": "Echo the opening sound and feel your lips meet and release.", "kind": "listening", "option_why": ["и marks a vowel, while this opening sound starts with your lips closed.", "п matches the sound you make when you release your closed lips.", "і marks a vowel you can hold, while the clip starts with a quick lip release."], "host": {"kind": "video", "ref": "V-131", "url": "/audio/a1/sounds-letters-and-hello/letter-p.mp3", "label": "Ukrainian Lessons", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["и marks a vowel, while this opening sound starts with your lips closed.", "п matches the sound you make when you release your closed lips.", "і marks a vowel you can hold, while the clip starts with a quick lip release."]}]`)} instruction={"Play each clip before you choose. Listen for the middle sound in the first two clips and the opening sound in the last three."} />
+
+<Observe client:only='react' examples={JSON.parse(`["И и", "І і", "П п", "Play the second whole-word model and write the whale label.", "Play the first whole-word model and write the cat label."]`)} prompt={"Compare your two labels with the teaching models. Which middle letter did you write for each animal?"} instruction={"Cover the three letter cards. Play the letter models from the teaching step in page order. After each opening sound, write the capital and the small form in your notebook. Uncover the cards to check your letters. Then follow the last two prompts and compare your labels with the whole words in the teaching step."} />
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Picture a small cat with whiskers curled up on a chair. Which label goes under the picture?", "options": [{"text": "кит", "correct": false}, {"text": "молоко́", "correct": false}, {"text": "кіт", "correct": true}], "explanation": "Find the dotted middle letter in the three-letter label for this picture.", "kind": "vocabulary", "option_why": ["The three-letter choice with the sloping middle letter would label the whale.", "The longer choice with three round letters belongs on a carton of milk.", "The three-letter choice with the dotted middle letter fits the cat on the chair."], "options_from": "words", "optionWhy": ["The three-letter choice with the sloping middle letter would label the whale.", "The longer choice with three round letters belongs on a carton of milk.", "The three-letter choice with the dotted middle letter fits the cat on the chair."]}, {"question": "Picture a whale surfacing in the sea and blowing a spray above the water. Which label goes under the picture?", "options": [{"text": "кит", "correct": true}, {"text": "кіт", "correct": false}, {"text": "та́то", "correct": false}], "explanation": "Look for the sloping middle letter between the same two outer letters as in the cat label.", "kind": "vocabulary", "option_why": ["The three-letter choice with the sloping middle letter fits the whale at the surface.", "The dotted middle letter gives the label for the cat.", "The choice with the round letter at the end labels Dad in a family photo."], "options_from": "words", "optionWhy": ["The three-letter choice with the sloping middle letter fits the whale at the surface.", "The dotted middle letter gives the label for the cat.", "The choice with the round letter at the end labels Dad in a family photo."]}, {"question": "You are labeling a family photo. Which label goes below the photo of your mom?", "options": [{"text": "кіт", "correct": false}, {"text": "ма́ма", "correct": true}, {"text": "та́то", "correct": false}], "explanation": "Read the label in two beats and notice that the same two letters repeat.", "kind": "vocabulary", "option_why": ["The short choice with the dot in the middle labels the cat.", "The choice that repeats its first two letters fits the photo of Mom.", "The choice that ends with a round letter goes below the photo of Dad."], "options_from": "words", "optionWhy": ["The short choice with the dot in the middle labels the cat.", "The choice that repeats its first two letters fits the photo of Mom.", "The choice that ends with a round letter goes below the photo of Dad."]}, {"question": "On the next page of the family album, your dad is holding a birthday cake. Which label goes below his photo?", "options": [{"text": "ма́ма", "correct": false}, {"text": "молоко́", "correct": false}, {"text": "та́то", "correct": true}], "explanation": "Read the choice that ends in о. The two beats begin with the same letter.", "kind": "vocabulary", "option_why": ["The choice with two identical pairs of letters labels Mom.", "The longer choice with three round letters labels milk.", "The four-letter choice that ends in a round letter fits the photo of Dad."], "options_from": "words", "optionWhy": ["The choice with two identical pairs of letters labels Mom.", "The longer choice with three round letters labels milk.", "The four-letter choice that ends in a round letter fits the photo of Dad."]}, {"question": "At breakfast you pour milk from a carton into a glass. Which label goes on the carton?", "options": [{"text": "молоко́", "correct": true}, {"text": "та́то", "correct": false}, {"text": "кит", "correct": false}], "explanation": "Read the choice with three round letters and tap once for each beat.", "kind": "vocabulary", "option_why": ["The longer choice with three round letters fits the carton of milk.", "The four-letter choice with one round letter labels Dad.", "The short choice with the sloping letter in the middle labels the whale."], "options_from": "words", "optionWhy": ["The longer choice with three round letters fits the carton of milk.", "The four-letter choice with one round letter labels Dad.", "The short choice with the sloping letter in the middle labels the whale."]}]`)} instruction={"Read these three familiar labels once, from left to right. ма́ма, та́то, молоко́. Read each scene and choose the label that fits."} />
+
+<Observe client:only='react' examples={JSON.parse(`["И и", "І і", "П п", "кит", "кіт"]`)} prompt={"Can you hear the vowel change between your two words as clearly as you hear it between the models? Listen again and rerecord the pair if the vowels sound alike."} instruction={"For each of the first three cards, play the matching letter clip from the teaching step and echo its opening sound. Then read the last two labels aloud in the order shown, with the clips paused. Record yourself saying the two words. Play the whole-word models in the same order as your recording and compare the middle sounds."} />
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 13**
+
+**🎧 Audio:**
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/cat.mp3"}>Cat</a> — <a href={"https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}>Audio: Iryna Podoliak, Ukrainian Lessons</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/letter-i.mp3"}>Letter i</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/letter-p.mp3"}>Letter p</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/letter-y.mp3"}>Letter y</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/whale.mp3"}>Whale</a> — <a href={"https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}>Audio: Iryna Podoliak, Ukrainian Lessons</a>
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />

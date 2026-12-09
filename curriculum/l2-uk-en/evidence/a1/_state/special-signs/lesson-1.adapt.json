@@ -1,0 +1,128 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 3,
+    "slug": "special-signs",
+    "n": 1
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "М",
+      "О",
+      "Т",
+      "К",
+      "Л",
+      "И",
+      "І",
+      "П",
+      "У",
+      "Р",
+      "В",
+      "Е",
+      "Н",
+      "С",
+      "Д",
+      "Б",
+      "З",
+      "Г",
+      "Ґ",
+      "Х",
+      "Ф",
+      "Ц",
+      "Ж",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Й",
+      "Я",
+      "Ю"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/special-signs/module.md": "fdd0721e7c538697d59d2a67bf5af278d9873b4eebc8f66b37145ba02c4ff7fe",
+    "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml": "5fe52a747c4709b2d9cc0bd9be88bd8c4346f1c2c2e3d78dac7a0f02d41a8092",
+    "curriculum/l2-uk-en/a1-v1/reading-ukrainian/activities.yaml": "85d205aa217ad9783f79566803944a66ca6255ff461d508a2de16747e28d03f9",
+    "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml": "eecf652a468979301424fcf82f8f2177c88e4c2b4ed6ecd1a718e8e267022de0"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        38,
+        54
+      ],
+      "id": "P3-L1-B1"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-1",
+        "field": "items",
+        "n": 3
+      },
+      "id": "P3-L1-B2"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-2",
+        "field": "pairs",
+        "n": 6
+      },
+      "id": "P3-L1-B3"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "item": {
+        "activity": "act-4",
+        "field": "items",
+        "n": 3
+      },
+      "id": "P3-L1-B4"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a1"
+      },
+      "item": {
+        "activity": "act-3",
+        "field": "items",
+        "n": 8
+      },
+      "id": "P3-L1-B5"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a1"
+      },
+      "item": {
+        "activity": "act-3",
+        "field": "items",
+        "n": 13
+      },
+      "id": "P3-L1-B6"
+    }
+  ],
+  "fixes": {
+    "P3-D1": "Play the exact initial letter and food models. Show the post-consonant pronunciation in the written синє contrast after the letters are taught. Put its publisher pointer in one optional, unscored row. Keep Ь and apostrophe in their own later lessons.",
+    "D6": "Use the plan’s five same-slot sound-to-letter choices, two blind letter-shape rows, three guided written labels, five guided speaking rows and the one optional pointer. Do not assign sound-dependent work for the blue label.",
+    "D8": "Preserve the verified stress in teaching print. Keep choices that ask the learner to identify stress free of answer-revealing marks.",
+    "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Check the precise pronunciation in each letter position before accepting its source. For the soft ending and apostrophe, make the paired choice depend on the actual contrast. Keep writing models behind a separate check. Use the credited Ukrainian Lessons models for the sound at the beginning of a word and the complete food model. Teach after-consonant Є with the verified textbook form W-126 as guided reading and comparison. There is no recording for that position in this pack. Use guided copying or saying for that example; omit any listening item that asks for its sound. Scored listening still needs parallel heard alternatives and matched credit and timing."
+  }
+}

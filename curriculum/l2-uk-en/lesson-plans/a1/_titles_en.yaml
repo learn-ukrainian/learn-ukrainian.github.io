@@ -2,12 +2,12 @@
 # Read only by scripts/build/build_arc_landing.py; not a pinned plan-review input.
 titles_schema: 1
 titles:
-  introduction-to-ukrainian: "Introduction to Ukrainian"
   sounds-letters-and-hello: "Sounds, letters and hello"
   who-am-i: "Who am I?"
   my-family: "My family"
   reading-ukrainian: "Reading Ukrainian"
-  first-conversations: "First conversations"
+  special-signs: "Special signs"
+  stress-and-melody: "Stress and melody"
   checkpoint-first-contact: "Checkpoint: first contact"
   things-have-gender: "Things have gender"
   what-is-it-like: "What is it like?"

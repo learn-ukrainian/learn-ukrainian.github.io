@@ -816,7 +816,7 @@ def test_real_position2_letters_through_load_arc(tmp_path: Path) -> None:
     title enumerating exactly the scope letter list passes the title check."""
     _skip_if_arc_absent()
     letters = real_position_letters(2)
-    slug = "sounds-letters-and-hello"
+    slug = "reading-ukrainian"
     paths = write_level(
         tmp_path,
         plans=[

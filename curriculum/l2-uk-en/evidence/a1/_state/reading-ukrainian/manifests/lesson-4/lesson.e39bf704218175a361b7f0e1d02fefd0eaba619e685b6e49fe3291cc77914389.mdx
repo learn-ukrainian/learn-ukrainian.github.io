@@ -1,0 +1,186 @@
+---
+title: "Hear three different consonants"
+description: ""
+sidebar:
+  order: 4
+  label: "04. Hear three different consonants"
+pipeline: v7
+build_status: draft
+evidence:
+  lessons_lock_sha256: "0d58c1edb3299cf91a64b64c80a4e258e5d7b34fc50181ae4812a3e2aa2dc587"
+  lesson_entry_sha256: "344d78d9a0a15bde8798a4a54bb2148aea8b4d23bc1ec82137152eb2b8e742c7"
+immersion: "a1-m01-03"
+job: "Match three easily confused consonants to print and read two food labels."
+prev: "/a1/reading-ukrainian/3/"
+next: "/a1/reading-ukrainian/5/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+Play the three recordings in order. Listen to the letter name in each clip, then echo the first sound of the example word.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/letter-h.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/letter-g.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/letter-kh.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+Г г match the first recording. The sound keeps flowing with your voice on. Ґ ґ match the second. Look for the little upturn at the end of the top stroke. Listen for a brief release as the example word begins. Х х match the third. The two strokes cross, and you can keep the air moving with your voice off.
+
+Listen to the start of the crow word. Echo just the quick opening sound you heard in the second letter clip.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-crow.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/h-g/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+Play the two food labels. Listen for the opening sound in each.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-pumpkin.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-autumn/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-bread.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+гарбу́з starts with the sound from the first letter clip. хліб starts with the sound from the third. Point to the first letter of each label, then read the whole label aloud.
+
+<Observe client:only='react' examples={JSON.parse(`["Г г", "Ґ ґ", "Х х"]`)} prompt={"Which pair has the little upturn at the top?"} instruction={"Replay each letter clip. Echo the opening sound right after the example word. Trace the matching capital and small form."} />
+
+Replay the crow word and listen for the brief release.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-crow.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/h-g/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+Play the first food label and tap the two beats you hear.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-pumpkin.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-autumn/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+Play the second food label and tap its single beat.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-bread.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+In гарбу́з, find the two vowel letters. Slide from г into а, then add р to finish the first part. Blend the last three letters around у for the second part. Join the two parts and replay the whole word to compare. In хліб, carry the first two sounds straight into і and finish with б.
+
+Play three familiar words in order.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-winter.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-seasons/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-coffee.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-drinks/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/milk.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+Read зима́, ка́ва, and молоко́ in recording order. Replay each clip and point to the letters as you say the word.
+
+<Observe client:only='react' examples={JSON.parse(`["гарбу́з", "хліб"]`)} prompt={"Can you read each label in one smooth attempt?"} instruction={"Read each label slowly. Cover it and say the whole word, then uncover it and read it again. Replay the matching food clip and picture the letters in order before you try writing them."} />
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+<VocabCard client:only="react" words={JSON.parse(`[{"word":"гарбу́з","translation":"pumpkin","pos":"noun","forms":["гарбу́з"],"atlas_href":"/lexicon/гарбуз/"},{"word":"хліб","translation":"bread","pos":"noun","forms":["хліб"],"atlas_href":"/lexicon/хліб/"}]`)} />
+
+<FlashcardDeck client:only="react" cards={JSON.parse(`[{"front":"гарбу́з","back":"pumpkin"},{"front":"хліб","back":"bread"}]`)} />
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which capital letter does the recording model?", "options": [{"text": "Г", "correct": false}, {"text": "Ґ", "correct": true}, {"text": "Х", "correct": false}], "explanation": "Listen for the quick release and look for the upturned tip.", "kind": "listening", "option_why": ["The flat top goes with the flowing sound you make with your voice on.", "The upturned tip goes with the quick release you heard.", "The crossing strokes go with the sound made with a steady flow of air and your voice off."], "host": {"kind": "video", "ref": "V-460", "url": "/audio/a1/reading-ukrainian/letter-g.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["The flat top goes with the flowing sound you make with your voice on.", "The upturned tip goes with the quick release you heard.", "The crossing strokes go with the sound made with a steady flow of air and your voice off."]}, {"question": "Which capital letter does the recording model?", "options": [{"text": "Г", "correct": true}, {"text": "Ґ", "correct": false}, {"text": "Х", "correct": false}], "explanation": "Listen for the flowing sound with your voice on and look for the flat top.", "kind": "listening", "option_why": ["The flat top goes with the flowing sound you heard.", "The upturned tip goes with the sound that begins with a quick release.", "The crossing strokes go with the sound you make with your voice off."], "host": {"kind": "video", "ref": "V-459", "url": "/audio/a1/reading-ukrainian/letter-h.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["The flat top goes with the flowing sound you heard.", "The upturned tip goes with the sound that begins with a quick release.", "The crossing strokes go with the sound you make with your voice off."]}, {"question": "Which capital letter does the recording model?", "options": [{"text": "Г", "correct": false}, {"text": "Ґ", "correct": false}, {"text": "Х", "correct": true}], "explanation": "Listen for the steady rush of air and look for the two strokes that cross.", "kind": "listening", "option_why": ["The flat top goes with the flowing sound you make with your voice on.", "The upturned tip goes with the sound that begins with a quick release.", "The crossing strokes go with the steady air sound you heard."], "host": {"kind": "video", "ref": "V-461", "url": "/audio/a1/reading-ukrainian/letter-kh.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["The flat top goes with the flowing sound you make with your voice on.", "The upturned tip goes with the sound that begins with a quick release.", "The crossing strokes go with the steady air sound you heard."]}, {"question": "Which small letter does the recording model?", "options": [{"text": "г", "correct": false}, {"text": "ґ", "correct": true}, {"text": "х", "correct": false}], "explanation": "Listen for the quick release and find the small form with an upturned tip.", "kind": "listening", "option_why": ["The small form with a flat top goes with the flowing sound you make with your voice on.", "The small form with an upturned tip goes with the quick release you heard.", "The small form with crossing strokes goes with the sound you make with your voice off."], "host": {"kind": "video", "ref": "V-460", "url": "/audio/a1/reading-ukrainian/letter-g.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["The small form with a flat top goes with the flowing sound you make with your voice on.", "The small form with an upturned tip goes with the quick release you heard.", "The small form with crossing strokes goes with the sound you make with your voice off."]}, {"question": "Which small letter does the recording model?", "options": [{"text": "г", "correct": true}, {"text": "ґ", "correct": false}, {"text": "х", "correct": false}], "explanation": "Listen for the flowing sound with your voice on and find the small form with a flat top.", "kind": "listening", "option_why": ["The small form with a flat top goes with the flowing sound you heard.", "The small form with an upturned tip goes with the sound that begins with a quick release.", "The small form with crossing strokes goes with the sound you make with your voice off."], "host": {"kind": "video", "ref": "V-459", "url": "/audio/a1/reading-ukrainian/letter-h.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["The small form with a flat top goes with the flowing sound you heard.", "The small form with an upturned tip goes with the sound that begins with a quick release.", "The small form with crossing strokes goes with the sound you make with your voice off."]}]`)} instruction={"Play the clip for each question before choosing a letter. Replay it if you need to hear the start of the example again."} />
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "A grocer puts a big orange pumpkin in a crate. Which label goes on the crate?", "options": [{"text": "гарбу́з", "correct": true}, {"text": "зима́", "correct": false}, {"text": "молоко́", "correct": false}], "explanation": "Start the crate label with г and read through both beats.", "kind": "vocabulary", "option_why": ["The label starting with г names the pumpkin in the crate.", "The label starting with з names a season.", "The label starting with м belongs on a carton of milk."], "options_from": "words", "optionWhy": ["The label starting with г names the pumpkin in the crate.", "The label starting with з names a season.", "The label starting with м belongs on a carton of milk."]}, {"question": "A baker takes a loaf out of the oven. Which label goes on the bag for the loaf?", "options": [{"text": "ка́ва", "correct": false}, {"text": "хліб", "correct": true}, {"text": "гарбу́з", "correct": false}], "explanation": "Find the crossing strokes of х at the start of the loaf label and read it in one beat.", "kind": "vocabulary", "option_why": ["The label starting with к belongs on a pot of coffee.", "The label starting with х names the loaf.", "The label starting with г names the pumpkin."], "options_from": "words", "optionWhy": ["The label starting with к belongs on a pot of coffee.", "The label starting with х names the loaf.", "The label starting with г names the pumpkin."]}, {"question": "A wall calendar groups December, January, and February under one season heading. Which heading fits?", "options": [{"text": "молоко́", "correct": false}, {"text": "хліб", "correct": false}, {"text": "зима́", "correct": true}], "explanation": "The winter heading starts with з and ends with а.", "kind": "vocabulary", "option_why": ["The label ending in о names the drink in a milk carton.", "The word with crossing strokes at the start names bread.", "The word starting with з names the season shown on the calendar."], "options_from": "words", "optionWhy": ["The label ending in о names the drink in a milk carton.", "The word with crossing strokes at the start names bread.", "The word starting with з names the season shown on the calendar."]}, {"question": "At a cafe, a server sets out a pot of freshly brewed coffee. Which label belongs by the pot?", "options": [{"text": "ка́ва", "correct": true}, {"text": "гарбу́з", "correct": false}, {"text": "зима́", "correct": false}], "explanation": "The pot label starts with к and has а in both beats.", "kind": "vocabulary", "option_why": ["The label starting with к names the coffee in the pot.", "The label starting with г belongs on the pumpkin crate.", "The label starting with з belongs on the winter calendar page."], "options_from": "words", "optionWhy": ["The label starting with к names the coffee in the pot.", "The label starting with г belongs on the pumpkin crate.", "The label starting with з belongs on the winter calendar page."]}, {"question": "At the dairy counter, you need a carton of milk for your cereal. Which label should you look for?", "options": [{"text": "хліб", "correct": false}, {"text": "молоко́", "correct": true}, {"text": "ка́ва", "correct": false}], "explanation": "On the carton label, look for о three times.", "kind": "vocabulary", "option_why": ["The label starting with х belongs on the loaf bag.", "The label with three instances of о identifies the milk.", "The label starting with к names the coffee."], "options_from": "words", "optionWhy": ["The label starting with х belongs on the loaf bag.", "The label with three instances of о identifies the milk.", "The label starting with к names the coffee."]}]`)} instruction={"Read the printed choices and pick the label that fits each scene."} />
+
+<Observe client:only='react' examples={JSON.parse(`["Ґ ґ", "Г г", "Х х", "гарбу́з", "хліб"]`)} prompt={"Which stroke or letter would you change after checking?"} instruction={"For rows 1–3, play each clip and write the capital and small letter in your notebook. For rows 4–5, write the two food labels from memory in the order you practised them. Select Check after each attempt and read back what you wrote."} practice={JSON.parse(`[{"audio": {"src": "/audio/a1/reading-ukrainian/letter-g.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/letter-h.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/letter-kh.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {}, {}]`)} />
+
+<Observe client:only='react' examples={JSON.parse(`["ґ", "г", "х", "гарбу́з", "хліб"]`)} prompt={"How closely did your opening sound match the recording?"} instruction={"Play each clip. In rows 1–3, echo the opening sound of the example word. In rows 4–5, say the whole word. Replay each clip to compare it with your attempt before you select Check. If you like, record your attempt with your device's voice recorder and play it back."} practice={JSON.parse(`[{"audio": {"src": "/audio/a1/reading-ukrainian/letter-g.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/letter-h.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/letter-kh.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/word-pumpkin.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-autumn/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/word-bread.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-food/"}}}]`)} />
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 2, 2025, p. 4**
+- 📚 **Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 2, 2025, p. 8**
+
+**🎧 Audio:**
+- 🎧 <a href={"/audio/a1/reading-ukrainian/letter-g.mp3"}>Letter g</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/letter-h.mp3"}>Letter h</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/letter-kh.mp3"}>Letter kh</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/milk.mp3"}>Milk</a> — <a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-bread.mp3"}>Word bread</a> — <a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-coffee.mp3"}>Word coffee</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-drinks/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-crow.mp3"}>Word crow</a> — <a href={"https://www.ukrainianlessons.com/h-g/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-pumpkin.mp3"}>Word pumpkin</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-autumn/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-winter.mp3"}>Word winter</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-seasons/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />
