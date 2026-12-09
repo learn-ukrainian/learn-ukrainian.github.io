@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 1
 slug: sounds-letters-and-hello
-version: '49.0'
+version: '50.0'
 title: Ukrainian sounds and first greetings
 subtitle: Everyday greetings, three sets of letters, and short labels
 focus: A first spoken exchange, the first nine letters, a name exchange, and short labels.
@@ -22,6 +22,8 @@ overview_en: Hear greetings for morning, daytime and evening, a friendly check-i
   Match А, М, О, Т, К, Л, И, І and П to their sounds. Read the labels for mom, dad, milk and cat. Compare the
   cat and whale recordings to hear the middle vowels. Ask someone their name and give your own.
 changelog:
+- '50.0 (2026-12-09), #8397: Model both middle-vowel choices by ear before the printed quiz, with CTO
+  small-fix approval.'
 - '49.0 (2026-12-09), #8397: Reveal the matching print after each guided sound choice and compare the two worked labels before the quiz, with CTO small-fix approval.'
 - '48.0 (2026-12-09), #8397: Compare letter sounds and middle vowels in guided practice before the printed choices.'
 - '47.0 (2026-12-09), #8397: Score choices from print and keep the recordings for guided practice.'
@@ -859,12 +861,15 @@ lessons:
     needs: []
   - id: s2
     kind: teach
-    teach: After introducing the new letters, model the cat and whale labels side by side and give
-      their meanings. Before the quiz, give the cat and whale picture cues from that model with
-      both printed labels available. Have the learner point to the label that fits each picture.
-      Show the worked matches after the choices and point to the different middle vowels in print.
-      Play the two credited recordings if helpful and compare the tongue position in the recordings.
-      Then write the cat label. Keep the quiz cues and options visible in print, with optional recordings.
+    teach: After introducing the new letters, show the cat and whale pictures and give their meanings.
+      Before the quiz, use both credited recordings in the guided comparison. Show the two middle-vowel
+      letters without the full labels. Play the cat recording (V-142) and have the learner point to the
+      vowel they hear. Then reveal the whole cat label and point to its middle letter. Play the whale
+      recording (V-143) and have the learner make the same choice before revealing the whale label
+      and its middle letter. Compare the tongue position in the recordings. In the print comparison,
+      show the two pictures and both labels. Let the learner point to each match, then show the
+      worked matches and point to the different middle vowels. Then write the cat label. Keep the
+      quiz cues and options visible in print, with optional recordings.
     introduces:
       letters: []
       grammar: []

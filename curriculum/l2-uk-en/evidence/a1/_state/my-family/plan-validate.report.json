@@ -117,10 +117,10 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "628c68ad0038e9560ccaf018211b4f7f7b90be34bb197c4b8fd95ac765675e93",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/my-family.yaml": "491b0118ecf7a67ea2620a96ec3220433e5f176facee1828015f52203f1912ca",
-    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "b84c24e522788f17c24b36c56b66db92a7eabb2edd384a3391b91d09ef556e59",
+    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "ff55911bfc528b6e79d1361ca536014c6e326476b588d68da423f34febb32e1b",
     "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "2c8a17419826635776a86f566edd2e92eb54b8fa29b91b4066e21ab2fdffa17b",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "3da5b2b815dcec6bd6d6b38e4504d6b7815eb3cfd0071a4dcdd9544cb99183ad",
-    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "6ae3ef40035a53a34b327c096c1bad4da02732e883a799d52f415b26ed15c3cf",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "cfa6ae3d87bac392e456d5a0cbb65d6a205eaf2f4404bcd40a76dd0e790b5f4b",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "442de5d87c17a3d96a2a85fb3037bf77349aa5d7178245a5e5e0fc0c93162442",
     "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "f65c3259bb54ea9c740bafbd69908484cba8b8bf7447270872d0b852d791bf1f",
     "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "426182915d7a39743876c1a58db256a5ef15050ee77edc6c23c4aa187df17d10",
     "docs/epics/fresh-build-a1-arc.md": "6247ec792964a706b57060c6ed3987095862a9ee9f3c0c65057e3d0b619bf730",
@@ -153,12 +153,6 @@
       "code": "title_quantities_not_parsed",
       "lesson": null,
       "message": "no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
-      "step": null
-    },
-    {
-      "code": "pending_promotion",
-      "lesson": null,
-      "message": "evidence_ref.sha256 is f7eccc8a3a7e6045dc5810d5c0ec2695802bee1eb250aadce621bf805999667d and the provisional pack's sha256 is f88ca53e1a5044b0b55baee15153a81ec1b4c301c2931376ed3e766ed477d51e; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
       "step": null
     },
     {
