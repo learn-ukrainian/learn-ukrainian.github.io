@@ -2983,8 +2983,9 @@ def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
         {**practice[0], "guided": True}
     ]
 
-    # A hostless row gets no clip when no cited clip says its example, and a cited clip that is not local
-    # audio is never bound after Check, so it cannot turn a writable row into a pack failure.
+    # A hostless row gets no clip when no cited clip says its example, and a cited clip that is not locally
+    # served audio (even checked remote audio) is never bound after Check, so it cannot turn a writable row
+    # into a pack failure.
     unheard = deepcopy(draft)
     unheard["activities"][0]["examples"] = ["А а", "А а"]
     unheard_result = render(unheard, plan, pack)
@@ -2994,7 +2995,7 @@ def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
     hostless = deepcopy(plan["lessons"][0])
     hostless["activities"][0]["practice"] = [{}, {}]
     video_pack = deepcopy(pack)
-    video_pack["videos"][0]["url"] = "https://example.test/watch"
+    video_pack["videos"][0].update(url="https://example.test/letter-a.mp3", checked={"content_type": "audio/mpeg"})
     unbound, _ = materialize_activities(draft, hostless, video_pack, words, repo_root=tmp_path)
     assert unbound[0]["practice"] == [{}, {}]
 

@@ -59,14 +59,20 @@ def clip_models_text(video: dict, text: Any, words: dict) -> bool:
 
 
 def comparison_clip(text: Any, lesson: dict[str, Any], videos_by_id: dict[str, Any], words: dict) -> str | None:
-    """The first audio clip the lesson cites whose models say this printed text, or None.
+    """The first locally served audio clip the lesson cites whose models say this printed text, or None.
 
-    An observe practice row without a plan host plays this clip after the learner's Check.
+    An observe practice row without a plan host plays this clip after the learner's Check. Remote
+    audio is skipped: a practice clip must be served locally, and a skipped record never blocks a
+    later local match.
     """
     for cited in lesson.get("videos") or []:
         ref = cited.get("evidence") if isinstance(cited, dict) else None
         video = videos_by_id.get(ref) if isinstance(ref, str) else None
-        if isinstance(video, dict) and is_adapt_audio(video) and clip_models_text(video, text, words):
+        if (
+            isinstance(video, dict)
+            and is_local_audio_url(str(video.get("url") or ""))
+            and clip_models_text(video, text, words)
+        ):
             return ref
     return None
 
