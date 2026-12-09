@@ -3,7 +3,7 @@ module: reading-ukrainian
 level: a1
 sequence: 2
 slug: reading-ukrainian
-version: '37.0'
+version: '38.0'
 title: Read more Ukrainian letters
 subtitle: Seven sets of letters and a reading recap
 focus: Match capital and small letters, read short labels one syllable at a time, and read familiar
@@ -19,6 +19,7 @@ prerequisites:
 - sounds-letters-and-hello
 register: neutral
 changelog:
+- '38.0 (2026-12-09), #8397: Restore Anna Ohoiko’s optional video links for the letters this module introduces.'
 - '37.0 (2026-12-09), #8397: Keep syllable sources with the workbook, read a complete word with the new letter
   at its end, and rotate the printed workbook operations.'
 - '36.0 (2026-12-09), #8397: Match the written jobs to the workbook, repair three consonant spellings from print,
@@ -89,7 +90,7 @@ arc_ref:
   position: 2
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml
-  sha256: 1b0d6c5cc2e3e2c95ade77830ef316710b8dccadb3e2689b01f5762a60c7fc3a
+  sha256: cd8d4a8f146fe34b1da4fdf3f8f9afaf7206d4a21be50782ba914e9d1ab76558
 lessons:
 - n: 1
   slug: hear-u-r-v
@@ -121,7 +122,9 @@ lessons:
   - id: s1
     kind: teach
     teach: Play the three credited letter models. Name each sound while pointing to its capital and small
-      shapes. Trace each pair, then match the printed small shape to its capital.
+      shapes. Trace each pair, then match the printed small shape to its capital. Offer Anna Ohoiko’s
+      optional pronunciation link beside each new printed letter. Keep these videos out of every exercise
+      and score.
     introduces:
       letters: *id001
       grammar: []
@@ -134,6 +137,9 @@ lessons:
     - V-450
     - V-451
     - V-452
+    - V-494
+    - V-495
+    - V-496
     practice:
     - a1
     needs: []
@@ -293,6 +299,12 @@ lessons:
     use: Provide the recorded sound or word model beside its first exercise.
   - evidence: V-493
     use: Provide the recorded sound or word model beside its first exercise.
+  - evidence: V-494
+    use: Optional link beside У у. Anna Ohoiko models its pronunciation.
+  - evidence: V-495
+    use: Optional link beside Р р. Anna Ohoiko models its pronunciation.
+  - evidence: V-496
+    use: Optional link beside В в. Anna Ohoiko models its pronunciation.
   practice:
     vocabulary: core
     stress: []
@@ -332,7 +344,8 @@ lessons:
   - id: s1
     kind: teach
     teach: Model a short single-beat family label, then show how the new vowel and consonants appear in
-      longer labels.
+      longer labels. Offer Anna Ohoiko’s optional pronunciation link beside each new printed letter. Keep
+      these videos out of every exercise and score.
     introduces:
       letters:
       - Е
@@ -348,6 +361,9 @@ lessons:
     - V-453
     - V-454
     - V-455
+    - V-497
+    - V-498
+    - V-499
     practice:
     - a1
     needs: []
@@ -564,6 +580,12 @@ lessons:
     use: Supply the spelling cue in its numbered notebook row.
   - evidence: V-493
     use: Supply the spelling cue in its numbered notebook row.
+  - evidence: V-497
+    use: Optional link beside Е е. Anna Ohoiko models its pronunciation.
+  - evidence: V-498
+    use: Optional link beside Н н. Anna Ohoiko models its pronunciation.
+  - evidence: V-499
+    use: Optional link beside С с. Anna Ohoiko models its pronunciation.
   practice:
     vocabulary: core
     stress: []
@@ -607,7 +629,9 @@ lessons:
   - id: s1
     kind: teach
     teach: Play each letter model. Show Д at the start of the primer syllable до. Say the syllable aloud,
-      then recall its sound at the start of the familiar spoken farewell.
+      then recall its sound at the start of the familiar spoken farewell. Offer Anna Ohoiko’s optional
+      pronunciation link beside each new printed letter. Keep these videos out of every exercise and
+      score.
     introduces:
       letters:
       - Д
@@ -625,6 +649,9 @@ lessons:
     - V-456
     - V-457
     - V-458
+    - V-500
+    - V-501
+    - V-502
     practice:
     - a1
     needs: []
@@ -795,6 +822,12 @@ lessons:
     use: Supply the spelling cue in its numbered notebook row.
   - evidence: V-474
     use: Supply the spelling cue in its numbered notebook row.
+  - evidence: V-500
+    use: Optional link beside Д д. Anna Ohoiko models its pronunciation.
+  - evidence: V-501
+    use: Optional link beside Б б. Anna Ohoiko models its pronunciation.
+  - evidence: V-502
+    use: Optional link beside З з. Anna Ohoiko models its pronunciation.
   practice:
     vocabulary: core
     stress: []
@@ -839,7 +872,8 @@ lessons:
     teach: Play the three consonants before showing their shapes. Ground the bread label in the primer's Х
       model. Use the pumpkin label once to show the initial sound. Show the difference between the
       familiar coffee label and the crow example through the sounds and written forms. Give the crow and
-      pumpkin meanings with the models.
+      pumpkin meanings with the models. Offer Anna Ohoiko’s optional pronunciation link beside each new
+      printed letter. Keep these videos out of every exercise and score.
     introduces:
       letters:
       - Г
@@ -861,6 +895,9 @@ lessons:
     - V-472
     - V-480
     - V-479
+    - V-503
+    - V-504
+    - V-505
     practice:
     - a1
     needs: []
@@ -1082,6 +1119,12 @@ lessons:
     use: Supply the spelling cue in its numbered notebook row.
   - evidence: V-475
     use: Supply the spelling cue in its numbered notebook row.
+  - evidence: V-503
+    use: Optional link beside Г г. Anna Ohoiko models its pronunciation.
+  - evidence: V-504
+    use: Optional link beside Ґ ґ. Anna Ohoiko models its pronunciation.
+  - evidence: V-505
+    use: Optional link beside Х х. Anna Ohoiko models its pronunciation.
   practice:
     vocabulary: core
     stress: []
@@ -1124,7 +1167,9 @@ lessons:
   - id: s1
     kind: teach
     teach: Show each capital and small letter pair. Point to a shape as its credited recording plays and
-      trace it. Use the next step for the first blended reading of the three labels.
+      trace it. Use the next step for the first blended reading of the three labels. Offer Anna Ohoiko’s
+      optional pronunciation link beside each new printed letter. Keep these videos out of every exercise
+      and score.
     introduces:
       letters:
       - Ф
@@ -1140,6 +1185,9 @@ lessons:
     - V-462
     - V-463
     - V-464
+    - V-506
+    - V-507
+    - V-508
     practice:
     - a1
     needs: []
@@ -1304,6 +1352,12 @@ lessons:
     use: Supply the spelling cue in its numbered notebook row.
   - evidence: V-492
     use: Supply the spelling cue in its numbered notebook row.
+  - evidence: V-506
+    use: Optional link beside Ф ф. Anna Ohoiko models its pronunciation.
+  - evidence: V-507
+    use: Optional link beside Ц ц. Anna Ohoiko models its pronunciation.
+  - evidence: V-508
+    use: Optional link beside Ж ж. Anna Ohoiko models its pronunciation.
   practice:
     vocabulary: core
     stress: []
@@ -1345,7 +1399,9 @@ lessons:
   - id: s1
     kind: teach
     teach: Read each of the three capital and small letter pairs and trace them. Play the credited letter
-      models as optional examples. Use the next step to read the full pen, board and rain labels.
+      models as optional examples. Use the next step to read the full pen, board and rain labels. Offer
+      Anna Ohoiko’s optional pronunciation link beside each new printed letter. Keep these videos out of
+      every exercise and score.
     introduces:
       letters:
       - Ч
@@ -1362,6 +1418,9 @@ lessons:
     - V-465
     - V-466
     - V-467
+    - V-509
+    - V-510
+    - V-511
     practice:
     - a1
     needs: []
@@ -1540,6 +1599,12 @@ lessons:
     use: Supply the spelling cue in its numbered notebook row.
   - evidence: V-477
     use: Supply the spelling cue in its numbered notebook row.
+  - evidence: V-509
+    use: Optional link beside Ч ч. Anna Ohoiko models its pronunciation.
+  - evidence: V-510
+    use: Optional link beside Ш ш. Anna Ohoiko models its pronunciation.
+  - evidence: V-511
+    use: Optional link beside Щ щ. Anna Ohoiko models its pronunciation.
   practice:
     vocabulary: core
     stress: []
@@ -1587,7 +1652,9 @@ lessons:
     kind: teach
     teach: Use the pronoun, tea and backpack recordings and the printed models to locate the new letters
       at the start, end and inside a word. Use the primer's Ю model to show the contrast between a word
-      start and after a consonant. Keep this explanation tied to the attested models.
+      start and after a consonant. Keep this explanation tied to the attested models. Offer Anna Ohoiko’s
+      optional pronunciation link beside each new printed letter. Keep these videos out of every exercise
+      and score.
     introduces:
       letters:
       - Й
@@ -1604,6 +1671,9 @@ lessons:
     - V-469
     - V-470
     - T-045
+    - V-512
+    - V-513
+    - V-514
     practice:
     - a1
     needs: []
@@ -1776,6 +1846,12 @@ lessons:
     use: Supply the spelling cue in its numbered notebook row.
   - evidence: V-486
     use: Supply the spelling cue in its numbered notebook row.
+  - evidence: V-512
+    use: Optional link beside Й й. Anna Ohoiko models its pronunciation.
+  - evidence: V-513
+    use: Optional link beside Я я. Anna Ohoiko models its pronunciation.
+  - evidence: V-514
+    use: Optional link beside Ю ю. Anna Ohoiko models its pronunciation.
   practice:
     vocabulary: core
     stress: []

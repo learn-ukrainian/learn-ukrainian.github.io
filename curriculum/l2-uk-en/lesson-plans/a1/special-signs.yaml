@@ -2,6 +2,7 @@ arc_ref:
   level: a1
   position: 3
 changelog:
+- '21.0 (2026-12-09), #8397: Restore Anna Ohoiko’s optional video links for the letters this module introduces.'
 - '20.0 (2026-12-09), #8397: Keep the worked soft endings within the familiar labels and recover the sign independently
   in the daytime greeting.'
 - '19.0 (2026-12-09), #8397: Show why the hard consonant stays separate in the two apostrophe words, then let
@@ -55,7 +56,7 @@ connects_to:
 - reading-ukrainian
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/special-signs.yaml
-  sha256: e298f8428f4d68744d94b70683282527d3250130beadf42818299acae989fdd0
+  sha256: a5d1a59a3fe50ca82fd6acc7511b6019acbdbd071a83b9c6d1dcdd0a6c5242e4
 focus: Hear the letter models and use the soft sign and apostrophe to read and write short labels.
 lessons:
 - activities:
@@ -161,6 +162,8 @@ lessons:
     - V-301
     - V-302
     - T-002
+    - V-010
+    - V-008
     id: s1
     introduces:
       grammar: []
@@ -177,7 +180,9 @@ lessons:
       from each printed example, with the credited alphabet recordings optional. Compare Є with Е in the
       alphabet print model and trace both forms. Set Ї beside І and point to the two dots on Ї. Keep these
       letter pairs visible on the worked cards. Point to ї after а in Україна on the printed alphabet
-      example. Compare its two sounds there with the two sounds at the beginning of їжа.
+      example. Compare its two sounds there with the two sounds at the beginning of їжа. Offer Anna
+      Ohoiko’s optional pronunciation link beside each new printed letter. Keep these videos out of every
+      exercise and score.
     uses:
       grammar: []
       vocabulary: []
@@ -223,6 +228,10 @@ lessons:
     use: Echo the word for food and follow its opening in print.
   - evidence: V-317
     use: Listen to the complete colour word after reading it.
+  - evidence: V-010
+    use: Optional link beside Є є. Anna Ohoiko models its pronunciation.
+  - evidence: V-008
+    use: Optional link beside Ї ї. Anna Ohoiko models its pronunciation.
 - activities:
   - focus: Use the two model recordings in the lesson. Point to each written label as you hear its ending
       in the worked comparison. Compare what changes at the end.
@@ -338,7 +347,8 @@ lessons:
       that already ends with a vowel. Leave its gap empty. Keep the two choices available for each later
       card. Compare the soft н in the earlier colour word with the soft final н in the day label. In the
       colour word, є shows the soft consonant and the vowel [е]. In the day label, ь shows the soft
-      consonant at the end and adds no sound.
+      consonant at the end and adds no sound. Offer Anna Ohoiko’s optional pronunciation link beside each
+      new printed letter. Keep these videos out of every exercise and score.
     uses:
       grammar: []
       vocabulary:
@@ -354,7 +364,7 @@ lessons:
   - evidence: V-306
     use: Hear the softer final consonant in the animal example and find the sign in print.
   - evidence: V-001
-    use: Optional Resources. Hear Ukrainian Lessons model the soft sign.
+    use: Optional link beside Ь ь. Anna Ohoiko models its pronunciation.
 - activities:
   - focus: Read and listen to the ball and backpack models. Point to the apostrophe in the first label and
       the connected letters in the second. Compare the two printed words after playing them.
@@ -563,4 +573,4 @@ sequence: 3
 slug: special-signs
 subtitle: Read Є and Ї, the soft sign and the apostrophe
 title: Read letters and spelling signs
-version: '20.0'
+version: '21.0'

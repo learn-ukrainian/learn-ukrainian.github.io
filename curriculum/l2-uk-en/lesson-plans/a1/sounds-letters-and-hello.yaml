@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 1
 slug: sounds-letters-and-hello
-version: '45.0'
+version: '46.0'
 title: Ukrainian sounds and first greetings
 subtitle: Everyday greetings, three sets of letters, and short labels
 focus: A first spoken exchange, the first nine letters, a name exchange, and short labels.
@@ -22,6 +22,7 @@ overview_en: Hear greetings for morning, daytime and evening, a friendly check-i
   Match А, М, О, Т, К, Л, И, І and П to their sounds. Read the labels for mom, dad, milk and cat. Compare the
   cat and whale recordings to hear the middle vowels. Ask someone their name and give your own.
 changelog:
+- '46.0 (2026-12-09), #8397: Restore Anna Ohoiko’s optional video links for the letters this module introduces.'
 - 45.0 (2026-12-08) binds whole greetings, varies letter and word practice, and gives the recap a real labelling
   task.
 - 44.0 (2026-12-08) aligns the plan with the rendered listening cues and recap, and names the taught inventory.
@@ -90,7 +91,7 @@ arc_ref:
   position: 1
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml
-  sha256: 6c29b17edb3a2ebcbb4cf99ba03ef0541bdb2ea4e177610a3d36ae276441c25e
+  sha256: 456b72e33c763d7d025c726d88dfde0a85df9efa1af78c1045e963a8bc81d2bf
 lessons:
 - n: 1
   slug: say-hi-and-check-in
@@ -353,8 +354,10 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Play the three letter models. Teach the capital and small shapes and how to say each sound. Use only these
-      three letters in all syllables and prompts. An example in the alphabet audio can be heard without its spelling.
+    teach: Play the three letter models. Teach the capital and small shapes and how to say each sound. Use
+      only these three letters in all syllables and prompts. An example in the alphabet audio can be heard
+      without its spelling. Offer Anna Ohoiko’s optional pronunciation link beside each new printed
+      letter. Keep these videos out of every exercise and score.
     introduces:
       letters:
       - А
@@ -370,6 +373,9 @@ lessons:
     - V-121
     - V-124
     - V-127
+    - V-146
+    - V-147
+    - V-148
     practice:
     - a1
     - a2
@@ -552,6 +558,16 @@ lessons:
     use: Play the isolated vowel and let learners copy both cases.
   - evidence: V-139
     use: Model the two syllables and the stressed first syllable.
+  - evidence: V-146
+    use: Optional link beside А а. Anna Ohoiko models its pronunciation.
+  - evidence: V-147
+    use: Optional link beside М м. Anna Ohoiko models its pronunciation.
+  - evidence: V-148
+    use: Optional link beside О о. Anna Ohoiko models its pronunciation.
+  - evidence: V-149
+    use: Optional overview of the whole alphabet.
+  - evidence: V-150
+    use: Optional playlist for the whole alphabet.
   practice:
     vocabulary: core
     stress: []
@@ -586,11 +602,13 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: After each letter name, isolate the first consonant of the example word. Teach both cases before combining
-      any new letter with a vowel. Use the tongue-contact cue for the first letter. Point out the soft first consonant
-      in the third recording's example word and contrast it with the hard consonant in the milk model later. Before
-      blending, use the primer to distinguish the two earlier open vowel sounds from the four consonants taught
-      so far. Let the learner try each kind of sound after the examples.
+    teach: After each letter name, isolate the first consonant of the example word. Teach both cases
+      before combining any new letter with a vowel. Use the tongue-contact cue for the first letter. Point
+      out the soft first consonant in the third recording's example word and contrast it with the hard
+      consonant in the milk model later. Before blending, use the primer to distinguish the two earlier
+      open vowel sounds from the four consonants taught so far. Let the learner try each kind of sound
+      after the examples. Offer Anna Ohoiko’s optional pronunciation link beside each new printed letter.
+      Keep these videos out of every exercise and score.
     introduces:
       letters:
       - Т
@@ -608,6 +626,9 @@ lessons:
     - V-128
     - V-137
     - V-138
+    - V-151
+    - V-152
+    - V-153
     practice:
     - a1
     - a2
@@ -811,6 +832,12 @@ lessons:
     use: Model the first strong beat.
   - evidence: V-141
     use: Model the last strong beat and the whole word.
+  - evidence: V-151
+    use: Optional link beside Т т. Anna Ohoiko models its pronunciation.
+  - evidence: V-152
+    use: Optional link beside К к. Anna Ohoiko models its pronunciation.
+  - evidence: V-153
+    use: Optional link beside Л л. Anna Ohoiko models its pronunciation.
   practice:
     vocabulary: core
     stress: []
@@ -846,9 +873,10 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Teach the two vowel forms and the consonant form with their recorded models and copying cues. Listen
-      for the stressed second syllable of the alphabet example for the first vowel. Leave the example words off
-      the page.
+    teach: Teach the two vowel forms and the consonant form with their recorded models and copying cues.
+      Listen for the stressed second syllable of the alphabet example for the first vowel. Leave the
+      example words off the page. Offer Anna Ohoiko’s optional pronunciation link beside each new printed
+      letter. Keep these videos out of every exercise and score.
     introduces:
       letters:
       - И
@@ -864,6 +892,9 @@ lessons:
     - V-126
     - V-122
     - V-131
+    - V-154
+    - V-155
+    - V-156
     practice:
     - a1
     needs: []
@@ -1057,6 +1088,12 @@ lessons:
     use: Model the word for cat with its middle vowel.
   - evidence: V-143
     use: Model the word for whale with its contrasting middle vowel.
+  - evidence: V-154
+    use: Optional link beside И и. Anna Ohoiko models its pronunciation.
+  - evidence: V-155
+    use: Optional link beside І і. Anna Ohoiko models its pronunciation.
+  - evidence: V-156
+    use: Optional link beside П п. Anna Ohoiko models its pronunciation.
   practice:
     vocabulary: core
     stress: []
