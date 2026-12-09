@@ -175,6 +175,9 @@ For each activity declared in the plan, format items strictly according to these
 {% endif %}
 {% for act_type, shape in activity_item_shapes.items() %}
 ### Type `{{ act_type }}`
+{% if act_type == "translate" %}
+When the plan calls for written production and the schema permits a standalone answer, give each item a `source` cue, the complete model `answer`, and an `explanation`. Omit `options` and `option_why`. Use `alternatives` only for complete answers that also fit the cue. The learner writes before Check reveals the answer and explanation. Include the intended end marks in the answer and alternatives because punctuation counts.
+{% endif %}
 - **Required Properties**: {{ shape.required | join(', ') }}
 - **Properties**:
 {% for prop_name, prop_spec in shape.properties.items() %}

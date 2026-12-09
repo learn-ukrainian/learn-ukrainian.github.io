@@ -295,9 +295,16 @@ describe('Translate wrapper', () => {
     expect(screen.getByText('Choose the best translation')).toBeInTheDocument();
   });
 
-  test('wrapper correctly passes correct:true through to TranslateItem (end-to-end)', async () => {
+  test('wrapper keeps choice scoring and hides the written model until Check', async () => {
     const user = userEvent.setup();
-    const { container } = render(<Translate questions={questions} />);
+    const writtenQuestion = {
+      source: 'Ask for the name.',
+      answer: 'Ваше і́м’я?',
+      alternatives: ['Як вас звати?'],
+      explanation: 'End the question with a question mark.',
+    };
+    const legacyQuestion = { source: 'Legacy empty options', options: [] };
+    const { container } = render(<Translate questions={[...questions, writtenQuestion, legacyQuestion]} />);
 
     const items = [...container.querySelectorAll<HTMLElement>('[data-activity="translate-item"]')];
     const firstItem = items[0];
@@ -307,6 +314,39 @@ describe('Translate wrapper', () => {
     const fb = firstItem.querySelector('[data-activity="translate-feedback"]');
     expect(fb).toBeInTheDocument();
     expect(fb!.getAttribute('data-correct')).toBe('true');
+
+    const written = within(items[2]);
+    const field = written.getByRole('textbox', { name: 'Your answer' });
+    const check = written.getByRole('button', { name: 'Check' });
+    expect(field).toHaveAccessibleDescription(writtenQuestion.source);
+    expect(check).toBeDisabled();
+    expect(written.queryByText(writtenQuestion.answer)).not.toBeInTheDocument();
+    expect(written.queryByText(writtenQuestion.alternatives[0], { exact: false })).not.toBeInTheDocument();
+    expect(written.queryByText(writtenQuestion.explanation)).not.toBeInTheDocument();
+    expect(written.queryByRole('status')).not.toBeInTheDocument();
+
+    await user.type(field, "  ВАШЕ ІМ'Я  ");
+    expect(written.queryByText(writtenQuestion.answer)).not.toBeInTheDocument();
+    await user.click(check);
+    expect(written.getByRole('status')).toHaveAttribute('data-correct', 'false');
+    expect(written.getByText(writtenQuestion.answer)).toBeVisible();
+    expect(written.getByText(writtenQuestion.explanation)).toBeVisible();
+
+    await user.click(written.getByRole('button', { name: 'Try Again' }));
+    expect(field).toHaveValue('');
+    expect(written.queryByText(writtenQuestion.answer)).not.toBeInTheDocument();
+    await user.type(field, "  ВАШЕ ІМ'Я?  ");
+    await user.click(check);
+    expect(written.getByRole('status')).toHaveAttribute('data-correct', 'true');
+    expect(written.getByText(writtenQuestion.answer)).toBeVisible();
+
+    await user.click(written.getByRole('button', { name: 'Try Again' }));
+    await user.type(field, writtenQuestion.alternatives[0]);
+    await user.click(check);
+    expect(written.getByRole('status')).toHaveAttribute('data-correct', 'true');
+
+    expect(within(items[3]).queryByRole('textbox')).not.toBeInTheDocument();
+    expect(within(items[3]).getByRole('button', { name: '' })).toBeVisible();
   });
 
   test('renders children when no questions prop is passed', () => {

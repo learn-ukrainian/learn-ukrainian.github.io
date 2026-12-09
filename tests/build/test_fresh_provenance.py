@@ -12,6 +12,7 @@ from jsonschema import Draft7Validator, Draft202012Validator
 
 from scripts.build.fresh import assemble, runner
 from scripts.build.fresh.assemble import get_provenance_validator
+from scripts.build.fresh.learner_record_ids import component_props_from_jsx
 from scripts.curriculum.evidence import lock
 from scripts.curriculum.resolver import receipts
 from scripts.curriculum.resolver.inputs import ResolverError
@@ -1401,7 +1402,7 @@ def test_every_a1_inventory_type_locates_its_emitted_unit_blocks(activity_type):
     activities, pieces = assemble.apply_stress_to_activities(
         draft["activities"], expanded, lambda match: match.group(0), activity_types={"a1": activity_type}
     )
-    parser = ActivityParser()
+    parser = ActivityParser(typed_translate=True)
     parsed = parser._parse_activity({**activities[0], "type": activity_type})
     located = assemble.locate_units_in_component_props(
         expanded, pieces, {"a1": parsed}, {"a1": [parser._activity_to_mdx(parsed)]}, spans=prov["spans"]
@@ -1614,27 +1615,46 @@ def test_live_runner_quiz_string_answer_key_follows_unstressed_option(
     assert '{"text": "слово", "correct": true}, {"text": "слова", "correct": false}' in mdx
 
 
-def test_live_runner_translate_without_options_answer_is_the_single_page_option(
+def test_live_runner_written_translate_carries_answer_and_alternatives_as_page_fields(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    # No choices: the answer is text (a resolved, stressed unit) and the Translate component
-    # receives it as its one correct option, where the unit is located.
+    # Written models are resolved, stressed and located in standalone page fields.
     draft, plan, pack, words = _fixture()
     plan["lessons"][0]["steps"][0]["practice"] = ["a5"]
     plan["lessons"][0]["activities"] = [{"id": "a5", "type": "translate", "placement": "inline", "focus": "Trans"}]
     draft["steps"][0]["blocks"].append({"kind": "activity", "ref": "a5"})
     draft["activities"] = [
-        {"id": "a5", "instruction": "Trans", "items": [{"source": "word", "answer": "слово", "explanation": "E"}]}
+        {
+            "id": "a5", "instruction": "Trans",
+            "items": [{"source": "word", "answer": "слово.", "alternatives": [" слово! "], "explanation": "E"}],
+        }
     ]
     validate_fixture_plan(plan)
     validate_fixture_draft(draft)
     report, state, _ = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)
     assert report["passed"] is True, report
     prov_doc = yaml.safe_load((state / "lesson-1.provenance.yaml").read_text(encoding="utf-8"))
-    answer = _spans_by_unit(prov_doc)[("urok", "s1", "a5", 0, "answer")]
-    assert [(s["text"], s["role"]) for s in answer] == [("сло́во", "item_answer")]
+    spans = _spans_by_unit(prov_doc)
+    assert [(s["text"], s["role"]) for s in spans[("urok", "s1", "a5", 0, "answer")]] == [("сло́во.", "item_answer")]
+    assert [(s["text"], s["role"]) for s in spans[("urok", "s1", "a5", 0, "alternative_0")]] == [
+        ("сло́во!", "item_answer")
+    ]
     mdx = (tmp_path / "site" / "1.mdx").read_text(encoding="utf-8")
-    assert '"options": [{"text": "сло́во", "correct": true}]' in mdx
+    component = next(line for line in mdx.splitlines() if line.startswith("<Translate "))
+    (question,) = component_props_from_jsx(component)["questions"]
+    assert question["source"] == "word"
+    assert question["answer"] == "сло́во."
+    assert question["alternatives"] == ["сло́во!"]
+    assert question["explanation"] == "E"
+    assert "options" not in question
+
+    invalid_item = draft["activities"][0]["items"][0]
+    invalid_item["answer"] = " "
+    check, _ = runner.check_4_activities(draft, plan["lessons"][0], words, pack, level="a1")
+    assert check["code"] == "answer_key_missing"
+    invalid_item.update(answer="слово.", alternatives=[" "])
+    check, _ = runner.check_4_activities(draft, plan["lessons"][0], words, pack, level="a1")
+    assert check["code"] == "translate_alternative_blank"
 
 
 def _image_to_letter_fixture() -> tuple[dict, dict, dict, dict]:
