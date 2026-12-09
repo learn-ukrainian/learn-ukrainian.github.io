@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 1
 slug: sounds-letters-and-hello
-version: '48.0'
+version: '49.0'
 title: Ukrainian sounds and first greetings
 subtitle: Everyday greetings, three sets of letters, and short labels
 focus: A first spoken exchange, the first nine letters, a name exchange, and short labels.
@@ -22,6 +22,7 @@ overview_en: Hear greetings for morning, daytime and evening, a friendly check-i
   Match А, М, О, Т, К, Л, И, І and П to their sounds. Read the labels for mom, dad, milk and cat. Compare the
   cat and whale recordings to hear the middle vowels. Ask someone their name and give your own.
 changelog:
+- '49.0 (2026-12-09), #8397: Reveal the matching print after each guided sound choice and compare the two worked labels before the quiz, with CTO small-fix approval.'
 - '48.0 (2026-12-09), #8397: Compare letter sounds and middle vowels in guided practice before the printed choices.'
 - '47.0 (2026-12-09), #8397: Score choices from print and keep the recordings for guided practice.'
 - '46.0 (2026-12-09), #8397: Restore Anna Ohoiko’s optional video links for the letters this module introduces.'
@@ -309,7 +310,7 @@ lessons:
   slug: read-your-first-word
   title: Read your first word
   kind: teach
-  job: Match three recorded sounds to their letters in guided practice, then read and copy a whole word.
+  job: Match and write three letters in both cases, then read and copy a whole word. Use recordings as guided models.
   rationale: The first written word starts with two familiar beats. The new letters appear before any word is shown.
   inventory:
     grammar: []
@@ -448,9 +449,10 @@ lessons:
   - id: a5
     type: observe
     placement: workbook
-    focus: In each guided row, optionally play the recorded sound and point to the matching shape.
-      Show the correct letter as the print cue before any writing or Check. Say the letter and copy
-      both cases from print, then open Check to compare the handwritten pair. Practise reading the
+    focus: In each guided row, show the three candidate shapes. Play the recording if the learner
+      chooses audio, have them point to the shape for that sound, then reveal the matching print.
+      Give the same printed letter as the cue when the learner skips audio. Say the letter and copy
+      both cases from that print cue, then open Check to compare the handwritten pair. Practise reading the
       complete word in the next exercise.
     practice:
     - host:
@@ -697,9 +699,10 @@ lessons:
   - id: a5
     type: observe
     placement: workbook
-    focus: In each guided row, optionally play the recorded sound and point to the matching shape.
-      Show the correct letter as the print cue before any writing or Check. Say the letter and copy
-      both cases from print, then open Check to compare the handwritten pair. In the label exercise,
+    focus: In each guided row, show the three candidate shapes. Play the recording if the learner
+      chooses audio, have them point to the shape for that sound, then reveal the matching print.
+      Give the same printed letter as the cue when the learner skips audio. Say the letter and copy
+      both cases from that print cue, then open Check to compare the handwritten pair. In the label exercise,
       read and choose the printed label that fits a new scene.
     practice:
     - host:
@@ -857,11 +860,11 @@ lessons:
   - id: s2
     kind: teach
     teach: After introducing the new letters, model the cat and whale labels side by side and give
-      their meanings. Before the quiz, play each of the two credited recordings as a guided comparison.
-      Listen for the middle vowel, point to the label that fits, then show the matching printed label
-      next to the other one so learners can compare. Replay the same recording if helpful. Compare
-      the tongue position in the recordings, then write the cat label. Keep the quiz cues and options
-      visible in print, with optional recordings.
+      their meanings. Before the quiz, give the cat and whale picture cues from that model with
+      both printed labels available. Have the learner point to the label that fits each picture.
+      Show the worked matches after the choices and point to the different middle vowels in print.
+      Play the two credited recordings if helpful and compare the tongue position in the recordings.
+      Then write the cat label. Keep the quiz cues and options visible in print, with optional recordings.
     introduces:
       letters: []
       grammar: []

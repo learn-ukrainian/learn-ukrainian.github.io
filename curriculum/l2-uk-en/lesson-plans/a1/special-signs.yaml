@@ -2,6 +2,8 @@ arc_ref:
   level: a1
   position: 3
 changelog:
+- '23.0 (2026-12-09), #8397: Give the two recap label gaps the sound cues and letter pairs from the worked models, with CTO small-fix approval. Retire the unused generic audio entry
+  after the publisher blocked the automated link check.'
 - '22.0 (2026-12-09), #8397: Use English in the first two titles and the fixed recap cues.'
 - '21.0 (2026-12-09), #8397: Restore Anna Ohoiko’s optional video links for the letters this module introduces.'
 - '20.0 (2026-12-09), #8397: Keep the worked soft endings within the familiar labels and recover the sign independently
@@ -497,7 +499,9 @@ lessons:
       earlier colour word синє. Here є shows soft н plus one vowel [е]. Keep н and є together without an
       apostrophe. Read the unfamiliar backpack label as an extra example of soft р next to ю, with no
       apostrophe. The clips are optional. Put the ball label into the familiar printed frame Це м’яч.
-      Supply the sound cues in print for the later spelling work.
+      Supply the sound cues in print for the later spelling work. Prepare the two familiar recap
+      labels with one gap each. Use Ї and І on the food card, and є and е on the colour card. Keep
+      the answers for Check.
     uses:
       grammar: []
       vocabulary:
@@ -520,8 +524,9 @@ lessons:
         mother. Read the labels on the food shelf and the blue colour swatch. Finish the new picture tags
         and the daytime greeting.
       id: write-signs-on-shelf-labels
-      instruction_en: In the earlier food label, mark the letter at the start that has two dots. In the
-        colour word, mark its last letter. Make an independent spelling decision for each new picture tag
+      instruction_en: Use the printed y-ee sound cue to choose and mark the first letter of the food
+        label. Use the soft n plus eh cue to choose and mark the last letter of the colour word. Make
+        an independent spelling decision for each new picture tag
         and write its complete label. Use the printed hard consonant plus the y-a sound cue for the ball and
         number tags. Decide whether each sign is needed and where it goes. A card may use neither sign even if
         another already does. Write the ball label back in the familiar pointing frame and complete the
@@ -576,4 +581,4 @@ sequence: 3
 slug: special-signs
 subtitle: Read Є and Ї, the soft sign and the apostrophe
 title: Read letters and spelling signs
-version: '22.0'
+version: '23.0'

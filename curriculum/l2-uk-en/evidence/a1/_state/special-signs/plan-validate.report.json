@@ -119,14 +119,14 @@
   "inputs": {
     "curriculum/l2-uk-en/evidence/a1/_words.yaml": "3782812e5df1fa5d8469a4860d24479f86b6da431fc264c9a7e5dde16b253ea1",
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "5a4ba21042adc003feb63c7467a3cb2c429dd13240daecee581aa4e3afc4fe2e",
-    "curriculum/l2-uk-en/evidence/a1/special-signs.yaml": "a5d1a59a3fe50ca82fd6acc7511b6019acbdbd071a83b9c6d1dcdd0a6c5242e4",
-    "curriculum/l2-uk-en/evidence/a1/special-signs.yaml.lock": "2b19b25b5b7b0296bbc06457261be8d9fd0a073f322105037319c8d138ddd512",
+    "curriculum/l2-uk-en/evidence/a1/special-signs.yaml": "624f7650aaa8acbb9f1acea3a5e5f0174be0269c0aae4930db7dcf7d8f808d26",
+    "curriculum/l2-uk-en/evidence/a1/special-signs.yaml.lock": "11352d06b5dcee6c7a1ac8c74663eff9c373339d885a634af7623f439382c618",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "628c68ad0038e9560ccaf018211b4f7f7b90be34bb197c4b8fd95ac765675e93",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml": "3493b7d73b29a34dddb2e985c152f409f3ea1636964d6dd7ac42bb39bda436be",
     "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "2c8a17419826635776a86f566edd2e92eb54b8fa29b91b4066e21ab2fdffa17b",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "e3f2a3b8787c9834693ca488fc4d004454a22eaf12ba004fe20205927d4e5289",
-    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "69f9db7b2f952f458bf2f277b9188592674d2ebba3ee2c1b7f3c21015c999266",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "3da5b2b815dcec6bd6d6b38e4504d6b7815eb3cfd0071a4dcdd9544cb99183ad",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "6ae3ef40035a53a34b327c096c1bad4da02732e883a799d52f415b26ed15c3cf",
     "docs/epics/fresh-build-a1-arc.md": "6247ec792964a706b57060c6ed3987095862a9ee9f3c0c65057e3d0b619bf730",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "1c368d39cfb80f14c9f3ca1e0376066e955e15504de8f550bb74d33ceebe5742",
@@ -157,6 +157,12 @@
       "code": "title_quantities_not_parsed",
       "lesson": null,
       "message": "no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
+      "step": null
+    },
+    {
+      "code": "pending_promotion",
+      "lesson": null,
+      "message": "evidence_ref.sha256 is a5d1a59a3fe50ca82fd6acc7511b6019acbdbd071a83b9c6d1dcdd0a6c5242e4 and the provisional pack's sha256 is 624f7650aaa8acbb9f1acea3a5e5f0174be0269c0aae4930db7dcf7d8f808d26; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
       "step": null
     },
     {

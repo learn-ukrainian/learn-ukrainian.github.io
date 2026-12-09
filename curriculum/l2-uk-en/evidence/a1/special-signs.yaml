@@ -1853,8 +1853,8 @@ unsupported:
     tool: read-only source inspection
   status: resolved
 - claim: No confirmed free recording models both W-119 and W-120 as the intact T-001/X-001 hard/soft pair
-    required by lesson 1 s1/a1/a3/a5. V-001 has other example words and V-007 is generic hard/soft
-    support; the corpus occurrence resembling W-119 is a broken ASR boundary, not the intended noun.
+    required by lesson 1 s1/a1/a3/a5. V-001 has other example words and the older optional audio gives general hard/soft
+    examples; the corpus occurrence resembling W-119 is a broken ASR boundary, not the intended noun.
   id: U-003
   resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly
     permitted print conversion, not evidence that an audio recording exists.
@@ -2148,15 +2148,6 @@ videos:
     - W-076
   url: https://www.ukrainianlessons.com/episode2/
   use: Listen to the formal greeting excerpt and repeat the whole greeting.
-- channel: Ukrainian Lessons Podcast
-  checked:
-    content_type: text/html
-    date: '2026-10-02'
-    final_url: https://www.ukrainianlessons.com/episode15/
-    http_status: 200
-  id: V-007
-  url: https://www.ukrainianlessons.com/episode15/
-  use: Listen to the hard and soft consonant examples with your teacher.
 - channel: Anna Ohoiko · Ukrainian Lessons
   checked:
     http_status: 200

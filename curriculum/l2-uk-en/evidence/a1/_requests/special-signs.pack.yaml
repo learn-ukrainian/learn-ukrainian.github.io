@@ -686,7 +686,7 @@ unsupported:
     this content packet makes no engine edit. Rebuild with that merged engine before accepting Standard locator proof.'
 - id: U-003
   claim: No confirmed free recording models both W-119 and W-120 as the intact T-001/X-001 hard/soft pair required by lesson 1
-    s1/a1/a3/a5. V-001 has other example words and V-007 is generic hard/soft support; the corpus occurrence resembling W-119 is a
+    s1/a1/a3/a5. V-001 has other example words and the older optional audio gives general hard/soft examples; the corpus occurrence resembling W-119 is a
     broken ASR boundary, not the intended noun.
   searches:
   - tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript corpus scan
@@ -863,10 +863,6 @@ videos:
     - W-075
     - W-076
     segment: 04:35–04:39
-- id: V-007
-  url: https://www.ukrainianlessons.com/episode15/
-  channel: Ukrainian Lessons Podcast
-  use: 'Listen to the hard and soft consonant examples with your teacher.'
 - id: V-008
   url: https://www.youtube.com/watch?v=UcjdjQXhAY8
   channel: Ukrainian Lessons
