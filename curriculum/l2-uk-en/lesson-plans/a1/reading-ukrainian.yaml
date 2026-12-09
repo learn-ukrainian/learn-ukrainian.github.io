@@ -3,7 +3,7 @@ module: reading-ukrainian
 level: a1
 sequence: 2
 slug: reading-ukrainian
-version: '38.0'
+version: '39.0'
 title: Read more Ukrainian letters
 subtitle: Seven sets of letters and a reading recap
 focus: Match capital and small letters, read short labels one syllable at a time, and read familiar
@@ -19,6 +19,7 @@ prerequisites:
 - sounds-letters-and-hello
 register: neutral
 changelog:
+- '39.0 (2026-12-09), #8397: Supply two traditional given names for the printed first-meeting cards.'
 - '38.0 (2026-12-09), #8397: Restore Anna Ohoiko’s optional video links for the letters this module introduces.'
 - '37.0 (2026-12-09), #8397: Keep syllable sources with the workbook, read a complete word with the new letter
   at its end, and rotate the printed workbook operations.'
@@ -1867,6 +1868,10 @@ lessons:
     vocabulary:
       core: []
       incidental:
+      - lemma: Іван
+        evidence: W-093
+      - lemma: Марія
+        evidence: W-141
       - lemma: кава
         evidence: W-151
       - lemma: весна
@@ -1928,7 +1933,8 @@ lessons:
     - a4
     needs: []
     teach: Read the greeting and model the name question and reply as two printed lines. Show the morning
-      and evening greetings and farewell as complete lines. Work one printed name exchange. Recall the
+      and evening greetings and farewell as complete lines. Use the name from W-093 in the worked
+      printed reply. Put the name from W-141 on the independent evening card. Recall the
       one-vowel-per-syllable model with a familiar label before applying it to different labels.
   - id: s2
     kind: recap

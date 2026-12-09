@@ -2,6 +2,7 @@ arc_ref:
   level: a1
   position: 3
 changelog:
+- '22.0 (2026-12-09), #8397: Use English in the first two titles and the fixed recap cues.'
 - '21.0 (2026-12-09), #8397: Restore Anna Ohoiko’s optional video links for the letters this module introduces.'
 - '20.0 (2026-12-09), #8397: Keep the worked soft endings within the familiar labels and recover the sign independently
   in the daytime greeting.'
@@ -218,7 +219,7 @@ lessons:
       grammar: []
       vocabulary:
       - W-286
-  title: Read Є and Ї
+  title: Read two new vowel letters
   videos:
   - evidence: V-301
     use: Hear the name of Є and its alphabet example.
@@ -357,7 +358,7 @@ lessons:
       - W-081
       - W-323
       - W-203
-  title: Read a soft ending with Ь
+  title: Read a soft ending
   videos:
   - evidence: V-305
     use: Hear the harder final consonant in the rice label and compare it with your reading.
@@ -521,19 +522,21 @@ lessons:
       id: write-signs-on-shelf-labels
       instruction_en: In the earlier food label, mark the letter at the start that has two dots. In the
         colour word, mark its last letter. Make an independent spelling decision for each new picture tag
-        and write its complete label. Use the printed hard consonant plus [йа] cue for the ball and number
-        tags. Decide whether each sign is needed and where it goes. A card may use neither sign even if
+        and write its complete label. Use the printed hard consonant plus the y-a sound cue for the ball and
+        number tags. Decide whether each sign is needed and where it goes. A card may use neither sign even if
         another already does. Write the ball label back in the familiar pointing frame and complete the
         daytime greeting with its last letter before opening Check.
       learner_reads: []
       response_mode: written
       success_criteria_en:
-      - The food label starts with Ї and the colour word ends in є.
-      - The ball tag separates hard м from [йа] with an apostrophe and has no final ь. The pointing line
-        identifies its picture.
-      - The five tag separates hard п from [йа] with an apostrophe and ends in ь.
+      - The food label starts with the two-dot vowel letter, and the colour word keeps the final letter
+        from the colour model.
+      - The ball tag puts an apostrophe after the hard m sound and before the y-a sound. It has no final
+        soft sign. The pointing line identifies its picture.
+      - The five tag puts an apostrophe after the hard p sound and before the y-a sound. It ends in the
+        soft sign.
       - The mother and father tags end in their ordinary vowels.
-      - The daytime greeting ends in ь.
+      - The daytime greeting ends in the soft sign.
     uses:
       grammar: []
       vocabulary:
@@ -573,4 +576,4 @@ sequence: 3
 slug: special-signs
 subtitle: Read Є and Ї, the soft sign and the apostrophe
 title: Read letters and spelling signs
-version: '21.0'
+version: '22.0'

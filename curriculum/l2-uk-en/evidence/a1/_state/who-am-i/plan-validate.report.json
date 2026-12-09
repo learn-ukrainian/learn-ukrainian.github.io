@@ -143,11 +143,11 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "628c68ad0038e9560ccaf018211b4f7f7b90be34bb197c4b8fd95ac765675e93",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml": "ebab8e87dd2d8b4170c1d657c7d1adb1a98b2134009b035320ec1bdb59d176da",
-    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "8c36406760e14fc761724e11dd6408df15f72e19ebc4bae4a24d1c9b3c426869",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "2c5e5f20cdd527858cc58ba1749a0b9914ebe6ee87d631fde83ceb29650e127c",
-    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "595605d1e17824a88fc76bedcdb0b8539feb432bd6f0f9b47cce46384c71e74e",
-    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "09aa7cbf7fc38b670a1995a3ba27192aaed522b744c745466630c8892b7529a9",
-    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "38fe03617561e9e35db8a1bd4bb916207c22c8c070a0c5f1d08ca6dc6da08e48",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "2c8a17419826635776a86f566edd2e92eb54b8fa29b91b4066e21ab2fdffa17b",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "e3f2a3b8787c9834693ca488fc4d004454a22eaf12ba004fe20205927d4e5289",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "69f9db7b2f952f458bf2f277b9188592674d2ebba3ee2c1b7f3c21015c999266",
+    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "f65c3259bb54ea9c740bafbd69908484cba8b8bf7447270872d0b852d791bf1f",
+    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "426182915d7a39743876c1a58db256a5ef15050ee77edc6c23c4aa187df17d10",
     "docs/epics/fresh-build-a1-arc.md": "6247ec792964a706b57060c6ed3987095862a9ee9f3c0c65057e3d0b619bf730",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "1c368d39cfb80f14c9f3ca1e0376066e955e15504de8f550bb74d33ceebe5742",
@@ -247,12 +247,6 @@
       "lesson": null,
       "message": "8 of 21 core records of earlier positions appear in no recycled list of this module: W-076 'день' (position 3), W-121 'їжа' (position 3), W-126 'синій' (position 3), W-139 \"м'яч\" (position 3), W-177 'рис' (position 3), W-203 'кіт' (position 1), W-283 \"п'ять\" (position 3), W-323 'молоко' (position 1) (#9487 C6)",
       "step": null
-    },
-    {
-      "code": "recap_task_quoted_ukrainian",
-      "lesson": 4,
-      "message": "Quoted Ukrainian ['Ім’я']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
-      "step": "s2"
     },
     {
       "code": "a1_reference_word_missing",

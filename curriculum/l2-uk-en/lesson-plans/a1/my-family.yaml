@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 6
 slug: my-family
-version: '22.0'
+version: '23.0'
 title: Read and write family captions
 subtitle: Family labels, whole captions and a short sibling exchange
 overview_en: Read family labels on a photo. Use whole captions such as мій тато and твоя сестра. Ask a
@@ -21,6 +21,7 @@ prerequisites:
 - who-am-i
 register: Ukrainian-first examples with short English scenario cues and glosses where they help.
 changelog:
+- '23.0 (2026-12-09), #8397: Contrast the fixed possession exchange with the worked photo question.'
 - '21.0 (2026-12-09), #8397: Name the listener on photo cards and use the taught pointing and possessive frames
   for a short sibling exchange.'
 - '20.0 (2026-12-09), #8397: Model family words in an adult photo, choose whole captions by viewpoint, and write
@@ -368,8 +369,8 @@ lessons:
   slug: ask-about-siblings
   title: Ask if it is someone’s sibling
   kind: teach
-  job: Ask about a brother or sister in a photo, answer from the supplied relationship and ask the same
-    question about a different photo.
+  job: Compare asking whether someone has a brother with asking who is in a photo. Answer and return
+    the photo question using the supplied relationships.
   rationale: Build the sibling question from the familiar written pointing and possessive patterns. Show
     both possible replies before a fresh exchange.
   inventory:
@@ -384,7 +385,9 @@ lessons:
         lemma: ні
         forms:
         - part
-      incidental: []
+      incidental:
+      - evidence: W-301
+        lemma: У мене є...
       recycled:
       - W-239
       - W-206
@@ -406,7 +409,11 @@ lessons:
       returning either question by pointing to a different photo while the speaker and listener switch.
       Before the recap, show a card marked as Nina’s father. Nina says Це мій тато. to Ivan. On the same
       card, Ivan says Це твій тато. to Nina. Name each speaker and listener above the whole caption,
-      and keep the full stop in both captions.
+      and keep the full stop in both captions. Next, show one printed contrast from T-314 and T-309.
+      Read У тебе є брат? and the answer Так, у мене є брат. Explain that this asks whether the
+      classmate has a brother. The earlier photo question asks whether the pictured person is their
+      brother. Bind the affirmative opening to W-301. Give the meaning of the whole new exchange and
+      read it together once before the recap.
     introduces:
       grammar: []
       letters: []
@@ -428,6 +435,8 @@ lessons:
     - T-308
     - T-312
     - T-313
+    - T-309
+    - T-314
     - V-351
     - V-353
     practice:

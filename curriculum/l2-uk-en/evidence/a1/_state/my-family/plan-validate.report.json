@@ -112,17 +112,17 @@
   "inputs": {
     "curriculum/l2-uk-en/evidence/a1/_words.yaml": "3782812e5df1fa5d8469a4860d24479f86b6da431fc264c9a7e5dde16b253ea1",
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "5a4ba21042adc003feb63c7467a3cb2c429dd13240daecee581aa4e3afc4fe2e",
-    "curriculum/l2-uk-en/evidence/a1/my-family.yaml": "f7eccc8a3a7e6045dc5810d5c0ec2695802bee1eb250aadce621bf805999667d",
-    "curriculum/l2-uk-en/evidence/a1/my-family.yaml.lock": "45dced410ef6a6c2f96529edf139f8ad82e61fe2baf90e139b6dd1b80be47adb",
+    "curriculum/l2-uk-en/evidence/a1/my-family.yaml": "f88ca53e1a5044b0b55baee15153a81ec1b4c301c2931376ed3e766ed477d51e",
+    "curriculum/l2-uk-en/evidence/a1/my-family.yaml.lock": "7f30572449894580a7817fbf2928f4b8de76e239b2ccfdb0c920343be8117f47",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "628c68ad0038e9560ccaf018211b4f7f7b90be34bb197c4b8fd95ac765675e93",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/my-family.yaml": "491b0118ecf7a67ea2620a96ec3220433e5f176facee1828015f52203f1912ca",
-    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "0856f4653fdb1a0334a9efdca08332aac5874d496ff4701f7068ce70c87dc249",
-    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "8c36406760e14fc761724e11dd6408df15f72e19ebc4bae4a24d1c9b3c426869",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "2c5e5f20cdd527858cc58ba1749a0b9914ebe6ee87d631fde83ceb29650e127c",
-    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "595605d1e17824a88fc76bedcdb0b8539feb432bd6f0f9b47cce46384c71e74e",
-    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "09aa7cbf7fc38b670a1995a3ba27192aaed522b744c745466630c8892b7529a9",
-    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "38fe03617561e9e35db8a1bd4bb916207c22c8c070a0c5f1d08ca6dc6da08e48",
+    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "ad715dac24b0fbae0d6950ba38bd2aedd3091e8966de907e42c0f89f28e8e594",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "2c8a17419826635776a86f566edd2e92eb54b8fa29b91b4066e21ab2fdffa17b",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "e3f2a3b8787c9834693ca488fc4d004454a22eaf12ba004fe20205927d4e5289",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "69f9db7b2f952f458bf2f277b9188592674d2ebba3ee2c1b7f3c21015c999266",
+    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "f65c3259bb54ea9c740bafbd69908484cba8b8bf7447270872d0b852d791bf1f",
+    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "426182915d7a39743876c1a58db256a5ef15050ee77edc6c23c4aa187df17d10",
     "docs/epics/fresh-build-a1-arc.md": "6247ec792964a706b57060c6ed3987095862a9ee9f3c0c65057e3d0b619bf730",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "1c368d39cfb80f14c9f3ca1e0376066e955e15504de8f550bb74d33ceebe5742",
@@ -153,6 +153,12 @@
       "code": "title_quantities_not_parsed",
       "lesson": null,
       "message": "no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
+      "step": null
+    },
+    {
+      "code": "pending_promotion",
+      "lesson": null,
+      "message": "evidence_ref.sha256 is f7eccc8a3a7e6045dc5810d5c0ec2695802bee1eb250aadce621bf805999667d and the provisional pack's sha256 is f88ca53e1a5044b0b55baee15153a81ec1b4c301c2931376ed3e766ed477d51e; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
       "step": null
     },
     {
@@ -209,6 +215,12 @@
       "code": "closed_class_a1",
       "lesson": 3,
       "message": "C29: W-062 ні: closed_class_a1 source attestation",
+      "step": "s1"
+    },
+    {
+      "code": "a1_reference_word_missing",
+      "lesson": 3,
+      "message": "C29: W-301 У мене є...: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
       "step": "s1"
     }
   ],

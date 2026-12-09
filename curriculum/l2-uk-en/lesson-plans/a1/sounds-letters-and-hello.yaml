@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 1
 slug: sounds-letters-and-hello
-version: '47.0'
+version: '48.0'
 title: Ukrainian sounds and first greetings
 subtitle: Everyday greetings, three sets of letters, and short labels
 focus: A first spoken exchange, the first nine letters, a name exchange, and short labels.
@@ -22,6 +22,7 @@ overview_en: Hear greetings for morning, daytime and evening, a friendly check-i
   Match А, М, О, Т, К, Л, И, І and П to their sounds. Read the labels for mom, dad, milk and cat. Compare the
   cat and whale recordings to hear the middle vowels. Ask someone their name and give your own.
 changelog:
+- '48.0 (2026-12-09), #8397: Compare letter sounds and middle vowels in guided practice before the printed choices.'
 - '47.0 (2026-12-09), #8397: Score choices from print and keep the recordings for guided practice.'
 - '46.0 (2026-12-09), #8397: Restore Anna Ohoiko’s optional video links for the letters this module introduces.'
 - 45.0 (2026-12-08) binds whole greetings, varies letter and word practice, and gives the recap a real labelling
@@ -308,7 +309,7 @@ lessons:
   slug: read-your-first-word
   title: Read your first word
   kind: teach
-  job: Hear and write three letters, then join the sounds to read and copy one whole word.
+  job: Match three recorded sounds to their letters in guided practice, then read and copy a whole word.
   rationale: The first written word starts with two familiar beats. The new letters appear before any word is shown.
   inventory:
     grammar: []
@@ -447,9 +448,10 @@ lessons:
   - id: a5
     type: observe
     placement: workbook
-    focus: Show a printed letter before each response. Write both cases, then open Check to compare the
-      handwritten pair. The three recordings are guided models. Practise reading the complete word in
-      the next exercise.
+    focus: In each guided row, optionally play the recorded sound and point to the matching shape.
+      Show the correct letter as the print cue before any writing or Check. Say the letter and copy
+      both cases from print, then open Check to compare the handwritten pair. Practise reading the
+      complete word in the next exercise.
     practice:
     - host:
         kind: video
@@ -695,9 +697,10 @@ lessons:
   - id: a5
     type: observe
     placement: workbook
-    focus: Show a printed letter before each response. Write both cases, then open Check to compare the
-      pair. The three recordings are guided models. In the label exercise, read and choose the printed
-      label that fits a new scene.
+    focus: In each guided row, optionally play the recorded sound and point to the matching shape.
+      Show the correct letter as the print cue before any writing or Check. Say the letter and copy
+      both cases from print, then open Check to compare the handwritten pair. In the label exercise,
+      read and choose the printed label that fits a new scene.
     practice:
     - host:
         kind: video
@@ -799,7 +802,7 @@ lessons:
   slug: read-the-cat-and-the-whale
   title: Read the cat and the whale
   kind: teach
-  job: Hear which of two middle vowels a label has and read and write the cat label.
+  job: Compare the two middle vowels by ear in guided practice, read both printed labels and write the cat label.
   rationale: A pair that differs in one vowel makes the new sounds easier to distinguish. Keep the whale label as
     a worked contrast.
   inventory:
@@ -853,9 +856,12 @@ lessons:
     needs: []
   - id: s2
     kind: teach
-    teach: After introducing the new letters, model the cat and whale labels side by side. Give the meaning of each
-      in the worked contrast. Hear the different middle vowels between the same consonants. Compare the tongue position
-      in these two recordings, then write the cat label.
+    teach: After introducing the new letters, model the cat and whale labels side by side and give
+      their meanings. Before the quiz, play each of the two credited recordings as a guided comparison.
+      Listen for the middle vowel, point to the label that fits, then show the matching printed label
+      next to the other one so learners can compare. Replay the same recording if helpful. Compare
+      the tongue position in the recordings, then write the cat label. Keep the quiz cues and options
+      visible in print, with optional recordings.
     introduces:
       letters: []
       grammar: []
