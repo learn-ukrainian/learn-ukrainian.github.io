@@ -211,13 +211,10 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Start with the exact Oho! portrait question Це Марина? and reply Так, це Марина. Their meanings
-      are Is this Marina? and Yes, this is Marina. Explain in English that Marina is the name on the
-      portrait and that the first word of the recorded reply means yes. These clips are examples only.
-      Place both visible marks beside their matching lines. Give one optional listening and echo turn
-      where the learner tries pointing to the appropriate end mark before revealing the caption. Read Це
-      тато. as an identification and Це тато? as a check about the same person. Work the two printed lines
-      before independent written use.
+    teach: Offer the two Oho! portrait clips for optional listening and echoing. Give their English meanings,
+      Is this Marina? and Yes, this is Marina. Marina is the name on the portrait, and the first word of the
+      recorded reply means yes. Teach the end marks with two printed lines. Read Це тато. as an identification
+      and Це тато? as a check about the same person. Work both lines before independent written use.
     introduces:
       grammar: []
       letters: []
@@ -242,8 +239,8 @@ lessons:
       mark on the warm reply Дуже добре! and compare it with a straightforward reply ending in a full stop.
       Compare the peer greeting Привіт! with Добрий день! for an unfamiliar adult. Read the known morning and
       evening greetings and farewell. Model the question mark on the known formal name question. The two free
-      episodes are optional related listening. Read the familiar whole name reply with a supplied name after
-      the adult name question.'
+      episodes are optional related listening. After the adult name question, read the familiar opening of
+      the name reply. Supply a name aloud.'
     introduces:
       grammar: []
       letters: []
@@ -318,22 +315,15 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Play the two recorded portrait lines as optional guided practice. Try pointing to the final
-      mark for each and open Check to reveal its printed caption. Then echo either line if helpful. Read
-      the two printed father lines and compare their final marks.
+    focus: Read the two printed father lines and point to the final mark in each. Open Check to compare
+      the identification and the question. Offer the two portrait recordings as separate optional sound models.
     targets:
     - W-286
     - W-101
     learner_reads: []
     practice:
-    - host:
-        kind: video
-        ref: V-404
-      guided: true
-    - host:
-        kind: video
-        ref: V-405
-      guided: true
+    - guided: true
+    - guided: true
   - id: a2
     type: match-up
     placement: workbook
@@ -392,9 +382,9 @@ lessons:
   - id: a6
     type: translate
     placement: workbook
-    focus: At a reception, write the familiar question asking an unfamiliar adult’s name, followed by the
-      familiar name-reply opening with the supplied name. Write the farewell on a separate card for
-      leaving. Choose the end mark for each line and compare the complete lines in Check.
+    focus: At a reception, write the familiar question asking an unfamiliar adult’s name. Write only the
+      opening of the name reply and supply the name aloud. Write the farewell on a separate card. Choose
+      the marks for the question and farewell. Use Check to compare those lines and the reply opening.
     targets:
     - W-298
     - W-290
