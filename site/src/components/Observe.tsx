@@ -11,6 +11,8 @@ export interface PracticeItem {
   audio?: { src: string; credit?: AudioCredit };
   /** @schemaDescription Plan-owned flag. Only guided rows show the clip credit before Check. */
   guided?: boolean;
+  /** @schemaDescription Engine-set flag for a comparison clip: its player and credit appear only after Check, with the model. */
+  afterCheck?: boolean;
 }
 
 interface ObserveProps {
@@ -90,28 +92,30 @@ export function PracticeActivity({ examples, practice, prompt, instruction, isUk
           const item = practice[idx];
           const audio = item?.audio;
           const guided = item?.guided === true;
+          const afterCheck = item?.afterCheck === true;
           const shown = checked.has(idx);
           const credit = audio?.credit && (
             <small><a href={audio.credit.url}>{audio.credit.text}</a></small>
           );
+          const player = (withCredit: boolean) => audio && (
+            <div className={styles.mediaChoice} data-activity="practice-clip">
+              <audio
+                controls
+                preload="none"
+                src={audio.src}
+                aria-label={isUkrainian ? `Запис ${idx + 1}` : `Clip ${idx + 1}`}
+              />
+              {withCredit && credit}
+            </div>
+          );
           return (
             <li key={idx} className={styles.practiceItem} data-activity="practice-item">
               <span className={styles.exampleNumber}>{idx + 1}.</span>
-              {audio && (
-                <div className={styles.mediaChoice} data-activity="practice-clip">
-                  <audio
-                    controls
-                    preload="none"
-                    src={audio.src}
-                    aria-label={isUkrainian ? `Запис ${idx + 1}` : `Clip ${idx + 1}`}
-                  />
-                  {guided && credit}
-                </div>
-              )}
+              {!afterCheck && player(guided)}
               {shown ? (
                 <>
                   <span className={styles.practiceModel} data-activity="practice-model">{parseMarkdown(example)}</span>
-                  {!guided && credit}
+                  {afterCheck ? player(true) : !guided && credit}
                 </>
               ) : (
                 <button
@@ -153,7 +157,7 @@ interface ObserveBlockProps {
    */
   prompt?: string;
   /**
-   * @schemaDescription Optional engine-supplied practice tasks, one per example in order. Each may carry a locked pack audio clip. Its credit appears after Check unless the plan marks the row as guided.
+   * @schemaDescription Optional engine-supplied practice tasks, one per example in order. Each may carry a locked pack audio clip. Its credit appears after Check unless the plan marks the row as guided. An afterCheck clip appears, with its credit, only after Check.
    * @ukrainianText false
    */
   practice?: PracticeItem[];

@@ -12,7 +12,14 @@ from typing import Any, TypeGuard
 
 from scripts.build.fresh.draft_schema import FRESH_CONSTRAINTS_NAME, load_fresh_constraints
 from scripts.build.fresh.gen_draft_schemas import SCHEMAS_DIR
-from scripts.build.fresh.listening import LETTER_SOUNDS, choice_error, is_adapt_audio, matching_model, model_target
+from scripts.build.fresh.listening import (
+    LETTER_SOUNDS,
+    choice_error,
+    comparison_clip,
+    is_adapt_audio,
+    matching_model,
+    model_target,
+)
 from scripts.build.fresh.path_guard import checked_path
 from scripts.curriculum.evidence.word_records import is_formula
 from scripts.curriculum.resolver.tokenize import lookup_form
@@ -277,11 +284,20 @@ class ChoiceRecords:
         return resolved
 
     def practice(self, activity: dict, examples: Any) -> list[dict] | None:
-        """The planned practice entries bound to the draft's examples, one to one and in order."""
+        """The planned practice entries bound to the draft's examples, one to one and in order.
+
+        A row whose plan entry has no host gets an after-Check comparison clip when a cited audio
+        clip's models say that row's example; the learner hears it only after Check.
+        """
         resolved = self.practice_plan(activity)
-        if resolved is not None and (not isinstance(examples, list) or len(examples) != len(resolved)):
+        if resolved is None:
+            return None
+        if not isinstance(examples, list) or len(examples) != len(resolved):
             drafted = len(examples) if isinstance(examples, list) else 0
             raise PracticeCountMismatch(str(activity.get("id")), len(resolved), drafted)
+        for row, entry in enumerate(resolved):
+            if "clip" not in entry and (ref := comparison_clip(examples[row], self.lesson, self.videos, self.words)):
+                resolved[row] = {"clip": self.practice_clip({"kind": "video", "ref": ref}), "after_check": True}
         return resolved
 
     def image(self, ref: str | None) -> tuple[dict, dict]:

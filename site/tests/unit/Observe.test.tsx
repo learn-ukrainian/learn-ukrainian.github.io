@@ -94,9 +94,13 @@ describe('Observe practice', () => {
     const credit = { text: 'Audio: Speaker, Publisher', url: 'https://example.test/credit' };
     const audio = { src: '/audio/a1/letter-a.mp3', credit };
     render(
-      <Observe examples={['first', 'second']} practice={[{ audio }, { audio, guided: false }]} isUkrainian={false} />,
+      <Observe
+        examples={['first', 'second', 'third']}
+        practice={[{ audio }, { audio, guided: false }, { audio, guided: true, afterCheck: true }]}
+        isUkrainian={false}
+      />,
     );
-    const [first, second] = screen.getAllByRole('listitem').map(row => within(row));
+    const [first, second, third] = screen.getAllByRole('listitem').map(row => within(row));
     const name = credit.text;
     expect(first.queryByRole('link', { name })).toBeNull();
     expect(second.queryByRole('link', { name })).toBeNull();
@@ -110,6 +114,15 @@ describe('Observe practice', () => {
     fireEvent.click(second.getByRole('button', { name: 'Check' }));
     expect(second.getByText('second')).toBeInTheDocument();
     expect(second.getByRole('link', { name })).toHaveAttribute('href', credit.url);
+
+    // An after-Check comparison clip: no player, credit or model until the learner checks, then all three.
+    expect(third.queryByLabelText('Clip 3')).toBeNull();
+    expect(third.queryByRole('link', { name })).toBeNull();
+    expect(third.queryByText('third')).toBeNull();
+    fireEvent.click(third.getByRole('button', { name: 'Check' }));
+    expect(third.getByText('third')).toBeInTheDocument();
+    expect(third.getByLabelText('Clip 3')).toHaveAttribute('src', audio.src);
+    expect(third.getByRole('link', { name })).toHaveAttribute('href', credit.url);
   });
 });
 
