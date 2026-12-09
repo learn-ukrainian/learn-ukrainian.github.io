@@ -1,0 +1,112 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: a1-31-l11-contract2
+  attempt_id: neon-104-canary
+  manifest_sha256: 9ac8c809289044d4c75f56f64ba39ea0ea9400cbb177c33a291073a975ff64e8
+  previous_attempt_id: null
+reviewer:
+  resolved_model: gemini-4-neon-high
+  harness: agy
+  family: gemini
+  prompt_sha256: "cc57097263ce1c339bf1f2023f166df999ffb2ca0e480193bd1b0a17612282f4"
+checks:
+  job: clean
+  language: clean
+  learner_fit: clean
+  activity:
+  - F-3
+  evidence_use: clean
+  english: clean
+  fact: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+  teacher_review_vs_ulp:
+  - F-2
+  engine_or_gate:
+  - F-1
+findings:
+- id: F-1
+  status: active
+  locations:
+  - tab: vpravy
+    activity: a5
+    quote: Say each turn before you check it. On row one, ask how your friend is,
+      then tap Check and play the question. On row two, give a positive reply aloud,
+      then tap Check and play the reply. On row three, swap roles and say both turns
+      from memory.
+  dimension: engine_or_gate
+  severity: MAJOR
+  claim: 'On a5, the plan (a5.focus: ''Try asking and then use Check to hear the question'')
+    and a5.instruction promise that tapping Check reveals the comparison audio for
+    V-135 and V-136 (search_resources locator 179, ''14 Basic Ukrainian Phrases'',
+    receipt rr-0f07de44ca815e0b40c9), yet the assembler emits practice rows 0 and
+    1 without afterCheck: true because scripts/build/fresh/record_choices.py:practice()
+    only sets after_check on hostless rows matched by printed Ukrainian text, never
+    on plan-hosted rows needed in zero-Cyrillic lessons; as a result Observe.tsx renders
+    both audio players immediately before Check, and checks 4 and 11 pass without
+    catching the broken self-check gate.'
+  evidence:
+    receipt: rr-0f07de44ca815e0b40c9
+  could_be_a_gate: 'yes — verify that observe practice rows whose plan declares post-Check
+    audio comparison emit afterCheck: true on the rendered Observe prop rather than
+    displaying the audio player before Check'
+- id: F-2
+  status: active
+  locations:
+  - tab: vpravy
+    activity: a5
+    quote: Replay the question and ask it once more in one go.
+  - tab: vpravy
+    activity: a5
+    quote: Hear the reply and try saying the whole line in one go.
+  - tab: vpravy
+    activity: a5
+    quote: Take your friend’s part for the question, then switch voices and give your
+      reply.
+  dimension: teacher_review_vs_ulp
+  severity: MAJOR
+  claim: 'Side-by-side teacher review against ULP 1-01 (search_resources corpus id
+    206, ''ULP 1-01 Informal Greetings in Ukrainian'', receipt rr-f9144a3deb1ede6fe491):
+    warmth, authentic Anna Ohoiko audio, and concrete spoken take-away match ULP 1-01
+    well, but task a5 fails task clarity across all three Check-revealed rows. Row
+    1''s Check reveal (''Replay the question...'') contradicts a5.instruction (''Say
+    each turn before you check it... then tap Check and play the question'') by telling
+    the learner to replay a clip they were told not to play yet; row 2''s Check reveal
+    (''Hear the reply...'') gives another directive instead of confirming what the
+    model expresses; and row 3 renders as a bare ''3. [Check]'' button with no audio
+    clip ({}), revealing only a restated prompt (''Take your friend’s part...'') rather
+    than a self-check reference. Concrete line-level fix: make a5''s row-1 and row-2
+    Check reveals state the checked function/meaning without assuming prior playback,
+    and make row 3''s Check reveal tell the learner how to verify both spoken turns
+    against the row-1 question and row-2 reply recordings.'
+  evidence:
+    receipt: rr-f9144a3deb1ede6fe491
+  could_be_a_gate: yes — flag audio-less observe practice rows whose Check-revealed
+    text contains only a task directive without referencing a model or comparison
+    clip
+- id: F-3
+  status: active
+  locations:
+  - tab: vpravy
+    activity: a3
+    item: 4
+    quote: This friendly greeting fits an arrival, and you’re about to leave.
+  dimension: activity
+  severity: MINOR
+  claim: 'In a3 item 4 (leaving a shop after talking with a shopkeeper, a polite setting
+    per D5 and T-106 etiquette formulas in search_text 8-klas-ukrmova-avramenko-2025_s0104,
+    receipt rr-4d26415b0dd95cdf6e07), the distractor feedback for informal V-105 (W-074)
+    says ''This friendly greeting fits an arrival, and you’re about to leave.'', which
+    omits its informal register and risks suggesting it fits arriving at a shopkeeper''s
+    counter, unlike a3 item 1''s accurate phrasing (''This informal greeting opens
+    a conversation, and your call is ending.''). Concrete line-level fix: label V-105
+    as an informal greeting for opening a conversation with a friend rather than saying
+    it fits an arrival in the shopkeeper item.'
+  evidence:
+    receipt: rr-4d26415b0dd95cdf6e07
+  could_be_a_gate: 'no'

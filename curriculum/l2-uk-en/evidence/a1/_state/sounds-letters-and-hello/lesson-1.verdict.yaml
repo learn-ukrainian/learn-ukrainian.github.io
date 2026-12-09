@@ -1,0 +1,8 @@
+access: full
+attempt_id: neon-104-canary
+harness: agy
+manifest_sha256: 9ac8c809289044d4c75f56f64ba39ea0ea9400cbb177c33a291073a975ff64e8
+reviewer_family: google
+reviewer_model: gemini-4-neon-high
+validated_at: '2026-12-09T14:29:06+00:00'
+verdict: REVISE

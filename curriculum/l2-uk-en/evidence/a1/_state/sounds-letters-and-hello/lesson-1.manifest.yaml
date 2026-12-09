@@ -1,5 +1,7 @@
 blocked_by: []
-diff: null
+diff:
+  path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-1.diff.neon-104-canary.13200ddd1aec1a9b.patch
+  sha256: 13200ddd1aec1a9b03828116cb9e946b7629fd0e2a3d7ff9a0037de4671c7fe5
 digest_generator_version: '4'
 inputs:
   activity_data: []
@@ -8,19 +10,19 @@ inputs:
     sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
   gate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-1.gates.yaml
-    sha256: c157893a0b5d1812df2ce767f5b0ecbbd51fe4d022e19daa2e71015764b2f518
+    sha256: 2ef1426ad88beb821e9d6d67beae8da4692cf7f9fde71f11d39dcbbedc544b3d
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-1.learner-state.yaml
     sha256: 566084d88ef271cff679f98f331b0ec11a0ed99955e5c95c01b8d61f69cdf5a3
   lesson:
     path: site/src/content/docs/a1/sounds-letters-and-hello/1.mdx
-    sha256: 0736648d33845bd52b4ee89117ea30c205a4dd1ffbc9092b160f64ecdde4235a
+    sha256: 3e6c9e3a5f34f99acfaf65585230468a743c69c0edb3bcb1ceaeaf04ca9727d8
   provenance:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-1.provenance.yaml
-    sha256: 3a598568406943bcda19d519b54a60dbd7d6c385dfba62a031c9107fc7501f80
+    sha256: 198be6edd3febda5e1e5a092bfee50a8cead88703d82611a07a7b3f5e2f7cbeb
   slice:
-    path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-1.inputs.529d8080ba290afef472f4f8641188cf253c160143de52affa763be9eb78ae0d.yaml
-    sha256: 529d8080ba290afef472f4f8641188cf253c160143de52affa763be9eb78ae0d
+    path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-1.inputs.dd9fea0b80d8c760a207009f098710a0d90470e69b3ffb8f15795ba10ca7e701.yaml
+    sha256: dd9fea0b80d8c760a207009f098710a0d90470e69b3ffb8f15795ba10ca7e701
   style_card:
     path: docs/style-cards/a1.md
     sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
@@ -39,7 +41,14 @@ manifest_schema: 2
 module_digest:
   path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/digest-upto-1.yaml
   sha256: d4beb6731e80fd8b042a6c681d54e9a525420bbb70f62b573bd21ce19e190f74
-previous_attempt: null
+previous_attempt:
+  attempt_id: neon-104-canary
+  ledger:
+    path: batch_state/review-receipts/a1-31-l11-contract2/neon-104-canary.jsonl
+    sha256: a390f6c6b628e0ce4499aa223f6fa710a2f28d51d07f4f19512600df0a0c3f3a
+  review:
+    path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-1.review.neon-104-canary.yaml
+    sha256: bd1686d0b68a091b45f00c018bc4fc622b0286528ea6cb31cf9667d151074743
 recap: false
 review_eligible: true
 slug: sounds-letters-and-hello

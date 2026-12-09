@@ -12,8 +12,8 @@ level: a1
 slug: sounds-letters-and-hello
 sources:
 - lesson: 1
-  mdx_sha256: 0736648d33845bd52b4ee89117ea30c205a4dd1ffbc9092b160f64ecdde4235a
+  mdx_sha256: 3e6c9e3a5f34f99acfaf65585230468a743c69c0edb3bcb1ceaeaf04ca9727d8
   observed_sha256: d9778246f8822f19702a24e22738cbb69468096d61b4021ed03c2550f7717019
-  provenance_sha256: 3a598568406943bcda19d519b54a60dbd7d6c385dfba62a031c9107fc7501f80
-  resolutions_sha256: 0fb703cb2d14d36bb56205e2e03db93d33fc01c47adde0be8303e5d321fb8830
+  provenance_sha256: 198be6edd3febda5e1e5a092bfee50a8cead88703d82611a07a7b3f5e2f7cbeb
+  resolutions_sha256: c4fc60b35ee893ce078ba71491ebedee37c14bb3738624c39efbc7cd59f51443
 up_to: 2

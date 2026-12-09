@@ -12,10 +12,10 @@ records:
       vpravy: 1
     tags: base
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 1
       urok: 1
-      vpravy: 1
+      vpravy: 2
     tags: noun:anim:f:v_naz
   id: W-081
   role: drilled
