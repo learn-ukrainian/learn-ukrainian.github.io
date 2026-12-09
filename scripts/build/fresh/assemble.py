@@ -171,7 +171,7 @@ import copy
 import html
 import json
 import re
-from collections.abc import Mapping, Set
+from collections.abc import Iterable, Mapping, Set
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -197,7 +197,12 @@ from scripts.build.fresh.listening import (
     scored_listening_urls,
 )
 from scripts.build.fresh.path_guard import checked_existing_path
-from scripts.build.fresh.record_choices import ChoiceError, ResolvedChoice, materialize_activities
+from scripts.build.fresh.record_choices import (
+    ChoiceError,
+    ResolvedChoice,
+    learner_form_stress,
+    materialize_activities,
+)
 from scripts.curriculum import pedagogy_config as config
 from scripts.curriculum.evidence import lesson_lock, lock, publication
 from scripts.curriculum.evidence.pack import is_local_audio_url
@@ -621,12 +626,29 @@ _OPT_BLOCK_RE = re.compile(r"^opt_([0-9]+)$")
 _ALTERNATIVE_BLOCK_RE = re.compile(r"^alternative_([0-9]+)$")
 _OPTION_WHY_BLOCK_RE = re.compile(r"^option_why_([0-9]+)$")
 _PAIR_WHY_BLOCK_RE = re.compile(r"^pair_why_([0-9]+)$")
+_PAIR_SIDE_BLOCK_RE = re.compile(r"^pair_([lr])_([0-9]+)$")
+_PAIR_SIDES = (("left", "l"), ("right", "r"))
 _ENTRY_WHY_BLOCK_RE = re.compile(r"^entry_why_([0-9]+)_([0-9]+)$")
 _GROUP_ENTRY_BLOCK_RE = re.compile(r"^group_([0-9]+)_([0-9]+)$")
 
 
 def _prop_text(value: Any) -> str | None:
     return value if isinstance(value, str) else None
+
+
+def record_bound_pair_sides(pair: Any, pair_idx: int) -> list[tuple[str, str, str]]:
+    """(side, unit block, word record) for each MatchUp side the draft binds with `left_record`/`right_record`.
+
+    A bound side prints a learner form of its record, so it is a record unit stressed from that
+    record like a bound choice option; an unbound side stays writer text outside the units.
+    """
+    if not isinstance(pair, dict):
+        return []
+    return [
+        (side, f"pair_{letter}_{pair_idx}", record)
+        for side, letter in _PAIR_SIDES
+        if isinstance(pair.get(side), str) and isinstance(record := pair.get(f"{side}_record"), str) and record
+    ]
 
 
 def _option_text(choices: Any, index: int, text_key: str | None) -> str | None:
@@ -701,6 +723,13 @@ def page_field_text(
             pair_idx = int(pair_why_match.group(1))
             if isinstance(pairs, list) and pair_idx < len(pairs) and isinstance(pairs[pair_idx], dict):
                 return _prop_text(pairs[pair_idx].get("why"))
+            return None
+        pair_side_match = _PAIR_SIDE_BLOCK_RE.match(block_key)
+        if pair_side_match and act_type == "match-up":
+            pairs = props.get("pairs")
+            pair_idx = int(pair_side_match.group(2))
+            if isinstance(pairs, list) and pair_idx < len(pairs) and isinstance(pairs[pair_idx], dict):
+                return _prop_text(pairs[pair_idx].get("left" if pair_side_match.group(1) == "l" else "right"))
             return None
         entry_why_match = _ENTRY_WHY_BLOCK_RE.match(block_key)
         group_entry_match = _GROUP_ENTRY_BLOCK_RE.match(block_key)
@@ -1433,6 +1462,11 @@ def assemble_expanded_document(
 
         if act_type == "match-up":
             for pair_idx, pair in enumerate(act.get("pairs", [])):
+                for side, block, record in record_bound_pair_sides(pair, pair_idx):
+                    add_unit(
+                        act_tab, act_step, act_id, None, block, "item_option", pair[side],
+                        source="record", ref=record, record_kind="word", option_origin="record_derived",
+                    )
                 if isinstance(pair, dict) and isinstance(pair.get("why"), str):
                     for role, span_text in _split_inline_spans(pair["why"], "instruction"):
                         add_unit(
@@ -2166,14 +2200,33 @@ def apply_stress(expanded_doc: dict[str, Any], stream: Any) -> dict[str, Any]:
     }
 
 
-def apply_choice_stress(stressed_doc: dict[str, Any], choices: dict[tuple[str, int], ResolvedChoice]) -> None:
-    """Mark the option units in place from their bound records before rendering."""
-    option_prints = {
+def apply_choice_stress(
+    stressed_doc: dict[str, Any],
+    choices: dict[tuple[str, int], ResolvedChoice],
+    activities: Iterable[Any] = (),
+    words_store: Mapping[str, Any] | None = None,
+) -> None:
+    """Mark the option units in place from their bound records before rendering.
+
+    The options are the resolved choices and the record-bound MatchUp sides of `activities`
+    (each side's learner form in `words_store`).
+    """
+    option_prints: dict[tuple[Any, Any, str], str] = {
         (activity, item, f"opt_{index}"): option.stressed_text
         for (activity, item), choice in choices.items()
         for index, option in enumerate(choice.options)
         if option.stressed_text
     }
+    words_by_id = {
+        word["id"]: word for word in (words_store or {}).get("words", []) if isinstance(word, dict) and "id" in word
+    }
+    for act in activities:
+        if not isinstance(act, dict) or not isinstance(act.get("pairs"), list):
+            continue
+        for pair_idx, pair in enumerate(act["pairs"]):
+            for side, block, record in record_bound_pair_sides(pair, pair_idx):
+                if record in words_by_id and (stressed := learner_form_stress(words_by_id[record], pair[side])):
+                    option_prints[(act.get("id"), None, block)] = stressed
     for unit in stressed_doc["units"]:
         if unit.get("activity") is None or unit.get("role") != "item_option":
             continue
@@ -2993,6 +3046,8 @@ def apply_stress_to_activities(
             act["explanation"] = format_act_text(act_id, None, "explanation", act["explanation"])
         if isinstance(act.get("pairs"), list):
             for pair_idx, pair in enumerate(act["pairs"]):
+                for side, block, _record in record_bound_pair_sides(pair, pair_idx):
+                    pair[side] = format_act_text(act_id, None, block, pair[side])
                 if isinstance(pair, dict) and isinstance(pair.get("why"), str):
                     pair["why"] = format_act_text(act_id, None, f"pair_why_{pair_idx}", pair["why"])
         if isinstance(act.get("groups"), list):
@@ -3333,7 +3388,7 @@ def check_9_stress_and_render(
     except ChoiceError as error:
         return CheckResult(check=9, passed=False, reason=str(error), layer="writer", code=error.code)
     try:
-        apply_choice_stress(stressed_doc, resolved_choices)
+        apply_choice_stress(stressed_doc, resolved_choices, choices, words_store)
     except AssemblerError as exc:
         return CheckResult(check=9, passed=False, reason=str(exc), layer=exc.layer, code=exc.code)
     urok_md, unit_map = _render_urok_markdown(
