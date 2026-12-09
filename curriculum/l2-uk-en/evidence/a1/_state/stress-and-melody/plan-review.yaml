@@ -1,8 +1,8 @@
 access: full
-attempt_id: a1-redesign-p4-v4
+attempt_id: cto-5597-p4-v9-c1
 harness: claude
-manifest_sha256: f9be8f39950a320aa148cfe330f9f36f6d94f5352b4c094d4ed1e00acc30c432
+manifest_sha256: 742d2e78978e3c281887944657586974a07e80e89a1c94e78088b694dde21a3c
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5
-validated_at: '2026-12-09T03:56:38+00:00'
+validated_at: '2026-12-09T18:49:17+00:00'
 verdict: APPROVE

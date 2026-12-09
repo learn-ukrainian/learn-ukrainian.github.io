@@ -1,10 +1,10 @@
-attempt_id: a1-redesign-p4-v4
+attempt_id: cto-5597-p4-v9-c1
 harness: claude
-manifest_sha256: f9be8f39950a320aa148cfe330f9f36f6d94f5352b4c094d4ed1e00acc30c432
+manifest_sha256: 742d2e78978e3c281887944657586974a07e80e89a1c94e78088b694dde21a3c
 pack_sha256: 64e6cda68afbb7b2d19493eaacd85dce3ffdec677c974fb007625c26644f0272
-promoted_at: '2026-12-09T07:09:56+00:00'
-promoted_plan_sha256: 0e5acf7187ec88a89b9bd023f5d49c8bb8e50552614c6c6127081dea89bf1108
+promoted_at: '2026-12-09T18:49:46+00:00'
+promoted_plan_sha256: 09aa7cbf7fc38b670a1995a3ba27192aaed522b744c745466630c8892b7529a9
 review_access: full
-reviewed_plan_sha256: 0e5acf7187ec88a89b9bd023f5d49c8bb8e50552614c6c6127081dea89bf1108
+reviewed_plan_sha256: 09aa7cbf7fc38b670a1995a3ba27192aaed522b744c745466630c8892b7529a9
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5
