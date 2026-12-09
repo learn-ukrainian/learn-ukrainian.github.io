@@ -416,6 +416,7 @@ def load_allowlist(
     A `kind: about` lesson's allowlist also admits display terms (`Allowlist.display_terms`)."""
     from scripts.curriculum.learner_state import PlannedStateError, planned_state
     from scripts.curriculum.validate.loader import PlanError, load_plan
+    from scripts.curriculum.validate.pack import load_pack
 
     plans_root = Path(plans_dir) if plans_dir is not None else REPO_ROOT / f"curriculum/l2-uk-en/lesson-plans/{level}"
     evidence_root = (
@@ -434,6 +435,8 @@ def load_allowlist(
             evidence_dir=evidence_root,
             allow_missing_prior=allow_missing_prior,
         )
+        pack_path = evidence_root / f"{slug}.yaml"
+        video_models = load_pack(pack_path).video_models if pack_path.is_file() else {}
     except (PlanError, PlannedStateError) as error:
         raise ResolverError(error.code, error.message) from error
     lesson = next(item for item in plan["lessons"] if isinstance(item, dict) and item.get("n") == n)
@@ -450,6 +453,11 @@ def load_allowlist(
         raise ResolverError(codes.LOCK_MISMATCH, f"word store {str(words_path)!r} is absent or disagrees with its lock")
     store = yaml.safe_load(words_path.read_text(encoding="utf-8"))
     letters = set(state.letters) | set((inventory.get("phonetics") or {}).get("letters") or [])
+    video_letters = {
+        rid: spellings
+        for rid, models in video_models.items()
+        if (spellings := tuple(sorted({letter for letter in models.letters if len(letter) == 1})))
+    }
     return Allowlist.from_store(
         store,
         set(state.all_allowed_ids) | lesson_ids,
@@ -459,6 +467,7 @@ def load_allowlist(
         letters=frozenset(letters),
         label=f"plan {level}/{slug} lesson {n}",
         display_terms=lesson.get("kind") == "about",
+        video_letters=video_letters,
     )
 
 
