@@ -1,8 +1,8 @@
 access: full
-attempt_id: p2-v32-contract1
+attempt_id: p2-v33-contract1
 harness: claude
-manifest_sha256: a7092def839e71fa5a218d0a6337eff2a3e73b50822450f6163133ad2a983b44
+manifest_sha256: 685abc584bfbcef294ba2f847567e4e2fb98176b7b24a6b83cbaa22bc69f0d71
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5
-validated_at: '2026-12-08T22:15:11+00:00'
+validated_at: '2026-12-08T23:53:30+00:00'
 verdict: REVISE
