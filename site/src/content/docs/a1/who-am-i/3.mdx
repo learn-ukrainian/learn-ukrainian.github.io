@@ -66,7 +66,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs syncKey="module-tab">
 <TabItem label="Урок — Lesson">
 
-Imagine three ways a classmate could introduce their work or studies. In every example the speaker starts with Я (“I”). Read the whole line on each card.
+Read how two classmates introduce themselves as students. Both begin with Я (“I”). The numbered print profiles below show how each one can introduce any of the three roles.
 
 <DialogueBox
   client:only="react"
@@ -75,13 +75,16 @@ Imagine three ways a classmate could introduce their work or studies. In every e
   en={JSON.parse('"I am a student.\\nI am a student."')}
 />
 
-| Card | Role | Ivan says | Nina says |
-| --- | --- | --- | --- |
-| 1 and 2 | student | Я студе́нт. | Я студе́нтка. |
-| 3 and 4 | doctor | Я лі́кар. | Я лі́карка. |
-| 5 and 6 | college teacher | Я виклада́ч. | Я виклада́чка. |
+| Practice row | Printed profile | Complete introduction |
+| --- | --- | --- |
+| 1 | Ivan is a man who studies at a university. | Я студе́нт. |
+| 2 | Nina is a woman who studies at a university. | Я студе́нтка. |
+| 3 | Ivan is a man who treats patients at a clinic. | Я лі́кар. |
+| 4 | Nina is a woman who treats patients at a clinic. | Я лі́карка. |
+| 5 | Ivan is a man who teaches at a university. | Я виклада́ч. |
+| 6 | Nina is a woman who teaches at a university. | Я виклада́чка. |
 
-Compare Ivan’s and Nina’s lines for the same role across each row. Look at the last two letters of студе́нтка. The same two letters end Nina’s other two role words. Both speakers say the same first word.
+Compare the two lines for each role. Ivan uses the form for a man. Nina uses the form for a woman. Look at the last two letters of студе́нтка. The same two letters end the other two role words Nina uses here. Both speakers start with Я.
 
 For the doctor pair, play the two role words. The first is Ivan’s doctor word. The second is Nina’s. Use the complete written lines above when you introduce yourself.
 
@@ -91,7 +94,7 @@ For the doctor pair, play the two role words. The first is Ivan’s doctor word.
 
 For optional review, open the related work and role vocabulary under Videos in Resources.
 
-<Observe client:only='react' examples={JSON.parse(`["Я студе́нт.", "Я студе́нтка.", "Я лі́кар.", "Я лі́карка.", "Я виклада́ч.", "Я виклада́чка."]`)} prompt={"The first row number for each pair is Ivan’s line. The second is Nina’s."} instruction={"Choose one role from the table. Use row 1 or 2 for a student, row 3 or 4 for a doctor, and row 5 or 6 for a teacher. Say the complete printed line once. If you choose doctor, row 3 offers the recording with both words. Use Check on the matching row to compare the line."} practice={JSON.parse(`[{"guided": true}, {"guided": true}, {"guided": true, "audio": {"src": "/audio/a1/who-am-i/oho-doctor-role-pair.mp3", "credit": {"text": "Audio: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/oho-a1/"}}}, {"guided": true}, {"guided": true}, {"guided": true}]`)} />
+<Observe client:only='react' examples={JSON.parse(`["Я студе́нт.", "Я студе́нтка.", "Я лі́кар.", "Я лі́карка.", "Я виклада́ч.", "Я виклада́чка."]`)} prompt={"The optional doctor recording on row 3 shows both role words in order."} instruction={"Read all six printed introductions in the table. Pick one profile and say its complete line aloud once. Use Check on the practice row with that profile’s number to compare your line."} practice={JSON.parse(`[{"guided": true}, {"guided": true}, {"guided": true, "audio": {"src": "/audio/a1/who-am-i/oho-doctor-role-pair.mp3", "credit": {"text": "Audio: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/oho-a1/"}}}, {"guided": true}, {"guided": true}, {"guided": true}]`)} />
 
 </TabItem>
 <TabItem label="Словник — Vocabulary">
@@ -105,7 +108,7 @@ For optional review, open the related work and role vocabulary under Videos in R
 
 <MatchUp client:only='react' pairs={JSON.parse(`[{"left": "Mark is a man who studies at a university.", "right": "Я студент.", "why": "Mark is the speaker. The line uses the taught student word for a man."}, {"left": "Marta is a woman who studies at a university.", "right": "Я студентка.", "why": "Marta is the speaker. The line uses the taught student word for a woman."}, {"left": "Daniel is a man who treats patients at a clinic.", "right": "Я лікар.", "why": "Daniel is the speaker. The line uses the taught doctor word for a man."}, {"left": "Anna is a woman who treats patients at a clinic.", "right": "Я лікарка.", "why": "Anna is the speaker. The line uses the taught doctor word for a woman."}, {"left": "Peter is a man who teaches at a university.", "right": "Я викладач.", "why": "Peter is the speaker. The line uses the taught college teacher word for a man."}, {"left": "Katia is a woman who teaches at a university.", "right": "Я викладачка.", "why": "Katia is the speaker. The line uses the taught college teacher word for a woman."}]`)} left_role={"gloss"} right_role={"answer"} instruction={"Match each adult profile to its complete first-person line. Use the person and their job or studies to choose."} />
 
-<Translate client:only='react' questions={JSON.parse(`[{"source": "Emma is a woman who studies at a university. Write her introduction about what she does.", "answer": "Я студе́нтка.", "explanation": "The speaker is a woman who studies, so use the woman’s student model."}, {"source": "Alex is a man who treats patients at a hospital. Write his introduction about what he does.", "answer": "Я лі́кар.", "explanation": "The speaker is a man who treats patients, so use the man’s doctor model."}]`)} instruction={"Write one complete introduction for each adult. Start with the same first word as the models. Use ordinary Ukrainian spelling and check each line after you write it."} />
+<Translate client:only='react' questions={JSON.parse(`[{"source": "Emma is a woman who studies at a university. Write her introduction about what she does.", "answer": "Я студе́нтка.", "explanation": "The speaker is a woman who studies, so use the woman’s student model."}, {"source": "Alex is a man who treats patients at a hospital. Write his introduction about what he does.", "answer": "Я лі́кар.", "explanation": "The speaker is a man who treats patients, so use the man’s doctor model."}]`)} instruction={"Write one complete role line for each adult. Start with the same first word as the models. The stress marks help you read the feedback. Type ordinary Ukrainian spelling and check each line after you write it."} />
 
 </TabItem>
 <TabItem label="Ресурси — Resources">

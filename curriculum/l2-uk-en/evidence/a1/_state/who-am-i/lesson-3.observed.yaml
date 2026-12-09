@@ -8,7 +8,7 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 15
+      urok: 16
       vpravy: 2
     tags: noun:anim:s:v_naz:pron:pers:1
   id: W-001

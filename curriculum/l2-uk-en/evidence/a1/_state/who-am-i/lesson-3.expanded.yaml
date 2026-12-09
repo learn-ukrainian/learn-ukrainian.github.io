@@ -10,7 +10,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: 'Imagine three ways a classmate could introduce their work or studies. In every example the speaker starts with '
+  text: 'Read how two classmates introduce themselves as students. Both begin with '
 - activity: null
   block: 0
   item: null
@@ -24,7 +24,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' (“I”). Read the whole line on each card.'
+  text: ' (“I”). The numbered print profiles below show how each one can introduce any of the three roles.'
 - activity: null
   block: dialogue_0
   item: null
@@ -59,42 +59,35 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: Card
+  text: Practice row
 - activity: null
   block: table_2_0_1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Role
+  text: Printed profile
 - activity: null
   block: table_2_0_2
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Ivan says
-- activity: null
-  block: table_2_0_3
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: Nina says
+  text: Complete introduction
 - activity: null
   block: table_2_1_0
   item: null
   role: narration
   step: s1
   tab: urok
-  text: 1 and 2
+  text: '1'
 - activity: null
   block: table_2_1_1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: student
+  text: Ivan is a man who studies at a university.
 - activity: null
   block: table_2_1_2
   item: null
@@ -103,63 +96,105 @@ units:
   tab: urok
   text: Я студент.
 - activity: null
-  block: table_2_1_3
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: Я студентка.
-- activity: null
   block: table_2_2_0
   item: null
   role: narration
   step: s1
   tab: urok
-  text: 3 and 4
+  text: '2'
 - activity: null
   block: table_2_2_1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: doctor
+  text: Nina is a woman who studies at a university.
 - activity: null
   block: table_2_2_2
   item: null
   role: quoted_term
   step: s1
   tab: urok
-  text: Я лікар.
-- activity: null
-  block: table_2_2_3
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: Я лікарка.
+  text: Я студентка.
 - activity: null
   block: table_2_3_0
   item: null
   role: narration
   step: s1
   tab: urok
-  text: 5 and 6
+  text: '3'
 - activity: null
   block: table_2_3_1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: college teacher
+  text: Ivan is a man who treats patients at a clinic.
 - activity: null
   block: table_2_3_2
   item: null
   role: quoted_term
   step: s1
   tab: urok
+  text: Я лікар.
+- activity: null
+  block: table_2_4_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '4'
+- activity: null
+  block: table_2_4_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Nina is a woman who treats patients at a clinic.
+- activity: null
+  block: table_2_4_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я лікарка.
+- activity: null
+  block: table_2_5_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '5'
+- activity: null
+  block: table_2_5_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Ivan is a man who teaches at a university.
+- activity: null
+  block: table_2_5_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
   text: Я викладач.
 - activity: null
-  block: table_2_3_3
+  block: table_2_6_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '6'
+- activity: null
+  block: table_2_6_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Nina is a woman who teaches at a university.
+- activity: null
+  block: table_2_6_2
   item: null
   role: quoted_term
   step: s1
@@ -171,7 +206,8 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: 'Compare Ivan’s and Nina’s lines for the same role across each row. Look at the last two letters of '
+  text: 'Compare the two lines for each role. Ivan uses the form for a man. Nina uses the form for a woman. Look at the last
+    two letters of '
 - activity: null
   block: 3
   item: null
@@ -185,7 +221,21 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: . The same two letters end Nina’s other two role words. Both speakers say the same first word.
+  text: '. The same two letters end the other two role words Nina uses here. Both speakers start with '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
 - activity: null
   block: video_lead_4
   item: null
@@ -207,16 +257,15 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: Choose one role from the table. Use row 1 or 2 for a student, row 3 or 4 for a doctor, and row 5 or 6 for a teacher.
-    Say the complete printed line once. If you choose doctor, row 3 offers the recording with both words. Use Check on the
-    matching row to compare the line.
+  text: Read all six printed introductions in the table. Pick one profile and say its complete line aloud once. Use Check
+    on the practice row with that profile’s number to compare your line.
 - activity: a1
   block: prompt
   item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: The first row number for each pair is Ivan’s line. The second is Nina’s.
+  text: The optional doctor recording on row 3 shows both role words in order.
 - activity: a1
   block: opt_0
   item: null
@@ -314,8 +363,8 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Write one complete introduction for each adult. Start with the same first word as the models. Use ordinary Ukrainian
-    spelling and check each line after you write it.
+  text: Write one complete role line for each adult. Start with the same first word as the models. The stress marks help you
+    read the feedback. Type ordinary Ukrainian spelling and check each line after you write it.
 - activity: a3
   block: prompt
   item: 0

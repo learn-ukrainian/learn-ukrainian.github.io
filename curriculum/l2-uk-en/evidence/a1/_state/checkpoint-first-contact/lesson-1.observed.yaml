@@ -8,7 +8,7 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 5
+      urok: 6
       vpravy: 3
     tags: noun:anim:s:v_naz:pron:pers:1
   id: W-001
@@ -17,20 +17,20 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 3
-      vpravy: 2
+      urok: 4
+      vpravy: 1
     tags: adj:m:v_kly:pron:pos
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 3
-      vpravy: 2
+      urok: 4
+      vpravy: 1
     tags: adj:m:v_naz:pron:pos
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 3
-      vpravy: 2
+      urok: 4
+      vpravy: 1
     tags: adj:m:v_zna:rinanim:pron:pos
   id: W-010
   role: recycled
@@ -77,8 +77,8 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
-      vpravy: 2
+      urok: 2
+      vpravy: 1
     tags: noun:anim:m:v_naz
   id: W-101
   role: recycled
@@ -167,7 +167,7 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
+      urok: 2
       vpravy: 1
     tags: noun:anim:f:v_naz
   id: W-246
@@ -176,14 +176,14 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 4
-      vpravy: 3
+      urok: 5
+      vpravy: 2
     tags: noun:inanim:n:v_naz:pron:dem
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 4
-      vpravy: 3
+      urok: 5
+      vpravy: 2
     tags: noun:inanim:n:v_zna:pron:dem
   id: W-286
   role: recycled

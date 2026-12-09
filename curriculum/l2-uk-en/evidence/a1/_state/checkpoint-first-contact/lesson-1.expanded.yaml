@@ -271,14 +271,6 @@ units:
   tab: urok
   text: For a longer optional example, open First-contact review (episode 10) under Videos on the Resources tab.
 - activity: null
-  block: 9
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: After you write Nina’s two lines below, compare the doctor line using question 3 in Activities. The first written
-    photo response there shows how the father caption also works from Nina’s viewpoint.
-- activity: null
   block: recap_context_en
   item: null
   role: instruction
@@ -319,15 +311,22 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: Read all three lines of Ivan’s printed introduction above. Point to his role, then find who is in the photo. Use Check
-    on the single row to compare the whole introduction.
+  text: Read Ivan’s printed introduction and point to his role and the person in the photo. Then write Nina’s two lines from
+    the task card below. Select Check here when you’re ready to compare both lines.
 - activity: a1
   block: prompt
   item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: The optional family recordings give pronunciation models.
+  text: The task card below has both writing prompts.
+- activity: a1
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: '**Ivan’s introduction** '
 - activity: a1
   block: opt_0
   item: null
@@ -363,6 +362,34 @@ units:
   step: s1
   tab: urok
   text: Це мій син.
+- activity: a1
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: ' **Nina’s role line** '
+- activity: a1
+  block: opt_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я лікарка.
+- activity: a1
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: ' **Nina’s photo caption** '
+- activity: a1
+  block: opt_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це мій тато.
 - activity: a2
   block: instruction
   item: null
@@ -545,14 +572,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: 'Nina speaks about her own son. For a photo of her own father, the same viewpoint gives '
-- activity: a3
-  block: explanation
-  item: 0
-  role: quoted_term
-  step: null
-  tab: vpravy
-  text: Це мій тато.
+  text: Nina is speaking about her own son.
 - activity: a3
   block: prompt
   item: 1

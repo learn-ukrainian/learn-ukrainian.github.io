@@ -38,7 +38,7 @@ level: a1
 manifest_schema: 2
 module_digest:
   path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/digest-upto-2.yaml
-  sha256: d1de29ec2255b3a5b64ade6dacdb3b31a34c965584aba5f2e590bff28d2d2aa4
+  sha256: f8e7528b412532cf176151c106e8d15586c8ab52a9be473ef80693c5338cde03
 previous_attempt: null
 recap: false
 review_eligible: true
@@ -46,4 +46,4 @@ slug: checkpoint-first-contact
 upstream_lessons:
 - n: 1
   path: site/src/content/docs/a1/checkpoint-first-contact/1.mdx
-  sha256: 21e087a38f4ce2df83b960c0cc6e811dc14e0ee09cd81b8f191fc8e41ec4760e
+  sha256: 99d51e31437e760b388b39815e3878df9fb83df69be886482fa3350504c26283
