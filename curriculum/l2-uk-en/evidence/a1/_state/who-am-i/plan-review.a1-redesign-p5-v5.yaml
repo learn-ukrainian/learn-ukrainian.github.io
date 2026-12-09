@@ -1,0 +1,50 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-redesign-p5-contract1
+  attempt_id: a1-redesign-p5-v5
+  manifest_sha256: 116e05181d53c07ee5acfe9b52e9e22d5533300ed62eeca92c0e9082962484d5
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "5f7479fad4c1c8e3782baac8a9e8682058a886d9278affffb657225c36ec7ccc"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit: clean
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark:
+  - F-1
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    activity: a1
+    quote: Read the peer question with its own cue.
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'Lesson 1''s only new core item, the peer question Як тебе звати?, gets no
+    exact credited audio model in the inline observe activity, but the recycled adult
+    question, greetings and reply opening all do. Learners therefore meet the new
+    item in print only, without hearing the stress тебе́. ULP Season 1 lesson 3 contains
+    the line in a spoken dialogue and vocabulary list (search_text rr-659be4176705573f031d,
+    chunk ulp-1-00-lesson-notes_l0003_w007: "Як тебе́ зва́ти?"), so the pack builder
+    could cut a timed segment from the episode 3 audio (V-251, currently only an optional
+    resource) to serve as the exact model. This is a pack-builder task, not a plan
+    rewrite. The finding also touches check `activities` (fairness of the model).'
+  evidence:
+    receipt: rr-659be4176705573f031d

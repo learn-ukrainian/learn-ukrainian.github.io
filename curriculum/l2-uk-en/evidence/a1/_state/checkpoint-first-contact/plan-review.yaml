@@ -1,8 +1,8 @@
 access: full
-attempt_id: p7-v10-contract1
+attempt_id: a1-redesign-p7-v5
 harness: claude
-manifest_sha256: 519dccbe8ec36aff078ed5d782c69a7c66aee12db19f0acd756e4c7095f91c8c
+manifest_sha256: 5301a84834d90c9cfa1deb467fd8a8f5fcd8f1d580d25af27a90f66f4a200494
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5
-validated_at: '2026-12-08T22:36:28+00:00'
+validated_at: '2026-12-09T04:22:49+00:00'
 verdict: APPROVE
