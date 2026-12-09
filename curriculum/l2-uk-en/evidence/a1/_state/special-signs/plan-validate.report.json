@@ -40,16 +40,16 @@
           },
           "workbook": {
             "by_type": {
-              "fill-in": 1,
-              "group-sort": 1
+              "group-sort": 1,
+              "order": 1
             },
             "total": 2
           }
         },
         "distinct_types": [
-          "fill-in",
           "group-sort",
-          "observe"
+          "observe",
+          "order"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -94,10 +94,10 @@
         "quiz"
       ],
       "inline_activities": 6,
-      "largest_workbook_type": "fill-in",
+      "largest_workbook_type": "order",
       "largest_workbook_type_share": 0.3333333333333333,
-      "longest_same_type_workbook_run": 1,
-      "longest_same_type_workbook_run_type": "quiz",
+      "longest_same_type_workbook_run": 2,
+      "longest_same_type_workbook_run_type": "order",
       "non_recap_lessons": 3,
       "non_recap_lessons_with_workbook": 3,
       "workbook_activities": 6,
@@ -124,9 +124,9 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "8d07ae939fd897a28c549c8049d3c6bb2e0b9f6b9a6c2e8e97db40d7c1c5f492",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml": "3493b7d73b29a34dddb2e985c152f409f3ea1636964d6dd7ac42bb39bda436be",
-    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "6239b4deaaf2cb95b669ccd92af3f3c6a693e880d0ee23adf7946389e39d1a2f",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "475bca829480ffa4084b37f14b262b99b30413aef0745f269304f81e9ff7649e",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "eb0ece4aa164d807ae1d961c8fbdf09e65aa0b360613e946fbfbccb3cf2e3f89",
-    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "4c7e6976729f32f68e55bd2c4d825c6e9cfdc3f5c76fc7fcd14b30d1fe9241b6",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "b92ca8fd1ef15886160c28d388874ad374b38d0bab23abf01efa18e5c40c5a11",
     "docs/epics/fresh-build-a1-arc.md": "5d7b36a1e6cbf2dca320c432608eb054958d27d5eb3d85864c3d5380dbc794f1",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -199,12 +199,6 @@
     },
     {
       "code": "a1_choice_checked",
-      "lesson": 2,
-      "message": "a4 (fill-in) item 1: orthography/orthography_lists can be built from the planned records",
-      "step": "s1"
-    },
-    {
-      "code": "a1_choice_checked",
       "lesson": 3,
       "message": "a4 (fill-in) item 1: orthography/orthography_lists can be built from the planned records",
       "step": "s2"
@@ -230,7 +224,7 @@
     {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "13 of 15 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-074 'привіт' (position 1), W-081 'мама' (position 1), W-203 'кіт' (position 1), W-286 'це' (position 2), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-290 'До побачення!' (position 1), W-296 'Мене звати...' (position 1), W-298 'Як вас звати?' (position 1), W-323 'молоко' (position 1), W-326 'Як справи?' (position 1), W-327 'Дуже добре!' (position 1) (#9487 C6)",
+      "message": "11 of 15 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-074 'привіт' (position 1), W-203 'кіт' (position 1), W-286 'це' (position 2), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-290 'До побачення!' (position 1), W-296 'Мене звати...' (position 1), W-298 'Як вас звати?' (position 1), W-326 'Як справи?' (position 1), W-327 'Дуже добре!' (position 1) (#9487 C6)",
       "step": null
     },
     {

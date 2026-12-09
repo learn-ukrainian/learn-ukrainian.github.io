@@ -12,15 +12,15 @@
           },
           "workbook": {
             "by_type": {
-              "anagram": 1,
-              "observe": 2
+              "observe": 2,
+              "quiz": 1
             },
             "total": 3
           }
         },
         "distinct_types": [
-          "anagram",
-          "observe"
+          "observe",
+          "quiz"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -114,15 +114,15 @@
           },
           "workbook": {
             "by_type": {
-              "match-up": 1,
-              "observe": 2
+              "observe": 2,
+              "quiz": 1
             },
             "total": 3
           }
         },
         "distinct_types": [
-          "match-up",
-          "observe"
+          "observe",
+          "quiz"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -140,14 +140,16 @@
           "workbook": {
             "by_type": {
               "anagram": 1,
-              "observe": 3
+              "observe": 2,
+              "quiz": 1
             },
             "total": 4
           }
         },
         "distinct_types": [
           "anagram",
-          "observe"
+          "observe",
+          "quiz"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -208,22 +210,20 @@
     "module": {
       "all_distinct_types": [
         "anagram",
-        "match-up",
         "observe",
         "odd-one-out",
         "quiz"
       ],
       "inline_activities": 20,
       "largest_workbook_type": "observe",
-      "largest_workbook_type_share": 0.5925925925925926,
-      "longest_same_type_workbook_run": 3,
+      "largest_workbook_type_share": 0.5555555555555556,
+      "longest_same_type_workbook_run": 2,
       "longest_same_type_workbook_run_type": "observe",
       "non_recap_lessons": 7,
       "non_recap_lessons_with_workbook": 7,
       "workbook_activities": 27,
       "workbook_distinct_types": [
         "anagram",
-        "match-up",
         "observe",
         "odd-one-out",
         "quiz"
@@ -244,7 +244,7 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "8d07ae939fd897a28c549c8049d3c6bb2e0b9f6b9a6c2e8e97db40d7c1c5f492",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml": "0fbde57cb80fddb6a3c483ac36a1af170d8cfcfa66131b50562368dc52d80a02",
-    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "6239b4deaaf2cb95b669ccd92af3f3c6a693e880d0ee23adf7946389e39d1a2f",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "475bca829480ffa4084b37f14b262b99b30413aef0745f269304f81e9ff7649e",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "eb0ece4aa164d807ae1d961c8fbdf09e65aa0b360613e946fbfbccb3cf2e3f89",
     "docs/epics/fresh-build-a1-arc.md": "5d7b36a1e6cbf2dca320c432608eb054958d27d5eb3d85864c3d5380dbc794f1",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
@@ -282,6 +282,12 @@
   "notes": [
     {
       "code": "options_missing",
+      "lesson": 1,
+      "message": "activity a3 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
       "lesson": 2,
       "message": "activity a3 requires options (PR1 advisory)",
       "step": null
@@ -312,6 +318,18 @@
     },
     {
       "code": "options_missing",
+      "lesson": 5,
+      "message": "activity a3 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
+      "lesson": 6,
+      "message": "activity a5 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
       "lesson": 7,
       "message": "activity a3 requires options (PR1 advisory)",
       "step": null
@@ -327,6 +345,18 @@
       "lesson": 8,
       "message": "activity a2 requires options (PR1 advisory)",
       "step": null
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a3 (quiz) item 1: letter/letters can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a3 (quiz) item 2: letter/letters can be built from the planned records",
+      "step": "s2"
     },
     {
       "code": "a1_choice_checked",
@@ -434,6 +464,42 @@
       "code": "a1_choice_checked",
       "lesson": 4,
       "message": "a7 (quiz) item 1: letter/letters can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 5,
+      "message": "a3 (quiz) item 1: vocabulary/words can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 5,
+      "message": "a3 (quiz) item 2: vocabulary/words can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 5,
+      "message": "a3 (quiz) item 3: vocabulary/words can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 6,
+      "message": "a5 (quiz) item 1: letter/letters can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 6,
+      "message": "a5 (quiz) item 2: letter/letters can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 6,
+      "message": "a5 (quiz) item 3: letter/letters can be built from the planned records",
       "step": "s2"
     },
     {

@@ -3,14 +3,15 @@ module: reading-ukrainian
 level: a1
 sequence: 2
 slug: reading-ukrainian
-version: '35.0'
+version: '36.0'
 title: Read more Ukrainian letters
 subtitle: Seven sets of letters and a reading recap
 focus: Match capital and small letters, read short labels one syllable at a time, and read familiar
   exchanges from print.
 objectives:
 - Hear, recognise and write the next twenty-one letters.
-- Read useful labels, then recall their spelling and compare your work. Use the recordings as optional models.
+- Read useful labels, then recall their spelling and compare your work. Use the recordings as optional
+  models.
 - Use the beat-by-beat reading routine with familiar labels.
 connects_to:
 - special-signs
@@ -18,6 +19,8 @@ prerequisites:
 - sounds-letters-and-hello
 register: neutral
 changelog:
+- '36.0 (2026-12-09), #8397: Match the written jobs to the workbook, repair three consonant spellings from print,
+  and keep the first-meeting recap on the card.'
 - '35.0 (2026-12-09), #8397: Align guided print and word rows with their targets, show stress on one worked
   label, and complete the evening name card.'
 - '34.0 (2026-12-09), #8397: Move sound-to-print and imitation to guided practice, distinguish printed operations,
@@ -182,9 +185,9 @@ lessons:
   - id: a2
     type: observe
     placement: workbook
-    focus: For each optional recording, point to the matching capital among the three taught letters. On
-      the final two rows, point to the matching small letter. Open Check to compare the matching printed
-      letter. The clips and the five matches are guided.
+    focus: Use the three new shapes Р, У and В for the capital rows. Then find the small forms of Р and У
+      on their own rows. Try each matching recording if helpful. Open Check to compare its printed letter.
+      The five rows are guided.
     targets: []
     learner_reads: []
     practice:
@@ -209,20 +212,35 @@ lessons:
         ref: V-450
       guided: true
   - id: a3
-    type: anagram
+    type: quiz
     placement: workbook
-    focus: Put the printed letters of two labels in order from the corresponding worked cards. Cover the
-      worked label while arranging the letters. Compare the completed order in Check. Keep the English
-      meanings visible.
+    focus: Show the two worked label pictures and the printed label endings. Choose the starting letter of
+      each from the known shapes. Show the complete hand and coffee labels and their meanings in Check.
     targets:
     - W-084
     - W-151
     learner_reads: []
+    item_kinds:
+    - kind: letter
+      options_from: letters
+      target_record: W-084
+      option_records:
+      - В
+      - Р
+      - У
+    - kind: letter
+      options_from: letters
+      target_record: W-151
+      option_records:
+      - К
+      - В
+      - Р
   - id: a4
     type: observe
     placement: workbook
-    focus: Show one capital and small pair. Use the printed clues to write the three pairs, one per row.
-      Open Check to compare both shapes in each pair. The three letter-name recordings are optional.
+    focus: Show one capital and small pair. Use the printed clues to write the capital and small forms of
+      В, Р and У, in that row order. Open Check to compare both shapes in each pair. The three letter-name
+      recordings are optional.
     targets: []
     learner_reads: []
     practice:
@@ -394,9 +412,9 @@ lessons:
   - id: a2
     type: observe
     placement: workbook
-    focus: For each optional recording, point to the matching capital among the three taught letters. On
-      the final two rows, point to the matching small letter. Open Check to compare the matching printed
-      letter. The clips and the five matches are guided.
+    focus: Use the new С, Е and Н shapes in the capital rows. Match the small forms of Н and Е after the
+      capitals. Try each matching recording if helpful. Open Check to compare its printed letter. The five
+      rows are guided.
     targets: []
     learner_reads: []
     practice:
@@ -474,11 +492,11 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Show one capital and small pair. Use the printed clues to write the three pairs, one per row.
-      Open Check to compare both shapes in each pair. The three letter-name recordings are optional. Then
-      show the familiar milk and mother labels, one per row with its meaning. Cover each printed word
-      after reading it, write it and use Check to compare the spelling. Offer both whole-word recordings
-      as optional spelling cues.
+    focus: Show one capital and small pair. Use the printed clues to write the capital and small forms of
+      Е, С and Н, in that row order. Open Check to compare both shapes in each pair. The three letter-name
+      recordings are optional. Then show the familiar milk and mother labels, one per row with its
+      meaning. Cover each printed word after reading it, write it and use Check to compare the spelling.
+      Offer both whole-word recordings as optional spelling cues.
     targets:
     - W-323
     - W-081
@@ -657,9 +675,8 @@ lessons:
   - id: a2
     type: observe
     placement: workbook
-    focus: For each optional recording, point to the matching capital among the three taught letters. On
-      the final two rows, point to the matching small letter. Open Check to compare the matching printed
-      letter. The clips and the five matches are guided.
+    focus: Use the capital choices Б, З and Д. Find the small forms of Б and Д on separate lines. Try each
+      matching recording if helpful. Open Check to compare its printed letter. The five rows are guided.
     targets: []
     learner_reads: []
     practice:
@@ -737,11 +754,11 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Show one capital and small pair. Use the printed clues to write the three pairs, one per row.
-      Open Check to compare both shapes in each pair. The three letter-name recordings are optional. Then
-      show the familiar spring and coffee labels, one per row with its meaning. Cover each printed word
-      after reading it, write it and use Check to compare the spelling. Offer both whole-word recordings
-      as optional spelling cues.
+    focus: Show one capital and small pair. Use the printed clues to write the capital and small forms of
+      Д, З and Б, in that row order. Open Check to compare both shapes in each pair. The three letter-name
+      recordings are optional. Then show the familiar spring and coffee labels, one per row with its
+      meaning. Cover each printed word after reading it, write it and use Check to compare the spelling.
+      Offer both whole-word recordings as optional spelling cues.
     targets:
     - W-160
     - W-151
@@ -930,9 +947,9 @@ lessons:
   - id: a2
     type: observe
     placement: workbook
-    focus: For each optional recording, point to the matching capital among the three taught letters. On
-      the final two rows, point to the matching small letter. Open Check to compare the matching printed
-      letter. The clips and the five matches are guided.
+    focus: Compare the top edges of Г and Ґ before matching the capital rows. Use the small forms of Ґ and
+      Г for the last two rows. Try each matching recording if helpful. Open Check to compare its printed
+      letter. The five rows are guided.
     targets: []
     learner_reads: []
     practice:
@@ -1001,11 +1018,11 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Show one capital and small pair. Use the printed clues to write the three pairs, one per row.
-      Open Check to compare both shapes in each pair. The three letter-name recordings are optional. Then
-      show the familiar sister and tooth labels, one per row with its meaning. Cover each printed word
-      after reading it, write it and use Check to compare the spelling. Offer both whole-word recordings
-      as optional spelling cues.
+    focus: Show one capital and small pair. Use the printed clues to write the capital and small forms of
+      Х, Ґ and Г, in that row order. Open Check to compare both shapes in each pair. The three letter-name
+      recordings are optional. Then show the familiar sister and tooth labels, one per row with its
+      meaning. Cover each printed word after reading it, write it and use Check to compare the spelling.
+      Offer both whole-word recordings as optional spelling cues.
     targets:
     - W-206
     - W-118
@@ -1100,7 +1117,7 @@ lessons:
   slug: hear-f-ts-zh
   title: Read a phone and book label
   kind: teach
-  job: Read and write the phone and book labels and recognise a short pointing word.
+  job: Read the phone and book labels, find a short pointing word, and write two familiar labels.
   rationale: Read the phone and book labels on object cards. Then use the short pointing word beside an
     object so the meaning is visible.
   inventory:
@@ -1201,9 +1218,9 @@ lessons:
   - id: a2
     type: observe
     placement: workbook
-    focus: For each optional recording, point to the matching capital among the three taught letters. On
-      the final two rows, point to the matching small letter. Open Check to compare the matching printed
-      letter. The clips and the five matches are guided.
+    focus: Compare the printed shapes Ж, Ф and Ц. After finding the capitals, find ц and ф among the small
+      forms. Try each matching recording if helpful. Open Check to compare its printed letter. The five
+      rows are guided.
     targets: []
     learner_reads: []
     practice:
@@ -1228,24 +1245,46 @@ lessons:
         ref: V-462
       guided: true
   - id: a3
-    type: match-up
+    type: quiz
     placement: workbook
-    focus: Match the printed phone label and book label to two object cards. For the third card show
-      someone pointing to a nearby object and match the written pointing word. Supply the short meaning
-      cues before Check.
+    focus: Show the phone picture, book picture and a person pointing to something close by on separate
+      cards. Use the three printed labels as choices on each card. Reveal the meaning and first letter of
+      each answer in Check.
     targets:
     - W-207
     - W-204
     - W-286
     learner_reads: []
+    item_kinds:
+    - kind: vocabulary
+      options_from: words
+      target_record: W-207
+      option_records:
+      - W-204
+      - W-286
+      - W-207
+    - kind: vocabulary
+      options_from: words
+      target_record: W-204
+      option_records:
+      - W-204
+      - W-207
+      - W-286
+    - kind: vocabulary
+      options_from: words
+      target_record: W-286
+      option_records:
+      - W-207
+      - W-286
+      - W-204
   - id: a4
     type: observe
     placement: workbook
-    focus: Show one capital and small pair. Use the printed clues to write the three pairs, one per row.
-      Open Check to compare both shapes in each pair. The three letter-name recordings are optional. Then
-      show the familiar father and winter labels, one per row with its meaning. Cover each printed word
-      after reading it, write it and use Check to compare the spelling. Offer both whole-word recordings
-      as optional spelling cues.
+    focus: Show one capital and small pair. Use the printed clues to write the capital and small forms of
+      Ц, Ж and Ф, in that row order. Open Check to compare both shapes in each pair. The three letter-name
+      recordings are optional. Then show the familiar father and winter labels, one per row with its
+      meaning. Cover each printed word after reading it, write it and use Check to compare the spelling.
+      Offer both whole-word recordings as optional spelling cues.
     targets:
     - W-101
     - W-104
@@ -1298,9 +1337,9 @@ lessons:
     patterns: []
 - n: 6
   slug: hear-ch-sh-shch
-  title: Hear the difference in pen, board and rain
+  title: Read a pen, board and rain label
   kind: teach
-  job: Distinguish the three new sounds and read and write three short labels.
+  job: Read three short labels and choose the correct letter inside or at the end of each label.
   rationale: Compare the written shapes of Ш and Щ and hear them in their own examples. Show which sound
     or letter changes inside the board label and at the end of the rain label.
   inventory:
@@ -1358,7 +1397,8 @@ lessons:
     teach: Play the whole-word models and display only words the learner can now decode. Make one worked
       blend with the first new label. Give the learner a supported read-aloud attempt, then connect it to
       spelling from audio. Keep the English meaning beside each new reading example. Work one contrast
-      inside the words and another at the end of the printed rain label.
+      inside the words and another at the end of the printed rain label. Point to the exact Ч in the pen
+      label, Ш in the board label and Щ at the end of the rain label before the print-only repair.
     introduces:
       letters: []
       grammar: []
@@ -1442,11 +1482,11 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Show one capital and small pair. Use the printed clues to write the three pairs, one per row.
-      Open Check to compare both shapes in each pair. The three letter-name recordings are optional. Then
-      show the familiar brother and bread labels, one per row with its meaning. Cover each printed word
-      after reading it, write it and use Check to compare the spelling. Offer both whole-word recordings
-      as optional spelling cues.
+    focus: Show one capital and small pair. Use the printed clues to write the capital and small forms of
+      Щ, Ч and Ш, in that row order. Open Check to compare both shapes in each pair. The three letter-name
+      recordings are optional. Then show the familiar brother and bread labels, one per row with its
+      meaning. Cover each printed word after reading it, write it and use Check to compare the spelling.
+      Offer both whole-word recordings as optional spelling cues.
     targets:
     - W-239
     - W-110
@@ -1473,23 +1513,39 @@ lessons:
         ref: V-481
       guided: true
   - id: a5
-    type: observe
+    type: quiz
     placement: workbook
-    focus: Read the board and rain labels and point to the different consonant spellings. Say the board's
-      middle consonant and the rain label's final sound before replaying the two whole-word models.
+    focus: Use the same three printed letter choices Ч, Ш and Щ in each item. Show the pen and board
+      labels with their middle consonant missing and the rain label with its final consonant missing, each
+      with a picture or meaning. Choose a letter and read the complete label in Check. Keep the question
+      and its key entirely in print.
     targets:
+    - W-221
     - W-257
     - W-130
     learner_reads: []
-    practice:
-    - host:
-        kind: video
-        ref: V-486
-      guided: true
-    - host:
-        kind: video
-        ref: V-487
-      guided: true
+    item_kinds:
+    - kind: letter
+      options_from: letters
+      target_record: V-465
+      option_records:
+      - Ш
+      - Щ
+      - Ч
+    - kind: letter
+      options_from: letters
+      target_record: V-466
+      option_records:
+      - Щ
+      - Ш
+      - Ч
+    - kind: letter
+      options_from: letters
+      target_record: V-467
+      option_records:
+      - Щ
+      - Ч
+      - Ш
   videos:
   - evidence: V-465
     use: Provide the recorded sound or word model beside its first exercise.
@@ -1720,11 +1776,11 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Show one capital and small pair. Use the printed clues to write the three pairs, one per row.
-      Open Check to compare both shapes in each pair. The three letter-name recordings are optional. Then
-      show the familiar board and book labels, one per row with its meaning. Cover each printed word after
-      reading it, write it and use Check to compare the spelling. Offer both whole-word recordings as
-      optional spelling cues.
+    focus: Show one capital and small pair. Use the printed clues to write the capital and small forms of
+      Ю, Я and Й, in that row order. Open Check to compare both shapes in each pair. The three letter-name
+      recordings are optional. Then show the familiar board and book labels, one per row with its meaning.
+      Cover each printed word after reading it, write it and use Check to compare the spelling. Offer both
+      whole-word recordings as optional spelling cues.
     targets:
     - W-257
     - W-204
@@ -1791,7 +1847,7 @@ lessons:
     patterns: []
 - n: 8
   slug: read-by-beats
-  title: Hear the beats and read the word
+  title: Complete a first-meeting card
   kind: recap
   job: Read and complete a printed name exchange, and count syllables in familiar written labels.
   rationale: Consolidate the reading and writing routine using acquired letters and known labels.
@@ -1868,8 +1924,6 @@ lessons:
     uses:
       grammar: []
       vocabulary:
-      - W-323
-      - W-286
       - W-074
       - W-298
       - W-296
@@ -1877,9 +1931,6 @@ lessons:
       - W-289
       - W-290
     evidence:
-    - V-493
-    - V-472
-    - V-474
     - V-485
     - V-487
     - T-043
@@ -1893,11 +1944,10 @@ lessons:
         supplies a name you can use.
       instruction_en: Read the name question and choose the matching reply opening. Add the name from the
         card or your own if its letters are already covered. Choose the greeting that fits the clock and
-        finish with the farewell. Count the vowel beats in the printed practice label.
+        finish with the farewell.
       success_criteria_en:
       - The greeting fits the clock and the closing is a farewell.
       - The reply gives the name after the familiar opening.
-      - You count the vowel beats using the written label.
       learner_reads: []
   consolidation: []
   activities:

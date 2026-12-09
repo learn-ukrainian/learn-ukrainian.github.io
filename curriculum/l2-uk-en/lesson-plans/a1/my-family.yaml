@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 6
 slug: my-family
-version: '18.0'
+version: '19.0'
 title: Read and write family captions
 subtitle: Family labels, whole captions and a short sibling exchange
 overview_en: Read a fictional family photo with familiar relative labels. Choose a printed caption from
@@ -20,6 +20,8 @@ prerequisites:
 - who-am-i
 register: Ukrainian-first examples with short English scenario cues and glosses where they help.
 changelog:
+- '19.0 (2026-12-09), #8397: Keep the order exercise on the three supplied turns and leave reply selection to
+  its own worked task.'
 - '18.0 (2026-12-09), #8397: Teach family and child labels, keep possessives in whole captions, and retrieve
   viewpoint in the written sibling recap.'
 - 17.0 (2026-12-08) ties the family-photo directions to their tasks and models possession in context.
@@ -444,8 +446,8 @@ lessons:
   - id: a3
     type: order
     placement: workbook
-    focus: 'Order the three written turns on a new card: a greeting, a sibling question and its supported reply.
-      Use the profile fact to choose which of the worked replies belongs in the last turn.'
+    focus: 'Order three printed turns from the same new card: a greeting, a sibling question and a reply that
+      fits the given family fact. Use the fact to confirm the order and reveal the completed exchange in Check.'
     targets:
     - W-239
     - W-206

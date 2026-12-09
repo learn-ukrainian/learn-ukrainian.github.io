@@ -3,7 +3,7 @@ module: stress-and-melody
 level: a1
 sequence: 4
 slug: stress-and-melody
-version: '3.0'
+version: '4.0'
 title: Read familiar words and exchanges
 subtitle: Recorded examples, printed labels and punctuation
 overview_en: Read familiar family and cafe labels. Match a written question or statement to a situation.
@@ -19,6 +19,8 @@ prerequisites:
 - special-signs
 register: Bilingual support beside each model, instruction, option and explanation.
 changelog:
+- '4.0 (2026-12-09), #8397: Write the missing turns in a new chat card before transferring a written question
+  to the photo recap.'
 - '3.0 (2026-12-09), #8397: Retain the module as a short reading bridge. Model sound by example and use written
   labels and exchanges for practice.'
 - 2.0 (2026-12-08) names concrete stress and intonation models and uses the whole familiar check-in in the
@@ -293,6 +295,10 @@ lessons:
       grammar: []
       vocabulary:
       - W-101
+      - W-074
+      - W-326
+      - W-327
+      - W-286
     evidence:
     - S-102
     practice: []
@@ -302,13 +308,13 @@ lessons:
       action: read_and_use
       context_en: A peer sends a short check-in and an unfamiliar family photo. The father is labelled on
         the photo.
-      instruction_en: Read the greeting and check-in. Write the familiar positive reply. Then use the
-        photo label to write a question checking who the indicated person is. Open Check after writing
-        both lines.
+      instruction_en: Read the greeting and check-in. Write the familiar positive reply. Then read the
+        father label on the photo and write the checking question asking whether the picture shows the
+        person named on the label. Open Check after writing both lines.
       response_mode: written
       success_criteria_en:
       - Your first line replies to the check-in.
-      - Your next line checks the person on the photo and ends with a question mark.
+      - Your next line checks whether the photo shows the named person and ends with a question mark.
       learner_reads: []
   consolidation:
   - a2
@@ -323,8 +329,6 @@ lessons:
     - W-074
     - W-326
     - W-327
-    - W-286
-    - W-151
     learner_reads: []
     practice:
     - guided: true
@@ -345,12 +349,16 @@ lessons:
   - id: a3
     type: observe
     placement: workbook
-    focus: Write a short statement about the father in a labeled photo. On the second line write the
-      checking question. Compare the final punctuation in Check.
+    focus: Show a new peer chat card with the check-in visible and two blank lines. Write the greeting
+      before the question and the familiar positive reply after it. Open Check once both lines are
+      written.
     targets:
-    - W-286
-    - W-101
+    - W-074
+    - W-327
     learner_reads: []
+    practice:
+    - guided: true
+    - guided: true
   videos:
   - evidence: V-406
     use: Optional Resources. Informal greeting and check-in in Ukrainian Lessons episode 1.

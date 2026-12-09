@@ -2,6 +2,8 @@ arc_ref:
   level: a1
   position: 3
 changelog:
+- '14.0 (2026-12-09), #8397: Use written sound cues in the letter choice and add an independent written soft
+  ending alongside familiar no-sign words.'
 - '13.0 (2026-12-09), #8397: Compare look-alike letters directly, model the soft sign for self-study, and apply
   both sign rules to written display tags.'
 - '12.0 (2026-12-09), #8397: Teach the two-sound value and the sign positions with examples before independent
@@ -67,8 +69,9 @@ lessons:
         ref: V-303
       guided: true
     - guided: true
-  - focus: Show two pictures with a single gap at the start of each label. Choose Ї or І for the food
-      label. Choose Є or Е for the raccoon label. Read each complete word with its meaning in Check.
+  - focus: Show both picture clues and a single gap at the start of each label. Put [йі] in print beside
+      the food gap and [йе] beside the raccoon gap. Choose Ї or І on the first card and Є or Е on the
+      second. Read each complete word with its meaning in Check.
     id: a2
     learner_reads: []
     placement: workbook
@@ -221,8 +224,9 @@ lessons:
     targets:
     - W-177
     type: observe
-  - focus: Put the printed day and lynx labels under Ends in Ь. Put the rice and father labels under Other
-      ending. Show one label already sorted before the learner tries. Reveal the final letters in Check.
+  - focus: Sort the printed day and lynx labels under Ends in ь. Put the familiar rice, father, mother and
+      milk labels under Other ending. Work one example of each group before the independent sort. Reveal
+      the final letters in Check.
     id: a3
     learner_reads: []
     placement: workbook
@@ -231,23 +235,20 @@ lessons:
     - W-178
     - W-177
     - W-101
+    - W-081
+    - W-323
     type: group-sort
-  - focus: 'Use the father picture and a gap after the second т. Choose ь or leave the gap empty, then write
-      the full label. Show which letter ends the word in Check.'
+  - focus: 'Show two cards with a meaning cue and the letters for each label out of order. Make the day tag
+      first. Place its last letter after the final consonant, then write the complete word in your notebook
+      before Check. Use the second card to arrange the letters of the father label and write its ending. Show
+      both full words in Check. Use no recording in this exercise.'
     id: a4
     learner_reads: []
     placement: workbook
     targets:
+    - W-076
     - W-101
-    type: fill-in
-    options:
-    - ь
-    - ''
-    item_kinds:
-    - kind: orthography
-      options_from: orthography_lists
-      mode: orthography
-      target_record: W-101
+    type: order
   consolidation:
   - a3
   - a4
@@ -275,6 +276,8 @@ lessons:
       recycled:
       - W-101
       - W-287
+      - W-081
+      - W-323
   job: Use the soft sign to finish a familiar label with the intended ending.
   kind: teach
   n: 2
@@ -311,11 +314,16 @@ lessons:
       ending and has no separate sound. Trace the sign in that position. The primer’s shadow label is an
       extra example. Work a two-column sort with the final sign in the day label and the final vowel in
       the father label. The two existing label clips and the publisher’s soft-sign model are optional.
+      Work the finished daytime greeting and point to ь after its last consonant. Then show the standalone
+      day label as four letter tiles, put the first three in place, and model finishing the word with ь.
+      Use an ordinary vowel ending for the familiar mother label.
     uses:
       grammar: []
       vocabulary:
       - W-101
       - W-287
+      - W-081
+      - W-323
   title: Read a soft ending with Ь
   videos:
   - evidence: V-305
@@ -520,4 +528,4 @@ sequence: 3
 slug: special-signs
 subtitle: Read Є and Ї, the soft sign and the apostrophe
 title: Read letters and spelling signs
-version: '13.0'
+version: '14.0'

@@ -3,7 +3,7 @@ module: checkpoint-first-contact
 level: a1
 sequence: 7
 slug: checkpoint-first-contact
-version: '11.0'
+version: '12.0'
 title: First contact checkpoint
 subtitle: A short card and a first meeting
 overview_en: Read a short first-contact card and complete a second card. Choose the written name question
@@ -23,6 +23,7 @@ prerequisites:
 - my-family
 register: Ukrainian-first model and turns, with concise English side support for directions and criteria.
 changelog:
+- '12.0 (2026-12-09), #8397: Name the exact reading and written responses collected on the two checkpoint cards.'
 - '11.0 (2026-12-09), #8397: Recover register, origin and family viewpoint through a written checkpoint on the
   revised prerequisites.'
 - 10.0 (2026-12-08) uses familiar labels on a new identity card and carries the whole origin question into
@@ -51,7 +52,7 @@ lessons:
   slug: read-a-first-contact-card
   title: Read a first-contact card
   kind: checkpoint
-  job: Read a short identity and family card and write a second card from supplied details.
+  job: Read an identity and family card. Write an origin reply and a family caption from a second card.
   rationale: A single familiar card connects reading to a real use. A second card tests recall of taught
     spellings without requiring new details or age forms.
   inventory:
@@ -179,7 +180,8 @@ lessons:
   slug: meet-someone-new
   title: Meet someone new
   kind: checkpoint
-  job: Choose the written name question that fits someone new and complete the reply and a family turn.
+  job: Choose the written name question that fits someone new and complete the name, place and family
+    turns.
   rationale: A brief conversation checks whether earlier pieces work together. Keep the situation, topics
     and alternatives within the previous cuts.
   inventory:
