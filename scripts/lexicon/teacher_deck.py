@@ -461,7 +461,22 @@ def refresh(args: argparse.Namespace) -> int:
             raise RefreshError("--reuse-published-cloze needs an existing published deck pointer")
         previous_files = download_published(pointer, args.repo)
         previous_basis = f"published asset {pointer['deck_version']}"
-        published_cloze = json.loads(previous_files[shard.CLOZE_FILE])["cloze"]
+        payload = json.loads(previous_files.get(shard.CLOZE_FILE, b"null"))
+        published_cloze = payload.get("cloze") if isinstance(payload, dict) else None
+        if not isinstance(published_cloze, list):
+            raise RefreshError("published teacher deck needs a cloze item array")
+        for item in published_cloze:
+            if (
+                not isinstance(item, dict)
+                or any(
+                    not isinstance(item.get(key), str)
+                    for key in ("clozeId", "entryId", "sentenceFrameId", "sentence", "form")
+                )
+                or item.get("source") not in ("teacher-lesson", "textbook")
+                or not isinstance(item.get("attribution"), dict)
+                or not isinstance(item["attribution"].get("locator"), str)
+            ):
+                raise RefreshError("published teacher deck contains a malformed cloze item")
     else:
         previous_files, previous_basis = previous_published_set(out_dir, args.pointer, args.repo)
         published_cloze = None
