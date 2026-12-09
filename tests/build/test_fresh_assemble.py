@@ -3079,6 +3079,64 @@ def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
     assert unbound[0]["practice"] == [{}, {}]
 
 
+def test_assemble_lesson_binds_previously_taught_letters_and_refuses_untaught_letters(tmp_path, monkeypatch):
+    """Defect class: expansion or rendering loses the resolver's certified letter inventory."""
+    from types import SimpleNamespace
+
+    from scripts.build.fresh import assemble
+    from scripts.curriculum.resolver.inputs import Allowlist
+
+    seed_publication_registry(tmp_path)
+    word = make_word_record(1, "мама", gloss_en="mother")
+    declaration = {
+        "kind": "letter", "options_from": "letters", "target_record": "W-1", "option_records": ["А", "М"],
+    }
+    lesson = make_plan_lesson(
+        1, [{"id": "s1", "kind": "teach", "practice": ["a1"]}], core_words=[word],
+        activities=[{"id": "a1", "type": "quiz", "placement": "inline", "item_kinds": [declaration]}],
+    )
+    lesson["inventory"]["phonetics"] = {"letters": ["А"], "sounds": []}
+    plan = {"arc_ref": {"position": 2}, "lessons": [lesson]}
+    draft = make_draft(
+        steps=[{"id": "s1", "blocks": [{"kind": "activity", "ref": "a1"}]}],
+        activities=[{"id": "a1", "instruction": "Choose the first letter.", "items": [{
+            "kind": "letter", "options_from": "letters", "question": "Which letter starts the word?",
+            "option_why": ["It comes later.", "It starts the word."], "explanation": "Read the first letter.",
+        }]}],
+    )
+    allowlist = Allowlist.from_records([word], letters={"А", "М"})
+    monkeypatch.setattr(assemble, "load_allowlist", lambda *a, **k: allowlist)
+    monkeypatch.setattr(assemble, "Sources", lambda: nullcontext(object()))
+    monkeypatch.setattr(assemble, "resolve", lambda *a, **k: SimpleNamespace(tokens=[], failures=[]))
+    monkeypatch.setattr(assemble, "planned_state", lambda *a, **k: SimpleNamespace(cumulative_core_count=0))
+    monkeypatch.setattr(lesson_lock, "check_lesson_lock", lambda *a, **k: (True, ""))
+    monkeypatch.setattr(
+        lesson_lock, "compute_lesson_lock", lambda *a, **k: {"lessons": [{"n": 1, "entry_sha256": "0" * 64}]},
+    )
+    monkeypatch.setattr(assemble, "check_11_render", lambda *a, **k: assemble.CheckResult(check=11, passed=True))
+
+    def build(site_dir):
+        return assemble_lesson(
+            "a1", "sample-slug", 1, repo_root=tmp_path, draft_dict=draft, plan_dict=plan,
+            pack_dict=make_pack(), words_dict=make_words_store(words=[word]),
+            output_dir=tmp_path / "state", site_dir=site_dir,
+        )
+
+    site = tmp_path / "accepted"
+    report = build(site)
+    assert report["ok"], report
+    quiz = next(line for line in (site / "1.mdx").read_text().splitlines() if line.startswith("<Quiz "))
+    assert assemble.component_props_from_jsx(quiz)["questions"][0]["options"] == [
+        {"text": "А", "correct": False}, {"text": "М", "correct": True},
+    ]
+
+    declaration["option_records"][0] = "О"
+    site = tmp_path / "refused"
+    failure = build(site)["failure"]
+    assert (failure["check"], failure["code"]) == (5, "choice_letter_not_planned")
+    assert not (site / "1.mdx").exists()
+
+
 def test_numeric_options_share_declared_drill_range():
     """Defect class: a numeric beat or stress option count derived from the key word's syllable count, which
     gives the answer away, or one drill offering different numeric ranges.
