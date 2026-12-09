@@ -3,15 +3,17 @@ module: checkpoint-first-contact
 level: a1
 sequence: 7
 slug: checkpoint-first-contact
-version: '12.0'
+version: '13.0'
 title: First contact checkpoint
 subtitle: A short card and a first meeting
-overview_en: Read a short first-contact card and complete a second card. Choose the written name question
-  that fits the person, then write a reply with a familiar origin and family detail.
-focus: Read and complete a first-contact card and a short written encounter.
+overview_en: Read a first-person introduction with Мене звати…, a role and a family caption. Choose Як
+  тебе звати? or Як вас звати? for a new meeting. Use Звідки ти? and a taught place reply with a peer.
+  Write one family detail with У мене є… .
+focus: Use earlier role, family, name and place patterns in two short written tasks.
 objectives:
-- Match familiar written name, origin and family details to their card fields.
-- Choose an appropriate name question and complete a short written introduction.
+- Read a first-person introduction and write a role and a family caption that fit the person.
+- Choose the written greeting and name question that fit a new peer or an unfamiliar adult.
+- Write a name, place or sibling reply from the details given in a new meeting.
 connects_to:
 - things-have-gender
 prerequisites:
@@ -23,6 +25,8 @@ prerequisites:
 - my-family
 register: Ukrainian-first model and turns, with concise English side support for directions and criteria.
 changelog:
+- '13.0 (2026-12-09), #8397: Check role and viewpoint in a short introduction, then use different written questions
+  for a peer and an adult.'
 - '12.0 (2026-12-09), #8397: Name the exact reading and written responses collected on the two checkpoint cards.'
 - '11.0 (2026-12-09), #8397: Recover register, origin and family viewpoint through a written checkpoint on the
   revised prerequisites.'
@@ -50,70 +54,66 @@ arc_ref:
 lessons:
 - n: 1
   slug: read-a-first-contact-card
-  title: Read a first-contact card
+  title: Read a short introduction and caption a photo
   kind: checkpoint
-  job: Read an identity and family card. Write an origin reply and a family caption from a second card.
-  rationale: A single familiar card connects reading to a real use. A second card tests recall of taught
-    spellings without requiring new details or age forms.
+  job: Read a short first-person introduction and write a role line and a family caption from a different
+    person’s details.
+  rationale: A short introduction brings the earlier role and family words back together. The second
+    profile checks the learner’s choice of role and caption.
   inventory:
     grammar: []
     vocabulary:
       core: []
       incidental: []
-      recycled:
+      recycled: &id001
+      - W-001
+      - W-296
       - W-190
-      - W-183
-      - W-195
+      - W-226
+      - W-227
+      - W-245
+      - W-246
       - W-081
       - W-101
       - W-206
       - W-239
-      - W-296
       - W-010
       - W-011
+      - W-286
   steps:
   - id: s1
     kind: practice
-    teach: Work one fictional first-contact card. Read the written name, origin and sibling labels and
-      show each field. Complete a second card from three supplied details. The family label recordings are
-      optional for review after Check. Show which person owns the card before reading the whole family
-      caption.
+    teach: Start with an optional replay of a familiar family label. Read a short first-person
+      introduction by Ivan using a name, a familiar student role and one whole caption about his family
+      photo. Show Ivan’s photo and Nina’s reply in a worked speaker contrast. Use only the earlier profile
+      and caption patterns. The free episode gives a longer optional example of introducing yourself.
     introduces:
       grammar: []
       letters: []
       vocabulary: []
     uses:
       grammar: []
-      vocabulary:
-      - W-190
-      - W-183
-      - W-195
-      - W-081
-      - W-101
-      - W-206
-      - W-239
-      - W-296
-      - W-010
-      - W-011
+      vocabulary: *id001
     evidence:
-    - T-604
+    - T-606
     - V-139
     - V-140
     - V-475
+    - V-605
     practice:
     - a1
     needs: []
     task:
-      id: complete-a-first-contact-card
+      id: write-a-role-and-caption
       action: read_and_use
-      context_en: A new member has given three written facts for their first-contact card.
-      instruction_en: Read the name, place and sibling details. Write the short origin reply, then use the
-        whole family caption that fits the person speaking.
+      context_en: Nina is a doctor and has given you a photo of her father. She is writing from her own
+        viewpoint.
+      instruction_en: Write Nina’s role line and the complete caption that fits her family photo. Compare
+        both lines with Check.
       response_mode: written
       success_criteria_en:
-      - The name is in the matching field.
-      - The written origin reply matches the place.
-      - The whole family caption fits the person speaking.
+      - The first line names the role form Nina uses.
+      - The whole father caption fits the person who owns and captions the photo.
       learner_reads: []
   consolidation:
   - a2
@@ -122,56 +122,67 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Read one completed fictional card aloud. Point in turn to the name, origin and sibling fields
-      as you read their entries. Keep the model visible during this worked example.
+    focus: Read Ivan’s short first-person introduction and one photo caption. Point to his role and the
+      person in the photo. The existing family recordings are optional models.
     targets:
-    - W-190
-    - W-195
-    - W-206
+    - W-296
+    - W-226
+    - W-010
+    - W-239
     learner_reads: []
     practice:
     - guided: true
   - id: a2
-    type: match-up
+    type: quiz
     placement: workbook
-    focus: Three pairs from a second fictional card with a different name, origin and sibling label. Match
-      each entry to its field purpose by reading the entry. Keep the solved field placement of this second
-      card for Check.
+    focus: Use three separate short print profiles. Give a woman who studies, a man who treats patients
+      and a woman who treats patients. Choose the taught role word that fits each profile. Show the
+      complete role line and the reason in Check.
     targets:
-    - W-190
-    - W-183
-    - W-239
+    - W-227
+    - W-245
+    - W-246
     learner_reads: []
+    item_kinds:
+    - kind: vocabulary
+      options_from: words
+      target_record: W-227
+      option_records:
+      - W-226
+      - W-227
+    - kind: vocabulary
+      options_from: words
+      target_record: W-245
+      option_records:
+      - W-246
+      - W-245
+    - kind: vocabulary
+      options_from: words
+      target_record: W-246
+      option_records:
+      - W-245
+      - W-246
   - id: a3
-    type: observe
+    type: translate
     placement: workbook
-    focus: Read the short details on a new fictional card. Write the familiar relative label in the family
-      field. Compare the written form after Check. Each recording can be replayed as optional review.
+    focus: Use two new written photo cues. Nina describes her mother. A classmate talks to Ivan about his
+      father. Write the whole caption for each speaker and compare the viewpoint after both answers.
     targets:
-    - W-206
-    - W-101
+    - W-010
+    - W-011
     - W-081
+    - W-101
     learner_reads: []
-    practice:
-    - host:
-        kind: video
-        ref: V-475
-      guided: true
-    - host:
-        kind: video
-        ref: V-140
-      guided: true
-    - host:
-        kind: video
-        ref: V-139
-      guided: true
+    item_kinds: []
   videos:
-  - evidence: V-475
-    use: Play the exact credited label beside its neutral dictation row.
-  - evidence: V-140
-    use: Play the exact credited label beside its neutral dictation row.
   - evidence: V-139
-    use: Play the exact credited label beside its neutral dictation row.
+    use: Hear the earlier label for mother before reading the photo.
+  - evidence: V-140
+    use: Hear the earlier father label beside the optional recap.
+  - evidence: V-475
+    use: Hear the earlier sister label beside the optional recap.
+  - evidence: V-605
+    use: Optional Resources. Hear Anna Ohoiko’s About Me review story in Ukrainian Lessons episode 10.
   practice:
     vocabulary: core
     stress: []
@@ -189,61 +200,64 @@ lessons:
     vocabulary:
       core: []
       incidental: []
-      recycled:
+      recycled: &id002
+      - W-001
       - W-074
+      - W-287
       - W-296
       - W-298
+      - W-329
       - W-183
       - W-195
+      - W-328
       - W-239
       - W-206
       - W-301
+      - W-096
+      - W-062
+      - W-326
+      - W-327
       - W-290
-      - W-328
-      - W-329
   steps:
   - id: s1
     kind: practice
-    teach: Read two brief encounters, one with a new peer and one with an unfamiliar adult. Retrieve the
-      two whole name questions from the introduction lesson and match each to the appropriate person. Read
-      the reply with a name, a fixed origin line and one family detail. Model one written closing. Keep
-      all cues visible for the guided exchange.
+    teach: Open with the existing informal and formal greetings. Read the peer and adult name exchanges
+      side by side, with the exact adult question and reply opening available to play. Offer a read-aloud
+      of both written roles after the model. Compare whether each version has its greeting, question and
+      reply. Recall the check-in and warm reply with their optional recordings. Only the peer conversation
+      uses the previously taught peer place question. Read the whole place reply, sibling reply and
+      goodbye before the independent written tasks.
     introduces:
       grammar: []
       letters: []
       vocabulary: []
     uses:
       grammar: []
-      vocabulary:
-      - W-074
-      - W-296
-      - W-298
-      - W-183
-      - W-195
-      - W-239
-      - W-206
-      - W-301
-      - W-290
-      - W-328
-      - W-329
+      vocabulary: *id002
     evidence:
     - T-601
-    - V-605
+    - V-606
+    - V-607
+    - V-608
+    - V-609
+    - V-610
+    - V-611
     practice:
     - a1
     needs: []
     task:
       id: finish-a-written-first-meeting
       action: read_and_use
-      context_en: A new peer at a welcome table has left spaces in a short written exchange.
-      instruction_en: Choose the name question that fits the peer. Complete the name and origin replies
-        from the card, answer the sibling question and select a familiar closing. Open Check after
-        completing the exchange.
+      context_en: At a welcome table, Nina meets an unfamiliar adult. Later Ivan talks to a classmate who
+        uses informal address. The second profile gives a country and a sibling fact.
+      instruction_en: Write the greeting and the name question that fit each person. Write the unfamiliar
+        adult’s name reply. On the peer card, use the written questions and supplied facts to write the
+        place and sibling replies. Add a familiar farewell.
       response_mode: written
       success_criteria_en:
-      - The name question fits the new peer.
-      - The name and origin are the ones given on the card.
-      - The sibling reply agrees with the card, and the closing takes leave.
+      - The two greetings and name questions fit the peer and the unfamiliar adult respectively.
+      - The adult name reply fits the supplied name.
+      - The peer place and sibling replies fit the given facts and the exchange ends with a farewell.
       learner_reads: []
   consolidation:
   - a2
@@ -252,56 +266,86 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Model six written turns. One speaker greets the other and gives their name. The other asks
-      where they are from. The first says they are from Ukraine and returns the question. The second says
-      they are from Canada. Follow with a first-person sibling fact and then a goodbye. Mark the turn
-      boundaries and rehearse both roles.
+    focus: Follow the two worked meetings in print. Play their existing spoken greeting and name models if
+      helpful. Try both roles aloud and check that each turn is complete before starting the written
+      tasks.
     targets:
     - W-074
+    - W-287
+    - W-298
     - W-296
-    - W-183
-    - W-195
-    - W-301
-    - W-290
-    - W-328
     - W-329
     learner_reads: []
     practice:
+    - host:
+        kind: video
+        ref: V-606
+      guided: true
+    - host:
+        kind: video
+        ref: V-607
+      guided: true
+    - host:
+        kind: video
+        ref: V-608
+      guided: true
+    - host:
+        kind: video
+        ref: V-609
+      guided: true
     - guided: true
   - id: a2
-    type: order
+    type: quiz
     placement: workbook
-    focus: 'Put four new written turns in order: greeting and name question, name reply and sibling question,
-      reply with the sibling fact, and closing. Use a new peer card and the matching peer question from the
-      introduction lesson.'
+    focus: 'Choose the complete written name question independently on three new cards. Two cards name unfamiliar
+      adults in different settings. The third names a peer who has invited informal address. Offer both complete
+      questions each time.'
     targets:
-    - W-074
-    - W-296
-    - W-301
-    - W-290
+    - W-298
     - W-329
     learner_reads: []
+    item_kinds:
+    - kind: vocabulary
+      options_from: words
+      target_record: W-298
+      option_records:
+      - W-329
+      - W-298
+    - kind: vocabulary
+      options_from: words
+      target_record: W-298
+      option_records:
+      - W-298
+      - W-329
+    - kind: vocabulary
+      options_from: words
+      target_record: W-329
+      option_records:
+      - W-298
+      - W-329
   - id: a3
-    type: observe
+    type: translate
     placement: workbook
-    focus: Read the role and facts on two new cards. Write a short name and origin reply and then one
-      detail for the family question. Use the appropriate peer or adult question when you complete the
-      other speaker’s line.
+    focus: Write a peer check-in to fit the first scene. Write the familiar positive reply in the second
+      scene. Use the complete words and the appropriate end mark in each case.
     targets:
-    - W-296
-    - W-183
-    - W-195
-    - W-239
-    - W-206
-    - W-301
-    - W-329
+    - W-326
+    - W-327
     learner_reads: []
-    practice:
-    - guided: true
-    - guided: true
+    item_kinds: []
   videos:
-  - evidence: V-605
-    use: Optional Resources. Hear Anna Ohoiko’s About Me review story in Ukrainian Lessons episode 10.
+  - evidence: V-606
+    use: Listen to the exact greeting for a peer.
+  - evidence: V-607
+    use: Listen to the greeting for an unfamiliar adult.
+  - evidence: V-608
+    use: Listen to the full adult name question.
+  - evidence: V-609
+    use: Listen to the exact opening of the written name reply.
+  - evidence: V-610
+    use: Listen to the optional peer check-in model.
+  - evidence: V-611
+    use: Listen to the optional positive reply.
   practice:
     vocabulary: core
     stress: []

@@ -2,8 +2,8 @@ arc_schema: 1
 level: a1
 source:
   path: docs/epics/fresh-build-a1-arc.md
-  sha256: 5d7b36a1e6cbf2dca320c432608eb054958d27d5eb3d85864c3d5380dbc794f1
-est_lessons_total: 166
+  sha256: 6247ec792964a706b57060c6ed3987095862a9ee9f3c0c65057e3d0b619bf730
+est_lessons_total: 165
 positions:
 - position: 1
   slug: sounds-letters-and-hello
@@ -89,7 +89,7 @@ positions:
   - Ь
 - position: 4
   slug: stress-and-melody
-  est_lessons: 3
+  est_lessons: 2
   job: Read familiar labels and choose punctuation for written statements, questions and replies
   inventory_text: Printed examples of stress, optional credited sound models, and familiar exchanges
   phase: A1.1

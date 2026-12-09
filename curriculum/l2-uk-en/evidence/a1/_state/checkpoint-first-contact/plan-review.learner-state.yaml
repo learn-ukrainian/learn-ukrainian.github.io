@@ -83,6 +83,9 @@ learner_state:
     W-081:
       lesson: 2
       position: 1
+    W-096:
+      lesson: 3
+      position: 6
     W-101:
       lesson: 3
       position: 1
@@ -131,6 +134,9 @@ learner_state:
     W-227:
       lesson: 3
       position: 5
+    W-229:
+      lesson: 1
+      position: 6
     W-239:
       lesson: 1
       position: 6
@@ -188,7 +194,7 @@ learner_state:
     W-329:
       lesson: 1
       position: 5
-  cumulative_core_count: 38
+  cumulative_core_count: 40
   grammar_ids: {}
   lesson_n: 1
   letters:

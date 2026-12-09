@@ -2,7 +2,7 @@ built_with:
   mcp_commit: fec7327de21243d538790ee539a1ce2a2730b472
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: baf87263e9374da90fadf21d2365b3c8aa1a0d5b61748e86fcf149c18439a0d6
+  sources_db: 2d65b947254e769a8b4403fc3e7fd5a13b5855acfc674960548c289f05ca8425
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -139,6 +139,20 @@ texts:
     section_id: 38624
   supports: Ground the worked stress and meaning comparison. Use the two words as brief illustrated labels
     and keep the original sentence as a teaching reference.
+- id: T-106
+  quote: молоко
+  sha256: 69f91741a4c2027f00bdde614c877e743b03aac5e829078acbae9d7c1c1c4565
+  source:
+    kind: textbook
+    file: 1-klas-bukvar-zaharijchuk-2025-2
+    author: zaharijchuk
+    grade: '1'
+    page: 74
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0071
+    section_id: 13133
+    row_sha256: 80f7523c2396a9ebb65b6758095c53da140088a99134e179c2d1145712ca3474
+  supports: A source-attested exact order label for milk. Show the word with its deterministic stress mark
+    as the written card cue.
 unsupported:
 - claim: 'L4.1 exact recording dependency: matched castle and lock recordings.'
   id: U-401

@@ -12,15 +12,16 @@
           },
           "workbook": {
             "by_type": {
-              "match-up": 1,
-              "observe": 1
+              "quiz": 1,
+              "translate": 1
             },
             "total": 2
           }
         },
         "distinct_types": [
-          "match-up",
-          "observe"
+          "observe",
+          "quiz",
+          "translate"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -37,15 +38,16 @@
           },
           "workbook": {
             "by_type": {
-              "observe": 1,
-              "order": 1
+              "quiz": 1,
+              "translate": 1
             },
             "total": 2
           }
         },
         "distinct_types": [
           "observe",
-          "order"
+          "quiz",
+          "translate"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -55,22 +57,21 @@
     ],
     "module": {
       "all_distinct_types": [
-        "match-up",
         "observe",
-        "order"
+        "quiz",
+        "translate"
       ],
       "inline_activities": 2,
-      "largest_workbook_type": "observe",
+      "largest_workbook_type": "quiz",
       "largest_workbook_type_share": 0.5,
       "longest_same_type_workbook_run": 1,
-      "longest_same_type_workbook_run_type": "match-up",
+      "longest_same_type_workbook_run_type": "quiz",
       "non_recap_lessons": 2,
       "non_recap_lessons_with_workbook": 2,
       "workbook_activities": 4,
       "workbook_distinct_types": [
-        "match-up",
-        "observe",
-        "order"
+        "quiz",
+        "translate"
       ],
       "workbook_presence_complete": true
     },
@@ -83,19 +84,19 @@
   "inputs": {
     "curriculum/l2-uk-en/evidence/a1/_words.yaml": "058d11508162b870d0a29fc57819432cbd2716413bdc1db1b8cca071029ce996",
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "bc8082e918f11de5a9c2b0a141a09d45acf5e73b9c9014fe0455811750856d66",
-    "curriculum/l2-uk-en/evidence/a1/checkpoint-first-contact.yaml": "c6e438acf920b813da7cfb416d3c10506c6ca1c2380839a37466df29b0834d22",
-    "curriculum/l2-uk-en/evidence/a1/checkpoint-first-contact.yaml.lock": "6189842b57af3f935239917398dc5882e18d5b0ed73cf2ca463593605ccf7964",
-    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "8d07ae939fd897a28c549c8049d3c6bb2e0b9f6b9a6c2e8e97db40d7c1c5f492",
+    "curriculum/l2-uk-en/evidence/a1/checkpoint-first-contact.yaml": "8b920b12b6f83e6d8ba1ff4653a955ae145d76abc8d5a4c51ac2bde4b765e3fc",
+    "curriculum/l2-uk-en/evidence/a1/checkpoint-first-contact.yaml.lock": "f395c1f21ca8b7cadd831aabe26a5992bf54513d57c148386363d6a2b3255730",
+    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "628c68ad0038e9560ccaf018211b4f7f7b90be34bb197c4b8fd95ac765675e93",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/checkpoint-first-contact.yaml": "e695ef74a9ee5af4c8c5af38d3afa6e1071177a9cfaf0e82988d85160abc272c",
-    "curriculum/l2-uk-en/lesson-plans/a1/checkpoint-first-contact.yaml": "ffe4781a449eaed8098355cc7eb30c2580c3ab80be1213f0bf2fa1893dded9fb",
-    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "ad0240656a8b0617fa904c917b090cbe50e2567a743c88f8fe97815d28f60665",
+    "curriculum/l2-uk-en/lesson-plans/a1/checkpoint-first-contact.yaml": "cdccd8276bc2bbd7b710dfff1be6a9a5c7f1cb9e95c860a1224904e91dd3daaa",
+    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "7380adabc233c7b62bf244895ca94ea4a995dec5ec41269e26cc10e0351fd796",
     "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "05310fb2504708030afc88872fade1cf0c59a75328635d40057f3c7567e272ca",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "eb0ece4aa164d807ae1d961c8fbdf09e65aa0b360613e946fbfbccb3cf2e3f89",
-    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "7039c862798cf20a02dd874c8875890503fe0a435549f4fcddfd5c12caffa6e5",
-    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "6a999874b7db9f0333c048ee34289804126e5a206ed98efb7472622cc36aeb33",
-    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "42cdf272433bb1c3b07f501c69900355690f27f0ba6ecc3904395528eafe4e19",
-    "docs/epics/fresh-build-a1-arc.md": "5d7b36a1e6cbf2dca320c432608eb054958d27d5eb3d85864c3d5380dbc794f1",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "0a40e65a3efd768fd255d86e3effcaf0e5f77902f07213b7d776158f8ea2b83a",
+    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "c71767718888efddeb21cc60764d3ee7cfb5bcefa78ca5fe15a91b350c0a686c",
+    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "96abd1ea3bed38ae3736c3694acb0e46bfdcf0a0455b54e3c400a45045ddf102",
+    "docs/epics/fresh-build-a1-arc.md": "6247ec792964a706b57060c6ed3987095862a9ee9f3c0c65057e3d0b619bf730",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
     "schemas/arc.schema.json": "af1c1ee66c1e58fda00c975663fe409ad1e2b6033b699c916f36b23fdd5d75b2",
@@ -126,13 +127,67 @@
       "lesson": null,
       "message": "no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
       "step": null
+    },
+    {
+      "code": "pending_promotion",
+      "lesson": null,
+      "message": "evidence_ref.sha256 is c6e438acf920b813da7cfb416d3c10506c6ca1c2380839a37466df29b0834d22 and the provisional pack's sha256 is 8b920b12b6f83e6d8ba1ff4653a955ae145d76abc8d5a4c51ac2bde4b765e3fc; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
+      "step": null
     }
   ],
   "notes": [
     {
+      "code": "options_missing",
+      "lesson": 1,
+      "message": "activity a2 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
+      "lesson": 2,
+      "message": "activity a2 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a2 (quiz) item 1: vocabulary/words can be built from the planned records",
+      "step": "s1"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a2 (quiz) item 2: vocabulary/words can be built from the planned records",
+      "step": "s1"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a2 (quiz) item 3: vocabulary/words can be built from the planned records",
+      "step": "s1"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a2 (quiz) item 1: vocabulary/words can be built from the planned records",
+      "step": "s1"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a2 (quiz) item 2: vocabulary/words can be built from the planned records",
+      "step": "s1"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a2 (quiz) item 3: vocabulary/words can be built from the planned records",
+      "step": "s1"
+    },
+    {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "25 of 41 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-076 'день' (position 3), W-121 'їжа' (position 3), W-126 'синій' (position 3), W-138 \"сім'я\" (position 6), W-139 \"м'яч\" (position 3), W-158 'син' (position 6), W-162 'хто' (position 5), W-177 'рис' (position 3), W-202 'дитина' (position 6), W-203 'кіт' (position 1), W-226 'студент' (position 5), W-227 'студентка' (position 5), W-243 'викладач' (position 5), W-244 'викладачка' (position 5), W-245 'лікар' (position 5), W-246 'лікарка' (position 5), W-283 \"п'ять\" (position 3), W-286 'це' (position 2), W-287 'Добрий день!' (position 1), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-323 'молоко' (position 1), W-326 'Як справи?' (position 1), W-327 'Дуже добре!' (position 1) (#9487 C6)",
+      "message": "17 of 44 core records of earlier positions appear in no recycled list of this module: W-076 'день' (position 3), W-121 'їжа' (position 3), W-126 'синій' (position 3), W-138 \"сім'я\" (position 6), W-139 \"м'яч\" (position 3), W-158 'син' (position 6), W-162 'хто' (position 5), W-177 'рис' (position 3), W-202 'дитина' (position 6), W-203 'кіт' (position 1), W-229 'донька' (position 6), W-243 'викладач' (position 5), W-244 'викладачка' (position 5), W-283 \"п'ять\" (position 3), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-323 'молоко' (position 1) (#9487 C6)",
       "step": null
     }
   ],

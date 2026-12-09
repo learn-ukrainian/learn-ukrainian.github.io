@@ -132,7 +132,7 @@ using them in print. The phase keeps the English support in the A1 immersion ban
 | 1 | `sounds-letters-and-hello` | A1.1 | Greet a friend, take both turns of a brief exchange and read the first short words | **9 letters**: А М О Т К Л И І П; hear greetings and practise the first three groups of letter sounds | Li, S, R, W | 6 |
 | 2 | `reading-ukrainian` | A1.1 | Hear, recognise and read short words with the next groups of letters | **21 letters**: У Р В Е Н С Д Б З Г Ґ Х Ф Ц Ж Ч Ш Щ Й Я Ю; identify the syllables in a short familiar word | Li, S, R, W (`:571-572`) | 8 |
 | 3 | `special-signs` | A1.1 | Read two more letter shapes, a softened ending and a word with an apostrophe | **3 letters**: Є Ї Ь; apostrophe | Li, S, R, W (`:571-572`, `:574-575`) | 3 |
-| 4 | `stress-and-melody` | A1.1 | Read familiar labels and choose punctuation for written statements, questions and replies | Printed examples of stress, optional credited sound models, and familiar exchanges | Li, S, R, W (`:586`, `:596`) | 3 |
+| 4 | `stress-and-melody` | A1.1 | Read familiar labels and choose punctuation for written statements, questions and replies | Printed examples of stress, optional credited sound models, and familiar exchanges | Li, S, R, W (`:586`, `:596`) | 2 |
 | 5 | `who-am-i` | A1.1 | Exchange names, introduce someone and say what you do and where you are from | Names, introductions and short occupation and origin replies | Li, S, R, W (`:485`) | 4 |
 
 ## 5. The 55 positions
@@ -194,8 +194,8 @@ Skills duty = the Standard skill the module must exercise beyond its language po
 | 54 | `emergencies` | A1.8 | Get help in an emergency | Li, S, R, W (help requests and important written phrases; `:272-275`, `:368-369`) | 2 |
 | 55 | `a1-finale` | A1.8 | Spend one full day in a Ukrainian city: integrated reuse of all taught Standard A1 intentions, themes and speech skills; no new language | all (Standard section 1 verification using taught inventory; source section 11) (`:228-451`, `:453-556`) | 3 |
 
-**Sizing.** The phase A1.1 counts record 29 planned jobs. The later navigation placeholders use earlier estimates for
-orientation only and total 166 with A1.1. The cut map uses 130 lessons as its upper bound (D6). A module gets the lessons its content needs — not compressed to hit
+**Sizing.** The phase A1.1 counts record 28 planned jobs. The later navigation placeholders use earlier estimates for
+orientation only and total 165 with A1.1. The cut map uses 130 lessons as its upper bound (D6). A module gets the lessons its content needs — not compressed to hit
 a number, not stretched to fill one. The module plan decides the count; the plan review checks two
 things in both directions: no lesson that crams (too much new inventory for an hour) and no lesson
 that drags (a lesson whose job could be a step inside its neighbour). The reviewer's note that
@@ -695,5 +695,5 @@ recording if helpful. Teach punctuation through written examples.
 
 Count or recognise features in print, choose written phrases and complete short
 written responses. Listening, guided sound-to-print and imitation are unscored.
-Position 4 keeps three short lessons bridging label reading, written punctuation and
-short exchanges. Position 7 checks written language from the earlier positions.
+Position 4 keeps two lessons. The first reads marked labels. The second uses punctuation in a short
+written exchange, with recorded comparison and imitation as optional practice. Position 7 checks written language from the earlier positions.

@@ -49,7 +49,7 @@ To build: the adapt mode itself (selection of old blocks by the cut map, lineage
 
 ## 5. The cut map (all 55 modules, in A1 order)
 
-Totals: 130 lessons; 142 defects (pedagogy 87, language 25, activity key 17, fact 13), counting the pilot's 12 for module 1 in place of audit-a's sketch and the one lesson module 2 gains (section 6). Defect detail with old file:line and evidence: module 1 in `pilot-milestone1.md`, modules 2-55 in appendices A and B. Reorders across modules (all inside A1): L13.1 (noun plurals) runs right after P8 and before P9; L29.1 runs before L28.1; L28.3 runs after L34.2; L39.1 (prices) runs before L38.2; L50.3 runs before P51; P1 to P3 share the 33 letters three at a time. P4 uses familiar written labels and exchanges.
+Totals: 129 lessons; 142 defects (pedagogy 87, language 25, activity key 17, fact 13), counting the pilot's 12 for module 1 in place of audit-a's sketch and the one lesson module 2 gains (section 6). Defect detail with old file:line and evidence: module 1 in `pilot-milestone1.md`, modules 2-55 in appendices A and B. Reorders across modules (all inside A1): L13.1 (noun plurals) runs right after P8 and before P9; L29.1 runs before L28.1; L28.3 runs after L34.2; L39.1 (prices) runs before L38.2; L50.3 runs before P51; P1 to P3 share the 33 letters three at a time. P4 uses two lessons on familiar marked labels and short written exchanges.
 
 | Pos | Old module (words, activities) | Lessons | Defects (ped / lang / key / fact) |
 | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Totals: 130 lessons; 142 defects (pedagogy 87, language 25, activity key 17, fac
 | P1 | sounds-letters-and-hello (2249, 10) | L1.1 Say hi and ask how someone is; L1.2 Read your first word (А, М, О); L1.3 Read a word one syllable at a time (Т, К, Л); L1.4 Read the cat and the whale (И, І, П); L1.5 Greet someone and give your name; L1.6 Meet someone and read a few words | 9 / 1 / 1 / 1 (pilot, section 6) |
 | P2 | reading-ukrainian (1547, 10) | L2.1 Read with У, Р, В (moved from module 1 by the pilot); L2.2 Read with Е, Н, С; L2.3 Read with Д, Б, З; L2.4 Hear Г, Ґ, Х; L2.5 Read with Ф, Ц, Ж; L2.6 Read with Ч, Ш, Щ; L2.7 Read Й, Я, Ю in words; L2.8 Hear the beats and read the word | 2 / 1 / 0 / 0 |
 | P3 | special-signs (1432, 11) | L3.1 Read Є and Ї; L3.2 Read a soft ending with Ь; L3.3 Read and write an apostrophe | 2 / 0 / 0 / 0 |
-| P4 | stress-and-melody (1591, 11) | L4.1 Read familiar labels; L4.2 Say it or ask it in print; L4.3 Finish a short written exchange | 1 / 0 / 1 / 1 |
+| P4 | stress-and-melody (1591, 11) | L4.1 Read familiar labels; L4.2 Write punctuation in a short exchange | 1 / 0 / 1 / 1 |
 | P5 | who-am-i (1853, 10) | L5.1 Exchange names; L5.2 Introduce someone; L5.3 Say what you do; L5.4 Say where you are from | 1 / 2 / 1 / 0 |
 | P6 | my-family (1735, 10) | L6.1 Name people in a family photo; L6.2 Say whose family member it is; L6.3 Ask who is in the family | 2 / 1 / 0 / 1 |
 | P7 | checkpoint-first-contact (1869, 9) | L7.1 Read a first-contact card; L7.2 Meet someone new | 2 / 1 / 0 / 0 |

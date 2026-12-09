@@ -2,6 +2,8 @@ arc_ref:
   level: a1
   position: 3
 changelog:
+- '18.0 (2026-12-09), #8397: Move from supported ending choices to separate written labels and keep the independent
+  spelling choices on taught forms.'
 - '17.0 (2026-12-09), #8397: Model the full colour-word contrast by example and elicit three written endings
   from their meaning cues.'
 - '16.0 (2026-12-09), #8397: Compare soft and hard final consonants in the independent writing cards and check
@@ -75,15 +77,14 @@ lessons:
         ref: V-303
       guided: true
     - guided: true
-  - focus: Show both picture clues and a single gap at the start of each label. Put [йі] in print beside
-      the food gap and [йе] beside the raccoon gap. Choose Ї or І on the first card and Є or Е on the
-      second. Read each complete word with its meaning in Check.
+  - focus: Show the food picture and the printed label with its first letter missing. Give [йі] as the
+      printed cue and choose Ї or І. On a separate card show the written opening cue [йе] without a word.
+      Choose the letter Є or Е. Reveal the letter and full food label in Check.
     id: a2
     learner_reads: []
     placement: workbook
     targets:
     - W-121
-    - W-127
     type: quiz
     item_kinds:
     - kind: letter
@@ -94,7 +95,7 @@ lessons:
       - І
     - kind: letter
       options_from: letters
-      target_record: W-127
+      target_record: V-301
       option_records:
       - Е
       - Є
@@ -132,6 +133,8 @@ lessons:
       incidental:
       - lemma: єнот
         evidence: W-127
+      - lemma: Україна
+        evidence: W-183
       recycled:
       - W-286
   job: Recognise the two letters and read short printed labels that use them.
@@ -169,7 +172,8 @@ lessons:
       the first begins with [йе] and the second with [йі]. Ї always stands for [йі]. Read the beginning
       from each printed example, with the credited alphabet recordings optional. Compare Є with Е in the
       alphabet print model and trace both forms. Set Ї beside І and point to the two dots on Ї. Keep these
-      letter pairs visible on the worked cards.
+      letter pairs visible on the worked cards. Point to ї after а in Україна on the printed alphabet
+      example. Compare its two sounds there with the two sounds at the beginning of їжа.
     uses:
       grammar: []
       vocabulary: []
@@ -238,6 +242,19 @@ lessons:
     targets:
     - W-177
     type: observe
+  - focus: 'Show the two printed stems for rice and lynx with their meanings. Give both the two possible endings:
+      add ь or leave the gap empty. Work through the hard and soft ending cues in print. Let the learner write
+      the two labels with that support, then reveal both in Check.'
+    id: a4
+    learner_reads: []
+    placement: workbook
+    targets:
+    - W-177
+    - W-178
+    type: observe
+    practice:
+    - guided: true
+    - guided: true
   - focus: 'Show three separate English meaning cues for day, cat and father. Ask the learner to write each
       full Ukrainian label from its cue. Show the written ending guide beside the cues: a soft final consonant
       on the day card, a hard final consonant on the cat card, and a final vowel on the father card. Do not
@@ -252,29 +269,9 @@ lessons:
     - W-101
     type: translate
     item_kinds: []
-  - focus: 'Show four meaning cues for day, rice, cat and father. Show the start of each label with a sign slot
-      at the end. Keep the same two choices on every card: add ь or leave the slot empty. Give the printed ending
-      cue for each: soft final consonant for day, hard final consonant for rice and cat, and final vowel for
-      father. Work the rice and lynx contrast first with the complete words in the lesson. For the four cards,
-      have the learner use each cue to choose independently and write the complete word. Show the four full
-      spellings and explain the final sign after writing, in Check. Keep the exercise in print.'
-    id: a4
-    learner_reads: []
-    placement: workbook
-    targets:
-    - W-076
-    - W-177
-    - W-203
-    - W-101
-    type: observe
-    practice:
-    - {}
-    - {}
-    - {}
-    - {}
   consolidation:
-  - a3
   - a4
+  - a3
   inventory:
     grammar: []
     phonetics:
@@ -389,17 +386,18 @@ lessons:
     - W-139
     - W-283
     type: order
-  - focus: Show pictures for the ball, five and a backpack. Put the gap before я in the first two labels
-      and before ю in the last. Show a printed two-sound cue [йа] on the first two cards and the printed
-      soft р + [у] cue on the backpack. Choose apostrophe or leave each gap empty. Keep the final ь
-      visible in the number label. Explain the three placements after the choices.
+  - focus: Show the ball and number pictures and the colour swatch from the earlier model. Put the gap
+      before я in the first two labels and before є in the colour form. Show [йа] as the written two-sound
+      cue on the ball and number cards. Show the written soft н + [е] cue on the colour card. Choose
+      apostrophe or leave each gap empty. Keep the final ь visible in the number label. Reveal the three
+      full forms in Check.
     id: a4
     learner_reads: []
     placement: workbook
     targets:
     - W-139
     - W-283
-    - W-211
+    - W-126
     type: fill-in
     options:
     - "'"
@@ -416,7 +414,7 @@ lessons:
     - kind: orthography
       options_from: orthography_lists
       mode: orthography
-      target_record: W-211
+      target_record: W-126
   closes_with_recap: true
   consolidation:
   - a3
@@ -491,11 +489,13 @@ lessons:
       number label. Point out both sign positions on that same label. The recordings are optional. For
       independent work, supply the written sound cues in each card so choosing a spelling does not require
       playback. Put the already-modelled ball label into the familiar printed frame Це м’яч. Use that same
-      frame when writing identification lines.
+      frame when writing identification lines. In the earlier colour label синє, є shows the soft н and
+      the vowel [е]. Point to the two letters without a sign between them before the written choice.
     uses:
       grammar: []
       vocabulary:
       - W-286
+      - W-126
   - evidence:
     - T-014
     - T-015
@@ -566,4 +566,4 @@ sequence: 3
 slug: special-signs
 subtitle: Read Є and Ї, the soft sign and the apostrophe
 title: Read letters and spelling signs
-version: '17.0'
+version: '18.0'

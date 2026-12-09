@@ -3,11 +3,12 @@ module: who-am-i
 level: a1
 sequence: 5
 slug: who-am-i
-version: '21.0'
+version: '22.0'
 title: Read and write first introductions
 subtitle: Names, occupations and where someone is from
-overview_en: Choose a name question for a peer or an unfamiliar adult. Write a name and a work or study
-  label on a short card. Read two fixed replies about where someone is from.
+overview_en: Choose Як тебе звати? or Як вас звати? and reply with Мене звати… . Ask Хто це? about a photo
+  and write Це plus a name. Use студент/студентка, лікар/лікарка and викладач/викладачка in introductions.
+  Ask a peer Звідки ти? and write Я з України or Я з Канади.
 focus: Read and complete brief introductions and profile cards.
 objectives:
 - Choose an appropriate written name question and complete the reply.
@@ -20,6 +21,8 @@ prerequisites:
 - stress-and-melody
 register: Ukrainian-first models and practice with A1 English scenario cues and brief glosses.
 changelog:
+- '22.0 (2026-12-09), #8397: Give register and role choices independent written cues and place portrait and
+  origin work in short peer exchanges.'
 - '21.0 (2026-12-09), #8397: Complete each portrait caption independently from its printed name cue.'
 - '20.0 (2026-12-09), #8397: Practice complete written name, identification, occupation and origin lines before
   a mixed practical recap.'
@@ -153,17 +156,36 @@ lessons:
         kind: video
         ref: V-144
       guided: true
+    - guided: true
   - id: a2
-    type: match-up
+    type: quiz
     placement: workbook
-    focus: Two pairs. Match the written name questions to short cues that explicitly identify a peer or an
-      unfamiliar adult. Keep the response types and the role descriptions parallel. Use two new
-      situations. The learner reads the stated relationship to choose a register. Reserve the two exact
-      situation-to-question pairings for Check.
+    focus: Use three separate name situations. Show an unfamiliar lecturer, a new classmate who uses the
+      peer form, and an unfamiliar adult at a reception. Offer both complete name questions on each card.
+      Give the answer and reason after each independent choice.
     targets:
     - W-298
     - W-329
     learner_reads: []
+    item_kinds:
+    - kind: vocabulary
+      options_from: words
+      target_record: W-298
+      option_records:
+      - W-329
+      - W-298
+    - kind: vocabulary
+      options_from: words
+      target_record: W-329
+      option_records:
+      - W-329
+      - W-298
+    - kind: vocabulary
+      options_from: words
+      target_record: W-298
+      option_records:
+      - W-298
+      - W-329
   - id: a3
     type: observe
     placement: workbook
@@ -215,10 +237,12 @@ lessons:
     - T-205
 - n: 2
   slug: introduce-someone
-  title: Introduce someone
+  title: Identify a person in a photo
   kind: teach
-  job: Read a written question about a person and write a short identifying caption.
-  rationale: Work two portrait captions before the independent name-reading task.
+  job: Ask who is in a photo, write a name caption, and distinguish that question from asking someone’s
+    name directly.
+  rationale: A photo question identifies someone absent. An earlier name exchange gives the learner a
+    reason to choose the right question.
   inventory:
     grammar: []
     vocabulary:
@@ -234,12 +258,16 @@ lessons:
       incidental: []
       recycled:
       - W-286
+      - W-329
+      - W-296
   steps:
   - id: s1
     kind: teach
     teach: Read Хто це? under a portrait and show the name field. Read the complete answer with the name
       from the card. Use a second person to work a second caption. Then cover the models and read the new
-      portrait card.
+      portrait card. Contrast the photo question with the known peer name question and the start of its
+      reply. In one example the person is in a picture. In the other you are asking them directly. Read
+      both short exchanges.
     introduces:
       grammar: []
       letters: []
@@ -250,6 +278,8 @@ lessons:
       grammar: []
       vocabulary:
       - W-286
+      - W-329
+      - W-296
     evidence:
     - T-205
     - V-251
@@ -276,13 +306,17 @@ lessons:
     - guided: true
     - guided: true
   - id: a2
-    type: order
+    type: translate
     placement: workbook
-    focus: Show two portraits with their names in print. For each portrait, put the pointing word and the
-      printed name in order under the person question. Check each whole caption separately.
+    focus: Give three English scene cues for three separate written lines. Ask who is in an unfamiliar
+      photo. Identify Nina in a second named photo. Ask a new peer their name. Write the taught whole line
+      for each cue and open Check afterward.
     targets:
+    - W-162
     - W-286
+    - W-329
     learner_reads: []
+    item_kinds: []
   - id: a3
     type: observe
     placement: workbook
@@ -318,7 +352,8 @@ lessons:
       gender: m
       evidence: W-100
     register: informal
-    target_grammar: A person question and a short pointing reply with a known name.
+    target_grammar: Identify a person in a photo, then contrast this with the already taught peer name
+      question.
     evidence:
     - T-205
 - n: 3
@@ -362,9 +397,10 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Show each adult profile with a short line beginning Я. Work the student, doctor and lecturer
-      pairs with a clear meaning cue. Read each line whole. Then pair the new cards with written
-      self-introductions.
+    teach: Use a peer exchange between Nina and Ivan to show the three ways to add a work or study line
+      with Я. Work the student, doctor and lecturer pairs separately. For each pair, the woman uses the
+      form ending in ка, and the man uses the other taught form. Read the whole lines and show each
+      person’s role in English. Use the exact two physician clips as optional models.
     introduces:
       grammar: []
       letters: []
@@ -410,12 +446,14 @@ lessons:
     - guided: true
     - guided: true
     - guided: true
+    - guided: true
+    - guided: true
   - id: a2
     type: match-up
     placement: workbook
-    focus: Match six new fictional profiles to the six printed replies. Each card identifies studying at a
-      university, treating patients or teaching at a university, and shows which role form its person
-      uses.
+    focus: Match six different adult profiles to six written replies. Identify each person’s activity and
+      whether the person uses the man’s or woman’s form in English. Do not print the Ukrainian role on the
+      profile. Check the role and form together.
     targets:
     - W-226
     - W-227
@@ -425,18 +463,16 @@ lessons:
     - W-244
     learner_reads: []
   - id: a3
-    type: observe
+    type: translate
     placement: workbook
-    focus: Complete a badge for two fictional profiles using their supplied role cues. Copy each role into
-      a line beginning with Я. Open Check after writing both lines.
+    focus: On two new profile cards, one woman studies at a university and one man treats patients. Write
+      one complete introduction with Я for each. Show neither Ukrainian role form until Check.
     targets:
     - W-001
     - W-227
     - W-245
     learner_reads: []
-    practice:
-    - guided: true
-    - guided: true
+    item_kinds: []
   videos:
   - evidence: V-252
     use: Optional Resources. Hear related work and role vocabulary in Ukrainian Lessons episode 8.
@@ -446,14 +482,32 @@ lessons:
     vocabulary: core
     stress: []
     patterns: []
+  dialogue:
+    step: s1
+    situation: Exchange short work and study introductions after meeting in class.
+    setting: Two adult classmates are introducing themselves to each other.
+    speakers:
+    - name: Ніна
+      role: woman who introduces her role
+      gender: f
+      evidence: W-091
+    - name: Іван
+      role: man who introduces his role
+      gender: m
+      evidence: W-093
+    register: informal
+    target_grammar: A single line starting with Я followed by one of the worked role forms.
+    evidence:
+    - T-205
+    - T-209
 - n: 4
   slug: say-where-you-are-from
-  title: Complete an introduction with your origin
+  title: Use a place reply in a peer introduction
   kind: teach
   job: Read the place question and complete a written introduction with a name, role and supported origin
     reply.
-  rationale: Keep origin a whole phrase with the needed endings. Combine it with a name only after the
-    learner produces the new reply.
+  rationale: Keep the two place replies whole. A peer introduction lets the learner combine them with a
+    name and a work or study line.
   inventory:
     grammar: []
     vocabulary:
@@ -481,12 +535,13 @@ lessons:
       - W-286
       - W-243
       - W-244
+      - W-329
   steps:
   - id: s1
     kind: teach
-    teach: Read Звідки ти? and place the Ukraine and Canada cards next to the two whole replies. Read Я з
-      України. and Я з Канади. as complete lines. Then show how an earlier name, identification or role
-      line fits before the place reply on the written meeting card.
+    teach: Show two adult classmates who are already using informal address. Read Звідки ти? in a short
+      peer exchange. Read Я з України. and Я з Канади. as complete replies and place each beside its
+      country cue. Use a known name reply before the place reply on the written meeting card.
     introduces:
       grammar: []
       letters: []
@@ -505,6 +560,7 @@ lessons:
       - W-286
       - W-243
       - W-244
+      - W-329
     evidence:
     - T-205
     - T-208
@@ -530,6 +586,7 @@ lessons:
       - W-243
       - W-244
       - W-296
+      - W-329
     evidence:
     - T-204
     practice: []
@@ -537,10 +594,11 @@ lessons:
     task:
       id: finish-an-introduction-card
       action: read_and_use
-      context_en: A meeting card has a name, a work role, a place of origin and a second person to
-        introduce.
-      instruction_en: Read the name and place questions. Write the reply with the supplied name and
-        origin. Add the role line. Identify the second person in a short caption using their name.
+      context_en: Adult classmates who already use informal address exchange names and places of origin.
+        The card gives one classmate’s name, role and country and a second person to identify.
+      instruction_en: Read the peer name and place questions. Write the replies with the supplied name and
+        origin. Add the role line using the supplied activity and person. Identify the second person in a
+        short caption using their name.
       response_mode: written
       success_criteria_en:
       - The name and place replies fit the card.
@@ -574,16 +632,17 @@ lessons:
     - W-195
     learner_reads: []
   - id: a3
-    type: order
+    type: translate
     placement: workbook
-    focus: Put the printed greeting, name reply, role line and origin reply in order using the four fields
-      of a fresh meeting card.
+    focus: Give a fresh peer profile with a supplied name and origin in Canada. Write the name reply and
+      the whole place reply after reading the two known peer questions. Check each whole line afterward.
     targets:
-    - W-074
+    - W-329
     - W-296
-    - W-243
+    - W-328
     - W-195
     learner_reads: []
+    item_kinds: []
   videos:
   - evidence: V-253
     use: Optional Resources. Hear a conversation about where people come from in Ukrainian Lessons episode
@@ -593,6 +652,24 @@ lessons:
     stress: []
     patterns: []
   closes_with_recap: true
+  dialogue:
+    step: s1
+    situation: Ask which country an adult classmate is from.
+    setting: Two classmates who use informal address are talking after class.
+    speakers:
+    - name: Ніна
+      role: peer asking about origin
+      gender: f
+      evidence: W-091
+    - name: Іван
+      role: peer answering from the country cue
+      gender: m
+      evidence: W-093
+    register: informal
+    target_grammar: Use the whole peer origin question and one of the two taught place replies.
+    evidence:
+    - T-208
+    - T-218
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml
   sha256: b0926b8f6f3b84fdb3224fbc2809abe868b519403e0f9c3f9e1d548868e8f1a6

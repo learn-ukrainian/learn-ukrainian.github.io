@@ -1,19 +1,19 @@
 inputs:
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/plan-review.learner-state.yaml
-    sha256: 6396ab76076feee052bc63b43d525552e3e9a7d6fbf40e6fe315232c41966227
+    sha256: 7ba4b4e0744a12bfb9f8027175062184176b83767c7c6ab9be59b09eb10f0cab
   pack:
     path: curriculum/l2-uk-en/evidence/a1/checkpoint-first-contact.yaml
-    sha256: c6e438acf920b813da7cfb416d3c10506c6ca1c2380839a37466df29b0834d22
+    sha256: 8b920b12b6f83e6d8ba1ff4653a955ae145d76abc8d5a4c51ac2bde4b765e3fc
   pack_lock:
     path: curriculum/l2-uk-en/evidence/a1/checkpoint-first-contact.yaml.lock
-    sha256: 6189842b57af3f935239917398dc5882e18d5b0ed73cf2ca463593605ccf7964
+    sha256: f395c1f21ca8b7cadd831aabe26a5992bf54513d57c148386363d6a2b3255730
   pack_verify_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/pack-verify.report.json
-    sha256: fd2756f1cab4be6b8afa5ccd92a263efd6df739e351a962710d34d08ef645d8a
+    sha256: be4eecdac744da1c82c417a9d0682fb954af25c41cd12c40fdb0ffee88ff9dcf
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/checkpoint-first-contact.yaml
-    sha256: ffe4781a449eaed8098355cc7eb30c2580c3ab80be1213f0bf2fa1893dded9fb
+    sha256: cdccd8276bc2bbd7b710dfff1be6a9a5c7f1cb9e95c860a1224904e91dd3daaa
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: 5fa5aebb0f02bbded16ded3210c7eb8af6a28562ddefee2509a2057e943b2526
@@ -21,11 +21,11 @@ inputs:
     path: curriculum/l2-uk-en/lesson-plans/a1/_scope/checkpoint-first-contact.yaml
     sha256: e695ef74a9ee5af4c8c5af38d3afa6e1071177a9cfaf0e82988d85160abc272c
   shared_context:
-    path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/plan-review.shared-context.3605c47615e1e4441bb577a596940a56fe48e1d9580680922bba599a706bfb2f.yaml
-    sha256: 3605c47615e1e4441bb577a596940a56fe48e1d9580680922bba599a706bfb2f
+    path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/plan-review.shared-context.f723cd1564a749c7999d47861b24706f418c574b635051eae15d1ea797c5c33c.yaml
+    sha256: f723cd1564a749c7999d47861b24706f418c574b635051eae15d1ea797c5c33c
 kind: plan
 learner_state:
-  sha256: 6a67b4f708731eb998be4b9c8ed339cb78be116f9b7850df708c00114e9697a3
+  sha256: 70fcd80a404df48c4d57fa9e0a3d599f9e3a60019a7f2bae06867aeefb3e8e34
   source: planned_state
 level: a1
 manifest_schema: 2

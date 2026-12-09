@@ -12,15 +12,15 @@
           },
           "workbook": {
             "by_type": {
-              "match-up": 1,
-              "observe": 1
+              "observe": 1,
+              "quiz": 1
             },
             "total": 2
           }
         },
         "distinct_types": [
-          "match-up",
-          "observe"
+          "observe",
+          "quiz"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -38,14 +38,14 @@
           "workbook": {
             "by_type": {
               "observe": 1,
-              "order": 1
+              "translate": 1
             },
             "total": 2
           }
         },
         "distinct_types": [
           "observe",
-          "order"
+          "translate"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -63,14 +63,15 @@
           "workbook": {
             "by_type": {
               "match-up": 1,
-              "observe": 1
+              "translate": 1
             },
             "total": 2
           }
         },
         "distinct_types": [
           "match-up",
-          "observe"
+          "observe",
+          "translate"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -88,7 +89,7 @@
           "workbook": {
             "by_type": {
               "match-up": 1,
-              "order": 1
+              "translate": 1
             },
             "total": 2
           }
@@ -96,7 +97,7 @@
         "distinct_types": [
           "match-up",
           "observe",
-          "order"
+          "translate"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -108,20 +109,22 @@
       "all_distinct_types": [
         "match-up",
         "observe",
-        "order"
+        "quiz",
+        "translate"
       ],
       "inline_activities": 4,
-      "largest_workbook_type": "match-up",
+      "largest_workbook_type": "translate",
       "largest_workbook_type_share": 0.375,
       "longest_same_type_workbook_run": 1,
-      "longest_same_type_workbook_run_type": "match-up",
+      "longest_same_type_workbook_run_type": "quiz",
       "non_recap_lessons": 4,
       "non_recap_lessons_with_workbook": 4,
       "workbook_activities": 8,
       "workbook_distinct_types": [
         "match-up",
         "observe",
-        "order"
+        "quiz",
+        "translate"
       ],
       "workbook_presence_complete": true
     },
@@ -136,15 +139,15 @@
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "bc8082e918f11de5a9c2b0a141a09d45acf5e73b9c9014fe0455811750856d66",
     "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml": "571ecf5885c599ad9d404d1d160ddc1019c8e48fa276ff611654924623aa4f88",
     "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml.lock": "5facfc031eacee1b4794347a3c2c2b7ac8d850d0f15a588e65b2b6510087508f",
-    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "8d07ae939fd897a28c549c8049d3c6bb2e0b9f6b9a6c2e8e97db40d7c1c5f492",
+    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "628c68ad0038e9560ccaf018211b4f7f7b90be34bb197c4b8fd95ac765675e93",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml": "172e49713f478e75ea1630a917b710542b5bf06df439e56bbe00cc3103eb05c6",
     "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "05310fb2504708030afc88872fade1cf0c59a75328635d40057f3c7567e272ca",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "eb0ece4aa164d807ae1d961c8fbdf09e65aa0b360613e946fbfbccb3cf2e3f89",
-    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "7039c862798cf20a02dd874c8875890503fe0a435549f4fcddfd5c12caffa6e5",
-    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "6a999874b7db9f0333c048ee34289804126e5a206ed98efb7472622cc36aeb33",
-    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "42cdf272433bb1c3b07f501c69900355690f27f0ba6ecc3904395528eafe4e19",
-    "docs/epics/fresh-build-a1-arc.md": "5d7b36a1e6cbf2dca320c432608eb054958d27d5eb3d85864c3d5380dbc794f1",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "0a40e65a3efd768fd255d86e3effcaf0e5f77902f07213b7d776158f8ea2b83a",
+    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "c71767718888efddeb21cc60764d3ee7cfb5bcefa78ca5fe15a91b350c0a686c",
+    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "96abd1ea3bed38ae3736c3694acb0e46bfdcf0a0455b54e3c400a45045ddf102",
+    "docs/epics/fresh-build-a1-arc.md": "6247ec792964a706b57060c6ed3987095862a9ee9f3c0c65057e3d0b619bf730",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
     "schemas/arc.schema.json": "af1c1ee66c1e58fda00c975663fe409ad1e2b6033b699c916f36b23fdd5d75b2",
@@ -195,6 +198,30 @@
       "lesson": 4,
       "message": "the module closes with a teach lesson carrying closes_with_recap; the plan review must confirm this closing shape (rule 1b)",
       "step": null
+    },
+    {
+      "code": "options_missing",
+      "lesson": 1,
+      "message": "activity a2 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a2 (quiz) item 1: vocabulary/words can be built from the planned records",
+      "step": "s1"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a2 (quiz) item 2: vocabulary/words can be built from the planned records",
+      "step": "s1"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a2 (quiz) item 3: vocabulary/words can be built from the planned records",
+      "step": "s1"
     },
     {
       "code": "earlier_core_not_recycled",

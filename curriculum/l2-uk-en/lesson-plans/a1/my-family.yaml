@@ -3,23 +3,26 @@ module: my-family
 level: a1
 sequence: 6
 slug: my-family
-version: '19.0'
+version: '20.0'
 title: Read and write family captions
 subtitle: Family labels, whole captions and a short sibling exchange
-overview_en: Read a fictional family photo with familiar relative labels. Choose a printed caption from
-  the speaker’s point of view. Read a sibling question and write a reply from the person’s card.
-focus: Use familiar labels and complete family captions when reading a photo and responding to a sibling
+overview_en: Read сім’я, сестра, брат, дитина, син and донька on a family photo. Use мій тато, моя мама,
+  твій брат and твоя сестра as whole captions. Ask a classmate about a sibling, answer with Так, у мене є…
+  or Ні, and ask the question back.
+focus: Read new family labels, choose a whole caption for the speaker and write both turns of a sibling
   question.
 objectives:
 - Identify close family members in a picture by their written labels.
 - Choose a whole caption that fits the speaker’s relationship to the person.
-- Read a sibling question and write a reply from the profile.
+- Write an answer to a sibling question and ask the other person the same question.
 connects_to:
 - checkpoint-first-contact
 prerequisites:
 - who-am-i
 register: Ukrainian-first examples with short English scenario cues and glosses where they help.
 changelog:
+- '20.0 (2026-12-09), #8397: Model family words in an adult photo, choose whole captions by viewpoint, and write
+  the sibling question back.'
 - '19.0 (2026-12-09), #8397: Keep the order exercise on the three supplied turns and leave reply selection to
   its own worked task.'
 - '18.0 (2026-12-09), #8397: Teach family and child labels, keep possessives in whole captions, and retrieve
@@ -61,8 +64,8 @@ lessons:
   title: Name people in a family photo
   kind: teach
   job: Identify close family members in a picture and write short labels.
-  rationale: Start with four familiar family labels and reuse the person question. A numbered fictional
-    photo supports direct reference without requiring private information.
+  rationale: Bring back the two known parent labels. Use an adult’s family photo to introduce siblings and
+    the child, son and daughter labels.
   inventory:
     grammar: []
     vocabulary:
@@ -88,6 +91,10 @@ lessons:
         lemma: син
         forms:
         - noun:anim:m:v_naz
+      - evidence: W-229
+        lemma: донька
+        forms:
+        - noun:anim:f:v_naz
       incidental:
       - lemma: родина
         evidence: W-205
@@ -99,11 +106,11 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Read the family heading and the four family labels on a fictional photo card. Add a child card
-      and demonstrate its complete label. Use Хто це? to read a label for the child and one for an adult
-      relative. Show родина as an optional alternate heading. Offer the mother, father, sister and brother
-      recordings beside their written labels. Add a separate son label to the profile where the cue says
-      son.
+    teach: Show the family heading on Nina’s photo. Bring back the known mother and father labels, then
+      teach the sister, brother, child, son and daughter labels. Show a separate picture cue for each
+      child label. Use Хто це? to read a label for one adult and one child. Show родина as an optional
+      alternate heading. Offer the existing mother, father, sister and brother recordings beside their
+      written labels. Read the other labels from print.
     introduces:
       grammar: []
       letters: []
@@ -113,6 +120,7 @@ lessons:
       - W-206
       - W-239
       - W-158
+      - W-229
     uses:
       grammar: []
       vocabulary:
@@ -121,8 +129,6 @@ lessons:
       - W-162
       - W-286
     evidence:
-    - T-307
-    - T-312
     - V-139
     - V-140
     - V-475
@@ -166,8 +172,9 @@ lessons:
   - id: a2
     type: match-up
     placement: workbook
-    focus: Match the written labels for mother, father, sister, brother, child and son to their positions
-      on the next fictional photo. Use clear English cues and include the family word only as the heading.
+    focus: Use Nina’s family photo and one named photo from another adult. Match the seven printed labels
+      for mother, father, sister, brother, child, son and daughter to their clear English picture cues.
+      Use the family term only as the heading.
     targets:
     - W-081
     - W-101
@@ -175,18 +182,21 @@ lessons:
     - W-239
     - W-202
     - W-158
+    - W-229
     learner_reads: []
   - id: a3
     type: observe
     placement: workbook
-    focus: Choose two people on a supplied fictional photo. Write one identifying caption for each using
-      the available card labels. Then compare both captions with the check.
+    focus: Choose two relatives on a different adult’s family photo and write their labels from the
+      supplied picture cues before Check. Choose between the son and daughter labels when the card
+      indicates one of them.
     targets:
     - W-081
     - W-101
     - W-206
     - W-239
     - W-286
+    - W-229
     learner_reads: []
     practice:
     - guided: true
@@ -211,8 +221,8 @@ lessons:
   title: Say whose family member it is
   kind: teach
   job: Use a fixed possessive caption with a familiar family label.
-  rationale: Keep the speaker and the pictured person visually distinct. A speaker swap shows what changes
-    with the owner and what still agrees with the titled noun.
+  rationale: Keep the speaker and the pictured person visually distinct. A speaker swap shows which of two
+    whole captions fits each viewpoint.
   inventory:
     grammar: []
     vocabulary:
@@ -278,9 +288,9 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Four guided parts of one speaker swap. Point to both portrait labels before and after the
-      change of speaker. Read the corresponding whole phrase in each position. The feedback shows the noun
-      that controls the form.
+    focus: Take four guided parts of one speaker swap. Point to both portrait labels before and after the
+      change of speaker. Keep each whole phrase together. In Check point out who owns the photo and who is
+      speaking.
     targets:
     - W-010
     - W-011
@@ -293,33 +303,55 @@ lessons:
     - guided: true
     - guided: true
   - id: a2
-    type: match-up
+    type: quiz
     placement: workbook
-    focus: Match each of four printed family captions to the card for the depicted speaker and relation.
-      Show who owns the photo and who is speaking on every card. Use the taught brother and sister
-      captions.
+    focus: Show who is speaking and who owns the photo on each of four independent cards. Keep the brother
+      or father word visible on its card. Choose the missing first part of the complete caption from the
+      two fixed caption models. In Check, show the full caption and explain whose photo it is.
     targets:
     - W-010
     - W-011
     - W-239
-    - W-206
+    - W-101
     learner_reads: []
+    item_kinds:
+    - kind: vocabulary
+      options_from: words
+      target_record: W-010
+      option_records:
+      - W-011
+      - W-010
+    - kind: vocabulary
+      options_from: words
+      target_record: W-011
+      option_records:
+      - W-011
+      - W-010
+    - kind: vocabulary
+      options_from: words
+      target_record: W-011
+      option_records:
+      - W-010
+      - W-011
+    - kind: vocabulary
+      options_from: words
+      target_record: W-010
+      option_records:
+      - W-010
+      - W-011
   - id: a3
-    type: observe
+    type: translate
     placement: workbook
-    focus: Write the whole mother or father caption on a new card. Swap from the photo owner to their
-      visitor and write the matching caption from the other point of view. Compare the pair after writing.
+    focus: Two new photos have the wrong-viewpoint captions. The English cues say who is speaking and
+      whether the mother or father is theirs or the other person’s. Write the whole taught caption that
+      fits the speaker in each case. Explain the viewpoint in Check.
     targets:
     - W-010
     - W-011
     - W-081
     - W-101
-    - W-190
-    - W-202
     learner_reads: []
-    practice:
-    - guided: true
-    - guided: true
+    item_kinds: []
   videos:
   - evidence: V-352
     use: Optional Resources. Hear captions and a conversation about a family photo in Ukrainian Lessons
@@ -334,9 +366,9 @@ lessons:
   slug: ask-about-siblings
   title: Ask who is in the family
   kind: teach
-  job: Read a sibling question and write a short answer based on your card.
-  rationale: Reuse the family labels and isolate the question and reply. A short negative reply leaves
-    productive negative-genitive forms for later instruction.
+  job: Answer a written sibling question from a profile and ask the same question back.
+  rationale: Use a whole positive and negative reply. Return the same written question as the second
+    person without analysing either form.
   inventory:
     grammar: []
     vocabulary:
@@ -344,11 +376,17 @@ lessons:
       - evidence: W-301
         lemma: У мене є...
         forms: []
+      - evidence: W-096
+        lemma: так
+        forms:
+        - part
+      - evidence: W-062
+        lemma: ні
+        forms:
+        - part
       incidental:
       - evidence: W-267
         lemma: бути
-      - evidence: W-096
-        lemma: так
       recycled:
       - W-239
       - W-206
@@ -361,14 +399,16 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Read У тебе є брат? and У тебе є сестра? with two fictional profile cards. Work a yes reply
-      with У мене є… and the known sibling label. Work a short Ні. reply on the second card. Read each
-      question and reply whole. Show all the information a solo learner needs on the written cards.
+    teach: Nina asks Ivan about a brother in his family photo. Read У тебе є брат? and the whole reply
+      Так, у мене є брат. Ivan asks Nina the same question back. On the second photo, read У тебе є
+      сестра? and work the short reply Ні. Read each question and reply as a whole.
     introduces:
       grammar: []
       letters: []
       vocabulary:
       - W-301
+      - W-096
+      - W-062
     uses:
       grammar: []
       vocabulary:
@@ -397,6 +437,11 @@ lessons:
       - W-011
       - W-101
       - W-202
+      - W-301
+      - W-096
+      - W-062
+      - W-239
+      - W-206
     evidence:
     - T-312
     practice: []
@@ -404,13 +449,14 @@ lessons:
     task:
       id: answer-and-caption-a-family-photo
       action: read_and_use
-      context_en: A peer has asked a sibling question next to a fictional family photo. The card names the
-        photo owner and tells you who is speaking.
-      instruction_en: Read the question and write the answer that fits the profile. Then write a caption
-        for the person indicated in the photo. Use the whole caption that fits the person speaking.
+      context_en: A classmate asks about a sibling in Nina’s family photo. The card gives the sibling fact
+        and tells you whose father is in the photo.
+      instruction_en: Write the answer that fits the family fact and ask the same sibling question back.
+        Then write a whole caption for the father in the photo from the named speaker’s viewpoint.
       response_mode: written
       success_criteria_en:
       - The sibling reply agrees with the profile.
+      - Your return question asks the other classmate about the same sibling relation.
       - The caption names the indicated relative.
       - The whole caption fits the speaker shown on the card.
       learner_reads: []
@@ -444,15 +490,18 @@ lessons:
     - W-206
     learner_reads: []
   - id: a3
-    type: order
+    type: translate
     placement: workbook
-    focus: 'Order three printed turns from the same new card: a greeting, a sibling question and a reply that
-      fits the given family fact. Use the fact to confirm the order and reveal the completed exchange in Check.'
+    focus: 'Use a different sister cue and a new adult classmates’ photo. Write the appropriate full reply to
+      the sibling question. Then ask the second person the same question back in writing. Check both whole turns
+      after writing.'
     targets:
-    - W-239
-    - W-206
     - W-301
+    - W-206
+    - W-096
+    - W-062
     learner_reads: []
+    item_kinds: []
   videos:
   - evidence: V-351
     use: Optional Resources. Hear the family interview and example replies in Ukrainian Lessons episode 6.
@@ -461,6 +510,23 @@ lessons:
     stress: []
     patterns: []
   closes_with_recap: true
+  dialogue:
+    step: s1
+    situation: Two classmates ask each other about siblings while looking at family photos.
+    setting: Nina and Ivan are adults talking after class.
+    speakers:
+    - name: Ніна
+      role: person asking the first question
+      gender: f
+      evidence: W-091
+    - name: Іван
+      role: person replying and asking the question back
+      gender: m
+      evidence: W-093
+    register: informal
+    target_grammar: A whole sibling question, one of two short replies, and the same question asked back.
+    evidence:
+    - T-309
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/my-family.yaml
   sha256: c0658ed6a1777ab755d549c46be3f28d0e627f2793814cbdbd1bc6a965c51ecc
