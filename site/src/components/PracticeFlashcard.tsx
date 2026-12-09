@@ -11,6 +11,7 @@ export interface PracticeFlashcardData {
    * @ukrainianText true
    */
   pronunciationLemma?: string;
+  pronunciationSide?: 'front' | 'back';
   back: string;
   subtitle?: string;
   tag?: string;
@@ -30,6 +31,13 @@ export interface PracticeFlashcardProps {
   audioFallback?: 'speech' | 'hide' | 'disable';
 }
 
+type ManualFlashcardProps = Pick<PracticeFlashcardProps, 'card' | 'chromeLocale' | 'audioFallback'> & {
+  ratingLabels?: never;
+  intervalPreviews?: never;
+  onRate?: never;
+  onAdvance(): void;
+};
+
 const RATING_ORDER: PracticeRating[] = ['again', 'hard', 'good', 'easy'];
 
 export default function PracticeFlashcard({
@@ -37,9 +45,10 @@ export default function PracticeFlashcard({
   ratingLabels,
   intervalPreviews,
   onRate,
+  onAdvance,
   chromeLocale,
   audioFallback = 'speech',
-}: PracticeFlashcardProps) {
+}: (PracticeFlashcardProps & { onAdvance?: never }) | ManualFlashcardProps) {
   const [flipped, setFlipped] = useState(false);
   const [rated, setRated] = useState(false);
 
@@ -54,6 +63,7 @@ export default function PracticeFlashcard({
   const rateAfterFlipHint = CHROME_STRINGS[chromeLocale]['practice.rateAfterFlipHint'];
   const keyShortcutWord = CHROME_STRINGS[chromeLocale]['practice.keyShortcutWord'];
   const intervalPrefix = CHROME_STRINGS[chromeLocale]['practice.intervalPrefix'];
+  const pronunciationSide = card.pronunciationSide ?? 'front';
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -72,7 +82,7 @@ export default function PracticeFlashcard({
         setFlipped(true);
         return;
       }
-      if (!flipped) return;
+      if (!flipped || !onRate) return;
       const rating =
         key === 'a' || key === '1'
           ? 'again'
@@ -98,7 +108,7 @@ export default function PracticeFlashcard({
   };
 
   const handleRate = (rating: PracticeRating) => {
-    if (!flipped || rated) return;
+    if (!flipped || rated || !onRate) return;
     setRated(true);
     onRate(rating);
   };
@@ -124,7 +134,7 @@ export default function PracticeFlashcard({
       >
         <div className="flashcard-inner">
           <div className="flashcard-front">
-            <span className="flashcard-word" lang={card.pronunciationLemma ? "uk" : undefined}>{card.front}</span>
+            <span className="flashcard-word" lang={card.pronunciationLemma && (pronunciationSide === 'front' ? 'uk' : 'en')}>{card.front}</span>
             {card.subtitle && !card.pronunciationLemma && <span className="flashcard-subtitle">{card.subtitle}</span>}
             {card.tag && (
               <span
@@ -134,10 +144,10 @@ export default function PracticeFlashcard({
                 {card.tag}
               </span>
             )}
-            {!flipped && <span className="flashcard-flip-hint">{flipHint}</span>}
+            {!flipped && <span className="flashcard-flip-hint">{pronunciationSide === 'back' ? tapLabel : flipHint}</span>}
           </div>
           <div className="flashcard-back">
-            <span className="flashcard-word">{card.back}</span>
+            <span className="flashcard-word" lang={card.pronunciationLemma && (pronunciationSide === 'back' ? 'uk' : 'en')}>{card.back}</span>
             {card.subtitle && !card.pronunciationLemma && <span className="flashcard-subtitle">{card.subtitle}</span>}
             {(card.tag || card.heritageLabel) && (
               <span className="flashcard-back-tags">
@@ -162,45 +172,51 @@ export default function PracticeFlashcard({
           </div>
         </div>
       </div>
-      {card.pronunciationLemma && (
+      {card.pronunciationLemma && (pronunciationSide === 'front' || flipped) && (
         <div className="flashcard-pronunciation" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
           {card.subtitle && <span className="flashcard-subtitle">{card.subtitle}</span>}
           <PronunciationPlayer lemma={card.pronunciationLemma} locale={chromeLocale} fallback={audioFallback} />
         </div>
       )}
-      <div
-        className="lexicon-rating-bar rating-bar"
-        role="group"
-        aria-label={rateRecallLabel}
-        data-revealed={flipped ? 'true' : 'false'}
-        data-locked={rated ? 'true' : 'false'}
-      >
-        {!flipped && <p className="rating-bar-hint">{rateAfterFlipHint}</p>}
-        {RATING_ORDER.map((rating, index) => (
-          <button
-            type="button"
-            key={rating}
-            className="rate-btn"
-            data-rate={rating}
-            aria-keyshortcuts={String(index + 1)}
-            disabled={!flipped || rated}
-            aria-disabled={!flipped || rated}
-            onClick={() => handleRate(rating)}
-          >
-            <span className="rk" aria-label={`${keyShortcutWord} ${index + 1}`}>
-              {index + 1}
-            </span>
-            <span className="rt" lang={chromeLocale}>
-              {ratingLabels[rating][chromeLocale]}
-            </span>
-            {flipped ? (
-              <span className="ri">
-                {intervalPrefix} {intervalPreviews[rating]}
+      {onAdvance ? (
+        <button type="button" className="btn btn-accent" disabled={!flipped} onClick={onAdvance}>
+          {CHROME_STRINGS[chromeLocale]['practice.next']}
+        </button>
+      ) : (
+        <div
+          className="lexicon-rating-bar rating-bar"
+          role="group"
+          aria-label={rateRecallLabel}
+          data-revealed={flipped ? 'true' : 'false'}
+          data-locked={rated ? 'true' : 'false'}
+        >
+          {!flipped && <p className="rating-bar-hint">{rateAfterFlipHint}</p>}
+          {RATING_ORDER.map((rating, index) => (
+            <button
+              type="button"
+              key={rating}
+              className="rate-btn"
+              data-rate={rating}
+              aria-keyshortcuts={String(index + 1)}
+              disabled={!flipped || rated}
+              aria-disabled={!flipped || rated}
+              onClick={() => handleRate(rating)}
+            >
+              <span className="rk" aria-label={`${keyShortcutWord} ${index + 1}`}>
+                {index + 1}
               </span>
-            ) : null}
-          </button>
-        ))}
-      </div>
+              <span className="rt" lang={chromeLocale}>
+                {ratingLabels[rating][chromeLocale]}
+              </span>
+              {flipped ? (
+                <span className="ri">
+                  {intervalPrefix} {intervalPreviews[rating]}
+                </span>
+              ) : null}
+            </button>
+          ))}
+        </div>
+      )}
     </>
   );
 }

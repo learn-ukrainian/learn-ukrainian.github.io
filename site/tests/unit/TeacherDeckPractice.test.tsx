@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { State } from 'ts-fsrs';
@@ -83,9 +83,72 @@ function expectPlainOptions(labels: string[]) {
   expect(labels.every((label) => label === label.toLocaleLowerCase() && !/[.!?;:,\u0301]$/u.test(label))).toBe(true);
 }
 
-afterEach(() => cleanup());
+beforeEach(() => {
+  vi.stubGlobal('fetch', vi.fn(async () => Response.json({ schemaVersion: 1, entries: {} })));
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 describe('TeacherDeckPractice', () => {
+  test('flashcards default to a shuffled pass across all entries and resume the pass after reopening', async () => {
+    const deck = fixtureDeck({ drillIndexes: [] });
+    const storage = memoryStorage();
+    const clock = { now: DAY1 };
+    const first = renderPanel(deck, storage, clock);
+    const start = await screen.findByRole('button', { name: /Start flashcards/ });
+    expect(screen.getByRole('combobox', { name: /Order/ })).toHaveValue('shuffled');
+
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0.5);
+    try {
+      fireEvent.click(start);
+    } finally {
+      random.mockRestore();
+    }
+
+    const seen: string[] = [];
+    function advance() {
+      const card = screen.getByRole('button', { name: /Tap to flip/ });
+      seen.push(card.querySelector('.flashcard-front .flashcard-word')?.textContent ?? '');
+      fireEvent.click(card);
+      fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    }
+    advance();
+    advance();
+    first.unmount();
+    renderPanel(deck, storage, clock);
+    fireEvent.click(await screen.findByRole('button', { name: /Start flashcards/ }));
+    for (let index = 2; index < FIXTURE_ROWS.length; index++) advance();
+
+    const authored = FIXTURE_ROWS.map((row) => row.uk);
+    expect(seen).not.toEqual(authored);
+    expect(seen).not.toEqual([...authored].reverse());
+    expect([...seen].sort()).toEqual([...authored].sort());
+    expect(screen.getByText('You’ve reviewed every card.')).toBeInTheDocument();
+    expect(storedProgress(storage).reviews).toHaveLength(0);
+  });
+
+  test('newest-first EN→UK flashcards include entries with overlapping English', async () => {
+    const rows = FIXTURE_ROWS.slice(0, 5);
+    renderPanel(fixtureDeck({ rows }), memoryStorage(), { now: DAY1 });
+    await screen.findByRole('button', { name: /Start flashcards/ });
+    fireEvent.change(screen.getByRole('combobox', { name: /Order/ }), { target: { value: 'newest' } });
+    fireEvent.change(screen.getByRole('combobox', { name: /Mode/ }), { target: { value: 'en-uk' } });
+    fireEvent.click(screen.getByRole('button', { name: /Start flashcards/ }));
+
+    const stage = screen.getByTestId('teacher-deck-flashcard-round');
+    expect(stage.querySelector('[data-pronunciation-lemma]')).toBeNull();
+    const first = within(stage).getByRole('button', { name: /Obviously; evidently/ });
+    expect(within(stage).getByRole('button', { name: 'Next' })).toBeDisabled();
+    fireEvent.click(first);
+    expect(within(stage).getByRole('button', { name: /Очевидно/ })).toBeInTheDocument();
+    expect(stage.querySelector('[data-pronunciation-lemma]')).toHaveAttribute('data-pronunciation-lemma', 'Очевидно');
+    fireEvent.click(within(stage).getByRole('button', { name: 'Next' }));
+    expect(within(stage).getByRole('button', { name: /Obviously — Tap to flip/ })).toBeInTheDocument();
+  });
+
   test('English source prefixes and aspect tags do not mark a choice', () => {
     expect(teacherOptionDisplay('To wipe (impf.)', 'en')).toBe('wipe');
     expect(teacherOptionDisplay('TO clean (perf.)!', 'en')).toBe('clean');
@@ -97,13 +160,34 @@ describe('TeacherDeckPractice', () => {
     const deck = fixtureDeck();
     const storage = memoryStorage();
     dueReview(storage, 'grammar', 0);
-    renderPanel(deck, storage, { now: DAY1 });
+    const scheduled = renderPanel(deck, storage, { now: DAY1 });
     fireEvent.click(await screen.findByTestId('teacher-deck-start'));
     const word = screen.getByTestId('practice-stress').querySelector('.practice-stress-word')!;
     expect(word.getAttribute('aria-label')).toBe('справедливий');
     expect(word.querySelectorAll('.stress-vowel')).toHaveLength(4);
     fireEvent.click(word.querySelector('[data-position="8"]')!);
     expect(word.getAttribute('aria-label')).toBe('справедли́вий');
+    scheduled.unmount();
+
+    const standalone = fixtureDeck({ drillIndexes: [] });
+    const stress = deck.grammarById.get(`${fixtureEntryId(0)}:stress`);
+    if (stress?.mode !== 'stress') throw new Error('expected stress fixture');
+    standalone.entries[0]!.flashcardStress = stress.item;
+    renderPanel(standalone, storage, { now: DAY1 });
+    await screen.findByRole('button', { name: /Start flashcards/ });
+    fireEvent.change(screen.getByRole('combobox', { name: /Mode/ }), { target: { value: 'stress' } });
+    fireEvent.click(screen.getByRole('button', { name: /Practice stress/ }));
+    const stage = screen.getByTestId('teacher-deck-stress-round');
+    const prompt = stage.querySelector('.practice-stress-word')!;
+    expect(prompt).toHaveAttribute('aria-label', 'справедливий');
+    expect(stage.querySelector('[data-pronunciation-lemma]')).toBeNull();
+    fireEvent.click(prompt.querySelector('[data-position="3"]')!);
+    expect(within(stage).getByTestId('practice-stress-verdict')).toHaveTextContent('✗');
+    expect(prompt).toHaveAttribute('aria-label', 'справедли́вий');
+    expect(prompt.querySelector('[data-position="8"]')).toHaveClass('correct');
+    expect(stage.querySelector('[data-pronunciation-lemma]')).toHaveAttribute('data-pronunciation-lemma', 'справедли́вий');
+    fireEvent.click(within(stage).getByRole('button', { name: /Next/ }));
+    expect(within(stage).getByText('You’ve reviewed every card.')).toBeInTheDocument();
   });
 
   test('recognition renders the тісний mixed-source glosses without an answer-shape cue', async () => {
@@ -137,7 +221,7 @@ describe('TeacherDeckPractice', () => {
     renderPanel(deck, storage, { now: DAY1 });
     fireEvent.click(await screen.findByTestId('teacher-deck-start'));
     expect(screen.queryByTestId('teacher-deck-recognition-choice')).toBeNull();
-    expect(screen.getByRole('button', { name: /Справедливий/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /справедли́вий/ })).toBeInTheDocument();
     expect(teacherReport(deck, deck.entries[0]!, { type: 'recognition-choice' }).type).toBe('teacher:recognition-flashcard');
   });
 
@@ -321,7 +405,8 @@ describe('TeacherDeckPractice', () => {
 
     fireEvent.change(within(stage).getByTestId('teacher-deck-attempt'), { target: { value: 'справедливий' } });
     fireEvent.click(check);
-    expect(within(stage).getByTestId('teacher-deck-answer')).toHaveTextContent('Справедливий');
+    expect(within(stage).getByTestId('teacher-deck-answer')).toHaveTextContent('справедли́вий');
+    expect(stage.querySelector('[data-pronunciation-lemma]')).toHaveAttribute('data-pronunciation-lemma', 'справедли́вий');
     expect(within(stage).getByTestId('teacher-deck-attempt-result')).toHaveTextContent('✓');
     expect(document.activeElement).toBe(within(stage).getByTestId('teacher-deck-rate-again'));
     fireEvent.keyDown(window, { key: '3' });

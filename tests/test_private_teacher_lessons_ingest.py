@@ -81,6 +81,28 @@ def test_ids_stable_when_new_lessons_are_prepended(tmp_path):
     assert old.lessons[0].chunk_id == new.lessons[1].chunk_id
 
 
+def test_refresh_preserves_separate_lesson_blocks_on_the_same_date(tmp_path, db):
+    conn, _ = db
+    header = paragraph("01/01/2025")
+    first = paragraph("First searchablealpha")
+    second = paragraph("Second searchablebeta")
+    original = ingest.parse_docx(docx(tmp_path, header + first)).lessons[0]
+    source = docx(
+        tmp_path, header + first + paragraph("01.01.2025") + second
+        + paragraph("Vocabulary appendix") + paragraph("Excluded reference material"),
+    )
+    parsed = ingest.parse_docx(source, allow_repeated_dates=True, appendix_heading="Vocabulary appendix")
+
+    assert [lesson.key for lesson in parsed.lessons] == ["2025-01-01", "2025-01-01"]
+    assert [lesson.text for lesson in parsed.lessons] == [
+        "01/01/2025\nFirst searchablealpha\n",
+        "01.01.2025\nSecond searchablebeta\n",
+    ]
+    assert parsed.lessons[0].chunk_id == original.chunk_id
+    assert ingest.ingest_lessons(conn, parsed.lessons) == (2, 0)
+    assert ingest.ingest_lessons(conn, parsed.lessons) == (0, 2)
+
+
 @pytest.mark.parametrize("body", [
     paragraph("no dated units"),
     paragraph("31/02/2025"),
