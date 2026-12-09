@@ -204,8 +204,12 @@ jobs:
           path: site/src/data/lexicon-manifest.json
           key: lexicon-manifest-${{ hashFiles('site/src/data/lexicon-manifest.pointer.json') }}
 
+      # #13844: a stale or missing manifest rehydrates through `gh api` release
+      # lookups; give them the job's read-only token, never the anonymous limit.
       - name: Verify Atlas manifest matches pointer (rehydrate if stale)
         working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           .venv/bin/python - <<'PY'
           import sys
@@ -293,6 +297,19 @@ jobs:
         with:
           path: site/public/lexicon/practice-*.json
           key: atlas-decks-${{ hashFiles('site/src/data/lexicon-practice-deck.pointer.json', 'site/src/data/lexicon-teacher-deck.pointer.json') }}
+
+      # #13844: the release-asset hydrators in `npm run hydrate` look releases up
+      # through the GitHub REST API. Build Site carries no token (#11194), so an
+      # anonymous lookup there shares the runner's rate limit and failed deploy
+      # run 48376166217. Hydrate here with the job's read-only token; Build Site
+      # then finds every pinned file already hydrated and makes no API call.
+      - name: Hydrate Atlas release assets (authenticated)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node ./scripts/hydrate-manifest.mjs
+          node ./scripts/hydrate-practice-deck.mjs
+          node ./scripts/hydrate-teacher-deck.mjs
 
       # #5274: normal build leaves BUILD_ETYMOLOGY_ROUTES off (~296 MB). build:full
       # prerenders ~25k standalone etymology pages and blew the 1 GiB Pages budget.
