@@ -463,6 +463,98 @@ def test_formula_records_resolve_through_parts_without_leaking_part_words(source
     assert err.value.code == codes.UNKNOWN_WORD_ID
 
 
+def test_contextual_stress_after_preposition_ignored_by_resolver(synthetic_vesum, tmp_path):
+    """Defect class: a form directly after a preposition printed with its lexical stress when the record's
+    pinned ULIF paradigm prints another after a preposition (`мене́, до ме́не`; Oho! A1 p. 41 `у ме́не`).
+
+    Formula parts and prose tokens alike; punctuation breaks the frame; a variant stressed on the preposition
+    (`до́ себе`) leaves the form pending after it; a changed pin stops the run."""
+    import json
+    import sqlite3
+
+    from scripts.curriculum.evidence.sources import Sources, row_digest
+    from scripts.curriculum.resolver.inputs import Allowlist
+
+    db = tmp_path / "synthetic-ulif.db"
+    rows = [
+        ["відмінок", ""],
+        ["родовий", f"{stressed('зебе', 3)}, мзо {stressed('зебе', 1)}"],
+        ["давальний", f"{stressed('зебі', 3)}, {stressed('мзо', 2)} зебі"],
+        ["знахідний", stressed("зебе", 3)],
+    ]
+    with sqlite3.connect(db) as conn:
+        conn.execute(
+            "CREATE TABLE ulif_dictua_entries (id INTEGER PRIMARY KEY, normalized_query TEXT, homonym_index INTEGER, "
+            "canonical_headword TEXT, homonym_checked INTEGER, status TEXT)"
+        )
+        conn.execute(
+            "CREATE TABLE ulif_dictua_sections (id INTEGER PRIMARY KEY, entry_id INTEGER, kind TEXT, "
+            "source_order INTEGER, payload_json TEXT)"
+        )
+        conn.execute("INSERT INTO ulif_dictua_entries VALUES (1, 'жю', 1, 'жю', 1, 'ok')")
+        conn.execute("INSERT INTO ulif_dictua_sections VALUES (1, 1, 'paradigm', 0, ?)", (json.dumps({"rows": rows}),))
+    prep = record(105, "мзо", "prep", [form("мзо", "prep", "мзо", source="none")])
+    pronoun = record(
+        106,
+        "жю",
+        "noun",
+        [
+            form("зебе", "noun:anim:s:v_rod:pron:pers:1", stressed("зебе", 3)),
+            form("зебе", "noun:anim:s:v_zna:pron:pers:1", stressed("зебе", 3)),
+            form("зебі", "noun:anim:s:v_dav:pron:pers:1", stressed("зебі", 3)),
+        ],
+    )
+    frame = {
+        "id": "W-204",
+        "kind": "formula",
+        "text": "Мзо зебе!",
+        "parts": [{"form": "Мзо", "word": "W-105"}, {"form": "зебе", "word": "W-106"}],
+        "gloss_en": "synthetic-i-have",
+    }
+    with Sources(sources_db=db, vesum_db=synthetic_vesum) as api:
+        entry = api.ulif_entries(["жю"]).raw["жю"][0]
+        pronoun["ulif"] = {"source": "ulif", "key": ["жю", 1], "row_sha256": row_digest(entry)}
+        store = {"words": [prep, pronoun, frame]}
+        cases = [
+            (
+                {"W-204"},
+                [unit("Мзо зебе!", "record_print", tab="slovnyk", block="core_W-204"), unit("мзо зебе", block=1)],
+                [
+                    ("Мзо", "W-204", "мзо"),
+                    ("зебе", "W-204", stressed("зебе", 1)),
+                    ("мзо", "W-204", "мзо"),
+                    ("зебе", "W-204", stressed("зебе", 1)),
+                ],
+            ),
+            (
+                {"W-105", "W-106"},
+                [unit("мзо зебе"), unit("зебе", block=1), unit("мзо, зебе", block=2)],
+                [
+                    ("мзо", "W-105", "мзо"),
+                    ("зебе", "W-106", stressed("зебе", 1)),
+                    ("зебе", "W-106", stressed("зебе", 3)),
+                    ("мзо", "W-105", "мзо"),
+                    ("зебе", "W-106", stressed("зебе", 3)),
+                ],
+            ),
+        ]
+        for ids, units, expected in cases:
+            stream = resolve(document(*units), Allowlist.from_store(store, ids, words_lock="a" * 64), api)
+            assert stream.failures == [] and stream.open_tokens() == []
+            printed = [(t["token"], t["selected"]["record"], t["selected"]["stressed"]) for t in stream.tokens]
+            assert printed == expected
+
+        lexical = Allowlist.from_store(store, {"W-105", "W-106"}, words_lock="a" * 64)
+        held = resolve(document(unit("мзо зебі")), lexical, api)
+        assert [(f["token"], f["code"]) for f in held.failures] == [("зебі", codes.PENDING_STRESS)]
+
+        pronoun["ulif"] = {**pronoun["ulif"], "row_sha256": "0" * 64}
+        stale = Allowlist.from_store(store, {"W-105", "W-106"}, words_lock="a" * 64)
+        with pytest.raises(ResolverError) as error:
+            resolve(document(unit("мзо зебе")), stale, api)
+        assert error.value.code == codes.SOURCE_UNAVAILABLE
+
+
 def test_about_display_term_attested_and_glossed_prints_without_record(sources):
     """Defect class: an about lesson's VESUM-attested, English-glossed Ukrainian example fails
     lemma_outside_state for want of a word-store record (writer contract §2a)."""

@@ -8,22 +8,32 @@ spellings are `stress_open`, including one record whose syncretic forms
 differ in stress, because the printed stress would otherwise be a guess.
 
 The stressed spelling is copied from the word record (`stressed`,
-`stress_source`). A `pending` candidate makes the token `pending_stress` when
-no answer could avoid it (one record, or every reading pending); when it
-competes with known stresses the token is `stress_open` (blocking), and an
-answer that selects the pending reading fails `pending_stress` in receipts.py.
-`verify_stress` only cross-checks trie-sourced records; it never selects.
+`stress_source`), except directly after a preposition, where the record's
+pinned ULIF paradigm decides (`PrepositionStress`). A `pending` candidate makes
+the token `pending_stress` when no answer could avoid it (one record, or every
+reading pending); when it competes with known stresses the token is
+`stress_open` (blocking), and an answer that selects the pending reading fails
+`pending_stress` in receipts.py. `verify_stress` only cross-checks
+trie-sourced records; it never selects.
 """
 
 from __future__ import annotations
 
+import json
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Any
 
 from scripts.curriculum.evidence import registry
+from scripts.curriculum.evidence.sources import row_digest
+from scripts.lexicon.runner.ulif_dictua_parse import lookup_ulif_label
 
 from . import codes
+from .inputs import ResolverError
 from .narrow import Candidate
+from .tokenize import ACCENTS, lookup_form
+
+AFTER_PREPOSITION = "ulif_after_preposition"
 
 
 @dataclass(frozen=True)
@@ -82,7 +92,10 @@ def decide(candidates: list[Candidate], *, label: str, spelling: str) -> Decisio
         )
     pending = [r for r in grouped if r.stressed is None]
     if pending:
-        detail = f"stress is pending in the word store for {', '.join(r.record_id for r in pending)} ({spelling!r})"
+        detail = (
+            f"stress is pending for {', '.join(r.record_id for r in pending)} ({spelling!r}): the word store has "
+            "none, or ULIF stresses the preposition before it"
+        )
         # No answer can make a pending stress printable: fail now, before any paid question.
         if len(records) == 1 or len(pending) == len(grouped):
             return Decision(codes.PENDING_STRESS, grouped, None, detail)
@@ -134,3 +147,86 @@ class StressCrossCheck:
                 }
             )
         return reports
+
+
+def _bare(text: str) -> str:
+    return lookup_form("".join(ch for ch in unicodedata.normalize("NFD", text) if ch not in ACCENTS))
+
+
+class PrepositionStress:
+    """The stress a form takes directly after a preposition, from its record's pinned ULIF paradigm.
+
+    ULIF prints the variant beside the bare form in one case row (`родовий: мене́, до ме́не`;
+    `знахідний: себе́, на се́бе`). A variant stressed on the form holds in that case after any preposition
+    (СУМ-20: `тебе́ (з прийм. від те́бе, до те́бе і т. ін.)`; Oho! A1 p. 41: `у ме́не`). A variant printed in one
+    case row only, and no other row of that spelling, holds for every case of the spelling: the dictionary
+    prints it once where the cases do not differ (Oho! A1 p. 119 prints `мене́` vs `про ме́не` in the
+    accusative). A variant stressed on the preposition (`до́ себе`) holds after that preposition only, and
+    there the form's stress is pending: a preposition's stress is never printed, and the record's stress would
+    contradict the dictionary. A record without a pinned ULIF entry keeps its stress. A pinned entry that no
+    longer reads back with its pinned digest stops the run.
+    """
+
+    def __init__(self, sources: Any):
+        self.sources = sources
+        self._cache: dict[str, dict[str, dict[str, tuple[str, str | None]]]] = {}
+
+    def variants(self, record: dict[str, Any]) -> dict[str, dict[str, tuple[str, str | None]]]:
+        """Bare spelling -> {VESUM case tag: (ULIF's preposition, the form's stressed spelling or None)}."""
+        pin = record.get("ulif")
+        if not isinstance(pin, dict) or pin.get("source") != "ulif":
+            return {}
+        if record["id"] not in self._cache:
+            group: list[dict[str, Any]] = next(iter(self.sources.ulif_entries([record["lemma"]]).raw.values()), [])
+            entry = next(
+                (
+                    e
+                    for e in group
+                    if [e.get("canonical_headword") or record["lemma"], e["homonym_index"]] == pin["key"]
+                ),
+                None,
+            )
+            if entry is None or row_digest(entry) != pin["row_sha256"]:
+                raise ResolverError(
+                    codes.SOURCE_UNAVAILABLE,
+                    f"the ULIF entry {pin['key']} pinned by {record['id']} no longer reads back with its pinned "
+                    "row_sha256; rebuild the word store before printing stress after a preposition",
+                )
+            found: dict[str, dict[str, tuple[str, str | None]]] = {}
+            for section in entry.get("sections") or []:
+                if section.get("kind") != "paradigm":
+                    continue
+                for row in json.loads(section["payload_json"]).get("rows") or []:
+                    label = lookup_ulif_label(row[0]) if row else None
+                    if label is None or label.role != "case":
+                        continue
+                    for cell in row[1:]:
+                        items = [item.strip() for item in cell.split(",")]
+                        bare = {_bare(item) for item in items if len(item.split()) == 1}
+                        for item in items:
+                            words = item.split()
+                            # `на/у мені́` names the locative's prepositions; it is not a variant of a bare form.
+                            if len(words) != 2 or "/" in words[0] or _bare(words[1]) not in bare:
+                                continue
+                            stressed = lookup_form(words[1]) if any(ch in ACCENTS for ch in words[1]) else None
+                            for tag in label.tags:
+                                found.setdefault(_bare(words[1]), {})[tag] = (_bare(words[0]).lower(), stressed)
+            self._cache[record["id"]] = found
+        return self._cache[record["id"]]
+
+    def __call__(self, candidates: list[Candidate], preposition: str) -> list[Candidate]:
+        out = []
+        for candidate in candidates:
+            by_case = self.variants(candidate.record).get(_bare(candidate.form["form"]), {})
+            cases = [tag for tag in candidate.form["tags"].split(":") if tag in by_case]
+            variant = by_case[cases[0]] if cases else next(iter(by_case.values())) if len(by_case) == 1 else None
+            if variant is None or (variant[1] is None and variant[0] != _bare(preposition).lower()):
+                out.append(candidate)
+                continue
+            form = {key: value for key, value in candidate.form.items() if key != "stressed"}
+            if variant[1] is None:
+                form["stress_source"] = "pending"
+            else:
+                form.update(stressed=variant[1], stress_source=AFTER_PREPOSITION)
+            out.append(Candidate(candidate.record_id, candidate.record, form))
+        return out
