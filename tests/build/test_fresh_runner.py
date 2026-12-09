@@ -446,6 +446,8 @@ def _complete_a1_choice_fixture(draft, plan, pack, words):
                 item.setdefault("tests_feature", "Case")
                 item.setdefault("requires", {"Case": "Gen" if key_text == "слова" else "Nom", "Number": "Sing"})
                 item.setdefault("option_records", ["W-1", "W-1"])
+            elif item.get("kind") == "letter":
+                pass  # a letter choice binds to the resolver's letters, not to a comprehension host
             elif typ in {
                 "quiz",
                 "multiple-choice",
@@ -492,6 +494,7 @@ def _run_contract(
     level=None,
     observed_writer=None,
     gloss_ids=frozenset(),
+    letters=frozenset(),
     question_dispatch=None,
     n=1,
     publish_manifest=True,
@@ -499,7 +502,7 @@ def _run_contract(
     lvl = level or plan.get("level") or "a1"
     if lvl == "a1":
         _complete_a1_choice_fixture(draft, plan, pack, words)
-    allowlist = Allowlist.from_records(words["words"], gloss_ids=gloss_ids, words_lock="f" * 64)
+    allowlist = Allowlist.from_records(words["words"], gloss_ids=gloss_ids, letters=letters, words_lock="f" * 64)
     monkeypatch.setattr(
         assemble, "planned_state", lambda *a, **kw: type("State", (), {"cumulative_core_count": 10, "waiver": None})()
     )
@@ -615,6 +618,49 @@ def test_contract_fixture_same_stress_sense_through_checks_1_to_9(tmp_path, monk
     mdx = (tmp_path / "site" / "1.mdx").read_text(encoding="utf-8")
     assert "сло\u0301во" in mdx
     assert "other sense" in mdx
+
+
+def _letter_choice_fixture(inventory_letters, option_letters):
+    """One A1 lesson whose letter choice offers `option_letters`; the plan inventory lists `inventory_letters`."""
+    word = make_word_record(1, "мама", gloss_en="mother")
+    declaration = {"kind": "letter", "options_from": "letters", "target_record": "W-1", "option_records": option_letters}
+    step = {"id": "s1", "kind": "teach", "teach": "Teach", "evidence": ["W-1"], "practice": ["a1"]}
+    lesson = make_plan_lesson(
+        1, [step], core_words=[word],
+        activities=[{"id": "a1", "type": "quiz", "placement": "inline", "focus": "letters", "item_kinds": [declaration]}],
+    )
+    lesson["inventory"]["phonetics"] = {"letters": inventory_letters, "sounds": []}
+    plan = make_plan(lessons=[lesson])
+    draft = make_draft(
+        steps=[{"id": "s1", "blocks": [{"kind": "prose", "text": "мама " * 11, "explains": ["W-1"]}, {"kind": "activity", "ref": "a1"}]}],
+        activities=[{"id": "a1", "instruction": "Choose the first letter.", "items": [{
+            "kind": "letter", "options_from": "letters", "question": "Which letter starts the word?",
+            "option_why": ["This letter is offered.", "This letter starts the word."],
+            "explanation": "Read the first letter.",
+        }]}],
+    )
+    return draft, plan, make_pack(), make_words_store(words=[word])
+
+
+def test_runner_binds_letter_choices_to_the_resolver_letters_at_expansion_and_rendering(tmp_path, monkeypatch):
+    """Defect class: an untaught letter offered as a choice, or a taught letter refused, because run_lesson
+    stops passing the resolver allowlist's cumulative taught letters to Check 5 expansion or Check 9 rendering."""
+    draft, plan, pack, words = _letter_choice_fixture(["А"], ["А", "М"])
+    # М was taught in an earlier lesson: only the resolver's letters, not this lesson's inventory, name it.
+    report, _, _ = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words, letters={"А", "М"})
+    assert report["passed"] is True, report
+    assert [r["status"] for r in report["checks"][:9]] == ["passed"] * 9
+    quiz = next(line for line in (tmp_path / "site" / "1.mdx").read_text().splitlines() if line.startswith("<Quiz "))
+    assert assemble.component_props_from_jsx(quiz)["questions"][0]["options"] == [
+        {"text": "А", "correct": False}, {"text": "М", "correct": True},
+    ]
+
+    # О is in this lesson's inventory but the resolver has not certified it as taught: it must not be offered.
+    draft, plan, pack, words = _letter_choice_fixture(["А", "О"], ["А", "О"])
+    refused, _, _ = _run_contract(tmp_path / "untaught", monkeypatch, draft, plan, pack, words, letters={"А", "М"})
+    assert refused["passed"] is False, refused
+    assert refused["passed_through"] == 5
+    assert refused["checks"][4]["code"] == "choice_letter_not_planned"
 
 
 def test_runner_canary_does_not_write_into_canonical_lesson_state(tmp_path, monkeypatch):
