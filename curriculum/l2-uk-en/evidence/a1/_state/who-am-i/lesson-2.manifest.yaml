@@ -1,0 +1,49 @@
+blocked_by: []
+diff: null
+digest_generator_version: '4'
+inputs:
+  activity_data: []
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
+  gate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/lesson-2.gates.yaml
+    sha256: ed5e020e73559db27df289d7b982b3edc6dc5fe86e04e7a90ae63fa36a7f40f7
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/lesson-2.learner-state.yaml
+    sha256: 03c52b93553d6c68dbf656a914df920011432f354285b2617099a67da45f455a
+  lesson:
+    path: site/src/content/docs/a1/who-am-i/2.mdx
+    sha256: 261a5635da9d5d50e474e627d71bbf4c3998b680437a53056a172362216ee3a7
+  provenance:
+    path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/lesson-2.provenance.yaml
+    sha256: 220f9808df024588c2e11e119aea0110fbf68ea24ef7f405ecfa7fa8f057015b
+  slice:
+    path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/lesson-2.inputs.45c02b92992cd26417052974f02e0a4f2c737250b67ca20f22b760e838eb5356.yaml
+    sha256: 45c02b92992cd26417052974f02e0a4f2c737250b67ca20f22b760e838eb5356
+  style_card:
+    path: docs/style-cards/a1.md
+    sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+kind: lesson
+learner_state:
+  sha256: a4d44b7960283fa42aaf62dc11fc7024860511d4b2335e4f2c16bbc4af1ec046
+  source: planned_state
+lesson: 2
+lesson_kind: lesson
+lesson_lock_entry:
+  entry_sha256: 0c27a3690f2c1b0b0d57e442e0e6d4dc7aa7324dbc4204579220a068ba6395bb
+  lesson: 2
+  path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/lessons.lock.yaml
+level: a1
+manifest_schema: 2
+module_digest:
+  path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/digest-upto-2.yaml
+  sha256: dbc1017189ac0cf420630bba635a34dc858ed9d5adbf7f26942d59c22ca75ec2
+previous_attempt: null
+recap: false
+review_eligible: true
+slug: who-am-i
+upstream_lessons:
+- n: 1
+  path: site/src/content/docs/a1/who-am-i/1.mdx
+  sha256: 83b30fdda3737b3b072a389c23d938a16738ec52bd7c12696a00a391da8ab779
