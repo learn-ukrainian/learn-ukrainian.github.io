@@ -18,12 +18,18 @@ adapt:
       the first three clips. On the fourth, listen to and say the whole word, then compare its beats. Offer optional device
       recording. Keep the written models behind Check in the writing and listening rows. Use the bound in-row players and
       credits. For a6, use exactly one guided Observe example for the complete printed label and its attached whole-word recording.
-      Show the two matching pairs inside that single example.
+      In a6, visibly print the approved W-081 spelling with {{gloss:W-081}} in the exercise directions before the learner
+      touches the player or Check. Say to point to and read the first pair and the second pair, then read the whole word;
+      only then play the clip in the row. Preserve Check for optional comparison after reading. Keep both pairs inside the
+      one guided example. At the first printed stress instruction in the lesson, point to the small slanted mark over the
+      stronger first vowel. Leave the other activity keys, recordings, credits, and teaching sequence unchanged.
     D8: Use the word-store stress in decodable print. Avoid sample Ukrainian names in print. Keep any name work oral and model-based.
   lineage:
     /activities/0:
       disposition: new
-      fixes: []
+      fixes:
+      - D2
+      - D6
       sources: []
     /activities/0/letters/0:
       disposition: new
@@ -38,24 +44,9 @@ adapt:
       fixes: []
       sources: []
     /activities/1:
-      disposition: new
+      disposition: adapted
       fixes:
       - D6
-      sources: []
-    /activities/1/items/0:
-      disposition: adapted
-      fixes:
-      - D10
-      - D11
-      sources:
-      - id: P1-L2-B7
-        lines:
-        - 146
-        - 148
-        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
-    /activities/1/items/1:
-      disposition: adapted
-      fixes:
       - D10
       - D11
       sources:
@@ -64,11 +55,37 @@ adapt:
         - 98
         - 100
         path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+      - id: P1-L2-B7
+        lines:
+        - 146
+        - 148
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+      - id: P1-L2-B8
+        lines:
+        - 152
+        - 154
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/1/items/0:
+      disposition: adapted
+      fixes: []
+      sources:
+      - id: P1-L2-B7
+        lines:
+        - 146
+        - 148
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/1/items/1:
+      disposition: adapted
+      fixes: []
+      sources:
+      - id: P1-L2-B6
+        lines:
+        - 98
+        - 100
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
     /activities/1/items/2:
       disposition: adapted
-      fixes:
-      - D10
-      - D11
+      fixes: []
       sources:
       - id: P1-L2-B8
         lines:
@@ -89,8 +106,7 @@ adapt:
         path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
     /activities/2/examples/0:
       disposition: adapted
-      fixes:
-      - D8
+      fixes: []
       sources:
       - id: P1-L2-B9
         lines:
@@ -98,9 +114,26 @@ adapt:
         - 85
         path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
     /activities/3:
-      disposition: new
-      fixes: []
-      sources: []
+      disposition: adapted
+      fixes:
+      - D10
+      - D11
+      sources:
+      - id: P1-L2-B10
+        lines:
+        - 329
+        - 330
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+      - id: P1-L2-B11
+        lines:
+        - 331
+        - 332
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+      - id: P1-L2-B12
+        lines:
+        - 335
+        - 336
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
     /activities/3/items/0:
       disposition: adapted
       fixes: []
@@ -129,11 +162,18 @@ adapt:
         - 336
         path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
     /activities/4:
-      disposition: new
+      disposition: replaced
       fixes:
       - D6
       - D10
-      sources: []
+      - D11
+      - D12
+      sources:
+      - id: P1-L2-B13
+        lines:
+        - 146
+        - 148
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
     /activities/4/examples/0:
       disposition: new
       fixes: []
@@ -144,8 +184,7 @@ adapt:
       sources: []
     /activities/4/examples/2:
       disposition: adapted
-      fixes:
-      - D11
+      fixes: []
       sources:
       - id: P1-L2-B13
         lines:
@@ -156,6 +195,7 @@ adapt:
       disposition: replaced
       fixes:
       - D6
+      - D8
       - D10
       - D12
       sources:
@@ -166,9 +206,7 @@ adapt:
         path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
     /activities/5/examples/0:
       disposition: adapted
-      fixes:
-      - D6
-      - D8
+      fixes: []
       sources:
       - id: P1-L2-B14
         lines:
@@ -176,19 +214,25 @@ adapt:
         - 85
         path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
     /activities/6:
-      disposition: new
+      disposition: replaced
       fixes:
       - D6
+      - D8
       - D10
-      sources: []
+      - D11
+      sources:
+      - id: P1-L2-B15
+        lines:
+        - 146
+        - 148
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
     /activities/6/examples/0:
       disposition: new
       fixes: []
       sources: []
     /activities/6/examples/1:
       disposition: adapted
-      fixes:
-      - D11
+      fixes: []
       sources:
       - id: P1-L2-B15
         lines:
@@ -201,13 +245,13 @@ adapt:
       sources: []
     /activities/6/examples/3:
       disposition: new
-      fixes:
-      - D8
+      fixes: []
       sources: []
     /steps/0/blocks/0:
       disposition: new
       fixes:
       - D6
+      - D11
       sources: []
     /steps/0/blocks/1:
       disposition: new
@@ -265,6 +309,11 @@ adapt:
       disposition: new
       fixes: []
       sources: []
+    /steps/0/lead_in:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
     /steps/1/blocks/0:
       disposition: new
       fixes:
@@ -274,7 +323,9 @@ adapt:
       disposition: adapted
       fixes:
       - D2
+      - D8
       - D11
+      - D12
       sources:
       - id: P1-L2-B3
         lines:
@@ -290,6 +341,7 @@ adapt:
       disposition: adapted
       fixes:
       - D6
+      - D8
       - D11
       sources:
       - id: P1-L2-B5
@@ -300,6 +352,7 @@ adapt:
     /steps/1/blocks/3:
       disposition: new
       fixes:
+      - D6
       - D12
       sources: []
     /steps/1/blocks/4:
@@ -308,7 +361,7 @@ adapt:
       sources: []
   selection:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-2.adapt.json
-    sha256: 04ec0431f9a83b32ffbb9b595d63122c7231946041029292f7dd5d9f9246a952
+    sha256: 85fdfdfffdd151945cf8f3c87de979196b6b241f9654afb5fe23d04ccb15812a
 lesson:
   level: a1
   n: 2
@@ -316,8 +369,8 @@ lesson:
 provenance_schema: 1
 spans:
 - activity: null
-  block: 0
-  end: 214
+  block: lead_in
+  end: 24
   is_key: null
   item: null
   option_origin: null
@@ -330,8 +383,23 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Set out a pen and paper. In each recording, you hear the letter name first and then an example word. Listen for the
-    first sound of that word. Say that sound by itself, then look at the two ways to write its letter.
+  text: Set out paper and a pen.
+- activity: null
+  block: 0
+  end: 113
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Each recording gives the letter name first, then an example word. Listen for the first sound of the example word.
 - activity: null
   block: 2
   end: 1
@@ -382,7 +450,7 @@ spans:
   text: а
 - activity: null
   block: 2
-  end: 158
+  end: 114
   is_key: null
   item: null
   option_origin: null
@@ -395,8 +463,7 @@ spans:
   start: 22
   step: s1
   tab: urok
-  text: ' is the small letter. Listen for the first sound of the example word. Let your jaw drop and hold that sound. Trace
-    both shapes on paper.'
+  text: ' is the small form. Open your mouth, keep your lips relaxed, and repeat the sound you heard.'
 - activity: null
   block: 4
   end: 1
@@ -447,7 +514,7 @@ spans:
   text: м
 - activity: null
   block: 4
-  end: 155
+  end: 86
   is_key: null
   item: null
   option_origin: null
@@ -460,8 +527,7 @@ spans:
   start: 22
   step: s1
   tab: urok
-  text: ' is the small letter. Listen for the first sound of the example word. Close your lips and hum that sound. Trace both
-    shapes on paper.'
+  text: ' is the small form. Close your lips and hum the sound you heard.'
 - activity: null
   block: 6
   end: 1
@@ -512,7 +578,7 @@ spans:
   text: о
 - activity: null
   block: 6
-  end: 156
+  end: 89
   is_key: null
   item: null
   option_origin: null
@@ -525,11 +591,10 @@ spans:
   start: 22
   step: s1
   tab: urok
-  text: ' is the small letter. Listen for the first sound of the example word. Round your lips and hold that sound. Trace
-    both shapes on paper.'
+  text: ' is the small form. Round your lips and repeat the sound you heard.'
 - activity: null
   block: video_lead_0
-  end: 56
+  end: 45
   is_key: null
   item: null
   option_origin: null
@@ -542,10 +607,26 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Play the whole word and tap once for each beat you hear.
+  text: Play the whole word and listen for two beats.
 - activity: null
   block: 1
-  end: 11
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: 'Read '
+- activity: null
+  block: 1
+  end: 16
   is_key: null
   item: null
   option_origin: null
@@ -554,14 +635,14 @@ spans:
   ref: W-081
   role: gloss_ref
   source: record
-  span: 0
-  start: 0
+  span: 1
+  start: 5
   step: s2
   tab: urok
   text: ма́ма (mom)
 - activity: null
   block: 1
-  end: 238
+  end: 220
   is_key: null
   item: null
   option_origin: null
@@ -570,15 +651,15 @@ spans:
   ref: null
   role: narration
   source: writer_prose
-  span: 1
-  start: 11
+  span: 2
+  start: 16
   step: s2
   tab: urok
-  text: ' has four letters in two matching pairs. Start at the left. Begin the first pair with closed lips, then open your
-    mouth into the next sound in one beat. Say the second pair the same way, then join the two beats without a pause.'
+  text: ' in two beats. Start with the first two letters. Hum with your lips closed, then open your mouth into the next sound
+    in one beat. Do the same with the last two letters. Join the two beats without a pause.'
 - activity: null
   block: 2
-  end: 163
+  end: 201
   is_key: null
   item: null
   option_origin: null
@@ -591,11 +672,11 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Listen again and notice how the first beat stands out. That stronger beat carries the stress. Tap a little more firmly
-    on the first beat as you say the whole word.
+  text: Point to the small slanted mark over the first vowel. It shows where the stress falls. Say that first beat more strongly.
+    Play the recording again and tap once per beat, with a firmer tap on the first.
 - activity: null
   block: 3
-  end: 264
+  end: 244
   is_key: null
   item: null
   option_origin: null
@@ -608,12 +689,12 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Copy the four small letters from left to right with no space between the pairs. Cover the model, write the word from
-    memory and say it in two beats. Uncover the model and compare the letters in order. Play the recording again to check
-    which beat you made stronger.
+  text: Copy the four small letters from left to right. Keep them together on one line. Cover the model, write the word again,
+    and say it aloud. Uncover it and compare all four letters in order. Replay the recording to check how you said the two
+    beats.
 - activity: a1
   block: instruction
-  end: 109
+  end: 101
   is_key: null
   item: null
   option_origin: null
@@ -626,7 +707,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: For each capital, point to its matching small letter. Say the sound once, then copy both shapes side by side.
+  text: Point to each capital and its matching small form. Say the sound, then copy both shapes side by side.
 - activity: a1
   block: letter_0_upper
   end: 1
@@ -725,7 +806,7 @@ spans:
   text: о
 - activity: a2
   block: instruction
-  end: 85
+  end: 86
   is_key: null
   item: null
   option_origin: null
@@ -738,7 +819,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Play each clip. Wait for the example word and choose the capital for its first sound.
+  text: Play each clip. After the letter name, listen for the first sound of the example word.
 - activity: a2
   block: prompt
   end: 58
@@ -805,38 +886,6 @@ spans:
   text: М
 - activity: a2
   block: explanation
-  end: 67
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: The example begins with a hum you can make with your lips together.
-- activity: a2
-  block: option_why_0
-  end: 67
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: This letter goes with the open sound you make by dropping your jaw.
-- activity: a2
-  block: option_why_1
   end: 59
   is_key: null
   item: 0
@@ -850,10 +899,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: This letter goes with the sound you make with rounded lips.
+  text: The example begins with a hum made with both lips together.
 - activity: a2
-  block: option_why_2
-  end: 61
+  block: option_why_0
+  end: 84
   is_key: null
   item: 0
   option_origin: null
@@ -866,7 +915,39 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: This letter matches the hum at the start of the example word.
+  text: This letter goes with the open-mouth sound, and the clip begins the word with a hum.
+- activity: a2
+  block: option_why_1
+  end: 95
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: This letter goes with the rounded-lip sound, and the clip begins the word with the lips closed.
+- activity: a2
+  block: option_why_2
+  end: 64
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: This letter matches the closed-lip hum at the start of the word.
 - activity: a2
   block: prompt
   end: 58
@@ -933,7 +1014,7 @@ spans:
   text: О
 - activity: a2
   block: explanation
-  end: 74
+  end: 90
   is_key: null
   item: 1
   option_origin: null
@@ -946,10 +1027,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The example begins with the open sound you can hold with your jaw lowered.
+  text: At the start of the example word, the voice comes through an open mouth with relaxed lips.
 - activity: a2
   block: option_why_0
-  end: 55
+  end: 94
   is_key: null
   item: 1
   option_origin: null
@@ -962,10 +1043,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: This letter goes with a hum made with your lips closed.
+  text: This letter goes with the closed-lip hum, and the first sound here is made with an open mouth.
 - activity: a2
   block: option_why_1
-  end: 68
+  end: 84
   is_key: null
   item: 1
   option_origin: null
@@ -978,10 +1059,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: This letter matches the open sound at the start of the example word.
+  text: This letter matches the open-mouth sound with relaxed lips at the start of the word.
 - activity: a2
   block: option_why_2
-  end: 59
+  end: 96
   is_key: null
   item: 1
   option_origin: null
@@ -994,7 +1075,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: This letter goes with the sound you make with rounded lips.
+  text: This letter goes with the rounded-lip sound, and the first sound here is made with relaxed lips.
 - activity: a2
   block: prompt
   end: 58
@@ -1061,7 +1142,7 @@ spans:
   text: А
 - activity: a2
   block: explanation
-  end: 65
+  end: 69
   is_key: null
   item: 2
   option_origin: null
@@ -1074,41 +1155,9 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The example begins with the sound you make by rounding your lips.
+  text: The example word opens with the sound you make by rounding your lips.
 - activity: a2
   block: option_why_0
-  end: 71
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: This letter matches the rounded sound at the start of the example word.
-- activity: a2
-  block: option_why_1
-  end: 55
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: This letter goes with a hum made with your lips closed.
-- activity: a2
-  block: option_why_2
   end: 67
   is_key: null
   item: 2
@@ -1122,10 +1171,42 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: This letter goes with the open sound you make by dropping your jaw.
+  text: This letter matches the rounded-lip sound at the start of the word.
+- activity: a2
+  block: option_why_1
+  end: 94
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: This letter goes with the closed-lip hum, and the first sound here comes through rounded lips.
+- activity: a2
+  block: option_why_2
+  end: 88
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: This letter goes with the relaxed-lip sound, and the first sound here uses rounded lips.
 - activity: a3
   block: instruction
-  end: 227
+  end: 187
   is_key: null
   item: null
   option_origin: null
@@ -1138,11 +1219,11 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Replay the whole-word model above. Point to the first two letters and blend them, then do the same with the last two.
-    Read the word in one go and tap once per beat. Let the printed stress mark show you where to tap more firmly.
+  text: Read the two pairs in order and blend them into one word. Replay the model above, say the word with it, and tap once
+    for each beat. Use the stress mark to decide where to tap more firmly.
 - activity: a3
   block: prompt
-  end: 71
+  end: 31
   is_key: null
   item: null
   option_origin: null
@@ -1155,7 +1236,7 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Does your firmer tap land on the beat that stands out in the recording?
+  text: Which beat gets the firmer tap?
 - activity: a3
   block: opt_0
   end: 5
@@ -1174,7 +1255,7 @@ spans:
   text: ма́ма
 - activity: a4
   block: instruction
-  end: 109
+  end: 86
   is_key: null
   item: null
   option_origin: null
@@ -1187,7 +1268,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Play each recording and listen for the first sound of the example word. Choose the small letter that matches.
+  text: Play each clip. After the letter name, listen for the first sound of the example word.
 - activity: a4
   block: prompt
   end: 63
@@ -1254,7 +1335,7 @@ spans:
   text: о
 - activity: a4
   block: explanation
-  end: 73
+  end: 83
   is_key: null
   item: 0
   option_origin: null
@@ -1267,10 +1348,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The word starts with an open sound. Try holding it with your jaw lowered.
+  text: The word starts with the sound you make with your mouth open and your lips relaxed.
 - activity: a4
   block: option_why_0
-  end: 62
+  end: 90
   is_key: null
   item: 0
   option_origin: null
@@ -1283,10 +1364,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This small letter goes with the hum you make with closed lips.
+  text: This small letter goes with a closed-lip hum, and the word opens with an open-mouth sound.
 - activity: a4
   block: option_why_1
-  end: 56
+  end: 77
   is_key: null
   item: 0
   option_origin: null
@@ -1299,10 +1380,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This small letter matches the open sound you hear first.
+  text: This small letter matches the sound made with an open mouth and relaxed lips.
 - activity: a4
   block: option_why_2
-  end: 69
+  end: 87
   is_key: null
   item: 0
   option_origin: null
@@ -1315,7 +1396,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This small letter goes with the sound you make by rounding your lips.
+  text: This small letter goes with a rounded-lip sound, and the word starts with relaxed lips.
 - activity: a4
   block: prompt
   end: 63
@@ -1382,7 +1463,7 @@ spans:
   text: м
 - activity: a4
   block: explanation
-  end: 73
+  end: 64
   is_key: null
   item: 1
   option_origin: null
@@ -1395,10 +1476,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Round your lips as you echo the first sound you hear in the example word.
+  text: Round your lips as you echo the first sound in the example word.
 - activity: a4
   block: option_why_0
-  end: 59
+  end: 68
   is_key: null
   item: 1
   option_origin: null
@@ -1411,10 +1492,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This small letter matches the rounded sound you hear first.
+  text: This small letter matches the rounded-lip sound that opens the word.
 - activity: a4
   block: option_why_1
-  end: 70
+  end: 107
   is_key: null
   item: 1
   option_origin: null
@@ -1427,10 +1508,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This small letter goes with the open sound made with your jaw lowered.
+  text: This small letter goes with the relaxed-lip sound, and you round your lips for the sound at the start here.
 - activity: a4
   block: option_why_2
-  end: 62
+  end: 105
   is_key: null
   item: 1
   option_origin: null
@@ -1443,7 +1524,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This small letter goes with the hum you make with closed lips.
+  text: This small letter goes with a closed-lip hum, and the word starts with a sound made through rounded lips.
 - activity: a4
   block: prompt
   end: 63
@@ -1510,7 +1591,7 @@ spans:
   text: о
 - activity: a4
   block: explanation
-  end: 74
+  end: 75
   is_key: null
   item: 2
   option_origin: null
@@ -1523,10 +1604,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Bring your lips together to echo the hum at the start of the example word.
+  text: Bring both lips together and echo the hum at the start of the example word.
 - activity: a4
   block: option_why_0
-  end: 70
+  end: 92
   is_key: null
   item: 2
   option_origin: null
@@ -1539,10 +1620,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This small letter goes with the open sound made with your jaw lowered.
+  text: This small letter goes with the open-mouth sound, and the word begins with a closed-lip hum.
 - activity: a4
   block: option_why_1
-  end: 49
+  end: 68
   is_key: null
   item: 2
   option_origin: null
@@ -1555,10 +1636,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This small letter matches the hum you hear first.
+  text: This small letter matches the hum you hear at the start of the word.
 - activity: a4
   block: option_why_2
-  end: 69
+  end: 105
   is_key: null
   item: 2
   option_origin: null
@@ -1571,10 +1652,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This small letter goes with the sound you make by rounding your lips.
+  text: This small letter goes with the rounded-lip sound, and the lips are closed for the sound you heard first.
 - activity: a5
   block: instruction
-  end: 171
+  end: 194
   is_key: null
   item: null
   option_origin: null
@@ -1587,11 +1668,11 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Play the three numbered clips in order. Listen to the start of each example word and write the capital and small letter
-    side by side. Open Check after you write each pair.
+  text: Play the three numbered clips in order. For each clip, listen for the first sound of the example word and write its
+    capital and small forms side by side. Open Check for that row after you write.
 - activity: a5
   block: prompt
-  end: 103
+  end: 67
   is_key: null
   item: null
   option_origin: null
@@ -1604,7 +1685,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Compare both shapes with the model. If one differs, listen again and rewrite the pair before moving on.
+  text: Compare each shape with the model. Rewrite any letter that differs.
 - activity: a5
   block: opt_0
   end: 3
@@ -1655,7 +1736,7 @@ spans:
   text: М м
 - activity: a6
   block: instruction
-  end: 320
+  end: 5
   is_key: null
   item: null
   option_origin: null
@@ -1668,92 +1749,45 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Open Check to see the label. Read it aloud from print before playing the recording. Point to the first pair of letters
-    and then the second pair and read each one. If they sound different, compare the letters to find where your reading changed.
-    Read the whole label again, then play the recording in this row to check it.
+  text: 'Read '
 - activity: a6
-  block: prompt
-  end: 86
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Can you keep the sounds the same in both pairs and still make the first beat stronger?
-- activity: a6
-  block: opt_0
-  end: 7
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: ма́ма (
-- activity: a6
-  block: opt_0
-  end: 10
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 7
-  step: null
-  tab: vpravy
-  text: м а
-- activity: a6
-  block: opt_0
-  end: 13
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 2
-  start: 10
-  step: null
-  tab: vpravy
-  text: ' + '
-- activity: a6
-  block: opt_0
+  block: instruction
   end: 16
   is_key: null
   item: null
   option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-081
+  role: gloss_ref
+  source: record
+  span: 1
+  start: 5
+  step: null
+  tab: vpravy
+  text: ма́ма (mom)
+- activity: a6
+  block: instruction
+  end: 387
+  is_key: null
+  item: null
+  option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: phonetics
+  role: instruction
   source: writer_prose
-  span: 3
-  start: 13
+  span: 2
+  start: 16
   step: null
   tab: vpravy
-  text: м а
+  text: ' from print. Point to and read the first pair of letters, then point to and read the second pair. If you said a different
+    sound in one pair, point to the letter where your reading changed and try both pairs again. Read the whole label aloud
+    with a stronger first beat. Then play the clip in the row to check the whole word. Open Check if you want to compare the
+    spelling.'
 - activity: a6
-  block: opt_0
-  end: 17
+  block: prompt
+  end: 65
   is_key: null
   item: null
   option_origin: null
@@ -1762,14 +1796,30 @@ spans:
   ref: null
   role: item_prompt
   source: writer_prose
-  span: 4
-  start: 16
+  span: 0
+  start: 0
   step: null
   tab: vpravy
-  text: )
+  text: Could you hear the same pair twice when you read the whole label?
+- activity: a6
+  block: opt_0
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: ма́ма
 - activity: a7
   block: instruction
-  end: 244
+  end: 288
   is_key: null
   item: null
   option_origin: null
@@ -1782,12 +1832,12 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Play the first three clips in order and echo only the first sound of each example word. On the fourth row, listen
-    to the whole word. Say it and compare your two beats with the recording. After each response, open Check to see the written
-    model.
+  text: Play the first three clips in order. In each, echo only the first sound of the example word. On the fourth row, listen
+    to the whole word, say it, and compare your two beats with the model. If you like, record yourself on your device and
+    listen back. Open Check after making each response.
 - activity: a7
   block: prompt
-  end: 101
+  end: 57
   is_key: null
   item: null
   option_origin: null
@@ -1800,7 +1850,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: If you like, record the whole word on your device. Play it back and listen for which beat stands out.
+  text: Did your first beat stand out as it did in the recording?
 - activity: a7
   block: opt_0
   end: 1
@@ -1851,7 +1901,7 @@ spans:
   text: о
 - activity: a7
   block: opt_3
-  end: 5
+  end: 47
   is_key: null
   item: null
   option_origin: null
@@ -1864,7 +1914,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: ма́ма
+  text: One stronger beat followed by one lighter beat.
 - activity: null
   block: core_W-081
   end: 5

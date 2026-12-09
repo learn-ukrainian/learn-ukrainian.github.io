@@ -9,13 +9,13 @@ records:
       resursy: 0
       slovnyk: 0
       urok: 1
-      vpravy: 0
+      vpravy: 1
     tags: base
   - count_by_tab:
       resursy: 0
       slovnyk: 1
       urok: 1
-      vpravy: 2
+      vpravy: 1
     tags: noun:anim:f:v_naz
   id: W-081
   role: drilled

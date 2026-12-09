@@ -69,24 +69,6 @@ lessons:
     role: drilled
     span_ref: null
     span_source: writer_prose
-  - chosen_by: resolver
-    forms:
-    - noun:anim:f:v_naz
-    length: 4
-    locator:
-      activity: a7
-      block: opt_3
-      item: null
-      span: 0
-      step: null
-      tab: vpravy
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-081
-    role: drilled
-    span_ref: null
-    span_source: writer_prose
 level: a1
 slug: sounds-letters-and-hello
 sources:
@@ -96,8 +78,8 @@ sources:
   provenance_sha256: 3a598568406943bcda19d519b54a60dbd7d6c385dfba62a031c9107fc7501f80
   resolutions_sha256: 0fb703cb2d14d36bb56205e2e03db93d33fc01c47adde0be8303e5d321fb8830
 - lesson: 2
-  mdx_sha256: 23f1d441943a07969ebd93a9c14462efd3dc81e3ac5e4f24532370b8ddbc240b
-  observed_sha256: b0c912730a5c3fb04869a22afcdec5d0087b2106042b18bc1f1043743c0c9e23
-  provenance_sha256: eb25e22a6df67489b65571d9ff9e25e466c658d7f07a9e633163ae45579f96be
-  resolutions_sha256: 878fc93a23197081d2c99e8ca374772d86043172c6ad121184bcafb07e7c32a1
+  mdx_sha256: b0ee9c0bb404bd0d76796d8168b4efae804541302ddc735c62546bf094a2aeac
+  observed_sha256: df5ef22edb229d48af1123e2c9754bed3278b709522e942a0f8fdcca51e6694b
+  provenance_sha256: b550c71745cf8454a6b6329dcf12085b37e7bdf411ab052958aecd989e709012
+  resolutions_sha256: 01de274b48afa844e98b7214b9130b3f051c3e8531fba4548dc225fc0ee99e24
 up_to: 3
