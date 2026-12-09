@@ -19,15 +19,15 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: Listen through the end of each label before you choose. When you write a label from memory, say it softly first and
-    hear the sounds in order.
+  text: Read each whole label before choosing. Use the family meanings you learned earlier. When you write a label from memory,
+    say it softly first and hear the sounds in order.
 - activity: null
   block: video_lead_3
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Listen to both clips.
+  text: Read the labels first. These two recordings are optional pronunciation models.
 - activity: null
   block: video_lead_8
   item: null
@@ -202,91 +202,91 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: Listen to both clips. Then choose the family member each clip names.
+  text: Read each print cue and choose the matching answer.
 - activity: a2
   block: prompt
   item: 0
   role: item_prompt
   step: s1
   tab: urok
-  text: Which family member do you hear?
+  text: A classmate points to their father in a photo. Which printed label fits?
 - activity: a2
   block: opt_0
   item: 0
   role: item_option
   step: s1
   tab: urok
-  text: mom
+  text: мама
 - activity: a2
   block: opt_1
   item: 0
   role: item_option
   step: s1
   tab: urok
-  text: dad
+  text: тато
 - activity: a2
   block: explanation
   item: 0
   role: instruction
   step: s1
   tab: urok
-  text: Replay the clip and listen to the vowel change on the second beat.
+  text: The printed label means dad.
 - activity: a2
   block: option_why_0
   item: 0
   role: instruction
   step: s1
   tab: urok
-  text: This choice goes with the family label whose second beat repeats the first.
+  text: This label means mom.
 - activity: a2
   block: option_why_1
   item: 0
   role: instruction
   step: s1
   tab: urok
-  text: The vowel changes on the second beat in the label for a father.
+  text: This label means dad.
 - activity: a2
   block: prompt
   item: 1
   role: item_prompt
   step: s1
   tab: urok
-  text: Which family member do you hear?
+  text: A classmate points to their mother in a photo. Which printed label fits?
 - activity: a2
   block: opt_0
   item: 1
   role: item_option
   step: s1
   tab: urok
-  text: mom
+  text: мама
 - activity: a2
   block: opt_1
   item: 1
   role: item_option
   step: s1
   tab: urok
-  text: dad
+  text: тато
 - activity: a2
   block: explanation
   item: 1
   role: instruction
   step: s1
   tab: urok
-  text: Replay the clip and listen for the same sounds in both beats.
+  text: The printed label means mom.
 - activity: a2
   block: option_why_0
   item: 1
   role: instruction
   step: s1
   tab: urok
-  text: Both beats sound alike in the label for a mother.
+  text: This label means mom.
 - activity: a2
   block: option_why_1
   item: 1
   role: instruction
   step: s1
   tab: urok
-  text: This choice goes with the family label that changes its vowel on the second beat.
+  text: This label means dad.
 - activity: a3
   block: instruction
   item: null

@@ -26,8 +26,7 @@ adapt:
   lineage:
     /activities/0:
       disposition: new
-      fixes:
-      - D2
+      fixes: []
       sources: []
     /activities/0/letters/0:
       disposition: new
@@ -42,10 +41,9 @@ adapt:
       fixes: []
       sources: []
     /activities/1:
-      disposition: replaced
+      disposition: adapted
       fixes:
-      - D3
-      - D6
+      - D12
       sources:
       - id: P1-L4-B7
         lines:
@@ -53,69 +51,49 @@ adapt:
         - 236
         path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
     /activities/1/items/0:
-      disposition: replaced
-      fixes:
-      - D6
-      sources:
-      - id: P1-L4-B7
-        lines:
-        - 230
-        - 236
-        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+      disposition: new
+      fixes: []
+      sources: []
     /activities/1/items/1:
-      disposition: replaced
-      fixes:
-      - D6
-      sources:
-      - id: P1-L4-B7
-        lines:
-        - 230
-        - 236
-        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+      disposition: new
+      fixes: []
+      sources: []
     /activities/2:
-      disposition: replaced
-      fixes:
-      - D3
-      - D6
+      disposition: adapted
+      fixes: []
       sources:
       - id: P1-L4-B8
         lines:
         - 286
         - 288
         path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
-    /activities/2/items/0:
-      disposition: replaced
-      fixes:
-      - D6
-      - D10
-      sources:
-      - id: P1-L4-B11
-        lines:
-        - 155
-        - 157
-        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
-    /activities/2/items/1:
-      disposition: replaced
-      fixes:
-      - D6
-      - D10
-      sources:
-      - id: P1-L4-B10
-        lines:
-        - 131
-        - 133
-        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
-    /activities/2/items/2:
-      disposition: replaced
-      fixes:
-      - D6
-      - D10
-      sources:
       - id: P1-L4-B9
         lines:
         - 128
         - 130
         path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+      - id: P1-L4-B10
+        lines:
+        - 131
+        - 133
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+      - id: P1-L4-B11
+        lines:
+        - 155
+        - 157
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/2/examples/0:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/2/examples/1:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/2/examples/2:
+      disposition: new
+      fixes: []
+      sources: []
     /activities/3:
       disposition: new
       fixes:
@@ -134,46 +112,38 @@ adapt:
       fixes: []
       sources: []
     /activities/4:
-      disposition: new
-      fixes:
-      - D6
-      sources: []
-    /activities/4/items/0:
       disposition: adapted
-      fixes:
-      - D11
+      fixes: []
       sources:
       - id: P1-L4-B12
         lines:
         - 140
         - 142
         path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
-    /activities/4/items/1:
-      disposition: new
-      fixes:
-      - D11
-      sources: []
-    /activities/4/items/2:
-      disposition: new
-      fixes:
-      - D11
-      sources: []
-    /activities/4/items/3:
-      disposition: replaced
-      fixes:
-      - D11
-      - D12
-      sources:
       - id: P1-L4-B13
         lines:
         - 86
         - 92
         path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/4/items/0:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/4/items/1:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/4/items/2:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/4/items/3:
+      disposition: new
+      fixes: []
+      sources: []
     /activities/5:
       disposition: new
-      fixes:
-      - D6
-      - D10
+      fixes: []
       sources: []
     /activities/5/examples/0:
       disposition: new
@@ -192,110 +162,63 @@ adapt:
       fixes: []
       sources: []
     /steps/0/blocks/0:
-      disposition: replaced
-      fixes:
-      - D10
-      sources:
-      - id: P1-L4-B2
-        lines:
-        - 128
-        - 130
-        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
-    /steps/0/blocks/1:
       disposition: adapted
       fixes:
       - D2
-      sources:
-      - id: P1-L4-B2
-        lines:
-        - 128
-        - 130
-        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
-    /steps/0/blocks/2:
-      disposition: replaced
-      fixes:
+      - D3
       - D10
-      sources:
-      - id: P1-L4-B3
-        lines:
-        - 131
-        - 133
-        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
-    /steps/0/blocks/3:
-      disposition: adapted
-      fixes:
-      - D2
-      sources:
-      - id: P1-L4-B3
-        lines:
-        - 131
-        - 133
-        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
-    /steps/0/blocks/4:
-      disposition: replaced
-      fixes:
-      - D10
-      sources:
-      - id: P1-L4-B4
-        lines:
-        - 155
-        - 157
-        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
-    /steps/0/blocks/5:
-      disposition: adapted
-      fixes:
-      - D2
-      - D6
       sources:
       - id: P1-L4-B1
         lines:
         - 130
         - 137
         path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+      - id: P1-L4-B2
+        lines:
+        - 128
+        - 130
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+      - id: P1-L4-B3
+        lines:
+        - 131
+        - 133
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
       - id: P1-L4-B4
         lines:
         - 155
         - 157
         path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /steps/0/blocks/1:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/2:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/3:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/4:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/5:
+      disposition: new
+      fixes: []
+      sources: []
     /steps/0/blocks/6:
       disposition: new
       fixes: []
       sources: []
+    /steps/0/blocks/7:
+      disposition: new
+      fixes: []
+      sources: []
     /steps/1/blocks/0:
-      disposition: replaced
-      fixes:
-      - D10
-      sources:
-      - id: P1-L4-B6
-        lines:
-        - 140
-        - 142
-        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
-    /steps/1/blocks/1:
-      disposition: new
-      fixes:
-      - D10
-      sources: []
-    /steps/1/blocks/2:
-      disposition: new
-      fixes:
-      - D11
-      sources: []
-    /steps/1/blocks/3:
       disposition: adapted
       fixes:
-      - D11
-      - D12
-      sources:
-      - id: P1-L4-B6
-        lines:
-        - 140
-        - 142
-        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
-    /steps/1/blocks/4:
-      disposition: adapted
-      fixes:
-      - D3
       - D8
       - D11
       sources:
@@ -304,7 +227,36 @@ adapt:
         - 105
         - 111
         path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+      - id: P1-L4-B6
+        lines:
+        - 140
+        - 142
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /steps/1/blocks/1:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/1/blocks/2:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/1/blocks/3:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/1/blocks/4:
+      disposition: new
+      fixes: []
+      sources: []
     /steps/1/blocks/5:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/1/blocks/6:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/1/blocks/7:
       disposition: new
       fixes: []
       sources: []
@@ -319,39 +271,7 @@ provenance_schema: 1
 spans:
 - activity: null
   block: video_lead_0
-  end: 107
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: Play the clip and tap once for each beat of the example word. Echo the vowel from the stronger second beat.
-- activity: null
-  block: 1
-  end: 12
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'The capital '
-- activity: null
-  block: 1
-  end: 13
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -360,256 +280,14 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
-  span: 1
-  start: 12
-  step: s1
-  tab: urok
-  text: И
-- activity: null
-  block: 1
-  end: 24
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 13
-  step: s1
-  tab: urok
-  text: ' and small '
-- activity: null
-  block: 1
-  end: 25
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 24
-  step: s1
-  tab: urok
-  text: и
-- activity: null
-  block: 1
-  end: 156
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 4
-  start: 25
-  step: s1
-  tab: urok
-  text: ' both have two uprights joined by a slant. Draw the slant up from left to right. Copy both shapes and say the vowel
-    you just heard.'
-- activity: null
-  block: video_lead_2
-  end: 63
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
   span: 0
   start: 0
   step: s1
   tab: urok
-  text: Play the clip and echo the opening vowel from the example word.
-- activity: null
-  block: 3
-  end: 29
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'Copy the upright for capital '
-- activity: null
-  block: 3
-  end: 30
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 29
-  step: s1
-  tab: urok
-  text: І
-- activity: null
-  block: 3
-  end: 42
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 30
-  step: s1
-  tab: urok
-  text: '. For small '
-- activity: null
-  block: 3
-  end: 43
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 42
-  step: s1
-  tab: urok
-  text: і
-- activity: null
-  block: 3
-  end: 139
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 4
-  start: 43
-  step: s1
-  tab: urok
-  text: ', write a shorter upright and add a dot above it. Say the same vowel as you point to each shape.'
-- activity: null
-  block: video_lead_4
-  end: 53
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: Play the clip through to the end of the example word.
-- activity: null
-  block: 5
-  end: 164
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'The speaker names the letter first. Listen for the quick release at the start of the example word. Close your lips
-    and release them in one short burst. The capital '
-- activity: null
-  block: 5
-  end: 165
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 164
-  step: s1
-  tab: urok
-  text: П
-- activity: null
-  block: 5
-  end: 176
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 165
-  step: s1
-  tab: urok
-  text: ' and small '
-- activity: null
-  block: 5
-  end: 177
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 176
-  step: s1
-  tab: urok
-  text: п
-- activity: null
-  block: 5
-  end: 244
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 4
-  start: 177
-  step: s1
-  tab: urok
-  text: ' each have two downstrokes joined across the top. Copy both shapes.'
+  text: И и
 - activity: null
   block: video_lead_0
-  end: 60
+  end: 136
   is_key: null
   item: null
   option_origin: null
@@ -618,14 +296,15 @@ spans:
   ref: null
   role: narration
   source: writer_prose
-  span: 0
-  start: 0
-  step: s2
+  span: 1
+  start: 3
+  step: s1
   tab: urok
-  text: Play the first label and listen for the sound in the middle.
+  text: . After the letter name, listen for this vowel in the stronger second beat of the example. Let your tongue sit a little
+    farther back.
 - activity: null
   block: video_lead_1
-  end: 53
+  end: 33
   is_key: null
   item: null
   option_origin: null
@@ -636,44 +315,28 @@ spans:
   source: writer_prose
   span: 0
   start: 0
-  step: s2
+  step: s1
   tab: urok
-  text: Play the second label and listen to its middle sound.
+  text: 'Optional pronunciation model for '
 - activity: null
-  block: 2
-  end: 27
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: 'The first recording models '
-- activity: null
-  block: 2
+  block: video_lead_1
   end: 36
   is_key: null
   item: null
   option_origin: null
-  record_kind: word
+  record_kind: null
   record_side: null
-  ref: W-203
-  role: gloss_ref
-  source: record
+  ref: null
+  role: phonetics
+  source: writer_prose
   span: 1
-  start: 27
-  step: s2
+  start: 33
+  step: s1
   tab: urok
-  text: кіт (cat)
+  text: И и
 - activity: null
-  block: 2
-  end: 56
+  block: video_lead_1
+  end: 37
   is_key: null
   item: null
   option_origin: null
@@ -684,28 +347,28 @@ spans:
   source: writer_prose
   span: 2
   start: 36
-  step: s2
+  step: s1
   tab: urok
-  text: '. The second models '
+  text: .
 - activity: null
-  block: 2
-  end: 67
+  block: video_lead_2
+  end: 3
   is_key: null
   item: null
   option_origin: null
-  record_kind: word
+  record_kind: null
   record_side: null
-  ref: W-324
-  role: gloss_ref
-  source: record
-  span: 3
-  start: 56
-  step: s2
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
   tab: urok
-  text: кит (whale)
+  text: І і
 - activity: null
-  block: 2
-  end: 68
+  block: video_lead_2
+  end: 104
   is_key: null
   item: null
   option_origin: null
@@ -714,14 +377,159 @@ spans:
   ref: null
   role: narration
   source: writer_prose
-  span: 4
-  start: 67
-  step: s2
+  span: 1
+  start: 3
+  step: s1
+  tab: urok
+  text: . After the letter name, listen to the vowel. Bring the front of your tongue up and forward slightly.
+- activity: null
+  block: video_lead_3
+  end: 33
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Optional pronunciation model for '
+- activity: null
+  block: video_lead_3
+  end: 36
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 33
+  step: s1
+  tab: urok
+  text: І і
+- activity: null
+  block: video_lead_3
+  end: 37
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 36
+  step: s1
   tab: urok
   text: .
 - activity: null
-  block: 3
-  end: 5
+  block: video_lead_4
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: П п
+- activity: null
+  block: video_lead_4
+  end: 112
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 1
+  start: 3
+  step: s1
+  tab: urok
+  text: . The letter name comes first. Listen to the start of its example. Bring your lips together and release them.
+- activity: null
+  block: video_lead_5
+  end: 33
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Optional pronunciation model for '
+- activity: null
+  block: video_lead_5
+  end: 36
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 33
+  step: s1
+  tab: urok
+  text: П п
+- activity: null
+  block: video_lead_5
+  end: 37
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 36
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: 6
+  end: 166
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Copy the capital and small shapes from each model. The first two are vowels. Close and release your lips for the consonant.
+    Focus on the sound for each printed shape.
+- activity: null
+  block: 0
+  end: 182
   is_key: null
   item: null
   option_origin: null
@@ -734,10 +542,91 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Read '
+  text: 'Picture a cat on a windowsill and a whale at the sea surface. Both labels start and finish with the same letters.
+    For a listening comparison, look at the two possible middle letters '
 - activity: null
-  block: 3
-  end: 8
+  block: 0
+  end: 183
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 182
+  step: s2
+  tab: urok
+  text: и
+- activity: null
+  block: 0
+  end: 188
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 183
+  step: s2
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 0
+  end: 189
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 188
+  step: s2
+  tab: urok
+  text: і
+- activity: null
+  block: 0
+  end: 297
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 4
+  start: 189
+  step: s2
+  tab: urok
+  text: . Cover the printed model underneath each recording while you point to the sound you heard. Then uncover it.
+- activity: null
+  block: video_lead_1
+  end: 88
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Listen to the cat label. Point to its middle vowel before you look at the printed model.
+- activity: null
+  block: 2
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -746,14 +635,14 @@ spans:
   ref: null
   role: quoted_term
   source: writer_prose
-  span: 1
-  start: 5
+  span: 0
+  start: 0
   step: s2
   tab: urok
   text: кіт
 - activity: null
-  block: 3
-  end: 13
+  block: 2
+  end: 24
   is_key: null
   item: null
   option_origin: null
@@ -761,31 +650,31 @@ spans:
   record_side: null
   ref: null
   role: narration
+  source: writer_prose
+  span: 1
+  start: 3
+  step: s2
+  tab: urok
+  text: ' means cat. Point to '
+- activity: null
+  block: 2
+  end: 25
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
   source: writer_prose
   span: 2
-  start: 8
+  start: 24
   step: s2
   tab: urok
-  text: ' and '
+  text: і
 - activity: null
-  block: 3
-  end: 16
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 3
-  start: 13
-  step: s2
-  tab: urok
-  text: кит
-- activity: null
-  block: 3
-  end: 369
+  block: 2
+  end: 63
   is_key: null
   item: null
   option_origin: null
@@ -794,16 +683,14 @@ spans:
   ref: null
   role: narration
   source: writer_prose
-  span: 4
-  start: 16
+  span: 3
+  start: 25
   step: s2
   tab: urok
-  text: ' side by side. The two labels start with the same letter and end with the same letter. Replay both clips and say
-    each label with its recording. Your tongue is higher for the middle vowel in the first label and a little lower for the
-    middle vowel in the second. Read the first label aloud again and write it. Point to its middle letter and say the vowel.'
+  text: ' in the middle and say the whole word.'
 - activity: null
-  block: 4
-  end: 5
+  block: video_lead_3
+  end: 89
   is_key: null
   item: null
   option_origin: null
@@ -816,10 +703,91 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Read '
+  text: Listen to the whale label. Try the same middle-vowel choice before you uncover the print.
 - activity: null
   block: 4
-  end: 10
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: кит
+- activity: null
+  block: 4
+  end: 26
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 1
+  start: 3
+  step: s2
+  tab: urok
+  text: ' means whale. Point to '
+- activity: null
+  block: 4
+  end: 27
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 26
+  step: s2
+  tab: urok
+  text: и
+- activity: null
+  block: 4
+  end: 120
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 3
+  start: 27
+  step: s2
+  tab: urok
+  text: ' in the middle. Echo both recordings and notice where your tongue moves as the vowel changes.'
+- activity: null
+  block: 5
+  end: 140
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: 'Now try from print. Point to the label for the cat at the window, then to the whale at the sea surface. Compare your
+    choices. The cat takes '
+- activity: null
+  block: 5
+  end: 143
   is_key: null
   item: null
   option_origin: null
@@ -829,13 +797,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 1
-  start: 5
+  start: 140
   step: s2
   tab: urok
-  text: ма́ма
+  text: кіт
 - activity: null
-  block: 4
-  end: 12
+  block: 5
+  end: 161
   is_key: null
   item: null
   option_origin: null
@@ -845,13 +813,13 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 10
+  start: 143
   step: s2
   tab: urok
-  text: ', '
+  text: '. The whale takes '
 - activity: null
-  block: 4
-  end: 17
+  block: 5
+  end: 164
   is_key: null
   item: null
   option_origin: null
@@ -861,13 +829,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 3
-  start: 12
+  start: 161
   step: s2
   tab: urok
-  text: та́то
+  text: кит
 - activity: null
-  block: 4
-  end: 22
+  block: 5
+  end: 260
   is_key: null
   item: null
   option_origin: null
@@ -877,13 +845,93 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 17
+  start: 164
   step: s2
   tab: urok
-  text: ' and '
+  text: . Point to their different middle letters. Copy the cat label, cover it, and write it once more.
 - activity: null
-  block: 4
-  end: 29
+  block: 6
+  end: 38
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: 'Read three earlier labels aloud once. '
+- activity: null
+  block: 6
+  end: 43
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 1
+  start: 38
+  step: s2
+  tab: urok
+  text: ма́ма
+- activity: null
+  block: 6
+  end: 58
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 43
+  step: s2
+  tab: urok
+  text: ' means mother. '
+- activity: null
+  block: 6
+  end: 63
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 3
+  start: 58
+  step: s2
+  tab: urok
+  text: та́то
+- activity: null
+  block: 6
+  end: 78
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 4
+  start: 63
+  step: s2
+  tab: urok
+  text: ' means father. '
+- activity: null
+  block: 6
+  end: 85
   is_key: null
   item: null
   option_origin: null
@@ -893,13 +941,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 5
-  start: 22
+  start: 78
   step: s2
   tab: urok
   text: молоко́
 - activity: null
-  block: 4
-  end: 192
+  block: 6
+  end: 142
   is_key: null
   item: null
   option_origin: null
@@ -909,14 +957,13 @@ spans:
   role: narration
   source: writer_prose
   span: 6
-  start: 29
+  start: 85
   step: s2
   tab: urok
-  text: ' aloud once each. Put the first label on a message for your mother, the second on a message for your father and the
-    third on your shopping list when you need milk.'
+  text: ' means milk. Trace the vowels from left to right in each.'
 - activity: a1
   block: instruction
-  end: 194
+  end: 121
   is_key: null
   item: null
   option_origin: null
@@ -929,8 +976,8 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Point to the capital and small shapes for each of the two vowels as you say its sound. Replay the consonant clip,
-    close your lips and release them, then find and copy both shapes for that sound.
+  text: Point to each vowel and say its sound. Play the consonant model if helpful, feel your lips release, then copy both
+    cases.
 - activity: a1
   block: letter_0_upper
   end: 1
@@ -1029,7 +1076,7 @@ spans:
   text: п
 - activity: a2
   block: instruction
-  end: 87
+  end: 51
   is_key: null
   item: null
   option_origin: null
@@ -1042,10 +1089,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Play each clip. Choose the letter for the sound you hear between the two letters shown.
+  text: Read each print cue and choose the matching answer.
 - activity: a2
   block: prompt
-  end: 30
+  end: 5
   is_key: null
   item: 0
   option_origin: null
@@ -1058,122 +1105,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Which middle letter completes '
+  text: 'Read '
 - activity: a2
   block: prompt
-  end: 31
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 30
-  step: s2
-  tab: urok
-  text: к
-- activity: a2
-  block: prompt
-  end: 34
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 2
-  start: 31
-  step: s2
-  tab: urok
-  text: ' … '
-- activity: a2
-  block: prompt
-  end: 35
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 34
-  step: s2
-  tab: urok
-  text: т
-- activity: a2
-  block: prompt
-  end: 53
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 4
-  start: 35
-  step: s2
-  tab: urok
-  text: ' in the recording?'
-- activity: a2
-  block: opt_0
-  end: 1
-  is_key: true
-  item: 0
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: и
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: И
-- activity: a2
-  block: opt_1
-  end: 1
-  is_key: false
-  item: 0
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: і
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: І
-- activity: a2
-  block: explanation
-  end: 3
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: 'In '
-- activity: a2
-  block: explanation
-  end: 6
+  end: 8
   is_key: null
   item: 0
   option_origin: null
@@ -1183,95 +1118,15 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 1
-  start: 3
+  start: 5
   step: s2
   tab: urok
   text: кит
 - activity: a2
-  block: explanation
-  end: 60
+  block: prompt
+  end: 50
   is_key: null
   item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 6
-  step: s2
-  tab: urok
-  text: ', the tongue sits a little lower for the middle vowel.'
-- activity: a2
-  block: option_why_0
-  end: 75
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: The slanted shape marks the vowel you hear in the middle of this recording.
-- activity: a2
-  block: option_why_1
-  end: 81
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: The upright shape marks the vowel in the other label, where the tongue is higher.
-- activity: a2
-  block: prompt
-  end: 30
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: 'Which middle letter completes '
-- activity: a2
-  block: prompt
-  end: 31
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 30
-  step: s2
-  tab: urok
-  text: к
-- activity: a2
-  block: prompt
-  end: 34
-  is_key: null
-  item: 1
   option_origin: null
   record_kind: null
   record_side: null
@@ -1279,47 +1134,15 @@ spans:
   role: item_prompt
   source: writer_prose
   span: 2
-  start: 31
+  start: 8
   step: s2
   tab: urok
-  text: ' … '
-- activity: a2
-  block: prompt
-  end: 35
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 34
-  step: s2
-  tab: urok
-  text: т
-- activity: a2
-  block: prompt
-  end: 53
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 4
-  start: 35
-  step: s2
-  tab: urok
-  text: ' in the recording?'
+  text: . Which capital matches its middle letter?
 - activity: a2
   block: opt_0
   end: 1
-  is_key: false
-  item: 1
+  is_key: true
+  item: 0
   option_origin: record_derived
   record_kind: inventory_letter
   record_side: null
@@ -1334,8 +1157,8 @@ spans:
 - activity: a2
   block: opt_1
   end: 1
-  is_key: true
-  item: 1
+  is_key: false
+  item: 0
   option_origin: record_derived
   record_kind: inventory_letter
   record_side: null
@@ -1349,9 +1172,9 @@ spans:
   text: І
 - activity: a2
   block: explanation
-  end: 3
+  end: 10
   is_key: null
-  item: 1
+  item: 0
   option_origin: null
   record_kind: null
   record_side: null
@@ -1362,10 +1185,250 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'In '
+  text: 'The small '
 - activity: a2
   block: explanation
-  end: 6
+  end: 11
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 10
+  step: s2
+  tab: urok
+  text: и
+- activity: a2
+  block: explanation
+  end: 28
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 11
+  step: s2
+  tab: urok
+  text: ' and the capital '
+- activity: a2
+  block: explanation
+  end: 29
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 28
+  step: s2
+  tab: urok
+  text: И
+- activity: a2
+  block: explanation
+  end: 72
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 29
+  step: s2
+  tab: urok
+  text: ' have the same sound. The whale label uses '
+- activity: a2
+  block: explanation
+  end: 73
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 72
+  step: s2
+  tab: urok
+  text: и
+- activity: a2
+  block: explanation
+  end: 99
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 6
+  start: 73
+  step: s2
+  tab: urok
+  text: ' where the cat label uses '
+- activity: a2
+  block: explanation
+  end: 100
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 99
+  step: s2
+  tab: urok
+  text: і
+- activity: a2
+  block: explanation
+  end: 101
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 8
+  start: 100
+  step: s2
+  tab: urok
+  text: .
+- activity: a2
+  block: option_why_0
+  end: 24
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: 'This capital pairs with '
+- activity: a2
+  block: option_why_0
+  end: 25
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 24
+  step: s2
+  tab: urok
+  text: и
+- activity: a2
+  block: option_why_0
+  end: 26
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 25
+  step: s2
+  tab: urok
+  text: .
+- activity: a2
+  block: option_why_1
+  end: 24
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: 'This capital pairs with '
+- activity: a2
+  block: option_why_1
+  end: 25
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 24
+  step: s2
+  tab: urok
+  text: і
+- activity: a2
+  block: option_why_1
+  end: 26
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 25
+  step: s2
+  tab: urok
+  text: .
+- activity: a2
+  block: prompt
+  end: 5
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: 'Read '
+- activity: a2
+  block: prompt
+  end: 8
   is_key: null
   item: 1
   option_origin: null
@@ -1375,12 +1438,12 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 1
-  start: 3
+  start: 5
   step: s2
   tab: urok
   text: кіт
 - activity: a2
-  block: explanation
+  block: prompt
   end: 50
   is_key: null
   item: 1
@@ -1388,271 +1451,111 @@ spans:
   record_kind: null
   record_side: null
   ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 2
+  start: 8
+  step: s2
+  tab: urok
+  text: . Which capital matches its middle letter?
+- activity: a2
+  block: opt_0
+  end: 1
+  is_key: false
+  item: 1
+  option_origin: record_derived
+  record_kind: inventory_letter
+  record_side: null
+  ref: и
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: И
+- activity: a2
+  block: opt_1
+  end: 1
+  is_key: true
+  item: 1
+  option_origin: record_derived
+  record_kind: inventory_letter
+  record_side: null
+  ref: і
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: І
+- activity: a2
+  block: explanation
+  end: 10
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: 'The small '
+- activity: a2
+  block: explanation
+  end: 11
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 10
+  step: s2
+  tab: urok
+  text: і
+- activity: a2
+  block: explanation
+  end: 28
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
   role: instruction
   source: writer_prose
   span: 2
-  start: 6
+  start: 11
   step: s2
   tab: urok
-  text: ', the tongue is higher for the middle vowel.'
+  text: ' and the capital '
 - activity: a2
-  block: option_why_0
-  end: 91
+  block: explanation
+  end: 29
   is_key: null
   item: 1
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: instruction
+  role: phonetics
   source: writer_prose
-  span: 0
-  start: 0
+  span: 3
+  start: 28
   step: s2
   tab: urok
-  text: The slanted shape marks the vowel in the other label, where the tongue sits a little lower.
+  text: І
 - activity: a2
-  block: option_why_1
-  end: 82
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: The upright shape marks the higher vowel you hear in the middle of this recording.
-- activity: a3
-  block: instruction
-  end: 57
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Play each recording and choose the matching small letter.
-- activity: a3
-  block: prompt
-  end: 63
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Which small letter matches the sound modeled in this recording?
-- activity: a3
-  block: opt_0
-  end: 1
-  is_key: false
-  item: 0
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: и
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: и
-- activity: a3
-  block: opt_1
-  end: 1
-  is_key: true
-  item: 0
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: п
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: п
-- activity: a3
-  block: opt_2
-  end: 1
-  is_key: false
-  item: 0
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: і
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: і
-- activity: a3
   block: explanation
-  end: 74
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Listen to the start of the example word for the quick release of the lips.
-- activity: a3
-  block: option_why_0
-  end: 89
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The shape with the slant marks a vowel, and this example begins with a quick lip release.
-- activity: a3
-  block: option_why_1
-  end: 75
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The shape joined across the top marks the sound made by releasing the lips.
-- activity: a3
-  block: option_why_2
-  end: 81
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The dotted shape marks a vowel, and this example begins with a quick lip release.
-- activity: a3
-  block: prompt
-  end: 63
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Which small letter matches the sound modeled in this recording?
-- activity: a3
-  block: opt_0
-  end: 1
-  is_key: true
-  item: 1
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: і
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: і
-- activity: a3
-  block: opt_1
-  end: 1
-  is_key: false
-  item: 1
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: и
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: и
-- activity: a3
-  block: opt_2
-  end: 1
-  is_key: false
-  item: 1
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: п
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: п
-- activity: a3
-  block: explanation
-  end: 60
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Listen for the vowel right at the start of the example word.
-- activity: a3
-  block: option_why_0
   end: 70
   is_key: null
   item: 1
@@ -1662,14 +1565,126 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
+  span: 4
+  start: 29
+  step: s2
+  tab: urok
+  text: ' have the same sound. The cat label uses '
+- activity: a2
+  block: explanation
+  end: 71
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 70
+  step: s2
+  tab: urok
+  text: і
+- activity: a2
+  block: explanation
+  end: 99
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 6
+  start: 71
+  step: s2
+  tab: urok
+  text: ' where the whale label uses '
+- activity: a2
+  block: explanation
+  end: 100
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 99
+  step: s2
+  tab: urok
+  text: и
+- activity: a2
+  block: explanation
+  end: 101
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 8
+  start: 100
+  step: s2
+  tab: urok
+  text: .
+- activity: a2
+  block: option_why_0
+  end: 24
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
   span: 0
   start: 0
-  step: null
-  tab: vpravy
-  text: The dotted shape marks the vowel you hear at the start of the example.
-- activity: a3
+  step: s2
+  tab: urok
+  text: 'This capital pairs with '
+- activity: a2
+  block: option_why_0
+  end: 25
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 24
+  step: s2
+  tab: urok
+  text: и
+- activity: a2
+  block: option_why_0
+  end: 26
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 25
+  step: s2
+  tab: urok
+  text: .
+- activity: a2
   block: option_why_1
-  end: 82
+  end: 24
   is_key: null
   item: 1
   option_origin: null
@@ -1680,14 +1695,46 @@ spans:
   source: writer_prose
   span: 0
   start: 0
-  step: null
-  tab: vpravy
-  text: The shape with the slant marks the vowel you make with your tongue a little lower.
+  step: s2
+  tab: urok
+  text: 'This capital pairs with '
+- activity: a2
+  block: option_why_1
+  end: 25
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 24
+  step: s2
+  tab: urok
+  text: і
+- activity: a2
+  block: option_why_1
+  end: 26
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 25
+  step: s2
+  tab: urok
+  text: .
 - activity: a3
-  block: option_why_2
-  end: 68
+  block: instruction
+  end: 40
   is_key: null
-  item: 1
+  item: null
   option_origin: null
   record_kind: null
   record_side: null
@@ -1698,12 +1745,108 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The shape joined across the top marks the quick release of the lips.
+  text: 'Read the printed capitals in row order: '
+- activity: a3
+  block: instruction
+  end: 41
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 40
+  step: null
+  tab: vpravy
+  text: П
+- activity: a3
+  block: instruction
+  end: 43
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 41
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a3
+  block: instruction
+  end: 44
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 43
+  step: null
+  tab: vpravy
+  text: І
+- activity: a3
+  block: instruction
+  end: 46
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 44
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a3
+  block: instruction
+  end: 47
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 46
+  step: null
+  tab: vpravy
+  text: И
+- activity: a3
+  block: instruction
+  end: 153
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 6
+  start: 47
+  step: null
+  tab: vpravy
+  text: . For each, copy the small form on paper. Play the matching model if you wish. Open Check after you write.
 - activity: a3
   block: prompt
-  end: 63
+  end: 51
   is_key: null
-  item: 2
+  item: null
   option_origin: null
   record_kind: null
   record_side: null
@@ -1714,18 +1857,18 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Which small letter matches the sound modeled in this recording?
+  text: Compare the written shapes with the revealed model.
 - activity: a3
   block: opt_0
   end: 1
-  is_key: false
-  item: 2
-  option_origin: record_derived
-  record_kind: inventory_letter
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
   record_side: null
-  ref: п
-  role: item_option
-  source: record
+  ref: null
+  role: phonetics
+  source: writer_prose
   span: 0
   start: 0
   step: null
@@ -1734,14 +1877,14 @@ spans:
 - activity: a3
   block: opt_1
   end: 1
-  is_key: false
-  item: 2
-  option_origin: record_derived
-  record_kind: inventory_letter
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
   record_side: null
-  ref: і
-  role: item_option
-  source: record
+  ref: null
+  role: phonetics
+  source: writer_prose
   span: 0
   start: 0
   step: null
@@ -1750,86 +1893,22 @@ spans:
 - activity: a3
   block: opt_2
   end: 1
-  is_key: true
-  item: 2
-  option_origin: record_derived
-  record_kind: inventory_letter
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
   record_side: null
-  ref: и
-  role: item_option
-  source: record
+  ref: null
+  role: phonetics
+  source: writer_prose
   span: 0
   start: 0
   step: null
   tab: vpravy
   text: и
-- activity: a3
-  block: explanation
-  end: 84
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Tap along with the example word and listen to the vowel on the stronger second beat.
-- activity: a3
-  block: option_why_0
-  end: 68
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The shape joined across the top marks the quick release of the lips.
-- activity: a3
-  block: option_why_1
-  end: 75
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The dotted shape marks the vowel you make with your tongue a little higher.
-- activity: a3
-  block: option_why_2
-  end: 78
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The shape with the slant marks the vowel you hear on the stronger second beat.
 - activity: a4
   block: instruction
-  end: 128
+  end: 23
   is_key: null
   item: null
   option_origin: null
@@ -1842,11 +1921,202 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Play each numbered clip and write the capital and small shapes side by side. Select Check to reveal the pair after
-    you write it.
+  text: 'The three capitals are '
+- activity: a4
+  block: instruction
+  end: 24
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 23
+  step: null
+  tab: vpravy
+  text: И
+- activity: a4
+  block: instruction
+  end: 26
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 24
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a4
+  block: instruction
+  end: 27
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 26
+  step: null
+  tab: vpravy
+  text: П
+- activity: a4
+  block: instruction
+  end: 29
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 27
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a4
+  block: instruction
+  end: 30
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 29
+  step: null
+  tab: vpravy
+  text: І
+- activity: a4
+  block: instruction
+  end: 138
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 6
+  start: 30
+  step: null
+  tab: vpravy
+  text: '. Point to the sound you hear if you play a clip. For print practice, use these same capitals in row order: '
+- activity: a4
+  block: instruction
+  end: 139
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 138
+  step: null
+  tab: vpravy
+  text: И
+- activity: a4
+  block: instruction
+  end: 141
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 8
+  start: 139
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a4
+  block: instruction
+  end: 142
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 9
+  start: 141
+  step: null
+  tab: vpravy
+  text: П
+- activity: a4
+  block: instruction
+  end: 144
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 10
+  start: 142
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a4
+  block: instruction
+  end: 145
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 11
+  start: 144
+  step: null
+  tab: vpravy
+  text: І
+- activity: a4
+  block: instruction
+  end: 200
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 12
+  start: 145
+  step: null
+  tab: vpravy
+  text: . Say the sound. Write both cases before opening Check.
 - activity: a4
   block: prompt
-  end: 50
+  end: 51
   is_key: null
   item: null
   option_origin: null
@@ -1859,7 +2129,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Which stroke or dot helps you recognize each pair?
+  text: Compare the written shapes with the revealed model.
 - activity: a4
   block: opt_0
   end: 3
@@ -1910,7 +2180,7 @@ spans:
   text: І і
 - activity: a5
   block: instruction
-  end: 58
+  end: 51
   is_key: null
   item: null
   option_origin: null
@@ -1923,10 +2193,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Read the labels and choose the one that fits each picture.
+  text: Read each print cue and choose the matching answer.
 - activity: a5
   block: prompt
-  end: 116
+  end: 69
   is_key: null
   item: 0
   option_origin: null
@@ -1939,23 +2209,23 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: A pet with pointed ears and long whiskers is curled up on a cushion in the photo. Which label goes under the animal?
+  text: A small pet with whiskers is curled up in a basket. Choose its label.
 - activity: a5
   block: opt_0
-  end: 5
+  end: 3
   is_key: false
   item: 0
   option_origin: record_derived
   record_kind: word
   record_side: null
-  ref: W-081
+  ref: W-324
   role: item_option
   source: record
   span: 0
   start: 0
   step: null
   tab: vpravy
-  text: ма́ма
+  text: кит
 - activity: a5
   block: opt_1
   end: 7
@@ -1990,7 +2260,7 @@ spans:
   text: кіт
 - activity: a5
   block: explanation
-  end: 52
+  end: 28
   is_key: null
   item: 0
   option_origin: null
@@ -2003,10 +2273,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This caption names the cat curled up on the cushion.
+  text: The printed label means cat.
 - activity: a5
   block: option_why_0
-  end: 34
+  end: 23
   is_key: null
   item: 0
   option_origin: null
@@ -2019,10 +2289,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This label names a child's mother.
+  text: This label means whale.
 - activity: a5
   block: option_why_1
-  end: 54
+  end: 22
   is_key: null
   item: 0
   option_origin: null
@@ -2035,10 +2305,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This label names what you can pour from a milk carton.
+  text: This label means milk.
 - activity: a5
   block: option_why_2
-  end: 48
+  end: 21
   is_key: null
   item: 0
   option_origin: null
@@ -2051,10 +2321,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This label names the whiskered pet in the photo.
+  text: This label means cat.
 - activity: a5
   block: prompt
-  end: 92
+  end: 74
   is_key: null
   item: 1
   option_origin: null
@@ -2067,7 +2337,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: A child is standing between two parents in a family photo. Which label goes under the woman?
+  text: In a family photo, the speaker points to their mother. Choose the caption.
 - activity: a5
   block: opt_0
   end: 3
@@ -2118,7 +2388,7 @@ spans:
   text: та́то
 - activity: a5
   block: explanation
-  end: 59
+  end: 28
   is_key: null
   item: 1
   option_origin: null
@@ -2131,10 +2401,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The caption tells you that the woman is the child's mother.
+  text: The printed label means mom.
 - activity: a5
   block: option_why_0
-  end: 65
+  end: 21
   is_key: null
   item: 1
   option_origin: null
@@ -2147,10 +2417,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This label names a cat, so it would go under a photo of that pet.
+  text: This label means cat.
 - activity: a5
   block: option_why_1
-  end: 68
+  end: 21
   is_key: null
   item: 1
   option_origin: null
@@ -2163,10 +2433,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This label names the child's mother, the woman in this family photo.
+  text: This label means mom.
 - activity: a5
   block: option_why_2
-  end: 67
+  end: 21
   is_key: null
   item: 1
   option_origin: null
@@ -2179,10 +2449,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This label names the child's father, the other parent in the photo.
+  text: This label means dad.
 - activity: a5
   block: prompt
-  end: 100
+  end: 80
   is_key: null
   item: 2
   option_origin: null
@@ -2195,7 +2465,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: In another family photo, a child is holding hands with both parents. Which label goes under the man?
+  text: In another family photo, the speaker points to their father. Choose the caption.
 - activity: a5
   block: opt_0
   end: 5
@@ -2246,72 +2516,72 @@ spans:
   text: та́то
 - activity: a5
   block: explanation
+  end: 28
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: The printed label means dad.
+- activity: a5
+  block: option_why_0
+  end: 21
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This label means mom.
+- activity: a5
+  block: option_why_1
+  end: 22
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This label means milk.
+- activity: a5
+  block: option_why_2
+  end: 21
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This label means dad.
+- activity: a5
+  block: prompt
   end: 57
   is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The caption tells you that the man is the child's father.
-- activity: a5
-  block: option_why_0
-  end: 67
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: This label names the child's mother, the other parent in the photo.
-- activity: a5
-  block: option_why_1
-  end: 53
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: This label names a drink, so it would go on a carton.
-- activity: a5
-  block: option_why_2
-  end: 66
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: This label names the child's father, the man in this family photo.
-- activity: a5
-  block: prompt
-  end: 109
-  is_key: null
   item: 3
   option_origin: null
   record_kind: null
@@ -2323,7 +2593,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: In the picture, someone pours a white drink from a dairy carton into a glass. Which label goes on the carton?
+  text: A picture shows a carton of milk. Choose the order label.
 - activity: a5
   block: opt_0
   end: 7
@@ -2374,7 +2644,7 @@ spans:
   text: кіт
 - activity: a5
   block: explanation
-  end: 67
+  end: 29
   is_key: null
   item: 3
   option_origin: null
@@ -2387,10 +2657,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The label on the carton names the milk being poured into the glass.
+  text: The printed label means milk.
 - activity: a5
   block: option_why_0
-  end: 64
+  end: 22
   is_key: null
   item: 3
   option_origin: null
@@ -2403,10 +2673,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This label names the drink you can see coming out of the carton.
+  text: This label means milk.
 - activity: a5
   block: option_why_1
-  end: 58
+  end: 21
   is_key: null
   item: 3
   option_origin: null
@@ -2419,10 +2689,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This label names a child's father and fits a family photo.
+  text: This label means dad.
 - activity: a5
   block: option_why_2
-  end: 52
+  end: 21
   is_key: null
   item: 3
   option_origin: null
@@ -2435,10 +2705,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This label names a cat and fits a photo of that pet.
+  text: This label means cat.
 - activity: a6
   block: instruction
-  end: 164
+  end: 137
   is_key: null
   item: null
   option_origin: null
@@ -2451,11 +2721,11 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Play the first three clips in turn. Pause each one and echo the sound it models. For the last clip, pause and say
-    the whole label. Choose Check after each response.
+  text: Echo the sound in each of the first three clips. On the last row, say the complete label and compare its middle vowel
+    with the recording.
 - activity: a6
   block: prompt
-  end: 111
+  end: 49
   is_key: null
   item: null
   option_origin: null
@@ -2468,7 +2738,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Replay the last clip. Does the middle vowel in your label match the recording? Say the label again and compare.
+  text: Open Check to compare the letter and word models.
 - activity: a6
   block: opt_0
   end: 1
@@ -2612,7 +2882,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: № 1
+  text: И и
 - activity: null
   block: res_V-122
   end: 3
@@ -2628,7 +2898,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: № 2
+  text: І і
 - activity: null
   block: res_V-131
   end: 3
@@ -2644,7 +2914,55 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: № 3
+  text: П п
+- activity: null
+  block: res_V-154
+  end: 51
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-154
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce И in Ukrainian'
+- activity: null
+  block: res_V-155
+  end: 51
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-155
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce І in Ukrainian'
+- activity: null
+  block: res_V-156
+  end: 51
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-156
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce П in Ukrainian'
 - activity: null
   block: res_V-142
   end: 3
@@ -2660,7 +2978,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: № 4
+  text: № 7
 - activity: null
   block: res_V-143
   end: 3
@@ -2676,4 +2994,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: № 5
+  text: № 8

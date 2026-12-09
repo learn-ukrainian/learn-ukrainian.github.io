@@ -286,7 +286,7 @@ spans:
     polite farewell when you part.
 - activity: null
   block: 2
-  end: 141
+  end: 169
   is_key: null
   item: null
   option_origin: null
@@ -299,11 +299,11 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Listen through the end of each label before you choose. When you write a label from memory, say it softly first and
-    hear the sounds in order.
+  text: Read each whole label before choosing. Use the family meanings you learned earlier. When you write a label from memory,
+    say it softly first and hear the sounds in order.
 - activity: null
   block: video_lead_3
-  end: 21
+  end: 78
   is_key: null
   item: null
   option_origin: null
@@ -316,7 +316,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Listen to both clips.
+  text: Read the labels first. These two recordings are optional pronunciation models.
 - activity: null
   block: video_lead_8
   end: 52
@@ -694,7 +694,7 @@ spans:
   text: You and your new acquaintance are about to go separate ways. Close the exchange politely.
 - activity: a2
   block: instruction
-  end: 68
+  end: 51
   is_key: null
   item: null
   option_origin: null
@@ -707,10 +707,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Listen to both clips. Then choose the family member each clip names.
+  text: Read each print cue and choose the matching answer.
 - activity: a2
   block: prompt
-  end: 32
+  end: 72
   is_key: null
   item: 0
   option_origin: null
@@ -723,10 +723,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Which family member do you hear?
+  text: A classmate points to their father in a photo. Which printed label fits?
 - activity: a2
   block: opt_0
-  end: 3
+  end: 5
   is_key: false
   item: 0
   option_origin: record_derived
@@ -739,10 +739,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: mom
+  text: ма́ма
 - activity: a2
   block: opt_1
-  end: 3
+  end: 5
   is_key: true
   item: 0
   option_origin: record_derived
@@ -755,10 +755,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: dad
+  text: та́то
 - activity: a2
   block: explanation
-  end: 66
+  end: 28
   is_key: null
   item: 0
   option_origin: null
@@ -771,10 +771,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Replay the clip and listen to the vowel change on the second beat.
+  text: The printed label means dad.
 - activity: a2
   block: option_why_0
-  end: 75
+  end: 21
   is_key: null
   item: 0
   option_origin: null
@@ -787,10 +787,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: This choice goes with the family label whose second beat repeats the first.
+  text: This label means mom.
 - activity: a2
   block: option_why_1
-  end: 63
+  end: 21
   is_key: null
   item: 0
   option_origin: null
@@ -803,10 +803,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The vowel changes on the second beat in the label for a father.
+  text: This label means dad.
 - activity: a2
   block: prompt
-  end: 32
+  end: 72
   is_key: null
   item: 1
   option_origin: null
@@ -819,10 +819,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Which family member do you hear?
+  text: A classmate points to their mother in a photo. Which printed label fits?
 - activity: a2
   block: opt_0
-  end: 3
+  end: 5
   is_key: true
   item: 1
   option_origin: record_derived
@@ -835,10 +835,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: mom
+  text: ма́ма
 - activity: a2
   block: opt_1
-  end: 3
+  end: 5
   is_key: false
   item: 1
   option_origin: record_derived
@@ -851,10 +851,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: dad
+  text: та́то
 - activity: a2
   block: explanation
-  end: 61
+  end: 28
   is_key: null
   item: 1
   option_origin: null
@@ -867,10 +867,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Replay the clip and listen for the same sounds in both beats.
+  text: The printed label means mom.
 - activity: a2
   block: option_why_0
-  end: 49
+  end: 21
   is_key: null
   item: 1
   option_origin: null
@@ -883,10 +883,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Both beats sound alike in the label for a mother.
+  text: This label means mom.
 - activity: a2
   block: option_why_1
-  end: 81
+  end: 21
   is_key: null
   item: 1
   option_origin: null
@@ -899,7 +899,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: This choice goes with the family label that changes its vowel on the second beat.
+  text: This label means dad.
 - activity: a3
   block: instruction
   end: 292

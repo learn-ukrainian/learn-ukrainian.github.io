@@ -25,14 +25,8 @@ records:
 - forms:
   - count_by_tab:
       resursy: 0
-      slovnyk: 0
-      urok: 1
-      vpravy: 0
-    tags: base
-  - count_by_tab:
-      resursy: 0
       slovnyk: 1
-      urok: 2
+      urok: 3
       vpravy: 1
     tags: noun:anim:m:v_naz
   id: W-203
@@ -61,14 +55,8 @@ records:
 - forms:
   - count_by_tab:
       resursy: 0
-      slovnyk: 0
-      urok: 1
-      vpravy: 0
-    tags: base
-  - count_by_tab:
-      resursy: 0
       slovnyk: 1
-      urok: 2
+      urok: 3
       vpravy: 0
     tags: noun:anim:m:v_naz
   id: W-324
