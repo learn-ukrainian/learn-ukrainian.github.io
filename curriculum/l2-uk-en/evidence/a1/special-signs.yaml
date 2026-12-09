@@ -2057,7 +2057,7 @@ unsupported:
     tool: blind read-only listening
   status: resolved
 videos:
-- channel: Ukrainian Lessons Podcast
+- channel: Ukrainian Lessons
   checked:
     content_type: text/html
     date: '2026-10-02'
@@ -2065,7 +2065,16 @@ videos:
     http_status: 200
   id: V-001
   url: https://www.youtube.com/watch?v=cJlal8XKBxo
-  use: Listen to the soft-sign pronunciation examples and repeat with your teacher.
+  use: Optional publisher model of the soft sign after a consonant. Content verified against the
+    publisher’s soft-sign section and its linked video.
+  audio_source:
+    author: Anna Ohoiko, Ukrainian Lessons
+    url: https://www.ukrainianlessons.com/ukrainian-alphabet/
+  models:
+    letters:
+    - Ь
+    segment:
+    words: []
 - channel: Ukrainian Lessons Podcast
   checked:
     content_type: text/html

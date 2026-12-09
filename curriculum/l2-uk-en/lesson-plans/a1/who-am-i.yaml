@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 5
 slug: who-am-i
-version: '20.0'
+version: '21.0'
 title: Read and write first introductions
 subtitle: Names, occupations and where someone is from
 overview_en: Choose a name question for a peer or an unfamiliar adult. Write a name and a work or study
@@ -20,6 +20,7 @@ prerequisites:
 - stress-and-melody
 register: Ukrainian-first models and practice with A1 English scenario cues and brief glosses.
 changelog:
+- '21.0 (2026-12-09), #8397: Complete each portrait caption independently from its printed name cue.'
 - '20.0 (2026-12-09), #8397: Practice complete written name, identification, occupation and origin lines before
   a mixed practical recap.'
 - 19.0 (2026-12-08) distinguishes the two identification question words and puts the complete origin
@@ -275,10 +276,10 @@ lessons:
     - guided: true
     - guided: true
   - id: a2
-    type: match-up
+    type: order
     placement: workbook
-    focus: Match two different portraits to their written captions. Supply each person’s printed name on a
-      different profile card.
+    focus: Show two portraits with their names in print. For each portrait, put the pointing word and the
+      printed name in order under the person question. Check each whole caption separately.
     targets:
     - W-286
     learner_reads: []

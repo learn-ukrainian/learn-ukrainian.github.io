@@ -4,25 +4,25 @@ inputs:
     sha256: 3fd41bf35883eedc13c3c66fe5b99777b2448be3e79b67070cef1e724ac042f3
   pack:
     path: curriculum/l2-uk-en/evidence/a1/special-signs.yaml
-    sha256: 8e0caa0ff1ddbbc7816457d614ae424b0459531d29fca3a077b3774595ce7ffc
+    sha256: e298f8428f4d68744d94b70683282527d3250130beadf42818299acae989fdd0
   pack_lock:
     path: curriculum/l2-uk-en/evidence/a1/special-signs.yaml.lock
-    sha256: eba6378e56a10c8d7d45cfab2ef3878d87c719c5d433616a98015a607d19fc42
+    sha256: f39800bf6a2059bf3c35290416f1989e66e4f69d7cb785785f99ae64e972a75d
   pack_verify_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/pack-verify.report.json
-    sha256: c2959a4b9c03e24eee92dc65a0a99628fd8f353aa67bd97d0117865b66bbb2bd
+    sha256: a3146786713ac408a38486c49bda25f7c627bcc79c551c632bdc9caebaf9ddd2
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml
-    sha256: 8765bb397ce0fcb2bdab4f5e117da889983620054d39082004b8659681930d7b
+    sha256: 4c7e6976729f32f68e55bd2c4d825c6e9cfdc3f5c76fc7fcd14b30d1fe9241b6
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: 5fa5aebb0f02bbded16ded3210c7eb8af6a28562ddefee2509a2057e943b2526
   scope:
     path: curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml
-    sha256: dd8b9b4f571f47800de46eb914b71b2f41479899a1b84a0117f4b8530148946f
+    sha256: 3493b7d73b29a34dddb2e985c152f409f3ea1636964d6dd7ac42bb39bda436be
   shared_context:
-    path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/plan-review.shared-context.8d9dd0bc6d1284311b0b5c96acc095df32e08134e5c3e23729da1bb8154d4df2.yaml
-    sha256: 8d9dd0bc6d1284311b0b5c96acc095df32e08134e5c3e23729da1bb8154d4df2
+    path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/plan-review.shared-context.7dbb1fe12e486ccb07a6f8fb37c99c25611ce9df54f28a562cc09892cdf12645.yaml
+    sha256: 7dbb1fe12e486ccb07a6f8fb37c99c25611ce9df54f28a562cc09892cdf12645
 kind: plan
 learner_state:
   sha256: 4af92c72b1df56db05c68aa863c39dea9c1058f46c8dd43799ada2ef265b1e4d

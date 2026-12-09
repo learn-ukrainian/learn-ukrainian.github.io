@@ -683,3 +683,17 @@ nationality and profile instruction.
 
 T-208 also attests the example form Америки. Eligibility for a third scored country reply requires
 a reviewed word-store record for that form.
+
+## 14. A1.1 sound models and written practice (#8397)
+
+For positions 2–7, the level and assessment decision of 2026-12-08 supersedes the
+assessment schedule in §13 Decision A and the prosody explanations in §12(d). Show
+stress and speech melody through worked examples with credited existing recordings.
+In position 2, mark the stronger syllable on one decoded label and offer the exact
+recording. In position 4, let learners read the printed line and play the corresponding
+recording if helpful. Teach punctuation through written examples.
+
+Count or recognise features in print, choose written phrases and complete short
+written responses. Listening, guided sound-to-print and imitation are unscored.
+Position 4 keeps three short lessons bridging label reading, written punctuation and
+short exchanges. Position 7 checks written language from the earlier positions.

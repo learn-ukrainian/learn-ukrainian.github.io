@@ -3,14 +3,14 @@ module: reading-ukrainian
 level: a1
 sequence: 2
 slug: reading-ukrainian
-version: '34.0'
+version: '35.0'
 title: Read more Ukrainian letters
 subtitle: Seven sets of letters and a reading recap
 focus: Match capital and small letters, read short labels one syllable at a time, and read familiar
   exchanges from print.
 objectives:
 - Hear, recognise and write the next twenty-one letters.
-- Read useful labels. Write them after hearing the model and compare your work.
+- Read useful labels, then recall their spelling and compare your work. Use the recordings as optional models.
 - Use the beat-by-beat reading routine with familiar labels.
 connects_to:
 - special-signs
@@ -18,6 +18,8 @@ prerequisites:
 - sounds-letters-and-hello
 register: neutral
 changelog:
+- '35.0 (2026-12-09), #8397: Align guided print and word rows with their targets, show stress on one worked
+  label, and complete the evening name card.'
 - '34.0 (2026-12-09), #8397: Move sound-to-print and imitation to guided practice, distinguish printed operations,
   and return to the name exchange in the recap.'
 - 33.0 (2026-12-08) distinguishes workbook reading tasks, aligns the lesson jobs with the taught material,
@@ -89,8 +91,8 @@ lessons:
   title: Read with three new letters
   kind: teach
   job: Read the hand and coffee labels and find the three new shapes.
-  rationale: The learner hears and identifies three letters, reads useful labels, then writes and reads
-    back.
+  rationale: Trace each of the three letter pairs before blending related labels. The blend makes the new
+    letter do work immediately.
   inventory:
     phonetics:
       letters: &id001
@@ -181,8 +183,8 @@ lessons:
     type: observe
     placement: workbook
     focus: For each optional recording, point to the matching capital among the three taught letters. On
-      the final two rows, point to the matching small letter. Open Check to compare the letter and sample
-      word. The clips and the five matches are guided.
+      the final two rows, point to the matching small letter. Open Check to compare the matching printed
+      letter. The clips and the five matches are guided.
     targets: []
     learner_reads: []
     practice:
@@ -219,9 +221,8 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Use the printed model for the first capital and small pair. Write another pair from the printed
-      clue. Open Check to compare both shapes. Play the corresponding clips if you want to hear each
-      letter name.
+    focus: Show one capital and small pair. Use the printed clues to write the three pairs, one per row.
+      Open Check to compare both shapes in each pair. The three letter-name recordings are optional.
     targets: []
     learner_reads: []
     practice:
@@ -281,8 +282,8 @@ lessons:
   title: Read spring and family labels
   kind: teach
   job: Blend three new sounds into spring and family labels.
-  rationale: The learner hears and identifies three letters, reads useful labels, then writes and reads
-    back.
+  rationale: Begin with the short son label and build to the two beats in the spring label. Mark the
+    stronger beat on the worked spring example.
   inventory:
     phonetics:
       letters:
@@ -332,10 +333,11 @@ lessons:
     needs: []
   - id: s2
     kind: teach
-    teach: Play the whole-word models after teaching their letters. Show that each vowel sound makes one
-      syllable. Hear and tap one beat in the son label and two in the spring label. Point to the matching
-      vowels in the printed words before the learner taps the beats and reads each word aloud. Then
-      connect the words to spelling from audio. Keep the English meaning beside each new reading example.
+    teach: Show the son and spring labels. Point to one vowel sound for each syllable and tap the written
+      vowels. In the spring label give the last syllable на stronger emphasis, mark the final а in the
+      print model, and offer the credited spring recording for listening or imitation. Keep the
+      final-vowel cue visible as learners try the word. Use the same printed syllable routine on the later
+      labels. Teach no rule for predicting stress.
     introduces:
       letters: []
       grammar: []
@@ -354,6 +356,7 @@ lessons:
     - T-043
     - V-491
     - V-493
+    - T-103
     practice:
     - a0
     needs: []
@@ -372,8 +375,9 @@ lessons:
   - id: a0
     type: observe
     placement: inline
-    focus: Hear the son and spring models. Tap once per vowel sound, then point to the printed vowel for
-      each tap. Read both labels aloud.
+    focus: Tap the vowels on the printed son and spring labels. Look at the marked final vowel in the
+      spring model. Play the exact recordings and try the readings if helpful. Keep the emphasis visible
+      in print.
     targets:
     - W-158
     - W-160
@@ -391,8 +395,8 @@ lessons:
     type: observe
     placement: workbook
     focus: For each optional recording, point to the matching capital among the three taught letters. On
-      the final two rows, point to the matching small letter. Open Check to compare the letter and sample
-      word. The clips and the five matches are guided.
+      the final two rows, point to the matching small letter. Open Check to compare the matching printed
+      letter. The clips and the five matches are guided.
     targets: []
     learner_reads: []
     practice:
@@ -470,9 +474,11 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Use the printed model for the first capital and small pair. Write another pair from the printed
-      clue. Open Check to compare both shapes. Play the corresponding clips if you want to hear each
-      letter name.
+    focus: Show one capital and small pair. Use the printed clues to write the three pairs, one per row.
+      Open Check to compare both shapes in each pair. The three letter-name recordings are optional. Then
+      show the familiar milk and mother labels, one per row with its meaning. Cover each printed word
+      after reading it, write it and use Check to compare the spelling. Offer both whole-word recordings
+      as optional spelling cues.
     targets:
     - W-323
     - W-081
@@ -547,8 +553,8 @@ lessons:
   title: Read a winter label
   kind: teach
   job: Read the winter and family labels and find where the new consonants appear.
-  rationale: The learner hears and identifies three letters, reads useful labels, then writes and reads
-    back.
+  rationale: Use the same consonant at the beginning of a syllable and inside a label. Then compare a
+    consonant at the end of one label and the beginning of another.
   inventory:
     phonetics:
       letters:
@@ -652,8 +658,8 @@ lessons:
     type: observe
     placement: workbook
     focus: For each optional recording, point to the matching capital among the three taught letters. On
-      the final two rows, point to the matching small letter. Open Check to compare the letter and sample
-      word. The clips and the five matches are guided.
+      the final two rows, point to the matching small letter. Open Check to compare the matching printed
+      letter. The clips and the five matches are guided.
     targets: []
     learner_reads: []
     practice:
@@ -731,9 +737,11 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Use the printed model for the first capital and small pair. Write another pair from the printed
-      clue. Open Check to compare both shapes. Play the corresponding clips if you want to hear each
-      letter name.
+    focus: Show one capital and small pair. Use the printed clues to write the three pairs, one per row.
+      Open Check to compare both shapes in each pair. The three letter-name recordings are optional. Then
+      show the familiar spring and coffee labels, one per row with its meaning. Cover each printed word
+      after reading it, write it and use Check to compare the spelling. Offer both whole-word recordings
+      as optional spelling cues.
     targets:
     - W-160
     - W-151
@@ -806,8 +814,8 @@ lessons:
   title: Hear three different consonants
   kind: teach
   job: Match three easily confused consonants to print and read the bread label.
-  rationale: The learner hears and identifies three letters, reads useful labels, then writes and reads
-    back.
+  rationale: Show Г and Ґ side by side because the printed shapes are close. Use the credited Х and Г
+    examples to compare the two sounds before reading the labels.
   inventory:
     phonetics:
       letters:
@@ -923,8 +931,8 @@ lessons:
     type: observe
     placement: workbook
     focus: For each optional recording, point to the matching capital among the three taught letters. On
-      the final two rows, point to the matching small letter. Open Check to compare the letter and sample
-      word. The clips and the five matches are guided.
+      the final two rows, point to the matching small letter. Open Check to compare the matching printed
+      letter. The clips and the five matches are guided.
     targets: []
     learner_reads: []
     practice:
@@ -993,9 +1001,11 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Use the printed model for the first capital and small pair. Write another pair from the printed
-      clue. Open Check to compare both shapes. Play the corresponding clips if you want to hear each
-      letter name.
+    focus: Show one capital and small pair. Use the printed clues to write the three pairs, one per row.
+      Open Check to compare both shapes in each pair. The three letter-name recordings are optional. Then
+      show the familiar sister and tooth labels, one per row with its meaning. Cover each printed word
+      after reading it, write it and use Check to compare the spelling. Offer both whole-word recordings
+      as optional spelling cues.
     targets:
     - W-206
     - W-118
@@ -1091,8 +1101,8 @@ lessons:
   title: Read a phone and book label
   kind: teach
   job: Read and write the phone and book labels and recognise a short pointing word.
-  rationale: The learner hears and identifies three letters, reads useful labels, then writes and reads
-    back.
+  rationale: Read the phone and book labels on object cards. Then use the short pointing word beside an
+    object so the meaning is visible.
   inventory:
     phonetics:
       letters:
@@ -1192,8 +1202,8 @@ lessons:
     type: observe
     placement: workbook
     focus: For each optional recording, point to the matching capital among the three taught letters. On
-      the final two rows, point to the matching small letter. Open Check to compare the letter and sample
-      word. The clips and the five matches are guided.
+      the final two rows, point to the matching small letter. Open Check to compare the matching printed
+      letter. The clips and the five matches are guided.
     targets: []
     learner_reads: []
     practice:
@@ -1231,9 +1241,11 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Use the printed model for the first capital and small pair. Write another pair from the printed
-      clue. Open Check to compare both shapes. Play the corresponding clips if you want to hear each
-      letter name.
+    focus: Show one capital and small pair. Use the printed clues to write the three pairs, one per row.
+      Open Check to compare both shapes in each pair. The three letter-name recordings are optional. Then
+      show the familiar father and winter labels, one per row with its meaning. Cover each printed word
+      after reading it, write it and use Check to compare the spelling. Offer both whole-word recordings
+      as optional spelling cues.
     targets:
     - W-101
     - W-104
@@ -1289,8 +1301,8 @@ lessons:
   title: Hear the difference in pen, board and rain
   kind: teach
   job: Distinguish the three new sounds and read and write three short labels.
-  rationale: The learner hears and identifies three letters, reads useful labels, then writes and reads
-    back.
+  rationale: Compare the written shapes of Ш and Щ and hear them in their own examples. Show which sound
+    or letter changes inside the board label and at the end of the rain label.
   inventory:
     phonetics:
       letters:
@@ -1430,9 +1442,11 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Use the printed model for the first capital and small pair. Write another pair from the printed
-      clue. Open Check to compare both shapes. Play the corresponding clips if you want to hear each
-      letter name.
+    focus: Show one capital and small pair. Use the printed clues to write the three pairs, one per row.
+      Open Check to compare both shapes in each pair. The three letter-name recordings are optional. Then
+      show the familiar brother and bread labels, one per row with its meaning. Cover each printed word
+      after reading it, write it and use Check to compare the spelling. Offer both whole-word recordings
+      as optional spelling cues.
     targets:
     - W-239
     - W-110
@@ -1506,8 +1520,8 @@ lessons:
   title: Read labels and familiar greetings
   kind: teach
   job: Read the tea and backpack labels, locate the new letters, and read familiar spoken turns in print.
-  rationale: The learner hears and identifies three letters, reads useful labels, then writes and reads
-    back.
+  rationale: Show the new vowel letter at the beginning and after a consonant before reading the tea and
+    backpack labels. Put the familiar check-in into three complete written lines.
   inventory:
     phonetics:
       letters:
@@ -1706,9 +1720,11 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Use the printed model for the first capital and small pair. Write another pair from the printed
-      clue. Open Check to compare both shapes. Play the corresponding clips if you want to hear each
-      letter name.
+    focus: Show one capital and small pair. Use the printed clues to write the three pairs, one per row.
+      Open Check to compare both shapes in each pair. The three letter-name recordings are optional. Then
+      show the familiar board and book labels, one per row with its meaning. Cover each printed word after
+      reading it, write it and use Check to compare the spelling. Offer both whole-word recordings as
+      optional spelling cues.
     targets:
     - W-257
     - W-204
@@ -1743,15 +1759,8 @@ lessons:
     - W-074
     - W-326
     - W-327
-    - W-298
-    - W-296
-    - W-288
-    - W-289
-    - W-290
     learner_reads: []
     practice:
-    - guided: true
-    - guided: true
     - guided: true
     - guided: true
     - guided: true
@@ -1880,11 +1889,11 @@ lessons:
       id: complete-a-meeting-card
       action: read_and_use
       response_mode: written
-      context_en: A first-meeting card is missing a name reply and closing. The clock on the card shows
-        evening.
-      instruction_en: Read the name question and choose the matching reply opening. Add a name from the
-        card. Choose the greeting that fits the time and finish with the farewell. Count the vowel beats
-        in the printed practice label.
+      context_en: An evening first-meeting card needs its greeting, name reply and closing. The card
+        supplies a name you can use.
+      instruction_en: Read the name question and choose the matching reply opening. Add the name from the
+        card or your own if its letters are already covered. Choose the greeting that fits the clock and
+        finish with the farewell. Count the vowel beats in the printed practice label.
       success_criteria_en:
       - The greeting fits the clock and the closing is a farewell.
       - The reply gives the name after the familiar opening.
