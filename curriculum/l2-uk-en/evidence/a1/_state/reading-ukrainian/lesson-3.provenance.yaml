@@ -284,7 +284,7 @@ spans:
   text: .
 - activity: null
   block: video_lead_1
-  end: 40
+  end: 109
   is_key: null
   item: null
   option_origin: null
@@ -297,10 +297,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Play the recording and repeat the sound.
+  text: The recording gives the letter name first and an example word next. Echo the first sound of the example word.
 - activity: null
   block: 2
-  end: 39
+  end: 28
   is_key: null
   item: null
   option_origin: null
@@ -313,10 +313,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Put your finger on the first letter of '
+  text: 'Point to the two letters in '
 - activity: null
   block: 2
-  end: 41
+  end: 30
   is_key: null
   item: null
   option_origin: null
@@ -326,13 +326,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 1
-  start: 39
+  start: 28
   step: s1
   tab: urok
   text: до
 - activity: null
   block: 2
-  end: 93
+  end: 251
   is_key: null
   item: null
   option_origin: null
@@ -342,74 +342,11 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 41
+  start: 30
   step: s1
   tab: urok
-  text: '. Say its sound and move straight into the sound of '
-- activity: null
-  block: 2
-  end: 94
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 93
-  step: s1
-  tab: urok
-  text: о
-- activity: null
-  block: 2
-  end: 178
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 4
-  start: 94
-  step: s1
-  tab: urok
-  text: '. Say the syllable aloud. Then say the familiar farewell from memory and listen for '
-- activity: null
-  block: 2
-  end: 179
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 5
-  start: 178
-  step: s1
-  tab: urok
-  text: д
-- activity: null
-  block: 2
-  end: 193
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 6
-  start: 179
-  step: s1
-  tab: urok
-  text: ' at the start.'
+  text: . Start with the first sound in the recorded example. Then round your lips for one steady vowel sound. Say both sounds
+    as one beat. This is the opening beat of the familiar spoken farewell. Practise just the opening beat.
 - activity: null
   block: video_lead_3
   end: 33
@@ -508,7 +445,7 @@ spans:
   text: .
 - activity: null
   block: video_lead_5
-  end: 40
+  end: 109
   is_key: null
   item: null
   option_origin: null
@@ -521,7 +458,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Play the recording and repeat the sound.
+  text: The recording gives the letter name first and an example word next. Echo the first sound of the example word.
 - activity: null
   block: video_lead_6
   end: 33
@@ -620,7 +557,7 @@ spans:
   text: .
 - activity: null
   block: video_lead_8
-  end: 40
+  end: 109
   is_key: null
   item: null
   option_origin: null
@@ -633,7 +570,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Play the recording and repeat the sound.
+  text: The recording gives the letter name first and an example word next. Echo the first sound of the example word.
 - activity: null
   block: video_lead_9
   end: 33
@@ -812,7 +749,7 @@ spans:
   text: а
 - activity: null
   block: 0
-  end: 105
+  end: 162
   is_key: null
   item: null
   option_origin: null
@@ -825,10 +762,10 @@ spans:
   start: 85
   step: s2
   tab: urok
-  text: '. Say the sounds of '
+  text: '. Listen to the example below before trying the word. Then say the sounds of '
 - activity: null
   block: 0
-  end: 106
+  end: 163
   is_key: null
   item: null
   option_origin: null
@@ -838,13 +775,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 9
-  start: 105
+  start: 162
   step: s2
   tab: urok
   text: з
 - activity: null
   block: 0
-  end: 111
+  end: 168
   is_key: null
   item: null
   option_origin: null
@@ -854,13 +791,13 @@ spans:
   role: narration
   source: writer_prose
   span: 10
-  start: 106
+  start: 163
   step: s2
   tab: urok
   text: ' and '
 - activity: null
   block: 0
-  end: 112
+  end: 169
   is_key: null
   item: null
   option_origin: null
@@ -870,13 +807,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 11
-  start: 111
+  start: 168
   step: s2
   tab: urok
   text: и
 - activity: null
   block: 0
-  end: 146
+  end: 198
   is_key: null
   item: null
   option_origin: null
@@ -886,13 +823,13 @@ spans:
   role: narration
   source: writer_prose
   span: 12
-  start: 112
+  start: 169
   step: s2
   tab: urok
-  text: ' together. Then say the sounds of '
+  text: ' together. Say the sounds of '
 - activity: null
   block: 0
-  end: 147
+  end: 199
   is_key: null
   item: null
   option_origin: null
@@ -902,13 +839,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 13
-  start: 146
+  start: 198
   step: s2
   tab: urok
   text: м
 - activity: null
   block: 0
-  end: 152
+  end: 204
   is_key: null
   item: null
   option_origin: null
@@ -918,13 +855,13 @@ spans:
   role: narration
   source: writer_prose
   span: 14
-  start: 147
+  start: 199
   step: s2
   tab: urok
   text: ' and '
 - activity: null
   block: 0
-  end: 153
+  end: 205
   is_key: null
   item: null
   option_origin: null
@@ -934,13 +871,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 15
-  start: 152
+  start: 204
   step: s2
   tab: urok
   text: а
 - activity: null
   block: 0
-  end: 233
+  end: 276
   is_key: null
   item: null
   option_origin: null
@@ -950,13 +887,13 @@ spans:
   role: narration
   source: writer_prose
   span: 16
-  start: 153
+  start: 205
   step: s2
   tab: urok
-  text: ' together. Slide your finger under both parts and say them smoothly as one word.'
+  text: ' together. Slide your finger under both parts and say them as one word.'
 - activity: null
   block: video_lead_1
-  end: 84
+  end: 96
   is_key: null
   item: null
   option_origin: null
@@ -969,7 +906,7 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Listen to the whole word. Follow the print with your finger and read it aloud again.
+  text: Listen to the whole word. Follow the print with your finger and try reading the same word aloud.
 - activity: null
   block: 2
   end: 14
@@ -1084,7 +1021,7 @@ spans:
   text: б
 - activity: null
   block: 2
-  end: 151
+  end: 132
   is_key: null
   item: null
   option_origin: null
@@ -1097,7 +1034,39 @@ spans:
   start: 53
   step: s2
   tab: urok
-  text: . Point to the letter in both places. Try reading each label aloud, then listen and read it again.
+  text: . Point to the letter in both places. Listen to each label, then read it aloud.
+- activity: null
+  block: video_lead_3
+  end: 28
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Listen to the brother label.
+- activity: null
+  block: video_lead_4
+  end: 26
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Listen to the tooth label.
 - activity: null
   block: video_lead_5
   end: 16
@@ -1164,7 +1133,7 @@ spans:
   text: . Follow the letters as you listen, then try the label aloud.
 - activity: null
   block: 7
-  end: 5
+  end: 26
   is_key: null
   item: null
   option_origin: null
@@ -1177,10 +1146,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Read '
+  text: 'Look at the printed label '
 - activity: null
   block: 7
-  end: 14
+  end: 35
   is_key: null
   item: null
   option_origin: null
@@ -1190,13 +1159,13 @@ spans:
   role: gloss_ref
   source: record
   span: 1
-  start: 5
+  start: 26
   step: s2
   tab: urok
   text: лід (ice)
 - activity: null
   block: 7
-  end: 44
+  end: 62
   is_key: null
   item: null
   option_origin: null
@@ -1206,13 +1175,13 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 14
+  start: 35
   step: s2
   tab: urok
-  text: ' and point to the last letter '
+  text: '. Point to its last letter '
 - activity: null
   block: 7
-  end: 45
+  end: 63
   is_key: null
   item: null
   option_origin: null
@@ -1222,13 +1191,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 3
-  start: 44
+  start: 62
   step: s2
   tab: urok
   text: д
 - activity: null
   block: 7
-  end: 83
+  end: 104
   is_key: null
   item: null
   option_origin: null
@@ -1238,13 +1207,13 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 45
+  start: 63
   step: s2
   tab: urok
-  text: '. Compare it with the first letter in '
+  text: ' and compare it with the first letter in '
 - activity: null
   block: 7
-  end: 85
+  end: 106
   is_key: null
   item: null
   option_origin: null
@@ -1254,13 +1223,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 5
-  start: 83
+  start: 104
   step: s2
   tab: urok
   text: до
 - activity: null
   block: 7
-  end: 86
+  end: 107
   is_key: null
   item: null
   option_origin: null
@@ -1270,7 +1239,7 @@ spans:
   role: narration
   source: writer_prose
   span: 6
-  start: 85
+  start: 106
   step: s2
   tab: urok
   text: .
@@ -1340,7 +1309,7 @@ spans:
   text: . Read the label and listen to the whole word.
 - activity: null
   block: 10
-  end: 163
+  end: 178
   is_key: null
   item: null
   option_origin: null
@@ -1353,8 +1322,8 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Replay the winter label while looking away from the print. Say it slowly and write the letters in the order you hear
-    their sounds. Look back at the label to check.
+  text: Read the printed winter label, cover it and write the letters in order. Uncover the label to compare your spelling.
+    If you replay the recording, follow the letters as you listen.
 - activity: a1
   block: instruction
   end: 83
@@ -1469,7 +1438,7 @@ spans:
   text: З з
 - activity: a0
   block: instruction
-  end: 117
+  end: 154
   is_key: null
   item: null
   option_origin: null
@@ -1482,7 +1451,8 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Read the winter and brother labels and point to their first letters. Read the ice label and point to its last letter.
+  text: Read the winter and brother labels with their recordings above. Point to their first letters. Look at the ice label
+    in print and point to its last letter.
 - activity: a0
   block: prompt
   end: 17
@@ -1741,7 +1711,7 @@ spans:
   text: Д
 - activity: a2
   block: instruction
-  end: 232
+  end: 264
   is_key: null
   item: null
   option_origin: null
@@ -1755,10 +1725,11 @@ spans:
   step: null
   tab: vpravy
   text: ' for the first three rows. Use the first letter of the brother label for row 1, the first letter of the winter label
-    for row 2, and the last letter of the ice label for row 3. In row 4, find the small form of '
+    for row 2, and the last letter of the ice label for row 3. Use the letter pairs on the Lesson tab to find the small form
+    of '
 - activity: a2
   block: instruction
-  end: 233
+  end: 265
   is_key: null
   item: null
   option_origin: null
@@ -1768,13 +1739,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 7
-  start: 232
+  start: 264
   step: null
   tab: vpravy
   text: Б
 - activity: a2
   block: instruction
-  end: 268
+  end: 280
   is_key: null
   item: null
   option_origin: null
@@ -1784,13 +1755,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 8
-  start: 233
+  start: 265
   step: null
   tab: vpravy
-  text: '. In row 5, find the small form of '
+  text: ' for row 4 and '
 - activity: a2
   block: instruction
-  end: 269
+  end: 281
   is_key: null
   item: null
   option_origin: null
@@ -1800,13 +1771,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 9
-  start: 268
+  start: 280
   step: null
   tab: vpravy
   text: Д
 - activity: a2
   block: instruction
-  end: 313
+  end: 335
   is_key: null
   item: null
   option_origin: null
@@ -1816,10 +1787,10 @@ spans:
   role: instruction
   source: writer_prose
   span: 10
-  start: 269
+  start: 281
   step: null
   tab: vpravy
-  text: . Play the recording on any row if it helps.
+  text: ' for row 5. Play the recording on any row if it helps.'
 - activity: a2
   block: prompt
   end: 67
@@ -1918,7 +1889,7 @@ spans:
   text: д
 - activity: a3
   block: instruction
-  end: 201
+  end: 204
   is_key: null
   item: null
   option_origin: null
@@ -1931,8 +1902,8 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Use the first five recorded word labels in lesson order. Read one label beside its meaning and cover the spelling.
-    Put its letters in order, then check the full spelling before moving to the next card.
+  text: Use the five printed models on the Lesson tab in this order. Read winter, brother, tooth, sister and son. For each
+    card, cover the model after reading it, put the letters in order and check your spelling.
 - activity: a3
   block: answer
   end: 5
@@ -2703,7 +2674,7 @@ spans:
   text: .
 - activity: a4
   block: instruction
-  end: 12
+  end: 103
   is_key: null
   item: null
   option_origin: null
@@ -2716,10 +2687,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'In the pair '
+  text: 'In the letter pairs on the Lesson tab, the capital comes first. Write the capital and small shapes for '
 - activity: a4
   block: instruction
-  end: 15
+  end: 104
   is_key: null
   item: null
   option_origin: null
@@ -2729,13 +2700,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 12
+  start: 103
   step: null
   tab: vpravy
-  text: М м
+  text: Д
 - activity: a4
   block: instruction
-  end: 81
+  end: 115
   is_key: null
   item: null
   option_origin: null
@@ -2745,13 +2716,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 15
+  start: 104
   step: null
   tab: vpravy
-  text: ', the capital comes first. Write the capital and small shapes for '
+  text: ' in row 1, '
 - activity: a4
   block: instruction
-  end: 82
+  end: 116
   is_key: null
   item: null
   option_origin: null
@@ -2761,13 +2732,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 3
-  start: 81
+  start: 115
   step: null
   tab: vpravy
-  text: Д
+  text: З
 - activity: a4
   block: instruction
-  end: 93
+  end: 131
   is_key: null
   item: null
   option_origin: null
@@ -2777,13 +2748,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 4
-  start: 82
+  start: 116
   step: null
   tab: vpravy
-  text: ' in row 1, '
+  text: ' in row 2, and '
 - activity: a4
   block: instruction
-  end: 94
+  end: 132
   is_key: null
   item: null
   option_origin: null
@@ -2793,13 +2764,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 5
-  start: 93
+  start: 131
   step: null
   tab: vpravy
-  text: З
+  text: Б
 - activity: a4
   block: instruction
-  end: 109
+  end: 316
   is_key: null
   item: null
   option_origin: null
@@ -2809,109 +2780,14 @@ spans:
   role: instruction
   source: writer_prose
   span: 6
-  start: 94
+  start: 132
   step: null
   tab: vpravy
-  text: ' in row 2, and '
-- activity: a4
-  block: instruction
-  end: 110
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 7
-  start: 109
-  step: null
-  tab: vpravy
-  text: Б
-- activity: a4
-  block: instruction
-  end: 137
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 8
-  start: 110
-  step: null
-  tab: vpravy
-  text: ' in row 3. For row 4, read '
-- activity: a4
-  block: instruction
-  end: 152
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: word
-  record_side: null
-  ref: W-160
-  role: gloss_ref
-  source: record
-  span: 9
-  start: 137
-  step: null
-  tab: vpravy
-  text: весна́ (spring)
-- activity: a4
-  block: instruction
-  end: 170
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 10
-  start: 152
-  step: null
-  tab: vpravy
-  text: '. For row 5, read '
-- activity: a4
-  block: instruction
-  end: 184
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: word
-  record_side: null
-  ref: W-151
-  role: gloss_ref
-  source: record
-  span: 11
-  start: 170
-  step: null
-  tab: vpravy
-  text: ка́ва (coffee)
-- activity: a4
-  block: instruction
-  end: 292
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 12
-  start: 184
-  step: null
-  tab: vpravy
-  text: . Cover each word after reading it and write it from memory. Use the recording on any row if you want a cue.
+  text: ' in row 3. For rows 4 and 5, find the spring and coffee labels on the Lesson tab. Read each model, cover it and write
+    its ordinary spelling here. Use the recordings as optional models.'
 - activity: a4
   block: prompt
-  end: 96
+  end: 174
   is_key: null
   item: null
   option_origin: null
@@ -2924,7 +2800,8 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Open Check one row at a time. Compare both shapes in each pair and each letter in the two words.
+  text: Open Check one row at a time. Compare both shapes in each pair and each letter in the two words. The marks in the
+    two reading models show which part of the word to emphasise.
 - activity: a4
   block: opt_0
   end: 3

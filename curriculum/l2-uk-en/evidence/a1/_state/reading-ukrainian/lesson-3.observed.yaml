@@ -75,7 +75,7 @@ records:
       resursy: 0
       slovnyk: 0
       urok: 1
-      vpravy: 1
+      vpravy: 0
     tags: base
   - count_by_tab:
       resursy: 1
@@ -105,7 +105,7 @@ records:
       resursy: 0
       slovnyk: 0
       urok: 1
-      vpravy: 1
+      vpravy: 0
     tags: base
   - count_by_tab:
       resursy: 1

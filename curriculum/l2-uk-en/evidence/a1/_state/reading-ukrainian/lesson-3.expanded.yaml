@@ -31,14 +31,14 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: Play the recording and repeat the sound.
+  text: The recording gives the letter name first and an example word next. Echo the first sound of the example word.
 - activity: null
   block: 2
   item: null
   role: narration
   step: s1
   tab: urok
-  text: 'Put your finger on the first letter of '
+  text: 'Point to the two letters in '
 - activity: null
   block: 2
   item: null
@@ -52,35 +52,8 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: '. Say its sound and move straight into the sound of '
-- activity: null
-  block: 2
-  item: null
-  role: phonetics
-  step: s1
-  tab: urok
-  text: о
-- activity: null
-  block: 2
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: '. Say the syllable aloud. Then say the familiar farewell from memory and listen for '
-- activity: null
-  block: 2
-  item: null
-  role: phonetics
-  step: s1
-  tab: urok
-  text: д
-- activity: null
-  block: 2
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: ' at the start.'
+  text: . Start with the first sound in the recorded example. Then round your lips for one steady vowel sound. Say both sounds
+    as one beat. This is the opening beat of the familiar spoken farewell. Practise just the opening beat.
 - activity: null
   block: video_lead_3
   item: null
@@ -129,7 +102,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: Play the recording and repeat the sound.
+  text: The recording gives the letter name first and an example word next. Echo the first sound of the example word.
 - activity: null
   block: video_lead_6
   item: null
@@ -178,7 +151,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: Play the recording and repeat the sound.
+  text: The recording gives the letter name first and an example word next. Echo the first sound of the example word.
 - activity: null
   block: video_lead_9
   item: null
@@ -262,7 +235,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: '. Say the sounds of '
+  text: '. Listen to the example below before trying the word. Then say the sounds of '
 - activity: null
   block: 0
   item: null
@@ -290,7 +263,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' together. Then say the sounds of '
+  text: ' together. Say the sounds of '
 - activity: null
   block: 0
   item: null
@@ -318,14 +291,14 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' together. Slide your finger under both parts and say them smoothly as one word.'
+  text: ' together. Slide your finger under both parts and say them as one word.'
 - activity: null
   block: video_lead_1
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Listen to the whole word. Follow the print with your finger and read it aloud again.
+  text: Listen to the whole word. Follow the print with your finger and try reading the same word aloud.
 - activity: null
   block: 2
   item: null
@@ -381,7 +354,21 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: . Point to the letter in both places. Try reading each label aloud, then listen and read it again.
+  text: . Point to the letter in both places. Listen to each label, then read it aloud.
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Listen to the brother label.
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Listen to the tooth label.
 - activity: null
   block: video_lead_5
   item: null
@@ -416,7 +403,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: 'Read '
+  text: 'Look at the printed label '
 - activity: null
   block: 7
   item: null
@@ -430,7 +417,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' and point to the last letter '
+  text: '. Point to its last letter '
 - activity: null
   block: 7
   item: null
@@ -444,7 +431,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: '. Compare it with the first letter in '
+  text: ' and compare it with the first letter in '
 - activity: null
   block: 7
   item: null
@@ -493,8 +480,8 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: Replay the winter label while looking away from the print. Say it slowly and write the letters in the order you hear
-    their sounds. Look back at the label to check.
+  text: Read the printed winter label, cover it and write the letters in order. Uncover the label to compare your spelling.
+    If you replay the recording, follow the letters as you listen.
 - activity: a1
   block: instruction
   item: null
@@ -550,7 +537,8 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: Read the winter and brother labels and point to their first letters. Read the ice label and point to its last letter.
+  text: Read the winter and brother labels with their recordings above. Point to their first letters. Look at the ice label
+    in print and point to its last letter.
 - activity: a0
   block: prompt
   item: null
@@ -670,7 +658,8 @@ units:
   step: null
   tab: vpravy
   text: ' for the first three rows. Use the first letter of the brother label for row 1, the first letter of the winter label
-    for row 2, and the last letter of the ice label for row 3. In row 4, find the small form of '
+    for row 2, and the last letter of the ice label for row 3. Use the letter pairs on the Lesson tab to find the small form
+    of '
 - activity: a2
   block: instruction
   item: null
@@ -684,7 +673,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: '. In row 5, find the small form of '
+  text: ' for row 4 and '
 - activity: a2
   block: instruction
   item: null
@@ -698,7 +687,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: . Play the recording on any row if it helps.
+  text: ' for row 5. Play the recording on any row if it helps.'
 - activity: a2
   block: prompt
   item: null
@@ -747,8 +736,8 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Use the first five recorded word labels in lesson order. Read one label beside its meaning and cover the spelling.
-    Put its letters in order, then check the full spelling before moving to the next card.
+  text: Use the five printed models on the Lesson tab in this order. Read winter, brother, tooth, sister and son. For each
+    card, cover the model after reading it, put the letters in order and check your spelling.
 - activity: a3
   block: answer
   item: 0
@@ -1091,21 +1080,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: 'In the pair '
-- activity: a4
-  block: instruction
-  item: null
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: М м
-- activity: a4
-  block: instruction
-  item: null
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ', the capital comes first. Write the capital and small shapes for '
+  text: 'In the letter pairs on the Lesson tab, the capital comes first. Write the capital and small shapes for '
 - activity: a4
   block: instruction
   item: null
@@ -1147,42 +1122,16 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ' in row 3. For row 4, read '
-- activity: a4
-  block: instruction
-  item: null
-  role: gloss_ref
-  step: null
-  tab: vpravy
-  text: '{{gloss:W-160}}'
-- activity: a4
-  block: instruction
-  item: null
-  role: instruction
-  step: null
-  tab: vpravy
-  text: '. For row 5, read '
-- activity: a4
-  block: instruction
-  item: null
-  role: gloss_ref
-  step: null
-  tab: vpravy
-  text: '{{gloss:W-151}}'
-- activity: a4
-  block: instruction
-  item: null
-  role: instruction
-  step: null
-  tab: vpravy
-  text: . Cover each word after reading it and write it from memory. Use the recording on any row if you want a cue.
+  text: ' in row 3. For rows 4 and 5, find the spring and coffee labels on the Lesson tab. Read each model, cover it and write
+    its ordinary spelling here. Use the recordings as optional models.'
 - activity: a4
   block: prompt
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Open Check one row at a time. Compare both shapes in each pair and each letter in the two words.
+  text: Open Check one row at a time. Compare both shapes in each pair and each letter in the two words. The marks in the
+    two reading models show which part of the word to emphasise.
 - activity: a4
   block: opt_0
   item: null

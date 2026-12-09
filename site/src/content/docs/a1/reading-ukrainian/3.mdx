@@ -68,13 +68,13 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 Look at the capital and small shapes Д д.
 
-Play the recording and repeat the sound.
+The recording gives the letter name first and an example word next. Echo the first sound of the example word.
 
 <audio controls preload="none" src={"/audio/a1/reading-ukrainian/letter-d.mp3"} aria-label="Play audio" />
 
 <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
 
-Put your finger on the first letter of до. Say its sound and move straight into the sound of о. Say the syllable aloud. Then say the familiar farewell from memory and listen for д at the start.
+Point to the two letters in до. Start with the first sound in the recorded example. Then round your lips for one steady vowel sound. Say both sounds as one beat. This is the opening beat of the familiar spoken farewell. Practise just the opening beat.
 
 Optional pronunciation video for Д д.
 
@@ -82,7 +82,7 @@ Optional pronunciation video for Д д.
 
 Look at the capital and small shapes Б б.
 
-Play the recording and repeat the sound.
+The recording gives the letter name first and an example word next. Echo the first sound of the example word.
 
 <audio controls preload="none" src={"/audio/a1/reading-ukrainian/letter-b.mp3"} aria-label="Play audio" />
 
@@ -94,7 +94,7 @@ Optional pronunciation video for Б б.
 
 Look at the capital and small shapes З з.
 
-Play the recording and repeat the sound.
+The recording gives the letter name first and an example word next. Echo the first sound of the example word.
 
 <audio controls preload="none" src={"/audio/a1/reading-ukrainian/letter-z.mp3"} aria-label="Play audio" />
 
@@ -106,19 +106,23 @@ Optional pronunciation video for З з.
 
 <Observe client:only='react' examples={JSON.parse(`["Д д", "Б б", "З з"]`)} prompt={"Say до again. Which shape opens the printed syllable?"} instruction={"After each letter recording, echo the sound and trace both shapes with your finger."} />
 
-In зима́ (winter), point to the first letter з and spot the two vowel letters и and а. Say the sounds of з and и together. Then say the sounds of м and а together. Slide your finger under both parts and say them smoothly as one word.
+In зима́ (winter), point to the first letter з and spot the two vowel letters и and а. Listen to the example below before trying the word. Then say the sounds of з and и together. Say the sounds of м and а together. Slide your finger under both parts and say them as one word.
 
-Listen to the whole word. Follow the print with your finger and read it aloud again.
+Listen to the whole word. Follow the print with your finger and try reading the same word aloud.
 
 <audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-winter.mp3"} aria-label="Play audio" />
 
 <a href={"https://www.ukrainianlessons.com/vocabulary-seasons/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
 
-брат (brother) begins with б. зуб (tooth) ends with б. Point to the letter in both places. Try reading each label aloud, then listen and read it again.
+брат (brother) begins with б. зуб (tooth) ends with б. Point to the letter in both places. Listen to each label, then read it aloud.
+
+Listen to the brother label.
 
 <audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-brother.mp3"} aria-label="Play audio" />
 
 <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+Listen to the tooth label.
 
 <audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-tooth-excerpt.mp3"} aria-label="Play audio" />
 
@@ -136,7 +140,7 @@ Listen to the whole word. Follow the print with your finger and read it aloud ag
 
 <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
 
-Read лід (ice) and point to the last letter д. Compare it with the first letter in до.
+Look at the printed label лід (ice). Point to its last letter д and compare it with the first letter in до.
 
 весна́ (spring). Read the label and listen to the whole word.
 
@@ -150,9 +154,9 @@ Read лід (ice) and point to the last letter д. Compare it with the first let
 
 <a href={"https://www.ukrainianlessons.com/vocabulary-drinks/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
 
-Replay the winter label while looking away from the print. Say it slowly and write the letters in the order you hear their sounds. Look back at the label to check.
+Read the printed winter label, cover it and write the letters in order. Uncover the label to compare your spelling. If you replay the recording, follow the letters as you listen.
 
-<Observe client:only='react' examples={JSON.parse(`["зима́ (winter)", "брат (brother)", "лід (ice)"]`)} prompt={"Where do you see з, б, and д in these three labels?"} instruction={"Read the winter and brother labels and point to their first letters. Read the ice label and point to its last letter."} />
+<Observe client:only='react' examples={JSON.parse(`["зима́ (winter)", "брат (brother)", "лід (ice)"]`)} prompt={"Where do you see з, б, and д in these three labels?"} instruction={"Read the winter and brother labels with their recordings above. Point to their first letters. Look at the ice label in print and point to its last letter."} />
 
 </TabItem>
 <TabItem label="Словник — Vocabulary">
@@ -164,11 +168,11 @@ Replay the winter label while looking away from the print. Say it slowly and wri
 </TabItem>
 <TabItem label="Вправи — Activities">
 
-<Observe client:only='react' examples={JSON.parse(`["Б", "З", "Д", "б", "д"]`)} prompt={"Open Check on each row. Does the shape match the letter you picked?"} instruction={"Choose from Б, З, and Д for the first three rows. Use the first letter of the brother label for row 1, the first letter of the winter label for row 2, and the last letter of the ice label for row 3. In row 4, find the small form of Б. In row 5, find the small form of Д. Play the recording on any row if it helps."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-b.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-z.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-d.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-b.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-d.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}]`)} />
+<Observe client:only='react' examples={JSON.parse(`["Б", "З", "Д", "б", "д"]`)} prompt={"Open Check on each row. Does the shape match the letter you picked?"} instruction={"Choose from Б, З, and Д for the first three rows. Use the first letter of the brother label for row 1, the first letter of the winter label for row 2, and the last letter of the ice label for row 3. Use the letter pairs on the Lesson tab to find the small form of Б for row 4 and Д for row 5. Play the recording on any row if it helps."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-b.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-z.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-d.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-b.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-d.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}]`)} />
 
-<Anagram client:only='react' items={JSON.parse(`[{"scrambled": "м а з и", "answer": "зима́", "hint": "", "explanation": "The first two letters are з and и, and the last two are м and а."}, {"scrambled": "а т б р", "answer": "брат", "hint": "", "explanation": "Put б at the start and т at the end, with р before а in the middle."}, {"scrambled": "б з у", "answer": "зуб", "hint": "", "explanation": "Start with з, put у in the middle, and finish with б."}, {"scrambled": "р с а е т с", "answer": "сестра́", "hint": "", "explanation": "The two copies of с go on either side of е. Then put т, р, and а in that order."}, {"scrambled": "н с и", "answer": "син", "hint": "", "explanation": "Start with с, put и in the middle, and finish with н."}]`)} instruction={"Use the first five recorded word labels in lesson order. Read one label beside its meaning and cover the spelling. Put its letters in order, then check the full spelling before moving to the next card."} />
+<Anagram client:only='react' items={JSON.parse(`[{"scrambled": "м а з и", "answer": "зима́", "hint": "", "explanation": "The first two letters are з and и, and the last two are м and а."}, {"scrambled": "а т б р", "answer": "брат", "hint": "", "explanation": "Put б at the start and т at the end, with р before а in the middle."}, {"scrambled": "б з у", "answer": "зуб", "hint": "", "explanation": "Start with з, put у in the middle, and finish with б."}, {"scrambled": "р с а е т с", "answer": "сестра́", "hint": "", "explanation": "The two copies of с go on either side of е. Then put т, р, and а in that order."}, {"scrambled": "н с и", "answer": "син", "hint": "", "explanation": "Start with с, put и in the middle, and finish with н."}]`)} instruction={"Use the five printed models on the Lesson tab in this order. Read winter, brother, tooth, sister and son. For each card, cover the model after reading it, put the letters in order and check your spelling."} />
 
-<Observe client:only='react' examples={JSON.parse(`["Д д", "З з", "Б б", "весна́", "ка́ва"]`)} prompt={"Open Check one row at a time. Compare both shapes in each pair and each letter in the two words."} instruction={"In the pair М м, the capital comes first. Write the capital and small shapes for Д in row 1, З in row 2, and Б in row 3. For row 4, read весна́ (spring). For row 5, read ка́ва (coffee). Cover each word after reading it and write it from memory. Use the recording on any row if you want a cue."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-d.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-z.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-b.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/word-spring.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-spring/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/word-coffee.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-drinks/"}}}]`)} />
+<Observe client:only='react' examples={JSON.parse(`["Д д", "З з", "Б б", "весна́", "ка́ва"]`)} prompt={"Open Check one row at a time. Compare both shapes in each pair and each letter in the two words. The marks in the two reading models show which part of the word to emphasise."} instruction={"In the letter pairs on the Lesson tab, the capital comes first. Write the capital and small shapes for Д in row 1, З in row 2, and Б in row 3. For rows 4 and 5, find the spring and coffee labels on the Lesson tab. Read each model, cover it and write its ordinary spelling here. Use the recordings as optional models."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-d.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-z.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-b.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/word-spring.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-spring/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/word-coffee.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-drinks/"}}}]`)} />
 
 <OddOneOut client:only='react' instruction={"Look from the first letter to the last in each label."} items={JSON.parse(`[{"words": ["зуб", "зима́", "брат"], "correct": 1, "explanation": "The two labels that contain б put it in different places. Point to it at the end of one label and at the start of the other. Then point to the first letter з in the label you chose.", "prompt": "Which label has no б anywhere?", "kind": "vocabulary", "option_why": ["The last letter in this label is б, so it contains the letter you are looking for.", "This label starts with з, and none of its four letters is б.", "The first letter in this label is б, so it contains the letter you are looking for."], "options_from": "words", "optionWhy": ["The last letter in this label is б, so it contains the letter you are looking for.", "This label starts with з, and none of its four letters is б.", "The first letter in this label is б, so it contains the letter you are looking for."]}]`)} />
 
