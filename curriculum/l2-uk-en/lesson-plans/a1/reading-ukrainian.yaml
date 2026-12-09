@@ -3,10 +3,11 @@ module: reading-ukrainian
 level: a1
 sequence: 2
 slug: reading-ukrainian
-version: '33.0'
+version: '34.0'
 title: Read more Ukrainian letters
 subtitle: Seven sets of letters and a reading recap
-focus: Read and write useful labels after hearing the next groups of letters.
+focus: Match capital and small letters, read short labels one syllable at a time, and read familiar
+  exchanges from print.
 objectives:
 - Hear, recognise and write the next twenty-one letters.
 - Read useful labels. Write them after hearing the model and compare your work.
@@ -17,17 +18,20 @@ prerequisites:
 - sounds-letters-and-hello
 register: neutral
 changelog:
-- 33.0 (2026-12-08) distinguishes workbook reading tasks, aligns the lesson jobs with the taught material, and
-  gives the primer syllable and familiar spoken farewell their separate roles.
-- 32.0 (2026-12-08) adds a primer model for the first new letter in lesson 3, scores the printed contrast in lesson 4,
-  gives the pointing word a pointing cue, restores three familiar greetings to print,
-  and removes the unpinned handwriting link.
-- 31.0 (2026-12-08) teaches vowel-beat counting before the recap and connects earlier spoken phrases to print.
-  Lessons 6 and 7 keep clip matching as warm-up, score sound-to-print choices, and check letter position in lesson 7.
+- '34.0 (2026-12-09), #8397: Move sound-to-print and imitation to guided practice, distinguish printed operations,
+  and return to the name exchange in the recap.'
+- 33.0 (2026-12-08) distinguishes workbook reading tasks, aligns the lesson jobs with the taught material,
+  and gives the primer syllable and familiar spoken farewell their separate roles.
+- 32.0 (2026-12-08) adds a primer model for the first new letter in lesson 3, scores the printed contrast
+  in lesson 4, gives the pointing word a pointing cue, restores three familiar greetings to print, and
+  removes the unpinned handwriting link.
+- 31.0 (2026-12-08) teaches vowel-beat counting before the recap and connects earlier spoken phrases to
+  print. Lessons 6 and 7 keep clip matching as warm-up, score sound-to-print choices, and check letter
+  position in lesson 7.
 - 30.0 (2026-12-08) pairs the five notebook rows with their credited recordings in lessons 2, 3, 5 and 7.
   Keeps the phone-label spelling behind Check during the recap dictation.
-- 29.0 (2026-12-08) puts the worked dictation and its check in one row and avoids unsourced articulation instructions.
-  Aligns the L2.6 and L2.7 listening options within each letter case.
+- 29.0 (2026-12-08) puts the worked dictation and its check in one row and avoids unsourced articulation
+  instructions. Aligns the L2.6 and L2.7 listening options within each letter case.
 - 28.0 (2026-12-07) binds in-place practice models and balances the recap's numeric alternatives.
 - 27.0 (2026-12-07) mixes the letter models in scored playback and delays notebook answer comparison.
 - '10.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only; no lesson
@@ -42,31 +46,31 @@ changelog:
 - '15.0 (2026-12-01): Pin the current source pack before independent review.'
 - '16.0 (2026-12-01): Check all four voice pairs in workbook practice, decode words with both new hushing letters,
   and give the inline checks answer keys.'
-- '17.0 (2026-12-01): Compare the two g-type consonants, recycle the surname reply, and practise handwritten badges
-  from the admitted name and letter models.'
+- '17.0 (2026-12-01): Compare the two g-type consonants, recycle the surname reply, and practise handwritten
+  badges from the admitted name and letter models.'
 - '18.0 (2026-12-01): Bind curated handwritten-alphabet video V-410 for cursive recognition, split cursive recognition
   and own-name writing into lesson 5, ground the g-type contrast in audio models with a picture-and-audio inline
   check, add incidental W-173 for extra f letter decoding, and align recap instructions with the capitalisation
   criterion.'
-- '19.0 (2026-12-01): Repair Contract 1 REVISE findings F-01..F-06: move the flag label (W-194) out of L1 a1 g/zh/sh
-  letter match into picture reading, scope S-402 in L5/L6 to copying and checking a reference-provided or standard
-  Ukrainian name spelling without ad-hoc sound mapping, classify the T-407 poetess pen name as a literary pseudonym
-  (Pravopys 146) contrasting with the lowercase nationality noun (W-199), restrict T-405 to the Kyiv city-versus-adjective
-  pair, make L4 a1 test capitalisation directly via paired case options, and add an aloud pronunciation criterion
-  for G-a1-022..024 to L6 recap.'
+- '19.0 (2026-12-01): Repair Contract 1 REVISE findings F-01..F-06: move the flag label (W-194) out of L1 a1
+  g/zh/sh letter match into picture reading, scope S-402 in L5/L6 to copying and checking a reference-provided
+  or standard Ukrainian name spelling without ad-hoc sound mapping, classify the T-407 poetess pen name as a
+  literary pseudonym (Pravopys 146) contrasting with the lowercase nationality noun (W-199), restrict T-405
+  to the Kyiv city-versus-adjective pair, make L4 a1 test capitalisation directly via paired case options, and
+  add an aloud pronunciation criterion for G-a1-022..024 to L6 recap.'
 - '20.0 (2026-12-01): Repair Contract 1 REVISE findings F-01..F-03 and Class (a)/(b) census items: require L4
   a1 and L6 recap capitalisation targets to appear strictly after the caption first word (Pravopys 2019 s. 45)
   and exclude literary pseudonym contexts (F-01); bind T-412 (Lytvynova grade 6 s0102) for lowercase -sk- derived
-  adjectives (W-310, W-311) in L4 s1, L4 a1, L4 a3 and L6 recap instead of citing W-311 as a rule authority (F-02);
-  bind T-413 (Avramenko grade 5 s0094) to print the g-initial common nouns lowercase in L1 a2 learner_reads (F-03)
-  and L1 s1.'
+  adjectives (W-310, W-311) in L4 s1, L4 a1, L4 a3 and L6 recap instead of citing W-311 as a rule authority
+  (F-02); bind T-413 (Avramenko grade 5 s0094) to print the g-initial common nouns lowercase in L1 a2 learner_reads
+  (F-03) and L1 s1.'
 - '21.0 (2026-12-02): Repair Contract 1 REVISE findings F-1..F-3: remove misattributed Pravopys section citation
-  from T-412 in L4 s1/a1/a3 and L6 s1 (F-1); add supported copying and self-checking of a supplied person''s first
-  name and surname from T-407/T-410 alongside own-name writing in L5 s3/a3 and L6 recap criteria to fulfil S-402
-  in full (F-2); move free personal-name writing out of scored L5 match-up a2 and quiz a4 into unscored inline
-  observe step s3/a3 so scored activities keep closed answer sets (F-3).'
-- '22.0 (2026-12-02): Use the sourced country label for the voiceless affricate and remove W-259 from print and
-  recycling.'
+  from T-412 in L4 s1/a1/a3 and L6 s1 (F-1); add supported copying and self-checking of a supplied person''s
+  first name and surname from T-407/T-410 alongside own-name writing in L5 s3/a3 and L6 recap criteria to fulfil
+  S-402 in full (F-2); move free personal-name writing out of scored L5 match-up a2 and quiz a4 into unscored
+  inline observe step s3/a3 so scored activities keep closed answer sets (F-3).'
+- '22.0 (2026-12-02): Use the sourced country label for the voiceless affricate and remove W-259 from print
+  and recycling.'
 - '23.0 (2026-12-02): Record the sound change in English for the plan changelog.'
 - '24.0 (2026-12-02): Defer W-188 until its stress is reviewed. Introduce the printed journalist label and surname
   reply after teaching their last new letters.'
@@ -96,25 +100,21 @@ lessons:
       sounds: []
     grammar: []
     vocabulary:
-      core:
+      core: []
+      incidental:
       - lemma: рука
         evidence: W-084
-        forms:
-        - noun:inanim:f:v_naz
       - lemma: кава
         evidence: W-151
-        forms:
-        - noun:inanim:f:v_naz
-      incidental: []
-      recycled: &id002
+      recycled:
       - W-081
       - W-101
       - W-323
   steps:
   - id: s1
     kind: teach
-    teach: Use the open vowel in the hand label and contrast the two consonants using the exact alphabet
-      clips.
+    teach: Play the three credited letter models. Name each sound while pointing to its capital and small
+      shapes. Trace each pair, then match the printed small shape to its capital.
     introduces:
       letters: *id001
       grammar: []
@@ -133,18 +133,21 @@ lessons:
   - id: s2
     kind: teach
     teach: 'Play the whole-word models and display only words the learner can now decode. Make one worked blend
-      with the first new label. Give the learner a supported read-aloud attempt. Use the two credited family-label recordings
-      in one worked hear–write–read set. Play each clip in its own row with neutral directions. Have the learner write
-      each familiar label and read it back, then use Check to reveal each on-page model.'
+      with the first new label. Give the learner a supported read-aloud attempt. Use the two credited family-label
+      recordings in one worked hear–write–read set. Play each clip in its own row with neutral directions. Have
+      the learner write each familiar label and read it back, then use Check to reveal each on-page model. Keep
+      the English meaning beside each new reading example. Use the same whole word in the blend and its short
+      label card.'
     introduces:
       letters: []
       grammar: []
-      vocabulary:
-      - W-084
-      - W-151
+      vocabulary: []
     uses:
       grammar: []
-      vocabulary: *id002
+      vocabulary:
+      - W-081
+      - W-101
+      - W-323
     evidence:
     - V-471
     - V-472
@@ -159,7 +162,6 @@ lessons:
   - a2
   - a3
   - a4
-  - a5
   activities:
   - id: a1
     type: observe
@@ -176,153 +178,70 @@ lessons:
     - W-151
     learner_reads: []
   - id: a2
-    type: quiz
+    type: observe
     placement: workbook
-    focus: Five sound-first questions in the declared order. For the first three ask which capital the
-      recording models. For the last two ask which small form it models. Keep the same stem and same three
-      alternatives within each group. Model the letter name and the accompanying example in the teaching
-      step. Use a short shape cue only in feedback. Clip duration and credit must be the same across the
-      answer pool.
+    focus: For each optional recording, point to the matching capital among the three taught letters. On
+      the final two rows, point to the matching small letter. Open Check to compare the letter and sample
+      word. The clips and the five matches are guided.
     targets: []
     learner_reads: []
-    item_kinds:
-    - kind: listening
-      options_from: letters
-      target_record: Р
-      host:
+    practice:
+    - host:
         kind: video
         ref: V-451
-      option_records:
-      - У
-      - Р
-      - В
-    - kind: listening
-      options_from: letters
-      target_record: У
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-450
-      option_records:
-      - У
-      - Р
-      - В
-    - kind: listening
-      options_from: letters
-      target_record: В
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-452
-      option_records:
-      - У
-      - Р
-      - В
-    - kind: listening
-      options_from: letters
-      target_record: р
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-451
-      option_records:
-      - у
-      - р
-      - в
-    - kind: listening
-      options_from: letters
-      target_record: у
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-450
-      option_records:
-      - у
-      - р
-      - в
+      guided: true
   - id: a3
-    type: quiz
+    type: anagram
     placement: workbook
-    focus: Five printed label choices with different English situations. Use the planned key order, bind the
-      answer to the visible object or role in the scene, and give the key after selection. Include a short
-      reading cue that distinguishes the correct label.
+    focus: Put the printed letters of two labels in order from the corresponding worked cards. Cover the
+      worked label while arranging the letters. Compare the completed order in Check. Keep the English
+      meanings visible.
     targets:
     - W-084
     - W-151
-    - W-081
-    - W-101
-    - W-323
     learner_reads: []
-    item_kinds:
-    - kind: vocabulary
-      options_from: words
-      target_record: W-084
-      option_records:
-      - W-084
-      - W-081
-      - W-323
-    - kind: vocabulary
-      options_from: words
-      target_record: W-151
-      option_records:
-      - W-101
-      - W-151
-      - W-084
-    - kind: vocabulary
-      options_from: words
-      target_record: W-081
-      option_records:
-      - W-323
-      - W-151
-      - W-081
-    - kind: vocabulary
-      options_from: words
-      target_record: W-101
-      option_records:
-      - W-101
-      - W-084
-      - W-081
-    - kind: vocabulary
-      options_from: words
-      target_record: W-323
-      option_records:
-      - W-151
-      - W-323
-      - W-101
   - id: a4
     type: observe
     placement: workbook
-    focus: Play each of the three letter clips in the declared order. Write the capital and small forms as a pair,
-      then open Check to compare. Keep the two forms together only in that row's Check. The preceding quiz keeps
-      its own order. For whole-word spelling, use the separate Lesson-tab practice.
+    focus: Use the printed model for the first capital and small pair. Write another pair from the printed
+      clue. Open Check to compare both shapes. Play the corresponding clips if you want to hear each
+      letter name.
     targets: []
     learner_reads: []
     practice:
     - host:
         kind: video
         ref: V-452
+      guided: true
     - host:
         kind: video
         ref: V-451
+      guided: true
     - host:
         kind: video
         ref: V-450
-  - id: a5
-    type: observe
-    placement: workbook
-    focus: Play one numbered recording at a time. Echo the whole word and compare your sounds with its player. Offer
-      a device voice recorder as optional.
-    targets:
-    - W-084
-    - W-151
-    learner_reads: []
-    practice:
-    - host:
-        kind: video
-        ref: V-471
-    - host:
-        kind: video
-        ref: V-472
+      guided: true
   - id: a6
     type: observe
     placement: inline
-    focus: Play the two credited familiar-label models. Have the learner write and read back each word before revealing its spelling on Check.
+    focus: Play the two credited familiar-label models. Have the learner write and read back each word
+      before revealing its spelling on Check.
     targets:
     - W-101
     - W-081
@@ -331,9 +250,11 @@ lessons:
     - host:
         kind: video
         ref: V-492
+      guided: true
     - host:
         kind: video
         ref: V-491
+      guided: true
   videos:
   - evidence: V-450
     use: Provide the recorded sound or word model beside its first exercise.
@@ -371,29 +292,26 @@ lessons:
       sounds: []
     grammar: []
     vocabulary:
-      core:
+      core: []
+      incidental:
+      - lemma: рука
+        evidence: W-084
+      - lemma: кава
+        evidence: W-151
       - lemma: весна
         evidence: W-160
-        forms:
-        - noun:inanim:f:v_naz
       - lemma: син
         evidence: W-158
-        forms:
-        - noun:anim:m:v_naz
       - lemma: сестра
         evidence: W-206
-        forms:
-        - noun:anim:f:v_naz
-      incidental: []
       recycled:
-      - W-084
-      - W-151
       - W-081
       - W-323
   steps:
   - id: s1
     kind: teach
-    teach: Model a short single-beat family label, then show how the new vowel and consonants appear in longer labels.
+    teach: Model a short single-beat family label, then show how the new vowel and consonants appear in
+      longer labels.
     introduces:
       letters:
       - Е
@@ -414,22 +332,17 @@ lessons:
     needs: []
   - id: s2
     kind: teach
-    teach: Play the whole-word models after teaching their letters. Show that each vowel sound makes one syllable.
-      Hear and tap one beat in the son label and two in the spring label. Point to the matching vowels in the printed
-      words before the learner taps the beats and reads each word aloud. Then connect the words to spelling from
-      audio.
+    teach: Play the whole-word models after teaching their letters. Show that each vowel sound makes one
+      syllable. Hear and tap one beat in the son label and two in the spring label. Point to the matching
+      vowels in the printed words before the learner taps the beats and reads each word aloud. Then
+      connect the words to spelling from audio. Keep the English meaning beside each new reading example.
     introduces:
       letters: []
       grammar: []
-      vocabulary:
-      - W-160
-      - W-158
-      - W-206
+      vocabulary: []
     uses:
       grammar: []
       vocabulary:
-      - W-084
-      - W-151
       - W-081
       - W-323
     evidence:
@@ -459,8 +372,8 @@ lessons:
   - id: a0
     type: observe
     placement: inline
-    focus: Hear the son and spring models. Tap once per vowel sound, then point to the printed vowel for each tap.
-      Read both labels aloud.
+    focus: Hear the son and spring models. Tap once per vowel sound, then point to the printed vowel for
+      each tap. Read both labels aloud.
     targets:
     - W-158
     - W-160
@@ -475,72 +388,42 @@ lessons:
         ref: V-474
       guided: true
   - id: a2
-    type: quiz
+    type: observe
     placement: workbook
-    focus: Five sound-first questions in the declared order. For the first three ask which capital the
-      recording models. For the last two ask which small form it models. Keep the same stem and same three
-      alternatives within each group. Model the letter name and the accompanying example in the teaching
-      step. Use a short shape cue only in feedback. Clip duration and credit must be the same across the
-      answer pool.
+    focus: For each optional recording, point to the matching capital among the three taught letters. On
+      the final two rows, point to the matching small letter. Open Check to compare the letter and sample
+      word. The clips and the five matches are guided.
     targets: []
     learner_reads: []
-    item_kinds:
-    - kind: listening
-      options_from: letters
-      target_record: С
-      host:
+    practice:
+    - host:
         kind: video
         ref: V-455
-      option_records:
-      - Е
-      - Н
-      - С
-    - kind: listening
-      options_from: letters
-      target_record: Е
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-453
-      option_records:
-      - Е
-      - Н
-      - С
-    - kind: listening
-      options_from: letters
-      target_record: Н
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-454
-      option_records:
-      - Е
-      - Н
-      - С
-    - kind: listening
-      options_from: letters
-      target_record: н
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-454
-      option_records:
-      - е
-      - н
-      - с
-    - kind: listening
-      options_from: letters
-      target_record: е
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-453
-      option_records:
-      - е
-      - н
-      - с
+      guided: true
   - id: a3
     type: quiz
     placement: workbook
-    focus: Five printed label choices with different English situations. Use the planned key order, bind the
-      answer to the visible object or role in the scene, and give the key after selection. Include a short
-      reading cue that distinguishes the correct label.
+    focus: Five printed label choices with different English situations. Use the planned key order, bind
+      the answer to the visible object or role in the scene, and give the key after selection. Include a
+      short reading cue that distinguishes the correct label. Supply a short printed reference card with
+      English meanings for the model labels. Use the item to check recognition of the complete printed
+      form.
     targets:
     - W-160
     - W-158
@@ -587,10 +470,9 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Play each of the three letter clips in the declared order. Write the capital and small forms as a pair,
-      then open Check to compare. Keep the two forms together only in that row's Check. The preceding quiz keeps
-      its own order. In the final two rows, listen to each on-row recording and write the word before Check. Keep
-      the tested spellings out of any visible workbook text, option list and player title.
+    focus: Use the printed model for the first capital and small pair. Write another pair from the printed
+      clue. Open Check to compare both shapes. Play the corresponding clips if you want to hear each
+      letter name.
     targets:
     - W-323
     - W-081
@@ -599,24 +481,29 @@ lessons:
     - host:
         kind: video
         ref: V-453
+      guided: true
     - host:
         kind: video
         ref: V-455
+      guided: true
     - host:
         kind: video
         ref: V-454
+      guided: true
     - host:
         kind: video
         ref: V-493
+      guided: true
     - host:
         kind: video
         ref: V-491
+      guided: true
   - id: a5
     type: quiz
     placement: workbook
-    focus: Count the syllable beats in each of two printed labels. Cover the worked model and use the vowels
-      in the label to decide. Offer the same choices of one or two beats for each word. After the answer, show
-      how the vowels mark the beats. Give the spring label first and the son label second.
+    focus: Count the syllable beats in each of two printed labels. Cover the worked model and use the
+      vowels in the label to decide. Offer the same choices of one or two beats for each word. After the
+      answer, show how the vowels mark the beats. Give the spring label first and the son label second.
     targets:
     - W-160
     - W-158
@@ -671,25 +558,23 @@ lessons:
       sounds: []
     grammar: []
     vocabulary:
-      core:
+      core: []
+      incidental:
+      - lemma: кава
+        evidence: W-151
+      - lemma: весна
+        evidence: W-160
+      - lemma: син
+        evidence: W-158
+      - lemma: сестра
+        evidence: W-206
       - lemma: зима
         evidence: W-104
-        forms:
-        - noun:inanim:f:v_naz
       - lemma: брат
         evidence: W-239
-        forms:
-        - noun:anim:m:v_naz
       - lemma: зуб
         evidence: W-118
-        forms:
-        - noun:inanim:m:v_naz
-      incidental: []
-      recycled:
-      - W-206
-      - W-158
-      - W-151
-      - W-160
+      recycled: []
   steps:
   - id: s1
     kind: teach
@@ -717,24 +602,18 @@ lessons:
     needs: []
   - id: s2
     kind: teach
-    teach: Play the whole-word models and display only words the learner can now decode. Use only the excerpt of
-      the word in the tooth model. Let learners find Б at the end of the tooth label and at the start of the
-      brother label, and З at the start of the winter label. Make one worked blend with the first new label.
-      Give the learner a supported read-aloud attempt, then connect it to spelling from audio.
+    teach: Play the whole-word models and display only words the learner can now decode. Use only the
+      excerpt of the word in the tooth model. Let learners find Б at the end of the tooth label and at the
+      start of the brother label, and З at the start of the winter label. Make one worked blend with the
+      first new label. Give the learner a supported read-aloud attempt, then connect it to spelling from
+      audio. Keep the English meaning beside each new reading example.
     introduces:
       letters: []
       grammar: []
-      vocabulary:
-      - W-104
-      - W-239
-      - W-118
+      vocabulary: []
     uses:
       grammar: []
-      vocabulary:
-      - W-206
-      - W-158
-      - W-151
-      - W-160
+      vocabulary: []
     evidence:
     - V-478
     - V-477
@@ -770,72 +649,42 @@ lessons:
     - W-239
     learner_reads: []
   - id: a2
-    type: quiz
+    type: observe
     placement: workbook
-    focus: Five sound-first questions in the declared order. For the first three ask which capital the
-      recording models. For the last two ask which small form it models. Keep the same stem and same three
-      alternatives within each group. Model the letter name and the accompanying example in the teaching
-      step. Use a short shape cue only in feedback. Clip duration and credit must be the same across the
-      answer pool.
+    focus: For each optional recording, point to the matching capital among the three taught letters. On
+      the final two rows, point to the matching small letter. Open Check to compare the letter and sample
+      word. The clips and the five matches are guided.
     targets: []
     learner_reads: []
-    item_kinds:
-    - kind: listening
-      options_from: letters
-      target_record: Б
-      host:
+    practice:
+    - host:
         kind: video
         ref: V-457
-      option_records:
-      - Д
-      - Б
-      - З
-    - kind: listening
-      options_from: letters
-      target_record: З
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-458
-      option_records:
-      - Д
-      - Б
-      - З
-    - kind: listening
-      options_from: letters
-      target_record: Д
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-456
-      option_records:
-      - Д
-      - Б
-      - З
-    - kind: listening
-      options_from: letters
-      target_record: б
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-457
-      option_records:
-      - д
-      - б
-      - з
-    - kind: listening
-      options_from: letters
-      target_record: д
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-456
-      option_records:
-      - д
-      - б
-      - з
+      guided: true
   - id: a3
     type: quiz
     placement: workbook
-    focus: Five printed label choices with different English situations. Use the planned key order, bind the
-      answer to the visible object or role in the scene, and give the key after selection. Include a short
-      reading cue that distinguishes the correct label.
+    focus: Five printed label choices with different English situations. Use the planned key order, bind
+      the answer to the visible object or role in the scene, and give the key after selection. Include a
+      short reading cue that distinguishes the correct label. Supply a short printed reference card with
+      English meanings for the model labels. Use the item to check recognition of the complete printed
+      form.
     targets:
     - W-104
     - W-239
@@ -882,10 +731,9 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Play each of the three letter clips in the declared order. Write the capital and small forms as a pair,
-      then open Check to compare. Keep the two forms together only in that row's Check. The preceding quiz keeps
-      its own order. In the final two rows, listen to each on-row recording and write the word before Check. Keep
-      the tested spellings out of any visible workbook text, option list and player title.
+    focus: Use the printed model for the first capital and small pair. Write another pair from the printed
+      clue. Open Check to compare both shapes. Play the corresponding clips if you want to hear each
+      letter name.
     targets:
     - W-160
     - W-151
@@ -894,24 +742,29 @@ lessons:
     - host:
         kind: video
         ref: V-456
+      guided: true
     - host:
         kind: video
         ref: V-458
+      guided: true
     - host:
         kind: video
         ref: V-457
+      guided: true
     - host:
         kind: video
         ref: V-474
+      guided: true
     - host:
         kind: video
         ref: V-472
+      guided: true
   - id: a5
     type: odd-one-out
     placement: workbook
-    focus: Show the three printed labels for winter, tooth and brother. Ask which one has no б. After
-      the answer, locate б at the end of one label and the beginning of the other, and find the initial з
-      in the label without б.
+    focus: Show the three printed labels for winter, tooth and brother. Ask which one has no б. After the
+      answer, locate б at the end of one label and the beginning of the other, and find the initial з in
+      the label without б.
     targets:
     - W-104
     learner_reads: []
@@ -964,28 +817,31 @@ lessons:
       sounds: []
     grammar: []
     vocabulary:
-      core:
-      - lemma: хліб
-        evidence: W-110
-        forms:
-        - noun:inanim:m:v_naz
+      core: []
       incidental:
       - lemma: гарбуз
         evidence: W-106
       - lemma: ґава
         evidence: W-107
+      - lemma: кава
+        evidence: W-151
+      - lemma: сестра
+        evidence: W-206
+      - lemma: зима
+        evidence: W-104
+      - lemma: зуб
+        evidence: W-118
+      - lemma: хліб
+        evidence: W-110
       recycled:
-      - W-104
-      - W-151
       - W-323
-      - W-118
-      - W-206
   steps:
   - id: s1
     kind: teach
-    teach: Play the three consonants before showing their shapes. Ground the bread label in the primer's Х model.
-      Use the pumpkin label once to show the initial sound. Show the difference between the familiar coffee label
-      and the crow example through the sounds and written forms. Give the crow and pumpkin meanings with the models.
+    teach: Play the three consonants before showing their shapes. Ground the bread label in the primer's Х
+      model. Use the pumpkin label once to show the initial sound. Show the difference between the
+      familiar coffee label and the crow example through the sounds and written forms. Give the crow and
+      pumpkin meanings with the models.
     introduces:
       letters:
       - Г
@@ -1012,21 +868,17 @@ lessons:
     needs: []
   - id: s2
     kind: teach
-    teach: Read the bread label one beat at a time, then blend it and read it aloud. Use the familiar coffee label
-      for a second supported reading. Compare the printed labels with the matching recordings after the first attempt.
+    teach: Read the bread label one beat at a time, then blend it and read it aloud. Use the familiar
+      coffee label for a second supported reading. Compare the printed labels with the matching recordings
+      after the first attempt. Keep the English meaning beside each new reading example.
     introduces:
       letters: []
       grammar: []
-      vocabulary:
-      - W-110
+      vocabulary: []
     uses:
       grammar: []
       vocabulary:
-      - W-104
-      - W-151
       - W-323
-      - W-118
-      - W-206
     evidence:
     - V-481
     - V-478
@@ -1068,71 +920,41 @@ lessons:
         ref: V-472
       guided: true
   - id: a2
-    type: quiz
+    type: observe
     placement: workbook
-    focus: Five sound-first questions in the declared order. For the first three ask which capital the
-      recording models. For the last two ask which small form it models. Keep the same stem and same three
-      alternatives within each group. Model the letter name and the accompanying example in the teaching
-      step. Use a short shape cue only in feedback. Clip duration and credit must be the same across the
-      answer pool.
+    focus: For each optional recording, point to the matching capital among the three taught letters. On
+      the final two rows, point to the matching small letter. Open Check to compare the letter and sample
+      word. The clips and the five matches are guided.
     targets: []
     learner_reads: []
-    item_kinds:
-    - kind: listening
-      options_from: letters
-      target_record: Ґ
-      host:
+    practice:
+    - host:
         kind: video
         ref: V-460
-      option_records:
-      - Г
-      - Ґ
-      - Х
-    - kind: listening
-      options_from: letters
-      target_record: Г
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-459
-      option_records:
-      - Г
-      - Ґ
-      - Х
-    - kind: listening
-      options_from: letters
-      target_record: Х
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-461
-      option_records:
-      - Г
-      - Ґ
-      - Х
-    - kind: listening
-      options_from: letters
-      target_record: ґ
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-460
-      option_records:
-      - г
-      - ґ
-      - х
-    - kind: listening
-      options_from: letters
-      target_record: г
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-459
-      option_records:
-      - г
-      - ґ
-      - х
+      guided: true
   - id: a3
     type: quiz
     placement: workbook
-    focus: 'Choose one printed label for each distinct cue in order: a bread basket, a winter photo, a cup of coffee
-      and a milk carton. Give the key and its reading cue after each choice.'
+    focus: 'Choose one printed label for each distinct cue in order: a bread basket, a winter photo, a cup of
+      coffee and a milk carton. Give the key and its reading cue after each choice. Supply a short printed reference
+      card with English meanings for the model labels. Use the item to check recognition of the complete printed
+      form.'
     targets:
     - W-110
     - W-104
@@ -1171,10 +993,9 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Play each of the three letter clips in the declared order. Write the capital and small forms as a pair,
-      then open Check to compare. Keep the two forms together only in that row's Check. The preceding quiz keeps
-      its own order. In the final two rows, listen to each on-row recording and write the word before Check. Keep
-      the tested spellings out of any visible workbook text, option list and player title.
+    focus: Use the printed model for the first capital and small pair. Write another pair from the printed
+      clue. Open Check to compare both shapes. Play the corresponding clips if you want to hear each
+      letter name.
     targets:
     - W-206
     - W-118
@@ -1183,23 +1004,28 @@ lessons:
     - host:
         kind: video
         ref: V-461
+      guided: true
     - host:
         kind: video
         ref: V-460
+      guided: true
     - host:
         kind: video
         ref: V-459
+      guided: true
     - host:
         kind: video
         ref: V-475
+      guided: true
     - host:
         kind: video
         ref: V-476
+      guided: true
   - id: a5
     type: observe
     placement: workbook
-    focus: Read the winter and milk labels from print and listen to check each pronunciation.
-      Find the stronger beat as you compare.
+    focus: Read the winter and milk labels from print. Point to each printed vowel in order. Play either
+      recording to compare the full pronunciation.
     targets:
     - W-104
     - W-323
@@ -1216,9 +1042,9 @@ lessons:
   - id: a7
     type: quiz
     placement: workbook
-    focus: Show the coffee spelling as a reference and the crow spelling with its first letter blank.
-      Ask which capital letter has the small-letter form that completes the crow spelling. Give both meanings
-      before the answer. Compare the complete printed words and their sounds after the choice.
+    focus: A label for the crow has the wrong first letter. Show the coffee spelling as a reference and
+      present the crow label with the first letter to be repaired. Give both meanings. Choose the capital
+      whose small form repairs the crow label. Show the two complete words after the choice.
     targets: []
     learner_reads:
     - ref: T-035
@@ -1277,29 +1103,28 @@ lessons:
     grammar: []
     vocabulary:
       core:
-      - lemma: телефон
-        evidence: W-207
-        forms:
-        - noun:inanim:m:v_naz
-      - lemma: книжка
-        evidence: W-204
-        forms:
-        - noun:inanim:f:v_naz
       - lemma: це
         evidence: W-286
         forms:
         - noun:inanim:n:v_naz:pron:dem
-      incidental: []
+      incidental:
+      - lemma: зима
+        evidence: W-104
+      - lemma: зуб
+        evidence: W-118
+      - lemma: хліб
+        evidence: W-110
+      - lemma: телефон
+        evidence: W-207
+      - lemma: книжка
+        evidence: W-204
       recycled:
-      - W-110
-      - W-118
-      - W-104
       - W-101
   steps:
   - id: s1
     kind: teach
-    teach: Match each of the three recordings to print, then read the phone and book labels and a short pointing
-      word.
+    teach: Show each capital and small letter pair. Point to a shape as its credited recording plays and
+      trace it. Use the next step for the first blended reading of the three labels.
     introduces:
       letters:
       - Ф
@@ -1320,21 +1145,18 @@ lessons:
     needs: []
   - id: s2
     kind: teach
-    teach: Play the whole-word models and display only words the learner can now decode. Make one worked blend with
-      the first new label. Give the learner a supported read-aloud attempt, then connect it to spelling from audio.
+    teach: Start with the familiar part of the phone label, then add the new letter and blend the complete
+      printed word. Work a second reading with the book label, then show the short pointing word beside an
+      object. Read the three labels from print. Replay the exact credited clips as optional models. Keep
+      the English meaning beside each new reading example.
     introduces:
       letters: []
       grammar: []
       vocabulary:
-      - W-207
-      - W-204
       - W-286
     uses:
       grammar: []
       vocabulary:
-      - W-110
-      - W-118
-      - W-104
       - W-101
     evidence:
     - V-482
@@ -1351,7 +1173,6 @@ lessons:
   - a2
   - a3
   - a4
-  - a5
   activities:
   - id: a1
     type: observe
@@ -1368,123 +1189,51 @@ lessons:
     - W-204
     learner_reads: []
   - id: a2
-    type: quiz
+    type: observe
     placement: workbook
-    focus: Five sound-first questions in the declared order. For the first three ask which capital the
-      recording models. For the last two ask which small form it models. Keep the same stem and same three
-      alternatives within each group. Model the letter name and the accompanying example in the teaching
-      step. Use a short shape cue only in feedback. Clip duration and credit must be the same across the
-      answer pool.
+    focus: For each optional recording, point to the matching capital among the three taught letters. On
+      the final two rows, point to the matching small letter. Open Check to compare the letter and sample
+      word. The clips and the five matches are guided.
     targets: []
     learner_reads: []
-    item_kinds:
-    - kind: listening
-      options_from: letters
-      target_record: Ж
-      host:
+    practice:
+    - host:
         kind: video
         ref: V-464
-      option_records:
-      - Ф
-      - Ц
-      - Ж
-    - kind: listening
-      options_from: letters
-      target_record: Ф
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-462
-      option_records:
-      - Ф
-      - Ц
-      - Ж
-    - kind: listening
-      options_from: letters
-      target_record: Ц
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-463
-      option_records:
-      - Ф
-      - Ц
-      - Ж
-    - kind: listening
-      options_from: letters
-      target_record: ц
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-463
-      option_records:
-      - ф
-      - ц
-      - ж
-    - kind: listening
-      options_from: letters
-      target_record: ф
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-462
-      option_records:
-      - ф
-      - ц
-      - ж
+      guided: true
   - id: a3
-    type: quiz
+    type: match-up
     placement: workbook
-    focus: Choose the printed word that fits each English situation in the planned key order. In item three,
-      show a speaker pointing to a nearby object and ask which written word means "this" as they point.
-      In the other items, choose the label for the visible object. Give the key and a short reading cue
-      after each answer.
+    focus: Match the printed phone label and book label to two object cards. For the third card show
+      someone pointing to a nearby object and match the written pointing word. Supply the short meaning
+      cues before Check.
     targets:
     - W-207
     - W-204
     - W-286
-    - W-110
-    - W-118
     learner_reads: []
-    item_kinds:
-    - kind: vocabulary
-      options_from: words
-      target_record: W-207
-      option_records:
-      - W-207
-      - W-286
-      - W-118
-    - kind: vocabulary
-      options_from: words
-      target_record: W-204
-      option_records:
-      - W-110
-      - W-204
-      - W-207
-    - kind: vocabulary
-      options_from: words
-      target_record: W-286
-      option_records:
-      - W-118
-      - W-204
-      - W-286
-    - kind: vocabulary
-      options_from: words
-      target_record: W-110
-      option_records:
-      - W-110
-      - W-207
-      - W-286
-    - kind: vocabulary
-      options_from: words
-      target_record: W-118
-      option_records:
-      - W-204
-      - W-118
-      - W-110
   - id: a4
     type: observe
     placement: workbook
-    focus: Play each of the three letter clips in the declared order. Write the capital and small forms as a pair,
-      then open Check to compare. Keep the two forms together only in that row's Check. The preceding quiz keeps
-      its own order. In the final two rows, listen to each on-row recording and write the word before Check. Keep
-      the tested spellings out of any visible workbook text, option list and player title.
+    focus: Use the printed model for the first capital and small pair. Write another pair from the printed
+      clue. Open Check to compare both shapes. Play the corresponding clips if you want to hear each
+      letter name.
     targets:
     - W-101
     - W-104
@@ -1493,34 +1242,23 @@ lessons:
     - host:
         kind: video
         ref: V-463
+      guided: true
     - host:
         kind: video
         ref: V-464
+      guided: true
     - host:
         kind: video
         ref: V-462
+      guided: true
     - host:
         kind: video
         ref: V-492
+      guided: true
     - host:
         kind: video
         ref: V-478
-  - id: a5
-    type: observe
-    placement: workbook
-    focus: Play one numbered recording at a time. Echo the whole word and compare your sounds with its player. Offer
-      a device voice recorder as optional.
-    targets:
-    - W-207
-    - W-204
-    learner_reads: []
-    practice:
-    - host:
-        kind: video
-        ref: V-482
-    - host:
-        kind: video
-        ref: V-484
+      guided: true
   videos:
   - evidence: V-462
     use: Provide the recorded sound or word model beside its first exercise.
@@ -1562,30 +1300,28 @@ lessons:
       sounds: []
     grammar: []
     vocabulary:
-      core:
+      core: []
+      incidental:
+      - lemma: брат
+        evidence: W-239
+      - lemma: хліб
+        evidence: W-110
+      - lemma: телефон
+        evidence: W-207
+      - lemma: книжка
+        evidence: W-204
       - lemma: ручка
         evidence: W-221
-        forms:
-        - noun:inanim:f:v_naz
       - lemma: дошка
         evidence: W-257
-        forms:
-        - noun:inanim:f:v_naz
       - lemma: дощ
         evidence: W-130
-        forms:
-        - noun:inanim:m:v_naz
-      incidental: []
-      recycled:
-      - W-207
-      - W-204
-      - W-110
-      - W-239
+      recycled: []
   steps:
   - id: s1
     kind: teach
-    teach: Hear the sound in the pen and board labels and compare the end of the rain label with the sound in the
-      board label.
+    teach: Read each of the three capital and small letter pairs and trace them. Play the credited letter
+      models as optional examples. Use the next step to read the full pen, board and rain labels.
     introduces:
       letters:
       - Ч
@@ -1607,22 +1343,17 @@ lessons:
     needs: []
   - id: s2
     kind: teach
-    teach: Play the whole-word models and display only words the learner can now decode. Make one worked blend with
-      the first new label. Give the learner a supported read-aloud attempt, then connect it to spelling from audio.
+    teach: Play the whole-word models and display only words the learner can now decode. Make one worked
+      blend with the first new label. Give the learner a supported read-aloud attempt, then connect it to
+      spelling from audio. Keep the English meaning beside each new reading example. Work one contrast
+      inside the words and another at the end of the printed rain label.
     introduces:
       letters: []
       grammar: []
-      vocabulary:
-      - W-221
-      - W-257
-      - W-130
+      vocabulary: []
     uses:
       grammar: []
-      vocabulary:
-      - W-207
-      - W-204
-      - W-110
-      - W-239
+      vocabulary: []
     evidence:
     - V-485
     - V-486
@@ -1635,7 +1366,6 @@ lessons:
     - a0
     needs: []
   consolidation:
-  - a7
   - a2
   - a3
   - a4
@@ -1655,142 +1385,54 @@ lessons:
     - W-221
     - W-257
     learner_reads: []
-  - id: a7
+  - id: a2
     type: observe
     placement: workbook
-    focus: Listen to three numbered clips, then match each replay to its number before opening Check.
-      Keep the labels neutral, credit each recording and leave the warm-up unscored.
-    targets: []
+    focus: For the three optional word clips, try matching each to the printed pen, board or rain label,
+      then open Check. Use the final two optional clips to match a letter to its printed shape. Each row
+      is guided.
+    targets:
+    - W-257
+    - W-130
+    - W-221
     learner_reads: []
     practice:
-    - host: {kind: video, ref: V-465}
-    - host: {kind: video, ref: V-466}
-    - host: {kind: video, ref: V-467}
-    - host: {kind: video, ref: V-466}
-    - host: {kind: video, ref: V-467}
-    - host: {kind: video, ref: V-465}
-  - id: a2
-    type: quiz
-    placement: workbook
-    focus: Play one whole-word recording per question and ask which printed label it matches. Use the same three
-      unmarked spellings for all three recordings. Use neutral player labels and show which consonant to listen
-      for after the answer. Finish with the two recorded sounds and ask for their matching small letters.
-    targets:
-    - W-257
-    - W-130
-    - W-221
-    options:
-    - ручка
-    - дошка
-    - дощ
-    learner_reads: []
-    item_kinds:
-    - kind: listening
-      options_from: words
-      target_record: W-257
-      host:
+    - host:
         kind: video
         ref: V-486
-      option_records:
-      - W-221
-      - W-257
-      - W-130
-    - kind: listening
-      options_from: words
-      target_record: W-130
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-487
-      option_records:
-      - W-221
-      - W-257
-      - W-130
-    - kind: listening
-      options_from: words
-      target_record: W-221
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-485
-      option_records:
-      - W-221
-      - W-257
-      - W-130
-    - kind: listening
-      options_from: letters
-      target_record: ш
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-466
-      option_records:
-      - ч
-      - ш
-      - щ
-    - kind: listening
-      options_from: letters
-      target_record: ч
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-465
-      option_records:
-      - ч
-      - ш
-      - щ
+      guided: true
   - id: a3
-    type: quiz
+    type: anagram
     placement: workbook
-    focus: Five printed label choices with different English situations. Use the planned key order, bind the
-      answer to the visible object or role in the scene, and give the key after selection. Include a short
-      reading cue that distinguishes the correct label.
+    focus: Put the letters of the pen and board labels in order. Supply the English meaning and give the
+      same support as the worked reading example. Check the letter sequence after the learner completes
+      each label.
     targets:
     - W-221
     - W-257
-    - W-130
-    - W-207
-    - W-204
     learner_reads: []
-    item_kinds:
-    - kind: vocabulary
-      options_from: words
-      target_record: W-221
-      option_records:
-      - W-221
-      - W-130
-      - W-204
-    - kind: vocabulary
-      options_from: words
-      target_record: W-257
-      option_records:
-      - W-207
-      - W-257
-      - W-221
-    - kind: vocabulary
-      options_from: words
-      target_record: W-130
-      option_records:
-      - W-204
-      - W-257
-      - W-130
-    - kind: vocabulary
-      options_from: words
-      target_record: W-207
-      option_records:
-      - W-207
-      - W-221
-      - W-130
-    - kind: vocabulary
-      options_from: words
-      target_record: W-204
-      option_records:
-      - W-257
-      - W-204
-      - W-207
   - id: a4
     type: observe
     placement: workbook
-    focus: Play each of the three letter clips in the declared order. Write the capital and small forms as a pair,
-      then open Check to compare. Keep the two forms together only in that row's Check. The preceding quiz keeps
-      its own order. In the final two rows, listen to each on-row recording and write the word before Check. Keep
-      the tested spellings out of any visible workbook text, option list and player title.
+    focus: Use the printed model for the first capital and small pair. Write another pair from the printed
+      clue. Open Check to compare both shapes. Play the corresponding clips if you want to hear each
+      letter name.
     targets:
     - W-239
     - W-110
@@ -1799,23 +1441,28 @@ lessons:
     - host:
         kind: video
         ref: V-467
+      guided: true
     - host:
         kind: video
         ref: V-465
+      guided: true
     - host:
         kind: video
         ref: V-466
+      guided: true
     - host:
         kind: video
         ref: V-477
+      guided: true
     - host:
         kind: video
         ref: V-481
+      guided: true
   - id: a5
     type: observe
     placement: workbook
-    focus: Read the board and rain labels and point to the different consonant spellings. Say the board's middle
-      consonant and the rain label's final sound before replaying the two whole-word models.
+    focus: Read the board and rain labels and point to the different consonant spellings. Say the board's
+      middle consonant and the rain label's final sound before replaying the two whole-word models.
     targets:
     - W-257
     - W-130
@@ -1824,9 +1471,11 @@ lessons:
     - host:
         kind: video
         ref: V-486
+      guided: true
     - host:
         kind: video
         ref: V-487
+      guided: true
   videos:
   - evidence: V-465
     use: Provide the recorded sound or word model beside its first exercise.
@@ -1869,38 +1518,33 @@ lessons:
     grammar: []
     vocabulary:
       core:
-      - lemma: чай
-        evidence: W-109
-        forms:
-        - noun:inanim:m:v_naz
-      - lemma: рюкзак
-        evidence: W-211
-        forms:
-        - noun:inanim:m:v_naz
       - lemma: я
         evidence: W-001
         forms:
         - noun:anim:s:v_naz:pron:pers:1
-      incidental: []
+      incidental:
+      - lemma: книжка
+        evidence: W-204
+      - lemma: ручка
+        evidence: W-221
+      - lemma: дошка
+        evidence: W-257
+      - lemma: дощ
+        evidence: W-130
+      - lemma: чай
+        evidence: W-109
+      - lemma: рюкзак
+        evidence: W-211
       recycled:
-      - W-221
-      - W-130
       - W-074
       - W-326
       - W-327
-      - W-298
-      - W-296
-      - W-288
-      - W-289
-      - W-290
-      - W-204
-      - W-257
   steps:
   - id: s1
     kind: teach
-    teach: Use the pronoun, tea and backpack recordings and the printed models to locate the new letters at the
-      start, end and inside a word. Use the primer's Ю model to show the contrast between a word start and after
-      a consonant. Keep this explanation tied to the attested models.
+    teach: Use the pronoun, tea and backpack recordings and the printed models to locate the new letters
+      at the start, end and inside a word. Use the primer's Ю model to show the contrast between a word
+      start and after a consonant. Keep this explanation tied to the attested models.
     introduces:
       letters:
       - Й
@@ -1922,32 +1566,20 @@ lessons:
     needs: []
   - id: s2
     kind: teach
-    teach: Blend and read the tea and backpack labels. Then show the familiar hello, check-in, positive answer,
-      name question and name reply opening in print. Return to the familiar morning greeting, evening greeting,
-      and farewell in print too. The learner reads them aloud as short turns. Explain the roles in English as
-      needed. Keep the phrases whole and leave the daytime greeting with the soft sign for the next module.
+    teach: Blend and read the tea and backpack labels. Work one letter-position example for each. Read the
+      familiar greeting, check-in and positive answer as a whole exchange. Use the name exchange and
+      closing in the next lesson. Keep the English meaning beside each new reading example.
     introduces:
       letters: []
       grammar: []
       vocabulary:
-      - W-109
-      - W-211
       - W-001
     uses:
       grammar: []
       vocabulary:
-      - W-221
-      - W-130
       - W-074
       - W-326
       - W-327
-      - W-298
-      - W-296
-      - W-288
-      - W-289
-      - W-290
-      - W-204
-      - W-257
     evidence:
     - V-488
     - V-490
@@ -1961,12 +1593,10 @@ lessons:
     - a6
     needs: []
   consolidation:
-  - a7
   - a2
   - a8
   - a3
   - a4
-  - a5
   activities:
   - id: a1
     type: observe
@@ -1982,72 +1612,35 @@ lessons:
     - W-109
     - W-211
     learner_reads: []
-  - id: a7
+  - id: a2
     type: observe
     placement: workbook
-    focus: Listen to three numbered clips, then match each replay to its number before opening Check.
-      Keep the labels neutral, credit each recording and leave the warm-up unscored.
-    targets: []
-    learner_reads: []
-    practice:
-    - host: {kind: video, ref: V-468}
-    - host: {kind: video, ref: V-469}
-    - host: {kind: video, ref: V-470}
-    - host: {kind: video, ref: V-469}
-    - host: {kind: video, ref: V-468}
-    - host: {kind: video, ref: V-470}
-  - id: a2
-    type: quiz
-    placement: workbook
-    focus: Play one whole-word recording per question and ask which printed word it matches. Use the same three
-      unmarked spellings for all three recordings. Use neutral player labels and point out the target letter
-      in the correct spelling after the learner answers.
+    focus: Try matching each of the three optional word clips to the same small set of printed words used
+      in the model. Open Check to compare the placement of the letter. The sound-to-print match is guided.
     targets:
     - W-001
     - W-109
     - W-211
-    options:
-    - рюкзак
-    - я
-    - чай
     learner_reads: []
-    item_kinds:
-    - kind: listening
-      options_from: words
-      target_record: W-001
-      host:
+    practice:
+    - host:
         kind: video
         ref: V-489
-      option_records:
-      - W-211
-      - W-001
-      - W-109
-    - kind: listening
-      options_from: words
-      target_record: W-109
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-488
-      option_records:
-      - W-211
-      - W-001
-      - W-109
-    - kind: listening
-      options_from: words
-      target_record: W-211
-      host:
+      guided: true
+    - host:
         kind: video
         ref: V-490
-      option_records:
-      - W-211
-      - W-001
-      - W-109
+      guided: true
   - id: a8
     type: odd-one-out
     placement: workbook
     focus: Find the word whose new vowel letter comes right after a consonant. After Check, contrast its
-      position in the backpack label with the position at the start of the pronoun. Point out that the
-      tea label has a new consonant letter at the end.
+      position in the backpack label with the position at the start of the pronoun. Point out that the tea
+      label has a new consonant letter at the end.
     targets:
     - W-211
     learner_reads: []
@@ -2062,9 +1655,11 @@ lessons:
   - id: a3
     type: quiz
     placement: workbook
-    focus: Five printed label choices with different English situations. Use the planned key order, bind the answer
-      to the visible object or role in the scene, and give the key after selection. Include a short reading cue
-      that distinguishes the correct label.
+    focus: Five printed label choices with different English situations. Use the planned key order, bind
+      the answer to the visible object or role in the scene, and give the key after selection. Include a
+      short reading cue that distinguishes the correct label. Supply a short printed reference card with
+      English meanings for the model labels. Use the item to check recognition of the complete printed
+      form.
     targets:
     - W-109
     - W-211
@@ -2111,10 +1706,9 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Play each of the three letter clips in the declared order. Write the capital and small forms as a pair,
-      then open Check to compare. Keep the two forms together only in that row's Check. The preceding quiz keeps
-      its own order. In the final two rows, listen to each on-row recording and write the word before Check. Keep
-      the tested spellings out of any visible workbook text, option list and player title.
+    focus: Use the printed model for the first capital and small pair. Write another pair from the printed
+      clue. Open Check to compare both shapes. Play the corresponding clips if you want to hear each
+      letter name.
     targets:
     - W-257
     - W-204
@@ -2123,41 +1717,28 @@ lessons:
     - host:
         kind: video
         ref: V-470
+      guided: true
     - host:
         kind: video
         ref: V-469
+      guided: true
     - host:
         kind: video
         ref: V-468
+      guided: true
     - host:
         kind: video
         ref: V-486
+      guided: true
     - host:
         kind: video
         ref: V-484
-  - id: a5
-    type: observe
-    placement: workbook
-    focus: Play one numbered recording at a time. Echo the whole word and compare your sounds with its player. Offer
-      a device voice recorder as optional.
-    targets:
-    - W-109
-    - W-211
-    learner_reads: []
-    practice:
-    - host:
-        kind: video
-        ref: V-488
-    - host:
-        kind: video
-        ref: V-490
+      guided: true
   - id: a6
     type: observe
     placement: inline
-    focus: Read the familiar printed hello, question about how someone is and its reply as a short exchange. Then
-      read both turns of the name exchange and say a name after the reply opening. Read the morning greeting,
-      evening greeting and farewell as short lines to use at the matching points of the day or conversation.
-      Give the English meanings for checking. Present these three phrases in print for guided read-aloud.
+    focus: Read the greeting, check-in and reply as three complete lines. Point to the line that asks a
+      question. Open Check after reading the reply.
     targets:
     - W-074
     - W-326
@@ -2203,25 +1784,40 @@ lessons:
   slug: read-by-beats
   title: Hear the beats and read the word
   kind: recap
-  job: Use the reading routine to hear, write and read back a short set of familiar labels.
+  job: Read and complete a printed name exchange, and count syllables in familiar written labels.
   rationale: Consolidate the reading and writing routine using acquired letters and known labels.
   inventory:
     grammar: []
     vocabulary:
       core: []
-      incidental: []
+      incidental:
+      - lemma: кава
+        evidence: W-151
+      - lemma: весна
+        evidence: W-160
+      - lemma: брат
+        evidence: W-239
+      - lemma: хліб
+        evidence: W-110
+      - lemma: телефон
+        evidence: W-207
+      - lemma: ручка
+        evidence: W-221
+      - lemma: дощ
+        evidence: W-130
+      - lemma: чай
+        evidence: W-109
+      - lemma: рюкзак
+        evidence: W-211
       recycled:
       - W-323
-      - W-151
-      - W-160
-      - W-221
-      - W-130
-      - W-110
-      - W-207
       - W-286
-      - W-239
-      - W-109
-      - W-211
+      - W-074
+      - W-298
+      - W-296
+      - W-288
+      - W-289
+      - W-290
   steps:
   - id: s1
     kind: practice
@@ -2229,16 +1825,13 @@ lessons:
       grammar: []
       vocabulary:
       - W-323
-      - W-151
-      - W-160
-      - W-221
-      - W-130
-      - W-110
-      - W-207
       - W-286
-      - W-239
-      - W-109
-      - W-211
+      - W-074
+      - W-298
+      - W-296
+      - W-288
+      - W-289
+      - W-290
     evidence:
     - V-493
     - V-472
@@ -2258,19 +1851,22 @@ lessons:
     - a3
     - a4
     needs: []
+    teach: Read the greeting and model the name question and reply as two printed lines. Show the morning
+      and evening greetings and farewell as complete lines. Work one printed name exchange. Recall the
+      one-vowel-per-syllable model with a familiar label before applying it to different labels.
   - id: s2
     kind: recap
     uses:
       grammar: []
       vocabulary:
       - W-323
-      - W-151
-      - W-160
-      - W-221
-      - W-130
-      - W-110
-      - W-207
       - W-286
+      - W-074
+      - W-298
+      - W-296
+      - W-288
+      - W-289
+      - W-290
     evidence:
     - V-493
     - V-472
@@ -2281,25 +1877,26 @@ lessons:
     practice: []
     needs: []
     task:
-      id: hear-write-and-read
-      action: select_for_context
-      response_mode: spoken
-      context_en: A familiar label has fallen off one of the picture cards.
-      instruction_en: Play the clips and choose the missing label. Write it before looking at the key. Read it aloud
-        a beat at a time, then read it smoothly.
+      id: complete-a-meeting-card
+      action: read_and_use
+      response_mode: written
+      context_en: A first-meeting card is missing a name reply and closing. The clock on the card shows
+        evening.
+      instruction_en: Read the name question and choose the matching reply opening. Add a name from the
+        card. Choose the greeting that fits the time and finish with the farewell. Count the vowel beats
+        in the printed practice label.
       success_criteria_en:
-      - The label matches the card.
-      - The letters are in the same order as in the model.
-      - The label has the same number of vowel beats as the recording.
+      - The greeting fits the clock and the closing is a farewell.
+      - The reply gives the name after the familiar opening.
+      - You count the vowel beats using the written label.
       learner_reads: []
   consolidation: []
   activities:
   - id: a1
     type: quiz
     placement: inline
-    focus: Hear each of six familiar words and choose its number of vowel beats. Recall the worked rule before the
-      first question. After each choice, give the count and replay or tap the beats. Keep the full written word
-      out of this feedback.
+    focus: Read each of the six printed labels. Count its vowel beats, then check the answer and point to
+      each vowel in print.
     targets:
     - W-160
     - W-110
@@ -2312,49 +1909,33 @@ lessons:
     - kind: feature
       options_from: syllable-counts
       target_record: W-160
-      host:
-        kind: video
-        ref: V-474
       option_range: 4
     - kind: feature
       options_from: syllable-counts
       target_record: W-110
-      host:
-        kind: video
-        ref: V-481
       option_range: 4
     - kind: feature
       options_from: syllable-counts
       target_record: W-207
-      host:
-        kind: video
-        ref: V-482
       option_range: 4
     - kind: feature
       options_from: syllable-counts
       target_record: W-130
-      host:
-        kind: video
-        ref: V-487
       option_range: 4
     - kind: feature
       options_from: syllable-counts
       target_record: W-323
-      host:
-        kind: video
-        ref: V-493
       option_range: 4
     - kind: feature
       options_from: syllable-counts
       target_record: W-286
-      host:
-        kind: video
-        ref: V-483
       option_range: 4
   - id: a2
     type: quiz
     placement: inline
     focus: Choose the matching print for five familiar meanings. Give a reading cue after each choice.
+      Supply a short printed reference card with English meanings for the model labels. Use the item to
+      check recognition of the complete printed form.
     targets:
     - W-323
     - W-151
@@ -2414,23 +1995,28 @@ lessons:
     - host:
         kind: video
         ref: V-483
+      guided: true
     - host:
         kind: video
         ref: V-485
+      guided: true
     - host:
         kind: video
         ref: V-472
+      guided: true
     - host:
         kind: video
         ref: V-474
+      guided: true
     - host:
         kind: video
         ref: V-493
+      guided: true
   - id: a4
     type: observe
     placement: inline
-    focus: Play each numbered recording and write its word before opening Check. The reading quiz uses a different
-      word bank. Keep the written answers and word names behind the corresponding Check.
+    focus: Read each label, cover it and copy it from memory. Open Check to compare the letter order. The
+      exact recording is optional.
     targets:
     - W-110
     - W-239
@@ -2442,18 +2028,23 @@ lessons:
     - host:
         kind: video
         ref: V-481
+      guided: true
     - host:
         kind: video
         ref: V-477
+      guided: true
     - host:
         kind: video
         ref: V-488
+      guided: true
     - host:
         kind: video
         ref: V-482
+      guided: true
     - host:
         kind: video
         ref: V-490
+      guided: true
   videos:
   - evidence: V-493
     use: Check a known label by ear before writing it.
@@ -2481,6 +2072,5 @@ lessons:
     vocabulary: core
     stress: []
     patterns: []
-overview_en: Hear and read the letter groups У Р В, Е Н С, Д Б З, Г Ґ Х, Ф Ц Ж, Ч Ш Щ and Й Я Ю.
-  Read “рука” (hand), “кава” (coffee), “хліб” (bread), “телефон” (phone), “ручка” (pen) and “чай” (tea).
-  Count vowel beats in short words and read a greeting and name exchange first learned by ear.
+overview_en: Read and write twenty-one more Ukrainian letters in short labels. Use the vowels in print to
+  count syllables. Read familiar greetings, the name exchange and the farewell.

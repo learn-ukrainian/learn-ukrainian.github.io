@@ -2402,3 +2402,16 @@
   - form: ти
     word: W-002
   text: Звідки ти?
+- allocated_at_build: 6f95372ae4d33f42a065122e561c79aaca3984b0c55cd70b06d70814f88336ca
+  entry:
+    source: formula
+  id: W-329
+  kind: formula
+  parts:
+  - form: Як
+    word: W-279
+  - form: тебе
+    word: W-002
+  - form: звати
+    word: W-270
+  text: Як тебе звати?

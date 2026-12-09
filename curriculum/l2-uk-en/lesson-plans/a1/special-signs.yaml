@@ -2,33 +2,38 @@ arc_ref:
   level: a1
   position: 3
 changelog:
+- '12.0 (2026-12-09), #8397: Teach the two-sound value and the sign positions with examples before independent
+  written choices.'
 - 11.0 (2026-12-08) adds independent print decisions for both signs, returns to the earlier letters in the
   recap, and cites the matching Standard clauses.
-- 10.0 (2026-12-08) gives each letter-and-case question one turn and uses rare animal names only to demonstrate
-  sound contrasts.
-- 9.0 (2026-12-08) projects the approved three-lesson A1.1 cut with credited pronunciation and guided sign comparisons.
-- 'First position-3 v2 plan package: six primer teaching groups, a separate alphabet retrieval lesson and the required
-  recap. The two historical unsupported records remain resolved in the provisional pack under the driver amendments.'
-- 'Round 2, #8425: earlier authentic-text/planned-dialogue hosts (superseded by the mandatory D4 story in version 5);
-  ULP notes grounding only; complete word-row admission; explicit native single-letter bindings; exact-row/word/sentence/name
-  audio gaps converted to print with offline teacher modeling and scored print discrimination. Letters, grammar, lesson
-  count, core vocabulary and word targets unchanged. Integrated-engine acceptance remains driver-owned.'
-- 'Integration, #8425: version 3 declares source glyph engine targets with attested whole single-letter video models;
-  unsupported composite-video bindings use attributed print discrimination plus offline teacher practice. Source ledger:
-  evidence/a1/_requests/integrate-a1-p1-p3-listening.md.'
-- 'Full-access plan review repair round 1, #8425: introductions precede scoring; coherent varied-key listening, source-hosted
-  sound classification and find-and-repair; accurate source roles and model declarations; earlier core recycling restored.
-  P3 recap follows D4 with one mandatory first-person story and questions on that same host. Word targets and module
-  objectives unchanged; learner-state generator repair remains separately owned by #9487.'
-- 'Round-2 full-access review repair, #8425: mandatory first-person bilingual recap hosts before comprehension and production;
-  source-computed varied keys, evidence-complete activity packets, explicit counting, clean public quote spans, one
-  video per URL and source-qualified Latin claims. Word targets unchanged.'
-- 'Round-3 P3 repair, #8425: nine review findings, single quote displays, learner-facing resource purposes, bounded
-  formal greeting, sourced fresh workbook models, personal/place-name coverage, listening concealment and a recap containing
-  only previously modeled story/question chunks. Objectives and every word target unchanged; no engine or decision-source
-  change.'
-- 'Round 5: resolve recorded review findings and deterministic gate hits with scoped cues, source bindings and sequencing;
-  objectives and word targets unchanged.'
+- 10.0 (2026-12-08) gives each letter-and-case question one turn and uses rare animal names only to
+  demonstrate sound contrasts.
+- 9.0 (2026-12-08) projects the approved three-lesson A1.1 cut with credited pronunciation and guided sign
+  comparisons.
+- 'First position-3 v2 plan package: six primer teaching groups, a separate alphabet retrieval lesson and the
+  required recap. The two historical unsupported records remain resolved in the provisional pack under the driver
+  amendments.'
+- 'Round 2, #8425: earlier authentic-text/planned-dialogue hosts (superseded by the mandatory D4 story in version
+  5); ULP notes grounding only; complete word-row admission; explicit native single-letter bindings; exact-row/word/sentence/name
+  audio gaps converted to print with offline teacher modeling and scored print discrimination. Letters, grammar,
+  lesson count, core vocabulary and word targets unchanged. Integrated-engine acceptance remains driver-owned.'
+- 'Integration, #8425: version 3 declares source glyph engine targets with attested whole single-letter video
+  models; unsupported composite-video bindings use attributed print discrimination plus offline teacher practice.
+  Source ledger: evidence/a1/_requests/integrate-a1-p1-p3-listening.md.'
+- 'Full-access plan review repair round 1, #8425: introductions precede scoring; coherent varied-key listening,
+  source-hosted sound classification and find-and-repair; accurate source roles and model declarations; earlier
+  core recycling restored. P3 recap follows D4 with one mandatory first-person story and questions on that same
+  host. Word targets and module objectives unchanged; learner-state generator repair remains separately owned
+  by #9487.'
+- 'Round-2 full-access review repair, #8425: mandatory first-person bilingual recap hosts before comprehension
+  and production; source-computed varied keys, evidence-complete activity packets, explicit counting, clean
+  public quote spans, one video per URL and source-qualified Latin claims. Word targets unchanged.'
+- 'Round-3 P3 repair, #8425: nine review findings, single quote displays, learner-facing resource purposes,
+  bounded formal greeting, sourced fresh workbook models, personal/place-name coverage, listening concealment
+  and a recap containing only previously modeled story/question chunks. Objectives and every word target unchanged;
+  no engine or decision-source change.'
+- 'Round 5: resolve recorded review findings and deterministic gate hits with scoped cues, source bindings and
+  sequencing; objectives and word targets unchanged.'
 connects_to:
 - sounds-letters-and-hello
 - reading-ukrainian
@@ -44,8 +49,8 @@ lessons:
     placement: inline
     targets: []
     type: letter-grid
-  - focus: Read the worked raccoon label after its model. Play the food recording and point to its new letter. Compare
-      the printed blue label with the raccoon label.
+  - focus: Read the worked raccoon label after its model. Play the food recording and point to its new
+      letter. Compare the printed blue label with the raccoon label.
     id: a5
     learner_reads: []
     placement: inline
@@ -60,53 +65,18 @@ lessons:
         ref: V-303
       guided: true
     - guided: true
-  - focus: Choose the capital modeled in each of the first two recordings and then the matching small form in each
-      of the next two. Use the same directions and alternatives within each group. Each sound occurs once per case.
+  - focus: Match the short English meanings food and blue to the two written labels. After Check, point to
+      Ї at the beginning of one and є at the end of the other. Keep both word options in the same print
+      style.
     id: a2
-    item_kinds:
-    - host:
-        kind: video
-        ref: V-302
-      kind: listening
-      option_records:
-      - Є
-      - Ї
-      options_from: letters
-      target_record: Ї
-    - host:
-        kind: video
-        ref: V-301
-      kind: listening
-      option_records:
-      - Є
-      - Ї
-      options_from: letters
-      target_record: Є
-    - host:
-        kind: video
-        ref: V-301
-      kind: listening
-      option_records:
-      - є
-      - ї
-      options_from: letters
-      target_record: є
-    - host:
-        kind: video
-        ref: V-302
-      kind: listening
-      option_records:
-      - є
-      - ї
-      options_from: letters
-      target_record: ї
     learner_reads: []
     placement: workbook
-    targets: []
-    type: quiz
-  - focus: First trace the printed capital and small shape for the guided example. Then listen to the other letter
-      recording and write its capital and small shapes together before Check. Put this pairing only in the row's
-      Check. The remaining two rows are guided copying of the food and blue labels.
+    targets:
+    - W-121
+    - W-126
+    type: match-up
+  - focus: Trace the two printed capital and small pairs. Copy the food and colour labels and compare
+      their letters with the worked models. The alphabet recording is optional.
     id: a3
     learner_reads: []
     placement: workbook
@@ -115,13 +85,15 @@ lessons:
     - host:
         kind: video
         ref: V-302
+      guided: true
     - guided: true
     - guided: true
     targets:
     - W-121
     - W-126
     type: observe
-  - focus: Echo the letter name from its player and the food label from its player. Read the blue label from print.
+  - focus: Echo the letter name from its player and the food label from its player. Read the blue label
+      from print.
     id: a4
     learner_reads: []
     placement: workbook
@@ -164,15 +136,15 @@ lessons:
       - lemma: єнот
         evidence: W-127
       recycled: []
-  job: Hear two new letter models, recognise both shapes and read their short printed words.
+  job: Recognise the two letters and read short printed labels that use them.
   kind: teach
   n: 1
   practice:
     patterns: []
     stress: []
     vocabulary: core
-  rationale: A model at the start of a word establishes each two-sound opening. A second position gives a concrete contrast
-    for the first new letter.
+  rationale: A model at the start of a word establishes each two-sound opening. A second position gives a
+    concrete contrast for the first new letter.
   slug: read-ye-and-yi
   steps:
   - evidence:
@@ -183,6 +155,7 @@ lessons:
     - T-032
     - V-301
     - V-302
+    - T-002
     id: s1
     introduces:
       grammar: []
@@ -194,9 +167,9 @@ lessons:
     needs: []
     practice:
     - a1
-    teach: Play the two alphabet clips to introduce the letters. Match the names you hear to their capital and
-      small shapes. Place the short English direction beside the Ukrainian letters and use the same bilingual
-      cue for the guided tracing.
+    teach: Show the capital and small pairs for Є and Ї and trace them. At the start of the worked labels
+      the first begins with [йе] and the second with [йі]. Ї always stands for [йі]. Read the beginning
+      from each printed example, with the credited alphabet recordings optional.
     uses:
       grammar: []
       vocabulary: []
@@ -208,6 +181,7 @@ lessons:
     - V-301
     - V-303
     - V-316
+    - V-317
     id: s2
     introduces:
       grammar: []
@@ -219,10 +193,10 @@ lessons:
     needs: []
     practice:
     - a5
-    teach: Use the credited raccoon label once as a model for initial Є. Then play the food model. Compare Є at
-      the start of the raccoon label with є at the end of синє. Show that in this label the preceding consonant
-      is soft and є represents the vowel, using the printed word and its pronunciation guide. Link the general
-      alphabet lesson as optional further practice in Resources. The blue label stays in guided reading and copying.
+    teach: Read the raccoon and food labels as the two worked openings. Contrast initial Є in the first
+      label with final є in синє. In the colour word it follows a soft consonant and represents the vowel
+      [е]. Compare the food and colour labels in print before trying another card. The exact raccoon and
+      food recordings are optional. Play the exact colour clip if you would like to hear the final sound.
     uses:
       grammar: []
       vocabulary: []
@@ -235,31 +209,35 @@ lessons:
   - evidence: V-303
     use: Echo the word for food and follow its opening in print.
   - evidence: V-316
-    use: Optional general alphabet practice. The exact after-consonant recording for the blue label is unavailable.
+    use: Optional general alphabet practice. The exact after-consonant recording for the blue label is
+      unavailable.
+  - evidence: V-317
+    use: Listen to the complete colour word after reading it.
 - activities:
-  - focus: Use the two model recordings in the lesson. Point to each written label as you hear its ending in the
-      worked comparison. Compare what changes at the end.
+  - focus: Use the two model recordings in the lesson. Point to each written label as you hear its ending
+      in the worked comparison. Compare what changes at the end.
     id: a1
     learner_reads: []
     placement: inline
     targets:
     - W-177
     type: observe
-  - focus: Use the two printed labels to show the ending. Trace the sign that goes after the consonant in the animal
-      name. Say the same two words after hearing the models. Follow the same ending contrast in the second pair
-      from the primer and find the sign in the familiar daytime greeting.
+  - focus: Use the two printed labels to show the ending. Trace the sign that goes after the consonant in
+      the animal name. Say the same two words after hearing the models. Follow the same ending contrast in
+      the second pair from the primer and find the sign in the familiar daytime greeting.
     id: a2
     learner_reads:
     - ref: T-001
       words:
       - син
       - синь
+      - тінь
     placement: inline
     targets:
     - W-177
     type: observe
-  - focus: Play the rice recording in row one and write the label before opening Check. Keep its spelling out of
-      the second row. On row two look at the written animal example and trace just the soft sign.
+  - focus: Copy the rice label from print. Then copy the lynx label and circle the ending in each. Open
+      Check to see the complete pair side by side. The rice recording is optional.
     id: a3
     learner_reads: []
     placement: workbook
@@ -272,23 +250,28 @@ lessons:
     targets:
     - W-177
     type: observe
-  - focus: Choose the printed label that ends in a soft sign. Give the same three printed word choices and
-      ask the learner to point to the sign after choosing. Explain how it changes the ending of the day label
-      in feedback.
+  - focus: 'Show two short meaning cues, one for a shadow and one for the learner’s father. In the shadow label
+      offer ь or an empty space after the last consonant. In the father label offer the same two choices between
+      the last consonant and the vowel. Reveal the full written words after the choices.'
     id: a4
     learner_reads: []
     placement: workbook
     targets:
-    - W-076
-    type: quiz
+    - W-120
+    - W-101
+    type: fill-in
+    options:
+    - ь
+    - ''
     item_kinds:
-    - kind: vocabulary
-      options_from: words
-      target_record: W-076
-      option_records:
-      - W-177
-      - W-076
-      - W-101
+    - kind: orthography
+      options_from: orthography_lists
+      mode: orthography
+      target_record: W-120
+    - kind: orthography
+      options_from: orthography_lists
+      mode: orthography
+      target_record: W-101
   consolidation:
   - a3
   - a4
@@ -308,21 +291,25 @@ lessons:
         forms:
         - noun:inanim:m:v_naz
         lemma: день
+      - evidence: W-120
+        lemma: тінь
+        forms:
+        - noun:inanim:f:v_naz
       incidental:
       - lemma: рись
         evidence: W-178
       recycled:
       - W-101
       - W-287
-  job: Hear what the soft sign changes and recognise it at the end of a printed word.
+  job: Use the soft sign to finish a familiar label with the intended ending.
   kind: teach
   n: 2
   practice:
     patterns: []
     stress: []
     vocabulary: core
-  rationale: A single visible difference ties the contrast to the final sound. An unscored comparison lets the learner
-    attend to the endings despite the two voices.
+  rationale: A single visible difference ties the contrast to the final sound. An unscored comparison lets
+    the learner attend to the endings despite the two voices.
   slug: read-a-soft-ending
   steps:
   - evidence:
@@ -339,16 +326,18 @@ lessons:
       vocabulary:
       - W-177
       - W-076
+      - W-120
     kind: teach
     needs: []
     practice:
     - a1
     - a2
-    teach: Play the credited rice and lynx labels as a worked comparison. The teacher models Ь in writing, with
-      its capital and small forms. Trace its small form after the last consonant of the animal label and show how
-      it changes that consonant. The sign has no sound of its own. Give one slow handwritten model and compare
-      it with the printed shape. Use the primer's son and colour labels as a second printed contrast and supply
-      both meanings. Show the sign at the end of the day word in the familiar spoken daytime greeting.
+    teach: The teacher models Ь in writing, with its capital and small forms. Read the rice and lynx
+      labels with their meanings. In the lynx word ь comes after the final consonant. It shows a soft
+      ending and has no separate sound. Trace the sign in that position. Work the same difference with the
+      primer pair, then read the familiar day word and show its final ь. Listen to the two credited labels
+      if helpful. Read the primer’s shadow label beside its meaning. Show its final ь, then rehearse
+      writing the label on a shaded picture.
     uses:
       grammar: []
       vocabulary:
@@ -361,8 +350,8 @@ lessons:
   - evidence: V-306
     use: Hear the softer final consonant in the animal example and find the sign in print.
 - activities:
-  - focus: Read and listen to the ball and backpack models. Point to the apostrophe in the first label and the connected
-      letters in the second. Compare the two printed words after playing them.
+  - focus: Read and listen to the ball and backpack models. Point to the apostrophe in the first label and
+      the connected letters in the second. Compare the two printed words after playing them.
     id: a1
     learner_reads: []
     placement: inline
@@ -370,16 +359,17 @@ lessons:
     - W-139
     - W-211
     type: observe
-  - focus: Use the worked animal example to point to a soft sign. Find the same sign in the model for five, then
-      point to the second mark in that model. Keep the animal label visible for comparison.
+  - focus: Use the worked animal example to point to a soft sign. Find the same sign in the model for
+      five, then point to the second mark in that model. Keep the animal label visible for comparison.
     id: a2
     learner_reads: []
     placement: inline
     targets:
     - W-283
     type: observe
-  - focus: Play the backpack, ball and five models in order. Write each label and look for the signs before opening
-      its Check. Show the complete checked spellings in these writing rows only.
+  - focus: On a blank tag, copy the printed backpack label. Mark the place where the two letters stay
+      together. Copy the ball label on a second tag, placing the apostrophe between the two letters. The
+      credited recordings can be played after the writing.
     id: a3
     learner_reads: []
     placement: workbook
@@ -388,44 +378,38 @@ lessons:
         kind: video
         ref: V-309
       guided: true
-    - host:
-        kind: video
-        ref: V-307
-      guided: true
-    - host:
-        kind: video
-        ref: V-308
-      guided: true
     targets:
     - W-211
     - W-139
     - W-283
     type: observe
-  - focus: Look at three printed labels. First choose the one that has a soft sign and no apostrophe. Then
-      choose the label that has the apostrophe that marks the separation you heard in the worked example.
-      Give a short explanation of each sign and its position after the choice.
+  - focus: Give pictures for the ball, five and a backpack. Put the gap before я in the first two labels
+      and before ю in the last. Offer an apostrophe or leaving the gap empty in all three items. Explain
+      each position after the response. Leave the final ь visible in the number label.
     id: a4
     learner_reads: []
     placement: workbook
     targets:
-    - W-076
     - W-139
-    type: quiz
+    - W-283
+    - W-211
+    type: fill-in
+    options:
+    - "'"
+    - ''
     item_kinds:
-    - kind: vocabulary
-      options_from: words
-      target_record: W-076
-      option_records:
-      - W-139
-      - W-076
-      - W-283
-    - kind: vocabulary
-      options_from: words
+    - kind: orthography
+      options_from: orthography_lists
+      mode: orthography
       target_record: W-139
-      option_records:
-      - W-076
-      - W-211
-      - W-139
+    - kind: orthography
+      options_from: orthography_lists
+      mode: orthography
+      target_record: W-283
+    - kind: orthography
+      options_from: orthography_lists
+      mode: orthography
+      target_record: W-211
   closes_with_recap: true
   consolidation:
   - a3
@@ -448,21 +432,22 @@ lessons:
       incidental:
       - lemma: рись
         evidence: W-178
+      - lemma: рюкзак
+        evidence: W-211
       recycled:
-      - W-211
       - W-076
       - W-121
       - W-126
       - W-287
-  job: Hear and copy the separation in short recorded labels, then read the finished labels back.
+  job: Place the apostrophe in a printed label and distinguish its position from the final soft sign.
   kind: teach
   n: 3
   practice:
     patterns: []
     stress: []
     vocabulary: core
-  rationale: A known word without the sign sets up the contrast. The learner writes before checking and then revisits
-    the two signs in a mixed set.
+  rationale: A known word without the sign sets up the contrast. The learner writes before checking and
+    then revisits the two signs in a mixed set.
   slug: read-and-write-an-apostrophe
   steps:
   - evidence:
@@ -487,15 +472,14 @@ lessons:
     practice:
     - a1
     - a2
-    teach: Play the ball model and the familiar backpack label. Use prepared words to hear the separate sounds marked
-      by the apostrophe in the ball label. The backpack label has connected pronunciation at that point. Teach where
-      to put the apostrophe in the short ball and five models. Use the five label only as a spelling model with
-      two signs. Contrast the apostrophe with the soft sign from the previous lesson. Place the short English direction
-      beside its Ukrainian letters or labels. Use the same bilingual cue beside the guided practice.
+    teach: Read the printed ball and backpack labels with their meanings. In the ball and number words,
+      the two sounds written with я stay separate from the preceding hard consonant. Put the apostrophe
+      directly between that consonant and я. Show м before the gap in the ball label, and п before the gap
+      for five. In the backpack word рю stays together. Point to the final soft sign in the label for
+      five. It follows the consonant at the end of the word. The exact recordings are optional models.
     uses:
       grammar: []
-      vocabulary:
-      - W-211
+      vocabulary: []
   - evidence:
     - T-014
     - T-015
@@ -509,27 +493,27 @@ lessons:
     practice: []
     task:
       action: select_for_context
-      context_en: Set up a small afternoon display. The food shelf and blue tray have labels. A ball and a box
-        marked five still need labels. A daytime greeting card is at the front.
-      id: hear-write-and-read-the-signs
-      instruction_en: Read the food and colour labels and point to the earlier new letter in each. Pick an
-        unlabelled item and write its label before opening Check. Find the soft sign at the end of the day word
-        on the greeting card. Read the checked label back.
+      context_en: Set up a small afternoon display. The food shelf and blue tray have labels. A ball and a
+        box marked five still need labels. A daytime greeting card is at the front.
+      id: write-signs-on-shelf-labels
+      instruction_en: Read the food and colour labels. Point to the earlier new letter in each. The new
+        ball tag has two possible gaps, one after its first letter and one after its vowel. Mark the gap
+        where the apostrophe belongs, then copy the complete label. Complete the daytime greeting by
+        deciding whether to add the soft sign. Open Check after both decisions.
       learner_reads:
       - ref: T-045
         words:
         - синє
       response_mode: written
       success_criteria_en:
-      - You identify the earlier letter at the start of the food label and at the end of the colour label.
-      - Your new label fits the shelf item and places the apostrophe after the right consonant.
-      - You point to the final soft sign on the greeting card and read your checked label aloud.
+      - You point to the first letter in the food label and the last letter in the colour label.
+      - The ball label has its only apostrophe between the first letter and the following vowel.
+      - The daytime greeting ends with the soft sign.
     uses:
       grammar: []
       vocabulary:
       - W-139
       - W-283
-      - W-211
       - W-121
       - W-126
       - W-076
@@ -537,21 +521,21 @@ lessons:
   title: Read and write an apostrophe
   videos:
   - evidence: V-306
-    use: Recall the softer ending in the animal example before comparing the two signs.
+    use: Optional replay of the lynx label and its soft ending.
   - evidence: V-307
-    use: Hear the separation in the ball label and spell it after playback.
+    use: Listen to the complete ball label after reading it.
   - evidence: V-308
-    use: Hear the word for five and compare the two signs in its checked spelling.
+    use: Listen to the complete label for five after reading it.
   - evidence: V-309
-    use: Compare the connected sound in the backpack label with the separation in the ball label.
+    use: Listen to the backpack label and follow it in print.
 level: a1
 module: special-signs
 objectives:
-- Hear two new letter models, recognise both shapes and read their short printed words.
-- Hear what the soft sign changes and recognise it at the end of a printed word.
-- Hear and copy the separation in short recorded labels, then read the finished labels back.
-overview_en: Hear and read Є and Ї in short words, including “їжа” (food). Hear how the soft sign changes the
-  final consonant in the rice and lynx models. Write the apostrophe in the labels for a ball and the number five.
+- Recognise Є and Ї in capital and small print and read a label with each.
+- Complete a familiar printed ending with the soft sign when the label calls for it.
+- Use the written rule to place an apostrophe in the taught labels and distinguish it from the soft sign.
+overview_en: Read Є and Ї in short labels. Add the soft sign to a familiar ending and place an apostrophe
+  in a ball or number label.
 plan_schema: 2
 prerequisites:
 - sounds-letters-and-hello
@@ -561,4 +545,4 @@ sequence: 3
 slug: special-signs
 subtitle: Read Є and Ї, the soft sign and the apostrophe
 title: Read letters and spelling signs
-version: '11.0'
+version: '12.0'

@@ -13,9 +13,9 @@
           "workbook": {
             "by_type": {
               "match-up": 1,
-              "observe": 2
+              "observe": 1
             },
-            "total": 3
+            "total": 2
           }
         },
         "distinct_types": [
@@ -38,9 +38,9 @@
           "workbook": {
             "by_type": {
               "match-up": 1,
-              "observe": 2
+              "observe": 1
             },
-            "total": 3
+            "total": 2
           }
         },
         "distinct_types": [
@@ -63,9 +63,9 @@
           "workbook": {
             "by_type": {
               "match-up": 1,
-              "observe": 2
+              "observe": 1
             },
-            "total": 3
+            "total": 2
           }
         },
         "distinct_types": [
@@ -87,13 +87,16 @@
           },
           "workbook": {
             "by_type": {
-              "observe": 3
+              "match-up": 1,
+              "order": 1
             },
-            "total": 3
+            "total": 2
           }
         },
         "distinct_types": [
-          "observe"
+          "match-up",
+          "observe",
+          "order"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -104,19 +107,21 @@
     "module": {
       "all_distinct_types": [
         "match-up",
-        "observe"
+        "observe",
+        "order"
       ],
       "inline_activities": 4,
-      "largest_workbook_type": "observe",
-      "largest_workbook_type_share": 0.75,
-      "longest_same_type_workbook_run": 5,
-      "longest_same_type_workbook_run_type": "observe",
+      "largest_workbook_type": "match-up",
+      "largest_workbook_type_share": 0.5,
+      "longest_same_type_workbook_run": 1,
+      "longest_same_type_workbook_run_type": "match-up",
       "non_recap_lessons": 4,
       "non_recap_lessons_with_workbook": 4,
-      "workbook_activities": 12,
+      "workbook_activities": 8,
       "workbook_distinct_types": [
         "match-up",
-        "observe"
+        "observe",
+        "order"
       ],
       "workbook_presence_complete": true
     },
@@ -127,19 +132,19 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "972f1e429fbb7e8cd0ef45908d072fb0544a4ddbf40425a21c27a9a87a4cbaaa",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "845eeb88d0bc3df48609011141e1964e401342db5830b95c9417f0d614ff11bb",
-    "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml": "b0926b8f6f3b84fdb3224fbc2809abe868b519403e0f9c3f9e1d548868e8f1a6",
-    "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml.lock": "d8a064f1152d0317712fc58170cdf943fda11f46e9c2ecc31c6781810c67d618",
-    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "fc20798aa63a73b185afdf00e16e53a4b0c48bdb62763cb1ecbb1bd0f835d9f9",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "058d11508162b870d0a29fc57819432cbd2716413bdc1db1b8cca071029ce996",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "bc8082e918f11de5a9c2b0a141a09d45acf5e73b9c9014fe0455811750856d66",
+    "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml": "571ecf5885c599ad9d404d1d160ddc1019c8e48fa276ff611654924623aa4f88",
+    "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml.lock": "5facfc031eacee1b4794347a3c2c2b7ac8d850d0f15a588e65b2b6510087508f",
+    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "1e942e2119d6f49f268a5908ad3079f07266b3c7718fda6fc7d5115b85382f05",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
-    "curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml": "32ae5b550ff1f7706fdfaf016e139dc024ac645624f60862894e621f351201d2",
-    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "8ab8da5c63d03cbd7942f3adf5066f56d32ecedf15e90b7444eda7cd150d6e82",
+    "curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml": "172e49713f478e75ea1630a917b710542b5bf06df439e56bbe00cc3103eb05c6",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "23ab16370c82bfc3425873e9bcdbe053baba28287a18a3d6d46af2288c271c0b",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "eb0ece4aa164d807ae1d961c8fbdf09e65aa0b360613e946fbfbccb3cf2e3f89",
-    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "74531a44aea9a86f3fb608d881acbe3f73ef3463f3ff575cde5085b2b92e1508",
-    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "24c0774a96a99734d0772761bb1ebdd8df3bb3a767e248e3410f7d4fcf1ade2b",
-    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "ac863670651beed90596c622e9c26dd084e3e7eb1b8f48e90fe286923caf4767",
-    "docs/epics/fresh-build-a1-arc.md": "b274dc0bd791a1053e600381a82e52b4e7bc2d1e5539608531fa73ee80cc3506",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "8765bb397ce0fcb2bdab4f5e117da889983620054d39082004b8659681930d7b",
+    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "70e9b3a3668f18995e07a2e024347104e4ae3ebedbe6eb55801c93a9551cacb9",
+    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "843abf844bd15b9a021ed0e1f556abf0acd633fc41fba874c5322873cc7d29fa",
+    "docs/epics/fresh-build-a1-arc.md": "75c95ff5722ea7500c43ea7afd93062b0a0889af8ca1e5a8ad20b2d03122da71",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
     "schemas/arc.schema.json": "af1c1ee66c1e58fda00c975663fe409ad1e2b6033b699c916f36b23fdd5d75b2",
@@ -172,9 +177,15 @@
       "step": null
     },
     {
+      "code": "pending_promotion",
+      "lesson": null,
+      "message": "evidence_ref.sha256 is b0926b8f6f3b84fdb3224fbc2809abe868b519403e0f9c3f9e1d548868e8f1a6 and the provisional pack's sha256 is 571ecf5885c599ad9d404d1d160ddc1019c8e48fa276ff611654924623aa4f88; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
+      "step": null
+    },
+    {
       "code": "mechanical_rule_not_checked",
       "lesson": null,
-      "message": "gate M5 was not checked: core word records carry no CEFR level: W-183, W-190, W-195, W-328",
+      "message": "gate M5 was not checked: core word records carry no CEFR level: W-183, W-190, W-195, W-328, W-329",
       "step": null
     }
   ],
@@ -188,8 +199,14 @@
     {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "28 of 36 core records of earlier positions appear in no recycled list of this module: W-081 'мама' (position 1), W-084 'рука' (position 2), W-101 'тато' (position 1), W-104 'зима' (position 2), W-109 'чай' (position 2), W-110 'хліб' (position 2), W-118 'зуб' (position 2), W-121 'їжа' (position 3), W-126 'синій' (position 3), W-130 'дощ' (position 2), W-139 \"м'яч\" (position 3), W-151 'кава' (position 2), W-158 'син' (position 2), W-160 'весна' (position 2), W-177 'рис' (position 3), W-203 'кіт' (position 1), W-206 'сестра' (position 2), W-207 'телефон' (position 2), W-211 'рюкзак' (position 2), W-221 'ручка' (position 2), W-239 'брат' (position 2), W-257 'дошка' (position 2), W-283 \"п'ять\" (position 3), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-323 'молоко' (position 1), W-326 'Як справи?' (position 1), W-327 'Дуже добре!' (position 1) (#9487 C6)",
+      "message": "15 of 22 core records of earlier positions appear in no recycled list of this module: W-076 'день' (position 3), W-081 'мама' (position 1), W-101 'тато' (position 1), W-120 'тінь' (position 3), W-121 'їжа' (position 3), W-126 'синій' (position 3), W-139 \"м'яч\" (position 3), W-177 'рис' (position 3), W-203 'кіт' (position 1), W-283 \"п'ять\" (position 3), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-323 'молоко' (position 1), W-326 'Як справи?' (position 1), W-327 'Дуже добре!' (position 1) (#9487 C6)",
       "step": null
+    },
+    {
+      "code": "a1_reference_word_missing",
+      "lesson": 1,
+      "message": "C29: W-329 Як тебе звати?: absent from the A1 reference inventory; teaching replacements: no replacement found (#9582; enforcement=advisory)",
+      "step": "s1"
     },
     {
       "code": "a1_reference_word_missing",

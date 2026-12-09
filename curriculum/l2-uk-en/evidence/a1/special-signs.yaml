@@ -81,7 +81,8 @@ exercises:
     ит
 
     іт'
-  pattern: Read a new consonant in CV and VC rows, then read a short decodable word and copy the model offline.
+  pattern: Read a new consonant in CV and VC rows, then read a short decodable word and copy the model
+    offline.
   quote: 'та
 
     то
@@ -130,7 +131,8 @@ exercises:
     Поліна помила коси.
 
     Панас ловив лини.'
-  pattern: Copy sourced printed words, whole decodable sentences and a personal name model into a notebook; no keyboard response.
+  pattern: Copy sourced printed words, whole decodable sentences and a personal name model into a
+    notebook; no keyboard response.
   quote: 'Перепиши в зошит.
 
     Поліна помила коси.
@@ -174,7 +176,8 @@ exercises:
   - 'Випиши з вірша підкреслені слова з апо-
 
     строфом.'
-  pattern: Locate apostrophe-bearing words in a source text and copy them offline after whole-sentence reading.
+  pattern: Locate apostrophe-bearing words in a source text and copy them offline after whole-sentence
+    reading.
   quote: 'Випиши з вірша підкреслені слова з апо-
 
     строфом.'
@@ -193,7 +196,8 @@ exercises:
   - 'Хто неправильно поділив слово — назву нама-
 
     льованого предмета на склади?'
-  pattern: Find an incorrect language-mechanics analysis, then select its correction against the taught source model.
+  pattern: Find an incorrect language-mechanics analysis, then select its correction against the taught
+    source model.
   quote: 'Хто неправильно поділив слово — назву нама-
 
     льованого предмета на склади?'
@@ -257,8 +261,8 @@ texts:
     page: 104
     row_sha256: da3dce9c12bc826b835fd0312ca0a4cc9c8f6a1e60574034e1d1bae065ae942f
     section_id: 13051
-  supports: 'Primer part 1, printed p. 102 (catalog heading p. 104): the soft sign and the sourced hard/soft pairs тин/тінь,
-    син/синь and рис/рись. This held-back letter precedes the part-2 inventory.'
+  supports: 'Primer part 1, printed p. 102 (catalog heading p. 104): the soft sign and the sourced hard/soft
+    pairs тин/тінь, син/синь and рис/рись. This held-back letter precedes the part-2 inventory.'
 - id: T-002
   quote: 'Ї ї
 
@@ -273,7 +277,8 @@ texts:
     page: 38
     row_sha256: 4323f2510c107fef3e3824d9b9af679016966fbd8d6d197de412123914d3cd86
     section_id: 13097
-  supports: 'Primer part 2, printed p. 36 (catalog heading p. 38): Ї represents [й] and [і], with the printed word row.'
+  supports: 'Primer part 2, printed p. 36 (catalog heading p. 38): Ї represents [й] and [і], with the printed
+    word row.'
 - id: T-003
   quote: 'Я я
 
@@ -322,8 +327,8 @@ texts:
     page: 42
     row_sha256: 65fd94236424adf4ce840ff7d9854c17552d516523c13a79c7e8121fa7651680
     section_id: 13101
-  supports: 'Primer part 2, printed p. 40 (catalog heading p. 42): Я has two sounds or one vowel, with word-start and post-consonant
-    sound models.'
+  supports: 'Primer part 2, printed p. 40 (catalog heading p. 42): Я has two sounds or one vowel, with word-start
+    and post-consonant sound models.'
 - id: T-004
   quote: 'Ю ю
 
@@ -354,8 +359,8 @@ texts:
     page: 46
     row_sha256: 58a9310d34eb6ff7dc21574268f0d665f27cd0d3fd1ebb09cea478c83f01484b
     section_id: 13105
-  supports: 'Primer part 2, printed p. 44 (catalog heading p. 46): Ю has two sounds or one vowel, with the paired sound models
-    for юрта and люпин.'
+  supports: 'Primer part 2, printed p. 44 (catalog heading p. 46): Ю has two sounds or one vowel, with the paired
+    sound models for юрта and люпин.'
 - id: T-005
   quote: 'Є є
 
@@ -410,8 +415,8 @@ texts:
     page: 50
     row_sha256: 2752514386dfd25119d07b7099f614373475f848aaa326e6142ecc0567467a3a
     section_id: 13109
-  supports: 'Primer part 2, printed p. 48 (catalog heading p. 50): Є has two sounds or one vowel, with post-vowel and post-consonant
-    word models and contrasting sound rows.'
+  supports: 'Primer part 2, printed p. 48 (catalog heading p. 50): Є has two sounds or one vowel, with post-vowel
+    and post-consonant word models and contrasting sound rows.'
 - id: T-006
   quote: 'Ц ц Бачу Ц, ц (це). Чую [ц], [ц′ ].
 
@@ -484,8 +489,8 @@ texts:
     page: 54
     row_sha256: f87409fa04c6eb3fc06024d9080701203a1899055ecd738e3fa46b3876f8a840
     section_id: 13113
-  supports: 'Primer part 2, printed p. 52 (catalog heading p. 54): Ц follows Є, with hard and soft sound models and CV/VC
-    reading rows.'
+  supports: 'Primer part 2, printed p. 52 (catalog heading p. 54): Ц follows Є, with hard and soft sound models
+    and CV/VC reading rows.'
 - id: T-007
   quote: 'Щ щ
 
@@ -590,8 +595,8 @@ texts:
     page: 58
     row_sha256: 929022bdca40d8d523597a2600626528ae0b291028ecb016f666009b2fa99a47
     section_id: 13117
-  supports: 'Primer part 2, printed p. 56 (catalog heading p. 58): Щ follows Ц and represents [шч], with the word and reading
-    rows.'
+  supports: 'Primer part 2, printed p. 56 (catalog heading p. 58): Щ follows Ц and represents [шч], with the
+    word and reading rows.'
 - id: T-008
   quote: 'Ф ф
 
@@ -666,8 +671,8 @@ texts:
     page: 62
     row_sha256: d17f89a65e38d363a13449cfbef5991166f48af8210432f368535c5f3823420f
     section_id: 13121
-  supports: 'Primer part 2, printed p. 60 (catalog heading p. 62): the Ф glyph, name and [ф] sound, with reading rows. This
-    is native-letter evidence, not an English visual look-alike claim.'
+  supports: 'Primer part 2, printed p. 60 (catalog heading p. 62): the Ф glyph, name and [ф] sound, with reading
+    rows. This is native-letter evidence, not an English visual look-alike claim.'
 - id: T-009
   quote: 'дж
 
@@ -718,8 +723,8 @@ texts:
     page: 66
     row_sha256: 5ac0ec309b6e72245d6da46f09c79398f2c95c4740791f5c6f00a1b1a83f5e8e
     section_id: 13125
-  supports: 'Primer part 2, printed p. 64 (catalog heading p. 66): дж follows Ф, with a single [дж] sound and word-building
-    models.'
+  supports: 'Primer part 2, printed p. 64 (catalog heading p. 66): дж follows Ф, with a single [дж] sound and
+    word-building models.'
 - id: T-010
   quote: Чую [дз], [дз′].
   sha256: addc3ae37a67ae7a046da63aa99e4d8df232d5d2c467c789cddee14474bd5aa5
@@ -732,8 +737,8 @@ texts:
     page: 68
     row_sha256: 624ace710093c120dcf03df13eaadec8e8b83220a248ddbc8f361272de0c44c0
     section_id: 13127
-  supports: 'Primer part 2, printed p. 66 (catalog heading p. 68): дз follows дж and has hard and soft sound models [дз] and
-    [дз′].'
+  supports: 'Primer part 2, printed p. 66 (catalog heading p. 68): дз follows дж and has hard and soft sound
+    models [дз] and [дз′].'
 - id: T-011
   quote: '’
 
@@ -768,8 +773,8 @@ texts:
     page: 70
     row_sha256: f6c9216546783cec35f2fe2e1aec97b6dfacbff8a58c71143c02b479ca0a047f
     section_id: 13129
-  supports: 'Primer part 2, printed p. 68 (catalog heading p. 70): the apostrophe follows дз, with word contrasts and apostrophe-bearing
-    reading models.'
+  supports: 'Primer part 2, printed p. 68 (catalog heading p. 70): the apostrophe follows дз, with word contrasts
+    and apostrophe-bearing reading models.'
 - id: T-012
   quote: 'Аа Бб Вв Гг Ґґ Дд Ее Єє Жж Зз Ии Іі Її
 
@@ -792,8 +797,9 @@ texts:
     page: 80
     row_sha256: 0302d10ff5cfd49faa3167bca68f94bd0f0c2f41cc7f9c521c42741749e738d8
     section_id: 26258
-  supports: 'Avramenko grade-5 textbook, printed p. 80: three alphabet glyph rows in dictionary order, each immediately followed
-    by its aligned parenthesized letter-name row. Preserve row order and alignment; no interleaved OCR columns.'
+  supports: 'Avramenko grade-5 textbook, printed p. 80: three alphabet glyph rows in dictionary order, each
+    immediately followed by its aligned parenthesized letter-name row. Preserve row order and alignment; no
+    interleaved OCR columns.'
 - id: T-013
   quote: 'Букви та звуки
 
@@ -868,8 +874,8 @@ texts:
     page: 87
     row_sha256: d9720d45c51439ad17a1553fb1a4543a1b221f5c3e6293ea01e43e7319bd6a39
     section_id: 38993
-  supports: 'Zabolotnyi, printed p. 84 (catalog heading p. 87): sound values of Ї and Щ; both values of Я, Ю and Є and their
-    contexts; joined дж/дз sounds and the morpheme-boundary exception; the soft sign.'
+  supports: 'Zabolotnyi, printed p. 84 (catalog heading p. 87): sound values of Ї and Щ; both values of Я, Ю
+    and Є and their contexts; joined дж/дз sounds and the morpheme-boundary exception; the soft sign.'
 - id: T-014
   quote: 'До речі… М’який знак у транскрипції не вживають, оскільки він не позначає
 
@@ -886,7 +892,8 @@ texts:
     page: 76
     row_sha256: e993a40a00063b777dbeb07bb6375848aa727bea19afbb9cef947d88a8a44fdd
     section_id: 26254
-  supports: 'Avramenko, printed p. 76: the soft sign has no sound of its own and marks the preceding consonant as soft.'
+  supports: 'Avramenko, printed p. 76: the soft sign has no sound of its own and marks the preceding consonant
+    as soft.'
 - id: T-015
   quote: 'Апостроф позначає роздільну вимову твердих приголосних із такими
 
@@ -903,8 +910,8 @@ texts:
     page: 131
     row_sha256: d241a7f71b8484e12c267c59bfb37923824eb28cd4cbd18a08514b1bc2d1ea70
     section_id: 26309
-  supports: 'Avramenko, printed p. 131: the apostrophe marks separate pronunciation of hard consonants before [йа], [йу],
-    [йе], [йі], with whole source contrasts.'
+  supports: 'Avramenko, printed p. 131: the apostrophe marks separate pronunciation of hard consonants before
+    [йа], [йу], [йе], [йі], with whole source contrasts.'
 - id: T-016
   quote: 'Тверді приголосні М’які приголосні
 
@@ -933,8 +940,9 @@ texts:
     page: 78
     row_sha256: 150907fc42316f566e86f406ad16da6bb1a0720995732aaf1ad2f1cad732ee10
     section_id: 38986
-  supports: 'Zabolotnyi, printed p. 75 (catalog heading p. 78): [дз] has a paired soft sound; [дж] belongs to the hushing
-    class without a paired soft sound. Read together with T-017 rather than asserting an absolute absence of phonetic softening.'
+  supports: 'Zabolotnyi, printed p. 75 (catalog heading p. 78): [дз] has a paired soft sound; [дж] belongs to
+    the hushing class without a paired soft sound. Read together with T-017 rather than asserting an absolute
+    absence of phonetic softening.'
 - id: T-017
   quote: 'Напівпом’якшені приголосні
 
@@ -983,8 +991,8 @@ texts:
     page: 79
     row_sha256: 009cce084f22b37f5e538d9ada8f35e2f2f41ecd801afeb49501f9a5054f64aa
     section_id: 38987
-  supports: 'Zabolotnyi, printed p. 76 (catalog heading p. 79): hushing consonants have no paired soft consonants but may
-    be partly softened; this qualifies the hard/soft classification in T-016.'
+  supports: 'Zabolotnyi, printed p. 76 (catalog heading p. 79): hushing consonants have no paired soft consonants
+    but may be partly softened; this qualifies the hard/soft classification in T-016.'
 - id: T-018
   quote: 'ІІІ. F і ph передаються літерою ф: фáбрика, факт, фартýх, фах,
 
@@ -999,21 +1007,22 @@ texts:
     page: 233
     row_sha256: d21383377439b81b065efc7c39b411f65a330d77ef7e2ad0142ecdead1e0ed83
     section_id: 52400
-  supports: 'Strokal, catalog p. 233, section 21: F and ph are rendered with ф in borrowed words. This correspondence does
-    not establish a visual look-alike claim.'
+  supports: 'Strokal, catalog p. 233, section 21: F and ph are rendered with ф in borrowed words. This correspondence
+    does not establish a visual look-alike claim.'
 - id: T-019
-  quote: "are marked by [′] (only for the phonetic reference,                   Please read the words aloud, then underline\n\
-    not in the spelling):                                                 the words with one soft consonant once, the\n  \
-    \                                                                    ones with two soft consonants twice, and the\n  \
-    \                     [д] — [д′]                                     ones with three soft consonants three times.\n\n\
-    \                       [т] — [т′]                                     Тиждень, субота, вівторок, рік,\n\n           \
-    \                                                           весна, осінь, місяць, січень,\n                       [з]\
-    \ — [з′]\n                                                                      листопад, грудень, квітень,\n\nThree main\
-    \ rules to pronounce                                         вихідні, читати, гуляти,\n\n     the soft consonants    \
-    \                                          подорожувати, кататися,\n\n                                               \
-    \                       велосипед, дідусь, дякувати,\n     1    Your tongue tightens and goes back.\n                \
-    \                                                      привіт, сьогодні.\n     2    Your mouth gets wider and you smile.\n\
-    \n     3    Soft consonants always happen before:"
+  quote: "are marked by [′] (only for the phonetic reference,                   Please read the words aloud,
+    then underline\nnot in the spelling):                                                 the words with one
+    soft consonant once, the\n                                                                      ones with
+    two soft consonants twice, and the\n                       [д] — [д′]                                  \
+    \   ones with three soft consonants three times.\n\n                       [т] — [т′]                  \
+    \                   Тиждень, субота, вівторок, рік,\n\n                                                \
+    \                      весна, осінь, місяць, січень,\n                       [з] — [з′]\n              \
+    \                                                        листопад, грудень, квітень,\n\nThree main rules
+    to pronounce                                         вихідні, читати, гуляти,\n\n     the soft consonants\
+    \                                              подорожувати, кататися,\n\n                             \
+    \                                         велосипед, дідусь, дякувати,\n     1    Your tongue tightens and
+    goes back.\n                                                                      привіт, сьогодні.\n  \
+    \   2    Your mouth gets wider and you smile.\n\n     3    Soft consonants always happen before:"
   sha256: 3cc672a26e2b261256a8dd281039fc46b2da816aa008c8fca3a28283c7c8f01d
   source:
     author: Ukrainian Lessons Podcast
@@ -1021,16 +1030,17 @@ texts:
     file: ulp-1-00-lesson-notes
     grade: ''
     kind: textbook
-    page: null
+    page:
     row_sha256: 6c3577010bcd28f3f4533213b3698cc64b68a83496b28a4a82c9db1701f73998
-    section_id: null
-  supports: 'ULP Season 1 lesson 15: English-supported hard/soft consonant sound pairs and an aloud-reading exercise; adult-L2
-    presentation evidence.'
+    section_id:
+  supports: 'ULP Season 1 lesson 15: English-supported hard/soft consonant sound pairs and an aloud-reading
+    exercise; adult-L2 presentation evidence.'
 - id: T-020
-  quote: "Here is my story about я і моя́ сім’я́ from the lesson.\n\n                                          Я і моя сім’я\n\
-    Приві́т! Як спра́ви? У ме́не — чудо́во. Мене́ зва́ти Hi! How are you? I am great. My name is Anna\nА́нна Ого́йко, я вчи́телька\
-    \ украї́нської мо́ви.      Ohoiko. I am a Ukrainian teacher.\n\nМоя́ ма́ма — теж вчи́телька. Вчи́телька літерату́ри. \
-    \               My mom is also a teacher. A literature teacher."
+  quote: "Here is my story about я і моя́ сім’я́ from the lesson.\n\n                                      \
+    \    Я і моя сім’я\nПриві́т! Як спра́ви? У ме́не — чудо́во. Мене́ зва́ти Hi! How are you? I am great. My
+    name is Anna\nА́нна Ого́йко, я вчи́телька украї́нської мо́ви.      Ohoiko. I am a Ukrainian teacher.\n\n\
+    Моя́ ма́ма — теж вчи́телька. Вчи́телька літерату́ри.                My mom is also a teacher. A literature
+    teacher."
   sha256: 993fedc5e36ba2d36a2c36ff46a178ac7a0772eb293b006bbd4062775998a9f8
   source:
     author: Ukrainian Lessons Podcast
@@ -1038,19 +1048,20 @@ texts:
     file: ulp-1-00-lesson-notes
     grade: ''
     kind: textbook
-    page: null
+    page:
     row_sha256: 8e20831c40bd3220377f8938974d54137be1eead194837919a1a3a35c79d982e
-    section_id: null
+    section_id:
   supports: 'ULP recap methodology only: bilingual first-person story shape.'
 - id: T-021
-  quote: "Запитання — questions                                           Відповіді — answers\n1.   Як у мене справи?    \
-    \                                    1.    Чудово!\n2.   Ким я працюю?                                            2. \
-    \   Ти — вчителька української мови.\n3.   Ким працює моя мама?                                     3.    Твоя мама —\
-    \ теж (також) вчителька.\n4.   Ким працює мій тато?                                     4.    Твій тато — інженер.\n5.\
-    \   Де живуть мої батьки?                                    5.    Твої батьки живуть у місті Полонне в\n6.   У мене є\
-    \ брати чи сестри? Скільки?                             Хмельницькій області.\n7.   У мене є бабуся чи дідусь?       \
-    \                        6.    Так, у тебе є один брат. Його звати Микола.\n     Скільки?                            \
-    \                     7.    Так, у тебе є дві бабусі. Вони пенсіонерки."
+  quote: "Запитання — questions                                           Відповіді — answers\n1.   Як у мене
+    справи?                                        1.    Чудово!\n2.   Ким я працюю?                       \
+    \                     2.    Ти — вчителька української мови.\n3.   Ким працює моя мама?                \
+    \                     3.    Твоя мама — теж (також) вчителька.\n4.   Ким працює мій тато?              \
+    \                       4.    Твій тато — інженер.\n5.   Де живуть мої батьки?                         \
+    \           5.    Твої батьки живуть у місті Полонне в\n6.   У мене є брати чи сестри? Скільки?        \
+    \                     Хмельницькій області.\n7.   У мене є бабуся чи дідусь?                           \
+    \    6.    Так, у тебе є один брат. Його звати Микола.\n     Скільки?                                  \
+    \               7.    Так, у тебе є дві бабусі. Вони пенсіонерки."
   sha256: c2ab959dabe52db59af17f56f377b20480fcac58858654206c70ef67b98153b2
   source:
     author: Ukrainian Lessons Podcast
@@ -1058,11 +1069,11 @@ texts:
     file: ulp-1-00-lesson-notes
     grade: ''
     kind: textbook
-    page: null
+    page:
     row_sha256: 0a424a3efb96ed9bda6393e09537553612db3e281459c3df0c9c8f0d749614f7
-    section_id: null
-  supports: 'ULP recap methodology only: Ukrainian-only questions with diverse answers; do not transplant the source story
-    or its vocabulary.'
+    section_id:
+  supports: 'ULP recap methodology only: Ukrainian-only questions with diverse answers; do not transplant the
+    source story or its vocabulary.'
 - id: T-022
   quote: 'Єноти
 
@@ -1085,7 +1096,8 @@ texts:
     page: 51
     row_sha256: 01ca8beb5e210a70d1d7a9af8ccabc443292a689451c4a41b71a2b1ff56d4c45
     section_id: 13110
-  supports: 'Primer printed p. 49: word-initial Є model; the source plural is decoded, not taught as a plural rule.'
+  supports: 'Primer printed p. 49: word-initial Є model; the source plural is decoded, not taught as a plural
+    rule.'
 - id: T-023
   quote: '— Ти знаєш, що таке цимбали?
 
@@ -1139,8 +1151,8 @@ texts:
     page: 71
     row_sha256: 7e9f0d80ce9d67748c97262bd409d99e3a8c5862e8821957d5ee2d4bf8be252a
     section_id: 13130
-  supports: 'Primer printed p. 69: a whole apostrophe-bearing sentence for reading aloud after the apostrophe is taught; attributed
-    poem context.'
+  supports: 'Primer printed p. 69: a whole apostrophe-bearing sentence for reading aloud after the apostrophe
+    is taught; attributed poem context.'
 - id: T-025
   quote: 'Прочитай самостійно.
 
@@ -1172,8 +1184,8 @@ texts:
     page: 131
     row_sha256: d241a7f71b8484e12c267c59bfb37923824eb28cd4cbd18a08514b1bc2d1ea70
     section_id: 26309
-  supports: 'Avramenko printed p. 131: source model of apostrophe before Ї; use only the attested feather word, not the full
-    spelling-rule table.'
+  supports: 'Avramenko printed p. 131: source model of apostrophe before Ї; use only the attested feather word,
+    not the full spelling-rule table.'
 - id: T-027
   quote: Ю ю
   sha256: 275d0d96605b8dfa6745241bc3b64aa5e01ec1285d3fecf3371d4709e68ae033
@@ -1186,8 +1198,8 @@ texts:
     page: 46
     row_sha256: 58a9310d34eb6ff7dc21574268f0d665f27cd0d3fd1ebb09cea478c83f01484b
     section_id: 13105
-  supports: Exact capital/small heading for taught letter Ю; listening target and visible-glyph discrimination only, not a
-    whole-word recording.
+  supports: Exact capital/small heading for taught letter Ю; listening target and visible-glyph
+    discrimination only, not a whole-word recording.
 - id: T-028
   quote: Ц ц
   sha256: feb81fa63ac2ae5262680c03df9f4a9f704dc6f6779063f5d616729e80ea2f6f
@@ -1200,8 +1212,8 @@ texts:
     page: 54
     row_sha256: f87409fa04c6eb3fc06024d9080701203a1899055ecd738e3fa46b3876f8a840
     section_id: 13113
-  supports: Exact capital/small heading for taught letter Ц; listening target and visible-glyph discrimination only, not a
-    whole-word recording.
+  supports: Exact capital/small heading for taught letter Ц; listening target and visible-glyph
+    discrimination only, not a whole-word recording.
 - id: T-029
   quote: Ф ф
   sha256: ef87291ca1ed2bdc1ecf9f2e129e383dbafab481dfb44ab01b39ca791322161c
@@ -1214,8 +1226,8 @@ texts:
     page: 62
     row_sha256: d17f89a65e38d363a13449cfbef5991166f48af8210432f368535c5f3823420f
     section_id: 13121
-  supports: Exact capital/small heading for taught letter Ф; listening target and visible-glyph discrimination only, not a
-    whole-word recording.
+  supports: Exact capital/small heading for taught letter Ф; listening target and visible-glyph
+    discrimination only, not a whole-word recording.
 - id: T-030
   quote: Ї ї
   sha256: d63cf50c09921a7a852bb9f4f40ba4fb1705d9be14b1daaaa499c0eeb998fd4b
@@ -1297,8 +1309,8 @@ texts:
     page: 75
     row_sha256: bf9b5b79bb6b18594420d56ec7341db38e7db9725ba334cc6013a2c0043e21c8
     section_id: 13134
-  supports: 'Primer printed p.73 (chunk title p.75): two complete connected sentences about snails; all forms learner-eligible
-    with sourced stress. The following OCR-broken sentence is not included.'
+  supports: 'Primer printed p.73 (chunk title p.75): two complete connected sentences about snails; all forms
+    learner-eligible with sourced stress. The following OCR-broken sentence is not included.'
 - id: T-036
   quote: бюро — б’ю, пюре — п’ю, свято — зв’язок.
   sha256: 1009b41192844269dbf1db46d01788fc20c82b88096713fac033bf21ea443a51
@@ -1311,8 +1323,8 @@ texts:
     page: 131
     row_sha256: d241a7f71b8484e12c267c59bfb37923824eb28cd4cbd18a08514b1bc2d1ea70
     section_id: 26309
-  supports: All three Avramenko printed p.131 contrasts, without and with apostrophe; source words only, separate pronunciation
-    teacher-modeled offline.
+  supports: All three Avramenko printed p.131 contrasts, without and with apostrophe; source words only,
+    separate pronunciation teacher-modeled offline.
 - id: T-037
   quote: 'Хто неправильно поділив слово — назву нама-
 
@@ -1327,8 +1339,9 @@ texts:
     page: 17
     row_sha256: 26afdb9cd0f36a1e8d08159b9331d4e36679f33cd2aff26b5916644db1b2f2b8
     section_id: 12965
-  supports: 'Primer printed p.15: find the incorrect analysis and repair it. Model methodology only; the fresh tasks correct
-    source-symbol assignments or vowel counts, never invent misspelled Ukrainian words or untaught cluster boundaries.'
+  supports: 'Primer printed p.15: find the incorrect analysis and repair it. Model methodology only; the fresh
+    tasks correct source-symbol assignments or vowel counts, never invent misspelled Ukrainian words or untaught
+    cluster boundaries.'
 - id: T-038
   quote: 'Мовні звуки: голосні та приголосні
 
@@ -1365,8 +1378,8 @@ texts:
     page: 15
     row_sha256: 08b94515e5a3c8c8eb7f716c0e4c7002803687a510c51e45e516145108792741
     section_id: 12963
-  supports: 'Primer printed p.13: vowel [•] and consonant [–] categories; classify already taught single-sound letters, not
-    silent signs or two-sound vowel letters.'
+  supports: 'Primer printed p.13: vowel [•] and consonant [–] categories; classify already taught single-sound
+    letters, not silent signs or two-sound vowel letters.'
 - id: T-039
   quote: 'Імена, по батькові та прізвища
 
@@ -1381,8 +1394,8 @@ texts:
     page: 56
     row_sha256: 8c14b6909a36182d30b4219b057dabe55ee7a7a8ca378f90798796af3e0b9276
     section_id: 22054
-  supports: 'Vashulenko grade 2 p.56: personal names start with a capital. Modern Pravopys 2019 §49.1 independently confirms
-    the same rule; restrict teaching to personal names.'
+  supports: 'Vashulenko grade 2 p.56: personal names start with a capital. Modern Pravopys 2019 §49.1 independently
+    confirms the same rule; restrict teaching to personal names.'
 - id: T-040
   quote: 'маля
 
@@ -1453,8 +1466,8 @@ texts:
     page: 46
     row_sha256: 58a9310d34eb6ff7dc21574268f0d665f27cd0d3fd1ebb09cea478c83f01484b
     section_id: 13105
-  supports: Only the clean юрта/люпин source transcriptions; the source spaces and word schemes are retained, never repaired
-    by hand.
+  supports: Only the clean юрта/люпин source transcriptions; the source spaces and word schemes are
+    retained, never repaired by hand.
 - id: T-045
   quote: 'кує квітує
 
@@ -1479,8 +1492,8 @@ texts:
     page: 50
     row_sha256: 2752514386dfd25119d07b7099f614373475f848aaa326e6142ecc0567467a3a
     section_id: 13109
-  supports: Clean complete Є word/value models and source transcriptions; exclude OCR picture grids, watermark and broken
-    poem.
+  supports: Clean complete Є word/value models and source transcriptions; exclude OCR picture grids,
+    watermark and broken poem.
 - id: T-046
   quote: 'дзвінкий
 
@@ -1499,7 +1512,8 @@ texts:
     page: 68
     row_sha256: 624ace710093c120dcf03df13eaadec8e8b83220a248ddbc8f361272de0c44c0
     section_id: 13127
-  supports: Clean complete дз word row, including the attested present W-135 form; no letter-stripped picture fragments.
+  supports: Clean complete дз word row, including the attested present W-135 form; no letter-stripped
+    picture fragments.
 - id: T-047
   quote: 'У слові стільки складів, скільки в ньому голосних
 
@@ -1514,8 +1528,8 @@ texts:
     page: 19
     row_sha256: 65a0648c5e87f716f7553c9476a6b4cc87f79d00903d1acbe42804e697f45783
     section_id: 22017
-  supports: The explicit vowel-nucleus syllable-count rule, without any instruction to divide clusters. Methodology explains
-    only; English scaffolding teaches the rule before scoring.
+  supports: The explicit vowel-nucleus syllable-count rule, without any instruction to divide clusters.
+    Methodology explains only; English scaffolding teaches the rule before scoring.
 - id: T-048
   quote: день [ден′]
   sha256: 6756cbf24b730173e8c5db8ed7ac1e9c3b86008231d2e0cdc31f8bdcda95987a
@@ -1528,7 +1542,8 @@ texts:
     page: 87
     row_sha256: d9720d45c51439ad17a1553fb1a4543a1b221f5c3e6293ea01e43e7319bd6a39
     section_id: 38993
-  supports: Clean complete previously known day-word transcription; final soft consonant, no added sound for the sign.
+  supports: Clean complete previously known day-word transcription; final soft consonant, no added sound
+    for the sign.
 - id: T-049
   quote: мої
   sha256: 7c2d74048093c408b541b4bc6bb985eb4264d0cbe8c7d7a6f2d09f0852773810
@@ -1567,7 +1582,8 @@ texts:
     page: 14
     row_sha256: 7bc713956e456d8d52b93139aa826fda9deb7f3f980226517581d39f033bfe4d
     section_id: 13073
-  supports: Previously taught Ч capital/small glyph host for the dedicated Ч recording; no whole-word audio claim.
+  supports: Previously taught Ч capital/small glyph host for the dedicated Ч recording; no whole-word
+    audio claim.
 - id: T-052
   quote: 'Назви країн, міст, сіл, вулиць,
 
@@ -1582,8 +1598,8 @@ texts:
     page: 60
     row_sha256: 5cc3af57d28b7e77e1296ee2dab36f05550fa07427492394aef30fd43659eccd
     section_id: 22058
-  supports: Geographic proper names begin with a capital; corroborated by modern Pravopys 2019 section 50.1 and 50.6. Apply
-    only to the two named word-record models.
+  supports: Geographic proper names begin with a capital; corroborated by modern Pravopys 2019 section
+    50.1 and 50.6. Apply only to the two named word-record models.
 - id: T-053
   quote: син
   sha256: 2e4d189f2ee190d8f5a5ec02a10a0e2f79fd0dc441c3e9d2f4bc5cd7ba5657d7
@@ -1596,7 +1612,8 @@ texts:
     page: 91
     row_sha256: b9171718821e8a39f455814597fdc73acf8debda097b57cd32264ad188d7c461
     section_id: 13038
-  supports: Word-only print stimulus from T-001; its sound scheme or transcription is withheld until answer options or feedback.
+  supports: Word-only print stimulus from T-001; its sound scheme or transcription is withheld until
+    answer options or feedback.
 - id: T-054
   quote: синь
   sha256: 9d3b7fb151cb8b05a04d75244970727cd592a7b115ac095a96f5e65ead350fe2
@@ -1609,7 +1626,8 @@ texts:
     page: 104
     row_sha256: da3dce9c12bc826b835fd0312ca0a4cc9c8f6a1e60574034e1d1bae065ae942f
     section_id: 13051
-  supports: Word-only print stimulus from T-001; its sound scheme or transcription is withheld until answer options or feedback.
+  supports: Word-only print stimulus from T-001; its sound scheme or transcription is withheld until
+    answer options or feedback.
 - id: T-055
   quote: рис
   sha256: 47335d405c9ace5983323ceda29c67c1a2f951ff4b4e6dbc43d2ab1d24430290
@@ -1622,7 +1640,8 @@ texts:
     page: 43
     row_sha256: c9a2fa0bc6f71cd0420f1a1d7a2bd5effb2ba8a9b65988b6a77256345503405b
     section_id: 50575
-  supports: Word-only print stimulus from T-001; its sound scheme or transcription is withheld until answer options or feedback.
+  supports: Word-only print stimulus from T-001; its sound scheme or transcription is withheld until
+    answer options or feedback.
 - id: T-056
   quote: рись
   sha256: c73b6e207ab194c868e050f3b989b97a775d0514c58ab762496f0c6ec2c498dc
@@ -1635,7 +1654,8 @@ texts:
     page: 104
     row_sha256: da3dce9c12bc826b835fd0312ca0a4cc9c8f6a1e60574034e1d1bae065ae942f
     section_id: 13051
-  supports: Word-only print stimulus from T-001; its sound scheme or transcription is withheld until answer options or feedback.
+  supports: Word-only print stimulus from T-001; its sound scheme or transcription is withheld until
+    answer options or feedback.
 - id: T-057
   quote: тин
   sha256: e94d61e89b9bcd431b53f41d61a22d70300b80347a1e853504f58b30381c4356
@@ -1648,7 +1668,8 @@ texts:
     page: 104
     row_sha256: da3dce9c12bc826b835fd0312ca0a4cc9c8f6a1e60574034e1d1bae065ae942f
     section_id: 13051
-  supports: Word-only print stimulus from T-001; its sound scheme or transcription is withheld until answer options or feedback.
+  supports: Word-only print stimulus from T-001; its sound scheme or transcription is withheld until
+    answer options or feedback.
 - id: T-058
   quote: день
   sha256: 8eae90e5e96cb43c8dea5e3a572ec4e380624c51f7a7d1ed2266c7d003efec8a
@@ -1661,7 +1682,8 @@ texts:
     page: 87
     row_sha256: d9720d45c51439ad17a1553fb1a4543a1b221f5c3e6293ea01e43e7319bd6a39
     section_id: 38993
-  supports: Word-only print stimulus from T-048; its sound scheme or transcription is withheld until answer options or feedback.
+  supports: Word-only print stimulus from T-048; its sound scheme or transcription is withheld until
+    answer options or feedback.
 - id: T-059
   quote: яма
   sha256: ca0126715ed46e8a52d882f9ae274708d605e5ecb3347b3346e74c9afae8d0f6
@@ -1674,7 +1696,8 @@ texts:
     page: 87
     row_sha256: d9720d45c51439ad17a1553fb1a4543a1b221f5c3e6293ea01e43e7319bd6a39
     section_id: 38993
-  supports: Word-only print stimulus from T-041; its sound scheme or transcription is withheld until answer options or feedback.
+  supports: Word-only print stimulus from T-041; its sound scheme or transcription is withheld until
+    answer options or feedback.
 - id: T-060
   quote: маля
   sha256: 846b6e569433d36af870ad01bad36a39743286e63215c1fd9fa67cc6f3d26bea
@@ -1687,7 +1710,8 @@ texts:
     page: 87
     row_sha256: d9720d45c51439ad17a1553fb1a4543a1b221f5c3e6293ea01e43e7319bd6a39
     section_id: 38993
-  supports: Word-only print stimulus from T-040; its sound scheme or transcription is withheld until answer options or feedback.
+  supports: Word-only print stimulus from T-040; its sound scheme or transcription is withheld until
+    answer options or feedback.
 - id: T-061
   quote: мільярд
   sha256: 991fb08ccf133eaff2842afbb221875b81cbe2795b658653b69752a97e8735ce
@@ -1700,7 +1724,8 @@ texts:
     page: 87
     row_sha256: d9720d45c51439ad17a1553fb1a4543a1b221f5c3e6293ea01e43e7319bd6a39
     section_id: 38993
-  supports: Word-only print stimulus from T-042; its sound scheme or transcription is withheld until answer options or feedback.
+  supports: Word-only print stimulus from T-042; its sound scheme or transcription is withheld until
+    answer options or feedback.
 - id: T-062
   quote: ю р т а
   sha256: d4bc07435fe47c02b283e9721fa01b9d69353692d5938246cd82c339c7b5611c
@@ -1713,7 +1738,8 @@ texts:
     page: 46
     row_sha256: 58a9310d34eb6ff7dc21574268f0d665f27cd0d3fd1ebb09cea478c83f01484b
     section_id: 13105
-  supports: Word-only print stimulus from T-044; its sound scheme or transcription is withheld until answer options or feedback.
+  supports: Word-only print stimulus from T-044; its sound scheme or transcription is withheld until
+    answer options or feedback.
 - id: T-063
   quote: л ю п и н
   sha256: 8ac7a4f2904afa44075920cabbf67395aea9e689df620af13bab407c8ce0ef6e
@@ -1726,7 +1752,8 @@ texts:
     page: 46
     row_sha256: 58a9310d34eb6ff7dc21574268f0d665f27cd0d3fd1ebb09cea478c83f01484b
     section_id: 13105
-  supports: Word-only print stimulus from T-044; its sound scheme or transcription is withheld until answer options or feedback.
+  supports: Word-only print stimulus from T-044; its sound scheme or transcription is withheld until
+    answer options or feedback.
 - id: T-064
   quote: моє
   sha256: 7a24d89b99d95803b5391b74c395b5cf78675f5a60df433b1278ec339268ee59
@@ -1739,7 +1766,8 @@ texts:
     page: 87
     row_sha256: d9720d45c51439ad17a1553fb1a4543a1b221f5c3e6293ea01e43e7319bd6a39
     section_id: 38993
-  supports: Word-only print stimulus from T-043; its sound scheme or transcription is withheld until answer options or feedback.
+  supports: Word-only print stimulus from T-043; its sound scheme or transcription is withheld until
+    answer options or feedback.
 - id: T-065
   quote: 'кує квітує
 
@@ -1754,7 +1782,8 @@ texts:
     page: 50
     row_sha256: 2752514386dfd25119d07b7099f614373475f848aaa326e6142ecc0567467a3a
     section_id: 13109
-  supports: Word-only print stimulus from T-045; its sound scheme or transcription is withheld until answer options or feedback.
+  supports: Word-only print stimulus from T-045; its sound scheme or transcription is withheld until
+    answer options or feedback.
 - id: T-066
   quote: І і
   sha256: 41aec2c0d0887738618c58c0779ed7e7dab17400144bf0a4b405c8e495b43195
@@ -1767,60 +1796,68 @@ texts:
     page: 52
     row_sha256: 4467f04dd445110aef7abe8d80d9851f2c6ced95d9a5e0b55eaf291bbd85c679
     section_id: 12999
-  supports: Word-only print stimulus from T-050; its sound scheme or transcription is withheld until answer options or feedback.
+  supports: Word-only print stimulus from T-050; its sound scheme or transcription is withheld until
+    answer options or feedback.
 unsupported:
-- claim: The required named English-speaker teaching point classifying Ф as a visual look-alike has no identified supporting
-    T- or X- source. T-008 establishes the native glyph and sound, T-012 establishes the alphabet table, and T-018 establishes
-    F/ph-to-ф correspondence, but none establishes visual similarity or an English-reader look-alike trap. These narrower
-    claims are not substituted for the required claim. Planning stopped before lesson, word-request or grammar authoring.
+- claim: The required named English-speaker teaching point classifying Ф as a visual look-alike has no
+    identified supporting T- or X- source. T-008 establishes the native glyph and sound, T-012 establishes
+    the alphabet table, and T-018 establishes F/ph-to-ф correspondence, but none establishes visual
+    similarity or an English-reader look-alike trap. These narrower claims are not substituted for the
+    required claim. Planning stopped before lesson, word-request or grammar authoring.
   id: U-001
-  resolved_by: 'Requirement withdrawn by the accountable driver (issue #8425, driver update 2026-09-30): no identified source
-    supports a visual look-alike claim about Ф, so the module asserts none. Ф''s glyph, sound and decodable words remain taught
-    from T-008, T-012, T-013 and T-018.'
+  resolved_by: 'Requirement withdrawn by the accountable driver (issue #8425, driver update 2026-09-30): no
+    identified source supports a visual look-alike claim about Ф, so the module asserts none. Ф''s glyph, sound
+    and decodable words remain taught from T-008, T-012, T-013 and T-018.'
   searches:
-  - query: Ф English; Ф Latin; Ф латинська (subject ukrmova); Ф схожа (subject bukvar); Cyrillic alphabet; ф f (source_file
-      uni-ukrmova-orthography-strokal-2021). Returned material did not establish the required visual look-alike point.
+  - query: Ф English; Ф Latin; Ф латинська (subject ukrmova); Ф схожа (subject bukvar); Cyrillic alphabet;
+      ф f (source_file uni-ukrmova-orthography-strokal-2021). Returned material did not establish the
+      required visual look-alike point.
     tool: sources.search_text
-  - query: літера Ф латинська F схожість (track a1). No supporting visual-comparison teaching record identified.
+  - query: літера Ф латинська F схожість (track a1). No supporting visual-comparison teaching record
+      identified.
     tool: sources.search_sources
-  - query: 1-klas-bukvar-zaharijchuk-2025-2_s0059; 5-klas-ukrmova-zabolotnyi-2023_s0001; uni-ukrmova-orthography-strokal-2021_s0431.
-      Native-letter, alphabet and transliteration evidence respectively; no visual look-alike statement.
+  - query: 1-klas-bukvar-zaharijchuk-2025-2_s0059; 5-klas-ukrmova-zabolotnyi-2023_s0001;
+      uni-ukrmova-orthography-strokal-2021_s0431. Native-letter, alphabet and transliteration evidence
+      respectively; no visual look-alike statement.
     tool: sources.get_chunk_context
-  - query: ULP seasons 1-6 and anna-ohoiko-*; regex look.like|similar.*letter|same.*letter|Latin.*letter|Cyrillic.*letter|letter.*English|Greek
-      in chunks containing Ф or ф. Candidate passages concerned English lessons, letters as correspondence, Greek culture
-      or generic Cyrillic learning, not the visual shape of Ф.
+  - query: ULP seasons 1-6 and anna-ohoiko-*; regex
+      look.like|similar.*letter|same.*letter|Latin.*letter|Cyrillic.*letter|letter.*English|Greek in
+      chunks containing Ф or ф. Candidate passages concerned English lessons, letters as correspondence,
+      Greek culture or generic Cyrillic learning, not the visual shape of Ф.
     tool: 'read-only corpus query: textbooks'
-  - query: alphabet, channel ulp_youtube. Per-letter pronunciation transcripts retrieved; they do not supply a T- or X- visual-comparison
-      record.
+  - query: alphabet, channel ulp_youtube. Per-letter pronunciation transcripts retrieved; they do not
+      supply a T- or X- visual-comparison record.
     tool: sources.search_external
   status: resolved
-- claim: The required Standard alphabet citation at canonical newline-numbered lines 571-572 cannot be built correctly by
-    this base. S-001 requested 571-572 but contains a blank line and the heading for Catalog V instead of the alphabet requirement.
-    The canonical file hash is 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac. scripts/curriculum/evidence/sources.py
-    get_standard_lines() uses str.splitlines(), which also treats the file form-feed page breaks as line separators. S-001
-    is retained as diagnostic evidence of the incorrect extraction, not as alphabet coverage. The request does not substitute
-    another range; correcting the helper is outside this packet owned paths.
+- claim: The required Standard alphabet citation at canonical newline-numbered lines 571-572 cannot be
+    built correctly by this base. S-001 requested 571-572 but contains a blank line and the heading for
+    Catalog V instead of the alphabet requirement. The canonical file hash is
+    29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac.
+    scripts/curriculum/evidence/sources.py get_standard_lines() uses str.splitlines(), which also treats
+    the file form-feed page breaks as line separators. S-001 is retained as diagnostic evidence of the
+    incorrect extraction, not as alphabet coverage. The request does not substitute another range;
+    correcting the helper is outside this packet owned paths.
   id: U-002
-  resolved_by: 'Request locators now use canonical LF-numbered Standard lines. The #9487 r3 engine lane implements the corresponding
-    builder/verifier correction; this content packet makes no engine edit. Rebuild with that merged engine before accepting
-    Standard locator proof.'
+  resolved_by: 'Request locators now use canonical LF-numbered Standard lines. The #9487 r3 engine lane implements
+    the corresponding builder/verifier correction; this content packet makes no engine edit. Rebuild with that
+    merged engine before accepting Standard locator proof.'
   searches:
-  - query: docs/l2-uk-en/UKRAINIAN-STATE-STANDARD-2024.txt:571-572 contains section 4.1.1 on the Ukrainian alphabet, printed
-      and handwritten letters, uppercase and lowercase letters.
+  - query: docs/l2-uk-en/UKRAINIAN-STATE-STANDARD-2024.txt:571-572 contains section 4.1.1 on the Ukrainian
+      alphabet, printed and handwritten letters, uppercase and lowercase letters.
     tool: nl -ba on canonical Standard text
-  - query: 'read_text().split(newline) versus read_text().splitlines() at one-based indices 571-572: the first gives the alphabet
-      requirement; the second gives a blank line and the Catalog V heading.'
+  - query: 'read_text().split(newline) versus read_text().splitlines() at one-based indices 571-572: the first
+      gives the alphabet requirement; the second gives a blank line and the Catalog V heading.'
     tool: read-only canonical text comparison
-  - query: scripts/curriculum/evidence/sources.py:992-997 get_standard_lines() calls content.splitlines(); build-pack writes
-      the resulting wrong slice into S-001 and pack-verify confirms that same slice.
+  - query: scripts/curriculum/evidence/sources.py:992-997 get_standard_lines() calls content.splitlines();
+      build-pack writes the resulting wrong slice into S-001 and pack-verify confirms that same slice.
     tool: read-only source inspection
   status: resolved
-- claim: No confirmed free recording models both W-119 and W-120 as the intact T-001/X-001 hard/soft pair required by lesson
-    1 s1/a1/a3/a5. V-001 has other example words and V-007 is generic hard/soft support; the corpus occurrence resembling
-    W-119 is a broken ASR boundary, not the intended noun.
+- claim: No confirmed free recording models both W-119 and W-120 as the intact T-001/X-001 hard/soft pair
+    required by lesson 1 s1/a1/a3/a5. V-001 has other example words and V-007 is generic hard/soft
+    support; the corpus occurrence resembling W-119 is a broken ASR boundary, not the intended noun.
   id: U-003
-  resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly permitted
-    print conversion, not evidence that an audio recording exists.
+  resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly
+    permitted print conversion, not evidence that an audio recording exists.
 
     mode: audio-to-print
 
@@ -1831,67 +1868,74 @@ unsupported:
     words: [''W-119'', ''W-120'']
 
     replacement: Exact plan steps and scored activity ids are in the coverage/conversion ledger in _requests/revise-a1-p1-p3.md;
-    print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching step.
+    print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching
+    step.
 
-    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner production offline;
-    no machine speaking or acoustic equivalence claim.
+    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner
+    production offline; no machine speaking or acoustic equivalence claim.
 
-    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent playback proof
-    inferred from resolved status.
+    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent
+    playback proof inferred from resolved status.
 
     '
   searches:
-  - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources, ulp-articles-index, ulp-article-mappings
-      and trusted_sources; 480 ULP public corpus rows. See _requests/listening-sources.md for exact requirements and rejected
-      partial matches.
-    tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript corpus scan
-  - query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see revise-a1-p1-p3.md for queries,
-      returned locators, rejected partial matches and search_resources unavailability.
+  - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources,
+      ulp-articles-index, ulp-article-mappings and trusted_sources; 480 ULP public corpus rows. See
+      _requests/listening-sources.md for exact requirements and rejected partial matches.
+    tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript
+      corpus scan
+  - query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see
+      revise-a1-p1-p3.md for queries, returned locators, rejected partial matches and search_resources
+      unavailability.
     tool: sources.search_external + tracked docs/resources catalogs (round 2)
   status: resolved
-- claim: No confirmed free recording covers all exact Ї/Я and Ю/Є primer word values and whole-word choices in lessons 2 a4/a6
-    and 3 a2/a4/a5/a6, or all Ц/Щ/Ф word choices in lesson 4 a9. V-002/V-003/V-004/V-005 establish the named sounds, not the
-    complete required word sets or positional contrasts.
+- claim: No confirmed free recording covers all exact Ї/Я and Ю/Є primer word values and whole-word
+    choices in lessons 2 a4/a6 and 3 a2/a4/a5/a6, or all Ц/Щ/Ф word choices in lesson 4 a9.
+    V-002/V-003/V-004/V-005 establish the named sounds, not the complete required word sets or positional
+    contrasts.
   id: U-004
-  resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly permitted
-    print conversion, not evidence that an audio recording exists.
+  resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly
+    permitted print conversion, not evidence that an audio recording exists.
 
     mode: audio-to-print
 
     lessons: [2, 3, 4]
 
-    records: [''T-002'', ''T-003'', ''T-004'', ''T-005'', ''T-006'', ''T-007'', ''T-008'', ''T-013'', ''T-022'', ''T-023'',
-    ''T-025'', ''T-030'', ''T-033'', ''T-034'']
+    records: [''T-002'', ''T-003'', ''T-004'', ''T-005'', ''T-006'', ''T-007'', ''T-008'', ''T-013'', ''T-022'',
+    ''T-023'', ''T-025'', ''T-030'', ''T-033'', ''T-034'']
 
-    words: [''W-121'', ''W-122'', ''W-123'', ''W-124'', ''W-125'', ''W-126'', ''W-127'', ''W-128'', ''W-129'', ''W-130'',
-    ''W-131'', ''W-010'', ''W-140'', ''W-141'', ''W-142'']
+    words: [''W-121'', ''W-122'', ''W-123'', ''W-124'', ''W-125'', ''W-126'', ''W-127'', ''W-128'', ''W-129'',
+    ''W-130'', ''W-131'', ''W-010'', ''W-140'', ''W-141'', ''W-142'']
 
     replacement: Exact plan steps and scored activity ids are in the coverage/conversion ledger in _requests/revise-a1-p1-p3.md;
-    print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching step. Additional
-    composite-letter bindings P3 L2 a2 and L4 a4 use print discrimination plus offline teacher pronunciation; see _requests/integrate-a1-p1-p3-listening.md.
-    No timed model is declared.
+    print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching
+    step. Additional composite-letter bindings P3 L2 a2 and L4 a4 use print discrimination plus offline teacher
+    pronunciation; see _requests/integrate-a1-p1-p3-listening.md. No timed model is declared.
 
-    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner production offline;
-    no machine speaking or acoustic equivalence claim.
+    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner
+    production offline; no machine speaking or acoustic equivalence claim.
 
-    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent playback proof
-    inferred from resolved status.
+    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent
+    playback proof inferred from resolved status.
 
     '
   searches:
-  - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources, ulp-articles-index, ulp-article-mappings
-      and trusted_sources; 480 ULP public corpus rows. See _requests/listening-sources.md for exact requirements and rejected
-      partial matches.
-    tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript corpus scan
-  - query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see revise-a1-p1-p3.md for queries,
-      returned locators, rejected partial matches and search_resources unavailability.
+  - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources,
+      ulp-articles-index, ulp-article-mappings and trusted_sources; 480 ULP public corpus rows. See
+      _requests/listening-sources.md for exact requirements and rejected partial matches.
+    tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript
+      corpus scan
+  - query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see
+      revise-a1-p1-p3.md for queries, returned locators, rejected partial matches and search_resources
+      unavailability.
     tool: sources.search_external + tracked docs/resources catalogs (round 2)
   status: resolved
-- claim: No confirmed free recording models the T-009/T-010 joined дж/дз words and hard/soft дз contrast required by lesson
-    5 s1/s2/a1/a2/a3/a4/a6. V-002 recalls letter sounds only; it cannot establish the joined digraph words or rule.
+- claim: No confirmed free recording models the T-009/T-010 joined дж/дз words and hard/soft дз contrast
+    required by lesson 5 s1/s2/a1/a2/a3/a4/a6. V-002 recalls letter sounds only; it cannot establish the
+    joined digraph words or rule.
   id: U-005
-  resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly permitted
-    print conversion, not evidence that an audio recording exists.
+  resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly
+    permitted print conversion, not evidence that an audio recording exists.
 
     mode: audio-to-print
 
@@ -1902,29 +1946,33 @@ unsupported:
     words: [''W-132'', ''W-133'', ''W-134'', ''W-135'']
 
     replacement: Exact plan steps and scored activity ids are in the coverage/conversion ledger in _requests/revise-a1-p1-p3.md;
-    print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching step.
+    print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching
+    step.
 
-    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner production offline;
-    no machine speaking or acoustic equivalence claim.
+    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner
+    production offline; no machine speaking or acoustic equivalence claim.
 
-    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent playback proof
-    inferred from resolved status.
+    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent
+    playback proof inferred from resolved status.
 
     '
   searches:
-  - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources, ulp-articles-index, ulp-article-mappings
-      and trusted_sources; 480 ULP public corpus rows. See _requests/listening-sources.md for exact requirements and rejected
-      partial matches.
-    tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript corpus scan
-  - query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see revise-a1-p1-p3.md for queries,
-      returned locators, rejected partial matches and search_resources unavailability.
+  - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources,
+      ulp-articles-index, ulp-article-mappings and trusted_sources; 480 ULP public corpus rows. See
+      _requests/listening-sources.md for exact requirements and rejected partial matches.
+    tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript
+      corpus scan
+  - query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see
+      revise-a1-p1-p3.md for queries, returned locators, rejected partial matches and search_resources
+      unavailability.
     tool: sources.search_external + tracked docs/resources catalogs (round 2)
   status: resolved
-- claim: No confirmed free recording covers the exact T-015 W-143/W-137 apostrophe contrast, T-011/T-026 word forms and EX-001
-    whole sentence required by lesson 6 s1/a2/a6. Printed source forms are not audio; V-002 supplies vowel sounds only.
+- claim: No confirmed free recording covers the exact T-015 W-143/W-137 apostrophe contrast, T-011/T-026
+    word forms and EX-001 whole sentence required by lesson 6 s1/a2/a6. Printed source forms are not
+    audio; V-002 supplies vowel sounds only.
   id: U-006
-  resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly permitted
-    print conversion, not evidence that an audio recording exists.
+  resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly
+    permitted print conversion, not evidence that an audio recording exists.
 
     mode: audio-to-print
 
@@ -1935,29 +1983,33 @@ unsupported:
     words: [''W-125'', ''W-136'', ''W-137'', ''W-139'', ''W-143'', ''W-144'']
 
     replacement: Exact plan steps and scored activity ids are in the coverage/conversion ledger in _requests/revise-a1-p1-p3.md;
-    print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching step.
+    print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching
+    step.
 
-    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner production offline;
-    no machine speaking or acoustic equivalence claim.
+    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner
+    production offline; no machine speaking or acoustic equivalence claim.
 
-    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent playback proof
-    inferred from resolved status.
+    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent
+    playback proof inferred from resolved status.
 
     '
   searches:
-  - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources, ulp-articles-index, ulp-article-mappings
-      and trusted_sources; 480 ULP public corpus rows. See _requests/listening-sources.md for exact requirements and rejected
-      partial matches.
-    tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript corpus scan
-  - query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see revise-a1-p1-p3.md for queries,
-      returned locators, rejected partial matches and search_resources unavailability.
+  - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources,
+      ulp-articles-index, ulp-article-mappings and trusted_sources; 480 ULP public corpus rows. See
+      _requests/listening-sources.md for exact requirements and rejected partial matches.
+    tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript
+      corpus scan
+  - query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see
+      revise-a1-p1-p3.md for queries, returned locators, rejected partial matches and search_resources
+      unavailability.
     tool: sources.search_external + tracked docs/resources catalogs (round 2)
   status: resolved
-- claim: No confirmed free recording models all T-012 letter names required by lesson 7 a2. V-002 models letter sounds and
-    example words, not the complete letter-name inventory; sounds cannot substitute for names.
+- claim: No confirmed free recording models all T-012 letter names required by lesson 7 a2. V-002 models
+    letter sounds and example words, not the complete letter-name inventory; sounds cannot substitute for
+    names.
   id: U-007
-  resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly permitted
-    print conversion, not evidence that an audio recording exists.
+  resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly
+    permitted print conversion, not evidence that an audio recording exists.
 
     mode: audio-to-print
 
@@ -1968,34 +2020,40 @@ unsupported:
     words: []
 
     replacement: Exact plan steps and scored activity ids are in the coverage/conversion ledger in _requests/revise-a1-p1-p3.md;
-    print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching step.
+    print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching
+    step.
 
-    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner production offline;
-    no machine speaking or acoustic equivalence claim.
+    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner
+    production offline; no machine speaking or acoustic equivalence claim.
 
-    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent playback proof
-    inferred from resolved status.
+    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent
+    playback proof inferred from resolved status.
 
     '
   searches:
-  - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources, ulp-articles-index, ulp-article-mappings
-      and trusted_sources; 480 ULP public corpus rows. See _requests/listening-sources.md for exact requirements and rejected
-      partial matches.
-    tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript corpus scan
-  - query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see revise-a1-p1-p3.md for queries,
-      returned locators, rejected partial matches and search_resources unavailability.
+  - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources,
+      ulp-articles-index, ulp-article-mappings and trusted_sources; 480 ULP public corpus rows. See
+      _requests/listening-sources.md for exact requirements and rejected partial matches.
+    tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript
+      corpus scan
+  - query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see
+      revise-a1-p1-p3.md for queries, returned locators, rejected partial matches and search_resources
+      unavailability.
     tool: sources.search_external + tracked docs/resources catalogs (round 2)
   status: resolved
-- claim: L3.1 still needs a clean native recording of the exact post-consonant form in the blue label (W-126).
+- claim: L3.1 still needs a clean native recording of the exact post-consonant form in the blue label
+    (W-126).
   id: U-008
-  resolved_by: The credited publisher page appears in Resources as optional alphabet practice. Learners compare the exact
-    after-consonant form in print. The unavailable exact recording stays outside listening and dictation.
+  resolved_by: The credited publisher page appears in Resources as optional alphabet practice. Learners
+    compare the exact after-consonant form in print. The unavailable exact recording stays outside
+    listening and dictation.
   searches:
   - query: Exact form search and the publisher transcript of ULP 1-25.
     tool: Sources
   - query: Commons, Tatoeba, Lingopolo, LibriVox and publisher audio.
     tool: public catalogue search
-  - query: Two public-domain recitation crops and one contextual control. Final vowel and primary crop refused.
+  - query: Two public-domain recitation crops and one contextual control. Final vowel and primary crop
+      refused.
     tool: blind read-only listening
   status: resolved
 videos:
@@ -2020,7 +2078,7 @@ videos:
     - Ю
     - Я
     - Ш
-    segment: null
+    segment:
     words: []
   url: https://www.youtube.com/watch?v=ksXIXj7CXwc
   use: Listen to the familiar letter sounds and repeat them aloud.
@@ -2034,7 +2092,7 @@ videos:
   models:
     letters:
     - Ю
-    segment: null
+    segment:
     words: []
   url: https://www.youtube.com/watch?v=9JdIBYCTWGw
   use: Listen to the sound of Ю and repeat it aloud.
@@ -2048,7 +2106,7 @@ videos:
   models:
     letters:
     - Ц
-    segment: null
+    segment:
     words: []
   url: https://www.youtube.com/watch?v=u44eCjR2Oz8
   use: Listen to the sound of Ц and repeat it aloud.
@@ -2062,7 +2120,7 @@ videos:
   models:
     letters:
     - Ф
-    segment: null
+    segment:
     words: []
   url: https://www.youtube.com/watch?v=haHRsFFZRQI
   use: Listen to the sound of Ф and repeat it aloud.
@@ -2100,10 +2158,11 @@ videos:
   models:
     letters:
     - Ї
-    segment: null
+    segment:
     words: []
   url: https://www.youtube.com/watch?v=UcjdjQXhAY8
-  use: Dedicated Ї sound model; publisher catalogue evidence in docs/resources/ulp-alphabet.yaml. No word or letter-name claim.
+  use: Dedicated Ї sound model; publisher catalogue evidence in docs/resources/ulp-alphabet.yaml. No word
+    or letter-name claim.
 - channel: Ukrainian Lessons Podcast
   checked:
     content_type: text/html
@@ -2112,8 +2171,9 @@ videos:
     http_status: 200
   id: V-009
   url: https://www.youtube.com/watch?v=ksXIXj7CXwc
-  use: Pronunciation model for Я. Full-alphabet video, publisher-labelled Я sound demonstration only; not its letter name
-    or a complete primer word. Driver must confirm segment playback and exact timecode independently.
+  use: Pronunciation model for Я. Full-alphabet video, publisher-labelled Я sound demonstration only; not
+    its letter name or a complete primer word. Driver must confirm segment playback and exact timecode
+    independently.
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
@@ -2124,10 +2184,11 @@ videos:
   models:
     letters:
     - Є
-    segment: null
+    segment:
     words: []
   url: https://www.youtube.com/watch?v=O0bwRyyBQSc
-  use: Dedicated Є sound model; publisher catalogue evidence in docs/resources/ulp-alphabet.yaml. No word or letter-name claim.
+  use: Dedicated Є sound model; publisher catalogue evidence in docs/resources/ulp-alphabet.yaml. No word
+    or letter-name claim.
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
@@ -2138,10 +2199,11 @@ videos:
   models:
     letters:
     - Щ
-    segment: null
+    segment:
     words: []
   url: https://www.youtube.com/watch?v=QmBLieIuf6Q
-  use: Dedicated Щ sound model; publisher catalogue evidence in docs/resources/ulp-alphabet.yaml. No word or letter-name claim.
+  use: Dedicated Щ sound model; publisher catalogue evidence in docs/resources/ulp-alphabet.yaml. No word
+    or letter-name claim.
 - channel: Ukrainian Lessons Podcast
   checked:
     content_type: text/html
@@ -2150,8 +2212,9 @@ videos:
     http_status: 200
   id: V-012
   url: https://www.youtube.com/watch?v=ksXIXj7CXwc
-  use: Pronunciation model for Ш. Full-alphabet video, publisher-labelled Ш sound demonstration only; not its letter name
-    or a complete primer word. Driver must confirm segment playback and exact timecode independently.
+  use: Pronunciation model for Ш. Full-alphabet video, publisher-labelled Ш sound demonstration only; not
+    its letter name or a complete primer word. Driver must confirm segment playback and exact timecode
+    independently.
 - channel: Ukrainian Lessons Podcast
   checked:
     content_type: text/html
@@ -2162,7 +2225,7 @@ videos:
   models:
     letters:
     - Ч
-    segment: null
+    segment:
     words: []
   url: https://www.youtube.com/watch?v=UsJkbdsY2RA
   use: Listen to the sound of Ч and repeat it aloud.
@@ -2176,10 +2239,11 @@ videos:
   models:
     letters:
     - Ш
-    segment: null
+    segment:
     words: []
   url: https://www.youtube.com/watch?v=1D-6MIw3OXY
-  use: Dedicated Ш sound model; publisher catalogue evidence in docs/resources/ulp-alphabet.yaml. No word or letter-name claim.
+  use: Dedicated Ш sound model; publisher catalogue evidence in docs/resources/ulp-alphabet.yaml. No word
+    or letter-name claim.
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
@@ -2190,7 +2254,7 @@ videos:
   models:
     letters:
     - Я
-    segment: null
+    segment:
     words: []
   url: https://www.youtube.com/watch?v=yhSAf41LX8I
   use: Dedicated Я sound model; publisher letter binding in docs/resources/ulp-alphabet.yaml.
@@ -2198,7 +2262,7 @@ videos:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
   channel: Ukrainian Lessons (padded with silence)
-  checked: null
+  checked:
   id: V-301
   models:
     letters:
@@ -2208,28 +2272,30 @@ videos:
     - W-127
   title: Letter recording
   url: /audio/a1/special-signs/letter-ye.mp3
-  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_ye_yenot.mp3. Original
-    SHA-256 a1e9a613eeb6804818d2f776bbb7e6f6eeaffd8d2edc5bc3b29229111caa9586.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_ye_yenot.mp3. Original SHA-256
+    a1e9a613eeb6804818d2f776bbb7e6f6eeaffd8d2edc5bc3b29229111caa9586.
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
   channel: Ukrainian Lessons (padded with silence)
-  checked: null
+  checked:
   id: V-302
   models:
     letters:
     - Ї
-    segment: null
+    segment:
     words: []
   title: Letter recording
   url: /audio/a1/special-signs/letter-yi.mp3
-  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yi_yizhak.mp3. Original
-    SHA-256 5455275ed992f1170641893171a502065935f66db408231603e8336b5303eb68.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yi_yizhak.mp3. Original SHA-256
+    5455275ed992f1170641893171a502065935f66db408231603e8336b5303eb68.
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-food/
   channel: Ukrainian Lessons
-  checked: null
+  checked:
   id: V-303
   models:
     letters: []
@@ -2237,13 +2303,14 @@ videos:
     words:
     - W-121
   url: /audio/a1/special-signs/word-food.mp3
-  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/21_yizha.mp3. Original
-    SHA-256 078d024057ae3112d0935a213e98a06c08ae73841f65bb7720c7c49943eb7e37.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/21_yizha.mp3. Original SHA-256
+    078d024057ae3112d0935a213e98a06c08ae73841f65bb7720c7c49943eb7e37.
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-food/
   channel: Ukrainian Lessons
-  checked: null
+  checked:
   id: V-305
   models:
     letters: []
@@ -2251,13 +2318,14 @@ videos:
     words:
     - W-177
   url: /audio/a1/special-signs/word-rice.mp3
-  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/38_rys.mp3. Original SHA-256
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/38_rys.mp3. Original SHA-256
     012d4c6a34b386f371dd79368d2a1067adac6c64bc6fcc3db57820d3cc89357a.
 - audio_source:
     author: Tohaomg
     url: https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D1%80%D0%B8%D1%81%D1%8C.wav
   channel: Lingua Libre via Wikimedia Commons (CC BY-SA 4.0, unmodified)
-  checked: null
+  checked:
   id: V-306
   models:
     letters: []
@@ -2265,13 +2333,13 @@ videos:
     words:
     - W-178
   url: /audio/a1/open/lynx.wav
-  use: Guided comparison only. License https://creativecommons.org/licenses/by-sa/4.0/. This speaker differs from the rice
-    recording.
+  use: Guided comparison only. License https://creativecommons.org/licenses/by-sa/4.0/. This speaker
+    differs from the rice recording.
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-education/
   channel: Ukrainian Lessons
-  checked: null
+  checked:
   id: V-307
   models:
     letters: []
@@ -2279,13 +2347,14 @@ videos:
     words:
     - W-139
   url: /audio/a1/special-signs/word-ball.mp3
-  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/92_miach.mp3. Original
-    SHA-256 03545cb7263de2e4d0be03056f7c5a39757b6857115a530369bd82ef70f913c0.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/92_miach.mp3. Original SHA-256
+    03545cb7263de2e4d0be03056f7c5a39757b6857115a530369bd82ef70f913c0.
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-numbers/
   channel: Ukrainian Lessons
-  checked: null
+  checked:
   id: V-308
   models:
     letters: []
@@ -2293,13 +2362,14 @@ videos:
     words:
     - W-283
   url: /audio/a1/special-signs/word-five.mp3
-  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_piat.mp3. Original SHA-256
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_piat.mp3. Original SHA-256
     c23069f2f3403bff2fc093bd7c9c8ddea61a2ec08806b086c89675ae758f31a6.
 - audio_source:
     author: Milana Sribniak
     url: https://www.ukrainianlessons.com/winter-holiday-vocabulary/
   channel: Ukrainian Lessons (padded with silence)
-  checked: null
+  checked:
   id: V-309
   models:
     letters: []
@@ -2307,11 +2377,27 @@ videos:
     words:
     - W-211
   url: /audio/a1/reading-ukrainian/word-backpack.mp3
-  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2026/12/%D0%A0%D1%8E%D0%BA%D0%B7%D0%B0%D0%BA.mp3.
-    Full-file SHA-256 66c08e4107fbd04722d04af8a175997f7a6c0bf1d834b696d7c483447ebec76a. Publisher page credit Milana Sribniak.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2026/12/%D0%A0%D1%8E%D0%BA%D0%B7%D0%B0%D0%BA.mp3.
+    Full-file SHA-256 66c08e4107fbd04722d04af8a175997f7a6c0bf1d834b696d7c483447ebec76a. Publisher page
+    credit Milana Sribniak.
 - channel: Anna Ohoiko, Ukrainian Lessons
-  checked: null
+  checked:
   id: V-316
   title: Alphabet pronunciation (publisher page)
   url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Optional related alphabet pronunciation practice. The page does not give the exact after-consonant blue label.
+  use: Optional related alphabet pronunciation practice. The page does not give the exact after-consonant
+    blue label.
+- id: V-317
+  url: /audio/a1/special-signs/oho-blue.mp3
+  channel: Ukrainian Lessons
+  checked:
+  audio_source:
+    author: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
+    url: https://www.ukrainianlessons.com/oho-a1/
+  models:
+    letters: []
+    words:
+    - W-126
+    segment: 0–2.05
+  use: Oho! workbook track 04.2, 100.90–102.95 seconds. Unit 4, pp. 21–22, one-sound Є examples.

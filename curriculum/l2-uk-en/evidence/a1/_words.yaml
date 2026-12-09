@@ -1,7 +1,7 @@
 built_with:
   kaikki_attribution: Wiktionary via Kaikki.org, CC BY-SA 3.0
   kaikki_content_sha256: f46d122c51fda2c6972674a544583c9137efb3ace435256dbe37abf6f8a3e5d3
-  mcp_commit: 734679c6bb9c486de3aeb717a5e98542e590702e
+  mcp_commit: 60da72af121565347228c6c4471cf03c942722c0
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: d0b4f7196a8e1b41f934675d717e48b56cf2a90734c6d2f7ba3ac7c60de51f9c
@@ -36244,3 +36244,27 @@ words:
   - form: ти
     word: W-002
   text: Звідки ти?
+- definition_sha256: fd412713dbc1a3ba4a99b7f4d5c5f38f51fd4657994b16f01486a14667e4877d
+  entry:
+    source: formula
+  gloss_basis:
+    binding: _sense_bindings.yaml#W-329
+    method: formula_row.v1
+  gloss_en: what's your name?
+  gloss_ref:
+    evidence_id: textbook:6-klas-ukrmova-avramenko-2023_s0007
+    receipt_sha256: 0db731b4628943f88011ab9edb2a7bdf15df694da8147d17c1fcbd86383e7e6c
+    row_sha256: 348ae03ef66d40ffd9bb6bdcdd70019249522c6963aba3b7e75007ca81397ebb
+    span: what's your name?
+  gloss_source: textbook
+  id: W-329
+  kind: formula
+  note: Fixed informal name question. Ukrainian Lessons Podcast season 1, episode 3.
+  parts:
+  - form: Як
+    word: W-279
+  - form: тебе
+    word: W-002
+  - form: звати
+    word: W-270
+  text: Як тебе звати?

@@ -13,16 +13,16 @@
           },
           "workbook": {
             "by_type": {
-              "observe": 2,
-              "quiz": 1
+              "match-up": 1,
+              "observe": 2
             },
             "total": 3
           }
         },
         "distinct_types": [
           "letter-grid",
-          "observe",
-          "quiz"
+          "match-up",
+          "observe"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -39,15 +39,15 @@
           },
           "workbook": {
             "by_type": {
-              "observe": 1,
-              "quiz": 1
+              "fill-in": 1,
+              "observe": 1
             },
             "total": 2
           }
         },
         "distinct_types": [
-          "observe",
-          "quiz"
+          "fill-in",
+          "observe"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -64,15 +64,15 @@
           },
           "workbook": {
             "by_type": {
-              "observe": 1,
-              "quiz": 1
+              "fill-in": 1,
+              "observe": 1
             },
             "total": 2
           }
         },
         "distinct_types": [
-          "observe",
-          "quiz"
+          "fill-in",
+          "observe"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -82,9 +82,10 @@
     ],
     "module": {
       "all_distinct_types": [
+        "fill-in",
         "letter-grid",
-        "observe",
-        "quiz"
+        "match-up",
+        "observe"
       ],
       "inline_activities": 6,
       "largest_workbook_type": "observe",
@@ -95,8 +96,9 @@
       "non_recap_lessons_with_workbook": 3,
       "workbook_activities": 7,
       "workbook_distinct_types": [
-        "observe",
-        "quiz"
+        "fill-in",
+        "match-up",
+        "observe"
       ],
       "workbook_presence_complete": true
     },
@@ -107,17 +109,17 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "972f1e429fbb7e8cd0ef45908d072fb0544a4ddbf40425a21c27a9a87a4cbaaa",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "845eeb88d0bc3df48609011141e1964e401342db5830b95c9417f0d614ff11bb",
-    "curriculum/l2-uk-en/evidence/a1/special-signs.yaml": "40bfa8ad6d226fae0edf8ea5965da8b0e41c72cef6399c440b250903151db3fa",
-    "curriculum/l2-uk-en/evidence/a1/special-signs.yaml.lock": "de741c8db34e3a6aba6b9f27199f6b81a48bd23ff537b704373663d9f9c13e9c",
-    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "fc20798aa63a73b185afdf00e16e53a4b0c48bdb62763cb1ecbb1bd0f835d9f9",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "058d11508162b870d0a29fc57819432cbd2716413bdc1db1b8cca071029ce996",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "bc8082e918f11de5a9c2b0a141a09d45acf5e73b9c9014fe0455811750856d66",
+    "curriculum/l2-uk-en/evidence/a1/special-signs.yaml": "8e0caa0ff1ddbbc7816457d614ae424b0459531d29fca3a077b3774595ce7ffc",
+    "curriculum/l2-uk-en/evidence/a1/special-signs.yaml.lock": "eba6378e56a10c8d7d45cfab2ef3878d87c719c5d433616a98015a607d19fc42",
+    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "1e942e2119d6f49f268a5908ad3079f07266b3c7718fda6fc7d5115b85382f05",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
-    "curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml": "3493b7d73b29a34dddb2e985c152f409f3ea1636964d6dd7ac42bb39bda436be",
-    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "f09a7fe3ad7187f373f3e89c716da891dcbf692c59cde0c327bb474fbe73d7c1",
+    "curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml": "dd8b9b4f571f47800de46eb914b71b2f41479899a1b84a0117f4b8530148946f",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "23ab16370c82bfc3425873e9bcdbe053baba28287a18a3d6d46af2288c271c0b",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "eb0ece4aa164d807ae1d961c8fbdf09e65aa0b360613e946fbfbccb3cf2e3f89",
-    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "d49780e76255b42f0d09f3d61f44c2d68578bca8863776933c0dda380afc0aca",
-    "docs/epics/fresh-build-a1-arc.md": "b274dc0bd791a1053e600381a82e52b4e7bc2d1e5539608531fa73ee80cc3506",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "8765bb397ce0fcb2bdab4f5e117da889983620054d39082004b8659681930d7b",
+    "docs/epics/fresh-build-a1-arc.md": "75c95ff5722ea7500c43ea7afd93062b0a0889af8ca1e5a8ad20b2d03122da71",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
     "schemas/arc.schema.json": "af1c1ee66c1e58fda00c975663fe409ad1e2b6033b699c916f36b23fdd5d75b2",
@@ -150,6 +152,12 @@
       "step": null
     },
     {
+      "code": "pending_promotion",
+      "lesson": null,
+      "message": "evidence_ref.sha256 is 40bfa8ad6d226fae0edf8ea5965da8b0e41c72cef6399c440b250903151db3fa and the provisional pack's sha256 is 8e0caa0ff1ddbbc7816457d614ae424b0459531d29fca3a077b3774595ce7ffc; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
+      "step": null
+    },
+    {
       "code": "mechanical_rule_not_checked",
       "lesson": null,
       "message": "gate M5 was not checked: core word records carry no CEFR level: W-139, W-283",
@@ -164,63 +172,33 @@
       "step": null
     },
     {
-      "code": "options_missing",
-      "lesson": 1,
-      "message": "activity a2 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
+      "code": "a1_choice_checked",
       "lesson": 2,
-      "message": "activity a4 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 3,
-      "message": "activity a4 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a2 (quiz) item 1: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a2 (quiz) item 2: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a2 (quiz) item 3: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a2 (quiz) item 4: listening/letters can be built from the planned records",
-      "step": "s2"
+      "message": "a4 (fill-in) item 1: orthography/orthography_lists can be built from the planned records",
+      "step": "s1"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 2,
-      "message": "a4 (quiz) item 1: vocabulary/words can be built from the planned records",
+      "message": "a4 (fill-in) item 2: orthography/orthography_lists can be built from the planned records",
       "step": "s1"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 3,
-      "message": "a4 (quiz) item 1: vocabulary/words can be built from the planned records",
+      "message": "a4 (fill-in) item 1: orthography/orthography_lists can be built from the planned records",
       "step": "s2"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 3,
-      "message": "a4 (quiz) item 2: vocabulary/words can be built from the planned records",
+      "message": "a4 (fill-in) item 2: orthography/orthography_lists can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 3,
+      "message": "a4 (fill-in) item 3: orthography/orthography_lists can be built from the planned records",
       "step": "s2"
     },
     {
@@ -230,9 +208,15 @@
       "step": "s1"
     },
     {
+      "code": "core_cefr_above_module",
+      "lesson": 2,
+      "message": "core lemma 'тінь' (W-120) is B1 in the word store, 2 bands above the module's level A1 (gate M5)",
+      "step": null
+    },
+    {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "28 of 31 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-074 'привіт' (position 1), W-081 'мама' (position 1), W-084 'рука' (position 2), W-104 'зима' (position 2), W-109 'чай' (position 2), W-110 'хліб' (position 2), W-118 'зуб' (position 2), W-130 'дощ' (position 2), W-151 'кава' (position 2), W-158 'син' (position 2), W-160 'весна' (position 2), W-203 'кіт' (position 1), W-204 'книжка' (position 2), W-206 'сестра' (position 2), W-207 'телефон' (position 2), W-221 'ручка' (position 2), W-239 'брат' (position 2), W-257 'дошка' (position 2), W-286 'це' (position 2), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-290 'До побачення!' (position 1), W-296 'Мене звати...' (position 1), W-298 'Як вас звати?' (position 1), W-323 'молоко' (position 1), W-326 'Як справи?' (position 1), W-327 'Дуже добре!' (position 1) (#9487 C6)",
+      "message": "13 of 15 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-074 'привіт' (position 1), W-081 'мама' (position 1), W-203 'кіт' (position 1), W-286 'це' (position 2), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-290 'До побачення!' (position 1), W-296 'Мене звати...' (position 1), W-298 'Як вас звати?' (position 1), W-323 'молоко' (position 1), W-326 'Як справи?' (position 1), W-327 'Дуже добре!' (position 1) (#9487 C6)",
       "step": null
     },
     {
