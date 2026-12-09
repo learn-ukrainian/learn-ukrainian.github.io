@@ -2843,20 +2843,15 @@ def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
     that is not a cited, credited, locally served pack audio record (synthetic, uncited or unattributed audio);
     a planned one-row practice that no draft can satisfy, or a plan/draft row-count mismatch reported as a
     terminal pack failure instead of a writer retry naming the activity and both counts; an after-Check
-    comparison clip that plays before Check, binds to a hosted row or to a clip that does not say the row's
-    model, or whose binding error is reported as a pack failure.
+    comparison clip that plays before Check, binds to a hosted row, binds a clip that does not say the row's
+    model, or turns a cited clip that is not local audio into a pack failure.
     """
     from copy import deepcopy
     from types import SimpleNamespace
 
     from scripts.build.fresh import assemble
     from scripts.build.fresh.draft_schema import activity_definitions
-    from scripts.build.fresh.record_choices import (
-        ChoiceError,
-        PracticeCompareError,
-        PracticeCountMismatch,
-        materialize_activities,
-    )
+    from scripts.build.fresh.record_choices import ChoiceError, PracticeCountMismatch, materialize_activities
 
     word = make_word_record(1, "мама")
     words = make_words_store(words=[word])
@@ -2909,11 +2904,10 @@ def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
     assert result.passed, result.to_dict()
     observe = next(line for line in result.artifacts["mdx"].splitlines() if line.startswith("<Observe "))
     practice = json.loads(re.search(r"practice=\{JSON\.parse\(`(.*?)`\)\}", observe).group(1))
-    assert practice == [
-        {"audio": {"src": "/audio/a1/letter-a.mp3",
-                   "credit": {"text": "Audio: Speaker, Audio publisher", "url": "https://example.test/credits"}}},
-        {},
-    ]
+    heard = {"audio": {"src": "/audio/a1/letter-a.mp3",
+                       "credit": {"text": "Audio: Speaker, Audio publisher", "url": "https://example.test/credits"}}}
+    # The hostless second row says "А", which the cited clip models: it plays that clip only after Check (#8397).
+    assert practice == [heard, {**heard, "afterCheck": True}]
 
     guided = deepcopy(plan)
     guided["lessons"][0]["activities"][0]["practice"][0]["guided"] = True
@@ -2921,7 +2915,7 @@ def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
     assert guided_result.passed, guided_result.to_dict()
     guided_observe = next(line for line in guided_result.artifacts["mdx"].splitlines() if line.startswith("<Observe "))
     guided_practice = json.loads(re.search(r"practice=\{JSON\.parse\(`(.*?)`\)\}", guided_observe).group(1))
-    assert guided_practice == [{**practice[0], "guided": True}, {}]
+    assert guided_practice == [{**heard, "guided": True}, {**heard, "afterCheck": True}]
 
     plain = deepcopy(plan)
     del plain["lessons"][0]["activities"][0]["practice"]
@@ -2989,40 +2983,20 @@ def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
         {**practice[0], "guided": True}
     ]
 
-    # A hostless row may bind the cited clip that says its model, for comparison after Check only (#8397, L1.6 a4).
-    compare = deepcopy(draft)
-    compare["activities"][0]["compare"] = [None, "V-1"]
-    jsonschema.validate({"type": "observe", **compare["activities"][0]}, activity_definitions("a1")["observe"])
-    compare_result = render(compare, plan, pack)
-    assert compare_result.passed, compare_result.to_dict()
-    compare_observe = next(line for line in compare_result.artifacts["mdx"].splitlines() if line.startswith("<Observe "))
-    assert "compare=" not in compare_observe
-    assert json.loads(re.search(r"practice=\{JSON\.parse\(`(.*?)`\)\}", compare_observe).group(1)) == [
-        practice[0],
-        {**practice[0], "afterCheck": True},
-    ]
-
-    # Every compare binding error is the writer's to fix (a retry), never a terminal pack failure.
-    def compare_refusal(value, examples=None, lesson=None):
-        draft_copy = deepcopy(draft)
-        draft_copy["activities"][0]["compare"] = value
-        if examples is not None:
-            draft_copy["activities"][0]["examples"] = examples
-        with pytest.raises(PracticeCompareError) as error:
-            materialize_activities(draft_copy, lesson or plan["lessons"][0], pack, words, repo_root=tmp_path)
-        assert error.value.layer == "writer"
-        return error.value.code, error.value.row
-
-    assert compare_refusal(["V-1", None]) == ("practice_compare_not_admitted", 0)
-    assert compare_refusal([None]) == ("practice_compare_count_mismatch", None)
-    assert compare_refusal([None, "V-9"]) == ("practice_compare_not_cited", 1)
-    assert compare_refusal([None, "V-1"], examples=["А а", "ма"]) == ("practice_compare_model_mismatch", 1)
-    assert compare_refusal([None, "V-1"], lesson=plain["lessons"][0]) == ("practice_compare_not_admitted", None)
-    unmodeled = deepcopy(compare)
-    unmodeled["activities"][0]["examples"] = ["А а", "ма"]
-    with pytest.raises(AssemblerError) as compare_assembled:
-        render(unmodeled, plan, pack)
-    assert (compare_assembled.value.code, compare_assembled.value.layer) == ("practice_compare_model_mismatch", "writer")
+    # A hostless row gets no clip when no cited clip says its example, and a cited clip that is not local
+    # audio is never bound after Check, so it cannot turn a writable row into a pack failure.
+    unheard = deepcopy(draft)
+    unheard["activities"][0]["examples"] = ["А а", "А а"]
+    unheard_result = render(unheard, plan, pack)
+    assert unheard_result.passed, unheard_result.to_dict()
+    unheard_observe = next(line for line in unheard_result.artifacts["mdx"].splitlines() if line.startswith("<Observe "))
+    assert json.loads(re.search(r"practice=\{JSON\.parse\(`(.*?)`\)\}", unheard_observe).group(1)) == [heard, {}]
+    hostless = deepcopy(plan["lessons"][0])
+    hostless["activities"][0]["practice"] = [{}, {}]
+    video_pack = deepcopy(pack)
+    video_pack["videos"][0]["url"] = "https://example.test/watch"
+    unbound, _ = materialize_activities(draft, hostless, video_pack, words, repo_root=tmp_path)
+    assert unbound[0]["practice"] == [{}, {}]
 
 
 def test_numeric_options_share_declared_drill_range():

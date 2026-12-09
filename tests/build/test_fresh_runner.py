@@ -1401,7 +1401,7 @@ def test_ear_taught_word_credited_via_cited_clip_while_decodable_word_requires_p
     assert (missing["status"], missing["reason"], missing["token"]) == ("failed", "core_record_absent", "W-74")
 
     # A clip bound to an observe practice row teaches by ear like a bound listening item: the plan's row host,
-    # or the draft's after-Check comparison clip on a hostless row (#8397, L1.6 W-074).
+    # or the after-Check comparison clip that says a hostless row's example (#8397, L1.6 W-074).
     observe_lesson = copy.deepcopy(lesson)
     observe_lesson["activities"].append(
         {"id": "a2", "type": "observe", "placement": "inline", "focus": "Echo the greeting.",
@@ -1418,9 +1418,16 @@ def test_ear_taught_word_credited_via_cited_clip_while_decodable_word_requires_p
     unbound = runner.check_7_deterministic(stream, compare_lesson, observe_draft, pack=pack, words=words, allowlist=allowlist)
     assert (unbound["status"], unbound["reason"], unbound["token"]) == ("failed", "core_record_absent", "W-74")
     compare_draft = copy.deepcopy(observe_draft)
-    compare_draft["activities"][-1]["compare"] = ["V-105"]
+    compare_draft["activities"][-1]["examples"] = ["Привіт"]
     compared = runner.check_7_deterministic(stream, compare_lesson, compare_draft, pack=pack, words=words, allowlist=allowlist)
     assert compared["status"] == "passed", compared
+    # The credit comes from the bound clip: a cited clip that is not local audio binds nothing and credits nothing.
+    video_pack = copy.deepcopy(pack)
+    video_pack["videos"][0]["url"] = "https://example.test/watch"
+    no_audio = runner.check_7_deterministic(
+        stream, compare_lesson, compare_draft, pack=video_pack, words=words, allowlist=allowlist
+    )
+    assert (no_audio["status"], no_audio["reason"], no_audio["token"]) == ("failed", "core_record_absent", "W-74")
 
     # Unciting V-105 from lesson videos must fail core_record_absent.
     uncited_lesson = copy.deepcopy(lesson)

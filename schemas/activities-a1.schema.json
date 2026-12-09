@@ -1124,22 +1124,6 @@
             "minLength": 1
           }
         },
-        "compare": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "anyOf": [
-              {
-                "type": "string",
-                "pattern": "^V-[0-9]+$"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "description": "Optional, only for an activity whose plan declares practice rows: one entry per example, in order. Name the cited V- audio record that says that row's example to offer it for comparison after the learner's Check, or null for no clip. Only a row whose plan entry has no host may name one; a hosted row already plays its clip before Check."
-        },
         "prompt": {
           "type": "string",
           "minLength": 1,

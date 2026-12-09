@@ -58,6 +58,19 @@ def clip_models_text(video: dict, text: Any, words: dict) -> bool:
     return False
 
 
+def comparison_clip(text: Any, lesson: dict[str, Any], videos_by_id: dict[str, Any], words: dict) -> str | None:
+    """The first audio clip the lesson cites whose models say this printed text, or None.
+
+    An observe practice row without a plan host plays this clip after the learner's Check.
+    """
+    for cited in lesson.get("videos") or []:
+        ref = cited.get("evidence") if isinstance(cited, dict) else None
+        video = videos_by_id.get(ref) if isinstance(ref, str) else None
+        if isinstance(video, dict) and is_adapt_audio(video) and clip_models_text(video, text, words):
+            return ref
+    return None
+
+
 def model_target(
     target_ref: str | None, video_ref: str, pack: dict[str, Any], words: dict[str, Any]
 ) -> tuple[str | None, str | None]:
@@ -187,7 +200,7 @@ def ear_taught_clip_words(
     """Word IDs taught by ear through a cited clip whose models.words names them.
 
     The clip may be a video block, a bound listening item, or a clip bound to an observe practice row
-    (the plan's row host, or the draft's after-Check comparison clip on a hostless row).
+    (the plan's row host, or the after-Check comparison clip that says a hostless row's example).
     """
     if not draft or not pack:
         return set()
@@ -243,13 +256,13 @@ def ear_taught_clip_words(
         typ = plan_act.get("type")
         rows = plan_act.get("practice")
         if typ == "observe" and isinstance(rows, list):
-            compare = act.get("compare")
+            examples = act.get("examples")
             for index, row in enumerate(rows):
                 host = row.get("host") if isinstance(row, dict) else None
                 if isinstance(host, dict) and host.get("kind") == "video":
                     credit_modeled_words(host.get("ref"))
-                elif isinstance(compare, list) and index < len(compare):
-                    credit_modeled_words(compare[index])
+                elif isinstance(examples, list) and index < len(examples):
+                    credit_modeled_words(comparison_clip(examples[index], lesson, videos_by_id, words_doc))
         declarations = plan_act.get("item_kinds") or []
         raw_items = act.get("items") or []
         choice_items = (

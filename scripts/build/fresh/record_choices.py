@@ -15,7 +15,7 @@ from scripts.build.fresh.gen_draft_schemas import SCHEMAS_DIR
 from scripts.build.fresh.listening import (
     LETTER_SOUNDS,
     choice_error,
-    clip_models_text,
+    comparison_clip,
     is_adapt_audio,
     matching_model,
     model_target,
@@ -73,17 +73,6 @@ class PracticeCountMismatch(ChoiceError):
         self.activity = activity
         self.planned = planned
         self.drafted = drafted
-
-
-class PracticeCompareError(ChoiceError):
-    """A draft's after-Check comparison clips do not bind to the plan's practice rows: the writer must fix them."""
-
-    layer = "writer"
-
-    def __init__(self, code: str, activity: str, row: int | None, detail: str) -> None:
-        super().__init__(code, f"activity {activity}" + (f" row {row + 1}" if row is not None else "") + f": {detail}")
-        self.activity = activity
-        self.row = row
 
 
 def source_kinds(activity_type: str, source: str) -> frozenset[str]:
@@ -294,44 +283,21 @@ class ChoiceRecords:
             resolved.append({"clip": self.practice_clip(entry["host"])} if "host" in entry else {})
         return resolved
 
-    def practice(self, activity: dict, examples: Any, compare: Any = None) -> list[dict] | None:
+    def practice(self, activity: dict, examples: Any) -> list[dict] | None:
         """The planned practice entries bound to the draft's examples, one to one and in order.
 
-        The draft may name an after-Check comparison clip for a row whose plan entry has no host.
-        It must be a cited clip that says that row's model; such a row plays it only after Check.
+        A row whose plan entry has no host gets an after-Check comparison clip when a cited audio
+        clip's models say that row's example; the learner hears it only after Check.
         """
-        aid = str(activity.get("id"))
         resolved = self.practice_plan(activity)
         if resolved is None:
-            if compare is not None:
-                raise PracticeCompareError(
-                    "practice_compare_not_admitted", aid, None, "the plan declares no practice rows"
-                )
             return None
         if not isinstance(examples, list) or len(examples) != len(resolved):
             drafted = len(examples) if isinstance(examples, list) else 0
-            raise PracticeCountMismatch(aid, len(resolved), drafted)
-        if compare is None:
-            return resolved
-        if not isinstance(compare, list) or len(compare) != len(resolved):
-            drafted = len(compare) if isinstance(compare, list) else 0
-            raise PracticeCompareError(
-                "practice_compare_count_mismatch", aid, None, f"{len(resolved)} row(s) but {drafted} compare entr(ies)"
-            )
-        for row, ref in enumerate(compare):
-            if ref is None:
-                continue
-            if "clip" in resolved[row]:
-                raise PracticeCompareError(
-                    "practice_compare_not_admitted", aid, row, "the plan's host already plays before Check"
-                )
-            if not isinstance(ref, str) or ref not in self.video_refs or ref not in self.videos:
-                raise PracticeCompareError("practice_compare_not_cited", aid, row, f"{ref!r} is not a cited clip")
-            if not clip_models_text(self.videos[ref], examples[row], self.words):
-                raise PracticeCompareError(
-                    "practice_compare_model_mismatch", aid, row, f"{ref} does not model the row's example"
-                )
-            resolved[row] = {"clip": self.practice_clip({"kind": "video", "ref": ref}), "after_check": True}
+            raise PracticeCountMismatch(str(activity.get("id")), len(resolved), drafted)
+        for row, entry in enumerate(resolved):
+            if "clip" not in entry and (ref := comparison_clip(examples[row], self.lesson, self.videos, self.words)):
+                resolved[row] = {"clip": self.practice_clip({"kind": "video", "ref": ref}), "after_check": True}
         return resolved
 
     def image(self, ref: str | None) -> tuple[dict, dict]:
@@ -579,9 +545,7 @@ def materialize_activities(
     planned = {act["id"]: act for act in lesson.get("activities") or [] if isinstance(act, dict) and "id" in act}
     if not any(
         "options_from" in item for act in activities for item in act.get("items") or [] if isinstance(item, dict)
-    ) and not any(
-        "practice" in planned.get(act.get("id"), {}) or "compare" in act for act in activities if isinstance(act, dict)
-    ):
+    ) and not any("practice" in planned.get(act.get("id"), {}) for act in activities if isinstance(act, dict)):
         return activities, {}
     effective_letters: Iterable[str] | None = known_letters
     if effective_letters is None:
@@ -605,10 +569,9 @@ def materialize_activities(
     for activity in activities:
         aid = activity["id"]
         plan = planned[aid]
-        practice = records.practice(plan, activity.get("examples"), activity.get("compare"))
+        practice = records.practice(plan, activity.get("examples"))
         if practice is not None:
-            bound = {key: value for key, value in activity.items() if key != "compare"}
-            materialized.append({**bound, "practice": practice})
+            materialized.append({**activity, "practice": practice})
             continue
         if range_error := drill_option_range_error(plan.get("item_kinds")):
             raise ChoiceError(range_error)
