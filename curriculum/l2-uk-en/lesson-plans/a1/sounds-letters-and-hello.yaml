@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 1
 slug: sounds-letters-and-hello
-version: '50.0'
+version: '51.0'
 title: Ukrainian sounds and first greetings
 subtitle: Everyday greetings, three sets of letters, and short labels
 focus: A first spoken exchange, the first nine letters, a name exchange, and short labels.
@@ -22,6 +22,8 @@ overview_en: Hear greetings for morning, daytime and evening, a friendly check-i
   Match А, М, О, Т, К, Л, И, І and П to their sounds. Read the labels for mom, dad, milk and cat. Compare the
   cat and whale recordings to hear the middle vowels. Ask someone their name and give your own.
 changelog:
+- '51.0 (2026-12-09), #8397: Include the worked whale label among the cat picture choices, with CTO
+  small-fix approval.'
 - '50.0 (2026-12-09), #8397: Model both middle-vowel choices by ear before the printed quiz, with CTO
   small-fix approval.'
 - '49.0 (2026-12-09), #8397: Reveal the matching print after each guided sound choice and compare the two worked labels before the quiz, with CTO small-fix approval.'
@@ -980,7 +982,7 @@ lessons:
       options_from: words
       target_record: W-203
       option_records:
-      - W-081
+      - W-324
       - W-323
       - W-203
     - kind: vocabulary
