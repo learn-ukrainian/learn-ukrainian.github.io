@@ -1,0 +1,103 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-redesign-p2-contract1
+  attempt_id: a1-redesign-p2-v4
+  manifest_sha256: acabd525ac400694bc14d8746b71474a9af0a620f4e0dfd85426d8deecd54441
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "db530021644046fac16806947e3f827b54e1cc0d9cdc62339c194a2df0fb00d6"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-2
+  activities:
+  - F-1
+  evidence_fit: clean
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark:
+  - F-3
+  no_filler_prose:
+  - F-4
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    activity: a3
+    quote: Choose the starting letter of each from the known shapes.
+  dimension: activity
+  severity: MINOR
+  claim: 'Lesson 1''s only scored workbook check has two items. The кава item''s answer
+    is К, a position-1 letter, so the learner can solve it without any new letter.
+    Only one scored item (рука → Р) tests a lesson-1 letter, and У and В get no independent
+    scored check. All other lesson-1 practice is guided observe with Check. Fix: key
+    one item to В (for example, the second letter of кава) or add a small-to-capital
+    item for У.'
+  evidence:
+    receipt: rr-418cacebb416b44a940e
+- id: F-2
+  status: active
+  locations: []
+  scope:
+    lesson: 8
+  dimension: learner_fit
+  severity: MINOR
+  claim: Core word кіт (W-203, position 1 lesson 4, PULS A1) is fully decodable from
+    position-1 letters, but it appears in no recycled list in any of the eight lessons.
+    After eight lessons of new labels, the learner is likely to forget it. It fits
+    cheaply into the L8 syllable-count quiz or a cover-and-copy row. (The other unrecycled
+    core word, Добрий день, is correctly withheld because it needs Ь.)
+  evidence:
+    receipt: rr-a7a00537617097bc20b6
+- id: F-3
+  status: active
+  locations:
+  - lesson: 5
+    activity: a3
+    quote: a person pointing to something close by
+  dimension: ulp_style_benchmark
+  severity: MINOR
+  claim: це is taught and scored as an isolated picture label (a pointing person)
+    beside noun labels. PULS records це as a pronoun and a particle, a function word
+    that the learner meets in the frame 'Це + noun'. Every lesson 5–7 label is decodable,
+    so the unanalysed chunk 'Це книжка.' / 'Це телефон.' is available under D3. Teaching
+    it that way would give the core word its real use and the ULP-style grounding
+    in living language, instead of a label quiz whose correct option is not a thing
+    in the picture.
+  evidence:
+    receipt: rr-140ba348f0f2b52b6f04
+- id: F-4
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: Use the next step for the first blended reading of the three labels.
+  - lesson: 6
+    step: s1
+    quote: Use the next step to read the full pen, board and rain labels.
+  - lesson: 7
+    step: s2
+    quote: Use the name exchange and closing in the next lesson.
+  dimension: no_filler_prose
+  severity: MINOR
+  claim: Three teach-field sentences only describe what a later step or lesson will
+    do. They teach nothing about Ukrainian and give no exercise instruction, which
+    check 15 bans. Step order is already fixed by the plan structure, so these sentences
+    can be dropped.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-ece10f83abd7d7ad95fb
+      outcome: hits_but_no_support

@@ -1,0 +1,96 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-redesign-p7-contract1
+  attempt_id: a1-redesign-p7-v5
+  manifest_sha256: 5301a84834d90c9cfa1deb467fd8a8f5fcd8f1d580d25af27a90f66f4a200494
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "6d624d7eeeda3443ec39c5362bd035a721fae0d10a25bfcac98169fbaf1840ce"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-2
+  activities:
+  - F-1
+  evidence_fit:
+  - F-3
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: Show Я з України. on the other card.
+  dimension: activity
+  severity: MINOR
+  claim: 'In the step task, the adult half requires real choices: the daytime greeting,
+    Як вас звати? rather than Як тебе звати?, a name reply built around a supplied
+    name, and the formal farewell. The peer half is weaker. Both possible place replies
+    (Я з Канади. and Я з України.) are printed whole on the model cards, and the country
+    is supplied as Ukraine or Canada, so the place turn is a binary pick followed
+    by a verbatim copy. The sibling turn is also unspecified. If the pictured person
+    is a brother, the answer is identical to the worked model Так, це мій брат., which
+    is wholesale model copying (#10105). The plan should fix the photo label so the
+    reply needs recombination. A sister would do this, because the learner must then
+    write моя сестра; VESUM attests моя as мій adj:f:v_naz and сестра as noun:anim:f:v_naz.
+    The plan could also leave the place reply off the printed cards. This could also
+    be filed under activities_taught_only, but my-family is where possessive gender
+    agreement belongs.'
+  evidence:
+    receipt: rr-480ea3d970ba7bb94eb8
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    activity: a2
+    quote: Give a woman who studies, a man who treats patients and a woman who treats
+      patients.
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'The checkpoint''s role check uses only студент/студентка and лікар/лікарка.
+    It leaves out the third taught role pair, викладач/викладачка (core at position
+    5, lesson 3; PULS puts викладач at A1). Lesson 2 a2 even names ''a new instructor''
+    in English without bringing the role word back. Other taught items are also absent:
+    донька, which would suit a family caption, and the time-of-day greetings Доброго
+    ранку! and Добрий вечір! (W-288, W-289). The plan-validate report lists all of
+    these among the 16 earlier core records this module does not recycle. A checkpoint
+    is where words at risk of being forgotten should return. One option is to use
+    викладач/викладачка as one quiz profile. Another is to make the adult greeting
+    depend on the time of day instead of fixing it at midday.'
+  evidence:
+    receipt: rr-0e037e6073f16b86c0c9
+  could_be_a_gate: 'no'
+- id: F-3
+  status: active
+  locations:
+  - lesson: 1
+    quote: Hear the earlier label for mother before reading the photo.
+  dimension: evidence_use
+  severity: MINOR
+  claim: Lesson 1 opens on recordings of мама (V-139) and сестра (V-475). Neither
+    word appears in Ivan's introduction (name, student role, son caption), in Nina's
+    task (doctor, father caption) or in a2/a3. The video use line 'before reading
+    the photo' therefore points the learner at a label the photo does not contain.
+    Only V-140 (тато) matches lesson content. The Мене звати… recording (V-609) is
+    in the pack and would match the reading's opening line, but lesson 1 does not
+    cite it. The audible opening should model what the learner then reads and writes.
+  evidence:
+    receipt: rr-480ea3d970ba7bb94eb8
+  could_be_a_gate: 'no'

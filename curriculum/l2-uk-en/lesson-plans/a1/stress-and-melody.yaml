@@ -3,293 +3,246 @@ module: stress-and-melody
 level: a1
 sequence: 4
 slug: stress-and-melody
-version: '2.0'
-title: Stress and melody
-subtitle: Prominent syllables, statements, questions and replies
-overview_en: Hear the strong beat in the labels for mom, dad, sister and coffee. Read “Це кава.” as a statement
-  and “Це кава?” as a question. Use the familiar greeting, check-in and reply in a short exchange between peers.
-focus: Hear which syllable stands out in familiar words. Read and rehearse a statement, a question and a short exchange.
+version: '7.0'
+title: Read familiar words and exchanges
+subtitle: Recorded examples, printed labels and punctuation
+overview_en: Find the stress mark on мама, тато and молоко. Read Це мама. and Це мама? and notice the
+  difference in print. Put Привіт!, Як справи? and Дуже добре! in order. Choose a greeting and write your
+  own checking question.
+focus: Read a stress mark in a familiar word. Use punctuation and a greeting to take a written turn.
 objectives:
-- Locate and mark the stressed vowel in a familiar word.
-- Use punctuation and a model contour to distinguish telling from asking.
-- Respond to a familiar prompt and mark the contour in writing.
+- Read the stress marks on familiar labels and identify where the mark belongs on those same labels from
+  print.
+- Use a full stop, question mark or exclamation mark with a worked written example.
+- Choose a greeting for the person on a card and write a short checking question.
 connects_to:
 - who-am-i
 prerequisites:
 - special-signs
 register: Bilingual support beside each model, instruction, option and explanation.
 changelog:
-- 2.0 (2026-12-08) names concrete stress and intonation models and uses the whole familiar check-in in the coffee
-  scene.
-- '1.0 (2026-12-08): Adapt the A1.1 cut for #13782. Separate the jobs and use credited recordings only in their documented
-  roles.'
+- '7.0 (2026-12-09), #8397: Use unmarked print to retrieve taught stress positions and make the portrait models
+  and optional listening check explicit.'
+- '6.0 (2026-12-09), #8397: Combine punctuation and exchange into one lesson and use the marked order label
+  in the written recap.'
+- '5.0 (2026-12-09), #8397: Read visible stress marks, use credited check-in examples, and choose a greeting
+  and question for a new situation.'
+- '4.0 (2026-12-09), #8397: Write the missing turns in a new chat card before transferring a written question
+  to the photo recap.'
+- '3.0 (2026-12-09), #8397: Retain the module as a short reading bridge. Model sound by example and use written
+  labels and exchanges for practice.'
+- 2.0 (2026-12-08) names concrete stress and intonation models and uses the whole familiar check-in in the
+  coffee scene.
+- '1.0 (2026-12-08): Adapt the A1.1 cut for #13782. Separate the jobs and use credited recordings only in their
+  documented roles.'
 arc_ref:
   level: a1
   position: 4
 lessons:
 - n: 1
   slug: hear-the-strong-syllable
-  title: Hear the strong syllable
+  title: Read familiar labels
   kind: teach
-  job: Locate the prominent syllable in a short familiar word and mark it on its written label.
-  rationale: The learner can already tap out syllables. Start with one familiar two-syllable word and separate stress
-    from sentence melody.
-  inventory:
-    grammar: []
-    vocabulary:
-      core: []
-      incidental: []
-      recycled:
-      - W-081
-      - W-101
-      - W-151
-      - W-206
-  steps:
-  - id: s1
-    kind: teach
-    teach: Play the credited mother label before showing its stress mark. Hear one beat stand out. Show how a mark above
-      its vowel records that prominence. Contrast мама with сестра after the first worked example. Use Ponomarova’s
-      textbook example for an illustrated contrast. Show the identical spelling замок with a castle and a lock. Emphasise
-      the first beat for the castle and the second for the lock in the diagrams. Credit the textbook and ULIF beside
-      the example. Teach these as a worked illustration, outside the tested vocabulary. Keep the two meanings distinct
-      and leave matched playback optional.
-    introduces:
-      grammar: []
-      letters: []
-      vocabulary: []
-    uses:
-      grammar: []
-      vocabulary:
-      - W-081
-      - W-101
-      - W-151
-      - W-206
-    evidence:
-    - S-101
-    - T-103
-    - V-139
-    - V-140
-    - V-472
-    - V-475
-    - V-401
-    - T-114
-    practice:
-    - a1
-    needs: []
-  consolidation:
-  - a2
-  - a3
-  - a4
-  activities:
-  - id: a1
-    type: observe
-    placement: inline
-    focus: Four guided rows. Hear мама, сестра, тато and кава in that order. On each row tap twice and tap harder on
-      the prominent beat. Show each written card and its mark after the model in this worked activity.
-    targets:
-    - W-081
-    - W-206
-    - W-101
-    - W-151
-    learner_reads: []
-    practice:
-    - host:
-        kind: video
-        ref: V-139
-      guided: true
-    - host:
-        kind: video
-        ref: V-475
-      guided: true
-    - host:
-        kind: video
-        ref: V-140
-      guided: true
-    - host:
-        kind: video
-        ref: V-472
-      guided: true
-  - id: a2
-    type: observe
-    placement: workbook
-    focus: Play each recorded word, write it and mark the prominent vowel. Give the annotated spelling only after
-      Check. The next activity uses different words.
-    targets:
-    - W-151
-    - W-101
-    learner_reads: []
-    practice:
-    - host:
-        kind: video
-        ref: V-472
-    - host:
-        kind: video
-        ref: V-140
-  - id: a3
-    type: observe
-    placement: workbook
-    focus: Begin with each unaccented printed label. Play its exact model and put a mark over its stressed vowel
-      before Check. Reveal the marked spelling only after the attempt.
-    targets:
-    - W-206
-    - W-081
-    learner_reads: []
-    practice:
-    - host:
-        kind: video
-        ref: V-475
-      guided: true
-    - host:
-        kind: video
-        ref: V-139
-      guided: true
-  - id: a4
-    type: observe
-    placement: workbook
-    focus: One optional, unscored note for the matched castle and lock recording. Link Anna Ohoiko’s Ukrainian Lessons
-      episode 211 on word stress. Label it further listening in slow Ukrainian for later study. The episode does not
-      supply the matched pair. Use the illustrated contrast for the lesson itself. Keep the link in one visible information
-      row without a Check button and name the linked resource in Resources.
-    targets: []
-    learner_reads: []
-  videos:
-  - evidence: V-139
-    use: Play this credited model in its planned row.
-  - evidence: V-140
-    use: Play this credited model in its planned row.
-  - evidence: V-472
-    use: Play this credited model in its planned row.
-  - evidence: V-475
-    use: Play this credited model in its planned row.
-  practice:
-    vocabulary: core
-    stress: []
-    patterns: []
-- n: 2
-  slug: say-it-or-ask-it
-  title: Say it or ask it
-  kind: teach
-  job: Read the same coffee phrase as a short statement and a yes/no question.
-  rationale: Keeping the words fixed makes the change in intention visible. In the guided print model, punctuation and
-    an arrow cue the learner’s own rehearsal.
-  inventory:
-    grammar: []
-    vocabulary:
-      core: []
-      incidental: []
-      recycled:
-      - W-151
-      - W-286
-      - W-207
-      - W-204
-  steps:
-  - id: s1
-    kind: teach
-    teach: Set one scene at a counter. The server identifies a drink with Це кава. The guest checks what it is with
-      Це кава? Keep the wording identical. Annotate the two model contours and explain how final punctuation cues the
-      meaning in print. Present the arrows as a way to rehearse these lines. Use the same activity to rehearse two familiar
-      nouns.
-    introduces:
-      grammar: []
-      letters: []
-      vocabulary: []
-    uses:
-      grammar: []
-      vocabulary:
-      - W-151
-      - W-286
-      - W-207
-      - W-204
-    evidence:
-    - S-102
-    - T-104
-    - T-111
-    - V-402
-    practice:
-    - a1
-    needs: []
-  consolidation:
-  - a2
-  - a3
-  - a4
-  activities:
-  - id: a1
-    type: observe
-    placement: inline
-    focus: Two guided print models in the counter scene. Read Це кава. and Це кава? Leave both texts visible, mark the
-      contrasting contour and swap reader roles.
-    targets:
-    - W-151
-    - W-286
-    learner_reads: []
-    practice:
-    - guided: true
-    - guided: true
-  - id: a2
-    type: match-up
-    placement: workbook
-    focus: Four pairs. Match the two lines with кава and the same two lines with книжка to four distinct English situations
-      that identify an item or check it. Repeat the Ukrainian wording within each pair. The direction says to use the
-      written punctuation. Use new speaker situations whose cue-to-line pairings do not appear in the worked counter
-      example.
-    targets:
-    - W-151
-    - W-286
-    - W-204
-    learner_reads: []
-  - id: a3
-    type: observe
-    placement: workbook
-    focus: Two guided lines with телефон. Give an object card and two distinct reasons to speak. Write and say the statement
-      in the first row and the checking question in the second. Reveal a punctuated model on Check.
-    targets:
-    - W-286
-    - W-207
-    learner_reads: []
-    practice:
-    - guided: true
-    - guided: true
-  - id: a4
-    type: observe
-    placement: workbook
-    focus: One optional, unscored item for the recorded coffee pair. Link the Ukrainian Lessons episode 35 publisher
-      page at this row. Use the diagram and rehearsal for the coffee pair. This general publisher lesson gives different
-      wordings and is independent of the written task. The task remains complete if skipped. Render this as one visible
-      information row without a Check button. Point to the named linked resource in Resources.
-    targets: []
-    learner_reads: []
-  videos: []
-  practice:
-    vocabulary: core
-    stress: []
-    patterns: []
-- n: 3
-  slug: hear-the-shape-of-an-exchange
-  title: Hear the shape of an exchange
-  kind: teach
-  job: Read a short exchange and use its question, answer and exclamation in a reply of your own.
-  rationale: The learner has rehearsed saying and checking a short line. A second speaker gives a concrete reason for
-    a reply or an echo.
+  job: Read four familiar labels with stress marks, then identify the marked syllable from earlier print
+    models.
+  rationale: Contrasting a mark on the first vowel with a mark on the last vowel makes the cue useful
+    beyond one word.
   inventory:
     grammar: []
     vocabulary:
       core: []
       incidental:
-      - evidence: W-053
-        lemma: а
+      - lemma: кава
+        evidence: W-151
+      - lemma: сестра
+        evidence: W-206
+      recycled:
+      - W-081
+      - W-101
+      - W-323
+      - W-121
+  steps:
+  - id: s1
+    kind: teach
+    teach: Play the exact mother and milk labels alongside their marked print models. Show how the short
+      mark over a vowel tells you which syllable to emphasise. Work the first syllable in мама and the
+      last in молоко. Repeat the operation with the marked first syllables in тато and їжа. For an
+      example, first show the marked food label and then show the same label without its mark. Pick the
+      first syllable box and restore the printed mark in Check. Offer the father, food, coffee and sister
+      recordings for optional replay or echo. Keep the written mark models available for a learner who
+      wants to look back.
+    introduces:
+      grammar: []
+      letters: []
+      vocabulary: []
+    uses:
+      grammar: []
+      vocabulary:
+      - W-081
+      - W-101
+      - W-323
+      - W-121
+    evidence:
+    - S-101
+    - T-103
+    - V-139
+    - V-140
+    - V-408
+    - V-403
+    - V-475
+    - V-303
+    practice:
+    - a1
+    needs: []
+  consolidation:
+  - a2
+  - a3
+  activities:
+  - id: a1
+    type: observe
+    placement: inline
+    focus: Follow the four familiar marked labels in print. Locate the mark in the worked food label as it
+      moves from fully marked print to an unmarked card. Play or echo the optional recordings.
+    targets:
+    - W-081
+    - W-101
+    - W-323
+    - W-121
+    learner_reads: []
+    practice:
+    - host:
+        kind: video
+        ref: V-139
+      guided: true
+    - host:
+        kind: video
+        ref: V-140
+      guided: true
+    - host:
+        kind: video
+        ref: V-408
+      guided: true
+    - host:
+        kind: video
+        ref: V-303
+      guided: true
+  - id: a2
+    type: quiz
+    placement: workbook
+    focus: Show four separate unmarked written labels. For each, use the earlier marked examples to choose
+      the number of the stressed syllable. Keep playback out of the exercise. After each choice reveal the
+      complete marked form.
+    targets:
+    - W-081
+    - W-101
+    - W-323
+    - W-121
+    learner_reads: []
+    item_kinds:
+    - kind: feature
+      options_from: syllable-numbers
+      target_record: W-081
+    - kind: feature
+      options_from: syllable-numbers
+      target_record: W-101
+    - kind: feature
+      options_from: syllable-numbers
+      target_record: W-323
+    - kind: feature
+      options_from: syllable-numbers
+      target_record: W-121
+  - id: a3
+    type: translate
+    placement: workbook
+    focus: For three separate English picture cues, write the familiar label for mother, father or milk
+      from memory. Use the same labels that were read in the marked models. The writing expects ordinary
+      spelling. In Check, show the full written word and where its stress mark appears in the reading
+      model.
+    targets:
+    - W-081
+    - W-101
+    - W-323
+    learner_reads: []
+    item_kinds: []
+  videos:
+  - evidence: V-139
+    use: Hear the first-syllable stress in the label for mother.
+  - evidence: V-140
+    use: Hear the first-syllable stress in the label for father.
+  - evidence: V-408
+    use: Hear the final-syllable stress in the label for milk.
+  - evidence: V-403
+    use: Hear the first-syllable stress in the optional coffee example.
+  - evidence: V-475
+    use: Hear the final-syllable stress in the optional sister example.
+  - evidence: V-303
+    use: Hear the first-syllable example from the previous module.
+  practice:
+    vocabulary: core
+    stress: []
+    patterns: []
+- n: 2
+  slug: punctuate-a-short-exchange
+  title: Write punctuation in a short exchange
+  kind: teach
+  job: Read and write the final marks in a short exchange, then choose a greeting for a new person.
+  rationale: Work the same identification as a statement and question. A short check-in adds a warm reply
+    before the learner writes a new turn.
+  inventory:
+    grammar: []
+    vocabulary:
+      core: []
+      incidental: []
       recycled:
       - W-074
       - W-326
       - W-327
       - W-286
-      - W-151
-      - W-204
+      - W-287
+      - W-323
+      - W-081
+      - W-101
+      - W-288
+      - W-289
+      - W-290
+      - W-298
+      - W-296
   steps:
   - id: s1
     kind: teach
-    teach: Model a short exchange between peers meeting for coffee. Reuse Привіт!, Як справи?, Дуже добре! and Це
-      кава? where they fit. After the answer, use А як справи? to return the first question. Show how contour and
-      punctuation distinguish the question from a pleased reply.
+    teach: Start with the exact Oho! portrait question Це Марина? and reply Так, це Марина. Their meanings
+      are Is this Marina? and Yes, this is Marina. Explain in English that Marina is the name on the
+      portrait and that the first word of the recorded reply means yes. These clips are examples only.
+      Place both visible marks beside their matching lines. Give one optional listening and echo turn
+      where the learner tries pointing to the appropriate end mark before revealing the caption. Read Це
+      тато. as an identification and Це тато? as a check about the same person. Work the two printed lines
+      before independent written use.
+    introduces:
+      grammar: []
+      letters: []
+      vocabulary: []
+    uses:
+      grammar: []
+      vocabulary:
+      - W-286
+      - W-081
+      - W-101
+    evidence:
+    - S-102
+    - T-104
+    - V-404
+    - V-405
+    practice:
+    - a1
+    needs: []
+  - id: s2
+    kind: teach
+    teach: 'Play the three credited check-in lines in order. Offer an echo of each line. Show the written exclamation
+      mark on the warm reply Дуже добре! and compare it with a straightforward reply ending in a full stop.
+      Compare the peer greeting Привіт! with Добрий день! for an unfamiliar adult. Read the known morning and
+      evening greetings and farewell. Model the question mark on the known formal name question. The two free
+      episodes are optional related listening. Read the familiar whole name reply with a supplied name after
+      the adult name question.'
     introduces:
       grammar: []
       letters: []
@@ -300,99 +253,170 @@ lessons:
       - W-074
       - W-326
       - W-327
-      - W-286
-      - W-151
-      - W-204
+      - W-287
+      - W-288
+      - W-289
+      - W-290
+      - W-298
+      - W-296
     evidence:
     - S-102
-    - T-104
     - T-105
-    - T-111
-    - V-402
+    - V-409
+    - V-410
+    - V-411
+    - V-412
+    - V-406
+    - V-407
     practice:
-    - a1
+    - a4
     needs: []
-  - id: s2
+  - id: s3
     kind: recap
-    teach: In the new counter scene, choose the intonation that fits each speaker's line.
+    teach: Show the known order label with its visible stress mark. Use a familiar greeting and checking
+      question to handle the unlabelled drink.
     introduces:
       grammar: []
       letters: []
       vocabulary: []
     uses:
       grammar: []
-      vocabulary: []
+      vocabulary:
+      - W-074
+      - W-287
+      - W-286
+      - W-323
     evidence:
     - S-102
+    - T-106
     practice: []
     needs: []
     task:
-      id: coffee-exchange
-      action: respond
-      context_en: A friend points at a cup and checks what it is.
-      instruction_en: Answer the friend, then ask how they are. Add punctuation to a written version or make its
-        final contours audible when saying it.
-      response_mode: spoken_or_written
+      id: finish-an-exchange-on-a-card
+      action: read_and_use
+      context_en: At a café, a server you have never met brings an unlabelled drink. Your order card reads
+        молоко.
+      instruction_en: Read the order label and point to the vowel carrying the printed mark. Write a
+        greeting for the unfamiliar server. Then ask in writing whether the drink is the one on your card.
+        Use the whole pointing pattern and its written question mark. Check both written lines.
+      response_mode: written
       success_criteria_en:
-      - Your first turn identifies the drink as coffee.
-      - Your second turn asks the familiar check-in question.
-      - The two turns show different intentions in punctuation or delivery.
-      learner_reads: []
+      - You identify the mark on the last vowel of the order label.
+      - The greeting addresses an unfamiliar adult.
+      - The second line asks whether the drink is milk and ends with a question mark.
+      learner_reads:
+      - ref: T-106
+        words:
+        - молоко
   consolidation:
   - a2
   - a3
-  - a4
+  - a5
+  - a6
   activities:
   - id: a1
     type: observe
     placement: inline
-    focus: Three guided speech acts from the written peer exchange. Point to the punctuation and rehearse the question-word
-      question, the answer and the pleased exclamation. Read the exchange twice, switching roles on the second reading.
+    focus: Play the two recorded portrait lines as optional guided practice. Try pointing to the final
+      mark for each and open Check to reveal its printed caption. Then echo either line if helpful. Read
+      the two printed father lines and compare their final marks.
     targets:
-    - W-074
-    - W-326
-    - W-327
     - W-286
-    - W-151
+    - W-101
     learner_reads: []
     practice:
-    - guided: true
-    - guided: true
-    - guided: true
+    - host:
+        kind: video
+        ref: V-404
+      guided: true
+    - host:
+        kind: video
+        ref: V-405
+      guided: true
   - id: a2
-    type: order
+    type: match-up
     placement: workbook
-    focus: 'Give four scrambled chat lines from a new coffee-counter encounter: a friendly greeting, the check-in
-      question, its positive reply, and the line identifying the coffee once it arrives. Have the order arrive after
-      the check-in. Ask the learner to order the turns. Keep the solved order and complete exchange only in Check.'
+    focus: Match two independent written pairs. One photo uses the taught father lines and one uses a
+      mother photo. Match each full stop to an identification and each question mark to a check, using the
+      full printed lines in each choice.
     targets:
-    - W-074
-    - W-326
-    - W-327
+    - W-081
     - W-286
-    - W-151
+    - W-101
     learner_reads: []
   - id: a3
-    type: observe
+    type: translate
     placement: workbook
-    focus: Give two new library cues. In the first, reply when someone checks that the item is a book. In the second,
-      choose a short reaction for the picture. Give a fitting reply and its punctuation only after the learner tries.
+    focus: For a fresh mother photo, write the two complete lines that the earlier father model shows how
+      to form. In the first cue the speaker checks whether the person in the picture is their mother. In
+      the second the speaker identifies the person. Check the two final marks after writing.
     targets:
     - W-286
-    - W-204
+    - W-081
     learner_reads: []
-    practice:
-    - guided: true
-    - guided: true
+    item_kinds: []
   - id: a4
     type: observe
-    placement: workbook
-    focus: Offer the publisher page for Ukrainian Lessons episode 35 as an optional resource with different examples.
-      Use the exchange on the Lesson tab for the worked model. Give this resource row no solved workbook exchange
-      or Check button.
-    targets: []
+    placement: inline
+    focus: Read the greeting, check-in and response in order. Replay any of the three exact recordings to
+      follow the same words. Point to the final mark on the question and on its warm reply.
+    targets:
+    - W-074
+    - W-326
+    - W-327
     learner_reads: []
-  videos: []
+    practice:
+    - host:
+        kind: video
+        ref: V-409
+      guided: true
+    - host:
+        kind: video
+        ref: V-410
+      guided: true
+    - host:
+        kind: video
+        ref: V-411
+      guided: true
+  - id: a5
+    type: order
+    placement: workbook
+    focus: 'Order just the three printed turns of the check-in between peers. Begin with the greeting, then
+      the question and the reply. Reveal the completed check-in after ordering.'
+    targets:
+    - W-074
+    - W-326
+    - W-327
+    learner_reads: []
+  - id: a6
+    type: translate
+    placement: workbook
+    focus: At a reception, write the familiar question asking an unfamiliar adult’s name, followed by the
+      familiar name-reply opening with the supplied name. Write the farewell on a separate card for
+      leaving. Choose the end mark for each line and compare the complete lines in Check.
+    targets:
+    - W-298
+    - W-290
+    - W-296
+    learner_reads: []
+    item_kinds: []
+  videos:
+  - evidence: V-404
+    use: Listen to the portrait question from the workbook.
+  - evidence: V-405
+    use: Listen to the recorded answer identifying the person.
+  - evidence: V-409
+    use: Hear the greeting that starts the check-in between peers.
+  - evidence: V-410
+    use: Hear the short check-in question as a whole.
+  - evidence: V-411
+    use: Hear the warm reply to the check-in.
+  - evidence: V-412
+    use: Hear the greeting that suits an unfamiliar adult.
+  - evidence: V-406
+    use: Optional Resources. Informal greeting and check-in in Ukrainian Lessons episode 1.
+  - evidence: V-407
+    use: Optional Resources. Formal greetings and farewells in Ukrainian Lessons episode 2.
   practice:
     vocabulary: core
     stress: []
@@ -400,4 +424,4 @@ lessons:
   closes_with_recap: true
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml
-  sha256: 4a4d54ac94b32b9c88f648b78e11b972814ba6bc5dc0a4016d69cd56a60f0cf0
+  sha256: 64e6cda68afbb7b2d19493eaacd85dce3ffdec677c974fb007625c26644f0272

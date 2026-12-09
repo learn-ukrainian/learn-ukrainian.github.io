@@ -57,7 +57,7 @@
       "title_uk": "Read more Ukrainian letters",
       "title_en": "Reading Ukrainian",
       "job": "Hear, recognise and read short words with the next groups of letters",
-      "overview_en": "Hear and read the letter groups У Р В, Е Н С, Д Б З, Г Ґ Х, Ф Ц Ж, Ч Ш Щ and Й Я Ю. Read “рука” (hand), “кава” (coffee), “хліб” (bread), “телефон” (phone), “ручка” (pen) and “чай” (tea). Count vowel beats in short words and read a greeting and name exchange first learned by ear.",
+      "overview_en": "Read and write twenty-one more Ukrainian letters in short labels. Use the vowels in print to count syllables. Read familiar greetings, the name exchange and the farewell.",
       "skills": [
         "Li",
         "S",
@@ -89,16 +89,16 @@
         "Read a winter label",
         "Hear three different consonants",
         "Read a phone and book label",
-        "Hear the difference in pen, board and rain",
+        "Read a pen, board and rain label",
         "Read labels and familiar greetings",
-        "Hear the beats and read the word"
+        "Complete a first-meeting card"
       ],
       "scope": {
         "letters": 21,
         "grammar_points": 0,
-        "core_lemmas": 18
+        "core_lemmas": 2
       },
-      "state": "planned",
+      "state": "plan_reviewed",
       "previous_edition_href": "/a1-v1/reading-ukrainian/"
     },
     {
@@ -108,7 +108,7 @@
       "title_uk": "Read letters and spelling signs",
       "title_en": "Special signs",
       "job": "Read two more letter shapes, a softened ending and a word with an apostrophe",
-      "overview_en": "Hear and read Є and Ї in short words, including “їжа” (food). Hear how the soft sign changes the final consonant in the rice and lynx models. Write the apostrophe in the labels for a ball and the number five.",
+      "overview_en": "Read Є and Ї in short labels. Add the soft sign to a familiar ending and place an apostrophe in a ball or number label.",
       "skills": [
         "Li",
         "S",
@@ -134,51 +134,51 @@
         "grammar_points": 0,
         "core_lemmas": 6
       },
-      "state": "planned",
+      "state": "plan_reviewed",
       "previous_edition_href": "/a1-v1/special-signs/"
     },
     {
       "position": 4,
       "slug": "stress-and-melody",
       "phase": "A1.1",
-      "title_uk": "Stress and melody",
-      "title_en": "Stress and melody",
-      "job": "Hear a strong syllable and distinguish the sound of a statement and a question",
-      "overview_en": "Hear the strong beat in the labels for mom, dad, sister and coffee. Read “Це кава.” as a statement and “Це кава?” as a question. Use the familiar greeting, check-in and reply in a short exchange between peers.",
+      "title_uk": "Read familiar words and exchanges",
+      "title_en": "Reading short exchanges",
+      "job": "Read familiar labels and choose punctuation for written statements, questions and replies",
+      "overview_en": "Find the stress mark on мама, тато and молоко. Read Це мама. and Це мама? and notice the difference in print. Put Привіт!, Як справи? and Дуже добре! in order. Choose a greeting and write your own checking question.",
       "skills": [
         "Li",
-        "S"
+        "S",
+        "R",
+        "W"
       ],
       "is_checkpoint": false,
-      "est_lessons": 3,
-      "lessons": 3,
+      "est_lessons": 2,
+      "lessons": 2,
       "built_lessons": [],
       "lesson_numbers": [
         1,
-        2,
-        3
+        2
       ],
       "lesson_titles": [
-        "Hear the strong syllable",
-        "Say it or ask it",
-        "Hear the shape of an exchange"
+        "Read familiar labels",
+        "Write punctuation in a short exchange"
       ],
       "scope": {
         "letters": 0,
         "grammar_points": 0,
         "core_lemmas": 0
       },
-      "state": "planned",
+      "state": "plan_reviewed",
       "previous_edition_href": "/a1-v1/stress-and-melody/"
     },
     {
       "position": 5,
       "slug": "who-am-i",
       "phase": "A1.1",
-      "title_uk": "Who am I?",
+      "title_uk": "Read and write first introductions",
       "title_en": "Who am I?",
       "job": "Exchange names, introduce someone and say what you do and where you are from",
-      "overview_en": "Ask a peer or an unfamiliar adult their name. Use “Хто це?” to ask who is in a portrait. Say that you are a student or a doctor, then use “Звідки ти?” to ask where a peer is from and answer with Ukraine or Canada.",
+      "overview_en": "Choose Як тебе звати? or Як вас звати? and reply with Мене звати… . Ask Хто це? about a photo and use Це plus a name to introduce someone nearby. Use студент/студентка, лікар/лікарка and викладач/викладачка in introductions. Ask a peer Звідки ти? and write a whole place reply, such as Я з України or Я з Канади.",
       "skills": [
         "Li",
         "S",
@@ -197,26 +197,26 @@
       ],
       "lesson_titles": [
         "Exchange names",
-        "Introduce someone",
-        "Say what you do",
-        "Say where you are from"
+        "Identify and introduce someone",
+        "Write a work or study label",
+        "Use a place reply in a peer introduction"
       ],
       "scope": {
         "letters": 0,
         "grammar_points": 0,
-        "core_lemmas": 9
+        "core_lemmas": 13
       },
-      "state": "planned",
+      "state": "plan_reviewed",
       "previous_edition_href": "/a1-v1/who-am-i/"
     },
     {
       "position": 6,
       "slug": "my-family",
       "phase": "A1.1",
-      "title_uk": "My family",
+      "title_uk": "Read and write family captions",
       "title_en": "My family",
       "job": "Name people in a family photo, say whose relation someone is and ask who is in the family",
-      "overview_en": "Label a mother, father, brother or sister in a family photo. Use “мій тато” and “моя мама” to say whose relative you mean. Ask a peer whether they have a brother or sister and give the short yes or no reply that fits your card.",
+      "overview_en": "Read family labels on a photo. Use whole captions such as мій тато and твоя сестра. Ask a classmate Це твій брат? about their photo, answer with Так, це мій брат. or Ні, and ask about the other photo.",
       "skills": [
         "Li",
         "S",
@@ -235,14 +235,14 @@
       "lesson_titles": [
         "Name people in a family photo",
         "Say whose family member it is",
-        "Ask who is in the family"
+        "Ask if it is someone’s sibling"
       ],
       "scope": {
         "letters": 0,
         "grammar_points": 0,
-        "core_lemmas": 5
+        "core_lemmas": 10
       },
-      "state": "planned",
+      "state": "plan_reviewed",
       "previous_edition_href": "/a1-v1/my-family/"
     },
     {
@@ -252,7 +252,7 @@
       "title_uk": "First contact checkpoint",
       "title_en": "Checkpoint: first contact",
       "job": "Read a short first-contact card and take both turns of a new introduction",
-      "overview_en": "Read the name, country of origin and sibling label on an identity card. Complete a second card. Greet a partner, exchange names and countries with the familiar questions, and answer a question about a brother or sister before saying goodbye.",
+      "overview_en": "Read a first-person introduction with Мене звати…, a role and a family caption. Choose Як тебе звати? or Як вас звати? for a new meeting. Use Звідки ти? and a taught place reply with a peer. Use the earlier photo question and reply to identify a sibling.",
       "skills": [
         "Li",
         "S",
@@ -268,7 +268,7 @@
         2
       ],
       "lesson_titles": [
-        "Read a first-contact card",
+        "Read a short introduction and caption a photo",
         "Meet someone new"
       ],
       "scope": {
@@ -276,7 +276,7 @@
         "grammar_points": 0,
         "core_lemmas": 0
       },
-      "state": "planned",
+      "state": "plan_reviewed",
       "previous_edition_href": "/a1-v1/checkpoint-first-contact/"
     },
     {

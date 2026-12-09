@@ -77,75 +77,30 @@ learner_state:
     W-074:
       lesson: 1
       position: 1
+    W-076:
+      lesson: 2
+      position: 3
     W-081:
       lesson: 2
       position: 1
-    W-084:
-      lesson: 1
-      position: 2
     W-101:
       lesson: 3
       position: 1
-    W-104:
-      lesson: 3
-      position: 2
-    W-109:
-      lesson: 7
-      position: 2
-    W-110:
-      lesson: 4
-      position: 2
-    W-118:
-      lesson: 3
-      position: 2
     W-121:
       lesson: 1
       position: 3
     W-126:
       lesson: 1
       position: 3
-    W-130:
-      lesson: 6
-      position: 2
     W-139:
       lesson: 3
       position: 3
-    W-151:
-      lesson: 1
-      position: 2
-    W-158:
-      lesson: 2
-      position: 2
-    W-160:
-      lesson: 2
-      position: 2
     W-177:
       lesson: 2
       position: 3
     W-203:
       lesson: 4
       position: 1
-    W-204:
-      lesson: 5
-      position: 2
-    W-206:
-      lesson: 2
-      position: 2
-    W-207:
-      lesson: 5
-      position: 2
-    W-211:
-      lesson: 7
-      position: 2
-    W-221:
-      lesson: 6
-      position: 2
-    W-239:
-      lesson: 3
-      position: 2
-    W-257:
-      lesson: 6
-      position: 2
     W-283:
       lesson: 3
       position: 3
@@ -179,7 +134,7 @@ learner_state:
     W-327:
       lesson: 1
       position: 1
-  cumulative_core_count: 35
+  cumulative_core_count: 20
   grammar_ids: {}
   lesson_n: 1
   letters:

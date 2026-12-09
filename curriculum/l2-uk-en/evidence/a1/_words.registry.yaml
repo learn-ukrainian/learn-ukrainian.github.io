@@ -2402,3 +2402,30 @@
   - form: ти
     word: W-002
   text: Звідки ти?
+- allocated_at_build: 6f95372ae4d33f42a065122e561c79aaca3984b0c55cd70b06d70814f88336ca
+  entry:
+    source: formula
+  id: W-329
+  kind: formula
+  parts:
+  - form: Як
+    word: W-279
+  - form: тебе
+    word: W-002
+  - form: звати
+    word: W-270
+  text: Як тебе звати?
+- allocated_at_build: debf94944badc33523271dad995b961e7ec4c42f3807f5a2db39d685ad30dfec
+  entry:
+    entry_id: 6806
+    source: vesum
+  id: W-330
+  lemma: Америка
+  pos: noun
+- allocated_at_build: debf94944badc33523271dad995b961e7ec4c42f3807f5a2db39d685ad30dfec
+  entry:
+    entry_id: 1405
+    source: vesum
+  id: W-331
+  lemma: Австралія
+  pos: noun

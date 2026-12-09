@@ -3,17 +3,17 @@ module: checkpoint-first-contact
 level: a1
 sequence: 7
 slug: checkpoint-first-contact
-version: '10.0'
+version: '16.0'
 title: First contact checkpoint
 subtitle: A short card and a first meeting
-overview_en: Read the name, country of origin and sibling label on an identity card. Complete a second card. Greet
-  a partner, exchange names and countries with the familiar questions, and answer a question about a brother or
-  sister before saying goodbye.
-focus: Read and write a first-contact card, then use familiar Ukrainian to exchange names, places and one family detail
-  in a short meeting.
+overview_en: Read a first-person introduction with Мене звати…, a role and a family caption. Choose Як
+  тебе звати? or Як вас звати? for a new meeting. Use Звідки ти? and a taught place reply with a peer. Use
+  the earlier photo question and reply to identify a sibling.
+focus: Use earlier role, family, name and place patterns in two short written tasks.
 objectives:
-- Extract and record name, place and family details.
-- Use familiar greetings, a place reply and a family turn in a brief meeting or chat.
+- Read a first-person introduction and write a role and a family caption that fit the person.
+- Choose the written greeting and name question that fit a new peer or an unfamiliar adult.
+- Write a name, place or sibling reply from the details given in a new meeting.
 connects_to:
 - things-have-gender
 prerequisites:
@@ -25,88 +25,102 @@ prerequisites:
 - my-family
 register: Ukrainian-first model and turns, with concise English side support for directions and criteria.
 changelog:
-- 10.0 (2026-12-08) uses familiar labels on a new identity card and carries the whole origin question into the
-  encounter.
-- '9.0 (2026-12-08): Adapt the A1.1 cut for #13782. Separate the jobs and use credited recordings only in their documented
-  roles.'
-- '1.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only; no lesson builds.'
-- '2.0 (2026-12-01): Give the first-contact checkpoint a source-backed name turn and a solo feedback route using acquired
-  language.'
+- '16.0 (2026-12-09), #8397: Match the daytime greeting to the exact model and bring back the taught place and
+  son captions.'
+- '15.0 (2026-12-09), #8397: Use the previously taught formal farewell in the encounter with an unfamiliar adult.'
+- '14.0 (2026-12-09), #8397: Keep first contact on taught sibling-photo language and bring back an earlier greeting
+  in its correct setting.'
+- '13.0 (2026-12-09), #8397: Check role and viewpoint in a short introduction, then use different written questions
+  for a peer and an adult.'
+- '12.0 (2026-12-09), #8397: Name the exact reading and written responses collected on the two checkpoint cards.'
+- '11.0 (2026-12-09), #8397: Recover register, origin and family viewpoint through a written checkpoint on the
+  revised prerequisites.'
+- 10.0 (2026-12-08) uses familiar labels on a new identity card and carries the whole origin question into
+  the encounter.
+- '9.0 (2026-12-08): Adapt the A1.1 cut for #13782. Separate the jobs and use credited recordings only in their
+  documented roles.'
+- '1.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only; no lesson
+  builds.'
+- '2.0 (2026-12-01): Give the first-contact checkpoint a source-backed name turn and a solo feedback route using
+  acquired language.'
 - '3.0 (2026-12-01): Pin the current source pack before independent review.'
 - '4.0 (2026-12-01): Use practised family captions and surname replies in the adult checkpoint.'
-- '5.0 (2026-12-01): Restore adult course identities, separate recognition from the meeting task, and bind the profile
-  models and familiar reading cues to the evidence pack.'
-- '6.0 (2026-12-02): Address Contract 1 MINOR findings F-1 and F-2: move writer-facing evidence notes (T-601, T-603..T-607)
-  out of learner-facing s2 task instruction_en into rationale (F-1), and recycle W-306 in s1/a1 and s2 so position 6
-  closing wishes stay active in the checkpoint (F-2).'
+- '5.0 (2026-12-01): Restore adult course identities, separate recognition from the meeting task, and bind the
+  profile models and familiar reading cues to the evidence pack.'
+- '6.0 (2026-12-02): Address Contract 1 MINOR findings F-1 and F-2: move writer-facing evidence notes (T-601,
+  T-603..T-607) out of learner-facing s2 task instruction_en into rationale (F-1), and recycle W-306 in s1/a1
+  and s2 so position 6 closing wishes stay active in the checkpoint (F-2).'
 - '7.0 (2026-12-02): Use previously introduced vocabulary for the printed occupation cue.'
-- '8.0 (2026-12-04): Score profile and stress review from taught print cues and use recordings for unscored replay.'
+- '8.0 (2026-12-04): Score profile and stress review from taught print cues and use recordings for unscored
+  replay.'
 arc_ref:
   level: a1
   position: 7
 lessons:
 - n: 1
   slug: read-a-first-contact-card
-  title: Read a first-contact card
+  title: Read a short introduction and caption a photo
   kind: checkpoint
-  job: Read a short identity and family card and complete a similar one.
-  rationale: A single familiar card connects reading to a real use. A second card tests recall of taught spellings without
-    requiring new details or age forms.
+  job: Read a short first-person introduction and write a role line and a family caption from a different
+    person’s details.
+  rationale: A short introduction brings the earlier role and family words back together. The second
+    profile checks the learner’s choice of role and caption.
   inventory:
     grammar: []
     vocabulary:
       core: []
       incidental: []
-      recycled:
+      recycled: &id001
+      - W-001
+      - W-296
       - W-190
-      - W-183
-      - W-195
+      - W-226
+      - W-227
+      - W-245
+      - W-246
       - W-081
       - W-101
       - W-206
       - W-239
-      - W-296
+      - W-010
+      - W-011
+      - W-286
+      - W-158
   steps:
   - id: s1
     kind: practice
-    teach: Read one completed fictional card for Ніна with Я з Канади. and the family label сестра. Practise applying
-      these three facts to a second card. Write only previously taught labels. Use neutral numbers for the three exact
-      family clips during dictation. Each clip has the same source-credit wording and the answers appear only after
-      Check.
+    teach: Start with an optional replay of a familiar family label. Read a short first-person
+      introduction by Ivan using a name, a familiar student role and one whole caption identifying his son
+      from the earlier family lesson. Show Ivan’s photo and Nina’s reply in a worked speaker contrast. Use
+      only the earlier profile and caption patterns. The free episode gives a longer optional example of
+      introducing yourself.
     introduces:
       grammar: []
       letters: []
       vocabulary: []
     uses:
       grammar: []
-      vocabulary:
-      - W-190
-      - W-183
-      - W-195
-      - W-081
-      - W-101
-      - W-206
-      - W-239
-      - W-296
+      vocabulary: *id001
     evidence:
-    - T-604
+    - T-606
     - V-139
     - V-140
     - V-475
+    - V-605
     practice:
     - a1
     needs: []
     task:
-      id: first-contact-card
+      id: write-a-role-and-caption
       action: read_and_use
-      context_en: Two fictional classmates have different origin and family details.
-      instruction_en: Read the sample card and complete the second card for one classmate. Choose a taught name, one
-        whole place reply, and one family label.
+      context_en: Nina is a doctor and has given you a photo of her father. She is writing from her own
+        viewpoint.
+      instruction_en: Write Nina’s role line and the complete caption that fits her family photo. Compare
+        both lines with Check.
       response_mode: written
       success_criteria_en:
-      - Your card has a name, a place reply and a family label.
-      - The three entries match the same classmate.
-      - The origin and family spellings match the taught models.
+      - The first line names the role form Nina uses.
+      - The whole father caption fits the person who owns and captions the photo.
       learner_reads: []
   consolidation:
   - a2
@@ -115,54 +129,68 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Read one completed fictional card aloud. Point in turn to the name, origin and sibling fields as you
-      read their entries. Keep the model visible during this worked example.
+    focus: Read Ivan’s short first-person introduction and one photo caption. Point to his role and the
+      person in the photo. The existing family recordings are optional models.
     targets:
-    - W-190
-    - W-195
-    - W-206
+    - W-296
+    - W-226
+    - W-010
+    - W-158
     learner_reads: []
     practice:
     - guided: true
   - id: a2
-    type: match-up
+    type: quiz
     placement: workbook
-    focus: Three pairs from a second fictional card with a different name, origin and sibling label. Match each entry
-      to its field purpose by reading the entry. Keep the solved field placement of this second card for Check.
+    focus: Use three separate short print profiles. Give a woman who studies, a man who treats patients
+      and a woman who treats patients. Choose the taught role word that fits each profile. Show the
+      complete role line and the reason in Check.
     targets:
-    - W-190
-    - W-183
-    - W-239
+    - W-227
+    - W-245
+    - W-246
     learner_reads: []
+    item_kinds:
+    - kind: vocabulary
+      options_from: words
+      target_record: W-227
+      option_records:
+      - W-226
+      - W-227
+    - kind: vocabulary
+      options_from: words
+      target_record: W-245
+      option_records:
+      - W-246
+      - W-245
+    - kind: vocabulary
+      options_from: words
+      target_record: W-246
+      option_records:
+      - W-245
+      - W-246
   - id: a3
-    type: observe
+    type: translate
     placement: workbook
-    focus: Listen to each numbered clip and write the word before selecting Check. Keep all three exact written
-      answers out of the earlier card exercise and the player titles. Use the same publisher credit and clip length.
-      Then read the checked words aloud and complete the sibling field on a new fictional card using the stated
-      family fact.
+    focus: Use two new written photo cues. Nina describes her son from her own viewpoint. A classmate
+      talks directly to Ivan about Ivan’s father. Write the whole caption for each speaker and compare the
+      viewpoint after both answers.
     targets:
-    - W-206
+    - W-010
+    - W-011
+    - W-158
     - W-101
-    - W-081
     learner_reads: []
-    practice:
-    - host:
-        kind: video
-        ref: V-475
-    - host:
-        kind: video
-        ref: V-140
-    - host:
-        kind: video
-        ref: V-139
+    item_kinds: []
   videos:
-  - evidence: V-475
-    use: Play the exact credited label beside its neutral dictation row.
-  - evidence: V-140
-    use: Play the exact credited label beside its neutral dictation row.
   - evidence: V-139
-    use: Play the exact credited label beside its neutral dictation row.
+    use: Hear the earlier label for mother before reading the photo.
+  - evidence: V-140
+    use: Hear the earlier father label beside the optional recap.
+  - evidence: V-475
+    use: Hear the earlier sister label beside the optional recap.
+  - evidence: V-605
+    use: Optional Resources. Hear Anna Ohoiko’s About Me review story in Ukrainian Lessons episode 10.
   practice:
     vocabulary: core
     stress: []
@@ -171,136 +199,176 @@ lessons:
   slug: meet-someone-new
   title: Meet someone new
   kind: checkpoint
-  job: Use familiar first-contact phrases to take both roles in a short encounter.
-  rationale: A brief conversation checks whether earlier pieces work together. Keep the situation, topics and alternatives
-    within the previous cuts.
+  job: Choose the written name question that fits someone new and complete the name, place and family
+    turns.
+  rationale: A brief conversation checks whether earlier pieces work together. Keep the situation, topics
+    and alternatives within the previous cuts.
   inventory:
     grammar: []
     vocabulary:
       core: []
       incidental: []
-      recycled:
+      recycled: &id002
+      - W-001
       - W-074
+      - W-287
       - W-296
       - W-298
+      - W-329
       - W-183
       - W-195
+      - W-328
       - W-239
       - W-206
-      - W-301
+      - W-096
+      - W-062
+      - W-326
+      - W-327
       - W-290
-      - W-328
+      - W-286
+      - W-010
+      - W-011
+      - W-021
   steps:
   - id: s1
     kind: practice
-    teach: Use the same peer greeting and name and place turns rehearsed earlier. Demonstrate a four-to-six-turn
-      printed encounter that includes a family question or reply and a short closing. Keep word forms exactly within
-      previously taught chunks, including the short no reply. Assign alternative fictional cards to learner and
-      partner so that the task is to listen to the partner or read a new chat reply. Draw the origin question from
-      the spoken partner practice in L5.4. Use the first-vowel stress on the pronoun after the preposition, as in
-      L6.3, and confirm the resolved print before use.
+    teach: Open with the existing informal and formal greetings. Read the peer and adult name exchanges
+      side by side, with the exact adult question and reply opening available to play. Offer a read-aloud
+      of both written roles after the model. Compare whether each version has its greeting, question and
+      reply. Recall the check-in and warm reply with their optional recordings. Only the peer conversation
+      uses the previously taught peer place question. Read the whole place reply Я з Канади. with the
+      place printed on the model card. Show Я з України. on the other card. Recall the worked question Це
+      твій брат? and the whole answer Так, це мій брат. when the person in the photo is a brother. Use the
+      exact earlier greeting Добрий день! for the unfamiliar adult at the midday welcome table. Close that
+      model with the previously taught formal farewell До побачення! before the written tasks.
     introduces:
       grammar: []
       letters: []
       vocabulary: []
     uses:
       grammar: []
-      vocabulary:
-      - W-074
-      - W-296
-      - W-298
-      - W-183
-      - W-195
-      - W-239
-      - W-206
-      - W-301
-      - W-290
-      - W-328
+      vocabulary: *id002
     evidence:
     - T-601
-    - V-605
+    - V-606
+    - V-607
+    - V-608
+    - V-609
+    - V-610
+    - V-611
     practice:
     - a1
     needs: []
     task:
-      id: new-first-contact
-      action: respond
-      context_en: A new peer at a community class asks your name and where you are from, then mentions family.
-      instruction_en: Use your role card. Give the peer your name and origin, ask or answer the sibling question,
-        and close. With a partner speak both roles, then swap. Alone, reveal a prompt at a time and say or write
-        your turns as a short chat.
-      response_mode: spoken_or_written
+      id: finish-a-written-first-meeting
+      action: read_and_use
+      context_en: At midday, Nina meets an unfamiliar adult at a welcome table. Later Ivan talks to a
+        classmate who uses informal address. The second card gives the classmate’s country as Ukraine or
+        Canada and labels the person pictured in their photo.
+      instruction_en: Use the previously taught daytime greeting for the adult and the previously taught
+        peer greeting for the other card. Write the name question that fits each person. Write the
+        unfamiliar adult’s name reply. Close the adult exchange with the previously taught formal
+        farewell. On the peer card, use the written origin and photo questions and supplied facts to write
+        the place reply and identify the sibling.
+      response_mode: written
       success_criteria_en:
-      - You open or close in a way that fits the peer situation.
-      - Your name and origin match your card.
-      - A family question or reply fits the previous turn.
-      - Your response stays within the modelled first-contact frames.
+      - The adult greeting uses the daytime model and the name question addresses an unfamiliar adult. The
+        peer greeting and name question address a peer.
+      - The adult name reply fits the supplied name and the exchange ends with the formal farewell.
+      - The peer place reply and sibling identification fit the two supplied facts.
       learner_reads: []
   consolidation:
   - a2
   - a3
-  - a4
   activities:
   - id: a1
     type: observe
     placement: inline
-    focus: Model six written turns. One speaker greets the other and gives their name. The other asks where they
-      are from. The first says they are from Ukraine and returns the question. The second says they are from Canada.
-      Follow with a first-person sibling fact and then a goodbye. Mark the turn boundaries and rehearse both roles.
+    focus: Follow the two worked meetings in print. Play their existing spoken greeting and name models if
+      helpful. Try both roles aloud and check that each turn is complete before starting the written
+      tasks.
     targets:
     - W-074
+    - W-287
+    - W-298
     - W-296
-    - W-183
-    - W-195
-    - W-301
-    - W-290
-    - W-328
+    - W-329
     learner_reads: []
     practice:
+    - host:
+        kind: video
+        ref: V-606
+      guided: true
+    - host:
+        kind: video
+        ref: V-607
+      guided: true
+    - host:
+        kind: video
+        ref: V-608
+      guided: true
+    - host:
+        kind: video
+        ref: V-609
+      guided: true
     - guided: true
   - id: a2
-    type: order
+    type: quiz
     placement: workbook
-    focus: Scramble four turns using new role-card facts. Give a greeting and request for a name, a name reply and
-      sibling question, a reply with a sibling fact, and a closing. Ask the learner to justify each answer by the
-      preceding question. Keep the solved order and complete chat for Check.
+    focus: 'Each of three new greeting cards has a name question to proofread. The first card addresses an unfamiliar
+      adult at a welcome table, the second a new instructor and the third a peer who has invited informal address.
+      Select the complete wording that belongs on each card. In Check, explain which questions needed to change
+      and why.'
     targets:
-    - W-074
-    - W-296
-    - W-301
-    - W-290
+    - W-298
+    - W-329
     learner_reads: []
+    item_kinds:
+    - kind: vocabulary
+      options_from: words
+      target_record: W-298
+      option_records:
+      - W-329
+      - W-298
+    - kind: vocabulary
+      options_from: words
+      target_record: W-298
+      option_records:
+      - W-298
+      - W-329
+    - kind: vocabulary
+      options_from: words
+      target_record: W-329
+      option_records:
+      - W-298
+      - W-329
   - id: a3
-    type: observe
+    type: translate
     placement: workbook
-    focus: Use two new role cards, one from Ukraine with a brother and one from Canada with a sister. Say your name
-      and origin from your own card in one turn, then give your sibling fact in another. Offer a short no as an
-      alternative for a learner's own facts. Write two turns and compare with the model for that card.
+    focus: Write a peer check-in to fit the first scene. Write the familiar positive reply in the second
+      scene. Use the complete words and the appropriate end mark in each case.
     targets:
-    - W-296
-    - W-183
-    - W-195
-    - W-239
-    - W-206
-    - W-301
+    - W-326
+    - W-327
     learner_reads: []
-    practice:
-    - guided: true
-    - guided: true
-  - id: a4
-    type: observe
-    placement: workbook
-    focus: One optional, unscored item for the exact short recorded checkpoint encounter. Link the Ukrainian Lessons
-      episode 10 publisher page at this row. The episode gives related review. The checkpoint uses the written encounter
-      and role-card prompts to rehearse the four-to-six turns. The task remains complete if skipped. Render this as
-      one visible information row without a Check button. Point to the named linked resource in Resources.
-    targets: []
-    learner_reads: []
-  videos: []
+    item_kinds: []
+  videos:
+  - evidence: V-606
+    use: Listen to the exact greeting for a peer.
+  - evidence: V-607
+    use: Listen to the greeting for an unfamiliar adult.
+  - evidence: V-608
+    use: Listen to the full adult name question.
+  - evidence: V-609
+    use: Listen to the exact opening of the written name reply.
+  - evidence: V-610
+    use: Listen to the optional peer check-in model.
+  - evidence: V-611
+    use: Listen to the optional positive reply.
   practice:
     vocabulary: core
     stress: []
     patterns: []
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/checkpoint-first-contact.yaml
-  sha256: c6e438acf920b813da7cfb416d3c10506c6ca1c2380839a37466df29b0834d22
+  sha256: 8b920b12b6f83e6d8ba1ff4653a955ae145d76abc8d5a4c51ac2bde4b765e3fc

@@ -1,0 +1,73 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-redesign-p3-contract1
+  attempt_id: a1-redesign-p3-v9
+  manifest_sha256: 2cceec7a867bac540e6c0e349958566e57979601fae3dc18db84b1abba20c16d
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "7cd5c7cc41a6bde37a9a08cd212bd32ff11e8b9573eb8418f157b2c001cb8092"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-1
+  activities:
+  - F-2
+  evidence_fit: clean
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: Work the finished daytime greeting and point to ь after its last consonant.
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'Lesson 2 sets the daytime greeting (W-287) with its final ь against new
+    or incidental words (рис, and рись at PULS B2). It does not bring back the learner''s
+    own position-1 greetings, which give the same contrast without ь: Добрий вечір
+    (W-289) ends in р, and привіт (W-074) ends in т. VESUM confirms both forms (verify_words
+    rr-7fb6bdcec56cb07ec484). The plan-validate note earlier_core_not_recycled shows
+    that 9 of the 15 earlier core records appear in no recycled list. Using the evening
+    greeting as the no-sign partner of the daytime greeting would recycle a known
+    chunk at the exact point of the contrast. It would also lower the load from the
+    B2 incidental word. This is a quality improvement and does not block the plan.'
+  evidence:
+    receipt: rr-7fb6bdcec56cb07ec484
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    activity: a4
+    quote: Show two guided models with the full rice and lynx labels
+  dimension: activity
+  severity: MINOR
+  claim: 'Three of lesson 2''s four activities (a1, a2 and the workbook a4) are observe
+    tasks on the same рис/рись pair. The only learner decision is a3, which has four
+    written items. The two-column sort and the ''add ь or leave the gap empty'' choice
+    appear only as teacher-worked steps inside s1; no activity gives them to the learner.
+    The lesson therefore has no R-19 engaging model (a quiz or find-and-fix) and no
+    sort or choose operation between the guided models and free production. The corpus
+    textbooks drill exactly this decision as a sort: ''Запишіть слова в три колонки:
+    1) з м’яким знаком; 2) з апострофом; 3) без апострофа та м’якого знака'' and ''Уставте,
+    де потрібно, м’який знак'' (search_text rr-effce5bb9f163bb479eb; 7-klas-ukrmova-avramenko-2024_s0044/_s0051,
+    5-klas-ukrmova-golub-2022_s0078). Replacing workbook a4 with a sign-or-no-sign
+    sort or find-and-fix on taught labels (день, Добрий день, кіт, тато, мама) would
+    give the learner that missing practice step.'
+  evidence:
+    receipt: rr-effce5bb9f163bb479eb

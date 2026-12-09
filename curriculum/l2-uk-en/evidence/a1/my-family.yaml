@@ -2,7 +2,7 @@ built_with:
   mcp_commit: a6f590084d4b0e54d02ca484198d3a2cc49ffb78
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 071023cc1fb8ebbac5c4cdc627674d83af4602d892036f9c83ba79f12f945f64
+  sources_db: 17f574db02cbbbf4117e9f11a13029551c71a6436f88c1930d87f969214b9cbf
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -36,8 +36,8 @@ texts:
     page: 131
     row_sha256: d241a7f71b8484e12c267c59bfb37923824eb28cd4cbd18a08514b1bc2d1ea70
     section_id: 26309
-  supports: Gives the joined and split examples for the apostrophe exercise and the attested family heading for the closing
-    label bank.
+  supports: Gives the joined and split examples for the apostrophe exercise and the attested family
+    heading for the closing label bank.
 - id: T-308
   quote: 'Особові Присвійні Особові Присвійні
 
@@ -98,7 +98,8 @@ texts:
     page: 125
     row_sha256: 5faae5c51b445275ec23276241414214c5241d4d560f10094aee493a700d4eb5
     section_id: 42549
-  supports: Preserves the shared word-store attestation for W-318. This evidence is outside the planned lesson material.
+  supports: Preserves the shared word-store attestation for W-318. This evidence is outside the planned
+    lesson material.
 - id: T-311
   quote: 'анкета «мій домашній улюбленець»
 
@@ -119,7 +120,8 @@ texts:
     page: 31
     row_sha256: 1ab3e88579b6a620d34fecd84fa89147412b1445673c4ecd4470cf728666c546
     section_id: 46867
-  supports: Preserves the shared word-store attestation for W-319. This evidence is outside the planned lesson material.
+  supports: Preserves the shared word-store attestation for W-319. This evidence is outside the planned
+    lesson material.
 - id: T-312
   quote: Мій тато завжди
   sha256: 4ab579a79e567f543a894cbd6d19aeca10e15a2654b2a1fa7e46ea5822793ea3
@@ -133,28 +135,60 @@ texts:
     row_sha256: 34f8163b6adebbbbe649ff76eba0e367daab1e5c2a48a9d00c3780a2e73aaa73
     section_id: 50622
   supports: Gives the father caption opening. Show only the first two words to the learner.
+- id: T-313
+  quote: '403. А. Прочитайте речення вголос з відповідною
+
+    інтонацією. Від чого вона залежить?
+
+    1. Діти читають сучасні художні твори.
+
+    2. Діти читають сучасні художні твори?
+
+    3. Діти, читайте сучасні художні твори.
+
+    Б. У якому реченні розповідають про читання, у якому – закликають
+
+    читати, а в якому – запитують про читання?
+
+    В. Зробіть висновок про те, чим розповідні речення відрізняються від
+
+    питальних.'
+  sha256: 89ebfb29362aa8f49545eb3993ccf11e9a88ab0aa64a38971b7239c7afdfa279
+  source:
+    author: zabolotnyi
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0134
+    file: 5-klas-ukrmova-zabolotnyi-2023
+    grade: '5'
+    kind: textbook
+    page: 166
+    row_sha256: c08f53195545178c64911796118d0c86a492441611e24284bbab4ddee4958d45
+    section_id: 39064
+  supports: Shows the written contrast of a statement and question with the same words. Use the same
+    contrast with the family-photo captions.
 unsupported:
 - claim: 'L6.1 exact recording dependency: an exact short family-photo exchange.'
   id: U-601
-  resolved_by: Owner-approved optional unscored fallback. Reuse the four credited standalone family labels, with the photo
-    exchange in print. Related publisher resource V-351; no exact recording claimed for this item.
+  resolved_by: Owner-approved optional unscored fallback. Reuse the four credited standalone family
+    labels, with the photo exchange in print. Related publisher resource V-351; no exact recording claimed
+    for this item.
   searches:
   - query: an exact short family-photo exchange
     tool: Commissioned recording census and UCU Elementary publisher catalog
   status: resolved
 - claim: 'L6.2 exact recording dependency: recorded exact possessive phrases in the planned speaker-swap sequence.'
   id: U-602
-  resolved_by: Owner-approved optional unscored fallback. Give a worked print comparison, and then guide learners to say and
-    write the familiar captions. Related publisher resource V-352; no exact recording claimed for this item.
+  resolved_by: Owner-approved optional unscored fallback. Give a worked print comparison, and then guide
+    learners to say and write the familiar captions. Related publisher resource V-352; no exact recording
+    claimed for this item.
   searches:
   - query: recorded exact possessive phrases in the planned speaker-swap sequence
     tool: Commissioned recording census and UCU Elementary publisher catalog
   status: resolved
 - claim: 'L6.3 exact recording dependency: matched sibling question and yes/no response recordings.'
   id: U-603
-  resolved_by: Owner-approved optional unscored fallback. Use the exact full phrases in two printed roles and two optional
-    practice routes with a partner or self-rehearsal. Related publisher resource V-351; no exact recording claimed for this
-    item.
+  resolved_by: Owner-approved optional unscored fallback. Use the exact full phrases in two printed roles
+    and two optional practice routes with a partner or self-rehearsal. Related publisher resource V-351;
+    no exact recording claimed for this item.
   searches:
   - query: matched sibling question and yes/no response recordings
     tool: Commissioned recording census and UCU Elementary publisher catalog
@@ -164,7 +198,7 @@ videos:
     author: Ukrainian Lessons team
     url: https://www.ukrainianlessons.com/vocabulary-family/
   channel: Ukrainian Lessons (padded with silence)
-  checked: null
+  checked:
   id: V-139
   models:
     letters: []
@@ -172,13 +206,14 @@ videos:
     words:
     - W-081
   url: /audio/a1/sounds-letters-and-hello/mom.mp3
-  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/4_mama.mp3. Full-file
-    SHA-256 a2d6e86bd0de7ca39421ddc680d4703705045a0a6f373875335bfbe0b056f22e. Publisher page credit: Ukrainian Lessons team.'
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/4_mama.mp3.
+    Full-file SHA-256 a2d6e86bd0de7ca39421ddc680d4703705045a0a6f373875335bfbe0b056f22e. Publisher page credit:
+    Ukrainian Lessons team.'
 - audio_source:
     author: Ukrainian Lessons team
     url: https://www.ukrainianlessons.com/vocabulary-family/
   channel: Ukrainian Lessons (padded with silence)
-  checked: null
+  checked:
   id: V-140
   models:
     letters: []
@@ -186,13 +221,14 @@ videos:
     words:
     - W-101
   url: /audio/a1/sounds-letters-and-hello/dad.mp3
-  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/5_tato.mp3. Full-file
-    SHA-256 178971732ecd6454cfc784e4fa2f82dcaa027bc6245593a0435538f605b0ecec. Publisher page credit: Ukrainian Lessons team.'
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/5_tato.mp3.
+    Full-file SHA-256 178971732ecd6454cfc784e4fa2f82dcaa027bc6245593a0435538f605b0ecec. Publisher page credit:
+    Ukrainian Lessons team.'
 - audio_source:
     author: Ukrainian Lessons team
     url: https://www.ukrainianlessons.com/vocabulary-family/
   channel: Ukrainian Lessons (padded with silence)
-  checked: null
+  checked:
   id: V-475
   models:
     letters: []
@@ -200,13 +236,15 @@ videos:
     words:
     - W-206
   url: /audio/a1/reading-ukrainian/word-sister.mp3
-  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/6_sestra.mp3. Full-file
-    SHA-256 d3959699d230ee1d96e577b780b078fff5f039dd834475c419c8dbae90691d89. Publisher page credit Ukrainian Lessons team.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/6_sestra.mp3. Full-file SHA-256
+    d3959699d230ee1d96e577b780b078fff5f039dd834475c419c8dbae90691d89. Publisher page credit Ukrainian
+    Lessons team.
 - audio_source:
     author: Ukrainian Lessons team
     url: https://www.ukrainianlessons.com/vocabulary-family/
   channel: Ukrainian Lessons (padded with silence)
-  checked: null
+  checked:
   id: V-477
   models:
     letters: []
@@ -214,24 +252,42 @@ videos:
     words:
     - W-239
   url: /audio/a1/reading-ukrainian/word-brother.mp3
-  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/7_brat.mp3. Full-file
-    SHA-256 3497c23b92a65f6f677b397a88fecff15a5015c932b26c7fc5d230b4c4b22151. Publisher page credit Ukrainian Lessons team.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/7_brat.mp3. Full-file SHA-256
+    3497c23b92a65f6f677b397a88fecff15a5015c932b26c7fc5d230b4c4b22151. Publisher page credit Ukrainian
+    Lessons team.
 - audio_source:
     author: Anna Ohoiko, Ukrainian Lessons
     url: https://www.ukrainianlessons.com/episode6/
   channel: Anna Ohoiko, Ukrainian Lessons
-  checked: null
+  checked:
   id: V-351
   title: Family and possession (episode 6)
   url: https://www.ukrainianlessons.com/episode6/
-  use: Optional native family and possession listening from the publisher. It is not the exact condensed first-contact card
-    or yes/no exchange.
+  use: Optional native family and possession listening from the publisher. It is not the exact condensed
+    first-contact card or yes/no exchange.
 - audio_source:
     author: Anna Ohoiko, Ukrainian Lessons
     url: https://www.ukrainianlessons.com/episode7/
   channel: Anna Ohoiko, Ukrainian Lessons
-  checked: null
+  checked:
   id: V-352
   title: Possessives (episode 7)
   url: https://www.ukrainianlessons.com/episode7/
-  use: Optional publisher audio on possessives. Use the fixed short phrases provided in the plan for the photo-card task.
+  use: Optional publisher audio on possessives. Use the fixed short phrases provided in the plan for the
+    photo-card task.
+- id: V-353
+  url: /audio/a1/my-family/oho-family-caption.mp3
+  channel: Ukrainian Lessons
+  checked:
+  audio_source:
+    author: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
+    url: https://www.ukrainianlessons.com/oho-a1/
+  models:
+    letters: []
+    words:
+    - W-286
+    - W-010
+    - W-158
+    segment: 0–1.49
+  use: Oho! workbook track 24.1, 10.37–11.86 seconds. Unit 24, p. 67, opening family dialogue.

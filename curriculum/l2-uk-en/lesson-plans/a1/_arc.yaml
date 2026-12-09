@@ -2,8 +2,8 @@ arc_schema: 1
 level: a1
 source:
   path: docs/epics/fresh-build-a1-arc.md
-  sha256: b274dc0bd791a1053e600381a82e52b4e7bc2d1e5539608531fa73ee80cc3506
-est_lessons_total: 166
+  sha256: 6247ec792964a706b57060c6ed3987095862a9ee9f3c0c65057e3d0b619bf730
+est_lessons_total: 165
 positions:
 - position: 1
   slug: sounds-letters-and-hello
@@ -72,29 +72,33 @@ positions:
   job: Read two more letter shapes, a softened ending and a word with an apostrophe
   inventory_text: '**3 letters**: Є Ї Ь; apostrophe'
   phase: A1.1
-  skills_text: Li, S, R, W (`:588`)
+  skills_text: Li, S, R, W (`:571-572`, `:574-575`)
   skills:
   - Li
   - S
   - R
   - W
   standard_line_refs:
-  - - 588
-    - 588
+  - - 571
+    - 572
+  - - 574
+    - 575
   letters:
   - Є
   - Ї
   - Ь
 - position: 4
   slug: stress-and-melody
-  est_lessons: 3
-  job: Hear a strong syllable and distinguish the sound of a statement and a question
-  inventory_text: Stress and intonation in short recorded models
+  est_lessons: 2
+  job: Read familiar labels and choose punctuation for written statements, questions and replies
+  inventory_text: Printed examples of stress, optional credited sound models, and familiar exchanges
   phase: A1.1
-  skills_text: Li, S (`:586`, `:596`)
+  skills_text: Li, S, R, W (`:586`, `:596`)
   skills:
   - Li
   - S
+  - R
+  - W
   standard_line_refs:
   - - 586
     - 586

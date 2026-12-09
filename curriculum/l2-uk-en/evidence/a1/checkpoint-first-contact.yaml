@@ -2,7 +2,7 @@ built_with:
   mcp_commit: 61cbc7229319c80c2e2c743ff529d1838efb49a8
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: ea87068df46e5ac52f8e4533798802b9398f42843370703d0637fdb16ff3909e
+  sources_db: 59d41d2a8b561ab9a76098dea5f6b32897cb89728beec04212b4cebc54a2740e
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -132,12 +132,25 @@ texts:
     row_sha256: dd12da48f8b125365bf1f27e512da7134add38a1cd5ad60635626d58a5573be1
     section_id: 22052
   supports: Gives the printed name and surname example. Show only the selected proper name.
+- id: T-606
+  quote: 'structure — “Subject — profession”:'
+  sha256: 270c34ec146d025bea6f6b14b5633b6915bf91a3982b32bf3f408531b601c637
+  source:
+    author: Ukrainian Lessons Podcast
+    chunk_id: ulp-1-00-lesson-notes_l0008_w003
+    file: ulp-1-00-lesson-notes
+    grade: ''
+    kind: textbook
+    page:
+    row_sha256: 7d0d478899c16dffe478fa2e58450dc30a0a6caf30eaa6b8e2088916cb2a8d65
+    section_id:
+  supports: The taught first-person role line used in the short opening introduction.
 unsupported:
 - claim: 'L7.2 exact recording dependency: an exact recorded first-contact exchange with the required turns.'
   id: U-701
-  resolved_by: Owner-approved optional unscored fallback. Give a short printed model and role cards for speaking or written
-    chat. No scored audio depends on the publisher review. Related publisher resource V-605; no exact recording claimed for
-    this item.
+  resolved_by: Owner-approved optional unscored fallback. Give a short printed model and role cards for
+    speaking or written chat. No scored audio depends on the publisher review. Related publisher resource
+    V-605; no exact recording claimed for this item.
   searches:
   - query: an exact recorded first-contact exchange with the required turns
     tool: Commissioned recording census and UCU Elementary publisher catalog
@@ -147,7 +160,7 @@ videos:
     author: Ukrainian Lessons team
     url: https://www.ukrainianlessons.com/vocabulary-family/
   channel: Ukrainian Lessons (padded with silence)
-  checked: null
+  checked:
   id: V-139
   models:
     letters: []
@@ -156,13 +169,14 @@ videos:
     - W-081
   title: Family word recording
   url: /audio/a1/sounds-letters-and-hello/mom.mp3
-  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/4_mama.mp3. Full-file
-    SHA-256 a2d6e86bd0de7ca39421ddc680d4703705045a0a6f373875335bfbe0b056f22e. Publisher page credit: Ukrainian Lessons team.'
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/4_mama.mp3.
+    Full-file SHA-256 a2d6e86bd0de7ca39421ddc680d4703705045a0a6f373875335bfbe0b056f22e. Publisher page credit:
+    Ukrainian Lessons team.'
 - audio_source:
     author: Ukrainian Lessons team
     url: https://www.ukrainianlessons.com/vocabulary-family/
   channel: Ukrainian Lessons (padded with silence)
-  checked: null
+  checked:
   id: V-140
   models:
     letters: []
@@ -171,13 +185,14 @@ videos:
     - W-101
   title: Family word recording
   url: /audio/a1/sounds-letters-and-hello/dad.mp3
-  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/5_tato.mp3. Full-file
-    SHA-256 178971732ecd6454cfc784e4fa2f82dcaa027bc6245593a0435538f605b0ecec. Publisher page credit: Ukrainian Lessons team.'
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/5_tato.mp3.
+    Full-file SHA-256 178971732ecd6454cfc784e4fa2f82dcaa027bc6245593a0435538f605b0ecec. Publisher page credit:
+    Ukrainian Lessons team.'
 - audio_source:
     author: Ukrainian Lessons team
     url: https://www.ukrainianlessons.com/vocabulary-family/
   channel: Ukrainian Lessons (padded with silence)
-  checked: null
+  checked:
   id: V-475
   models:
     letters: []
@@ -186,13 +201,15 @@ videos:
     - W-206
   title: Family word recording
   url: /audio/a1/reading-ukrainian/word-sister.mp3
-  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/6_sestra.mp3. Full-file
-    SHA-256 d3959699d230ee1d96e577b780b078fff5f039dd834475c419c8dbae90691d89. Publisher page credit Ukrainian Lessons team.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/6_sestra.mp3. Full-file SHA-256
+    d3959699d230ee1d96e577b780b078fff5f039dd834475c419c8dbae90691d89. Publisher page credit Ukrainian
+    Lessons team.
 - audio_source:
     author: Ukrainian Lessons team
     url: https://www.ukrainianlessons.com/vocabulary-family/
   channel: Ukrainian Lessons (padded with silence)
-  checked: null
+  checked:
   id: V-477
   models:
     letters: []
@@ -201,15 +218,111 @@ videos:
     - W-239
   title: Family word recording
   url: /audio/a1/reading-ukrainian/word-brother.mp3
-  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/7_brat.mp3. Full-file
-    SHA-256 3497c23b92a65f6f677b397a88fecff15a5015c932b26c7fc5d230b4c4b22151. Publisher page credit Ukrainian Lessons team.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/7_brat.mp3. Full-file SHA-256
+    3497c23b92a65f6f677b397a88fecff15a5015c932b26c7fc5d230b4c4b22151. Publisher page credit Ukrainian
+    Lessons team.
 - audio_source:
     author: Anna Ohoiko, Ukrainian Lessons
     url: https://www.ukrainianlessons.com/episode10/
   channel: Anna Ohoiko, Ukrainian Lessons
-  checked: null
+  checked:
   id: V-605
   title: First-contact review (episode 10)
   url: https://www.ukrainianlessons.com/episode10/
-  use: Optional public first-contact review. The episode is longer and contains language outside this checkpoint. It is not
-    an exact short recap dialogue.
+  use: Optional public first-contact review. The episode is longer and contains language outside this
+    checkpoint. It is not an exact short recap dialogue.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+  id: V-606
+  models:
+    letters: []
+    segment: 0–0.711678
+    words:
+    - W-074
+  url: /audio/a1/sounds-letters-and-hello/hello.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3.
+    Full-file SHA-256 9ad59ddaab7ee8360310eee4d8f9d3784ed71c54e6233be26550ce1943528a0b. Publisher page credit:
+    Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons (padded with silence)
+  checked:
+  id: V-607
+  models:
+    letters: []
+    segment: 0–1.278118
+    words:
+    - W-287
+  url: /audio/a1/sounds-letters-and-hello/good-day.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3.
+    Full-file SHA-256 7648d1def9d8e000922a493b83055bef5adf84f018f05299e6320e9d6d8f8e4b. Publisher page credit:
+    Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons (padded with silence)
+  checked:
+  id: V-608
+  models:
+    letters: []
+    segment: 0–1.437891
+    words:
+    - W-298
+  url: /audio/a1/sounds-letters-and-hello/ask-name.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3.
+    Full-file SHA-256 430ef142be97b3c4d877dbdc8147ac0657b0a84eb412dadcdcd0453e94097a43. Publisher page credit:
+    Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons (padded with silence)
+  checked:
+  id: V-609
+  models:
+    letters: []
+    segment: 0–1.336213
+    words:
+    - W-296
+  url: /audio/a1/sounds-letters-and-hello/my-name.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_mene_zvaty.mp3.
+    Full-file SHA-256 9fbb378ddaa3af615374df96a9272bd25a372396e8113513b11576afc08d3d30. Publisher page credit:
+    Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/
+  channel: Ukrainian Lessons
+  checked:
+  id: V-610
+  models:
+    letters: []
+    segment: 0–1.060000
+    words:
+    - W-326
+  title: How are you?
+  url: /audio/a1/sounds-letters-and-hello/check-in.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/5-yak-spravy.mp3,
+    source interval 0.62–1.68 s. Source SHA-256 3ad1bb4db079b41d1810452a7709068e94b8376d57498d2d5d1510da7f04c1cb.
+    Excerpt SHA-256 9c0d9f823fa5f2c7c57828923348b7c7460ec62a863d3c7cb8750b9564a7cb6c. Publisher page credit:
+    Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/
+  channel: Ukrainian Lessons
+  checked:
+  id: V-611
+  models:
+    letters: []
+    segment: 0–1.310000
+    words:
+    - W-327
+  title: Very well
+  url: /audio/a1/sounds-letters-and-hello/very-good.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/6-duzhe-dobre.mp3,
+    source interval 0.47–1.78 s. Source SHA-256 4e97f7acd5aa900d0a06c21236798e79eb670fd1882095294e89d857c5a08422.
+    Excerpt SHA-256 fe9e0f20d712c6982a61e79ed075808b68a8deef9f043773e7e9910e1b6d8004. Publisher page credit:
+    Anna Ohoiko.'

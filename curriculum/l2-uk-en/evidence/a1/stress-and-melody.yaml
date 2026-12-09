@@ -2,7 +2,7 @@ built_with:
   mcp_commit: fec7327de21243d538790ee539a1ce2a2730b472
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: baf87263e9374da90fadf21d2365b3c8aa1a0d5b61748e86fcf149c18439a0d6
+  sources_db: 2d65b947254e769a8b4403fc3e7fd5a13b5855acfc674960548c289f05ca8425
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -36,8 +36,8 @@ texts:
     page: 93
     row_sha256: 5557d7503bbea31ceeed9be516362f9a35ea1792ffd2201fa70149dbc598665e
     section_id: 38999
-  supports: Stress is audible prominence; first model it by ear, and display stress marking only after the target word is
-    decodable.
+  supports: Stress is audible prominence; first model it by ear, and display stress marking only after the
+    target word is decodable.
 - id: T-104
   quote: '403. А. Прочитайте речення вголос з відповідною
 
@@ -66,7 +66,8 @@ texts:
     page: 166
     row_sha256: c08f53195545178c64911796118d0c86a492441611e24284bbab4ddee4958d45
     section_id: 39064
-  supports: The same spoken material can convey a statement or question through its contour; no sentence analysis is taught.
+  supports: The same spoken material can convey a statement or question through its contour; no sentence
+    analysis is taught.
 - id: T-105
   quote: 'Окличні речення виражають сильні емоції – радість,
 
@@ -101,8 +102,8 @@ texts:
     page: 168
     row_sha256: a0025c7561cc84d35d2556e8558e0b22ceb4516f256a42bf91ae00405371582b
     section_id: 39066
-  supports: An exclamation conveys emotion with a distinct speech contour; the plan uses a familiar response rather than the
-    source's literary sentences.
+  supports: An exclamation conveys emotion with a distinct speech contour; the plan uses a familiar
+    response rather than the source's literary sentences.
 - id: T-111
   quote: 'В усному мовленні в кінці розповідного речення тон понижуємо.
 
@@ -136,29 +137,43 @@ texts:
     page: 14
     row_sha256: 61ab24ba538fbed3bee537072c798b1535d943db7a58fd3eacaae3df396fd3df
     section_id: 38624
-  supports: Ground the worked stress and meaning comparison. Use the two words as brief illustrated labels and keep the original
-    sentence as a teaching reference.
+  supports: Ground the worked stress and meaning comparison. Use the two words as brief illustrated labels
+    and keep the original sentence as a teaching reference.
+- id: T-106
+  quote: молоко
+  sha256: 69f91741a4c2027f00bdde614c877e743b03aac5e829078acbae9d7c1c1c4565
+  source:
+    kind: textbook
+    file: 1-klas-bukvar-zaharijchuk-2025-2
+    author: zaharijchuk
+    grade: '1'
+    page: 74
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0071
+    section_id: 13133
+    row_sha256: 80f7523c2396a9ebb65b6758095c53da140088a99134e179c2d1145712ca3474
+  supports: A source-attested exact order label for milk. Show the word with its deterministic stress mark
+    as the written card cue.
 unsupported:
 - claim: 'L4.1 exact recording dependency: matched castle and lock recordings.'
   id: U-401
-  resolved_by: Owner-approved optional unscored fallback. Keep the meaning and stress contrast in an illustrated print example.
-    Related publisher resource V-401; no exact recording claimed for this item.
+  resolved_by: Owner-approved optional unscored fallback. Keep the meaning and stress contrast in an
+    illustrated print example. Related publisher resource V-401; no exact recording claimed for this item.
   searches:
   - query: matched castle and lock recordings
     tool: Commissioned recording census and UCU Elementary publisher catalog
   status: resolved
 - claim: 'L4.2 exact recording dependency: the same coffee wording as a statement and question.'
   id: U-402
-  resolved_by: Owner-approved optional unscored fallback. Keep a printed, punctuated pair and a guided self-rehearsal. Related
-    publisher resource V-402; no exact recording claimed for this item.
+  resolved_by: Owner-approved optional unscored fallback. Keep a printed, punctuated pair and a guided
+    self-rehearsal. Related publisher resource V-402; no exact recording claimed for this item.
   searches:
   - query: the same coffee wording as a statement and question
     tool: Commissioned recording census and UCU Elementary publisher catalog
   status: resolved
 - claim: 'L4.3 exact recording dependency: the exact short exchange showing three contours.'
   id: U-403
-  resolved_by: Owner-approved optional unscored fallback. Keep the model as a punctuated dialogue and rehearse it from cards.
-    Related publisher resource V-402; no exact recording claimed for this item.
+  resolved_by: Owner-approved optional unscored fallback. Keep the model as a punctuated dialogue and
+    rehearse it from cards. Related publisher resource V-402; no exact recording claimed for this item.
   searches:
   - query: the exact short exchange showing three contours
     tool: Commissioned recording census and UCU Elementary publisher catalog
@@ -168,7 +183,7 @@ videos:
     author: Ukrainian Lessons team
     url: https://www.ukrainianlessons.com/vocabulary-family/
   channel: Ukrainian Lessons (padded with silence)
-  checked: null
+  checked:
   id: V-139
   models:
     letters: []
@@ -176,13 +191,14 @@ videos:
     words:
     - W-081
   url: /audio/a1/sounds-letters-and-hello/mom.mp3
-  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/4_mama.mp3. Full-file
-    SHA-256 a2d6e86bd0de7ca39421ddc680d4703705045a0a6f373875335bfbe0b056f22e. Publisher page credit: Ukrainian Lessons team.'
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/4_mama.mp3.
+    Full-file SHA-256 a2d6e86bd0de7ca39421ddc680d4703705045a0a6f373875335bfbe0b056f22e. Publisher page credit:
+    Ukrainian Lessons team.'
 - audio_source:
     author: Ukrainian Lessons team
     url: https://www.ukrainianlessons.com/vocabulary-family/
   channel: Ukrainian Lessons (padded with silence)
-  checked: null
+  checked:
   id: V-140
   models:
     letters: []
@@ -190,13 +206,14 @@ videos:
     words:
     - W-101
   url: /audio/a1/sounds-letters-and-hello/dad.mp3
-  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/5_tato.mp3. Full-file
-    SHA-256 178971732ecd6454cfc784e4fa2f82dcaa027bc6245593a0435538f605b0ecec. Publisher page credit: Ukrainian Lessons team.'
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/5_tato.mp3.
+    Full-file SHA-256 178971732ecd6454cfc784e4fa2f82dcaa027bc6245593a0435538f605b0ecec. Publisher page credit:
+    Ukrainian Lessons team.'
 - audio_source:
     author: Ukrainian Lessons team
     url: https://www.ukrainianlessons.com/vocabulary-drinks/
   channel: Ukrainian Lessons (padded with silence)
-  checked: null
+  checked:
   id: V-472
   models:
     letters: []
@@ -204,13 +221,15 @@ videos:
     words:
     - W-151
   url: /audio/a1/reading-ukrainian/word-coffee.mp3
-  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/07/3_kava.mp3. Full-file
-    SHA-256 9d776fc136cb2f7786ade9f65e9ba314d5dfe6f7f598fdd562ac83f10e939628. Publisher page credit Ukrainian Lessons team.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/07/3_kava.mp3. Full-file SHA-256
+    9d776fc136cb2f7786ade9f65e9ba314d5dfe6f7f598fdd562ac83f10e939628. Publisher page credit Ukrainian
+    Lessons team.
 - audio_source:
     author: Ukrainian Lessons team
     url: https://www.ukrainianlessons.com/vocabulary-family/
   channel: Ukrainian Lessons (padded with silence)
-  checked: null
+  checked:
   id: V-475
   models:
     letters: []
@@ -218,24 +237,178 @@ videos:
     words:
     - W-206
   url: /audio/a1/reading-ukrainian/word-sister.mp3
-  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/6_sestra.mp3. Full-file
-    SHA-256 d3959699d230ee1d96e577b780b078fff5f039dd834475c419c8dbae90691d89. Publisher page credit Ukrainian Lessons team.
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/6_sestra.mp3. Full-file SHA-256
+    d3959699d230ee1d96e577b780b078fff5f039dd834475c419c8dbae90691d89. Publisher page credit Ukrainian
+    Lessons team.
 - audio_source:
     author: Anna Ohoiko, Ukrainian Lessons
     url: https://www.ukrainianlessons.com/episode211/
   channel: Anna Ohoiko, Ukrainian Lessons
-  checked: null
+  checked:
   id: V-401
   title: Ukrainian Lessons Podcast 6-211, Word stress in Ukrainian
   url: https://www.ukrainianlessons.com/episode211/
-  use: Anna Ohoiko discusses stress placement and meanings that change with stress in slow Ukrainian. Optional listening for
-    later study. No matched castle and lock recording is cited.
+  use: Anna Ohoiko discusses stress placement and meanings that change with stress in slow Ukrainian.
+    Optional listening for later study. No matched castle and lock recording is cited.
 - audio_source:
     author: Anna Ohoiko, Ukrainian Lessons
     url: https://www.ukrainianlessons.com/episode35/
   channel: Anna Ohoiko, Ukrainian Lessons
-  checked: null
+  checked:
   id: V-402
   title: Question intonation (episode 35)
   url: https://www.ukrainianlessons.com/episode35/
-  use: Optional publisher lesson on question intonation. Its sample sentences differ from the coffee pair and the short exchange.
+  use: Optional publisher lesson on question intonation. Its sample sentences differ from the coffee pair
+    and the short exchange.
+- id: V-403
+  url: /audio/a1/stress-and-melody/oho-coffee.mp3
+  channel: Ukrainian Lessons
+  checked:
+  audio_source:
+    author: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
+    url: https://www.ukrainianlessons.com/oho-a1/
+  models:
+    letters: []
+    words:
+    - W-151
+    segment: 0–2.00
+  use: Oho! workbook track 10.2, 9.18–11.18 seconds. Unit 10, p. 33, first-syllable examples.
+- id: V-404
+  url: /audio/a1/stress-and-melody/oho-identification-question.mp3
+  channel: Ukrainian Lessons
+  checked:
+  audio_source:
+    author: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
+    url: https://www.ukrainianlessons.com/oho-a1/
+  models:
+    letters: []
+    words:
+    - W-286
+    segment: 0–1.90
+  use: 'Oho! workbook track 15.2, 18.00–19.90 seconds. Unit 15, p. 45, question example. Verified words in this
+    question clip: Це Марина? (Is this Marina?)'
+- id: V-405
+  url: /audio/a1/stress-and-melody/oho-identification-answer.mp3
+  channel: Ukrainian Lessons
+  checked:
+  audio_source:
+    author: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
+    url: https://www.ukrainianlessons.com/oho-a1/
+  models:
+    letters: []
+    words:
+    - W-286
+    segment: 0–3.26
+  use: 'Oho! workbook track 15.2, 24.86–28.12 seconds. Unit 15, pp. 45–46, answer to the question. Verified
+    words in this answer clip: Так, це Марина. (Yes, this is Marina.)'
+- id: V-406
+  url: https://www.ukrainianlessons.com/episode1/
+  channel: Ukrainian Lessons
+  checked:
+  audio_source:
+    author: Anna Ohoiko, Ukrainian Lessons
+    url: https://www.ukrainianlessons.com/episode1/
+  use: Optional Resources. Informal greeting and check-in in Ukrainian Lessons episode 1.
+- id: V-407
+  url: https://www.ukrainianlessons.com/episode2/
+  channel: Ukrainian Lessons
+  checked:
+  audio_source:
+    author: Anna Ohoiko, Ukrainian Lessons
+    url: https://www.ukrainianlessons.com/episode2/
+  use: Optional Resources. Formal greetings and farewells in Ukrainian Lessons episode 2.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-food/
+  channel: Ukrainian Lessons (padded with silence)
+  checked:
+  id: V-408
+  models:
+    letters: []
+    segment: 0–0.674580
+    words:
+    - W-323
+  url: /audio/a1/sounds-letters-and-hello/milk.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/51_moloko.mp3.
+    Full-file SHA-256 e73115fb196690f0e54fb5052eaa8ed6f491bed918d9b44391141d0a71a0a8b8. Publisher page credit:
+    Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+  id: V-409
+  models:
+    letters: []
+    segment: 0–0.711678
+    words:
+    - W-074
+  url: /audio/a1/sounds-letters-and-hello/hello.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3.
+    Full-file SHA-256 9ad59ddaab7ee8360310eee4d8f9d3784ed71c54e6233be26550ce1943528a0b. Publisher page credit:
+    Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/
+  channel: Ukrainian Lessons
+  checked:
+  id: V-410
+  models:
+    letters: []
+    segment: 0–1.060000
+    words:
+    - W-326
+  title: How are you?
+  url: /audio/a1/sounds-letters-and-hello/check-in.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/5-yak-spravy.mp3,
+    source interval 0.62–1.68 s. Source SHA-256 3ad1bb4db079b41d1810452a7709068e94b8376d57498d2d5d1510da7f04c1cb.
+    Excerpt SHA-256 9c0d9f823fa5f2c7c57828923348b7c7460ec62a863d3c7cb8750b9564a7cb6c. Publisher page credit:
+    Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/
+  channel: Ukrainian Lessons
+  checked:
+  id: V-411
+  models:
+    letters: []
+    segment: 0–1.310000
+    words:
+    - W-327
+  title: Very well
+  url: /audio/a1/sounds-letters-and-hello/very-good.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/6-duzhe-dobre.mp3,
+    source interval 0.47–1.78 s. Source SHA-256 4e97f7acd5aa900d0a06c21236798e79eb670fd1882095294e89d857c5a08422.
+    Excerpt SHA-256 fe9e0f20d712c6982a61e79ed075808b68a8deef9f043773e7e9910e1b6d8004. Publisher page credit:
+    Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons (padded with silence)
+  checked:
+  id: V-412
+  models:
+    letters: []
+    segment: 0–1.278118
+    words:
+    - W-287
+  url: /audio/a1/sounds-letters-and-hello/good-day.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3.
+    Full-file SHA-256 7648d1def9d8e000922a493b83055bef5adf84f018f05299e6320e9d6d8f8e4b. Publisher page credit:
+    Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-food/
+  channel: Ukrainian Lessons
+  checked:
+  id: V-303
+  models:
+    letters: []
+    segment: 0–0.756599
+    words:
+    - W-121
+  url: /audio/a1/special-signs/word-food.mp3
+  use: Publisher-linked recording
+    https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/21_yizha.mp3. Original SHA-256
+    078d024057ae3112d0935a213e98a06c08ae73841f65bb7720c7c49943eb7e37.

@@ -28,9 +28,9 @@ ARC_YAML = REPO_ROOT / "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml"
 POS1_ROW_FRAGMENT = "**9 letters**: А М О Т К Л И І П"
 POS42_ROW = "| 42 | `hey-friend` | A1.7 | Address people by name: vocative | — | 2 |"
 POS3_ROW = next(line for line in ARC_DOC.read_text().splitlines() if line.startswith("| 3 |"))
-POS3_SKILLS = "| Li, S, R, W (`:588`) | 3 |"
+POS3_SKILLS = "| Li, S, R, W (`:571-572`, `:574-575`) | 3 |"
 POS2_SKILLS = "| Li, S, R, W (`:571-572`) | 8 |"
-STATED_TOTAL_SENTENCE = "The later navigation placeholders use earlier estimates for\norientation only and total 166 with A1.1."
+STATED_TOTAL_SENTENCE = "The later navigation placeholders use earlier estimates for\norientation only and total 165 with A1.1."
 
 
 def _records(doc_path: Path = ARC_DOC) -> list[dict]:
@@ -64,7 +64,7 @@ def test_literacy_positions_letters_and_lessons() -> None:
         "who-am-i", "my-family", "checkpoint-first-contact",
     ]
     assert records[0]["letters"] == list("АМОТКЛИІП")
-    assert [r["est_lessons"] for r in records[:7]] == [6, 8, 3, 3, 4, 3, 2]
+    assert [r["est_lessons"] for r in records[:7]] == [6, 8, 3, 2, 4, 3, 2]
     letters = [letter for record in records[:3] for letter in record["letters"]]
     assert len(letters) == len(set(letters)) == 33
     assert set(letters) == set("АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ")
@@ -73,7 +73,7 @@ def test_literacy_positions_letters_and_lessons() -> None:
 def test_standard_line_refs_parsing() -> None:
     records = {r["position"]: r for r in _records()}
     assert records[2]["standard_line_refs"] == [[571, 572]]
-    assert records[3]["standard_line_refs"] == [[588, 588]]
+    assert records[3]["standard_line_refs"] == [[571, 572], [574, 575]]
     assert records[5]["standard_line_refs"] == [[485, 485]]
     assert records[34]["standard_line_refs"] == [[523, 525], [345, 346], [352, 352], [361, 361], [377, 377]]
     assert records[28]["standard_line_refs"] == []
@@ -104,7 +104,7 @@ def test_literacy_row_missing_cell_fails_generation(tmp_path: Path) -> None:
 
 def test_est_lessons_total_emitted_and_matches_stated_total() -> None:
     data = yaml.safe_load(generate_arc.generate_yaml(ARC_DOC))
-    assert data["est_lessons_total"] == 166
+    assert data["est_lessons_total"] == 165
     assert data["est_lessons_total"] == sum(r["est_lessons"] for r in data["positions"])
 
 
@@ -175,7 +175,7 @@ def test_generated_a1_orientation_loads_all_55_positions(tmp_path: Path) -> None
     assert [p.position for p in positions] == list(range(1, 56))
     assert [(p.position, p.band_key) for p in positions if p.band_key is not None] == [(1, "a1-orientation")]
     assert len([p for p in positions if p.band_key is None]) == 54
-    assert sum(p.est_lessons for p in positions) == 166
+    assert sum(p.est_lessons for p in positions) == 165
 
 
 @pytest.mark.parametrize(

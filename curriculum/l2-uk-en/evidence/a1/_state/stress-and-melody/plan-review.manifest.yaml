@@ -1,19 +1,19 @@
 inputs:
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/plan-review.learner-state.yaml
-    sha256: e204e7180bdc94ca6ab5de44d4e10cda606460e31bf80b32ee6bc36b23c10ce6
+    sha256: 316e8a1e90e8627d07029ec04351f4946cfbd2a456a904638ef4469cfa7af8a2
   pack:
     path: curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml
-    sha256: 4a4d54ac94b32b9c88f648b78e11b972814ba6bc5dc0a4016d69cd56a60f0cf0
+    sha256: 64e6cda68afbb7b2d19493eaacd85dce3ffdec677c974fb007625c26644f0272
   pack_lock:
     path: curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml.lock
-    sha256: f1c43f69f6bc7a873d870adfbe9a987f6dcdf215d75a82e42a391acd5e960953
+    sha256: 1e80fc5c57a4474e826dff74301ef7f064139503e08bce69993eb0304987cf25
   pack_verify_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/pack-verify.report.json
-    sha256: 53276408e7b2edc5d30359b15233468b4993965f80ba2ec73df2684dbb3f0782
+    sha256: 19df936629a68de0ed85c0ca1dae6f58ffb1a311010b5b1dbf4545abc67f3c55
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml
-    sha256: 24c0774a96a99734d0772761bb1ebdd8df3bb3a767e248e3410f7d4fcf1ade2b
+    sha256: 0e5acf7187ec88a89b9bd023f5d49c8bb8e50552614c6c6127081dea89bf1108
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: 5fa5aebb0f02bbded16ded3210c7eb8af6a28562ddefee2509a2057e943b2526
@@ -21,11 +21,11 @@ inputs:
     path: curriculum/l2-uk-en/lesson-plans/a1/_scope/stress-and-melody.yaml
     sha256: a7122860a37234c51243edfbb1e6eed413e8603d88615add7d91e935f7708263
   shared_context:
-    path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/plan-review.shared-context.d93dbcda98b09ef6b1f400c4170170e34b2393f2903dc789c9f7ed2c28c30c61.yaml
-    sha256: d93dbcda98b09ef6b1f400c4170170e34b2393f2903dc789c9f7ed2c28c30c61
+    path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/plan-review.shared-context.b37ec788d0df7c892052c5231c8d26f97991b6aeac8890c65762a8d62e67727d.yaml
+    sha256: b37ec788d0df7c892052c5231c8d26f97991b6aeac8890c65762a8d62e67727d
 kind: plan
 learner_state:
-  sha256: 47a054dfe98564088906e6d5ee21f9eee8fed1ef2fdda64fc821b22de6d7f27a
+  sha256: 6461e07f6b17bc579808551941957c1ea9d0593b2e5e10663d55eab413274c3a
   source: planned_state
 level: a1
 manifest_schema: 2

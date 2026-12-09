@@ -1,0 +1,33 @@
+inputs:
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/plan-review.learner-state.yaml
+    sha256: 3fd41bf35883eedc13c3c66fe5b99777b2448be3e79b67070cef1e724ac042f3
+  pack:
+    path: curriculum/l2-uk-en/evidence/a1/special-signs.yaml
+    sha256: e298f8428f4d68744d94b70683282527d3250130beadf42818299acae989fdd0
+  pack_lock:
+    path: curriculum/l2-uk-en/evidence/a1/special-signs.yaml.lock
+    sha256: f39800bf6a2059bf3c35290416f1989e66e4f69d7cb785785f99ae64e972a75d
+  pack_verify_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/pack-verify.report.json
+    sha256: a3146786713ac408a38486c49bda25f7c627bcc79c551c632bdc9caebaf9ddd2
+  plan:
+    path: curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml
+    sha256: 7039c862798cf20a02dd874c8875890503fe0a435549f4fcddfd5c12caffa6e5
+  requirements:
+    path: docs/epics/fresh-build-requirements.md
+    sha256: 5fa5aebb0f02bbded16ded3210c7eb8af6a28562ddefee2509a2057e943b2526
+  scope:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml
+    sha256: 3493b7d73b29a34dddb2e985c152f409f3ea1636964d6dd7ac42bb39bda436be
+  shared_context:
+    path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/plan-review.shared-context.6b9f64aeba0337d77ce885f6b8ed726cfc53ff21c5bed944fcaa17220d55fbb2.yaml
+    sha256: 6b9f64aeba0337d77ce885f6b8ed726cfc53ff21c5bed944fcaa17220d55fbb2
+kind: plan
+learner_state:
+  sha256: 4af92c72b1df56db05c68aa863c39dea9c1058f46c8dd43799ada2ef265b1e4d
+  source: planned_state
+level: a1
+manifest_schema: 2
+position: 3
+slug: special-signs
