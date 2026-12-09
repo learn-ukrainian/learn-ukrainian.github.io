@@ -112,22 +112,19 @@ learner_state:
     W-203:
       lesson: 4
       position: 1
-    W-236:
-      lesson: 1
-      position: 1
-    W-279:
-      lesson: 1
-      position: 1
     W-290:
       lesson: 1
       position: 1
     W-323:
       lesson: 3
       position: 1
-    W-324:
-      lesson: 4
+    W-326:
+      lesson: 1
       position: 1
-  cumulative_core_count: 9
+    W-327:
+      lesson: 1
+      position: 1
+  cumulative_core_count: 8
   grammar_ids: {}
   lesson_n: 5
   letters:

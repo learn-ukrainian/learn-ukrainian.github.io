@@ -1,46 +1,46 @@
 blocked_by: []
 diff:
-  path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-5.diff.a1-21-p2b-c2-l5-01.64435fb446ed83b9.patch
-  sha256: 64435fb446ed83b9724fc78b6f7098b2463df2daaa58114a231c7573c9b72d5a
+  path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-5.diff.a1-21-p2b-c2-l5-01.c4a9275d7486bcf8.patch
+  sha256: c4a9275d7486bcf8b78ee9116d5ffde1ab41316f8df78e18455e0517d5040180
 digest_generator_version: '4'
 inputs:
   activity_data: []
   decisions:
     path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
-    sha256: c80f21bc78952179fbcdc5dd92d14f06906f18cb0aa41d61782a077e1085aba3
+    sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
   gate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-5.gates.yaml
-    sha256: f2004479ced1281b2767d644fe6d8ae6c9f1362754eeecb0b13a3e3365584793
+    sha256: a4e569d3001cd8ef2a2ca317700afc4869629fc105003ee1df19fde0391ee729
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-5.learner-state.yaml
-    sha256: 69f013c285631437f4b4cf8814c92c3f4108d676bdcf120da806a07b38432181
+    sha256: 432c39e9c3255b81870efd98949539eda8ef4a02a101ff5064ee5b059d67395e
   lesson:
     path: site/src/content/docs/a1/sounds-letters-and-hello/5.mdx
-    sha256: c8335d9ea92d3b3ee45cddad3ac1edced20dacd52fef0339c5e3fc12f856da8d
+    sha256: 802a7292251c96ff443869064059508c90127640ba74215276191c530ca42d9f
   provenance:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-5.provenance.yaml
-    sha256: be7f5291fc83be5cecd7cccb7404ba40acf0bbd4c65393887a965657694435f9
+    sha256: 2914eaf9867f07811648754f39796aedcd168a4a39c8e4191b778e7224a31230
   slice:
-    path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-5.inputs.d232457b79d5b5de7d81d333b2c8ff162aa0b9a768edfe12099f3ba548999ed3.yaml
-    sha256: d232457b79d5b5de7d81d333b2c8ff162aa0b9a768edfe12099f3ba548999ed3
+    path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-5.inputs.345c59c6824b48a1795cecc38b3f15d4cd8300464e5cea340dc58765ba06344f.yaml
+    sha256: 345c59c6824b48a1795cecc38b3f15d4cd8300464e5cea340dc58765ba06344f
   style_card:
     path: docs/style-cards/a1.md
     sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
 kind: lesson
 learner_state:
-  sha256: a9b4e4462d9a84f577b027d0b61ec1a6b05cac0272f7cd72f6b1ec409be831e6
+  sha256: 04a358b0d1a6a2fd545b99c2283d9b1e7bc6918fe3b2363e010dce13be243c34
   source: planned_state
 lesson: 5
 lesson_kind: lesson
 lesson_lock_entry:
-  entry_sha256: dfe6aee847f82cfea51ae594d265f56208727a8681a7631c58776efb7d76deef
+  entry_sha256: 87d399d60e9978350ba34513a53e56dcd1aeb2bd915ddf83230d5dadb47d6bf5
   lesson: 5
   path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lessons.lock.yaml
 level: a1
 manifest_schema: 2
 module_digest:
   path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/digest-upto-5.yaml
-  sha256: 304702389f7d57e6b1f4de63d12e220f741778b0cc6fcbeb24e793963a12e93c
+  sha256: e00625a288c757a039da317b1b2f7eb95d5ccc269e9778879272390a36acfb9b
 previous_attempt:
   attempt_id: a1-21-p2b-c2-l5-01
   ledger:
@@ -55,13 +55,13 @@ slug: sounds-letters-and-hello
 upstream_lessons:
 - n: 1
   path: site/src/content/docs/a1/sounds-letters-and-hello/1.mdx
-  sha256: 111ec05fc696888f7f9316e817c1f7febd74be261d73a46291673740a276758b
+  sha256: 0736648d33845bd52b4ee89117ea30c205a4dd1ffbc9092b160f64ecdde4235a
 - n: 2
   path: site/src/content/docs/a1/sounds-letters-and-hello/2.mdx
   sha256: 52b04c5d7c38d83a8065fb154e41ce4dd5fff40c15a587ce41dd29c68231e58d
 - n: 3
   path: site/src/content/docs/a1/sounds-letters-and-hello/3.mdx
-  sha256: 9263c6d967aabcd146d8e0817bf4919a3277eeeb4263ff2cf0efa422311f6799
+  sha256: 0e2d2337b76ecbfc7190c6a4b735be3f6eddb70393e2d52ae18da3b84777581f
 - n: 4
   path: site/src/content/docs/a1/sounds-letters-and-hello/4.mdx
-  sha256: fd32eca5e4bb5a4f52e29671ea7bf32acfd99ecebfcbb8348e2c798a1c70e8dd
+  sha256: 346e43e2f0caa86cf9a20f7bb16e49690d59e168ebb6c315cfc732bdd17d129f

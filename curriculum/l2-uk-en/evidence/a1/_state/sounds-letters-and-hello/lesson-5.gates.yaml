@@ -67,13 +67,13 @@ checks:
     - lesson_structural_minimums_not_calibrated
     ukrainian_share: 0.0
     ukrainian_tokens: 0
-    urok_tokens: 266
+    urok_tokens: 343
   status: passed
 - check: 7
   details:
     open_questions: 0
     requirement_receipts: []
-    tokens: 799
+    tokens: 971
   status: passed
 - check: 8
   details:
@@ -138,7 +138,7 @@ checks:
         passed: true
         reason: lesson_tabs_present
         step: fresh_tabs.5
-      - detail: page compiled with Astro MDX; all 6 JSON.parse(`…`) island prop(s) evaluate
+      - detail: page compiled with Astro MDX; all 7 JSON.parse(`…`) island prop(s) evaluate
         layer: null
         passed: true
         step: mdx_compile.1

@@ -52,15 +52,6 @@ records:
     tags: noun:inanim:n:v_zna
   id: W-323
   role: recycled
-- forms:
-  - count_by_tab:
-      resursy: 0
-      slovnyk: 0
-      urok: 0
-      vpravy: 1
-    tags: noun:anim:m:v_naz
-  id: W-324
-  role: recycled
 untaught_forms:
   count: 0
   forms: []
