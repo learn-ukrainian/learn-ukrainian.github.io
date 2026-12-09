@@ -399,7 +399,7 @@
       },
       {
         "path": "scripts/lexicon/teacher_deck.py",
-        "sha256": "e633e96d311fe3742fb1c921b1d098cae6b12784935cdb3b907a404202d4c3ae"
+        "sha256": "f205ee02f7cb943f38bcaed66ae3e595e8ce0f64a9a2f2b3412e11602cd730a7"
       },
       {
         "path": "scripts/lexicon/teacher_deck_shard.py",

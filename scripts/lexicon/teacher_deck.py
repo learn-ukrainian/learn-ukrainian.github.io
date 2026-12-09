@@ -21,6 +21,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +30,7 @@ if __package__ in (None, ""):  # run as a file: put the repository root on sys.p
 
 from lu_machinery.lib.readonly_sqlite import refuse_writable_corpus_database
 
+from scripts.audit.check_teacher_deck import load_gloss_overrides
 from scripts.ingest.private_teacher_lessons_ingest import ingest_lessons, parse_docx
 from scripts.lexicon import teacher_deck_shard as shard
 from scripts.lexicon.sync_teacher_table_deck import (
@@ -301,6 +303,7 @@ def run_checker(staging: Path, args: argparse.Namespace, expected_keys: int) -> 
         str(args.withheld),
         "--limit",
         "20",
+        *(["--gloss-overrides", str(args.gloss_overrides)] if args.gloss_overrides else []),
         *(["--publication"] if args.publish else []),
     ]
     # The checker re-reads the DOCX and queries VESUM/sources.db for every cloze item.
@@ -446,6 +449,9 @@ def refresh(args: argparse.Namespace) -> int:
     if recovered:
         lines.append(recovered)
     docx_sha, rows = extract_teacher_rows(args.docx, args.heading)
+    if args.gloss_overrides:
+        overrides = load_gloss_overrides(args.gloss_overrides, docx_sha, {row.row for row in rows if row.uk})
+        rows = [replace(row, en=overrides[row.row]) if row.row in overrides else row for row in rows]
     if not args.skip_ingest:
         lines.append(ingest(args.docx, args.sources_db, args.heading))
 
@@ -721,6 +727,11 @@ Related: docs/practice/teacher-deck-artifacts.md; scripts/audit/check_teacher_de
     )
     add = refresh_parser.add_argument
     add("--docx", type=Path, required=True, help="Private master DOCX (e.g. /private/master.docx).")
+    add(
+        "--gloss-overrides",
+        type=Path,
+        help="Approved corrections JSON with docxSha256, source and rows of {row, en} (default: use the raw DOCX).",
+    )
     add("--heading", default=HEADING, help=f"Exact table heading (default: {HEADING!r}).")
     add(
         "--sources-db",

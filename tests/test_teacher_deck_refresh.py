@@ -570,20 +570,41 @@ def test_refresh_builds_a_checked_deck_and_reruns_byte_identically(
 
 
 def test_refresh_reports_meaning_changes_and_keeps_order_keys(
-    world: dict[str, Path], capsys: pytest.CaptureFixture[str]
+    world: dict[str, Path], tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     assert _refresh(world) == 0
     capsys.readouterr()
-    changed = [(uk, "Dwelling" if uk == "Будинок" else en) for uk, en in TABLE] + [("Лампа", "Lamp")]
+    changed = [*TABLE, ("Лампа", "Lamp")]
     changed.insert(0, changed.pop(3))  # move Стіл to the top of the table
     _write_docx(world["docx"], changed)
-    assert _refresh(world, "--skip-ingest") == 0
+    docx = world["docx"].read_bytes()
+    override_path = tmp_path / "approved-glosses.json"
+    overrides = {
+        "docxSha256": hashlib.sha256(docx).hexdigest(),
+        "source": "fixture approval",
+        "rows": [{"row": next(i for i, (uk, _) in enumerate(changed, 1) if uk == "Будинок"), "en": "Dwelling"}],
+    }
+    override_path.write_text(json.dumps(overrides), encoding="utf-8")
+    flag = ("--gloss-overrides", str(override_path))
+    assert _refresh(world, "--skip-ingest", *flag) == 0
     output = capsys.readouterr().out
     assert "added entries: 1\n  Лампа = Lamp" in output
     assert "Будинок: en: 'House' -> 'Dwelling'" in output
     deck = json.loads((world["out"] / shard.DECK_FILE).read_text(encoding="utf-8"))
     order = {entry["key"]: entry["firstSeen"] for entry in deck["entries"]}
     assert order["стіл"] == 4 and order["лампа"] == max(order.values())
+    assert world["docx"].read_bytes() == docx
+    assert _check(world["out"], world, *flag)[0] == 0
+    code, report = _check(world["out"], world)
+    assert code == 1 and "!= table meanings" in report
+
+    before = _hashes(world)
+    overrides["docxSha256"] = "0" * 64
+    override_path.write_text(json.dumps(overrides), encoding="utf-8")
+    assert _refresh(world, "--skip-ingest", *flag) != 0
+    assert "approved for a different DOCX" in capsys.readouterr().err
+    assert _check(world["out"], world, *flag)[0] != 0
+    assert _hashes(world) == before
 
 
 def _plant(world: dict[str, Path], tmp_path: Path, name: str, mutate, *, with_sources: bool = False) -> tuple[int, str]:
