@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 6
 slug: my-family
-version: '23.0'
+version: '24.0'
 title: Read and write family captions
 subtitle: Family labels, whole captions and a short sibling exchange
 overview_en: Read family labels on a photo. Use whole captions such as мій тато and твоя сестра. Ask a
@@ -21,6 +21,8 @@ prerequisites:
 - who-am-i
 register: Ukrainian-first examples with short English scenario cues and glosses where they help.
 changelog:
+- '24.0 (2026-12-09), #8397: Bind the existing verb record for the fixed possession question, with CTO
+  small-fix approval.'
 - '23.0 (2026-12-09), #8397: Contrast the fixed possession exchange with the worked photo question.'
 - '21.0 (2026-12-09), #8397: Name the listener on photo cards and use the taught pointing and possessive frames
   for a short sibling exchange.'
@@ -369,8 +371,8 @@ lessons:
   slug: ask-about-siblings
   title: Ask if it is someone’s sibling
   kind: teach
-  job: Compare asking whether someone has a brother with asking who is in a photo. Answer and return
-    the photo question using the supplied relationships.
+  job: Ask about a brother or sister in a photo, answer from the supplied relationship and ask the same
+    question about a different photo.
   rationale: Build the sibling question from the familiar written pointing and possessive patterns. Show
     both possible replies before a fresh exchange.
   inventory:
@@ -388,6 +390,8 @@ lessons:
       incidental:
       - evidence: W-301
         lemma: У мене є...
+      - evidence: W-267
+        lemma: бути
       recycled:
       - W-239
       - W-206
@@ -412,8 +416,9 @@ lessons:
       and keep the full stop in both captions. Next, show one printed contrast from T-314 and T-309.
       Read У тебе є брат? and the answer Так, у мене є брат. Explain that this asks whether the
       classmate has a brother. The earlier photo question asks whether the pictured person is their
-      brother. Bind the affirmative opening to W-301. Give the meaning of the whole new exchange and
-      read it together once before the recap.
+      brother. Bind the affirmative opening to W-301 and the verb in the question to W-267. Read the
+      two questions together. Point to the photo question when the learner hears the cue about the
+      pictured person, and to the possession question when they hear the cue about having a brother.
     introduces:
       grammar: []
       letters: []
