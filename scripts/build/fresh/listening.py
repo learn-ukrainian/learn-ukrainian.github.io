@@ -377,10 +377,29 @@ SCORED_LISTENING_RESOURCE_TITLE = "scored_listening_resource_title"
 
 
 def scored_listening_urls(
-    lesson: dict[str, Any], pack: dict[str, Any], draft_activities: Sequence[dict[str, Any]] = ()
+    lesson: dict[str, Any],
+    pack: dict[str, Any],
+    draft: Mapping[str, Any] | None = None,
+    words: dict[str, Any] | None = None,
 ) -> set[str]:
-    """Find the media to protect, including all choices and citations that share their URLs."""
+    """Find the media whose label would answer a scored item, and every citation sharing their URLs.
+
+    A clip is scored when a scored item on the page binds it:
+    - the host of a practice row the plan does not mark as guided (a dictation);
+    - the host of any planned choice item, and every clip option of an ``options_from: clips`` item;
+    - the after-Check comparison clip of a hostless practice row, matched on the draft's example;
+    - any clip cited by a step that carries a recap or checkpoint ``task``;
+    - the host of a legacy choice item declared in the draft.
+    """
     refs: set[str] = set()
+    videos_by_id = {
+        v["id"]: v for v in pack.get("videos") or [] if isinstance(v, dict) and isinstance(v.get("id"), str)
+    }
+    draft_activities = {
+        act["id"]: act
+        for act in (draft or {}).get("activities") or []
+        if isinstance(act, dict) and isinstance(act.get("id"), str)
+    }
 
     def add_host(row: dict[str, Any]) -> None:
         host = row.get("host") or {}
@@ -388,22 +407,30 @@ def scored_listening_urls(
             refs.add(host["ref"])
 
     for activity in lesson.get("activities") or []:
-        for row in activity.get("practice") or []:
-            if row.get("guided") is not True:
+        examples = draft_activities.get(activity.get("id"), {}).get("examples")
+        for index, row in enumerate(activity.get("practice") or []):
+            if "host" not in row:
+                if words is not None and isinstance(examples, list) and index < len(examples):
+                    ref = comparison_clip(examples[index], lesson, videos_by_id, words)
+                    if ref is not None:
+                        refs.add(ref)
+            elif row.get("guided") is not True:
                 add_host(row)
         for item in activity.get("item_kinds") or []:
-            if item.get("kind") == "listening":
-                add_host(item)
-                if item.get("options_from") == "clips":
-                    refs.update(item["option_records"])
+            add_host(item)
+            if item.get("options_from") == "clips":
+                refs.update(item["option_records"])
 
-    # Legacy listening items declare their hosts in the validated draft.
-    for activity in draft_activities:
+    for step in lesson.get("steps") or []:
+        if isinstance(step, dict) and "task" in step:
+            refs.update(ref for ref in step.get("evidence") or [] if isinstance(ref, str))
+
+    for activity in draft_activities.values():
         for item in activity.get("items") or []:
-            if isinstance(item, dict) and item.get("kind") == "listening":
+            if isinstance(item, dict):
                 add_host(item)
 
-    return {record["url"] for record in pack.get("videos") or [] if record["id"] in refs}
+    return {record["url"] for record in videos_by_id.values() if record["id"] in refs}
 
 # `page_fields` locations: "<tab>, line <n>" for page text and "<tab>, line <n>, <Tag>.<path>" for props.
 _PAGE_LOCATION = re.compile(r"^(?P<tab>.+?), line (?P<line>\d+)(?:, <(?P<tag>[^>]+)>\.(?P<path>.+))?$")
