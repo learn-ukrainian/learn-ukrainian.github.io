@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 6
 slug: my-family
-version: '21.0'
+version: '22.0'
 title: Read and write family captions
 subtitle: Family labels, whole captions and a short sibling exchange
 overview_en: Read family labels on a photo. Use whole captions such as мій тато and твоя сестра. Ask a
@@ -404,6 +404,9 @@ lessons:
       photo. Work Це твоя сестра? and show both possible replies, Так, це моя сестра. and Ні. Use the
       pictured relationship and the named people to work an example before the independent tasks. Model
       returning either question by pointing to a different photo while the speaker and listener switch.
+      Before the recap, show a card marked as Nina’s father. Nina says Це мій тато. to Ivan. On the same
+      card, Ivan says Це твій тато. to Nina. Name each speaker and listener above the whole caption,
+      and keep the full stop in both captions.
     introduces:
       grammar: []
       letters: []
@@ -420,8 +423,10 @@ lessons:
       - W-081
       - W-011
       - W-158
+      - W-101
     evidence:
     - T-308
+    - T-312
     - T-313
     - V-351
     - V-353
@@ -457,12 +462,14 @@ lessons:
     task:
       id: answer-and-caption-a-family-photo
       action: read_and_use
-      context_en: Two new named classmates are sharing photos. One classmate asks the other whether the
-        person in the first photo is their sibling. Give the relationship in that photo. On the second
-        card show the first speaker’s photo, mark its father portrait and name both speakers.
-      instruction_en: Answer the sibling question for the first photo. Ask the same written question back,
-        this time about the other photo. Then write a whole caption for the father in the second photo.
-        Choose the caption from the named speaker’s viewpoint toward the named listener.
+      context_en: Panas and Mariia are looking at two family photo cards. In the first, Panas asks
+        whether the woman in Mariia’s photo is her sister. The card confirms that she is Mariia’s sister.
+        In the second, Mariia is speaking to Panas about his photo. The card shows his sister and marks
+        his father’s portrait.
+      instruction_en: In your notebook, write three lines as Mariia. Answer Panas’s question, ask the
+        same question back about the other photo, and write a whole caption for the father. Compare
+        the first two lines with the worked sibling exchange above. Compare your last line with the
+        two worked father captions, using the speaker and listener on the second card.
       response_mode: written
       success_criteria_en:
       - The reply identifies the pictured sibling or says no, according to the given fact.
@@ -512,7 +519,8 @@ lessons:
     placement: workbook
     focus: 'Use a new pair of named adult classmates and two photos. One asks whether the person shown in the
       listener’s photo is their sister. Write the fitting reply, then ask the same question back about the other
-      photo. Show the two written turns in Check.'
+      photo. Point to the worked sibling question on the Lesson tab if a model is needed. Show the two
+      written turns in Check.'
     targets:
     - W-206
     - W-096

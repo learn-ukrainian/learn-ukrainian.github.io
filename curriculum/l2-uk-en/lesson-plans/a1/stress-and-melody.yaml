@@ -3,7 +3,7 @@ module: stress-and-melody
 level: a1
 sequence: 4
 slug: stress-and-melody
-version: '8.0'
+version: '9.0'
 title: Read familiar words and exchanges
 subtitle: Recorded examples, printed labels and punctuation
 overview_en: Find the stress mark on мама, тато and молоко. Read Це мама. and Це мама? and notice the
@@ -211,10 +211,11 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Offer the two Oho! portrait clips for optional listening and echoing. Give their English meanings,
-      Is this Marina? and Yes, this is Marina. Marina is the name on the portrait, and the first word of the
-      recorded reply means yes. Teach the end marks with two printed lines. Read Це тато. as an identification
-      and Це тато? as a check about the same person. Work both lines before independent written use.
+    teach: Play the two Oho! portrait clips and give their English meanings, Is this Marina? and Yes, this is
+      Marina. Marina is the name on the portrait, and the first word of the recorded reply means yes. Listen
+      to how the voice changes near the end of the question. Compare the end of the answer and echo both
+      lines as heard. Read Це тато. as an identification, then Це тато? as a check about the same person.
+      Read each printed line aloud with the ending practised in its matching clip.
     introduces:
       grammar: []
       letters: []
@@ -235,8 +236,9 @@ lessons:
     needs: []
   - id: s2
     kind: teach
-    teach: 'Play the three credited check-in lines in order. Offer an echo of each line. Show the written exclamation
-      mark on the warm reply Дуже добре! and compare it with a straightforward reply ending in a full stop.
+    teach: 'Play the three credited check-in lines in order. Echo the warm reply and listen for the extra
+      emphasis in the voice. Show the exclamation mark on the printed reply Дуже добре! and compare it with
+      a straightforward reply ending in a full stop.
       Compare the peer greeting Привіт! with Добрий день! for an unfamiliar adult. Read the known morning and
       evening greetings and farewell. Model the question mark on the known formal name question. The two free
       episodes are optional related listening. After the adult name question, read the familiar opening of
@@ -316,7 +318,7 @@ lessons:
     type: observe
     placement: inline
     focus: Read the two printed father lines and point to the final mark in each. Open Check to compare
-      the identification and the question. Offer the two portrait recordings as separate optional sound models.
+      the identification and the question. The portrait recordings are available for replay.
     targets:
     - W-286
     - W-101
@@ -383,7 +385,8 @@ lessons:
     type: translate
     placement: workbook
     focus: At a reception, write the familiar question asking an unfamiliar adult’s name. Write only the
-      opening of the name reply and supply the name aloud. Write the farewell on a separate card. Choose
+      opening of the name reply and supply the name aloud. On a separate card, write a warm farewell to
+      the adult who helped you. Choose
       the marks for the question and farewell. Use Check to compare those lines and the reply opening.
     targets:
     - W-298

@@ -13,7 +13,7 @@ inputs:
     sha256: 19df936629a68de0ed85c0ca1dae6f58ffb1a311010b5b1dbf4545abc67f3c55
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml
-    sha256: 7f0ccb81e2bf656a3d89fa0b74eaf7192a5ec348a456f0ae80f75cdda6420267
+    sha256: 09aa7cbf7fc38b670a1995a3ba27192aaed522b744c745466630c8892b7529a9
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: 5fa5aebb0f02bbded16ded3210c7eb8af6a28562ddefee2509a2057e943b2526
