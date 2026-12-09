@@ -447,6 +447,8 @@ def scored_listening_urls(
 _PAGE_LOCATION = re.compile(r"^(?P<tab>.+?), line (?P<line>\d+)(?:, <(?P<tag>[^>]+)>\.(?P<path>.+))?$")
 # A quiz prints every option of an item, so an option never singles out its key.
 _QUIZ_CHOICE = re.compile(r"^questions\[\d+\]\.options\[\d+\]\.text$")
+# Translate reveals standalone written keys only after Check.
+_WRITTEN_TRANSLATION_KEY = re.compile(r"^questions\[\d+\]\.(?:answer|alternatives\[\d+\])$")
 # These components show their feedback fields only once the learner has answered (site/src/components,
 # packages/activity-kit). Any other component, such as WatchAndRepeat, prints them in view.
 _ANSWER_FEEDBACK = re.compile(r"(?:^|\.)(?:explanation|option_why|optionWhy|why)(?:\[\d+\])?$")
@@ -604,6 +606,7 @@ def printed_listening_target(
                 if path and (
                     (field_line, path) in hidden_credits
                     or _QUIZ_CHOICE.match(path)
+                    or (field_tag == "Translate" and _WRITTEN_TRANSLATION_KEY.fullmatch(path))
                     or (field_tag in _FEEDBACK_AFTER_ANSWER and _ANSWER_FEEDBACK.search(path))
                 ):
                     continue

@@ -311,6 +311,8 @@ class TranslateItem:
     target_record: str | None = None
     host: dict[str, Any] | None = None
     extra_fields: dict[str, Any] = field(default_factory=dict)
+    answer: str | None = None
+    alternatives: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -878,10 +880,11 @@ class ValidationResult:
 
 
 class ActivityParser:
-    def __init__(self, schemas_dir: Path | None = None):
+    def __init__(self, schemas_dir: Path | None = None, *, typed_translate: bool = False):
         if schemas_dir is None:
             schemas_dir = Path(__file__).parent.parent / "schemas"
         self.schemas_dir = schemas_dir
+        self.typed_translate = typed_translate
         self._schema_cache: dict[str, dict] = {}
 
     def parse(self, yaml_path: str | Path) -> list[Activity]:
@@ -1345,7 +1348,12 @@ class ActivityParser:
                 elif isinstance(o, dict):
                     text = str(o.get("text") or o.get("en") or "").strip()
                     options.append(TranslateOption(text=text, correct=bool(o.get("correct"))))
-            if target and not any(opt.correct for opt in options):
+            typed_answer = None
+            alternatives = []
+            if self.typed_translate and not options and isinstance(i.get("answer"), str):
+                typed_answer = i["answer"].strip() or None
+                alternatives = [alternative.strip() for alternative in i.get("alternatives") or []]
+            if typed_answer is None and target and not any(opt.correct for opt in options):
                 for opt in options:
                     if opt.text.casefold() == str(target).strip().casefold():
                         opt.correct = True
@@ -1357,6 +1365,8 @@ class ActivityParser:
                     source=source,
                     options=options,
                     explanation=i.get("explanation"),
+                    answer=typed_answer,
+                    alternatives=alternatives,
                     **_present_fields(i, "kind", "option_records", "target_record", "host"),
                     **_feedback_fields(i),
                 )
@@ -2439,10 +2449,13 @@ class ActivityParser:
         heading = activity.title or "Translate"
         items = []
         for item in activity.items:
-            rendered_item = {
-                "source": str(item.source),
-                "options": [{"text": str(o.text), "correct": o.correct} for o in item.options],
-            }
+            rendered_item: dict[str, Any] = {"source": str(item.source)}
+            if item.answer is not None:
+                rendered_item["answer"] = item.answer
+                if item.alternatives:
+                    rendered_item["alternatives"] = item.alternatives
+            else:
+                rendered_item["options"] = [{"text": str(o.text), "correct": o.correct} for o in item.options]
             if item.explanation:
                 rendered_item["explanation"] = str(item.explanation)
             rendered_item.update(_choice_payload(item))

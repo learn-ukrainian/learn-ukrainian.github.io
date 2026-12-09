@@ -1003,6 +1003,18 @@
   gap: 0.6rem;
 }
 
+.translateResponse {
+  resize: vertical;
+}
+
+form.translateOptions + .feedback {
+  display: block;
+}
+
+.translateModel {
+  white-space: pre-wrap;
+}
+
 .translateOption {
   display: block;
   width: 100%;

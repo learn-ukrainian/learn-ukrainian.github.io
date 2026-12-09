@@ -68,8 +68,8 @@ Units and spans (r3 invariant):
   one of the item's choices (check 4) is a key like the integer `correct`: it is no provenance
   unit, and the payload key is rewritten to the rendered text of the option it names. The
   resolver skips options. Vocabulary choices carry the stress from their bound word records. A translate
-  item without options keeps its answer text as a unit; the page offers it as the single
-  correct option, where the unit is located.
+  item without options keeps its answer and each accepted alternative as separate units.
+  The page locates them in the fields Translate reveals after Check.
 - Slovnyk entries print the record's own lemma stress (never the resolver's selection), and
   Resursy titles print unstressed; those two tabs are compared accent-stripped against the
   stressed unit text, every other tab must match exactly. The one activity exception is the
@@ -137,6 +137,7 @@ image-to-letter     options          item.letter (text)                         
                                                                                  - Duplicate letter in options: answer_key_ambiguous
 
 translate           options          option.correct is True on option dict       - No correct option: answer_key_missing
+                    (optional)       or standalone answer for written response
 
 odd-one-out         words            1. item.correct (integer index)             - Index out of range: answer_index_out_of_range
                                      2. item.answer (word text)                  - Answer not in words: answer_not_in_options
@@ -576,14 +577,11 @@ _PAGE_ITEM_LIST: dict[str, str] = {
     "watch-and-repeat": "items",
     "count-syllables": "items",
 }
-# An answer block whose text the page carries only as the single option it flags correct.
-_KEY_OPTION = "__key_option__"
 _PAGE_ITEM_FIELDS: dict[str, dict[str, Any]] = {
     "quiz": {"prompt": "question", "explanation": "explanation", "opt": ("options", "text")},
     "multiple-choice": {"prompt": "question", "explanation": "explanation", "opt": ("options", "text")},
     "select": {"prompt": "question", "explanation": "explanation", "opt": ("options", "text")},
-    # A translate item without options: the parser offers the answer text as the one correct option.
-    "translate": {"prompt": "source", "answer": _KEY_OPTION, "explanation": "explanation", "opt": ("options", "text")},
+    "translate": {"prompt": "source", "answer": "answer", "explanation": "explanation", "opt": ("options", "text")},
     "true-false": {"prompt": "statement", "explanation": "explanation"},
     "fill-in": {"prompt": "sentence", "answer": "answer", "explanation": "explanation", "opt": ("options", None)},
     "error-correction": {
@@ -620,6 +618,7 @@ _PAGE_INSTRUCTION_FIELD = {
     "reading": "title",
 }
 _OPT_BLOCK_RE = re.compile(r"^opt_([0-9]+)$")
+_ALTERNATIVE_BLOCK_RE = re.compile(r"^alternative_([0-9]+)$")
 _OPTION_WHY_BLOCK_RE = re.compile(r"^option_why_([0-9]+)$")
 _PAIR_WHY_BLOCK_RE = re.compile(r"^pair_why_([0-9]+)$")
 _ENTRY_WHY_BLOCK_RE = re.compile(r"^entry_why_([0-9]+)_([0-9]+)$")
@@ -728,6 +727,8 @@ def page_field_text(
     if not isinstance(items, list) or not 0 <= item_idx < len(items) or not isinstance(items[item_idx], dict):
         return None
     item = items[item_idx]
+    if act_type == "translate" and (alternative := _ALTERNATIVE_BLOCK_RE.fullmatch(block_key)):
+        return _option_text(item.get("alternatives"), int(alternative[1]), None)
     if option_why_match:
         feedback = item.get("option_why")
         why_idx = int(option_why_match.group(1))
@@ -752,15 +753,6 @@ def page_field_text(
             return _option_text(distractors, distractor_idx, None) if isinstance(distractors, list) else None
         return located
     prop_name = fields.get(block_key)
-    if prop_name == _KEY_OPTION:
-        choices_name, text_key = fields["opt"]
-        choices = item.get(choices_name)
-        keyed = (
-            [c for c in choices if isinstance(c, dict) and c.get("correct") is True]
-            if isinstance(choices, list)
-            else []
-        )
-        return _prop_text(keyed[0].get(text_key)) if len(keyed) == 1 else None
     return _prop_text(item.get(prop_name)) if prop_name else None
 
 
@@ -1485,7 +1477,8 @@ def assemble_expanded_document(
             if not isinstance(item, dict):
                 continue
 
-            prompt = receipts.requirement_sentence(item) or None
+            typed_translate = act_type == "translate" and not item.get("options")
+            prompt = receipts.requirement_sentence(item) or (item.get("source") if typed_translate else None)
             if prompt:
                 if act_type == "fill-in" and item.get("mode") == "orthography":
                     marker = re.search(r"_{3,}|\[blank\]", prompt)
@@ -1567,8 +1560,7 @@ def assemble_expanded_document(
                         break
             if answer:
                 if act_type == "translate":
-                    # The translation parser trims candidate edges. Expand the
-                    # same learner text so provenance describes its actual chips.
+                    # The translation parser trims the edges of answer text.
                     answer = answer.strip()
                 for role, span_text in _split_inline_spans(answer, "item_answer"):
                     if act_type == "error-correction":
@@ -1588,6 +1580,14 @@ def assemble_expanded_document(
                         )
                     else:
                         add_unit(act_tab, act_step, act_id, item_idx, "answer", role, span_text, source="writer_prose")
+
+            if typed_translate:
+                for alt_idx, alternative in enumerate(item.get("alternatives") or []):
+                    for role, span_text in _split_inline_spans(alternative.strip(), "item_answer"):
+                        add_unit(
+                            act_tab, act_step, act_id, item_idx, f"alternative_{alt_idx}", role, span_text,
+                            source="writer_prose",
+                        )
 
             resolved_choice = resolved_choices.get((act_id, item_idx))
             if resolved_choice is not None:
@@ -3005,6 +3005,14 @@ def apply_stress_to_activities(
                 continue
             # The stress on the target would reveal the key in these questions.
             stress_question = item.get("kind") == "feature" and item.get("options_from") in ("beats", "syllable-numbers")
+            if act_type == "translate" and not item.get("options"):
+                if isinstance(item.get("source"), str):
+                    item["source"] = format_act_text(act_id, item_idx, "prompt", item["source"])
+                if isinstance(item.get("alternatives"), list):
+                    item["alternatives"] = [
+                        format_act_text(act_id, item_idx, f"alternative_{idx}", alternative)
+                        for idx, alternative in enumerate(item["alternatives"])
+                    ]
             for prompt_key in ("prompt", "sentence", "question", "cue", "statement"):
                 if prompt_key in item and isinstance(item[prompt_key], str):
                     item[prompt_key] = format_act_text(
@@ -3331,7 +3339,7 @@ def check_9_stress_and_render(
     )
     from scripts.yaml_activities import ActivityParser, QuizActivity
 
-    activity_parser = ActivityParser()
+    activity_parser = ActivityParser(typed_translate=True)
     videos_by_id = {video["id"]: video for video in pack.get("videos", [])}
     converted_activities = []
     parsed_by_id: dict[str, Any] = {}

@@ -56,6 +56,10 @@ const HELP_TEXT: Record<string, { title: string; description: string }> = {
     title: 'Choose the Translation',
     description: 'Select the correct translation of the given sentence or phrase.',
   },
+  'translate-write': {
+    title: 'Translate',
+    description: 'Choose a translation if options are shown. Otherwise, write your translation and press Check.',
+  },
   'observe': {
     title: 'Observe the Pattern',
     description: 'Study the examples carefully and try to discover the grammar pattern before it\'s explained. Look for similarities in word endings, structure, or meaning.',
@@ -134,6 +138,10 @@ const HELP_TEXT_UA: Record<string, { title: string; description: string }> = {
   'translate': {
     title: 'Виберіть переклад',
     description: 'Виберіть правильний переклад поданого речення або фрази.',
+  },
+  'translate-write': {
+    title: 'Переклад',
+    description: 'Виберіть варіант або напишіть свій переклад і натисніть «Перевірити».',
   },
   'observe': {
     title: 'Спостереження за мовою',

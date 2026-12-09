@@ -13,7 +13,8 @@ Per-Type Key Rule Table (Check 4):
 |                    | (optional)             | (str) from E- record  | corr == E-.correct & in options if opt|
 | image-to-letter    | items[].options        | letter (str)          | letter in options x 1.                |
 | translate          | items[].options        | opt.correct == true   | Exactly 1 dict with correct: true, or |
-|                    |                        | or answer (str)       | answer in options x 1.                |
+|                    | (optional)             | or answer (str)       | answer in options x 1 if present.     |
+|                    |                        |                       | Written answers must be nonempty.     |
 | odd-one-out        | items[].words          | correct (int) or      | Exactly 1 odd word. int in bounds;    |
 |                    |                        | answer (str)          | answer in words x 1. Must match if    |
 |                    |                        |                       | both specified.                       |
@@ -1321,7 +1322,16 @@ def check_4_activities(
                 if len(matched) > 1:
                     return failure(4, "answer_key_ambiguous", "writer", activity=aid, token=str(idx)), {}
 
-            if typ == "translate" and item.get("options"):
+            if typ == "translate" and not item.get("options"):
+                answer = item.get("answer")
+                if not isinstance(answer, str) or not answer.strip():
+                    return failure(4, "answer_key_missing", "writer", code="answer_key_missing", activity=aid, token=str(idx)), {}
+                if any(not isinstance(alt, str) or not alt.strip() for alt in item.get("alternatives") or []):
+                    return failure(
+                        4, "translate_alternative_blank", "writer",
+                        code="translate_alternative_blank", activity=aid, token=str(idx),
+                    ), {}
+            elif typ == "translate":
                 opts = item.get("options") or []
                 dict_correct = [i for i, opt in enumerate(opts) if isinstance(opt, dict) and opt.get("correct") is True]
                 has_str = "answer" in item and isinstance(item["answer"], str)
