@@ -753,8 +753,12 @@ def check_entries(
             if norm_key(source_key) != key:
                 report.fail(f"{entry_id}: source key {source_key!r} normalises elsewhere")
         english = str(entry.get("en") or "")
-        if not english or not LATIN.search(english) or english.casefold() == entry["uk"].casefold():
+        teacher_english = own_display(str(entry.get("teacherEn") or ""), None)
+        if not english or not LATIN.search(teacher_english) or norm_key(teacher_english) == key:
             report.fail(f"{entry_id}: recognition meaning is not the teacher's English")
+        flashcard_stress = entry.get("flashcardStress")
+        if flashcard_stress is not None and not valid_flashcard_stress(flashcard_stress, key):
+            report.fail(f"{entry_id}: invalid ULIF flashcard stress")
         cards = entry.get("cards", {})
         for kind in CARD_KINDS:
             card = cards.get(kind)
@@ -785,6 +789,26 @@ def check_entries(
             report.fail(f"frozen key {source_key!r} covered by {covered[source_key]} entries")
     if set(covered) - set(frozen_keys):
         report.fail("deck carries source keys that are not in the frozen key list")
+
+
+def valid_flashcard_stress(stress: Any, key: str) -> bool:
+    if not isinstance(stress, dict) or stress.get("source") != "ULIF":
+        return False
+    stressed, plain, index = (stress.get(field) for field in ("stressed", "unstressed", "stressIndex"))
+    if not isinstance(stressed, str) or not isinstance(plain, str) or type(index) is not int:
+        return False
+    nuclei = [
+        {"index": position, "label": char}
+        for position, char in enumerate(plain)
+        if char.casefold() in "аеєиіїоуюя"
+    ]
+    return (
+        norm_key(plain) == key
+        and len(nuclei) >= 2
+        and stress.get("nuclei") == nuclei
+        and any(nucleus["index"] == index for nucleus in nuclei)
+        and stressed == plain[:index + 1] + "\u0301" + plain[index + 1:]
+    )
 
 
 def check_choice(

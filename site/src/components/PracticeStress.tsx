@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { type PracticeStressItem, stripStressMarks } from '../lib/lexicon/srs';
 
 export interface PracticeStressProps {
-  item: PracticeStressItem;
+  item: Pick<PracticeStressItem, 'stressed' | 'unstressed' | 'stressIndex' | 'nuclei'>;
   selectedPosition: number | null;
   answerLocked: boolean;
   onSelect(position: number): void;

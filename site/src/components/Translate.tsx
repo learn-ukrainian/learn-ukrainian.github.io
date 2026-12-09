@@ -1,8 +1,9 @@
-import React, { useState, useMemo } from 'react';
+import React, { useId, useState, useMemo } from 'react';
 import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
 import { useShuffledChoices } from './utils';
+import { stripStress } from './graphemes';
 
 interface TranslateItemProps {
   /**
@@ -29,7 +30,7 @@ interface TranslateItemProps {
    * @schemaDescription Answer options shown to the learner.
    * @ukrainianText false
    */
-  options?: string[];  // For selection-based (no free typing)
+  options?: string[];
   /**
    * Per-option feedback aligned by index to `options` (before shuffling).
    * Only used when `options` is explicitly provided; absent on V7 content.
@@ -44,6 +45,12 @@ interface TranslateItemProps {
   isUkrainian?: boolean;
 }
 
+// Stress marks annotate the model. Compare ordinary spelling with case and
+// apostrophe variants folded, preserving punctuation and internal spacing.
+function normalizeTypedTranslation(value: string) {
+  return stripStress(value).replace(/['ʼ`‘]/g, '’').replace(/\r\n?/g, '\n').toLowerCase().trim();
+}
+
 export function TranslateItem({
   source,
   answer,
@@ -53,17 +60,18 @@ export function TranslateItem({
   optionWhy,
   isUkrainian,
 }: TranslateItemProps) {
+  const sourceId = useId();
+  const typed = options.length === 0 && answer.trim() !== '';
+  const [typedAnswer, setTypedAnswer] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  // Generate options if not provided: correct answer + alternatives + distractors
-  // Then shuffle so correct answer isn't always first: a fresh random order
-  // after hydration and on every retry. Original indices are kept so
-  // per-option feedback can be looked up after the shuffle.
+  // Keep the legacy empty choice for published questions with no answer key.
+  // Preserve original indices for feedback after shuffling the choices.
   const sourceOptions = useMemo(() => {
-    const opts = options.length > 0 ? options : [answer, ...alternatives];
+    const opts = typed ? [] : options.length > 0 ? options : [answer, ...alternatives];
     return opts.map((text, origIndex) => ({ text, origIndex }));
-  }, [options, answer, alternatives]);
+  }, [typed, options, answer, alternatives]);
   const { choices: displayOptions, reshuffle } = useShuffledChoices(sourceOptions, (o) => o.text);
 
   const handleSelect = (option: string) => {
@@ -73,15 +81,15 @@ export function TranslateItem({
   };
 
   const handleReset = () => {
+    setTypedAnswer('');
     setSelected(null);
     setSubmitted(false);
     reshuffle();
   };
 
   const allCorrectAnswers = [answer, ...alternatives];
-  const isCorrect = selected && allCorrectAnswers.some(
-    a => a.toLowerCase().trim() === selected.toLowerCase().trim()
-  );
+  const comparisonKey = typed ? normalizeTypedTranslation : (value: string) => value.toLowerCase().trim();
+  const isCorrect = selected && allCorrectAnswers.some(a => comparisonKey(a) === comparisonKey(selected));
   const selectedOrigIndex = selected !== null
     ? displayOptions.find((o) => o.text === selected)?.origIndex
     : undefined;
@@ -108,23 +116,51 @@ export function TranslateItem({
 
   return (
     <div className={styles.translateItem} data-activity="translate-item">
-      <div className={styles.sourceText} data-activity="translate-source">
+      <div className={styles.sourceText} data-activity="translate-source" id={typed ? sourceId : undefined}>
         {source}
       </div>
 
-      <div className={styles.translateOptions} data-activity="translate-options">
-        {displayOptions.map((option, idx) => (
-          <button
-            key={idx}
-            className={`${styles.translateOption} ${getOptionClass(option.text)}`}
-            data-activity="translate-option"
-            onClick={() => handleSelect(option.text)}
+      {typed ? (
+        <form
+          className={styles.translateOptions}
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (typedAnswer.trim()) handleSelect(typedAnswer);
+          }}
+        >
+          <textarea
+            className={`${styles.textInput} ${styles.translateResponse}`}
+            aria-label={isUkrainian ? 'Ваша відповідь' : 'Your answer'}
+            aria-describedby={sourceId}
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            rows={2}
+            value={typedAnswer}
+            onChange={(event) => setTypedAnswer(event.target.value)}
             disabled={submitted}
-          >
-            {option.text}
-          </button>
-        ))}
-      </div>
+          />
+          <div className={styles.buttonRow}>
+            <button type="submit" className={styles.checkButton} disabled={submitted || !typedAnswer.trim()}>
+              {isUkrainian ? 'Перевірити' : 'Check'}
+            </button>
+          </div>
+        </form>
+      ) : (
+        <div className={styles.translateOptions} data-activity="translate-options">
+          {displayOptions.map((option, idx) => (
+            <button
+              key={idx}
+              className={`${styles.translateOption} ${getOptionClass(option.text)}`}
+              data-activity="translate-option"
+              onClick={() => handleSelect(option.text)}
+              disabled={submitted}
+            >
+              {option.text}
+            </button>
+          ))}
+        </div>
+      )}
 
       {submitted && (
         <>
@@ -132,19 +168,19 @@ export function TranslateItem({
             className={`${styles.feedback} ${isCorrect ? styles.feedbackCorrect : styles.feedbackIncorrect}`}
             data-activity="translate-feedback"
             data-correct={isCorrect ? 'true' : 'false'}
-            {...(optionWhy ? { role: 'status' as const, 'aria-live': 'polite' as const } : {})}
+            role={typed || optionWhy ? 'status' : undefined}
+            aria-live={typed || optionWhy ? 'polite' : undefined}
           >
-            {isCorrect ? (
-              correctLabel
-            ) : (
+            {isCorrect ? correctLabel : incorrectLabel}
+            {(typed || !isCorrect) && (
               <>
-                {incorrectLabel} <strong>{answer}</strong>
+                {' '}<strong className={typed ? styles.translateModel : undefined}>{answer}</strong>
                 {alternatives.length > 0 && (
                   <span> ({alsoAcceptedLabel} {alternatives.join(', ')})</span>
                 )}
               </>
             )}
-            {optionWhy ? (
+            {!typed && optionWhy ? (
               <>
                 {selectedOrigIndex !== undefined && optionWhy[selectedOrigIndex] && (
                   <div className={styles.explanation} data-activity="translate-option-why">{optionWhy[selectedOrigIndex]}</div>
@@ -181,7 +217,17 @@ interface GeneratorTranslateQuestion {
    * @schemaDescription Answer options shown to the learner.
    * @ukrainianText true
    */
-  options: Array<{ text: string; correct: boolean }>;
+  options?: Array<{ text: string; correct: boolean }>;
+  /**
+   * @schemaDescription Model answer revealed after Check when there are no options.
+   * @ukrainianText true
+   */
+  answer?: string;
+  /**
+   * @schemaDescription Other accepted typed translations.
+   * @ukrainianText true
+   */
+  alternatives?: string[];
   /**
    * @schemaDescription Feedback explanation shown after the learner answers.
    * @ukrainianText true
@@ -236,29 +282,28 @@ export default function Translate({ questions, direction = 'to-uk', instruction,
     if (!questions) return null;
 
     return questions.map(q => {
-      // Find correct answer
-      const correctOption = q.options.find(o => o.correct);
-      const answer = correctOption?.text || '';
-
-      // Get all options as string array
-      const options = q.options.map(o => o.text);
+      const choices = q.options ?? [];
+      const options = choices.map(o => o.text);
+      const answer = options.length > 0 ? choices.find(o => o.correct)?.text ?? '' : q.answer ?? '';
 
       return {
         source: q.source,
         answer,
+        alternatives: options.length === 0 && answer.trim() ? q.alternatives : undefined,
         options,
         explanation: q.explanation,
         optionWhy: q.optionWhy,
       };
     });
   }, [questions]);
+  const hasTypedItem = transformedItems?.some(item => item.options.length === 0 && item.answer.trim());
 
   return (
     <div className={styles.activityContainer} data-activity="translate" data-direction={direction}>
       <div className={styles.activityHeader}>
         <span className={styles.activityIcon}>{icon}</span>
         <span>{title}</span>
-        <ActivityHelp activityType="translate" isUkrainian={isUkrainian} />
+        <ActivityHelp activityType={hasTypedItem ? 'translate-write' : 'translate'} isUkrainian={isUkrainian} />
       </div>
       {instruction && (
         <p className={styles.instruction}><strong>{instruction}</strong></p>
@@ -267,11 +312,7 @@ export default function Translate({ questions, direction = 'to-uk', instruction,
         {transformedItems ? transformedItems.map((item, idx) => (
           <TranslateItem
             key={idx}
-            source={item.source}
-            answer={item.answer}
-            options={item.options}
-            explanation={item.explanation}
-            optionWhy={item.optionWhy}
+            {...item}
             isUkrainian={isUkrainian}
           />
         )) : children}

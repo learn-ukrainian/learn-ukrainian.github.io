@@ -49,10 +49,14 @@ export interface TeacherDeckCards {
   grammar: { cardId: string; items: { mode: TeacherGrammarMode; id: string }[] } | null;
 }
 
+export type TeacherFlashcardStress = Pick<PracticeStressItem, 'stressed' | 'unstressed' | 'stressIndex' | 'nuclei'>;
+
 export interface TeacherDeckEntry {
   entryId: string;
   key: string;
   uk: string;
+  /** Checked ULIF stress for an entry without an Atlas stress item. */
+  flashcardStress?: TeacherFlashcardStress | null;
   /** Learner-facing English: the teacher's English with the source aspect label. */
   en: string;
   /** The teacher's English verbatim. */

@@ -19,6 +19,7 @@ import hashlib
 import re
 import sqlite3
 import sys
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -40,10 +41,12 @@ class Lesson:
     key: str
     text: str
     body_paragraphs: int
+    date_occurrence: int = 1
 
     @property
     def chunk_id(self) -> str:
-        digest = hashlib.sha256(self.key.encode()).hexdigest()[:20]
+        identity = self.key if self.date_occurrence == 1 else f"{self.key}#{self.date_occurrence}"
+        digest = hashlib.sha256(identity.encode()).hexdigest()[:20]
         return f"{SOURCE_FILE}_{digest}"
 
     @property
@@ -59,11 +62,14 @@ class ParsedDocument:
     appendix: int
 
 
-def parse_docx(path: Path) -> ParsedDocument:
+def parse_docx(
+    path: Path, *, allow_repeated_dates: bool = False, appendix_heading: str | None = None
+) -> ParsedDocument:
     """Extract dated units; fail before DB access on ambiguous/invalid structure.
 
     Counts for front matter and appendix include nonempty paragraphs only.
-    Duplicate dates are rejected rather than silently overwriting a lesson.
+    By default a repeated date is ambiguous. With explicit opt-in, each occurrence
+    remains a separate lesson unit with its own stable chunk ID.
     """
     parser = etree.XMLParser(resolve_entities=False, no_network=True)
     with ZipFile(path) as archive, archive.open("word/document.xml") as document:
@@ -77,13 +83,13 @@ def parse_docx(path: Path) -> ParsedDocument:
     lessons: list[Lesson] = []
     lines: list[str] = []
     current_key: str | None = None
-    seen: set[str] = set()
+    seen: Counter[str] = Counter()
     front = appendix = paragraphs = 0
     ended = False
 
     def finish() -> None:
         if current_key is not None:
-            lessons.append(Lesson(current_key, "\n".join(lines) + "\n", len(lines) - 1))
+            lessons.append(Lesson(current_key, "\n".join(lines) + "\n", len(lines) - 1, seen[current_key]))
 
     for paragraph in body.iter(f"{W}p"):
         paragraphs += 1
@@ -101,7 +107,9 @@ def parse_docx(path: Path) -> ParsedDocument:
         in_table = any(parent.tag == f"{W}tbl" for parent in paragraph.iterancestors())
         marker = None if in_table else DATE_START.match(text)
         style = paragraph.find(f"{W}pPr/{W}pStyle")
-        if current_key is not None and not in_table and style is not None and style.get(f"{W}val") == "Title":
+        if current_key is not None and not in_table and (
+            text == appendix_heading or (style is not None and style.get(f"{W}val") == "Title")
+        ):
             ended = True
         if ended:
             if marker:
@@ -111,10 +119,10 @@ def parse_docx(path: Path) -> ParsedDocument:
         if marker:
             day, month, year = map(int, marker.groups())
             key = date(year, month, day).isoformat()
-            if key in seen:
+            if seen[key] and not allow_repeated_dates:
                 raise ValueError("Duplicate lesson date")
-            seen.add(key)
             finish()
+            seen[key] += 1
             current_key = key
             lines = [text]
         elif current_key is None:
