@@ -466,8 +466,8 @@ def article_senses(article: dict[str, Any]) -> list[str]:
     return [" ".join(item.split()) for item in english if isinstance(item, str) and item.strip()]
 
 
-def load_ledger(path: Path, report: Report) -> tuple[dict[str, str], set[str]] | None:
-    """Withheld sentence digests -> code, and kept digests; the ledger must carry hashes, never text."""
+def load_ledger(path: Path, report: Report) -> tuple[dict[str, str], dict[str, set[str] | None], set[str]] | None:
+    """Read withheld sentence digests and kept sentences with any exact presentation approvals."""
 
     payload = _load(path, report)
     if payload is None:
@@ -476,21 +476,44 @@ def load_ledger(path: Path, report: Report) -> tuple[dict[str, str], set[str]] |
         report.fail("review ledger schema/version mismatch")
     withheld: dict[str, str] = {}
     for row in payload.get("withheld", []):
-        if set(row) != {"sentenceSha256", "code", "reviewer", "reviewedAt"} or row.get("code") not in LEDGER_CODES:
+        if (
+            set(row) - {"dropAfterSelection"} != {"sentenceSha256", "code", "reviewer", "reviewedAt"}
+            or row.get("code") not in LEDGER_CODES
+            or ("dropAfterSelection" in row and row["dropAfterSelection"] is not True)
+        ):
             report.fail(f"review ledger: malformed withheld record {sorted(row)}")
             continue
         withheld[str(row["sentenceSha256"])] = str(row["code"])
-    kept = set()
+    kept: dict[str, set[str] | None] = {}
     for row in payload.get("kept", []):
-        if set(row) != {"sentenceSha256", "reviewer", "reviewedAt"}:
+        if set(row) - {"presentationSha256s"} != {"sentenceSha256", "reviewer", "reviewedAt"}:
             report.fail(f"review ledger: malformed kept record {sorted(row)}")
             continue
-        kept.add(str(row["sentenceSha256"]))
-    if any(not re.fullmatch(r"[0-9a-f]{64}", digest) for digest in (*withheld, *kept)):
+        digest = str(row["sentenceSha256"])
+        kept[digest] = None
+        if "presentationSha256s" in row:
+            presentations = row["presentationSha256s"]
+            if (
+                not isinstance(presentations, list)
+                or not presentations
+                or any(
+                    not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value) for value in presentations
+                )
+            ):
+                report.fail(f"review ledger: malformed presentation digests for {digest}")
+                continue
+            kept[digest] = set(presentations)
+    presentations = payload.get("withheldPresentations", {})
+    if not isinstance(presentations, dict) or any(
+        reason not in ("incompatible", "superseded") for reason in presentations.values()
+    ):
+        report.fail("review ledger: malformed presentation withholds")
+        return None
+    if any(not re.fullmatch(r"[0-9a-f]{64}", digest) for digest in (*withheld, *kept, *presentations)):
         report.fail("review ledger: a record is not a SHA-256 digest")
-    if kept & set(withheld):
+    if kept.keys() & withheld.keys():
         report.fail("review ledger: a sentence is both kept and withheld")
-    return withheld, kept
+    return withheld, kept, set(presentations)
 
 
 def extract_table(docx: Path, heading: str) -> tuple[str, list[tuple[int, str, str]]]:
@@ -603,10 +626,41 @@ def check_manifest(deck_dir: Path, manifest: dict[str, Any], report: Report) -> 
             report.fail(f"manifest does not reference {required}")
 
 
+def load_gloss_overrides(path: Path, docx_sha: str, eligible_rows: set[int]) -> dict[int, str]:
+    """Validate the external approval file without applying it to either table extraction."""
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or payload.keys() != {"docxSha256", "source", "rows"}:
+        raise ValueError("gloss overrides need docxSha256, source and rows")
+    if payload["docxSha256"] != docx_sha:
+        raise ValueError("gloss overrides were approved for a different DOCX")
+    if not isinstance(payload["source"], str) or not payload["source"].strip():
+        raise ValueError("gloss overrides need a non-empty approval source")
+    if not isinstance(payload["rows"], list) or not payload["rows"]:
+        raise ValueError("gloss overrides need a non-empty list of rows")
+    overrides: dict[int, str] = {}
+    for index, record in enumerate(payload["rows"], start=1):
+        if not isinstance(record, dict) or record.keys() != {"row", "en"}:
+            raise ValueError(f"gloss override #{index} needs row and en")
+        row, en = record["row"], record["en"]
+        if type(row) is not int or row not in eligible_rows or row in overrides:
+            raise ValueError(f"gloss override #{index} targets an invalid or repeated vocabulary row")
+        if not isinstance(en, str) or not en.strip():
+            raise ValueError(f"gloss override #{index} needs non-empty English")
+        overrides[row] = " ".join(unicodedata.normalize("NFC", en).split())
+    return overrides
+
+
 def check_source_table(
-    deck: dict[str, Any], frozen: dict[str, Any], table: tuple[str, list[tuple[int, str, str]]], report: Report
+    deck: dict[str, Any],
+    frozen: dict[str, Any],
+    table: tuple[str, list[tuple[int, str, str]]],
+    report: Report,
+    gloss_overrides: Path | None,
 ) -> dict[str, Any]:
     docx_sha, rows = table
+    overrides = (
+        load_gloss_overrides(gloss_overrides, docx_sha, {n for n, uk, _ in rows if uk}) if gloss_overrides else {}
+    )
     if frozen.get("docxSha256") != docx_sha:
         report.fail("frozen key list was recorded for a different DOCX")
     source_keys = list(dict.fromkeys(uk for _n, uk, _en in rows if uk))
@@ -627,7 +681,8 @@ def check_source_table(
         if entry is None:
             continue
         meanings: list[str] = []
-        for _n, _uk, en in group:
+        for n, _uk, original_en in group:
+            en = overrides.get(n, original_en)
             if en and en.casefold() not in {m.casefold() for m in meanings}:
                 meanings.append(en)
         if entry.get("teacherEn") != "; ".join(meanings):
@@ -852,7 +907,8 @@ def check_cloze(
     sources: SQLiteConnection | None,
     senses: dict[str, tuple[str, int | None]] | None = None,
     withheld: dict[str, str] | None = None,
-    kept: set[str] | None = None,
+    kept: dict[str, set[str] | None] | None = None,
+    withheld_presentations: set[str] | None = None,
 ) -> dict[str, Any]:
     """Check every cloze item; with *kept* (publication mode) every served teacher-lesson
     sentence must also have a kept review record."""
@@ -900,6 +956,14 @@ def check_cloze(
         digest = sentence_digest(restored)
         if withheld is not None and digest in withheld:
             report.fail(f"{cloze_id}: serves a sentence the language review withheld ({withheld[digest]})")
+        approved_presentations = kept.get(digest) if kept is not None else None
+        if withheld_presentations or approved_presentations is not None:
+            presentation = json.dumps(item, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            presentation_digest = hashlib.sha256(presentation).hexdigest()
+            if withheld_presentations and presentation_digest in withheld_presentations:
+                report.fail(f"{cloze_id}: serves a withheld cloze presentation")
+            if approved_presentations is not None and presentation_digest not in approved_presentations:
+                report.fail(f"{cloze_id}: serves a cloze presentation with no exact language approval")
         if item.get("source") == "teacher-lesson":
             lesson_digests.add(digest)
             if kept is not None and digest not in kept and digest not in (withheld or {}):
@@ -1188,15 +1252,21 @@ def run(args: argparse.Namespace) -> tuple[Report, dict[str, Any]]:
     check_manifest(deck_dir, manifest, report)
     if args.expect_keys is not None and len(frozen.get("keys", [])) != args.expect_keys:
         report.fail(f"frozen key list has {len(frozen.get('keys', []))} keys, expected {args.expect_keys}")
+    gloss_overrides = getattr(args, "gloss_overrides", None)
+    if gloss_overrides and not args.docx:
+        raise ValueError("--gloss-overrides needs --docx")
     if args.docx:
-        summary["table"] = check_source_table(deck, frozen, extract_table(args.docx, args.heading), report)
+        summary["table"] = check_source_table(
+            deck, frozen, extract_table(args.docx, args.heading), report, gloss_overrides
+        )
     withheld: dict[str, str] | None = None
-    kept: set[str] = set()
+    kept: dict[str, set[str] | None] = {}
+    withheld_presentations: set[str] = set()
     if getattr(args, "withheld", None):
         ledger = load_ledger(args.withheld, report)
         if ledger is None:
             return report, {}
-        withheld, kept = ledger
+        withheld, kept, withheld_presentations = ledger
     required_kept = kept if getattr(args, "publication", False) else None
     vesum = _read_only(args.vesum_db)
     sources = _read_only(args.sources_db)
@@ -1209,7 +1279,17 @@ def run(args: argparse.Namespace) -> tuple[Report, dict[str, Any]]:
         check_entries(deck, frozen, overlaps, partners, report)
         senses = check_atlas(deck, coverage, atlas_articles(atlas), aspects, report) if atlas is not None else None
         summary["lesson"] = check_cloze(
-            deck, cloze, overlaps, partners, report, vesum, sources, senses, withheld, required_kept
+            deck,
+            cloze,
+            overlaps,
+            partners,
+            report,
+            vesum,
+            sources,
+            senses,
+            withheld,
+            required_kept,
+            withheld_presentations,
         )
     finally:
         for conn in (vesum, sources, atlas):
@@ -1308,6 +1388,11 @@ Related: docs/practice/teacher-deck-artifacts.md; scripts/lexicon/teacher_deck.p
         "--docx", type=Path, help="Private master DOCX for the independent table comparison (default: skip)."
     )
     parser.add_argument("--heading", default=HEADING, help=f"Exact table heading (default: {HEADING!r}).")
+    parser.add_argument(
+        "--gloss-overrides",
+        type=Path,
+        help="Approved corrections JSON with docxSha256, source and rows of {row, en} (default: compare the raw DOCX).",
+    )
     parser.add_argument("--expect-keys", type=int, help="Required frozen key count, e.g. 1134 (default: not pinned).")
     parser.add_argument("--vesum-db", type=Path, help="VESUM DB to verify single-word cloze forms (default: skip).")
     parser.add_argument(

@@ -72,9 +72,8 @@ describe('getTeacherTableVirtualDeck weekly source boundary (#4387)', () => {
     });
     expect(deck.cloze_items).toBeUndefined();
 
-    // Teacher table (DOCX 35da757f): 1155 data rows → 1134 distinct UK cells →
-    // 1125 entries after merging capitalisation variants of the same key (#8843).
-    expect(deck.lemma_keys.length).toBe(1125);
+    // The refreshed teacher table has 1,202 distinct source keys and 1,190 normalized entries (#8843).
+    expect(deck.lemma_keys.length).toBe(1190);
     expect(deck.lemma_keys.some((key) => /\s/.test(key))).toBe(true);
     expect(deck.lemma_keys[0]).toBe('Справедливий');
   });
