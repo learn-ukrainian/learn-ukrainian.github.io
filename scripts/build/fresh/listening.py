@@ -388,7 +388,8 @@ def scored_listening_urls(
     - the host of a practice row the plan does not mark as guided (a dictation);
     - the host of any planned choice item, and every clip option of an ``options_from: clips`` item;
     - the after-Check comparison clip of a hostless practice row, matched on the draft's example;
-    - any clip cited by a step that carries a recap or checkpoint ``task``;
+    - a clip cited by a step that carries a recap or checkpoint ``task`` whose ``models.words`` name a word
+      the step uses, since the task's answer may be that word;
     - the host of a legacy choice item declared in the draft.
     """
     refs: set[str] = set()
@@ -422,8 +423,13 @@ def scored_listening_urls(
                 refs.update(item["option_records"])
 
     for step in lesson.get("steps") or []:
-        if isinstance(step, dict) and "task" in step:
-            refs.update(ref for ref in step.get("evidence") or [] if isinstance(ref, str))
+        if not isinstance(step, dict) or "task" not in step:
+            continue
+        used = set((step.get("uses") or {}).get("vocabulary") or [])
+        for ref in step.get("evidence") or []:
+            models = (videos_by_id.get(ref) or {}).get("models") if isinstance(ref, str) else None
+            if isinstance(models, dict) and used.intersection(models.get("words") or []):
+                refs.add(ref)
 
     for activity in draft_activities.values():
         for item in activity.get("items") or []:
