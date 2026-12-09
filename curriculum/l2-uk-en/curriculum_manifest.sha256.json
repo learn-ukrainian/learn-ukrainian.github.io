@@ -14233,6 +14233,10 @@
       "sha256": "20bd37d3460c5b87f30dea1e2177e5ea37cdf72f7c4870736f16f0a33191d32e"
     },
     {
+      "path": "site/src/content/docs/a1/who-am-i/1.mdx",
+      "sha256": "83b30fdda3737b3b072a389c23d938a16738ec52bd7c12696a00a391da8ab779"
+    },
+    {
       "path": "site/src/content/docs/a1/who-am-i/index.mdx",
       "sha256": "69a13ac5fa4c2bb00cfada80489fe76e0d0c12e59a72d2b828935c084040e90e"
     },

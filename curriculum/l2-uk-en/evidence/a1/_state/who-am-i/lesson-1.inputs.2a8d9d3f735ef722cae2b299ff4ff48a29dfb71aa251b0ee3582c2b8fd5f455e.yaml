@@ -1,0 +1,1282 @@
+lesson: 1
+lesson_slice: 1
+lessons_lock:
+  entry:
+    entry_sha256: 358e2ab0ad67e93daabf528a866de5102a3735beff981b185470db074e789088
+    n: 1
+    records:
+    - id: T-205
+      sha256: 75bd3b7e056e15ebabf201c073e7816b42ced64f41ffe37b9162d043a6f728a0
+    - id: V-105
+      sha256: f3d7f4783b57a75abd7ff18a8c9f24ad90f27306a35645bfedbbc0c94f11e908
+    - id: V-117
+      sha256: 6ad5258a3b28cb425997f91790187fe9290b9ce0d44464169aa3491db963811e
+    - id: V-144
+      sha256: 4adc03cfce67bf645970fa584b9396e31bd37ae2c43966b99ab0f9e46054beb5
+    - id: V-145
+      sha256: 26a6a6e7abbe6cd6ab7a3552bebee66d479a61c85287cdeac5414b5fe8361f3a
+    - id: V-251
+      sha256: 1644046bb402a18a853e3501d1a18796cc161cba39f7c7a972da00a1e212a3fe
+    - id: V-256
+      sha256: 105a5e85fd301589db21377b97fd80702c704957c8c39584183f7e0e9bffc4ce
+    - id: W-074
+      sha256: 64b1058c9e89c4eb0eefbff6fac830d4a118e87bf464a3f9784de256a9776cae
+    - id: W-091
+      sha256: 7c703fec87015467838825272dd4056565db8a7c15e6f17982152a4f6a7668ba
+    - id: W-093
+      sha256: 63a2ea5c81458260818ed1ba58b11b9ab402d54278e40d471294322a893524e0
+    - id: W-270
+      sha256: d93ca48a447c3a8ff7743a0ebce9335dd34ba3d405cc9d4353538289fa922bb4
+    - id: W-287
+      sha256: 5ab8d31b175ded74fa98bcb0b5389c489a79b56cee2740771b7846a19d4391a1
+    - id: W-288
+      sha256: adf8c957dba6402a06170d92cd7348d19b37a33f91bb9ecdde097c76a265fd8d
+    - id: W-289
+      sha256: 6c2c5fe1370dab48961798d5cfb2ac97783a718affe96bd86191edc23b9bc09b
+    - id: W-290
+      sha256: 11df54baad8ee8b82c114e3458acc938393f978f3d65c41b588a707e9c249771
+    - id: W-296
+      sha256: 2478328b8281708770a48ed71bce706da7f5546e2891e659b4ac0dd3d9792851
+    - id: W-298
+      sha256: 782272a3051bb8ba3dca523ed6b4f60a631cf18d1cdb128164ff79d925228860
+    - id: W-326
+      sha256: 3b341323fa441104039a2826c39caa64910b7c5dab14d00d8e8a1d0020659297
+    - id: W-327
+      sha256: 5db8736737191ec354774f503226cb49f941dcf746161a9bbfc84641f2c9690e
+    - id: W-329
+      sha256: 62b7c372573bca00a5ab232336facbd5f30814c828edea90d23687b947b1cc66
+  path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/lessons.lock.yaml
+level: a1
+pack:
+  lock: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml
+  records:
+    T-205:
+      id: T-205
+      quote: 'РОЗВИТОК
+
+        МОВЛЕННЯ
+
+        § 3
+
+        СКЛАДАННЯ ДІАЛОГІВ
+
+        ВІДПОВІДНО ДО
+
+        СИТУАЦІЇ СПІЛКУВАННЯ
+
+        1. Складіть і розіграйте діалог у трьох групах із використанням етикетних
+
+        формул (по п’ять-шість реплік).
+
+        1-ша група — вітання з адміністратором спортклубу та з’ясування
+
+        основ­ них правил поводження в залі.
+
+        2-га група — знайомство з однолітками в таборі відпочинку й розмова
+
+        про плани на літо.
+
+        3-тя група — пропозиція допомогти літній людині з важким пакунком
+
+        біля супермаркету.
+
+        Етикетні формули
+
+        вітання знайомство допомога
+
+        Привіт! Вітаю! Доброго
+
+        ранку! Добрий
+
+        день! Добрий вечір!
+
+        Бувай (бувайте)! До
+
+        побачення! Моє вам
+
+        шанування! Скільки
+
+        літ! Вітаннячко!
+
+        Дозвольте представитися.
+
+        Хочу познайомити вас із … .
+
+        Дуже приємно.
+
+        Як тебе (вас) звати?
+
+        Приємно було познайомитися.
+
+        Як ся маєш? Як ваші справи?
+
+        Чим я можу вам допомогти?
+
+        Ви мені дуже допомогли.
+
+        Будьте ласкаві … .
+
+        Якщо ваша ласка … .
+
+        Радий (рада) вам допомогти!
+
+        2. Складіть і розіграйте в парах діалог за однією із ситуацій (безпека спіл-
+
+        кування).
+
+        1. вам телефонує незнайома людина й просить сказати, де працюють
+
+        ваші батьки й коли повертаються з роботи додому.
+
+        2. вам написала в інстаграмі незнайома людина про те, що ви виграли
+
+        приз (мобільний телефон) і треба прийти за вказаною адресою, щоб забрати
+
+        його.
+
+        3. Розглянувши комікс, складіть і розіграйте діалог у парах (усно). Вико-
+
+        ристайте по три-чотири репліки до кожного сюжету.
+
+        8'
+      sha256: fab661906e98d00337458423fe49e2017481c149c68f22ef218cdd9924838628
+      source:
+        author: avramenko
+        chunk_id: 6-klas-ukrmova-avramenko-2023_s0007
+        file: 6-klas-ukrmova-avramenko-2023
+        grade: '6'
+        kind: textbook
+        page: 8
+        row_sha256: 348ae03ef66d40ffd9bb6bdcdd70019249522c6963aba3b7e75007ca81397ebb
+        section_id: 28663
+      supports: An introduction is a purposeful exchange; adapt the adult sport-club situation and retain only acquired language.
+    V-105:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-essential/
+      channel: Ukrainian Lessons
+      checked: null
+      id: V-105
+      models:
+        letters: []
+        segment: 0–0.711678
+        words:
+        - W-074
+      url: /audio/a1/sounds-letters-and-hello/hello.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3. Full-file
+        SHA-256 9ad59ddaab7ee8360310eee4d8f9d3784ed71c54e6233be26550ce1943528a0b. Publisher page credit: Anna Ohoiko.'
+    V-117:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-essential/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-117
+      models:
+        letters: []
+        segment: 0–1.278118
+        words:
+        - W-287
+      url: /audio/a1/sounds-letters-and-hello/good-day.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3.
+        Full-file SHA-256 7648d1def9d8e000922a493b83055bef5adf84f018f05299e6320e9d6d8f8e4b. Publisher page credit: Anna Ohoiko.'
+    V-144:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-essential/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-144
+      models:
+        letters: []
+        segment: 0–1.336213
+        words:
+        - W-296
+      url: /audio/a1/sounds-letters-and-hello/my-name.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_mene_zvaty.mp3.
+        Full-file SHA-256 9fbb378ddaa3af615374df96a9272bd25a372396e8113513b11576afc08d3d30. Publisher page credit: Anna Ohoiko.'
+    V-145:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-essential/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-145
+      models:
+        letters: []
+        segment: 0–1.437891
+        words:
+        - W-298
+      url: /audio/a1/sounds-letters-and-hello/ask-name.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3.
+        Full-file SHA-256 430ef142be97b3c4d877dbdc8147ac0657b0a84eb412dadcdcd0453e94097a43. Publisher page credit: Anna Ohoiko.'
+    V-251:
+      audio_source:
+        author: Anna Ohoiko, Ukrainian Lessons
+        url: https://www.ukrainianlessons.com/episode3/
+      channel: Anna Ohoiko, Ukrainian Lessons
+      checked: null
+      id: V-251
+      title: Introducing yourself (episode 3)
+      url: https://www.ukrainianlessons.com/episode3/
+      use: Optional public introduction audio. It does not supply both of the exact paired register models or the exact photo-card
+        prompt.
+    V-256:
+      audio_source:
+        author: School of Ukrainian Language and Culture UCU, Yabluko Elementary
+        url: https://soundcloud.com/ukrainian-school-ucu/37-1
+      channel: School of Ukrainian Language and Culture UCU
+      checked: null
+      id: V-256
+      url: https://soundcloud.com/ukrainian-school-ucu/37-1
+      use: Yabluko Elementary, recording 37, lesson 2, opening exercise. The opening question and reply model adult register.
+        Link to the official player as optional practice.
+plan:
+  entry:
+    activities:
+    - focus: Follow the credited peer greeting, adult greeting, exact adult name question and reply opening, with each matching
+        written line. Take the adult’s role and say the exact name question once. Replay the question to compare. Read the
+        peer question with its own cue.
+      id: a1
+      learner_reads: []
+      placement: inline
+      practice:
+      - guided: true
+        host:
+          kind: video
+          ref: V-105
+      - guided: true
+        host:
+          kind: video
+          ref: V-117
+      - guided: true
+        host:
+          kind: video
+          ref: V-145
+      - guided: true
+        host:
+          kind: video
+          ref: V-144
+      - guided: true
+      targets:
+      - W-074
+      - W-287
+      - W-298
+      - W-296
+      - W-329
+      type: observe
+    - focus: Three written name-question cards need proofreading. The first uses the peer form to address a new instructor.
+        The second addresses a new peer who uses informal address. The third is for an unfamiliar adult at a reception. Choose
+        which complete written question belongs on each card. Reveal which cues required a change and why.
+      id: a2
+      item_kinds:
+      - kind: vocabulary
+        option_records:
+        - W-329
+        - W-298
+        options_from: words
+        target_record: W-298
+      - kind: vocabulary
+        option_records:
+        - W-329
+        - W-298
+        options_from: words
+        target_record: W-329
+      - kind: vocabulary
+        option_records:
+        - W-298
+        - W-329
+        options_from: words
+        target_record: W-298
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-298
+      - W-329
+      type: quiz
+    - focus: On two cards a new peer and an unfamiliar adult have each asked a name question. The situation and both questions
+        are already written. Supply a complete name reply from each card’s new name. Reveal the two finished replies after
+        writing.
+      id: a3
+      item_kinds: []
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-296
+      - W-298
+      - W-329
+      type: translate
+    consolidation:
+    - a2
+    - a3
+    dialogue:
+      evidence:
+      - T-205
+      register: informal
+      setting: Two fictional students are arriving at a language class.
+      situation: Exchange names on meeting a peer for the first time.
+      speakers:
+      - evidence: W-091
+        gender: f
+        name: Ніна
+        role: person asking the first name question
+      - evidence: W-093
+        gender: m
+        name: Іван
+        role: person giving the first reply
+      step: s1
+      target_grammar: One fixed peer name question and the shared name reply. Add the adult contrasting turn in guided practice.
+    inventory:
+      grammar: []
+      vocabulary:
+        core:
+        - evidence: W-329
+          forms: []
+          lemma: Як тебе звати?
+        incidental:
+        - evidence: W-270
+          lemma: звати
+        recycled:
+        - W-074
+        - W-287
+        - W-290
+        - W-296
+        - W-298
+        - W-288
+        - W-326
+        - W-327
+        - W-289
+    job: Choose the written name question for a peer or an unfamiliar adult and write a name reply.
+    kind: teach
+    n: 1
+    practice:
+      patterns: []
+      stress: []
+      vocabulary: core
+    rationale: The formal name question and the start of the reply are already familiar. The social relation determines which
+      name question fits.
+    slug: exchange-names
+    steps:
+    - evidence:
+      - T-205
+      - V-105
+      - V-117
+      - V-144
+      - V-145
+      - V-251
+      - V-256
+      id: s1
+      introduces:
+        grammar: []
+        letters: []
+        vocabulary:
+        - W-329
+      kind: teach
+      needs: []
+      practice:
+      - a1
+      teach: 'Read two complete first meetings with different people. Model Привіт! and Як тебе звати? for a new peer. Model
+        Добрий день! and Як вас звати? for an unfamiliar adult. Use the same opening Мене звати… for the reply. Show the complete
+        written exchange before the independent choice. Offer the exact greeting, adult question and reply opening clips only
+        as optional models. The two credited external resources are available after the worked exchange. Show the familiar
+        morning and evening greetings in meetings at the two times. In the peer meeting, bring back Як справи? and Дуже добре!
+        after the name reply. Practise both exchanges as complete models before the written name replies. End the model with
+        a separate unscored direction to take the adult’s role: say Як вас звати? once, then compare it with the exact recording.
+        Keep the earlier greeting and reply visible for the full spoken turn.'
+      uses:
+        grammar: []
+        vocabulary:
+        - W-074
+        - W-287
+        - W-290
+        - W-296
+        - W-298
+        - W-288
+        - W-326
+        - W-327
+        - W-289
+    title: Exchange names
+    videos:
+    - evidence: V-105
+      use: Play this exact credited model in the named row.
+    - evidence: V-117
+      use: Play this exact credited model in the named row.
+    - evidence: V-144
+      use: Play this exact credited model in the named row.
+    - evidence: V-145
+      use: Play this exact credited model in the named row.
+    - evidence: V-251
+      use: Optional Resources. Hear complete first meetings and name exchanges in Ukrainian Lessons episode 3.
+    - evidence: V-256
+      use: Optional Resources. Hear an adult name question and reply in Yabluko Elementary, recording 37.
+  has_next: true
+  index: 0
+  module:
+    arc_ref:
+      level: a1
+      position: 5
+    level: a1
+    slug: who-am-i
+  path: curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml
+slug: who-am-i
+words:
+  lock: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/_words.yaml
+  records:
+    W-074:
+      entry:
+        entry_id: 310865
+        source: vesum
+      forms:
+      - form: привітові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́тові
+        tags: noun:inanim:m:v_dav
+      - form: привіту
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ту
+        tags: noun:inanim:m:v_dav
+      - form: привіте
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́те
+        tags: noun:inanim:m:v_kly
+      - form: привітові
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: приві́тові
+        tags: noun:inanim:m:v_mis
+      - form: привіту
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: приві́ту
+        tags: noun:inanim:m:v_mis
+      - form: привіті
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ті
+        tags: noun:inanim:m:v_mis
+      - form: привіт
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́т
+        tags: noun:inanim:m:v_naz
+      - form: привітом
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́том
+        tags: noun:inanim:m:v_oru
+      - form: привіту
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ту
+        tags: noun:inanim:m:v_rod
+      - form: привіт
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́т
+        tags: noun:inanim:m:v_zna
+      - form: привітам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́там
+        tags: noun:inanim:p:v_dav
+      - form: привіти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ти
+        tags: noun:inanim:p:v_kly
+      - form: привітах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́тах
+        tags: noun:inanim:p:v_mis
+      - form: привіти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ти
+        tags: noun:inanim:p:v_naz
+      - form: привітами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́тами
+        tags: noun:inanim:p:v_oru
+      - form: привітів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́тів
+        tags: noun:inanim:p:v_rod
+      - form: привіти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ти
+        tags: noun:inanim:p:v_zna
+      gloss_en: hi
+      gloss_source: request_meaning
+      id: W-074
+      lemma: привіт
+      meaning: hi
+      note: Greeting formula learned by ear, informal; ULP S1 lesson 1.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - приві́т
+        - 1
+        row_sha256: 22694ba7d93f20a03805475d093d66ce25b5a1b1cbf0742d8fae5b686eb4ea99
+        source: ulif
+    W-091:
+      entry:
+        entry_id: 239577
+        source: vesum
+      forms:
+      - form: Ніні
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́ні
+        tags: noun:anim:f:v_dav:prop:fname
+      - form: Ніно
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́но
+        tags: noun:anim:f:v_kly:prop:fname
+      - form: Ніні
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́ні
+        tags: noun:anim:f:v_mis:prop:fname
+      - form: Ніна
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́на
+        tags: noun:anim:f:v_naz:prop:fname
+      - form: Ніною
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́ною
+        tags: noun:anim:f:v_oru:prop:fname
+      - form: Ніни
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́ни
+        tags: noun:anim:f:v_rod:prop:fname
+      - form: Ніну
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́ну
+        tags: noun:anim:f:v_zna:prop:fname
+      - form: Нінам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́нам
+        tags: noun:anim:p:v_dav:prop:fname
+      - form: Ніни
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́ни
+        tags: noun:anim:p:v_kly:prop:fname
+      - form: Нінах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́нах
+        tags: noun:anim:p:v_mis:prop:fname
+      - form: Ніни
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́ни
+        tags: noun:anim:p:v_naz:prop:fname
+      - form: Нінами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́нами
+        tags: noun:anim:p:v_oru:prop:fname
+      - form: Нін
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: Нін
+        tags: noun:anim:p:v_rod:prop:fname
+      - form: Нін
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: Нін
+        tags: noun:anim:p:v_zna:prop:fname
+      gloss_en: Nina
+      gloss_source: request_meaning
+      id: W-091
+      lemma: Ніна
+      meaning: Nina
+      note: 'Decodable personal name from primer reading page 60 (chunk 1-klas-bukvar-zaharijchuk-2025-1_s0058); taught letters
+        only. English name checked with Sources translate_en_uk: balla_en_uk row 43984; VESUM entry 239577; ULIF entry 137993
+        confirms feminine personal-name identity.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - Ні́на
+        - 1
+        row_sha256: 70a7cd630aab83eba54aa1e58508f889f58af8925adad21a2a9703f348eb0cae
+        source: ulif
+    W-093:
+      entry:
+        entry_id: 151545
+        source: vesum
+      forms:
+      - form: Іванові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́нові
+        tags: noun:anim:m:v_dav:prop:fname
+      - form: Івану
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́ну
+        tags: noun:anim:m:v_dav:prop:fname
+      - form: Іване
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́не
+        tags: noun:anim:m:v_kly:prop:fname
+      - form: Іванові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́нові
+        tags: noun:anim:m:v_mis:prop:fname
+      - form: Івану
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: Іва́ну
+        tags: noun:anim:m:v_mis:prop:fname
+      - form: Івані
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́ні
+        tags: noun:anim:m:v_mis:prop:fname
+      - form: Іван
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́н
+        tags: noun:anim:m:v_naz:prop:fname
+      - form: Іваном
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́ном
+        tags: noun:anim:m:v_oru:prop:fname
+      - form: Івана
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́на
+        tags: noun:anim:m:v_rod:prop:fname
+      - form: Івана
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́на
+        tags: noun:anim:m:v_zna:prop:fname
+      - form: Іванам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́нам
+        tags: noun:anim:p:v_dav:prop:fname
+      - form: Івани
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́ни
+        tags: noun:anim:p:v_kly:prop:fname
+      - form: Іванах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́нах
+        tags: noun:anim:p:v_mis:prop:fname
+      - form: Івани
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́ни
+        tags: noun:anim:p:v_naz:prop:fname
+      - form: Іванами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́нами
+        tags: noun:anim:p:v_oru:prop:fname
+      - form: Іванів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́нів
+        tags: noun:anim:p:v_rod:prop:fname
+      - form: Іванів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́нів
+        tags: noun:anim:p:v_zna:prop:fname
+      gloss_en: Ivan
+      gloss_ref:
+        id: 591
+        row_sha256: b94c4290fb515ea6a5da9a811743ccab15a9ac182a87304b30cfb1568dc03aee
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-093
+      lemma: Іван
+      note: Decodable personal name from primer reading page 60 (chunk 1-klas-bukvar-zaharijchuk-2025-1_s0058); taught letters
+        only.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - Іва́н
+        - 1
+        row_sha256: c48e63c0b0a22ba582f16533d6e38c4b9257681490fc51258517edb49bfc1055
+        source: ulif
+    W-270:
+      cefr:
+        level: A1
+        row_id: 4208
+        row_sha256: 22c413617edfd3ca05d61ba43f30d074b02035b9ad424b720029d8dcf8a078c7
+        source: puls
+      entry:
+        entry_id: 141291
+        source: vesum
+      forms:
+      - form: зватимем
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зва́тимем
+        tags: verb:imperf:futr:p:1
+      - form: зватимемо
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зва́тимемо
+        tags: verb:imperf:futr:p:1
+      - form: зватимете
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зва́тимете
+        tags: verb:imperf:futr:p:2
+      - form: зватимуть
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зва́тимуть
+        tags: verb:imperf:futr:p:3
+      - form: зватиму
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зва́тиму
+        tags: verb:imperf:futr:s:1
+      - form: зватимеш
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зва́тимеш
+        tags: verb:imperf:futr:s:2
+      - form: зватиме
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зва́тиме
+        tags: verb:imperf:futr:s:3
+      - form: звано
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зва́но
+        tags: verb:imperf:impers
+      - form: звім
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: звім
+        tags: verb:imperf:impr:p:1
+      - form: звімо
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зві́мо
+        tags: verb:imperf:impr:p:1
+      - form: зовім
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зові́м
+        tags: verb:imperf:impr:p:1
+      - form: зовімо
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зові́мо
+        tags: verb:imperf:impr:p:1
+      - form: звіть
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: звіть
+        tags: verb:imperf:impr:p:2
+      - form: зовіть
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зові́ть
+        tags: verb:imperf:impr:p:2
+      - form: звіте
+        learner: false
+        markers: []
+        stress_source: trie
+        stressed: зві́те
+        tags: verb:imperf:impr:p:2:long
+      - form: зовіте
+        learner: false
+        markers: []
+        stress_source: pending
+        tags: verb:imperf:impr:p:2:long
+      - form: зви
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: зви
+        tags: verb:imperf:impr:s:2
+      - form: зови
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зови́
+        tags: verb:imperf:impr:s:2
+      - form: звати
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зва́ти
+        tags: verb:imperf:inf
+      - form: звать
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: звать
+        tags: verb:imperf:inf:short
+      - form: звала
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зва́ла
+        tags: verb:imperf:past:f
+      - form: звав
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: звав
+        tags: verb:imperf:past:m
+      - form: звало
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зва́ло
+        tags: verb:imperf:past:n
+      - form: звали
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зва́ли
+        tags: verb:imperf:past:p
+      - form: звемо
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: звемо́
+        tags: verb:imperf:pres:p:1
+      - form: зовемо
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зовемо́
+        tags: verb:imperf:pres:p:1
+      - form: звем
+        learner: false
+        markers:
+        - marker: subst
+          marker_class: nonstandard
+          origin: tag
+        stress_source: none
+        stressed: звем
+        tags: verb:imperf:pres:p:1:subst
+      - form: зовем
+        learner: false
+        markers:
+        - marker: subst
+          marker_class: nonstandard
+          origin: tag
+        stress_source: trie
+        stressed: зове́м
+        tags: verb:imperf:pres:p:1:subst
+      - form: звете
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: звете́
+        tags: verb:imperf:pres:p:2
+      - form: зовете
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зовете́
+        tags: verb:imperf:pres:p:2
+      - form: звуть
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: звуть
+        tags: verb:imperf:pres:p:3
+      - form: зовуть
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зову́ть
+        tags: verb:imperf:pres:p:3
+      - form: зовуть
+        learner: false
+        markers:
+        - marker: bad
+          marker_class: invalid
+          origin: tag
+        stress_source: ulif
+        stressed: зову́ть
+        tags: verb:imperf:pres:p:3:bad
+      - form: зву
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: зву
+        tags: verb:imperf:pres:s:1
+      - form: зову
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зову́
+        tags: verb:imperf:pres:s:1
+      - form: звеш
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: звеш
+        tags: verb:imperf:pres:s:2
+      - form: зовеш
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зове́ш
+        tags: verb:imperf:pres:s:2
+      - form: зве
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: зве
+        tags: verb:imperf:pres:s:3
+      - form: зове
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: зове́
+        tags: verb:imperf:pres:s:3
+      gloss_en: to call
+      gloss_ref:
+        id: 5225
+        row_sha256: 54670b1dc5703774ae4ff964333da923c6ebc059b40bc947c14140ffa95a3254
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-270
+      lemma: звати
+      meaning: to call
+      note: 'Fixed formula constituent for pilot #8425; not introduced independently into learner state.'
+      pos: verb
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - зва́ти
+        - 1
+        row_sha256: de4a0742e1c935307e746483dfca44d7d6a83b6488135fca01413da4851c01ac
+        source: ulif
+    W-287:
+      definition_sha256: c8b4c3ef83161c43c860cc91e8fd4285881f5b827fd62abed716b144ca854248
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-287
+        method: formula_row.v1
+      gloss_en: hello
+      gloss_ref:
+        atom_index: 0
+        id: 27796
+        row_sha256: e259216b1c8ef76eec2c774b19007c3fb51f88c0295f3d28afe80a0a675f6ff5
+        span: hello
+        span_index: 0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-287
+      kind: formula
+      note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld
+        in pilot-r6-unresolved-formulas.yaml.
+      parts:
+      - form: Добрий
+        word: W-075
+      - form: день
+        word: W-076
+      text: Добрий день!
+    W-288:
+      definition_sha256: 9b09d59d3cbee1b5df5e2cf7fc1f28ffef4de63a1c197b2cdf5f7cecc417b285
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-288
+        method: formula_row.v1
+      gloss_en: good morning
+      gloss_ref:
+        atom_index: 0
+        id: 28779
+        row_sha256: 0dcab0fd51f8ee105803776af68cfb036869e0626c326525c218a0dab70218d1
+        span: good morning
+        span_index: 0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-288
+      kind: formula
+      note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld
+        in pilot-r6-unresolved-formulas.yaml.
+      parts:
+      - form: Доброго
+        word: W-075
+      - form: ранку
+        word: W-237
+      text: Доброго ранку!
+    W-289:
+      definition_sha256: 101324c517491645b04f95c564d05a178f3516faac54179b5729672cd15969de
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-289
+        method: formula_row.v1
+      gloss_en: good evening
+      gloss_ref:
+        atom_index: 0
+        id: 28348
+        row_sha256: f86aa4dd0105d4c3f1ab40a54141981739181c07c7c6f08d50367e5361719756
+        span: good evening
+        span_index: 0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-289
+      kind: formula
+      note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld
+        in pilot-r6-unresolved-formulas.yaml.
+      parts:
+      - form: Добрий
+        word: W-075
+      - form: вечір
+        word: W-200
+      text: Добрий вечір!
+    W-290:
+      definition_sha256: 6f02951da3098130e07d82ec25a88484a2290b72a6ceb67e527ae6f93c96c27e
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-290
+        method: formula_row.v1
+      gloss_en: goodbye
+      gloss_ref:
+        atom_index: 0
+        id: 27794
+        row_sha256: 9f051af7fefcb0c1a452896c627d25d22f9f7e294f0502f86ded18d07cb7be30
+        span: goodbye
+        span_index: 0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-290
+      kind: formula
+      note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld
+        in pilot-r6-unresolved-formulas.yaml.
+      parts:
+      - form: До
+        word: W-026
+      - form: побачення
+        word: W-269
+      text: До побачення!
+    W-296:
+      definition_sha256: 70f7e7e86d74014c6b7a6c0117c814bf8fd9fad74a4a78c259aac9e8d52c370e
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-296
+        method: formula_row.v1
+      gloss_en: my name is
+      gloss_ref:
+        atom_index: 0
+        id: 25195
+        row_sha256: 9304bab09b4010512888498b1516a5244917d3980dcd36c53e86c28eb0702a7d
+        span: my name is
+        span_index: 0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-296
+      kind: formula
+      note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld
+        in pilot-r6-unresolved-formulas.yaml.
+      parts:
+      - form: Мене
+        word: W-001
+      - form: звати
+        word: W-270
+      text: Мене звати...
+    W-298:
+      definition_sha256: d1447791d803c3908bea711a610956653e362b4f76aff151cedb220a458002f3
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-298
+        method: formula_row.v1
+      gloss_en: what's your name?
+      gloss_ref:
+        evidence_id: textbook:6-klas-ukrmova-avramenko-2023_s0007
+        receipt_sha256: 0db731b4628943f88011ab9edb2a7bdf15df694da8147d17c1fcbd86383e7e6c
+        row_sha256: 348ae03ef66d40ffd9bb6bdcdd70019249522c6963aba3b7e75007ca81397ebb
+        span: what's your name?
+      gloss_source: textbook
+      id: W-298
+      kind: formula
+      note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld
+        in pilot-r6-unresolved-formulas.yaml.
+      parts:
+      - form: Як
+        word: W-279
+      - form: вас
+        word: W-007
+      - form: звати
+        word: W-270
+      text: Як вас звати?
+    W-326:
+      definition_sha256: 318cd5aaaab2fc749a69259ed7da465333000308e477f95fc1672cef7ef1d30e
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-326
+        method: formula_row.v1
+      gloss_en: How are you?
+      gloss_ref:
+        evidence_id: textbook:6-klas-ukrmova-litvinova-2023_s0226
+        receipt_sha256: 828739cc0536b50a31989de98b05b67e52b8e4f5513537479b5c95269a27ff6e
+        row_sha256: 88c54ddf8feb79867867e0b043cd493013252d71a17a0c25fc212790b3c3054d
+        span: How are you?
+      gloss_source: textbook
+      id: W-326
+      kind: formula
+      note: Fixed spoken check-in.
+      parts:
+      - form: Як
+        word: W-279
+      - form: справи
+        word: W-322
+      text: Як справи?
+    W-327:
+      definition_sha256: dd6b0c0ef9e4511d0276543f80549f0d9161dda4430c4fcb3fd09991a62f2b69
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-327
+        method: formula_row.v1
+      gloss_en: Very well
+      gloss_ref:
+        evidence_id: textbook:6-klas-tekhnolohiyi-bilenko-2023_s0237
+        receipt_sha256: 454cb6ba2072a81944e41f7d495c6dc394c65dfcde96518c8fd155275a67c6c8
+        row_sha256: 33e546ff919eeaf0a15454eb9af13134d1120cf31395d8d789dce3872bacc469
+        span: Very well
+      gloss_source: textbook
+      id: W-327
+      kind: formula
+      note: Fixed spoken reply to the check-in.
+      parts:
+      - form: Дуже
+        word: W-276
+      - form: добре
+        word: W-236
+      text: Дуже добре!
+    W-329:
+      definition_sha256: fd412713dbc1a3ba4a99b7f4d5c5f38f51fd4657994b16f01486a14667e4877d
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-329
+        method: formula_row.v1
+      gloss_en: what's your name?
+      gloss_ref:
+        evidence_id: textbook:6-klas-ukrmova-avramenko-2023_s0007
+        receipt_sha256: 0db731b4628943f88011ab9edb2a7bdf15df694da8147d17c1fcbd86383e7e6c
+        row_sha256: 348ae03ef66d40ffd9bb6bdcdd70019249522c6963aba3b7e75007ca81397ebb
+        span: what's your name?
+      gloss_source: textbook
+      id: W-329
+      kind: formula
+      note: Fixed informal name question. Ukrainian Lessons Podcast season 1, episode 3.
+      parts:
+      - form: Як
+        word: W-279
+      - form: тебе
+        word: W-002
+      - form: звати
+        word: W-270
+      text: Як тебе звати?

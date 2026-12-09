@@ -188,7 +188,9 @@
       "is_checkpoint": false,
       "est_lessons": 4,
       "lessons": 4,
-      "built_lessons": [],
+      "built_lessons": [
+        1
+      ],
       "lesson_numbers": [
         1,
         2,
