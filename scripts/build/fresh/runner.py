@@ -1775,6 +1775,7 @@ def run_lesson(
                 5,
                 assembled.reason or "assembly_failed",
                 assembled.layer or "engine",
+                code=assembled.code,
                 step=assembled.step,
                 activity=assembled.activity,
                 token=assembled.token,

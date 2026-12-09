@@ -2840,13 +2840,16 @@ def test_assembly_rechecks_owned_excerpt_course_caps_for_reused_drafts(tmp_path,
 
 def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
     """Defect class: a practice model printed beside its clip before the learner checks, or a practice clip
-    that is not a cited, credited, locally served pack audio record (synthetic, uncited or unattributed audio).
+    that is not a cited, credited, locally served pack audio record (synthetic, uncited or unattributed audio);
+    a planned one-row practice that no draft can satisfy, or a plan/draft row-count mismatch reported as a
+    terminal pack failure instead of a writer retry naming the activity and both counts.
     """
     from copy import deepcopy
     from types import SimpleNamespace
 
     from scripts.build.fresh import assemble
-    from scripts.build.fresh.record_choices import ChoiceError, materialize_activities
+    from scripts.build.fresh.draft_schema import activity_definitions
+    from scripts.build.fresh.record_choices import ChoiceError, PracticeCountMismatch, materialize_activities
 
     word = make_word_record(1, "мама")
     words = make_words_store(words=[word])
@@ -2938,10 +2941,46 @@ def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
     assert refusal(lambda lesson, pack, draft: pack["videos"][0].update(url="/audio/a1/missing.mp3")) == (
         "choice_clip_file_unavailable"
     )
-    assert refusal(lambda lesson, pack, draft: draft["activities"][0]["examples"].append("а")) == (
-        "practice_count_mismatch"
-    )
     assert refusal(lambda lesson, pack, draft: lesson["activities"][0].update(type="quiz")) == "practice_not_admitted"
+
+    # A plan/draft row-count disagreement is the writer's to fix (a retry), never a terminal pack failure,
+    # and it names the activity and both counts.
+    extra = deepcopy(draft)
+    extra["activities"][0]["examples"].append("а")
+    with pytest.raises(PracticeCountMismatch) as mismatch:
+        materialize_activities(extra, plan["lessons"][0], pack, words, repo_root=tmp_path)
+    assert (str(mismatch.value), mismatch.value.layer) == ("practice_count_mismatch", "writer")
+    assert (mismatch.value.activity, mismatch.value.planned, mismatch.value.drafted) == ("a1", 2, 3)
+    with pytest.raises(AssemblerError) as assembled:
+        render(extra, plan, pack)
+    assert (assembled.value.code, assembled.value.layer) == ("practice_count_mismatch", "writer")
+    assert assembled.value.__cause__ is not None
+    assert (assembled.value.__cause__.activity, assembled.value.__cause__.planned, assembled.value.__cause__.drafted) == (
+        "a1", 2, 3
+    )
+    # The Check 5 gate row keeps the stable code and the activity, not the check number.
+    gate_draft = deepcopy(extra)
+    del gate_draft["inputs"]["adapt_sha256"]
+    gate = check_5_assembly(
+        gate_draft, plan, pack, words, "a1", "sample-slug", 1, repo_root=tmp_path,
+        ear_only_words=frozenset({"W-1"}), adapt_letters=frozenset({"а"}),
+    )
+    assert (gate.passed, gate.check, gate.code, gate.layer, gate.activity) == (
+        False, 5, "practice_count_mismatch", "writer", "a1"
+    )
+
+    # One planned guided row binds exactly one example: the draft schema, the assembler and the page agree.
+    one_row = deepcopy(guided)
+    del one_row["lessons"][0]["activities"][0]["practice"][1]
+    single = deepcopy(draft)
+    single["activities"][0]["examples"] = ["А а"]
+    jsonschema.validate({"type": "observe", **single["activities"][0]}, activity_definitions("a1")["observe"])
+    single_result = render(single, one_row, pack)
+    assert single_result.passed, single_result.to_dict()
+    single_observe = next(line for line in single_result.artifacts["mdx"].splitlines() if line.startswith("<Observe "))
+    assert json.loads(re.search(r"practice=\{JSON\.parse\(`(.*?)`\)\}", single_observe).group(1)) == [
+        {**practice[0], "guided": True}
+    ]
 
 
 def test_numeric_options_share_declared_drill_range():
