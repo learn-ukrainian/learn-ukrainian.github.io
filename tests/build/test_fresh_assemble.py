@@ -2842,14 +2842,21 @@ def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
     """Defect class: a practice model printed beside its clip before the learner checks, or a practice clip
     that is not a cited, credited, locally served pack audio record (synthetic, uncited or unattributed audio);
     a planned one-row practice that no draft can satisfy, or a plan/draft row-count mismatch reported as a
-    terminal pack failure instead of a writer retry naming the activity and both counts.
+    terminal pack failure instead of a writer retry naming the activity and both counts; an after-Check
+    comparison clip that plays before Check, binds to a hosted row or to a clip that does not say the row's
+    model, or whose binding error is reported as a pack failure.
     """
     from copy import deepcopy
     from types import SimpleNamespace
 
     from scripts.build.fresh import assemble
     from scripts.build.fresh.draft_schema import activity_definitions
-    from scripts.build.fresh.record_choices import ChoiceError, PracticeCountMismatch, materialize_activities
+    from scripts.build.fresh.record_choices import (
+        ChoiceError,
+        PracticeCompareError,
+        PracticeCountMismatch,
+        materialize_activities,
+    )
 
     word = make_word_record(1, "мама")
     words = make_words_store(words=[word])
@@ -2981,6 +2988,41 @@ def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
     assert json.loads(re.search(r"practice=\{JSON\.parse\(`(.*?)`\)\}", single_observe).group(1)) == [
         {**practice[0], "guided": True}
     ]
+
+    # A hostless row may bind the cited clip that says its model, for comparison after Check only (#8397, L1.6 a4).
+    compare = deepcopy(draft)
+    compare["activities"][0]["compare"] = [None, "V-1"]
+    jsonschema.validate({"type": "observe", **compare["activities"][0]}, activity_definitions("a1")["observe"])
+    compare_result = render(compare, plan, pack)
+    assert compare_result.passed, compare_result.to_dict()
+    compare_observe = next(line for line in compare_result.artifacts["mdx"].splitlines() if line.startswith("<Observe "))
+    assert "compare=" not in compare_observe
+    assert json.loads(re.search(r"practice=\{JSON\.parse\(`(.*?)`\)\}", compare_observe).group(1)) == [
+        practice[0],
+        {**practice[0], "afterCheck": True},
+    ]
+
+    # Every compare binding error is the writer's to fix (a retry), never a terminal pack failure.
+    def compare_refusal(value, examples=None, lesson=None):
+        draft_copy = deepcopy(draft)
+        draft_copy["activities"][0]["compare"] = value
+        if examples is not None:
+            draft_copy["activities"][0]["examples"] = examples
+        with pytest.raises(PracticeCompareError) as error:
+            materialize_activities(draft_copy, lesson or plan["lessons"][0], pack, words, repo_root=tmp_path)
+        assert error.value.layer == "writer"
+        return error.value.code, error.value.row
+
+    assert compare_refusal(["V-1", None]) == ("practice_compare_not_admitted", 0)
+    assert compare_refusal([None]) == ("practice_compare_count_mismatch", None)
+    assert compare_refusal([None, "V-9"]) == ("practice_compare_not_cited", 1)
+    assert compare_refusal([None, "V-1"], examples=["А а", "ма"]) == ("practice_compare_model_mismatch", 1)
+    assert compare_refusal([None, "V-1"], lesson=plain["lessons"][0]) == ("practice_compare_not_admitted", None)
+    unmodeled = deepcopy(compare)
+    unmodeled["activities"][0]["examples"] = ["А а", "ма"]
+    with pytest.raises(AssemblerError) as compare_assembled:
+        render(unmodeled, plan, pack)
+    assert (compare_assembled.value.code, compare_assembled.value.layer) == ("practice_compare_model_mismatch", "writer")
 
 
 def test_numeric_options_share_declared_drill_range():
