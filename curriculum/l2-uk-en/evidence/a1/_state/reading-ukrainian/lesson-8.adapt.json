@@ -41,8 +41,7 @@
     "grammar": []
   },
   "files": {
-    "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md": "e17e5632803ac56eafc1dbf4faff0fea7212bea32c48f18a2167f129f4723ee7",
-    "curriculum/l2-uk-en/a1-v1/reading-ukrainian/activities.yaml": "85d205aa217ad9783f79566803944a66ca6255ff461d508a2de16747e28d03f9"
+    "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md": "e17e5632803ac56eafc1dbf4faff0fea7212bea32c48f18a2167f129f4723ee7"
   },
   "blocks": [
     {
@@ -52,59 +51,13 @@
         "step": "s1"
       },
       "lines": [
-        33,
-        72
+        129,
+        133
       ]
-    },
-    {
-      "id": "P2-L8-B2",
-      "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md",
-      "target": {
-        "step": "s2"
-      },
-      "lines": [
-        208,
-        248
-      ]
-    },
-    {
-      "id": "P2-L8-B3",
-      "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-1",
-        "n": 2
-      }
-    },
-    {
-      "id": "P2-L8-B4",
-      "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-1",
-        "n": 3
-      }
-    },
-    {
-      "id": "P2-L8-B5",
-      "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "n": 1
-      }
     }
   ],
   "fixes": {
-    "P2-D1": "Use only previously acquired letters and labels in the recap.",
-    "P2-D2": "Assess hearing and decoding. Avoid rules about consonant boundaries in unfamiliar words.",
-    "P2-D3": "Give four inline five-item sets and the closing read-write-and-read-aloud task, with existing models for checks.",
-    "audio-dependence": "Use the six locked beats items with the same neutral cue and four choices for every audio player. Treat credits as citations and let learners hear the recording before committing to a count. In the five writing rows, keep the bound players in place and the five model spellings behind Check. All five rows are unlabelled dictation. Play each bound recording before writing, then use Check to compare letters. The exact hidden notebook model order is [\"хліб\", \"весна\", \"дощ\", \"телефон\", \"молоко\"]. The exact hidden own-voice model order is [\"це\", \"ручка\", \"кава\", \"весна\", \"молоко\"]."
+    "P2-D1": "Use the legacy reading routine with the approved printed name exchange and prior label models. Keep the six printed syllable questions and five print-meaning checks answerable from their text. Use exact recordings only after or alongside the separate unscored practice.",
+    "P2-D2": "Use the approved order, recorded hosts and exact writing and reading comparisons. Include every planned row. Offer hearing and imitation as guided practice and keep every scored answer available from print."
   }
 }

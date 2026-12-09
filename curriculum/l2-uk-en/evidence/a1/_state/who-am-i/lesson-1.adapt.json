@@ -44,8 +44,7 @@
     "grammar": []
   },
   "files": {
-    "curriculum/l2-uk-en/a1-v1/who-am-i/module.md": "88fab706b85edb51fe38ac539f7ba7f5ae0e0b6e2cffe1d70c0cd07a3c51bbfe",
-    "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml": "81a98293a69d1fc735000e687f462022d0e171ffe76894e8a6f498f9272b835a"
+    "curriculum/l2-uk-en/a1-v1/who-am-i/module.md": "88fab706b85edb51fe38ac539f7ba7f5ae0e0b6e2cffe1d70c0cd07a3c51bbfe"
   },
   "blocks": [
     {
@@ -54,190 +53,14 @@
         "step": "s1"
       },
       "lines": [
-        35,
-        85
-      ],
-      "id": "P5-L1-B1"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/module.md",
-      "target": {
-        "activity": "a4"
-      },
-      "lines": [
-        110,
-        140
+        124,
+        128
       ],
       "id": "P5-L1-B2"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-1",
-        "field": "items",
-        "n": 1
-      },
-      "id": "P5-L1-B3"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-1",
-        "field": "items",
-        "n": 2
-      },
-      "id": "P5-L1-B4"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-1",
-        "field": "items",
-        "n": 3
-      },
-      "id": "P5-L1-B5"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-1",
-        "field": "items",
-        "n": 4
-      },
-      "id": "P5-L1-B6"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "items",
-        "n": 1
-      },
-      "id": "P5-L1-B7"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "items",
-        "n": 2
-      },
-      "id": "P5-L1-B8"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "items",
-        "n": 3
-      },
-      "id": "P5-L1-B9"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "items",
-        "n": 4
-      },
-      "id": "P5-L1-B10"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "items",
-        "n": 5
-      },
-      "id": "P5-L1-B11"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        219,
-        225
-      ],
-      "id": "P5-L1-B12"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        226,
-        232
-      ],
-      "id": "P5-L1-B13"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        233,
-        239
-      ],
-      "id": "P5-L1-B14"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        240,
-        246
-      ],
-      "id": "P5-L1-B15"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        247,
-        253
-      ],
-      "id": "P5-L1-B16"
     }
   ],
   "fixes": {
-    "P5-D1": "Use English situation cues. Teach just the name question and answer here.",
-    "P5-D4": "Mark each scene as a peer or an unfamiliar adult before the learner hears or selects the question. Accept every worked reply that fits the scene.",
-    "D6": "Use four exact credited standalone guided rows, two register matches, two guided name turns, and one optional publisher pointer for the parallel recordings.",
-    "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Do not give away register, identity, occupation or origin in the direction beside a scored clip. A role cue can guide a learner's own spoken answer after the recorded example."
+    "P5-D1": "Use the legacy greeting, question and reply order for two complete written encounters, one with a peer and one with an unfamiliar adult. Use the same reply opening in both, with a specific supplied name.",
+    "P5-D2": "Follow the approved four guided model rows, three written proofreading cards and two complete reply prompts. Identify who is being addressed on each card before the learner chooses. Give the exact credited audio as optional support only."
   }
 }

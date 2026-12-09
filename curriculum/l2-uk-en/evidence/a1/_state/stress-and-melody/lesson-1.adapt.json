@@ -44,8 +44,7 @@
     "grammar": []
   },
   "files": {
-    "curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md": "0b6d381b2b76693f217aa5951b30d7c52601b05faa182500197248c005cd759a",
-    "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml": "5d46ba4d6ad1dea74acc99fdfcf00dd510bd6c83d2933f65a047e15a8e66bb28"
+    "curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md": "0b6d381b2b76693f217aa5951b30d7c52601b05faa182500197248c005cd759a"
   },
   "blocks": [
     {
@@ -54,133 +53,15 @@
         "step": "s1"
       },
       "lines": [
-        32,
-        83
+        41,
+        45
       ],
       "id": "P4-L1-B1"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        236,
-        251
-      ],
-      "id": "P4-L1-B2"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-1",
-        "field": "items",
-        "n": 1
-      },
-      "id": "P4-L1-B3"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-1",
-        "field": "items",
-        "n": 2
-      },
-      "id": "P4-L1-B4"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-1",
-        "field": "items",
-        "n": 3
-      },
-      "id": "P4-L1-B5"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-1",
-        "field": "items",
-        "n": 4
-      },
-      "id": "P4-L1-B6"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "field": "items",
-        "n": 1
-      },
-      "id": "P4-L1-B7"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "field": "items",
-        "n": 2
-      },
-      "id": "P4-L1-B8"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        248,
-        253
-      ],
-      "id": "P4-L1-B9"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        254,
-        259
-      ],
-      "id": "P4-L1-B10"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml",
-      "target": {
-        "activity": "a4"
-      },
-      "lines": [
-        260,
-        265
-      ],
-      "id": "P4-L1-B11"
     }
   ],
   "fixes": {
-    "P4-D1": "Open with familiar credited audio. Ask which beat is strongest before revealing its written mark. Keep number learning and sentence melody outside this cut.",
-    "P4-D2": "Describe stress as prominence on one syllable. Pair each meaning of the worked homograph with its verified written stress. Give the related publisher pointer in the single optional, unscored row and make no matched-recording claim.",
-    "P4-D3": "Match four familiar cards to distinct meanings. Mark stress in four guided hear-and-mark rows before revealing checked cards. Exclude the legacy final-stress question with multiple answers.",
-    "D6": "Use four guided tap rows, four guided listening and writing rows, four guided hear-and-mark rows and one optional pointer. Put the mark after the model in the worked sequence.",
-    "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Use a uniform sufficient number range for beat choices. Match the credits and clip lengths of different contour or stress answers in each pool. Use the same words for a statement and question when testing their contour."
+    "P4-D1": "Adapt the three-step printed stress routine to the four exact marked models in the promoted plan. Work the food label from marked print to an unmarked card and restore its mark in Check.",
+    "P4-D2": "Use the planned four guided model rows, four written syllable-number questions and three written picture labels. Keep the four scored items entirely answerable from printed teaching, with no playback in the quiz.",
+    "P4-D3": "Keep the earlier marked models available. Use ordinary spelling for the written labels and restore the reading stress marks in Check. Keep all credited listening and echoing optional."
   }
 }

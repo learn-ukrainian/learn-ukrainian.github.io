@@ -44,8 +44,7 @@
     "grammar": []
   },
   "files": {
-    "curriculum/l2-uk-en/a1-v1/my-family/module.md": "6698d84d640d4d7784110d9f995d3c2d7d6f392665c4ce8b7925d780fd9faf33",
-    "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml": "c3795b9cd1db6c601fd72fd164bd4363bd350baf498a7c263364cf1ac9b14050"
+    "curriculum/l2-uk-en/a1-v1/my-family/module.md": "6698d84d640d4d7784110d9f995d3c2d7d6f392665c4ce8b7925d780fd9faf33"
   },
   "blocks": [
     {
@@ -54,158 +53,14 @@
         "step": "s1"
       },
       "lines": [
-        46,
-        78
-      ],
-      "id": "P6-L1-B1"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/my-family/module.md",
-      "target": {
-        "activity": "a4"
-      },
-      "lines": [
-        85,
-        118
+        87,
+        88
       ],
       "id": "P6-L1-B2"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "pairs",
-        "n": 1
-      },
-      "id": "P6-L1-B3"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "pairs",
-        "n": 2
-      },
-      "id": "P6-L1-B4"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "pairs",
-        "n": 3
-      },
-      "id": "P6-L1-B5"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "pairs",
-        "n": 4
-      },
-      "id": "P6-L1-B6"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "pairs",
-        "n": 5
-      },
-      "id": "P6-L1-B7"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "pairs",
-        "n": 6
-      },
-      "id": "P6-L1-B8"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "pairs",
-        "n": 7
-      },
-      "id": "P6-L1-B9"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "pairs",
-        "n": 8
-      },
-      "id": "P6-L1-B10"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        352,
-        358
-      ],
-      "id": "P6-L1-B11"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        359,
-        365
-      ],
-      "id": "P6-L1-B12"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        366,
-        372
-      ],
-      "id": "P6-L1-B13"
     }
   ],
   "fixes": {
-    "P6-D1": "Open with one photo task and save sibling counts and the longer possession patterns for their slots.",
-    "P6-D2": "Allow overlapping family glosses. Place the recording credit beside each exact family-label clip. Keep the full exact exchange optional, with a related credited publisher link.",
-    "P6-D3": "Use a short English direction beside the Ukrainian question.",
-    "P6-D4": "Model four turns, then give the learner a supported reply and a person of their choice.",
-    "D6": "Use four guided audio-backed labels, four guided listen-and-write labels for a second photo, two captions and one optional publisher pointer. The learner can use fictional portraits.",
-    "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Balance family labels, possessive answers and short yes/no responses across the credited sources. Keep personal photos and visible labels for guided practice with their comparison after the attempt."
+    "P6-D1": "Adapt the family photo as the picture cue for the seven approved labels. Model the two familiar parent words and the five new labels in print. Give each child label its own distinct cue and use the family term only as a heading.",
+    "P6-D2": "Keep the four credited model performances optional. Match the seven printed labels to clear English picture cues, then have the learner write the two new photo labels before Check. Keep possessive caption work for the next lesson."
   }
 }

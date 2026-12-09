@@ -29,94 +29,23 @@
     "grammar": []
   },
   "files": {
-    "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md": "e17e5632803ac56eafc1dbf4faff0fea7212bea32c48f18a2167f129f4723ee7",
-    "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml": "eecf652a468979301424fcf82f8f2177c88e4c2b4ed6ecd1a718e8e267022de0",
-    "curriculum/l2-uk-en/a1-v1/reading-ukrainian/activities.yaml": "85d205aa217ad9783f79566803944a66ca6255ff461d508a2de16747e28d03f9"
+    "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md": "e17e5632803ac56eafc1dbf4faff0fea7212bea32c48f18a2167f129f4723ee7"
   },
   "blocks": [
     {
       "id": "P2-L4-B1",
       "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md",
       "target": {
-        "step": "s1"
-      },
-      "lines": [
-        129,
-        145
-      ]
-    },
-    {
-      "id": "P2-L4-B2",
-      "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md",
-      "target": {
         "step": "s2"
       },
       "lines": [
         129,
-        145
+        133
       ]
-    },
-    {
-      "id": "P2-L4-B3",
-      "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md",
-      "target": {
-        "activity": "a4"
-      },
-      "lines": [
-        208,
-        229
-      ]
-    },
-    {
-      "id": "P2-L4-B4",
-      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "n": 4
-      }
-    },
-    {
-      "id": "P2-L4-B5",
-      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "n": 5
-      }
-    },
-    {
-      "id": "P2-L4-B6",
-      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "n": 26
-      }
-    },
-    {
-      "id": "P2-L4-B7",
-      "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "item": {
-        "activity": "act-3",
-        "n": 1
-      }
     }
   ],
   "fixes": {
-    "P2-D1": "Print only acquired letters at each step. Leave untaught examples, vocabulary and answer text out.",
-    "P2-D2": "Keep joined-sound statements specific to the prepared examples. Defer any prefix-boundary claim until supported and taught.",
-    "P2-D3": "Play audio first. Give five items in each workbook set, five notebook prompts with available on-page model answers, and five speaking prompts with playback comparison.",
-    "D12": " Start each scored letter question with neutral wording. Use the same three alternatives and the mixed clip order declared in the plan. Learners can play Activities controls before choosing. Give no response keys beside numbered notebook or voice prompts; place the comparison after the attempt.",
-    "audio-dependence": "Keep the clip next to its prompt and put every comparison form only in the hidden examples. The writer's order for the five notebook models is [\"Ґ ґ\", \"Г г\", \"Х х\", \"гарбуз\", \"хліб\"] and the own-voice order is [\"ґ\", \"г\", \"х\", \"гарбуз\", \"хліб\"]. Keep those words and letters out of instructions that precede an audio response."
+    "P2-D1": "Use the old blend routine for the bread and coffee models. Teach the three letter shapes and their printed differences before the four written cue choices and the first-letter repair.",
+    "P2-D2": "Use the approved order, recorded hosts and exact writing and reading comparisons. Include every planned row. Offer hearing and imitation as guided practice and keep every scored answer available from print."
   }
 }

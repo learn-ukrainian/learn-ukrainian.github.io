@@ -44,8 +44,7 @@
     "grammar": []
   },
   "files": {
-    "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/module.md": "d442d9a5691bb3d0c3e4eca7d67660473c4b46a77435280714d0244fecc1aa02",
-    "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml": "bb037598c8a4fc32c30320aa37b3072b526d89d9d8bb784baddc6610c4c01d3f"
+    "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/module.md": "d442d9a5691bb3d0c3e4eca7d67660473c4b46a77435280714d0244fecc1aa02"
   },
   "blocks": [
     {
@@ -54,191 +53,14 @@
         "step": "s1"
       },
       "lines": [
-        79,
-        125
+        81,
+        86
       ],
       "id": "P7-L1-B1"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/module.md",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        256,
-        259
-      ],
-      "id": "P7-L1-B2"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-1",
-        "field": "items",
-        "n": 8
-      },
-      "id": "P7-L1-B3"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-1",
-        "field": "items",
-        "n": 9
-      },
-      "id": "P7-L1-B4"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-1",
-        "field": "items",
-        "n": 10
-      },
-      "id": "P7-L1-B5"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "field": "items",
-        "n": 1
-      },
-      "id": "P7-L1-B6"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "field": "items",
-        "n": 2
-      },
-      "id": "P7-L1-B7"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "field": "items",
-        "n": 3
-      },
-      "id": "P7-L1-B8"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "field": "items",
-        "n": 4
-      },
-      "id": "P7-L1-B9"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "field": "items",
-        "n": 6
-      },
-      "id": "P7-L1-B10"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "field": "items",
-        "n": 7
-      },
-      "id": "P7-L1-B11"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        365,
-        373
-      ],
-      "id": "P7-L1-B12"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        374,
-        382
-      ],
-      "id": "P7-L1-B13"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        383,
-        391
-      ],
-      "id": "P7-L1-B14"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        392,
-        400
-      ],
-      "id": "P7-L1-B15"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        401,
-        409
-      ],
-      "id": "P7-L1-B16"
     }
   ],
   "fixes": {
-    "P7-D1": "Use only identity and family words acquired before the checkpoint. Exclude age and untaught vocatives from the scored card.",
-    "P7-D2": "Show one short worked card before practice. Put the name, place and sibling in one guided Observe example for a1. Keep that worked card visible. Withhold the solved second card and the dictation answers until the learner opens Check.",
-    "P7-D3": "Leave the sound-count material out of this task.",
-    "D6": "Use one worked card, three field matches for a second card, and three blind dictation rows with their bound recordings. After checking the words, complete the sibling field on a new fictional card using the stated family fact.",
-    "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Use only records taught in the actual earlier pages. Do not display a completed card or a turn transcript that identifies a scored recording. Personalize the card or role-play after the blind response."
+    "P7-D1": "Adapt the earlier short first-person introduction for the approved name, student role and son caption. Teach the two viewpoints visibly with Ivan and Nina before evaluating a new speaker.",
+    "P7-D2": "Use the three taught role choices and the two written photo cues. Keep the family audio optional and omit blind dictation. Each complete checked caption identifies the pictured family member from the named speaker viewpoint."
   }
 }

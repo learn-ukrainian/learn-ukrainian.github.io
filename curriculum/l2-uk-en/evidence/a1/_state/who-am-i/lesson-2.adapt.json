@@ -44,8 +44,7 @@
     "grammar": []
   },
   "files": {
-    "curriculum/l2-uk-en/a1-v1/who-am-i/module.md": "88fab706b85edb51fe38ac539f7ba7f5ae0e0b6e2cffe1d70c0cd07a3c51bbfe",
-    "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml": "81a98293a69d1fc735000e687f462022d0e171ffe76894e8a6f498f9272b835a"
+    "curriculum/l2-uk-en/a1-v1/who-am-i/module.md": "88fab706b85edb51fe38ac539f7ba7f5ae0e0b6e2cffe1d70c0cd07a3c51bbfe"
   },
   "blocks": [
     {
@@ -54,87 +53,14 @@
         "step": "s1"
       },
       "lines": [
-        86,
-        103
-      ],
-      "id": "P5-L2-B1"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/module.md",
-      "target": {
-        "activity": "a4"
-      },
-      "lines": [
-        142,
-        172
+        160,
+        161
       ],
       "id": "P5-L2-B2"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "field": "pairs",
-        "n": 1
-      },
-      "id": "P5-L2-B3"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "field": "pairs",
-        "n": 2
-      },
-      "id": "P5-L2-B4"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "field": "pairs",
-        "n": 3
-      },
-      "id": "P5-L2-B5"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "field": "pairs",
-        "n": 4
-      },
-      "id": "P5-L2-B6"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-3",
-        "field": "pairs",
-        "n": 5
-      },
-      "id": "P5-L2-B7"
     }
   ],
   "fixes": {
-    "P5-D1": "Point to the two absent people’s portrait cards. The two speakers are different people from those depicted. Show the name field, then rehearse the person question and caption. Use the object question only as a brief contrast.",
-    "P5-D3": "Check the current dictionary stress for each retained name and relationship label before binding the selection.",
-    "D6": "Use three guided person or object identifications, three matches, two guided written or spoken photo labels, and one optional publisher pointer.",
-    "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Do not give away register, identity, occupation or origin in the direction beside a scored clip. A role cue can guide a learner's own spoken answer after the recorded example."
+    "P5-D1": "Adapt the old pointing explanation to a portrait and to introducing a classmate who is present. Teach the first-name field with filled and empty badges. Use only the exact question, supplied names and taught family label required by the approved plan.",
+    "P5-D2": "Show the complete questions for a photo, a peer and an unfamiliar adult before the written matches. Keep the introduction, first-name field and separate parent caption bound to their own facts. Show complete written comparisons after each attempt."
   }
 }

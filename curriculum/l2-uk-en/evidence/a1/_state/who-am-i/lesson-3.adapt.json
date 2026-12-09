@@ -44,8 +44,7 @@
     "grammar": []
   },
   "files": {
-    "curriculum/l2-uk-en/a1-v1/who-am-i/module.md": "88fab706b85edb51fe38ac539f7ba7f5ae0e0b6e2cffe1d70c0cd07a3c51bbfe",
-    "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml": "81a98293a69d1fc735000e687f462022d0e171ffe76894e8a6f498f9272b835a"
+    "curriculum/l2-uk-en/a1-v1/who-am-i/module.md": "88fab706b85edb51fe38ac539f7ba7f5ae0e0b6e2cffe1d70c0cd07a3c51bbfe"
   },
   "blocks": [
     {
@@ -54,108 +53,14 @@
         "step": "s1"
       },
       "lines": [
-        174,
-        205
-      ],
-      "id": "P5-L3-B1"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/module.md",
-      "target": {
-        "activity": "a4"
-      },
-      "lines": [
-        207,
-        245
+        212,
+        215
       ],
       "id": "P5-L3-B2"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-4",
-        "field": "items",
-        "n": 1
-      },
-      "id": "P5-L3-B3"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-4",
-        "field": "items",
-        "n": 2
-      },
-      "id": "P5-L3-B4"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-4",
-        "field": "items",
-        "n": 3
-      },
-      "id": "P5-L3-B5"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-4",
-        "field": "items",
-        "n": 4
-      },
-      "id": "P5-L3-B6"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        185,
-        186
-      ],
-      "id": "P5-L3-B7"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        187,
-        188
-      ],
-      "id": "P5-L3-B8"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/activities.yaml",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        189,
-        190
-      ],
-      "id": "P5-L3-B9"
     }
   ],
   "fixes": {
-    "P5-D1": "Prepare a short role-card exchange. Keep complete spoken role answers beside the labels.",
-    "P5-D2": "Leave the legacy pronoun heading and table out. Check spelling and stress for each retained role.",
-    "D6": "Use four guided complete role replies, four print matches, two guided role cards, and one optional publisher pointer. Each role-card cue makes the intended learnt form recoverable.",
-    "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Do not give away register, identity, occupation or origin in the direction beside a scored clip. A role cue can guide a learner's own spoken answer after the recorded example."
+    "P5-D1": "Use the first-person role lines as the adaptation model. Teach the exact student, doctor and college-teacher pairs in six complete lines, with distinguishing English profile cues. Keep the separate role recordings optional.",
+    "P5-D2": "Use six independent written profile matches and two fresh written introductions. Each profile has enough information to choose one taught role. Hide the new answers until Check and keep the first-person model format throughout."
   }
 }

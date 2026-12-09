@@ -44,8 +44,7 @@
     "grammar": []
   },
   "files": {
-    "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/module.md": "d442d9a5691bb3d0c3e4eca7d67660473c4b46a77435280714d0244fecc1aa02",
-    "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml": "bb037598c8a4fc32c30320aa37b3072b526d89d9d8bb784baddc6610c4c01d3f"
+    "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/module.md": "d442d9a5691bb3d0c3e4eca7d67660473c4b46a77435280714d0244fecc1aa02"
   },
   "blocks": [
     {
@@ -55,204 +54,13 @@
       },
       "lines": [
         53,
-        69
+        58
       ],
       "id": "P7-L2-B1"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/module.md",
-      "target": {
-        "activity": "a2"
-      },
-      "lines": [
-        165,
-        211
-      ],
-      "id": "P7-L2-B2"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/module.md",
-      "target": {
-        "activity": "a4"
-      },
-      "lines": [
-        221,
-        241
-      ],
-      "id": "P7-L2-B3"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/module.md",
-      "target": {
-        "activity": "a3"
-      },
-      "lines": [
-        261,
-        276
-      ],
-      "id": "P7-L2-B4"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "pairs",
-        "n": 1
-      },
-      "id": "P7-L2-B5"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "pairs",
-        "n": 2
-      },
-      "id": "P7-L2-B6"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "pairs",
-        "n": 3
-      },
-      "id": "P7-L2-B7"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "pairs",
-        "n": 4
-      },
-      "id": "P7-L2-B8"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "pairs",
-        "n": 5
-      },
-      "id": "P7-L2-B9"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "pairs",
-        "n": 6
-      },
-      "id": "P7-L2-B10"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a1"
-      },
-      "item": {
-        "activity": "act-2",
-        "field": "pairs",
-        "n": 8
-      },
-      "id": "P7-L2-B11"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-5",
-        "field": "items",
-        "n": 1
-      },
-      "id": "P7-L2-B12"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a2"
-      },
-      "item": {
-        "activity": "act-5",
-        "field": "items",
-        "n": 4
-      },
-      "id": "P7-L2-B13"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a4"
-      },
-      "item": {
-        "activity": "act-6",
-        "field": "items",
-        "n": 1
-      },
-      "id": "P7-L2-B14"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a4"
-      },
-      "item": {
-        "activity": "act-6",
-        "field": "items",
-        "n": 2
-      },
-      "id": "P7-L2-B15"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a4"
-      },
-      "item": {
-        "activity": "act-6",
-        "field": "items",
-        "n": 3
-      },
-      "id": "P7-L2-B16"
-    },
-    {
-      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/activities.yaml",
-      "target": {
-        "activity": "a4"
-      },
-      "item": {
-        "activity": "act-6",
-        "field": "items",
-        "n": 4
-      },
-      "id": "P7-L2-B17"
     }
   ],
   "fixes": {
-    "P7-D1": "Keep the earlier greeting, name or origin question, family reply and close. Save age and untaught vocatives.",
-    "P7-D2": "Use a printed four-to-six-turn model followed by short role cards. Offer the credited publisher review only as an optional pointer. Include a short checkable written chat.",
-    "D6": "Use one guided model, one four-turn chat to order, two guided role cards, and one optional publisher pointer. End with the planned first-contact encounter.",
-    "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Use only records taught in the actual earlier pages. Do not display a completed card or a turn transcript that identifies a scored recording. Personalize the card or role-play after the blind response."
+    "P7-D1": "Adapt the whole legacy name-question and reply blocks into two complete printed meetings, one between peers and one with an unfamiliar adult. Work the approved greetings, peer check-in, place reply and sibling-photo lines before the written tasks.",
+    "P7-D2": "Use the three written register cards, the two complete written check-in lines and the final first-contact task with its supplied details. Work only the approved written greeting, name, place, sibling and farewell turns. Keep listening and imitation optional."
   }
 }
