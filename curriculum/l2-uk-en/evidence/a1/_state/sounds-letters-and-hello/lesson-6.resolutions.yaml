@@ -1,9 +1,9 @@
 inputs:
   allowlist_sha256: 2a57f19b0eb7a150843d2a8813c4ba21fa410168a7a85b7b8e4868828ffe2a85
-  expanded_sha256: 3953ed4fca79ca17037bb20afdd9de9f398093981f0830687032bd7581698e53
+  expanded_sha256: 041832c23dfbfb04a5937e528084413c94e6c39ded5db36ad0f144291ea52f08
   trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
-  words_lock: 972f1e429fbb7e8cd0ef45908d072fb0544a4ddbf40425a21c27a9a87a4cbaaa
+  words_lock: 3782812e5df1fa5d8469a4860d24479f86b6da431fc264c9a7e5dde16b253ea1
 lesson:
   level: a1
   n: 6
@@ -10584,85 +10584,25 @@ tokens:
     block: res_V-140
     item: null
     tab: resursy
-- candidates:
-  - W-323
-  class: resolved
-  offset: 0
-  provenance: deterministic
-  selected:
-    forms:
-    - noun:inanim:n:v_kly
-    - noun:inanim:n:v_naz
-    - noun:inanim:n:v_zna
-    record: W-323
-    stressed: молоко́
-  surface: sentence_token
-  token: молоко
-  unit:
-    activity: null
-    block: res_V-141
-    item: null
-    tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 8
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: milk
-  unit:
-    activity: null
-    block: res_V-141
-    item: null
-    tab: resursy
-- candidates: []
-  class: letter_or_syllable
-  offset: 0
-  provenance: deterministic
-  selected: null
-  surface: letter_or_syllable
-  token: І
-  unit:
-    activity: null
-    block: res_V-142
-    item: null
-    tab: resursy
-- candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: і
+  surface: skipped
+  token: '10'
   unit:
     activity: null
-    block: res_V-142
-    item: null
-    tab: resursy
-- candidates:
-  - W-203
-  class: resolved
-  offset: 5
-  provenance: deterministic
-  selected:
-    forms:
-    - noun:anim:m:v_naz
-    record: W-203
-    stressed: кіт
-  surface: sentence_token
-  token: кіт
-  unit:
-    activity: null
-    block: res_V-142
+    block: res_V-141
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 10
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
   surface: skipped
-  token: cat
+  token: '11'
   unit:
     activity: null
     block: res_V-142

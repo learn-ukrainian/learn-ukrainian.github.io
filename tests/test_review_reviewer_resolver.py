@@ -1687,8 +1687,8 @@ _HIGH_DENOMINATOR = {
 
 
 @pytest.mark.parametrize("key", sorted(_HIGH_DENOMINATOR))
-def test_high_risk_resolves_to_sol_or_opus(key):
-    """Sol and Opus precede Neon, and the high-risk trace includes the catalog's Grok route."""
+def test_high_risk_resolves_to_sol_or_opus(key, review_candidate_catalog):
+    """Sol and Opus precede Neon, which can review only for enabled profiles."""
     author, sol, profile = key
     snapshot = _SOL_UNAVAILABLE if sol == "unavailable" else None
     resolution = resolve_reviewer(
@@ -1696,6 +1696,13 @@ def test_high_risk_resolves_to_sol_or_opus(key):
     )
     expected = _HIGH_DENOMINATOR[key]
     assert {entry.name for entry in resolution.trace} <= _HIGH_SEATS
+    if expected == "gemini-4-neon" and profile not in review_candidate_catalog["gemini-4-neon-high"]["review_profiles"]:
+        assert resolution.selected is None
+        neon = next(entry for entry in resolution.trace if entry.name == "gemini-4-neon-high")
+        assert neon.status == "excluded"
+        assert neon.reason.startswith("review profile exclusion:")
+        return
+
     assert resolution.selected is not None
     assert resolution.selected.concrete_model == expected
     assert resolution.selected.concrete_model in _HIGH_REVIEWERS

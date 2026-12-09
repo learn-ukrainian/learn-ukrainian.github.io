@@ -377,33 +377,71 @@ SCORED_LISTENING_RESOURCE_TITLE = "scored_listening_resource_title"
 
 
 def scored_listening_urls(
-    lesson: dict[str, Any], pack: dict[str, Any], draft_activities: Sequence[dict[str, Any]] = ()
+    lesson: dict[str, Any],
+    pack: dict[str, Any],
+    draft: Mapping[str, Any] | None = None,
+    words: dict[str, Any] | None = None,
 ) -> set[str]:
-    """Find the media to protect, including all choices and citations that share their URLs."""
+    """Find the media whose label would answer a scored item, and every citation sharing their URLs.
+
+    A clip is scored when a scored item on the page binds it:
+    - the host of a practice row the plan does not mark as guided (a dictation);
+    - every clip a choice item names, planned or declared in the draft: its host, its ``target_record``
+      (a letter item derives its key from that clip's ``models.letters``) and its ``option_records``;
+    - the after-Check comparison clip of a hostless practice row, matched on the draft's example;
+    - a clip cited by a step that carries a recap or checkpoint ``task`` whose ``models.words`` name a word
+      the step uses, since the task's answer may be that word.
+
+    Record ids that name no pack video (words, letters, images) drop out of the URL lookup.
+    """
     refs: set[str] = set()
+    videos_by_id = {
+        v["id"]: v for v in pack.get("videos") or [] if isinstance(v, dict) and isinstance(v.get("id"), str)
+    }
+    draft_activities = {
+        act["id"]: act
+        for act in (draft or {}).get("activities") or []
+        if isinstance(act, dict) and isinstance(act.get("id"), str)
+    }
 
     def add_host(row: dict[str, Any]) -> None:
         host = row.get("host") or {}
         if host.get("kind") == "video":
             refs.add(host["ref"])
 
+    def add_item(item: dict[str, Any]) -> None:
+        add_host(item)
+        named = [item.get("target_record"), *(item.get("option_records") or [])]
+        refs.update(ref for ref in named if isinstance(ref, str))
+
     for activity in lesson.get("activities") or []:
-        for row in activity.get("practice") or []:
-            if row.get("guided") is not True:
+        examples = draft_activities.get(activity.get("id"), {}).get("examples")
+        for index, row in enumerate(activity.get("practice") or []):
+            if "host" not in row:
+                if words is not None and isinstance(examples, list) and index < len(examples):
+                    ref = comparison_clip(examples[index], lesson, videos_by_id, words)
+                    if ref is not None:
+                        refs.add(ref)
+            elif row.get("guided") is not True:
                 add_host(row)
         for item in activity.get("item_kinds") or []:
-            if item.get("kind") == "listening":
-                add_host(item)
-                if item.get("options_from") == "clips":
-                    refs.update(item["option_records"])
+            add_item(item)
 
-    # Legacy listening items declare their hosts in the validated draft.
-    for activity in draft_activities:
+    for step in lesson.get("steps") or []:
+        if not isinstance(step, dict) or "task" not in step:
+            continue
+        used = set((step.get("uses") or {}).get("vocabulary") or [])
+        for ref in step.get("evidence") or []:
+            models = (videos_by_id.get(ref) or {}).get("models") if isinstance(ref, str) else None
+            if isinstance(models, dict) and used.intersection(models.get("words") or []):
+                refs.add(ref)
+
+    for activity in draft_activities.values():
         for item in activity.get("items") or []:
-            if isinstance(item, dict) and item.get("kind") == "listening":
-                add_host(item)
+            if isinstance(item, dict):
+                add_item(item)
 
-    return {record["url"] for record in pack.get("videos") or [] if record["id"] in refs}
+    return {record["url"] for record in videos_by_id.values() if record["id"] in refs}
 
 # `page_fields` locations: "<tab>, line <n>" for page text and "<tab>, line <n>, <Tag>.<path>" for props.
 _PAGE_LOCATION = re.compile(r"^(?P<tab>.+?), line (?P<line>\d+)(?:, <(?P<tag>[^>]+)>\.(?P<path>.+))?$")

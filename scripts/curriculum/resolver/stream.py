@@ -26,7 +26,15 @@ from scripts.verification import stress
 from . import ambiguity, codes
 from .classify import Classified, classify_unit, is_proper_noun
 from .inputs import Allowlist, ExpandedDocument, ResolverError, Unit
-from .narrow import FormIndex, capitalised_lemma, common_features, display_attested, display_spellings, lookup_keys
+from .narrow import (
+    Candidate,
+    FormIndex,
+    capitalised_lemma,
+    common_features,
+    display_attested,
+    display_spellings,
+    lookup_keys,
+)
 from .tokenize import HYPHENS, SENTENCE_END, tokenize
 
 PROGRESS_EVERY = 500
@@ -95,6 +103,13 @@ def _entry(item: Classified) -> dict[str, Any]:
 
 
 DISPLAY = codes.skipped(codes.ABOUT_DISPLAY)
+
+
+def _directly_after_preposition(text: str, previous: tuple[Classified, list[Candidate]], item: Classified) -> bool:
+    """Whether only spaces separate the token from a token every candidate of which is a preposition record."""
+    before, candidates = previous
+    gap = text[before.token.end : item.token.start]
+    return gap.isspace() and bool(candidates) and all(c.record.get("pos") == "prep" for c in candidates)
 
 
 def _affix_sides(item: Classified) -> tuple[bool, bool]:
@@ -243,6 +258,7 @@ def resolve(
     index = FormIndex(allowlist)
     mapper = tags.TagMapper(report=report)
     cross_check = ambiguity.StressCrossCheck(sources)
+    after_preposition = ambiguity.PrepositionStress(sources)
     classified: list[Classified] = []
     tokens: list[dict[str, Any]] = []
     reports: list[dict[str, Any]] = []
@@ -264,6 +280,7 @@ def resolve(
         formula_usable, formula_marked, multiword_positions = index.formula_matches(
             unit.text, lookup_tokens, record_id=pinned_formula_id
         )
+        previous: tuple[Classified, list[Candidate]] | None = None
         for idx, item in enumerate(unit_items):
             position += 1
             classified.append(item)
@@ -276,6 +293,7 @@ def resolve(
                         entry["selected"] = {"record": item.token.lookup, "forms": [], "stressed": None}
                 if item.message:
                     entry["message"] = item.message
+                previous = None
             else:
                 f_cands = formula_usable.get(idx, [])
                 l_cands = index.candidates(item.token)
@@ -285,6 +303,9 @@ def resolve(
                     candidates = l_cands + f_cands
                 else:
                     candidates = l_cands
+                if previous is not None and _directly_after_preposition(unit.text, previous, item):
+                    candidates = after_preposition(candidates, previous[0].token.lookup)
+                previous = (item, candidates)
                 name_match = any(c.record_id in allowlist.name_ids for c in candidates)
                 cap_match = index.capitalised_match(item.token) or any(
                     capitalised_lemma(c.record) for c in f_cands

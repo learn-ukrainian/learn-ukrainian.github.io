@@ -444,11 +444,11 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: молоко (milk)
+  text: № 10
 - activity: null
   block: res_V-142
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: І і, кіт (cat)
+  text: № 11

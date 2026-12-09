@@ -1242,7 +1242,7 @@ spans:
   text: № 9
 - activity: null
   block: res_V-141
-  end: 14
+  end: 4
   is_key: null
   item: null
   option_origin: null
@@ -1255,10 +1255,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: молоко́ (milk)
+  text: № 10
 - activity: null
   block: res_V-142
-  end: 14
+  end: 4
   is_key: null
   item: null
   option_origin: null
@@ -1271,4 +1271,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: І і, кіт (cat)
+  text: № 11

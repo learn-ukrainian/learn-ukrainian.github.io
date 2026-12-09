@@ -170,7 +170,7 @@ import copy
 import html
 import json
 import re
-from collections.abc import Set
+from collections.abc import Mapping, Set
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -500,7 +500,24 @@ def body_english_support_allowed(level: str, module_num: int = 1) -> bool:
     return config.compute_immersion_band(level, module_num)["key"].startswith("a1-")
 
 
-def stressed_headword(record: dict[str, Any]) -> str:
+def stressed_formula_prints(stressed_doc: dict[str, Any]) -> dict[str, str]:
+    """Each formula record's Slovnyk print as the resolver stressed it, by record id.
+
+    A formula's stress depends on its context (`у ме́не`), so no record form carries it; the
+    resolver stresses the formula's own Slovnyk unit (`core_<id>` or `inc_<id>`)."""
+    prints: dict[str, str] = {}
+    for unit in stressed_doc.get("units", []):
+        block = unit.get("block")
+        if unit.get("tab") == "slovnyk" and unit.get("role") == "record_print" and isinstance(block, str):
+            for prefix in ("core_", "inc_"):
+                if block.startswith(prefix):
+                    prints[block[len(prefix) :]] = str(unit.get("text", ""))
+    return prints
+
+
+def stressed_headword(record: dict[str, Any], formula_prints: Mapping[str, str] | None = None) -> str:
+    if record.get("kind") == "formula" and formula_prints and record.get("id") in formula_prints:
+        return formula_prints[record["id"]]
     lemma = str(printed(record) or "")
     form = next((f for f in record.get("forms", []) if isinstance(f, dict) and f.get("form") == lemma), None)
     if form is not None and form.get("stress_source") != "pending" and form.get("stressed"):
@@ -508,7 +525,9 @@ def stressed_headword(record: dict[str, Any]) -> str:
     return lemma
 
 
-def gloss_replacer(words_store: dict[str, Any], *, include_english: bool = True) -> Any:
+def gloss_replacer(
+    words_store: dict[str, Any], *, include_english: bool = True, formula_prints: Mapping[str, str] | None = None
+) -> Any:
     """Return the renderer's `{{gloss:W-n}}` -> "lemma (gloss)" substitution for one word store.
 
     The returned callable takes a `_GLOSS_INLINE_RE` match (group 1 is the W- id) and prints the
@@ -520,7 +539,7 @@ def gloss_replacer(words_store: dict[str, Any], *, include_english: bool = True)
         wid = match.group(1)
         w_rec = words_by_id.get(wid)
         if w_rec:
-            lem = stressed_headword(w_rec)
+            lem = stressed_headword(w_rec, formula_prints)
             gl = w_rec.get("gloss_en") or ""
             return f"{lem} ({gl})" if gl and include_english else lem
         return wid
@@ -1815,7 +1834,7 @@ def assemble_expanded_document(
     resources = build_resursy_entries(
         lesson_entry, pack, repo_root=repo_root,
         adapt_letters=adapt_letters, adapt_word_ids=adapt_word_ids, words_store=words_store,
-        scored_urls=scored_listening_urls(lesson_entry, pack, draft.get("activities") or []),
+        scored_urls=scored_listening_urls(lesson_entry, pack, draft, words_store),
     )
     for cid, clip in ear_vocabulary_entries(
         draft, pack, resources, ear_only_words,
@@ -1934,6 +1953,7 @@ def finalize_provenance_from_stressed_units(
     replace_gloss = gloss_replacer(
         words_store or {},
         include_english=body_english_support_allowed(stressed_doc.get("lesson", {}).get("level", "a1")),
+        formula_prints=stressed_formula_prints(stressed_doc),
     )
 
     unit_offsets: dict[tuple[Any, ...], int] = {}
@@ -2192,6 +2212,7 @@ def build_slovnyk_entries(
     stream: Any = None,
     *,
     ear_only_words: frozenset[str] = frozenset(),
+    formula_prints: Mapping[str, str] | None = None,
 ) -> list[tuple[str, dict[str, Any]]]:
     """Build Slovnyk vocabulary entries (core then incidental) as (word record id, item)."""
     vocab_inv = lesson_plan.get("inventory", {}).get("vocabulary", {})
@@ -2251,7 +2272,7 @@ def build_slovnyk_entries(
                     taught_forms.append(str(f_entry["stressed"]))
 
         item_entry: dict[str, Any] = {
-            "lemma": stressed_headword(w_rec),
+            "lemma": stressed_headword(w_rec, formula_prints),
             "translation": gloss,
             "pos": vocabulary_pos(w_rec),
             "atlas_href": atlas_href,
@@ -2583,7 +2604,9 @@ def _render_urok_markdown(
     stressed_units = stressed_doc.get("units", [])
     if include_english is None:
         include_english = body_english_support_allowed(stressed_doc.get("lesson", {}).get("level", "a1"))
-    replace_gloss = gloss_replacer(words_store, include_english=include_english)
+    replace_gloss = gloss_replacer(
+        words_store, include_english=include_english, formula_prints=stressed_formula_prints(stressed_doc)
+    )
 
     unit_indices_by_block: dict[tuple[str | None, str | None, int | str], list[int]] = {}
     for i, u in enumerate(stressed_units):
@@ -3112,7 +3135,13 @@ def check_9_stress_and_render(
         return CheckResult(check=9, passed=False, reason=f"lesson {lesson_n} not found in plan", layer="plan")
     adapt = INPUT_HASH in draft.get("inputs", {})
 
-    slovnyk_entries = build_slovnyk_entries(lesson_entry, words_store, stream, ear_only_words=ear_only_words)
+    slovnyk_entries = build_slovnyk_entries(
+        lesson_entry,
+        words_store,
+        stream,
+        ear_only_words=ear_only_words,
+        formula_prints=stressed_formula_prints(stressed_doc),
+    )
     vocab_items = [item for _wid, item in slovnyk_entries]
     resource_warnings: list[dict[str, str]] = []
 
@@ -3197,7 +3226,7 @@ def check_9_stress_and_render(
         return CheckResult(check=9, passed=False, reason=f"planned state computation failed: {exc}", layer="plan")
 
     prior, cumulative, by_step = taught_letters(p_state, lesson_entry) if adapt else (set(), set(), {})
-    scored_urls = scored_listening_urls(lesson_entry, pack, draft.get("activities") or [])
+    scored_urls = scored_listening_urls(lesson_entry, pack, draft, words_store)
     resursy_entries = build_resursy_entries(
         lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root,
         adapt_letters=cumulative if adapt else None, adapt_word_ids=adapt_word_ids, words_store=words_store,
@@ -3259,7 +3288,9 @@ def check_9_stress_and_render(
         ],
     }
     include_english = body_english_support_allowed(level, arc_position)
-    replace_gloss = gloss_replacer(words_store, include_english=include_english)
+    replace_gloss = gloss_replacer(
+        words_store, include_english=include_english, formula_prints=stressed_formula_prints(stressed_doc)
+    )
     meta_data = expand_payload_text(meta_data, replace_gloss)
     for reading in meta_data["readings"]:
         for field_name in ("title", "genre"):
