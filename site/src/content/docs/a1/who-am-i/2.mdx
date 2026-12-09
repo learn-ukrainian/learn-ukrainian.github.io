@@ -66,12 +66,13 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs syncKey="module-tab">
 <TabItem label="Урок — Lesson">
 
-The heading Ім’я́ means “first name.” Find the name on the first badge. Then point to the empty space on the second badge.
+The heading Ім’я́ means “first name.” Find the name on the first badge. Then point to the empty space on the second badge. The last row supplies the name for Card 1 in Activities.
 
 | Badge | Ім’я́ |
 | --- | --- |
 | Filled badge | Марі́я |
 | Empty badge | ________ |
+| Practice card first name | Пана́с |
 
 Portrait card showing the person whose badge says Марі́я. Ask Хто це? “Who is this?” Play the exact question, then read the written reply Це Марі́я. “This is Mariia.”
 
@@ -112,7 +113,7 @@ In a direct name exchange you can start your reply with Мене́ зва́ти 
 
 <MatchUp client:only='react' pairs={JSON.parse(`[{"left": "Хто це?", "right": "Ask a classmate who is in a portrait.", "why": "You ask the classmate about the other person in the portrait."}, {"left": "Як тебе звати?", "right": "Ask a classmate directly for their name.", "why": "You are speaking directly to a peer and want their name."}, {"left": "Як вас звати?", "right": "Ask an unfamiliar adult directly for their name.", "why": "You are speaking directly to an adult you do not know."}]`)} left_role={"question"} right_role={"answer"} instruction={"Match each whole printed question to the situation. Decide whether you are asking about somebody else or asking the listener for their own name."} />
 
-<Translate client:only='react' questions={JSON.parse(`[{"source": "Card 1, name badge. Copy Пана́с into the field headed Ім’я́.", "answer": "Пана́с", "explanation": "The heading asks for the first name shown on the card."}, {"source": "Card 1, introduction. Пана́с is beside you. Write the whole line to introduce him to a classmate.", "answer": "Це Пана́с.", "explanation": "Use the whole pointing line with the supplied first name."}, {"source": "Card 2, portrait. The man in the photo is your father. Write the whole caption to identify him.", "answer": "Це та́то.", "explanation": "Use the identification line and the familiar word for Dad."}]`)} instruction={"Complete both cards in ordinary Ukrainian spelling. On the first card, copy the supplied first name into the badge and write a separate line introducing that person. On the second card, write a caption for the pictured parent. Use Check on each row to compare once you have written both cards."} />
+<Translate client:only='react' questions={JSON.parse(`[{"source": "Card 1, name badge. Look up the first name on the practice card in the Lesson tab. Copy it into the field headed Ім’я́.", "answer": "Пана́с", "explanation": "The heading asks for the first name shown on the card."}, {"source": "Card 1, introduction. The classmate named on the same practice card is beside you. Write the whole line to introduce the classmate.", "answer": "Це Пана́с.", "explanation": "Use the whole pointing line with the supplied first name."}, {"source": "Card 2, portrait. The man in the photo is your father. Write the whole caption to identify him.", "answer": "Це та́то.", "explanation": "Use the identification line and the familiar word for Dad."}]`)} instruction={"Complete both cards in ordinary Ukrainian spelling. On the first card, copy the supplied first name into the badge and write a separate line introducing that person. On the second card, write a caption for the pictured parent. Use Check on each row to compare once you have written both cards."} />
 
 </TabItem>
 <TabItem label="Ресурси — Resources">

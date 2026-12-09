@@ -145,7 +145,7 @@ spans:
   text: Ім’я́
 - activity: null
   block: 0
-  end: 122
+  end: 179
   is_key: null
   item: null
   option_origin: null
@@ -158,7 +158,8 @@ spans:
   start: 17
   step: s1
   tab: urok
-  text: ' means “first name.” Find the name on the first badge. Then point to the empty space on the second badge.'
+  text: ' means “first name.” Find the name on the first badge. Then point to the empty space on the second badge. The last
+    row supplies the name for Card 1 in Activities.'
 - activity: null
   block: table_1_0_0
   end: 5
@@ -255,6 +256,38 @@ spans:
   step: s1
   tab: urok
   text: ________
+- activity: null
+  block: table_1_3_0
+  end: 24
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Practice card first name
+- activity: null
+  block: table_1_3_1
+  end: 6
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Пана́с
 - activity: null
   block: video_lead_2
   end: 50
@@ -967,7 +1000,7 @@ spans:
     on each row to compare once you have written both cards.
 - activity: a3
   block: prompt
-  end: 25
+  end: 113
   is_key: null
   item: 0
   option_origin: null
@@ -980,10 +1013,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Card 1, name badge. Copy '
+  text: 'Card 1, name badge. Look up the first name on the practice card in the Lesson tab. Copy it into the field headed '
 - activity: a3
   block: prompt
-  end: 31
+  end: 118
   is_key: null
   item: 0
   option_origin: null
@@ -993,13 +1026,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 1
-  start: 25
+  start: 113
   step: null
   tab: vpravy
-  text: Пана́с
+  text: Ім’я́
 - activity: a3
   block: prompt
-  end: 54
+  end: 119
   is_key: null
   item: 0
   option_origin: null
@@ -1009,39 +1042,7 @@ spans:
   role: item_prompt
   source: writer_prose
   span: 2
-  start: 31
-  step: null
-  tab: vpravy
-  text: ' into the field headed '
-- activity: a3
-  block: prompt
-  end: 59
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 3
-  start: 54
-  step: null
-  tab: vpravy
-  text: Ім’я́
-- activity: a3
-  block: prompt
-  end: 60
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 4
-  start: 59
+  start: 118
   step: null
   tab: vpravy
   text: .
@@ -1079,7 +1080,7 @@ spans:
   text: The heading asks for the first name shown on the card.
 - activity: a3
   block: prompt
-  end: 22
+  end: 131
   is_key: null
   item: 1
   option_origin: null
@@ -1092,39 +1093,8 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Card 1, introduction. '
-- activity: a3
-  block: prompt
-  end: 28
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 22
-  step: null
-  tab: vpravy
-  text: Пана́с
-- activity: a3
-  block: prompt
-  end: 97
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 2
-  start: 28
-  step: null
-  tab: vpravy
-  text: ' is beside you. Write the whole line to introduce him to a classmate.'
+  text: Card 1, introduction. The classmate named on the same practice card is beside you. Write the whole line to introduce
+    the classmate.
 - activity: a3
   block: answer
   end: 10

@@ -24,7 +24,8 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' means “first name.” Find the name on the first badge. Then point to the empty space on the second badge.'
+  text: ' means “first name.” Find the name on the first badge. Then point to the empty space on the second badge. The last
+    row supplies the name for Card 1 in Activities.'
 - activity: null
   block: table_1_0_0
   item: null
@@ -67,6 +68,20 @@ units:
   step: s1
   tab: urok
   text: ________
+- activity: null
+  block: table_1_3_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Practice card first name
+- activity: null
+  block: table_1_3_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Панас
 - activity: null
   block: video_lead_2
   item: null
@@ -387,21 +402,7 @@ units:
   role: item_prompt
   step: null
   tab: vpravy
-  text: 'Card 1, name badge. Copy '
-- activity: a3
-  block: prompt
-  item: 0
-  role: quoted_term
-  step: null
-  tab: vpravy
-  text: Панас
-- activity: a3
-  block: prompt
-  item: 0
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: ' into the field headed '
+  text: 'Card 1, name badge. Look up the first name on the practice card in the Lesson tab. Copy it into the field headed '
 - activity: a3
   block: prompt
   item: 0
@@ -436,21 +437,8 @@ units:
   role: item_prompt
   step: null
   tab: vpravy
-  text: 'Card 1, introduction. '
-- activity: a3
-  block: prompt
-  item: 1
-  role: quoted_term
-  step: null
-  tab: vpravy
-  text: Панас
-- activity: a3
-  block: prompt
-  item: 1
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: ' is beside you. Write the whole line to introduce him to a classmate.'
+  text: Card 1, introduction. The classmate named on the same practice card is beside you. Write the whole line to introduce
+    the classmate.
 - activity: a3
   block: answer
   item: 1

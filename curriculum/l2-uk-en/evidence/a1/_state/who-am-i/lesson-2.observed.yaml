@@ -26,8 +26,8 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 0
-      vpravy: 4
+      urok: 1
+      vpravy: 2
     tags: noun:anim:m:v_naz:prop:fname
   id: W-100
   role: name
