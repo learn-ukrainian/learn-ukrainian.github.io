@@ -3619,7 +3619,9 @@ def check_9_stress_and_render(
                 token, letter = found
                 span = spans[idx] if idx < len(spans) else {}
                 layer = "writer"
-                if span.get("source") == "record":
+                # The writer picks which record form a MatchUp side prints, so an untaught letter
+                # there is the writer's to redo; the record only supplies its spelling and stress.
+                if span.get("source") == "record" and not _PAIR_SIDE_BLOCK_RE.match(str(unit.get("block"))):
                     layer = "word_store" if str(span.get("ref")).startswith("W-") else "pack"
                 return CheckResult(
                     check=9, passed=False, layer=layer, code=UNTAUGHT_LETTER,
