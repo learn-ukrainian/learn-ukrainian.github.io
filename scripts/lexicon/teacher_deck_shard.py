@@ -21,7 +21,7 @@ import random
 import re
 import sqlite3
 import unicodedata
-from collections.abc import Callable, Collection, Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -686,11 +686,19 @@ class SentenceReviews:
     """Committed language-review ledger: sentence hashes withheld (with a code) or kept."""
 
     withheld: dict[str, str]
-    kept: frozenset[str]
+    kept: dict[str, frozenset[str] | None]
     sha256: str
+    drop_after_selection: frozenset[str]
+    withheld_presentations: frozenset[str]
 
-    def reviewed(self, digest: str) -> bool:
-        return digest in self.withheld or digest in self.kept
+    def approved(self, digest: str, presentation: str) -> bool:
+        approvals = self.kept.get(digest)
+        return presentation in approvals if approvals is not None else digest in self.kept
+
+
+def presentation_sha256(item: dict[str, Any]) -> str:
+    data = json.dumps(item, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(data).hexdigest()
 
 
 def read_sentence_reviews(path: Path) -> SentenceReviews:
@@ -703,38 +711,68 @@ def read_sentence_reviews(path: Path) -> SentenceReviews:
     if payload.get("schema") != WITHHELD_SCHEMA or payload.get("schemaVersion") != SCHEMA_VERSION:
         raise TeacherDeckBuildError(f"{path}: expected schema {WITHHELD_SCHEMA} v{SCHEMA_VERSION}")
     withheld: dict[str, str] = {}
+    drop_after_selection: set[str] = set()
     for row in payload.get("withheld", []):
-        if set(row) != {"sentenceSha256", "code", "reviewer", "reviewedAt"} or row["code"] not in WITHHELD_CODES:
+        if (
+            set(row) - {"dropAfterSelection"} != {"sentenceSha256", "code", "reviewer", "reviewedAt"}
+            or row["code"] not in WITHHELD_CODES
+            or ("dropAfterSelection" in row and row["dropAfterSelection"] is not True)
+        ):
             raise TeacherDeckBuildError(f"{path}: malformed withheld record {row!r}")
-        withheld[str(row["sentenceSha256"])] = str(row["code"])
-    kept: set[str] = set()
+        digest = str(row["sentenceSha256"])
+        withheld[digest] = str(row["code"])
+        if row.get("dropAfterSelection"):
+            drop_after_selection.add(digest)
+    kept: dict[str, frozenset[str] | None] = {}
     for row in payload.get("kept", []):
-        if set(row) != {"sentenceSha256", "reviewer", "reviewedAt"}:
+        if set(row) - {"presentationSha256s"} != {"sentenceSha256", "reviewer", "reviewedAt"}:
             raise TeacherDeckBuildError(f"{path}: malformed kept record {row!r}")
-        kept.add(str(row["sentenceSha256"]))
-    bad = sorted(digest for digest in (*withheld, *kept) if not _SHA256_RE.fullmatch(digest))
-    if bad or kept & withheld.keys():
+        digest = str(row["sentenceSha256"])
+        kept[digest] = None
+        if "presentationSha256s" in row:
+            presentations = row["presentationSha256s"]
+            if (
+                not isinstance(presentations, list)
+                or not presentations
+                or any(not isinstance(value, str) or not _SHA256_RE.fullmatch(value) for value in presentations)
+            ):
+                raise TeacherDeckBuildError(f"{path}: malformed presentation digests for {digest}")
+            kept[digest] = frozenset(presentations)
+    withheld_presentations = payload.get("withheldPresentations", {})
+    if not isinstance(withheld_presentations, dict) or any(
+        reason not in ("incompatible", "superseded") for reason in withheld_presentations.values()
+    ):
+        raise TeacherDeckBuildError(f"{path}: malformed presentation withholds")
+    bad = sorted(digest for digest in (*withheld, *kept, *withheld_presentations) if not _SHA256_RE.fullmatch(digest))
+    if bad or kept.keys() & withheld.keys():
         raise TeacherDeckBuildError(
-            f"{path}: invalid or doubly-recorded sentence hashes {(bad or sorted(kept & withheld.keys()))[:3]}"
+            f"{path}: invalid or doubly-recorded sentence hashes {(bad or sorted(kept.keys() & withheld.keys()))[:3]}"
         )
-    return SentenceReviews(withheld, frozenset(kept), hashlib.sha256(data).hexdigest())
+    return SentenceReviews(
+        withheld,
+        kept,
+        hashlib.sha256(data).hexdigest(),
+        frozenset(drop_after_selection),
+        frozenset(withheld_presentations),
+    )
 
 
 def screen_lesson_sentences(
     sentences: list[SourceSentence], reviews: SentenceReviews
 ) -> tuple[list[SourceSentence], dict[str, dict[str, int]]]:
-    """Drop worksheet fragments and review-withheld sentences before any selection."""
+    """Drop fragments and preserve the original selection around legacy exclusions."""
 
     kept: list[SourceSentence] = []
     counts: dict[str, dict[str, int]] = {"fragmentRule": {}, "withheldCode": {}}
     for sentence in sentences:
         rule = lesson_fragment_reason(sentence.text)
-        code = reviews.withheld.get(sentence_sha256(sentence.text))
+        digest = sentence_sha256(sentence.text)
+        code = reviews.withheld.get(digest)
         if rule:
             counts["fragmentRule"][rule] = counts["fragmentRule"].get(rule, 0) + 1
         if code:
             counts["withheldCode"][code] = counts["withheldCode"].get(code, 0) + 1
-        if not rule and not code:
+        if not rule and (not code or digest in reviews.drop_after_selection):
             kept.append(sentence)
     return kept, {name: dict(sorted(table.items())) for name, table in counts.items()}
 
@@ -1020,9 +1058,9 @@ def build_cloze(
     lesson_sentences: list[SourceSentence],
     sources_conn: SQLiteConnection,
     analyzer: FormAnalyzer,
-    withheld: Collection[str] = frozenset(),
-) -> tuple[list[dict[str, Any]], dict[str, str], list[dict[str, Any]], list[str]]:
-    """Return cloze items, per-entry no-cloze reasons, public lesson sentences, textbook sentences used."""
+    reviews: SentenceReviews,
+) -> tuple[list[dict[str, Any]], dict[str, str]]:
+    """Return cloze items and reasons why entries have none."""
 
     analyzer.prefetch(token for sentence in lesson_sentences for token in _tokens(sentence.text))
     by_lemma: dict[str, list[int]] = {}
@@ -1042,8 +1080,6 @@ def build_cloze(
 
     items: list[dict[str, Any]] = []
     residuals: dict[str, str] = {}
-    public_lessons: list[dict[str, Any]] = []
-    textbook_used: list[str] = []
     for entry in ctx.entries:
         entry_id = str(entry["entryId"])
         target = cloze_target(entry)
@@ -1062,6 +1098,7 @@ def build_cloze(
             if query:
                 sources.append(textbook_sentences(sources_conn, query, _presence_test(target, analyzer)))
         found = 0
+        served = 0
         rejected_for_distractors = 0
         seen_sentences: set[str] = set()
         for source in sources:
@@ -1069,7 +1106,9 @@ def build_cloze(
                 if found >= MAX_CLOZE_PER_ENTRY:
                     break
                 folded = sentence.text.casefold()
-                if folded in seen_sentences or (withheld and sentence_sha256(sentence.text) in withheld):
+                digest = sentence_sha256(sentence.text)
+                withheld = digest in reviews.withheld
+                if folded in seen_sentences or (withheld and digest not in reviews.drop_after_selection):
                     continue
                 if target.phrase:
                     span = _phrase_match(sentence.text, target)
@@ -1092,22 +1131,18 @@ def build_cloze(
                     rejected_for_distractors += 1
                     continue
                 seen_sentences.add(folded)
-                item = _cloze_item(target, sentence, span, distractors, found, ctx, sense)
-                items.append(item)
                 found += 1
-                if sentence.source == "teacher-lesson":
-                    public_lessons.append(
-                        {
-                            "entryId": entry_id,
-                            "clozeId": item["clozeId"],
-                            "lesson": sentence.locator,
-                            "sentence": sentence.text,
-                            "sentenceSha256": sentence_sha256(sentence.text),
-                        }
-                    )
-                else:
-                    textbook_used.append(f"{sentence.locator}\x1f{sentence.text}")
-        if found == 0:
+                # Count the selected slot even when its presentation will never be served.
+                if withheld:
+                    continue
+                item = _cloze_item(target, sentence, span, distractors, found - 1, ctx, sense)
+                if reviews.withheld_presentations and presentation_sha256(item) in reviews.withheld_presentations:
+                    continue
+                items.append(item)
+                served += 1
+        if found and not served:
+            residuals[entry_id] = "all selected cloze sentences withheld by language review"
+        elif not found:
             if rejected_for_distractors:
                 residuals[entry_id] = "attesting sentence found but fewer than 3 valid same-form distractors"
             elif target.phrase:
@@ -1118,7 +1153,45 @@ def build_cloze(
                 residuals[entry_id] = "no sentence attests an unambiguous form of the entry" + (
                     f" ({textbook_note})" if textbook_note else ""
                 )
-    return items, residuals, public_lessons, textbook_used
+    return items, residuals
+
+
+def restored_sentence(item: dict[str, Any]) -> str:
+    return str(item["sentence"]).replace(BLANK, str(item["form"]), 1)
+
+
+def reuse_published_cloze(
+    generated: list[dict[str, Any]],
+    published: list[dict[str, Any]],
+    reviews: SentenceReviews,
+    entries: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Keep approved new items and published items whose slots are still available."""
+    entry_order = {item["entryId"]: index for index, item in enumerate(entries)}
+    by_id: dict[str, dict[str, Any]] = {}
+    frames: set[tuple[str, str]] = set()
+    for item in generated:
+        digest = sentence_sha256(restored_sentence(item))
+        if presentation_sha256(item) in (reviews.kept.get(digest) or ()):
+            by_id[item["clozeId"]] = item
+            frames.add((item["entryId"], item["sentenceFrameId"]))
+    for item in published:
+        cloze_id = item["clozeId"]
+        frame = (item["entryId"], item["sentenceFrameId"])
+        if (
+            cloze_id in by_id
+            or frame in frames
+            or item["entryId"] not in entry_order
+            or sentence_sha256(restored_sentence(item)) in reviews.withheld
+            or presentation_sha256(item) in reviews.withheld_presentations
+        ):
+            continue
+        by_id[cloze_id] = item
+        frames.add(frame)
+    return sorted(
+        by_id.values(),
+        key=lambda item: (entry_order[item["entryId"]], item["source"] != "teacher-lesson", item["clozeId"]),
+    )
 
 
 # --------------------------------------------------------------------------- choice
@@ -1359,7 +1432,12 @@ def _ulif_flashcard_stress(
     )
 
 
-def build_teacher_deck(entries: list[dict[str, Any]], inputs: TeacherDeckInputs) -> TeacherDeckBuild:
+def build_teacher_deck(
+    entries: list[dict[str, Any]],
+    inputs: TeacherDeckInputs,
+    *,
+    published_cloze: list[dict[str, Any]] | None = None,
+) -> TeacherDeckBuild:
     atlas_by_key, atlas_metadata = read_atlas_articles(inputs.atlas_db)
     verifier = RealVesumVerifier(inputs.vesum_db)
     analyzer = FormAnalyzer(inputs.vesum_db)
@@ -1480,9 +1558,7 @@ def build_teacher_deck(entries: list[dict[str, Any]], inputs: TeacherDeckInputs)
                 and (stressed := _ulif_flashcard_stress(str(entry["uk"]), analyzer, verifier)) is not None
             }
         lesson_sentences, lesson_screen = screen_lesson_sentences(teacher_lesson_sentences(sources_conn), reviews)
-        cloze_items, no_cloze, public_lessons, textbook_used = build_cloze(
-            ctx, senses, lesson_sentences, sources_conn, analyzer, frozenset(reviews.withheld)
-        )
+        cloze_items, no_cloze = build_cloze(ctx, senses, lesson_sentences, sources_conn, analyzer, reviews)
         textbook_rows = sources_conn.execute(
             "SELECT count(*) FROM textbooks WHERE source_file != ?", (TEACHER_LESSON_SOURCE,)
         ).fetchone()[0]
@@ -1497,9 +1573,33 @@ def build_teacher_deck(entries: list[dict[str, Any]], inputs: TeacherDeckInputs)
         ).fetchone()[0]
     finally:
         sources_conn.close()
+    if published_cloze is not None:
+        cloze_items = reuse_published_cloze(cloze_items, published_cloze, reviews, entries)
     cloze_by_entry: dict[str, list[str]] = {}
+    public_lessons: list[dict[str, Any]] = []
+    textbook_used: list[str] = []
     for item in cloze_items:
         cloze_by_entry.setdefault(item["entryId"], []).append(item["clozeId"])
+        sentence = restored_sentence(item)
+        locator = item["attribution"]["locator"]
+        if item["source"] == "teacher-lesson":
+            public_lessons.append(
+                {
+                    "entryId": item["entryId"],
+                    "clozeId": item["clozeId"],
+                    "lesson": locator,
+                    "sentence": sentence,
+                    "sentenceSha256": sentence_sha256(sentence),
+                    "presentationSha256": presentation_sha256(item),
+                }
+            )
+        else:
+            textbook_used.append(f"{locator}\x1f{sentence}")
+    if published_cloze is not None:
+        no_cloze = {
+            entry_id: no_cloze.get(entry_id, "no retained published or exactly approved cloze")
+            for entry_id in by_id.keys() - cloze_by_entry.keys()
+        }
 
     deck_entries: list[dict[str, Any]] = []
     refused: list[dict[str, Any]] = []
@@ -1911,7 +2011,7 @@ def lesson_sentence_review(build: TeacherDeckBuild, vesum_db: Path) -> dict[str,
     with its deterministic flags."""
 
     served = build.public_lesson_sentences
-    pending = [row for row in served if not build.reviews.reviewed(row["sentenceSha256"])]
+    pending = [row for row in served if not build.reviews.approved(row["sentenceSha256"], row["presentationSha256"])]
     analyzer = FormAnalyzer(vesum_db)
     analyzer.prefetch(token for row in pending for token in _tokens(row["sentence"]))
     by_id = {str(entry["entryId"]): entry for entry in build.deck["entries"]}
@@ -1926,6 +2026,7 @@ def lesson_sentence_review(build: TeacherDeckBuild, vesum_db: Path) -> dict[str,
                 "lessonDate": row["lesson"],
                 "sentence": row["sentence"],
                 "sentenceSha256": row["sentenceSha256"],
+                "presentationSha256": row["presentationSha256"],
                 "flags": flags,
             }
         )

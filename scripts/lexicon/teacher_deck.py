@@ -455,7 +455,16 @@ def refresh(args: argparse.Namespace) -> int:
     if not args.skip_ingest:
         lines.append(ingest(args.docx, args.sources_db, args.heading))
 
-    previous_files, previous_basis = previous_published_set(out_dir, args.pointer, args.repo)
+    if args.reuse_published_cloze:
+        pointer = _read_json(args.pointer)
+        if pointer is None:
+            raise RefreshError("--reuse-published-cloze needs an existing published deck pointer")
+        previous_files = download_published(pointer, args.repo)
+        previous_basis = f"published asset {pointer['deck_version']}"
+        published_cloze = json.loads(previous_files[shard.CLOZE_FILE])["cloze"]
+    else:
+        previous_files, previous_basis = previous_published_set(out_dir, args.pointer, args.repo)
+        published_cloze = None
     previous_deck = json.loads(previous_files[shard.DECK_FILE]) if shard.DECK_FILE in previous_files else {}
     previous_entries = previous_deck.get("entries") or []
     build = build_deck_entries(rows, previous_entries)
@@ -473,7 +482,7 @@ def refresh(args: argparse.Namespace) -> int:
     inputs = shard.TeacherDeckInputs(
         args.atlas_db, args.sources_db, args.vesum_db, args.synonym_verdicts, args.withheld
     )
-    deck_build = shard.build_teacher_deck(build.entries, inputs)
+    deck_build = shard.build_teacher_deck(build.entries, inputs, published_cloze=published_cloze)
     errors = shard.validate_teacher_deck(deck_build.deck, deck_build.cloze)
     if errors:
         raise RefreshError("generator validation failed:\n  " + "\n  ".join(errors[:20]))
@@ -553,7 +562,7 @@ def refresh(args: argparse.Namespace) -> int:
     flagged = review_counts["flaggedSentences"]
     screen = deck_build.coverage["lessonSentenceScreen"]
     lines.append(
-        "lesson sentences screened out before selection: fragment rule "
+        "lesson sentence screening: fragment rule "
         + (", ".join(f"{rule} {n}" for rule, n in screen["fragmentRule"].items()) or "none")
         + "; withheld by review "
         + (", ".join(f"{code} {n}" for code, n in screen["withheldCode"].items()) or "none")
@@ -592,13 +601,6 @@ def refresh(args: argparse.Namespace) -> int:
 CODE_PRIORITY = ("PRIV", "ERR", "AMBIG", "FRAG")  # one sentence reviewed twice keeps the gravest code
 
 
-def _restored_sentences(cloze_path: Path) -> dict[str, str]:
-    return {
-        str(item["clozeId"]): str(item["sentence"]).replace(shard.BLANK, str(item["form"]), 1)
-        for item in json.loads(cloze_path.read_text(encoding="utf-8"))["cloze"]
-    }
-
-
 def _position_range(text: str | None, size: int) -> range:
     if not text:
         return range(size)
@@ -617,14 +619,24 @@ def record_review(args: argparse.Namespace) -> int:
     positions = _position_range(args.positions, len(queue))
     if positions.start < 0 or positions.stop > len(queue) or not positions:
         raise RefreshError(f"--positions {args.positions} outside the queue (0-{len(queue) - 1})")
-    restored = _restored_sentences(args.cloze)
+    cloze = {row["clozeId"]: row for row in json.loads(args.cloze.read_text(encoding="utf-8"))["cloze"]}
     reviewed_ids: dict[str, str] = {}
+    approvals: dict[str, set[str]] = {}
     for index in positions:
         item = queue[index]
         cloze_id = str(item["clozeId"])
-        if restored.get(cloze_id) != item["sentence"]:
+        presentation = cloze.get(cloze_id)
+        if (
+            presentation is None
+            or presentation["sentence"].replace(shard.BLANK, presentation["form"], 1) != item["sentence"]
+        ):
             raise RefreshError(f"{cloze_id}: the queue sentence is not the cloze file's sentence")
-        reviewed_ids[cloze_id] = item["sentence"]
+        presentation_digest = shard.presentation_sha256(presentation)
+        if item.get("presentationSha256") != presentation_digest:
+            raise RefreshError(f"{cloze_id}: the queue presentation differs from the cloze file")
+        digest = shard.sentence_sha256(item["sentence"])
+        reviewed_ids[cloze_id] = digest
+        approvals.setdefault(digest, set()).add(presentation_digest)
     verdicts: dict[str, str] = {}
     for line_number, line in enumerate(args.results.read_text(encoding="utf-8").splitlines(), start=1):
         if not line.strip():
@@ -634,7 +646,7 @@ def record_review(args: argparse.Namespace) -> int:
             raise RefreshError(f"{args.results}:{line_number}: unknown code {code!r}")
         if cloze_id not in reviewed_ids:
             raise RefreshError(f"{args.results}:{line_number}: {cloze_id} is not a queue item at --positions")
-        digest = shard.sentence_sha256(reviewed_ids[cloze_id])
+        digest = reviewed_ids[cloze_id]
         verdicts[digest] = min(verdicts.get(digest, code), code, key=CODE_PRIORITY.index)
 
     ledger = _read_json(args.ledger) or {}
@@ -642,18 +654,27 @@ def record_review(args: argparse.Namespace) -> int:
     kept = {row["sentenceSha256"]: row for row in ledger.get("kept", [])}
     stamp = {"reviewer": args.reviewer, "reviewedAt": args.reviewed_at}
     added = {"withheld": 0, "kept": 0}
-    for sentence in dict.fromkeys(reviewed_ids.values()):
-        digest = shard.sentence_sha256(sentence)
+    for digest, presentations in approvals.items():
         code = verdicts.get(digest)
         if code:
             previous = withheld.get(digest)
             if previous is None or CODE_PRIORITY.index(code) < CODE_PRIORITY.index(previous["code"]):
+                drop_after_selection = previous is None or previous.get("dropAfterSelection", False)
                 withheld[digest] = {"sentenceSha256": digest, "code": code, **stamp}
+                if drop_after_selection:
+                    withheld[digest]["dropAfterSelection"] = True
                 added["withheld"] += previous is None
             kept.pop(digest, None)
-        elif digest not in withheld and digest not in kept:
-            kept[digest] = {"sentenceSha256": digest, **stamp}
-            added["kept"] += 1
+        elif digest not in withheld:
+            previous = kept.get(digest)
+            prior_presentations = set(previous.get("presentationSha256s", [])) if previous else set()
+            if not presentations <= prior_presentations:
+                kept[digest] = {
+                    "sentenceSha256": digest,
+                    "presentationSha256s": sorted(prior_presentations | presentations),
+                    **stamp,
+                }
+                added["kept"] += previous is None
     payload = {
         "schema": shard.WITHHELD_SCHEMA,
         "schemaVersion": shard.SCHEMA_VERSION,
@@ -661,12 +682,14 @@ def record_review(args: argparse.Namespace) -> int:
             "Language-review ledger for teacher-lesson cloze sentences (#8843), keyed by sentenceSha256 = "
             "SHA-256 of the NFC-normalised sentence with whitespace collapsed; no sentence text. Withheld "
             "sentences are never served (ERR incorrect Ukrainian, AMBIG more than one option fits, FRAG not a "
-            "usable sentence, PRIV private detail); kept sentences need no further review. Update with "
+            "usable sentence, PRIV private detail). New approvals bind to exact cloze presentations. Update with "
             "`teacher-deck record-review`."
         ),
         "withheld": [withheld[key] for key in sorted(withheld)],
         "kept": [kept[key] for key in sorted(kept)],
     }
+    if "withheldPresentations" in ledger:
+        payload["withheldPresentations"] = ledger["withheldPresentations"]
     args.ledger.parent.mkdir(parents=True, exist_ok=True)
     temp = args.ledger.with_name(f".{args.ledger.name}.next")
     temp.write_bytes(shard.render_json(payload, list_keys=("withheld", "kept")))
@@ -800,6 +823,11 @@ Related: docs/practice/teacher-deck-artifacts.md; scripts/audit/check_teacher_de
         help=f"GitHub OWNER/REPO for --publish (default: {release.DEFAULT_REPO}).",
     )
     add("--allow-shrink", action="store_true", help="Allow dropping previously published keys (default: refuse).")
+    add(
+        "--reuse-published-cloze",
+        action="store_true",
+        help="Retain exact clozes from --pointer and add only presentations with exact ledger approval.",
+    )
     add("--report", type=Path, help="Optional JSON report path (default: none).")
 
     record = sub.add_parser(
