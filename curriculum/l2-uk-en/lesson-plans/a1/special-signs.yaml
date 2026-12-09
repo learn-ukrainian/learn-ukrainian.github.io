@@ -59,7 +59,7 @@ connects_to:
 - reading-ukrainian
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/special-signs.yaml
-  sha256: a5d1a59a3fe50ca82fd6acc7511b6019acbdbd071a83b9c6d1dcdd0a6c5242e4
+  sha256: 624f7650aaa8acbb9f1acea3a5e5f0174be0269c0aae4930db7dcf7d8f808d26
 focus: Hear the letter models and use the soft sign and apostrophe to read and write short labels.
 lessons:
 - activities:
