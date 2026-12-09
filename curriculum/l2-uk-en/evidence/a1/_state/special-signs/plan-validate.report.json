@@ -126,7 +126,7 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml": "3493b7d73b29a34dddb2e985c152f409f3ea1636964d6dd7ac42bb39bda436be",
     "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "05310fb2504708030afc88872fade1cf0c59a75328635d40057f3c7567e272ca",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "eb0ece4aa164d807ae1d961c8fbdf09e65aa0b360613e946fbfbccb3cf2e3f89",
-    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "1c2e5220a99ac9fbe9eb09d048d39d8abec4f00cedb306da7ff4a63591082f02",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "e39f450f04fd4a47a2c280f6eb80eae4179a5dec03fa002aced873444bdeae3a",
     "docs/epics/fresh-build-a1-arc.md": "5d7b36a1e6cbf2dca320c432608eb054958d27d5eb3d85864c3d5380dbc794f1",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -224,13 +224,13 @@
     {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "10 of 15 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-074 'привіт' (position 1), W-203 'кіт' (position 1), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-290 'До побачення!' (position 1), W-296 'Мене звати...' (position 1), W-298 'Як вас звати?' (position 1), W-326 'Як справи?' (position 1), W-327 'Дуже добре!' (position 1) (#9487 C6)",
+      "message": "9 of 15 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-074 'привіт' (position 1), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-290 'До побачення!' (position 1), W-296 'Мене звати...' (position 1), W-298 'Як вас звати?' (position 1), W-326 'Як справи?' (position 1), W-327 'Дуже добре!' (position 1) (#9487 C6)",
       "step": null
     },
     {
       "code": "recap_task_quoted_ukrainian",
       "lesson": 3,
-      "message": "Quoted Ukrainian ['ь', 'я']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
+      "message": "Quoted Ukrainian ['Ї', 'ь', 'я', 'є']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
       "step": "s2"
     }
   ],

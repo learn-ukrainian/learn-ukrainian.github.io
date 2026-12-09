@@ -2,6 +2,8 @@ arc_ref:
   level: a1
   position: 3
 changelog:
+- '16.0 (2026-12-09), #8397: Compare soft and hard final consonants in the independent writing cards and check
+  the new letters and both signs in the recap.'
 - '15.0 (2026-12-09), #8397: Make each soft-sign choice independent before the recap and use familiar written
   frames around the new labels.'
 - '14.0 (2026-12-09), #8397: Use written sound cues in the letter choice and add an independent written soft
@@ -189,7 +191,7 @@ lessons:
     practice:
     - a5
     teach: Read the raccoon and food labels as the two worked openings. Contrast initial Є in the first
-      label with final є in синє. In the colour word it follows a soft consonant and represents the vowel
+      label with final є in синє. In this colour word, є after the consonant stands for the single vowel
       [е]. Compare the food and colour labels in print before trying another card. The exact raccoon and
       food recordings are optional. Play the exact colour clip if you would like to hear the final sound.
       Work the two starting-letter choices on the printed models before the quiz. Show the food label once
@@ -247,18 +249,24 @@ lessons:
     - W-081
     - W-323
     type: group-sort
-  - focus: 'Show the day and father meaning cues and their printed labels with a gap at the very end. Give both
-      cards the same options: add ь or leave the gap empty. Use the printed model rule to make each choice independently
-      and write the two complete labels before opening Check. The day tag takes ь after н. The father tag ends
-      with о and takes no sign. Reveal that comparison in Check only. Keep both cards sound-free.'
+  - focus: 'Show four meaning cues for day, rice, cat and father. Show the start of each label with a sign slot
+      at the end. Keep the same two choices on every card: add ь or leave the slot empty. Give the printed ending
+      cue for each: soft final consonant for day, hard final consonant for rice and cat, and final vowel for
+      father. Work the rice and lynx contrast first with the complete words in the lesson. For the four new
+      cards, have the learner use each cue to choose independently and write the complete word. Show the four
+      full spellings and explain the final sign after writing, in Check. Keep the exercise in print.'
     id: a4
     learner_reads: []
     placement: workbook
     targets:
     - W-076
+    - W-177
+    - W-203
     - W-101
     type: observe
     practice:
+    - guided: true
+    - guided: true
     - guided: true
     - guided: true
   consolidation:
@@ -290,6 +298,7 @@ lessons:
       - W-287
       - W-081
       - W-323
+      - W-203
   job: Use the soft sign to finish a familiar label with the intended ending.
   kind: teach
   n: 2
@@ -322,13 +331,16 @@ lessons:
     - a1
     - a2
     teach: Trace the printed small ь. Look at the matching capital Ь in the alphabet. Read the rice and
-      lynx labels with their meanings. In the lynx word ь comes after the final consonant. It shows a soft
-      ending and has no separate sound. Trace the sign in that position. The primer’s shadow label is an
-      extra example. Work a two-column sort with the final sign in the day label and the final vowel in
-      the father label. The two existing label clips and the publisher’s soft-sign model are optional.
-      Work the finished daytime greeting and point to ь after its last consonant. Model adding ь after н
-      in the standalone day label. Show the same two choices for a familiar label that already ends with a
-      vowel. Leave its gap empty. Keep the two choices available for each later card.
+      lynx labels with their meanings. At the end of a word, ь follows the letter for a soft consonant. It
+      shows softness and has no separate sound. The printed rice and lynx labels have the same last
+      consonant letter. The soft ending of the lynx label has ь. The hard ending of the rice label has no
+      sign. Trace the sign in that position. The primer’s shadow label is an extra example. Work a
+      two-column sort with the final sign in the day label and the final vowel in the father label. The
+      two existing label clips and the publisher’s soft-sign model are optional. Work the finished daytime
+      greeting and point to ь after its last consonant. Model adding ь after н in the standalone day
+      label. Show the same two choices for a familiar label that already ends with a vowel. Leave its gap
+      empty. Keep the two choices available for each later card. Point to the single vowel at the end of
+      the earlier colour model after showing both kinds of consonant ending.
     uses:
       grammar: []
       vocabulary:
@@ -336,6 +348,7 @@ lessons:
       - W-287
       - W-081
       - W-323
+      - W-203
   title: Read a soft ending with Ь
   videos:
   - evidence: V-305
@@ -496,15 +509,17 @@ lessons:
         mother. Read the labels on the food shelf and the blue colour swatch. Finish the new picture tags
         and the daytime greeting.
       id: write-signs-on-shelf-labels
-      instruction_en: Read the earlier food and colour forms to find their cues. Make an independent
-        spelling decision for each new picture tag and write its complete label. Use the same two signs on
-        every card when needed. A card may use neither sign even if another already does. Write the ball
-        label back in the familiar pointing frame and complete the daytime greeting with its last letter
-        before opening Check.
+      instruction_en: In the earlier food label, mark the letter at the start that has two dots. In the
+        colour word, mark its last letter. Make an independent spelling decision for each new picture tag
+        and write its complete label. Use the same two signs on every card when needed. A card may use
+        neither sign even if another already does. Write the ball label back in the familiar pointing
+        frame and complete the daytime greeting with its last letter before opening Check.
       learner_reads: []
       response_mode: written
       success_criteria_en:
-      - The ball tag has one apostrophe in front of я and the pointing line identifies its picture.
+      - The food label starts with Ї and the colour word ends in є.
+      - The ball tag has one apostrophe in front of я and no final ь. The pointing line identifies its
+        picture.
       - The five tag has an apostrophe in front of я and ends in ь.
       - The mother and father tags end in their ordinary vowels.
       - The daytime greeting ends in ь.
@@ -547,4 +562,4 @@ sequence: 3
 slug: special-signs
 subtitle: Read Є and Ї, the soft sign and the apostrophe
 title: Read letters and spelling signs
-version: '15.0'
+version: '16.0'
