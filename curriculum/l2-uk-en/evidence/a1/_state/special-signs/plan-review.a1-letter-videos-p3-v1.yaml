@@ -1,0 +1,68 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-letter-videos-p3-contract1
+  attempt_id: a1-letter-videos-p3-v1
+  manifest_sha256: 00b1e57567c747f82c602398f60d92dfe10daa0f515336562ed8eb8d94567f69
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: claude
+  prompt_sha256: "a48f72cea3a6c32557fe3bdf320e7f7358044fcc1bc1c926bb626392a813520f"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  - F-2
+  evidence_fit: clean
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 3
+    step: s2
+    quote: the blue colour swatch
+  dimension: learner_fit
+  severity: MINOR
+  claim: The colour word is presented on its own as the name of a colour (a blue swatch
+    in the recap, a blue picture cue in L1 a3) in the form синє. VESUM analyses синє
+    only as the neuter adjective form, while the citation/masculine form is синій.
+    Labelling a bare swatch with синє invites the learner to store синє as 'blue'
+    in general. Keep синє as a printed Є model (as the primer does), or frame it so
+    that the neuter form is visible as one form of синій (the L1 Check already does
+    this), rather than as the name of the colour on a swatch. This also touches inventory.
+  evidence:
+    receipt: rr-48ff43ca4ded6b583935
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    activity: a4
+    quote: Show two guided models with the full rice and lynx labels
+  dimension: activity
+  severity: MINOR
+  claim: Lesson 2's workbook pairs one guided observe (no learner response) with one
+    translate set whose four cues include both the day label and the daytime greeting,
+    which test the same ь-final word день. Independent soft-sign decisions therefore
+    rest on three distinct words (день, кіт, тато). Unlike lessons 1 (quiz) and 3
+    (find-and-repair fill-in), lesson 2 has no R-19 engaging workbook model. The source
+    primer page drills several hard/soft contrasts together. Turning a4 into a short
+    quiz or find-and-fix on taught printed tags (ь or empty gap on день, кіт, тато,
+    мама, молоко) would give the lesson's core decision real practice with feedback
+    without new inventory.
+  evidence:
+    receipt: rr-33e16908139eb96e1fa1

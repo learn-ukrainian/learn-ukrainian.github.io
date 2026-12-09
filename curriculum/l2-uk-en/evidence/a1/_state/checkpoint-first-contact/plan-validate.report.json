@@ -89,11 +89,11 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "628c68ad0038e9560ccaf018211b4f7f7b90be34bb197c4b8fd95ac765675e93",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/checkpoint-first-contact.yaml": "e695ef74a9ee5af4c8c5af38d3afa6e1071177a9cfaf0e82988d85160abc272c",
-    "curriculum/l2-uk-en/lesson-plans/a1/checkpoint-first-contact.yaml": "da93b62bb4ffd7de4f296e4556aeaf115dd2a1ba47424535d8ae85348c63a516",
+    "curriculum/l2-uk-en/lesson-plans/a1/checkpoint-first-contact.yaml": "f8927188dcceac16859dae61673752fc0a78cfdf0d8aa205fbe22fa4d238090d",
     "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "9f24882ece2da6b95c540b0e60cd563c5c9a7522a7e3aa67e8fb7f3765f05d9d",
-    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "05310fb2504708030afc88872fade1cf0c59a75328635d40057f3c7567e272ca",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "eb0ece4aa164d807ae1d961c8fbdf09e65aa0b360613e946fbfbccb3cf2e3f89",
-    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "eed37769b9cfdb84872ce8cbcf0e50919d6b9bcc130ec4efde23b0816c0dfce1",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "8c36406760e14fc761724e11dd6408df15f72e19ebc4bae4a24d1c9b3c426869",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "ed4bd1615d4787aecdb3665f9362f8157d278df1a87c6cfafa346a09768d1129",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "595605d1e17824a88fc76bedcdb0b8539feb432bd6f0f9b47cce46384c71e74e",
     "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "0e5acf7187ec88a89b9bd023f5d49c8bb8e50552614c6c6127081dea89bf1108",
     "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "38fe03617561e9e35db8a1bd4bb916207c22c8c070a0c5f1d08ca6dc6da08e48",
     "docs/epics/fresh-build-a1-arc.md": "6247ec792964a706b57060c6ed3987095862a9ee9f3c0c65057e3d0b619bf730",
@@ -126,12 +126,6 @@
       "code": "title_quantities_not_parsed",
       "lesson": null,
       "message": "no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
-      "step": null
-    },
-    {
-      "code": "pending_promotion",
-      "lesson": null,
-      "message": "evidence_ref.sha256 is c6e438acf920b813da7cfb416d3c10506c6ca1c2380839a37466df29b0834d22 and the provisional pack's sha256 is 8b920b12b6f83e6d8ba1ff4653a955ae145d76abc8d5a4c51ac2bde4b765e3fc; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
       "step": null
     }
   ],

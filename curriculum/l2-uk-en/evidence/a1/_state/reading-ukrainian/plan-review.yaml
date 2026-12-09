@@ -1,8 +1,8 @@
 access: full
-attempt_id: a1-redesign-p2-v4
+attempt_id: a1-letter-videos-p2-v1
 harness: claude
-manifest_sha256: acabd525ac400694bc14d8746b71474a9af0a620f4e0dfd85426d8deecd54441
+manifest_sha256: cf1365ba6c8004c217199a7c26e8711faca4c2221496fda5b7e0d2de191ba1a7
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5
-validated_at: '2026-12-09T02:39:46+00:00'
+validated_at: '2026-12-09T07:29:29+00:00'
 verdict: APPROVE
