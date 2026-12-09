@@ -463,8 +463,8 @@ lessons:
       id: answer-and-caption-a-family-photo
       action: read_and_use
       context_en: Panas and Mariia are looking at two family photo cards. In the first, Panas asks
-        whether the woman in Mariia’s photo is her sister. The card confirms that she is Mariia’s sister.
-        In the second, Mariia is speaking to Panas about his photo. The card shows his sister and marks
+        whether the man in Mariia’s photo is her brother. The card identifies him as Mariia’s father.
+        In the second, Mariia is speaking to Panas about his photo. The card shows his brother and marks
         his father’s portrait.
       instruction_en: In your notebook, write three lines as Mariia. Answer Panas’s question, ask the
         same question back about the other photo, and write a whole caption for the father. Compare
