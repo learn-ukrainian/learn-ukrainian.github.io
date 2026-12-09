@@ -1,21 +1,14 @@
 adapt:
   fixes:
-    D12: ' Start each scored letter question with neutral wording. Use the same three alternatives and the mixed clip order
-      declared in the plan. Learners can play Activities controls before choosing. Give no response keys beside numbered notebook
-      or voice prompts; place the comparison after the attempt.'
-    P2-D1: Print only acquired letters at each step. Leave untaught examples, vocabulary and answer text out.
-    P2-D2: Keep joined-sound statements specific to the prepared examples. Defer any prefix-boundary claim until supported
-      and taught.
-    P2-D3: Play audio first. Give five items in each workbook set, five notebook prompts with available on-page model answers,
-      and five speaking prompts with playback comparison.
-    audio-dependence: Keep each clip beside its own prompt. In Activity a4, play the audio before writing in all five rows.
-      Use Check to reveal and compare the written model after every attempt. Do not name a particular hidden key before playback.
-      The writer's order for the five notebook models is ["Б б", "З з", "Д д", "зима", "брат"] and the own-voice order is
-      ["б", "з", "д", "зима", "брат"]. Keep those words and letters out of instructions that precede an audio response.
+    P2-D1: Use the old printed reading routine with the approved winter, brother, tooth and ice models. Point out the target
+      letters in print before the new ordering and different-letter tasks.
+    P2-D2: Use the approved order, recorded hosts and exact writing and reading comparisons. Include every planned row. Offer
+      hearing and imitation as guided practice and keep every scored answer available from print.
   lineage:
     /activities/0:
       disposition: new
-      fixes: []
+      fixes:
+      - P2-D2
       sources: []
     /activities/0/examples/0:
       disposition: new
@@ -31,7 +24,8 @@ adapt:
       sources: []
     /activities/1:
       disposition: new
-      fixes: []
+      fixes:
+      - P2-D1
       sources: []
     /activities/1/examples/0:
       disposition: new
@@ -41,61 +35,45 @@ adapt:
       disposition: new
       fixes: []
       sources: []
+    /activities/1/examples/2:
+      disposition: new
+      fixes: []
+      sources: []
     /activities/2:
       disposition: new
       fixes:
-      - P2-D3
-      - D12
+      - P2-D2
       sources: []
-    /activities/2/items/0:
-      disposition: replaced
-      fixes: []
-      sources:
-      - id: P2-L3-B5
-        lines:
-        - 101
-        - 103
-        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
-    /activities/2/items/1:
-      disposition: replaced
-      fixes: []
-      sources:
-      - id: P2-L3-B6
-        lines:
-        - 125
-        - 127
-        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
-    /activities/2/items/2:
-      disposition: replaced
-      fixes: []
-      sources:
-      - id: P2-L3-B4
-        lines:
-        - 113
-        - 115
-        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
-    /activities/2/items/3:
+    /activities/2/examples/0:
       disposition: new
       fixes: []
       sources: []
-    /activities/2/items/4:
+    /activities/2/examples/1:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/2/examples/2:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/2/examples/3:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/2/examples/4:
       disposition: new
       fixes: []
       sources: []
     /activities/3:
       disposition: new
       fixes:
-      - P2-D3
+      - P2-D1
+      - P2-D2
       sources: []
     /activities/3/items/0:
-      disposition: replaced
+      disposition: new
       fixes: []
-      sources:
-      - id: P2-L3-B7
-        lines:
-        - 43
-        - 44
-        path: curriculum/l2-uk-en/a1-v1/reading-ukrainian/activities.yaml
+      sources: []
     /activities/3/items/1:
       disposition: new
       fixes: []
@@ -113,17 +91,10 @@ adapt:
       fixes: []
       sources: []
     /activities/4:
-      disposition: adapted
+      disposition: new
       fixes:
-      - P2-D3
-      - D12
-      - audio-dependence
-      sources:
-      - id: P2-L3-B3
-        lines:
-        - 208
-        - 229
-        path: curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md
+      - P2-D2
+      sources: []
     /activities/4/examples/0:
       disposition: new
       fixes: []
@@ -147,27 +118,10 @@ adapt:
     /activities/5:
       disposition: new
       fixes:
-      - P2-D3
-      - D12
-      - audio-dependence
+      - P2-D1
+      - P2-D2
       sources: []
-    /activities/5/examples/0:
-      disposition: new
-      fixes: []
-      sources: []
-    /activities/5/examples/1:
-      disposition: new
-      fixes: []
-      sources: []
-    /activities/5/examples/2:
-      disposition: new
-      fixes: []
-      sources: []
-    /activities/5/examples/3:
-      disposition: new
-      fixes: []
-      sources: []
-    /activities/5/examples/4:
+    /activities/5/items/0:
       disposition: new
       fixes: []
       sources: []
@@ -179,51 +133,72 @@ adapt:
       disposition: new
       fixes: []
       sources: []
+    /steps/0/blocks/10:
+      disposition: new
+      fixes: []
+      sources: []
     /steps/0/blocks/2:
       disposition: new
       fixes: []
       sources: []
     /steps/0/blocks/3:
-      disposition: replaced
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/4:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/5:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/6:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/7:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/8:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/9:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/1/blocks/0:
+      disposition: adapted
       fixes:
       - P2-D1
       sources:
       - id: P2-L3-B1
         lines:
-        - 125
-        - 145
-        path: curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md
-    /steps/0/blocks/4:
-      disposition: new
-      fixes: []
-      sources: []
-    /steps/1/blocks/0:
-      disposition: new
-      fixes: []
-      sources: []
-    /steps/1/blocks/1:
-      disposition: adapted
-      fixes:
-      - P2-D1
-      - P2-D2
-      sources:
-      - id: P2-L3-B2
-        lines:
         - 129
-        - 145
+        - 133
         path: curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md
+    /steps/1/blocks/1:
+      disposition: new
+      fixes: []
+      sources: []
     /steps/1/blocks/10:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/1/blocks/11:
       disposition: new
       fixes: []
       sources: []
     /steps/1/blocks/2:
       disposition: new
-      fixes: []
+      fixes:
+      - P2-D1
       sources: []
     /steps/1/blocks/3:
       disposition: new
-      fixes:
-      - P2-D2
+      fixes: []
       sources: []
     /steps/1/blocks/4:
       disposition: new
@@ -239,7 +214,8 @@ adapt:
       sources: []
     /steps/1/blocks/7:
       disposition: new
-      fixes: []
+      fixes:
+      - P2-D1
       sources: []
     /steps/1/blocks/8:
       disposition: new
@@ -251,7 +227,7 @@ adapt:
       sources: []
   selection:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-3.adapt.json
-    sha256: 405533b6f591cfb12573779da91d6fc025691c6642961f9aa358b869c0e7b61b
+    sha256: 5bc21536283f02633dd800d3f331acc9fa91ae95f46e0dc5da69f5de481e2968
 lesson:
   level: a1
   n: 3
@@ -259,8 +235,8 @@ lesson:
 provenance_schema: 1
 spans:
 - activity: null
-  block: video_lead_0
-  end: 102
+  block: 0
+  end: 37
   is_key: null
   item: null
   option_origin: null
@@ -273,108 +249,26 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Play the first clip. Say the letter name you hear, then echo the first sound of the example by itself.
+  text: 'Look at the capital and small shapes '
 - activity: null
-  block: video_lead_1
-  end: 93
+  block: 0
+  end: 40
   is_key: null
   item: null
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: narration
+  role: phonetics
   source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: Play the next clip. Say the letter name, then pick out the consonant that starts the example.
-- activity: null
-  block: video_lead_2
-  end: 135
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: Play the beginning of this clip for the letter name and echo its first sound. Use the separate tooth clip below for
-    the word by itself.
-- activity: null
-  block: 3
-  end: 219
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: The capital and small shapes in each pair stand for the same letter. When you reach the word clips, pick out the first
-    consonant in the winter and brother labels. Listen for the consonant at each end of the tooth label.
-- activity: null
-  block: video_lead_0
-  end: 50
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Play the whole label and listen for its two parts.
-- activity: null
-  block: 1
-  end: 5
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: 'Read '
-- activity: null
-  block: 1
-  end: 19
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: word
-  record_side: null
-  ref: W-104
-  role: gloss_ref
-  source: record
   span: 1
-  start: 5
-  step: s2
+  start: 37
+  step: s1
   tab: urok
-  text: зима́ (winter)
+  text: Д д
 - activity: null
-  block: 1
-  end: 58
+  block: 0
+  end: 41
   is_key: null
   item: null
   option_origin: null
@@ -384,173 +278,13 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 19
-  step: s2
+  start: 40
+  step: s1
   tab: urok
-  text: ' in two parts. Start with the sound of '
+  text: .
 - activity: null
-  block: 1
-  end: 59
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 58
-  step: s2
-  tab: urok
-  text: з
-- activity: null
-  block: 1
-  end: 84
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 4
-  start: 59
-  step: s2
-  tab: urok
-  text: ' and glide straight into '
-- activity: null
-  block: 1
-  end: 85
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 5
-  start: 84
-  step: s2
-  tab: urok
-  text: и
-- activity: null
-  block: 1
-  end: 97
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 6
-  start: 85
-  step: s2
-  tab: urok
-  text: '. Then join '
-- activity: null
-  block: 1
-  end: 98
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 7
-  start: 97
-  step: s2
-  tab: urok
-  text: м
-- activity: null
-  block: 1
-  end: 102
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 8
-  start: 98
-  step: s2
-  tab: urok
-  text: ' to '
-- activity: null
-  block: 1
-  end: 103
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 9
-  start: 102
-  step: s2
-  tab: urok
-  text: а
-- activity: null
-  block: 1
-  end: 132
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 10
-  start: 103
-  step: s2
-  tab: urok
-  text: '. Say both parts together as '
-- activity: null
-  block: 1
-  end: 137
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 11
-  start: 132
-  step: s2
-  tab: urok
-  text: зима́
-- activity: null
-  block: 1
-  end: 169
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 12
-  start: 137
-  step: s2
-  tab: urok
-  text: ' and replay the clip to compare.'
-- activity: null
-  block: video_lead_2
-  end: 38
+  block: video_lead_1
+  end: 40
   is_key: null
   item: null
   option_origin: null
@@ -561,11 +295,395 @@ spans:
   source: writer_prose
   span: 0
   start: 0
-  step: s2
+  step: s1
   tab: urok
-  text: Listen to the next label once through.
+  text: Play the recording and repeat the sound.
 - activity: null
-  block: 3
+  block: 2
+  end: 39
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Put your finger on the first letter of '
+- activity: null
+  block: 2
+  end: 41
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 1
+  start: 39
+  step: s1
+  tab: urok
+  text: до
+- activity: null
+  block: 2
+  end: 93
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 41
+  step: s1
+  tab: urok
+  text: '. Say its sound and move straight into the sound of '
+- activity: null
+  block: 2
+  end: 94
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 93
+  step: s1
+  tab: urok
+  text: о
+- activity: null
+  block: 2
+  end: 178
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 4
+  start: 94
+  step: s1
+  tab: urok
+  text: '. Say the syllable aloud. Then say the familiar farewell from memory and listen for '
+- activity: null
+  block: 2
+  end: 179
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 178
+  step: s1
+  tab: urok
+  text: д
+- activity: null
+  block: 2
+  end: 193
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 6
+  start: 179
+  step: s1
+  tab: urok
+  text: ' at the start.'
+- activity: null
+  block: video_lead_3
+  end: 33
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Optional pronunciation video for '
+- activity: null
+  block: video_lead_3
+  end: 36
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 33
+  step: s1
+  tab: urok
+  text: Д д
+- activity: null
+  block: video_lead_3
+  end: 37
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 36
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: 4
+  end: 37
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Look at the capital and small shapes '
+- activity: null
+  block: 4
+  end: 40
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 37
+  step: s1
+  tab: urok
+  text: Б б
+- activity: null
+  block: 4
+  end: 41
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 40
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: video_lead_5
+  end: 40
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Play the recording and repeat the sound.
+- activity: null
+  block: video_lead_6
+  end: 33
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Optional pronunciation video for '
+- activity: null
+  block: video_lead_6
+  end: 36
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 33
+  step: s1
+  tab: urok
+  text: Б б
+- activity: null
+  block: video_lead_6
+  end: 37
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 36
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: 7
+  end: 37
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Look at the capital and small shapes '
+- activity: null
+  block: 7
+  end: 40
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 37
+  step: s1
+  tab: urok
+  text: З з
+- activity: null
+  block: 7
+  end: 41
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 40
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: video_lead_8
+  end: 40
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Play the recording and repeat the sound.
+- activity: null
+  block: video_lead_9
+  end: 33
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Optional pronunciation video for '
+- activity: null
+  block: video_lead_9
+  end: 36
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 33
+  step: s1
+  tab: urok
+  text: З з
+- activity: null
+  block: video_lead_9
+  end: 37
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 36
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: 0
   end: 3
   is_key: null
   item: null
@@ -581,24 +699,24 @@ spans:
   tab: urok
   text: 'In '
 - activity: null
-  block: 3
+  block: 0
   end: 17
   is_key: null
   item: null
   option_origin: null
   record_kind: word
   record_side: null
-  ref: W-239
+  ref: W-104
   role: gloss_ref
   source: record
   span: 1
   start: 3
   step: s2
   tab: urok
-  text: брат (brother)
+  text: зима́ (winter)
 - activity: null
-  block: 3
-  end: 134
+  block: 0
+  end: 45
   is_key: null
   item: null
   option_origin: null
@@ -611,10 +729,234 @@ spans:
   start: 17
   step: s2
   tab: urok
-  text: ', say the first two consonants right next to each other. Keep going through the vowel and the last sound in one beat.'
+  text: ', point to the first letter '
 - activity: null
-  block: video_lead_4
-  end: 55
+  block: 0
+  end: 46
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 45
+  step: s2
+  tab: urok
+  text: з
+- activity: null
+  block: 0
+  end: 78
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 4
+  start: 46
+  step: s2
+  tab: urok
+  text: ' and spot the two vowel letters '
+- activity: null
+  block: 0
+  end: 79
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 78
+  step: s2
+  tab: urok
+  text: и
+- activity: null
+  block: 0
+  end: 84
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 6
+  start: 79
+  step: s2
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 0
+  end: 85
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 84
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 0
+  end: 105
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 8
+  start: 85
+  step: s2
+  tab: urok
+  text: '. Say the sounds of '
+- activity: null
+  block: 0
+  end: 106
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 9
+  start: 105
+  step: s2
+  tab: urok
+  text: з
+- activity: null
+  block: 0
+  end: 111
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 10
+  start: 106
+  step: s2
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 0
+  end: 112
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 11
+  start: 111
+  step: s2
+  tab: urok
+  text: и
+- activity: null
+  block: 0
+  end: 146
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 12
+  start: 112
+  step: s2
+  tab: urok
+  text: ' together. Then say the sounds of '
+- activity: null
+  block: 0
+  end: 147
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 13
+  start: 146
+  step: s2
+  tab: urok
+  text: м
+- activity: null
+  block: 0
+  end: 152
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 14
+  start: 147
+  step: s2
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 0
+  end: 153
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 15
+  start: 152
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 0
+  end: 233
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 16
+  start: 153
+  step: s2
+  tab: urok
+  text: ' together. Slide your finger under both parts and say them smoothly as one word.'
+- activity: null
+  block: video_lead_1
+  end: 84
   is_key: null
   item: null
   option_origin: null
@@ -627,9 +969,201 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Play this short clip and listen to the word on its own.
+  text: Listen to the whole word. Follow the print with your finger and read it aloud again.
 - activity: null
-  block: 5
+  block: 2
+  end: 14
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-239
+  role: gloss_ref
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: брат (brother)
+- activity: null
+  block: 2
+  end: 27
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 1
+  start: 14
+  step: s2
+  tab: urok
+  text: ' begins with '
+- activity: null
+  block: 2
+  end: 28
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 27
+  step: s2
+  tab: urok
+  text: б
+- activity: null
+  block: 2
+  end: 30
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 3
+  start: 28
+  step: s2
+  tab: urok
+  text: '. '
+- activity: null
+  block: 2
+  end: 41
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-118
+  role: gloss_ref
+  source: record
+  span: 4
+  start: 30
+  step: s2
+  tab: urok
+  text: зуб (tooth)
+- activity: null
+  block: 2
+  end: 52
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 5
+  start: 41
+  step: s2
+  tab: urok
+  text: ' ends with '
+- activity: null
+  block: 2
+  end: 53
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 6
+  start: 52
+  step: s2
+  tab: urok
+  text: б
+- activity: null
+  block: 2
+  end: 151
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 7
+  start: 53
+  step: s2
+  tab: urok
+  text: . Point to the letter in both places. Try reading each label aloud, then listen and read it again.
+- activity: null
+  block: video_lead_5
+  end: 16
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-206
+  role: gloss_ref
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: сестра́ (sister)
+- activity: null
+  block: video_lead_5
+  end: 77
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 1
+  start: 16
+  step: s2
+  tab: urok
+  text: . Follow the letters as you listen, then try the label aloud.
+- activity: null
+  block: video_lead_6
+  end: 9
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-158
+  role: gloss_ref
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: син (son)
+- activity: null
+  block: video_lead_6
+  end: 70
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 1
+  start: 9
+  step: s2
+  tab: urok
+  text: . Follow the letters as you listen, then try the label aloud.
+- activity: null
+  block: 7
   end: 5
   is_key: null
   item: null
@@ -645,24 +1179,24 @@ spans:
   tab: urok
   text: 'Read '
 - activity: null
-  block: 5
-  end: 8
+  block: 7
+  end: 14
   is_key: null
   item: null
   option_origin: null
-  record_kind: null
+  record_kind: word
   record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
+  ref: W-147
+  role: gloss_ref
+  source: record
   span: 1
   start: 5
   step: s2
   tab: urok
-  text: зуб
+  text: лід (ice)
 - activity: null
-  block: 5
-  end: 95
+  block: 7
+  end: 44
   is_key: null
   item: null
   option_origin: null
@@ -672,42 +1206,10 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 8
+  start: 14
   step: s2
   tab: urok
-  text: ' (tooth). Listen for the consonant on each side of the vowel. Say the whole label once.'
-- activity: null
-  block: 7
-  end: 31
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: 'Play the clip above, then read '
-- activity: null
-  block: 7
-  end: 38
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 31
-  step: s2
-  tab: urok
-  text: сестра́
+  text: ' and point to the last letter '
 - activity: null
   block: 7
   end: 45
@@ -717,16 +1219,128 @@ spans:
   record_kind: null
   record_side: null
   ref: null
-  role: narration
+  role: phonetics
   source: writer_prose
-  span: 2
-  start: 38
+  span: 3
+  start: 44
   step: s2
   tab: urok
-  text: ' aloud.'
+  text: д
 - activity: null
-  block: 9
-  end: 30
+  block: 7
+  end: 83
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 4
+  start: 45
+  step: s2
+  tab: urok
+  text: '. Compare it with the first letter in '
+- activity: null
+  block: 7
+  end: 85
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 5
+  start: 83
+  step: s2
+  tab: urok
+  text: до
+- activity: null
+  block: 7
+  end: 86
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 6
+  start: 85
+  step: s2
+  tab: urok
+  text: .
+- activity: null
+  block: video_lead_8
+  end: 15
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-160
+  role: gloss_ref
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: весна́ (spring)
+- activity: null
+  block: video_lead_8
+  end: 61
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 1
+  start: 15
+  step: s2
+  tab: urok
+  text: . Read the label and listen to the whole word.
+- activity: null
+  block: video_lead_9
+  end: 14
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-151
+  role: gloss_ref
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: ка́ва (coffee)
+- activity: null
+  block: video_lead_9
+  end: 60
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 1
+  start: 14
+  step: s2
+  tab: urok
+  text: . Read the label and listen to the whole word.
+- activity: null
+  block: 10
+  end: 163
   is_key: null
   item: null
   option_origin: null
@@ -739,42 +1353,11 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Play the last clip, then read '
-- activity: null
-  block: 9
-  end: 33
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 30
-  step: s2
-  tab: urok
-  text: син
-- activity: null
-  block: 9
-  end: 40
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 33
-  step: s2
-  tab: urok
-  text: ' aloud.'
+  text: Replay the winter label while looking away from the print. Say it slowly and write the letters in the order you hear
+    their sounds. Look back at the label to check.
 - activity: a1
   block: instruction
-  end: 135
+  end: 83
   is_key: null
   item: null
   option_origin: null
@@ -787,11 +1370,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Replay the three letter clips in order. After each clip, echo the consonant and trace the capital and small shapes
-    in the matching row.
+  text: After each letter recording, echo the sound and trace both shapes with your finger.
 - activity: a1
   block: prompt
-  end: 58
+  end: 4
   is_key: null
   item: null
   option_origin: null
@@ -804,7 +1386,39 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Can you say each consonant as you trace its smaller shape?
+  text: 'Say '
+- activity: a1
+  block: prompt
+  end: 6
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 1
+  start: 4
+  step: s1
+  tab: urok
+  text: до
+- activity: a1
+  block: prompt
+  end: 53
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 2
+  start: 6
+  step: s1
+  tab: urok
+  text: ' again. Which shape opens the printed syllable?'
 - activity: a1
   block: opt_0
   end: 3
@@ -855,7 +1469,7 @@ spans:
   text: З з
 - activity: a0
   block: instruction
-  end: 111
+  end: 117
   is_key: null
   item: null
   option_origin: null
@@ -868,10 +1482,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Read the two labels with their models in view. Cover each label and say it aloud. Uncover it and read it again.
+  text: Read the winter and brother labels and point to their first letters. Read the ice label and point to its last letter.
 - activity: a0
   block: prompt
-  end: 129
+  end: 17
   is_key: null
   item: null
   option_origin: null
@@ -884,123 +1498,460 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Can you replay one of the two word clips, write the label while it is covered, then uncover it to check the order
-    of the letters?
+  text: 'Where do you see '
 - activity: a0
-  block: opt_0
-  end: 5
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: зима́
-- activity: a0
-  block: opt_1
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: брат
-- activity: a2
-  block: instruction
-  end: 42
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Play each clip before you choose a letter.
-- activity: a2
   block: prompt
-  end: 46
+  end: 18
   is_key: null
-  item: 0
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 17
+  step: s2
+  tab: urok
+  text: з
+- activity: a0
+  block: prompt
+  end: 20
+  is_key: null
+  item: null
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
   role: item_prompt
   source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Which capital letter does the recording model?
-- activity: a2
-  block: opt_0
-  end: 1
-  is_key: false
-  item: 0
-  option_origin: record_derived
-  record_kind: inventory_letter
+  span: 2
+  start: 18
+  step: s2
+  tab: urok
+  text: ', '
+- activity: a0
+  block: prompt
+  end: 21
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
   record_side: null
-  ref: д
-  role: item_option
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 20
+  step: s2
+  tab: urok
+  text: б
+- activity: a0
+  block: prompt
+  end: 27
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 4
+  start: 21
+  step: s2
+  tab: urok
+  text: ', and '
+- activity: a0
+  block: prompt
+  end: 28
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 27
+  step: s2
+  tab: urok
+  text: д
+- activity: a0
+  block: prompt
+  end: 51
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 6
+  start: 28
+  step: s2
+  tab: urok
+  text: ' in these three labels?'
+- activity: a0
+  block: opt_0
+  end: 14
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-104
+  role: gloss_ref
   source: record
   span: 0
   start: 0
+  step: s2
+  tab: urok
+  text: зима́ (winter)
+- activity: a0
+  block: opt_1
+  end: 14
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-239
+  role: gloss_ref
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: брат (brother)
+- activity: a0
+  block: opt_2
+  end: 9
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-147
+  role: gloss_ref
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: лід (ice)
+- activity: a2
+  block: instruction
+  end: 12
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: 'Choose from '
+- activity: a2
+  block: instruction
+  end: 13
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 12
+  step: null
+  tab: vpravy
+  text: Б
+- activity: a2
+  block: instruction
+  end: 15
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 13
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a2
+  block: instruction
+  end: 16
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 15
+  step: null
+  tab: vpravy
+  text: З
+- activity: a2
+  block: instruction
+  end: 22
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 16
+  step: null
+  tab: vpravy
+  text: ', and '
+- activity: a2
+  block: instruction
+  end: 23
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 22
   step: null
   tab: vpravy
   text: Д
 - activity: a2
-  block: opt_1
-  end: 1
-  is_key: true
-  item: 0
-  option_origin: record_derived
-  record_kind: inventory_letter
+  block: instruction
+  end: 232
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
   record_side: null
-  ref: б
-  role: item_option
-  source: record
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 6
+  start: 23
+  step: null
+  tab: vpravy
+  text: ' for the first three rows. Use the first letter of the brother label for row 1, the first letter of the winter label
+    for row 2, and the last letter of the ice label for row 3. In row 4, find the small form of '
+- activity: a2
+  block: instruction
+  end: 233
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 232
+  step: null
+  tab: vpravy
+  text: Б
+- activity: a2
+  block: instruction
+  end: 268
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 8
+  start: 233
+  step: null
+  tab: vpravy
+  text: '. In row 5, find the small form of '
+- activity: a2
+  block: instruction
+  end: 269
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 9
+  start: 268
+  step: null
+  tab: vpravy
+  text: Д
+- activity: a2
+  block: instruction
+  end: 313
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 10
+  start: 269
+  step: null
+  tab: vpravy
+  text: . Play the recording on any row if it helps.
+- activity: a2
+  block: prompt
+  end: 67
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Open Check on each row. Does the shape match the letter you picked?
+- activity: a2
+  block: opt_0
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
   span: 0
   start: 0
   step: null
   tab: vpravy
   text: Б
 - activity: a2
-  block: opt_2
+  block: opt_1
   end: 1
-  is_key: false
-  item: 0
-  option_origin: record_derived
-  record_kind: inventory_letter
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
   record_side: null
-  ref: з
-  role: item_option
-  source: record
+  ref: null
+  role: phonetics
+  source: writer_prose
   span: 0
   start: 0
   step: null
   tab: vpravy
   text: З
 - activity: a2
+  block: opt_2
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Д
+- activity: a2
+  block: opt_3
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: б
+- activity: a2
+  block: opt_4
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: д
+- activity: a3
+  block: instruction
+  end: 201
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Use the first five recorded word labels in lesson order. Read one label beside its meaning and cover the spelling.
+    Put its letters in order, then check the full spelling before moving to the next card.
+- activity: a3
+  block: answer
+  end: 5
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_answer
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: зима́
+- activity: a3
   block: explanation
-  end: 44
+  end: 26
   is_key: null
   item: 0
   option_origin: null
@@ -1013,10 +1964,26 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Look for the flat top and the loop below it.
-- activity: a2
-  block: option_why_0
-  end: 61
+  text: 'The first two letters are '
+- activity: a3
+  block: explanation
+  end: 27
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 26
+  step: null
+  tab: vpravy
+  text: з
+- activity: a3
+  block: explanation
+  end: 32
   is_key: null
   item: 0
   option_origin: null
@@ -1025,13 +1992,77 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 0
-  start: 0
+  span: 2
+  start: 27
   step: null
   tab: vpravy
-  text: The capital with two feet belongs to the first teaching clip.
-- activity: a2
-  block: option_why_1
+  text: ' and '
+- activity: a3
+  block: explanation
+  end: 33
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 32
+  step: null
+  tab: vpravy
+  text: и
+- activity: a3
+  block: explanation
+  end: 56
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 33
+  step: null
+  tab: vpravy
+  text: ', and the last two are '
+- activity: a3
+  block: explanation
+  end: 57
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 56
+  step: null
+  tab: vpravy
+  text: м
+- activity: a3
+  block: explanation
+  end: 62
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 6
+  start: 57
+  step: null
+  tab: vpravy
+  text: ' and '
+- activity: a3
+  block: explanation
   end: 63
   is_key: null
   item: 0
@@ -1039,16 +2070,16 @@ spans:
   record_kind: null
   record_side: null
   ref: null
-  role: instruction
+  role: phonetics
   source: writer_prose
-  span: 0
-  start: 0
+  span: 7
+  start: 62
   step: null
   tab: vpravy
-  text: The capital with the flat top and lower loop matches this clip.
-- activity: a2
-  block: option_why_2
-  end: 71
+  text: а
+- activity: a3
+  block: explanation
+  end: 64
   is_key: null
   item: 0
   option_origin: null
@@ -1057,528 +2088,32 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 0
-  start: 0
+  span: 8
+  start: 63
   step: null
   tab: vpravy
-  text: The capital with two stacked curves belongs to the third teaching clip.
-- activity: a2
-  block: prompt
-  end: 46
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Which capital letter does the recording model?
-- activity: a2
-  block: opt_0
-  end: 1
-  is_key: false
-  item: 1
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: д
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Д
-- activity: a2
-  block: opt_1
-  end: 1
-  is_key: false
-  item: 1
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: б
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Б
-- activity: a2
-  block: opt_2
-  end: 1
-  is_key: true
-  item: 1
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: з
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: З
-- activity: a2
-  block: explanation
-  end: 48
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Look for two curves stacked one above the other.
-- activity: a2
-  block: option_why_0
-  end: 61
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The capital with two feet belongs to the first teaching clip.
-- activity: a2
-  block: option_why_1
-  end: 66
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The capital with the flat top belongs to the second teaching clip.
-- activity: a2
-  block: option_why_2
-  end: 54
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The capital with two stacked curves matches this clip.
-- activity: a2
-  block: prompt
-  end: 46
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Which capital letter does the recording model?
-- activity: a2
-  block: opt_0
-  end: 1
-  is_key: true
-  item: 2
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: д
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Д
-- activity: a2
-  block: opt_1
-  end: 1
-  is_key: false
-  item: 2
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: б
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Б
-- activity: a2
-  block: opt_2
-  end: 1
-  is_key: false
-  item: 2
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: з
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: З
-- activity: a2
-  block: explanation
-  end: 50
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Look for the two little feet below the main shape.
-- activity: a2
-  block: option_why_0
-  end: 44
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The capital with two feet matches this clip.
-- activity: a2
-  block: option_why_1
-  end: 68
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The capital with the lower loop belongs to the second teaching clip.
-- activity: a2
-  block: option_why_2
-  end: 71
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The capital with two stacked curves belongs to the third teaching clip.
-- activity: a2
-  block: prompt
-  end: 44
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Which small letter does the recording model?
-- activity: a2
-  block: opt_0
-  end: 1
-  is_key: false
-  item: 3
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: д
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: д
-- activity: a2
-  block: opt_1
-  end: 1
-  is_key: true
-  item: 3
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: б
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: б
-- activity: a2
-  block: opt_2
-  end: 1
-  is_key: false
-  item: 3
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: з
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: з
-- activity: a2
-  block: explanation
-  end: 65
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Look for the round lower loop and the stroke that curls above it.
-- activity: a2
-  block: option_why_0
-  end: 74
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The small printed letter with two feet belongs to the first teaching clip.
-- activity: a2
-  block: option_why_1
-  end: 85
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The small letter with a round lower loop and a curled upper stroke matches this clip.
-- activity: a2
-  block: option_why_2
-  end: 76
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The small letter with two stacked curves belongs to the third teaching clip.
-- activity: a2
-  block: prompt
-  end: 44
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Which small letter does the recording model?
-- activity: a2
-  block: opt_0
-  end: 1
-  is_key: true
-  item: 4
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: д
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: д
-- activity: a2
-  block: opt_1
-  end: 1
-  is_key: false
-  item: 4
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: б
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: б
-- activity: a2
-  block: opt_2
-  end: 1
-  is_key: false
-  item: 4
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: з
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: з
-- activity: a2
-  block: explanation
-  end: 48
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: In this print, look for the two feet underneath.
-- activity: a2
-  block: option_why_0
-  end: 57
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The small printed letter with two feet matches this clip.
-- activity: a2
-  block: option_why_1
-  end: 77
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The small letter with a round lower loop belongs to the second teaching clip.
-- activity: a2
-  block: option_why_2
-  end: 76
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The small letter with two stacked curves belongs to the third teaching clip.
+  text: .
 - activity: a3
-  block: instruction
-  end: 103
+  block: answer
+  end: 4
   is_key: null
-  item: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_answer
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: брат
+- activity: a3
+  block: explanation
+  end: 4
+  is_key: null
+  item: 1
   option_origin: null
   record_kind: null
   record_side: null
@@ -1589,76 +2124,156 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Read the three labels for each situation. Choose the one that fits, then read it aloud after you check.
+  text: 'Put '
 - activity: a3
-  block: prompt
-  end: 102
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: A calendar has a picture of a frozen pond for the coldest season. Which label goes under that picture?
-- activity: a3
-  block: opt_0
+  block: explanation
   end: 5
-  is_key: true
-  item: 0
-  option_origin: record_derived
-  record_kind: word
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
   record_side: null
-  ref: W-104
-  role: item_option
-  source: record
-  span: 0
-  start: 0
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 4
   step: null
   tab: vpravy
-  text: зима́
+  text: б
 - activity: a3
-  block: opt_1
-  end: 3
-  is_key: false
-  item: 0
-  option_origin: record_derived
-  record_kind: word
+  block: explanation
+  end: 23
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
   record_side: null
-  ref: W-118
-  role: item_option
-  source: record
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 5
+  step: null
+  tab: vpravy
+  text: ' at the start and '
+- activity: a3
+  block: explanation
+  end: 24
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 23
+  step: null
+  tab: vpravy
+  text: т
+- activity: a3
+  block: explanation
+  end: 42
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 24
+  step: null
+  tab: vpravy
+  text: ' at the end, with '
+- activity: a3
+  block: explanation
+  end: 43
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 42
+  step: null
+  tab: vpravy
+  text: р
+- activity: a3
+  block: explanation
+  end: 51
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 6
+  start: 43
+  step: null
+  tab: vpravy
+  text: ' before '
+- activity: a3
+  block: explanation
+  end: 52
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 51
+  step: null
+  tab: vpravy
+  text: а
+- activity: a3
+  block: explanation
+  end: 67
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 8
+  start: 52
+  step: null
+  tab: vpravy
+  text: ' in the middle.'
+- activity: a3
+  block: answer
+  end: 3
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_answer
+  source: writer_prose
   span: 0
   start: 0
   step: null
   tab: vpravy
   text: зуб
 - activity: a3
-  block: opt_2
-  end: 3
-  is_key: false
-  item: 0
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-158
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: син
-- activity: a3
   block: explanation
   end: 11
   is_key: null
-  item: 0
+  item: 2
   option_origin: null
   record_kind: null
   record_side: null
@@ -1674,7 +2289,7 @@ spans:
   block: explanation
   end: 12
   is_key: null
-  item: 0
+  item: 2
   option_origin: null
   record_kind: null
   record_side: null
@@ -1688,9 +2303,9 @@ spans:
   text: з
 - activity: a3
   block: explanation
-  end: 28
+  end: 18
   is_key: null
-  item: 0
+  item: 2
   option_origin: null
   record_kind: null
   record_side: null
@@ -1701,619 +2316,10 @@ spans:
   start: 12
   step: null
   tab: vpravy
-  text: ' and read on to '
+  text: ', put '
 - activity: a3
   block: explanation
-  end: 29
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 28
-  step: null
-  tab: vpravy
-  text: и
-- activity: a3
-  block: explanation
-  end: 59
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 4
-  start: 29
-  step: null
-  tab: vpravy
-  text: ' to pick out the season label.'
-- activity: a3
-  block: option_why_0
-  end: 24
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The two-part label with '
-- activity: a3
-  block: option_why_0
-  end: 25
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 24
-  step: null
-  tab: vpravy
-  text: и
-- activity: a3
-  block: option_why_0
-  end: 77
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 25
-  step: null
-  tab: vpravy
-  text: ' as its second letter belongs under the frozen pond.'
-- activity: a3
-  block: option_why_1
-  end: 27
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The label that starts with '
-- activity: a3
-  block: option_why_1
-  end: 28
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 27
-  step: null
-  tab: vpravy
-  text: з
-- activity: a3
-  block: option_why_1
-  end: 43
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 28
-  step: null
-  tab: vpravy
-  text: ' and ends with '
-- activity: a3
-  block: option_why_1
-  end: 44
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 43
-  step: null
-  tab: vpravy
-  text: б
-- activity: a3
-  block: option_why_1
-  end: 76
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 4
-  start: 44
-  step: null
-  tab: vpravy
-  text: ' belongs on the dentist''s model.'
-- activity: a3
-  block: option_why_2
-  end: 27
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The label that starts with '
-- activity: a3
-  block: option_why_2
-  end: 28
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 27
-  step: null
-  tab: vpravy
-  text: с
-- activity: a3
-  block: option_why_2
-  end: 67
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 28
-  step: null
-  tab: vpravy
-  text: ' names a child in relation to a parent.'
-- activity: a3
-  block: prompt
-  end: 125
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: You are captioning your family album. The boy in the photo shares your parents. Which label fits him from your point
-    of view?
-- activity: a3
-  block: opt_0
-  end: 7
-  is_key: false
-  item: 1
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-206
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: сестра́
-- activity: a3
-  block: opt_1
-  end: 4
-  is_key: true
-  item: 1
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-239
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: брат
-- activity: a3
-  block: opt_2
-  end: 5
-  is_key: false
-  item: 1
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-104
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: зима́
-- activity: a3
-  block: explanation
-  end: 36
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'Look for the label that starts with '
-- activity: a3
-  block: explanation
-  end: 37
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 36
-  step: null
-  tab: vpravy
-  text: б
-- activity: a3
-  block: explanation
-  end: 50
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 37
-  step: null
-  tab: vpravy
-  text: ' followed by '
-- activity: a3
-  block: explanation
-  end: 51
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 50
-  step: null
-  tab: vpravy
-  text: р
-- activity: a3
-  block: explanation
-  end: 52
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 4
-  start: 51
-  step: null
-  tab: vpravy
-  text: .
-- activity: a3
-  block: option_why_0
-  end: 32
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The longer label beginning with '
-- activity: a3
-  block: option_why_0
-  end: 33
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 32
-  step: null
-  tab: vpravy
-  text: с
-- activity: a3
-  block: option_why_0
-  end: 70
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 33
-  step: null
-  tab: vpravy
-  text: ' fits a girl who shares your parents.'
-- activity: a3
-  block: option_why_1
-  end: 25
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The label beginning with '
-- activity: a3
-  block: option_why_1
-  end: 26
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 25
-  step: null
-  tab: vpravy
-  text: б
-- activity: a3
-  block: option_why_1
-  end: 64
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 26
-  step: null
-  tab: vpravy
-  text: ' fits the boy who shares your parents.'
-- activity: a3
-  block: option_why_2
-  end: 25
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The label beginning with '
-- activity: a3
-  block: option_why_2
-  end: 26
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 25
-  step: null
-  tab: vpravy
-  text: з
-- activity: a3
-  block: option_why_2
-  end: 59
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 26
-  step: null
-  tab: vpravy
-  text: ' belongs on the seasons calendar.'
-- activity: a3
-  block: prompt
-  end: 106
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: A dentist points to one white piece with a root on a model of a jaw. Which label belongs beside the piece?
-- activity: a3
-  block: opt_0
-  end: 3
-  is_key: false
-  item: 2
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-158
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: син
-- activity: a3
-  block: opt_1
-  end: 4
-  is_key: false
-  item: 2
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-239
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: брат
-- activity: a3
-  block: opt_2
-  end: 3
-  is_key: true
-  item: 2
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-118
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: зуб
-- activity: a3
-  block: explanation
-  end: 22
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'Read from the opening '
-- activity: a3
-  block: explanation
-  end: 23
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 22
-  step: null
-  tab: vpravy
-  text: з
-- activity: a3
-  block: explanation
-  end: 32
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 23
-  step: null
-  tab: vpravy
-  text: ' through '
-- activity: a3
-  block: explanation
-  end: 33
+  end: 19
   is_key: null
   item: 2
   option_origin: null
@@ -2323,13 +2329,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 3
-  start: 32
+  start: 18
   step: null
   tab: vpravy
   text: у
 - activity: a3
   block: explanation
-  end: 49
+  end: 51
   is_key: null
   item: 2
   option_origin: null
@@ -2339,13 +2345,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 4
-  start: 33
+  start: 19
   step: null
   tab: vpravy
-  text: ' to the closing '
+  text: ' in the middle, and finish with '
 - activity: a3
   block: explanation
-  end: 50
+  end: 52
   is_key: null
   item: 2
   option_origin: null
@@ -2355,13 +2361,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 5
-  start: 49
+  start: 51
   step: null
   tab: vpravy
   text: б
 - activity: a3
   block: explanation
-  end: 51
+  end: 53
   is_key: null
   item: 2
   option_origin: null
@@ -2371,222 +2377,29 @@ spans:
   role: instruction
   source: writer_prose
   span: 6
-  start: 50
+  start: 52
   step: null
   tab: vpravy
   text: .
 - activity: a3
-  block: option_why_0
-  end: 30
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The short label starting with '
-- activity: a3
-  block: option_why_0
-  end: 31
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 30
-  step: null
-  tab: vpravy
-  text: с
-- activity: a3
-  block: option_why_0
-  end: 65
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 31
-  step: null
-  tab: vpravy
-  text: ' fits a boy in a parent''s caption.'
-- activity: a3
-  block: option_why_1
-  end: 24
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The label starting with '
-- activity: a3
-  block: option_why_1
-  end: 25
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 24
-  step: null
-  tab: vpravy
-  text: б
-- activity: a3
-  block: option_why_1
-  end: 60
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 25
-  step: null
-  tab: vpravy
-  text: ' fits a boy in his sibling''s album.'
-- activity: a3
-  block: option_why_2
-  end: 20
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The label ending in '
-- activity: a3
-  block: option_why_2
-  end: 21
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 20
-  step: null
-  tab: vpravy
-  text: б
-- activity: a3
-  block: option_why_2
-  end: 54
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 21
-  step: null
-  tab: vpravy
-  text: ' fits the piece on the jaw model.'
-- activity: a3
-  block: prompt
-  end: 134
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: A family tree shows you and a girl on two branches directly below the same parents. Which label fits the girl from
-    your point of view?
-- activity: a3
-  block: opt_0
+  block: answer
   end: 7
-  is_key: true
+  is_key: null
   item: 3
-  option_origin: record_derived
-  record_kind: word
+  option_origin: null
+  record_kind: null
   record_side: null
-  ref: W-206
-  role: item_option
-  source: record
+  ref: null
+  role: item_answer
+  source: writer_prose
   span: 0
   start: 0
   step: null
   tab: vpravy
   text: сестра́
 - activity: a3
-  block: opt_1
-  end: 5
-  is_key: false
-  item: 3
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-104
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: зима́
-- activity: a3
-  block: opt_2
-  end: 3
-  is_key: false
-  item: 3
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-118
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: зуб
-- activity: a3
   block: explanation
-  end: 22
+  end: 18
   is_key: null
   item: 3
   option_origin: null
@@ -2599,10 +2412,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'The label begins with '
+  text: 'The two copies of '
 - activity: a3
   block: explanation
-  end: 23
+  end: 19
   is_key: null
   item: 3
   option_origin: null
@@ -2612,13 +2425,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 22
+  start: 18
   step: null
   tab: vpravy
   text: с
 - activity: a3
   block: explanation
-  end: 36
+  end: 41
   is_key: null
   item: 3
   option_origin: null
@@ -2628,13 +2441,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 23
+  start: 19
   step: null
   tab: vpravy
-  text: ' followed by '
+  text: ' go on either side of '
 - activity: a3
   block: explanation
-  end: 37
+  end: 42
   is_key: null
   item: 3
   option_origin: null
@@ -2644,13 +2457,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 3
-  start: 36
+  start: 41
   step: null
   tab: vpravy
   text: е
 - activity: a3
   block: explanation
-  end: 38
+  end: 53
   is_key: null
   item: 3
   option_origin: null
@@ -2660,29 +2473,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 4
-  start: 37
+  start: 42
   step: null
   tab: vpravy
-  text: .
+  text: '. Then put '
 - activity: a3
-  block: option_why_0
-  end: 24
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The label starting with '
-- activity: a3
-  block: option_why_0
-  end: 25
+  block: explanation
+  end: 54
   is_key: null
   item: 3
   option_origin: null
@@ -2691,14 +2488,14 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
-  span: 1
-  start: 24
+  span: 5
+  start: 53
   step: null
   tab: vpravy
-  text: с
+  text: т
 - activity: a3
-  block: option_why_0
-  end: 68
+  block: explanation
+  end: 56
   is_key: null
   item: 3
   option_origin: null
@@ -2707,30 +2504,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 2
-  start: 25
+  span: 6
+  start: 54
   step: null
   tab: vpravy
-  text: ' fits the girl on the branch next to yours.'
+  text: ', '
 - activity: a3
-  block: option_why_1
-  end: 33
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The two-part label starting with '
-- activity: a3
-  block: option_why_1
-  end: 34
+  block: explanation
+  end: 57
   is_key: null
   item: 3
   option_origin: null
@@ -2739,93 +2520,13 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
-  span: 1
-  start: 33
+  span: 7
+  start: 56
   step: null
   tab: vpravy
-  text: з
+  text: р
 - activity: a3
-  block: option_why_1
-  end: 49
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 34
-  step: null
-  tab: vpravy
-  text: ' and ending in '
-- activity: a3
-  block: option_why_1
-  end: 50
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 49
-  step: null
-  tab: vpravy
-  text: а
-- activity: a3
-  block: option_why_1
-  end: 83
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 4
-  start: 50
-  step: null
-  tab: vpravy
-  text: ' belongs on the seasons calendar.'
-- activity: a3
-  block: option_why_2
-  end: 29
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The one-beat label ending in '
-- activity: a3
-  block: option_why_2
-  end: 30
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 29
-  step: null
-  tab: vpravy
-  text: б
-- activity: a3
-  block: option_why_2
+  block: explanation
   end: 63
   is_key: null
   item: 3
@@ -2835,78 +2536,62 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 2
-  start: 30
+  span: 8
+  start: 57
   step: null
   tab: vpravy
-  text: ' fits the piece on the jaw model.'
+  text: ', and '
 - activity: a3
-  block: prompt
-  end: 105
+  block: explanation
+  end: 64
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 9
+  start: 63
+  step: null
+  tab: vpravy
+  text: а
+- activity: a3
+  block: explanation
+  end: 79
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 10
+  start: 64
+  step: null
+  tab: vpravy
+  text: ' in that order.'
+- activity: a3
+  block: answer
+  end: 3
   is_key: null
   item: 4
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: item_prompt
+  role: item_answer
   source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: A mother captions a photo of her boy taking his first steps. Which label fits him from her point of view?
-- activity: a3
-  block: opt_0
-  end: 4
-  is_key: false
-  item: 4
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-239
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: брат
-- activity: a3
-  block: opt_1
-  end: 3
-  is_key: true
-  item: 4
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-158
-  role: item_option
-  source: record
   span: 0
   start: 0
   step: null
   tab: vpravy
   text: син
 - activity: a3
-  block: opt_2
-  end: 7
-  is_key: false
-  item: 4
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-206
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: сестра́
-- activity: a3
   block: explanation
-  end: 27
+  end: 11
   is_key: null
   item: 4
   option_origin: null
@@ -2919,10 +2604,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Both labels beginning with '
+  text: 'Start with '
 - activity: a3
   block: explanation
-  end: 28
+  end: 12
   is_key: null
   item: 4
   option_origin: null
@@ -2932,13 +2617,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 27
+  start: 11
   step: null
   tab: vpravy
   text: с
 - activity: a3
   block: explanation
-  end: 79
+  end: 18
   is_key: null
   item: 4
   option_origin: null
@@ -2948,13 +2633,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 28
+  start: 12
   step: null
   tab: vpravy
-  text: ' are worth reading past the first letter. Look for '
+  text: ', put '
 - activity: a3
   block: explanation
-  end: 80
+  end: 19
   is_key: null
   item: 4
   option_origin: null
@@ -2964,13 +2649,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 3
-  start: 79
+  start: 18
   step: null
   tab: vpravy
   text: и
 - activity: a3
   block: explanation
-  end: 86
+  end: 51
   is_key: null
   item: 4
   option_origin: null
@@ -2980,29 +2665,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 4
-  start: 80
+  start: 19
   step: null
   tab: vpravy
-  text: ' next.'
+  text: ' in the middle, and finish with '
 - activity: a3
-  block: option_why_0
-  end: 25
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The label beginning with '
-- activity: a3
-  block: option_why_0
-  end: 26
+  block: explanation
+  end: 52
   is_key: null
   item: 4
   option_origin: null
@@ -3011,62 +2680,14 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
-  span: 1
-  start: 25
-  step: null
-  tab: vpravy
-  text: б
-- activity: a3
-  block: option_why_0
-  end: 71
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 26
-  step: null
-  tab: vpravy
-  text: ' fits a boy from his sibling''s point of view.'
-- activity: a3
-  block: option_why_1
-  end: 26
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The short label ending in '
-- activity: a3
-  block: option_why_1
-  end: 27
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 26
+  span: 5
+  start: 51
   step: null
   tab: vpravy
   text: н
 - activity: a3
-  block: option_why_1
-  end: 71
+  block: explanation
+  end: 53
   is_key: null
   item: 4
   option_origin: null
@@ -3075,94 +2696,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 2
-  start: 27
+  span: 6
+  start: 52
   step: null
   tab: vpravy
-  text: ' fits a boy from his mother''s point of view.'
-- activity: a3
-  block: option_why_2
-  end: 25
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The label beginning with '
-- activity: a3
-  block: option_why_2
-  end: 26
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 25
-  step: null
-  tab: vpravy
-  text: с
-- activity: a3
-  block: option_why_2
-  end: 39
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 26
-  step: null
-  tab: vpravy
-  text: ' followed by '
-- activity: a3
-  block: option_why_2
-  end: 40
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 39
-  step: null
-  tab: vpravy
-  text: е
-- activity: a3
-  block: option_why_2
-  end: 86
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 4
-  start: 40
-  step: null
-  tab: vpravy
-  text: ' fits a girl from her sibling''s point of view.'
+  text: .
 - activity: a4
   block: instruction
-  end: 200
+  end: 12
   is_key: null
   item: null
   option_origin: null
@@ -3175,11 +2716,202 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Play each recording before you write. In rows 1–3, write the capital and small form. In rows 4 and 5, write the word
-    you hear. After each attempt, select Check and compare your letters with the model.
+  text: 'In the pair '
+- activity: a4
+  block: instruction
+  end: 15
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 12
+  step: null
+  tab: vpravy
+  text: М м
+- activity: a4
+  block: instruction
+  end: 81
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 15
+  step: null
+  tab: vpravy
+  text: ', the capital comes first. Write the capital and small shapes for '
+- activity: a4
+  block: instruction
+  end: 82
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 81
+  step: null
+  tab: vpravy
+  text: Д
+- activity: a4
+  block: instruction
+  end: 93
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 82
+  step: null
+  tab: vpravy
+  text: ' in row 1, '
+- activity: a4
+  block: instruction
+  end: 94
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 93
+  step: null
+  tab: vpravy
+  text: З
+- activity: a4
+  block: instruction
+  end: 109
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 6
+  start: 94
+  step: null
+  tab: vpravy
+  text: ' in row 2, and '
+- activity: a4
+  block: instruction
+  end: 110
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 109
+  step: null
+  tab: vpravy
+  text: Б
+- activity: a4
+  block: instruction
+  end: 137
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 8
+  start: 110
+  step: null
+  tab: vpravy
+  text: ' in row 3. For row 4, read '
+- activity: a4
+  block: instruction
+  end: 152
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-160
+  role: gloss_ref
+  source: record
+  span: 9
+  start: 137
+  step: null
+  tab: vpravy
+  text: весна́ (spring)
+- activity: a4
+  block: instruction
+  end: 170
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 10
+  start: 152
+  step: null
+  tab: vpravy
+  text: '. For row 5, read '
+- activity: a4
+  block: instruction
+  end: 184
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-151
+  role: gloss_ref
+  source: record
+  span: 11
+  start: 170
+  step: null
+  tab: vpravy
+  text: ка́ва (coffee)
+- activity: a4
+  block: instruction
+  end: 292
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 12
+  start: 184
+  step: null
+  tab: vpravy
+  text: . Cover each word after reading it and write it from memory. Use the recording on any row if you want a cue.
 - activity: a4
   block: prompt
-  end: 66
+  end: 96
   is_key: null
   item: null
   option_origin: null
@@ -3192,7 +2924,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Read back what you wrote, then compare each letter with the model.
+  text: Open Check one row at a time. Compare both shapes in each pair and each letter in the two words.
 - activity: a4
   block: opt_0
   end: 3
@@ -3208,7 +2940,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Б б
+  text: Д д
 - activity: a4
   block: opt_1
   end: 3
@@ -3240,9 +2972,25 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Д д
+  text: Б б
 - activity: a4
   block: opt_3
+  end: 6
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: весна́
+- activity: a4
+  block: opt_4
   end: 5
   is_key: null
   item: null
@@ -3256,26 +3004,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: зима́
-- activity: a4
-  block: opt_4
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: брат
+  text: ка́ва
 - activity: a5
   block: instruction
-  end: 245
+  end: 53
   is_key: null
   item: null
   option_origin: null
@@ -3288,14 +3020,12 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Play each clip. In the first three rows, echo just the consonant. In the last two, say the whole word. Replay the
-    clip after you speak and listen for any sound you would change. A voice recorder on your device can help you hear your
-    own attempt.
+  text: Look from the first letter to the last in each label.
 - activity: a5
   block: prompt
-  end: 51
+  end: 19
   is_key: null
-  item: null
+  item: 0
   option_origin: null
   record_kind: null
   record_side: null
@@ -3306,89 +3036,410 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Use Check after you speak to see the printed model.
+  text: 'Which label has no '
 - activity: a5
-  block: opt_0
-  end: 1
+  block: prompt
+  end: 20
   is_key: null
-  item: null
+  item: 0
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
   role: phonetics
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 19
   step: null
   tab: vpravy
   text: б
 - activity: a5
-  block: opt_1
-  end: 1
+  block: prompt
+  end: 30
   is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: з
-- activity: a5
-  block: opt_2
-  end: 1
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: д
-- activity: a5
-  block: opt_3
-  end: 5
-  is_key: null
-  item: null
+  item: 0
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
   role: item_prompt
   source: writer_prose
+  span: 2
+  start: 20
+  step: null
+  tab: vpravy
+  text: ' anywhere?'
+- activity: a5
+  block: opt_0
+  end: 3
+  is_key: false
+  item: 0
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-118
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: зуб
+- activity: a5
+  block: opt_1
+  end: 5
+  is_key: true
+  item: 0
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-104
+  role: item_option
+  source: record
   span: 0
   start: 0
   step: null
   tab: vpravy
   text: зима́
 - activity: a5
-  block: opt_4
+  block: opt_2
   end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
+  is_key: false
+  item: 0
+  option_origin: record_derived
+  record_kind: word
   record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
+  ref: W-239
+  role: item_option
+  source: record
   span: 0
   start: 0
   step: null
   tab: vpravy
   text: брат
+- activity: a5
+  block: explanation
+  end: 28
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: 'The two labels that contain '
+- activity: a5
+  block: explanation
+  end: 29
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 28
+  step: null
+  tab: vpravy
+  text: б
+- activity: a5
+  block: explanation
+  end: 156
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 29
+  step: null
+  tab: vpravy
+  text: ' put it in different places. Point to it at the end of one label and at the start of the other. Then point to the
+    first letter '
+- activity: a5
+  block: explanation
+  end: 157
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 156
+  step: null
+  tab: vpravy
+  text: з
+- activity: a5
+  block: explanation
+  end: 181
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 157
+  step: null
+  tab: vpravy
+  text: ' in the label you chose.'
+- activity: a5
+  block: option_why_0
+  end: 33
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: 'The last letter in this label is '
+- activity: a5
+  block: option_why_0
+  end: 34
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 33
+  step: null
+  tab: vpravy
+  text: б
+- activity: a5
+  block: option_why_0
+  end: 82
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 34
+  step: null
+  tab: vpravy
+  text: ', so it contains the letter you are looking for.'
+- activity: a5
+  block: option_why_1
+  end: 23
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: 'This label starts with '
+- activity: a5
+  block: option_why_1
+  end: 24
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 23
+  step: null
+  tab: vpravy
+  text: з
+- activity: a5
+  block: option_why_1
+  end: 58
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 24
+  step: null
+  tab: vpravy
+  text: ', and none of its four letters is '
+- activity: a5
+  block: option_why_1
+  end: 59
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 58
+  step: null
+  tab: vpravy
+  text: б
+- activity: a5
+  block: option_why_1
+  end: 60
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 59
+  step: null
+  tab: vpravy
+  text: .
+- activity: a5
+  block: option_why_2
+  end: 34
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: 'The first letter in this label is '
+- activity: a5
+  block: option_why_2
+  end: 35
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 34
+  step: null
+  tab: vpravy
+  text: б
+- activity: a5
+  block: option_why_2
+  end: 83
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 35
+  step: null
+  tab: vpravy
+  text: ', so it contains the letter you are looking for.'
 - activity: null
-  block: core_W-104
+  block: inc_W-151
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-151
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: ка́ва
+- activity: null
+  block: inc_W-160
+  end: 6
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-160
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: весна́
+- activity: null
+  block: inc_W-158
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-158
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: син
+- activity: null
+  block: inc_W-206
+  end: 7
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-206
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: сестра́
+- activity: null
+  block: inc_W-104
   end: 5
   is_key: null
   item: null
@@ -3404,7 +3455,7 @@ spans:
   tab: slovnyk
   text: зима́
 - activity: null
-  block: core_W-239
+  block: inc_W-239
   end: 4
   is_key: null
   item: null
@@ -3420,7 +3471,7 @@ spans:
   tab: slovnyk
   text: брат
 - activity: null
-  block: core_W-118
+  block: inc_W-118
   end: 3
   is_key: null
   item: null
@@ -3435,6 +3486,22 @@ spans:
   step: null
   tab: slovnyk
   text: зуб
+- activity: null
+  block: inc_W-147
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-147
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: лід
 - activity: null
   block: res_T-004
   end: 68
@@ -3484,6 +3551,22 @@ spans:
   tab: resursy
   text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 106
 - activity: null
+  block: res_T-018
+  end: 69
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: resource
+  record_side: null
+  ref: T-018
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 107
+- activity: null
   block: res_V-456
   end: 3
   is_key: null
@@ -3498,7 +3581,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: № 1
+  text: Д д
 - activity: null
   block: res_V-457
   end: 3
@@ -3514,7 +3597,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: № 2
+  text: Б б
 - activity: null
   block: res_V-458
   end: 3
@@ -3530,10 +3613,58 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: № 3
+  text: З з
+- activity: null
+  block: res_V-500
+  end: 51
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-500
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce Д in Ukrainian'
+- activity: null
+  block: res_V-501
+  end: 51
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-501
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce Б in Ukrainian'
+- activity: null
+  block: res_V-502
+  end: 51
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-502
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce З in Ukrainian'
 - activity: null
   block: res_V-478
-  end: 3
+  end: 14
   is_key: null
   item: null
   option_origin: null
@@ -3546,10 +3677,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: № 4
+  text: зима́ (winter)
 - activity: null
   block: res_V-477
-  end: 3
+  end: 14
   is_key: null
   item: null
   option_origin: null
@@ -3562,7 +3693,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: № 5
+  text: брат (brother)
 - activity: null
   block: res_V-476
   end: 11
@@ -3611,3 +3742,35 @@ spans:
   step: null
   tab: resursy
   text: син (son)
+- activity: null
+  block: res_V-472
+  end: 14
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-472
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: ка́ва (coffee)
+- activity: null
+  block: res_V-474
+  end: 15
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-474
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: весна́ (spring)

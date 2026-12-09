@@ -11,7 +11,7 @@ checks:
       lessons:
       - explanation_coverage: not_available_at_this_stage
         n: 1
-        planned_workbook: 4
+        planned_workbook: 3
         rendered_and_playable: not_available_at_this_stage
         response_opportunities: not_available_at_this_stage
       - explanation_coverage: not_available_at_this_stage
@@ -20,24 +20,25 @@ checks:
         rendered_and_playable: not_available_at_this_stage
         response_opportunities: not_available_at_this_stage
       - explanation_coverage:
-          explained: 10
-          total: 10
+          explained: 6
+          total: 6
         n: 3
         planned_workbook: 4
         rendered_and_playable: not_available_at_this_stage
         response_opportunities:
           by_type:
+            anagram: 5
             observe: 0
-            quiz: 10
-          total: 10
+            odd-one-out: 1
+          total: 6
       - explanation_coverage: not_available_at_this_stage
         n: 4
-        planned_workbook: 4
+        planned_workbook: 5
         rendered_and_playable: not_available_at_this_stage
         response_opportunities: not_available_at_this_stage
       - explanation_coverage: not_available_at_this_stage
         n: 5
-        planned_workbook: 4
+        planned_workbook: 3
         rendered_and_playable: not_available_at_this_stage
         response_opportunities: not_available_at_this_stage
       - explanation_coverage: not_available_at_this_stage
@@ -57,13 +58,13 @@ checks:
         response_opportunities: not_available_at_this_stage
       module:
         explanation_coverage: not_available_at_this_stage
-        inline_activities: 19
+        inline_activities: 20
         inline_response_opportunities_total: not_available_at_this_stage
-        planned_workbook_total: 28
+        planned_workbook_total: 27
         rendered_and_playable_total: not_available_at_this_stage
         response_opportunities_by_type: not_available_at_this_stage
         response_opportunities_total: not_available_at_this_stage
-        workbook_activities: 28
+        workbook_activities: 27
         workbook_response_opportunities_total: not_available_at_this_stage
       module_slug: reading-ukrainian
       rendered: not_available_at_this_stage
@@ -75,15 +76,15 @@ checks:
   details:
     not_checked:
     - lesson_structural_minimums_not_calibrated
-    ukrainian_share: 0.056782
-    ukrainian_tokens: 18
-    urok_tokens: 317
+    ukrainian_share: 0.129834
+    ukrainian_tokens: 47
+    urok_tokens: 362
   status: passed
 - check: 7
   details:
     open_questions: 0
     requirement_receipts: []
-    tokens: 1177
+    tokens: 848
   status: passed
 - check: 8
   details:
@@ -138,7 +139,7 @@ checks:
         layer: null
         passed: true
         step: mdx_compile.1
-      - detail: page compiled with Astro MDX; all 10 JSON.parse(`…`) island prop(s) evaluate
+      - detail: page compiled with Astro MDX; all 11 JSON.parse(`…`) island prop(s) evaluate
         layer: null
         passed: true
         step: mdx_compile.2

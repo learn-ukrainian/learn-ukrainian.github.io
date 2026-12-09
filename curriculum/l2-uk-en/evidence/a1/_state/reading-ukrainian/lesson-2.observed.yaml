@@ -9,7 +9,7 @@ records:
       resursy: 1
       slovnyk: 0
       urok: 1
-      vpravy: 1
+      vpravy: 2
     tags: noun:anim:f:v_naz
   id: W-081
   role: recycled
@@ -17,8 +17,8 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
-      vpravy: 1
+      urok: 2
+      vpravy: 0
     tags: base
   - count_by_tab:
       resursy: 1
@@ -32,8 +32,8 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
-      vpravy: 1
+      urok: 2
+      vpravy: 0
     tags: base
   - count_by_tab:
       resursy: 1
@@ -47,8 +47,8 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
-      vpravy: 1
+      urok: 3
+      vpravy: 0
     tags: base
   - count_by_tab:
       resursy: 1
@@ -62,8 +62,8 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
-      vpravy: 1
+      urok: 3
+      vpravy: 0
     tags: base
   - count_by_tab:
       resursy: 1
@@ -77,13 +77,13 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
-      vpravy: 1
+      urok: 3
+      vpravy: 0
     tags: base
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 1
+      urok: 0
       vpravy: 1
     tags: noun:anim:f:v_naz
   id: W-206
@@ -93,19 +93,19 @@ records:
       resursy: 1
       slovnyk: 0
       urok: 1
-      vpravy: 1
+      vpravy: 2
     tags: noun:inanim:n:v_kly
   - count_by_tab:
       resursy: 1
       slovnyk: 0
       urok: 1
-      vpravy: 1
+      vpravy: 2
     tags: noun:inanim:n:v_naz
   - count_by_tab:
       resursy: 1
       slovnyk: 0
       urok: 1
-      vpravy: 1
+      vpravy: 2
     tags: noun:inanim:n:v_zna
   id: W-323
   role: recycled

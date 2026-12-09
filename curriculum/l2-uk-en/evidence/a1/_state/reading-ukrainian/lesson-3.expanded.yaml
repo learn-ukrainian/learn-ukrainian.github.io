@@ -5,246 +5,524 @@ lesson:
   slug: reading-ukrainian
 units:
 - activity: null
-  block: video_lead_0
+  block: 0
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Play the first clip. Say the letter name you hear, then echo the first sound of the example by itself.
+  text: 'Look at the capital and small shapes '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Д д
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
 - activity: null
   block: video_lead_1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Play the next clip. Say the letter name, then pick out the consonant that starts the example.
+  text: Play the recording and repeat the sound.
 - activity: null
-  block: video_lead_2
+  block: 2
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Play the beginning of this clip for the letter name and echo its first sound. Use the separate tooth clip below for
-    the word by itself.
+  text: 'Put your finger on the first letter of '
 - activity: null
-  block: 3
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: The capital and small shapes in each pair stand for the same letter. When you reach the word clips, pick out the first
-    consonant in the winter and brother labels. Listen for the consonant at each end of the tooth label.
-- activity: null
-  block: video_lead_0
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: Play the whole label and listen for its two parts.
-- activity: null
-  block: 1
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: 'Read '
-- activity: null
-  block: 1
-  item: null
-  role: gloss_ref
-  step: s2
-  tab: urok
-  text: '{{gloss:W-104}}'
-- activity: null
-  block: 1
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ' in two parts. Start with the sound of '
-- activity: null
-  block: 1
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: з
-- activity: null
-  block: 1
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ' and glide straight into '
-- activity: null
-  block: 1
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: и
-- activity: null
-  block: 1
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: '. Then join '
-- activity: null
-  block: 1
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: м
-- activity: null
-  block: 1
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ' to '
-- activity: null
-  block: 1
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: а
-- activity: null
-  block: 1
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: '. Say both parts together as '
-- activity: null
-  block: 1
+  block: 2
   item: null
   role: quoted_term
-  step: s2
+  step: s1
   tab: urok
-  text: зима
+  text: до
 - activity: null
-  block: 1
+  block: 2
   item: null
   role: narration
-  step: s2
+  step: s1
   tab: urok
-  text: ' and replay the clip to compare.'
+  text: '. Say its sound and move straight into the sound of '
 - activity: null
-  block: video_lead_2
+  block: 2
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: о
+- activity: null
+  block: 2
   item: null
   role: narration
-  step: s2
+  step: s1
   tab: urok
-  text: Listen to the next label once through.
+  text: '. Say the syllable aloud. Then say the familiar farewell from memory and listen for '
 - activity: null
-  block: 3
+  block: 2
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: д
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' at the start.'
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Optional pronunciation video for '
+- activity: null
+  block: video_lead_3
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Д д
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Look at the capital and small shapes '
+- activity: null
+  block: 4
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Б б
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Play the recording and repeat the sound.
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Optional pronunciation video for '
+- activity: null
+  block: video_lead_6
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Б б
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Look at the capital and small shapes '
+- activity: null
+  block: 7
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: З з
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: video_lead_8
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Play the recording and repeat the sound.
+- activity: null
+  block: video_lead_9
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Optional pronunciation video for '
+- activity: null
+  block: video_lead_9
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: З з
+- activity: null
+  block: video_lead_9
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: 0
   item: null
   role: narration
   step: s2
   tab: urok
   text: 'In '
 - activity: null
-  block: 3
+  block: 0
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-104}}'
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ', point to the first letter '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: з
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' and spot the two vowel letters '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: и
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: '. Say the sounds of '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: з
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: и
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' together. Then say the sounds of '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: м
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' together. Slide your finger under both parts and say them smoothly as one word.'
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Listen to the whole word. Follow the print with your finger and read it aloud again.
+- activity: null
+  block: 2
   item: null
   role: gloss_ref
   step: s2
   tab: urok
   text: '{{gloss:W-239}}'
 - activity: null
-  block: 3
+  block: 2
   item: null
   role: narration
   step: s2
   tab: urok
-  text: ', say the first two consonants right next to each other. Keep going through the vowel and the last sound in one beat.'
+  text: ' begins with '
 - activity: null
-  block: video_lead_4
+  block: 2
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: б
+- activity: null
+  block: 2
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Play this short clip and listen to the word on its own.
+  text: '. '
 - activity: null
-  block: 5
+  block: 2
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-118}}'
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' ends with '
+- activity: null
+  block: 2
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: б
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: . Point to the letter in both places. Try reading each label aloud, then listen and read it again.
+- activity: null
+  block: video_lead_5
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-206}}'
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: . Follow the letters as you listen, then try the label aloud.
+- activity: null
+  block: video_lead_6
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-158}}'
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: . Follow the letters as you listen, then try the label aloud.
+- activity: null
+  block: 7
   item: null
   role: narration
   step: s2
   tab: urok
   text: 'Read '
 - activity: null
-  block: 5
+  block: 7
   item: null
-  role: quoted_term
+  role: gloss_ref
   step: s2
   tab: urok
-  text: зуб
-- activity: null
-  block: 5
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ' (tooth). Listen for the consonant on each side of the vowel. Say the whole label once.'
+  text: '{{gloss:W-147}}'
 - activity: null
   block: 7
   item: null
   role: narration
   step: s2
   tab: urok
-  text: 'Play the clip above, then read '
+  text: ' and point to the last letter '
+- activity: null
+  block: 7
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: д
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: '. Compare it with the first letter in '
 - activity: null
   block: 7
   item: null
   role: quoted_term
   step: s2
   tab: urok
-  text: сестра
+  text: до
 - activity: null
   block: 7
   item: null
   role: narration
   step: s2
   tab: urok
-  text: ' aloud.'
+  text: .
 - activity: null
-  block: 9
+  block: video_lead_8
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-160}}'
+- activity: null
+  block: video_lead_8
   item: null
   role: narration
   step: s2
   tab: urok
-  text: 'Play the last clip, then read '
+  text: . Read the label and listen to the whole word.
 - activity: null
-  block: 9
+  block: video_lead_9
   item: null
-  role: quoted_term
+  role: gloss_ref
   step: s2
   tab: urok
-  text: син
+  text: '{{gloss:W-151}}'
 - activity: null
-  block: 9
+  block: video_lead_9
   item: null
   role: narration
   step: s2
   tab: urok
-  text: ' aloud.'
+  text: . Read the label and listen to the whole word.
+- activity: null
+  block: 10
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Replay the winter label while looking away from the print. Say it slowly and write the letters in the order you hear
+    their sounds. Look back at the label to check.
 - activity: a1
   block: instruction
   item: null
   role: instruction
   step: s1
   tab: urok
-  text: Replay the three letter clips in order. After each clip, echo the consonant and trace the capital and small shapes
-    in the matching row.
+  text: After each letter recording, echo the sound and trace both shapes with your finger.
 - activity: a1
   block: prompt
   item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: Can you say each consonant as you trace its smaller shape?
+  text: 'Say '
+- activity: a1
+  block: prompt
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: до
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: ' again. Which shape opens the printed syllable?'
 - activity: a1
   block: opt_0
   item: null
@@ -272,358 +550,219 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: Read the two labels with their models in view. Cover each label and say it aloud. Uncover it and read it again.
+  text: Read the winter and brother labels and point to their first letters. Read the ice label and point to its last letter.
 - activity: a0
   block: prompt
   item: null
   role: item_prompt
   step: s2
   tab: urok
-  text: Can you replay one of the two word clips, write the label while it is covered, then uncover it to check the order
-    of the letters?
+  text: 'Where do you see '
+- activity: a0
+  block: prompt
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: з
+- activity: a0
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: ', '
+- activity: a0
+  block: prompt
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: б
+- activity: a0
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: ', and '
+- activity: a0
+  block: prompt
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: д
+- activity: a0
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: ' in these three labels?'
 - activity: a0
   block: opt_0
   item: null
-  role: item_prompt
+  role: gloss_ref
   step: s2
   tab: urok
-  text: зима
+  text: '{{gloss:W-104}}'
 - activity: a0
   block: opt_1
   item: null
-  role: item_prompt
+  role: gloss_ref
   step: s2
   tab: urok
-  text: брат
+  text: '{{gloss:W-239}}'
+- activity: a0
+  block: opt_2
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-147}}'
 - activity: a2
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Play each clip before you choose a letter.
+  text: 'Choose from '
 - activity: a2
-  block: prompt
-  item: 0
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: Which capital letter does the recording model?
-- activity: a2
-  block: opt_0
-  item: 0
-  role: item_option
-  step: null
-  tab: vpravy
-  text: Д
-- activity: a2
-  block: opt_1
-  item: 0
-  role: item_option
+  block: instruction
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
   text: Б
 - activity: a2
-  block: opt_2
-  item: 0
-  role: item_option
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a2
+  block: instruction
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
   text: З
 - activity: a2
-  block: explanation
-  item: 0
+  block: instruction
+  item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Look for the flat top and the loop below it.
+  text: ', and '
 - activity: a2
-  block: option_why_0
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The capital with two feet belongs to the first teaching clip.
-- activity: a2
-  block: option_why_1
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The capital with the flat top and lower loop matches this clip.
-- activity: a2
-  block: option_why_2
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The capital with two stacked curves belongs to the third teaching clip.
-- activity: a2
-  block: prompt
-  item: 1
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: Which capital letter does the recording model?
-- activity: a2
-  block: opt_0
-  item: 1
-  role: item_option
+  block: instruction
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
   text: Д
 - activity: a2
-  block: opt_1
-  item: 1
-  role: item_option
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' for the first three rows. Use the first letter of the brother label for row 1, the first letter of the winter label
+    for row 2, and the last letter of the ice label for row 3. In row 4, find the small form of '
+- activity: a2
+  block: instruction
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
   text: Б
 - activity: a2
-  block: opt_2
-  item: 1
-  role: item_option
-  step: null
-  tab: vpravy
-  text: З
-- activity: a2
-  block: explanation
-  item: 1
+  block: instruction
+  item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Look for two curves stacked one above the other.
+  text: '. In row 5, find the small form of '
 - activity: a2
-  block: option_why_0
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The capital with two feet belongs to the first teaching clip.
-- activity: a2
-  block: option_why_1
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The capital with the flat top belongs to the second teaching clip.
-- activity: a2
-  block: option_why_2
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The capital with two stacked curves matches this clip.
-- activity: a2
-  block: prompt
-  item: 2
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: Which capital letter does the recording model?
-- activity: a2
-  block: opt_0
-  item: 2
-  role: item_option
+  block: instruction
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
   text: Д
 - activity: a2
-  block: opt_1
-  item: 2
-  role: item_option
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: . Play the recording on any row if it helps.
+- activity: a2
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Open Check on each row. Does the shape match the letter you picked?
+- activity: a2
+  block: opt_0
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
   text: Б
 - activity: a2
-  block: opt_2
-  item: 2
-  role: item_option
+  block: opt_1
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
   text: З
 - activity: a2
-  block: explanation
-  item: 2
-  role: instruction
+  block: opt_2
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
-  text: Look for the two little feet below the main shape.
+  text: Д
 - activity: a2
-  block: option_why_0
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The capital with two feet matches this clip.
-- activity: a2
-  block: option_why_1
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The capital with the lower loop belongs to the second teaching clip.
-- activity: a2
-  block: option_why_2
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The capital with two stacked curves belongs to the third teaching clip.
-- activity: a2
-  block: prompt
-  item: 3
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: Which small letter does the recording model?
-- activity: a2
-  block: opt_0
-  item: 3
-  role: item_option
-  step: null
-  tab: vpravy
-  text: д
-- activity: a2
-  block: opt_1
-  item: 3
-  role: item_option
+  block: opt_3
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
   text: б
 - activity: a2
-  block: opt_2
-  item: 3
-  role: item_option
-  step: null
-  tab: vpravy
-  text: з
-- activity: a2
-  block: explanation
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: Look for the round lower loop and the stroke that curls above it.
-- activity: a2
-  block: option_why_0
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The small printed letter with two feet belongs to the first teaching clip.
-- activity: a2
-  block: option_why_1
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The small letter with a round lower loop and a curled upper stroke matches this clip.
-- activity: a2
-  block: option_why_2
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The small letter with two stacked curves belongs to the third teaching clip.
-- activity: a2
-  block: prompt
-  item: 4
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: Which small letter does the recording model?
-- activity: a2
-  block: opt_0
-  item: 4
-  role: item_option
+  block: opt_4
+  item: null
+  role: phonetics
   step: null
   tab: vpravy
   text: д
-- activity: a2
-  block: opt_1
-  item: 4
-  role: item_option
-  step: null
-  tab: vpravy
-  text: б
-- activity: a2
-  block: opt_2
-  item: 4
-  role: item_option
-  step: null
-  tab: vpravy
-  text: з
-- activity: a2
-  block: explanation
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: In this print, look for the two feet underneath.
-- activity: a2
-  block: option_why_0
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The small printed letter with two feet matches this clip.
-- activity: a2
-  block: option_why_1
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The small letter with a round lower loop belongs to the second teaching clip.
-- activity: a2
-  block: option_why_2
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: The small letter with two stacked curves belongs to the third teaching clip.
 - activity: a3
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Read the three labels for each situation. Choose the one that fits, then read it aloud after you check.
+  text: Use the first five recorded word labels in lesson order. Read one label beside its meaning and cover the spelling.
+    Put its letters in order, then check the full spelling before moving to the next card.
 - activity: a3
-  block: prompt
+  block: answer
   item: 0
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: A calendar has a picture of a frozen pond for the coldest season. Which label goes under that picture?
-- activity: a3
-  block: opt_0
-  item: 0
-  role: item_option
+  role: item_answer
   step: null
   tab: vpravy
   text: зима
-- activity: a3
-  block: opt_1
-  item: 0
-  role: item_option
-  step: null
-  tab: vpravy
-  text: зуб
-- activity: a3
-  block: opt_2
-  item: 0
-  role: item_option
-  step: null
-  tab: vpravy
-  text: син
 - activity: a3
   block: explanation
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: 'Start with '
+  text: 'The first two letters are '
 - activity: a3
   block: explanation
   item: 0
@@ -637,7 +776,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ' and read on to '
+  text: ' and '
 - activity: a3
   block: explanation
   item: 0
@@ -651,120 +790,49 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ' to pick out the season label.'
+  text: ', and the last two are '
 - activity: a3
-  block: option_why_0
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The two-part label with '
-- activity: a3
-  block: option_why_0
+  block: explanation
   item: 0
   role: phonetics
   step: null
   tab: vpravy
-  text: и
+  text: м
 - activity: a3
-  block: option_why_0
+  block: explanation
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: ' as its second letter belongs under the frozen pond.'
+  text: ' and '
 - activity: a3
-  block: option_why_1
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label that starts with '
-- activity: a3
-  block: option_why_1
+  block: explanation
   item: 0
   role: phonetics
   step: null
   tab: vpravy
-  text: з
+  text: а
 - activity: a3
-  block: option_why_1
+  block: explanation
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: ' and ends with '
+  text: .
 - activity: a3
-  block: option_why_1
-  item: 0
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: б
-- activity: a3
-  block: option_why_1
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' belongs on the dentist''s model.'
-- activity: a3
-  block: option_why_2
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label that starts with '
-- activity: a3
-  block: option_why_2
-  item: 0
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: с
-- activity: a3
-  block: option_why_2
-  item: 0
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' names a child in relation to a parent.'
-- activity: a3
-  block: prompt
+  block: answer
   item: 1
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: You are captioning your family album. The boy in the photo shares your parents. Which label fits him from your point
-    of view?
-- activity: a3
-  block: opt_0
-  item: 1
-  role: item_option
-  step: null
-  tab: vpravy
-  text: сестра
-- activity: a3
-  block: opt_1
-  item: 1
-  role: item_option
+  role: item_answer
   step: null
   tab: vpravy
   text: брат
 - activity: a3
-  block: opt_2
-  item: 1
-  role: item_option
-  step: null
-  tab: vpravy
-  text: зима
-- activity: a3
   block: explanation
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: 'Look for the label that starts with '
+  text: 'Put '
 - activity: a3
   block: explanation
   item: 1
@@ -778,7 +846,21 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ' followed by '
+  text: ' at the start and '
+- activity: a3
+  block: explanation
+  item: 1
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: т
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' at the end, with '
 - activity: a3
   block: explanation
   item: 1
@@ -792,95 +874,25 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: .
+  text: ' before '
 - activity: a3
-  block: option_why_0
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The longer label beginning with '
-- activity: a3
-  block: option_why_0
+  block: explanation
   item: 1
   role: phonetics
   step: null
   tab: vpravy
-  text: с
+  text: а
 - activity: a3
-  block: option_why_0
+  block: explanation
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: ' fits a girl who shares your parents.'
+  text: ' in the middle.'
 - activity: a3
-  block: option_why_1
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label beginning with '
-- activity: a3
-  block: option_why_1
-  item: 1
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: б
-- activity: a3
-  block: option_why_1
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' fits the boy who shares your parents.'
-- activity: a3
-  block: option_why_2
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label beginning with '
-- activity: a3
-  block: option_why_2
-  item: 1
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: з
-- activity: a3
-  block: option_why_2
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' belongs on the seasons calendar.'
-- activity: a3
-  block: prompt
+  block: answer
   item: 2
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: A dentist points to one white piece with a root on a model of a jaw. Which label belongs beside the piece?
-- activity: a3
-  block: opt_0
-  item: 2
-  role: item_option
-  step: null
-  tab: vpravy
-  text: син
-- activity: a3
-  block: opt_1
-  item: 2
-  role: item_option
-  step: null
-  tab: vpravy
-  text: брат
-- activity: a3
-  block: opt_2
-  item: 2
-  role: item_option
+  role: item_answer
   step: null
   tab: vpravy
   text: зуб
@@ -890,7 +902,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: 'Read from the opening '
+  text: 'Start with '
 - activity: a3
   block: explanation
   item: 2
@@ -904,7 +916,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ' through '
+  text: ', put '
 - activity: a3
   block: explanation
   item: 2
@@ -918,7 +930,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ' to the closing '
+  text: ' in the middle, and finish with '
 - activity: a3
   block: explanation
   item: 2
@@ -934,104 +946,19 @@ units:
   tab: vpravy
   text: .
 - activity: a3
-  block: option_why_0
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The short label starting with '
-- activity: a3
-  block: option_why_0
-  item: 2
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: с
-- activity: a3
-  block: option_why_0
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' fits a boy in a parent''s caption.'
-- activity: a3
-  block: option_why_1
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label starting with '
-- activity: a3
-  block: option_why_1
-  item: 2
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: б
-- activity: a3
-  block: option_why_1
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' fits a boy in his sibling''s album.'
-- activity: a3
-  block: option_why_2
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label ending in '
-- activity: a3
-  block: option_why_2
-  item: 2
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: б
-- activity: a3
-  block: option_why_2
-  item: 2
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' fits the piece on the jaw model.'
-- activity: a3
-  block: prompt
+  block: answer
   item: 3
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: A family tree shows you and a girl on two branches directly below the same parents. Which label fits the girl from
-    your point of view?
-- activity: a3
-  block: opt_0
-  item: 3
-  role: item_option
+  role: item_answer
   step: null
   tab: vpravy
   text: сестра
 - activity: a3
-  block: opt_1
-  item: 3
-  role: item_option
-  step: null
-  tab: vpravy
-  text: зима
-- activity: a3
-  block: opt_2
-  item: 3
-  role: item_option
-  step: null
-  tab: vpravy
-  text: зуб
-- activity: a3
   block: explanation
   item: 3
   role: instruction
   step: null
   tab: vpravy
-  text: 'The label begins with '
+  text: 'The two copies of '
 - activity: a3
   block: explanation
   item: 3
@@ -1045,7 +972,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ' followed by '
+  text: ' go on either side of '
 - activity: a3
   block: explanation
   item: 3
@@ -1059,119 +986,63 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: .
+  text: '. Then put '
 - activity: a3
-  block: option_why_0
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label starting with '
-- activity: a3
-  block: option_why_0
+  block: explanation
   item: 3
   role: phonetics
   step: null
   tab: vpravy
-  text: с
+  text: т
 - activity: a3
-  block: option_why_0
+  block: explanation
   item: 3
   role: instruction
   step: null
   tab: vpravy
-  text: ' fits the girl on the branch next to yours.'
+  text: ', '
 - activity: a3
-  block: option_why_1
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The two-part label starting with '
-- activity: a3
-  block: option_why_1
+  block: explanation
   item: 3
   role: phonetics
   step: null
   tab: vpravy
-  text: з
+  text: р
 - activity: a3
-  block: option_why_1
+  block: explanation
   item: 3
   role: instruction
   step: null
   tab: vpravy
-  text: ' and ending in '
+  text: ', and '
 - activity: a3
-  block: option_why_1
+  block: explanation
   item: 3
   role: phonetics
   step: null
   tab: vpravy
   text: а
 - activity: a3
-  block: option_why_1
+  block: explanation
   item: 3
   role: instruction
   step: null
   tab: vpravy
-  text: ' belongs on the seasons calendar.'
+  text: ' in that order.'
 - activity: a3
-  block: option_why_2
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The one-beat label ending in '
-- activity: a3
-  block: option_why_2
-  item: 3
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: б
-- activity: a3
-  block: option_why_2
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' fits the piece on the jaw model.'
-- activity: a3
-  block: prompt
+  block: answer
   item: 4
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: A mother captions a photo of her boy taking his first steps. Which label fits him from her point of view?
-- activity: a3
-  block: opt_0
-  item: 4
-  role: item_option
-  step: null
-  tab: vpravy
-  text: брат
-- activity: a3
-  block: opt_1
-  item: 4
-  role: item_option
+  role: item_answer
   step: null
   tab: vpravy
   text: син
-- activity: a3
-  block: opt_2
-  item: 4
-  role: item_option
-  step: null
-  tab: vpravy
-  text: сестра
 - activity: a3
   block: explanation
   item: 4
   role: instruction
   step: null
   tab: vpravy
-  text: 'Both labels beginning with '
+  text: 'Start with '
 - activity: a3
   block: explanation
   item: 4
@@ -1185,7 +1056,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ' are worth reading past the first letter. Look for '
+  text: ', put '
 - activity: a3
   block: explanation
   item: 4
@@ -1199,106 +1070,126 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ' next.'
+  text: ' in the middle, and finish with '
 - activity: a3
-  block: option_why_0
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label beginning with '
-- activity: a3
-  block: option_why_0
-  item: 4
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: б
-- activity: a3
-  block: option_why_0
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' fits a boy from his sibling''s point of view.'
-- activity: a3
-  block: option_why_1
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The short label ending in '
-- activity: a3
-  block: option_why_1
+  block: explanation
   item: 4
   role: phonetics
   step: null
   tab: vpravy
   text: н
 - activity: a3
-  block: option_why_1
+  block: explanation
   item: 4
   role: instruction
   step: null
   tab: vpravy
-  text: ' fits a boy from his mother''s point of view.'
-- activity: a3
-  block: option_why_2
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'The label beginning with '
-- activity: a3
-  block: option_why_2
-  item: 4
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: с
-- activity: a3
-  block: option_why_2
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' followed by '
-- activity: a3
-  block: option_why_2
-  item: 4
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: е
-- activity: a3
-  block: option_why_2
-  item: 4
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' fits a girl from her sibling''s point of view.'
+  text: .
 - activity: a4
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Play each recording before you write. In rows 1–3, write the capital and small form. In rows 4 and 5, write the word
-    you hear. After each attempt, select Check and compare your letters with the model.
+  text: 'In the pair '
+- activity: a4
+  block: instruction
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: М м
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', the capital comes first. Write the capital and small shapes for '
+- activity: a4
+  block: instruction
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Д
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' in row 1, '
+- activity: a4
+  block: instruction
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: З
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' in row 2, and '
+- activity: a4
+  block: instruction
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Б
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' in row 3. For row 4, read '
+- activity: a4
+  block: instruction
+  item: null
+  role: gloss_ref
+  step: null
+  tab: vpravy
+  text: '{{gloss:W-160}}'
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: '. For row 5, read '
+- activity: a4
+  block: instruction
+  item: null
+  role: gloss_ref
+  step: null
+  tab: vpravy
+  text: '{{gloss:W-151}}'
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: . Cover each word after reading it and write it from memory. Use the recording on any row if you want a cue.
 - activity: a4
   block: prompt
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Read back what you wrote, then compare each letter with the model.
+  text: Open Check one row at a time. Compare both shapes in each pair and each letter in the two words.
 - activity: a4
   block: opt_0
   item: null
   role: phonetics
   step: null
   tab: vpravy
-  text: Б б
+  text: Д д
 - activity: a4
   block: opt_1
   item: null
@@ -1312,93 +1203,239 @@ units:
   role: phonetics
   step: null
   tab: vpravy
-  text: Д д
+  text: Б б
 - activity: a4
   block: opt_3
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: зима
+  text: весна
 - activity: a4
   block: opt_4
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: брат
+  text: кава
 - activity: a5
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Play each clip. In the first three rows, echo just the consonant. In the last two, say the whole word. Replay the
-    clip after you speak and listen for any sound you would change. A voice recorder on your device can help you hear your
-    own attempt.
+  text: Look from the first letter to the last in each label.
 - activity: a5
   block: prompt
-  item: null
+  item: 0
   role: item_prompt
   step: null
   tab: vpravy
-  text: Use Check after you speak to see the printed model.
+  text: 'Which label has no '
 - activity: a5
-  block: opt_0
-  item: null
+  block: prompt
+  item: 0
   role: phonetics
   step: null
   tab: vpravy
   text: б
 - activity: a5
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' anywhere?'
+- activity: a5
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: зуб
+- activity: a5
   block: opt_1
-  item: null
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: зима
+- activity: a5
+  block: opt_2
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: брат
+- activity: a5
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: 'The two labels that contain '
+- activity: a5
+  block: explanation
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: б
+- activity: a5
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' put it in different places. Point to it at the end of one label and at the start of the other. Then point to the
+    first letter '
+- activity: a5
+  block: explanation
+  item: 0
   role: phonetics
   step: null
   tab: vpravy
   text: з
 - activity: a5
-  block: opt_2
-  item: null
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' in the label you chose.'
+- activity: a5
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: 'The last letter in this label is '
+- activity: a5
+  block: option_why_0
+  item: 0
   role: phonetics
   step: null
   tab: vpravy
-  text: д
+  text: б
 - activity: a5
-  block: opt_3
-  item: null
-  role: item_prompt
+  block: option_why_0
+  item: 0
+  role: instruction
   step: null
   tab: vpravy
-  text: зима
+  text: ', so it contains the letter you are looking for.'
 - activity: a5
-  block: opt_4
-  item: null
-  role: item_prompt
+  block: option_why_1
+  item: 0
+  role: instruction
   step: null
   tab: vpravy
-  text: брат
+  text: 'This label starts with '
+- activity: a5
+  block: option_why_1
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: з
+- activity: a5
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', and none of its four letters is '
+- activity: a5
+  block: option_why_1
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: б
+- activity: a5
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: .
+- activity: a5
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: 'The first letter in this label is '
+- activity: a5
+  block: option_why_2
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: б
+- activity: a5
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', so it contains the letter you are looking for.'
 - activity: null
-  block: core_W-104
+  block: inc_W-151
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: кава
+- activity: null
+  block: inc_W-160
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: весна
+- activity: null
+  block: inc_W-158
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: син
+- activity: null
+  block: inc_W-206
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: сестра
+- activity: null
+  block: inc_W-104
   item: null
   role: record_print
   step: null
   tab: slovnyk
   text: зима
 - activity: null
-  block: core_W-239
+  block: inc_W-239
   item: null
   role: record_print
   step: null
   tab: slovnyk
   text: брат
 - activity: null
-  block: core_W-118
+  block: inc_W-118
   item: null
   role: record_print
   step: null
   tab: slovnyk
   text: зуб
+- activity: null
+  block: inc_W-147
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: лід
 - activity: null
   block: res_T-004
   item: null
@@ -1421,40 +1458,68 @@ units:
   tab: resursy
   text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 106
 - activity: null
+  block: res_T-018
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 107
+- activity: null
   block: res_V-456
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: № 1
+  text: Д д
 - activity: null
   block: res_V-457
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: № 2
+  text: Б б
 - activity: null
   block: res_V-458
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: № 3
+  text: З з
+- activity: null
+  block: res_V-500
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce Д in Ukrainian'
+- activity: null
+  block: res_V-501
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce Б in Ukrainian'
+- activity: null
+  block: res_V-502
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce З in Ukrainian'
 - activity: null
   block: res_V-478
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: № 4
+  text: зима (winter)
 - activity: null
   block: res_V-477
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: № 5
+  text: брат (brother)
 - activity: null
   block: res_V-476
   item: null
@@ -1476,3 +1541,17 @@ units:
   step: null
   tab: resursy
   text: син (son)
+- activity: null
+  block: res_V-472
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: кава (coffee)
+- activity: null
+  block: res_V-474
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: весна (spring)

@@ -17,49 +17,21 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' fits in one beat. Start with '
+  text: ' has one written vowel. Find the middle letter '
 - activity: null
   block: 0
   item: null
   role: phonetics
   step: s1
   tab: urok
-  text: '[с]'
+  text: и
 - activity: null
   block: 0
   item: null
   role: narration
   step: s1
   tab: urok
-  text: ', slide into the vowel '
-- activity: null
-  block: 0
-  item: null
-  role: phonetics
-  step: s1
-  tab: urok
-  text: '[и]'
-- activity: null
-  block: 0
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: ', and close with '
-- activity: null
-  block: 0
-  item: null
-  role: phonetics
-  step: s1
-  tab: urok
-  text: '[н]'
-- activity: null
-  block: 0
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: . Say the three sounds together in one smooth beat.
+  text: ' and tap once. In the next step you can hear the whole word before you try saying it.'
 - activity: null
   block: 1
   item: null
@@ -201,8 +173,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: 'Each syllable has one vowel sound. On these cards, find the printed vowels, tap each in order, then blend the sounds
-    across the whole word. '
+  text: 'Each syllable has one vowel sound. Find the printed vowels and tap each in order. '
 - activity: null
   block: 0
   item: null
@@ -230,7 +201,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ', so read the whole label in one beat. '
+  text: ', so the whole label has one beat. '
 - activity: null
   block: 0
   item: null
@@ -272,8 +243,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: '. Read the last two letters together on the second beat and give that beat more force. Keep your eyes on the mark
-    above the final '
+  text: '. The mark above the final '
 - activity: null
   block: 0
   item: null
@@ -287,7 +257,8 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' while you read.'
+  text: ' shows where to give the second beat more force. Use the two models below if you want to hear the words before you
+    read them aloud.'
 - activity: null
   block: video_lead_1
   item: null
@@ -305,10 +276,10 @@ units:
 - activity: null
   block: 3
   item: null
-  role: quoted_term
+  role: gloss_ref
   step: s2
   tab: urok
-  text: сестра
+  text: '{{gloss:W-206}}'
 - activity: null
   block: 3
   item: null
@@ -413,35 +384,148 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ', one for each beat. After the taps, read each label smoothly from the first letter to the last.'
+  text: ', one for each beat. Use the optional recordings below to hear each whole label before you try saying it.'
 - activity: null
-  block: 4
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Optional model for the sister label. Echo it across two beats.
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Optional model for the hand label. Echo it across two beats.
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Optional model for the coffee label. Echo it across two beats.
+- activity: null
+  block: 7
   item: null
   role: quoted_term
   step: s2
   tab: urok
   text: молоко
 - activity: null
-  block: 4
+  block: 7
   item: null
   role: narration
   step: s2
   tab: urok
-  text: ' belongs on the milk bottle. Tap each of its three written vowels. '
+  text: ' (milk) belongs on the milk bottle. Tap each of its three written vowels. '
 - activity: null
-  block: 4
+  block: 7
   item: null
   role: quoted_term
   step: s2
   tab: urok
   text: мама
 - activity: null
-  block: 4
+  block: 7
   item: null
   role: narration
   step: s2
   tab: urok
-  text: ' goes under Mom''s photo. Tap its two written vowels. Read each whole label after you tap.'
+  text: ' (mom) goes under Mom’s photo. Tap its two written vowels. Play the optional models below before reading the labels
+    aloud if you need to hear the sounds first.'
+- activity: null
+  block: video_lead_8
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Optional model for the milk label. Listen for all three beats.
+- activity: null
+  block: video_lead_9
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Optional model for Mom’s label. Listen for the stronger beat.
+- activity: null
+  block: 10
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'Reading card. '
+- activity: null
+  block: 10
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-160}}'
+- activity: null
+  block: 10
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' · '
+- activity: null
+  block: 10
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-158}}'
+- activity: null
+  block: 10
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' · '
+- activity: null
+  block: 10
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-206}}'
+- activity: null
+  block: 10
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' · '
+- activity: null
+  block: 10
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-084}}'
+- activity: null
+  block: 10
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' · '
+- activity: null
+  block: 10
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-151}}'
+- activity: null
+  block: 10
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: .
 - activity: a1
   block: instruction
   item: null
@@ -484,8 +568,36 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: Tap the written vowels on the two cards and blend each label. Keep the final-vowel mark on the spring card in sight.
-    The two word recordings above are there if you want to listen and try again.
+  text: 'Use these two printed labels. First, '
+- activity: a0
+  block: instruction
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-158}}'
+- activity: a0
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: '. Tap its middle vowel once. Next, '
+- activity: a0
+  block: instruction
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-160}}'
+- activity: a0
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: . Tap its two vowels in order. Keep the final-vowel mark on the spring label in sight. Blend each label when ready.
+    The two clips are there if you want to hear the words first. Open Check to compare the label after each try.
 - activity: a0
   block: prompt
   item: null
@@ -513,10 +625,78 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Work through the capital rows first. In row 1, find the capital shaped like an open curve. In row 2, find the capital
-    with three bars to the right of its upright. In row 3, find the capital with one bar joining two uprights. In row 4, match
-    the small form to row 3. In row 5, match the small form to row 2. Play any matching recording you want to hear. Open Check
-    on each row to compare the printed shape.
+  text: 'Use this printed bank for the five rows. Capitals for rows 1–3 are '
+- activity: a2
+  block: instruction
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: С
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a2
+  block: instruction
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Е
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a2
+  block: instruction
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Н
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: '. Small shapes for rows 4–5 are '
+- activity: a2
+  block: instruction
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: н
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a2
+  block: instruction
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: е
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: . Trace each printed shape with your finger. In rows 4 and 5, find the corresponding capital in the same bank. Play
+    any matching model if helpful. Open Check after each try to compare the shape.
 - activity: a2
   block: prompt
   item: null
@@ -565,77 +745,8 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: 'Read every letter in a label before you choose it for the scene. Use this reference card as needed. '
-- activity: a3
-  block: instruction
-  item: null
-  role: gloss_ref
-  step: null
-  tab: vpravy
-  text: '{{gloss:W-160}}'
-- activity: a3
-  block: instruction
-  item: null
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' · '
-- activity: a3
-  block: instruction
-  item: null
-  role: gloss_ref
-  step: null
-  tab: vpravy
-  text: '{{gloss:W-158}}'
-- activity: a3
-  block: instruction
-  item: null
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' · '
-- activity: a3
-  block: instruction
-  item: null
-  role: gloss_ref
-  step: null
-  tab: vpravy
-  text: '{{gloss:W-206}}'
-- activity: a3
-  block: instruction
-  item: null
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' · '
-- activity: a3
-  block: instruction
-  item: null
-  role: gloss_ref
-  step: null
-  tab: vpravy
-  text: '{{gloss:W-084}}'
-- activity: a3
-  block: instruction
-  item: null
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' · '
-- activity: a3
-  block: instruction
-  item: null
-  role: gloss_ref
-  step: null
-  tab: vpravy
-  text: '{{gloss:W-151}}'
-- activity: a3
-  block: instruction
-  item: null
-  role: instruction
-  step: null
-  tab: vpravy
-  text: .
+  text: Read every letter in a label before you choose it for the scene. If you need a reminder, review the reading card on
+    the Lesson tab or the flashcards on the Vocabulary tab, then return to this exercise.
 - activity: a3
   block: prompt
   item: 0
@@ -1100,10 +1211,37 @@ units:
   tab: vpravy
   text: ' as a model for writing a capital and its small form side by side. In row 1, write the pair whose capital has three
     bars to the right of an upright. In row 2, write the pair that curves open to the right in both sizes. In row 3, write
-    the pair with a bar joining two uprights in both sizes. Open Check after each pair and compare both shapes. Play the letter
-    recordings if helpful. Row 4 shows the label for a milk bottle. Row 5 shows the label for Mom''s photo. Open Check to
-    read one label at a time. Cover the word, write it, then uncover it and compare each letter. Play either word recording
-    if it helps you recall the spelling.'
+    the pair with a bar joining two uprights. Open Check after each pair and compare both shapes. Play the letter models if
+    helpful. For row 4, read '
+- activity: a4
+  block: instruction
+  item: null
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' (milk). For row 5, read '
+- activity: a4
+  block: instruction
+  item: null
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' (mom). Cover each printed word after reading it, write it, and then open Check to compare each letter. Either word
+    recording is optional.'
 - activity: a4
   block: prompt
   item: null

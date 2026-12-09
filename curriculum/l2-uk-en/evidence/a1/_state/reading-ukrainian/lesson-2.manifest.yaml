@@ -8,16 +8,16 @@ inputs:
     sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
   gate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-2.gates.yaml
-    sha256: 5fe3e758fd90e454f89ff4deb5a35194e1500b1da3e1be63abcd6a384b4f9691
+    sha256: 9438e4d99162404d2ea347e772a68aff1f9220c1687189807d4d151d64fb7211
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-2.learner-state.yaml
     sha256: c5bd6f98b77159b3163a80605dbab64f8dabaca39c9da76ae4d6ca1a4104adc4
   lesson:
     path: site/src/content/docs/a1/reading-ukrainian/2.mdx
-    sha256: 6d10c0fae07e72083fcdc7696ef392c898ca683004cfd3822c68f9d8384589e6
+    sha256: c0809f4072c534584c0aeee4f888e30e602d1529f35ef397566b4c6fcb4a87ed
   provenance:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-2.provenance.yaml
-    sha256: 28ca42c606fce64802cc00d188fadc0d60e8067afbdd0df745e6cd3a1f1e1b9c
+    sha256: 123c56e22a3f3de28ce8c5926caeb91df352dba24a6ab8145d1e8afffca2e2cd
   slice:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-2.inputs.1c431a3cd718ee1b34191d58c12cf58f13ab3e1a476a372e26d92a3a4d6c5430.yaml
     sha256: 1c431a3cd718ee1b34191d58c12cf58f13ab3e1a476a372e26d92a3a4d6c5430
