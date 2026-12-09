@@ -88,7 +88,7 @@ Optional pronunciation video for Я я.
 
 <YouTubeVideo client:only="react" url="https://www.youtube.com/watch?v=yhSAf41LX8I" label="Anna Ohoiko · Ukrainian Lessons" />
 
-Ю ю. Find the oval joined to the tall stroke on its left. The model gives the letter name and an example. Echo the sound from the example.
+Ю ю. Find the tall stroke on the left and the oval on the right. The model gives the letter name and an example. Echo the sound from the example.
 
 <audio controls preload="none" src={"/audio/a1/reading-ukrainian/letter-yu.mp3"} aria-label="Play audio" />
 
@@ -98,13 +98,13 @@ Optional pronunciation video for Ю ю.
 
 <YouTubeVideo client:only="react" url="https://www.youtube.com/watch?v=9JdIBYCTWGw" label="Anna Ohoiko · Ukrainian Lessons" />
 
-The primer shows two positions for ю. At the start of its first example, the letter gives the sounds of й and then у. After the consonant л in its other example, it gives the vowel sound of у and the consonant is soft.
+The recording for Ю ю gives the Ukrainian name of Jupiter as its example. The printed capital Ю is its first letter. At the start of that name, it gives a sound like the y in “yes,” then a vowel like oo. Compare that first letter with the small ю in the complete backpack label on this page. In the backpack word, it follows a consonant. Read the consonant softly and follow it with the oo vowel.
 
 <Observe client:only='react' examples={JSON.parse(`["Й й", "Я я", "Ю ю"]`)} prompt={"The top mark, rounded left part and joined oval help you tell the three pairs apart."} instruction={"Look back at the three printed pairs. Echo the sound from each example, then trace the matching capital and small shape."} />
 
-A mother points to herself and says Я ма́ма. (“I am Mom”). The first word means “I.” The one vowel letter is right at the start of that word.
+A mother points to herself and says Я ма́ма. (“I am Mom”). Its first word я means “I.” That word is just one letter.
 
-Play the recording if you want to compare the sound with the print.
+The recording says only я (“I”). Point to that one-letter word as you listen.
 
 <audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-i-pronoun.mp3"} aria-label="Play audio" />
 
@@ -154,7 +154,11 @@ The second notebook label is кни́жка (book). Use the print to compare you
 | Як спра́ви? | How are you? |
 | Ду́же до́бре. | Very well. |
 
-<Observe client:only='react' examples={JSON.parse(`["Приві́т!", "Як спра́ви?", "Ду́же до́бре."]`)} prompt={"Follow the punctuation at the end of each printed line."} instruction={"Read the three complete lines of the exchange above. Use row 1 for the greeting, row 2 for the question and row 3 for the reply. Point to the question mark. Read the reply, then use Check on all three matching row numbers."} practice={JSON.parse(`[{"guided": true}, {"guided": true}, {"guided": true}]`)} />
+:::tip[💡 Tip]
+Read the greeting in two beats and stress the last. Start the question with a short sound like the y in “yes.” Then read the two words of the reply, stressing their first beats. You can replay the three pronunciation models in the first lesson, Say hi and ask how someone is.
+:::
+
+<Observe client:only='react' examples={JSON.parse(`["Приві́т!", "Як спра́ви?", "Ду́же до́бре."]`)} prompt={"Follow the punctuation at the end of each printed line."} instruction={"Read the printed greeting for row 1, the question for row 2 and the reply for row 3. Point to the question mark. Say the reply from its print model, then use Check on each matching row."} practice={JSON.parse(`[{"guided": true}, {"guided": true}, {"guided": true}]`)} />
 
 </TabItem>
 <TabItem label="Словник — Vocabulary">
@@ -166,7 +170,7 @@ The second notebook label is кни́жка (book). Use the print to compare you
 </TabItem>
 <TabItem label="Вправи — Activities">
 
-<Observe client:only='react' examples={JSON.parse(`["я (I)", "чай (tea)", "рюкза́к (backpack)"]`)} prompt={"Use Check on the matching row to compare each printed word."} instruction={"Use the Lesson models. Row 1 is the pointing word for I. Row 2 is the tea label. Row 3 is the backpack label. Find the new letter in each printed model. Play the optional clips to compare."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/word-i-pronoun.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/word-tea.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-drinks/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/word-backpack.mp3", "credit": {"text": "Audio: Milana Sribniak, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/winter-holiday-vocabulary/"}}}]`)} />
+<Observe client:only='react' examples={JSON.parse(`["я (I)", "чай (tea)", "рюкза́к (backpack)"]`)} prompt={"Use Check on the matching row to compare each printed word."} instruction={"Use the Lesson models. On row 1, point to the word for I. On row 2, point to the tea label. On row 3, point to the backpack label. Say each word and find its new letter in print. Play the optional clips to compare."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/word-i-pronoun.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/word-tea.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-drinks/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/word-backpack.mp3", "credit": {"text": "Audio: Milana Sribniak, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/winter-holiday-vocabulary/"}}}]`)} />
 
 <OddOneOut client:only='react' instruction={"Read all three printed examples and notice where each new letter is placed."} items={JSON.parse(`[{"words": ["я", "чай", "рюкза́к"], "correct": 2, "explanation": "In рюкза́к, ю follows р. In the pointing word я, the new vowel letter is at the start. The tea label ends in the new consonant letter й.", "prompt": "Which word has a new vowel letter directly after a consonant?", "kind": "vocabulary", "option_why": ["The vowel letter is at the start here.", "The new consonant letter is at the end here.", "The new vowel letter comes directly after the first consonant."], "options_from": "words", "optionWhy": ["The vowel letter is at the start here.", "The new consonant letter is at the end here.", "The new vowel letter comes directly after the first consonant."]}]`)} />
 

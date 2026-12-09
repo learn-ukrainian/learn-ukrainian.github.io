@@ -177,6 +177,10 @@ adapt:
       disposition: new
       fixes: []
       sources: []
+    /steps/1/blocks/11:
+      disposition: new
+      fixes: []
+      sources: []
     /steps/1/blocks/2:
       disposition: new
       fixes: []
@@ -413,7 +417,7 @@ spans:
   text: Ю ю
 - activity: null
   block: video_lead_5
-  end: 138
+  end: 145
   is_key: null
   item: null
   option_origin: null
@@ -426,8 +430,8 @@ spans:
   start: 3
   step: s1
   tab: urok
-  text: . Find the oval joined to the tall stroke on its left. The model gives the letter name and an example. Echo the sound
-    from the example.
+  text: . Find the tall stroke on the left and the oval on the right. The model gives the letter name and an example. Echo
+    the sound from the example.
 - activity: null
   block: video_lead_6
   end: 33
@@ -478,7 +482,7 @@ spans:
   text: .
 - activity: null
   block: 7
-  end: 35
+  end: 18
   is_key: null
   item: null
   option_origin: null
@@ -491,10 +495,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'The primer shows two positions for '
+  text: 'The recording for '
 - activity: null
   block: 7
-  end: 36
+  end: 21
   is_key: null
   item: null
   option_origin: null
@@ -504,13 +508,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 35
+  start: 18
   step: s1
   tab: urok
-  text: ю
+  text: Ю ю
 - activity: null
   block: 7
-  end: 104
+  end: 94
   is_key: null
   item: null
   option_origin: null
@@ -520,13 +524,13 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 36
+  start: 21
   step: s1
   tab: urok
-  text: '. At the start of its first example, the letter gives the sounds of '
+  text: ' gives the Ukrainian name of Jupiter as its example. The printed capital '
 - activity: null
   block: 7
-  end: 105
+  end: 95
   is_key: null
   item: null
   option_origin: null
@@ -536,13 +540,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 3
-  start: 104
+  start: 94
   step: s1
   tab: urok
-  text: й
+  text: Ю
 - activity: null
   block: 7
-  end: 115
+  end: 245
   is_key: null
   item: null
   option_origin: null
@@ -552,13 +556,14 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 105
+  start: 95
   step: s1
   tab: urok
-  text: ' and then '
+  text: ' is its first letter. At the start of that name, it gives a sound like the y in “yes,” then a vowel like oo. Compare
+    that first letter with the small '
 - activity: null
   block: 7
-  end: 116
+  end: 246
   is_key: null
   item: null
   option_origin: null
@@ -568,13 +573,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 5
-  start: 115
+  start: 245
   step: s1
   tab: urok
-  text: у
+  text: ю
 - activity: null
   block: 7
-  end: 138
+  end: 396
   is_key: null
   item: null
   option_origin: null
@@ -584,74 +589,11 @@ spans:
   role: narration
   source: writer_prose
   span: 6
-  start: 116
+  start: 246
   step: s1
   tab: urok
-  text: '. After the consonant '
-- activity: null
-  block: 7
-  end: 139
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 7
-  start: 138
-  step: s1
-  tab: urok
-  text: л
-- activity: null
-  block: 7
-  end: 190
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 8
-  start: 139
-  step: s1
-  tab: urok
-  text: ' in its other example, it gives the vowel sound of '
-- activity: null
-  block: 7
-  end: 191
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 9
-  start: 190
-  step: s1
-  tab: urok
-  text: у
-- activity: null
-  block: 7
-  end: 218
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 10
-  start: 191
-  step: s1
-  tab: urok
-  text: ' and the consonant is soft.'
+  text: ' in the complete backpack label on this page. In the backpack word, it follows a consonant. Read the consonant softly
+    and follow it with the oo vowel.'
 - activity: null
   block: 0
   end: 36
@@ -686,7 +628,7 @@ spans:
   text: Я ма́ма.
 - activity: null
   block: 0
-  end: 141
+  end: 74
   is_key: null
   item: null
   option_origin: null
@@ -699,10 +641,42 @@ spans:
   start: 44
   step: s2
   tab: urok
-  text: ' (“I am Mom”). The first word means “I.” The one vowel letter is right at the start of that word.'
+  text: ' (“I am Mom”). Its first word '
+- activity: null
+  block: 0
+  end: 75
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 74
+  step: s2
+  tab: urok
+  text: я
+- activity: null
+  block: 0
+  end: 116
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 4
+  start: 75
+  step: s2
+  tab: urok
+  text: ' means “I.” That word is just one letter.'
 - activity: null
   block: video_lead_1
-  end: 67
+  end: 24
   is_key: null
   item: null
   option_origin: null
@@ -715,7 +689,39 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Play the recording if you want to compare the sound with the print.
+  text: 'The recording says only '
+- activity: null
+  block: video_lead_1
+  end: 25
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 24
+  step: s2
+  tab: urok
+  text: я
+- activity: null
+  block: video_lead_1
+  end: 77
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 25
+  step: s2
+  tab: urok
+  text: ' (“I”). Point to that one-letter word as you listen.'
 - activity: null
   block: video_lead_2
   end: 5
@@ -1165,6 +1171,24 @@ spans:
   step: s2
   tab: urok
   text: Very well.
+- activity: null
+  block: 10
+  end: 275
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Read the greeting in two beats and stress the last. Start the question with a short sound like the y in “yes.” Then
+    read the two words of the reply, stressing their first beats. You can replay the three pronunciation models in the first
+    lesson, Say hi and ask how someone is.
 - activity: a1
   block: instruction
   end: 120
@@ -1313,7 +1337,7 @@ spans:
   text: рюкза́к (backpack)
 - activity: a2
   block: instruction
-  end: 188
+  end: 214
   is_key: null
   item: null
   option_origin: null
@@ -1326,8 +1350,8 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Use the Lesson models. Row 1 is the pointing word for I. Row 2 is the tea label. Row 3 is the backpack label. Find
-    the new letter in each printed model. Play the optional clips to compare.
+  text: Use the Lesson models. On row 1, point to the word for I. On row 2, point to the tea label. On row 3, point to the
+    backpack label. Say each word and find its new letter in print. Play the optional clips to compare.
 - activity: a2
   block: prompt
   end: 59
@@ -1924,7 +1948,7 @@ spans:
   text: кни́жка (book)
 - activity: a6
   block: instruction
-  end: 222
+  end: 185
   is_key: null
   item: null
   option_origin: null
@@ -1937,8 +1961,8 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Read the three complete lines of the exchange above. Use row 1 for the greeting, row 2 for the question and row 3
-    for the reply. Point to the question mark. Read the reply, then use Check on all three matching row numbers.
+  text: Read the printed greeting for row 1, the question for row 2 and the reply for row 3. Point to the question mark. Say
+    the reply from its print model, then use Check on each matching row.
 - activity: a6
   block: prompt
   end: 55
