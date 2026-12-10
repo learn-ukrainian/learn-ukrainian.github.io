@@ -1,0 +1,1348 @@
+lesson: 2
+lesson_slice: 1
+lessons_lock:
+  entry:
+    entry_sha256: 4a9eeda702fff564ef319db0cf02e0e870d0ca4dc3258ee381d9b17072c879c0
+    n: 2
+    records:
+    - id: S-102
+      sha256: 9f8df127a16d1b5faf629b59862bedb43ad3825bfb8958063010274c5e372b09
+    - id: T-104
+      sha256: 044e5d1ce0b09dfa17739d9a49adb921ddeb58b2c9c84416994c208a044b0a8c
+    - id: T-105
+      sha256: e34de4a280d4c6d1c893fd080c3fa9075d16817b83a7c99109c225175e1dcfd6
+    - id: T-106
+      sha256: dba50a41b529fd700e323fcdec0535046b77b65b6e2fa2ca5279f667a4de7fa5
+    - id: V-404
+      sha256: 54499c83fe1f2f88c7c2abfef4173ca81bd4afa8c7e5e1611a0180f4646a5f00
+    - id: V-405
+      sha256: 1b3fc26581b1b6869f3b914ec62f6996a24b41ceca0e264bf84be98fbc7f8f5a
+    - id: V-406
+      sha256: 13d774b73935581f4399e8128fa3141af3a23957f5d588f018bd8c33c2597191
+    - id: V-407
+      sha256: 87da715584f88ccda1ba2edb89475892a1a70d47000237b76f0ea4a0e539ecc0
+    - id: V-409
+      sha256: e2f3ddcb764bf3b2b2228486a7271f1108eb1574e2565534b408c27fe888ae45
+    - id: V-410
+      sha256: baf4450526a84bb9b5072e5e5bc2379baabbd57a2c3bb2bc116b9ec1d1e00a54
+    - id: V-411
+      sha256: 2be8249ad7ba03132d991292649115c03ebb563e66b90cddf7acdfba5289ea63
+    - id: V-412
+      sha256: 301948e952a834b837eed19d029eba718ccfe95287ae2b02b45de15d579d3e3c
+    - id: W-074
+      sha256: 64b1058c9e89c4eb0eefbff6fac830d4a118e87bf464a3f9784de256a9776cae
+    - id: W-081
+      sha256: 206005ab5ead95903564007a68bac7dc81570be4caa84bd6ee644da95e472a1d
+    - id: W-101
+      sha256: f3fa463d6b99c3fedd0f39ebc5f758308f25fe04acdefb9e6b37d6f49a5a8d29
+    - id: W-286
+      sha256: dc15e89669839a61da71e11f1f708e021ebf2fa4be7f09f309c86771f0f8ea60
+    - id: W-287
+      sha256: 5ab8d31b175ded74fa98bcb0b5389c489a79b56cee2740771b7846a19d4391a1
+    - id: W-288
+      sha256: adf8c957dba6402a06170d92cd7348d19b37a33f91bb9ecdde097c76a265fd8d
+    - id: W-289
+      sha256: 6c2c5fe1370dab48961798d5cfb2ac97783a718affe96bd86191edc23b9bc09b
+    - id: W-290
+      sha256: 11df54baad8ee8b82c114e3458acc938393f978f3d65c41b588a707e9c249771
+    - id: W-296
+      sha256: 2478328b8281708770a48ed71bce706da7f5546e2891e659b4ac0dd3d9792851
+    - id: W-298
+      sha256: 782272a3051bb8ba3dca523ed6b4f60a631cf18d1cdb128164ff79d925228860
+    - id: W-323
+      sha256: a0f8e3986806590b3fdcf0a8d2cc48a7181ffb75d1a4c70dd5517ddb0b5b760b
+    - id: W-326
+      sha256: 3b341323fa441104039a2826c39caa64910b7c5dab14d00d8e8a1d0020659297
+    - id: W-327
+      sha256: 5db8736737191ec354774f503226cb49f941dcf746161a9bbfc84641f2c9690e
+  path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/lessons.lock.yaml
+level: a1
+pack:
+  lock: curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml
+  records:
+    S-102:
+      file_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
+      id: S-102
+      lines: 596-596
+      text: '     4.1.8. Інтонація (розповідна, питальна, оклична).'
+    T-104:
+      id: T-104
+      quote: '403. А. Прочитайте речення вголос з відповідною
+
+        інтонацією. Від чого вона залежить?
+
+        1. Діти читають сучасні художні твори.
+
+        2. Діти читають сучасні художні твори?
+
+        3. Діти, читайте сучасні художні твори.
+
+        Б. У якому реченні розповідають про читання, у якому – закликають
+
+        читати, а в якому – запитують про читання?
+
+        В. Зробіть висновок про те, чим розповідні речення відрізняються від
+
+        питальних.'
+      sha256: 89ebfb29362aa8f49545eb3993ccf11e9a88ab0aa64a38971b7239c7afdfa279
+      source:
+        author: zabolotnyi
+        chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0134
+        file: 5-klas-ukrmova-zabolotnyi-2023
+        grade: '5'
+        kind: textbook
+        page: 166
+        row_sha256: c08f53195545178c64911796118d0c86a492441611e24284bbab4ddee4958d45
+        section_id: 39064
+      supports: The same spoken material can convey a statement or question through its contour; no sentence analysis is taught.
+    T-105:
+      id: T-105
+      quote: 'Окличні речення виражають сильні емоції – радість,
+
+        здивування, захоплення, біль, сум, відчай, страх, обурення
+
+        тощо. НАПРИКЛАД: 1. Яка розкішна цьогоріч зима! Стільки
+
+        снігу намело!.. (Дара Корній). 2. Вода?! Вода!
+
+        –
+
+        закричав
+
+        Остап.
+
+        –
+
+        Дарино, вода! (Т. Поставна).
+
+        В усному мовленні окличні речення вимовляємо з оклич-
+
+        ною інтонацією, тон підвищуємо на початку й у кінці речення.
+
+        На письмі в кінці окличного речення ставимо знак оклику.'
+      sha256: 6d103fcc6edb1a7282d84dd4a86804b581fd39ab513a140147e124486254ba78
+      source:
+        author: zabolotnyi
+        chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0136
+        file: 5-klas-ukrmova-zabolotnyi-2023
+        grade: '5'
+        kind: textbook
+        page: 168
+        row_sha256: a0025c7561cc84d35d2556e8558e0b22ceb4516f256a42bf91ae00405371582b
+        section_id: 39066
+      supports: An exclamation conveys emotion with a distinct speech contour; the plan uses a familiar response rather than
+        the source's literary sentences.
+    T-106:
+      id: T-106
+      quote: молоко
+      sha256: 69f91741a4c2027f00bdde614c877e743b03aac5e829078acbae9d7c1c1c4565
+      source:
+        author: zaharijchuk
+        chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0071
+        file: 1-klas-bukvar-zaharijchuk-2025-2
+        grade: '1'
+        kind: textbook
+        page: 74
+        row_sha256: 80f7523c2396a9ebb65b6758095c53da140088a99134e179c2d1145712ca3474
+        section_id: 13133
+      supports: A source-attested exact order label for milk. Show the word with its deterministic stress mark as the written
+        card cue.
+    V-404:
+      audio_source:
+        author: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
+        url: https://www.ukrainianlessons.com/oho-a1/
+      channel: Ukrainian Lessons
+      checked: null
+      id: V-404
+      models:
+        letters: []
+        segment: 0–1.90
+        words:
+        - W-286
+      url: /audio/a1/stress-and-melody/oho-identification-question.mp3
+      use: 'Oho! workbook track 15.2, 18.00–19.90 seconds. Unit 15, p. 45, question example. Verified words in this question
+        clip: Це Марина? (Is this Marina?)'
+    V-405:
+      audio_source:
+        author: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
+        url: https://www.ukrainianlessons.com/oho-a1/
+      channel: Ukrainian Lessons
+      checked: null
+      id: V-405
+      models:
+        letters: []
+        segment: 0–3.26
+        words:
+        - W-286
+      url: /audio/a1/stress-and-melody/oho-identification-answer.mp3
+      use: 'Oho! workbook track 15.2, 24.86–28.12 seconds. Unit 15, pp. 45–46, answer to the question. Verified words in this
+        answer clip: Так, це Марина. (Yes, this is Marina.)'
+    V-406:
+      audio_source:
+        author: Anna Ohoiko, Ukrainian Lessons
+        url: https://www.ukrainianlessons.com/episode1/
+      channel: Ukrainian Lessons
+      checked: null
+      id: V-406
+      url: https://www.ukrainianlessons.com/episode1/
+      use: Optional Resources. Informal greeting and check-in in Ukrainian Lessons episode 1.
+    V-407:
+      audio_source:
+        author: Anna Ohoiko, Ukrainian Lessons
+        url: https://www.ukrainianlessons.com/episode2/
+      channel: Ukrainian Lessons
+      checked: null
+      id: V-407
+      url: https://www.ukrainianlessons.com/episode2/
+      use: Optional Resources. Formal greetings and farewells in Ukrainian Lessons episode 2.
+    V-409:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-essential/
+      channel: Ukrainian Lessons
+      checked: null
+      id: V-409
+      models:
+        letters: []
+        segment: 0–0.711678
+        words:
+        - W-074
+      url: /audio/a1/sounds-letters-and-hello/hello.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3. Full-file
+        SHA-256 9ad59ddaab7ee8360310eee4d8f9d3784ed71c54e6233be26550ce1943528a0b. Publisher page credit: Anna Ohoiko.'
+    V-410:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/
+      channel: Ukrainian Lessons
+      checked: null
+      id: V-410
+      models:
+        letters: []
+        segment: 0–1.060000
+        words:
+        - W-326
+      title: How are you?
+      url: /audio/a1/sounds-letters-and-hello/check-in.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/5-yak-spravy.mp3,
+        source interval 0.62–1.68 s. Source SHA-256 3ad1bb4db079b41d1810452a7709068e94b8376d57498d2d5d1510da7f04c1cb. Excerpt
+        SHA-256 9c0d9f823fa5f2c7c57828923348b7c7460ec62a863d3c7cb8750b9564a7cb6c. Publisher page credit: Anna Ohoiko.'
+    V-411:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/
+      channel: Ukrainian Lessons
+      checked: null
+      id: V-411
+      models:
+        letters: []
+        segment: 0–1.310000
+        words:
+        - W-327
+      title: Very well
+      url: /audio/a1/sounds-letters-and-hello/very-good.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/6-duzhe-dobre.mp3,
+        source interval 0.47–1.78 s. Source SHA-256 4e97f7acd5aa900d0a06c21236798e79eb670fd1882095294e89d857c5a08422. Excerpt
+        SHA-256 fe9e0f20d712c6982a61e79ed075808b68a8deef9f043773e7e9910e1b6d8004. Publisher page credit: Anna Ohoiko.'
+    V-412:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-essential/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-412
+      models:
+        letters: []
+        segment: 0–1.278118
+        words:
+        - W-287
+      url: /audio/a1/sounds-letters-and-hello/good-day.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3.
+        Full-file SHA-256 7648d1def9d8e000922a493b83055bef5adf84f018f05299e6320e9d6d8f8e4b. Publisher page credit: Anna Ohoiko.'
+plan:
+  entry:
+    activities:
+    - focus: Read the two printed father lines and point to the final mark in each. Open Check to compare the identification
+        and the question. The portrait recordings are available for replay.
+      id: a1
+      learner_reads: []
+      placement: inline
+      practice:
+      - guided: true
+      - guided: true
+      targets:
+      - W-286
+      - W-101
+      type: observe
+    - focus: Match two independent written pairs. One photo uses the taught father lines and one uses a mother photo. Match
+        each full stop to an identification and each question mark to a check, using the full printed lines in each choice.
+      id: a2
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-081
+      - W-286
+      - W-101
+      type: match-up
+    - focus: For a fresh mother photo, write the two complete lines that the earlier father model shows how to form. In the
+        first cue the speaker checks whether the person in the picture is their mother. In the second the speaker identifies
+        the person. Check the two final marks after writing.
+      id: a3
+      item_kinds: []
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-286
+      - W-081
+      type: translate
+    - focus: Read the greeting, check-in and response in order. Replay any of the three exact recordings to follow the same
+        words. Point to the final mark on the question and on its warm reply.
+      id: a4
+      learner_reads: []
+      placement: inline
+      practice:
+      - guided: true
+        host:
+          kind: video
+          ref: V-409
+      - guided: true
+        host:
+          kind: video
+          ref: V-410
+      - guided: true
+        host:
+          kind: video
+          ref: V-411
+      targets:
+      - W-074
+      - W-326
+      - W-327
+      type: observe
+    - focus: Order just the three printed turns of the check-in between peers. Begin with the greeting, then the question
+        and the reply. Reveal the completed check-in after ordering.
+      id: a5
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-074
+      - W-326
+      - W-327
+      type: order
+    - focus: At a reception, write the familiar question asking an unfamiliar adult’s name. Write only the opening of the
+        name reply and supply the name aloud. On a separate card, write a warm farewell to the adult who helped you. Choose
+        the marks for the question and farewell. Use Check to compare those lines and the reply opening.
+      id: a6
+      item_kinds: []
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-298
+      - W-290
+      - W-296
+      type: translate
+    closes_with_recap: true
+    consolidation:
+    - a2
+    - a3
+    - a5
+    - a6
+    inventory:
+      grammar: []
+      vocabulary:
+        core: []
+        incidental: []
+        recycled:
+        - W-074
+        - W-326
+        - W-327
+        - W-286
+        - W-287
+        - W-323
+        - W-081
+        - W-101
+        - W-288
+        - W-289
+        - W-290
+        - W-298
+        - W-296
+    job: Read and write the final marks in a short exchange, then choose a greeting for a new person.
+    kind: teach
+    n: 2
+    practice:
+      patterns: []
+      stress: []
+      vocabulary: core
+    rationale: Work the same identification as a statement and question. A short check-in adds a warm reply before the learner
+      writes a new turn.
+    slug: punctuate-a-short-exchange
+    steps:
+    - evidence:
+      - S-102
+      - T-104
+      - V-404
+      - V-405
+      id: s1
+      introduces:
+        grammar: []
+        letters: []
+        vocabulary: []
+      kind: teach
+      needs: []
+      practice:
+      - a1
+      teach: Play the two Oho! portrait clips and give their English meanings, Is this Marina? and Yes, this is Marina. Marina
+        is the name on the portrait, and the first word of the recorded reply means yes. Listen to how the voice changes near
+        the end of the question. Compare the end of the answer and echo both lines as heard. Read Це тато. as an identification,
+        then Це тато? as a check about the same person. Read each printed line aloud with the ending practised in its matching
+        clip.
+      uses:
+        grammar: []
+        vocabulary:
+        - W-286
+        - W-081
+        - W-101
+    - evidence:
+      - S-102
+      - T-105
+      - V-409
+      - V-410
+      - V-411
+      - V-412
+      - V-406
+      - V-407
+      id: s2
+      introduces:
+        grammar: []
+        letters: []
+        vocabulary: []
+      kind: teach
+      needs: []
+      practice:
+      - a4
+      teach: Play the three credited check-in lines in order. Echo the warm reply and listen for the extra emphasis in the
+        voice. Show the exclamation mark on the printed reply Дуже добре! and compare it with a straightforward reply ending
+        in a full stop. Compare the peer greeting Привіт! with Добрий день! for an unfamiliar adult. Read the known morning
+        and evening greetings and farewell. Model the question mark on the known formal name question. The two free episodes
+        are optional related listening. After the adult name question, read the familiar opening of the name reply. Supply
+        a name aloud.
+      uses:
+        grammar: []
+        vocabulary:
+        - W-074
+        - W-326
+        - W-327
+        - W-287
+        - W-288
+        - W-289
+        - W-290
+        - W-298
+        - W-296
+    - evidence:
+      - S-102
+      - T-106
+      id: s3
+      introduces:
+        grammar: []
+        letters: []
+        vocabulary: []
+      kind: recap
+      needs: []
+      practice: []
+      task:
+        action: read_and_use
+        context_en: At a cafe, a server you have never met brings an unlabelled drink. Your order card reads молоко.
+        id: finish-an-exchange-on-a-card
+        instruction_en: Read the order label and point to the vowel carrying the printed mark. Write a greeting for the unfamiliar
+          server. Then ask in writing whether the drink is the one on your card. Use the whole pointing pattern and its written
+          question mark. Check both written lines.
+        learner_reads:
+        - ref: T-106
+          words:
+          - молоко
+        response_mode: written
+        success_criteria_en:
+        - You identify the mark on the last vowel of the order label.
+        - The greeting addresses an unfamiliar adult.
+        - The second line asks whether the drink is milk and ends with a question mark.
+      teach: Show the known order label with its visible stress mark. Use a familiar greeting and checking question to handle
+        the unlabelled drink.
+      uses:
+        grammar: []
+        vocabulary:
+        - W-074
+        - W-287
+        - W-286
+        - W-323
+    title: Write punctuation in a short exchange
+    videos:
+    - evidence: V-404
+      use: Listen to the portrait question from the workbook.
+    - evidence: V-405
+      use: Listen to the recorded answer identifying the person.
+    - evidence: V-409
+      use: Hear the greeting that starts the check-in between peers.
+    - evidence: V-410
+      use: Hear the short check-in question as a whole.
+    - evidence: V-411
+      use: Hear the warm reply to the check-in.
+    - evidence: V-412
+      use: Hear the greeting that suits an unfamiliar adult.
+    - evidence: V-406
+      use: Optional Resources. Informal greeting and check-in in Ukrainian Lessons episode 1.
+    - evidence: V-407
+      use: Optional Resources. Formal greetings and farewells in Ukrainian Lessons episode 2.
+  has_next: false
+  index: 1
+  module:
+    arc_ref:
+      level: a1
+      position: 4
+    level: a1
+    slug: stress-and-melody
+  path: curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml
+slug: stress-and-melody
+words:
+  lock: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/_words.yaml
+  records:
+    W-074:
+      entry:
+        entry_id: 310865
+        source: vesum
+      forms:
+      - form: привітові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́тові
+        tags: noun:inanim:m:v_dav
+      - form: привіту
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ту
+        tags: noun:inanim:m:v_dav
+      - form: привіте
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́те
+        tags: noun:inanim:m:v_kly
+      - form: привітові
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: приві́тові
+        tags: noun:inanim:m:v_mis
+      - form: привіту
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: приві́ту
+        tags: noun:inanim:m:v_mis
+      - form: привіті
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ті
+        tags: noun:inanim:m:v_mis
+      - form: привіт
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́т
+        tags: noun:inanim:m:v_naz
+      - form: привітом
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́том
+        tags: noun:inanim:m:v_oru
+      - form: привіту
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ту
+        tags: noun:inanim:m:v_rod
+      - form: привіт
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́т
+        tags: noun:inanim:m:v_zna
+      - form: привітам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́там
+        tags: noun:inanim:p:v_dav
+      - form: привіти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ти
+        tags: noun:inanim:p:v_kly
+      - form: привітах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́тах
+        tags: noun:inanim:p:v_mis
+      - form: привіти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ти
+        tags: noun:inanim:p:v_naz
+      - form: привітами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́тами
+        tags: noun:inanim:p:v_oru
+      - form: привітів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́тів
+        tags: noun:inanim:p:v_rod
+      - form: привіти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ти
+        tags: noun:inanim:p:v_zna
+      gloss_en: hi
+      gloss_source: request_meaning
+      id: W-074
+      lemma: привіт
+      meaning: hi
+      note: Greeting formula learned by ear, informal; ULP S1 lesson 1.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - приві́т
+        - 1
+        row_sha256: 22694ba7d93f20a03805475d093d66ce25b5a1b1cbf0742d8fae5b686eb4ea99
+        source: ulif
+    W-081:
+      cefr:
+        level: A1
+        row_id: 3332
+        row_sha256: 30594e98128f860eb1fa035b042452b9fbd1510a707104d2a1e569daec8b4bfa
+        source: puls
+      entry:
+        entry_id: 195009
+        source: vesum
+      forms:
+      - form: мамі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мі
+        tags: noun:anim:f:v_dav
+      - form: мамо
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мо
+        tags: noun:anim:f:v_kly
+      - form: ма
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: ма
+        tags: noun:anim:f:v_kly:short
+      - form: мам
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: мам
+        tags: noun:anim:f:v_kly:short
+      - form: мамі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мі
+        tags: noun:anim:f:v_mis
+      - form: мама
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́ма
+        tags: noun:anim:f:v_naz
+      - form: мамою
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мою
+        tags: noun:anim:f:v_oru
+      - form: мами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́ми
+        tags: noun:anim:f:v_rod
+      - form: маму
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́му
+        tags: noun:anim:f:v_zna
+      - form: мамам
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Dat
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ма́ма́м
+          unstressed_form: мамам
+          vesum:
+            lemma: мама
+            pos: noun
+            tags: noun:anim:p:v_dav
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:anim:p:v_dav
+      - form: мами
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Voc
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ма́ми́
+          unstressed_form: мами
+          vesum:
+            lemma: мама
+            pos: noun
+            tags: noun:anim:p:v_kly
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:anim:p:v_kly
+      - form: мамах
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Loc
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ма́ма́х
+          unstressed_form: мамах
+          vesum:
+            lemma: мама
+            pos: noun
+            tags: noun:anim:p:v_mis
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:anim:p:v_mis
+      - form: мами
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Nom
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ма́ми́
+          unstressed_form: мами
+          vesum:
+            lemma: мама
+            pos: noun
+            tags: noun:anim:p:v_naz
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:anim:p:v_naz
+      - form: мамами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мами
+        tags: noun:anim:p:v_oru
+      - form: мам
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: мам
+        tags: noun:anim:p:v_rod
+      - form: мамів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: мамі́в
+        tags: noun:anim:p:v_rod
+      - form: мам
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: мам
+        tags: noun:anim:p:v_zna
+      - form: мамів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: мамі́в
+        tags: noun:anim:p:v_zna
+      - form: мами
+        learner: true
+        markers: []
+        stress_source: pending
+        tags: noun:anim:p:v_zna:rare
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-081
+        locator: p200 Словничок#47
+        method: ohoiko_reference
+      gloss_en: mom
+      gloss_ref:
+        id: 1466
+        row_sha256: d5f9de7f1117c7fc09e215226baa3687441d7908fce2cb941885b973e0523fb0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-081
+      lemma: мама
+      note: First decodable CVCV word on primer letter pages.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - ма́ма
+        - 2
+        row_sha256: 0f1a4994c2ac233c90a4d7631ef85cbe9a4e24741a9e5bdab02a9914313a051a
+        source: ulif
+    W-101:
+      cefr:
+        level: A1
+        row_id: 747
+        row_sha256: 4d9f954eeec63d669bd463f10df98cf0b27b43b60690f172e03f70fd43f38370
+        source: puls
+      entry:
+        entry_id: 382151
+        source: vesum
+      forms:
+      - form: татові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́тові
+        tags: noun:anim:m:v_dav
+      - form: тату
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ту
+        tags: noun:anim:m:v_dav
+      - form: тату
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ту
+        tags: noun:anim:m:v_kly
+      - form: тат
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: тат
+        tags: noun:anim:m:v_kly:short
+      - form: татові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́тові
+        tags: noun:anim:m:v_mis
+      - form: тату
+        learner: true
+        markers: []
+        stress_source: pending
+        tags: noun:anim:m:v_mis
+      - form: таті
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ті
+        tags: noun:anim:m:v_mis
+      - form: тато
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́то
+        tags: noun:anim:m:v_naz
+      - form: татом
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́том
+        tags: noun:anim:m:v_oru
+      - form: тата
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́та
+        tags: noun:anim:m:v_rod
+      - form: тата
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́та
+        tags: noun:anim:m:v_zna
+      - form: татам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́там
+        tags: noun:anim:p:v_dav
+      - form: тати
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ти
+        tags: noun:anim:p:v_kly
+      - form: татах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́тах
+        tags: noun:anim:p:v_mis
+      - form: тати
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ти
+        tags: noun:anim:p:v_naz
+      - form: татами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́тами
+        tags: noun:anim:p:v_oru
+      - form: татів
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: та́тів
+        tags: noun:anim:p:v_rod
+      - form: тат
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: тат
+        tags: noun:anim:p:v_rod:up92
+      - form: татів
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: та́тів
+        tags: noun:anim:p:v_zna
+      - form: тати
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: та́ти
+        tags: noun:anim:p:v_zna:rare
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-101
+        locator: p205 Словничок#644
+        method: ohoiko_reference
+      gloss_en: dad
+      gloss_ref:
+        id: 4949
+        row_sha256: b3c5466c0880b4c6a64de2ca7092bcf16797ba50e0dfda128992fdff90e80544
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-101
+      lemma: тато
+      note: 'Primer part 1 printed page 86: first Т word, printed by syllables.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - та́то
+        - 1
+        row_sha256: b4a842fe28505096959d5627d7c2f1739c184413a43eac925e67194633287772
+        source: ulif
+    W-286:
+      cefr:
+        level: A1
+        row_id: 292
+        row_sha256: 1ee2291764ad628f3bb4d710149e90e884680019bed3eb54b2b071b2fb79e345
+        source: puls
+      entry:
+        entry_id: 415958
+        source: vesum
+      forms:
+      - form: цьому
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: цьому́
+        tags: noun:inanim:n:v_dav:pron:dem
+      - form: цьому
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: цьому́
+        tags: noun:inanim:n:v_mis:pron:dem
+      - form: цім
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: цім
+        tags: noun:inanim:n:v_mis:pron:dem
+      - form: це
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: це
+        tags: noun:inanim:n:v_naz:pron:dem
+      - form: цим
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: цим
+        tags: noun:inanim:n:v_oru:pron:dem
+      - form: цього
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: цього́
+        tags: noun:inanim:n:v_rod:pron:dem
+      - form: це
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: це
+        tags: noun:inanim:n:v_zna:pron:dem
+      gloss_en: this
+      gloss_ref:
+        id: 707
+        row_sha256: da9d1300698de9f3db3764eb741c4f2b647d4c9defb79bfa47b00fecdf332b11
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-286
+      lemma: це
+      meaning: this
+      note: A fixed formula constituent, not a new grammatical system or independently taught numeral.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - це
+        - 1
+        row_sha256: b9a58294c93708a4a17f8dfd9862399f9dba5553aa111fe08d35648b85f3f41a
+        source: ulif
+    W-287:
+      definition_sha256: c8b4c3ef83161c43c860cc91e8fd4285881f5b827fd62abed716b144ca854248
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-287
+        method: formula_row.v1
+      gloss_en: hello
+      gloss_ref:
+        atom_index: 0
+        id: 27796
+        row_sha256: e259216b1c8ef76eec2c774b19007c3fb51f88c0295f3d28afe80a0a675f6ff5
+        span: hello
+        span_index: 0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-287
+      kind: formula
+      note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld
+        in pilot-r6-unresolved-formulas.yaml.
+      parts:
+      - form: Добрий
+        word: W-075
+      - form: день
+        word: W-076
+      text: Добрий день!
+    W-288:
+      definition_sha256: 9b09d59d3cbee1b5df5e2cf7fc1f28ffef4de63a1c197b2cdf5f7cecc417b285
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-288
+        method: formula_row.v1
+      gloss_en: good morning
+      gloss_ref:
+        atom_index: 0
+        id: 28779
+        row_sha256: 0dcab0fd51f8ee105803776af68cfb036869e0626c326525c218a0dab70218d1
+        span: good morning
+        span_index: 0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-288
+      kind: formula
+      note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld
+        in pilot-r6-unresolved-formulas.yaml.
+      parts:
+      - form: Доброго
+        word: W-075
+      - form: ранку
+        word: W-237
+      text: Доброго ранку!
+    W-289:
+      definition_sha256: 101324c517491645b04f95c564d05a178f3516faac54179b5729672cd15969de
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-289
+        method: formula_row.v1
+      gloss_en: good evening
+      gloss_ref:
+        atom_index: 0
+        id: 28348
+        row_sha256: f86aa4dd0105d4c3f1ab40a54141981739181c07c7c6f08d50367e5361719756
+        span: good evening
+        span_index: 0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-289
+      kind: formula
+      note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld
+        in pilot-r6-unresolved-formulas.yaml.
+      parts:
+      - form: Добрий
+        word: W-075
+      - form: вечір
+        word: W-200
+      text: Добрий вечір!
+    W-290:
+      definition_sha256: 6f02951da3098130e07d82ec25a88484a2290b72a6ceb67e527ae6f93c96c27e
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-290
+        method: formula_row.v1
+      gloss_en: goodbye
+      gloss_ref:
+        atom_index: 0
+        id: 27794
+        row_sha256: 9f051af7fefcb0c1a452896c627d25d22f9f7e294f0502f86ded18d07cb7be30
+        span: goodbye
+        span_index: 0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-290
+      kind: formula
+      note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld
+        in pilot-r6-unresolved-formulas.yaml.
+      parts:
+      - form: До
+        word: W-026
+      - form: побачення
+        word: W-269
+      text: До побачення!
+    W-296:
+      definition_sha256: 70f7e7e86d74014c6b7a6c0117c814bf8fd9fad74a4a78c259aac9e8d52c370e
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-296
+        method: formula_row.v1
+      gloss_en: my name is
+      gloss_ref:
+        atom_index: 0
+        id: 25195
+        row_sha256: 9304bab09b4010512888498b1516a5244917d3980dcd36c53e86c28eb0702a7d
+        span: my name is
+        span_index: 0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-296
+      kind: formula
+      note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld
+        in pilot-r6-unresolved-formulas.yaml.
+      parts:
+      - form: Мене
+        word: W-001
+      - form: звати
+        word: W-270
+      text: Мене звати...
+    W-298:
+      definition_sha256: d1447791d803c3908bea711a610956653e362b4f76aff151cedb220a458002f3
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-298
+        method: formula_row.v1
+      gloss_en: what's your name?
+      gloss_ref:
+        evidence_id: textbook:6-klas-ukrmova-avramenko-2023_s0007
+        receipt_sha256: 0db731b4628943f88011ab9edb2a7bdf15df694da8147d17c1fcbd86383e7e6c
+        row_sha256: 348ae03ef66d40ffd9bb6bdcdd70019249522c6963aba3b7e75007ca81397ebb
+        span: what's your name?
+      gloss_source: textbook
+      id: W-298
+      kind: formula
+      note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld
+        in pilot-r6-unresolved-formulas.yaml.
+      parts:
+      - form: Як
+        word: W-279
+      - form: вас
+        word: W-007
+      - form: звати
+        word: W-270
+      text: Як вас звати?
+    W-323:
+      cefr:
+        level: A1
+        row_id: 3149
+        row_sha256: 5d91fa467c367d5d05f5170d07fa75bda05e3f0291afeb40d67612169da4fdb0
+        source: puls
+      entry:
+        entry_id: 206584
+        source: vesum
+      forms:
+      - form: молоку
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоку́
+        tags: noun:inanim:n:v_dav
+      - form: молоко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоко́
+        tags: noun:inanim:n:v_kly
+      - form: молоку
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: молоку́
+        tags: noun:inanim:n:v_mis
+      - form: молоці
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоці́
+        tags: noun:inanim:n:v_mis
+      - form: молоко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоко́
+        tags: noun:inanim:n:v_naz
+      - form: молоком
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоко́м
+        tags: noun:inanim:n:v_oru
+      - form: молока
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молока́
+        tags: noun:inanim:n:v_rod
+      - form: молоко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоко́
+        tags: noun:inanim:n:v_zna
+      gloss_en: milk
+      gloss_ref:
+        id: 2384
+        row_sha256: 043f9223d99b8e3636c89a482a8099c9ad18138107de50a1348937b257959f8c
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-323
+      lemma: молоко
+      meaning: milk
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - молоко́
+        - 1
+        row_sha256: 104154466e0115e6087f433e8027c54aedcd1cbd991ed4b5203e89f7112d2739
+        source: ulif
+    W-326:
+      definition_sha256: 318cd5aaaab2fc749a69259ed7da465333000308e477f95fc1672cef7ef1d30e
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-326
+        method: formula_row.v1
+      gloss_en: How are you?
+      gloss_ref:
+        evidence_id: textbook:6-klas-ukrmova-litvinova-2023_s0226
+        receipt_sha256: 828739cc0536b50a31989de98b05b67e52b8e4f5513537479b5c95269a27ff6e
+        row_sha256: 88c54ddf8feb79867867e0b043cd493013252d71a17a0c25fc212790b3c3054d
+        span: How are you?
+      gloss_source: textbook
+      id: W-326
+      kind: formula
+      note: Fixed spoken check-in.
+      parts:
+      - form: Як
+        word: W-279
+      - form: справи
+        word: W-322
+      text: Як справи?
+    W-327:
+      definition_sha256: dd6b0c0ef9e4511d0276543f80549f0d9161dda4430c4fcb3fd09991a62f2b69
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-327
+        method: formula_row.v1
+      gloss_en: Very well
+      gloss_ref:
+        evidence_id: textbook:6-klas-tekhnolohiyi-bilenko-2023_s0237
+        receipt_sha256: 454cb6ba2072a81944e41f7d495c6dc394c65dfcde96518c8fd155275a67c6c8
+        row_sha256: 33e546ff919eeaf0a15454eb9af13134d1120cf31395d8d789dce3872bacc469
+        span: Very well
+      gloss_source: textbook
+      id: W-327
+      kind: formula
+      note: Fixed spoken reply to the check-in.
+      parts:
+      - form: Дуже
+        word: W-276
+      - form: добре
+        word: W-236
+      text: Дуже добре!

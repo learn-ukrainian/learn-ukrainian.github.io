@@ -1,0 +1,1252 @@
+lesson: 1
+lesson_slice: 1
+lessons_lock:
+  entry:
+    entry_sha256: 19878f33d5a4687b3cd9de5053cbb7d11723040a23fceab23e0b254f3861084c
+    n: 1
+    records:
+    - id: S-001
+      sha256: 25da840b982ee488ab9cc39ad384d3936bb003bdd170e96c8650d00d04c5f7da
+    - id: T-002
+      sha256: acd73f18378e84c7efcab7ee0226c9c3ff820c6d569c92da5ea63da1769fa1ea
+    - id: T-005
+      sha256: de3a9eb14f49de6dfe0b33e357e511e84d10187ca6beff7576c7227882f1e11f
+    - id: T-013
+      sha256: 42f937b4d3da784781ce1dd6cda2105b1f0957be02146f75c0e67ff80e8160e9
+    - id: T-022
+      sha256: 5f916c450e81a35c6fb906a5c449cfcf13f719f6aa22dd8b2fd04a4a78145803
+    - id: T-030
+      sha256: abd204f86592587dc95b562fa08a27eb6de1581149df64f121cc2588ec31350a
+    - id: T-032
+      sha256: a558ac82be60784b59cbd58b6d62a009072e580825f95324832083f6eef41388
+    - id: T-045
+      sha256: a01a3bc75a76cf9e0dbf654af5b5ca3a0c1b91c2c0b606195a8aa112f2d8414a
+    - id: V-008
+      sha256: b05895cde9188e53c64e9214cfd88866354fa1ccf2ada94db3c548e50b0dc164
+    - id: V-010
+      sha256: 3996b3e17dcdbbd3889614c6f85403166426b41aa771691a142c8467a88e083e
+    - id: V-301
+      sha256: 353cabb1f6d911ace08c9580da22f3241bd29bb21e209eaf4361379ace4bed3f
+    - id: V-302
+      sha256: 2e56ff12d22f76d47ef43335f514e5de2d7fe6395d888a82c86350572d268cea
+    - id: V-303
+      sha256: dcccc12f85b4aa99f452f5f47b7a4f0455c017f08937c4a40b24e5a412b5fe5b
+    - id: V-317
+      sha256: 5f506a25bcd959c392f6d4b2d046fef2090667662ccbf9490e9430c004fb627a
+    - id: W-121
+      sha256: 4cd0774d8497c3fc5e1ccca7eb8ca824dc95501033e408dba0050403529554e4
+    - id: W-126
+      sha256: e8c64aca9eac24a310cf1d8fc4a7c840ba8ba270711e4d69b270a79be8187fce
+    - id: W-127
+      sha256: 15c71025271181de52a79d472b48faed03ac24c3e97542ee8655984bae6db222
+    - id: W-183
+      sha256: ee361d56c68ed3ab9b013ee8666debe88f382f3d52b235b67ec94ab286360361
+    - id: W-286
+      sha256: dc15e89669839a61da71e11f1f708e021ebf2fa4be7f09f309c86771f0f8ea60
+  path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lessons.lock.yaml
+level: a1
+pack:
+  lock: curriculum/l2-uk-en/evidence/a1/special-signs.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/special-signs.yaml
+  records:
+    S-001:
+      file_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
+      id: S-001
+      lines: 571-572
+      text: '      4.1.1. Український алфавіт. Друковані та писані літери. Великі і малі
+
+        літери: Київ, київський, Олена, олівець, Україна, українець.'
+    T-002:
+      id: T-002
+      quote: 'Ї ї
+
+        Бачу Ї, ї. Чую [й], [і].'
+      sha256: 26b0387f53f4d379f8ec995783e5cea008441ae13db56f6c48ddf60d0148a5ed
+      source:
+        author: zaharijchuk
+        chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0035
+        file: 1-klas-bukvar-zaharijchuk-2025-2
+        grade: '1'
+        kind: textbook
+        page: 38
+        row_sha256: 4323f2510c107fef3e3824d9b9af679016966fbd8d6d197de412123914d3cd86
+        section_id: 13097
+      supports: 'Primer part 2, printed p. 36 (catalog heading p. 38): Ї represents [й] and [і], with the printed word row.'
+    T-005:
+      id: T-005
+      quote: 'Є є
+
+        Бачу Є, є. Чую [йе] або [е].
+
+        к є а є *
+
+        о л ь
+
+        з ь г
+
+        є д и н о р і
+
+        [ –•|= = • ] [ –•|=•= ]
+
+        кує квітує
+
+        синє
+
+        [–•|=•] [– =•|–•|=•]
+
+        [–•|=•]
+
+        [ к у|й е ]
+
+        [ с и|н′ е ]
+
+        [ к в′ і|т у| й е ]
+
+        [–•]
+
+        [•–]
+
+        [=•]
+
+        [=•–]
+
+        — не те се
+
+        — ен ет ес
+
+        — нє тє сє
+
+        — єн єт єс'
+      sha256: 19f61db88ec5e1040484b8eff71ca005ed3d0d004544ce607f4109abd55774a8
+      source:
+        author: zaharijchuk
+        chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0047
+        file: 1-klas-bukvar-zaharijchuk-2025-2
+        grade: '1'
+        kind: textbook
+        page: 50
+        row_sha256: 2752514386dfd25119d07b7099f614373475f848aaa326e6142ecc0567467a3a
+        section_id: 13109
+      supports: 'Primer part 2, printed p. 48 (catalog heading p. 50): Є has two sounds or one vowel, with post-vowel and
+        post-consonant word models and contrasting sound rows.'
+    T-013:
+      id: T-013
+      quote: 'Букви та звуки
+
+        В українській мові здебільшого одній букві відповідає
+
+        один звук. НАПРИКЛАД: будинок [будинок].
+
+        Але є букви, які можуть позначати по два звуки. Або ж
+
+        дві букви позначають один звук.
+
+        Букви щ ї дж дз
+
+        Звуки [шч] [йі] [дж] [дз]
+
+        Букви я, ю, є можуть позначати два звуки або один:
+
+        Букви я ю є
+
+        Звуки [йа] [а] [йу] [у] [йе] [е]
+
+        СПІВВІДНОШЕННЯ ЗВУКІВ І БУКВ
+
+        Букви Що позначають
+
+        щ Два звуки [шч] : щука [шчука]
+
+        ї Два звуки [йі] : їсти [йѕсти]
+
+        я, ю, є
+
+        1. ОДИН звук [а], [у], [е] та м’якість (напівпом’якшеність)
+
+        приголосного, ЯКЩО стоять піс-
+
+        ля букви на позначення приголосного: маля
+
+        [мал′а].
+
+        2. ДВА звуки [йа], [йу], [йе], ЯКЩО стоять
+
+        на початку слова, а також після букви на по-
+
+        значення голосного, апострофа чи м’якого
+
+        знака: яма [йама], моє [мойе], м’яч [мйач],
+
+        мільярд [м’іл′йард]
+
+        дж
+
+        дз
+
+        1. Злиті звуки [дж], [дз]: ходжу [ходжу],
+
+        дзиґа [дзиґа].
+
+        2. Окремі звуки [д] і [ж], [д] і [з], якщо [д]
+
+        належить до префікса, а [ж], [з] – до кореня:
+
+        підземний [п’ідземний]
+
+        ь М’якість приголосного: день [ден′]'
+      sha256: b9c2ca037389d591212d53778d66e5265482b322c8d03145a6d8dcd1b1690792
+      source:
+        author: zabolotnyi
+        chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0063
+        file: 5-klas-ukrmova-zabolotnyi-2023
+        grade: '5'
+        kind: textbook
+        page: 87
+        row_sha256: d9720d45c51439ad17a1553fb1a4543a1b221f5c3e6293ea01e43e7319bd6a39
+        section_id: 38993
+      supports: 'Zabolotnyi, printed p. 84 (catalog heading p. 87): sound values of Ї and Щ; both values of Я, Ю and Є and
+        their contexts; joined дж/дз sounds and the morpheme-boundary exception; the soft sign.'
+    T-022:
+      id: T-022
+      quote: 'Єноти
+
+        У крамниці єноти
+
+        за­ пи­ та­ ли: — Є но­ ти?
+
+        —
+
+        Є но­ ти, є но­ ти,
+
+        шановні єно­ ти!'
+      sha256: 3b568314b369823dc61f118669932f877ea5501c4dbce6c9b13305ab1e981cc2
+      source:
+        author: zaharijchuk
+        chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0048
+        file: 1-klas-bukvar-zaharijchuk-2025-2
+        grade: '1'
+        kind: textbook
+        page: 51
+        row_sha256: 01ca8beb5e210a70d1d7a9af8ccabc443292a689451c4a41b71a2b1ff56d4c45
+        section_id: 13110
+      supports: 'Primer printed p. 49: word-initial Є model; the source plural is decoded, not taught as a plural rule.'
+    T-030:
+      id: T-030
+      quote: Ї ї
+      sha256: d63cf50c09921a7a852bb9f4f40ba4fb1705d9be14b1daaaa499c0eeb998fd4b
+      source:
+        author: zabolotnyi
+        chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0001
+        file: 5-klas-ukrmova-zabolotnyi-2023
+        grade: '5'
+        kind: textbook
+        page: 2
+        row_sha256: 1f968eaa755767cdd8b44a907158951360c5ec9d98de7c787cafa6c015b12916
+        section_id: 38931
+      supports: Exact taught capital/small heading for the Ї sound choice; no whole-word audio claim.
+    T-032:
+      id: T-032
+      quote: Є є
+      sha256: b2e757a832d4e0c4dc16799d7246b567dec18a2e78332f4fced63b74cc80f116
+      source:
+        author: zabolotnyi
+        chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0001
+        file: 5-klas-ukrmova-zabolotnyi-2023
+        grade: '5'
+        kind: textbook
+        page: 2
+        row_sha256: 1f968eaa755767cdd8b44a907158951360c5ec9d98de7c787cafa6c015b12916
+        section_id: 38931
+      supports: Exact taught capital/small heading for the Є sound choice; no whole-word audio claim.
+    T-045:
+      id: T-045
+      quote: 'кує квітує
+
+        синє
+
+        [–•|=•] [– =•|–•|=•]
+
+        [–•|=•]
+
+        [ к у|й е ]
+
+        [ с и|н′ е ]
+
+        [ к в′ і|т у| й е ]'
+      sha256: 16978e06ee05e2a86ff332932eff99eea687722a3e3ea26e990d51e2df3fff8d
+      source:
+        author: zaharijchuk
+        chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0047
+        file: 1-klas-bukvar-zaharijchuk-2025-2
+        grade: '1'
+        kind: textbook
+        page: 50
+        row_sha256: 2752514386dfd25119d07b7099f614373475f848aaa326e6142ecc0567467a3a
+        section_id: 13109
+      supports: Clean complete Є word/value models and source transcriptions; exclude OCR picture grids, watermark and broken
+        poem.
+    V-008:
+      channel: Anna Ohoiko · Ukrainian Lessons
+      checked:
+        content_type: application/json
+        date: '2026-12-09'
+        final_url: https://www.youtube.com/watch?v=UcjdjQXhAY8
+        http_status: 200
+      id: V-008
+      models:
+        letters:
+        - Ї
+        segment: null
+        words: []
+      title: 'Ukrainian Alphabet: How to pronounce Ї in Ukrainian'
+      url: https://www.youtube.com/watch?v=UcjdjQXhAY8
+      use: Optional pronunciation model for Ї ї.
+    V-010:
+      channel: Anna Ohoiko · Ukrainian Lessons
+      checked:
+        content_type: application/json
+        date: '2026-12-09'
+        final_url: https://www.youtube.com/watch?v=O0bwRyyBQSc
+        http_status: 200
+      id: V-010
+      models:
+        letters:
+        - Є
+        segment: null
+        words: []
+      title: 'Ukrainian Alphabet: How to pronounce Є in Ukrainian'
+      url: https://www.youtube.com/watch?v=O0bwRyyBQSc
+      use: Optional pronunciation model for Є є.
+    V-301:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-alphabet/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-301
+      models:
+        letters:
+        - Є
+        segment: 0–2.007891
+        words:
+        - W-127
+      title: Letter recording
+      url: /audio/a1/special-signs/letter-ye.mp3
+      use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_ye_yenot.mp3. Original
+        SHA-256 a1e9a613eeb6804818d2f776bbb7e6f6eeaffd8d2edc5bc3b29229111caa9586.
+    V-302:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-alphabet/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-302
+      models:
+        letters:
+        - Ї
+        segment: null
+        words: []
+      title: Letter recording
+      url: /audio/a1/special-signs/letter-yi.mp3
+      use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yi_yizhak.mp3.
+        Original SHA-256 5455275ed992f1170641893171a502065935f66db408231603e8336b5303eb68.
+    V-303:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-food/
+      channel: Ukrainian Lessons
+      checked: null
+      id: V-303
+      models:
+        letters: []
+        segment: 0–0.756599
+        words:
+        - W-121
+      url: /audio/a1/special-signs/word-food.mp3
+      use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/21_yizha.mp3. Original
+        SHA-256 078d024057ae3112d0935a213e98a06c08ae73841f65bb7720c7c49943eb7e37.
+    V-317:
+      audio_source:
+        author: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
+        url: https://www.ukrainianlessons.com/oho-a1/
+      channel: Ukrainian Lessons
+      checked: null
+      id: V-317
+      models:
+        letters: []
+        segment: 0–2.05
+        words:
+        - W-126
+      url: /audio/a1/special-signs/oho-blue.mp3
+      use: Oho! workbook track 04.2, 100.90–102.95 seconds. Unit 4, pp. 21–22, one-sound Є examples.
+plan:
+  entry:
+    activities:
+    - focus: Hear Є and Ї, then trace each capital and its small form. Keep this model-led.
+      id: a1
+      learner_reads: []
+      placement: inline
+      targets: []
+      type: letter-grid
+    - focus: Read the worked raccoon label after its model. Play the food recording and point to its new letter. Compare the
+        printed blue label with the raccoon label.
+      id: a5
+      learner_reads: []
+      placement: inline
+      practice:
+      - guided: true
+      - guided: true
+        host:
+          kind: video
+          ref: V-303
+      - guided: true
+      targets:
+      - W-121
+      - W-126
+      type: observe
+    - focus: Show the food picture and the printed label with its first letter missing. Give [йі] as the printed cue and choose
+        Ї or І. On a separate card show the written opening cue [йе] without a word. Choose the letter Є or Е. Reveal the
+        letter and full food label in Check.
+      id: a2
+      item_kinds:
+      - kind: letter
+        option_records:
+        - Ї
+        - І
+        options_from: letters
+        target_record: W-121
+      - kind: letter
+        option_records:
+        - Е
+        - Є
+        options_from: letters
+        target_record: V-301
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-121
+      type: quiz
+    - focus: Put the printed letters of the food and colour labels in order from their picture cues. Compare each complete
+        label in Check. In Check show the whole printed food example and put the colour form синє under its dictionary headword
+        синій.
+      id: a3
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-121
+      - W-126
+      - W-286
+      type: anagram
+    consolidation:
+    - a2
+    - a3
+    inventory:
+      grammar: []
+      phonetics:
+        letters:
+        - Є
+        - Ї
+        sounds: []
+      vocabulary:
+        core:
+        - evidence: W-121
+          forms:
+          - noun:inanim:f:v_naz
+          lemma: їжа
+        - evidence: W-126
+          forms:
+          - adj:n:v_naz:compb
+          lemma: синій
+        incidental:
+        - evidence: W-127
+          lemma: єнот
+        - evidence: W-183
+          lemma: Україна
+        recycled:
+        - W-286
+    job: Recognise the two letters and read short printed labels that use them.
+    kind: teach
+    n: 1
+    practice:
+      patterns: []
+      stress: []
+      vocabulary: core
+    rationale: A model at the start of a word establishes each two-sound opening. A second position gives a concrete contrast
+      for the first new letter.
+    slug: read-ye-and-yi
+    steps:
+    - evidence:
+      - S-001
+      - T-005
+      - T-013
+      - T-030
+      - T-032
+      - V-301
+      - V-302
+      - T-002
+      - V-010
+      - V-008
+      id: s1
+      introduces:
+        grammar: []
+        letters:
+        - Є
+        - Ї
+        vocabulary: []
+      kind: teach
+      needs: []
+      practice:
+      - a1
+      teach: Show the capital and small pairs for Є and Ї and trace them. At the start of the worked labels the first begins
+        with [йе] and the second with [йі]. Ї always stands for [йі]. Read the beginning from each printed example, with the
+        credited alphabet recordings optional. Compare Є with Е in the alphabet print model and trace both forms. Set Ї beside
+        І and point to the two dots on Ї. Keep these letter pairs visible on the worked cards. Point to ї after а in Україна
+        on the printed alphabet example. Compare its two sounds there with the two sounds at the beginning of їжа. Offer Anna
+        Ohoiko’s optional pronunciation link beside each new printed letter. Keep these videos out of every exercise and score.
+      uses:
+        grammar: []
+        vocabulary: []
+    - evidence:
+      - T-005
+      - T-013
+      - T-022
+      - T-045
+      - V-301
+      - V-303
+      - V-317
+      id: s2
+      introduces:
+        grammar: []
+        letters: []
+        vocabulary:
+        - W-121
+        - W-126
+      kind: teach
+      needs: []
+      practice:
+      - a5
+      teach: Read the raccoon and food labels as the two worked openings. Contrast initial Є in the first label with final
+        є in синє. Point to н in this colour word. The є shows that н sounds soft and that one vowel [е] follows. Hear that
+        soft version of н in the optional colour clip, and follow the two printed letters in the worked word. Compare the
+        food and colour labels in print before trying another card. The exact raccoon and food recordings are optional. Play
+        the exact colour clip if you would like to hear the final sound. Work the two starting-letter choices on the printed
+        models before the quiz. Show the food label once in the familiar printed frame Це їжа. Use синє only for the colour
+        form in the source example. Show синій as the Словник headword glossed blue, with синє as the form used here.
+      uses:
+        grammar: []
+        vocabulary:
+        - W-286
+    title: Read two new vowel letters
+    videos:
+    - evidence: V-301
+      use: Hear the name of Є and its alphabet example.
+    - evidence: V-302
+      use: Hear the name of Ї and match it to the printed letter.
+    - evidence: V-303
+      use: Echo the word for food and follow its opening in print.
+    - evidence: V-317
+      use: Listen to the complete colour word after reading it.
+    - evidence: V-010
+      use: Optional link beside Є є. Anna Ohoiko models its pronunciation.
+    - evidence: V-008
+      use: Optional link beside Ї ї. Anna Ohoiko models its pronunciation.
+  has_next: true
+  index: 0
+  module:
+    arc_ref:
+      level: a1
+      position: 3
+    level: a1
+    slug: special-signs
+  path: curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml
+slug: special-signs
+words:
+  lock: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/_words.yaml
+  records:
+    W-121:
+      cefr:
+        level: A1
+        row_id: 4011
+        row_sha256: 34dc9153bd2ef3e350054894935fd3db7e8ef9f01381748641fff495987ecd5d
+        source: puls
+      entry:
+        entry_id: 157273
+        source: vesum
+      forms:
+      - form: їжі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ї́жі
+        tags: noun:inanim:f:v_dav
+      - form: їже
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ї́же
+        tags: noun:inanim:f:v_kly
+      - form: їжі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ї́жі
+        tags: noun:inanim:f:v_mis
+      - form: їжа
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ї́жа
+        tags: noun:inanim:f:v_naz
+      - form: їжею
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ї́жею
+        tags: noun:inanim:f:v_oru
+      - form: їжі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ї́жі
+        tags: noun:inanim:f:v_rod
+      - form: їжу
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ї́жу
+        tags: noun:inanim:f:v_zna
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-121
+        locator: p201 Словничок#175
+        method: ohoiko_reference
+      gloss_en: food
+      gloss_ref:
+        id: 2698
+        row_sha256: b4370a216fb4028f068677badf4e588ec40f702d625f42a102756ae381bf0adf
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-121
+      lemma: їжа
+      note: T-002 Ї word.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - ї́жа
+        - 1
+        row_sha256: f727e476d68ded0925ff312dad90d4a0f75104c3086280dfb3147dd17060b4f5
+        source: ulif
+    W-126:
+      cefr:
+        level: A1
+        row_id: 1206
+        row_sha256: 7ef4d35e7f30a50a65554292755cffe101e54e138de7351f3c0d22bf35a86e16
+        source: puls
+      entry:
+        entry_id: 357936
+        source: vesum
+      forms:
+      - form: синій
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ній
+        tags: adj:f:v_dav:compb
+      - form: синя
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: си́ня
+        tags: adj:f:v_kly:compb
+      - form: синяя
+        learner: false
+        markers: []
+        stress_source: pending
+        tags: adj:f:v_kly:compb:long
+      - form: синій
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ній
+        tags: adj:f:v_mis:compb
+      - form: синя
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ня
+        tags: adj:f:v_naz:compb
+      - form: синяя
+        learner: false
+        markers: []
+        stress_source: pending
+        tags: adj:f:v_naz:compb:long
+      - form: синьою
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ньою
+        tags: adj:f:v_oru:compb
+      - form: синьої
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ньої
+        tags: adj:f:v_rod:compb
+      - form: синю
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ню
+        tags: adj:f:v_zna:compb
+      - form: синюю
+        learner: false
+        markers: []
+        stress_source: pending
+        tags: adj:f:v_zna:compb:long
+      - form: синьому
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ньому
+        tags: adj:m:v_dav:compb
+      - form: синій
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ній
+        tags: adj:m:v_kly:compb
+      - form: синьому
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ньому
+        tags: adj:m:v_mis:compb
+      - form: синім
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́нім
+        tags: adj:m:v_mis:compb
+      - form: синій
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ній
+        tags: adj:m:v_naz:compb
+      - form: синім
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́нім
+        tags: adj:m:v_oru:compb
+      - form: синього
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́нього
+        tags: adj:m:v_rod:compb
+      - form: синього
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́нього
+        tags: adj:m:v_zna:ranim:compb
+      - form: синій
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ній
+        tags: adj:m:v_zna:rinanim:compb
+      - form: синьому
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ньому
+        tags: adj:n:v_dav:compb
+      - form: синє
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: си́нє
+        tags: adj:n:v_kly:compb
+      - form: синєє
+        learner: false
+        markers: []
+        stress_source: pending
+        tags: adj:n:v_kly:compb:long
+      - form: сине
+        learner: false
+        markers:
+        - marker: subst
+          marker_class: nonstandard
+          origin: tag
+        stress_source: pending
+        tags: adj:n:v_kly:subst
+      - form: синьому
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ньому
+        tags: adj:n:v_mis:compb
+      - form: синім
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́нім
+        tags: adj:n:v_mis:compb
+      - form: синє
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́нє
+        tags: adj:n:v_naz:compb
+      - form: синєє
+        learner: false
+        markers: []
+        stress_source: pending
+        tags: adj:n:v_naz:compb:long
+      - form: сине
+        learner: false
+        markers:
+        - marker: subst
+          marker_class: nonstandard
+          origin: tag
+        stress_source: pending
+        tags: adj:n:v_naz:subst
+      - form: синім
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́нім
+        tags: adj:n:v_oru:compb
+      - form: синього
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́нього
+        tags: adj:n:v_rod:compb
+      - form: синє
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́нє
+        tags: adj:n:v_zna:compb
+      - form: синєє
+        learner: false
+        markers: []
+        stress_source: pending
+        tags: adj:n:v_zna:compb:long
+      - form: сине
+        learner: false
+        markers:
+        - marker: subst
+          marker_class: nonstandard
+          origin: tag
+        stress_source: pending
+        tags: adj:n:v_zna:rinanim:subst
+      - form: синім
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́нім
+        tags: adj:p:v_dav:compb
+      - form: сині
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: си́ні
+        tags: adj:p:v_kly:compb
+      - form: синії
+        learner: false
+        markers: []
+        stress_source: pending
+        tags: adj:p:v_kly:compb:long
+      - form: синіх
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ніх
+        tags: adj:p:v_mis:compb
+      - form: сині
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ні
+        tags: adj:p:v_naz:compb
+      - form: синії
+        learner: false
+        markers: []
+        stress_source: pending
+        tags: adj:p:v_naz:compb:long
+      - form: синіми
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́німи
+        tags: adj:p:v_oru:compb
+      - form: синіх
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ніх
+        tags: adj:p:v_rod:compb
+      - form: синіх
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ніх
+        tags: adj:p:v_zna:ranim:compb
+      - form: сині
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: си́ні
+        tags: adj:p:v_zna:rinanim:compb
+      - form: синії
+        learner: false
+        markers: []
+        stress_source: pending
+        tags: adj:p:v_zna:rinanim:compb:long
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-126
+        locator: p202 Словничок#210
+        method: ohoiko_reference
+      gloss_en: blue
+      gloss_source: ohoiko_reference
+      id: W-126
+      lemma: синій
+      note: T-005 post-consonant Є model; source form is neuter, no agreement teaching.
+      pos: adj
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - си́ній
+        - 1
+        row_sha256: 72a799e909651849837354a30df12a006ab0da28f670c24768a8abc533b14772
+        source: ulif
+    W-127:
+      entry:
+        entry_id: 114516
+        source: vesum
+      forms:
+      - form: єнотові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́тові
+        tags: noun:anim:m:v_dav
+      - form: єноту
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́ту
+        tags: noun:anim:m:v_dav
+      - form: єноте
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́те
+        tags: noun:anim:m:v_kly
+      - form: єнотові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́тові
+        tags: noun:anim:m:v_mis
+      - form: єноту
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: єно́ту
+        tags: noun:anim:m:v_mis
+      - form: єноті
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́ті
+        tags: noun:anim:m:v_mis
+      - form: єнот
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́т
+        tags: noun:anim:m:v_naz
+      - form: єнотом
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́том
+        tags: noun:anim:m:v_oru
+      - form: єнота
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́та
+        tags: noun:anim:m:v_rod
+      - form: єнота
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́та
+        tags: noun:anim:m:v_zna
+      - form: єнотам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́там
+        tags: noun:anim:p:v_dav
+      - form: єноти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́ти
+        tags: noun:anim:p:v_kly
+      - form: єнотах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́тах
+        tags: noun:anim:p:v_mis
+      - form: єноти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́ти
+        tags: noun:anim:p:v_naz
+      - form: єнотами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́тами
+        tags: noun:anim:p:v_oru
+      - form: єнотів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́тів
+        tags: noun:anim:p:v_rod
+      - form: єноти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́ти
+        tags: noun:anim:p:v_zna
+      - form: єнотів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: єно́тів
+        tags: noun:anim:p:v_zna
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-127
+        locator: p201 Словничок#172
+        method: ohoiko_reference
+      gloss_en: raccoon
+      gloss_ref:
+        id: 19833
+        row_sha256: 308452998f0f416164c6f34d15d77c77aea1b30579b1d56f789ab95e6c1b227c
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-127
+      lemma: єнот
+      note: 'Primer part 2 printed p. 49: word-initial Є decoding model.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - єно́т
+        - 1
+        row_sha256: e5d3c030b10f502e5eb1324f6205c27b7b10d6ba2a3724290caa9e69d33a1409
+        source: ulif
+    W-183:
+      entry:
+        entry_id: 397241
+        source: vesum
+      forms:
+      - form: Україні
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Украї́ні
+        tags: noun:inanim:f:v_dav:prop:geo
+      - form: Україно
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Украї́но
+        tags: noun:inanim:f:v_kly:prop:geo
+      - form: Україні
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Украї́ні
+        tags: noun:inanim:f:v_mis:prop:geo
+      - form: Україна
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Украї́на
+        tags: noun:inanim:f:v_naz:prop:geo
+      - form: Україною
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Украї́ною
+        tags: noun:inanim:f:v_oru:prop:geo
+      - form: України
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Украї́ни
+        tags: noun:inanim:f:v_rod:prop:geo
+      - form: Україну
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Украї́ну
+        tags: noun:inanim:f:v_zna:prop:geo
+      - form: Українам
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: Украї́нам
+        tags: noun:inanim:p:v_dav:prop:geo
+      - form: України
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: Украї́ни
+        tags: noun:inanim:p:v_kly:prop:geo
+      - form: Українах
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: Украї́нах
+        tags: noun:inanim:p:v_mis:prop:geo
+      - form: України
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: Украї́ни
+        tags: noun:inanim:p:v_naz:prop:geo
+      - form: Українами
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: Украї́нами
+        tags: noun:inanim:p:v_oru:prop:geo
+      - form: Україн
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: Украї́н
+        tags: noun:inanim:p:v_rod:prop:geo
+      - form: України
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: Украї́ни
+        tags: noun:inanim:p:v_zna:prop:geo
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-183
+        locator: p200 Словничок#69
+        method: ohoiko_reference
+      gloss_en: Ukraine
+      gloss_ref:
+        id: 9
+        row_sha256: 5c4c6ba296461f58e1d29dc4e04669ca79009d6c9777cb43a59d163a1e4f9723
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-183
+      lemma: Україна
+      note: 'P3 review F-4: geographic proper-name print model; Pravopys 2019 section 50 and textbook place-name rule; no
+        gloss drill.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - Украї́на
+        - 1
+        row_sha256: aa0f3c6613508ead476dbcb95347bb987c7030016bfdbc354dd5a7c0c3fc15fb
+        source: ulif
+    W-286:
+      cefr:
+        level: A1
+        row_id: 292
+        row_sha256: 1ee2291764ad628f3bb4d710149e90e884680019bed3eb54b2b071b2fb79e345
+        source: puls
+      entry:
+        entry_id: 415958
+        source: vesum
+      forms:
+      - form: цьому
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: цьому́
+        tags: noun:inanim:n:v_dav:pron:dem
+      - form: цьому
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: цьому́
+        tags: noun:inanim:n:v_mis:pron:dem
+      - form: цім
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: цім
+        tags: noun:inanim:n:v_mis:pron:dem
+      - form: це
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: це
+        tags: noun:inanim:n:v_naz:pron:dem
+      - form: цим
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: цим
+        tags: noun:inanim:n:v_oru:pron:dem
+      - form: цього
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: цього́
+        tags: noun:inanim:n:v_rod:pron:dem
+      - form: це
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: це
+        tags: noun:inanim:n:v_zna:pron:dem
+      gloss_en: this
+      gloss_ref:
+        id: 707
+        row_sha256: da9d1300698de9f3db3764eb741c4f2b647d4c9defb79bfa47b00fecdf332b11
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-286
+      lemma: це
+      meaning: this
+      note: A fixed formula constituent, not a new grammatical system or independently taught numeral.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - це
+        - 1
+        row_sha256: b9a58294c93708a4a17f8dfd9862399f9dba5553aa111fe08d35648b85f3f41a
+        source: ulif

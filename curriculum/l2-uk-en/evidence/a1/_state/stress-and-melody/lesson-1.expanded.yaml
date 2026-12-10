@@ -1,0 +1,602 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 1
+  slug: stress-and-melody
+units:
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Find the short mark above a vowel. That mark shows which part of the word to emphasise. Point to the mark first. Say
+    that part on its own, then say the whole word.
+- activity: null
+  block: video_lead_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: мама
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (mother). Point to the mark above the first vowel. Say the first part, then say the whole word. Play the recording
+    if you want to compare.'
+- activity: null
+  block: video_lead_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: молоко
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (milk). This time the mark is above the last vowel. Say the last part, then say the whole word. Play the recording
+    if you want to compare.'
+- activity: null
+  block: video_lead_3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: тато
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (father). Find the mark above the first vowel. The recording is available if you want to echo the word.'
+- activity: null
+  block: 4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: їжа
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (food). Say the first part with the mark, then read the whole label. To try the label without the mark, cover the
+    mark with your finger. Say which part still needs emphasis. Open Check on row four to see the mark again. You can also
+    find the unmarked label on the Activities tab.'
+- activity: null
+  block: video_lead_5
+  item: null
+  role: gloss_ref
+  step: s1
+  tab: urok
+  text: '{{gloss:W-151}}'
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: . Optional listening. Can you point to the marked vowel as the recording plays?
+- activity: null
+  block: video_lead_6
+  item: null
+  role: gloss_ref
+  step: s1
+  tab: urok
+  text: '{{gloss:W-206}}'
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: . Optional listening. Can you point to the marked vowel as the recording plays?
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Look back at the four marked labels. For each row, point to the strongest part in the printed model. Play the recording
+    or echo if you wish. On row four, cover the mark on the food label first.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: How does the mark help you say a label when you meet it again?
+- activity: a1
+  block: opt_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: мама
+- activity: a1
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: ' (mother)'
+- activity: a1
+  block: opt_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: тато
+- activity: a1
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: ' (father)'
+- activity: a1
+  block: opt_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: молоко
+- activity: a1
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: ' (milk)'
+- activity: a1
+  block: opt_3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: їжа
+- activity: a1
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: ' (food)'
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: For each label, choose the number of the stressed part. Use the marked models on the Lesson tab if you need to look
+    back. Check the mark after each choice.
+- activity: a2
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'Which part of '
+- activity: a2
+  block: prompt
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a2
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' is stressed? мама'
+- activity: a2
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: '1'
+- activity: a2
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: '2'
+- activity: a2
+  block: explanation
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a2
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' has the mark above its first vowel. Emphasise the first part of the label.'
+- activity: a2
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The first vowel carries the mark.
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The second vowel has no mark in the reading model.
+- activity: a2
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'Which part of '
+- activity: a2
+  block: prompt
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a2
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' is stressed? тато'
+- activity: a2
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: '1'
+- activity: a2
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: '2'
+- activity: a2
+  block: explanation
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a2
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' has the mark above its first vowel. Emphasise the first part of the label.'
+- activity: a2
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The first vowel carries the mark.
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The second vowel has no mark in the reading model.
+- activity: a2
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'Which part of '
+- activity: a2
+  block: prompt
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a2
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' is stressed? молоко'
+- activity: a2
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: '1'
+- activity: a2
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: '2'
+- activity: a2
+  block: opt_2
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: '3'
+- activity: a2
+  block: explanation
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a2
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' has the mark above its last vowel. Emphasise the third part of the label.'
+- activity: a2
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The first vowel has no mark in the reading model.
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The second vowel has no mark in the reading model.
+- activity: a2
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The third and last vowel carries the mark.
+- activity: a2
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'Which part of '
+- activity: a2
+  block: prompt
+  item: 3
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: їжа
+- activity: a2
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' is stressed? їжа'
+- activity: a2
+  block: opt_0
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: '1'
+- activity: a2
+  block: opt_1
+  item: 3
+  role: item_option
+  step: null
+  tab: vpravy
+  text: '2'
+- activity: a2
+  block: explanation
+  item: 3
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: їжа
+- activity: a2
+  block: explanation
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' has the mark above its first vowel. Emphasise the first part of the label.'
+- activity: a2
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The first vowel carries the mark.
+- activity: a2
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The second vowel has no mark in the reading model.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Read the three English cues. Write each familiar label from memory in ordinary spelling. The mark in Check shows which
+    part to emphasise when reading.
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A family photo shows your mother. Write the label for mother.
+- activity: a3
+  block: answer
+  item: 0
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a3
+  block: explanation
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' has a mark above the first vowel in the reading model.'
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A family photo shows your father. Write the label for father.
+- activity: a3
+  block: answer
+  item: 1
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a3
+  block: explanation
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' has a mark above the first vowel in the reading model.'
+- activity: a3
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A picture shows a carton of milk. Write the label for milk.
+- activity: a3
+  block: answer
+  item: 2
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a3
+  block: explanation
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a3
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' has a mark above the last vowel in the reading model.'
+- activity: null
+  block: inc_W-151
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: кава
+- activity: null
+  block: inc_W-206
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: сестра
+- activity: null
+  block: res_T-103
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Заболотний, «Українська мова», 5 клас, 2022, с. 90
+- activity: null
+  block: res_V-139
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: мама (mom)
+- activity: null
+  block: res_V-140
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: тато (dad)
+- activity: null
+  block: res_V-408
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: молоко (milk)
+- activity: null
+  block: res_V-403
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: кава (coffee)
+- activity: null
+  block: res_V-475
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: сестра (sister)
+- activity: null
+  block: res_V-303
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: їжа (food)

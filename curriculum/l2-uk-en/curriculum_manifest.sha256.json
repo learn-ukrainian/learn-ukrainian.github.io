@@ -14193,8 +14193,24 @@
       "sha256": "4aa17570d23aee48cc88014d98c2f84a9bcf9f155db86fba7bc5d82f51833e84"
     },
     {
+      "path": "site/src/content/docs/a1/special-signs/1.mdx",
+      "sha256": "2fad92700d75bd1efe73baff483ef823d054d15e2b7e2549aded21b45ed68547"
+    },
+    {
+      "path": "site/src/content/docs/a1/special-signs/2.mdx",
+      "sha256": "c472f13a87b316cc0283d02a416ece75b2998c882aaa92b28f609103aa22d444"
+    },
+    {
       "path": "site/src/content/docs/a1/special-signs/index.mdx",
       "sha256": "14d2822bf8048d6defd6d72c783753d0a91ed2f4a2774e3bea3fc6a2df314382"
+    },
+    {
+      "path": "site/src/content/docs/a1/stress-and-melody/1.mdx",
+      "sha256": "235d38fe815e44339120c83c1153d4890662a0014002cbd2969f47d92325f765"
+    },
+    {
+      "path": "site/src/content/docs/a1/stress-and-melody/2.mdx",
+      "sha256": "383ac5a068fd2c155284f286457f01a25f89b0b81b213429e7fe1d119fa16be7"
     },
     {
       "path": "site/src/content/docs/a1/stress-and-melody/index.mdx",
@@ -14271,6 +14287,10 @@
     {
       "path": "site/src/content/docs/a1/who-am-i/3.mdx",
       "sha256": "e1d38232b3b16415485178490367f732a11e0a08617fd19152f8f19e6981ba61"
+    },
+    {
+      "path": "site/src/content/docs/a1/who-am-i/4.mdx",
+      "sha256": "00d27191131fd041a8851ec9c24c6e6c62d83e84529c4a7cf7491535cd1d84dc"
     },
     {
       "path": "site/src/content/docs/a1/who-am-i/index.mdx",

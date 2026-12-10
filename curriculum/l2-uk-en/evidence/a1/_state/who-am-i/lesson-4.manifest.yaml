@@ -1,0 +1,55 @@
+blocked_by: []
+diff: null
+digest_generator_version: '4'
+inputs:
+  activity_data: []
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
+  gate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/lesson-4.gates.yaml
+    sha256: ed1b868df2fd6d4dba881c6df8085b0583e8ca1211f59af09155879e926d3ec8
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/lesson-4.learner-state.yaml
+    sha256: 02b57eb5a0c5a92f345f011580f3937d6d5d0857e99971dd908b436961cbbe43
+  lesson:
+    path: site/src/content/docs/a1/who-am-i/4.mdx
+    sha256: 00d27191131fd041a8851ec9c24c6e6c62d83e84529c4a7cf7491535cd1d84dc
+  provenance:
+    path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/lesson-4.provenance.yaml
+    sha256: edad2b5b1f371f10e378f156f12f3d6dfd1083f6edff3927609668a2d5d92a16
+  slice:
+    path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/lesson-4.inputs.0e8ef46064510a21cbfd58e986c8f4bcb005f64936909af0f4a23991669337ca.yaml
+    sha256: 0e8ef46064510a21cbfd58e986c8f4bcb005f64936909af0f4a23991669337ca
+  style_card:
+    path: docs/style-cards/a1.md
+    sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+kind: lesson
+learner_state:
+  sha256: f1a4a5730d1e4e11d6af9a4313a96c9e1ce63dba7a0d9238793f064c009fc56e
+  source: planned_state
+lesson: 4
+lesson_kind: lesson
+lesson_lock_entry:
+  entry_sha256: 191ba2f32afb1caa6e6d35ce26b6577ac5a2bdd98646bcf92deee15b7c84350d
+  lesson: 4
+  path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/lessons.lock.yaml
+level: a1
+manifest_schema: 2
+module_digest:
+  path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/digest-upto-4.yaml
+  sha256: 595a34e73a063191916b811bccec58266420af6a4c82933f2243d106af798150
+previous_attempt: null
+recap: false
+review_eligible: true
+slug: who-am-i
+upstream_lessons:
+- n: 1
+  path: site/src/content/docs/a1/who-am-i/1.mdx
+  sha256: 83b30fdda3737b3b072a389c23d938a16738ec52bd7c12696a00a391da8ab779
+- n: 2
+  path: site/src/content/docs/a1/who-am-i/2.mdx
+  sha256: 36415333f007ec16c6122fb282c468bf9b45731e0186e37eb0f2afe96b11b579
+- n: 3
+  path: site/src/content/docs/a1/who-am-i/3.mdx
+  sha256: e1d38232b3b16415485178490367f732a11e0a08617fd19152f8f19e6981ba61
