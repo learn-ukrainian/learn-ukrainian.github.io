@@ -10,4 +10,28 @@
 #
 # Unsuppressed Critical or High vulnerabilities will fail the blocking gate.
 
-vulnerabilities: []
+vulnerabilities:
+  - id: PYSEC-2026-4403
+    package: orjson
+    version: 3.13.0
+    status: upstream-unpatched
+    reason: >-
+      orjson is reached only through stanza, a hard dependency that sits in the optional ml dependency group (scripts/pipeline/stress_annotator.py and scripts/vocab/rebuild_vocab_simple.py); default CI installs the ml group without stanza. No fixed orjson release exists (every release up to 3.13.0, the newest on PyPI, is listed as affected). Remove this entry when orjson ships a fix and the lock is upgraded (learn-ukrainian/learn-ukrainian.github.io#13876).
+  - id: PYSEC-2026-4404
+    package: orjson
+    version: 3.13.0
+    status: upstream-unpatched
+    reason: >-
+      orjson is reached only through stanza, a hard dependency that sits in the optional ml dependency group (scripts/pipeline/stress_annotator.py and scripts/vocab/rebuild_vocab_simple.py); default CI installs the ml group without stanza. No fixed orjson release exists (every release up to 3.13.0, the newest on PyPI, is listed as affected). Remove this entry when orjson ships a fix and the lock is upgraded (learn-ukrainian/learn-ukrainian.github.io#13876).
+  - id: PYSEC-2026-4405
+    package: orjson
+    version: 3.13.0
+    status: upstream-unpatched
+    reason: >-
+      orjson is reached only through stanza, a hard dependency that sits in the optional ml dependency group (scripts/pipeline/stress_annotator.py and scripts/vocab/rebuild_vocab_simple.py); default CI installs the ml group without stanza. No fixed orjson release exists (every release up to 3.13.0, the newest on PyPI, is listed as affected). Remove this entry when orjson ships a fix and the lock is upgraded (learn-ukrainian/learn-ukrainian.github.io#13876).
+  - id: PYSEC-2026-4406
+    package: orjson
+    version: 3.13.0
+    status: upstream-unpatched
+    reason: >-
+      orjson is reached only through stanza, a hard dependency that sits in the optional ml dependency group (scripts/pipeline/stress_annotator.py and scripts/vocab/rebuild_vocab_simple.py); default CI installs the ml group without stanza. No fixed orjson release exists (every release up to 3.13.0, the newest on PyPI, is listed as affected). Remove this entry when orjson ships a fix and the lock is upgraded (learn-ukrainian/learn-ukrainian.github.io#13876).
