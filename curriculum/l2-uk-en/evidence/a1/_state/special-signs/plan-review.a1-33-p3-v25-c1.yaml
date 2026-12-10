@@ -1,0 +1,58 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-special-signs-plan"
+  attempt_id: "a1-33-p3-v25-c1"
+  manifest_sha256: "7f982daf40871a2c6cc0dc04053cf9d652c9b5c9404f2991b71d9888a41177c9"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "1aa885da65284a9e60eeff242596b16419cfbd3cb15d651753329be2fd7a4a1a"
+checks:
+  # Shape (b) fits: three short lessons, and L3 carries closes_with_recap. The recap task is a practical written
+  # display-tag task in English. It makes real sign/no-sign choices (father and mother tags take neither sign) over
+  # taught forms only.
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  # verify_words rr-5171b192e1fb2021a201: їжа, синє (adj:n:v_naz:compb), синій, єнот, Україна, рис, рись, день,
+  # м'яч / м’яч, п'ять / п’ять, рюкзак, тато, кіт and мама are all found with marker-free analyses in the lesson sense.
+  # verify_words rr-32f811059bbd039afb55: це (noun:inanim:n:v_naz:pron:dem) and синє are found.
+  # check_russian_shadow: синє rr-02ebb04fde46987b13a1, м'яч rr-3c9df47c5cf8ba51588c and рись rr-ac927842779759e3af89
+  # all return no_hits.
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  # query_cefr_level rr-d4b2302c42b48fee3f4a: їжа is A1.
+  # The query_cefr_level results for м'яч (rr-f43334070c10656f0125) and п'ять (rr-46fb94b87947542ecaad) were no_hits.
+  # These are missing-coverage misses, not a level assignment. Both words are Standard 4.1.2 exemplars (S-002).
+  inventory: clean
+  activities: [F-1]
+  # query_pravopys rr-343d6b07c63e2c6ffc26 (§ 7, pp. 13–14) supports the L3 apostrophe rule. The apostrophe goes after
+  # the labials б п в м ф before я, ю, є, ї (п’ять is the example), and is not written for softened р before ю.
+  # This covers the рюкзак "no apostrophe" point.
+  # search_text rr-57bd959046510255ea52, chunk 1-klas-bukvar-zaharijchuk-2025-1_s0100, gives the рис/рись soft-sign
+  # pair that T-001 cites.
+  evidence_fit: clean
+  # S-002 (Standard 4.1.2/4.1.3, which lists м’яч and п’ять) is served by L3. S-001 (capital and small letters) is
+  # served by L1 s1 and L2 s1. Pravopys § 7 receipt rr-343d6b07c63e2c6ffc26.
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - { lesson: 2, activity: "a4", quote: "Compare the two endings in print and trace the final sign on the complete animal label." }
+    dimension: activity
+    severity: MINOR
+    claim: "Lesson 2's workbook activity a4 is an unscored observe. It repeats inline a2: the same rice and lynx labels, tracing the same final sign. It still sits in the lesson's consolidation list. So the workbook has only one response task on the lesson's core decision (a3), and that task has a single soft-sign word: день, once alone and once inside the greeting. The workbook has no R-19 engaging model, such as a quiz or a find-and-fix choice of ь versus no sign. The material allows one: the cited primer page (chunk 1-klas-bukvar-zaharijchuk-2025-1_s0100, search_text receipt rr-57bd959046510255ea52) presents рис/рись as a hard/soft minimal pair for exactly this choice. A choice item on the taught labels (рис/рись, день, кіт, тато) would turn a4 from a repeat of the inline model into real consolidation. This is a quality issue. The lesson still does its job, so it is not a blocker."
+    evidence: { receipt: "rr-57bd959046510255ea52" }
+    expected: "тин [–• – ] син [–• – ] рис [–• – ]"
+    could_be_a_gate: "yes — flag a workbook observe activity whose targets and focus duplicate an inline observe in the same lesson while also listed in consolidation"

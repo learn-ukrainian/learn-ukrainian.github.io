@@ -3,7 +3,7 @@ module: stress-and-melody
 level: a1
 sequence: 4
 slug: stress-and-melody
-version: '11.0'
+version: '10.0'
 title: Read familiar words and exchanges
 subtitle: Recorded examples, printed labels and punctuation
 overview_en: Find the stress mark on мама, тато and молоко. Read Це мама. and Це мама? and notice the
@@ -21,7 +21,6 @@ prerequisites:
 - special-signs
 register: Bilingual support beside each model, instruction, option and explanation.
 changelog:
-- '11.0 (2026-12-10), #8397: Let learners find the stress and choose the punctuation in the cafe recap.'
 - '10.0 (2026-12-09), #8397: Use the unaccented English cafe spelling in the written recap context.'
 - '7.0 (2026-12-09), #8397: Use unmarked print to retrieve taught stress positions and make the portrait models
   and optional listening check explicit.'
@@ -300,13 +299,12 @@ lessons:
         молоко.
       instruction_en: Read the order label and point to the vowel carrying the printed mark. Write a
         greeting for the unfamiliar server. Then ask in writing whether the drink is the one on your card.
-        Use the whole pointing pattern and choose the final punctuation. Check both written lines.
+        Use the whole pointing pattern and its written question mark. Check both written lines.
       response_mode: written
       success_criteria_en:
-      - You point to the vowel carrying the stress mark.
+      - You identify the mark on the last vowel of the order label.
       - The greeting addresses an unfamiliar adult.
-      - The second line asks whether the drink matches the order label and uses the punctuation for a
-        question.
+      - The second line asks whether the drink is milk and ends with a question mark.
       learner_reads:
       - ref: T-106
         words:
