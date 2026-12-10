@@ -67,7 +67,7 @@ def promote_plan(level: str, slug: str, *, repo_root: Path, now: datetime | None
 
     # A review file alone proves nothing: it must be the recorder's projection of a real bound
     # dispatch with Sources receipts (#12114), already promoted or not.
-    check_review_binding(root, level, slug)
+    check_review_binding(root, level, slug, manifest_sha256=digest)
     freshness = pm.plan_review_freshness(root, manifest, digest)
     directory = pm.state_dir(root, level, slug)
     if freshness.state == "promoted":

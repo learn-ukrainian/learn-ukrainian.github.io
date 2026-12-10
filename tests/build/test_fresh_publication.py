@@ -1,6 +1,7 @@
 """Rendered quote rights, verbatim excerpt, and visible attribution regressions."""
 
 import html
+import re
 
 import pytest
 
@@ -127,8 +128,16 @@ def test_ulp_resource_renders_homepage_and_episode_without_private_text():
         "quote": "PRIVATE QUOTE",
         "supports": "PRIVATE SUPPORTS",
     }
-    resources = build_resursy_tab({"steps": [{"explains": ["T-001"]}]}, {"texts": [record]})
+    # Two locked records cite one page: both stay in the data, the learner row prints once.
+    pack = {"texts": [record, {**record, "id": "T-002"}]}
+    resources = build_resursy_tab({"steps": [{"explains": ["T-001", "T-002"]}]}, pack)
+    assert len(resources["books"]) == 2
+    resources["audio"] = [
+        {"role": "audio", "title": f"№ {number}", "url": f"https://example.com/{number}"} for number in (10, 1, 11, 2)
+    ]
     rendered = format_resources_for_mdx(resources, True)
+    assert re.findall(r"№ (\d+)", rendered) == ["1", "2", "10", "11"]
+    assert html.unescape(rendered).count("Ukrainian Lessons Podcast, Season 1 lesson notes") == 1
     assert (
         "[Anna Ohoiko, «Ukrainian Lessons Podcast, Season 1 lesson notes»](https://www.ukrainianlessons.com/)"
         in html.unescape(rendered)

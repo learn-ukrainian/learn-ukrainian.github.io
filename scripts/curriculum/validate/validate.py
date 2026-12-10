@@ -1101,11 +1101,17 @@ def _check_review_of_record(
     Only plan-promote writes the pack's sha256 into a plan, after an APPROVE recorded from a bound
     dispatch, so a plan carrying it must show both. The committed chain (plan-review-status
     reviewed_promoted) is in the repository and is always checked. The binding is plan-promote's
-    own check (``review_binding``) and reads host-local review state; where that is absent the
-    run fails, unless it declares the state unavailable, which makes it a printed not_checked line.
+    own check (``review_binding``) on the manifest the promotion receipt names, so a later review
+    attempt on another candidate manifest does not unbind the promoted plan (#13865). It reads
+    host-local review state; where that is absent the run fails, unless it declares the state
+    unavailable, which makes it a printed not_checked line.
     """
     from scripts.build.fresh import plan_manifest as pm
-    from scripts.build.fresh.review_binding import ReviewStateUnavailable, check_review_binding
+    from scripts.build.fresh.review_binding import (
+        ReviewStateUnavailable,
+        check_review_binding,
+        promoted_manifest_sha256,
+    )
 
     repo_root = evidence_root(plan_path).parents[1]
     try:
@@ -1122,7 +1128,7 @@ def _check_review_of_record(
             f"the plan carries its pack's sha256, but plan-review-status is {status['state']}: {why}",
         )
     try:
-        check_review_binding(repo_root, level, slug)
+        check_review_binding(repo_root, level, slug, manifest_sha256=promoted_manifest_sha256(repo_root, level, slug))
     except ReviewStateUnavailable as error:
         message = error.message
         if review_state_declared_unavailable:
