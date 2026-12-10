@@ -1030,6 +1030,8 @@ def assemble_expanded_document(
     if planned_tasks and [step.get("id") for step in draft.get("steps", [])] != [step["id"] for step in lesson_entry["steps"]]:
         raise AssemblerError("recap_task_order", "draft must preserve approved recap step order")
     literacy = bool((lesson_entry.get("inventory", {}).get("phonetics") or {}).get("letters"))
+    # Letters taught up to and including this A1 lesson (the resolver allowlist's cumulative set).
+    taught_glyphs = {letter.casefold() for letter in known_letters or ()} if level == "a1" else set()
     include_english = body_english_support_allowed(level, plan_arc_position(plan))
 
     words_by_id: dict[str, dict[str, Any]] = {}
@@ -1085,15 +1087,19 @@ def assemble_expanded_document(
         option_origin: str | None = None,
         is_key: bool | None = None,
     ) -> None:
-        if role == "quoted_term" and literacy:
+        if role == "quoted_term" and (literacy or taught_glyphs):
             # A letter, its bracketed sound, or a capital/small pair is a
             # phonetics item. A multi-letter word keeps the ordinary word path.
+            # A lesson that teaches letters sends every glyph here, so Check 7
+            # names an untaught one; any other A1 lesson prints only a glyph
+            # the learner has already been taught as a letter.
             letter_tokens = tokenize(text)
             if letter_tokens and all(
                 token.kind == "cyrillic" and (
                     len(token.lookup) == 1
                     or (len(token.lookup) == 2 and token.lookup[0].casefold() == token.lookup[1].casefold())
                 )
+                and (literacy or token.lookup[0].casefold() in taught_glyphs)
                 for token in letter_tokens
             ):
                 role = "phonetics"

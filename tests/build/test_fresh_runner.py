@@ -141,6 +141,36 @@ def test_literacy_unlisted_letter_has_typed_engine_failure():
     assert (row["status"], row["code"], row["layer"], row["token"]) == ("failed", "letter_outside_state", "engine", "Н")
 
 
+def test_taught_glyph_in_lesson_without_new_letters_is_a_letter_not_a_word():
+    """Defect class: a standalone taught glyph in a lesson with no new letters is classified as a word.
+
+    A glyph taught in an earlier lesson stays a letter; a glyph never taught is still refused.
+    """
+    from scripts.curriculum.resolver.inputs import ExpandedDocument
+    from scripts.curriculum.resolver.stream import resolve
+
+    def check_7(glyph: str, taught: set[str]) -> tuple[set[str], dict]:
+        draft, plan, pack, words = _fixture(text="Meet {{uk:" + glyph + "}} and {{uk:слово}}.")
+        lesson = plan["lessons"][0]
+        assert not (lesson["inventory"].get("phonetics") or {}).get("letters")
+        expanded, _ = assemble.assemble_expanded_document(
+            draft, plan, pack, words, "a1", "sample-slug", 1, known_letters=frozenset(taught)
+        )
+        stream = resolve(
+            ExpandedDocument.from_data(expanded), Allowlist.from_records(words["words"], letters=taught), _FixtureSources()
+        )
+        roles = {t["role"] for t in stream.tokens if t["token"] == glyph}
+        return roles, runner.check_7_deterministic(stream, lesson)
+
+    word = _fixture()[3]["words"][0]["lemma"]
+    taught = set(word) | {"ь"}
+    roles, row = check_7("ь", taught)
+    assert (roles, row["status"]) == ({"phonetics"}, "passed")
+    roles, row = check_7("Н", taught)
+    assert roles == {"quoted_term"}
+    assert (row["status"], row["code"], row["token"]) == ("failed", "lemma_outside_state", "Н")
+
+
 def test_internal_term_triggers_writer_regeneration_feedback(tmp_path, monkeypatch):
     draft, plan, pack, words = _fixture(text="Learn it by ear as one chunk. " + "слово " * 11)
     report, state, _ = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)
