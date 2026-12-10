@@ -18,6 +18,8 @@ describe('VocabCard', () => {
 
     expect(screen.getByText('брат')).toBeInTheDocument();
     expect(screen.getByText('бра́та, бра́тові')).toBeInTheDocument();
+    // An untitled card can hold review words, so its heading must not call them new.
+    expect(screen.getByRole('heading', { level: 3 }).textContent).toBe('Словник');
   });
 
   it('renders without forms line when forms prop is absent or empty', () => {
