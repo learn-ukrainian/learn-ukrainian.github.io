@@ -23,7 +23,7 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 0
+      urok: 1
       vpravy: 2
     tags: noun:anim:f:v_naz
   id: W-081
@@ -293,31 +293,31 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
+      urok: 2
       vpravy: 0
     tags: adv:pron:int:rel
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
+      urok: 2
       vpravy: 0
     tags: noun:inanim:f:v_rod
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
+      urok: 2
       vpravy: 0
     tags: noun:inanim:p:v_kly
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
+      urok: 2
       vpravy: 0
     tags: noun:inanim:p:v_naz
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
+      urok: 2
       vpravy: 0
     tags: noun:inanim:p:v_zna
   id: W-326

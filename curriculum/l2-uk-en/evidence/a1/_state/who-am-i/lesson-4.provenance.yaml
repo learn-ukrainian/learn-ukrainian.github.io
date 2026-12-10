@@ -477,7 +477,7 @@ spans:
   text: з
 - activity: null
   block: 3
-  end: 143
+  end: 308
   is_key: null
   item: null
   option_origin: null
@@ -490,7 +490,9 @@ spans:
   start: 31
   step: s1
   tab: urok
-  text: ' means “from.” Say the complete line that matches the place, including the letters at the end of the place name.'
+  text: ' means “from.” Say the complete line that matches the place, including the letters at the end of the place name.
+    On these cards, America means the United States of America. Australia is also called the Commonwealth of Australia. The
+    Vocabulary cards use the full country names.'
 - activity: null
   block: table_4_0_0
   end: 20
@@ -653,7 +655,7 @@ spans:
   text: Приві́т!
 - activity: null
   block: 5
-  end: 52
+  end: 51
   is_key: null
   item: null
   option_origin: null
@@ -666,10 +668,10 @@ spans:
   start: 34
   step: s1
   tab: urok
-  text: '. Ask a classmate '
+  text: ' Ask a classmate '
 - activity: null
   block: 5
-  end: 68
+  end: 67
   is_key: null
   item: null
   option_origin: null
@@ -679,13 +681,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 3
-  start: 52
+  start: 51
   step: s1
   tab: urok
   text: Як тебе́ зва́ти?
 - activity: null
   block: 5
-  end: 240
+  end: 239
   is_key: null
   item: null
   option_origin: null
@@ -695,7 +697,7 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 68
+  start: 67
   step: s1
   tab: urok
   text: ' when you want their name. Read the name reply before the place reply. For optional listening, open the conversation
@@ -1283,7 +1285,7 @@ spans:
   text: The photo question asks who the person is and the caption gives their name.
 - activity: a1
   block: instruction
-  end: 246
+  end: 268
   is_key: null
   item: null
   option_origin: null
@@ -1297,11 +1299,11 @@ spans:
   step: s1
   tab: urok
   text: Look back at the printed question and place cards. On row 1, ask a peer the whole question and compare it with the
-    optional recording. On row 2, switch roles and read the complete reply from one place card. Check the matching rows after
-    speaking.
+    optional recording. On row 2, switch roles and read the complete replies for Ukraine and Canada. Open Check after you
+    speak to compare those two replies.
 - activity: a1
   block: prompt
-  end: 63
+  end: 104
   is_key: null
   item: null
   option_origin: null
@@ -1314,7 +1316,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The other two printed place cards give you more replies to try.
+  text: For extra practice, take a different classmate role and choose one of the other two printed place cards.
 - activity: a1
   block: opt_0
   end: 11
@@ -1958,7 +1960,7 @@ spans:
   text: Я з Кана́ди.
 - activity: a3
   block: explanation
-  end: 57
+  end: 58
   is_key: null
   item: 1
   option_origin: null
@@ -1971,7 +1973,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Use the whole place reply for Canada from the place bank.
+  text: Use the whole place reply for Canada from the place cards.
 - activity: null
   block: core_W-183
   end: 8

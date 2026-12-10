@@ -380,8 +380,8 @@ level: a1
 slug: special-signs
 sources:
 - lesson: 1
-  mdx_sha256: d96e65d3a2e4eda6e5a33fb45b454a85c29fda19ebc7eb2097ec5e4cbe7b67e8
+  mdx_sha256: a16a7ba54ded1beea2f2a951ff705ce5f3fc3c04ccf9a47d35881d526680e2e2
   observed_sha256: b575324e9d8a01f514d0c6aa3477f1ac561957b8747ed2ba88927e269c4b403e
-  provenance_sha256: 6ec9b6f0e28522e6850af426167ff04bea9e4c3415f9ed9aa6ea17f12288db6a
-  resolutions_sha256: e6d60b343034e4d9cf33b9ec1a3f3963d386848a196f7b05b68b65254d54ff24
+  provenance_sha256: 46f4d1aee56f830dfaa7a5f274095ca3bc4c61a76c8da853bdeefbfc0901116d
+  resolutions_sha256: b584472d9121039717694a011f7c63ea042f2179f76b64f07c4f339a663409dd
 up_to: 2

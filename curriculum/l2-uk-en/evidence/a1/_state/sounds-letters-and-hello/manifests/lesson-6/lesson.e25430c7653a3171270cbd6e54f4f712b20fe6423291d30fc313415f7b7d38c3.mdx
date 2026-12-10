@@ -1,0 +1,156 @@
+---
+title: "Meet someone and read a few words"
+description: ""
+sidebar:
+  order: 6
+  label: "06. Meet someone and read a few words"
+pipeline: v7
+build_status: draft
+evidence:
+  lesson_entry_sha256: "bf772e5a5b793ba6c03c078f4ae232a17f39a97e431822e3f4647cb9314baaab"
+immersion: "a1-m01-03"
+job: "Rehearse a first meeting and label two things using words already read."
+prev: "/a1/sounds-letters-and-hello/5/"
+next: "/a1/sounds-letters-and-hello/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+At a class break, you bump into a friend and meet a new classmate. With your friend, open with the familiar greeting and take turns asking and answering. With the new classmate, start with the polite greeting, exchange names and use the polite farewell when you part.
+
+<Observe client:only='react' examples={JSON.parse(`["A friend waves from across the room. Greet them as you wave back.", "Someone you have just met sits down beside you after lunch. Greet them politely.", "A friend asks how you're doing. Things are going well. Take your turn.", "You've greeted your new acquaintance. Ask their name politely.", "You and your new acquaintance are about to go separate ways. Close the exchange politely."]`)} prompt={"Can you give both greetings from memory? Picture the person before you speak, then replay each model to compare."} instruction={"Play and echo one clip per row. In row 1, greet a friend who waves at you. In row 2, greet someone you are meeting for the first time after lunch. In row 3, give a positive reply to a friend's check-in. In row 4, ask the new acquaintance their name. In row 5, say goodbye to the acquaintance as you leave."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/hello.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/good-day.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/very-good.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/"}}}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/ask-name.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/goodbye.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}]`)} />
+
+Read each whole label before choosing. If you need the earlier models, revisit “Read a word one syllable at a time” for the family and milk labels and “Read the cat and the whale” for the cat label. Then come back and choose. When you write a label from memory, say it softly first and hear the sounds in order.
+
+The recording models the father label. Read the label first, then play it if you want to compare.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/dad.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+The recording models the mother label. Read the label first, then play it if you want to compare.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/mom.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "A classmate points to their father in a photo. Which printed label fits?", "options": [{"text": "ма́ма", "correct": false}, {"text": "та́то", "correct": true}], "explanation": "The printed label means dad.", "kind": "vocabulary", "option_why": ["This label means mom.", "This label means dad."], "options_from": "words", "optionWhy": ["This label means mom.", "This label means dad."]}, {"question": "A classmate points to their mother in a photo. Which printed label fits?", "options": [{"text": "ма́ма", "correct": true}, {"text": "та́то", "correct": false}], "explanation": "The printed label means mom.", "kind": "vocabulary", "option_why": ["This label means mom.", "This label means dad."], "options_from": "words", "optionWhy": ["This label means mom.", "This label means dad."]}]`)} instruction={"Read each print cue and choose the matching answer."} />
+
+<Observe client:only='react' examples={JSON.parse(`["Greet the friend who has just joined you.", "Ask your friend how they're doing.", "Be the friend for this turn and give the positive reply.", "Take the first turn in the name exchange and ask the new acquaintance their name.", "Take the reply turn and finish it with your own name."]`)} prompt={"Can you ask and answer without a long pause? If you like, record both roles on your device and play them back."} instruction={"Play the model in each row, then say your turn. In row 1, greet a friend. In row 2, ask how they are. Switch voices in row 3 and give the positive reply. In row 4, ask a new acquaintance their name politely. In row 5, switch voices again. Echo the reply opening, then add your own name aloud."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/hello.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/check-in.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/"}}}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/very-good.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/"}}}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/ask-name.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/my-name.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}]`)} />
+
+<Observe client:only='react' examples={JSON.parse(`["ма́ма", "молоко́"]`)} prompt={"Did every letter match? If one differed, say that part again and rewrite the whole label."} instruction={"For row 1, picture a family photo. The speaker points to their mother. Write the label that goes under her photo. For row 2, picture a carton of milk. Write the label that goes on the carton. After writing each label, open Check on that row. Compare the letters, read the model aloud and play the clip."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/mom.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}, "afterCheck": true}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/milk.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-food/"}}, "afterCheck": true}]`)} />
+
+The recording models the cat label. Read it in one beat, then play the clip if you want to compare.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/cat.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}>Audio: Iryna Podoliak, Ukrainian Lessons (padded with silence)</a>
+
+Say the greeting exchange aloud. If you hesitate over a greeting, picture who&#x27;s in front of you. Try just the opening turn for a friend and then for someone you have just met.
+
+Give the other person room to answer before you take your next turn. When you switch voices, keep each question with its reply. Finish the name reply with your own name in the same breath.
+
+Leave a short pause after the last reply, then use the closing line as you turn to go.
+
+Read та́то in two beats and кіт in one. If you lose your place, point to each letter as you say its sound, then put the sounds together again.
+
+After the exchange, write your two labels and read them aloud. For the longer labels, you can tap along as you say each beat quietly. After you write, read your label aloud and compare where your voice stands out with what you hear in the model.
+
+Choose a familiar friend arriving or a new acquaintance during the day. The person asks you to label one relative in a family photo and either a milk carton or a cat carrier.
+
+Greet the person. For a friend, ask how they are and practise the reply. For a new acquaintance, exchange names and say goodbye politely. Choose one relative and one object and write a label for each. Read both labels back.
+
+Response: spoken or written
+
+The greeting fits your relationship to the person.
+
+The second turn fits the question. You can play both roles.
+
+Each written label identifies the picture or object you chose.
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+*No vocabulary for this lesson.*
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+*(див. вкладку «Урок» — see the Lesson tab)*
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Avramenko, «Ukrainska mova», grade 8, 2025, p. 80**
+
+**🎧 Audio:**
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/hello.mp3"}>№ 1</a> — <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/milk.mp3"}>№ 10</a> — <a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/cat.mp3"}>№ 11</a> — <a href={"https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}>Audio: Iryna Podoliak, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/check-in.mp3"}>№ 2</a> — <a href={"https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/very-good.mp3"}>№ 3</a> — <a href={"https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/goodbye.mp3"}>№ 4</a> — <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/good-day.mp3"}>№ 5</a> — <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/my-name.mp3"}>№ 6</a> — <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/ask-name.mp3"}>№ 7</a> — <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/mom.mp3"}>№ 8</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/dad.mp3"}>№ 9</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />

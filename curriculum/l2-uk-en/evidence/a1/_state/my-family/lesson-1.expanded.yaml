@@ -489,7 +489,8 @@ units:
   step: null
   tab: vpravy
   text: In the third photo, the owner’s father sits on a bench. Her son is holding a ball and her daughter is by the rail.
-    Label the adult on the bench and the child by the rail. Write both Ukrainian labels before you select Check.
+    Label the adult on the bench and the child by the rail with their specific family relationships. Write both Ukrainian
+    labels before you select Check.
 - activity: a3
   block: prompt
   item: null

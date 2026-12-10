@@ -38,7 +38,7 @@ level: a1
 manifest_schema: 2
 module_digest:
   path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/digest-upto-2.yaml
-  sha256: b25ac34f41b9a5919de340dd04bf1ff044ad7800ab8fc241ea83a38d2b9d8530
+  sha256: 77c319bcdc9c1742b5ff643a943ee3e21c4e918fc11f3ae41a92f2ac9ef1ddfd
 previous_attempt: null
 recap: false
 review_eligible: true
@@ -46,4 +46,4 @@ slug: special-signs
 upstream_lessons:
 - n: 1
   path: site/src/content/docs/a1/special-signs/1.mdx
-  sha256: d96e65d3a2e4eda6e5a33fb45b454a85c29fda19ebc7eb2097ec5e4cbe7b67e8
+  sha256: a16a7ba54ded1beea2f2a951ff705ce5f3fc3c04ccf9a47d35881d526680e2e2

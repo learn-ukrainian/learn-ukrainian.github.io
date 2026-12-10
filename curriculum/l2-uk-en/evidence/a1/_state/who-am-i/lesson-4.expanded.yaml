@@ -171,7 +171,9 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' means “from.” Say the complete line that matches the place, including the letters at the end of the place name.'
+  text: ' means “from.” Say the complete line that matches the place, including the letters at the end of the place name.
+    On these cards, America means the United States of America. Australia is also called the Commonwealth of Australia. The
+    Vocabulary cards use the full country names.'
 - activity: null
   block: table_4_0_0
   item: null
@@ -248,7 +250,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: '. Ask a classmate '
+  text: ' Ask a classmate '
 - activity: null
   block: 5
   item: null
@@ -528,15 +530,15 @@ units:
   step: s1
   tab: urok
   text: Look back at the printed question and place cards. On row 1, ask a peer the whole question and compare it with the
-    optional recording. On row 2, switch roles and read the complete reply from one place card. Check the matching rows after
-    speaking.
+    optional recording. On row 2, switch roles and read the complete replies for Ukraine and Canada. Open Check after you
+    speak to compare those two replies.
 - activity: a1
   block: prompt
   item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: The other two printed place cards give you more replies to try.
+  text: For extra practice, take a different classmate role and choose one of the other two printed place cards.
 - activity: a1
   block: opt_0
   item: null
@@ -824,7 +826,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Use the whole place reply for Canada from the place bank.
+  text: Use the whole place reply for Canada from the place cards.
 - activity: null
   block: core_W-183
   item: null

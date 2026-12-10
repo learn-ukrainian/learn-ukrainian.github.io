@@ -8,16 +8,16 @@ inputs:
     sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
   gate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lesson-1.gates.yaml
-    sha256: c00c75c425c0fe6fa3dc8badebd31f59927d8f4ed55cfb8468d1dc3185168b9c
+    sha256: 86e23f98c6821fe39c9c518edf5379c5c5d371f638abcce155ef6bf991f49a04
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lesson-1.learner-state.yaml
     sha256: 3d6295307479cdc513dd3f2a896ff3f0ba5787921556a6993d5236c9c38c6d22
   lesson:
     path: site/src/content/docs/a1/special-signs/1.mdx
-    sha256: d96e65d3a2e4eda6e5a33fb45b454a85c29fda19ebc7eb2097ec5e4cbe7b67e8
+    sha256: a16a7ba54ded1beea2f2a951ff705ce5f3fc3c04ccf9a47d35881d526680e2e2
   provenance:
     path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lesson-1.provenance.yaml
-    sha256: 6ec9b6f0e28522e6850af426167ff04bea9e4c3415f9ed9aa6ea17f12288db6a
+    sha256: 46f4d1aee56f830dfaa7a5f274095ca3bc4c61a76c8da853bdeefbfc0901116d
   slice:
     path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lesson-1.inputs.cd82f03a330465ba7cdc4ab96270a5ac2491f4c81cc0764e59e38db431994255.yaml
     sha256: cd82f03a330465ba7cdc4ab96270a5ac2491f4c81cc0764e59e38db431994255

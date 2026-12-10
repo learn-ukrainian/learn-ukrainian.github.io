@@ -10,7 +10,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: 'Trace the capital and the small letter in each pair. Follow the curve in '
+  text: 'Use these printed models when you trace. '
 - activity: null
   block: 0
   item: null
@@ -24,7 +24,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' and then trace its middle stroke. In '
+  text: ' beside '
 - activity: null
   block: 0
   item: null
@@ -38,7 +38,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ', compare the straight capital stem and the different small shape. Trace '
+  text: '. '
 - activity: null
   block: 0
   item: null
@@ -52,7 +52,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' next to '
+  text: ' beside '
 - activity: null
   block: 0
   item: null
@@ -66,7 +66,9 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' and compare the two dots with the single dot or plain stem.'
+  text: . Trace the capital and then the small form in each pair. Compare the curve and middle stroke in the first pair with
+    the straight capital stem and different small shape in the second. In the third pair, trace both dots. Compare them with
+    the plain capital stem and single dot on the small letter in the last pair.
 - activity: null
   block: 1
   item: null

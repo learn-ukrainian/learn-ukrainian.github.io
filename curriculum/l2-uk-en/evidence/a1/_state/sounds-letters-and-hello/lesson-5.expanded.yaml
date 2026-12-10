@@ -256,15 +256,14 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Play the word in each numbered row and echo it. Then open Check to compare the printed model. Say it again from the
-    print.
+  text: Listen to each recording and echo the example word. Open Check to compare the printed word, then read it again.
 - activity: a6
   block: prompt
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Which word took one beat, and which word took three?
+  text: Which printed word has one beat, and which has three?
 - activity: a6
   block: opt_0
   item: null

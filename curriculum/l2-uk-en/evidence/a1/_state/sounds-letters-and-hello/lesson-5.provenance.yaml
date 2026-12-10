@@ -795,7 +795,7 @@ spans:
   text: Compare with the greeting for evening class.
 - activity: a6
   block: instruction
-  end: 122
+  end: 111
   is_key: null
   item: null
   option_origin: null
@@ -808,11 +808,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Play the word in each numbered row and echo it. Then open Check to compare the printed model. Say it again from the
-    print.
+  text: Listen to each recording and echo the example word. Open Check to compare the printed word, then read it again.
 - activity: a6
   block: prompt
-  end: 52
+  end: 53
   is_key: null
   item: null
   option_origin: null
@@ -825,7 +824,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Which word took one beat, and which word took three?
+  text: Which printed word has one beat, and which has three?
 - activity: a6
   block: opt_0
   end: 5

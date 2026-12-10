@@ -8,16 +8,16 @@ inputs:
     sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
   gate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lesson-3.gates.yaml
-    sha256: d6516482f43b51c06bc5ad200490c210e46e7ffbcdcd64accd4979060e2eb646
+    sha256: a9b39aa0d729ef78afc109ec55da14e343ac5ec7f78f9cb94100890255c90d54
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lesson-3.learner-state.yaml
     sha256: 66754714b770c3086513e14b347652e0e11e3564dbf3d590f57e97f665d2068f
   lesson:
     path: site/src/content/docs/a1/special-signs/3.mdx
-    sha256: 5f9d0af56f8ec971f71a14c82e158efdac5291755995902a250dc113b01b2f1f
+    sha256: 54c6b89c5bf8f790104962788583c87ad15b28e65617dcbe03298f2342563f58
   provenance:
     path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lesson-3.provenance.yaml
-    sha256: 5a6ab6f491e821378550eb1bf90b232bc517564b5bc9d6cdb9cd082f2bb2ea78
+    sha256: fb6e0b6fd922d4c9d7d15286a7731131b7cb16691b09c90acb1415286e4ad2fe
   slice:
     path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lesson-3.inputs.f660187a2023319dc9f281d503249ffbb5d19b75f3961d796e5b8e4fc62b592c.yaml
     sha256: f660187a2023319dc9f281d503249ffbb5d19b75f3961d796e5b8e4fc62b592c
@@ -38,7 +38,7 @@ level: a1
 manifest_schema: 2
 module_digest:
   path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/digest-upto-3.yaml
-  sha256: 5a2cef66872f55c73d34141c9bd8c113aeefb8769a1e62d944d54863697881c6
+  sha256: 64ae236441242d0264dba62ad4b273a92186d3091f519ef7b09f05f4f3591908
 previous_attempt: null
 recap: false
 review_eligible: true
@@ -46,7 +46,7 @@ slug: special-signs
 upstream_lessons:
 - n: 1
   path: site/src/content/docs/a1/special-signs/1.mdx
-  sha256: d96e65d3a2e4eda6e5a33fb45b454a85c29fda19ebc7eb2097ec5e4cbe7b67e8
+  sha256: a16a7ba54ded1beea2f2a951ff705ce5f3fc3c04ccf9a47d35881d526680e2e2
 - n: 2
   path: site/src/content/docs/a1/special-signs/2.mdx
   sha256: 5399cddc8111233a05ca5744dcaa2dfc970c9b87522f184764a4513a01b75a7a

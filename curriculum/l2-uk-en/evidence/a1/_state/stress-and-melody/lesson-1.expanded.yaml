@@ -106,8 +106,9 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: Look back at the four marked labels. For each row, point to the strongest part in the printed model. Play the recording
-    or echo if you wish. On row four, cover the mark on the food label first.
+  text: Find the marked labels above. In row 1 use mother. In row 2 use father. In row 3 use milk. Point to the stressed part
+    in each printed label, then use Check to compare. For row 4, cover the mark on the food label above and say which part
+    still needs emphasis. Use Check to see the mark again. You can play each recording to listen or echo.
 - activity: a1
   block: prompt
   item: null

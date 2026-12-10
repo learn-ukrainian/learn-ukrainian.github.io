@@ -13990,7 +13990,7 @@
     },
     {
       "path": "site/src/content/docs/a1/checkpoint-first-contact/2.mdx",
-      "sha256": "4a393cf76c1cc944120c91587062b144bebde0f837c4a3d0a72073e2dfee318b"
+      "sha256": "ebcf2f8724843af4e98b18bcfc2aa5b9d442acdc455d303e61c1c3e68b72bed3"
     },
     {
       "path": "site/src/content/docs/a1/checkpoint-first-contact/index.mdx",
@@ -14090,7 +14090,7 @@
     },
     {
       "path": "site/src/content/docs/a1/my-family/1.mdx",
-      "sha256": "365f6fa7200035f0d5270b740c7cf3d644e029598cf481f27e2d1b808f28f86f"
+      "sha256": "1b1dab8128ee55171882d205145ea59797d777f904e546a98ca68b50543d0ea6"
     },
     {
       "path": "site/src/content/docs/a1/my-family/2.mdx",
@@ -14098,7 +14098,7 @@
     },
     {
       "path": "site/src/content/docs/a1/my-family/3.mdx",
-      "sha256": "192b1edee03d0a49386f3743dd78e96b30993bd5315a56a0979c47df8ac1d867"
+      "sha256": "0e767325cf8cd4805c9a350c72bf5d8d0be27045738c96914431dc2f9785abbe"
     },
     {
       "path": "site/src/content/docs/a1/my-family/index.mdx",
@@ -14186,11 +14186,11 @@
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/5.mdx",
-      "sha256": "9e589af1d99be3ebd54751b9b99eaae06b2c0abc791dfea58653269a4cc10015"
+      "sha256": "796c97c7b1226347fb94f65951ae94072f3f1c0d89b77234cc3295f99781483a"
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/6.mdx",
-      "sha256": "7d27dbe696ed16dfc716257139cbc0cc9ca38b497795b165422aa723c3b80066"
+      "sha256": "e25430c7653a3171270cbd6e54f4f712b20fe6423291d30fc313415f7b7d38c3"
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/index.mdx",
@@ -14198,7 +14198,7 @@
     },
     {
       "path": "site/src/content/docs/a1/special-signs/1.mdx",
-      "sha256": "d96e65d3a2e4eda6e5a33fb45b454a85c29fda19ebc7eb2097ec5e4cbe7b67e8"
+      "sha256": "a16a7ba54ded1beea2f2a951ff705ce5f3fc3c04ccf9a47d35881d526680e2e2"
     },
     {
       "path": "site/src/content/docs/a1/special-signs/2.mdx",
@@ -14206,7 +14206,7 @@
     },
     {
       "path": "site/src/content/docs/a1/special-signs/3.mdx",
-      "sha256": "5f9d0af56f8ec971f71a14c82e158efdac5291755995902a250dc113b01b2f1f"
+      "sha256": "54c6b89c5bf8f790104962788583c87ad15b28e65617dcbe03298f2342563f58"
     },
     {
       "path": "site/src/content/docs/a1/special-signs/index.mdx",
@@ -14214,11 +14214,11 @@
     },
     {
       "path": "site/src/content/docs/a1/stress-and-melody/1.mdx",
-      "sha256": "235d38fe815e44339120c83c1153d4890662a0014002cbd2969f47d92325f765"
+      "sha256": "993538c5aa6e70bcec00f0f0ce793d92dd39f5a7a8de94fa32adf260a1cdd45b"
     },
     {
       "path": "site/src/content/docs/a1/stress-and-melody/2.mdx",
-      "sha256": "383ac5a068fd2c155284f286457f01a25f89b0b81b213429e7fe1d119fa16be7"
+      "sha256": "edc710dc01573dbb2798317355e6682a2d01257e2143ad9da8d3c4aa571b5519"
     },
     {
       "path": "site/src/content/docs/a1/stress-and-melody/index.mdx",
@@ -14286,7 +14286,7 @@
     },
     {
       "path": "site/src/content/docs/a1/who-am-i/1.mdx",
-      "sha256": "83b30fdda3737b3b072a389c23d938a16738ec52bd7c12696a00a391da8ab779"
+      "sha256": "2e6f117a9ed1fc0b02d507efd8858db14d7d3048b6b351d332e8658afc870b5d"
     },
     {
       "path": "site/src/content/docs/a1/who-am-i/2.mdx",
@@ -14298,7 +14298,7 @@
     },
     {
       "path": "site/src/content/docs/a1/who-am-i/4.mdx",
-      "sha256": "00d27191131fd041a8851ec9c24c6e6c62d83e84529c4a7cf7491535cd1d84dc"
+      "sha256": "abc09e900531c62408409304a751ba4db143dd413b6b0eabbbd2abe2cb20ffcd"
     },
     {
       "path": "site/src/content/docs/a1/who-am-i/index.mdx",

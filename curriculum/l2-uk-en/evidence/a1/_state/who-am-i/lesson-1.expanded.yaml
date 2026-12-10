@@ -158,8 +158,36 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' is “Good evening!” Use the greeting that fits the time. The question stays the same when you are addressing an unfamiliar
-    adult. At the end of the meeting, '
+  text: ' is “Good evening!” Use the greeting that fits the time. Use '
+- activity: null
+  block: 4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: тебе
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' in the question for a peer and '
+- activity: null
+  block: 4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: вас
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' for an unfamiliar adult. With an unfamiliar adult, keep the same question whichever greeting you use. At the end
+    of the meeting, '
 - activity: null
   block: 4
   item: null
@@ -196,8 +224,8 @@ units:
   step: s1
   tab: urok
   text: Look back at the two printed exchanges. For rows one and two, read the greeting that fits the peer and then the unfamiliar
-    adult. For rows three and four, read the adult’s name question and the opening of the reply. Try the peer’s question on
-    row five. The four short recordings are optional.
+    adult at reception. For rows three and four, read the adult’s name question and the opening of the reply. Try the peer’s
+    question on row five. The four short recordings are optional.
 - activity: a1
   block: prompt
   item: null
@@ -246,7 +274,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Proofread each card using the two complete name questions from the Lesson tab.
+  text: Use the two complete name questions from the Lesson tab to choose the right wording for each card.
 - activity: a2
   block: prompt
   item: 0
@@ -267,7 +295,7 @@ units:
   role: item_prompt
   step: null
   tab: vpravy
-  text: . Which question belongs on this card?
+  text: ' Which question belongs on this card?'
 - activity: a2
   block: opt_0
   item: 0

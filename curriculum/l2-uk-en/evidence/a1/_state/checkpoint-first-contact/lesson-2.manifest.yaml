@@ -8,16 +8,16 @@ inputs:
     sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
   gate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/lesson-2.gates.yaml
-    sha256: f3fc1d66411bda54796bccd031a33081621e13bb25497aad975c62cb4f576cc5
+    sha256: 165a19e084d2f7cf2ed8d346608a52f902d2bb8582faf04f6f974938cffd30ac
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/lesson-2.learner-state.yaml
     sha256: 328d887b31df4babc673d6f2869a356e68609475650900a820dd56be50bb6f51
   lesson:
     path: site/src/content/docs/a1/checkpoint-first-contact/2.mdx
-    sha256: 4a393cf76c1cc944120c91587062b144bebde0f837c4a3d0a72073e2dfee318b
+    sha256: ebcf2f8724843af4e98b18bcfc2aa5b9d442acdc455d303e61c1c3e68b72bed3
   provenance:
     path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/lesson-2.provenance.yaml
-    sha256: 8009f693ed7b57009a7e3dbf90a507d2d75e2d05be37c8c1431742a17197253b
+    sha256: bb73b7b52d2efaec2e9dbb4b0678d3e9d7a220e245c66c7086ad42c4c094748f
   slice:
     path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/lesson-2.inputs.3196d41c5776aa24581cc668be6c7d6592720ee990b6b66744a35a17fbfcdba9.yaml
     sha256: 3196d41c5776aa24581cc668be6c7d6592720ee990b6b66744a35a17fbfcdba9

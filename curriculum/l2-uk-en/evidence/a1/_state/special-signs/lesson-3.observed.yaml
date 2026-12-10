@@ -17,6 +17,15 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
+      urok: 2
+      vpravy: 0
+    tags: prep
+  id: W-048
+  role: exposed
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
       urok: 1
       vpravy: 0
     tags: conj:coord
@@ -26,7 +35,7 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 3
+      urok: 4
       vpravy: 3
     tags: conj:coord
   id: W-051
@@ -35,7 +44,7 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 4
+      urok: 7
       vpravy: 3
     tags: conj:coord
   id: W-053
@@ -239,11 +248,14 @@ records:
   id: W-287
   role: recycled
 untaught_forms:
-  count: 16
+  count: 22
   forms:
   - category: v_naz
     record: W-001
     tags: noun:anim:s:v_naz:pron:pers:1
+  - category: prep
+    record: W-048
+    tags: prep
   - category: conj
     record: W-050
     tags: conj:coord

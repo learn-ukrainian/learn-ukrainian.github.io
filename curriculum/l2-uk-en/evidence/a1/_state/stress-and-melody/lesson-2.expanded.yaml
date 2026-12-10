@@ -10,10 +10,24 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: Look at a portrait with a partner. The first speaker asks “Is this Marina?” The second speaker answers “Yes, this
+  text: 'Look at a portrait with a partner. The first speaker asks “Is this Marina?” The second speaker answers “Yes, this
     is Marina.” Marina is the person’s name. The first word of the answer means yes. Listen to the end of each line and echo
     it. Now read two lines about a father. Say the period line as an identification, then try the question ending for the
-    line that checks who is in the portrait.
+    line that checks who is in the portrait. The label '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: мама
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' means “mother.” Use that label when you meet a different portrait in the Activities tab.'
 - activity: null
   block: video_lead_1
   item: null
@@ -76,7 +90,21 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' and follow with the check-in question. Hear the three turns below and echo the last one. Compare '
+  text: ' and ask '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Як справи?
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' (“How are you?”). Hear the three turns below and echo the last one. Compare '
 - activity: null
   block: 0
   item: null
@@ -104,7 +132,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: '. The exclamation mark fits a warm, emphatic reply. For an unfamiliar adult, try '
+  text: ' The exclamation mark fits a warm, emphatic reply. For an unfamiliar adult, try '
 - activity: null
   block: 0
   item: null
@@ -118,7 +146,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: '. Read '
+  text: ' Read '
 - activity: null
   block: 0
   item: null
@@ -174,7 +202,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: '. Start your reply with '
+  text: ' Start your reply with '
 - activity: null
   block: 0
   item: null
@@ -217,7 +245,7 @@ units:
   step: s3
   tab: urok
   text: An order label is enough to check what arrived. Look at the marked vowel and recall the question ending from the portrait.
-    Think about who will hear your greeting.
+    Think about who will hear your greeting. After you write, use the three criteria below to check your own lines.
 - activity: null
   block: recap_context_en
   item: null
@@ -346,7 +374,8 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Write both complete portrait lines. Use the two father examples from the Lesson tab if needed.
+  text: Write both complete portrait lines. Find the mother label on the Lesson tab and follow the pattern in the two father
+    lines. Use Check to compare your spelling and final mark.
 - activity: a3
   block: prompt
   item: 0

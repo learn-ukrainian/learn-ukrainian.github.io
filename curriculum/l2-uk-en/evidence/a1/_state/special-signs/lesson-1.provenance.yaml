@@ -132,7 +132,7 @@ provenance_schema: 1
 spans:
 - activity: null
   block: 0
-  end: 73
+  end: 41
   is_key: null
   item: null
   option_origin: null
@@ -145,10 +145,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Trace the capital and the small letter in each pair. Follow the curve in '
+  text: 'Use these printed models when you trace. '
 - activity: null
   block: 0
-  end: 76
+  end: 44
   is_key: null
   item: null
   option_origin: null
@@ -158,13 +158,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 73
+  start: 41
   step: s1
   tab: urok
   text: Є є
 - activity: null
   block: 0
-  end: 114
+  end: 52
   is_key: null
   item: null
   option_origin: null
@@ -174,13 +174,13 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 76
+  start: 44
   step: s1
   tab: urok
-  text: ' and then trace its middle stroke. In '
+  text: ' beside '
 - activity: null
   block: 0
-  end: 117
+  end: 55
   is_key: null
   item: null
   option_origin: null
@@ -190,13 +190,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 3
-  start: 114
+  start: 52
   step: s1
   tab: urok
   text: Е е
 - activity: null
   block: 0
-  end: 190
+  end: 57
   is_key: null
   item: null
   option_origin: null
@@ -206,13 +206,13 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 117
+  start: 55
   step: s1
   tab: urok
-  text: ', compare the straight capital stem and the different small shape. Trace '
+  text: '. '
 - activity: null
   block: 0
-  end: 193
+  end: 60
   is_key: null
   item: null
   option_origin: null
@@ -222,13 +222,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 5
-  start: 190
+  start: 57
   step: s1
   tab: urok
   text: Ї ї
 - activity: null
   block: 0
-  end: 202
+  end: 68
   is_key: null
   item: null
   option_origin: null
@@ -238,13 +238,13 @@ spans:
   role: narration
   source: writer_prose
   span: 6
-  start: 193
+  start: 60
   step: s1
   tab: urok
-  text: ' next to '
+  text: ' beside '
 - activity: null
   block: 0
-  end: 205
+  end: 71
   is_key: null
   item: null
   option_origin: null
@@ -254,13 +254,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 7
-  start: 202
+  start: 68
   step: s1
   tab: urok
   text: І і
 - activity: null
   block: 0
-  end: 265
+  end: 384
   is_key: null
   item: null
   option_origin: null
@@ -270,10 +270,12 @@ spans:
   role: narration
   source: writer_prose
   span: 8
-  start: 205
+  start: 71
   step: s1
   tab: urok
-  text: ' and compare the two dots with the single dot or plain stem.'
+  text: . Trace the capital and then the small form in each pair. Compare the curve and middle stroke in the first pair with
+    the straight capital stem and different small shape in the second. In the third pair, trace both dots. Compare them with
+    the plain capital stem and single dot on the small letter in the last pair.
 - activity: null
   block: 1
   end: 62

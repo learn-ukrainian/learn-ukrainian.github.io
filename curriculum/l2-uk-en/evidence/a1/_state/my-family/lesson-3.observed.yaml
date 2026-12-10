@@ -169,6 +169,12 @@ records:
 - forms:
   - count_by_tab:
       resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 0
       slovnyk: 1
       urok: 0
       vpravy: 0
@@ -176,37 +182,37 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
+      urok: 2
       vpravy: 0
     tags: verb:imperf:pres:p:1
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
+      urok: 2
       vpravy: 0
     tags: verb:imperf:pres:p:2
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
+      urok: 2
       vpravy: 0
     tags: verb:imperf:pres:p:3
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
+      urok: 2
       vpravy: 0
     tags: verb:imperf:pres:s:1
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
+      urok: 2
       vpravy: 0
     tags: verb:imperf:pres:s:2
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 1
+      urok: 2
       vpravy: 0
     tags: verb:imperf:pres:s:3
   id: W-267

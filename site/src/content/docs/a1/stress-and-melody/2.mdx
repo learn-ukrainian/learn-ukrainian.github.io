@@ -66,7 +66,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs syncKey="module-tab">
 <TabItem label="Урок — Lesson">
 
-Look at a portrait with a partner. The first speaker asks “Is this Marina?” The second speaker answers “Yes, this is Marina.” Marina is the person’s name. The first word of the answer means yes. Listen to the end of each line and echo it. Now read two lines about a father. Say the period line as an identification, then try the question ending for the line that checks who is in the portrait.
+Look at a portrait with a partner. The first speaker asks “Is this Marina?” The second speaker answers “Yes, this is Marina.” Marina is the person’s name. The first word of the answer means yes. Listen to the end of each line and echo it. Now read two lines about a father. Say the period line as an identification, then try the question ending for the line that checks who is in the portrait. The label ма́ма means “mother.” Use that label when you meet a different portrait in the Activities tab.
 
 Question. Listen for how the speaker ends the check.
 
@@ -87,7 +87,7 @@ Answer. Echo the end of the identification.
 
 <Observe client:only='react' examples={JSON.parse(`["Це та́то.", "Це та́то?"]`)} prompt={"Which final mark tells you that the speaker is asking?"} instruction={"Use the two father lines above. Start with the one that tells who is in the portrait. Point to its last mark. Then point to the last mark of the line that asks who is there. Check each line after you point."} practice={JSON.parse(`[{"guided": true}, {"guided": true}]`)} />
 
-Greet a friend with Приві́т! and follow with the check-in question. Hear the three turns below and echo the last one. Compare Ду́же до́бре! with Ду́же до́бре.. The exclamation mark fits a warm, emphatic reply. For an unfamiliar adult, try До́брий день!. Read До́брого ра́нку! on a morning card and До́брий ве́чір! on an evening card. Use До поба́чення! as you leave. To learn the adult’s name, ask Як вас зва́ти?. Start your reply with Мене́ зва́ти... and add your name aloud.
+Greet a friend with Приві́т! and ask Як спра́ви? (“How are you?”). Hear the three turns below and echo the last one. Compare Ду́же до́бре! with Ду́же до́бре. The exclamation mark fits a warm, emphatic reply. For an unfamiliar adult, try До́брий день! Read До́брого ра́нку! on a morning card and До́брий ве́чір! on an evening card. Use До поба́чення! as you leave. To learn the adult’s name, ask Як вас зва́ти? Start your reply with Мене́ зва́ти... and add your name aloud.
 
 <Observe client:only='react' examples={JSON.parse(`["Приві́т!", "Як спра́ви?", "Ду́же до́бре!"]`)} prompt={"Which mark closes the warm answer?"} instruction={"Try saying the greeting, the check-in, and the warm answer in that order. Play any clip to hear the speaker. Open Check to find the marks on the two last lines."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/hello.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/check-in.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/"}}}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/very-good.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/"}}}]`)} />
 
@@ -105,7 +105,7 @@ Optional listening for greetings and farewells.
 
 [Ukrainian Lessons](https://www.ukrainianlessons.com/episode2/)
 
-An order label is enough to check what arrived. Look at the marked vowel and recall the question ending from the portrait. Think about who will hear your greeting.
+An order label is enough to check what arrived. Look at the marked vowel and recall the question ending from the portrait. Think about who will hear your greeting. After you write, use the three criteria below to check your own lines.
 
 At a cafe, a server you have never met brings an unlabelled drink. Your order card reads молоко́.
 
@@ -133,7 +133,7 @@ The second line asks whether the drink is milk and ends with a question mark.
 
 <MatchUp client:only='react' pairs={JSON.parse(`[{"left": "Це тато.", "right": "Which line identifies the father?", "why": "The period closes the identification."}, {"left": "Це тато?", "right": "Which line checks whether it is the father?", "why": "The question mark shows that the speaker checks."}, {"left": "Це мама.", "right": "Which line identifies the mother?", "why": "The period closes the identification."}, {"left": "Це мама?", "right": "Which line checks whether it is the mother?", "why": "The question mark shows that the speaker checks."}]`)} left_role={"answer"} right_role={"question"} instruction={"Match each full line to what its speaker does. Use the person and the last mark."} />
 
-<Translate client:only='react' questions={JSON.parse(`[{"source": "You want to check whether the person in the new photo is the mother. Write the question.", "answer": "Це ма́ма?", "explanation": "The question mark shows that you are checking."}, {"source": "Your partner asks about the same picture. Identify the mother.", "answer": "Це ма́ма.", "explanation": "The period completes the identification."}]`)} instruction={"Write both complete portrait lines. Use the two father examples from the Lesson tab if needed."} />
+<Translate client:only='react' questions={JSON.parse(`[{"source": "You want to check whether the person in the new photo is the mother. Write the question.", "answer": "Це ма́ма?", "explanation": "The question mark shows that you are checking."}, {"source": "Your partner asks about the same picture. Identify the mother.", "answer": "Це ма́ма.", "explanation": "The period completes the identification."}]`)} instruction={"Write both complete portrait lines. Find the mother label on the Lesson tab and follow the pattern in the two father lines. Use Check to compare your spelling and final mark."} />
 
 <Order client:only='react' items={JSON.parse(`["Привіт!", "Як справи?", "Дуже добре!"]`)} correct_order={JSON.parse(`[0, 1, 2]`)} instruction={"Put the three written turns in order for two friends."} explanation={"The greeting opens the exchange. The question invites the warm answer."} />
 

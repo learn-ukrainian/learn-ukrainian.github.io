@@ -634,7 +634,7 @@ spans:
   text: Це мій та́то.
 - activity: null
   block: 6
-  end: 187
+  end: 186
   is_key: null
   item: null
   option_origin: null
@@ -647,10 +647,10 @@ spans:
   start: 138
   step: s1
   tab: urok
-  text: '. Then Ivan speaks to Nina. His whole caption is '
+  text: ' Then Ivan speaks to Nina. His whole caption is '
 - activity: null
   block: 6
-  end: 201
+  end: 200
   is_key: null
   item: null
   option_origin: null
@@ -660,13 +660,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 3
-  start: 187
+  start: 186
   step: s1
   tab: urok
   text: Це твій та́то.
 - activity: null
   block: 6
-  end: 303
+  end: 301
   is_key: null
   item: null
   option_origin: null
@@ -676,10 +676,10 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 201
+  start: 200
   step: s1
   tab: urok
-  text: . Point to the speaker each time. The man stays the same and the caption changes with who is speaking.
+  text: ' Point to the speaker each time. The man stays the same and the caption changes with who is speaking.'
 - activity: null
   block: 7
   end: 23
@@ -778,7 +778,7 @@ spans:
   text: Так, у ме́не є брат.
 - activity: null
   block: 7
-  end: 315
+  end: 188
   is_key: null
   item: null
   option_origin: null
@@ -791,8 +791,72 @@ spans:
   start: 170
   step: s1
   tab: urok
-  text: . Point to the first question when the cue is about the person in the photo. Point to the second question when the
-    cue is about having a brother.
+  text: ' Vocabulary lists '
+- activity: null
+  block: 7
+  end: 201
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-267
+  role: gloss_ref
+  source: record
+  span: 7
+  start: 188
+  step: s1
+  tab: urok
+  text: бу́ти (to be)
+- activity: null
+  block: 7
+  end: 215
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 8
+  start: 201
+  step: s1
+  tab: urok
+  text: ' for the form '
+- activity: null
+  block: 7
+  end: 216
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 9
+  start: 215
+  step: s1
+  tab: urok
+  text: є
+- activity: null
+  block: 7
+  end: 429
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 10
+  start: 216
+  step: s1
+  tab: urok
+  text: ' in the second question. Choose a question for each English cue. On card A, a boy stands by Ivan in a photograph.
+    You want to know who the boy is. On card B, you want to know whether a new classmate has a brother.'
 - activity: null
   block: 0
   end: 122
@@ -1172,7 +1236,7 @@ spans:
   text: The person in the photo is Nina’s mother, so Nina gives the short no reply.
 - activity: a3
   block: instruction
-  end: 229
+  end: 267
   is_key: null
   item: null
   option_origin: null
@@ -1185,11 +1249,12 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Write a reply for the first card. On the second card, ask the same question about the other photo. If you need a model,
-    look back at the worked sibling exchange on the Lesson tab. Use ordinary spelling and include the final mark.
+  text: Write a complete reply for the first card. On the second card, ask the same question about the other photo. Use the
+    worked sibling exchange on the Lesson tab if you need a model. Include the final punctuation. The model shows stress marks,
+    but you can leave them out.
 - activity: a3
   block: prompt
-  end: 107
+  end: 159
   is_key: null
   item: 0
   option_origin: null
@@ -1202,7 +1267,8 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Mariia asks whether the woman in Panas’s photo is his sister. The woman is his sister. Write Panas’s reply.
+  text: Mariia asks whether the woman in Panas’s photo is his sister. The woman is his sister. Write Panas’s complete reply,
+    including the woman’s relationship to him.
 - activity: a3
   block: answer
   end: 21

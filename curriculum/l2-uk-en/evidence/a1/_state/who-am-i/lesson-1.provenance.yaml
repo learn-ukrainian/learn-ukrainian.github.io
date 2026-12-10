@@ -450,7 +450,7 @@ spans:
   text: До́брий ве́чір!
 - activity: null
   block: 4
-  end: 208
+  end: 112
   is_key: null
   item: null
   option_origin: null
@@ -463,11 +463,10 @@ spans:
   start: 51
   step: s1
   tab: urok
-  text: ' is “Good evening!” Use the greeting that fits the time. The question stays the same when you are addressing an unfamiliar
-    adult. At the end of the meeting, '
+  text: ' is “Good evening!” Use the greeting that fits the time. Use '
 - activity: null
   block: 4
-  end: 222
+  end: 117
   is_key: null
   item: null
   option_origin: null
@@ -477,13 +476,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 4
-  start: 208
+  start: 112
   step: s1
   tab: urok
-  text: До поба́чення!
+  text: тебе́
 - activity: null
   block: 4
-  end: 236
+  end: 149
   is_key: null
   item: null
   option_origin: null
@@ -493,7 +492,72 @@ spans:
   role: narration
   source: writer_prose
   span: 5
-  start: 222
+  start: 117
+  step: s1
+  tab: urok
+  text: ' in the question for a peer and '
+- activity: null
+  block: 4
+  end: 152
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 6
+  start: 149
+  step: s1
+  tab: urok
+  text: вас
+- activity: null
+  block: 4
+  end: 282
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 7
+  start: 152
+  step: s1
+  tab: urok
+  text: ' for an unfamiliar adult. With an unfamiliar adult, keep the same question whichever greeting you use. At the end
+    of the meeting, '
+- activity: null
+  block: 4
+  end: 296
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 8
+  start: 282
+  step: s1
+  tab: urok
+  text: До поба́чення!
+- activity: null
+  block: 4
+  end: 310
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 9
+  start: 296
   step: s1
   tab: urok
   text: ' is “Goodbye!”'
@@ -532,7 +596,7 @@ spans:
     third recording above to compare.
 - activity: a1
   block: instruction
-  end: 292
+  end: 305
   is_key: null
   item: null
   option_origin: null
@@ -546,8 +610,8 @@ spans:
   step: s1
   tab: urok
   text: Look back at the two printed exchanges. For rows one and two, read the greeting that fits the peer and then the unfamiliar
-    adult. For rows three and four, read the adult’s name question and the opening of the reply. Try the peer’s question on
-    row five. The four short recordings are optional.
+    adult at reception. For rows three and four, read the adult’s name question and the opening of the reply. Try the peer’s
+    question on row five. The four short recordings are optional.
 - activity: a1
   block: prompt
   end: 67
@@ -646,7 +710,7 @@ spans:
   text: Як тебе́ зва́ти?
 - activity: a2
   block: instruction
-  end: 78
+  end: 98
   is_key: null
   item: null
   option_origin: null
@@ -659,7 +723,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Proofread each card using the two complete name questions from the Lesson tab.
+  text: Use the two complete name questions from the Lesson tab to choose the right wording for each card.
 - activity: a2
   block: prompt
   end: 34
@@ -694,7 +758,7 @@ spans:
   text: Як тебе́ зва́ти?
 - activity: a2
   block: prompt
-  end: 88
+  end: 87
   is_key: null
   item: 0
   option_origin: null
@@ -707,7 +771,7 @@ spans:
   start: 50
   step: null
   tab: vpravy
-  text: . Which question belongs on this card?
+  text: ' Which question belongs on this card?'
 - activity: a2
   block: opt_0
   end: 14

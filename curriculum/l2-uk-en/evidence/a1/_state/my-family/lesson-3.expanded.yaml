@@ -237,7 +237,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: '. Then Ivan speaks to Nina. His whole caption is '
+  text: ' Then Ivan speaks to Nina. His whole caption is '
 - activity: null
   block: 6
   item: null
@@ -251,7 +251,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: . Point to the speaker each time. The man stays the same and the caption changes with who is speaking.
+  text: ' Point to the speaker each time. The man stays the same and the caption changes with who is speaking.'
 - activity: null
   block: 7
   item: null
@@ -300,8 +300,36 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: . Point to the first question when the cue is about the person in the photo. Point to the second question when the
-    cue is about having a brother.
+  text: ' Vocabulary lists '
+- activity: null
+  block: 7
+  item: null
+  role: gloss_ref
+  step: s1
+  tab: urok
+  text: '{{gloss:W-267}}'
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' for the form '
+- activity: null
+  block: 7
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: є
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' in the second question. Choose a question for each English cue. On card A, a boy stands by Ivan in a photograph.
+    You want to know who the boy is. On card B, you want to know whether a new classmate has a brother.'
 - activity: null
   block: 0
   item: null
@@ -478,15 +506,17 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Write a reply for the first card. On the second card, ask the same question about the other photo. If you need a model,
-    look back at the worked sibling exchange on the Lesson tab. Use ordinary spelling and include the final mark.
+  text: Write a complete reply for the first card. On the second card, ask the same question about the other photo. Use the
+    worked sibling exchange on the Lesson tab if you need a model. Include the final punctuation. The model shows stress marks,
+    but you can leave them out.
 - activity: a3
   block: prompt
   item: 0
   role: item_prompt
   step: null
   tab: vpravy
-  text: Mariia asks whether the woman in Panas’s photo is his sister. The woman is his sister. Write Panas’s reply.
+  text: Mariia asks whether the woman in Panas’s photo is his sister. The woman is his sister. Write Panas’s complete reply,
+    including the woman’s relationship to him.
 - activity: a3
   block: answer
   item: 0

@@ -6,6 +6,42 @@ observed_schema: 1
 records:
 - forms:
   - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:anim:s:v_rod:pron:pers:2
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:anim:s:v_zna:pron:pers:2
+  id: W-002
+  role: exposed
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:anim:p:v_mis:pron:pers:2
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:anim:p:v_rod:pron:pers:2
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:anim:p:v_zna:pron:pers:2
+  id: W-007
+  role: exposed
+- forms:
+  - count_by_tab:
       resursy: 1
       slovnyk: 0
       urok: 3
@@ -338,6 +374,21 @@ records:
   id: W-329
   role: taught
 untaught_forms:
-  count: 0
-  forms: []
-  share: 0.0
+  count: 5
+  forms:
+  - category: v_rod
+    record: W-002
+    tags: noun:anim:s:v_rod:pron:pers:2
+  - category: v_zna
+    record: W-002
+    tags: noun:anim:s:v_zna:pron:pers:2
+  - category: v_mis
+    record: W-007
+    tags: noun:anim:p:v_mis:pron:pers:2
+  - category: v_rod
+    record: W-007
+    tags: noun:anim:p:v_rod:pron:pers:2
+  - category: v_zna
+    record: W-007
+    tags: noun:anim:p:v_zna:pron:pers:2
+  share: 1.0

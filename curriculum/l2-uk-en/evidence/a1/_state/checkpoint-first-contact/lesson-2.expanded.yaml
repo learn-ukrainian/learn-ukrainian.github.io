@@ -444,8 +444,8 @@ units:
   step: s1
   tab: urok
   text: Read the two meetings above before acting them out. Use the peer greeting for row 1 and the midday adult greeting
-    for row 2. In row 3, read the adult name question. In row 4, say the reply with the printed name. In row 5, read the peer
-    question. Check the matching rows after you say each line.
+    for row 2. In row 3, read the adult name question. In row 4, say the reply with the first name shown in the adult column.
+    In row 5, read the peer name question. Check the matching rows after you say each line.
 - activity: a1
   block: prompt
   item: null

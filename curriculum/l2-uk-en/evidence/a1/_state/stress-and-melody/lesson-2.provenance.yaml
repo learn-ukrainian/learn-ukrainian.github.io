@@ -167,7 +167,7 @@ provenance_schema: 1
 spans:
 - activity: null
   block: 0
-  end: 393
+  end: 404
   is_key: null
   item: null
   option_origin: null
@@ -180,10 +180,42 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Look at a portrait with a partner. The first speaker asks “Is this Marina?” The second speaker answers “Yes, this
+  text: 'Look at a portrait with a partner. The first speaker asks “Is this Marina?” The second speaker answers “Yes, this
     is Marina.” Marina is the person’s name. The first word of the answer means yes. Listen to the end of each line and echo
     it. Now read two lines about a father. Say the period line as an identification, then try the question ending for the
-    line that checks who is in the portrait.
+    line that checks who is in the portrait. The label '
+- activity: null
+  block: 0
+  end: 409
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 1
+  start: 404
+  step: s1
+  tab: urok
+  text: ма́ма
+- activity: null
+  block: 0
+  end: 498
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 409
+  step: s1
+  tab: urok
+  text: ' means “mother.” Use that label when you meet a different portrait in the Activities tab.'
 - activity: null
   block: video_lead_1
   end: 52
@@ -314,7 +346,7 @@ spans:
   text: Приві́т!
 - activity: null
   block: 0
-  end: 126
+  end: 37
   is_key: null
   item: null
   option_origin: null
@@ -327,10 +359,10 @@ spans:
   start: 28
   step: s2
   tab: urok
-  text: ' and follow with the check-in question. Hear the three turns below and echo the last one. Compare '
+  text: ' and ask '
 - activity: null
   block: 0
-  end: 139
+  end: 48
   is_key: null
   item: null
   option_origin: null
@@ -340,13 +372,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 3
-  start: 126
+  start: 37
   step: s2
   tab: urok
-  text: Ду́же до́бре!
+  text: Як спра́ви?
 - activity: null
   block: 0
-  end: 145
+  end: 125
   is_key: null
   item: null
   option_origin: null
@@ -356,13 +388,13 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 139
+  start: 48
   step: s2
   tab: urok
-  text: ' with '
+  text: ' (“How are you?”). Hear the three turns below and echo the last one. Compare '
 - activity: null
   block: 0
-  end: 158
+  end: 138
   is_key: null
   item: null
   option_origin: null
@@ -372,13 +404,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 5
-  start: 145
+  start: 125
   step: s2
   tab: urok
-  text: Ду́же до́бре.
+  text: Ду́же до́бре!
 - activity: null
   block: 0
-  end: 239
+  end: 144
   is_key: null
   item: null
   option_origin: null
@@ -388,13 +420,13 @@ spans:
   role: narration
   source: writer_prose
   span: 6
-  start: 158
+  start: 138
   step: s2
   tab: urok
-  text: '. The exclamation mark fits a warm, emphatic reply. For an unfamiliar adult, try '
+  text: ' with '
 - activity: null
   block: 0
-  end: 252
+  end: 157
   is_key: null
   item: null
   option_origin: null
@@ -404,13 +436,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 7
-  start: 239
+  start: 144
   step: s2
   tab: urok
-  text: До́брий день!
+  text: Ду́же до́бре.
 - activity: null
   block: 0
-  end: 259
+  end: 237
   is_key: null
   item: null
   option_origin: null
@@ -420,13 +452,13 @@ spans:
   role: narration
   source: writer_prose
   span: 8
-  start: 252
+  start: 157
   step: s2
   tab: urok
-  text: '. Read '
+  text: ' The exclamation mark fits a warm, emphatic reply. For an unfamiliar adult, try '
 - activity: null
   block: 0
-  end: 275
+  end: 250
   is_key: null
   item: null
   option_origin: null
@@ -436,13 +468,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 9
-  start: 259
+  start: 237
   step: s2
   tab: urok
-  text: До́брого ра́нку!
+  text: До́брий день!
 - activity: null
   block: 0
-  end: 298
+  end: 256
   is_key: null
   item: null
   option_origin: null
@@ -452,13 +484,13 @@ spans:
   role: narration
   source: writer_prose
   span: 10
-  start: 275
+  start: 250
   step: s2
   tab: urok
-  text: ' on a morning card and '
+  text: ' Read '
 - activity: null
   block: 0
-  end: 313
+  end: 272
   is_key: null
   item: null
   option_origin: null
@@ -468,13 +500,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 11
-  start: 298
+  start: 256
   step: s2
   tab: urok
-  text: До́брий ве́чір!
+  text: До́брого ра́нку!
 - activity: null
   block: 0
-  end: 338
+  end: 295
   is_key: null
   item: null
   option_origin: null
@@ -484,13 +516,13 @@ spans:
   role: narration
   source: writer_prose
   span: 12
-  start: 313
+  start: 272
   step: s2
   tab: urok
-  text: ' on an evening card. Use '
+  text: ' on a morning card and '
 - activity: null
   block: 0
-  end: 352
+  end: 310
   is_key: null
   item: null
   option_origin: null
@@ -500,13 +532,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 13
-  start: 338
+  start: 295
   step: s2
   tab: urok
-  text: До поба́чення!
+  text: До́брий ве́чір!
 - activity: null
   block: 0
-  end: 398
+  end: 335
   is_key: null
   item: null
   option_origin: null
@@ -516,13 +548,13 @@ spans:
   role: narration
   source: writer_prose
   span: 14
-  start: 352
+  start: 310
   step: s2
   tab: urok
-  text: ' as you leave. To learn the adult’s name, ask '
+  text: ' on an evening card. Use '
 - activity: null
   block: 0
-  end: 412
+  end: 349
   is_key: null
   item: null
   option_origin: null
@@ -532,13 +564,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 15
-  start: 398
+  start: 335
   step: s2
   tab: urok
-  text: Як вас зва́ти?
+  text: До поба́чення!
 - activity: null
   block: 0
-  end: 436
+  end: 395
   is_key: null
   item: null
   option_origin: null
@@ -548,13 +580,13 @@ spans:
   role: narration
   source: writer_prose
   span: 16
-  start: 412
+  start: 349
   step: s2
   tab: urok
-  text: '. Start your reply with '
+  text: ' as you leave. To learn the adult’s name, ask '
 - activity: null
   block: 0
-  end: 451
+  end: 409
   is_key: null
   item: null
   option_origin: null
@@ -564,13 +596,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 17
-  start: 436
+  start: 395
   step: s2
   tab: urok
-  text: Мене́ зва́ти...
+  text: Як вас зва́ти?
 - activity: null
   block: 0
-  end: 476
+  end: 432
   is_key: null
   item: null
   option_origin: null
@@ -580,7 +612,39 @@ spans:
   role: narration
   source: writer_prose
   span: 18
-  start: 451
+  start: 409
+  step: s2
+  tab: urok
+  text: ' Start your reply with '
+- activity: null
+  block: 0
+  end: 447
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 19
+  start: 432
+  step: s2
+  tab: urok
+  text: Мене́ зва́ти...
+- activity: null
+  block: 0
+  end: 472
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 20
+  start: 447
   step: s2
   tab: urok
   text: ' and add your name aloud.'
@@ -634,7 +698,7 @@ spans:
   text: Optional listening for greetings and farewells.
 - activity: null
   block: 0
-  end: 163
+  end: 234
   is_key: null
   item: null
   option_origin: null
@@ -648,7 +712,7 @@ spans:
   step: s3
   tab: urok
   text: An order label is enough to check what arrived. Look at the marked vowel and recall the question ending from the portrait.
-    Think about who will hear your greeting.
+    Think about who will hear your greeting. After you write, use the three criteria below to check your own lines.
 - activity: null
   block: recap_context_en
   end: 97
@@ -926,7 +990,7 @@ spans:
   text: The question mark shows that the speaker checks.
 - activity: a3
   block: instruction
-  end: 94
+  end: 174
   is_key: null
   item: null
   option_origin: null
@@ -939,7 +1003,8 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Write both complete portrait lines. Use the two father examples from the Lesson tab if needed.
+  text: Write both complete portrait lines. Find the mother label on the Lesson tab and follow the pattern in the two father
+    lines. Use Check to compare your spelling and final mark.
 - activity: a3
   block: prompt
   end: 88

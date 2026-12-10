@@ -340,7 +340,91 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ']. Card 3 shows a father with his child. Card 4 shows a mother with her child.'
+  text: ']. Card 3 shows a father with his child. Card 4 shows a mother with her child. Start the father’s tag with '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: т
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' [join] '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: т
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: о
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' [end]. Start the mother’s tag with '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: м
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' [join] '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: м
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' [end]. At each break choose whether to add a sign or leave it empty, then write each complete label.'
 - activity: null
   block: 1
   item: null
@@ -473,15 +557,93 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' for the gap. Copy the two whole labels. Finish the remaining written tags and greeting before choosing a chip on
-    the blue card in the Activities tab. After you choose, its feedback shows the complete shelf examples.'
+  text: ' for the gap. For the food card, the two dots cue the opening y-ee. Copy the two whole labels. Finish the remaining
+    written tags and greeting before choosing a chip on the blue card in the Activities tab. After you choose, its feedback
+    shows the complete shelf examples. This feedback is Check for the written task below.'
 - activity: null
   block: 2
   item: null
   role: narration
   step: s2
   tab: urok
-  text: 'Find the soft sign at the end of '
+  text: 'Use this printed greeting frame. '
+- activity: null
+  block: 2
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: Д
+- activity: null
+  block: 2
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: о
+- activity: null
+  block: 2
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: б
+- activity: null
+  block: 2
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: р
+- activity: null
+  block: 2
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: и
+- activity: null
+  block: 2
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: й
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' '
+- activity: null
+  block: 2
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: д
+- activity: null
+  block: 2
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: е
+- activity: null
+  block: 2
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: н
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' [gap]! Write only the missing last letter before you copy the complete greeting. Find the soft sign at the end of '
 - activity: null
   block: 2
   item: null

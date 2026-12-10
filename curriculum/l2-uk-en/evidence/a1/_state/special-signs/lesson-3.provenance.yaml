@@ -905,7 +905,7 @@ spans:
   text: а
 - activity: null
   block: 0
-  end: 227
+  end: 256
   is_key: null
   item: null
   option_origin: null
@@ -918,7 +918,199 @@ spans:
   start: 149
   step: s2
   tab: urok
-  text: ']. Card 3 shows a father with his child. Card 4 shows a mother with her child.'
+  text: ']. Card 3 shows a father with his child. Card 4 shows a mother with her child. Start the father’s tag with '
+- activity: null
+  block: 0
+  end: 257
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 11
+  start: 256
+  step: s2
+  tab: urok
+  text: т
+- activity: null
+  block: 0
+  end: 258
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 12
+  start: 257
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 0
+  end: 266
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 13
+  start: 258
+  step: s2
+  tab: urok
+  text: ' [join] '
+- activity: null
+  block: 0
+  end: 267
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 14
+  start: 266
+  step: s2
+  tab: urok
+  text: т
+- activity: null
+  block: 0
+  end: 268
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 15
+  start: 267
+  step: s2
+  tab: urok
+  text: о
+- activity: null
+  block: 0
+  end: 304
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 16
+  start: 268
+  step: s2
+  tab: urok
+  text: ' [end]. Start the mother’s tag with '
+- activity: null
+  block: 0
+  end: 305
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 17
+  start: 304
+  step: s2
+  tab: urok
+  text: м
+- activity: null
+  block: 0
+  end: 306
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 18
+  start: 305
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 0
+  end: 314
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 19
+  start: 306
+  step: s2
+  tab: urok
+  text: ' [join] '
+- activity: null
+  block: 0
+  end: 315
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 20
+  start: 314
+  step: s2
+  tab: urok
+  text: м
+- activity: null
+  block: 0
+  end: 316
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 21
+  start: 315
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 0
+  end: 417
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 22
+  start: 316
+  step: s2
+  tab: urok
+  text: ' [end]. At each break choose whether to add a sign or leave it empty, then write each complete label.'
 - activity: null
   block: 1
   end: 23
@@ -1209,7 +1401,7 @@ spans:
   text: е
 - activity: null
   block: 1
-  end: 316
+  end: 421
   is_key: null
   item: null
   option_origin: null
@@ -1222,8 +1414,9 @@ spans:
   start: 100
   step: s2
   tab: urok
-  text: ' for the gap. Copy the two whole labels. Finish the remaining written tags and greeting before choosing a chip on
-    the blue card in the Activities tab. After you choose, its feedback shows the complete shelf examples.'
+  text: ' for the gap. For the food card, the two dots cue the opening y-ee. Copy the two whole labels. Finish the remaining
+    written tags and greeting before choosing a chip on the blue card in the Activities tab. After you choose, its feedback
+    shows the complete shelf examples. This feedback is Check for the written task below.'
 - activity: null
   block: 2
   end: 33
@@ -1239,7 +1432,55 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Find the soft sign at the end of '
+  text: 'Use this printed greeting frame. '
+- activity: null
+  block: 2
+  end: 34
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 33
+  step: s2
+  tab: urok
+  text: Д
+- activity: null
+  block: 2
+  end: 35
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 2
+  start: 34
+  step: s2
+  tab: urok
+  text: о
+- activity: null
+  block: 2
+  end: 36
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 35
+  step: s2
+  tab: urok
+  text: б
 - activity: null
   block: 2
   end: 37
@@ -1249,16 +1490,48 @@ spans:
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
+  role: phonetics
   source: writer_prose
-  span: 1
-  start: 33
+  span: 4
+  start: 36
   step: s2
   tab: urok
-  text: день
+  text: р
 - activity: null
   block: 2
-  end: 210
+  end: 38
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 37
+  step: s2
+  tab: urok
+  text: и
+- activity: null
+  block: 2
+  end: 39
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 6
+  start: 38
+  step: s2
+  tab: urok
+  text: й
+- activity: null
+  block: 2
+  end: 40
   is_key: null
   item: null
   option_origin: null
@@ -1267,8 +1540,104 @@ spans:
   ref: null
   role: narration
   source: writer_prose
-  span: 2
-  start: 37
+  span: 7
+  start: 39
+  step: s2
+  tab: urok
+  text: ' '
+- activity: null
+  block: 2
+  end: 41
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 8
+  start: 40
+  step: s2
+  tab: urok
+  text: д
+- activity: null
+  block: 2
+  end: 42
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 9
+  start: 41
+  step: s2
+  tab: urok
+  text: е
+- activity: null
+  block: 2
+  end: 43
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 10
+  start: 42
+  step: s2
+  tab: urok
+  text: н
+- activity: null
+  block: 2
+  end: 158
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 11
+  start: 43
+  step: s2
+  tab: urok
+  text: ' [gap]! Write only the missing last letter before you copy the complete greeting. Find the soft sign at the end of '
+- activity: null
+  block: 2
+  end: 162
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 12
+  start: 158
+  step: s2
+  tab: urok
+  text: день
+- activity: null
+  block: 2
+  end: 335
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 13
+  start: 162
   step: s2
   tab: urok
   text: ' (day). The daytime greeting and the lynx model also end with that sign. Compare its position with the apostrophe

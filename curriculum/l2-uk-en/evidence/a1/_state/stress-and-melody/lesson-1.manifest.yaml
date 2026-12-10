@@ -8,16 +8,16 @@ inputs:
     sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
   gate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/lesson-1.gates.yaml
-    sha256: 686637d0522c70514619be137d91f42558ffcefc77a937ed57d9dc1b19adb7f9
+    sha256: 6838cdc2b13a4d5362398ce45041506ab8e0f10b09949a9ee177e5768905d467
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/lesson-1.learner-state.yaml
     sha256: ac57ce3676bbc3bf6b781c6f78095fb12ec2a5396a22144d991476ce0ad51956
   lesson:
     path: site/src/content/docs/a1/stress-and-melody/1.mdx
-    sha256: 235d38fe815e44339120c83c1153d4890662a0014002cbd2969f47d92325f765
+    sha256: 993538c5aa6e70bcec00f0f0ce793d92dd39f5a7a8de94fa32adf260a1cdd45b
   provenance:
     path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/lesson-1.provenance.yaml
-    sha256: 1de222a83d5c2482020c0c3fcaca18afc1964f7d88b19e7cd6bc1d64eed99b37
+    sha256: 1541372ea998f73449ceb3c5c2fd82a5f26ec5bc3064911e419e0237aedc873a
   slice:
     path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/lesson-1.inputs.886013e543a85563b19858c643d5d0da92977a7a99c51c161ea347af458261e8.yaml
     sha256: 886013e543a85563b19858c643d5d0da92977a7a99c51c161ea347af458261e8

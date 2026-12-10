@@ -38,7 +38,7 @@ level: a1
 manifest_schema: 2
 module_digest:
   path: curriculum/l2-uk-en/evidence/a1/_state/my-family/digest-upto-2.yaml
-  sha256: d7504bb0d02570a52ee716797e4f2a4e41cda12836ddb2bc6598ffda409bd7bc
+  sha256: cd9623a22ba6f8ebebdd4413e89087b67888f2d1b9d85a9202791ffdbae51e57
 previous_attempt: null
 recap: false
 review_eligible: true
@@ -46,4 +46,4 @@ slug: my-family
 upstream_lessons:
 - n: 1
   path: site/src/content/docs/a1/my-family/1.mdx
-  sha256: 365f6fa7200035f0d5270b740c7cf3d644e029598cf481f27e2d1b808f28f86f
+  sha256: 1b1dab8128ee55171882d205145ea59797d777f904e546a98ca68b50543d0ea6

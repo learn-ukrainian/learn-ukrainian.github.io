@@ -72,7 +72,7 @@ checks:
   details:
     open_questions: 0
     requirement_receipts: []
-    tokens: 575
+    tokens: 571
   status: passed
 - check: 8
   details:
