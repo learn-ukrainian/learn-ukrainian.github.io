@@ -212,7 +212,8 @@ from scripts.curriculum.learner_state.immersion import compute_lesson_immersion_
 from scripts.curriculum.learner_state.planned import PlannedStateError, planned_state
 from scripts.curriculum.resolver import codes as resolver_codes
 from scripts.curriculum.resolver import receipts
-from scripts.curriculum.resolver.inputs import ExpandedDocument, ResolverError
+from scripts.curriculum.resolver.inputs import Allowlist, ExpandedDocument, ResolverError
+from scripts.curriculum.resolver.narrow import FormIndex
 from scripts.curriculum.resolver.stream import load_allowlist, resolve
 from scripts.curriculum.resolver.tokenize import lookup_form, tokenize
 from scripts.curriculum.validate import codes as plan_codes
@@ -1027,6 +1028,7 @@ def assemble_expanded_document(
     adapt_letters: Set[str] | None = None,
     adapt_word_ids: Set[str] = frozenset(),
     known_letters: Set[str] | None = None,
+    allowlist: Allowlist | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Assemble lesson draft into expanded document and provenance structures.
 
@@ -1059,6 +1061,12 @@ def assemble_expanded_document(
     if planned_tasks and [step.get("id") for step in draft.get("steps", [])] != [step["id"] for step in lesson_entry["steps"]]:
         raise AssemblerError("recap_task_order", "draft must preserve approved recap step order")
     literacy = bool((lesson_entry.get("inventory", {}).get("phonetics") or {}).get("letters"))
+    # Any other A1 lesson reads a glyph against the resolver allowlist: its cumulative taught
+    # letters, and the learner-usable forms of the words this lesson may use.
+    taught_letters: frozenset[str] = frozenset()
+    allowed_words: FormIndex | None = None
+    if level == "a1" and allowlist is not None and not literacy:
+        taught_letters, allowed_words = allowlist.letters, FormIndex(allowlist)
     include_english = body_english_support_allowed(level, plan_arc_position(plan))
 
     words_by_id: dict[str, dict[str, Any]] = {}
@@ -1114,14 +1122,26 @@ def assemble_expanded_document(
         option_origin: str | None = None,
         is_key: bool | None = None,
     ) -> None:
-        if role == "quoted_term" and literacy:
+        if role == "quoted_term" and (literacy or allowed_words is not None):
             # A letter, its bracketed sound, or a capital/small pair is a
             # phonetics item. A multi-letter word keeps the ordinary word path.
+            # A lesson that teaches letters sends every glyph here, so Check 7
+            # names an untaught one. In any other A1 lesson a word the lesson
+            # may use keeps its word reading, a taught glyph is a letter, and
+            # an untaught glyph keeps the word path and its refusal.
             letter_tokens = tokenize(text)
             if letter_tokens and all(
                 token.kind == "cyrillic" and (
                     len(token.lookup) == 1
                     or (len(token.lookup) == 2 and token.lookup[0].casefold() == token.lookup[1].casefold())
+                )
+                and (
+                    literacy
+                    or (
+                        allowed_words is not None
+                        and token.lookup[0].casefold() in taught_letters
+                        and not allowed_words.candidates(token)
+                    )
                 )
                 for token in letter_tokens
             ):
@@ -2055,6 +2075,7 @@ def check_5_assembly(
     adapt_letters: Set[str] | None = None,
     adapt_word_ids: Set[str] = frozenset(),
     known_letters: Set[str] | None = None,
+    allowlist: Allowlist | None = None,
 ) -> CheckResult:
     """Check 5: Assemble draft to expanded document, validate schema and accent ban.
 
@@ -2073,7 +2094,7 @@ def check_5_assembly(
             draft, plan, pack, words_store, level, slug, lesson_n,
             repo_root=repo_root, ear_only_words=ear_only_words,
             adapt_letters=adapt_letters, adapt_word_ids=adapt_word_ids,
-            known_letters=known_letters,
+            known_letters=known_letters, allowlist=allowlist,
         )
     except AssemblerError as exc:
         return CheckResult(
@@ -3878,7 +3899,7 @@ def assemble_lesson(
     # Check 5: Assembly
     c5 = check_5_assembly(
         draft, plan, pack, words_store, level, slug, lesson_n, output_dir=state_dir, repo_root=root,
-        known_letters=allowlist.letters,
+        known_letters=allowlist.letters, allowlist=allowlist,
     )
     if not c5.passed:
         return {"ok": False, "failure": c5.to_dict()}
