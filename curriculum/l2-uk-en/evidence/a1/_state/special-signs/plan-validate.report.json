@@ -126,7 +126,7 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml": "3493b7d73b29a34dddb2e985c152f409f3ea1636964d6dd7ac42bb39bda436be",
     "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "2c8a17419826635776a86f566edd2e92eb54b8fa29b91b4066e21ab2fdffa17b",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "9fe89d1944b0efac46db477e3388e78e5c6cfc2df578027f90bc4f278e14a922",
-    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "34426af68d180481546cf73fa98722faddc64acda36fbe5801926f35a78ef562",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "12963f06746d1a87d08ab40fbbe97fd86a70d9c357bf52b7c8876fae8830f16a",
     "docs/epics/fresh-build-a1-arc.md": "6247ec792964a706b57060c6ed3987095862a9ee9f3c0c65057e3d0b619bf730",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "1c368d39cfb80f14c9f3ca1e0376066e955e15504de8f550bb74d33ceebe5742",
@@ -157,12 +157,6 @@
       "code": "title_quantities_not_parsed",
       "lesson": null,
       "message": "no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
-      "step": null
-    },
-    {
-      "code": "pending_promotion",
-      "lesson": null,
-      "message": "evidence_ref.sha256 is 624f7650aaa8acbb9f1acea3a5e5f0174be0269c0aae4930db7dcf7d8f808d26 and the provisional pack's sha256 is 2b44d584b0677fd8b71e02e1eb06d46fb11a25ab3dfa79fae9b84b414c8512fc; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
       "step": null
     },
     {
