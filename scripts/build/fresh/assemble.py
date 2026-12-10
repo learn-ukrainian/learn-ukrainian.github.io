@@ -374,12 +374,8 @@ STRING_KEY_ANSWER_TYPES = frozenset({"quiz", "multiple-choice", "select", "trans
 
 
 def string_key_answer(act_type: str, item: dict[str, Any]) -> str | None:
-    """The item's string `answer` when it is a key naming one of its choices, else None.
-
-    A fill-in form-choice answer is such a key too: its options print their record's stress, and
-    the FillIn component compares the chosen option to `answer` byte for byte.
-    """
-    if act_type not in STRING_KEY_ANSWER_TYPES and not (act_type == "fill-in" and item.get("mode") == "form-choice"):
+    """The item's string `answer` when it is a key naming one of its choices, else None."""
+    if act_type not in STRING_KEY_ANSWER_TYPES:
         return None
     answer = item.get("answer")
     choices = item.get("words") if act_type == "odd-one-out" else item.get("options")
@@ -2256,6 +2252,8 @@ def apply_choice_stress(
 
     The options are the resolved choices, and in `activities` the record-bound MatchUp sides and
     the fill-in form-choice options (each a learner form of its word record in `words_store`).
+    A form-choice `answer` unit prints exactly as its key option: the FillIn component compares
+    the chosen option to the answer byte for byte.
     """
     option_prints: dict[tuple[Any, Any, str], str] = {
         (activity, item, f"opt_{index}"): option.stressed_text
@@ -2263,6 +2261,7 @@ def apply_choice_stress(
         for index, option in enumerate(choice.options)
         if option.stressed_text
     }
+    answer_prints: dict[tuple[Any, Any, str], str] = {}
     words_by_id = {
         word["id"]: word for word in (words_store or {}).get("words", []) if isinstance(word, dict) and "id" in word
     }
@@ -2275,19 +2274,27 @@ def apply_choice_stress(
                     option_prints[(act.get("id"), None, block)] = stressed
         for item_idx, item in enumerate(act["items"] if isinstance(act.get("items"), list) else []):
             word = words_by_id.get(item["record"]) if isinstance(item, dict) and isinstance(item.get("record"), str) else None
-            if word is None:
+            options = form_choice_options(item)
+            if word is None or not options:
                 continue
-            for block, text in form_choice_options(item):
+            for block, text in options:
                 if stressed := learner_form_stress(word, text):
                     option_prints[(act.get("id"), item_idx, block)] = stressed
+            if isinstance(answer := item.get("answer"), str):
+                answer_prints[(act.get("id"), item_idx, "answer")] = learner_form_stress(word, answer) or answer
     for unit in stressed_doc["units"]:
-        if unit.get("activity") is None or unit.get("role") != "item_option":
+        if unit.get("activity") is None:
             continue
         location = (unit.get("activity"), unit.get("item"), unit.get("block"))
-        if option_text := option_prints.get(location):
+        if unit.get("role") == "item_option" and (option_text := option_prints.get(location)):
             if strip_accents(option_text) != unit["text"]:
                 raise AssemblerError("stress_surface_mismatch", "stress must preserve the option's characters", "engine")
             unit["text"] = option_text
+        elif unit.get("role") == "item_answer" and (answer_text := answer_prints.get(location)) is not None:
+            # The resolver may have stressed the answer on its own; the key option's print wins.
+            if strip_accents(answer_text) != strip_accents(unit["text"]):
+                raise AssemblerError("stress_surface_mismatch", "stress must preserve the answer's characters", "engine")
+            unit["text"] = answer_text
 
 
 def write_stressed_document(stressed_doc: dict[str, Any], output_dir: Path, lesson_n: int) -> Path:
@@ -3028,8 +3035,8 @@ def apply_stress_to_activities(
     consumed, keyed by unit index. Intentionally unmarked fields also update their units
     in the stressed document so provenance can verify the exact learner-facing text.
     `activity_types` maps activity id to its plan type; on a
-    string-key choice type (STRING_KEY_ANSWER_TYPES, and fill-in form-choice items) the `answer`
-    key is rewritten to the rendered text of the option it names instead of being stressed on its own.
+    string-key choice type (STRING_KEY_ANSWER_TYPES) the `answer` key is rewritten to the
+    rendered text of the option it names instead of being stressed on its own.
     """
     activity_types = activity_types or {}
     stressed_units = stressed_doc.get("units", [])
