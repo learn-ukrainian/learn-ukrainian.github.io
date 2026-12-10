@@ -116,24 +116,39 @@ def _english(value: object) -> TypeGuard[str]:
     )
 
 
+def _verified_stress(form: dict) -> str | None:
+    """A word-store form's stressed print, or None when its stress is unverified."""
+    stressed = form.get("stressed")
+    return stressed if isinstance(stressed, str) and form.get("stress_source") not in (None, "pending") else None
+
+
+def _single_stress(forms: Iterable[dict]) -> str | None:
+    stresses = {value for form in forms if (value := _verified_stress(form))}
+    return next(iter(stresses)) if len(stresses) == 1 else None
+
+
 def _word_form(record: dict, tags: str | None) -> tuple[str, str | None]:
-    candidates = {
-        (
-            form["form"],
-            form["stressed"]
-            if isinstance(form.get("stressed"), str) and form.get("stress_source") not in (None, "pending")
-            else None,
-        )
+    matching = [
+        form
         for form in record.get("forms") or []
         if form.get("learner") is True
         and isinstance(form.get("form"), str)
         and (form.get("tags") == tags if tags else form["form"] == record.get("lemma"))
-    }
-    texts = {form for form, _ in candidates}
+    ]
+    texts = {form["form"] for form in matching}
     if len(texts) != 1 or not next(iter(texts)):
         raise ChoiceError("choice_word_form_unavailable")
-    stresses = {value for _, value in candidates if value}
-    return next(iter(texts)), next(iter(stresses)) if len(stresses) == 1 else None
+    return next(iter(texts)), _single_stress(matching)
+
+
+def learner_form_stress(record: dict, text: str) -> str | None:
+    """The verified stress of `text` as one of the record's learner forms, as a bound choice prints it.
+
+    None when no learner form spells `text`, or its matching forms carry no verified stress or more than one.
+    """
+    return _single_stress(
+        form for form in record.get("forms") or [] if form.get("learner") is True and form.get("form") == text
+    )
 
 
 def _image_media(record: dict) -> dict:
