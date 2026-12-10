@@ -149,6 +149,8 @@ def _make_answers_meaningful(instance) -> None:
     for row in instance.get("items", []):
         if not isinstance(row, dict):
             continue
+        if instance.get("type") == "translate" and "answer" not in row and not row.get("options"):
+            row["options"] = [{"text": "SENT0_option", "correct": True}]
         # A text `answer` must name one of the choices to be meaningful.
         for choices in ("words", "options"):
             if "answer" in row and isinstance(row.get(choices), list):
