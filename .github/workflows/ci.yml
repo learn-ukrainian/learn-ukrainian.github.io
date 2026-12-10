@@ -321,7 +321,7 @@ jobs:
           tar --null -T "$RUNNER_TEMP/hydrated-files" -cvf "$RUNNER_TEMP/hydrated-release-assets/hydrated-release-assets.tar"
       # Only main writes entries shared across refs.
       - name: Save the complete release asset cache
-        if: github.event_name == 'pull_request' && steps.release-asset-cache.outputs.cache-hit != 'true'
+        if: github.ref == 'refs/heads/main' && steps.release-asset-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/hydrated-release-assets/hydrated-release-assets.tar
@@ -572,7 +572,6 @@ jobs:
           FRONTEND_BUILD_RECORD: ${{ runner.temp }}/frontend-build/record.json
         run: |
           set -euo pipefail
-          mv src/data/lexicon-manifest.json "$RUNNER_TEMP/forced-miss-manifest.json"
           # Isolate all hydrate subprocesses from the network and run as the runner user.
           if ! sudo -n /usr/bin/unshare --net -- /usr/bin/setpriv \
             --reuid "$(id -u)" --regid "$(id -g)" --init-groups --no-new-privs \
