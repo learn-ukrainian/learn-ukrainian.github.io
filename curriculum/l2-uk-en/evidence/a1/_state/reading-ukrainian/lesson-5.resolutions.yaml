@@ -1,6 +1,6 @@
 inputs:
   allowlist_sha256: 05986544031a5f59afcf965e55d4e9e189f59228e23dc47d61ed696d6d9de077
-  expanded_sha256: 76205519b670dab9984f9291e130b24d7297008d026fa9aceb758c05ddb0acbe
+  expanded_sha256: 07d8ee034b12c1091d13aa135a0b53be9d7fc108a37ec26db9f73f4eab33d58d
   trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
   words_lock: 3782812e5df1fa5d8469a4860d24479f86b6da431fc264c9a7e5dde16b253ea1
@@ -16,7 +16,7 @@ tokens:
   provenance: deterministic
   selected: null
   surface: skipped
-  token: Start
+  token: Look
   unit:
     activity: null
     block: 0
@@ -25,11 +25,11 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 6
+  offset: 5
   provenance: deterministic
   selected: null
   surface: skipped
-  token: with
+  token: at
   unit:
     activity: null
     block: 0
@@ -38,7 +38,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 11
+  offset: 8
   provenance: deterministic
   selected: null
   surface: skipped
@@ -51,11 +51,11 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 15
+  offset: 12
   provenance: deterministic
   selected: null
   surface: skipped
-  token: three
+  token: letter
   unit:
     activity: null
     block: 0
@@ -64,20 +64,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 21
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: printed
-  unit:
-    activity: null
-    block: 0
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 29
+  offset: 19
   provenance: deterministic
   selected: null
   surface: skipped
@@ -90,7 +77,20 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 36
+  offset: 25
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: below
+  unit:
+    activity: null
+    block: 0
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 32
   provenance: deterministic
   selected: null
   surface: skipped
@@ -103,7 +103,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 42
+  offset: 38
   provenance: deterministic
   selected: null
   surface: skipped
@@ -116,7 +116,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 45
+  offset: 41
   provenance: deterministic
   selected: null
   surface: skipped
@@ -129,7 +129,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 47
+  offset: 43
   provenance: deterministic
   selected: null
   surface: skipped
@@ -142,7 +142,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 55
+  offset: 51
   provenance: deterministic
   selected: null
   surface: skipped
@@ -155,7 +155,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 59
+  offset: 55
   provenance: deterministic
   selected: null
   surface: skipped
@@ -168,7 +168,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 64
+  offset: 60
   provenance: deterministic
   selected: null
   surface: skipped
@@ -181,7 +181,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 68
+  offset: 64
   provenance: deterministic
   selected: null
   surface: skipped
@@ -194,7 +194,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 74
+  offset: 70
   provenance: deterministic
   selected: null
   surface: skipped
@@ -207,7 +207,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 80
+  offset: 76
   provenance: deterministic
   selected: null
   surface: skipped
@@ -220,7 +220,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 83
+  offset: 79
   provenance: deterministic
   selected: null
   surface: skipped
@@ -233,11 +233,50 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 87
+  offset: 83
   provenance: deterministic
   selected: null
   surface: skipped
   token: listen
+  unit:
+    activity: null
+    block: 0
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 90
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: to
+  unit:
+    activity: null
+    block: 0
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 93
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: each
+  unit:
+    activity: null
+    block: 0
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 98
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: example
   unit:
     activity: null
     block: 0
@@ -3040,32 +3079,6 @@ tokens:
   provenance: deterministic
   selected: null
   surface: skipped
-  token: the
-  unit:
-    activity: null
-    block: 2
-    item: null
-    step: s2
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 25
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: part
-  unit:
-    activity: null
-    block: 2
-    item: null
-    step: s2
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 30
-  provenance: deterministic
-  selected: null
-  surface: skipped
   token: up
   unit:
     activity: null
@@ -3075,7 +3088,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 33
+  offset: 24
   provenance: deterministic
   selected: null
   surface: skipped
@@ -3088,11 +3101,24 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 36
+  offset: 27
   provenance: deterministic
   selected: null
   surface: skipped
-  token: that
+  token: and
+  unit:
+    activity: null
+    block: 2
+    item: null
+    step: s2
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 31
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: including
   unit:
     activity: null
     block: 2
@@ -3105,7 +3131,7 @@ tokens:
   provenance: deterministic
   selected: null
   surface: skipped
-  token: letter
+  token: that
   unit:
     activity: null
     block: 2
@@ -3114,11 +3140,11 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 49
+  offset: 46
   provenance: deterministic
   selected: null
   surface: skipped
-  token: then
+  token: letter
   unit:
     activity: null
     block: 2
@@ -3131,7 +3157,7 @@ tokens:
   provenance: deterministic
   selected: null
   surface: skipped
-  token: the
+  token: then
   unit:
     activity: null
     block: 2
@@ -3140,11 +3166,11 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 58
+  offset: 59
   provenance: deterministic
   selected: null
   surface: skipped
-  token: last
+  token: the
   unit:
     activity: null
     block: 2
@@ -3157,6 +3183,19 @@ tokens:
   provenance: deterministic
   selected: null
   surface: skipped
+  token: last
+  unit:
+    activity: null
+    block: 2
+    item: null
+    step: s2
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 68
+  provenance: deterministic
+  selected: null
+  surface: skipped
   token: two
   unit:
     activity: null
@@ -3166,7 +3205,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 67
+  offset: 72
   provenance: deterministic
   selected: null
   surface: skipped
@@ -3179,7 +3218,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 76
+  offset: 81
   provenance: deterministic
   selected: null
   surface: skipped
@@ -3192,7 +3231,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 82
+  offset: 87
   provenance: deterministic
   selected: null
   surface: skipped
@@ -3205,7 +3244,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 86
+  offset: 91
   provenance: deterministic
   selected: null
   surface: skipped
@@ -3218,7 +3257,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 90
+  offset: 95
   provenance: deterministic
   selected: null
   surface: skipped

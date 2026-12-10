@@ -268,8 +268,8 @@ level: a1
 slug: reading-ukrainian
 sources:
 - lesson: 1
-  mdx_sha256: 148f8e0c6252cf7ab91522c761855bc452f27e96c0be8046173cf1ec69fa0ea7
+  mdx_sha256: a0418d1bc26b5a36fd73f15479b3e9652ede5726f52e79967b49e95028b25118
   observed_sha256: 38f6c581c5b0f09984e2272dea631b1aa31c3bd2af8f331a92648fa2f4b09b97
-  provenance_sha256: 3f5d2f37db26c5b1887b0dd9cebfc4daa8edca20ecc1b900d7931577b7743811
-  resolutions_sha256: 6911dcfe70056fecb53fddcbce35c497b3cab676d3ec5c4d3bebbf1d305a0f2c
+  provenance_sha256: 515714d31bebff6a56b351aa3f02ff447ff17d4bc596752612a314c86b1f803b
+  resolutions_sha256: 129144151c40fae99de2d893ebd8a1ecbb79174be4d8f73db72db8580b717ac5
 up_to: 2

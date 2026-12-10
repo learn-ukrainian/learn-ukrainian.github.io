@@ -228,7 +228,21 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: '. There is one vowel, so read the whole label in one beat. Now find both vowels in '
+  text: '. Find '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: і
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: '. It is the only vowel, so read the whole label in one beat. Now find both vowels in '
 - activity: null
   block: 0
   item: null

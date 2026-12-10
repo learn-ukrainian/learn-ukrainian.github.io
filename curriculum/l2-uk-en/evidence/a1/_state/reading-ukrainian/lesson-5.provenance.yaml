@@ -191,7 +191,7 @@ provenance_schema: 1
 spans:
 - activity: null
   block: 0
-  end: 94
+  end: 106
   is_key: null
   item: null
   option_origin: null
@@ -204,7 +204,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Start with the three printed pairs. Point to a capital and then its small shape as you listen.
+  text: Look at the letter pairs below. Point to a capital and then its small shape as you listen to each example.
 - activity: null
   block: video_lead_1
   end: 19
@@ -739,7 +739,7 @@ spans:
   text: ж
 - activity: null
   block: 2
-  end: 167
+  end: 172
   is_key: null
   item: null
   option_origin: null
@@ -752,7 +752,7 @@ spans:
   start: 71
   step: s2
   tab: urok
-  text: ' in the middle. Read the part up to that letter, then the last two letters. Blend the two parts.'
+  text: ' in the middle. Read up to and including that letter, then the last two letters. Blend the two parts.'
 - activity: null
   block: video_lead_3
   end: 70

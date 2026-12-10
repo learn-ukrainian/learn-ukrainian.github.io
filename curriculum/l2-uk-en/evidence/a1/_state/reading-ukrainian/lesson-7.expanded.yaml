@@ -24,7 +24,8 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: . Find the short curved mark at the top. The model gives the letter name and an example. Echo the sound from the example.
+  text: . Find the short curved mark at the top. Say the quick consonant you hear at the beginning of “yes.” Keep that sound
+    brief when you meet this letter at the end of a word. You can play the recording and echo its example.
 - activity: null
   block: video_lead_2
   item: null
@@ -59,8 +60,8 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: . Find the rounded part at the left of the tall stroke. The model gives the letter name and an example. Echo the sound
-    from the example.
+  text: . Find the rounded part at the left of the tall stroke. At the beginning of a word, say the y in “yes” followed by
+    an open ah vowel. Say the two sounds in one beat. You can play the recording and echo its example.
 - activity: null
   block: video_lead_4
   item: null
@@ -152,8 +153,8 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' is its first letter. At the start of that name, it gives a sound like the y in “yes,” then a vowel like oo. Compare
-    that first letter with the small '
+  text: ' is its first letter. At the start of that name, it gives a sound like the y in “yes,” then a vowel like oo. When
+    you reach the backpack label below, compare that first letter with the small '
 - activity: null
   block: 7
   item: null
@@ -167,8 +168,8 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' in the complete backpack label on this page. In the backpack word, it follows a consonant. Read the consonant softly
-    and follow it with the oo vowel.'
+  text: ' in the complete backpack label on this page. In the backpack word, it follows a consonant. Raise the middle of your
+    tongue toward the roof of your mouth as you say that consonant. Then say the oo vowel.'
 - activity: null
   block: 0
   item: null
@@ -344,7 +345,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: 'The first notebook label is '
+  text: 'For the writing exercise in Activities, read '
 - activity: null
   block: video_lead_6
   item: null
@@ -358,14 +359,14 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: . Read the model once before covering it.
+  text: ' here first. Then cover it and write it from memory.'
 - activity: null
   block: video_lead_7
   item: null
   role: narration
   step: s2
   tab: urok
-  text: 'The second notebook label is '
+  text: 'For the writing exercise in Activities, read '
 - activity: null
   block: video_lead_7
   item: null
@@ -379,7 +380,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: . Use the print to compare your writing.
+  text: ' here first. Then cover it and write it from memory.'
 - activity: null
   block: bilingual_9_0
   item: null

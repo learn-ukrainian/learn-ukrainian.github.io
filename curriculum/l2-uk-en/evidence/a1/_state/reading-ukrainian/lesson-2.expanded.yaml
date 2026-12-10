@@ -31,7 +31,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' and tap once. In the next step you can hear the whole word before you try saying it.'
+  text: ' and tap once. Later in the lesson, you can hear the whole word before you try saying it.'
 - activity: null
   block: 1
   item: null
@@ -695,8 +695,8 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: . Trace each printed shape with your finger. In rows 4 and 5, find the corresponding capital in the same bank. Play
-    any matching model if helpful. Open Check after each try to compare the shape.
+  text: . Trace each printed shape with your finger. In rows 4 and 5, find the small form of the matching capital. Play any
+    matching model if helpful. Open Check after each try to compare the shape.
 - activity: a2
   block: prompt
   item: null
@@ -1290,7 +1290,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Cover the worked model. For each printed label, find the vowels and tap them in order. Choose how many beats you tapped.
+  text: For each printed label, find the vowels and tap them in order. Choose how many beats you tapped.
 - activity: a5
   block: prompt
   item: 0

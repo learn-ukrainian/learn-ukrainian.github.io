@@ -226,7 +226,7 @@ spans:
   text: У у
 - activity: null
   block: video_lead_1
-  end: 202
+  end: 245
   is_key: null
   item: null
   option_origin: null
@@ -239,8 +239,8 @@ spans:
   start: 27
   step: s1
   tab: urok
-  text: . The recording gives the letter name and an example word. Echo the example’s first sound. The capital and small shape
-    both dip into a tail. Trace each pair after the example.
+  text: . The recording gives the letter name and an example word. Echo the example’s first sound. The capital has two arms
+    above a descending stroke. The small letter extends below the line. Trace each pair after the example.
 - activity: null
   block: video_lead_2
   end: 33
@@ -934,7 +934,7 @@ spans:
   text: В в
 - activity: a0
   block: instruction
-  end: 188
+  end: 207
   is_key: null
   item: null
   option_origin: null
@@ -947,8 +947,8 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Read the worked hand and coffee labels just above. Cover the hand model and say it in row 1. Cover the coffee model
-    and say it in row 2. Compare your two responses with the printed models.
+  text: Read the hand and coffee labels in these two rows. Look away from each row and say its label from memory. Then read
+    the same row aloud. You can replay the word recordings in the lesson to compare the sounds.
 - activity: a0
   block: prompt
   end: 49
@@ -1177,7 +1177,7 @@ spans:
   text: у
 - activity: a3
   block: instruction
-  end: 173
+  end: 197
   is_key: null
   item: null
   option_origin: null
@@ -1190,8 +1190,8 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Read each English picture card and its printed label ending. Choose the starting letter that gives the whole label.
-    You can look back at the worked labels on the Lesson tab.
+  text: Read each English picture card and its printed label ending. Choose the capital of its first letter. The feedback
+    shows the complete label. You can look back at the worked labels on the Lesson tab.
 - activity: a3
   block: prompt
   end: 55
@@ -1660,7 +1660,7 @@ spans:
     shapes. The recording is optional.
 - activity: a4
   block: prompt
-  end: 64
+  end: 90
   is_key: null
   item: null
   option_origin: null
@@ -1673,7 +1673,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Compare the two shapes and trace the part that tells them apart.
+  text: Compare the capital and the small letter on each row. Trace the part the two shapes share.
 - activity: a4
   block: opt_0
   end: 3

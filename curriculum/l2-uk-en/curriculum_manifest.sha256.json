@@ -14130,11 +14130,11 @@
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/1.mdx",
-      "sha256": "148f8e0c6252cf7ab91522c761855bc452f27e96c0be8046173cf1ec69fa0ea7"
+      "sha256": "a0418d1bc26b5a36fd73f15479b3e9652ede5726f52e79967b49e95028b25118"
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/2.mdx",
-      "sha256": "c0809f4072c534584c0aeee4f888e30e602d1529f35ef397566b4c6fcb4a87ed"
+      "sha256": "cd9d1bd8fba35bea2f1a6adada70697171038a1c7f8adf644907adbb4cc3c3e6"
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/3.mdx",
@@ -14142,11 +14142,11 @@
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/4.mdx",
-      "sha256": "a1cb68d060853cdf74e2b228336e8ea30404af1a3f1a1281e08aa3f11371621e"
+      "sha256": "63adfa84d9ffa5ee40e3236cb191aaf85ea228da8ff1ef7fa6d02a5241a84339"
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/5.mdx",
-      "sha256": "50453911a584161f8a2af78bbd48c49812b1acaad5c5a9477802f06088bb3a04"
+      "sha256": "6e4820e99a33a68f9b6ce5dbfd16f3867a0bc21fbc47d3f54cc2213eb4025fcc"
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/6.mdx",
@@ -14154,7 +14154,11 @@
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/7.mdx",
-      "sha256": "79bc75dcf6ea388882d15b09c8a952ad35353838850150f358d2c9d7080c23cc"
+      "sha256": "68c493e473560bbb54fb13d2fbe666792c857b864fedffb986ebeaf2d1001028"
+    },
+    {
+      "path": "site/src/content/docs/a1/reading-ukrainian/8.mdx",
+      "sha256": "520445eedce4fc53e07e36f746ddd573f20176420f6d4f440dd314b450165673"
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/index.mdx",

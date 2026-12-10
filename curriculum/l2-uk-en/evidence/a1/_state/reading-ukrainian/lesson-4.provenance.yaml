@@ -730,7 +730,7 @@ spans:
   text: хліб (bread)
 - activity: null
   block: 0
-  end: 119
+  end: 43
   is_key: null
   item: null
   option_origin: null
@@ -743,26 +743,26 @@ spans:
   start: 36
   step: s2
   tab: urok
-  text: '. There is one vowel, so read the whole label in one beat. Now find both vowels in '
+  text: '. Find '
 - activity: null
   block: 0
-  end: 133
+  end: 44
   is_key: null
   item: null
   option_origin: null
-  record_kind: word
+  record_kind: null
   record_side: null
-  ref: W-151
-  role: gloss_ref
-  source: record
+  ref: null
+  role: phonetics
+  source: writer_prose
   span: 3
-  start: 119
+  start: 43
   step: s2
   tab: urok
-  text: ка́ва (coffee)
+  text: і
 - activity: null
   block: 0
-  end: 288
+  end: 129
   is_key: null
   item: null
   option_origin: null
@@ -772,7 +772,39 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 133
+  start: 44
+  step: s2
+  tab: urok
+  text: '. It is the only vowel, so read the whole label in one beat. Now find both vowels in '
+- activity: null
+  block: 0
+  end: 143
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-151
+  role: gloss_ref
+  source: record
+  span: 5
+  start: 129
+  step: s2
+  tab: urok
+  text: ка́ва (coffee)
+- activity: null
+  block: 0
+  end: 298
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 6
+  start: 143
   step: s2
   tab: urok
   text: . Read the first two letters together, then the last two. Say the two parts smoothly as one word. Read the models
