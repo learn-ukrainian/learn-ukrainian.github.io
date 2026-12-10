@@ -137,7 +137,7 @@ Near-cap and open-circuit buckets receive no automatic work.
 | codex | true |
 | cursor | false |
 | gemini | false |
-| grok | false |
+| grok | true |
 <!-- fleet-roster-projection:end formal_review_eligible -->
 
 Practical seats @ **high** — not Sol on routine PRs:
