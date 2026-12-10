@@ -639,88 +639,112 @@ workbook:
     instruction: Оберіть природний український варіант.
     items:
       - source: "If I had more time, I would rewrite the report."
-        answer: "Якби я мав більше часу, я переписав би звіт."
-        alternatives:
-          - "Якби я мав більше часу, я переписав би звіт."
-          - "Якщо я мав би більше часу, я перепишу звіт."
-          - "Після часу я зробив переписування звіту."
+        options:
+          - text: "Якби я мав більше часу, я перечитав би звіт."
+            correct: false
+          - text: "Якби я мав більше часу, я переписав би звіт."
+            correct: true
+          - text: "Якщо матиму більше часу, перепишу звіт."
+            correct: false
         explanation: "Нереальна умова: якби + минулий час + би."
       - source: "If the team agrees, we will update the instruction."
-        answer: "Якщо команда погодиться, ми оновимо інструкцію."
-        alternatives:
-          - "Якщо команда погодиться, ми оновимо інструкцію."
-          - "Якби команда погодиться, ми оновимо інструкцію."
-          - "Якщо команда погодилася б, ми оновили б інструкцію."
+        options:
+          - text: "Якщо команда погодиться, ми оновимо інструкцію."
+            correct: true
+          - text: "Якщо команда погодиться, ми перечитаємо інструкцію."
+            correct: false
+          - text: "Якщо команда не погодиться, ми оновимо інструкцію."
+            correct: false
         explanation: "Реальна майбутня умова."
       - source: "Open the file, please."
-        answer: "Відкрийте файл, будь ласка."
-        alternatives:
-          - "Відкрийте файл, будь ласка."
-          - "Відкривайте файл, будь ласка."
-          - "Файл відкрито мною."
+        options:
+          - text: "Закрийте файл, будь ласка."
+            correct: false
+          - text: "Перевірте файл, будь ласка."
+            correct: false
+          - text: "Відкрийте файл, будь ласка."
+            correct: true
         explanation: "Конкретне ввічливе прохання."
       - source: "Do not open suspicious files."
-        answer: "Не відкривайте підозрілі файли."
-        alternatives:
-          - "Не відкривайте підозрілі файли."
-          - "Не відкрийте підозрілі файли."
-          - "Не відкриття підозрілих файлів."
+        options:
+          - text: "Не видаляйте підозрілі файли."
+            correct: false
+          - text: "Не відкривайте підозрілі файли."
+            correct: true
+          - text: "Не завантажуйте підозрілі файли."
+            correct: false
         explanation: "Стандартна заборона."
       - source: "Let him check the data again."
-        answer: "Нехай він перевірить дані ще раз."
-        alternatives:
-          - "Нехай він перевірить дані ще раз."
-          - "Якби він перевірить дані ще раз."
-          - "Після його перевірити дані."
+        options:
+          - text: "Нехай він перевірить дані ще раз."
+            correct: true
+          - text: "Нехай він оновить дані ще раз."
+            correct: false
+          - text: "Перевірте дані ще раз."
+            correct: false
         explanation: "Нехай + третя особа."
       - source: "I cannot sleep today."
-        answer: "Мені сьогодні не спиться."
-        alternatives:
-          - "Мені сьогодні не спиться."
-          - "Я сьогодні не сплюся."
-          - "Мене сьогодні не спиться."
+        options:
+          - text: "Мені сьогодні не працюється."
+            correct: false
+          - text: "Мені сьогодні не спалося."
+            correct: false
+          - text: "Мені сьогодні не спиться."
+            correct: true
         explanation: "Безособова конструкція з давальним."
       - source: "The application has been accepted."
-        answer: "Заявку прийнято."
-        alternatives:
-          - "Заявку прийнято."
-          - "Заявка прийняла."
-          - "Заявка читалася мною."
+        options:
+          - text: "Заявку ще розглядають."
+            correct: false
+          - text: "Заявку прийнято."
+            correct: true
+          - text: "Заявку надіслано."
+            correct: false
         explanation: "Форма на -но/-то природна для результату."
       - source: "The tickets are sold online."
-        answer: "Квитки продаються онлайн."
-        alternatives:
-          - "Квитки продаються онлайн."
-          - "Квитки продано онлайн щодня."
-          - "Квитки продаж онлайн."
+        options:
+          - text: "Квитки продаються онлайн."
+            correct: true
+          - text: "Квитки вже продано онлайн."
+            correct: false
+          - text: "Квитки замовляють телефоном."
+            correct: false
         explanation: "Пасивноподібне -ся для способу продажу."
       - source: "After the discussion, we made a decision."
-        answer: "Після обговорення ми ухвалили рішення."
-        alternatives:
-          - "Після обговорення ми ухвалили рішення."
-          - "Після обговорити ми ухвалили рішення."
-          - "Ми зробили обговорення і рішення."
+        options:
+          - text: "До обговорення ми ухвалили рішення."
+            correct: false
+          - text: "Після обговорення ми відклали рішення."
+            correct: false
+          - text: "Після обговорення ми ухвалили рішення."
+            correct: true
         explanation: "Після потребує іменника."
       - source: "Reread the paragraph."
-        answer: "Перечитайте абзац."
-        alternatives:
-          - "Перечитайте абзац."
-          - "Дочитайте абзац ще раз."
-          - "Перевантажте абзац."
+        options:
+          - text: "Пропустіть абзац."
+            correct: false
+          - text: "Перечитайте абзац."
+            correct: true
+          - text: "Дочитайте абзац."
+            correct: false
         explanation: "Перечитати = прочитати ще раз."
       - source: "Do not overload the schedule."
-        answer: "Не перевантажуйте графік."
-        alternatives:
-          - "Не перевантажуйте графік."
-          - "Не перечитайте графік."
-          - "Не знебарвіть графік."
+        options:
+          - text: "Не перевантажуйте графік."
+            correct: true
+          - text: "Не змінюйте графік."
+            correct: false
+          - text: "Не скорочуйте графік."
+            correct: false
         explanation: "Перевантажити = надто завантажити."
       - source: "Distribute the announcement in the chat."
-        answer: "Розповсюдьте оголошення в чаті."
-        alternatives:
-          - "Розповсюдьте оголошення в чаті."
-          - "Повсюдьте оголошення в чаті."
-          - "Роз-повсюдьте оголошення механічно."
+        options:
+          - text: "Перечитайте оголошення в чаті."
+            correct: false
+          - text: "Видаліть оголошення з чату."
+            correct: false
+          - text: "Розповсюдьте оголошення в чаті."
+            correct: true
         explanation: "Усталене дієслово - розповсюдити."
   - id: wb-7
     type: error-correction
