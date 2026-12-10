@@ -200,8 +200,8 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: . Notice where your lips or tongue make contact. Add one of the open sounds after a consonant to start a beat. Place
-    the capital and small shape together before you copy them.
+  text: . For the first consonant from the earlier lesson, bring your lips together and hum. Add one of the open sounds after
+    a consonant to start a beat. Place the capital and small shape together before you copy them.
 - activity: null
   block: 0
   item: null
@@ -904,7 +904,8 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: '. Point to the sound you hear if you play a clip. For print practice, use these same capitals in row order: '
+  text: '. If you play a clip, match its first sound to one of these printed capitals. For print practice, use these same
+    capitals in row order: '
 - activity: a5
   block: instruction
   item: null

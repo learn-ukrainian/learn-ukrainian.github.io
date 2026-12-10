@@ -771,7 +771,8 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: '. Point to the sound you hear if you play a clip. For print practice, use these same capitals in row order: '
+  text: '. If you play a clip, match its first sound to one of these printed capitals. For print practice, use these same
+    capitals in row order: '
 - activity: a4
   block: instruction
   item: null
@@ -1023,7 +1024,7 @@ units:
   role: item_prompt
   step: null
   tab: vpravy
-  text: A picture shows a carton of milk. Choose the order label.
+  text: A picture shows a carton of milk. Choose its label.
 - activity: a5
   block: opt_0
   item: 3

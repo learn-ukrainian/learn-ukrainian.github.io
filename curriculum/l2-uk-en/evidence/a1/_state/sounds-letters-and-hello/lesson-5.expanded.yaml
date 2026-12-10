@@ -67,8 +67,8 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: The four word clips in the workbook bring back labels you can already read. Echo a whole word before looking at its
-    printed model. Say it again after Check.
+  text: In Activities, the last four clips bring back words from earlier letter lessons. Echo a whole word before looking
+    at its printed model. Say it again after Check.
 - activity: a1
   block: instruction
   item: null
@@ -170,8 +170,8 @@ units:
   step: null
   tab: vpravy
   text: Try both voices at the same desk. In row 1 meet an evening classmate. In row 2 politely ask their name. In row 3,
-    switch voices, echo the reply opening and add your name. In rows 4 and 5, be the first speaker again. Say the greeting
-    and ask the question before replaying either model. You can record both voices on your device.
+    switch voices, echo the reply opening and add your name. In rows 4 and 5, be the first speaker again. Say the evening
+    greeting and ask the question before replaying either model. You can record both voices on your device.
 - activity: a4
   block: prompt
   item: null
@@ -206,7 +206,7 @@ units:
   role: item_prompt
   step: null
   tab: vpravy
-  text: Compare the first turn when you open the exchange.
+  text: Compare your evening greeting as the person who starts the exchange.
 - activity: a4
   block: opt_4
   item: null
@@ -256,8 +256,8 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Play the word in each numbered row. Echo the whole word and try writing it on paper. Then open Check to compare the
-    printed model. Say it again from the print.
+  text: Play the word in each numbered row and echo it. Then open Check to compare the printed model. Say it again from the
+    print.
 - activity: a6
   block: prompt
   item: null

@@ -718,7 +718,7 @@ spans:
   text: л
 - activity: null
   block: 6
-  end: 275
+  end: 311
   is_key: null
   item: null
   option_origin: null
@@ -731,8 +731,8 @@ spans:
   start: 100
   step: s1
   tab: urok
-  text: . Notice where your lips or tongue make contact. Add one of the open sounds after a consonant to start a beat. Place
-    the capital and small shape together before you copy them.
+  text: . For the first consonant from the earlier lesson, bring your lips together and hum. Add one of the open sounds after
+    a consonant to start a beat. Place the capital and small shape together before you copy them.
 - activity: null
   block: 0
   end: 160
@@ -2322,7 +2322,7 @@ spans:
   text: Л
 - activity: a5
   block: instruction
-  end: 138
+  end: 166
   is_key: null
   item: null
   option_origin: null
@@ -2335,10 +2335,11 @@ spans:
   start: 30
   step: null
   tab: vpravy
-  text: '. Point to the sound you hear if you play a clip. For print practice, use these same capitals in row order: '
+  text: '. If you play a clip, match its first sound to one of these printed capitals. For print practice, use these same
+    capitals in row order: '
 - activity: a5
   block: instruction
-  end: 139
+  end: 167
   is_key: null
   item: null
   option_origin: null
@@ -2348,13 +2349,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 7
-  start: 138
+  start: 166
   step: null
   tab: vpravy
   text: К
 - activity: a5
   block: instruction
-  end: 141
+  end: 169
   is_key: null
   item: null
   option_origin: null
@@ -2364,13 +2365,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 8
-  start: 139
+  start: 167
   step: null
   tab: vpravy
   text: ', '
 - activity: a5
   block: instruction
-  end: 142
+  end: 170
   is_key: null
   item: null
   option_origin: null
@@ -2380,13 +2381,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 9
-  start: 141
+  start: 169
   step: null
   tab: vpravy
   text: Т
 - activity: a5
   block: instruction
-  end: 144
+  end: 172
   is_key: null
   item: null
   option_origin: null
@@ -2396,13 +2397,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 10
-  start: 142
+  start: 170
   step: null
   tab: vpravy
   text: ', '
 - activity: a5
   block: instruction
-  end: 145
+  end: 173
   is_key: null
   item: null
   option_origin: null
@@ -2412,13 +2413,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 11
-  start: 144
+  start: 172
   step: null
   tab: vpravy
   text: Л
 - activity: a5
   block: instruction
-  end: 200
+  end: 228
   is_key: null
   item: null
   option_origin: null
@@ -2428,7 +2429,7 @@ spans:
   role: instruction
   source: writer_prose
   span: 12
-  start: 145
+  start: 173
   step: null
   tab: vpravy
   text: . Say the sound. Write both cases before opening Check.

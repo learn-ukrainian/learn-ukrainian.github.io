@@ -169,8 +169,8 @@ units:
   step: null
   tab: vpravy
   text: Give five short spoken turns. Row 1 greets a friend who opens the door. Row 2 asks how that friend is. Row 3 answers
-    the question. Row 4 swaps speakers and gives the question and answer again. You can record those two turns and listen
-    to them. Row 5 closes a shop visit politely.
+    the question. Row 4 swaps speakers and gives the question and answer again. If you want to hear yourself, record those
+    two turns on your device. Row 5 closes a shop visit politely.
 - activity: a4
   block: prompt
   item: null
@@ -248,7 +248,7 @@ units:
   role: item_prompt
   step: null
   tab: vpravy
-  text: Say the question and answer back to back with the roles reversed.
+  text: Replay the question in row 1 and the answer in row 2. Compare them with your two turns.
 - activity: a6
   block: instruction
   item: null

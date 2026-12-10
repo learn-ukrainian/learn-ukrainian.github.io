@@ -19,8 +19,9 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: Read each whole label before choosing. Use the family meanings you learned earlier. When you write a label from memory,
-    say it softly first and hear the sounds in order.
+  text: Read each whole label before choosing. If you need the earlier models, revisit “Read a word one syllable at a time”
+    for the family and milk labels and “Read the cat and the whale” for the cat label. Then come back and choose. When you
+    write a label from memory, say it softly first and hear the sounds in order.
 - activity: null
   block: video_lead_3
   item: null
