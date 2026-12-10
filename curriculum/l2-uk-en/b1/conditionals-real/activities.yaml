@@ -850,7 +850,7 @@ workbook:
             correct: false
           - text: "Якщо робитимеш це щодня, результат буде стабільний."
             correct: true
-        explanation: Щодня вимагає недоконаного виду.
+        explanation: Форма «робитимеш» передає повторювану дію.
       - source: "If the medicine does not help, make another appointment."
         options:
           - text: "Якщо ліки не допоможуть, скасуйте повторну консультацію."

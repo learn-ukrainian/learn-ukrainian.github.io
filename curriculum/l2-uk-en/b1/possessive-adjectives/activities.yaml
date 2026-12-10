@@ -706,7 +706,7 @@ workbook:
             correct: true
           - text: "дім дідуся"
             correct: false
-        explanation: Обидва варіанти можливі; присвійний прикметник звучить компактніше.
+        explanation: «Батьків дім» означає «дім батька».
       - source: "mother's advice"
         options:
           - text: "материна порада"
