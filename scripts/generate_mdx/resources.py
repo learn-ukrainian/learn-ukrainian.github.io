@@ -13,6 +13,8 @@ from urllib.parse import urlsplit
 
 import yaml
 
+from scripts.build.text_utils import display_apostrophe
+
 from .atlas_links import atlas_href_for, slug_from_atlas_href
 from .converters import mdx_safe_text
 from .unit_map import EditLog
@@ -578,21 +580,6 @@ def vocab_items_to_markdown(items: list[dict], header_text: str = "Vocabulary") 
     return '\n'.join(lines)
 
 
-_UKRAINIAN_APOSTROPHE_RE = re.compile(r"(?<=[\u0400-\u04ff\u0301])['\u02bc](?=[\u0400-\u04ff])")
-
-
-def _display_apostrophe(value: object) -> object:
-    """Print the apostrophe inside a Cyrillic word as U+2019 (Правопис 2019 § 7).
-
-    Display text only: lookup keys keep the stored spelling.
-    """
-    if isinstance(value, str):
-        return _UKRAINIAN_APOSTROPHE_RE.sub("\u2019", value)
-    if isinstance(value, list):
-        return [_display_apostrophe(part) for part in value]
-    return value
-
-
 def vocab_items_to_components(items: list[dict], header_text: str = "Vocabulary", *,
                               atlas_hrefs: dict[int, str] | None = None,
                               include_card_title: bool = True) -> str:
@@ -610,8 +597,8 @@ def vocab_items_to_components(items: list[dict], header_text: str = "Vocabulary"
         # but do not offer a flashcard whose answer side is empty.
         if translation:
             cards.append({
-                "front": _display_apostrophe(lemma),
-                "back": _display_apostrophe(translation),
+                "front": display_apostrophe(lemma),
+                "back": display_apostrophe(translation),
             })
 
         # A pre-set atlas_href is resolved like a surface form (unique alias →
@@ -633,13 +620,13 @@ def vocab_items_to_components(items: list[dict], header_text: str = "Vocabulary"
         if atlas_hrefs is not None and index in atlas_hrefs:
             atlas_href = atlas_hrefs[index]
 
-        shown_example = _display_apostrophe(example)
+        shown_example = display_apostrophe(example)
         entry = {
-            "word": _display_apostrophe(lemma),
-            "translation": _display_apostrophe(translation),
+            "word": display_apostrophe(lemma),
+            "translation": display_apostrophe(translation),
             "pos": item.get('pos', ''),
             "gender": item.get('gender', ''),
-            "forms": _display_apostrophe(item.get('forms')),
+            "forms": display_apostrophe(item.get('forms')),
             "example": shown_example,
             "examples": [shown_example] if example else [],
             "atlas_href": atlas_href,
