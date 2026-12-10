@@ -1,0 +1,73 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-special-signs-plan
+  attempt_id: a1-32-p3-v24-c1
+  manifest_sha256: d946110f9515200ee66cccb414f1b69fd54affc343200942dfef03b0918c0d15
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "97db4cea16664e0c69a298100b29022999f8fe502a1c700de69d6b7ce24ba2e5"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-2
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  evidence_fit: clean
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 2
+    activity: a4
+    quote: Show two guided models with the full rice and lynx labels
+  dimension: activity
+  severity: MINOR
+  claim: 'Lesson 2 never asks the learner to decide whether a consonant is hard or
+    soft before free writing. Its three practice items before production (a1, a2,
+    a4) are all observe tasks, so the learner looks at the рис/рись contrast but never
+    makes the choice. The workbook then moves straight to written production of день/кіт/тато/Добрий
+    день (a3). The cited primer page (search_text rr-b86eb9637d04f7bc730f, chunk 1-klas-bukvar-zaharijchuk-2025-1_s0100)
+    gives the hard/soft pairs with sound schemes, so the learner classifies the final
+    consonant there. That gives the quiz-style discrimination step R-27 and R-19 expect
+    between the theory and the production task. Suggested fix: turn a4 into a scored
+    choice, for example choosing ь or no sign from picture or sound cues on taught
+    labels, instead of a third observe task.'
+  evidence:
+    receipt: rr-b86eb9637d04f7bc730f
+  expected: тин [–• – ] син [–• – ] рис [–• – ]
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: The є shows that н sounds soft
+  dimension: learner_fit
+  severity: MINOR
+  claim: Lesson 1 s2 is the first place consonant softness appears (no earlier grammar
+    id; the registry places G-a1-016 at this position). It calls н in синє soft before
+    the learner has heard or seen a hard н to compare it with. The only audio is optional,
+    and the hard/soft contrast comes only in lesson 2. The source page the plan already
+    cites (T-005, search_text rr-ba8fdbf49d8d9b0f2e70, chunk 1-klas-bukvar-zaharijchuk-2025-2_s0047)
+    prints the contrasting rows не / нє right next to синє. Using that hard не against
+    soft нє would give the softness claim a concrete contrast without adding inventory.
+  evidence:
+    receipt: rr-ba8fdbf49d8d9b0f2e70
+  expected: — не те се
+  could_be_a_gate: 'no'
