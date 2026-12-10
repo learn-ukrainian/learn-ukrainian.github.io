@@ -631,6 +631,14 @@ _PAIR_SIDE_BLOCK_RE = re.compile(r"^pair_([lr])_([0-9]+)$")
 _PAIR_SIDES = (("left", "l"), ("right", "r"))
 _ENTRY_WHY_BLOCK_RE = re.compile(r"^entry_why_([0-9]+)_([0-9]+)$")
 _GROUP_ENTRY_BLOCK_RE = re.compile(r"^group_([0-9]+)_([0-9]+)$")
+#: The learner label of each recap-task `response_mode` (schemas/module-plan-v2.schema.json).
+#: `spoken_or_written` asks for both a spoken and a written part, so the page must not offer a choice.
+RESPONSE_MODE_LABELS = {
+    "spoken": "spoken",
+    "written": "written",
+    "selection": "selection",
+    "spoken_or_written": "spoken and written",
+}
 
 
 def _prop_text(value: Any) -> str | None:
@@ -649,6 +657,22 @@ def record_bound_pair_sides(pair: Any, pair_idx: int) -> list[tuple[str, str, st
         (side, f"pair_{letter}_{pair_idx}", record)
         for side, letter in _PAIR_SIDES
         if isinstance(pair.get(side), str) and isinstance(record := pair.get(f"{side}_record"), str) and record
+    ]
+
+
+def form_choice_options(item: Any) -> list[tuple[str, str]]:
+    """(unit block, option text) for each option of a fill-in form-choice item.
+
+    Each option prints a learner form of the item's word `record`, so it is a record unit stressed
+    from that record like a bound choice option.
+    """
+    if not isinstance(item, dict) or item.get("mode") != "form-choice":
+        return []
+    opts = item.get("options") or item.get("choices") or item.get("distractors") or []
+    return [
+        (f"opt_{index}", str(opt.get("text") if isinstance(opt, dict) else opt))
+        for index, opt in enumerate(opts)
+        if not isinstance(opt, bool)
     ]
 
 
@@ -1370,7 +1394,7 @@ def assemble_expanded_document(
         task = planned_tasks.get(step_id)
         if task:
             for key, text in [("context_en", task["context_en"]), ("instruction_en", task["instruction_en"]),
-                              ("response_mode", "Response: " + task["response_mode"].replace("_", " ")),
+                              ("response_mode", "Response: " + RESPONSE_MODE_LABELS[task["response_mode"]]),
                               *[(f"criterion_{i}", value) for i, value in enumerate(task["success_criteria_en"])]]:
                 add_unit("urok", step_id, None, None, f"recap_{key}", "instruction", page_text(text), source="writer_prose")
             for i, selection in enumerate(task["learner_reads"]):
@@ -1704,10 +1728,7 @@ def assemble_expanded_document(
                             layer="writer",
                         )
                     ans_text = item.get("answer")
-                    for opt_idx, opt in enumerate(opts):
-                        if isinstance(opt, bool):
-                            continue
-                        opt_str = str(opt.get("text") if isinstance(opt, dict) else opt)
+                    for block, opt_str in form_choice_options(item):
                         is_key = opt_str == str(ans_text)
                         for role, span_text in _split_inline_spans(opt_str, "item_option"):
                             add_unit(
@@ -1715,7 +1736,7 @@ def assemble_expanded_document(
                                 act_step,
                                 act_id,
                                 item_idx,
-                                f"opt_{opt_idx}",
+                                block,
                                 role,
                                 span_text,
                                 source="record",
@@ -2229,8 +2250,10 @@ def apply_choice_stress(
 ) -> None:
     """Mark the option units in place from their bound records before rendering.
 
-    The options are the resolved choices and the record-bound MatchUp sides of `activities`
-    (each side's learner form in `words_store`).
+    The options are the resolved choices, and in `activities` the record-bound MatchUp sides and
+    the fill-in form-choice options (each a learner form of its word record in `words_store`).
+    A form-choice `answer` unit prints exactly as its key option: the FillIn component compares
+    the chosen option to the answer byte for byte.
     """
     option_prints: dict[tuple[Any, Any, str], str] = {
         (activity, item, f"opt_{index}"): option.stressed_text
@@ -2238,24 +2261,40 @@ def apply_choice_stress(
         for index, option in enumerate(choice.options)
         if option.stressed_text
     }
+    answer_prints: dict[tuple[Any, Any, str], str] = {}
     words_by_id = {
         word["id"]: word for word in (words_store or {}).get("words", []) if isinstance(word, dict) and "id" in word
     }
     for act in activities:
-        if not isinstance(act, dict) or not isinstance(act.get("pairs"), list):
+        if not isinstance(act, dict):
             continue
-        for pair_idx, pair in enumerate(act["pairs"]):
+        for pair_idx, pair in enumerate(act["pairs"] if isinstance(act.get("pairs"), list) else []):
             for side, block, record in record_bound_pair_sides(pair, pair_idx):
                 if record in words_by_id and (stressed := learner_form_stress(words_by_id[record], pair[side])):
                     option_prints[(act.get("id"), None, block)] = stressed
+        for item_idx, item in enumerate(act["items"] if isinstance(act.get("items"), list) else []):
+            word = words_by_id.get(item["record"]) if isinstance(item, dict) and isinstance(item.get("record"), str) else None
+            options = form_choice_options(item)
+            if word is None or not options:
+                continue
+            for block, text in options:
+                if stressed := learner_form_stress(word, text):
+                    option_prints[(act.get("id"), item_idx, block)] = stressed
+            if isinstance(answer := item.get("answer"), str):
+                answer_prints[(act.get("id"), item_idx, "answer")] = learner_form_stress(word, answer) or answer
     for unit in stressed_doc["units"]:
-        if unit.get("activity") is None or unit.get("role") != "item_option":
+        if unit.get("activity") is None:
             continue
         location = (unit.get("activity"), unit.get("item"), unit.get("block"))
-        if option_text := option_prints.get(location):
+        if unit.get("role") == "item_option" and (option_text := option_prints.get(location)):
             if strip_accents(option_text) != unit["text"]:
                 raise AssemblerError("stress_surface_mismatch", "stress must preserve the option's characters", "engine")
             unit["text"] = option_text
+        elif unit.get("role") == "item_answer" and (answer_text := answer_prints.get(location)) is not None:
+            # The resolver may have stressed the answer on its own; the key option's print wins.
+            if strip_accents(answer_text) != strip_accents(unit["text"]):
+                raise AssemblerError("stress_surface_mismatch", "stress must preserve the answer's characters", "engine")
+            unit["text"] = answer_text
 
 
 def write_stressed_document(stressed_doc: dict[str, Any], output_dir: Path, lesson_n: int) -> Path:

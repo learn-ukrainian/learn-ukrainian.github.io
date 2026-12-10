@@ -514,6 +514,47 @@ def test_stress_pass_prints_record_bound_matchup_sides_with_their_record_stress(
     assert [(pair["left"], pair["right"]) for pair in pairs] == [("до́брий", "good"), ("день", "day")]
 
 
+def test_adapted_untaught_letter_in_a_bound_matchup_side_is_the_writers_to_redo(tmp_path, monkeypatch) -> None:
+    """Defect class: review blame assigns a writer pairing error to the word store.
+
+    In an adapted A1 build the writer picks which record form a bound MatchUp side prints, so a side
+    that prints a not-yet-taught letter fails check 9 on the writer layer, not the word store's.
+    """
+    from types import SimpleNamespace
+
+    from scripts.build.fresh.adapt import INPUT_HASH, UNTAUGHT_LETTER
+
+    words = make_words_store(words=[make_word_record(1, "добрий", pos="adj"), make_word_record(2, "день")])
+    plan = make_plan(lessons=[make_plan_lesson(
+        1, [{"id": "s1", "kind": "teach", "practice": ["a1"]}],
+        activities=[{"id": "a1", "type": "match-up", "placement": "inline", "focus": "Match"}],
+    )])
+    draft = make_draft(steps=[{"id": "s1", "blocks": [{"kind": "activity", "ref": "a1"}]}], activities=[{
+        "id": "a1", "instruction": "Match each word to its meaning.", "left_role": "form", "right_role": "gloss",
+        "pairs": [
+            {"left": "день", "left_record": "W-2", "right": "day", "why": "Same record."},
+            {"left": "добрий", "left_record": "W-1", "right": "good", "why": "Same record."},
+        ],
+    }])
+    draft["inputs"][INPUT_HASH] = "0" * 64
+    # The learner knows every letter of both sides except «й».
+    monkeypatch.setattr("scripts.build.fresh.assemble.planned_state", lambda *args, **kwargs: SimpleNamespace(
+        cumulative_core_count=0, waiver=None, letters=list("добриень"),
+    ))
+    monkeypatch.setattr(lesson_lock, "check_lesson_lock", lambda *args, **kwargs: (True, ""))
+    monkeypatch.setattr(lesson_lock, "compute_lesson_lock", lambda *args, **kwargs: {
+        "lessons": [{"n": 1, "entry_sha256": "0" * 64}],
+    })
+    expanded, provenance = assemble_expanded_document(draft, plan, make_pack(), words, "a1", "sample-slug", 1)
+    result = check_9_stress_and_render(
+        expanded, draft, plan, make_pack(), words, {"tokens": []}, "a1", "sample-slug", 1,
+        repo_root=tmp_path, provenance_doc=provenance,
+    )
+    assert (result.passed, result.code, result.layer, result.activity, result.token) == (
+        False, UNTAUGHT_LETTER, "writer", "a1", "добрий",
+    ), result.to_dict()
+
+
 def test_every_visible_activity_text_has_a_citable_unit(tmp_path, monkeypatch) -> None:
     """A reviewer cannot cite learner-visible activity text at its true location."""
     from types import SimpleNamespace
@@ -2258,9 +2299,22 @@ def test_cli_blocked_report_prints_tokens_and_failures(tmp_path, capsys, monkeyp
 
 
 def test_fill_in_modes_appear_in_assembler_fill_in_props(tmp_path, monkeypatch):
-    """Blocker: Both fill-in modes appear in generated <FillIn> props from the assembler."""
+    """Blocker: Both fill-in modes appear in generated <FillIn> props from the assembler.
+
+    The form-choice options print their word record's verified learner-form stress, like a bound
+    choice option, and the key still names its option on the page.
+    """
+    from scripts.build.fresh.assemble import component_props_from_jsx
+
     w1 = make_word_record(1, "слово")
-    words_store = make_words_store(words=[w1])
+    # Stressed forms: ULIF ulif_forms entry гарний#1 (Sources verify_stresses).
+    w2 = make_word_record(2, "гарний", pos="adj", forms=[
+        {"form": "гарне", "tags": "adj:n:v_naz", "stress_source": "ulif", "markers": [], "learner": True,
+         "stressed": "га́рне"},
+        {"form": "гарна", "tags": "adj:f:v_naz", "stress_source": "ulif", "markers": [], "learner": True,
+         "stressed": "га́рна"},
+    ])
+    words_store = make_words_store(words=[w1, w2])
     pack = make_pack()
 
     step = {
@@ -2287,7 +2341,7 @@ def test_fill_in_modes_appear_in_assembler_fill_in_props(tmp_path, monkeypatch):
                 "options": ["гарне", "гарна"],
                 "explanation": "Виберіть форму.",
                 "mode": "form-choice",
-                "record": "W-1",
+                "record": "W-2",
                 "answer_tags": "adj:n:v_naz",
             },
             {
@@ -2356,6 +2410,9 @@ def test_fill_in_modes_appear_in_assembler_fill_in_props(tmp_path, monkeypatch):
     assert "<FillIn client:only='react'" in mdx
     assert '"mode": "form-choice"' in mdx
     assert '"mode": "orthography"' in mdx
+    [jsx] = re.findall(r"<FillIn [^\n]*", mdx)
+    form_choice = component_props_from_jsx(jsx)["items"][0]
+    assert (form_choice["options"], form_choice["answer"]) == (["га́рне", "га́рна"], "га́рне")
 
 
 def test_true_false_statement_resolved_and_stressed_in_true_false_output(tmp_path, monkeypatch):

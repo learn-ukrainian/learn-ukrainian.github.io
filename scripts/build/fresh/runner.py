@@ -44,7 +44,6 @@ Named Failure Reasons for Check 4:
 
 from __future__ import annotations
 
-import copy
 import hashlib
 import json
 import os
@@ -1590,36 +1589,6 @@ def dispatch_questions(
     return answers
 
 
-def _printable_form_draft(
-    draft: dict[str, Any], choices: dict[tuple[str, int], list[dict[str, Any]]]
-) -> dict[str, Any]:
-    rendered = copy.deepcopy(draft)
-    for act in rendered.get("activities") or []:
-        for idx, item in enumerate(act.get("items") or []):
-            forms = choices.get((act["id"], idx))
-            if forms is None:
-                continue
-            item["options"] = [f["stressed"] for f in forms]
-            answer = next(f for f in forms if f["tags"] == item["answer_tags"])
-            item["answer"] = answer["stressed"]
-    return rendered
-
-
-def _printable_form_expanded(
-    expanded: dict[str, Any], choices: dict[tuple[str, int], list[dict[str, Any]]]
-) -> dict[str, Any]:
-    rendered = copy.deepcopy(expanded)
-    for unit in rendered["units"]:
-        if unit["activity"] is None or not isinstance(unit["item"], int):
-            continue
-        forms = choices.get((unit["activity"], unit["item"]))
-        block = unit["block"]
-        if forms is not None and isinstance(block, str) and block.startswith("opt_"):
-            index = int(block[4:])
-            unit["text"] = forms[index]["stressed"]
-    return rendered
-
-
 def run_lesson(
     level: str,
     slug: str,
@@ -1968,12 +1937,10 @@ def run_lesson(
         return finish(failure(7, err.message, _inventory_layer(err.code), code=err.code))
     except Exception as err:
         return finish(failure(7, f"observed_index_error: {err}", "engine"))
-    print_draft = _printable_form_draft(draft, form_options)
-    print_expanded = _printable_form_expanded(expanded, form_options)
     try:
         rendered = check_9_stress_and_render(
-            print_expanded,
-            print_draft,
+            expanded,
+            draft,
             plan,
             pack,
             words,
