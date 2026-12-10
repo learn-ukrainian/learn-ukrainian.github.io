@@ -88,10 +88,17 @@ def test_seminar_description_falls_back_to_ukrainian_title_for_latin_subtitle():
             "subtitle": "Oleksandr Bilash: Ukrainian Song and Cultural Memory",
         },
         level="bio",
+        vocab_items=[{"lemma": "пам'ять", "translation": "memory", "forms": ["пам'яті"], "usage": "памʼять"}],
     )
 
     assert "description: \"Матеріал до теми «Олександр Білаш: Українська пісня і пам'ять»\"" in mdx
     assert "Oleksandr Bilash: Ukrainian Song and Cultural Memory" not in mdx
+    # Vocabulary cards print the word apostrophe as U+2019, whichever mark the store holds.
+    cards = "\n".join(line for line in mdx.splitlines() if line.startswith(("<VocabCard", "<FlashcardDeck")))
+    assert '"front":"пам’ять"' in cards
+    assert '"word":"пам’ять"' in cards
+    assert '"forms":["пам’яті"]' in cards
+    assert '"examples":["пам’ять"]' in cards
 
 
 def test_v7_tab3_cross_refs_inline_activities_and_keeps_workbook_only(tmp_path):

@@ -171,8 +171,9 @@ export default function VocabCard({
   const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian, true);
   if (!words || words.length === 0) return null;
 
+  // A lesson's cards can include words taught earlier, so the heading never calls them new.
   const headerLabel =
-    title || (isUkrainian ? 'Нові слова' : 'New Words');
+    title || (isUkrainian ? 'Словник' : 'Vocabulary');
 
   return (
     <div className={directStyles.vocabCardsContainer}>
