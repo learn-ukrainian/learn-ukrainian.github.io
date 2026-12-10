@@ -680,12 +680,26 @@ units:
   tab: vpravy
   text: Match each picture card to the full word. Use the printed examples and short meanings on the Lesson tab.
 - activity: a3
+  block: pair_r_0
+  item: null
+  role: item_option
+  step: null
+  tab: vpravy
+  text: чай
+- activity: a3
   block: pair_why_0
   item: null
   role: instruction
   step: null
   tab: vpravy
   text: This is the full label for tea.
+- activity: a3
+  block: pair_r_1
+  item: null
+  role: item_option
+  step: null
+  tab: vpravy
+  text: рюкзак
 - activity: a3
   block: pair_why_1
   item: null
@@ -694,6 +708,13 @@ units:
   tab: vpravy
   text: This is the full label for a backpack.
 - activity: a3
+  block: pair_r_2
+  item: null
+  role: item_option
+  step: null
+  tab: vpravy
+  text: я
+- activity: a3
   block: pair_why_2
   item: null
   role: instruction
@@ -701,12 +722,26 @@ units:
   tab: vpravy
   text: This is the short word a speaker uses to mean I.
 - activity: a3
+  block: pair_r_3
+  item: null
+  role: item_option
+  step: null
+  tab: vpravy
+  text: ручка
+- activity: a3
   block: pair_why_3
   item: null
   role: instruction
   step: null
   tab: vpravy
   text: This is the full label for a pen.
+- activity: a3
+  block: pair_r_4
+  item: null
+  role: item_option
+  step: null
+  tab: vpravy
+  text: дощ
 - activity: a3
   block: pair_why_4
   item: null

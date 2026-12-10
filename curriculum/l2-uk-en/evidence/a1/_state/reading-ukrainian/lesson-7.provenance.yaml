@@ -1753,6 +1753,22 @@ spans:
   tab: vpravy
   text: Match each picture card to the full word. Use the printed examples and short meanings on the Lesson tab.
 - activity: a3
+  block: pair_r_0
+  end: 3
+  is_key: null
+  item: null
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-109
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: чай
+- activity: a3
   block: pair_why_0
   end: 31
   is_key: null
@@ -1768,6 +1784,22 @@ spans:
   step: null
   tab: vpravy
   text: This is the full label for tea.
+- activity: a3
+  block: pair_r_1
+  end: 7
+  is_key: null
+  item: null
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-211
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: рюкза́к
 - activity: a3
   block: pair_why_1
   end: 38
@@ -1785,6 +1817,22 @@ spans:
   tab: vpravy
   text: This is the full label for a backpack.
 - activity: a3
+  block: pair_r_2
+  end: 1
+  is_key: null
+  item: null
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-001
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: я
+- activity: a3
   block: pair_why_2
   end: 48
   is_key: null
@@ -1801,6 +1849,22 @@ spans:
   tab: vpravy
   text: This is the short word a speaker uses to mean I.
 - activity: a3
+  block: pair_r_3
+  end: 6
+  is_key: null
+  item: null
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-221
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: ру́чка
+- activity: a3
   block: pair_why_3
   end: 33
   is_key: null
@@ -1816,6 +1880,22 @@ spans:
   step: null
   tab: vpravy
   text: This is the full label for a pen.
+- activity: a3
+  block: pair_r_4
+  end: 3
+  is_key: null
+  item: null
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-130
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: дощ
 - activity: a3
   block: pair_why_4
   end: 32

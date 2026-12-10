@@ -217,53 +217,125 @@ units:
   text: After answering, you can ask the same question back. Turn to the other person’s photo and ask them. For more listening
     practice, open Family and possession (episode 6) under Videos on the Resources tab.
 - activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Nina and Ivan are looking at the same man on a card marked as Nina’s father. Nina speaks to Ivan first. Her whole
+    caption is '
+- activity: null
+  block: 6
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це мій тато.
+- activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '. Then Ivan speaks to Nina. His whole caption is '
+- activity: null
+  block: 6
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це твій тато.
+- activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: . Point to the speaker each time. The man stays the same and the caption changes with who is speaking.
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Compare two questions. '
+- activity: null
+  block: 7
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це твій брат?
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' checks who is in the photo. '
+- activity: null
+  block: 7
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: У тебе є брат?
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' asks if your classmate has a brother. In that case the answer can be '
+- activity: null
+  block: 7
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Так, у мене є брат.
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: . Point to the first question when the cue is about the person in the photo. Point to the second question when the
+    cue is about having a brother.
+- activity: null
   block: 0
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Use these two written photo cards for the final task. In card one Panas looks at Mariia’s photo and asks if the woman
-    is her sister. She is Mariia’s sister. In card two Mariia looks at Panas’s photo. The photo shows his sister and his father.
+  text: Read who is speaking on each card. Before you write the answer, check what the first card says about the man in the
+    photo.
 - activity: null
   block: 1
   item: null
   role: narration
   step: s2
   tab: urok
-  text: 'For card two, mark the person with the label '
-- activity: null
-  block: 1
-  item: null
-  role: quoted_term
-  step: s2
-  tab: urok
-  text: тато
-- activity: null
-  block: 1
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ' (father). He is Panas’s father. Write the father’s caption as Mariia speaks directly to Panas. Use the same sibling
-    question from card one when you ask back about the woman.'
+  text: For the last line, find who owns the second photo and who is speaking. Use the worked captions above to choose the
+    whole line.
 - activity: null
   block: recap_context_en
   item: null
   role: instruction
   step: s2
   tab: urok
-  text: Two new named classmates are sharing photos. One classmate asks the other whether the person in the first photo is
-    their sibling. Give the relationship in that photo. On the second card show the first speaker’s photo, mark its father
-    portrait and name both speakers.
+  text: Panas and Mariia are looking at two family photo cards. In the first, Panas asks whether the man in Mariia’s photo
+    is her brother. The card identifies him as Mariia’s father. In the second, Mariia is speaking to Panas about his photo.
+    The card shows his brother and marks his father’s portrait.
 - activity: null
   block: recap_instruction_en
   item: null
   role: instruction
   step: s2
   tab: urok
-  text: Answer the sibling question for the first photo. Ask the same written question back, this time about the other photo.
-    Then write a whole caption for the father in the second photo. Choose the caption from the named speaker’s viewpoint toward
-    the named listener.
+  text: In your notebook, write three lines as Mariia. Answer Panas’s question, ask the same question back about the other
+    photo, and write a whole caption for the father. Compare the first two lines with the worked sibling exchange above. Compare
+    your last line with the two worked father captions, using the speaker and listener on the second card.
 - activity: null
   block: recap_response_mode
   item: null
@@ -406,29 +478,15 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Read the first card and write the fitting reply. On the second card, ask the same question back about the other photo.
-    Use the complete words and the correct final mark. You can type ordinary Ukrainian spelling without reading stress marks.
+  text: Write a reply for the first card. On the second card, ask the same question about the other photo. If you need a model,
+    look back at the worked sibling exchange on the Lesson tab. Use ordinary spelling and include the final mark.
 - activity: a3
   block: prompt
   item: 0
   role: item_prompt
   step: null
   tab: vpravy
-  text: 'Mariia asks Panas '
-- activity: a3
-  block: prompt
-  item: 0
-  role: quoted_term
-  step: null
-  tab: vpravy
-  text: Це твоя сестра?
-- activity: a3
-  block: prompt
-  item: 0
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: ' The woman in Panas’s photo is his sister. Answer as Panas.'
+  text: Mariia asks whether the woman in Panas’s photo is his sister. The woman is his sister. Write Panas’s reply.
 - activity: a3
   block: answer
   item: 0
@@ -449,7 +507,7 @@ units:
   role: item_prompt
   step: null
   tab: vpravy
-  text: Panas now looks at Mariia’s photo. Ask Mariia the same question about the woman in her photo.
+  text: Panas now looks at Mariia’s photo. Write the question that asks whether the woman there is Mariia’s sister.
 - activity: a3
   block: answer
   item: 1
@@ -479,12 +537,33 @@ units:
   tab: slovnyk
   text: ні
 - activity: null
+  block: inc_W-301
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: У мене є...
+- activity: null
+  block: inc_W-267
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: бути
+- activity: null
   block: res_T-308
   item: null
   role: vesum_exempt
   step: null
   tab: resursy
   text: Літвінова, «Українська мова», 6 клас, 2023, с. 259
+- activity: null
+  block: res_T-312
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Большакова, «Українська мова та читання», 2 клас, ч. 1, 2019, с. 92
 - activity: null
   block: res_T-313
   item: null
@@ -493,12 +572,19 @@ units:
   tab: resursy
   text: Заболотний, «Українська мова», 5 клас, 2022, с. 163
 - activity: null
-  block: res_T-312
+  block: res_T-309
   item: null
   role: vesum_exempt
   step: null
   tab: resursy
-  text: Большакова, «Українська мова та читання», 2 клас, ч. 1, 2019, с. 92
+  text: Голуб, «Українська мова», 5 клас, 2022, с. 137
+- activity: null
+  block: res_T-314
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 33
 - activity: null
   block: res_V-351
   item: null

@@ -72,6 +72,11 @@ adapt:
       fixes: []
       sources: []
     /steps/0/blocks/0:
+      disposition: new
+      fixes:
+      - P6-D1
+      sources: []
+    /steps/0/blocks/1:
       disposition: adapted
       fixes:
       - P6-D1
@@ -81,35 +86,16 @@ adapt:
         - 87
         - 88
         path: curriculum/l2-uk-en/a1-v1/my-family/module.md
-    /steps/0/blocks/1:
-      disposition: new
-      fixes: []
-      sources: []
     /steps/0/blocks/2:
       disposition: new
       fixes:
-      - P6-D2
+      - P6-D1
       sources: []
     /steps/0/blocks/3:
       disposition: new
-      fixes:
-      - P6-D2
-      sources: []
-    /steps/0/blocks/4:
-      disposition: new
-      fixes:
-      - P6-D2
-      sources: []
-    /steps/0/blocks/5:
-      disposition: new
-      fixes:
-      - P6-D2
-      sources: []
-    /steps/0/blocks/6:
-      disposition: new
       fixes: []
       sources: []
-    /steps/0/blocks/7:
+    /steps/0/blocks/4:
       disposition: new
       fixes: []
       sources: []
@@ -123,7 +109,311 @@ lesson:
 provenance_schema: 1
 spans:
 - activity: null
-  block: table_0_0_0
+  block: 0
+  end: 50
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Nina has a photo of her family. Its heading reads '
+- activity: null
+  block: 0
+  end: 65
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-138
+  role: gloss_ref
+  source: record
+  span: 1
+  start: 50
+  step: s1
+  tab: urok
+  text: сім'я́ (family)
+- activity: null
+  block: 0
+  end: 104
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 65
+  step: s1
+  tab: urok
+  text: '. Find the two parent labels you know, '
+- activity: null
+  block: 0
+  end: 109
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 3
+  start: 104
+  step: s1
+  tab: urok
+  text: ма́ма
+- activity: null
+  block: 0
+  end: 114
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 4
+  start: 109
+  step: s1
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 0
+  end: 119
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 5
+  start: 114
+  step: s1
+  tab: urok
+  text: та́то
+- activity: null
+  block: 0
+  end: 146
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 6
+  start: 119
+  step: s1
+  tab: urok
+  text: '. Then look for the labels '
+- activity: null
+  block: 0
+  end: 162
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-206
+  role: gloss_ref
+  source: record
+  span: 7
+  start: 146
+  step: s1
+  tab: urok
+  text: сестра́ (sister)
+- activity: null
+  block: 0
+  end: 167
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 8
+  start: 162
+  step: s1
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 0
+  end: 181
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-239
+  role: gloss_ref
+  source: record
+  span: 9
+  start: 167
+  step: s1
+  tab: urok
+  text: брат (brother)
+- activity: null
+  block: 0
+  end: 207
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 10
+  start: 181
+  step: s1
+  tab: urok
+  text: '. At the front, the label '
+- activity: null
+  block: 0
+  end: 222
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-202
+  role: gloss_ref
+  source: record
+  span: 11
+  start: 207
+  step: s1
+  tab: urok
+  text: дити́на (child)
+- activity: null
+  block: 0
+  end: 265
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 12
+  start: 222
+  step: s1
+  tab: urok
+  text: ' just tells you the person is a child. Use '
+- activity: null
+  block: 0
+  end: 274
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-158
+  role: gloss_ref
+  source: record
+  span: 13
+  start: 265
+  step: s1
+  tab: urok
+  text: син (son)
+- activity: null
+  block: 0
+  end: 278
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 14
+  start: 274
+  step: s1
+  tab: urok
+  text: ' or '
+- activity: null
+  block: 0
+  end: 296
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-229
+  role: gloss_ref
+  source: record
+  span: 15
+  start: 278
+  step: s1
+  tab: urok
+  text: до́нька (daughter)
+- activity: null
+  block: 0
+  end: 359
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 16
+  start: 296
+  step: s1
+  tab: urok
+  text: ' to identify a specific relationship to Nina. You may also see '
+- activity: null
+  block: 0
+  end: 375
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-205
+  role: gloss_ref
+  source: record
+  span: 17
+  start: 359
+  step: s1
+  tab: urok
+  text: роди́на (family)
+- activity: null
+  block: 0
+  end: 396
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 18
+  start: 375
+  step: s1
+  tab: urok
+  text: ' as a family heading.'
+- activity: null
+  block: table_1_0_0
   end: 6
   is_key: null
   item: null
@@ -139,8 +429,8 @@ spans:
   tab: urok
   text: сім'я́
 - activity: null
-  block: table_0_0_1
-  end: 17
+  block: table_1_0_1
+  end: 26
   is_key: null
   item: null
   option_origin: null
@@ -153,9 +443,9 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Nina’s photo card
+  text: Family photo card for Nina
 - activity: null
-  block: table_0_1_0
+  block: table_1_1_0
   end: 5
   is_key: null
   item: null
@@ -171,7 +461,7 @@ spans:
   tab: urok
   text: ма́ма
 - activity: null
-  block: table_0_1_1
+  block: table_1_1_1
   end: 27
   is_key: null
   item: null
@@ -187,7 +477,7 @@ spans:
   tab: urok
   text: Nina’s mother by the window
 - activity: null
-  block: table_0_2_0
+  block: table_1_2_0
   end: 5
   is_key: null
   item: null
@@ -203,7 +493,7 @@ spans:
   tab: urok
   text: та́то
 - activity: null
-  block: table_0_2_1
+  block: table_1_2_1
   end: 25
   is_key: null
   item: null
@@ -219,7 +509,7 @@ spans:
   tab: urok
   text: Nina’s father by the door
 - activity: null
-  block: table_0_3_0
+  block: table_1_3_0
   end: 7
   is_key: null
   item: null
@@ -235,7 +525,7 @@ spans:
   tab: urok
   text: сестра́
 - activity: null
-  block: table_0_3_1
+  block: table_1_3_1
   end: 25
   is_key: null
   item: null
@@ -251,7 +541,7 @@ spans:
   tab: urok
   text: Nina’s sister on the left
 - activity: null
-  block: table_0_4_0
+  block: table_1_4_0
   end: 4
   is_key: null
   item: null
@@ -267,7 +557,7 @@ spans:
   tab: urok
   text: брат
 - activity: null
-  block: table_0_4_1
+  block: table_1_4_1
   end: 27
   is_key: null
   item: null
@@ -283,7 +573,7 @@ spans:
   tab: urok
   text: Nina’s brother on the right
 - activity: null
-  block: table_0_5_0
+  block: table_1_5_0
   end: 7
   is_key: null
   item: null
@@ -299,7 +589,7 @@ spans:
   tab: urok
   text: дити́на
 - activity: null
-  block: table_0_5_1
+  block: table_1_5_1
   end: 44
   is_key: null
   item: null
@@ -315,7 +605,7 @@ spans:
   tab: urok
   text: The small child with a toy boat at the front
 - activity: null
-  block: table_0_6_0
+  block: table_1_6_0
   end: 3
   is_key: null
   item: null
@@ -331,7 +621,7 @@ spans:
   tab: urok
   text: син
 - activity: null
-  block: table_0_6_1
+  block: table_1_6_1
   end: 22
   is_key: null
   item: null
@@ -347,7 +637,7 @@ spans:
   tab: urok
   text: Nina’s son with a ball
 - activity: null
-  block: table_0_7_0
+  block: table_1_7_0
   end: 7
   is_key: null
   item: null
@@ -363,7 +653,7 @@ spans:
   tab: urok
   text: до́нька
 - activity: null
-  block: table_0_7_1
+  block: table_1_7_1
   end: 27
   is_key: null
   item: null
@@ -379,8 +669,8 @@ spans:
   tab: urok
   text: Nina’s daughter with a kite
 - activity: null
-  block: 1
-  end: 38
+  block: bilingual_2_0
+  end: 17
   is_key: null
   item: null
   option_origin: null
@@ -393,74 +683,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Point to the woman by the window. Ask '
+  text: Хто це? Це ма́ма.
 - activity: null
-  block: 1
-  end: 45
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 38
-  step: s1
-  tab: urok
-  text: Хто це?
-- activity: null
-  block: 1
-  end: 154
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 45
-  step: s1
-  tab: urok
-  text: ' and read her label. Ask the same question about the girl with the kite and read her label. You can also use '
-- activity: null
-  block: 1
-  end: 170
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: word
-  record_side: null
-  ref: W-205
-  role: gloss_ref
-  source: record
-  span: 3
-  start: 154
-  step: s1
-  tab: urok
-  text: роди́на (family)
-- activity: null
-  block: 1
-  end: 186
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 4
-  start: 170
-  step: s1
-  tab: urok
-  text: ' as the heading.'
-- activity: null
-  block: video_lead_2
-  end: 23
+  block: bilingual_2_1
+  end: 19
   is_key: null
   item: null
   option_origin: null
@@ -473,185 +699,41 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Optional recording for '
+  text: Хто це? Це до́нька.
 - activity: null
-  block: video_lead_2
-  end: 28
+  block: bilingual_en_2_0
+  end: 72
   is_key: null
   item: null
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 23
-  step: s1
-  tab: urok
-  text: ма́ма
-- activity: null
-  block: video_lead_2
-  end: 29
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 28
-  step: s1
-  tab: urok
-  text: .
-- activity: null
-  block: video_lead_3
-  end: 23
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
+  role: vesum_exempt
   source: writer_prose
   span: 0
   start: 0
   step: s1
   tab: urok
-  text: 'Optional recording for '
+  text: Point to the woman by the window. Ask who it is and identify the mother.
 - activity: null
-  block: video_lead_3
-  end: 28
+  block: bilingual_en_2_1
+  end: 73
   is_key: null
   item: null
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
+  role: vesum_exempt
   source: writer_prose
-  span: 1
-  start: 23
+  span: 0
+  start: 0
   step: s1
   tab: urok
-  text: та́то
-- activity: null
-  block: video_lead_3
-  end: 29
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 28
-  step: s1
-  tab: urok
-  text: .
+  text: Point to the girl with the kite. Ask who it is and identify the daughter.
 - activity: null
   block: video_lead_4
-  end: 23
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'Optional recording for '
-- activity: null
-  block: video_lead_4
-  end: 30
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 23
-  step: s1
-  tab: urok
-  text: сестра́
-- activity: null
-  block: video_lead_4
-  end: 31
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 30
-  step: s1
-  tab: urok
-  text: .
-- activity: null
-  block: video_lead_5
-  end: 23
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'Optional recording for '
-- activity: null
-  block: video_lead_5
-  end: 27
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 23
-  step: s1
-  tab: urok
-  text: брат
-- activity: null
-  block: video_lead_5
-  end: 28
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 27
-  step: s1
-  tab: urok
-  text: .
-- activity: null
-  block: video_lead_7
   end: 32
   is_key: null
   item: null
@@ -668,7 +750,7 @@ spans:
   text: Optional listening about family.
 - activity: a1
   block: instruction
-  end: 176
+  end: 293
   is_key: null
   item: null
   option_origin: null
@@ -681,11 +763,12 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Play the four short recordings if you want to hear the labels. For each cue, point to the person on Nina’s card and
-    say the label after the clip or read it aloud from the card.
+  text: Point to each person on Nina’s card in order. Row 1 is the mother by the window. Row 2 is the father by the door.
+    Row 3 is the sister on the left. Row 4 is the brother on the right. Try saying each label. Play the recording if you want
+    to hear it, then select Check to see the Ukrainian model.
 - activity: a1
   block: prompt
-  end: 74
+  end: 52
   is_key: null
   item: null
   option_origin: null
@@ -698,10 +781,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Can you find the same four relatives on Ivan’s photo card in the workbook?
+  text: Which Ukrainian label names the person on the right?
 - activity: a1
   block: opt_0
-  end: 24
+  end: 5
   is_key: null
   item: null
   option_origin: null
@@ -714,10 +797,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The mother by the window
+  text: ма́ма
 - activity: a1
   block: opt_1
-  end: 22
+  end: 5
   is_key: null
   item: null
   option_origin: null
@@ -730,10 +813,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The father by the door
+  text: та́то
 - activity: a1
   block: opt_2
-  end: 22
+  end: 7
   is_key: null
   item: null
   option_origin: null
@@ -746,10 +829,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The sister on the left
+  text: сестра́
 - activity: a1
   block: opt_3
-  end: 24
+  end: 4
   is_key: null
   item: null
   option_origin: null
@@ -762,7 +845,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The brother on the right
+  text: брат
 - activity: a2
   block: instruction
   end: 87
@@ -780,103 +863,39 @@ spans:
   tab: vpravy
   text: Match each printed Ukrainian label to one picture cue from Nina’s or Ivan’s photo card.
 - activity: a2
+  block: pair_l_0
+  end: 5
+  is_key: null
+  item: null
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-081
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: ма́ма
+- activity: a2
   block: pair_why_0
-  end: 45
+  end: 5
   is_key: null
   item: null
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: instruction
+  role: quoted_term
   source: writer_prose
   span: 0
   start: 0
   step: null
   tab: vpravy
-  text: The woman in the deck chair is Ivan’s mother.
+  text: ма́ма
 - activity: a2
-  block: pair_why_1
-  end: 37
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The man by the gate is Ivan’s father.
-- activity: a2
-  block: pair_why_2
-  end: 43
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The woman with the basket is Ivan’s sister.
-- activity: a2
-  block: pair_why_3
-  end: 45
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The man holding the camera is Ivan’s brother.
-- activity: a2
-  block: pair_why_4
-  end: 55
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: This cue asks for the general label for a young person.
-- activity: a2
-  block: pair_why_5
-  end: 48
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The boy with the ball is pictured as Nina’s son.
-- activity: a2
-  block: pair_why_6
+  block: pair_why_0
   end: 54
   is_key: null
   item: null
@@ -886,11 +905,299 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
+  span: 1
+  start: 5
+  step: null
+  tab: vpravy
+  text: ' means mom. Ivan’s mother sits in the deck chair.'
+- activity: a2
+  block: pair_l_1
+  end: 5
+  is_key: null
+  item: null
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-101
+  role: item_option
+  source: record
   span: 0
   start: 0
   step: null
   tab: vpravy
-  text: The girl with the kite is pictured as Nina’s daughter.
+  text: та́то
+- activity: a2
+  block: pair_why_1
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: та́то
+- activity: a2
+  block: pair_why_1
+  end: 50
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 1
+  start: 5
+  step: null
+  tab: vpravy
+  text: ' means dad. Ivan’s father stands by the gate.'
+- activity: a2
+  block: pair_l_2
+  end: 7
+  is_key: null
+  item: null
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-206
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: сестра́
+- activity: a2
+  block: pair_why_2
+  end: 7
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: сестра́
+- activity: a2
+  block: pair_why_2
+  end: 58
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 1
+  start: 7
+  step: null
+  tab: vpravy
+  text: ' means sister. Ivan’s sister has the picnic basket.'
+- activity: a2
+  block: pair_l_3
+  end: 4
+  is_key: null
+  item: null
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-239
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: брат
+- activity: a2
+  block: pair_why_3
+  end: 4
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: брат
+- activity: a2
+  block: pair_why_3
+  end: 50
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 1
+  start: 4
+  step: null
+  tab: vpravy
+  text: ' means brother. Ivan’s brother has the camera.'
+- activity: a2
+  block: pair_l_4
+  end: 7
+  is_key: null
+  item: null
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-202
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: дити́на
+- activity: a2
+  block: pair_why_4
+  end: 7
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: дити́на
+- activity: a2
+  block: pair_why_4
+  end: 89
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 1
+  start: 7
+  step: null
+  tab: vpravy
+  text: ' means child. The toy-boat cue asks only for the general label for a young person.'
+- activity: a2
+  block: pair_l_5
+  end: 3
+  is_key: null
+  item: null
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-158
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: син
+- activity: a2
+  block: pair_why_5
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: син
+- activity: a2
+  block: pair_why_5
+  end: 83
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 1
+  start: 3
+  step: null
+  tab: vpravy
+  text: ' means son. The boy with the ball is described through his relationship to Nina.'
+- activity: a2
+  block: pair_l_6
+  end: 7
+  is_key: null
+  item: null
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-229
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: до́нька
+- activity: a2
+  block: pair_why_6
+  end: 7
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: до́нька
+- activity: a2
+  block: pair_why_6
+  end: 93
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 1
+  start: 7
+  step: null
+  tab: vpravy
+  text: ' means daughter. The girl with the kite is described through her relationship to Nina.'
 - activity: a3
   block: instruction
   end: 223
@@ -1086,7 +1393,7 @@ spans:
   text: ма́ма (mom)
 - activity: null
   block: res_V-140
-  end: 11
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -1099,7 +1406,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: та́то (dad)
+  text: № 2
 - activity: null
   block: res_V-475
   end: 16

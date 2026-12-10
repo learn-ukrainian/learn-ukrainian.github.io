@@ -5,238 +5,280 @@ lesson:
   slug: my-family
 units:
 - activity: null
-  block: table_0_0_0
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: сім'я
-- activity: null
-  block: table_0_0_1
+  block: 0
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Nina’s photo card
+  text: 'Nina has a photo of her family. Its heading reads '
 - activity: null
-  block: table_0_1_0
+  block: 0
+  item: null
+  role: gloss_ref
+  step: s1
+  tab: urok
+  text: '{{gloss:W-138}}'
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '. Find the two parent labels you know, '
+- activity: null
+  block: 0
   item: null
   role: quoted_term
   step: s1
   tab: urok
   text: мама
 - activity: null
-  block: table_0_1_1
+  block: 0
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Nina’s mother by the window
+  text: ' and '
 - activity: null
-  block: table_0_2_0
+  block: 0
   item: null
   role: quoted_term
   step: s1
   tab: urok
   text: тато
 - activity: null
-  block: table_0_2_1
+  block: 0
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Nina’s father by the door
+  text: '. Then look for the labels '
 - activity: null
-  block: table_0_3_0
+  block: 0
   item: null
-  role: quoted_term
+  role: gloss_ref
   step: s1
   tab: urok
-  text: сестра
+  text: '{{gloss:W-206}}'
 - activity: null
-  block: table_0_3_1
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: Nina’s sister on the left
-- activity: null
-  block: table_0_4_0
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: брат
-- activity: null
-  block: table_0_4_1
+  block: 0
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Nina’s brother on the right
+  text: ' and '
 - activity: null
-  block: table_0_5_0
+  block: 0
   item: null
-  role: quoted_term
+  role: gloss_ref
   step: s1
   tab: urok
-  text: дитина
+  text: '{{gloss:W-239}}'
 - activity: null
-  block: table_0_5_1
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: The small child with a toy boat at the front
-- activity: null
-  block: table_0_6_0
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: син
-- activity: null
-  block: table_0_6_1
+  block: 0
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Nina’s son with a ball
+  text: '. At the front, the label '
 - activity: null
-  block: table_0_7_0
+  block: 0
   item: null
-  role: quoted_term
+  role: gloss_ref
   step: s1
   tab: urok
-  text: донька
+  text: '{{gloss:W-202}}'
 - activity: null
-  block: table_0_7_1
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: Nina’s daughter with a kite
-- activity: null
-  block: 1
+  block: 0
   item: null
   role: narration
   step: s1
   tab: urok
-  text: 'Point to the woman by the window. Ask '
+  text: ' just tells you the person is a child. Use '
 - activity: null
-  block: 1
+  block: 0
   item: null
-  role: quoted_term
+  role: gloss_ref
   step: s1
   tab: urok
-  text: Хто це?
+  text: '{{gloss:W-158}}'
 - activity: null
-  block: 1
+  block: 0
   item: null
   role: narration
   step: s1
   tab: urok
-  text: ' and read her label. Ask the same question about the girl with the kite and read her label. You can also use '
+  text: ' or '
 - activity: null
-  block: 1
+  block: 0
+  item: null
+  role: gloss_ref
+  step: s1
+  tab: urok
+  text: '{{gloss:W-229}}'
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' to identify a specific relationship to Nina. You may also see '
+- activity: null
+  block: 0
   item: null
   role: gloss_ref
   step: s1
   tab: urok
   text: '{{gloss:W-205}}'
 - activity: null
-  block: 1
+  block: 0
   item: null
   role: narration
   step: s1
   tab: urok
-  text: ' as the heading.'
+  text: ' as a family heading.'
 - activity: null
-  block: video_lead_2
+  block: table_1_0_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: сім'я
+- activity: null
+  block: table_1_0_1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: 'Optional recording for '
+  text: Family photo card for Nina
 - activity: null
-  block: video_lead_2
+  block: table_1_1_0
   item: null
   role: quoted_term
   step: s1
   tab: urok
   text: мама
 - activity: null
-  block: video_lead_2
+  block: table_1_1_1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: .
+  text: Nina’s mother by the window
 - activity: null
-  block: video_lead_3
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: 'Optional recording for '
-- activity: null
-  block: video_lead_3
+  block: table_1_2_0
   item: null
   role: quoted_term
   step: s1
   tab: urok
   text: тато
 - activity: null
-  block: video_lead_3
+  block: table_1_2_1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: .
+  text: Nina’s father by the door
 - activity: null
-  block: video_lead_4
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: 'Optional recording for '
-- activity: null
-  block: video_lead_4
+  block: table_1_3_0
   item: null
   role: quoted_term
   step: s1
   tab: urok
   text: сестра
 - activity: null
-  block: video_lead_4
+  block: table_1_3_1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: .
+  text: Nina’s sister on the left
 - activity: null
-  block: video_lead_5
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: 'Optional recording for '
-- activity: null
-  block: video_lead_5
+  block: table_1_4_0
   item: null
   role: quoted_term
   step: s1
   tab: urok
   text: брат
 - activity: null
-  block: video_lead_5
+  block: table_1_4_1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: .
+  text: Nina’s brother on the right
 - activity: null
-  block: video_lead_7
+  block: table_1_5_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: дитина
+- activity: null
+  block: table_1_5_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: The small child with a toy boat at the front
+- activity: null
+  block: table_1_6_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: син
+- activity: null
+  block: table_1_6_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Nina’s son with a ball
+- activity: null
+  block: table_1_7_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: донька
+- activity: null
+  block: table_1_7_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Nina’s daughter with a kite
+- activity: null
+  block: bilingual_2_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Хто це? Це мама.
+- activity: null
+  block: bilingual_2_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Хто це? Це донька.
+- activity: null
+  block: bilingual_en_2_0
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: Point to the woman by the window. Ask who it is and identify the mother.
+- activity: null
+  block: bilingual_en_2_1
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: Point to the girl with the kite. Ask who it is and identify the daughter.
+- activity: null
+  block: video_lead_4
   item: null
   role: narration
   step: s1
@@ -248,43 +290,44 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: Play the four short recordings if you want to hear the labels. For each cue, point to the person on Nina’s card and
-    say the label after the clip or read it aloud from the card.
+  text: Point to each person on Nina’s card in order. Row 1 is the mother by the window. Row 2 is the father by the door.
+    Row 3 is the sister on the left. Row 4 is the brother on the right. Try saying each label. Play the recording if you want
+    to hear it, then select Check to see the Ukrainian model.
 - activity: a1
   block: prompt
   item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: Can you find the same four relatives on Ivan’s photo card in the workbook?
+  text: Which Ukrainian label names the person on the right?
 - activity: a1
   block: opt_0
   item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: The mother by the window
+  text: мама
 - activity: a1
   block: opt_1
   item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: The father by the door
+  text: тато
 - activity: a1
   block: opt_2
   item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: The sister on the left
+  text: сестра
 - activity: a1
   block: opt_3
   item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: The brother on the right
+  text: брат
 - activity: a2
   block: instruction
   item: null
@@ -293,54 +336,152 @@ units:
   tab: vpravy
   text: Match each printed Ukrainian label to one picture cue from Nina’s or Ivan’s photo card.
 - activity: a2
+  block: pair_l_0
+  item: null
+  role: item_option
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a2
+  block: pair_why_0
+  item: null
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a2
   block: pair_why_0
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: The woman in the deck chair is Ivan’s mother.
+  text: ' means mom. Ivan’s mother sits in the deck chair.'
+- activity: a2
+  block: pair_l_1
+  item: null
+  role: item_option
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a2
+  block: pair_why_1
+  item: null
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: тато
 - activity: a2
   block: pair_why_1
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: The man by the gate is Ivan’s father.
+  text: ' means dad. Ivan’s father stands by the gate.'
+- activity: a2
+  block: pair_l_2
+  item: null
+  role: item_option
+  step: null
+  tab: vpravy
+  text: сестра
+- activity: a2
+  block: pair_why_2
+  item: null
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: сестра
 - activity: a2
   block: pair_why_2
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: The woman with the basket is Ivan’s sister.
+  text: ' means sister. Ivan’s sister has the picnic basket.'
+- activity: a2
+  block: pair_l_3
+  item: null
+  role: item_option
+  step: null
+  tab: vpravy
+  text: брат
+- activity: a2
+  block: pair_why_3
+  item: null
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: брат
 - activity: a2
   block: pair_why_3
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: The man holding the camera is Ivan’s brother.
+  text: ' means brother. Ivan’s brother has the camera.'
+- activity: a2
+  block: pair_l_4
+  item: null
+  role: item_option
+  step: null
+  tab: vpravy
+  text: дитина
+- activity: a2
+  block: pair_why_4
+  item: null
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: дитина
 - activity: a2
   block: pair_why_4
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: This cue asks for the general label for a young person.
+  text: ' means child. The toy-boat cue asks only for the general label for a young person.'
+- activity: a2
+  block: pair_l_5
+  item: null
+  role: item_option
+  step: null
+  tab: vpravy
+  text: син
+- activity: a2
+  block: pair_why_5
+  item: null
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: син
 - activity: a2
   block: pair_why_5
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: The boy with the ball is pictured as Nina’s son.
+  text: ' means son. The boy with the ball is described through his relationship to Nina.'
+- activity: a2
+  block: pair_l_6
+  item: null
+  role: item_option
+  step: null
+  tab: vpravy
+  text: донька
+- activity: a2
+  block: pair_why_6
+  item: null
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: донька
 - activity: a2
   block: pair_why_6
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: The girl with the kite is pictured as Nina’s daughter.
+  text: ' means daughter. The girl with the kite is described through her relationship to Nina.'
 - activity: a3
   block: instruction
   item: null
@@ -432,7 +573,7 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: тато (dad)
+  text: № 2
 - activity: null
   block: res_V-475
   item: null

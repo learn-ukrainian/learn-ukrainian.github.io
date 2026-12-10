@@ -1,6 +1,6 @@
 inputs:
   allowlist_sha256: 1c82aa50e399bf5311818aae103823a60e108705752252a43f181aa46510c23c
-  expanded_sha256: ba1e3ae362156e4fe815b1c670f33b0e1cce05420a2477000b0517fa06bd5514
+  expanded_sha256: 21489c86058b2536351b4961195b543a9e5b5678d68d99cae2939fd5b3b7e1bb
   trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
   words_lock: 3782812e5df1fa5d8469a4860d24479f86b6da431fc264c9a7e5dde16b253ea1
@@ -8203,6 +8203,18 @@ tokens:
     item: null
     tab: vpravy
 - candidates: []
+  class: skipped:item_option
+  offset: 0
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: чай
+  unit:
+    activity: a3
+    block: pair_r_0
+    item: null
+    tab: vpravy
+- candidates: []
   class: skipped:latin
   offset: 0
   provenance: deterministic
@@ -8284,6 +8296,18 @@ tokens:
   unit:
     activity: a3
     block: pair_why_0
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:item_option
+  offset: 0
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: рюкзак
+  unit:
+    activity: a3
+    block: pair_r_1
     item: null
     tab: vpravy
 - candidates: []
@@ -8380,6 +8404,18 @@ tokens:
   unit:
     activity: a3
     block: pair_why_1
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:item_option
+  offset: 0
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: я
+  unit:
+    activity: a3
+    block: pair_r_2
     item: null
     tab: vpravy
 - candidates: []
@@ -8515,6 +8551,18 @@ tokens:
     item: null
     tab: vpravy
 - candidates: []
+  class: skipped:item_option
+  offset: 0
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: ручка
+  unit:
+    activity: a3
+    block: pair_r_3
+    item: null
+    tab: vpravy
+- candidates: []
   class: skipped:latin
   offset: 0
   provenance: deterministic
@@ -8608,6 +8656,18 @@ tokens:
   unit:
     activity: a3
     block: pair_why_3
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:item_option
+  offset: 0
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: дощ
+  unit:
+    activity: a3
+    block: pair_r_4
     item: null
     tab: vpravy
 - candidates: []
