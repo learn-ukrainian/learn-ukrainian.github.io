@@ -1,0 +1,259 @@
+lesson:
+  level: a1
+  n: 3
+  slug: special-signs
+observed_schema: 1
+records:
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:anim:s:v_naz:pron:pers:1
+  id: W-001
+  role: exposed
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: conj:coord
+  id: W-050
+  role: exposed
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 3
+      vpravy: 3
+    tags: conj:coord
+  id: W-051
+  role: exposed
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 4
+      vpravy: 3
+    tags: conj:coord
+  id: W-053
+  role: exposed
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: part
+  id: W-064
+  role: exposed
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:inanim:m:v_naz
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:inanim:m:v_zna
+  id: W-076
+  role: recycled
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 0
+      vpravy: 1
+    tags: noun:anim:f:v_naz
+  id: W-081
+  role: recycled
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 0
+      vpravy: 1
+    tags: noun:anim:m:v_naz
+  id: W-101
+  role: recycled
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 0
+      vpravy: 1
+    tags: noun:inanim:f:v_naz
+  id: W-121
+  role: recycled
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 2
+    tags: adj:n:v_kly:compb
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 2
+    tags: adj:n:v_naz:compb
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 2
+    tags: adj:n:v_zna:compb
+  id: W-126
+  role: recycled
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 2
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 1
+      urok: 1
+      vpravy: 4
+    tags: noun:inanim:m:v_naz
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 1
+      urok: 1
+      vpravy: 4
+    tags: noun:inanim:m:v_zna
+  id: W-139
+  role: taught
+- forms:
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 2
+      vpravy: 0
+    tags: noun:anim:f:v_naz
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 2
+      vpravy: 0
+    tags: noun:anim:f:v_zna
+  id: W-178
+  role: incidental
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 2
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 0
+      vpravy: 0
+    tags: noun:inanim:m:v_naz
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 0
+      vpravy: 0
+    tags: noun:inanim:m:v_zna
+  id: W-211
+  role: incidental
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 2
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 1
+      urok: 0
+      vpravy: 3
+    tags: numr:p:v_naz
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 1
+      urok: 0
+      vpravy: 3
+    tags: numr:p:v_zna
+  id: W-283
+  role: taught
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 1
+    tags: noun:inanim:n:v_naz:pron:dem
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 1
+    tags: noun:inanim:n:v_zna:pron:dem
+  id: W-286
+  role: recycled
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 0
+      vpravy: 1
+    tags: adj:m:v_kly:compb
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 0
+      vpravy: 1
+    tags: adj:m:v_naz:compb
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 0
+      vpravy: 1
+    tags: adj:m:v_zna:rinanim:compb
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 0
+      vpravy: 1
+    tags: noun:inanim:m:v_naz
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 0
+      vpravy: 1
+    tags: noun:inanim:m:v_zna
+  id: W-287
+  role: recycled
+untaught_forms:
+  count: 16
+  forms:
+  - category: v_naz
+    record: W-001
+    tags: noun:anim:s:v_naz:pron:pers:1
+  - category: conj
+    record: W-050
+    tags: conj:coord
+  - category: conj
+    record: W-051
+    tags: conj:coord
+  - category: conj
+    record: W-053
+    tags: conj:coord
+  - category: part
+    record: W-064
+    tags: part
+  share: 1.0

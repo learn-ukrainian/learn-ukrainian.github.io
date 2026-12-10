@@ -123,7 +123,8 @@
       "lessons": 3,
       "built_lessons": [
         1,
-        2
+        2,
+        3
       ],
       "lesson_numbers": [
         1,
@@ -140,7 +141,7 @@
         "grammar_points": 0,
         "core_lemmas": 6
       },
-      "state": "plan_reviewed",
+      "state": "built",
       "previous_edition_href": "/a1-v1/special-signs/"
     },
     {

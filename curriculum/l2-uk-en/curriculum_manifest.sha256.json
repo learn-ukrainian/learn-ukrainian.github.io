@@ -14201,6 +14201,10 @@
       "sha256": "5399cddc8111233a05ca5744dcaa2dfc970c9b87522f184764a4513a01b75a7a"
     },
     {
+      "path": "site/src/content/docs/a1/special-signs/3.mdx",
+      "sha256": "1341b073cc18069fa9cfae0816be077e791cd6c604dfb271573824c5d35232c2"
+    },
+    {
       "path": "site/src/content/docs/a1/special-signs/index.mdx",
       "sha256": "14d2822bf8048d6defd6d72c783753d0a91ed2f4a2774e3bea3fc6a2df314382"
     },
