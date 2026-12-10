@@ -466,6 +466,54 @@ def test_new_feedback_strings_are_resolver_units_and_reach_page_props() -> None:
                 assert page_field_text(act_type, props, item, block) == value
 
 
+def test_stress_pass_prints_record_bound_matchup_sides_with_their_record_stress(tmp_path, monkeypatch) -> None:
+    """Defect class: the assembler stress pass skips record-bound MatchUp sides.
+
+    A side bound by `left_record` must reach the page with its record's verified stress, as a
+    record unit the reviewer can cite; the unbound gloss side stays as the writer typed it.
+    """
+    from types import SimpleNamespace
+
+    from scripts.build.fresh.assemble import component_props_from_jsx
+
+    forms = [{"form": "добрий", "tags": "adj:m:v_naz", "stress_source": "ulif", "markers": [], "learner": True,
+              "stressed": "до́брий"}]
+    words = make_words_store(words=[
+        make_word_record(1, "добрий", pos="adj", forms=forms, gloss_en="good"), make_word_record(2, "день"),
+    ])
+    plan = make_plan(lessons=[make_plan_lesson(
+        1, [{"id": "s1", "kind": "teach", "practice": ["a1"]}],
+        activities=[{"id": "a1", "type": "match-up", "placement": "inline", "focus": "Match"}],
+    )])
+    draft = make_draft(steps=[{"id": "s1", "blocks": [{"kind": "activity", "ref": "a1"}]}], activities=[{
+        "id": "a1", "instruction": "Match each word to its meaning.", "left_role": "form", "right_role": "gloss",
+        "pairs": [
+            {"left": "добрий", "left_record": "W-1", "right": "good", "why": "Same record."},
+            {"left": "день", "left_record": "W-2", "right": "day", "why": "Same record."},
+        ],
+    }])
+    monkeypatch.setattr("scripts.build.fresh.assemble.planned_state", lambda *args, **kwargs: SimpleNamespace(
+        cumulative_core_count=0, waiver=None,
+    ))
+    monkeypatch.setattr(lesson_lock, "check_lesson_lock", lambda *args, **kwargs: (True, ""))
+    monkeypatch.setattr(lesson_lock, "compute_lesson_lock", lambda *args, **kwargs: {
+        "lessons": [{"n": 1, "entry_sha256": "0" * 64}],
+    })
+    expanded, provenance = assemble_expanded_document(draft, plan, make_pack(), words, "a1", "sample-slug", 1)
+    sides = [(s["block"], s["source"], s["ref"], s["record_kind"]) for s in provenance["spans"]
+             if s["activity"] == "a1" and s["block"].startswith("pair_l_")]
+    assert sides == [("pair_l_0", "record", "W-1", "word"), ("pair_l_1", "record", "W-2", "word")]
+
+    result = check_9_stress_and_render(
+        expanded, draft, plan, make_pack(), words, {"tokens": []}, "a1", "sample-slug", 1,
+        repo_root=tmp_path, provenance_doc=provenance,
+    )
+    assert result.passed, result.to_dict()
+    [jsx] = re.findall(r"<MatchUp[^\n]*", result.artifacts["mdx"])
+    pairs = component_props_from_jsx(jsx)["pairs"]
+    assert [(pair["left"], pair["right"]) for pair in pairs] == [("до́брий", "good"), ("день", "day")]
+
+
 def test_every_visible_activity_text_has_a_citable_unit(tmp_path, monkeypatch) -> None:
     """A reviewer cannot cite learner-visible activity text at its true location."""
     from types import SimpleNamespace
