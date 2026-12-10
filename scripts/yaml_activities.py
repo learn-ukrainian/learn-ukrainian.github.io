@@ -2448,13 +2448,15 @@ class ActivityParser:
     def _translate_to_mdx(self, activity: TranslateActivity, is_ukrainian_forced: bool | None = False) -> str:
         heading = activity.title or "Translate"
         items = []
-        for item in activity.items:
+        for index, item in enumerate(activity.items, start=1):
             rendered_item: dict[str, Any] = {"source": str(item.source)}
             if item.answer is not None:
                 rendered_item["answer"] = item.answer
                 if item.alternatives:
                     rendered_item["alternatives"] = item.alternatives
             else:
+                if not item.options:
+                    raise ValueError(f"{heading}: question {index} requires translation options")
                 rendered_item["options"] = [{"text": str(o.text), "correct": o.correct} for o in item.options]
             if item.explanation:
                 rendered_item["explanation"] = str(item.explanation)

@@ -822,57 +822,115 @@ workbook:
   - id: wb-9
     type: translate
     title: Переклад реальних умов
-    instruction: Оберіть або подайте природний український варіант.
+    instruction: Оберіть природний український варіант.
     items:
       - source: "If I have time, I will call you."
-        answer: "Якщо матиму час, зателефоную тобі."
-        alternatives:
-          - "Якщо буде час, зателефоную тобі."
+        options:
+          - text: "Якщо матимеш час, зателефонуй мені."
+            correct: false
+          - text: "Якщо матиму час, зателефоную тобі."
+            correct: true
+          - text: "Якби я мав час, я зателефонував би тобі."
+            correct: false
         explanation: Не треба додавати б/би до реальної умови.
       - source: "If the bus is late, we will take a taxi."
-        answer: "Якщо автобус запізниться, візьмемо таксі."
+        options:
+          - text: "Якщо автобус запізниться, візьмемо таксі."
+            correct: true
+          - text: "Якби автобус запізнився, ми взяли б таксі."
+            correct: false
+          - text: "Якщо таксі запізниться, поїдемо автобусом."
+            correct: false
         explanation: Запізниться - майбутній доконаний результат.
       - source: "If you do this every day, the result will be stable."
-        answer: "Якщо робитимеш це щодня, результат буде стабільний."
-        alternatives:
-          - "Якщо ти робитимеш це щодня, результат буде стабільний."
-        explanation: Щодня вимагає недоконаного виду.
+        options:
+          - text: "Якщо зробиш це один раз, результат буде стабільний."
+            correct: false
+          - text: "Якщо робитимеш це щодня, результат змінюватиметься."
+            correct: false
+          - text: "Якщо робитимеш це щодня, результат буде стабільний."
+            correct: true
+        explanation: Форма «робитимеш» передає повторювану дію.
       - source: "If the medicine does not help, make another appointment."
-        answer: "Якщо ліки не допоможуть, запишіться на повторний прийом."
-        alternatives:
-          - "Якщо ліки не допоможуть, запишись на повторний прийом."
+        options:
+          - text: "Якщо ліки не допоможуть, скасуйте повторну консультацію."
+            correct: false
+          - text: "Якщо ліки не допоможуть, запишіться на повторну консультацію."
+            correct: true
+          - text: "Якщо ліки допоможуть, запишіться на повторну консультацію."
+            correct: false
         explanation: Реальна умова + інструкція в головній частині.
       - source: "If the card does not work, we will pay in cash."
-        answer: "Якщо картка не спрацює, заплатимо готівкою."
+        options:
+          - text: "Якщо картка не спрацює, заплатимо готівкою."
+            correct: true
+          - text: "Якби картка не спрацювала, ми заплатили б готівкою."
+            correct: false
+          - text: "Якщо картка спрацює, заплатимо готівкою."
+            correct: false
         explanation: Сервісна умова описує можливий майбутній збій.
       - source: "I would like to ask about the schedule."
-        answer: "Я хотів би запитати про розклад."
-        alternatives:
-          - "Я хотіла б запитати про розклад."
+        options:
+          - text: "Я вже запитав про розклад."
+            correct: false
+          - text: "Я хотів би змінити розклад."
+            correct: false
+          - text: "Я хотів би запитати про розклад."
+            correct: true
         explanation: Хотів би / хотіла б - ввічливий умовний спосіб.
       - source: "Could you send the schedule?"
-        answer: "Чи не могли б ви надіслати розклад?"
-        alternatives:
-          - "Ви могли б надіслати розклад?"
+        options:
+          - text: "Чи ви вже надіслали розклад?"
+            correct: false
+          - text: "Чи не могли б ви надіслати розклад?"
+            correct: true
+          - text: "Чи не могли б ви змінити розклад?"
+            correct: false
         explanation: Могли б ви - ввічливе прохання.
       - source: "If it is convenient for you, we will start at ten."
-        answer: "Якщо вам буде зручно, почнемо о десятій."
-        alternatives:
-          - "Якщо вам зручно, почнемо о десятій."
+        options:
+          - text: "Якщо вам буде зручно, почнемо о десятій."
+            correct: true
+          - text: "Якщо вам буде зручно, закінчимо о десятій."
+            correct: false
+          - text: "Якщо вам буде зручно, почнемо об одинадцятій."
+            correct: false
         explanation: Реальна умова про зручність не потребує б/би.
       - source: "If we receive confirmation, we will send the invoice."
-        answer: "Якщо отримаємо підтвердження, надішлемо рахунок."
+        options:
+          - text: "Якби ми отримали підтвердження, то надіслали б рахунок."
+            correct: false
+          - text: "Якщо отримаємо рахунок, надішлемо підтвердження."
+            correct: false
+          - text: "Якщо отримаємо підтвердження, надішлемо рахунок."
+            correct: true
         explanation: Отримаємо і надішлемо - майбутні форми дійсного способу.
       - source: "If it rains all day, we will postpone the walk."
-        answer: "Якщо дощитиме весь день, перенесемо прогулянку."
+        options:
+          - text: "Якби дощило весь день, ми перенесли б прогулянку."
+            correct: false
+          - text: "Якщо дощитиме весь день, перенесемо прогулянку."
+            correct: true
+          - text: "Якщо дощитиме весь день, скоротимо прогулянку."
+            correct: false
         explanation: Дощитиме описує тривалий стан погоди.
       - source: "If there are no seats, we will book another day."
-        answer: "Якщо місць не буде, забронюємо інший день."
+        options:
+          - text: "Якщо місць не буде, забронюємо інший день."
+            correct: true
+          - text: "Якщо місць не буде, забронюємо інше місце."
+            correct: false
+          - text: "Якщо місця будуть, забронюємо інший день."
+            correct: false
         explanation: Не буде місць - реальна майбутня умова.
       - source: "If the plan changes, warn me in advance."
-        answer: "Якщо план зміниться, попередь мене заздалегідь."
-        alternatives:
-          - "Якщо план зміниться, попередьте мене заздалегідь."
+        options:
+          - text: "Якщо план зміниться, я попереджу тебе заздалегідь."
+            correct: false
+          - text: "Якщо план не зміниться, попередь мене заздалегідь."
+            correct: false
+          - text: "Якщо план зміниться, попередь мене заздалегідь."
+            correct: true
         explanation: Зміниться - можлива майбутня зміна плану.
   - id: wb-10
     type: order

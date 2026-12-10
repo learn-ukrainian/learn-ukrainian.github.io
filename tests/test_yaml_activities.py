@@ -669,6 +669,20 @@ class TestParserEdgeCases:
         assert texts == ["capital", "street", "city"]
         assert [o.correct for o in activities[0].items[0].options] == [True, False, False]
 
+    def test_translate_without_options_or_answer_fails_mdx_generation(self, parser, tmp_path):
+        path = tmp_path / "activities.yaml"
+        path.write_text(
+            "- type: translate\n"
+            "  title: Translation practice\n"
+            "  items:\n"
+            "    - source: Open the book.\n"
+            "      options: []\n",
+            encoding="utf-8",
+        )
+
+        with pytest.raises(ValueError, match="Translation practice: question 1 requires translation options"):
+            parser.to_mdx(parser.parse(path))
+
 
 class TestUnjumbleParsing:
     def test_parse_unjumble_list_shape_round_trips_to_mdx(self, parser, tmp_path):
