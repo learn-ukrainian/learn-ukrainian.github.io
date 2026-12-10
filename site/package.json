@@ -83,7 +83,8 @@
     "postcss": "8.5.23",
     "http-cache-semantics": ">=4.3.0",
     "katex": "0.18.2",
-    "picomatch": "$picomatch"
+    "picomatch": "$picomatch",
+    "css-what": "^8.1.0"
   },
   "allowScripts": {
     "better-sqlite3@13.2.0": false,
