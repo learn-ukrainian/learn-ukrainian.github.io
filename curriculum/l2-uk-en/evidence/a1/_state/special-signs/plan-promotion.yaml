@@ -1,10 +1,10 @@
-attempt_id: a1-32-p3-v24-c1
+attempt_id: a1-33-p3-v25-c1
 harness: claude
-manifest_sha256: d946110f9515200ee66cccb414f1b69fd54affc343200942dfef03b0918c0d15
+manifest_sha256: 7f982daf40871a2c6cc0dc04053cf9d652c9b5c9404f2991b71d9888a41177c9
 pack_sha256: 2b44d584b0677fd8b71e02e1eb06d46fb11a25ab3dfa79fae9b84b414c8512fc
-promoted_at: '2026-12-10T00:54:16+00:00'
-promoted_plan_sha256: 0574e11c06178a958237d433578fec75c48fb4b39301ae1fd5a33c50b623d0ff
+promoted_at: '2026-12-10T05:40:13+00:00'
+promoted_plan_sha256: 12963f06746d1a87d08ab40fbbe97fd86a70d9c357bf52b7c8876fae8830f16a
 review_access: full
-reviewed_plan_sha256: 34426af68d180481546cf73fa98722faddc64acda36fbe5801926f35a78ef562
+reviewed_plan_sha256: 12963f06746d1a87d08ab40fbbe97fd86a70d9c357bf52b7c8876fae8830f16a
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5

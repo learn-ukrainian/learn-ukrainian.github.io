@@ -2,6 +2,7 @@ arc_ref:
   level: a1
   position: 3
 changelog:
+- '25.0 (2026-12-10), #8397: Keep shelf-label answers in the blue-card comparison.'
 - '24.0 (2026-12-10), #8397: Match the Resources label to the colour form in the Oho! recording.'
 - '23.0 (2026-12-09), #8397: Give the two recap label gaps the sound cues and letter pairs from the worked models, with CTO small-fix approval. Retire the unused generic audio entry
   after the publisher blocked the automated link check.'
@@ -531,18 +532,15 @@ lessons:
         and write its complete label. Use the printed hard consonant plus the y-a sound cue for the ball and
         number tags. Decide whether each sign is needed and where it goes. A card may use neither sign even if
         another already does. Write the ball label back in the familiar pointing frame and complete the
-        daytime greeting with its last letter before opening Check.
+        daytime greeting with its last letter. Then choose an option on the blue card in Activities
+        to see the comparison.
       learner_reads: []
       response_mode: written
       success_criteria_en:
-      - The food label starts with the two-dot vowel letter, and the colour word keeps the final letter
-        from the colour model.
-      - The ball tag puts an apostrophe after the hard m sound and before the y-a sound. It has no final
-        soft sign. The pointing line identifies its picture.
-      - The five tag puts an apostrophe after the hard p sound and before the y-a sound. It ends in the
-        soft sign.
-      - The mother and father tags end in their ordinary vowels.
-      - The daytime greeting ends in the soft sign.
+      - The food label and colour word follow their printed sound cues.
+      - Each tag uses the apostrophe and the soft sign only where its word needs them.
+      - The pointing line names its picture.
+      - The daytime greeting is complete.
     uses:
       grammar: []
       vocabulary:
@@ -582,4 +580,4 @@ sequence: 3
 slug: special-signs
 subtitle: Read Є and Ї, the soft sign and the apostrophe
 title: Read letters and spelling signs
-version: '24.0'
+version: '25.0'
