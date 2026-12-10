@@ -2386,7 +2386,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b1/checkpoint-verbs/activities.yaml",
-      "sha256": "60359484dacd4378033aac1e3b287038cdb5c560458e2c3444fbb6910e356d9d"
+      "sha256": "887bb76c8d06d9e8bfa78467db925ec2b8d2ed534bced16012a94a500b6cdac9"
     },
     {
       "path": "curriculum/l2-uk-en/b1/checkpoint-verbs/module.md",
@@ -2546,7 +2546,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b1/conditionals-real/activities.yaml",
-      "sha256": "faa66021deb91ff38b87f2687c3df8ba359ca011dff27531b695d61901d23a12"
+      "sha256": "6f192e040df518afa165c669a9bfbff27a8cde6d3e20a2debf1ed25fc1cb3af6"
     },
     {
       "path": "curriculum/l2-uk-en/b1/conditionals-real/module.md",
@@ -3122,7 +3122,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b1/possessive-adjectives/activities.yaml",
-      "sha256": "eafc7be0ef5b8025b6caa8af7e38b5d38beec9c703f23e0ca75e7e00a494b63c"
+      "sha256": "00bfcd764da33302a632d43deaead36abec0ca7ac78234b57fd49a72778342e3"
     },
     {
       "path": "curriculum/l2-uk-en/b1/possessive-adjectives/module.md",
@@ -3394,7 +3394,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b1/verb-formation-suffixes/activities.yaml",
-      "sha256": "35560641b40529cf1eb8bea93ae3275d324cf3dc7ce412c62ffa425200a9aba1"
+      "sha256": "0a94070b645f35a840930ebbb607222645e2ac9f1537844c83be0a1efae821e0"
     },
     {
       "path": "curriculum/l2-uk-en/b1/verb-formation-suffixes/module.md",
@@ -14690,7 +14690,7 @@
     },
     {
       "path": "site/src/content/docs/b1/checkpoint-verbs.mdx",
-      "sha256": "e247b31cb733bc0a54a19569458934620ef21ae92d628ee8d1855e2aea7137d1"
+      "sha256": "b7a3314c562e79787da55372e91dc188aff93ed481e1ac4373bd0414597cf698"
     },
     {
       "path": "site/src/content/docs/b1/complex-compound.mdx",
@@ -14730,7 +14730,7 @@
     },
     {
       "path": "site/src/content/docs/b1/conditionals-real.mdx",
-      "sha256": "debcfd918d3a2822753059cb8a9f03219a96828b452928375323a8f822384562"
+      "sha256": "614878f1ddea0a7f2c26833b3c62fc6964aad305fca8daaba01ca87e5a2254df"
     },
     {
       "path": "site/src/content/docs/b1/conditionals-unreal.mdx",
@@ -14878,7 +14878,7 @@
     },
     {
       "path": "site/src/content/docs/b1/possessive-adjectives.mdx",
-      "sha256": "ff118ba21ead3d54e9c5b3d14350ab72b9695e28fcc755ac0ffc3d2472ecfb8f"
+      "sha256": "5ab8387fd5140604d265af1ddd225d728705ad4b8ece067ac323e8e55b0705af"
     },
     {
       "path": "site/src/content/docs/b1/practice-exam.mdx",
@@ -14946,7 +14946,7 @@
     },
     {
       "path": "site/src/content/docs/b1/verb-formation-suffixes.mdx",
-      "sha256": "0dea0a9fe1dd5361c4c3b496bcc88abbb4164e52a469ee6ee30fff6f5b97b225"
+      "sha256": "6371c903109a6304636161222580cc32260f176cfec9857c39254a4409e1e7cc"
     },
     {
       "path": "site/src/content/docs/b1/verbal-nouns.mdx",

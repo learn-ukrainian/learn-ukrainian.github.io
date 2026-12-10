@@ -667,88 +667,112 @@ workbook:
     instruction: Оберіть природний український варіант.
     items:
       - source: "Turn off the light."
-        answer: "Вимкніть світло."
-        alternatives:
-          - "Вимкніть світло."
-          - "Увімкніть світло."
-          - "Перемкніть світло."
+        options:
+          - text: "Приглушіть світло."
+            correct: false
+          - text: "Вимкніть світло."
+            correct: true
+          - text: "Увімкніть світло."
+            correct: false
         explanation: "Вимкнення = вимкнути."
       - source: "Turn on the microphone."
-        answer: "Увімкніть мікрофон."
-        alternatives:
-          - "Увімкніть мікрофон."
-          - "Вимкніть мікрофон."
-          - "Відріжте мікрофон."
+        options:
+          - text: "Увімкніть мікрофон."
+            correct: true
+          - text: "Вимкніть мікрофон."
+            correct: false
+          - text: "Піднесіть мікрофон."
+            correct: false
         explanation: "Увімкнення = увімкнути."
       - source: "Reread the paragraph."
-        answer: "Перечитайте абзац."
-        alternatives:
-          - "Перечитайте абзац."
-          - "Дочитайте абзац."
-          - "Заспівайте абзац."
+        options:
+          - text: "Дочитайте абзац."
+            correct: false
+          - text: "Пропустіть абзац."
+            correct: false
+          - text: "Перечитайте абзац."
+            correct: true
         explanation: "Прочитати ще раз = перечитати."
       - source: "Finish reading the book."
-        answer: "Дочитайте книжку."
-        alternatives:
-          - "Дочитайте книжку."
-          - "Перечитайте книжку."
-          - "Недооцініть книжку."
+        options:
+          - text: "Відкладіть книжку."
+            correct: false
+          - text: "Дочитайте книжку."
+            correct: true
+          - text: "Перечитайте книжку."
+            correct: false
         explanation: "Завершити читання = дочитати."
       - source: "Do not underestimate the task."
-        answer: "Не недооцінюйте завдання."
-        alternatives:
-          - "Не недооцінюйте завдання."
-          - "Не переоцінюйте завдання."
-          - "Не вимикайте завдання."
+        options:
+          - text: "Не недооцінюйте завдання."
+            correct: true
+          - text: "Не переоцінюйте завдання."
+            correct: false
+          - text: "Не відкладайте завдання."
+            correct: false
         explanation: "Оцінити занизько = недооцінювати."
       - source: "Do not overload the schedule."
-        answer: "Не перенавантажуйте розклад."
-        alternatives:
-          - "Не перенавантажуйте розклад."
-          - "Не перечитуйте розклад."
-          - "Не зеленійте розклад."
+        options:
+          - text: "Не скорочуйте розклад."
+            correct: false
+          - text: "Не змінюйте розклад."
+            correct: false
+          - text: "Не перенавантажуйте розклад."
+            correct: true
         explanation: "Надмірно завантажити = перенавантажувати."
       - source: "Attach the file."
-        answer: "Приєднайте файл."
-        alternatives:
-          - "Приєднайте файл."
-          - "Відріжте файл."
-          - "Знебарвіть файл."
+        options:
+          - text: "Перейменуйте файл."
+            correct: false
+          - text: "Приєднайте файл."
+            correct: true
+          - text: "Видаліть файл."
+            correct: false
         explanation: "Додати файл = приєднати."
       - source: "Reinstall the program."
-        answer: "Перевстановіть програму."
-        alternatives:
-          - "Перевстановіть програму."
-          - "Дочитайте програму."
-          - "Заземліть програму."
+        options:
+          - text: "Перевстановіть програму."
+            correct: true
+          - text: "Вимкніть програму."
+            correct: false
+          - text: "Видаліть програму."
+            correct: false
         explanation: "Встановити ще раз = перевстановити."
       - source: "Strengthen the argument."
-        answer: "Підсильте аргумент."
-        alternatives:
-          - "Підсильте аргумент."
-          - "Недоїжте аргумент."
-          - "Увімкніть аргумент."
+        options:
+          - text: "Спростуйте аргумент."
+            correct: false
+          - text: "Повторіть аргумент."
+            correct: false
+          - text: "Підсильте аргумент."
+            correct: true
         explanation: "Зробити сильнішим = підсилити."
       - source: "Neutralize the danger."
-        answer: "Знешкодьте небезпеку."
-        alternatives:
-          - "Знешкодьте небезпеку."
-          - "Зеленійте небезпеку."
-          - "Перечитайте небезпеку."
+        options:
+          - text: "Опишіть небезпеку."
+            correct: false
+          - text: "Знешкодьте небезпеку."
+            correct: true
+          - text: "Оцініть небезпеку."
+            correct: false
         explanation: "Зробити безпечним = знешкодити."
       - source: "The park is turning green."
-        answer: "Парк зеленіє."
-        alternatives:
-          - "Парк зеленіє."
-          - "Парк зеленить."
-          - "Парк знебарвлює."
+        options:
+          - text: "Парк зеленіє."
+            correct: true
+          - text: "Парк жовтіє."
+            correct: false
+          - text: "Парк сіріє."
+            correct: false
         explanation: "Ставати зеленим = зеленіти."
       - source: "Push the door once."
-        answer: "Штовхніть двері один раз."
-        alternatives:
-          - "Штовхніть двері один раз."
-          - "Штовхайте двері один раз."
-          - "Заспівайте двері."
+        options:
+          - text: "Штовхніть двері двічі."
+            correct: false
+          - text: "Потягніть двері на себе."
+            correct: false
+          - text: "Штовхніть двері один раз."
+            correct: true
         explanation: "Один короткий рух = штовхнути."
   - id: wb-7
     type: error-correction
