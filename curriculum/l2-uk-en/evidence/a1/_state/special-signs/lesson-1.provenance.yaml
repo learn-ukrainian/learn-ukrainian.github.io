@@ -404,7 +404,7 @@ spans:
   text: Є є
 - activity: null
   block: video_lead_2
-  end: 41
+  end: 54
   is_key: null
   item: null
   option_origin: null
@@ -417,10 +417,10 @@ spans:
   start: 3
   step: s1
   tab: urok
-  text: ' opens the printed raccoon word with ['
+  text: ' opens the raccoon label you will read below with ['
 - activity: null
   block: video_lead_2
-  end: 42
+  end: 55
   is_key: null
   item: null
   option_origin: null
@@ -430,13 +430,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 2
-  start: 41
+  start: 54
   step: s1
   tab: urok
   text: й
 - activity: null
   block: video_lead_2
-  end: 43
+  end: 56
   is_key: null
   item: null
   option_origin: null
@@ -446,13 +446,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 3
-  start: 42
+  start: 55
   step: s1
   tab: urok
   text: е
 - activity: null
   block: video_lead_2
-  end: 92
+  end: 105
   is_key: null
   item: null
   option_origin: null
@@ -462,7 +462,7 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 43
+  start: 56
   step: s1
   tab: urok
   text: ']. Follow the first letter as you play the model.'
@@ -740,7 +740,7 @@ spans:
   text: єно́т (raccoon)
 - activity: null
   block: 0
-  end: 88
+  end: 78
   is_key: null
   item: null
   option_origin: null
@@ -753,10 +753,10 @@ spans:
   start: 26
   step: s2
   tab: urok
-  text: ' (raccoon). Point to its first letter, then bring the sounds ['
+  text: . Point to its first letter, then bring the sounds [
 - activity: null
   block: 0
-  end: 89
+  end: 79
   is_key: null
   item: null
   option_origin: null
@@ -766,13 +766,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 3
-  start: 88
+  start: 78
   step: s2
   tab: urok
   text: й
 - activity: null
   block: 0
-  end: 90
+  end: 80
   is_key: null
   item: null
   option_origin: null
@@ -782,13 +782,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 4
-  start: 89
+  start: 79
   step: s2
   tab: urok
   text: е
 - activity: null
   block: 0
-  end: 133
+  end: 123
   is_key: null
   item: null
   option_origin: null
@@ -798,13 +798,13 @@ spans:
   role: narration
   source: writer_prose
   span: 5
-  start: 90
+  start: 80
   step: s2
   tab: urok
   text: '] together and read the complete label. In '
 - activity: null
   block: 0
-  end: 144
+  end: 134
   is_key: null
   item: null
   option_origin: null
@@ -814,13 +814,13 @@ spans:
   role: gloss_ref
   source: record
   span: 6
-  start: 133
+  start: 123
   step: s2
   tab: urok
   text: ї́жа (food)
 - activity: null
   block: 0
-  end: 204
+  end: 187
   is_key: null
   item: null
   option_origin: null
@@ -830,13 +830,13 @@ spans:
   role: narration
   source: writer_prose
   span: 7
-  start: 144
+  start: 134
   step: s2
   tab: urok
-  text: ' (food), point to the first letter and read the two sounds ['
+  text: ', point to the first letter and read the two sounds ['
 - activity: null
   block: 0
-  end: 205
+  end: 188
   is_key: null
   item: null
   option_origin: null
@@ -846,13 +846,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 8
-  start: 204
+  start: 187
   step: s2
   tab: urok
   text: й
 - activity: null
   block: 0
-  end: 206
+  end: 189
   is_key: null
   item: null
   option_origin: null
@@ -862,13 +862,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 9
-  start: 205
+  start: 188
   step: s2
   tab: urok
   text: і
 - activity: null
   block: 0
-  end: 253
+  end: 236
   is_key: null
   item: null
   option_origin: null
@@ -878,7 +878,7 @@ spans:
   role: narration
   source: writer_prose
   span: 10
-  start: 206
+  start: 189
   step: s2
   tab: urok
   text: '] before joining them to the rest of the label.'
@@ -1301,7 +1301,7 @@ spans:
   text: ї
 - activity: a5
   block: instruction
-  end: 215
+  end: 250
   is_key: null
   item: null
   option_origin: null
@@ -1314,8 +1314,9 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Find the raccoon label for row 1 and read from its opening. For row 2 play the short food model and trace the first
-    printed letter. For row 3 find the blue form above and compare its ending with the raccoon opening.
+  text: For row 1, find the raccoon label above and read it aloud. For row 2, trace the first letter of the food label above.
+    You can play the short recording. For row 3, read the blue label aloud and compare its ending with the opening of the
+    raccoon label.
 - activity: a5
   block: prompt
   end: 102
@@ -2359,7 +2360,7 @@ spans:
   text: ї́жа (food)
 - activity: null
   block: res_V-317
-  end: 13
+  end: 12
   is_key: null
   item: null
   option_origin: null
@@ -2372,4 +2373,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: си́ній (blue)
+  text: си́нє (blue)

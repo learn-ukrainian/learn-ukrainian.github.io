@@ -28,12 +28,10 @@ lessons:
     span_source: record
   - chosen_by: resolver
     forms:
-    - adj:f:v_dav:compb
-    - adj:f:v_mis:compb
-    - adj:m:v_kly:compb
-    - adj:m:v_naz:compb
-    - adj:m:v_zna:rinanim:compb
-    length: 5
+    - adj:n:v_kly:compb
+    - adj:n:v_naz:compb
+    - adj:n:v_zna:compb
+    length: 4
     locator:
       activity: null
       block: res_V-317
@@ -382,8 +380,8 @@ level: a1
 slug: special-signs
 sources:
 - lesson: 1
-  mdx_sha256: 2fad92700d75bd1efe73baff483ef823d054d15e2b7e2549aded21b45ed68547
-  observed_sha256: 67333ad552765275ee320d983747c13de89fcc27de42c4348586b3070b93f0d4
-  provenance_sha256: 3dcd37e8ed59d73e1240e29ec15923c51d50abc695ab2303c936194cb3fa6457
-  resolutions_sha256: c0a767800c7c270346b5de3cb1188079bbcc9574ad884c70e4e8f22cf7b77a84
+  mdx_sha256: d96e65d3a2e4eda6e5a33fb45b454a85c29fda19ebc7eb2097ec5e4cbe7b67e8
+  observed_sha256: b575324e9d8a01f514d0c6aa3477f1ac561957b8747ed2ba88927e269c4b403e
+  provenance_sha256: 6ec9b6f0e28522e6850af426167ff04bea9e4c3415f9ed9aa6ea17f12288db6a
+  resolutions_sha256: e6d60b343034e4d9cf33b9ec1a3f3963d386848a196f7b05b68b65254d54ff24
 up_to: 2

@@ -256,7 +256,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: 'Point to the last sign in '
+  text: 'Point to the soft sign at the end of the last word in '
 - activity: null
   block: 7
   item: null
@@ -361,8 +361,8 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' to mark the final consonant soft. Try the same two choices on the dad label: add a soft sign or leave the gap empty.
-    The dad label ends in the vowel '
+  text: ' to mark the final consonant soft. Try the same two choices on the dad label: add a soft sign or leave the word as
+    it is. The dad label ends in the vowel '
 - activity: null
   block: 9
   item: null
@@ -376,14 +376,14 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ', so leave that gap empty. Use the same two choices when you review each answer below.'
+  text: ', so leave the word as it is. Use the same two choices when you review each answer below.'
 - activity: null
   block: 10
   item: null
   role: narration
   step: s1
   tab: urok
-  text: 'Compare the soft consonant in the earlier blue label '
+  text: 'Compare the soft consonant in the printed label '
 - activity: null
   block: 10
   item: null
@@ -397,7 +397,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' with the last consonant in '
+  text: ' (blue) with the last consonant in '
 - activity: null
   block: 10
   item: null
@@ -455,7 +455,7 @@ units:
   role: item_prompt
   step: s1
   tab: urok
-  text: Use Check on the matching row to compare each whole label.
+  text: Say each printed label and compare the endings.
 - activity: a1
   block: opt_0
   item: null
@@ -491,7 +491,7 @@ units:
   role: item_prompt
   step: s1
   tab: urok
-  text: Read each complete model again after opening Check.
+  text: Read each complete model again and find the sign in the lynx label and greeting.
 - activity: a2
   block: opt_0
   item: null
@@ -533,15 +533,15 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Compare the two worked labels. Read the rice model with the hard ending and the lynx model with the soft ending. Trace
-    the last sign on the whole animal label.
+  text: For row 1, find the rice label above and read it with a hard ending. For row 2, find the lynx label above, read it
+    with a soft ending and trace its final sign. Open Check after each reading to compare the whole label and its ending.
 - activity: a4
   block: prompt
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Open Check on each row to compare the printed label and its ending.
+  text: Which of the two endings needs the sign?
 - activity: a4
   block: opt_0
   item: null

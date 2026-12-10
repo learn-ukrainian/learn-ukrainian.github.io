@@ -129,7 +129,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' opens the printed raccoon word with ['
+  text: ' opens the raccoon label you will read below with ['
 - activity: null
   block: video_lead_2
   item: null
@@ -276,7 +276,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' (raccoon). Point to its first letter, then bring the sounds ['
+  text: . Point to its first letter, then bring the sounds [
 - activity: null
   block: 0
   item: null
@@ -311,7 +311,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' (food), point to the first letter and read the two sounds ['
+  text: ', point to the first letter and read the two sounds ['
 - activity: null
   block: 0
   item: null
@@ -522,8 +522,9 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: Find the raccoon label for row 1 and read from its opening. For row 2 play the short food model and trace the first
-    printed letter. For row 3 find the blue form above and compare its ending with the raccoon opening.
+  text: For row 1, find the raccoon label above and read it aloud. For row 2, trace the first letter of the food label above.
+    You can play the short recording. For row 3, read the blue label aloud and compare its ending with the opening of the
+    raccoon label.
 - activity: a5
   block: prompt
   item: null
@@ -986,4 +987,4 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: синій (blue)
+  text: синє (blue)

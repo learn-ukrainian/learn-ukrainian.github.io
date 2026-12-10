@@ -5786,7 +5786,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml",
-      "sha256": "442de5d87c17a3d96a2a85fb3037bf77349aa5d7178245a5e5e0fc0c93162442"
+      "sha256": "0574e11c06178a958237d433578fec75c48fb4b39301ae1fd5a33c50b623d0ff"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml",
@@ -14194,11 +14194,11 @@
     },
     {
       "path": "site/src/content/docs/a1/special-signs/1.mdx",
-      "sha256": "2fad92700d75bd1efe73baff483ef823d054d15e2b7e2549aded21b45ed68547"
+      "sha256": "d96e65d3a2e4eda6e5a33fb45b454a85c29fda19ebc7eb2097ec5e4cbe7b67e8"
     },
     {
       "path": "site/src/content/docs/a1/special-signs/2.mdx",
-      "sha256": "c472f13a87b316cc0283d02a416ece75b2998c882aaa92b28f609103aa22d444"
+      "sha256": "5399cddc8111233a05ca5744dcaa2dfc970c9b87522f184764a4513a01b75a7a"
     },
     {
       "path": "site/src/content/docs/a1/special-signs/index.mdx",

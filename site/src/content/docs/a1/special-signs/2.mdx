@@ -97,19 +97,19 @@ Now read the lynx label. Play the recording to compare the soft ending.
 
 <a href={"https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D1%80%D0%B8%D1%81%D1%8C.wav"}>Audio: Tohaomg, Lingua Libre via Wikimedia Commons (CC BY-SA 4.0, unmodified)</a>
 
-<Observe client:only='react' examples={JSON.parse(`["рис (rice)", "рись (a lynx)"]`)} prompt={"Use Check on the matching row to compare each whole label."} instruction={"Play the two short models if you wish. Point to the printed rice label on row 1 and the lynx label on row 2. Compare the endings as you listen."} />
+<Observe client:only='react' examples={JSON.parse(`["рис (rice)", "рись (a lynx)"]`)} prompt={"Say each printed label and compare the endings."} instruction={"Play the two short models if you wish. Point to the printed rice label on row 1 and the lynx label on row 2. Compare the endings as you listen."} />
 
-Point to the last sign in До́брий день! (Good afternoon!). Read the separate day label день (day) and show where the same sign comes after н.
+Point to the soft sign at the end of the last word in До́брий день! (Good afternoon!). Read the separate day label день (day) and show where the same sign comes after н.
 
 | Soft sign at the end | Vowel at the end |
 | --- | --- |
 | день (day) | та́то (dad) |
 
-For the day model, add ь to mark the final consonant soft. Try the same two choices on the dad label: add a soft sign or leave the gap empty. The dad label ends in the vowel о, so leave that gap empty. Use the same two choices when you review each answer below.
+For the day model, add ь to mark the final consonant soft. Try the same two choices on the dad label: add a soft sign or leave the word as it is. The dad label ends in the vowel о, so leave the word as it is. Use the same two choices when you review each answer below.
 
-Compare the soft consonant in the earlier blue label си́нє with the last consonant in день (day). In the blue label, є gives one vowel [е] and tells you to read the preceding consonant as soft. At the end of day, the soft sign marks the same soft consonant and adds no sound.
+Compare the soft consonant in the printed label си́нє (blue) with the last consonant in день (day). In the blue label, є gives one vowel [е] and tells you to read the preceding consonant as soft. At the end of day, the soft sign marks the same soft consonant and adds no sound.
 
-<Observe client:only='react' examples={JSON.parse(`["рис (rice)", "рись (a lynx)", "До́брий день! (Good afternoon!)"]`)} prompt={"Read each complete model again after opening Check."} instruction={"Picture card 1 shows rice and card 2 shows a lynx. Read each model in print and trace the final sign on the lynx label. On row 3, find the same final sign in the printed daytime greeting above."} />
+<Observe client:only='react' examples={JSON.parse(`["рис (rice)", "рись (a lynx)", "До́брий день! (Good afternoon!)"]`)} prompt={"Read each complete model again and find the sign in the lynx label and greeting."} instruction={"Picture card 1 shows rice and card 2 shows a lynx. Read each model in print and trace the final sign on the lynx label. On row 3, find the same final sign in the printed daytime greeting above."} />
 
 </TabItem>
 <TabItem label="Словник — Vocabulary">
@@ -121,7 +121,7 @@ Compare the soft consonant in the earlier blue label си́нє with the last co
 </TabItem>
 <TabItem label="Вправи — Activities">
 
-<Observe client:only='react' examples={JSON.parse(`["рис (rice, hard ending, no added sign)", "рись (a lynx, soft ending, add the final sign)"]`)} prompt={"Open Check on each row to compare the printed label and its ending."} instruction={"Compare the two worked labels. Read the rice model with the hard ending and the lynx model with the soft ending. Trace the last sign on the whole animal label."} practice={JSON.parse(`[{"guided": true}, {"guided": true}]`)} />
+<Observe client:only='react' examples={JSON.parse(`["рис (rice, hard ending, no added sign)", "рись (a lynx, soft ending, add the final sign)"]`)} prompt={"Which of the two endings needs the sign?"} instruction={"For row 1, find the rice label above and read it with a hard ending. For row 2, find the lynx label above, read it with a soft ending and trace its final sign. Open Check after each reading to compare the whole label and its ending."} practice={JSON.parse(`[{"guided": true}, {"guided": true}]`)} />
 
 <Translate client:only='react' questions={JSON.parse(`[{"source": "The period of light between morning and night. Write the word for day.", "answer": "день", "explanation": "The sign ь marks the final н as soft. It adds no vowel or other sound."}, {"source": "Picture card showing a pet cat. Write the label for the cat.", "answer": "кіт", "explanation": "The label ends with the ordinary letter т. Leave the space after it empty."}, {"source": "Picture card showing a father beside his child. Write the dad label.", "answer": "та́то", "explanation": "The last letter is the vowel о. Leave the space after it empty."}, {"source": "It is 14:00. You greet an adult you do not know. Write the complete daytime greeting.", "answer": "До́брий день!", "explanation": "The greeting ends with the word for day. Its final ь marks a soft consonant and adds no sound."}]`)} instruction={"Read each print cue and write the full label or greeting. For each ending decide whether to add the soft sign or leave that space empty. Open Check after writing and compare the entire spelling."} />
 

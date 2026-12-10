@@ -21,49 +21,49 @@ records:
   role: drilled
 - forms:
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 1
       urok: 1
       vpravy: 1
     tags: adj:f:v_dav:compb
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 1
       urok: 1
       vpravy: 1
     tags: adj:f:v_mis:compb
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 1
       urok: 1
       vpravy: 1
     tags: adj:m:v_kly:compb
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 1
       urok: 1
       vpravy: 1
     tags: adj:m:v_naz:compb
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 1
       urok: 1
       vpravy: 1
     tags: adj:m:v_zna:rinanim:compb
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 0
       urok: 3
       vpravy: 2
     tags: adj:n:v_kly:compb
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 0
       urok: 3
       vpravy: 2
     tags: adj:n:v_naz:compb
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 0
       urok: 3
       vpravy: 2

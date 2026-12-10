@@ -693,7 +693,7 @@ spans:
   text: Now read the lynx label. Play the recording to compare the soft ending.
 - activity: null
   block: 7
-  end: 26
+  end: 54
   is_key: null
   item: null
   option_origin: null
@@ -706,10 +706,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Point to the last sign in '
+  text: 'Point to the soft sign at the end of the last word in '
 - activity: null
   block: 7
-  end: 39
+  end: 67
   is_key: null
   item: null
   option_origin: null
@@ -719,13 +719,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 1
-  start: 26
+  start: 54
   step: s1
   tab: urok
   text: До́брий день!
 - activity: null
   block: 7
-  end: 87
+  end: 115
   is_key: null
   item: null
   option_origin: null
@@ -735,13 +735,13 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 39
+  start: 67
   step: s1
   tab: urok
   text: ' (Good afternoon!). Read the separate day label '
 - activity: null
   block: 7
-  end: 97
+  end: 125
   is_key: null
   item: null
   option_origin: null
@@ -751,13 +751,13 @@ spans:
   role: gloss_ref
   source: record
   span: 3
-  start: 87
+  start: 115
   step: s1
   tab: urok
   text: день (day)
 - activity: null
   block: 7
-  end: 139
+  end: 167
   is_key: null
   item: null
   option_origin: null
@@ -767,13 +767,13 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 97
+  start: 125
   step: s1
   tab: urok
   text: ' and show where the same sign comes after '
 - activity: null
   block: 7
-  end: 140
+  end: 168
   is_key: null
   item: null
   option_origin: null
@@ -783,13 +783,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 5
-  start: 139
+  start: 167
   step: s1
   tab: urok
   text: н
 - activity: null
   block: 7
-  end: 141
+  end: 169
   is_key: null
   item: null
   option_origin: null
@@ -799,7 +799,7 @@ spans:
   role: narration
   source: writer_prose
   span: 6
-  start: 140
+  start: 168
   step: s1
   tab: urok
   text: .
@@ -933,7 +933,7 @@ spans:
   text: ь
 - activity: null
   block: 9
-  end: 174
+  end: 178
   is_key: null
   item: null
   option_origin: null
@@ -946,11 +946,11 @@ spans:
   start: 24
   step: s1
   tab: urok
-  text: ' to mark the final consonant soft. Try the same two choices on the dad label: add a soft sign or leave the gap empty.
-    The dad label ends in the vowel '
+  text: ' to mark the final consonant soft. Try the same two choices on the dad label: add a soft sign or leave the word as
+    it is. The dad label ends in the vowel '
 - activity: null
   block: 9
-  end: 175
+  end: 179
   is_key: null
   item: null
   option_origin: null
@@ -960,13 +960,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 3
-  start: 174
+  start: 178
   step: s1
   tab: urok
   text: о
 - activity: null
   block: 9
-  end: 261
+  end: 268
   is_key: null
   item: null
   option_origin: null
@@ -976,13 +976,13 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 175
+  start: 179
   step: s1
   tab: urok
-  text: ', so leave that gap empty. Use the same two choices when you review each answer below.'
+  text: ', so leave the word as it is. Use the same two choices when you review each answer below.'
 - activity: null
   block: 10
-  end: 53
+  end: 48
   is_key: null
   item: null
   option_origin: null
@@ -995,10 +995,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Compare the soft consonant in the earlier blue label '
+  text: 'Compare the soft consonant in the printed label '
 - activity: null
   block: 10
-  end: 58
+  end: 53
   is_key: null
   item: null
   option_origin: null
@@ -1008,13 +1008,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 1
-  start: 53
+  start: 48
   step: s1
   tab: urok
   text: си́нє
 - activity: null
   block: 10
-  end: 86
+  end: 88
   is_key: null
   item: null
   option_origin: null
@@ -1024,13 +1024,13 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 58
+  start: 53
   step: s1
   tab: urok
-  text: ' with the last consonant in '
+  text: ' (blue) with the last consonant in '
 - activity: null
   block: 10
-  end: 96
+  end: 98
   is_key: null
   item: null
   option_origin: null
@@ -1040,13 +1040,13 @@ spans:
   role: gloss_ref
   source: record
   span: 3
-  start: 86
+  start: 88
   step: s1
   tab: urok
   text: день (day)
 - activity: null
   block: 10
-  end: 117
+  end: 119
   is_key: null
   item: null
   option_origin: null
@@ -1056,13 +1056,13 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 96
+  start: 98
   step: s1
   tab: urok
   text: '. In the blue label, '
 - activity: null
   block: 10
-  end: 118
+  end: 120
   is_key: null
   item: null
   option_origin: null
@@ -1072,13 +1072,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 5
-  start: 117
+  start: 119
   step: s1
   tab: urok
   text: є
 - activity: null
   block: 10
-  end: 136
+  end: 138
   is_key: null
   item: null
   option_origin: null
@@ -1088,13 +1088,13 @@ spans:
   role: narration
   source: writer_prose
   span: 6
-  start: 118
+  start: 120
   step: s1
   tab: urok
   text: ' gives one vowel ['
 - activity: null
   block: 10
-  end: 137
+  end: 139
   is_key: null
   item: null
   option_origin: null
@@ -1104,13 +1104,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 7
-  start: 136
+  start: 138
   step: s1
   tab: urok
   text: е
 - activity: null
   block: 10
-  end: 275
+  end: 277
   is_key: null
   item: null
   option_origin: null
@@ -1120,7 +1120,7 @@ spans:
   role: narration
   source: writer_prose
   span: 8
-  start: 137
+  start: 139
   step: s1
   tab: urok
   text: '] and tells you to read the preceding consonant as soft. At the end of day, the soft sign marks the same soft consonant
@@ -1144,7 +1144,7 @@ spans:
     the endings as you listen.
 - activity: a1
   block: prompt
-  end: 58
+  end: 47
   is_key: null
   item: null
   option_origin: null
@@ -1157,7 +1157,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Use Check on the matching row to compare each whole label.
+  text: Say each printed label and compare the endings.
 - activity: a1
   block: opt_0
   end: 10
@@ -1225,7 +1225,7 @@ spans:
     On row 3, find the same final sign in the printed daytime greeting above.
 - activity: a2
   block: prompt
-  end: 51
+  end: 80
   is_key: null
   item: null
   option_origin: null
@@ -1238,7 +1238,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Read each complete model again after opening Check.
+  text: Read each complete model again and find the sign in the lynx label and greeting.
 - activity: a2
   block: opt_0
   end: 10
@@ -1321,7 +1321,7 @@ spans:
   text: ' (Good afternoon!)'
 - activity: a4
   block: instruction
-  end: 159
+  end: 232
   is_key: null
   item: null
   option_origin: null
@@ -1334,11 +1334,11 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Compare the two worked labels. Read the rice model with the hard ending and the lynx model with the soft ending. Trace
-    the last sign on the whole animal label.
+  text: For row 1, find the rice label above and read it with a hard ending. For row 2, find the lynx label above, read it
+    with a soft ending and trace its final sign. Open Check after each reading to compare the whole label and its ending.
 - activity: a4
   block: prompt
-  end: 67
+  end: 40
   is_key: null
   item: null
   option_origin: null
@@ -1351,7 +1351,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Open Check on each row to compare the printed label and its ending.
+  text: Which of the two endings needs the sign?
 - activity: a4
   block: opt_0
   end: 3
