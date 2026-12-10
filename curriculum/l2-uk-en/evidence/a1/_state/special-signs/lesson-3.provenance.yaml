@@ -1209,7 +1209,7 @@ spans:
   text: е
 - activity: null
   block: 1
-  end: 293
+  end: 316
   is_key: null
   item: null
   option_origin: null
@@ -1222,8 +1222,8 @@ spans:
   start: 100
   step: s2
   tab: urok
-  text: ' for the gap. Copy the two whole labels. Finish the remaining written tags and greeting before you open Check. For
-    the complete shelf examples, open Check on the blue card in the last activity.'
+  text: ' for the gap. Copy the two whole labels. Finish the remaining written tags and greeting before choosing a chip on
+    the blue card in the Activities tab. After you choose, its feedback shows the complete shelf examples.'
 - activity: null
   block: 2
   end: 33
@@ -1426,7 +1426,7 @@ spans:
     in the ball label. On row 2, put your finger under the two connected letters in the backpack label.
 - activity: a1
   block: prompt
-  end: 51
+  end: 28
   is_key: null
   item: null
   option_origin: null
@@ -1439,7 +1439,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Use Check against the same print model on each row.
+  text: Compare both printed models.
 - activity: a1
   block: opt_0
   end: 11
@@ -1491,7 +1491,7 @@ spans:
     and point to the two letters on either side.
 - activity: a2
   block: prompt
-  end: 44
+  end: 60
   is_key: null
   item: null
   option_origin: null
@@ -1504,7 +1504,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Use Check to compare the two sign positions.
+  text: Read both examples again and compare where the two signs go.
 - activity: a2
   block: opt_0
   end: 4

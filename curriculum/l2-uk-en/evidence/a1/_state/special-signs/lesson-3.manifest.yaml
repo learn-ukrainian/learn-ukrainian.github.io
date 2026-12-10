@@ -14,10 +14,10 @@ inputs:
     sha256: 66754714b770c3086513e14b347652e0e11e3564dbf3d590f57e97f665d2068f
   lesson:
     path: site/src/content/docs/a1/special-signs/3.mdx
-    sha256: 1341b073cc18069fa9cfae0816be077e791cd6c604dfb271573824c5d35232c2
+    sha256: 5f9d0af56f8ec971f71a14c82e158efdac5291755995902a250dc113b01b2f1f
   provenance:
     path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lesson-3.provenance.yaml
-    sha256: 7fcfae884047bd2a8d4a06b75afc8fdb497842fcbce417859f805fb5f97382ed
+    sha256: 5a6ab6f491e821378550eb1bf90b232bc517564b5bc9d6cdb9cd082f2bb2ea78
   slice:
     path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lesson-3.inputs.f660187a2023319dc9f281d503249ffbb5d19b75f3961d796e5b8e4fc62b592c.yaml
     sha256: f660187a2023319dc9f281d503249ffbb5d19b75f3961d796e5b8e4fc62b592c

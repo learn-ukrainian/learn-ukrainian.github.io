@@ -473,8 +473,8 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' for the gap. Copy the two whole labels. Finish the remaining written tags and greeting before you open Check. For
-    the complete shelf examples, open Check on the blue card in the last activity.'
+  text: ' for the gap. Copy the two whole labels. Finish the remaining written tags and greeting before choosing a chip on
+    the blue card in the Activities tab. After you choose, its feedback shows the complete shelf examples.'
 - activity: null
   block: 2
   item: null
@@ -573,7 +573,7 @@ units:
   role: item_prompt
   step: s1
   tab: urok
-  text: Use Check against the same print model on each row.
+  text: Compare both printed models.
 - activity: a1
   block: opt_0
   item: null
@@ -602,7 +602,7 @@ units:
   role: item_prompt
   step: s1
   tab: urok
-  text: Use Check to compare the two sign positions.
+  text: Read both examples again and compare where the two signs go.
 - activity: a2
   block: opt_0
   item: null
