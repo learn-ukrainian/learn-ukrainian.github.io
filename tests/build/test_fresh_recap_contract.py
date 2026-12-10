@@ -311,6 +311,11 @@ def test_assembler_prints_plan_without_draft_echo():
     from scripts.build.fresh.assemble import get_provenance_validator
 
     get_provenance_validator().validate(prov)
+    plan["lessons"][0]["steps"][0]["task"]["response_mode"] = "spoken_or_written"
+    both, _ = assemble_expanded_document(draft, plan, pack, words, "a1", "unit", 1)
+    assert "Response: spoken and written" in _render_urok_markdown(draft, both, pack, words)[0], (
+        "recap response label regresses"
+    )
     draft["steps"] = []
     with pytest.raises(AssemblerError, match="recap_task_order"):
         assemble_expanded_document(draft, plan, pack, words, "a1", "unit", 1)
