@@ -144,31 +144,33 @@ def test_literacy_unlisted_letter_has_typed_engine_failure():
 def test_taught_glyph_in_lesson_without_new_letters_is_a_letter_not_a_word():
     """Defect class: a standalone taught glyph in a lesson with no new letters is classified as a word.
 
-    A glyph taught in an earlier lesson stays a letter; a glyph never taught is still refused.
+    A glyph taught in an earlier lesson stays a letter, a word the lesson may use keeps its
+    word reading, and a glyph never taught is still refused.
     """
     from scripts.curriculum.resolver.inputs import ExpandedDocument
     from scripts.curriculum.resolver.stream import resolve
 
-    def check_7(glyph: str, taught: set[str]) -> tuple[set[str], dict]:
+    def check_7(glyph: str) -> tuple[list[dict], dict]:
         draft, plan, pack, words = _fixture(text="Meet {{uk:" + glyph + "}} and {{uk:слово}}.")
         lesson = plan["lessons"][0]
         assert not (lesson["inventory"].get("phonetics") or {}).get("letters")
+        taught = set(words["words"][0]["lemma"]) | {"ь"}
+        # A synthetic one-letter word record, as in the literacy test above.
+        glyph_word = make_word_record(2, "о", pos="intj", gloss_en="synthetic")
+        allowlist = Allowlist.from_records(words["words"] + [glyph_word], letters=taught)
         expanded, _ = assemble.assemble_expanded_document(
-            draft, plan, pack, words, "a1", "sample-slug", 1, known_letters=frozenset(taught)
+            draft, plan, pack, words, "a1", "sample-slug", 1, known_letters=allowlist.letters, allowlist=allowlist
         )
-        stream = resolve(
-            ExpandedDocument.from_data(expanded), Allowlist.from_records(words["words"], letters=taught), _FixtureSources()
-        )
-        roles = {t["role"] for t in stream.tokens if t["token"] == glyph}
-        return roles, runner.check_7_deterministic(stream, lesson)
+        stream = resolve(ExpandedDocument.from_data(expanded), allowlist, _FixtureSources())
+        return [t for t in stream.tokens if t["token"] == glyph], runner.check_7_deterministic(stream, lesson)
 
-    word = _fixture()[3]["words"][0]["lemma"]
-    taught = set(word) | {"ь"}
-    roles, row = check_7("ь", taught)
-    assert (roles, row["status"]) == ({"phonetics"}, "passed")
-    roles, row = check_7("Н", taught)
-    assert roles == {"quoted_term"}
-    assert (row["status"], row["code"], row["token"]) == ("failed", "lemma_outside_state", "Н")
+    rows, check = check_7("ь")
+    assert [t["role"] for t in rows] == ["phonetics"] and check["status"] == "passed"
+    rows, check = check_7("о")
+    assert [(t["role"], t["candidates"]) for t in rows] == [("quoted_term", ["W-2"])] and check["status"] == "passed"
+    rows, check = check_7("Н")
+    assert [t["role"] for t in rows] == ["quoted_term"]
+    assert (check["status"], check["code"], check["token"]) == ("failed", "lemma_outside_state", "Н")
 
 
 def test_internal_term_triggers_writer_regeneration_feedback(tmp_path, monkeypatch):
