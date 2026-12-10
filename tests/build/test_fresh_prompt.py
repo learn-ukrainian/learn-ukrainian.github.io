@@ -1192,19 +1192,19 @@ def test_structured_activity_constraints_render_even_when_empty(
         {"id": "a3", "type": "observe", "placement": "workbook", "focus": "Rows", "practice": [{"guided": True}] * 5},
         {"id": "a4", "type": "quiz", "placement": "workbook", "focus": "Beats", "item_kinds": [numeric] * 3},
     ]
-    prompt = render_recap_prompt(built_lessons=[], **common) if recap else render_lesson_prompt(**common)
-    for count in (1, 5):
-        assert (
-            f"  - Binding practice row count: {count}. Write exactly {count} `examples` entries, "
-            "one per planned practice row, in row order."
-        ) in prompt.splitlines()
-    assert (
-        "  - Binding choice item count: 3. Write exactly 3 choice item(s), one per declaration above."
-    ) in prompt.splitlines()
-    assert prompt.count("Computed numeric options without `option_range`") == 1
+
+    def activity_blocks():
+        prompt = render_recap_prompt(built_lessons=[], **common) if recap else render_lesson_prompt(**common)
+        section = prompt.split("### Activities", 1)[1].split("### Inventory", 1)[0]
+        return {block.split("`", 1)[0]: block for block in section.split("\n- `")[1:]}
+
+    blocks = activity_blocks()
+    assert "practice row count: 1." in blocks["a2"]
+    assert "practice row count: 5." in blocks["a3"]
+    assert "choice item count: 3." in blocks["a4"]
+    assert "`option_why`" in blocks["a4"]
     numeric["option_range"] = 4
-    prompt = render_recap_prompt(built_lessons=[], **common) if recap else render_lesson_prompt(**common)
-    assert "Computed numeric options without `option_range`" not in prompt
+    assert "`option_why`" not in activity_blocks()["a4"]
 
 
 def test_structured_citations_reach_the_writer_record_loader():
