@@ -38,7 +38,7 @@ level: a1
 manifest_schema: 2
 module_digest:
   path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/digest-upto-3.yaml
-  sha256: ceb030f876521c680d1fcdca6db6184671cd5fde130ae8fee7fa4f6c5bcd0084
+  sha256: fa18de4cfe099e44b520cec56cd11f6dccb9744437f5770c5a89eb5f4139cbe7
 previous_attempt: null
 recap: false
 review_eligible: true
@@ -46,7 +46,7 @@ slug: who-am-i
 upstream_lessons:
 - n: 1
   path: site/src/content/docs/a1/who-am-i/1.mdx
-  sha256: 2e6f117a9ed1fc0b02d507efd8858db14d7d3048b6b351d332e8658afc870b5d
+  sha256: bee1dc9f6769bd2cd27f45bf33ed2b8adb66d88b90d665155fe03615fa0c2eb8
 - n: 2
   path: site/src/content/docs/a1/who-am-i/2.mdx
   sha256: 36415333f007ec16c6122fb282c468bf9b45731e0186e37eb0f2afe96b11b579

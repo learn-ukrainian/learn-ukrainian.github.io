@@ -8,16 +8,16 @@ inputs:
     sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
   gate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/lesson-4.gates.yaml
-    sha256: 7db2e28cab363ec4487a4efb696961128ff4b010035457e865db451d9ed3f8e7
+    sha256: f915496477742f69a68e20243cce890ce8595dca858c62e38bf0092300b37959
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/lesson-4.learner-state.yaml
     sha256: 02b57eb5a0c5a92f345f011580f3937d6d5d0857e99971dd908b436961cbbe43
   lesson:
     path: site/src/content/docs/a1/who-am-i/4.mdx
-    sha256: abc09e900531c62408409304a751ba4db143dd413b6b0eabbbd2abe2cb20ffcd
+    sha256: 0410e15a86a7ca1c6e771c8253399b71ee792d9cc618e953a2f4c7701a20fb06
   provenance:
     path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/lesson-4.provenance.yaml
-    sha256: 53e46c6c21a4b6991c10058bf996397d4fe1de2d75e76e43129471146d302cc5
+    sha256: 899524834348084575f08c26ec438d53871a8b471dc51bae40b1af4481d85fd5
   slice:
     path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/lesson-4.inputs.0e8ef46064510a21cbfd58e986c8f4bcb005f64936909af0f4a23991669337ca.yaml
     sha256: 0e8ef46064510a21cbfd58e986c8f4bcb005f64936909af0f4a23991669337ca
@@ -38,7 +38,7 @@ level: a1
 manifest_schema: 2
 module_digest:
   path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/digest-upto-4.yaml
-  sha256: 3c80794631e639e64d360a0b1c4d8a6c7b3dfa830ad88478e6c1cb5ffafda43f
+  sha256: 6f9bea62288bd11847910065c30c405648e7797864aa63327313f0367f6a173a
 previous_attempt: null
 recap: false
 review_eligible: true
@@ -46,7 +46,7 @@ slug: who-am-i
 upstream_lessons:
 - n: 1
   path: site/src/content/docs/a1/who-am-i/1.mdx
-  sha256: 2e6f117a9ed1fc0b02d507efd8858db14d7d3048b6b351d332e8658afc870b5d
+  sha256: bee1dc9f6769bd2cd27f45bf33ed2b8adb66d88b90d665155fe03615fa0c2eb8
 - n: 2
   path: site/src/content/docs/a1/who-am-i/2.mdx
   sha256: 36415333f007ec16c6122fb282c468bf9b45731e0186e37eb0f2afe96b11b579

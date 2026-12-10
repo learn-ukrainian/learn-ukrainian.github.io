@@ -129,8 +129,63 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: 'Each syllable has one vowel sound. For these printed labels, count the vowel letters to find how many beats the word
-    has. In '
+  text: 'Each syllable has one vowel sound. The vowel letters in the six quiz labels are '
+- activity: null
+  block: 2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: а
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ', '
+- activity: null
+  block: 2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: о
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ', '
+- activity: null
+  block: 2
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: е
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ', '
+- activity: null
+  block: 2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: і
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '. Count those letters to find how many beats each word has. In '
 - activity: null
   block: 2
   item: null
@@ -144,7 +199,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ', point to the vowel in the second and last positions. Count two beats when you read the whole word.'
+  text: ', point to the two vowels in the second and last positions. Count two beats when you read the whole word.'
 - activity: null
   block: video_lead_3
   item: null
@@ -503,7 +558,35 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: The selected number matches the vowel letters in this word.
+  text: 'Count 2 beats. Point to '
+- activity: a1
+  block: option_why_1
+  item: 0
+  role: phonetics
+  step: s1
+  tab: urok
+  text: е
+- activity: a1
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: s1
+  tab: urok
+  text: ', '
+- activity: a1
+  block: option_why_1
+  item: 0
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: а
+- activity: a1
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: s1
+  tab: urok
+  text: .
 - activity: a1
   block: option_why_2
   item: 0
@@ -580,7 +663,21 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: The selected number matches the vowel letters in this word.
+  text: 'Count 1 beat. Point to '
+- activity: a1
+  block: option_why_0
+  item: 1
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: і
+- activity: a1
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: s1
+  tab: urok
+  text: .
 - activity: a1
   block: option_why_1
   item: 1
@@ -678,7 +775,49 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: The selected number matches the vowel letters in this word.
+  text: 'Count 3 beats. Point to '
+- activity: a1
+  block: option_why_2
+  item: 2
+  role: phonetics
+  step: s1
+  tab: urok
+  text: е
+- activity: a1
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: s1
+  tab: urok
+  text: ', '
+- activity: a1
+  block: option_why_2
+  item: 2
+  role: phonetics
+  step: s1
+  tab: urok
+  text: е
+- activity: a1
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: s1
+  tab: urok
+  text: ', '
+- activity: a1
+  block: option_why_2
+  item: 2
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: о
+- activity: a1
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: s1
+  tab: urok
+  text: .
 - activity: a1
   block: option_why_3
   item: 2
@@ -748,7 +887,21 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: The selected number matches the vowel letters in this word.
+  text: 'Count 1 beat. Point to '
+- activity: a1
+  block: option_why_0
+  item: 3
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: о
+- activity: a1
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: s1
+  tab: urok
+  text: .
 - activity: a1
   block: option_why_1
   item: 3
@@ -846,7 +999,49 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: The selected number matches the vowel letters in this word.
+  text: 'Count 3 beats. Point to '
+- activity: a1
+  block: option_why_2
+  item: 4
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: о
+- activity: a1
+  block: option_why_2
+  item: 4
+  role: instruction
+  step: s1
+  tab: urok
+  text: ', '
+- activity: a1
+  block: option_why_2
+  item: 4
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: о
+- activity: a1
+  block: option_why_2
+  item: 4
+  role: instruction
+  step: s1
+  tab: urok
+  text: ', '
+- activity: a1
+  block: option_why_2
+  item: 4
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: о
+- activity: a1
+  block: option_why_2
+  item: 4
+  role: instruction
+  step: s1
+  tab: urok
+  text: .
 - activity: a1
   block: option_why_3
   item: 4
@@ -916,7 +1111,21 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: The selected number matches the vowel letters in this word.
+  text: 'Count 1 beat. Point to '
+- activity: a1
+  block: option_why_0
+  item: 5
+  role: phonetics
+  step: s1
+  tab: urok
+  text: е
+- activity: a1
+  block: option_why_0
+  item: 5
+  role: instruction
+  step: s1
+  tab: urok
+  text: .
 - activity: a1
   block: option_why_1
   item: 5

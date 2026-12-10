@@ -452,7 +452,8 @@ units:
   step: null
   tab: vpravy
   text: Read each English picture card and its printed label ending. Choose the capital of its first letter. The feedback
-    shows the complete label. You can look back at the worked labels on the Lesson tab.
+    shows the complete label. You can look back at the worked labels on the Lesson tab. For a reminder of an earlier letter
+    pair, revisit the letter grid in the first module's lesson “Read a word one syllable at a time”.
 - activity: a3
   block: prompt
   item: 0
@@ -536,21 +537,35 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: This capital has two rounded parts.
+  text: The capital you picked has two rounded parts.
 - activity: a3
   block: option_why_1
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: This is the capital of the letter that starts the hand label.
+  text: 'The full label is '
+- activity: a3
+  block: option_why_1
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: рука
+- activity: a3
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' (hand). Its capital is the letter with one rounded part at the top.'
 - activity: a3
   block: option_why_2
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: This capital has two arms above a tail.
+  text: The capital you picked has two arms above a tail.
 - activity: a3
   block: prompt
   item: 1
@@ -634,21 +649,35 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: This is the capital of the letter that starts the coffee label.
+  text: 'The full label is '
+- activity: a3
+  block: option_why_0
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: кава
+- activity: a3
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' (coffee). Look for the first letter with two diagonal strokes meeting its stem.'
 - activity: a3
   block: option_why_1
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: The small form of this option is rounder than the first letter in the worked coffee label.
+  text: The small form of the letter you picked is rounder than the one in the coffee label.
 - activity: a3
   block: option_why_2
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: This is the capital of the first letter in the hand label.
+  text: The capital you picked starts the hand label.
 - activity: a4
   block: instruction
   item: null

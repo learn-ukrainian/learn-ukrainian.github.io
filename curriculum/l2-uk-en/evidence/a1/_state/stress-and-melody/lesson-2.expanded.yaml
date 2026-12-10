@@ -11,9 +11,9 @@ units:
   step: s1
   tab: urok
   text: 'Look at a portrait with a partner. The first speaker asks “Is this Marina?” The second speaker answers “Yes, this
-    is Marina.” Marina is the person’s name. The first word of the answer means yes. Listen to the end of each line and echo
-    it. Now read two lines about a father. Say the period line as an identification, then try the question ending for the
-    line that checks who is in the portrait. The label '
+    is Marina.” Marina is the person’s name. Listen for the first word of the recorded answer. It means “yes”. Listen to the
+    end of each line and echo it. Now read two lines about a father. Say the period line as an identification, then try the
+    question ending for the line that checks who is in the portrait. The label '
 - activity: null
   block: 0
   item: null
@@ -244,8 +244,9 @@ units:
   role: narration
   step: s3
   tab: urok
-  text: An order label is enough to check what arrived. Look at the marked vowel and recall the question ending from the portrait.
-    Think about who will hear your greeting. After you write, use the three criteria below to check your own lines.
+  text: An order label is enough to check what arrived. Look at the marked vowel. For your written question, use the earlier
+    question about the father as a model. Keep its opening word, swap in the drink label and end with a question mark. Think
+    about who will hear your greeting. After you write, use the three criteria below to check your own lines.
 - activity: null
   block: recap_context_en
   item: null
@@ -311,7 +312,8 @@ units:
   step: s1
   tab: urok
   text: Use the two father lines above. Start with the one that tells who is in the portrait. Point to its last mark. Then
-    point to the last mark of the line that asks who is there. Check each line after you point.
+    point to the last mark of the line that checks whether the person in the portrait is the father. Check each line after
+    you point.
 - activity: a1
   block: prompt
   item: null
@@ -424,8 +426,8 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: Try saying the greeting, the check-in, and the warm answer in that order. Play any clip to hear the speaker. Open
-    Check to find the marks on the two last lines.
+  text: Try saying the greeting, the check-in, and the warm answer in that order. Play any clip to hear the speaker. Use Check
+    on rows 2 and 3 to compare the marks on the question and the warm answer.
 - activity: a4
   block: prompt
   item: null
@@ -502,7 +504,8 @@ units:
   role: item_prompt
   step: null
   tab: vpravy
-  text: The adult asks your name in return. Write only the opening of your reply.
+  text: The adult asks your name in return. Write the two opening words, followed by three periods to show where your name
+    goes.
 - activity: a6
   block: answer
   item: 1

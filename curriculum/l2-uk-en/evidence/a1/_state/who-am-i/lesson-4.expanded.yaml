@@ -384,8 +384,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: Two adult classmates are meeting after class. They already use the informal form. Read the first name, role and country
-    on the first card before you write. A separate portrait card introduces the second person.
+  text: Read the name, role and country on the first card before you start. Use the separate portrait card for the caption.
 - activity: null
   block: table_1_0_0
   item: null
@@ -612,17 +611,31 @@ units:
 - activity: a2
   block: option_why_0
   item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: option_why_0
+  item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: This question asks for the peer’s name.
+  text: ' asks for the peer’s name.'
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Звідки ти?
 - activity: a2
   block: option_why_1
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: This question asks for where the peer is from.
+  text: ' asks where the peer is from.'
 - activity: a2
   block: prompt
   item: 1
@@ -661,17 +674,31 @@ units:
 - activity: a2
   block: option_why_0
   item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: option_why_0
+  item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: This question asks for the peer’s name.
+  text: ' asks for the peer’s name.'
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Звідки ти?
 - activity: a2
   block: option_why_1
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: This question asks for where the peer is from.
+  text: ' asks where the peer is from.'
 - activity: a2
   block: prompt
   item: 2
@@ -710,17 +737,31 @@ units:
 - activity: a2
   block: option_why_0
   item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Звідки ти?
+- activity: a2
+  block: option_why_0
+  item: 2
   role: instruction
   step: null
   tab: vpravy
-  text: This question asks for where the peer is from.
+  text: ' asks where the peer is from.'
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
 - activity: a2
   block: option_why_1
   item: 2
   role: instruction
   step: null
   tab: vpravy
-  text: This question asks for the peer’s name.
+  text: ' asks for the peer’s name.'
 - activity: a3
   block: instruction
   item: null

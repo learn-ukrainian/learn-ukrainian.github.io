@@ -794,7 +794,7 @@ spans:
   text: ка́ва (coffee)
 - activity: null
   block: 0
-  end: 298
+  end: 154
   is_key: null
   item: null
   option_origin: null
@@ -807,8 +807,72 @@ spans:
   start: 143
   step: s2
   tab: urok
-  text: . Read the first two letters together, then the last two. Say the two parts smoothly as one word. Read the models
-    once, then use the recordings to compare.
+  text: '. Point to '
+- activity: null
+  block: 0
+  end: 155
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 154
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 0
+  end: 178
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 8
+  start: 155
+  step: s2
+  tab: urok
+  text: ' in the first pair and '
+- activity: null
+  block: 0
+  end: 179
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 9
+  start: 178
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 0
+  end: 353
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 10
+  start: 179
+  step: s2
+  tab: urok
+  text: ' in the second pair. Read the first two letters together, then the last two. Say the two parts smoothly as one word.
+    Read the models once, then use the recordings to compare.'
 - activity: null
   block: video_lead_1
   end: 53
@@ -1149,7 +1213,7 @@ spans:
   text: Х х
 - activity: a0
   block: instruction
-  end: 141
+  end: 197
   is_key: null
   item: null
   option_origin: null
@@ -1162,8 +1226,8 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Read the bread and coffee labels above. Cover one model at a time and say it. Play the matching recording if you wish.
-    Open Check to compare.
+  text: For row 1, use the bread label above. For row 2, use the coffee label. Read the matching model, cover it and say the
+    word. Play the matching recording if helpful. Open Check on that row to compare.
 - activity: a0
   block: prompt
   end: 36

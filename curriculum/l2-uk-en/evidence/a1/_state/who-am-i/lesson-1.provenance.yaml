@@ -354,7 +354,7 @@ spans:
   text: До́брий день! Як вас зва́ти?
 - activity: null
   block: 3
-  end: 216
+  end: 217
   is_key: null
   item: null
   option_origin: null
@@ -367,10 +367,10 @@ spans:
   start: 126
   step: s1
   tab: urok
-  text: ' “Good afternoon! What is your name?” Reply with the same opening you used with the peer. '
+  text: ' “Good afternoon! What is your name?” Reply with the same opening as in the peer dialogue. '
 - activity: null
   block: 3
-  end: 235
+  end: 236
   is_key: null
   item: null
   option_origin: null
@@ -380,13 +380,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 3
-  start: 216
+  start: 217
   step: s1
   tab: urok
   text: Мене́ зва́ти Ні́на.
 - activity: null
   block: 3
-  end: 254
+  end: 255
   is_key: null
   item: null
   option_origin: null
@@ -396,7 +396,7 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 235
+  start: 236
   step: s1
   tab: urok
   text: ' “My name is Nina.”'
@@ -726,7 +726,7 @@ spans:
   text: Use the two complete name questions from the Lesson tab to choose the right wording for each card.
 - activity: a2
   block: prompt
-  end: 34
+  end: 55
   is_key: null
   item: 0
   option_origin: null
@@ -739,10 +739,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'A card for a new instructor reads '
+  text: 'A card for an adult instructor you have just met reads '
 - activity: a2
   block: prompt
-  end: 50
+  end: 71
   is_key: null
   item: 0
   option_origin: null
@@ -752,13 +752,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 1
-  start: 34
+  start: 55
   step: null
   tab: vpravy
   text: Як тебе́ зва́ти?
 - activity: a2
   block: prompt
-  end: 87
+  end: 105
   is_key: null
   item: 0
   option_origin: null
@@ -768,10 +768,10 @@ spans:
   role: item_prompt
   source: writer_prose
   span: 2
-  start: 50
+  start: 71
   step: null
   tab: vpravy
-  text: ' Which question belongs on this card?'
+  text: ' Which question corrects the card?'
 - activity: a2
   block: opt_0
   end: 14
@@ -822,7 +822,23 @@ spans:
   text: Change the question for the new instructor. Use the same address as in the reception model.
 - activity: a2
   block: option_why_0
-  end: 57
+  end: 16
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Як тебе́ зва́ти?
+- activity: a2
+  block: option_why_0
+  end: 85
   is_key: null
   item: 0
   option_origin: null
@@ -831,14 +847,30 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 16
   step: null
   tab: vpravy
-  text: This is the wording for a peer who uses informal address.
+  text: ' is the question to use with a peer who has invited informal address.'
 - activity: a2
   block: option_why_1
-  end: 44
+  end: 14
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Як вас зва́ти?
+- activity: a2
+  block: option_why_1
+  end: 63
   is_key: null
   item: 0
   option_origin: null
@@ -847,11 +879,11 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 14
   step: null
   tab: vpravy
-  text: This is the wording for an unfamiliar adult.
+  text: ' is the question to use with an unfamiliar adult.'
 - activity: a2
   block: prompt
   end: 97
@@ -918,7 +950,23 @@ spans:
   text: Keep the peer wording for this classmate. They have invited you to use informal address.
 - activity: a2
   block: option_why_0
-  end: 25
+  end: 16
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Як тебе́ зва́ти?
+- activity: a2
+  block: option_why_0
+  end: 85
   is_key: null
   item: 1
   option_origin: null
@@ -927,14 +975,30 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 16
   step: null
   tab: vpravy
-  text: This is the peer wording.
+  text: ' is the question to use with a peer who has invited informal address.'
 - activity: a2
   block: option_why_1
-  end: 44
+  end: 14
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Як вас зва́ти?
+- activity: a2
+  block: option_why_1
+  end: 63
   is_key: null
   item: 1
   option_origin: null
@@ -943,11 +1007,11 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 14
   step: null
   tab: vpravy
-  text: This is the wording for an unfamiliar adult.
+  text: ' is the question to use with an unfamiliar adult.'
 - activity: a2
   block: prompt
   end: 107
@@ -1014,7 +1078,23 @@ spans:
   text: Use the question in the reception model because the person is an unfamiliar adult.
 - activity: a2
   block: option_why_0
-  end: 44
+  end: 14
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Як вас зва́ти?
+- activity: a2
+  block: option_why_0
+  end: 63
   is_key: null
   item: 2
   option_origin: null
@@ -1023,14 +1103,30 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 14
   step: null
   tab: vpravy
-  text: This is the wording for an unfamiliar adult.
+  text: ' is the question to use with an unfamiliar adult.'
 - activity: a2
   block: option_why_1
-  end: 38
+  end: 16
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Як тебе́ зва́ти?
+- activity: a2
+  block: option_why_1
+  end: 85
   is_key: null
   item: 2
   option_origin: null
@@ -1039,11 +1135,11 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 16
   step: null
   tab: vpravy
-  text: This question is for informal address.
+  text: ' is the question to use with a peer who has invited informal address.'
 - activity: a3
   block: instruction
   end: 139

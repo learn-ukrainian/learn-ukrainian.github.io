@@ -1563,7 +1563,7 @@ spans:
   text: весна́ (spring)
 - activity: a0
   block: instruction
-  end: 320
+  end: 335
   is_key: null
   item: null
   option_origin: null
@@ -1577,7 +1577,7 @@ spans:
   step: s2
   tab: urok
   text: . Tap its two vowels in order. Keep the final-vowel mark on the spring label in sight. Blend each label when ready.
-    The two clips are there if you want to hear the words first. Open Check to compare the label after each try.
+    The two clips are there if you want to hear the words first. Open Check after each try to compare your taps with the model.
 - activity: a0
   block: prompt
   end: 52
@@ -1603,13 +1603,61 @@ spans:
   record_kind: null
   record_side: null
   ref: null
-  role: item_prompt
+  role: quoted_term
   source: writer_prose
   span: 0
   start: 0
   step: s2
   tab: urok
   text: син
+- activity: a0
+  block: opt_0
+  end: 9
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 1
+  start: 3
+  step: s2
+  tab: urok
+  text: '. Tap '
+- activity: a0
+  block: opt_0
+  end: 10
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 9
+  step: s2
+  tab: urok
+  text: и
+- activity: a0
+  block: opt_0
+  end: 51
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 3
+  start: 10
+  step: s2
+  tab: urok
+  text: ' once and say the whole word in one beat.'
 - activity: a0
   block: opt_1
   end: 6
@@ -1619,16 +1667,96 @@ spans:
   record_kind: null
   record_side: null
   ref: null
-  role: item_prompt
+  role: quoted_term
   source: writer_prose
   span: 0
   start: 0
   step: s2
   tab: urok
   text: весна́
+- activity: a0
+  block: opt_1
+  end: 12
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 1
+  start: 6
+  step: s2
+  tab: urok
+  text: '. Tap '
+- activity: a0
+  block: opt_1
+  end: 13
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 12
+  step: s2
+  tab: urok
+  text: е
+- activity: a0
+  block: opt_1
+  end: 19
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 3
+  start: 13
+  step: s2
+  tab: urok
+  text: ' then '
+- activity: a0
+  block: opt_1
+  end: 20
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 4
+  start: 19
+  step: s2
+  tab: urok
+  text: а
+- activity: a0
+  block: opt_1
+  end: 70
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 5
+  start: 20
+  step: s2
+  tab: urok
+  text: . The mark shows that the second beat is stronger.
 - activity: a2
   block: instruction
-  end: 67
+  end: 19
   is_key: null
   item: null
   option_origin: null
@@ -1641,10 +1769,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Use this printed bank for the five rows. Capitals for rows 1–3 are '
+  text: 'Trace the capitals '
 - activity: a2
   block: instruction
-  end: 68
+  end: 20
   is_key: null
   item: null
   option_origin: null
@@ -1654,13 +1782,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 67
+  start: 19
   step: null
   tab: vpravy
   text: С
 - activity: a2
   block: instruction
-  end: 70
+  end: 22
   is_key: null
   item: null
   option_origin: null
@@ -1670,13 +1798,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 68
+  start: 20
   step: null
   tab: vpravy
   text: ', '
 - activity: a2
   block: instruction
-  end: 71
+  end: 23
   is_key: null
   item: null
   option_origin: null
@@ -1686,13 +1814,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 3
-  start: 70
+  start: 22
   step: null
   tab: vpravy
   text: Е
 - activity: a2
   block: instruction
-  end: 73
+  end: 25
   is_key: null
   item: null
   option_origin: null
@@ -1702,13 +1830,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 4
-  start: 71
+  start: 23
   step: null
   tab: vpravy
   text: ', '
 - activity: a2
   block: instruction
-  end: 74
+  end: 26
   is_key: null
   item: null
   option_origin: null
@@ -1718,13 +1846,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 5
-  start: 73
+  start: 25
   step: null
   tab: vpravy
   text: Н
 - activity: a2
   block: instruction
-  end: 106
+  end: 71
   is_key: null
   item: null
   option_origin: null
@@ -1734,13 +1862,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 6
-  start: 74
+  start: 26
   step: null
   tab: vpravy
-  text: '. Small shapes for rows 4–5 are '
+  text: ' in rows 1, 2 and 3. Write the small form of '
 - activity: a2
   block: instruction
-  end: 107
+  end: 72
   is_key: null
   item: null
   option_origin: null
@@ -1750,13 +1878,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 7
-  start: 106
+  start: 71
   step: null
   tab: vpravy
-  text: н
+  text: Н
 - activity: a2
   block: instruction
-  end: 109
+  end: 90
   is_key: null
   item: null
   option_origin: null
@@ -1766,13 +1894,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 8
-  start: 107
+  start: 72
   step: null
   tab: vpravy
-  text: ', '
+  text: ' for row 4 and of '
 - activity: a2
   block: instruction
-  end: 110
+  end: 91
   is_key: null
   item: null
   option_origin: null
@@ -1782,13 +1910,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 9
-  start: 109
+  start: 90
   step: null
   tab: vpravy
-  text: е
+  text: Е
 - activity: a2
   block: instruction
-  end: 300
+  end: 191
   is_key: null
   item: null
   option_origin: null
@@ -1798,11 +1926,10 @@ spans:
   role: instruction
   source: writer_prose
   span: 10
-  start: 110
+  start: 91
   step: null
   tab: vpravy
-  text: . Trace each printed shape with your finger. In rows 4 and 5, find the small form of the matching capital. Play any
-    matching model if helpful. Open Check after each try to compare the shape.
+  text: ' for row 5. Play the matching recordings if helpful. Open Check after each try to compare the shape.'
 - activity: a2
   block: prompt
   end: 53

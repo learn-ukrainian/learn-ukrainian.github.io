@@ -1,6 +1,6 @@
 inputs:
   allowlist_sha256: 21807c9f395a37cfc6317cf0ed9cb6c3bef0c07d519e49f57c6f8b266a4b7122
-  expanded_sha256: 9f2ef64e67b900186a49510a12871dc2ef88ccafb808bb1cb1c2787eba3fab3d
+  expanded_sha256: 0cb444b03233eccced66e23c38ecb8f5e89c5dadc8066174322253deca88fe24
   trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
   words_lock: 3782812e5df1fa5d8469a4860d24479f86b6da431fc264c9a7e5dde16b253ea1
@@ -4305,12 +4305,12 @@ tokens:
     step: s1
     tab: urok
 - candidates: []
-  class: skipped:latin
+  class: letter_or_syllable
   offset: 0
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: This
+  surface: letter_or_syllable
+  token: А
   unit:
     activity: a2
     block: option_why_0
@@ -4319,20 +4319,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 5
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: capital
-  unit:
-    activity: a2
-    block: option_why_0
-    item: 0
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 13
+  offset: 1
   provenance: deterministic
   selected: null
   surface: skipped
@@ -4345,7 +4332,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 19
+  offset: 7
   provenance: deterministic
   selected: null
   surface: skipped
@@ -4370,12 +4357,12 @@ tokens:
     step: s1
     tab: urok
 - candidates: []
-  class: skipped:latin
+  class: letter_or_syllable
   offset: 0
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: This
+  surface: letter_or_syllable
+  token: О
   unit:
     activity: a2
     block: option_why_1
@@ -4384,20 +4371,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 5
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: capital
-  unit:
-    activity: a2
-    block: option_why_1
-    item: 0
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 13
+  offset: 1
   provenance: deterministic
   selected: null
   surface: skipped
@@ -4410,7 +4384,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 19
+  offset: 7
   provenance: deterministic
   selected: null
   surface: skipped
@@ -4721,12 +4695,12 @@ tokens:
     step: s1
     tab: urok
 - candidates: []
-  class: skipped:latin
+  class: letter_or_syllable
   offset: 0
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: This
+  surface: letter_or_syllable
+  token: М
   unit:
     activity: a2
     block: option_why_0
@@ -4735,20 +4709,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 5
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: capital
-  unit:
-    activity: a2
-    block: option_why_0
-    item: 1
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 13
+  offset: 1
   provenance: deterministic
   selected: null
   surface: skipped
@@ -4761,7 +4722,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 19
+  offset: 7
   provenance: deterministic
   selected: null
   surface: skipped
@@ -4877,12 +4838,12 @@ tokens:
     step: s1
     tab: urok
 - candidates: []
-  class: skipped:latin
+  class: letter_or_syllable
   offset: 0
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: This
+  surface: letter_or_syllable
+  token: О
   unit:
     activity: a2
     block: option_why_2
@@ -4891,20 +4852,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 5
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: capital
-  unit:
-    activity: a2
-    block: option_why_2
-    item: 1
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 13
+  offset: 1
   provenance: deterministic
   selected: null
   surface: skipped
@@ -4917,7 +4865,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 19
+  offset: 7
   provenance: deterministic
   selected: null
   surface: skipped
@@ -5228,12 +5176,12 @@ tokens:
     step: s1
     tab: urok
 - candidates: []
-  class: skipped:latin
+  class: letter_or_syllable
   offset: 0
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: This
+  surface: letter_or_syllable
+  token: М
   unit:
     activity: a2
     block: option_why_1
@@ -5242,20 +5190,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 5
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: capital
-  unit:
-    activity: a2
-    block: option_why_1
-    item: 2
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 13
+  offset: 1
   provenance: deterministic
   selected: null
   surface: skipped
@@ -5268,7 +5203,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 19
+  offset: 7
   provenance: deterministic
   selected: null
   surface: skipped
@@ -5293,12 +5228,12 @@ tokens:
     step: s1
     tab: urok
 - candidates: []
-  class: skipped:latin
+  class: letter_or_syllable
   offset: 0
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: This
+  surface: letter_or_syllable
+  token: А
   unit:
     activity: a2
     block: option_why_2
@@ -5307,20 +5242,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 5
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: capital
-  unit:
-    activity: a2
-    block: option_why_2
-    item: 2
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 13
+  offset: 1
   provenance: deterministic
   selected: null
   surface: skipped
@@ -5333,7 +5255,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 19
+  offset: 7
   provenance: deterministic
   selected: null
   surface: skipped

@@ -597,7 +597,7 @@ units:
   step: s2
   tab: urok
   text: . Tap its two vowels in order. Keep the final-vowel mark on the spring label in sight. Blend each label when ready.
-    The two clips are there if you want to hear the words first. Open Check to compare the label after each try.
+    The two clips are there if you want to hear the words first. Open Check after each try to compare your taps with the model.
 - activity: a0
   block: prompt
   item: null
@@ -608,24 +608,80 @@ units:
 - activity: a0
   block: opt_0
   item: null
-  role: item_prompt
+  role: quoted_term
   step: s2
   tab: urok
   text: син
+- activity: a0
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: '. Tap '
+- activity: a0
+  block: opt_0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: и
+- activity: a0
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: ' once and say the whole word in one beat.'
+- activity: a0
+  block: opt_1
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: весна
 - activity: a0
   block: opt_1
   item: null
   role: item_prompt
   step: s2
   tab: urok
-  text: весна
+  text: '. Tap '
+- activity: a0
+  block: opt_1
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: е
+- activity: a0
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: ' then '
+- activity: a0
+  block: opt_1
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: а
+- activity: a0
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: . The mark shows that the second beat is stronger.
 - activity: a2
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: 'Use this printed bank for the five rows. Capitals for rows 1–3 are '
+  text: 'Trace the capitals '
 - activity: a2
   block: instruction
   item: null
@@ -667,36 +723,35 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: '. Small shapes for rows 4–5 are '
+  text: ' in rows 1, 2 and 3. Write the small form of '
 - activity: a2
   block: instruction
   item: null
   role: phonetics
   step: null
   tab: vpravy
-  text: н
+  text: Н
 - activity: a2
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: ', '
+  text: ' for row 4 and of '
 - activity: a2
   block: instruction
   item: null
   role: phonetics
   step: null
   tab: vpravy
-  text: е
+  text: Е
 - activity: a2
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: . Trace each printed shape with your finger. In rows 4 and 5, find the small form of the matching capital. Play any
-    matching model if helpful. Open Check after each try to compare the shape.
+  text: ' for row 5. Play the matching recordings if helpful. Open Check after each try to compare the shape.'
 - activity: a2
   block: prompt
   item: null

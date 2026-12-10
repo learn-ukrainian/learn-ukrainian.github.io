@@ -221,7 +221,22 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ']. Leave those letters together.'
+  text: ']. Leave those letters together. For another example of a soft consonant, read the separate day label from Lesson
+    2 again, '
+- activity: null
+  block: 4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: день
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (day).'
 - activity: null
   block: video_lead_5
   item: null
@@ -466,7 +481,7 @@ units:
   role: phonetics
   step: s2
   tab: urok
-  text: Ї
+  text: ї
 - activity: null
   block: 1
   item: null
@@ -480,7 +495,7 @@ units:
   role: quoted_term
   step: s2
   tab: urok
-  text: І
+  text: і
 - activity: null
   block: 1
   item: null
@@ -557,9 +572,9 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' for the gap. For the food card, the two dots cue the opening y-ee. Copy the two whole labels. Finish the remaining
-    written tags and greeting before choosing a chip on the blue card in the Activities tab. After you choose, its feedback
-    shows the complete shelf examples. This feedback is Check for the written task below.'
+  text: ' for the gap. For the food card, the two dots cue the opening y-ee. Copy the two whole labels. Finish the written
+    tags and greeting first. Then open the Activities tab and choose a chip on the blue card in row 3 of Fill in the Blank.
+    Compare what you wrote with the shelf examples in the feedback.'
 - activity: null
   block: 2
   item: null
@@ -643,22 +658,8 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' [gap]! Write only the missing last letter before you copy the complete greeting. Find the soft sign at the end of '
-- activity: null
-  block: 2
-  item: null
-  role: quoted_term
-  step: s2
-  tab: urok
-  text: день
-- activity: null
-  block: 2
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ' (day). The daytime greeting and the lynx model also end with that sign. Compare its position with the apostrophe
-    inside the ball and number labels, then write the new tags.'
+  text: ' [gap]! Write only the missing last letter before you copy the complete greeting. Say the greeting you practised
+    in the previous lesson and listen to how the last word ends. Use what you heard to make your spelling choice.'
 - activity: null
   block: recap_context_en
   item: null
@@ -677,7 +678,8 @@ units:
     choose and mark the last letter of the colour word. Make an independent spelling decision for each new picture tag and
     write its complete label. Use the printed hard consonant plus the y-a sound cue for the ball and number tags. Decide whether
     each sign is needed and where it goes. A card may use neither sign even if another already does. Write the ball label
-    back in the familiar pointing frame and complete the daytime greeting with its last letter before opening Check.
+    back in the familiar pointing frame and complete the daytime greeting with its last letter. Then choose an option on the
+    blue card in Activities to see the comparison.
 - activity: null
   block: recap_response_mode
   item: null
@@ -691,36 +693,28 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: The food label starts with the two-dot vowel letter, and the colour word keeps the final letter from the colour model.
+  text: The food label and colour word follow their printed sound cues.
 - activity: null
   block: recap_criterion_1
   item: null
   role: instruction
   step: s2
   tab: urok
-  text: The ball tag puts an apostrophe after the hard m sound and before the y-a sound. It has no final soft sign. The pointing
-    line identifies its picture.
+  text: Each tag uses the apostrophe and the soft sign only where its word needs them.
 - activity: null
   block: recap_criterion_2
   item: null
   role: instruction
   step: s2
   tab: urok
-  text: The five tag puts an apostrophe after the hard p sound and before the y-a sound. It ends in the soft sign.
+  text: The pointing line names its picture.
 - activity: null
   block: recap_criterion_3
   item: null
   role: instruction
   step: s2
   tab: urok
-  text: The mother and father tags end in their ordinary vowels.
-- activity: null
-  block: recap_criterion_4
-  item: null
-  role: instruction
-  step: s2
-  tab: urok
-  text: The daytime greeting ends in the soft sign.
+  text: The daytime greeting is complete.
 - activity: a1
   block: instruction
   item: null

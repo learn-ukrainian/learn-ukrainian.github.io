@@ -116,7 +116,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' “Good afternoon! What is your name?” Reply with the same opening you used with the peer. '
+  text: ' “Good afternoon! What is your name?” Reply with the same opening as in the peer dialogue. '
 - activity: null
   block: 3
   item: null
@@ -281,7 +281,7 @@ units:
   role: item_prompt
   step: null
   tab: vpravy
-  text: 'A card for a new instructor reads '
+  text: 'A card for an adult instructor you have just met reads '
 - activity: a2
   block: prompt
   item: 0
@@ -295,7 +295,7 @@ units:
   role: item_prompt
   step: null
   tab: vpravy
-  text: ' Which question belongs on this card?'
+  text: ' Which question corrects the card?'
 - activity: a2
   block: opt_0
   item: 0
@@ -320,17 +320,31 @@ units:
 - activity: a2
   block: option_why_0
   item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: option_why_0
+  item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: This is the wording for a peer who uses informal address.
+  text: ' is the question to use with a peer who has invited informal address.'
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як вас звати?
 - activity: a2
   block: option_why_1
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: This is the wording for an unfamiliar adult.
+  text: ' is the question to use with an unfamiliar adult.'
 - activity: a2
   block: prompt
   item: 1
@@ -362,17 +376,31 @@ units:
 - activity: a2
   block: option_why_0
   item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: option_why_0
+  item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: This is the peer wording.
+  text: ' is the question to use with a peer who has invited informal address.'
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як вас звати?
 - activity: a2
   block: option_why_1
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: This is the wording for an unfamiliar adult.
+  text: ' is the question to use with an unfamiliar adult.'
 - activity: a2
   block: prompt
   item: 2
@@ -404,17 +432,31 @@ units:
 - activity: a2
   block: option_why_0
   item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як вас звати?
+- activity: a2
+  block: option_why_0
+  item: 2
   role: instruction
   step: null
   tab: vpravy
-  text: This is the wording for an unfamiliar adult.
+  text: ' is the question to use with an unfamiliar adult.'
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
 - activity: a2
   block: option_why_1
   item: 2
   role: instruction
   step: null
   tab: vpravy
-  text: This question is for informal address.
+  text: ' is the question to use with a peer who has invited informal address.'
 - activity: a3
   block: instruction
   item: null

@@ -308,7 +308,36 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' means milk. Trace the vowels from left to right in each.'
+  text: ' means milk. Trace each '
+- activity: null
+  block: 6
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' or '
+- activity: null
+  block: 6
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: о
+- activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' from left to right. The mark above a vowel shows the strongest beat. To compare your reading, play the matching
+    recordings in the Lesson tab of “Read a word one syllable at a time”.'
 - activity: a1
   block: instruction
   item: null
@@ -467,10 +496,17 @@ units:
 - activity: a2
   block: option_why_0
   item: 0
+  role: phonetics
+  step: s2
+  tab: urok
+  text: И
+- activity: a2
+  block: option_why_0
+  item: 0
   role: instruction
   step: s2
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_0
   item: 0
@@ -488,10 +524,17 @@ units:
 - activity: a2
   block: option_why_1
   item: 0
+  role: phonetics
+  step: s2
+  tab: urok
+  text: І
+- activity: a2
+  block: option_why_1
+  item: 0
   role: instruction
   step: s2
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_1
   item: 0
@@ -607,10 +650,17 @@ units:
 - activity: a2
   block: option_why_0
   item: 1
+  role: phonetics
+  step: s2
+  tab: urok
+  text: И
+- activity: a2
+  block: option_why_0
+  item: 1
   role: instruction
   step: s2
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_0
   item: 1
@@ -628,10 +678,17 @@ units:
 - activity: a2
   block: option_why_1
   item: 1
+  role: phonetics
+  step: s2
+  tab: urok
+  text: І
+- activity: a2
+  block: option_why_1
+  item: 1
   role: instruction
   step: s2
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_1
   item: 1
@@ -729,21 +786,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: 'The three capitals are '
-- activity: a4
-  block: instruction
-  item: null
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: И
-- activity: a4
-  block: instruction
-  item: null
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ', '
+  text: 'Look at '
 - activity: a4
   block: instruction
   item: null
@@ -764,21 +807,6 @@ units:
   role: phonetics
   step: null
   tab: vpravy
-  text: І
-- activity: a4
-  block: instruction
-  item: null
-  role: instruction
-  step: null
-  tab: vpravy
-  text: '. If you play a clip, match its first sound to one of these printed capitals. For print practice, use these same
-    capitals in row order: '
-- activity: a4
-  block: instruction
-  item: null
-  role: phonetics
-  step: null
-  tab: vpravy
   text: И
 - activity: a4
   block: instruction
@@ -786,21 +814,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ', '
-- activity: a4
-  block: instruction
-  item: null
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: П
-- activity: a4
-  block: instruction
-  item: null
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ', '
+  text: ' and '
 - activity: a4
   block: instruction
   item: null
@@ -814,14 +828,57 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: . Say the sound. Write both cases before opening Check.
+  text: . For the listening practice, play one clip at a time and point to the capital for its opening sound. Say the sound
+    and write both shapes. Open Check on that row to compare. For practice without audio, use the print cues below the rows.
 - activity: a4
   block: prompt
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Compare the written shapes with the revealed model.
+  text: 'The print cues for rows 1, 2 and 3 are '
+- activity: a4
+  block: prompt
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: И
+- activity: a4
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a4
+  block: prompt
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: П
+- activity: a4
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' and '
+- activity: a4
+  block: prompt
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: І
+- activity: a4
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: . Say the sound and write both shapes before you open Check.
 - activity: a4
   block: opt_0
   item: null

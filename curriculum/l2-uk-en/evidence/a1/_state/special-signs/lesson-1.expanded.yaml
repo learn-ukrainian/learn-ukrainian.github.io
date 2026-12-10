@@ -152,7 +152,8 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ']. Follow the first letter as you play the model.'
+  text: ']. This recording gives the letter and the complete raccoon label. Follow the first letter here, then replay it to
+    compare the whole word.'
 - activity: null
   block: video_lead_3
   item: null
@@ -488,8 +489,35 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: Trace each large form and then its small partner. Compare the middle stroke in the first pair and the dots in the
-    second pair. Play the letter models and echo the two sounds at the start of each example.
+  text: 'Trace each large form and then its small partner. Compare the middle stroke in '
+- activity: a1
+  block: instruction
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Є є
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: ' and the dots in '
+- activity: a1
+  block: instruction
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Ї ї
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: . Play the letter models and echo the two sounds at the start of each example.
 - activity: a1
   block: letter_0_upper
   item: null
@@ -708,7 +736,7 @@ units:
   role: item_prompt
   step: null
   tab: vpravy
-  text: An opening with no word yet. Which letter gives the sounds [
+  text: Which letter gives the sounds [
 - activity: a2
   block: prompt
   item: 1
@@ -729,7 +757,7 @@ units:
   role: item_prompt
   step: null
   tab: vpravy
-  text: ']?'
+  text: '] at the start of a word?'
 - activity: a2
   block: opt_0
   item: 1

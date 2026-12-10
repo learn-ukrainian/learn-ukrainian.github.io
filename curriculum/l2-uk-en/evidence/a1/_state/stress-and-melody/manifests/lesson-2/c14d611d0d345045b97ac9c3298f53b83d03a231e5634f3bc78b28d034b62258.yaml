@@ -1,0 +1,49 @@
+blocked_by: []
+diff: null
+digest_generator_version: '4'
+inputs:
+  activity_data: []
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
+  gate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/lesson-2.gates.yaml
+    sha256: f6177314314d819962d6d7eba597e8776527d135e00474e6d491fe34cb286a78
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/lesson-2.learner-state.yaml
+    sha256: edb7c5336ed456567fc23faffb571d5b9ff14ab0c71b6b233c03a6bf518456f8
+  lesson:
+    path: site/src/content/docs/a1/stress-and-melody/2.mdx
+    sha256: e7181e44427847ed6bc47ef2e129ac45f26f3731eaac225602fa873a7f0fea00
+  provenance:
+    path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/lesson-2.provenance.yaml
+    sha256: a92829563762f3acd60545e948a25482fc7e76a16dd2043384fbe30f2f5e196c
+  slice:
+    path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/lesson-2.inputs.4dffc8766aaa69ba2e3d3ed28e8099705610589e7c40f38640e5080dcdc242fe.yaml
+    sha256: 4dffc8766aaa69ba2e3d3ed28e8099705610589e7c40f38640e5080dcdc242fe
+  style_card:
+    path: docs/style-cards/a1.md
+    sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+kind: lesson
+learner_state:
+  sha256: ae0d9346f4a981e3e33c7d2ca86035f92d63228ad4b23fb31551efc944a47168
+  source: planned_state
+lesson: 2
+lesson_kind: lesson
+lesson_lock_entry:
+  entry_sha256: 4a9eeda702fff564ef319db0cf02e0e870d0ca4dc3258ee381d9b17072c879c0
+  lesson: 2
+  path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/lessons.lock.yaml
+level: a1
+manifest_schema: 2
+module_digest:
+  path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/digest-upto-2.yaml
+  sha256: 9019c6a4b1d15e08bb82474e67d3a635824d5acd1bc7f1851aa91dcc77a0c428
+previous_attempt: null
+recap: false
+review_eligible: true
+slug: stress-and-melody
+upstream_lessons:
+- n: 1
+  path: site/src/content/docs/a1/stress-and-melody/1.mdx
+  sha256: 993538c5aa6e70bcec00f0f0ce793d92dd39f5a7a8de94fa32adf260a1cdd45b

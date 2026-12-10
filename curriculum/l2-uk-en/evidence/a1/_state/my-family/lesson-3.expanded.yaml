@@ -151,7 +151,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: 'On a different card, the person in Nina’s photo is her '
+  text: 'Now try another version of the same exchange. On this card, the person in Nina’s photo is her '
 - activity: null
   block: 4
   item: null
@@ -272,7 +272,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' checks who is in the photo. '
+  text: ' checks whether the person in the photo is the listener’s brother. '
 - activity: null
   block: 7
   item: null
@@ -329,7 +329,8 @@ units:
   step: s1
   tab: urok
   text: ' in the second question. Choose a question for each English cue. On card A, a boy stands by Ivan in a photograph.
-    You want to know who the boy is. On card B, you want to know whether a new classmate has a brother.'
+    You think he might be Ivan’s brother and want to check. On card B, you want to know whether a new classmate has a brother.
+    Make your choices before you reread the two models above. Use their meanings to check which question belongs on each card.'
 - activity: null
   block: 0
   item: null
@@ -337,7 +338,8 @@ units:
   step: s2
   tab: urok
   text: Read who is speaking on each card. Before you write the answer, check what the first card says about the man in the
-    photo.
+    photo. After you write, compare your reply with both versions of the opening exchange. Compare your question with the
+    sibling question in that exchange.
 - activity: null
   block: 1
   item: null

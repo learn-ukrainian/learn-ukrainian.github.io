@@ -960,7 +960,7 @@ spans:
   text: I teach at a college or university (woman).
 - activity: null
   block: 0
-  end: 210
+  end: 115
   is_key: null
   item: null
   option_origin: null
@@ -973,8 +973,7 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Two adult classmates are meeting after class. They already use the informal form. Read the first name, role and country
-    on the first card before you write. A separate portrait card introduces the second person.
+  text: Read the name, role and country on the first card before you start. Use the separate portrait card for the caption.
 - activity: null
   block: table_1_0_0
   end: 4
@@ -1479,7 +1478,23 @@ spans:
   text: ' asks for where the peer is from.'
 - activity: a2
   block: option_why_0
-  end: 39
+  end: 16
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Як тебе́ зва́ти?
+- activity: a2
+  block: option_why_0
+  end: 42
   is_key: null
   item: 0
   option_origin: null
@@ -1488,14 +1503,30 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 16
   step: null
   tab: vpravy
-  text: This question asks for the peer’s name.
+  text: ' asks for the peer’s name.'
 - activity: a2
   block: option_why_1
-  end: 46
+  end: 11
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Зві́дки ти?
+- activity: a2
+  block: option_why_1
+  end: 40
   is_key: null
   item: 0
   option_origin: null
@@ -1504,11 +1535,11 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 11
   step: null
   tab: vpravy
-  text: This question asks for where the peer is from.
+  text: ' asks where the peer is from.'
 - activity: a2
   block: prompt
   end: 70
@@ -1591,7 +1622,23 @@ spans:
   text: ' asks for the peer’s name.'
 - activity: a2
   block: option_why_0
-  end: 39
+  end: 16
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Як тебе́ зва́ти?
+- activity: a2
+  block: option_why_0
+  end: 42
   is_key: null
   item: 1
   option_origin: null
@@ -1600,14 +1647,30 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 16
   step: null
   tab: vpravy
-  text: This question asks for the peer’s name.
+  text: ' asks for the peer’s name.'
 - activity: a2
   block: option_why_1
-  end: 46
+  end: 11
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Зві́дки ти?
+- activity: a2
+  block: option_why_1
+  end: 40
   is_key: null
   item: 1
   option_origin: null
@@ -1616,11 +1679,11 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 11
   step: null
   tab: vpravy
-  text: This question asks for where the peer is from.
+  text: ' asks where the peer is from.'
 - activity: a2
   block: prompt
   end: 66
@@ -1703,7 +1766,23 @@ spans:
   text: ' asks for where the peer is from.'
 - activity: a2
   block: option_why_0
-  end: 46
+  end: 11
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Зві́дки ти?
+- activity: a2
+  block: option_why_0
+  end: 40
   is_key: null
   item: 2
   option_origin: null
@@ -1712,14 +1791,30 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 11
   step: null
   tab: vpravy
-  text: This question asks for where the peer is from.
+  text: ' asks where the peer is from.'
 - activity: a2
   block: option_why_1
-  end: 39
+  end: 16
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Як тебе́ зва́ти?
+- activity: a2
+  block: option_why_1
+  end: 42
   is_key: null
   item: 2
   option_origin: null
@@ -1728,11 +1823,11 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 16
   step: null
   tab: vpravy
-  text: This question asks for the peer’s name.
+  text: ' asks for the peer’s name.'
 - activity: a3
   block: instruction
   end: 175

@@ -252,19 +252,19 @@ records:
       resursy: 1
       slovnyk: 1
       urok: 4
-      vpravy: 3
+      vpravy: 6
     tags: adv:pron:int:rel
   - count_by_tab:
       resursy: 1
       slovnyk: 1
       urok: 4
-      vpravy: 3
+      vpravy: 6
     tags: noun:anim:s:v_kly:pron:pers:2
   - count_by_tab:
       resursy: 1
       slovnyk: 1
       urok: 4
-      vpravy: 3
+      vpravy: 6
     tags: noun:anim:s:v_naz:pron:pers:2
   id: W-328
   role: taught
@@ -273,25 +273,25 @@ records:
       resursy: 0
       slovnyk: 0
       urok: 1
-      vpravy: 2
+      vpravy: 5
     tags: adv:pron:int:rel
   - count_by_tab:
       resursy: 0
       slovnyk: 0
       urok: 1
-      vpravy: 2
+      vpravy: 5
     tags: noun:anim:s:v_rod:pron:pers:2
   - count_by_tab:
       resursy: 0
       slovnyk: 0
       urok: 1
-      vpravy: 2
+      vpravy: 5
     tags: noun:anim:s:v_zna:pron:pers:2
   - count_by_tab:
       resursy: 0
       slovnyk: 0
       urok: 1
-      vpravy: 2
+      vpravy: 5
     tags: verb:imperf:inf
   id: W-329
   role: recycled

@@ -252,7 +252,43 @@ lessons:
     length: 4
     locator:
       activity: a3
+      block: option_why_1
+      item: 0
+      span: 1
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-084
+    role: incidental
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: a3
       block: explanation
+      item: 1
+      span: 1
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-151
+    role: incidental
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: a3
+      block: option_why_0
       item: 1
       span: 1
       step: null
@@ -268,8 +304,8 @@ level: a1
 slug: reading-ukrainian
 sources:
 - lesson: 1
-  mdx_sha256: a0418d1bc26b5a36fd73f15479b3e9652ede5726f52e79967b49e95028b25118
-  observed_sha256: 38f6c581c5b0f09984e2272dea631b1aa31c3bd2af8f331a92648fa2f4b09b97
-  provenance_sha256: 515714d31bebff6a56b351aa3f02ff447ff17d4bc596752612a314c86b1f803b
-  resolutions_sha256: 129144151c40fae99de2d893ebd8a1ecbb79174be4d8f73db72db8580b717ac5
+  mdx_sha256: 98789c23d18ce6b84431480f95720023929968a95142b0d37d2bedc6787e71d4
+  observed_sha256: 0c1061fea4caef31898646156bee1278f01ad0a0b66ef82a4cfed01de41d70e4
+  provenance_sha256: 4dc43328f5467b5880169b625d52964e656fa842ec2be56c7f01ba7f0d14713b
+  resolutions_sha256: ec10e57ca24daf6d33bdcb7b670800d49890b097293c3a986562d9fc5fb00f1c
 up_to: 2

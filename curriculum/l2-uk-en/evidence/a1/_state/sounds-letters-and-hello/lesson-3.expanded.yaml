@@ -389,10 +389,17 @@ units:
 - activity: a2
   block: option_why_0
   item: 0
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Т
+- activity: a2
+  block: option_why_0
+  item: 0
   role: instruction
   step: s1
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_0
   item: 0
@@ -410,10 +417,17 @@ units:
 - activity: a2
   block: option_why_1
   item: 0
+  role: phonetics
+  step: s1
+  tab: urok
+  text: К
+- activity: a2
+  block: option_why_1
+  item: 0
   role: instruction
   step: s1
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_1
   item: 0
@@ -431,10 +445,17 @@ units:
 - activity: a2
   block: option_why_2
   item: 0
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Л
+- activity: a2
+  block: option_why_2
+  item: 0
   role: instruction
   step: s1
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_2
   item: 0
@@ -529,10 +550,17 @@ units:
 - activity: a2
   block: option_why_0
   item: 1
+  role: phonetics
+  step: s1
+  tab: urok
+  text: К
+- activity: a2
+  block: option_why_0
+  item: 1
   role: instruction
   step: s1
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_0
   item: 1
@@ -550,10 +578,17 @@ units:
 - activity: a2
   block: option_why_1
   item: 1
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Т
+- activity: a2
+  block: option_why_1
+  item: 1
   role: instruction
   step: s1
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_1
   item: 1
@@ -571,10 +606,17 @@ units:
 - activity: a2
   block: option_why_2
   item: 1
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Л
+- activity: a2
+  block: option_why_2
+  item: 1
   role: instruction
   step: s1
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_2
   item: 1
@@ -669,10 +711,17 @@ units:
 - activity: a2
   block: option_why_0
   item: 2
+  role: phonetics
+  step: s1
+  tab: urok
+  text: К
+- activity: a2
+  block: option_why_0
+  item: 2
   role: instruction
   step: s1
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_0
   item: 2
@@ -690,10 +739,17 @@ units:
 - activity: a2
   block: option_why_1
   item: 2
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Л
+- activity: a2
+  block: option_why_1
+  item: 2
   role: instruction
   step: s1
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_1
   item: 2
@@ -711,10 +767,17 @@ units:
 - activity: a2
   block: option_why_2
   item: 2
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Т
+- activity: a2
+  block: option_why_2
+  item: 2
   role: instruction
   step: s1
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_2
   item: 2
@@ -862,21 +925,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: 'The three capitals are '
-- activity: a5
-  block: instruction
-  item: null
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: К
-- activity: a5
-  block: instruction
-  item: null
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ', '
+  text: 'Look at '
 - activity: a5
   block: instruction
   item: null
@@ -897,21 +946,6 @@ units:
   role: phonetics
   step: null
   tab: vpravy
-  text: Л
-- activity: a5
-  block: instruction
-  item: null
-  role: instruction
-  step: null
-  tab: vpravy
-  text: '. If you play a clip, match its first sound to one of these printed capitals. For print practice, use these same
-    capitals in row order: '
-- activity: a5
-  block: instruction
-  item: null
-  role: phonetics
-  step: null
-  tab: vpravy
   text: К
 - activity: a5
   block: instruction
@@ -919,21 +953,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ', '
-- activity: a5
-  block: instruction
-  item: null
-  role: phonetics
-  step: null
-  tab: vpravy
-  text: Т
-- activity: a5
-  block: instruction
-  item: null
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ', '
+  text: ' and '
 - activity: a5
   block: instruction
   item: null
@@ -947,14 +967,57 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: . Say the sound. Write both cases before opening Check.
+  text: . For the listening practice, play one clip at a time and point to the capital for its opening sound. Say the sound
+    and write both shapes. Open Check on that row to compare. For practice without audio, use the print cues below the rows.
 - activity: a5
   block: prompt
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Compare the written shapes with the revealed model.
+  text: 'The print cues for rows 1, 2 and 3 are '
+- activity: a5
+  block: prompt
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: К
+- activity: a5
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a5
+  block: prompt
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Т
+- activity: a5
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' and '
+- activity: a5
+  block: prompt
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Л
+- activity: a5
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: . Say the sound and write both shapes before you open Check.
 - activity: a5
   block: opt_0
   item: null
@@ -1158,7 +1221,7 @@ units:
   step: null
   tab: vpravy
   text: In rows 1 and 2, play the clips and echo one beat at a time. In rows 3 and 4, say the whole word smoothly and compare
-    its strongest beat with the recording. If you like, record one try and play it back.
+    its strongest beat with the recording. If you like, use your device's voice recorder to record one try and play it back.
 - activity: a7
   block: prompt
   item: null

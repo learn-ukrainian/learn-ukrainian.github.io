@@ -304,7 +304,7 @@ spans:
     write a label from memory, say it softly first and hear the sounds in order.
 - activity: null
   block: video_lead_3
-  end: 97
+  end: 109
   is_key: null
   item: null
   option_origin: null
@@ -317,10 +317,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The recording models the father label. Read the label first, then play it if you want to compare.
+  text: After the label quiz below, come back to this recording if you want to compare how you read the father label.
 - activity: null
   block: video_lead_4
-  end: 97
+  end: 109
   is_key: null
   item: null
   option_origin: null
@@ -333,10 +333,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The recording models the mother label. Read the label first, then play it if you want to compare.
+  text: After the label quiz below, come back to this recording if you want to compare how you read the mother label.
 - activity: null
   block: video_lead_8
-  end: 99
+  end: 95
   is_key: null
   item: null
   option_origin: null
@@ -349,7 +349,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The recording models the cat label. Read it in one beat, then play the clip if you want to compare.
+  text: Read the cat word in the next section. Then come back to this recording if you want to compare.
 - activity: null
   block: 0
   end: 175
@@ -534,7 +534,7 @@ spans:
     say goodbye politely. Choose one relative and one object and write a label for each. Read both labels back.
 - activity: null
   block: recap_response_mode
-  end: 27
+  end: 28
   is_key: null
   item: null
   option_origin: null
@@ -547,7 +547,7 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Response: spoken or written'
+  text: 'Response: spoken and written'
 - activity: null
   block: recap_criterion_0
   end: 50

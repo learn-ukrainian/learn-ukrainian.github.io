@@ -8,6 +8,33 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
+      urok: 6
+      vpravy: 0
+    tags: prep
+  id: W-048
+  role: exposed
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 2
+      vpravy: 0
+    tags: conj:coord
+  id: W-050
+  role: exposed
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 2
+      vpravy: 0
+    tags: conj:coord
+  id: W-053
+  role: exposed
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
       urok: 1
       vpravy: 0
     tags: noun:inanim:m:v_naz
@@ -428,6 +455,15 @@ records:
   id: W-323
   role: recycled
 untaught_forms:
-  count: 0
-  forms: []
-  share: 0.0
+  count: 10
+  forms:
+  - category: prep
+    record: W-048
+    tags: prep
+  - category: conj
+    record: W-050
+    tags: conj:coord
+  - category: conj
+    record: W-053
+    tags: conj:coord
+  share: 1.0

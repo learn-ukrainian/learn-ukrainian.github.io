@@ -5786,7 +5786,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml",
-      "sha256": "0574e11c06178a958237d433578fec75c48fb4b39301ae1fd5a33c50b623d0ff"
+      "sha256": "12963f06746d1a87d08ab40fbbe97fd86a70d9c357bf52b7c8876fae8830f16a"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml",
@@ -14098,7 +14098,7 @@
     },
     {
       "path": "site/src/content/docs/a1/my-family/3.mdx",
-      "sha256": "0e767325cf8cd4805c9a350c72bf5d8d0be27045738c96914431dc2f9785abbe"
+      "sha256": "858fed3e252cb79f833a2df1e37a443f482f351383c3386e360db3d7d730505e"
     },
     {
       "path": "site/src/content/docs/a1/my-family/index.mdx",
@@ -14130,11 +14130,11 @@
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/1.mdx",
-      "sha256": "a0418d1bc26b5a36fd73f15479b3e9652ede5726f52e79967b49e95028b25118"
+      "sha256": "98789c23d18ce6b84431480f95720023929968a95142b0d37d2bedc6787e71d4"
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/2.mdx",
-      "sha256": "cd9d1bd8fba35bea2f1a6adada70697171038a1c7f8adf644907adbb4cc3c3e6"
+      "sha256": "63ecbf9460d57d4be851008436abb9b6385d4aeda32bd07c96e5cbc2a71af477"
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/3.mdx",
@@ -14142,7 +14142,7 @@
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/4.mdx",
-      "sha256": "63adfa84d9ffa5ee40e3236cb191aaf85ea228da8ff1ef7fa6d02a5241a84339"
+      "sha256": "b1a469d88be2de0792f7533a7393ac48de70fec32e2a6aafc9f702f89395923c"
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/5.mdx",
@@ -14158,7 +14158,7 @@
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/8.mdx",
-      "sha256": "520445eedce4fc53e07e36f746ddd573f20176420f6d4f440dd314b450165673"
+      "sha256": "d98ac429f334bf84ef84083b3aa6c3999e096655b048bf8a70d1d66f8058aefc"
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/index.mdx",
@@ -14174,23 +14174,23 @@
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/2.mdx",
-      "sha256": "346c03263c02de545947b904d1cc68c6e1cf7e8026c8fe55130b07ba15456a6b"
+      "sha256": "b7aa1577ab4f666317c54e4f97981a868916573988725fcef63906e273a3c3ff"
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/3.mdx",
-      "sha256": "30eab12c77cbfaa82877910d3f7d6141889042d73dbce43f7f7512b8c5a65861"
+      "sha256": "a5c61997fbb4bbe76c3efc977d7702b63e35a1fa782eb8b0a836ebfd98651f94"
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/4.mdx",
-      "sha256": "f76a7de86f314ea075f8fc604d13d6946e56d430c738ac4a21710736761a4638"
+      "sha256": "b325ceae6a9e1df9d4e9793e2f892007fdf66a724aa60427ec5d1227b2c16769"
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/5.mdx",
-      "sha256": "796c97c7b1226347fb94f65951ae94072f3f1c0d89b77234cc3295f99781483a"
+      "sha256": "7e8e2f923404a7b73344b091aac61631eb9e67d5c58377f2da87ea13cc7fdcd8"
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/6.mdx",
-      "sha256": "e25430c7653a3171270cbd6e54f4f712b20fe6423291d30fc313415f7b7d38c3"
+      "sha256": "6c95bf9d06dd5ef31bef43ce8c8d0919957c1bca413f9e216bcb9031d8bf9844"
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/index.mdx",
@@ -14198,7 +14198,7 @@
     },
     {
       "path": "site/src/content/docs/a1/special-signs/1.mdx",
-      "sha256": "a16a7ba54ded1beea2f2a951ff705ce5f3fc3c04ccf9a47d35881d526680e2e2"
+      "sha256": "428fc76513920c0f0c686154a4580e0a6f190df4f6f717511f0f3de0dd819453"
     },
     {
       "path": "site/src/content/docs/a1/special-signs/2.mdx",
@@ -14206,7 +14206,7 @@
     },
     {
       "path": "site/src/content/docs/a1/special-signs/3.mdx",
-      "sha256": "54c6b89c5bf8f790104962788583c87ad15b28e65617dcbe03298f2342563f58"
+      "sha256": "d7be6038cbde3b43250a54581c6157be1b04efe408bfe60222152e461c4dc4c6"
     },
     {
       "path": "site/src/content/docs/a1/special-signs/index.mdx",
@@ -14218,7 +14218,7 @@
     },
     {
       "path": "site/src/content/docs/a1/stress-and-melody/2.mdx",
-      "sha256": "edc710dc01573dbb2798317355e6682a2d01257e2143ad9da8d3c4aa571b5519"
+      "sha256": "e7181e44427847ed6bc47ef2e129ac45f26f3731eaac225602fa873a7f0fea00"
     },
     {
       "path": "site/src/content/docs/a1/stress-and-melody/index.mdx",
@@ -14286,7 +14286,7 @@
     },
     {
       "path": "site/src/content/docs/a1/who-am-i/1.mdx",
-      "sha256": "2e6f117a9ed1fc0b02d507efd8858db14d7d3048b6b351d332e8658afc870b5d"
+      "sha256": "bee1dc9f6769bd2cd27f45bf33ed2b8adb66d88b90d665155fe03615fa0c2eb8"
     },
     {
       "path": "site/src/content/docs/a1/who-am-i/2.mdx",
@@ -14298,7 +14298,7 @@
     },
     {
       "path": "site/src/content/docs/a1/who-am-i/4.mdx",
-      "sha256": "abc09e900531c62408409304a751ba4db143dd413b6b0eabbbd2abe2cb20ffcd"
+      "sha256": "0410e15a86a7ca1c6e771c8253399b71ee792d9cc618e953a2f4c7701a20fb06"
     },
     {
       "path": "site/src/content/docs/a1/who-am-i/index.mdx",

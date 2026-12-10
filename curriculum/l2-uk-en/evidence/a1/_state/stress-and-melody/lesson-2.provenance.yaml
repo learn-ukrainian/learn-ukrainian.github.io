@@ -167,7 +167,7 @@ provenance_schema: 1
 spans:
 - activity: null
   block: 0
-  end: 404
+  end: 430
   is_key: null
   item: null
   option_origin: null
@@ -181,12 +181,12 @@ spans:
   step: s1
   tab: urok
   text: 'Look at a portrait with a partner. The first speaker asks “Is this Marina?” The second speaker answers “Yes, this
-    is Marina.” Marina is the person’s name. The first word of the answer means yes. Listen to the end of each line and echo
-    it. Now read two lines about a father. Say the period line as an identification, then try the question ending for the
-    line that checks who is in the portrait. The label '
+    is Marina.” Marina is the person’s name. Listen for the first word of the recorded answer. It means “yes”. Listen to the
+    end of each line and echo it. Now read two lines about a father. Say the period line as an identification, then try the
+    question ending for the line that checks who is in the portrait. The label '
 - activity: null
   block: 0
-  end: 409
+  end: 435
   is_key: null
   item: null
   option_origin: null
@@ -196,13 +196,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 1
-  start: 404
+  start: 430
   step: s1
   tab: urok
   text: ма́ма
 - activity: null
   block: 0
-  end: 498
+  end: 524
   is_key: null
   item: null
   option_origin: null
@@ -212,7 +212,7 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 409
+  start: 435
   step: s1
   tab: urok
   text: ' means “mother.” Use that label when you meet a different portrait in the Activities tab.'
@@ -698,7 +698,7 @@ spans:
   text: Optional listening for greetings and farewells.
 - activity: null
   block: 0
-  end: 234
+  end: 343
   is_key: null
   item: null
   option_origin: null
@@ -711,8 +711,9 @@ spans:
   start: 0
   step: s3
   tab: urok
-  text: An order label is enough to check what arrived. Look at the marked vowel and recall the question ending from the portrait.
-    Think about who will hear your greeting. After you write, use the three criteria below to check your own lines.
+  text: An order label is enough to check what arrived. Look at the marked vowel. For your written question, use the earlier
+    question about the father as a model. Keep its opening word, swap in the drink label and end with a question mark. Think
+    about who will hear your greeting. After you write, use the three criteria below to check your own lines.
 - activity: null
   block: recap_context_en
   end: 97
@@ -845,7 +846,7 @@ spans:
   text: Захарійчук, «Українська мова. Буквар», 1 клас, ч. 2, 2025, с. 72
 - activity: a1
   block: instruction
-  end: 206
+  end: 244
   is_key: null
   item: null
   option_origin: null
@@ -859,7 +860,8 @@ spans:
   step: s1
   tab: urok
   text: Use the two father lines above. Start with the one that tells who is in the portrait. Point to its last mark. Then
-    point to the last mark of the line that asks who is there. Check each line after you point.
+    point to the last mark of the line that checks whether the person in the portrait is the father. Check each line after
+    you point.
 - activity: a1
   block: prompt
   end: 54
@@ -1103,7 +1105,7 @@ spans:
   text: The period completes the identification.
 - activity: a4
   block: instruction
-  end: 160
+  end: 192
   is_key: null
   item: null
   option_origin: null
@@ -1116,8 +1118,8 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Try saying the greeting, the check-in, and the warm answer in that order. Play any clip to hear the speaker. Open
-    Check to find the marks on the two last lines.
+  text: Try saying the greeting, the check-in, and the warm answer in that order. Play any clip to hear the speaker. Use Check
+    on rows 2 and 3 to compare the marks on the question and the warm answer.
 - activity: a4
   block: prompt
   end: 34
@@ -1280,7 +1282,7 @@ spans:
   text: Use the formal question and finish with a question mark.
 - activity: a6
   block: prompt
-  end: 73
+  end: 120
   is_key: null
   item: 1
   option_origin: null
@@ -1293,7 +1295,8 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The adult asks your name in return. Write only the opening of your reply.
+  text: The adult asks your name in return. Write the two opening words, followed by three periods to show where your name
+    goes.
 - activity: a6
   block: answer
   end: 15

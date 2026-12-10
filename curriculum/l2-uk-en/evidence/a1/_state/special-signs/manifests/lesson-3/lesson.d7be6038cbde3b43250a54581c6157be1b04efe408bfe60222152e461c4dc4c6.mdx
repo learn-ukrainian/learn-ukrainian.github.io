@@ -1,0 +1,164 @@
+---
+title: "Read and write an apostrophe"
+description: ""
+sidebar:
+  order: 3
+  label: "03. Read and write an apostrophe"
+pipeline: v7
+build_status: draft
+evidence:
+  lesson_entry_sha256: "16a5075f04aaa41195203e1c1833553a9cfaaddac5650008b980b919b376c6a2"
+immersion: "a1-m01-03"
+job: "Place the apostrophe in a printed label and distinguish its position from the final soft sign."
+prev: "/a1/special-signs/2/"
+next: "/a1/special-signs/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+Read м&#x27;яч (ball) and п&#x27;ять (five). Compare the mark inside each word with the soft sign at the end of the number. The apostrophe stands after a hard consonant. It keeps that sound separate from the two sounds [йа] that follow. The final ь marks softness and adds no sound.
+
+In the ball label, start with hard м. Set the apostrophe after it, before я. In the five label, start with hard п. Set the apostrophe after it and the soft sign after the final consonant. Read each complete print model again.
+
+Play the ball model to compare the sound before and after the apostrophe.
+
+<audio controls preload="none" src={"/audio/a1/special-signs/word-ball.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-education/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+
+Play the number model and point to both marks in its written label.
+
+<audio controls preload="none" src={"/audio/a1/special-signs/word-five.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-numbers/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+
+Compare рюкза́к (backpack). Follow рю: the consonant is soft and joins the vowel. There is no apostrophe. In the blue label си́нє, soft н also joins one vowel [е]. Leave those letters together. For another example of a soft consonant, read the separate day label from Lesson 2 again, день (day).
+
+Play the backpack model while following the connected letters in print.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-backpack.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/winter-holiday-vocabulary/"}>Audio: Milana Sribniak, Ukrainian Lessons (padded with silence)</a>
+
+Compare the familiar рись (lynx). Its only spelling mark is the soft sign at the end.
+
+<audio controls preload="none" src={"/audio/a1/open/lynx.wav"} aria-label="Play audio" />
+
+<a href={"https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D1%80%D0%B8%D1%81%D1%8C.wav"}>Audio: Tohaomg, Lingua Libre via Wikimedia Commons (CC BY-SA 4.0, unmodified)</a>
+
+| | |
+| --- | --- |
+| Це м’яч. | This is a ball. |
+
+<Observe client:only='react' examples={JSON.parse(`["м'яч (ball)", "рюкза́к (backpack)"]`)} prompt={"Compare both printed models."} instruction={"Read the complete ball and backpack models. Play the two recordings if you wish. On row 1, point to the apostrophe in the ball label. On row 2, put your finger under the two connected letters in the backpack label."} />
+
+<Observe client:only='react' examples={JSON.parse(`["рись (a lynx)", "п'ять (five)"]`)} prompt={"Read both examples again and compare where the two signs go."} instruction={"Compare the lynx label and the number label. Point to the soft sign in each. Find the other mark in the number label and point to the two letters on either side."} />
+
+Picture card 1 shows a ball. Its print cue gives hard м separate from [йа]. Card 2 shows a box marked 5. Its print cue gives hard п separate from [йа]. Card 3 shows a father with his child. Card 4 shows a mother with her child. Start the father’s tag with та [join] то [end]. Start the mother’s tag with ма [join] ма [end]. At each break choose whether to add a sign or leave it empty, then write each complete label.
+
+Food shelf card: [gap] ж а. Choose ї or і for the gap. Colour shelf card: с и н [gap]. Choose є or е for the gap. For the food card, the two dots cue the opening y-ee. Copy the two whole labels. Finish the written tags and greeting first. Then open the Activities tab and choose a chip on the blue card in row 3 of Fill in the Blank. Compare what you wrote with the shelf examples in the feedback.
+
+Use this printed greeting frame. Добрий ден [gap]! Write only the missing last letter before you copy the complete greeting. Say the greeting you practised in the previous lesson and listen to how the last word ends. Use what you heard to make your spelling choice.
+
+An afternoon display has picture cards for a ball, a box marked five, a father and a mother. Read the labels on the food shelf and the blue colour swatch. Finish the new picture tags and the daytime greeting.
+
+Use the printed y-ee sound cue to choose and mark the first letter of the food label. Use the soft n plus eh cue to choose and mark the last letter of the colour word. Make an independent spelling decision for each new picture tag and write its complete label. Use the printed hard consonant plus the y-a sound cue for the ball and number tags. Decide whether each sign is needed and where it goes. A card may use neither sign even if another already does. Write the ball label back in the familiar pointing frame and complete the daytime greeting with its last letter. Then choose an option on the blue card in Activities to see the comparison.
+
+Response: written
+
+The food label and colour word follow their printed sound cues.
+
+Each tag uses the apostrophe and the soft sign only where its word needs them.
+
+The pointing line names its picture.
+
+The daytime greeting is complete.
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+<VocabCard client:only="react" words={JSON.parse(`[{"word":"м'яч","translation":"ball","pos":"noun","forms":["м'яч"],"atlas_href":"/lexicon/м-яч/"},{"word":"п'ять","translation":"five","pos":"numr","forms":["п'ять"],"atlas_href":"/lexicon/п-ять/"},{"word":"рись","translation":"lynx","pos":"noun","atlas_href":"/lexicon/рись/"},{"word":"рюкза́к","translation":"backpack","pos":"noun","atlas_href":"/lexicon/рюкзак/"}]`)} />
+
+<FlashcardDeck client:only="react" cards={JSON.parse(`[{"front":"м'яч","back":"ball"},{"front":"п'ять","back":"five"},{"front":"рись","back":"lynx"},{"front":"рюкза́к","back":"backpack"}]`)} />
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+<Order client:only='react' items={JSON.parse(`["яч", "ь", "п", "м’", "я", "Divide the tags here", "’", "т"]`)} correct_order={JSON.parse(`[3, 0, 5, 2, 6, 4, 7, 1]`)} instruction={"Put the two ball groups in order first. Place the divider after them. Then arrange the five separate tiles for the number label. Close up each label as you read it, and compare the two spellings after Check."} explanation={"The first two groups make м’яч. The last five tiles make п’ять. Compare the apostrophe between letters with the soft sign at the end."} />
+
+<FillIn client:only='react' items={JSON.parse(`[{"sentence": "Ball card. Hard м separate from [йа]. м___яч", "answer": "'", "options": ["'", ""], "explanation": "The ball label is м’яч. Insert the apostrophe after the hard consonant, before the two sounds [йа].", "mode": "orthography", "kind": "orthography", "option_why": ["The apostrophe separates the hard consonant from the following two sounds.", "An empty gap keeps the soft consonant and the following vowel together."], "target_record": "W-139"}, {"sentence": "Five card. Hard п separate from [йа]. п___ять", "answer": "'", "options": ["'", ""], "explanation": "The number label is п’ять. Add the apostrophe after the hard consonant. Keep the final soft sign.", "mode": "orthography", "kind": "orthography", "option_why": ["The apostrophe separates the hard consonant from the following two sounds.", "An empty gap keeps the soft consonant and the following vowel together."], "target_record": "W-283"}, {"sentence": "Blue card. Soft н joined to [е]. син___є", "answer": "", "options": ["'", ""], "explanation": "The blue label is си́нє. Leave the space empty because the soft consonant and the vowel are joined. For the shelf recap, compare ї́жа (food) and си́нє (blue). The ball and number tags read м’яч and п’ять. The two family tags read та́то and ма́ма. The whole pointing line is Це м’яч. The greeting is До́брий день!", "mode": "orthography", "kind": "orthography", "option_why": ["The apostrophe separates the hard consonant from the following two sounds.", "An empty gap keeps the soft consonant and the following vowel together."], "target_record": "W-126"}]`)} instruction={"Look at the plain print labels. Insert an apostrophe or leave each gap empty. Read the hard or soft sound cue before deciding. Keep the final soft sign shown on the number label."} />
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Авраменко, «Українська мова», 5 клас, 2022, с. 131**
+- 📚 **Авраменко, «Українська мова», 5 клас, 2022, с. 131**
+- 📚 **Авраменко, «Українська мова», 5 клас, 2022, с. 76**
+- 📚 **Заболотний, «Українська мова», 5 клас, 2022, с. 84**
+- 📚 **Захарійчук, «Українська мова. Буквар», 1 клас, ч. 2, 2025, с. 48**
+- 📚 **Захарійчук, «Українська мова. Буквар», 1 клас, ч. 2, 2025, с. 68**
+
+**🎧 Audio:**
+- 🎧 <a href={"/audio/a1/open/lynx.wav"}>рись (lynx)</a> — <a href={"https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D1%80%D0%B8%D1%81%D1%8C.wav"}>Audio: Tohaomg, Lingua Libre via Wikimedia Commons (CC BY-SA 4.0, unmodified)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-backpack.mp3"}>рюкза́к (backpack)</a> — <a href={"https://www.ukrainianlessons.com/winter-holiday-vocabulary/"}>Audio: Milana Sribniak, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/special-signs/word-ball.mp3"}>№ 1</a> — <a href={"https://www.ukrainianlessons.com/ph-education/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"/audio/a1/special-signs/word-five.mp3"}>№ 2</a> — <a href={"https://www.ukrainianlessons.com/ph-numbers/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />

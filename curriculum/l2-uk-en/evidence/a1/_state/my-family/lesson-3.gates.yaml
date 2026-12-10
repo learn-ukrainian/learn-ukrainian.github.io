@@ -51,15 +51,15 @@ checks:
   details:
     not_checked:
     - lesson_structural_minimums_not_calibrated
-    ukrainian_share: 0.109375
+    ukrainian_share: 0.100143
     ukrainian_tokens: 70
-    urok_tokens: 640
+    urok_tokens: 699
   status: passed
 - check: 7
   details:
     open_questions: 17
     requirement_receipts: []
-    tokens: 884
+    tokens: 943
   status: passed
 - check: 8
   details:

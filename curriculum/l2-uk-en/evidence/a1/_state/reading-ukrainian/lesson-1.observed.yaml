@@ -24,7 +24,7 @@ records:
       resursy: 1
       slovnyk: 1
       urok: 0
-      vpravy: 1
+      vpravy: 2
     tags: noun:inanim:f:v_naz
   id: W-084
   role: incidental
@@ -48,7 +48,7 @@ records:
       resursy: 1
       slovnyk: 1
       urok: 0
-      vpravy: 1
+      vpravy: 2
     tags: noun:inanim:f:v_naz
   id: W-151
   role: incidental

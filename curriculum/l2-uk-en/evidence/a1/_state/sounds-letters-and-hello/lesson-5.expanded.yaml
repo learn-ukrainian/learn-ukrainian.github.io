@@ -10,8 +10,8 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: You arrive for the first meeting of a class. A classmate sits down at the next desk. Look at the time, then listen
-    to the greeting that fits each arrival.
+  text: You arrive for the first meeting of a class. A classmate sits down at the next desk. Learn the greetings by ear. Play
+    each model before you try its speaking row. Think about the time of day as you listen.
 - activity: null
   block: video_lead_1
   item: null
@@ -263,7 +263,8 @@ units:
   role: item_prompt
   step: null
   tab: vpravy
-  text: Which printed word has one beat, and which has three?
+  text: Tap once per syllable. Which printed word has one beat, and which has three? Replay the matching clips to compare
+    with your count.
 - activity: a6
   block: opt_0
   item: null

@@ -265,10 +265,17 @@ units:
 - activity: a2
   block: option_why_0
   item: 0
+  role: phonetics
+  step: s1
+  tab: urok
+  text: А
+- activity: a2
+  block: option_why_0
+  item: 0
   role: instruction
   step: s1
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_0
   item: 0
@@ -286,10 +293,17 @@ units:
 - activity: a2
   block: option_why_1
   item: 0
+  role: phonetics
+  step: s1
+  tab: urok
+  text: О
+- activity: a2
+  block: option_why_1
+  item: 0
   role: instruction
   step: s1
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_1
   item: 0
@@ -405,10 +419,17 @@ units:
 - activity: a2
   block: option_why_0
   item: 1
+  role: phonetics
+  step: s1
+  tab: urok
+  text: М
+- activity: a2
+  block: option_why_0
+  item: 1
   role: instruction
   step: s1
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_0
   item: 1
@@ -447,10 +468,17 @@ units:
 - activity: a2
   block: option_why_2
   item: 1
+  role: phonetics
+  step: s1
+  tab: urok
+  text: О
+- activity: a2
+  block: option_why_2
+  item: 1
   role: instruction
   step: s1
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_2
   item: 1
@@ -566,10 +594,17 @@ units:
 - activity: a2
   block: option_why_1
   item: 2
+  role: phonetics
+  step: s1
+  tab: urok
+  text: М
+- activity: a2
+  block: option_why_1
+  item: 2
   role: instruction
   step: s1
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_1
   item: 2
@@ -587,10 +622,17 @@ units:
 - activity: a2
   block: option_why_2
   item: 2
+  role: phonetics
+  step: s1
+  tab: urok
+  text: А
+- activity: a2
+  block: option_why_2
+  item: 2
   role: instruction
   step: s1
   tab: urok
-  text: 'This capital pairs with '
+  text: ' pairs with '
 - activity: a2
   block: option_why_2
   item: 2

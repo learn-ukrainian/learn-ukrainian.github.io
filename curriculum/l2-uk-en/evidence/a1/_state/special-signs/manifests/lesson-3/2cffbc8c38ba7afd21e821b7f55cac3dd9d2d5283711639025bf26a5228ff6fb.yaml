@@ -1,0 +1,52 @@
+blocked_by: []
+diff: null
+digest_generator_version: '4'
+inputs:
+  activity_data: []
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
+  gate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lesson-3.gates.yaml
+    sha256: fbb8031ec09b58626f69661ebc94dd1265336bfb6a37a46b1f74f99343012198
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lesson-3.learner-state.yaml
+    sha256: 66754714b770c3086513e14b347652e0e11e3564dbf3d590f57e97f665d2068f
+  lesson:
+    path: site/src/content/docs/a1/special-signs/3.mdx
+    sha256: d7be6038cbde3b43250a54581c6157be1b04efe408bfe60222152e461c4dc4c6
+  provenance:
+    path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lesson-3.provenance.yaml
+    sha256: 986815e2037c672263bde7b6bbf5db111ca67fb7b1d1e330f527d5b378147518
+  slice:
+    path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lesson-3.inputs.dedc8a5e2bad46fad11ee04e3e7974ee19a28f0120a34cfcec6aab4f9dfd6723.yaml
+    sha256: dedc8a5e2bad46fad11ee04e3e7974ee19a28f0120a34cfcec6aab4f9dfd6723
+  style_card:
+    path: docs/style-cards/a1.md
+    sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+kind: lesson
+learner_state:
+  sha256: d5faf53e1deba2ae4dc745b9b5e3b89a13a94149d1c0388da763d8d39b6848a7
+  source: planned_state
+lesson: 3
+lesson_kind: lesson
+lesson_lock_entry:
+  entry_sha256: 16a5075f04aaa41195203e1c1833553a9cfaaddac5650008b980b919b376c6a2
+  lesson: 3
+  path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lessons.lock.yaml
+level: a1
+manifest_schema: 2
+module_digest:
+  path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/digest-upto-3.yaml
+  sha256: 4fabc2736089aa7655a90c3a834c20ae0e1013a803a36c9ae10bf471353b2140
+previous_attempt: null
+recap: false
+review_eligible: true
+slug: special-signs
+upstream_lessons:
+- n: 1
+  path: site/src/content/docs/a1/special-signs/1.mdx
+  sha256: 428fc76513920c0f0c686154a4580e0a6f190df4f6f717511f0f3de0dd819453
+- n: 2
+  path: site/src/content/docs/a1/special-signs/2.mdx
+  sha256: 5399cddc8111233a05ca5744dcaa2dfc970c9b87522f184764a4513a01b75a7a

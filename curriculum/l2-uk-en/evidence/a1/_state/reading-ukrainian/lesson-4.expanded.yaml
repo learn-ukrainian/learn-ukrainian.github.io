@@ -256,8 +256,36 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: . Read the first two letters together, then the last two. Say the two parts smoothly as one word. Read the models
-    once, then use the recordings to compare.
+  text: '. Point to '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' in the first pair and '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' in the second pair. Read the first two letters together, then the last two. Say the two parts smoothly as one word.
+    Read the models once, then use the recordings to compare.'
 - activity: null
   block: video_lead_1
   item: null
@@ -413,8 +441,8 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: Read the bread and coffee labels above. Cover one model at a time and say it. Play the matching recording if you wish.
-    Open Check to compare.
+  text: For row 1, use the bread label above. For row 2, use the coffee label. Read the matching model, cover it and say the
+    word. Play the matching recording if helpful. Open Check on that row to compare.
 - activity: a0
   block: prompt
   item: null

@@ -1153,23 +1153,7 @@ spans:
   text: ' have the same sound.'
 - activity: a2
   block: option_why_0
-  end: 24
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'This capital pairs with '
-- activity: a2
-  block: option_why_0
-  end: 25
+  end: 1
   is_key: null
   item: 0
   option_origin: null
@@ -1178,14 +1162,46 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Т
+- activity: a2
+  block: option_why_0
+  end: 13
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
   span: 1
-  start: 24
+  start: 1
+  step: s1
+  tab: urok
+  text: ' pairs with '
+- activity: a2
+  block: option_why_0
+  end: 14
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 13
   step: s1
   tab: urok
   text: т
 - activity: a2
   block: option_why_0
-  end: 26
+  end: 15
   is_key: null
   item: 0
   option_origin: null
@@ -1194,30 +1210,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 2
-  start: 25
+  span: 3
+  start: 14
   step: s1
   tab: urok
   text: .
 - activity: a2
   block: option_why_1
-  end: 24
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'This capital pairs with '
-- activity: a2
-  block: option_why_1
-  end: 25
+  end: 1
   is_key: null
   item: 0
   option_origin: null
@@ -1226,14 +1226,46 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: К
+- activity: a2
+  block: option_why_1
+  end: 13
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
   span: 1
-  start: 24
+  start: 1
+  step: s1
+  tab: urok
+  text: ' pairs with '
+- activity: a2
+  block: option_why_1
+  end: 14
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 13
   step: s1
   tab: urok
   text: к
 - activity: a2
   block: option_why_1
-  end: 26
+  end: 15
   is_key: null
   item: 0
   option_origin: null
@@ -1242,30 +1274,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 2
-  start: 25
+  span: 3
+  start: 14
   step: s1
   tab: urok
   text: .
 - activity: a2
   block: option_why_2
-  end: 24
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'This capital pairs with '
-- activity: a2
-  block: option_why_2
-  end: 25
+  end: 1
   is_key: null
   item: 0
   option_origin: null
@@ -1274,14 +1290,14 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
-  span: 1
-  start: 24
+  span: 0
+  start: 0
   step: s1
   tab: urok
-  text: л
+  text: Л
 - activity: a2
   block: option_why_2
-  end: 26
+  end: 13
   is_key: null
   item: 0
   option_origin: null
@@ -1290,8 +1306,40 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
+  span: 1
+  start: 1
+  step: s1
+  tab: urok
+  text: ' pairs with '
+- activity: a2
+  block: option_why_2
+  end: 14
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
   span: 2
-  start: 25
+  start: 13
+  step: s1
+  tab: urok
+  text: л
+- activity: a2
+  block: option_why_2
+  end: 15
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 3
+  start: 14
   step: s1
   tab: urok
   text: .
@@ -1473,23 +1521,7 @@ spans:
   text: ' have the same sound.'
 - activity: a2
   block: option_why_0
-  end: 24
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'This capital pairs with '
-- activity: a2
-  block: option_why_0
-  end: 25
+  end: 1
   is_key: null
   item: 1
   option_origin: null
@@ -1498,14 +1530,46 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: К
+- activity: a2
+  block: option_why_0
+  end: 13
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
   span: 1
-  start: 24
+  start: 1
+  step: s1
+  tab: urok
+  text: ' pairs with '
+- activity: a2
+  block: option_why_0
+  end: 14
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 13
   step: s1
   tab: urok
   text: к
 - activity: a2
   block: option_why_0
-  end: 26
+  end: 15
   is_key: null
   item: 1
   option_origin: null
@@ -1514,30 +1578,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 2
-  start: 25
+  span: 3
+  start: 14
   step: s1
   tab: urok
   text: .
 - activity: a2
   block: option_why_1
-  end: 24
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'This capital pairs with '
-- activity: a2
-  block: option_why_1
-  end: 25
+  end: 1
   is_key: null
   item: 1
   option_origin: null
@@ -1546,14 +1594,46 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Т
+- activity: a2
+  block: option_why_1
+  end: 13
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
   span: 1
-  start: 24
+  start: 1
+  step: s1
+  tab: urok
+  text: ' pairs with '
+- activity: a2
+  block: option_why_1
+  end: 14
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 13
   step: s1
   tab: urok
   text: т
 - activity: a2
   block: option_why_1
-  end: 26
+  end: 15
   is_key: null
   item: 1
   option_origin: null
@@ -1562,30 +1642,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 2
-  start: 25
+  span: 3
+  start: 14
   step: s1
   tab: urok
   text: .
 - activity: a2
   block: option_why_2
-  end: 24
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'This capital pairs with '
-- activity: a2
-  block: option_why_2
-  end: 25
+  end: 1
   is_key: null
   item: 1
   option_origin: null
@@ -1594,14 +1658,14 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
-  span: 1
-  start: 24
+  span: 0
+  start: 0
   step: s1
   tab: urok
-  text: л
+  text: Л
 - activity: a2
   block: option_why_2
-  end: 26
+  end: 13
   is_key: null
   item: 1
   option_origin: null
@@ -1610,8 +1674,40 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
+  span: 1
+  start: 1
+  step: s1
+  tab: urok
+  text: ' pairs with '
+- activity: a2
+  block: option_why_2
+  end: 14
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
   span: 2
-  start: 25
+  start: 13
+  step: s1
+  tab: urok
+  text: л
+- activity: a2
+  block: option_why_2
+  end: 15
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 3
+  start: 14
   step: s1
   tab: urok
   text: .
@@ -1793,23 +1889,7 @@ spans:
   text: ' have the same sound.'
 - activity: a2
   block: option_why_0
-  end: 24
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'This capital pairs with '
-- activity: a2
-  block: option_why_0
-  end: 25
+  end: 1
   is_key: null
   item: 2
   option_origin: null
@@ -1818,14 +1898,46 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: К
+- activity: a2
+  block: option_why_0
+  end: 13
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
   span: 1
-  start: 24
+  start: 1
+  step: s1
+  tab: urok
+  text: ' pairs with '
+- activity: a2
+  block: option_why_0
+  end: 14
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 13
   step: s1
   tab: urok
   text: к
 - activity: a2
   block: option_why_0
-  end: 26
+  end: 15
   is_key: null
   item: 2
   option_origin: null
@@ -1834,30 +1946,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 2
-  start: 25
+  span: 3
+  start: 14
   step: s1
   tab: urok
   text: .
 - activity: a2
   block: option_why_1
-  end: 24
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'This capital pairs with '
-- activity: a2
-  block: option_why_1
-  end: 25
+  end: 1
   is_key: null
   item: 2
   option_origin: null
@@ -1866,14 +1962,46 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Л
+- activity: a2
+  block: option_why_1
+  end: 13
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
   span: 1
-  start: 24
+  start: 1
+  step: s1
+  tab: urok
+  text: ' pairs with '
+- activity: a2
+  block: option_why_1
+  end: 14
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 13
   step: s1
   tab: urok
   text: л
 - activity: a2
   block: option_why_1
-  end: 26
+  end: 15
   is_key: null
   item: 2
   option_origin: null
@@ -1882,30 +2010,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 2
-  start: 25
+  span: 3
+  start: 14
   step: s1
   tab: urok
   text: .
 - activity: a2
   block: option_why_2
-  end: 24
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'This capital pairs with '
-- activity: a2
-  block: option_why_2
-  end: 25
+  end: 1
   is_key: null
   item: 2
   option_origin: null
@@ -1914,14 +2026,14 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
-  span: 1
-  start: 24
+  span: 0
+  start: 0
   step: s1
   tab: urok
-  text: т
+  text: Т
 - activity: a2
   block: option_why_2
-  end: 26
+  end: 13
   is_key: null
   item: 2
   option_origin: null
@@ -1930,8 +2042,40 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
+  span: 1
+  start: 1
+  step: s1
+  tab: urok
+  text: ' pairs with '
+- activity: a2
+  block: option_why_2
+  end: 14
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
   span: 2
-  start: 25
+  start: 13
+  step: s1
+  tab: urok
+  text: т
+- activity: a2
+  block: option_why_2
+  end: 15
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 3
+  start: 14
   step: s1
   tab: urok
   text: .
@@ -2226,7 +2370,7 @@ spans:
   text: This label means dad.
 - activity: a5
   block: instruction
-  end: 23
+  end: 8
   is_key: null
   item: null
   option_origin: null
@@ -2239,10 +2383,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'The three capitals are '
+  text: 'Look at '
 - activity: a5
   block: instruction
-  end: 24
+  end: 9
   is_key: null
   item: null
   option_origin: null
@@ -2252,13 +2396,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 23
+  start: 8
   step: null
   tab: vpravy
-  text: К
+  text: Т
 - activity: a5
   block: instruction
-  end: 26
+  end: 11
   is_key: null
   item: null
   option_origin: null
@@ -2268,13 +2412,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 24
+  start: 9
   step: null
   tab: vpravy
   text: ', '
 - activity: a5
   block: instruction
-  end: 27
+  end: 12
   is_key: null
   item: null
   option_origin: null
@@ -2284,13 +2428,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 3
-  start: 26
+  start: 11
   step: null
   tab: vpravy
-  text: Т
+  text: К
 - activity: a5
   block: instruction
-  end: 29
+  end: 17
   is_key: null
   item: null
   option_origin: null
@@ -2300,13 +2444,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 4
-  start: 27
+  start: 12
   step: null
   tab: vpravy
-  text: ', '
+  text: ' and '
 - activity: a5
   block: instruction
-  end: 30
+  end: 18
   is_key: null
   item: null
   option_origin: null
@@ -2316,13 +2460,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 5
-  start: 29
+  start: 17
   step: null
   tab: vpravy
   text: Л
 - activity: a5
   block: instruction
-  end: 166
+  end: 254
   is_key: null
   item: null
   option_origin: null
@@ -2332,110 +2476,14 @@ spans:
   role: instruction
   source: writer_prose
   span: 6
-  start: 30
+  start: 18
   step: null
   tab: vpravy
-  text: '. If you play a clip, match its first sound to one of these printed capitals. For print practice, use these same
-    capitals in row order: '
-- activity: a5
-  block: instruction
-  end: 167
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 7
-  start: 166
-  step: null
-  tab: vpravy
-  text: К
-- activity: a5
-  block: instruction
-  end: 169
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 8
-  start: 167
-  step: null
-  tab: vpravy
-  text: ', '
-- activity: a5
-  block: instruction
-  end: 170
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 9
-  start: 169
-  step: null
-  tab: vpravy
-  text: Т
-- activity: a5
-  block: instruction
-  end: 172
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 10
-  start: 170
-  step: null
-  tab: vpravy
-  text: ', '
-- activity: a5
-  block: instruction
-  end: 173
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 11
-  start: 172
-  step: null
-  tab: vpravy
-  text: Л
-- activity: a5
-  block: instruction
-  end: 228
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 12
-  start: 173
-  step: null
-  tab: vpravy
-  text: . Say the sound. Write both cases before opening Check.
+  text: . For the listening practice, play one clip at a time and point to the capital for its opening sound. Say the sound
+    and write both shapes. Open Check on that row to compare. For practice without audio, use the print cues below the rows.
 - activity: a5
   block: prompt
-  end: 51
+  end: 39
   is_key: null
   item: null
   option_origin: null
@@ -2448,7 +2496,103 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Compare the written shapes with the revealed model.
+  text: 'The print cues for rows 1, 2 and 3 are '
+- activity: a5
+  block: prompt
+  end: 40
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 39
+  step: null
+  tab: vpravy
+  text: К
+- activity: a5
+  block: prompt
+  end: 42
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 2
+  start: 40
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a5
+  block: prompt
+  end: 43
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 42
+  step: null
+  tab: vpravy
+  text: Т
+- activity: a5
+  block: prompt
+  end: 48
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 4
+  start: 43
+  step: null
+  tab: vpravy
+  text: ' and '
+- activity: a5
+  block: prompt
+  end: 49
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 48
+  step: null
+  tab: vpravy
+  text: Л
+- activity: a5
+  block: prompt
+  end: 109
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 6
+  start: 49
+  step: null
+  tab: vpravy
+  text: . Say the sound and write both shapes before you open Check.
 - activity: a5
   block: opt_0
   end: 3
@@ -2899,7 +3043,7 @@ spans:
   text: This label means dad.
 - activity: a7
   block: instruction
-  end: 202
+  end: 238
   is_key: null
   item: null
   option_origin: null
@@ -2913,7 +3057,7 @@ spans:
   step: null
   tab: vpravy
   text: In rows 1 and 2, play the clips and echo one beat at a time. In rows 3 and 4, say the whole word smoothly and compare
-    its strongest beat with the recording. If you like, record one try and play it back.
+    its strongest beat with the recording. If you like, use your device's voice recorder to record one try and play it back.
 - activity: a7
   block: prompt
   end: 58

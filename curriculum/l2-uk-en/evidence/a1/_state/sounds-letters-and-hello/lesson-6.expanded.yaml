@@ -28,21 +28,21 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: The recording models the father label. Read the label first, then play it if you want to compare.
+  text: After the label quiz below, come back to this recording if you want to compare how you read the father label.
 - activity: null
   block: video_lead_4
   item: null
   role: narration
   step: s1
   tab: urok
-  text: The recording models the mother label. Read the label first, then play it if you want to compare.
+  text: After the label quiz below, come back to this recording if you want to compare how you read the mother label.
 - activity: null
   block: video_lead_8
   item: null
   role: narration
   step: s1
   tab: urok
-  text: The recording models the cat label. Read it in one beat, then play the clip if you want to compare.
+  text: Read the cat word in the next section. Then come back to this recording if you want to compare.
 - activity: null
   block: 0
   item: null
@@ -132,7 +132,7 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: 'Response: spoken or written'
+  text: 'Response: spoken and written'
 - activity: null
   block: recap_criterion_0
   item: null

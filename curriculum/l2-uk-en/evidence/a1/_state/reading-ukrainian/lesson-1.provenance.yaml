@@ -1177,7 +1177,7 @@ spans:
   text: у
 - activity: a3
   block: instruction
-  end: 197
+  end: 330
   is_key: null
   item: null
   option_origin: null
@@ -1191,7 +1191,8 @@ spans:
   step: null
   tab: vpravy
   text: Read each English picture card and its printed label ending. Choose the capital of its first letter. The feedback
-    shows the complete label. You can look back at the worked labels on the Lesson tab.
+    shows the complete label. You can look back at the worked labels on the Lesson tab. For a reminder of an earlier letter
+    pair, revisit the letter grid in the first module's lesson “Read a word one syllable at a time”.
 - activity: a3
   block: prompt
   end: 55
@@ -1370,7 +1371,7 @@ spans:
   text: ' (hand). Its capital is the letter with one rounded part at the top.'
 - activity: a3
   block: option_why_0
-  end: 35
+  end: 45
   is_key: null
   item: 0
   option_origin: null
@@ -1383,10 +1384,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This capital has two rounded parts.
+  text: The capital you picked has two rounded parts.
 - activity: a3
   block: option_why_1
-  end: 61
+  end: 18
   is_key: null
   item: 0
   option_origin: null
@@ -1399,10 +1400,42 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This is the capital of the letter that starts the hand label.
+  text: 'The full label is '
+- activity: a3
+  block: option_why_1
+  end: 23
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 1
+  start: 18
+  step: null
+  tab: vpravy
+  text: рука́
+- activity: a3
+  block: option_why_1
+  end: 91
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 23
+  step: null
+  tab: vpravy
+  text: ' (hand). Its capital is the letter with one rounded part at the top.'
 - activity: a3
   block: option_why_2
-  end: 39
+  end: 49
   is_key: null
   item: 0
   option_origin: null
@@ -1415,7 +1448,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This capital has two arms above a tail.
+  text: The capital you picked has two arms above a tail.
 - activity: a3
   block: prompt
   end: 64
@@ -1594,7 +1627,7 @@ spans:
   text: ' (coffee). Look for the first letter with two diagonal strokes meeting its stem.'
 - activity: a3
   block: option_why_0
-  end: 63
+  end: 18
   is_key: null
   item: 1
   option_origin: null
@@ -1607,10 +1640,42 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This is the capital of the letter that starts the coffee label.
+  text: 'The full label is '
+- activity: a3
+  block: option_why_0
+  end: 23
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 1
+  start: 18
+  step: null
+  tab: vpravy
+  text: ка́ва
+- activity: a3
+  block: option_why_0
+  end: 103
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 23
+  step: null
+  tab: vpravy
+  text: ' (coffee). Look for the first letter with two diagonal strokes meeting its stem.'
 - activity: a3
   block: option_why_1
-  end: 90
+  end: 84
   is_key: null
   item: 1
   option_origin: null
@@ -1623,10 +1688,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The small form of this option is rounder than the first letter in the worked coffee label.
+  text: The small form of the letter you picked is rounder than the one in the coffee label.
 - activity: a3
   block: option_why_2
-  end: 58
+  end: 45
   is_key: null
   item: 1
   option_origin: null
@@ -1639,7 +1704,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This is the capital of the first letter in the hand label.
+  text: The capital you picked starts the hand label.
 - activity: a4
   block: instruction
   end: 270

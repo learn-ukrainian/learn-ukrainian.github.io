@@ -454,7 +454,7 @@ spans:
   text: е
 - activity: null
   block: video_lead_2
-  end: 105
+  end: 194
   is_key: null
   item: null
   option_origin: null
@@ -467,7 +467,8 @@ spans:
   start: 56
   step: s1
   tab: urok
-  text: ']. Follow the first letter as you play the model.'
+  text: ']. This recording gives the letter and the complete raccoon label. Follow the first letter here, then replay it to
+    compare the whole word.'
 - activity: null
   block: video_lead_3
   end: 33
@@ -1222,7 +1223,7 @@ spans:
   text: This is food.
 - activity: a1
   block: instruction
-  end: 203
+  end: 79
   is_key: null
   item: null
   option_origin: null
@@ -1235,8 +1236,71 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Trace each large form and then its small partner. Compare the middle stroke in the first pair and the dots in the
-    second pair. Play the letter models and echo the two sounds at the start of each example.
+  text: 'Trace each large form and then its small partner. Compare the middle stroke in '
+- activity: a1
+  block: instruction
+  end: 82
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 79
+  step: s1
+  tab: urok
+  text: Є є
+- activity: a1
+  block: instruction
+  end: 99
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 82
+  step: s1
+  tab: urok
+  text: ' and the dots in '
+- activity: a1
+  block: instruction
+  end: 102
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 99
+  step: s1
+  tab: urok
+  text: Ї ї
+- activity: a1
+  block: instruction
+  end: 180
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 102
+  step: s1
+  tab: urok
+  text: . Play the letter models and echo the two sounds at the start of each example.
 - activity: a1
   block: letter_0_upper
   end: 1
@@ -1721,7 +1785,7 @@ spans:
   text: The upright letter without two dots gives one vowel.
 - activity: a2
   block: prompt
-  end: 60
+  end: 31
   is_key: null
   item: 1
   option_origin: null
@@ -1734,10 +1798,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: An opening with no word yet. Which letter gives the sounds [
+  text: Which letter gives the sounds [
 - activity: a2
   block: prompt
-  end: 61
+  end: 32
   is_key: null
   item: 1
   option_origin: null
@@ -1747,13 +1811,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 60
+  start: 31
   step: null
   tab: vpravy
   text: й
 - activity: a2
   block: prompt
-  end: 62
+  end: 33
   is_key: null
   item: 1
   option_origin: null
@@ -1763,13 +1827,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 2
-  start: 61
+  start: 32
   step: null
   tab: vpravy
   text: е
 - activity: a2
   block: prompt
-  end: 64
+  end: 58
   is_key: null
   item: 1
   option_origin: null
@@ -1779,10 +1843,10 @@ spans:
   role: item_prompt
   source: writer_prose
   span: 3
-  start: 62
+  start: 33
   step: null
   tab: vpravy
-  text: ']?'
+  text: '] at the start of a word?'
 - activity: a2
   block: opt_0
   end: 1

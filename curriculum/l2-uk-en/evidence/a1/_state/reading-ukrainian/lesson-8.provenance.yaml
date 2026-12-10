@@ -472,7 +472,7 @@ spans:
   text: ' Point to each letter in the name as you read it.'
 - activity: null
   block: 2
-  end: 125
+  end: 80
   is_key: null
   item: null
   option_origin: null
@@ -485,27 +485,26 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Each syllable has one vowel sound. For these printed labels, count the vowel letters to find how many beats the word
-    has. In '
+  text: 'Each syllable has one vowel sound. The vowel letters in the six quiz labels are '
 - activity: null
   block: 2
-  end: 139
+  end: 81
   is_key: null
   item: null
   option_origin: null
-  record_kind: word
+  record_kind: null
   record_side: null
-  ref: W-151
-  role: gloss_ref
-  source: record
+  ref: null
+  role: quoted_term
+  source: writer_prose
   span: 1
-  start: 125
+  start: 80
   step: s1
   tab: urok
-  text: ка́ва (coffee)
+  text: а
 - activity: null
   block: 2
-  end: 239
+  end: 83
   is_key: null
   item: null
   option_origin: null
@@ -515,10 +514,138 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 139
+  start: 81
   step: s1
   tab: urok
-  text: ', point to the vowel in the second and last positions. Count two beats when you read the whole word.'
+  text: ', '
+- activity: null
+  block: 2
+  end: 84
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 3
+  start: 83
+  step: s1
+  tab: urok
+  text: о
+- activity: null
+  block: 2
+  end: 86
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 4
+  start: 84
+  step: s1
+  tab: urok
+  text: ', '
+- activity: null
+  block: 2
+  end: 87
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 86
+  step: s1
+  tab: urok
+  text: е
+- activity: null
+  block: 2
+  end: 89
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 6
+  start: 87
+  step: s1
+  tab: urok
+  text: ', '
+- activity: null
+  block: 2
+  end: 90
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 7
+  start: 89
+  step: s1
+  tab: urok
+  text: і
+- activity: null
+  block: 2
+  end: 153
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 8
+  start: 90
+  step: s1
+  tab: urok
+  text: '. Count those letters to find how many beats each word has. In '
+- activity: null
+  block: 2
+  end: 167
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-151
+  role: gloss_ref
+  source: record
+  span: 9
+  start: 153
+  step: s1
+  tab: urok
+  text: ка́ва (coffee)
+- activity: null
+  block: 2
+  end: 272
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 10
+  start: 167
+  step: s1
+  tab: urok
+  text: ', point to the two vowels in the second and last positions. Count two beats when you read the whole word.'
 - activity: null
   block: video_lead_3
   end: 68
@@ -1323,7 +1450,7 @@ spans:
   text: This would match a word with 1 printed vowel letter.
 - activity: a1
   block: option_why_1
-  end: 59
+  end: 24
   is_key: null
   item: 0
   option_origin: null
@@ -1336,7 +1463,71 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The selected number matches the vowel letters in this word.
+  text: 'Count 2 beats. Point to '
+- activity: a1
+  block: option_why_1
+  end: 25
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 24
+  step: s1
+  tab: urok
+  text: е
+- activity: a1
+  block: option_why_1
+  end: 27
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 25
+  step: s1
+  tab: urok
+  text: ', '
+- activity: a1
+  block: option_why_1
+  end: 28
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 3
+  start: 27
+  step: s1
+  tab: urok
+  text: а
+- activity: a1
+  block: option_why_1
+  end: 29
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 28
+  step: s1
+  tab: urok
+  text: .
 - activity: a1
   block: option_why_2
   end: 53
@@ -1499,7 +1690,7 @@ spans:
   text: ', point to the third letter. Count 1 in print, with one beat for each vowel.'
 - activity: a1
   block: option_why_0
-  end: 59
+  end: 23
   is_key: null
   item: 1
   option_origin: null
@@ -1512,7 +1703,39 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The selected number matches the vowel letters in this word.
+  text: 'Count 1 beat. Point to '
+- activity: a1
+  block: option_why_0
+  end: 24
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 1
+  start: 23
+  step: s1
+  tab: urok
+  text: і
+- activity: a1
+  block: option_why_0
+  end: 25
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 24
+  step: s1
+  tab: urok
+  text: .
 - activity: a1
   block: option_why_1
   end: 53
@@ -1723,7 +1946,7 @@ spans:
   text: This would match a word with 2 printed vowel letters.
 - activity: a1
   block: option_why_2
-  end: 59
+  end: 24
   is_key: null
   item: 2
   option_origin: null
@@ -1736,7 +1959,103 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The selected number matches the vowel letters in this word.
+  text: 'Count 3 beats. Point to '
+- activity: a1
+  block: option_why_2
+  end: 25
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 24
+  step: s1
+  tab: urok
+  text: е
+- activity: a1
+  block: option_why_2
+  end: 27
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 25
+  step: s1
+  tab: urok
+  text: ', '
+- activity: a1
+  block: option_why_2
+  end: 28
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 27
+  step: s1
+  tab: urok
+  text: е
+- activity: a1
+  block: option_why_2
+  end: 30
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 28
+  step: s1
+  tab: urok
+  text: ', '
+- activity: a1
+  block: option_why_2
+  end: 31
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 5
+  start: 30
+  step: s1
+  tab: urok
+  text: о
+- activity: a1
+  block: option_why_2
+  end: 32
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 6
+  start: 31
+  step: s1
+  tab: urok
+  text: .
 - activity: a1
   block: option_why_3
   end: 53
@@ -1883,7 +2202,7 @@ spans:
   text: ', point to the second letter. Count 1 in print, with one beat for each vowel.'
 - activity: a1
   block: option_why_0
-  end: 59
+  end: 23
   is_key: null
   item: 3
   option_origin: null
@@ -1896,7 +2215,39 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The selected number matches the vowel letters in this word.
+  text: 'Count 1 beat. Point to '
+- activity: a1
+  block: option_why_0
+  end: 24
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 1
+  start: 23
+  step: s1
+  tab: urok
+  text: о
+- activity: a1
+  block: option_why_0
+  end: 25
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 24
+  step: s1
+  tab: urok
+  text: .
 - activity: a1
   block: option_why_1
   end: 53
@@ -2107,7 +2458,7 @@ spans:
   text: This would match a word with 2 printed vowel letters.
 - activity: a1
   block: option_why_2
-  end: 59
+  end: 24
   is_key: null
   item: 4
   option_origin: null
@@ -2120,7 +2471,103 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The selected number matches the vowel letters in this word.
+  text: 'Count 3 beats. Point to '
+- activity: a1
+  block: option_why_2
+  end: 25
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 1
+  start: 24
+  step: s1
+  tab: urok
+  text: о
+- activity: a1
+  block: option_why_2
+  end: 27
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 25
+  step: s1
+  tab: urok
+  text: ', '
+- activity: a1
+  block: option_why_2
+  end: 28
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 3
+  start: 27
+  step: s1
+  tab: urok
+  text: о
+- activity: a1
+  block: option_why_2
+  end: 30
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 28
+  step: s1
+  tab: urok
+  text: ', '
+- activity: a1
+  block: option_why_2
+  end: 31
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 5
+  start: 30
+  step: s1
+  tab: urok
+  text: о
+- activity: a1
+  block: option_why_2
+  end: 32
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 6
+  start: 31
+  step: s1
+  tab: urok
+  text: .
 - activity: a1
   block: option_why_3
   end: 53
@@ -2267,7 +2714,7 @@ spans:
   text: ', point to the last letter. Count 1 in print, with one beat for each vowel.'
 - activity: a1
   block: option_why_0
-  end: 59
+  end: 23
   is_key: null
   item: 5
   option_origin: null
@@ -2280,7 +2727,39 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The selected number matches the vowel letters in this word.
+  text: 'Count 1 beat. Point to '
+- activity: a1
+  block: option_why_0
+  end: 24
+  is_key: null
+  item: 5
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 23
+  step: s1
+  tab: urok
+  text: е
+- activity: a1
+  block: option_why_0
+  end: 25
+  is_key: null
+  item: 5
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 24
+  step: s1
+  tab: urok
+  text: .
 - activity: a1
   block: option_why_1
   end: 53
