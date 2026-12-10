@@ -151,7 +151,7 @@ Exact tables below must match `lu_machinery/config/model_catalog.yaml` → `orch
 | codex | true |
 | cursor | false |
 | gemini | false |
-| grok | false |
+| grok | true |
 <!-- fleet-roster-projection:end formal_review_eligible -->
 
 These tables project catalog fields, not proof of current reviewer health or
