@@ -4,16 +4,16 @@ inputs:
     sha256: 3fd41bf35883eedc13c3c66fe5b99777b2448be3e79b67070cef1e724ac042f3
   pack:
     path: curriculum/l2-uk-en/evidence/a1/special-signs.yaml
-    sha256: 624f7650aaa8acbb9f1acea3a5e5f0174be0269c0aae4930db7dcf7d8f808d26
+    sha256: 2b44d584b0677fd8b71e02e1eb06d46fb11a25ab3dfa79fae9b84b414c8512fc
   pack_lock:
     path: curriculum/l2-uk-en/evidence/a1/special-signs.yaml.lock
-    sha256: 11352d06b5dcee6c7a1ac8c74663eff9c373339d885a634af7623f439382c618
+    sha256: b1c63ffe6bb9a35043afe1ec371e4b6935aa24ecbd32ff1b39b96d299ef70910
   pack_verify_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/pack-verify.report.json
-    sha256: 04a502f1272802cf066ccd18748321bf2fd4bd6c48679a5790c860e29b9c3448
+    sha256: 41cf2dfa04c66a2f04501ea001db3a8527f35b6051a06638d43ef48d1d6f5804
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml
-    sha256: 6ae3ef40035a53a34b327c096c1bad4da02732e883a799d52f415b26ed15c3cf
+    sha256: 34426af68d180481546cf73fa98722faddc64acda36fbe5801926f35a78ef562
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: 5fa5aebb0f02bbded16ded3210c7eb8af6a28562ddefee2509a2057e943b2526
