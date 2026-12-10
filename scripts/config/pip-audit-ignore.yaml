@@ -16,22 +16,22 @@ vulnerabilities:
     version: 3.13.0
     status: upstream-unpatched
     reason: >-
-      orjson is reached only through stanza, a hard dependency that sits in the optional ml dependency group (scripts/pipeline/stress_annotator.py and scripts/vocab/rebuild_vocab_simple.py); default CI installs the ml group without stanza. No fixed orjson release exists (every release up to 3.13.0, the newest on PyPI, is listed as affected). Remove this entry when orjson ships a fix and the lock is upgraded (learn-ukrainian/learn-ukrainian.github.io#13876).
+      orjson.loads() hash collisions can substitute one JSON object key for another. OSV lists the affected releases as 2.0.10 through 3.13.0, which includes the locked 3.13.0, the newest orjson on PyPI, and lists no fixed release. No module in this repository imports orjson; the only locked package that depends on it is stanza, a hard dependency in the optional ml group (scripts/pipeline/stress_annotator.py, scripts/vocab/rebuild_vocab_simple.py). CI excludes stanza by name but still installs orjson as a transitive package, so the exemption rests on no repository call path, not on CI omitting it. Remove this entry when orjson ships a fixed release and the lock is upgraded (learn-ukrainian/learn-ukrainian.github.io#13876).
   - id: PYSEC-2026-4404
     package: orjson
     version: 3.13.0
     status: upstream-unpatched
     reason: >-
-      orjson is reached only through stanza, a hard dependency that sits in the optional ml dependency group (scripts/pipeline/stress_annotator.py and scripts/vocab/rebuild_vocab_simple.py); default CI installs the ml group without stanza. No fixed orjson release exists (every release up to 3.13.0, the newest on PyPI, is listed as affected). Remove this entry when orjson ships a fix and the lock is upgraded (learn-ukrainian/learn-ukrainian.github.io#13876).
+      orjson.dumps() heap buffer overflow when serializing strings followed by numbers. OSV lists the affected releases as 3.12.0 and 3.13.0, which includes the locked 3.13.0, the newest orjson on PyPI, and lists no fixed release. No module in this repository imports orjson; the only locked package that depends on it is stanza, a hard dependency in the optional ml group (scripts/pipeline/stress_annotator.py, scripts/vocab/rebuild_vocab_simple.py). CI excludes stanza by name but still installs orjson as a transitive package, so the exemption rests on no repository call path, not on CI omitting it. Remove this entry when orjson ships a fixed release and the lock is upgraded (learn-ukrainian/learn-ukrainian.github.io#13876).
   - id: PYSEC-2026-4405
     package: orjson
     version: 3.13.0
     status: upstream-unpatched
     reason: >-
-      orjson is reached only through stanza, a hard dependency that sits in the optional ml dependency group (scripts/pipeline/stress_annotator.py and scripts/vocab/rebuild_vocab_simple.py); default CI installs the ml group without stanza. No fixed orjson release exists (every release up to 3.13.0, the newest on PyPI, is listed as affected). Remove this entry when orjson ships a fix and the lock is upgraded (learn-ukrainian/learn-ukrainian.github.io#13876).
+      orjson.loads() use-after-free when decoding a released memoryview. OSV lists the affected releases as 3.5.0 through 3.13.0, which includes the locked 3.13.0, the newest orjson on PyPI, and lists no fixed release. No module in this repository imports orjson; the only locked package that depends on it is stanza, a hard dependency in the optional ml group (scripts/pipeline/stress_annotator.py, scripts/vocab/rebuild_vocab_simple.py). CI excludes stanza by name but still installs orjson as a transitive package, so the exemption rests on no repository call path, not on CI omitting it. Remove this entry when orjson ships a fixed release and the lock is upgraded (learn-ukrainian/learn-ukrainian.github.io#13876).
   - id: PYSEC-2026-4406
     package: orjson
     version: 3.13.0
     status: upstream-unpatched
     reason: >-
-      orjson is reached only through stanza, a hard dependency that sits in the optional ml dependency group (scripts/pipeline/stress_annotator.py and scripts/vocab/rebuild_vocab_simple.py); default CI installs the ml group without stanza. No fixed orjson release exists (every release up to 3.13.0, the newest on PyPI, is listed as affected). Remove this entry when orjson ships a fix and the lock is upgraded (learn-ukrainian/learn-ukrainian.github.io#13876).
+      orjson.dumps() heap buffer overflow when closing nested arrays. OSV lists the affected releases as 3.8.4 to 3.8.9 and 3.10.6 through 3.13.0, which includes the locked 3.13.0, the newest orjson on PyPI, and lists no fixed release. No module in this repository imports orjson; the only locked package that depends on it is stanza, a hard dependency in the optional ml group (scripts/pipeline/stress_annotator.py, scripts/vocab/rebuild_vocab_simple.py). CI excludes stanza by name but still installs orjson as a transitive package, so the exemption rests on no repository call path, not on CI omitting it. Remove this entry when orjson ships a fixed release and the lock is upgraded (learn-ukrainian/learn-ukrainian.github.io#13876).
