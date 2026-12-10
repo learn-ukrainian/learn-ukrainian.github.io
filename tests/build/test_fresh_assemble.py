@@ -474,8 +474,9 @@ def test_stress_pass_prints_record_bound_matchup_sides_with_their_record_stress(
     record unit the reviewer can cite; the unbound gloss side stays as the writer typed it.
 
     Defect class: a record print keeps the word store's U+0027 inside a Ukrainian word. The gloss
-    placeholder, the paradigm cell and the bound side print U+2019; the expanded text that word
-    lookup reads keeps the stored spelling.
+    placeholder, the paradigm cell, the bound side, the `option_records` option, the GroupSort entry
+    and a choice's appended prompt form print U+2019; the expanded text that word lookup reads and
+    the writer's own prompt span keep the stored spelling.
     """
     from types import SimpleNamespace
 
@@ -488,14 +489,22 @@ def test_stress_pass_prints_record_bound_matchup_sides_with_their_record_stress(
         make_word_record(3, "м'яч", gloss_en="ball"),
     ])
     plan = make_plan(lessons=[make_plan_lesson(
-        1, [{"id": "s1", "kind": "teach", "practice": ["a1"],
+        1, [{"id": "s1", "kind": "teach", "practice": ["a1", "a2", "a3", "a4"],
              "paradigm": {"id": "P-1", "word": "W-3", "forms": ["noun:inanim:m:v_naz"]}}],
-        activities=[{"id": "a1", "type": "match-up", "placement": "inline", "focus": "Match"}],
+        core_words=words["words"],
+        activities=[
+            {"id": "a1", "type": "match-up", "placement": "inline", "focus": "Match"},
+            {"id": "a2", "type": "quiz", "placement": "inline", "focus": "Choose"},
+            {"id": "a3", "type": "group-sort", "placement": "inline", "focus": "Sort"},
+            {"id": "a4", "type": "quiz", "placement": "inline", "focus": "Count", "item_kinds": [
+                {"kind": "feature", "options_from": "syllable-counts", "target_record": "W-3"},
+            ]},
+        ],
     )])
     draft = make_draft(steps=[{"id": "s1", "blocks": [
         {"kind": "prose", "text": "Read {{gloss:W-3}}.", "explains": ["W-3"]},
         {"kind": "paradigm", "ref": "P-1"},
-        {"kind": "activity", "ref": "a1"},
+        *({"kind": "activity", "ref": ref} for ref in ("a1", "a2", "a3", "a4")),
     ]}], activities=[{
         "id": "a1", "instruction": "Match each word to its meaning.", "left_role": "form", "right_role": "gloss",
         "pairs": [
@@ -503,6 +512,21 @@ def test_stress_pass_prints_record_bound_matchup_sides_with_their_record_stress(
             {"left": "день", "left_record": "W-2", "right": "day", "why": "Same record."},
             {"left": "м'яч", "left_record": "W-3", "right": "ball", "why": "Same record."},
         ],
+    }, {
+        "id": "a2", "instruction": "Choose the toy.", "items": [{
+            "question": "Which is a toy?", "options": ["м'яч", "день"], "option_records": ["W-3", "W-2"],
+            "correct": 0, "explanation": "A ball is a toy.",
+        }],
+    }, {
+        "id": "a3", "instruction": "Sort the words.", "grouping_feature": "Number", "groups": [
+            {"name": "Toy", "items": [{"text": "м'яч", "record": "W-3", "why": "A toy."}]},
+            {"name": "Time", "items": [{"text": "день", "record": "W-2", "why": "A time."}]},
+        ],
+    }, {
+        "id": "a4", "instruction": "Count the beats.", "items": [{
+            "kind": "feature", "options_from": "syllable-counts", "question": "Say {{uk:м'яч}}, then count:",
+            "option_why": ["One vowel.", "There is one vowel."], "explanation": "Count the vowels.",
+        }],
     }])
     monkeypatch.setattr("scripts.build.fresh.assemble.planned_state", lambda *args, **kwargs: SimpleNamespace(
         cumulative_core_count=0, waiver=None,
@@ -528,7 +552,13 @@ def test_stress_pass_prints_record_bound_matchup_sides_with_their_record_stress(
     page = html.unescape(result.artifacts["mdx"])
     assert "Read м’яч (ball)." in page, "a gloss placeholder prints U+0027 inside a Ukrainian word"
     assert "| м’яч |" in page
-    assert "м'яч" not in page
+    quiz, counted = (component_props_from_jsx(line)["questions"][0]
+                     for line in re.findall(r"<Quiz[^\n]*", result.artifacts["mdx"]))
+    assert [option["text"] for option in quiz["options"]] == ["м’яч", "день"]
+    [sort] = re.findall(r"<GroupSort[^\n]*", result.artifacts["mdx"])
+    assert "м’яч" in html.unescape(sort)
+    assert counted["question"] == "Say м'яч, then count: м’яч"  # only the appended record form changes
+    assert page.count("м'яч") == page.count("Say м'яч, then count:")
 
 
 def test_adapted_untaught_letter_in_a_bound_matchup_side_is_the_writers_to_redo(tmp_path, monkeypatch) -> None:

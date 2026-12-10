@@ -2256,9 +2256,11 @@ def apply_choice_stress(
     A form-choice `answer` unit prints exactly as its key option: the FillIn component compares
     the chosen option to the answer byte for byte.
 
-    Every unit that prints a record form (those above, paradigm cells and a choice's appended
-    prompt form) also gets the display apostrophe. This runs after word resolution, so lookups
-    keep the stored spelling.
+    Every unit that prints a record form also gets the display apostrophe: paradigm cells, the
+    options above and any `option_records` choice (with its `answer`, so the page keys stay equal),
+    record-bound MatchUp sides and GroupSort entries, and the form a choice appends to its prompt
+    (not the writer's own prompt text). This runs after word resolution, so lookups keep the stored
+    spelling.
     """
     option_prints: dict[tuple[Any, Any, str], str] = {
         (activity, item, f"opt_{index}"): option.stressed_text
@@ -2267,11 +2269,8 @@ def apply_choice_stress(
         if option.stressed_text
     }
     answer_prints: dict[tuple[Any, Any, str], str] = {}
-    record_prints: set[tuple[Any, Any, str]] = {
-        (activity, item, f"opt_{index}")
-        for (activity, item), choice in choices.items()
-        for index in range(len(choice.options))
-    } | {(activity, item, "prompt") for (activity, item), choice in choices.items() if choice.prompt_form}
+    record_items: set[tuple[Any, Any]] = set(choices)  # their option and answer units print record forms
+    record_blocks: set[tuple[Any, str]] = set()  # activity-level units that print a record form
     words_by_id = {
         word["id"]: word for word in (words_store or {}).get("words", []) if isinstance(word, dict) and "id" in word
     }
@@ -2280,17 +2279,22 @@ def apply_choice_stress(
             continue
         for pair_idx, pair in enumerate(act["pairs"] if isinstance(act.get("pairs"), list) else []):
             for side, block, record in record_bound_pair_sides(pair, pair_idx):
-                record_prints.add((act.get("id"), None, block))
+                record_blocks.add((act.get("id"), block))
                 if record in words_by_id and (stressed := learner_form_stress(words_by_id[record], pair[side])):
                     option_prints[(act.get("id"), None, block)] = stressed
+        for group_idx, group in enumerate(act["groups"] if isinstance(act.get("groups"), list) else []):
+            for entry_idx, entry in enumerate(group.get("items") or [] if isinstance(group, dict) else []):
+                if isinstance(entry, dict) and entry.get("record") in words_by_id:
+                    record_blocks.add((act.get("id"), f"group_{group_idx}_{entry_idx}"))
         for item_idx, item in enumerate(act["items"] if isinstance(act.get("items"), list) else []):
+            if isinstance(item, dict) and any(ref in words_by_id for ref in item.get("option_records") or []):
+                record_items.add((act.get("id"), item_idx))
             word = words_by_id.get(item["record"]) if isinstance(item, dict) and isinstance(item.get("record"), str) else None
             options = form_choice_options(item)
             if word is None or not options:
                 continue
-            record_prints.add((act.get("id"), item_idx, "answer"))
+            record_items.add((act.get("id"), item_idx))
             for block, text in options:
-                record_prints.add((act.get("id"), item_idx, block))
                 if stressed := learner_form_stress(word, text):
                     option_prints[(act.get("id"), item_idx, block)] = stressed
             if isinstance(answer := item.get("answer"), str):
@@ -2310,8 +2314,24 @@ def apply_choice_stress(
             if strip_accents(answer_text) != strip_accents(unit["text"]):
                 raise AssemblerError("stress_surface_mismatch", "stress must preserve the answer's characters", "engine")
             unit["text"] = answer_text
-        if location in record_prints:
+        activity, item, block = location
+        if item is None:
+            prints_record = (activity, block) in record_blocks
+        else:
+            prints_record = (activity, item) in record_items and (str(block).startswith("opt_") or block == "answer")
+        if prints_record:
             unit["text"] = display_apostrophe(unit["text"])
+    for (activity, item), choice in choices.items():
+        if not choice.prompt_form:
+            continue
+        prompt = [
+            unit for unit in stressed_doc["units"]
+            if (unit.get("activity"), unit.get("item"), unit.get("block")) == (activity, item, "prompt")
+        ]
+        if prompt:
+            # The appended record form is the last word of the prompt; it holds no space.
+            written, space, form = prompt[-1]["text"].rpartition(" ")
+            prompt[-1]["text"] = written + space + display_apostrophe(form)
 
 
 def write_stressed_document(stressed_doc: dict[str, Any], output_dir: Path, lesson_n: int) -> Path:
