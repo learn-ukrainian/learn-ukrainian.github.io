@@ -245,13 +245,12 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-  # The only job that downloads the pinned release assets: the Atlas manifest and the
-  # practice and teacher decks, through the release API only on a pointer cache miss. Each
-  # cold job used to repeat that download, which on 2026-11-13 exhausted the
+  # The only job that downloads the pinned release assets, through the release API on a
+  # cache miss. Each cold job used to repeat that download, which on 2026-11-13 exhausted the
   # repository's shared API pool (pool_exhausted). Consumers take these artifacts from
   # the Actions artifact service, which spends no REST quota. Their own hydrators then
-  # re-check every file against the pointer digests in their checkout. Consumer steps
-  # hold no token, so a mismatch fails or re-downloads anonymously, never from that pool.
+  # re-check every file against the pointer digests in their checkout. Frontend verifies
+  # the assets with network access disabled.
   # CI Gate requires this job's success in every tier.
   hydrate-release-assets:
     name: Hydrate release assets
@@ -264,8 +263,7 @@ jobs:
           fetch-depth: 1
           # site/package.json `hydrate:release-assets` is the one list of release
           # downloads (#13848); its hydrators use only Node built-ins and read only
-          # site/scripts/ and these data files. A hydrator that needs another input
-          # fails here, with the token, never later without one.
+          # site/scripts/ and these data files. Include new inputs in the cache key too.
           sparse-checkout: |
             .nvmrc
             site/package.json
@@ -277,41 +275,41 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: '.nvmrc'
-      - name: Restore Atlas lexicon manifest cache
-        id: atlas-manifest-cache
+      - name: Hash the release asset hydrate list
+        id: hydrate-list
+        run: |
+          set -euo pipefail
+          digest=$(node -e 'process.stdout.write(require("./site/package.json").scripts["hydrate:release-assets"])' | sha256sum)
+          printf 'digest=%s\n' "${digest%% *}" >> "$GITHUB_OUTPUT"
+      - name: Restore the complete release asset cache
+        id: release-asset-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: site/src/data/lexicon-manifest.json
-          key: lexicon-manifest-${{ hashFiles('site/src/data/lexicon-manifest.pointer.json') }}
-      - name: Restore Atlas practice and teacher decks
-        id: atlas-decks-cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: site/public/lexicon/practice-*.json
-          key: atlas-decks-${{ hashFiles('site/src/data/lexicon-practice-deck.pointer.json', 'site/src/data/lexicon-teacher-deck.pointer.json') }}
+          path: ${{ runner.temp }}/hydrated-release-assets/hydrated-release-assets.tar
+          key: hydrated-release-assets-v1-${{ steps.hydrate-list.outputs.digest }}-${{ hashFiles('.nvmrc', 'site/scripts/**', 'site/src/data/*.pointer.json', 'site/src/data/lexicon-manifest.fingerprint.json', 'site/src/data/lexicon-teacher-deck-withheld.json') }}
+      - name: Unpack cached release assets
+        if: steps.release-asset-cache.outputs.cache-hit == 'true'
+        run: tar --keep-old-files -xvf "$RUNNER_TEMP/hydrated-release-assets/hydrated-release-assets.tar"
+      - name: Verify that the cached release assets hydrate offline
+        if: steps.release-asset-cache.outputs.cache-hit == 'true'
+        working-directory: site
+        run: |
+          if ! sudo -n /usr/bin/unshare --net -- /usr/bin/setpriv \
+            --reuid "$(id -u)" --regid "$(id -g)" --init-groups --no-new-privs \
+            /usr/bin/env PATH="$PATH" HOME="$HOME" CI="$CI" npm run hydrate:release-assets; then
+            echo '::error::Cached release assets failed offline verification' >&2
+            exit 1
+          fi
       - name: Download and verify the pinned release assets
+        if: steps.release-asset-cache.outputs.cache-hit != 'true'
         working-directory: site
         env:
           GH_TOKEN: ${{ github.token }}
         run: npm run hydrate:release-assets
-      # Only main writes entries that other refs can restore. Hydrators above still
-      # verify every restored file; cache presence never skips the integrity checks.
-      - name: Save Atlas lexicon manifest cache
-        if: github.ref == 'refs/heads/main' && steps.atlas-manifest-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: site/src/data/lexicon-manifest.json
-          key: lexicon-manifest-${{ hashFiles('site/src/data/lexicon-manifest.pointer.json') }}
-      - name: Save Atlas practice and teacher decks
-        if: github.ref == 'refs/heads/main' && steps.atlas-decks-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: site/public/lexicon/practice-*.json
-          key: atlas-decks-${{ hashFiles('site/src/data/lexicon-practice-deck.pointer.json', 'site/src/data/lexicon-teacher-deck.pointer.json') }}
-      # Frontend runs the whole `npm run hydrate`, so it takes every file the list
-      # wrote: the checkout's untracked files, whatever their names. A download added
-      # to the list reaches Frontend already hydrated, not fetched again without a token.
+      # Use the same archive for the cache and Frontend, built from every file the
+      # hydrate list wrote. A hit already has the archive and has verified its contents.
       - name: Pack every hydrated file for Frontend
+        if: steps.release-asset-cache.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
           git ls-files -z --others > "$RUNNER_TEMP/hydrated-files"
@@ -321,6 +319,13 @@ jobs:
           fi
           mkdir -p "$RUNNER_TEMP/hydrated-release-assets"
           tar --null -T "$RUNNER_TEMP/hydrated-files" -cvf "$RUNNER_TEMP/hydrated-release-assets/hydrated-release-assets.tar"
+      # Only main writes entries shared across refs.
+      - name: Save the complete release asset cache
+        if: github.ref == 'refs/heads/main' && steps.release-asset-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/hydrated-release-assets/hydrated-release-assets.tar
+          key: ${{ steps.release-asset-cache.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: hydrated-release-assets
@@ -502,9 +507,8 @@ jobs:
           fetch-depth: 0
           filter: blob:none
       # Every file `npm run hydrate:release-assets` wrote in the credentialed job;
-      # npm run hydrate re-checks each against its pointer. A named download: a missing
-      # artifact fails here instead of being re-fetched without a token.
-      # --keep-old-files fails rather than overwrite a file of this checkout.
+      # npm run hydrate re-checks each against its pointer. The named artifact must
+      # exist, and --keep-old-files protects tracked files when unpacking it.
       - name: Take the hydrated release assets
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -568,7 +572,13 @@ jobs:
           FRONTEND_BUILD_RECORD: ${{ runner.temp }}/frontend-build/record.json
         run: |
           set -euo pipefail
-          npm run hydrate
+          # Isolate all hydrate subprocesses from the network and run as the runner user.
+          if ! sudo -n /usr/bin/unshare --net -- /usr/bin/setpriv \
+            --reuid "$(id -u)" --regid "$(id -g)" --init-groups --no-new-privs \
+            /usr/bin/env PATH="$PATH" HOME="$HOME" CI="$CI" npm run hydrate; then
+            echo '::error::Frontend hydration failed offline. Add missing release assets to hydrate:release-assets.' >&2
+            exit 1
+          fi
           ATLAS_WORD_CARD_PREVIEW=1 PUBLIC_ATLAS_WORD_CARD_PREVIEW_CONTROLS=1 \
             node --experimental-strip-types tests/helpers/ci-build-artifact.ts \
               record --record "$FRONTEND_BUILD_RECORD" -- npm run astro -- build
