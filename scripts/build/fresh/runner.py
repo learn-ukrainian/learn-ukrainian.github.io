@@ -1777,6 +1777,7 @@ def run_lesson(
         adapt_letters=adapt_selection.letters if adapt_selection is not None else None,
         adapt_word_ids=adapt_word_ids,
         known_letters=selected_allowlist.letters,
+        allowlist=selected_allowlist,
     )
     if not assembled.passed:
         return finish(
