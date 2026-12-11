@@ -2011,7 +2011,7 @@ _READER_CACHE_ATTR = "_sources_db_reader_cache"
 _READER_CACHE_LOCK_ATTR = "_sources_db_reader_cache_lock"
 
 
-def reader_cache_version(conn: sqlite3.Connection) -> tuple[Any, ...] | None:
+def reader_cache_version(conn: Any) -> tuple[Any, ...] | None:
     """Return a version key for a managed read-only *conn*, or None to bypass caching.
 
     Only readers created by ``_open_conn(..., read_only=True)`` carry per-reader
@@ -2032,7 +2032,7 @@ def reader_cache_version(conn: sqlite3.Connection) -> tuple[Any, ...] | None:
     return (data_version, schema_version, total_changes)
 
 
-def reader_cache_get(conn: sqlite3.Connection, slot: str, key: tuple[Any, ...]) -> Any:
+def reader_cache_get(conn: Any, slot: str, key: tuple[Any, ...]) -> Any:
     """Return the cached value on *conn* for *slot* if *key* matches, else None."""
     cache = getattr(conn, _READER_CACHE_ATTR, None)
     lock = getattr(conn, _READER_CACHE_LOCK_ATTR, None)
@@ -2045,7 +2045,7 @@ def reader_cache_get(conn: sqlite3.Connection, slot: str, key: tuple[Any, ...]) 
     return None
 
 
-def reader_cache_set(conn: sqlite3.Connection, slot: str, key: tuple[Any, ...], value: Any) -> None:
+def reader_cache_set(conn: Any, slot: str, key: tuple[Any, ...], value: Any) -> None:
     """Store *value* on *conn* under single-entry *slot* keyed by *key*."""
     cache = getattr(conn, _READER_CACHE_ATTR, None)
     lock = getattr(conn, _READER_CACHE_LOCK_ATTR, None)
@@ -2055,14 +2055,14 @@ def reader_cache_set(conn: sqlite3.Connection, slot: str, key: tuple[Any, ...], 
         cache[slot] = (key, value)
 
 
-def _read_ulif_stress_build(conn: sqlite3.Connection) -> dict[str, Any]:
+def _read_ulif_stress_build(conn: Any) -> dict[str, Any]:
     if not _ulif_table_exists(conn, "ulif_forms_build") or not _ulif_table_exists(conn, "ulif_forms"):
         return {"state": "missing_table"}
     row = conn.execute("SELECT * FROM ulif_forms_build WHERE id = 1").fetchone()
     return dict(row) if row is not None else {"state": "unbuilt"}
 
 
-def _ulif_stress_build_on(conn: sqlite3.Connection) -> dict[str, Any]:
+def _ulif_stress_build_on(conn: Any) -> dict[str, Any]:
     version = reader_cache_version(conn)
     if version is not None:
         cached = reader_cache_get(conn, "ulif_stress_build", version)
