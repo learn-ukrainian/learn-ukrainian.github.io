@@ -432,7 +432,7 @@ history readers need the committed blobs as well as the commit graph.
 `scripts/ci/cursor_cloud_full_pytest.sh` (the offline-verifiable Cursor cloud
 pytest prototype; see `docs/design/2026-09-06-cloud-agent-pytest-advisory.md`)
 mirrors the `python-ci-env` install: same lockfile exclude set
-(`torch`/`torchvision`/`open_clip_torch`/`stanza`), `uv pip` when available,
+(`torch`/`torchvision`/`open_clip_torch`), `uv pip` when available,
 `packages/v4-runtime --no-build-isolation` + `build_assets.py`, and an
 unconditional hard-fail manifest hydrate. It also requires
 `LEARN_UKRAINIAN_CP_PG_DSN` whenever control-plane tests are selected, and

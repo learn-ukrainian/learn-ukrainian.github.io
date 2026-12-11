@@ -95,7 +95,7 @@ PRONUNCIATION_LIMIT ?= 200
 pronunciation-setup: SHELL := bash
 pronunciation-setup: .SHELLFLAGS := -o pipefail -c
 pronunciation-setup:
-	uv export --locked --no-python-downloads --python "$(PYTHON)" --only-group tts --prune stanza | \
+	uv export --locked --no-python-downloads --python "$(PYTHON)" --only-group tts | \
 		uv --no-config pip sync --python "$(PYTHON)" --no-python-downloads --target batch_state/tts-runtime \
 			--reinstall --require-hashes --only-binary :all: --exclude-newer '7 days' -
 
