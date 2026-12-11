@@ -1705,14 +1705,18 @@ def test_high_risk_resolves_to_sol_or_opus(key, review_candidate_catalog):
     )
     expected = _HIGH_DENOMINATOR[key]
     assert {entry.name for entry in resolution.trace} <= _HIGH_SEATS
-    # Neon is the only seat after Sol and Opus: it reviews only when some Neon seat (one per AGY account)
-    # admits this profile; when none does, the resolver must exclude every Neon seat, never select one.
-    neon_admits_profile = any(profile in review_candidate_catalog[name]["review_profiles"] for name in _NEON_SEATS)
-    if expected == _NEON_MODEL and not neon_admits_profile:
-        for name in _NEON_SEATS:
+    # Neon is the only seat after Sol and Opus. Each Neon seat (one per AGY account) has its own review
+    # profiles, so a seat whose catalog entry omits this profile must be excluded for that reason even when a
+    # sibling seat admits it; a resolver that lets such a seat through reviews on the wrong account.
+    neon_without_profile = [name for name in _NEON_SEATS if profile not in review_candidate_catalog[name]["review_profiles"]]
+    if expected == _NEON_MODEL:
+        for name in neon_without_profile:
             neon = next(entry for entry in resolution.trace if entry.name == name)
             assert neon.status == "excluded"
             assert neon.reason.startswith("review profile exclusion:")
+        if resolution.selected is not None and resolution.selected.concrete_model == _NEON_MODEL:
+            assert resolution.selected.name not in neon_without_profile
+    if expected == _NEON_MODEL and len(neon_without_profile) == len(_NEON_SEATS):
         grok = expanded_legacy_view()["review_scheduler"]["endpoints"]["grok"]
         if grok["formal_review_eligible"]:
             assert resolution.selected is not None
