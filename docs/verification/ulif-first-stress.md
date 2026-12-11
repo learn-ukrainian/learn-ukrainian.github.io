@@ -87,11 +87,12 @@ loader and digest cache are keyed by the file snapshot so a running MCP process
 also observes a replacement. ULIF readings cite row and entry fingerprints;
 the dictionaries are never modified by lookups.
 
-The deterministic annotator queries this same oracle with the word alone; no
-NLP model supplies context. Ambiguous meaning and incompatible lexical evidence
-leave a form bare, and repeating the pass is idempotent. A sole dictionary
-reading belonging to another VESUM lemma is not transferred to a learner word
-without context.
+The deterministic annotator uses Stanza only for lemma and morphology, then
+queries this same oracle. It loads installed context models offline. Missing
+context, ambiguous meaning and incompatible lexical evidence leave a form
+bare. It strips accents for parsing and maps offsets back to the original text,
+so repeating the pass is idempotent. A sole dictionary reading belonging to
+another VESUM lemma is not transferred to a learner word without context.
 
 ## Evidence word stores and cache changes
 
