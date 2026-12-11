@@ -7,8 +7,10 @@ import os
 import sqlite3
 from pathlib import Path
 
-from lu_machinery.lib.readonly_sqlite import SerializedConnection
+import pytest
+from lu_machinery.lib.readonly_sqlite import SerializedConnection, open_readonly
 
+from scripts.curriculum.evidence.sources import Sources, open_snapshot
 from scripts.verification import stress, teaching_stress
 from scripts.wiki import slovnyk_me, sources_db
 
@@ -705,3 +707,108 @@ def test_override_file_drift_mid_lookup_and_mid_batch_keeps_digest_and_decisions
     finally:
         if sources_db._conn is not None:
             sources_db._conn.close()
+
+
+def test_lesson_snapshot_caches_stress_metadata_and_avoids_repeated_orthoepy_scans(tmp_path, monkeypatch):
+    """Defect class (F5): repeated full orthoepy scans on a lesson snapshot through Sources.stress_for_form()."""
+    db_path = tmp_path / "lesson_sources.db"
+    _create_stress_sources_db(db_path, fingerprint="fp-lesson-v1")
+
+    # Enable WAL so a concurrent writer can commit while the lesson snapshot stays pinned.
+    writer = sqlite3.connect(db_path)
+    try:
+        writer.execute("PRAGMA journal_mode=WAL")
+        writer.commit()
+
+        overrides_path = tmp_path / "stress_overrides.yaml"
+        overrides_path.write_text("{}\n", encoding="utf-8")
+        monkeypatch.setattr(stress, "STRESS_OVERRIDES_PATH", overrides_path)
+
+        synthetic_vesum = {
+            "вода": [{"lemma": "вода", "pos": "noun", "tags": "noun:inanim:f:v_naz"}],
+            "кава": [{"lemma": "кава", "pos": "noun", "tags": "noun:inanim:f:v_naz"}],
+            "хата": [{"lemma": "хата", "pos": "noun", "tags": "noun:inanim:f:v_naz"}],
+            "книга": [{"lemma": "книга", "pos": "noun", "tags": "noun:inanim:f:v_naz"}],
+        }
+        monkeypatch.setattr(stress, "_vesum_lookup", lambda form: list(synthetic_vesum.get(form, [])))
+
+        with Sources(sources_db=db_path, vesum_db=tmp_path / "unused_vesum.db") as src:
+            conn = src._db()
+            assert isinstance(conn, sources_db.CachedReaderConnection)
+            assert conn.in_transaction is True
+            assert sources_db.reader_cache_version(conn) is not None
+
+            executed_sql: list[str] = []
+            conn.set_trace_callback(executed_sql.append)
+
+            results = [
+                src.stress_for_form(form, "noun:inanim:f:v_naz")
+                for form in ("вода", "кава", "хата")
+            ]
+            digests = [res.content_hash for res in results]
+            assert len(set(digests)) == 1
+            pinned_digest = digests[0]
+
+            orthoepy_scans = [sql for sql in executed_sql if "FROM slovnyk_me_entries" in sql]
+            build_queries = [sql for sql in executed_sql if "FROM ulif_forms_build" in sql]
+            assert len(orthoepy_scans) == 1
+            assert len(build_queries) == 1
+
+            # A concurrent WAL commit must neither break snapshot isolation nor trigger another scan.
+            writer.execute("UPDATE ulif_forms_build SET source_fingerprint = 'fp-lesson-v2' WHERE id = 1")
+            writer.execute(
+                """INSERT INTO slovnyk_me_entries
+                   (id, word, normalized_word, dictionary_slug, dictionary_label, title, text, source_url)
+                   VALUES (2, 'мами', 'мами', 'orthoepy', 'Микола Погрібний', 'мами', 'ма\u0301ми',
+                           'https://slovnyk.me/dict/orthoepy/мами')"""
+            )
+            writer.commit()
+
+            fourth = src.stress_for_form("книга", "noun:inanim:f:v_naz")
+            assert conn.in_transaction is True
+            assert fourth.content_hash == pinned_digest
+            assert fourth.raw["source"]["ulif"]["build"]["source_fingerprint"] == "fp-lesson-v1"
+            assert fourth.raw["source"]["teaching"]["rows"] == 1
+            assert len([sql for sql in executed_sql if "FROM slovnyk_me_entries" in sql]) == 1
+            assert len([sql for sql in executed_sql if "FROM ulif_forms_build" in sql]) == 1
+
+        # Cleanup rolls back and closes the pinned snapshot connection.
+        assert src._conn is None
+        with pytest.raises(sqlite3.ProgrammingError):
+            conn.execute("SELECT 1")
+
+        # A new Sources session opens a fresh snapshot and observes the committed WAL update.
+        with Sources(sources_db=db_path, vesum_db=tmp_path / "unused_vesum.db") as fresh_src:
+            fresh_conn = fresh_src._db()
+            fresh_sql: list[str] = []
+            fresh_conn.set_trace_callback(fresh_sql.append)
+
+            fresh_a = fresh_src.stress_for_form("вода", "noun:inanim:f:v_naz")
+            fresh_b = fresh_src.stress_for_form("кава", "noun:inanim:f:v_naz")
+            assert fresh_a.content_hash == fresh_b.content_hash
+            assert fresh_a.content_hash != pinned_digest
+            assert fresh_a.raw["source"]["ulif"]["build"]["source_fingerprint"] == "fp-lesson-v2"
+            assert fresh_a.raw["source"]["teaching"]["rows"] == 2
+            assert len([sql for sql in fresh_sql if "FROM slovnyk_me_entries" in sql]) == 1
+            assert len([sql for sql in fresh_sql if "FROM ulif_forms_build" in sql]) == 1
+
+        # Arbitrary supplied connections through using_connection() must stay uncached.
+        for supplied in (
+            open_readonly(db_path),
+            open_readonly(db_path, factory=SerializedConnection),
+            open_snapshot(db_path),
+        ):
+            try:
+                assert sources_db.reader_cache_version(supplied) is None
+                supplied.row_factory = sqlite3.Row
+                supplied_sql: list[str] = []
+                supplied.set_trace_callback(supplied_sql.append)
+                with sources_db.using_connection(supplied):
+                    for _ in range(3):
+                        info = stress.source_info()
+                        assert info["teaching"]["rows"] == 2
+                assert len([sql for sql in supplied_sql if "FROM slovnyk_me_entries" in sql]) == 3
+            finally:
+                supplied.close()
+    finally:
+        writer.close()

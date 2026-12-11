@@ -44,6 +44,7 @@ if __package__ in (None, ""):  # run as a file: put the repository root on sys.p
     __package__ = "scripts.wiki"
 
 from lu_machinery.lib.readonly_sqlite import (
+    SerializedConnection,
     SQLiteConnection,
     open_readonly,
     refuse_writable_corpus_database,
@@ -1901,11 +1902,33 @@ def _open_writer_conn(db_path: Path, options: dict[str, Any]) -> sqlite3.Connect
     return sqlite3.connect(str(db_path), check_same_thread=False, **options)
 
 
+_READER_CACHE_ATTR = "_sources_db_reader_cache"
+_READER_CACHE_LOCK_ATTR = "_sources_db_reader_cache_lock"
+
+
+class CachedReaderConnection(SerializedConnection):
+    """Read-only SQLite connection carrying its own per-reader metadata cache.
+
+    Pass as ``factory=CachedReaderConnection`` to ``open_readonly(...)`` when an
+    owned read-only snapshot (such as ``Sources._db()``) opts into the
+    reader-owned cache without caching arbitrary supplied connections.
+    """
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        setattr(self, _READER_CACHE_ATTR, {})
+        setattr(self, _READER_CACHE_LOCK_ATTR, threading.Lock())
+
+
 def _open_conn(db_path: Path, *, read_only: bool = False) -> sqlite3.Connection:
     if read_only:
         # Shared across threads: open_readonly disables the statement cache
         # that CPython 3.12 corrupts under concurrent use (#11217).
-        conn = open_readonly(db_path, check_same_thread=False, factory=_connection_factory)
+        conn = open_readonly(
+            db_path,
+            check_same_thread=False,
+            factory=_connection_factory or CachedReaderConnection,
+        )
     else:
         refuse_writable_corpus_database(db_path, factory="scripts/wiki/sources_db.py")
         options: dict[str, Any] = {} if _connection_factory is None else {"factory": _connection_factory}
@@ -1917,7 +1940,7 @@ def _open_conn(db_path: Path, *, read_only: bool = False) -> sqlite3.Connection:
     # than silently returning empty rowsets — see §race-condition
     # comment on `_SQLITE_BUSY_TIMEOUT_MS` above.
     conn.execute(f"PRAGMA busy_timeout = {_SQLITE_BUSY_TIMEOUT_MS}")
-    if read_only:
+    if read_only and getattr(conn, _READER_CACHE_ATTR, None) is None:
         try:
             setattr(conn, _READER_CACHE_ATTR, {})
             setattr(conn, _READER_CACHE_LOCK_ATTR, threading.Lock())
@@ -2007,17 +2030,15 @@ def _cached_reader() -> SQLiteConnection:
     return _conn
 
 
-_READER_CACHE_ATTR = "_sources_db_reader_cache"
-_READER_CACHE_LOCK_ATTR = "_sources_db_reader_cache_lock"
-
-
 def reader_cache_version(conn: Any) -> tuple[Any, ...] | None:
     """Return a version key for a managed read-only *conn*, or None to bypass caching.
 
-    Only readers created by ``_open_conn(..., read_only=True)`` carry per-reader
-    cache slots. Supplied connections (plain ``sqlite3.Connection``,
-    ``using_connection()``, in-memory databases) have no reader cache attached
-    and bypass caching cleanly, avoiding ``id(conn)`` reuse hazards.
+    Only read-only readers carrying per-reader cache slots — opened through
+    ``_open_conn(..., read_only=True)`` or ``open_readonly(..., factory=CachedReaderConnection)`` —
+    participate in caching. Arbitrary supplied connections (plain
+    ``sqlite3.Connection``, generic ``using_connection()`` handles, in-memory
+    databases) have no reader cache attached and bypass caching cleanly,
+    avoiding ``id(conn)`` reuse hazards.
     """
     if getattr(conn, _READER_CACHE_ATTR, None) is None:
         return None
