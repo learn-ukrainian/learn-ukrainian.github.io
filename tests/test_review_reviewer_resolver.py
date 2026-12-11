@@ -15,6 +15,7 @@ from lu_machinery.common.repo_root import machinery_path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from lu_machinery.fleet import credit_lane
+from lu_machinery.review import reviewer_resolver
 from lu_machinery.review.reviewer_resolver import (
     AMBIGUOUS_AUTHOR_FAMILY,
     CONFLICTING_AUTHOR_FAMILY,
@@ -1695,9 +1696,21 @@ _HIGH_DENOMINATOR = {
 }
 
 
+def _force_agy_account_usable(monkeypatch, usable: bool) -> None:
+    """Pin the host's AGY account readiness, which the resolver otherwise reads from this machine's bindings."""
+    # The resolver excludes a Neon seat pinned to an AGY account the host cannot dispatch on (binding, login or
+    # recent rate limits), so a runner without that account's binding resolves differently from the fleet host.
+    # raising=False: a machinery release that predates the probe has nothing to pin.
+    monkeypatch.setattr(reviewer_resolver, "_agy_account_usable", lambda candidate: usable, raising=False)
+
+
 @pytest.mark.parametrize("key", sorted(_HIGH_DENOMINATOR))
-def test_high_risk_resolves_to_sol_or_opus(key, review_candidate_catalog):
-    """Sol and Opus precede Neon, with native Grok as a catalog-gated fallback."""
+def test_high_risk_resolves_to_sol_or_opus(key, review_candidate_catalog, monkeypatch):
+    """Sol and Opus precede Neon, with native Grok as a catalog-gated fallback.
+
+    The Neon-expecting cases fail on a host without the pinned AGY account's binding unless readiness is pinned.
+    """
+    _force_agy_account_usable(monkeypatch, True)
     author, sol, profile = key
     snapshot = _SOL_UNAVAILABLE if sol == "unavailable" else None
     resolution = resolve_reviewer(
@@ -1733,7 +1746,33 @@ def test_high_risk_resolves_to_sol_or_opus(key, review_candidate_catalog):
     assert resolution.selected.transport in {"native_codex", "native_claude", "agy"}
 
 
-_HIGH_RISK_RULE = "a formal review at high risk is performed only by gpt-6.2-sol, claude-opus-5-5"
+_ACCOUNT_PINNED_NEON_SEATS = tuple(
+    name for name in _NEON_SEATS if "--agy-account" in REVIEW_CANDIDATES[name].invocation
+)
+
+
+@pytest.mark.skipif(not _ACCOUNT_PINNED_NEON_SEATS, reason="installed machinery has no Neon seat pinned to an AGY account")
+@pytest.mark.parametrize("seat", _ACCOUNT_PINNED_NEON_SEATS)
+def test_neon_seat_on_an_unusable_agy_account_is_excluded_not_selected(seat, monkeypatch):
+    """A seat pinned to an AGY account the host cannot dispatch on is excluded, never returned as the reviewer.
+
+    Defect class: the resolver returns an account pin that dispatch then refuses at launch.
+    """
+    _force_agy_account_usable(monkeypatch, False)
+    # Sol is unavailable and Opus shares the Sonnet author's family, so a Neon seat is the only one left.
+    resolution = resolve_reviewer(
+        ResolverInputs(
+            author_model="claude-sonnet-5-5", risk="high", review_profile="code",
+            routing_snapshot=_SOL_UNAVAILABLE, claude_account=HOST_ACCOUNT,
+        )
+    )
+    entry = next(entry for entry in resolution.trace if entry.name == seat)
+    assert entry.status == "excluded"
+    assert entry.reason.startswith("AGY_ACCOUNT_UNUSABLE")
+    assert resolution.selected is None or resolution.selected.name != seat
+
+
+_HIGH_RISK_RULE ="a formal review at high risk is performed only by gpt-6.2-sol, claude-opus-5-5"
 
 
 @pytest.mark.parametrize("profile", ["code", "infra"])
