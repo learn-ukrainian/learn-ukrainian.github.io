@@ -11,6 +11,8 @@ import hashlib
 import json
 import re
 import sqlite3
+from functools import lru_cache
+from typing import Any
 
 
 def dictionary_rows() -> list[dict] | None:
@@ -29,9 +31,10 @@ def dictionary_rows() -> list[dict] | None:
         return None
 
 
-def source_info() -> dict:
-    """Hash the exact teaching-source corpus independently of ULIF and trie."""
-    rows = dictionary_rows()
+_DEFAULT_DICTIONARY_ROWS = dictionary_rows
+
+
+def _compute_source_info(rows: list[dict] | None) -> dict:
     return {
         "dictionary": "Pohribnyi orthoepic dictionary, first-listed variant",
         "available": rows is not None,
@@ -40,17 +43,44 @@ def source_info() -> dict:
     }
 
 
+@lru_cache(maxsize=4)
+def _source_info_for_identity(sources_identity: tuple[Any, ...]) -> dict:
+    del sources_identity
+    return _compute_source_info(dictionary_rows())
+
+
+def source_info() -> dict:
+    """Hash the exact teaching-source corpus independently of ULIF and trie."""
+    if dictionary_rows is _DEFAULT_DICTIONARY_ROWS:
+        from scripts.wiki.sources_db import sources_db_identity
+
+        identity = sources_db_identity()
+        if identity is not None:
+            return dict(_source_info_for_identity(identity))
+    return _compute_source_info(dictionary_rows())
+
+
+_DEFAULT_SOURCE_INFO = source_info
+
+
+def using_default_source() -> bool:
+    """Return True when neither ``dictionary_rows`` nor ``source_info`` is monkeypatched."""
+    return dictionary_rows is _DEFAULT_DICTIONARY_ROWS and source_info is _DEFAULT_SOURCE_INFO
+
+
 def sourced_teaching_choice(form: str, allowed: list[int]) -> dict | None:
     """Choose only an exact-form first variant in an explicitly attributed entry."""
     from scripts.verification.stress import _stress_positions_in_marked_string, _strip_stress, transfer_stress_marks
-    from scripts.wiki.sources_db import normalize_ulif_dictua_query
+    from scripts.wiki.sources_db import normalize_ulif_dictua_query, orthoepy_rows
 
+    normalized_form = normalize_ulif_dictua_query(form)
+    rows = orthoepy_rows(normalized_form) if dictionary_rows is _DEFAULT_DICTIONARY_ROWS else dictionary_rows()
     choices = {}
-    for row in dictionary_rows() or []:
+    for row in rows or []:
         attribution = f"{row['dictionary_label']} {row['title']}".casefold()
         if "погрібн" not in attribution and "pohribn" not in attribution:
             continue
-        if normalize_ulif_dictua_query(row["word"]) != normalize_ulif_dictua_query(form):
+        if normalize_ulif_dictua_query(row["word"]) != normalized_form:
             continue
         # Reject OCR with lost accents and embedded prose rather than inferring
         # stress from spacing, capitals, transcription or a different inflection.
@@ -59,7 +89,7 @@ def sourced_teaching_choice(form: str, allowed: list[int]) -> dict | None:
             continue
         marked = token.group(1)
         bare, indices = _stress_positions_in_marked_string(marked)
-        if normalize_ulif_dictua_query(_strip_stress(bare)) != normalize_ulif_dictua_query(form):
+        if normalize_ulif_dictua_query(_strip_stress(bare)) != normalized_form:
             continue
         if len(indices) != 1 or indices[0] not in allowed:
             continue

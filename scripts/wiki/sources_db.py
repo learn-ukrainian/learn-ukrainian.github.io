@@ -2001,8 +2001,58 @@ def _cached_reader() -> SQLiteConnection:
     return _conn
 
 
-def ulif_stress_build() -> dict[str, Any]:
-    """Read the forms build receipt; never initialize or migrate the source DB."""
+def sources_db_identity() -> tuple[Any, ...] | None:
+    """Return a hashable cache key for the active Sources DB state, or None if unkeyable.
+
+    Keyed by the on-disk file identity (path, inode, size, mtime_ns) plus SQLite
+    connection change counters so generation swaps, replaced files, external
+    commits and uncommitted in-process writes all invalidate dependent caches.
+    In-memory databases return None and bypass caching.
+    """
+    try:
+        conn = _get_conn()
+    except FileNotFoundError:
+        return ("unavailable",)
+    except (sqlite3.Error, OSError):
+        return None
+
+    db_path: Path | None = None
+    with _conn_lock:
+        if _conn_state is not None and _conn_state[0] is conn:
+            db_path = _conn_state[1]
+    if db_path is None:
+        pin = reader_pin()
+        if pin is not None and pin.generation is not None:
+            db_path = pin.generation
+    if db_path is None:
+        try:
+            row = conn.execute("PRAGMA database_list").fetchone()
+        except (sqlite3.Error, AttributeError, TypeError):
+            return None
+        raw_path = row[2] if row and len(row) > 2 else ""
+        if not raw_path:
+            return None
+        db_path = Path(raw_path)
+
+    file_identity: tuple[str, int, int, int] | tuple[str, None]
+    try:
+        stat = db_path.stat()
+        file_identity = (str(db_path), stat.st_ino, stat.st_size, stat.st_mtime_ns)
+    except OSError:
+        file_identity = (str(db_path), None)
+
+    try:
+        data_version_row = conn.execute("PRAGMA data_version").fetchone()
+        schema_version_row = conn.execute("PRAGMA schema_version").fetchone()
+    except (sqlite3.Error, AttributeError, TypeError):
+        return None
+    data_version = data_version_row[0] if data_version_row is not None else None
+    schema_version = schema_version_row[0] if schema_version_row is not None else None
+    total_changes = getattr(conn, "total_changes", None)
+    return ("open", id(conn), file_identity, data_version, schema_version, total_changes)
+
+
+def _read_ulif_stress_build() -> dict[str, Any]:
     try:
         conn = _get_conn()
     except FileNotFoundError:
@@ -2011,6 +2061,57 @@ def ulif_stress_build() -> dict[str, Any]:
         return {"state": "missing_table"}
     row = conn.execute("SELECT * FROM ulif_forms_build WHERE id = 1").fetchone()
     return dict(row) if row is not None else {"state": "unbuilt"}
+
+
+@functools.lru_cache(maxsize=4)
+def _ulif_stress_build_for_identity(identity: tuple[Any, ...]) -> dict[str, Any]:
+    if identity == ("unavailable",):
+        return {"state": "unavailable"}
+    return _read_ulif_stress_build()
+
+
+def ulif_stress_build() -> dict[str, Any]:
+    """Read the forms build receipt; never initialize or migrate the source DB."""
+    identity = sources_db_identity()
+    if identity is not None:
+        return dict(_ulif_stress_build_for_identity(identity))
+    return _read_ulif_stress_build()
+
+
+_DEFAULT_ULIF_STRESS_BUILD = ulif_stress_build
+
+
+def using_default_ulif_stress_build() -> bool:
+    """Return True when ``ulif_stress_build`` has not been monkeypatched."""
+    return ulif_stress_build is _DEFAULT_ULIF_STRESS_BUILD
+
+
+def orthoepy_rows(normalized_word: str) -> list[dict[str, Any]] | None:
+    """Return orthoepy dictionary rows for *normalized_word* via ``idx_slovnyk_me_word``.
+
+    Uses ``+dictionary_slug='orthoepy'`` so SQLite probes ``idx_slovnyk_me_word``
+    instead of scanning all orthoepy rows through ``idx_slovnyk_me_dict``.
+    Returns None when the database or table is unavailable.
+    """
+    query = (
+        "SELECT id,word,normalized_word,dictionary_label,title,text,source_url "
+        "FROM slovnyk_me_entries "
+        "WHERE +dictionary_slug='orthoepy' AND normalized_word=? COLLATE NOCASE "
+        "ORDER BY id"
+    )
+    keys = tuple(dict.fromkeys((normalized_word, normalized_word.translate(str.maketrans("’ʼ`", "'''")))))
+    try:
+        conn = _get_conn()
+        if len(keys) == 1:
+            return [dict(row) for row in conn.execute(query, (keys[0],))]
+        seen: dict[int, dict[str, Any]] = {}
+        for key in keys:
+            for row in conn.execute(query, (key,)):
+                record = dict(row)
+                seen[record["id"]] = record
+        return [seen[row_id] for row_id in sorted(seen)]
+    except (sqlite3.Error, OSError):
+        return None
 
 
 @_one_generation_lookup

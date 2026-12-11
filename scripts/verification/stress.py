@@ -83,17 +83,39 @@ def _stress_positions_in_marked_string(marked: str) -> tuple[str, list[int]]:
     return unstressed_nfc, indices
 
 
-@lru_cache(maxsize=1)
-def _load_override_data() -> dict[str, Any]:
-    if not STRESS_OVERRIDES_PATH.exists():
+def _overrides_signature() -> tuple[Path, int, int, int] | tuple[Path, None]:
+    path = STRESS_OVERRIDES_PATH
+    try:
+        stat = path.stat()
+    except OSError:
+        return (path, None)
+    return (path, stat.st_ino, stat.st_size, stat.st_mtime_ns)
+
+
+@lru_cache(maxsize=4)
+def _load_override_data_at(signature: tuple[Path, int, int, int] | tuple[Path, None]) -> dict[str, Any]:
+    if signature[1] is None:
         return {}
-    with open(STRESS_OVERRIDES_PATH, encoding="utf-8") as fh:
+    with open(signature[0], encoding="utf-8") as fh:
         data = yaml.safe_load(fh)
     return data if isinstance(data, dict) else {}
 
 
-@lru_cache(maxsize=1)
+def _load_override_data() -> dict[str, Any]:
+    return _load_override_data_at(_overrides_signature())
+
+
+_DEFAULT_LOAD_OVERRIDE_DATA = _load_override_data
+
+
+@lru_cache(maxsize=4)
+def _load_overrides_at(signature: tuple[Path, int, int, int] | tuple[Path, None]) -> dict[str, str]:
+    return {key: value for key, value in _load_override_data_at(signature).items() if isinstance(value, str)}
+
+
 def _load_overrides() -> dict[str, str]:
+    if _load_override_data is _DEFAULT_LOAD_OVERRIDE_DATA:
+        return _load_overrides_at(_overrides_signature())
     return {key: value for key, value in _load_override_data().items() if isinstance(value, str)}
 
 
@@ -159,6 +181,9 @@ def _load_trie():
     return _load_trie_at(_trie_signature())
 
 
+_DEFAULT_LOAD_TRIE = _load_trie
+
+
 @lru_cache(maxsize=1)
 def _trie_digest_at(signature: tuple[Path, int, int, int]) -> str:
     digest = hashlib.sha256()
@@ -172,6 +197,9 @@ def _trie_digest() -> str:
     return _trie_digest_at(_trie_signature())
 
 
+_DEFAULT_TRIE_DIGEST = _trie_digest
+
+
 @lru_cache(maxsize=1)
 def _package_version() -> str:
     import importlib.metadata
@@ -179,17 +207,24 @@ def _package_version() -> str:
     return importlib.metadata.version("ukrainian-word-stress")
 
 
-def source_info() -> dict[str, Any]:
-    """Both authority digests; the combined digest invalidates all stress caches."""
-    from scripts.verification.teaching_stress import source_info as teaching_source_info
-    from scripts.wiki.sources_db import ulif_stress_build
+def _copy_source_info(info: dict[str, Any]) -> dict[str, Any]:
+    return {
+        **info,
+        "teaching": dict(info["teaching"]),
+        "ulif": {**info["ulif"], "build": dict(info["ulif"]["build"])},
+    }
 
-    build = ulif_stress_build()
-    teaching = teaching_source_info()
+
+def _compute_source_info(
+    *,
+    build: dict[str, Any],
+    teaching: dict[str, Any],
+    trie_digest: str,
+    overrides_data: dict[str, Any],
+) -> dict[str, Any]:
     ulif_digest = hashlib.sha256(json.dumps(build, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-    trie_digest = _trie_digest()
     overrides_digest = hashlib.sha256(
-        json.dumps(_load_override_data(), ensure_ascii=False, sort_keys=True).encode()
+        json.dumps(overrides_data, ensure_ascii=False, sort_keys=True).encode()
     ).hexdigest()
     digest = hashlib.sha256(f"{ulif_digest}:{trie_digest}:{teaching['digest']}:{overrides_digest}".encode()).hexdigest()
     return {
@@ -202,6 +237,48 @@ def source_info() -> dict[str, Any]:
         "ulif": {"dictionary": "ULIF ulif_forms (homonym_checked=1)", "build": build, "digest": ulif_digest},
         "digest": digest,
     }
+
+
+@lru_cache(maxsize=4)
+def _source_info_at(
+    sources_identity: tuple[Any, ...],
+    overrides_signature: tuple[Path, int, int, int] | tuple[Path, None],
+    trie_signature: tuple[Path, int, int, int],
+) -> dict[str, Any]:
+    del sources_identity
+    from scripts.verification.teaching_stress import source_info as teaching_source_info
+    from scripts.wiki.sources_db import ulif_stress_build
+
+    return _compute_source_info(
+        build=ulif_stress_build(),
+        teaching=teaching_source_info(),
+        trie_digest=_trie_digest_at(trie_signature),
+        overrides_data=_load_override_data_at(overrides_signature),
+    )
+
+
+def source_info() -> dict[str, Any]:
+    """Both authority digests; the combined digest invalidates all stress caches."""
+    from scripts.verification import teaching_stress
+    from scripts.wiki import sources_db
+
+    can_cache = (
+        _load_override_data is _DEFAULT_LOAD_OVERRIDE_DATA
+        and _trie_digest is _DEFAULT_TRIE_DIGEST
+        and _load_trie is _DEFAULT_LOAD_TRIE
+        and teaching_stress.using_default_source()
+        and sources_db.using_default_ulif_stress_build()
+    )
+    if can_cache:
+        sources_identity = sources_db.sources_db_identity()
+        if sources_identity is not None:
+            return _copy_source_info(_source_info_at(sources_identity, _overrides_signature(), _trie_signature()))
+    return _compute_source_info(
+        build=sources_db.ulif_stress_build(),
+        teaching=teaching_stress.source_info(),
+        trie_digest=_trie_digest(),
+        overrides_data=_load_override_data(),
+    )
 
 
 def _trie_value(trie, word: str) -> bytes | None:
@@ -408,7 +485,32 @@ def verify_stress(
     """
     from scripts.verification.ulif_stress import analysis_features, compatible, select_analyses
     from scripts.verification.ulif_stress import readings as ulif_readings
+    from scripts.wiki.sources_db import one_generation
 
+    with one_generation():
+        return _verify_stress_pinned(
+            word,
+            pos=pos,
+            tags=tags,
+            lemma=lemma,
+            analysis_features=analysis_features,
+            compatible=compatible,
+            select_analyses=select_analyses,
+            ulif_readings=ulif_readings,
+        )
+
+
+def _verify_stress_pinned(
+    word: str,
+    *,
+    pos: str | None,
+    tags: str | list[str] | None,
+    lemma: str | None,
+    analysis_features: Any,
+    compatible: Any,
+    select_analyses: Any,
+    ulif_readings: Any,
+) -> dict[str, Any]:
     lookup_key = _strip_stress(word).strip()
     source = source_info()
     result = {
@@ -588,25 +690,28 @@ def verify_stresses(
     if not isinstance(words, list) or not all(isinstance(word, str) for word in words):
         raise TypeError("words must be a list of strings")
 
+    from scripts.wiki.sources_db import one_generation
+
     submitted = len(words)
     batch = words[:STRESS_BATCH_CAP]
     records: list[dict[str, Any]] = []
     source: dict[str, Any] | None = None
-    for word in batch:
-        result = verify_stress(word, pos=pos, tags=tags, lemma=lemma)
+    with one_generation():
+        for word in batch:
+            result = verify_stress(word, pos=pos, tags=tags, lemma=lemma)
+            if source is None:
+                source = result.get("source")
+            matches = result.get("matches") if isinstance(result.get("matches"), list) else []
+            records.append(
+                {
+                    "input": result.get("input", word),
+                    "status": result.get("status"),
+                    "source": result.get("stress_source"),
+                    "readings": [_compact_stress_reading(match) for match in matches if isinstance(match, dict)],
+                }
+            )
         if source is None:
-            source = result.get("source")
-        matches = result.get("matches") if isinstance(result.get("matches"), list) else []
-        records.append(
-            {
-                "input": result.get("input", word),
-                "status": result.get("status"),
-                "source": result.get("stress_source"),
-                "readings": [_compact_stress_reading(match) for match in matches if isinstance(match, dict)],
-            }
-        )
-    if source is None:
-        source = source_info()
+            source = source_info()
     payload: dict[str, Any] = {"words": records, "source": source}
     if submitted > STRESS_BATCH_CAP:
         payload["note"] = f"Note: received {submitted} words; processed the first {STRESS_BATCH_CAP} (hard cap)."
