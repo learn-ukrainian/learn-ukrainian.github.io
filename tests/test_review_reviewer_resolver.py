@@ -342,6 +342,9 @@ def test_auto_author_excludes_cursor_transport_candidates():
             assert entry.status == "excluded", (entry.name, entry.family, entry.status)
 
 
+_NEON_MODEL = "gemini-4-neon"
+# Every Neon review seat the catalog registers: one per AGY account, each with its own review profiles.
+_NEON_SEATS = tuple(name for name, cand in REVIEW_CANDIDATES.items() if cand.concrete_model == _NEON_MODEL)
 NATIVE_GROK = "grok-4.7-native" in REVIEW_CANDIDATES
 GROK_REVIEWER = "grok-4.7-native" if NATIVE_GROK else "grok-4.7-cursor-fallback"
 CURSOR_TRANSPORT_REVIEWERS = () if NATIVE_GROK else (GROK_REVIEWER,)
@@ -643,6 +646,8 @@ def test_deepseek_is_absent_from_automatic_ladders_even_when_other_lanes_are_dar
                 "claude": "unhealthy",
                 "grok": "unhealthy",
                 "agy": "unhealthy",
+                # AGY account b reads only its own pool row, never the flat agy/gemini aliases above.
+                "agy:gemini:b": "unhealthy",
                 "gemini": "unhealthy",
                 "kimi": "unhealthy",
                 "glm": "unhealthy",
@@ -1080,18 +1085,22 @@ def test_every_risk_ladder_has_unique_candidates_and_a_cross_family_outcome():
 @pytest.mark.parametrize("risk", ["medium", "low"])
 def test_ladders_put_the_rotation_group_before_the_sonnet_fallback(risk):
     ladder = REVIEW_LADDERS[risk]
-    # Sol, Opus, Neon and Grok share the first rung. Sonnet is the fallback.
-    assert [[c.name for c in rung] for rung in ladder] == [
-        [
-            "openai_frontier_b",
-            "openai_frontier",
-            "claude-opus-5-5",
-            "claude-opus-5-5-agy",
-            "gemini-4-neon-high",
-            GROK_REVIEWER,
-        ],
-        ["claude-sonnet-5-5", "claude-sonnet-5-5-agy"],
+    # Sol, Opus, Neon and Grok share the first rung. Sonnet is the fallback. Every Neon seat the catalog
+    # registers (one per AGY account) sits in that rung as one block right after the Opus seats, account a
+    # first: a release that adds or drops a Neon account seat keeps passing, while a Neon seat left out of the
+    # rotation, a Sonnet seat promoted into it or a reordered rung still fails.
+    first_rung = [c.name for c in ladder[0]]
+    assert [name for name in first_rung if name not in _NEON_SEATS] == [
+        "openai_frontier_b",
+        "openai_frontier",
+        "claude-opus-5-5",
+        "claude-opus-5-5-agy",
+        GROK_REVIEWER,
     ]
+    neon_block = first_rung[4 : 4 + len(_NEON_SEATS)]
+    assert set(neon_block) == set(_NEON_SEATS)
+    assert neon_block[0] == "gemini-4-neon-high"
+    assert [[c.name for c in rung] for rung in ladder[1:]] == [["claude-sonnet-5-5", "claude-sonnet-5-5-agy"]]
     assert tuple(c.name for rung in ladder for c in rung if c.transport == "cursor") == CURSOR_TRANSPORT_REVIEWERS
     assert "muse" not in {c.name for rung in ladder for c in rung}
     assert "glm-5.3" not in {c.name for rung in ladder for c in rung}
@@ -1667,7 +1676,7 @@ _HIGH_SEATS = {
     "openai_frontier",
     "claude-opus-5-5",
     "claude-opus-5-5-agy",
-    "gemini-4-neon-high",
+    *_NEON_SEATS,
     GROK_REVIEWER,
 }
 _SOL_UNAVAILABLE = {"codex": "unhealthy"}
@@ -1696,10 +1705,18 @@ def test_high_risk_resolves_to_sol_or_opus(key, review_candidate_catalog):
     )
     expected = _HIGH_DENOMINATOR[key]
     assert {entry.name for entry in resolution.trace} <= _HIGH_SEATS
-    if expected == "gemini-4-neon" and profile not in review_candidate_catalog["gemini-4-neon-high"]["review_profiles"]:
-        neon = next(entry for entry in resolution.trace if entry.name == "gemini-4-neon-high")
-        assert neon.status == "excluded"
-        assert neon.reason.startswith("review profile exclusion:")
+    # Neon is the only seat after Sol and Opus. Each Neon seat (one per AGY account) has its own review
+    # profiles, so a seat whose catalog entry omits this profile must be excluded for that reason even when a
+    # sibling seat admits it; a resolver that lets such a seat through reviews on the wrong account.
+    neon_without_profile = [name for name in _NEON_SEATS if profile not in review_candidate_catalog[name]["review_profiles"]]
+    if expected == _NEON_MODEL:
+        for name in neon_without_profile:
+            neon = next(entry for entry in resolution.trace if entry.name == name)
+            assert neon.status == "excluded"
+            assert neon.reason.startswith("review profile exclusion:")
+        if resolution.selected is not None and resolution.selected.concrete_model == _NEON_MODEL:
+            assert resolution.selected.name not in neon_without_profile
+    if expected == _NEON_MODEL and len(neon_without_profile) == len(_NEON_SEATS):
         grok = expanded_legacy_view()["review_scheduler"]["endpoints"]["grok"]
         if grok["formal_review_eligible"]:
             assert resolution.selected is not None
@@ -1806,7 +1823,15 @@ def test_security_qualified_reviewer_unavailable_refuses_without_downgrade(launc
             author_model="gpt-6.2-sol",
             risk="low",
             changed_paths=(launcher_path,),
-            routing_snapshot={"claude": "unhealthy", "agy": "unhealthy", "grok": "unhealthy", "cursor": "unhealthy"}, claude_account=HOST_ACCOUNT,
+            routing_snapshot={
+                "claude": "unhealthy",
+                "agy": "unhealthy",
+                # AGY account b reads only its own pool row, never the flat agy alias.
+                "agy:gemini:b": "unhealthy",
+                "grok": "unhealthy",
+                "cursor": "unhealthy",
+            },
+            claude_account=HOST_ACCOUNT,
         )
     )
     assert result.resolved_risk == "critical"
