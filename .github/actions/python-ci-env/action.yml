@@ -242,7 +242,7 @@ runs:
         # installed below from the hash-checked wheelhouse.
         sync=(uv sync --python "${PYTHON_VERSION}"
           --no-install-package torch --no-install-package torchvision
-          --no-install-package open-clip-torch --no-install-package stanza
+          --no-install-package open-clip-torch
           --no-install-package lu-machinery)
         # Install the locked setuptools and wheel before running either backend.
         wheel_only=(--no-build --no-install-package ipa-uk

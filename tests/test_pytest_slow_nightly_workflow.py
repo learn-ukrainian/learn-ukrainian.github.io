@@ -61,7 +61,7 @@ def http_open(request, **_kwargs):
     raise urllib.error.URLError("offline sandbox: network access refused")
 """
 VALID_MANIFEST = {"generated_at": "2026-01-01T00:00:00+00:00", "entries": []}
-# Steps outside the venv/manifest boundary (services, Stanza, network) are not run.
+# Steps outside the venv/manifest boundary (services, network) are not run.
 EXECUTED_STEPS = frozenset({INSTALL_STEP})
 
 

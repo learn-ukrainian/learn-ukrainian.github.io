@@ -40,13 +40,13 @@ make pronunciation-audio PYTHON=/absolute/path/to/shared/project/python PRONUNCI
 
 `pronunciation-setup` exports the `tts` group from `uv.lock` and installs it
 with the specified interpreter into the ignored `batch_state/tts-runtime`
-directory. The export prunes Stanza because the stress oracle reads the packed
-dictionary with marisa-trie. To install directly, use the same commands in Bash.
+directory. The stress oracle reads the packed dictionary with marisa-trie, and
+`uv.lock` excludes Stanza. To install directly, use the same commands in Bash.
 
 ```bash
 set -o pipefail
 uv export --locked --no-python-downloads --python /absolute/path/to/shared/project/python \
-  --only-group tts --prune stanza |
+  --only-group tts |
   uv --no-config pip sync --python /absolute/path/to/shared/project/python --no-python-downloads \
     --target batch_state/tts-runtime --reinstall --require-hashes --only-binary :all: --exclude-newer '7 days' -
 ```
