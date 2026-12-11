@@ -259,10 +259,9 @@ def test_comparison_preserves_corpus_case_and_samples_actual_disagreements(tmp_p
     assert summary["sample_size"] == min(60, summary["counts"]["disagree"])
 
 
-def test_annotator_refuses_meaning_guess_and_joins_context(captured_db, monkeypatch):
+def test_annotator_refuses_meaning_guess_and_joins_context(captured_db):
     from scripts.pipeline import stress_annotator as annotator
 
-    monkeypatch.setattr(annotator, "_get_stressifier", lambda: object())
     assert annotator.annotate_stress("замок")[0] == "замок"
     assert annotator.annotate_stress("за́мок")[0] == "замок"
     assert annotator._oracle_choice("вікна", lemma="вікно", pos="NOUN", tags="Number=Plur|Case=Nom") == "ві́кна"
@@ -270,44 +269,13 @@ def test_annotator_refuses_meaning_guess_and_joins_context(captured_db, monkeypa
     assert annotator._oracle_choice("розбір") == "ро́збі́р"
 
 
-def test_context_model_loading_is_offline(monkeypatch):
-    import sys
-    from types import SimpleNamespace
-
+def test_annotator_leaves_heteronym_bare(captured_db):
+    """Defect class: the annotator guesses a heteronym's stress with no context."""
     from scripts.pipeline import stress_annotator as annotator
 
-    calls = []
-
-    def pipeline(*args, **kwargs):
-        calls.append(kwargs)
-        if "lemma" in kwargs["processors"]:
-            raise FileNotFoundError("synthetic missing lemma model")
-        return "synthetic morphology parser"
-
-    monkeypatch.setitem(sys.modules, "stanza", SimpleNamespace(Pipeline=pipeline))
-    assert annotator._load_context_parser() == "synthetic morphology parser"
-    assert all(call["download_method"] is None for call in calls)
-
-
-def test_sentence_context_uses_morphology_not_trie_accent(captured_db, monkeypatch):
-    from types import SimpleNamespace
-
-    from scripts.pipeline import stress_annotator as annotator
-
-    token = SimpleNamespace(
-        start_char=0,
-        end_char=5,
-        to_dict=lambda: [
-            {"text": "вікна", "lemma": "вікно", "upos": "NOUN", "feats": "Number=Plur|Case=Nom|Gender=Neut"}
-        ],
-    )
-    parsed = SimpleNamespace(iter_tokens=lambda: iter([token]))
-    monkeypatch.setattr(annotator, "_get_stressifier", lambda: SimpleNamespace(nlp=lambda _: parsed))
-    assert annotator.annotate_stress("вікна") == ("ві́кна", 1)
-    token.to_dict = lambda: [
-        {"text": "вікна", "lemma": "вікно", "upos": "NOUN", "feats": "Number=Sing|Case=Gen|Gender=Neut"}
-    ]
-    assert annotator.annotate_stress("вікна") == ("вікна́", 1)
+    assert annotator.annotate_stress("вікна") == ("вікна", 0)
+    assert annotator.annotate_stress("ві́кна") == ("вікна", 1)
+    assert annotator._oracle_choice("вікна", lemma="вікно", pos="NOUN", tags="Number=Sing|Case=Gen") == "вікна́"
 
 
 def test_dual_without_teaching_choice_never_invents_one(captured_db):
@@ -368,7 +336,6 @@ def test_annotator_does_not_borrow_sole_reading_from_another_lexeme(captured_db,
 
     analyses = [{"lemma": "вона", "pos": "noun", "tags": "noun:unanim:f:v_naz:pron:pers:3"}]
     monkeypatch.setattr(stress, "_vesum_lookup", lambda _: analyses)
-    monkeypatch.setattr(annotator, "_get_stressifier", lambda: object())
     assert stress.verify_stress("вона")["matches"][0]["stressed_form"] == "вона́"
     assert annotator.annotate_stress("вона") == ("вона́", 1)
     assert annotator._oracle_choice("вона", pos="PRON") == "вона́"

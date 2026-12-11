@@ -8,9 +8,8 @@ repaired when they disagree with the Sources ``verify_stress`` oracle
 (wrong vowel, or two acutes packed onto one non-hyphenated form). A
 single acute on an allowed dictionary vowel is kept.
 
-Uses sentence-level processing for context-aware heteronym disambiguation.
-The Stressifier uses Stanza NLP internally — feeding full sentences allows
-it to resolve heteronyms like вікна́ (gen sg) vs ві́кна (nom pl) via POS tags.
+Stress comes from dictionaries only: there is no context disambiguation, so a
+heteronym like вікна́ (gen sg) vs ві́кна (nom pl) stays bare.
 
 Called after content generation, before MDX generation.
 
@@ -19,11 +18,8 @@ Issue: #981, #1019
 
 from __future__ import annotations
 
-import contextlib
 import logging
-import os
 import re
-import tempfile
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
@@ -59,89 +55,6 @@ _SKIP_PATTERNS = [
     re.compile(r"https?://\S+"),
     re.compile(r"<[^>]+>"),  # JSX/HTML tags
 ]
-
-# Lazy-loaded Stressifier
-_stressifier = None
-
-
-def _stanza_download_lock_path() -> Path:
-    """Path to the inter-process lock guarding first-time Stanza model setup.
-
-    Keyed to the shared Stanza resources directory (``STANZA_RESOURCES_DIR``
-    or ``~/stanza_resources``) so that every process that downloads into that
-    directory contends on the same lock. Falls back to the system temp dir if
-    the resources directory cannot be created.
-    """
-    base = os.environ.get("STANZA_RESOURCES_DIR") or os.path.join(os.path.expanduser("~"), "stanza_resources")
-    if not base.startswith("~"):
-        try:
-            Path(base).mkdir(parents=True, exist_ok=True)
-            return Path(base) / ".uk-model-download.lock"
-        except OSError:
-            pass
-    return Path(tempfile.gettempdir()) / "stanza-uk-model-download.lock"
-
-
-@contextlib.contextmanager
-def _model_download_lock():
-    """Serialize first-time Stressifier construction across processes.
-
-    The Stressifier constructor lazily downloads the Stanza Ukrainian model
-    into a shared resources directory. When several processes start cold at
-    once — ``pytest -n auto`` workers, or concurrent V7 builds — they each
-    write the same model file simultaneously, corrupting it and tripping
-    Stanza's md5 check (``ValueError: md5 for .../uk/tokenize/iu.pt is ...,
-    expected ...``) — a flaky ``Test (pytest)`` failure on the whole
-    stress_annotator mutation class plus the ULP stress tests. Holding an
-    inter-process file lock around construction makes the download/load
-    atomic, so only the first process downloads and the rest load the
-    verified file from disk.
-    """
-    try:
-        from filelock import FileLock, Timeout
-    except ImportError:
-        # filelock is a pinned dependency, but never let its absence turn a
-        # working stress pass into a hard failure — degrade to unlocked.
-        yield
-        return
-
-    lock = FileLock(str(_stanza_download_lock_path()), timeout=900)
-    try:
-        with lock:
-            yield
-    except Timeout:
-        # Extremely unlikely (a model download takes seconds). Proceed
-        # unlocked rather than introducing a new failure mode.
-        logger.warning("stress_annotator: timed out acquiring model download lock; proceeding unlocked")
-        yield
-
-
-def _get_stressifier():
-    """Lazy load the Stressifier (loads Stanza model on first call)."""
-    global _stressifier
-    if _stressifier is None:
-        from ukrainian_word_stress import Stressifier, StressSymbol
-
-        with _model_download_lock():
-            _stressifier = Stressifier(stress_symbol=StressSymbol.CombiningAcuteAccent, disambiguation="dictionary")
-            _stressifier.nlp = _load_context_parser()
-    return _stressifier
-
-
-def _load_context_parser():
-    """Load installed context models offline; morphology works without a lemma model."""
-    try:
-        import stanza
-    except ImportError:
-        return None
-    for processors in ("tokenize,pos,mwt,lemma", "tokenize,pos,mwt"):
-        try:
-            return stanza.Pipeline("uk", processors=processors, download_method=None, logging_level="ERROR")
-        except (OSError, RuntimeError, ValueError):
-            continue
-    logger.warning("stress_annotator: local context models unavailable; ambiguity stays bare")
-    return None
-
 
 def _count_syllables(word: str) -> int:
     """Count syllables by counting vowels."""
@@ -234,50 +147,6 @@ def _in_skip_range(pos: int, skip_ranges: list[tuple[int, int]]) -> bool:
     return False
 
 
-def _build_sentence_stress_map(
-    text: str,
-    orig_words: list[re.Match],
-) -> dict[int, str]:
-    """Use Stanza's lemma/POS/features as context, then query the same oracle.
-
-    Stanza supplies morphology, never an accent or a first-reading choice.
-    An absent parser, offset mismatch or unresolved meaning leaves the word bare.
-    """
-    try:
-        parser = getattr(_get_stressifier(), "nlp", None)
-    except (ImportError, OSError, RuntimeError, ValueError):
-        logger.warning("stress_annotator: context unavailable; ambiguity stays bare")
-        return {}
-    if parser is None:
-        return {}
-    # Parse bare text and map token offsets back, so already-accented input
-    # receives the same morphology and the second pass remains idempotent.
-    bare_chars: list[str] = []
-    bare_offsets = [0]
-    for char in text:
-        if char != STRESS_MARK:
-            bare_chars.append(char)
-        bare_offsets.append(len(bare_chars))
-    by_start = {bare_offsets[m.start(1)]: m for m in orig_words}
-    stress_map: dict[int, str] = {}
-    try:
-        parsed = parser("".join(bare_chars))
-        for token in parsed.iter_tokens():
-            match = by_start.get(token.start_char)
-            if match is None or token.end_char != bare_offsets[match.end(1)]:
-                continue
-            analysis = token.to_dict()[0]
-            word = _APOSTROPHE_RE.sub("'", match.group(1))
-            chosen = _oracle_choice(
-                word, lemma=analysis.get("lemma"), pos=analysis.get("upos"), tags=analysis.get("feats")
-            )
-            if chosen is not None:
-                stress_map[match.start(1)] = chosen
-    except Exception:
-        logger.debug("stress_annotator: context parser failed", exc_info=True)
-    return stress_map
-
-
 _DIALOGUEBOX_UK_ATTR_RE = re.compile(
     r"(<DialogueBox\b[^>]*\buk\s*=\s*\")(?P<uk>[^\"]*)(\")",
     re.DOTALL,
@@ -313,7 +182,7 @@ def annotate_stress(
     - Skip words inside HTML comments, code blocks, URLs, JSX tags
     - Unique ``verify_stress`` hits: repair wrong/double marks; keep a
       single acute on an allowed vowel; fill unstressed words
-    - Heteronyms: Stanza morphology joined to the oracle; unresolved forms stay bare
+    - Heteronyms and other unresolved forms stay bare
     - Add a focused second pass for DialogueBox uk="..." values
     """
     from scripts.verification.stress import pending_stress_reason
@@ -321,7 +190,6 @@ def annotate_stress(
     skip_ranges = _build_skip_mask(text, protected_ranges)
     matches = list(_CYRILLIC_WORD_RE.finditer(text))
     replacements: dict[int, str] = {}
-    unresolved: list[re.Match[str]] = []
 
     for match in matches:
         if _in_skip_range(match.start(), skip_ranges):
@@ -329,8 +197,7 @@ def annotate_stress(
         word = _APOSTROPHE_RE.sub("'", match.group(1))
         if _count_syllables(_strip_surface_stress(word)) < 2:
             continue
-        # A pending form has no authoritative accent. Remove any old mark and
-        # keep it out of the sentence Stressifier fallback as well.
+        # A pending form has no authoritative accent. Remove any old mark.
         clean = _strip_surface_stress(word)
         if pending_stress_reason(clean) or pending_stress_reason(clean.lower()):
             if clean != word:
@@ -338,20 +205,10 @@ def annotate_stress(
             continue
         chosen = _oracle_choice(word)
         if chosen is None:
-            unresolved.append(match)
-            continue
+            # No resolved reading means no learner accent, including stale marks.
+            chosen = clean
         if chosen != word:
             replacements[match.start(1)] = _restore_apostrophes(chosen, match.group(1))
-
-    if unresolved:
-        stress_map = _build_sentence_stress_map(text, matches)
-        for match in unresolved:
-            word = _APOSTROPHE_RE.sub("'", match.group(1))
-            clean = _strip_surface_stress(word)
-            # No resolved context means no learner accent, including stale marks.
-            chosen = stress_map.get(match.start(1), clean)
-            if chosen != word:
-                replacements[match.start(1)] = _restore_apostrophes(chosen, match.group(1))
 
     result = list(text)
     count = 0

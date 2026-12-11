@@ -1334,7 +1334,7 @@ def _get_stressifier() -> Any:
     if _stressifier is None:
         from ukrainian_word_stress import Stressifier, StressSymbol
 
-        _stressifier = Stressifier(stress_symbol=StressSymbol.CombiningAcuteAccent)
+        _stressifier = Stressifier(stress_symbol=StressSymbol.CombiningAcuteAccent, disambiguation="dictionary")
     return _stressifier
 
 

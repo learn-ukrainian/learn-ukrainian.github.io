@@ -59,7 +59,7 @@ dependencies = [
     # Process / file-locking / fuzzy-match utilities (#6830 manifest-debt fix:
     # installed transitively until a from-scratch venv rebuild lost them).
     "psutil>=7.2",  # lu_machinery/agent_runtime/watchdog.py
-    "filelock>=3.32.2",  # scripts/pipeline/{stress_annotator,state}.py, curriculum_coordinator.py
+    "filelock>=3.32.2",  # scripts/pipeline/state.py, curriculum_coordinator.py
     "rapidfuzz>=3.14.6",  # .mcp/servers/sources/server.py (handle_verify_quote), scripts/build/linear_pipeline.py
 
     # Document parsing (#6830 import-scan sweep: imported unconditionally by
@@ -101,7 +101,7 @@ dependencies = [
 
 [dependency-groups]
 # Model runtimes and their closure. Every entry has a direct use. Default CI
-# installs this group without torch, torchvision, open-clip-torch and stanza
+# installs this group without torch, torchvision and open-clip-torch
 # (.github/actions/python-ci-env); pytest-slow-nightly.yml installs all of it.
 ml = [
     "torch>=2.13.0",  # CPU build ([tool.uv.sources])
@@ -111,8 +111,7 @@ ml = [
     "FlagEmbedding>=1.4.0",  # scripts/rag/embed.py, scripts/wiki/dense_rerank.py, scripts/rag/benchmark_embeddings.py
     "datasets>=5.0.1",  # scripts/dataset/train_gemma_huggingface.py (Gemma training)
     "peft>=0.20.0",  # scripts/projects/open_model_data/{train_and_eval_real_model,gemma_hardware_probe}.py, scripts/dataset/train_gemma_huggingface.py
-    "stanza>=1.15.0",  # scripts/pipeline/stress_annotator.py, scripts/vocab/rebuild_vocab_simple.py
-    "ukrainian-word-stress>=2,<3",  # requires stanza
+    "ukrainian-word-stress>=2,<3",  # dictionary mode only (see exclude-dependencies)
     "einops>=0.8.2",  # jinaai/jina-embeddings-v3 remote code (scripts/rag/benchmark_embeddings.py, trust_remote_code)
     "faster-whisper>=1.2.1",  # scripts/navsi200_asr_bakeoff.py (ASR bakeoff)
     "av>=18.1.0",  # scripts/navsi200_asr_bakeoff.py (audio decoding)
@@ -140,7 +139,7 @@ dev = [
 ]
 # Narrow workflow environments (uv sync --only-group) limit each job to its tools.
 pyyaml = ["pyyaml==6.0.3"]
-# Local pronunciation uses the packed stress trie without Stanza.
+# Local pronunciation uses the packed stress trie.
 tts = [
     { include-group = "pyyaml" },
     "marisa-trie==1.4.1",
@@ -171,6 +170,9 @@ atlas = [
 # required-version.
 required-version = "==0.13.9"
 exclude-newer = "7 days"
+# Stress marks come from dictionaries, not from an NLP model. ukrainian-word-stress
+# declares stanza but needs it only for a stanza-mode Stressifier.
+exclude-dependencies = ["stanza"]
 # `uv sync` builds the whole environment; CI excludes packages by name.
 default-groups = ["ml", "dev"]
 

@@ -60,10 +60,9 @@ def test_builder_pending_list_bypasses_trie(form, synthetic_vesum, synthetic_sou
 
 
 @pytest.mark.parametrize("form", PENDING_FORMS)
-def test_site_annotator_leaves_pending_forms_unaccented(form, monkeypatch):
+def test_site_annotator_leaves_pending_forms_unaccented(form):
     from scripts.pipeline import stress_annotator
 
-    monkeypatch.setattr(stress_annotator, "_get_stressifier", lambda: pytest.fail("pending reached Stressifier"))
     for surface in (form, f"{form[0]}\u0301{form[1:]}"):
         annotated, _ = stress_annotator.annotate_stress(surface)
         assert annotated == form

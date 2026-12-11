@@ -62,7 +62,7 @@ class TestExtractStressedWords:
 
 @pytest.mark.slow
 class TestVerifyStressMarks:
-    """Integration tests — require ukrainian-word-stress + Stanza model."""
+    """Integration tests — require ukrainian-word-stress."""
 
     @pytest.fixture(autouse=True)
     def _check_stressifier(self):
