@@ -1917,6 +1917,12 @@ def _open_conn(db_path: Path, *, read_only: bool = False) -> sqlite3.Connection:
     # than silently returning empty rowsets — see §race-condition
     # comment on `_SQLITE_BUSY_TIMEOUT_MS` above.
     conn.execute(f"PRAGMA busy_timeout = {_SQLITE_BUSY_TIMEOUT_MS}")
+    if read_only:
+        try:
+            setattr(conn, _READER_CACHE_ATTR, {})
+            setattr(conn, _READER_CACHE_LOCK_ATTR, threading.Lock())
+        except AttributeError:
+            pass
     return conn
 
 
@@ -2001,46 +2007,20 @@ def _cached_reader() -> SQLiteConnection:
     return _conn
 
 
-def sources_db_identity() -> tuple[Any, ...] | None:
-    """Return a hashable cache key for the active Sources DB state, or None if unkeyable.
+_READER_CACHE_ATTR = "_sources_db_reader_cache"
+_READER_CACHE_LOCK_ATTR = "_sources_db_reader_cache_lock"
 
-    Keyed by the on-disk file identity (path, inode, size, mtime_ns) plus SQLite
-    connection change counters so generation swaps, replaced files, external
-    commits and uncommitted in-process writes all invalidate dependent caches.
-    In-memory databases return None and bypass caching.
+
+def reader_cache_version(conn: sqlite3.Connection) -> tuple[Any, ...] | None:
+    """Return a version key for a managed read-only *conn*, or None to bypass caching.
+
+    Only readers created by ``_open_conn(..., read_only=True)`` carry per-reader
+    cache slots. Supplied connections (plain ``sqlite3.Connection``,
+    ``using_connection()``, in-memory databases) have no reader cache attached
+    and bypass caching cleanly, avoiding ``id(conn)`` reuse hazards.
     """
-    try:
-        conn = _get_conn()
-    except FileNotFoundError:
-        return ("unavailable",)
-    except (sqlite3.Error, OSError):
+    if getattr(conn, _READER_CACHE_ATTR, None) is None:
         return None
-
-    db_path: Path | None = None
-    with _conn_lock:
-        if _conn_state is not None and _conn_state[0] is conn:
-            db_path = _conn_state[1]
-    if db_path is None:
-        pin = reader_pin()
-        if pin is not None and pin.generation is not None:
-            db_path = pin.generation
-    if db_path is None:
-        try:
-            row = conn.execute("PRAGMA database_list").fetchone()
-        except (sqlite3.Error, AttributeError, TypeError):
-            return None
-        raw_path = row[2] if row and len(row) > 2 else ""
-        if not raw_path:
-            return None
-        db_path = Path(raw_path)
-
-    file_identity: tuple[str, int, int, int] | tuple[str, None]
-    try:
-        stat = db_path.stat()
-        file_identity = (str(db_path), stat.st_ino, stat.st_size, stat.st_mtime_ns)
-    except OSError:
-        file_identity = (str(db_path), None)
-
     try:
         data_version_row = conn.execute("PRAGMA data_version").fetchone()
         schema_version_row = conn.execute("PRAGMA schema_version").fetchone()
@@ -2049,33 +2029,58 @@ def sources_db_identity() -> tuple[Any, ...] | None:
     data_version = data_version_row[0] if data_version_row is not None else None
     schema_version = schema_version_row[0] if schema_version_row is not None else None
     total_changes = getattr(conn, "total_changes", None)
-    return ("open", id(conn), file_identity, data_version, schema_version, total_changes)
+    return (data_version, schema_version, total_changes)
 
 
-def _read_ulif_stress_build() -> dict[str, Any]:
-    try:
-        conn = _get_conn()
-    except FileNotFoundError:
-        return {"state": "unavailable"}
+def reader_cache_get(conn: sqlite3.Connection, slot: str, key: tuple[Any, ...]) -> Any:
+    """Return the cached value on *conn* for *slot* if *key* matches, else None."""
+    cache = getattr(conn, _READER_CACHE_ATTR, None)
+    lock = getattr(conn, _READER_CACHE_LOCK_ATTR, None)
+    if cache is None or lock is None:
+        return None
+    with lock:
+        entry = cache.get(slot)
+        if entry is not None and entry[0] == key:
+            return entry[1]
+    return None
+
+
+def reader_cache_set(conn: sqlite3.Connection, slot: str, key: tuple[Any, ...], value: Any) -> None:
+    """Store *value* on *conn* under single-entry *slot* keyed by *key*."""
+    cache = getattr(conn, _READER_CACHE_ATTR, None)
+    lock = getattr(conn, _READER_CACHE_LOCK_ATTR, None)
+    if cache is None or lock is None:
+        return
+    with lock:
+        cache[slot] = (key, value)
+
+
+def _read_ulif_stress_build(conn: sqlite3.Connection) -> dict[str, Any]:
     if not _ulif_table_exists(conn, "ulif_forms_build") or not _ulif_table_exists(conn, "ulif_forms"):
         return {"state": "missing_table"}
     row = conn.execute("SELECT * FROM ulif_forms_build WHERE id = 1").fetchone()
     return dict(row) if row is not None else {"state": "unbuilt"}
 
 
-@functools.lru_cache(maxsize=4)
-def _ulif_stress_build_for_identity(identity: tuple[Any, ...]) -> dict[str, Any]:
-    if identity == ("unavailable",):
-        return {"state": "unavailable"}
-    return _read_ulif_stress_build()
+def _ulif_stress_build_on(conn: sqlite3.Connection) -> dict[str, Any]:
+    version = reader_cache_version(conn)
+    if version is not None:
+        cached = reader_cache_get(conn, "ulif_stress_build", version)
+        if cached is not None:
+            return dict(cached)
+    build = _read_ulif_stress_build(conn)
+    if version is not None and reader_cache_version(conn) == version:
+        reader_cache_set(conn, "ulif_stress_build", version, dict(build))
+    return build
 
 
 def ulif_stress_build() -> dict[str, Any]:
     """Read the forms build receipt; never initialize or migrate the source DB."""
-    identity = sources_db_identity()
-    if identity is not None:
-        return dict(_ulif_stress_build_for_identity(identity))
-    return _read_ulif_stress_build()
+    try:
+        conn = _get_conn()
+    except FileNotFoundError:
+        return {"state": "unavailable"}
+    return _ulif_stress_build_on(conn)
 
 
 _DEFAULT_ULIF_STRESS_BUILD = ulif_stress_build

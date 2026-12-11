@@ -11,8 +11,20 @@ import hashlib
 import json
 import re
 import sqlite3
-from functools import lru_cache
 from typing import Any
+
+
+def _dictionary_rows_from(conn: Any) -> list[dict] | None:
+    try:
+        return [
+            dict(row)
+            for row in conn.execute(
+                "SELECT id,word,normalized_word,dictionary_label,title,text,source_url "
+                "FROM slovnyk_me_entries WHERE dictionary_slug='orthoepy' ORDER BY id"
+            )
+        ]
+    except (sqlite3.Error, OSError):
+        return None
 
 
 def dictionary_rows() -> list[dict] | None:
@@ -20,15 +32,10 @@ def dictionary_rows() -> list[dict] | None:
     from scripts.wiki.sources_db import _get_conn
 
     try:
-        return [
-            dict(row)
-            for row in _get_conn().execute(
-                "SELECT id,word,normalized_word,dictionary_label,title,text,source_url "
-                "FROM slovnyk_me_entries WHERE dictionary_slug='orthoepy' ORDER BY id"
-            )
-        ]
+        conn = _get_conn()
     except (sqlite3.Error, OSError):
         return None
+    return _dictionary_rows_from(conn)
 
 
 _DEFAULT_DICTIONARY_ROWS = dictionary_rows
@@ -43,20 +50,36 @@ def _compute_source_info(rows: list[dict] | None) -> dict:
     }
 
 
-@lru_cache(maxsize=4)
-def _source_info_for_identity(sources_identity: tuple[Any, ...]) -> dict:
-    del sources_identity
-    return _compute_source_info(dictionary_rows())
+def _source_info_on(conn: Any) -> dict:
+    """Compute or return cached teaching source_info for bound *conn*.
+
+    Caches only successful reads so a transient SELECT failure returns degraded
+    metadata for the current call without poisoning *conn*'s cache.
+    """
+    from scripts.wiki.sources_db import reader_cache_get, reader_cache_set, reader_cache_version
+
+    version = reader_cache_version(conn)
+    if version is not None:
+        cached = reader_cache_get(conn, "teaching_source_info", version)
+        if cached is not None:
+            return dict(cached)
+    rows = _dictionary_rows_from(conn)
+    info = _compute_source_info(rows)
+    if rows is not None and version is not None and reader_cache_version(conn) == version:
+        reader_cache_set(conn, "teaching_source_info", version, dict(info))
+    return info
 
 
 def source_info() -> dict:
     """Hash the exact teaching-source corpus independently of ULIF and trie."""
     if dictionary_rows is _DEFAULT_DICTIONARY_ROWS:
-        from scripts.wiki.sources_db import sources_db_identity
+        from scripts.wiki.sources_db import _get_conn
 
-        identity = sources_db_identity()
-        if identity is not None:
-            return dict(_source_info_for_identity(identity))
+        try:
+            conn = _get_conn()
+        except (sqlite3.Error, OSError):
+            return _compute_source_info(None)
+        return _source_info_on(conn)
     return _compute_source_info(dictionary_rows())
 
 
