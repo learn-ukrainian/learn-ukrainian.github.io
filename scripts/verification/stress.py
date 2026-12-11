@@ -16,7 +16,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import sqlite3
+import threading
 import unicodedata
 from functools import lru_cache
 from pathlib import Path
@@ -83,27 +86,87 @@ def _stress_positions_in_marked_string(marked: str) -> tuple[str, list[int]]:
     return unstressed_nfc, indices
 
 
-@lru_cache(maxsize=1)
+_OverridesSignature = tuple[Path, int, int, int, int] | tuple[Path, None]
+_OverridesSnapshot = tuple[_OverridesSignature | None, dict[str, Any], dict[str, str]]
+_overrides_cache_lock = threading.Lock()
+_overrides_cache: tuple[_OverridesSignature, dict[str, Any], dict[str, str]] | None = None
+
+
+def _overrides_signature() -> _OverridesSignature:
+    path = STRESS_OVERRIDES_PATH
+    try:
+        stat = path.stat()
+    except OSError:
+        return (path, None)
+    return (path, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+
+
+def _snapshot_overrides_from_disk() -> tuple[_OverridesSignature, dict[str, Any], dict[str, str]]:
+    global _overrides_cache
+    signature = _overrides_signature()
+    with _overrides_cache_lock:
+        cached = _overrides_cache
+        if cached is not None and cached[0] == signature:
+            return cached
+    if signature[1] is None:
+        snapshot: tuple[_OverridesSignature, dict[str, Any], dict[str, str]] = (signature, {}, {})
+    else:
+        try:
+            with open(signature[0], encoding="utf-8") as fh:
+                fstat = os.fstat(fh.fileno())
+                actual_sig: _OverridesSignature = (
+                    signature[0],
+                    fstat.st_ino,
+                    fstat.st_size,
+                    fstat.st_mtime_ns,
+                    fstat.st_ctime_ns,
+                )
+                raw = yaml.safe_load(fh)
+        except FileNotFoundError:
+            snapshot = ((signature[0], None), {}, {})
+        else:
+            data = raw if isinstance(raw, dict) else {}
+            exact = {key: value for key, value in data.items() if isinstance(value, str)}
+            snapshot = (actual_sig, data, exact)
+    with _overrides_cache_lock:
+        _overrides_cache = snapshot
+    return snapshot
+
+
 def _load_override_data() -> dict[str, Any]:
-    if not STRESS_OVERRIDES_PATH.exists():
-        return {}
-    with open(STRESS_OVERRIDES_PATH, encoding="utf-8") as fh:
-        data = yaml.safe_load(fh)
-    return data if isinstance(data, dict) else {}
+    return _snapshot_overrides_from_disk()[1]
 
 
-@lru_cache(maxsize=1)
+_DEFAULT_LOAD_OVERRIDE_DATA = _load_override_data
+
+
 def _load_overrides() -> dict[str, str]:
+    if _load_override_data is _DEFAULT_LOAD_OVERRIDE_DATA:
+        return _snapshot_overrides_from_disk()[2]
     return {key: value for key, value in _load_override_data().items() if isinstance(value, str)}
 
 
-def _scoped_override_readings(form: str, analyses: list[dict]) -> list[dict[str, Any]]:
+_DEFAULT_LOAD_OVERRIDES = _load_overrides
+
+
+def _snapshot_overrides() -> _OverridesSnapshot:
+    if _load_override_data is _DEFAULT_LOAD_OVERRIDE_DATA:
+        return _snapshot_overrides_from_disk()
+    data = _load_override_data()
+    exact = {key: value for key, value in data.items() if isinstance(value, str)}
+    return (None, data, exact)
+
+
+def _scoped_override_readings(
+    form: str, analyses: list[dict], *, override_data: dict[str, Any] | None = None
+) -> list[dict[str, Any]]:
     """Override only positively attested lemma/POS/case analyses, retaining other readings."""
     from scripts.verification.ulif_stress import analysis_features
 
+    data = override_data if override_data is not None else _load_override_data()
     normalized = form.casefold().translate(str.maketrans("’ʼ", "''"))
     grouped: dict[tuple[int, ...], dict[str, Any]] = {}
-    for entry in _load_override_data().get("scoped_overrides", []):
+    for entry in data.get("scoped_overrides", []):
         if entry["form"] != normalized:
             continue
         required = set(entry["required_tags"])
@@ -126,10 +189,17 @@ def _scoped_override_readings(form: str, analyses: list[dict]) -> list[dict[str,
     return list(grouped.values())
 
 
+def _pending_stress_reason_from(word: str, override_data: dict[str, Any]) -> str | None:
+    pending = override_data.get("stress_pending", {})
+    return pending.get(word.translate(str.maketrans("’ʼ", "''"))) if isinstance(pending, dict) else None
+
+
 def pending_stress_reason(word: str) -> str | None:
     """Why an exact surface form must not use an unconfirmed trie reading."""
-    pending = _load_override_data().get("stress_pending", {})
-    return pending.get(word.translate(str.maketrans("’ʼ", "''"))) if isinstance(pending, dict) else None
+    return _pending_stress_reason_from(word, _load_override_data())
+
+
+_DEFAULT_PENDING_STRESS_REASON = pending_stress_reason
 
 
 @lru_cache(maxsize=1)
@@ -159,6 +229,9 @@ def _load_trie():
     return _load_trie_at(_trie_signature())
 
 
+_DEFAULT_LOAD_TRIE = _load_trie
+
+
 @lru_cache(maxsize=1)
 def _trie_digest_at(signature: tuple[Path, int, int, int]) -> str:
     digest = hashlib.sha256()
@@ -172,6 +245,9 @@ def _trie_digest() -> str:
     return _trie_digest_at(_trie_signature())
 
 
+_DEFAULT_TRIE_DIGEST = _trie_digest
+
+
 @lru_cache(maxsize=1)
 def _package_version() -> str:
     import importlib.metadata
@@ -179,29 +255,114 @@ def _package_version() -> str:
     return importlib.metadata.version("ukrainian-word-stress")
 
 
-def source_info() -> dict[str, Any]:
-    """Both authority digests; the combined digest invalidates all stress caches."""
-    from scripts.verification.teaching_stress import source_info as teaching_source_info
-    from scripts.wiki.sources_db import ulif_stress_build
+def _copy_source_info(info: dict[str, Any]) -> dict[str, Any]:
+    return {
+        **info,
+        "teaching": dict(info["teaching"]),
+        "ulif": {**info["ulif"], "build": dict(info["ulif"]["build"])},
+    }
 
-    build = ulif_stress_build()
-    teaching = teaching_source_info()
+
+def _compute_source_info(
+    *,
+    build: dict[str, Any],
+    teaching: dict[str, Any],
+    trie_digest: str,
+    overrides_data: dict[str, Any],
+    trie_entries: int | None = None,
+) -> dict[str, Any]:
     ulif_digest = hashlib.sha256(json.dumps(build, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-    trie_digest = _trie_digest()
     overrides_digest = hashlib.sha256(
-        json.dumps(_load_override_data(), ensure_ascii=False, sort_keys=True).encode()
+        json.dumps(overrides_data, ensure_ascii=False, sort_keys=True).encode()
     ).hexdigest()
     digest = hashlib.sha256(f"{ulif_digest}:{trie_digest}:{teaching['digest']}:{overrides_digest}".encode()).hexdigest()
     return {
         "dictionary": "ukrainian-word-stress (ULIF-derived)",
         "package_version": _package_version(),
-        "trie_entries": len(_load_trie()),
+        "trie_entries": len(_load_trie()) if trie_entries is None else trie_entries,
         "trie_digest": trie_digest,
         "teaching": teaching,
         "overrides_digest": overrides_digest,
         "ulif": {"dictionary": "ULIF ulif_forms (homonym_checked=1)", "build": build, "digest": ulif_digest},
         "digest": digest,
     }
+
+
+def _source_info_with_overrides(
+    *,
+    overrides_signature: _OverridesSignature | None = None,
+    overrides_data: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    from scripts.verification import teaching_stress
+    from scripts.wiki import sources_db
+
+    if overrides_data is None:
+        overrides_signature, overrides_data, _ = _snapshot_overrides()
+
+    use_default_sources = (
+        _trie_digest is _DEFAULT_TRIE_DIGEST
+        and _load_trie is _DEFAULT_LOAD_TRIE
+        and teaching_stress.using_default_source()
+        and sources_db.using_default_ulif_stress_build()
+    )
+    if use_default_sources:
+        try:
+            conn = sources_db._get_conn()
+        except FileNotFoundError:
+            trie_sig = _trie_signature()
+            return _compute_source_info(
+                build={"state": "unavailable"},
+                teaching=teaching_stress._compute_source_info(None),
+                trie_digest=_trie_digest_at(trie_sig),
+                overrides_data=overrides_data,
+                trie_entries=len(_load_trie_at(trie_sig)),
+            )
+        except (sqlite3.Error, OSError):
+            conn = None
+
+        if conn is not None:
+            version = sources_db.reader_cache_version(conn)
+            trie_sig = _trie_signature()
+            cache_key = (
+                (version, overrides_signature, trie_sig)
+                if (version is not None and overrides_signature is not None)
+                else None
+            )
+            if cache_key is not None:
+                cached = sources_db.reader_cache_get(conn, "stress_source_info", cache_key)
+                if cached is not None:
+                    return _copy_source_info(cached)
+            build = sources_db._ulif_stress_build_on(conn)
+            teaching = teaching_stress._source_info_on(conn)
+            info = _compute_source_info(
+                build=build,
+                teaching=teaching,
+                trie_digest=_trie_digest_at(trie_sig),
+                overrides_data=overrides_data,
+                trie_entries=len(_load_trie_at(trie_sig)),
+            )
+            if (
+                cache_key is not None
+                and teaching.get("available")
+                and sources_db.reader_cache_version(conn) == version
+            ):
+                sources_db.reader_cache_set(conn, "stress_source_info", cache_key, _copy_source_info(info))
+            return info
+
+    return _compute_source_info(
+        build=sources_db.ulif_stress_build(),
+        teaching=teaching_stress.source_info(),
+        trie_digest=_trie_digest(),
+        overrides_data=overrides_data,
+    )
+
+
+def source_info() -> dict[str, Any]:
+    """Both authority digests; the combined digest invalidates all stress caches."""
+    return _source_info_with_overrides()
+
+
+_DEFAULT_SOURCE_INFO = source_info
 
 
 def _trie_value(trie, word: str) -> bytes | None:
@@ -408,9 +569,47 @@ def verify_stress(
     """
     from scripts.verification.ulif_stress import analysis_features, compatible, select_analyses
     from scripts.verification.ulif_stress import readings as ulif_readings
+    from scripts.wiki.sources_db import one_generation
 
+    with one_generation():
+        override_snapshot = _snapshot_overrides()
+        return _verify_stress_pinned(
+            word,
+            pos=pos,
+            tags=tags,
+            lemma=lemma,
+            analysis_features=analysis_features,
+            compatible=compatible,
+            select_analyses=select_analyses,
+            ulif_readings=ulif_readings,
+            override_snapshot=override_snapshot,
+        )
+
+
+_DEFAULT_VERIFY_STRESS = verify_stress
+
+
+def _verify_stress_pinned(
+    word: str,
+    *,
+    pos: str | None,
+    tags: str | list[str] | None,
+    lemma: str | None,
+    analysis_features: Any,
+    compatible: Any,
+    select_analyses: Any,
+    ulif_readings: Any,
+    override_snapshot: _OverridesSnapshot,
+    precomputed_source: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    snapshot_sig, snapshot_data, snapshot_exact = override_snapshot
     lookup_key = _strip_stress(word).strip()
-    source = source_info()
+    if precomputed_source is not None:
+        source = precomputed_source
+    elif source_info is _DEFAULT_SOURCE_INFO:
+        source = _source_info_with_overrides(overrides_signature=snapshot_sig, overrides_data=snapshot_data)
+    else:
+        source = source_info()
     result = {
         "input": word,
         "lookup_key": lookup_key,
@@ -424,7 +623,8 @@ def verify_stress(
     if invalid is not None:
         result.update(status="invalid_input", error=invalid, stress_source=None)
         return result
-    override = _load_overrides().get(lookup_key.translate(str.maketrans("’ʼ", "''")))
+    exact_overrides = snapshot_exact if _load_overrides is _DEFAULT_LOAD_OVERRIDES else _load_overrides()
+    override = exact_overrides.get(lookup_key.translate(str.maketrans("’ʼ", "''")))
     if override:
         base, indices = _stress_positions_in_marked_string(override)
         if "’" in lookup_key or "ʼ" in lookup_key:
@@ -432,7 +632,11 @@ def verify_stress(
         matches = [_build_match(base, [i + 1 for i in indices], [], override_applied=True)]
         matches[0]["source"] = "override"
         result.update(stress_source="override", status="ok")
-    elif reason := pending_stress_reason(lookup_key):
+    elif reason := (
+        _pending_stress_reason_from(lookup_key, snapshot_data)
+        if pending_stress_reason is _DEFAULT_PENDING_STRESS_REASON
+        else pending_stress_reason(lookup_key)
+    ):
         result["reason"] = reason
         return result
     else:
@@ -448,7 +652,7 @@ def verify_stress(
         if vesum and not selected:
             result["reason"] = "no VESUM analysis matches supplied context"
             return result
-        matches = _scoped_override_readings(lookup_key, selected)
+        matches = _scoped_override_readings(lookup_key, selected, override_data=snapshot_data)
         remaining = [v for v in selected if not any(v in m["vesum_analyses"] for m in matches)]
         for match in ulif_readings(lookup_key, supplied=supplied, lemma=lemma, vesum=remaining):
             agreeing = next((m for m in matches if m["vowel_indices"] == match["vowel_indices"]), None)
@@ -588,25 +792,55 @@ def verify_stresses(
     if not isinstance(words, list) or not all(isinstance(word, str) for word in words):
         raise TypeError("words must be a list of strings")
 
+    from scripts.verification.ulif_stress import analysis_features, compatible, select_analyses
+    from scripts.verification.ulif_stress import readings as ulif_readings
+    from scripts.wiki.sources_db import one_generation
+
     submitted = len(words)
     batch = words[:STRESS_BATCH_CAP]
     records: list[dict[str, Any]] = []
     source: dict[str, Any] | None = None
-    for word in batch:
-        result = verify_stress(word, pos=pos, tags=tags, lemma=lemma)
+    with one_generation():
+        override_snapshot = _snapshot_overrides()
+        use_default_verify = verify_stress is _DEFAULT_VERIFY_STRESS
+        if use_default_verify:
+            source = (
+                _source_info_with_overrides(
+                    overrides_signature=override_snapshot[0],
+                    overrides_data=override_snapshot[1],
+                )
+                if source_info is _DEFAULT_SOURCE_INFO
+                else source_info()
+            )
+        for word in batch:
+            if use_default_verify:
+                result = _verify_stress_pinned(
+                    word,
+                    pos=pos,
+                    tags=tags,
+                    lemma=lemma,
+                    analysis_features=analysis_features,
+                    compatible=compatible,
+                    select_analyses=select_analyses,
+                    ulif_readings=ulif_readings,
+                    override_snapshot=override_snapshot,
+                    precomputed_source=source,
+                )
+            else:
+                result = verify_stress(word, pos=pos, tags=tags, lemma=lemma)
+                if source is None:
+                    source = result.get("source")
+            matches = result.get("matches") if isinstance(result.get("matches"), list) else []
+            records.append(
+                {
+                    "input": result.get("input", word),
+                    "status": result.get("status"),
+                    "source": result.get("stress_source"),
+                    "readings": [_compact_stress_reading(match) for match in matches if isinstance(match, dict)],
+                }
+            )
         if source is None:
-            source = result.get("source")
-        matches = result.get("matches") if isinstance(result.get("matches"), list) else []
-        records.append(
-            {
-                "input": result.get("input", word),
-                "status": result.get("status"),
-                "source": result.get("stress_source"),
-                "readings": [_compact_stress_reading(match) for match in matches if isinstance(match, dict)],
-            }
-        )
-    if source is None:
-        source = source_info()
+            source = source_info()
     payload: dict[str, Any] = {"words": records, "source": source}
     if submitted > STRESS_BATCH_CAP:
         payload["note"] = f"Note: received {submitted} words; processed the first {STRESS_BATCH_CAP} (hard cap)."
