@@ -86,7 +86,10 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
   - Binding targets: {{ act.targets | literal_json }}. Scored keys and word target_record values come from these records; unscored presentations use these words. Distractors and excluded words are not targets. An empty list has no word targets; focus cannot override this declaration.{% endif %}{% if act.options is defined %}
   - Binding options: {{ act.options | literal_json }}. Use only this closed pool for Cyrillic printed choices, preserving NFC and exact case; item subsets and permutations are allowed. Focus and recordings cannot expand the pool.{% endif %}{% if act.learner_reads is defined %}
   - Binding learner_reads: {{ act.learner_reads | literal_json }}. The learner reads only this declared pack print (the complete record for an id, or its selected words); teacher framing and focus cannot expand it.{% endif %}{% if act.item_kinds is defined %}
-  - Binding item order and records: {{ act.item_kinds | literal_json }}.{% endif %}
+  - Binding item order and records: {{ act.item_kinds | literal_json }}.
+  - Binding choice item count: {{ act.item_kinds | length }}. Write exactly {{ act.item_kinds | length }} choice item(s), one per declaration above.{% if act.item_kinds | selectattr("options_from", "in", ["beats", "syllable-numbers", "syllable-counts"]) | rejectattr("option_range", "defined") | list %}
+  - Computed numeric options without `option_range`: write one `option_why` entry per offered number. `beats` and `syllable-numbers` offer one number per vowel letter of the target form (`form_tags`, else the lemma); `syllable-counts` offers one more than that.{% endif %}{% endif %}{% if act.practice is defined %}
+  - Binding practice row count: {{ act.practice | length }}. Write exactly {{ act.practice | length }} `examples` entries, one per planned practice row, in row order.{% endif %}
 {% endfor %}
 {% endif %}
 

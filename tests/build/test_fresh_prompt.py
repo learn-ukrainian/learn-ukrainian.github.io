@@ -1183,6 +1183,28 @@ def test_structured_activity_constraints_render_even_when_empty(
     assert '"words": ["добрий день"]' in prompt
     assert "\\u" not in prompt.split("Binding options:", 1)[1].split("\n", 1)[0]
     assert "Binding learner_reads:" in prompt and "T-123" in prompt and "X-123" in prompt
+    assert "Binding practice row count:" not in prompt and "Binding choice item count:" not in prompt
+
+    # Plan-fixed counts the build checks the draft against must be stated to the writer (#13855).
+    numeric = {"kind": "feature", "options_from": "syllable-numbers", "target_record": "W-001"}
+    sample_plan_entry["activities"] += [
+        {"id": "a2", "type": "observe", "placement": "inline", "focus": "One row", "practice": [{}]},
+        {"id": "a3", "type": "observe", "placement": "workbook", "focus": "Rows", "practice": [{"guided": True}] * 5},
+        {"id": "a4", "type": "quiz", "placement": "workbook", "focus": "Beats", "item_kinds": [numeric] * 3},
+    ]
+
+    def activity_blocks():
+        prompt = render_recap_prompt(built_lessons=[], **common) if recap else render_lesson_prompt(**common)
+        section = prompt.split("### Activities", 1)[1].split("### Inventory", 1)[0]
+        return {block.split("`", 1)[0]: block for block in section.split("\n- `")[1:]}
+
+    blocks = activity_blocks()
+    assert "practice row count: 1." in blocks["a2"]
+    assert "practice row count: 5." in blocks["a3"]
+    assert "choice item count: 3." in blocks["a4"]
+    assert "`option_why`" in blocks["a4"]
+    numeric["option_range"] = 4
+    assert "`option_why`" not in activity_blocks()["a4"]
 
 
 def test_structured_citations_reach_the_writer_record_loader():
