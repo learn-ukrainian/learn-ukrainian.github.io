@@ -2,15 +2,17 @@
 """Fail-closed hidden-output audit for the Pages artifact (#11194).
 
 ``deploy-pages.yml`` emits ``.well-known/learn-ukrainian-deployment-<sha>.txt``
-(body: the deployed commit SHA plus a newline) so a public reader can prove which
-revision is live. ``actions/upload-pages-artifact`` drops every dot-named path
+so a public reader can prove which revision and attempt is live. Its body is the
+canonical JSON marker of atlas site split v10 §4.1 (``main_atlas_serving.parse_deployment_marker``:
+the commit SHA, run id and attempt, mode, served pin and tree identity) followed
+by one newline. ``actions/upload-pages-artifact`` drops every dot-named path
 unless ``include-hidden-files`` is ``true``, and with that input set it would
 publish *every* hidden path in the directory. This audit runs immediately before
 upload and allows exactly one hidden output:
 
 - ``<dist>/.well-known/`` — a real directory, not a symlink, whose only child is
 - ``learn-ukrainian-deployment-<sha>.txt`` — a regular, non-symlink file whose
-  bytes are exactly ``<sha>\\n``.
+  bytes are the canonical marker JSON for ``<sha>`` plus one newline.
 
 Any other dot-named file or directory at any depth fails the job before upload.
 The scan follows directory symlinks, as the action's ``tar --dereference`` does,
@@ -39,10 +41,17 @@ from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import NamedTuple
 
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from scripts.deploy.main_atlas_serving import MARKER_FILE_PREFIX, parse_deployment_marker
+
 WELL_KNOWN = ".well-known"
-DEPLOYMENT_MARKER_FILE_PREFIX = "learn-ukrainian-deployment-"
+DEPLOYMENT_MARKER_FILE_PREFIX = MARKER_FILE_PREFIX
 SHA_RE = re.compile(r"[0-9a-f]{40}")
 MAX_REPORTED_PATHS = 20
+# A canonical marker is a few hundred bytes; anything this long is refused.
+MAX_MARKER_BYTES = 4096
 
 
 class MarkerAuditError(Exception):
@@ -112,16 +121,20 @@ def _check_marker(dist: Path, sha: str) -> MarkerState:
             raise MarkerAuditError(f"{WELL_KNOWN}/{expected} is a symlink")
         if not stat.S_ISREG(marker_stat.st_mode):
             raise MarkerAuditError(f"{WELL_KNOWN}/{expected} is not a regular file")
-        body = f"{sha}\n".encode("ascii")
         # O_NONBLOCK: a FIFO swapped in after the type check must not hang the job.
         marker_fd = os.open(expected, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=well_known_fd)
         try:
             if _identity(os.fstat(marker_fd)) != _identity(marker_stat):
                 raise MarkerAuditError(f"{WELL_KNOWN}/{expected} changed during the audit")
-            if os.read(marker_fd, len(body) + 1) != body:
-                raise MarkerAuditError(f"{WELL_KNOWN}/{expected} body is not exactly the SHA followed by one newline")
+            body = os.read(marker_fd, MAX_MARKER_BYTES + 1)
         finally:
             os.close(marker_fd)
+        if len(body) > MAX_MARKER_BYTES:
+            raise MarkerAuditError(f"{WELL_KNOWN}/{expected} is longer than {MAX_MARKER_BYTES} bytes")
+        try:
+            parse_deployment_marker(body, sha=sha)
+        except ValueError as exc:
+            raise MarkerAuditError(f"{WELL_KNOWN}/{expected} is not the canonical marker: {exc}") from exc
     finally:
         os.close(well_known_fd)
     return MarkerState(root, _identity(well_known_stat), _identity(marker_stat))

@@ -8,7 +8,27 @@ on:
   # route for learner-content changes.
   push:
     branches: [main]
+  # Atlas site split v10 §4: `deploy` builds (and on main deploys) the head;
+  # `settle` re-binds and re-proves the live attempt run_id/run_attempt of a
+  # main run and writes its settlement record (§4.3 step 1). Off main, `deploy`
+  # is a proof-only build that never deploys (§1).
   workflow_dispatch:
+    inputs:
+      mode:
+        description: deploy (build and, on main, deploy) or settle (prove an earlier main attempt)
+        type: choice
+        default: deploy
+        options:
+          - deploy
+          - settle
+      run_id:
+        description: settle only, the run id of the main run to settle
+        type: string
+        default: ''
+      run_attempt:
+        description: settle only, that run's attempt number
+        type: string
+        default: ''
 
 # Workflow-level: least privilege. pages/id-token write stay on the deploy job
 # only (zizmor excessive-permissions / code-scanning #358 #359).
@@ -142,13 +162,16 @@ jobs:
   build:
     name: Build Pages artifact
     permissions:
-      contents: read
+      contents: read  # checkout and the served-pin file's history
+      actions: read  # attempt jobs of main's settlement records (atlas site split v10 §4.2)
+      deployments: read  # main's settled and github-pages deployments
     needs: auto-deploy-eligibility
     if: >-
-      !cancelled() && (github.event_name == 'workflow_dispatch' ||
+      !cancelled() && ((github.event_name == 'workflow_dispatch' && inputs.mode == 'deploy') ||
       (needs.auto-deploy-eligibility.result == 'success' && needs.auto-deploy-eligibility.outputs.deploy == 'true'))
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # The site build plus a remote transition's t3 wait (up to 30 minutes for atlas runs, §6.3).
+    timeout-minutes: 50
     defaults:
       run:
         working-directory: ./site
@@ -158,6 +181,10 @@ jobs:
         with:
           # Keep the checkout credential out of the workspace and its artifact.
           persist-credentials: false
+          # The served-pin rules read the file's history (base, C1 revert) and
+          # the file at refs/heads/main and at the L2 fallback SHA.
+          fetch-depth: 0
+          filter: blob:none
 
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -196,6 +223,32 @@ jobs:
           uv sync --locked --python "$(cat .python-version)" --only-group pages --no-install-package lu-machinery
           uv pip install --python .venv/bin/python --no-index --no-deps --require-hashes \
             --find-links "${MACHINERY_WHEELHOUSE}" -r "${MACHINERY_REQUIREMENT}"
+
+      # Atlas site split v10 §6.1–§6.4: decide main's Atlas serving mode and
+      # pin, and enforce the served-pin rules, before anything is built. A
+      # deployable build (refs/heads/main) reads the checkout's served pin only
+      # if it equals the one on refs/heads/main now (replay guard); a proof
+      # build reads the checkout. With ATLAS_FALLBACK_PIN_SHA set (L2) the
+      # build serves that SHA's pin locally and makes no Atlas request.
+      - name: Resolve Atlas serving mode
+        id: serving
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ATLAS_FALLBACK_PIN_SHA: ${{ vars.ATLAS_FALLBACK_PIN_SHA }}
+          ATLAS_TREE_ASSET_ID: ${{ vars.ATLAS_TREE_ASSET_ID }}
+          ATLAS_TREE_SHA256: ${{ vars.ATLAS_TREE_SHA256 }}
+          PLAN_PATH: ${{ runner.temp }}/atlas-serving-plan.json
+        run: |
+          set -euo pipefail
+          deployable=()
+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+            git fetch --no-tags --filter=blob:none origin +refs/heads/main:refs/remotes/origin/main
+            deployable=(--deployable --main-rev refs/remotes/origin/main)
+          fi
+          .venv/bin/python scripts/deploy/main_atlas_serving.py plan \
+            --head "$GITHUB_SHA" "${deployable[@]}" \
+            --plan-out "$PLAN_PATH" --github-output "$GITHUB_OUTPUT"
 
       - name: Restore Atlas lexicon manifest cache
         id: atlas-manifest-cache
@@ -249,18 +302,18 @@ jobs:
 
       - name: Restore pinned Atlas runtime archive
         id: atlas-runtime-cache
-        if: vars.ATLAS_TREE_SHA256 != '' && vars.ATLAS_TREE_ASSET_ID != ''
+        if: steps.serving.outputs.asset-sha256 != '' && steps.serving.outputs.asset-id != ''
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/atlas-runtime.zip
-          key: atlas-runtime-${{ vars.ATLAS_TREE_SHA256 }}
+          key: atlas-runtime-${{ steps.serving.outputs.asset-sha256 }}
 
       - name: Download pinned Atlas runtime archive on cache miss
-        if: vars.ATLAS_TREE_SHA256 != '' && vars.ATLAS_TREE_ASSET_ID != '' && steps.atlas-runtime-cache.outputs.cache-hit != 'true'
+        if: steps.serving.outputs.asset-sha256 != '' && steps.serving.outputs.asset-id != '' && steps.atlas-runtime-cache.outputs.cache-hit != 'true'
         working-directory: .
         env:
-          ATLAS_TREE_ASSET_ID: ${{ vars.ATLAS_TREE_ASSET_ID }}
-          ATLAS_TREE_SHA256: ${{ vars.ATLAS_TREE_SHA256 }}
+          ATLAS_TREE_ASSET_ID: ${{ steps.serving.outputs.asset-id }}
+          ATLAS_TREE_SHA256: ${{ steps.serving.outputs.asset-sha256 }}
           ARCHIVE_PATH: ${{ runner.temp }}/atlas-runtime.zip
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -276,8 +329,8 @@ jobs:
       - name: Prepare pinned Atlas search runtime
         working-directory: .
         env:
-          ATLAS_TREE_ASSET_ID: ${{ vars.ATLAS_TREE_ASSET_ID }}
-          ATLAS_TREE_SHA256: ${{ vars.ATLAS_TREE_SHA256 }}
+          ATLAS_TREE_ASSET_ID: ${{ steps.serving.outputs.asset-id }}
+          ATLAS_TREE_SHA256: ${{ steps.serving.outputs.asset-sha256 }}
           ATLAS_TREE_ARCHIVE_PATH: ${{ runner.temp }}/atlas-runtime.zip
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: >-
@@ -285,11 +338,11 @@ jobs:
           --dest "$RUNNER_TEMP/atlas-search-runtime"
 
       - name: Save pinned Atlas runtime archive
-        if: github.ref == 'refs/heads/main' && steps.atlas-runtime-cache.outputs.cache-hit != 'true'
+        if: github.ref == 'refs/heads/main' && steps.serving.outputs.asset-sha256 != '' && steps.atlas-runtime-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/atlas-runtime.zip
-          key: atlas-runtime-${{ vars.ATLAS_TREE_SHA256 }}
+          key: atlas-runtime-${{ steps.serving.outputs.asset-sha256 }}
 
       - name: Restore Atlas practice and teacher decks
         id: atlas-decks-cache
@@ -315,8 +368,10 @@ jobs:
       # Pronunciation audio stays a local Makefile target (gitignored); Pages CI must not invoke TTS.
       # #11194: PUBLIC_ATLAS_WORD_CARD_PREVIEW_CONTROLS is test-only and must be
       # absent here (Vite inlines it); the build refuses to start if it is set.
+      # PUBLIC_ATLAS_ASSET_BASE_URL is the serving mode's base (§3 U7).
       - name: Build Site
         env:
+          PUBLIC_ATLAS_ASSET_BASE_URL: ${{ steps.serving.outputs.base }}
           ATLAS_SEARCH_RUNTIME_TREE: ${{ runner.temp }}/atlas-search-runtime
           ATLAS_STATIC_ROUTES: 'a1'
           ATLAS_WORD_CARD_PREVIEW: '1'
@@ -355,25 +410,42 @@ jobs:
           --release-dir "$RELEASE_DIR"
           --inventory site/src/lib/lexicon/word-card-preview-route-inventory.json
 
-      - name: Emit immutable deployment marker
-        run: |
-          mkdir -p dist/.well-known
-          printf '%s\n' "$GITHUB_SHA" > "dist/.well-known/learn-ukrainian-deployment-${GITHUB_SHA}.txt"
-
-      # PR3 D1/R1/R7: vendor pinned atlas runtime tree into dist/atlas/ (same-origin).
-      # Public Pages preparation above requires the immutable pin. The vendor
-      # library still permits unpinned callers outside this recipe to skip.
+      # PR3 D1/R1/R7: vendor the serving mode's pinned atlas runtime tree
+      # (same-origin): bootstrap at the Atlas site base, local at main's own base,
+      # remote verified and measured but not installed (atlas site split v10 §2).
       # Pin is asset id + sha256 digest — never a mutable release tag name.
       # Runs AFTER build, BEFORE the size gate so the vendored tree counts.
       - name: Vendor Atlas runtime tree
         working-directory: .
         env:
-          ATLAS_TREE_ASSET_ID: ${{ vars.ATLAS_TREE_ASSET_ID }}
-          ATLAS_TREE_SHA256: ${{ vars.ATLAS_TREE_SHA256 }}
+          ATLAS_TREE_ASSET_ID: ${{ steps.serving.outputs.asset-id }}
+          ATLAS_TREE_SHA256: ${{ steps.serving.outputs.asset-sha256 }}
           ATLAS_TREE_METRICS_PATH: ${{ runner.temp }}/atlas-vendor-metrics.json
           ATLAS_TREE_ARCHIVE_PATH: ${{ runner.temp }}/atlas-runtime.zip
+          INSTALL_DIR: ${{ steps.serving.outputs.install-dir }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: .venv/bin/python scripts/deploy/vendor_atlas_tree.py site/dist
+        run: |
+          set -euo pipefail
+          if [[ -n "$INSTALL_DIR" ]]; then
+            .venv/bin/python scripts/deploy/vendor_atlas_tree.py site/dist --install-dir "$INSTALL_DIR"
+          else
+            .venv/bin/python scripts/deploy/vendor_atlas_tree.py site/dist --verify-only
+          fi
+
+      # §6.3: the vendored tree must be the served pin's tree_digest; a remote
+      # build checks r1-r2 (and t2-t4 on a transition) against atlas with A, the
+      # served tree's route set. Then the marker (§4.1) and /atlas-base.json.
+      - name: Check Atlas serving rules and emit the deployment identity
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAN_PATH: ${{ runner.temp }}/atlas-serving-plan.json
+          METRICS_PATH: ${{ runner.temp }}/atlas-vendor-metrics.json
+          ARCHIVE_PATH: ${{ runner.temp }}/atlas-runtime.zip
+        run: >-
+          .venv/bin/python scripts/deploy/main_atlas_serving.py emit site/dist
+          --plan "$PLAN_PATH" --metrics "$METRICS_PATH" --archive "$ARCHIVE_PATH"
+          --sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT"
 
       # #5274: fail-closed size gate (replaces advisory 70% warn-only). Runs after
       # build (+ optional atlas vendoring), before upload-pages-artifact — unknown
@@ -408,6 +480,8 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
+          # Attempt-specific (§4): deploy publishes exactly this attempt's artifact.
+          name: pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: './site/dist'
           # Explicit, never the action default: publishes the audited marker.
           include-hidden-files: true
@@ -433,3 +507,123 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # Atlas site split v10 §4: prove the live attempt R and record it. Runs after a
+  # successful deploy, or on a `settle` dispatch on main naming R (§4.3 step 1).
+  # Writing the settlement record is the last step; nothing after it can fail.
+  settle:
+    name: Settle Pages deployment
+    needs: deploy
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.mode == 'settle') || needs.deploy.result == 'success')
+    permissions:
+      contents: read  # checkout and served-pin.json at the deployed SHA
+      actions: read  # R's deploy job in the attempt jobs API
+      deployments: write  # the settlement record: one settled deployment and its status
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      result: ${{ steps.settle.outputs.result }}
+      run-id: ${{ steps.settle.outputs.run-id }}
+      run-attempt: ${{ steps.settle.outputs.run-attempt }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: '.python-version'
+
+      - name: Fetch the locked lu-machinery wheel
+        id: machinery-wheel
+        uses: ./.github/actions/python-ci-env
+        with:
+          machinery-wheel-only: 'true'
+          with-uv: 'true'
+
+      - name: Create Python venv
+        env:
+          MACHINERY_WHEELHOUSE: ${{ steps.machinery-wheel.outputs.machinery-wheelhouse }}
+          MACHINERY_REQUIREMENT: ${{ steps.machinery-wheel.outputs.machinery-requirement }}
+          UV_PROJECT_ENVIRONMENT: .venv
+          UV_PYTHON_DOWNLOADS: never
+        run: |
+          set -euo pipefail
+          # The same closure as the build (group pages): settle reuses the
+          # vendoring library to read pinned trees for the live checks.
+          uv sync --locked --python "$(cat .python-version)" --only-group pages --no-install-package lu-machinery
+          uv pip install --python .venv/bin/python --no-index --no-deps --require-hashes \
+            --find-links "${MACHINERY_WHEELHOUSE}" -r "${MACHINERY_REQUIREMENT}"
+
+      - name: Settle the attempt
+        id: settle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+          INPUT_RUN_ATTEMPT: ${{ inputs.run_attempt }}
+        run: |
+          set -euo pipefail
+          # A deploy dispatch settles its own attempt; only a settle dispatch names another one.
+          run_id="$GITHUB_RUN_ID"
+          run_attempt="$GITHUB_RUN_ATTEMPT"
+          if [[ "$EVENT_NAME" == workflow_dispatch && "$INPUT_MODE" == settle ]]; then
+            run_id="$INPUT_RUN_ID"
+            run_attempt="$INPUT_RUN_ATTEMPT"
+          fi
+          .venv/bin/python scripts/deploy/main_pages_settle.py \
+            --run-id "$run_id" --run-attempt "$run_attempt" \
+            --settle-run-id "$GITHUB_RUN_ID" --settle-run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --github-output "$GITHUB_OUTPUT"
+
+  # Monitor evidence only: no gate reads this job or its artifact (§4).
+  evidence:
+    name: Upload settlement evidence
+    needs: settle
+    if: ${{ !cancelled() && needs.settle.result != 'skipped' }}
+    permissions:
+      deployments: read  # read the written record and its statuses back
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Collect settle outputs and read the record back
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SETTLE_RESULT: ${{ needs.settle.outputs.result }}
+          SETTLE_JOB_RESULT: ${{ needs.settle.result }}
+          REPOSITORY: ${{ github.repository }}
+          EVIDENCE_DIR: ${{ runner.temp }}/settle-evidence
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE_DIR"
+          result="${SETTLE_RESULT:-}"
+          [[ -n "$result" ]] || result='{"outcome":"no_result"}'
+          jq --arg job "$SETTLE_JOB_RESULT" '. + {settle_job_result: $job}' <<< "$result" > "$EVIDENCE_DIR/settle.json"
+          record_id="$(jq -r '.record_deployment_id // empty' <<< "$result")"
+          if [[ "$record_id" =~ ^[0-9]+$ ]]; then
+            curl --fail --silent --show-error --retry 3 --connect-timeout 10 --max-time 30 \
+              --header "Authorization: Bearer ${GH_TOKEN}" \
+              --header 'X-GitHub-Api-Version: 2022-11-28' \
+              "https://api.github.com/repos/${REPOSITORY}/deployments/${record_id}" > "$EVIDENCE_DIR/record.json"
+            curl --fail --silent --show-error --retry 3 --connect-timeout 10 --max-time 30 \
+              --header "Authorization: Bearer ${GH_TOKEN}" \
+              --header 'X-GitHub-Api-Version: 2022-11-28' \
+              "https://api.github.com/repos/${REPOSITORY}/deployments/${record_id}/statuses" > "$EVIDENCE_DIR/record-statuses.json"
+          fi
+
+      - name: Upload settlement evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: settle-${{ needs.settle.outputs.run-id || github.run_id }}-${{ needs.settle.outputs.run-attempt || github.run_attempt }}
+          path: ${{ runner.temp }}/settle-evidence
+          if-no-files-found: error
+          retention-days: 90
