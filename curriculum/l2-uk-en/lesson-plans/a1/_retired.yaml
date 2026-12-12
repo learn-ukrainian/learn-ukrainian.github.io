@@ -39,3 +39,13 @@ routes:
   old_position: 3
 - slug: stress-and-melody
   old_position: 4
+- slug: special-signs
+  reactivated_by: dec-021
+  cut_map: D1
+- slug: stress-and-melody
+  reactivated_by: dec-021
+  cut_map: D1
+- slug: introduction-to-ukrainian
+  old_position: 1
+- slug: first-conversations
+  old_position: 6

@@ -1,0 +1,127 @@
+---
+title: "Say whose family member it is"
+description: ""
+sidebar:
+  order: 2
+  label: "02. Say whose family member it is"
+pipeline: v7
+build_status: draft
+evidence:
+  lesson_entry_sha256: "56b0ef3ecbb14e0ddb73d3b78cf8b4d5473275a88178929c141379f49db7ddcc"
+immersion: "a1-m04-06"
+job: "Use a fixed possessive caption with a familiar family label."
+prev: "/a1/my-family/1/"
+next: "/a1/my-family/3/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+Read who speaks, who listens and whose relative is described on each family-photo card.
+
+Nina shows Ivan a photo of her own parents. She points to her father and reads мій та́то (my dad). She points to her mother and reads моя́ ма́ма (my mom). The person speaking is describing her own relatives.
+
+Ivan looks at the same photo and speaks directly to Nina. He reads твій та́то (your dad) and твоя́ ма́ма (your mom). The people in the photo stay the same. Ivan uses the wording for your because he is speaking to Nina about her relatives.
+
+Nina now shows Ivan a photo of her own brother and sister. Nina says мій брат (my brother) and моя́ сестра́ (my sister). Ivan speaks directly to Nina and says твій брат (your brother) and твоя́ сестра́ (your sister). In these examples, the dad and brother captions use мій or твій. The mom and sister captions use моя́ or твоя́.
+
+Це мій син. “This is my son.” The speaker is pointing out their own child. дити́на means “child.” Play the caption if you want to hear it.
+
+<audio controls preload="none" src={"/audio/a1/my-family/oho-family-caption.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/oho-a1/"}>Audio: Anna Ohoiko, Oho! Ukrainian Grammar &amp; Workbook A1, Ukrainian Lessons</a>
+
+For optional practice with possessives, open Possessives (episode 7) under Videos on the Resources tab.
+
+| Card | Ім’я́ (speaker’s name) | Listener | Relative shown | Caption to read |
+| --- | --- | --- | --- | --- |
+| 1 | Nina | Ivan | Nina’s father | мій та́то |
+| 2 | Nina | Ivan | Nina’s mother | моя́ ма́ма |
+| 3 | Ivan | Nina | Nina’s father | твій та́то |
+| 4 | Ivan | Nina | Nina’s mother | твоя́ ма́ма |
+
+<Observe client:only='react' examples={JSON.parse(`["мій та́то", "моя́ ма́ма", "твій та́то", "твоя́ ма́ма"]`)} prompt={"In cards 3 and 4, Ivan is speaking to Nina about her relatives."} instruction={"Read the four numbered cards in the table just above. Start with Nina as the speaker. Point to her relative and read the complete caption. Then switch to Ivan as the speaker and read the caption he says to Nina. Use Check on the matching card number to compare each caption."} practice={JSON.parse(`[{"guided": true}, {"guided": true}, {"guided": true}, {"guided": true}]`)} />
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+<VocabCard client:only="react" words={JSON.parse(`[{"word":"мій","translation":"my","pos":"pronoun","forms":["мій","моя́"],"atlas_href":"/lexicon/мій/"},{"word":"твій","translation":"your","pos":"pronoun","forms":["твій","твоя́"],"atlas_href":"/lexicon/твій/"}]`)} />
+
+<FlashcardDeck client:only="react" cards={JSON.parse(`[{"front":"мій","back":"my"},{"front":"твій","back":"your"}]`)} />
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Nina shows Ivan a photo of her own brother. Complete her caption. ___ брат", "options": [{"text": "твій", "correct": false}, {"text": "мій", "correct": true}], "explanation": "мій брат. Nina is talking about her own brother.", "kind": "vocabulary", "option_why": ["The man would have to be Ivan’s brother for Nina to use this option.", "Nina calls him her own brother."], "options_from": "words", "optionWhy": ["The man would have to be Ivan’s brother for Nina to use this option.", "Nina calls him her own brother."]}, {"question": "Ivan speaks to Nina. The photo shows Nina’s father. Complete Ivan’s caption. ___ та́то", "options": [{"text": "твій", "correct": true}, {"text": "мій", "correct": false}], "explanation": "твій та́то. Ivan is talking directly to the person whose father is in the photo.", "kind": "vocabulary", "option_why": ["Nina is listening, and it is her father.", "Ivan would use this option for his own father."], "options_from": "words", "optionWhy": ["Nina is listening, and it is her father.", "Ivan would use this option for his own father."]}, {"question": "Nina speaks to Ivan. The photo shows Ivan’s brother. Complete Nina’s caption. ___ брат", "options": [{"text": "мій", "correct": false}, {"text": "твій", "correct": true}], "explanation": "твій брат. Nina is talking directly to Ivan about his brother.", "kind": "vocabulary", "option_why": ["Nina would use this option for her own brother.", "Ivan is listening, and it is his brother."], "options_from": "words", "optionWhy": ["Nina would use this option for her own brother.", "Ivan is listening, and it is his brother."]}, {"question": "Ivan speaks to Nina. The photo shows Ivan’s father. Complete Ivan’s caption. ___ та́то", "options": [{"text": "мій", "correct": true}, {"text": "твій", "correct": false}], "explanation": "мій та́то. Ivan is talking about his own father.", "kind": "vocabulary", "option_why": ["Ivan would use this option for Nina’s father.", "Ivan calls him his own father."], "options_from": "words", "optionWhy": ["Ivan would use this option for Nina’s father.", "Ivan calls him his own father."]}]`)} instruction={"Choose the first part of each caption. Read who is speaking, who is listening and whose relative is in the photo before you choose."} />
+
+<Translate client:only='react' questions={JSON.parse(`[{"source": "Ivan speaks to Nina about a photo of Nina’s mother. The old caption says моя́ ма́ма.", "answer": "твоя́ ма́ма", "explanation": "Nina is listening, and the photo shows her mother. The caption speaks directly to Nina."}, {"source": "Nina speaks to Ivan about a photo of her own father. The old caption says твій та́то.", "answer": "мій та́то", "explanation": "Nina is speaking about her own father. The caption describes her relative."}]`)} instruction={"Rewrite each complete caption so it fits the named speaker. Use the printed relationship to decide which first word belongs in the caption. Type the ordinary Ukrainian spelling. The marks in the comparison show which part of the word to emphasise."} />
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Большакова, «Українська мова та читання», 2 клас, ч. 1, 2019, с. 92**
+- 📚 **Літвінова, «Українська мова», 6 клас, 2023, с. 259**
+
+**📺 Videos:**
+- 📺 [Possessives (episode 7)](https://www.ukrainianlessons.com/episode7/) — Anna Ohoiko, Ukrainian Lessons
+
+**🎧 Audio:**
+- 🎧 <a href={"/audio/a1/my-family/oho-family-caption.mp3"}>це (this), мій (my), син (son)</a> — <a href={"https://www.ukrainianlessons.com/oho-a1/"}>Audio: Anna Ohoiko, Oho! Ukrainian Grammar &amp; Workbook A1, Ukrainian Lessons</a>
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />

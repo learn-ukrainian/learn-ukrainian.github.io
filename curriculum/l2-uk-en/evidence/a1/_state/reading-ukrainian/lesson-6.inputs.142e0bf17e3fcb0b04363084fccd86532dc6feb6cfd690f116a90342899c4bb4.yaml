@@ -1,0 +1,1738 @@
+lesson: 6
+lesson_slice: 1
+lessons_lock:
+  entry:
+    entry_sha256: 48a3a3b05476432971f723697d3f1202c56b1552834652730a1958c070f83aa5
+    n: 6
+    records:
+    - id: T-010
+      sha256: 43c7c75d6c05d5c9fe6fb6212ae26cfeefb691fff249a03868d7e453f78fe1d1
+    - id: T-102
+      sha256: fd2bd5cb25a6e6efbaf5d2471ce5c02924d9b3f5d7da1ed3247ff29ff897aa16
+    - id: V-465
+      sha256: 55c4d4c7217e5cd787f83c1d2ffed07929656369410a11c62e5a32d124a343d3
+    - id: V-466
+      sha256: 06a8323f8cc5774d28e79f736be04b131c90007789b6505efe6a2aa40256bcfc
+    - id: V-467
+      sha256: e505b9a23f6aaec7e27b533ff9249cf3b5b92d5793e9da73ced9672556487f5e
+    - id: V-477
+      sha256: 7044b7196f604dd296c469ae67869f512c3f8f54da2262738b7bb527302343f1
+    - id: V-481
+      sha256: 10afdf3e771c85401b9d26fbc5c5966b1606dd5a884d451b15d437882457e889
+    - id: V-482
+      sha256: b75e5c75cfcb65945043712e828ccfed92508eaeb425888d3bb443fb60e68fa9
+    - id: V-484
+      sha256: 647a3bcfe35a4c98ae039cdf93a58206e0a32972e5b6ee5f28723d37aa043f60
+    - id: V-485
+      sha256: 2b61cea30660db1324d5cdacb9f16f4591fee840d81422e307f6178f412e2649
+    - id: V-486
+      sha256: 5e6177ec0f20387d167be229e13288ac41c2fc458041fba58864714ed88429fa
+    - id: V-487
+      sha256: 1230e968c96c065cf9fb02be5f4512b1e04225e62b053e306d428f8af6eaa049
+    - id: V-509
+      sha256: 4b565a5b1b809edcd754254213ef2ace4ee3b216ccd4af5aae2088102a79a195
+    - id: V-510
+      sha256: 6e370e10c3fde658c510fc950d13cae3f313436186b99df728acc3149299b21a
+    - id: V-511
+      sha256: ecc228ba34c101795378e9a7db448f7d5f2007a726cef0150a48ef10615cdc65
+    - id: W-110
+      sha256: 2b45f0be689b623b3aa563063cf64097a17870956f22870511328144f026da62
+    - id: W-130
+      sha256: 254615f0741c90cc546aceae54314acff34f5b1e139dacaa16e606d23277f871
+    - id: W-204
+      sha256: 1732188891f5fddb47743fa93370171a0320478e96b4210f299ec7bfbbfb5996
+    - id: W-207
+      sha256: dee6bbf61b6218d9a50d85419bf02e63b4fb763aaa4762f253836c6d0638bc6c
+    - id: W-221
+      sha256: 02753619149875ca4c504c41499211632eda117bad525fa07b43131123ab62ce
+    - id: W-239
+      sha256: 3d15680057d5a6e6baceb0e5897baa450bf62f4aad3739d9aaa767c461de1bbb
+    - id: W-257
+      sha256: 94c68202243292695fe52838331d9c99484a416ce7c9c74c4ff5b871afa220f3
+  path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lessons.lock.yaml
+level: a1
+pack:
+  lock: curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml
+  records:
+    T-010:
+      id: T-010
+      quote: 'Ч ч Бачу Ч, ч (че). Чую [ч].
+
+        с о н е ч к о ч о р н и
+
+        п о р і ч к и
+
+        *
+
+        і
+
+        Ч
+
+        а
+
+        о
+
+        у
+
+        и
+
+        і
+
+        ча
+
+        чо
+
+        чу
+
+        чи
+
+        чі
+
+        а
+
+        о
+
+        у
+
+        и
+
+        і
+
+        [ – • – | – • | = • ]
+
+        Ч
+
+        ач
+
+        оч
+
+        уч
+
+        ич
+
+        іч
+
+        чо
+
+        ча че
+
+        боти
+
+        чо
+
+        ловік че твер'
+      sha256: 2e497e5dc1a309ddda91f2c48284d37dceee91e98100943a817995412978ce1b
+      source:
+        author: zaharijchuk
+        chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0011
+        file: 1-klas-bukvar-zaharijchuk-2025-2
+        grade: '1'
+        kind: textbook
+        page: 14
+        row_sha256: 7bc713956e456d8d52b93139aa826fda9deb7f3f980226517581d39f033bfe4d
+        section_id: 13073
+      supports: 'Primer part 2 printed page 12: Ч sound, CV rows and decodable plural чоботи in the word-building row.'
+    T-102:
+      id: T-102
+      quote: 'Мовні звуки: голосні та приголосні
+
+        Вимов перший звук у словах — назвах предметів.
+
+        Який це звук? Голосний звук позначаємо так: [•].
+
+        [ • ] [ • ]
+
+        Вимов перший звук у словах — назвах предме-
+
+        тів. Який це звук? Приголосний звук позначає-
+
+        мо так: [–].
+
+        [ – ] [ – ] [ – ]
+
+        [ – ]
+
+        Вимов голосні звуки в словах — назвах предме-
+
+        тів.
+
+        Вимов приголосні звуки в словах — назвах
+
+        предметів.
+
+        Який у тебе сьогодні настрій? Вибери.'
+      sha256: ce6ced60129acbab50e73f9e4852775b8874d16ce765ddd090e547834fbd159a
+      source:
+        author: zaharijchuk
+        chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0012
+        file: 1-klas-bukvar-zaharijchuk-2025-1
+        grade: '1'
+        kind: textbook
+        page: 15
+        row_sha256: 08b94515e5a3c8c8eb7f716c0e4c7002803687a510c51e45e516145108792741
+        section_id: 12963
+      supports: Begin with hearing and saying a sound, then connect it with its visible letter; adapt the operation to adult
+        communication.
+    V-465:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-alphabet/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-465
+      models:
+        letters:
+        - Ч
+        segment: null
+        words: []
+      url: /audio/a1/reading-ukrainian/letter-ch.mp3
+      use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/28_ch_chai.mp3. Full-file
+        SHA-256 d737cb87cdd3943e79bb4948f24a90f08951717b8c0bd86fc8e11d1cfa727e8a. Publisher page credit Anna Ohoiko.
+    V-466:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-alphabet/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-466
+      models:
+        letters:
+        - Ш
+        segment: null
+        words: []
+      url: /audio/a1/reading-ukrainian/letter-sh.mp3
+      use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/29_sh_shapka.mp3.
+        Full-file SHA-256 913010d96de86a7929abf78980ec1da357ddd1275797a7a431e46b60d7855c87. Publisher page credit Anna Ohoiko.
+    V-467:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-alphabet/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-467
+      models:
+        letters:
+        - Щ
+        segment: null
+        words: []
+      url: /audio/a1/reading-ukrainian/letter-shch.mp3
+      use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/30_sch_schitka.mp3.
+        Full-file SHA-256 502cc1a99918af4d027fd1406df825a266061a5ae4d026f99a22aef2bff04fce. Publisher page credit Anna Ohoiko.
+    V-477:
+      audio_source:
+        author: Ukrainian Lessons team
+        url: https://www.ukrainianlessons.com/vocabulary-family/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-477
+      models:
+        letters: []
+        segment: 0–1.590563
+        words:
+        - W-239
+      url: /audio/a1/reading-ukrainian/word-brother.mp3
+      use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/7_brat.mp3. Full-file
+        SHA-256 3497c23b92a65f6f677b397a88fecff15a5015c932b26c7fc5d230b4c4b22151. Publisher page credit Ukrainian Lessons
+        team.
+    V-481:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-food/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-481
+      models:
+        letters: []
+        segment: 0–0.628980
+        words:
+        - W-110
+      url: /audio/a1/reading-ukrainian/word-bread.mp3
+      use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/22_khlib.mp3. Full-file
+        SHA-256 4906a45dde46eff99e231130256252e44e8152c7efd24b6b694ebbef4f409ba1. Publisher page credit Anna Ohoiko.
+    V-482:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-language/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-482
+      models:
+        letters: []
+        segment: 0–0.998118
+        words:
+        - W-207
+      url: /audio/a1/reading-ukrainian/word-phone.mp3
+      use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/44_telefon.mp3. Full-file
+        SHA-256 f3dcdf39536e6ce05482e8cba2610b48fbfe7ba15f52dd61572bda657f5fc8c9. Publisher page credit Anna Ohoiko.
+    V-484:
+      audio_source:
+        author: Milana Sribniak
+        url: https://www.ukrainianlessons.com/winter-holiday-vocabulary/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-484
+      models:
+        letters: []
+        segment: 0–1.815805
+        words:
+        - W-204
+      url: /audio/a1/reading-ukrainian/word-book.mp3
+      use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2026/12/%D0%9A%D0%BD%D0%B8%D0%B6%D0%BA%D0%B0.mp3.
+        Full-file SHA-256 1051e3e286af8adcb5e19f1bdb930ef7d57aa88edc3bad4dcedd65e7fdef6023. Publisher page credit Milana Sribniak.
+    V-485:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-education/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-485
+      models:
+        letters: []
+        segment: 0–0.770181
+        words:
+        - W-221
+      url: /audio/a1/reading-ukrainian/word-pen.mp3
+      use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/55_ruchka.mp3. Full-file
+        SHA-256 0b2d20e8ff38bb67646b378bb53b8a5de95d5bd313d00df95b50d2493c84f34d. Publisher page credit Anna Ohoiko.
+    V-486:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-education/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-486
+      models:
+        letters: []
+        segment: 0–0.843537
+        words:
+        - W-257
+      url: /audio/a1/reading-ukrainian/word-board.mp3
+      use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/63_doshka.mp3. Full-file
+        SHA-256 65aa08b2a6a49daee5c7f175b59302667d0bbb88236c81e914584604142b7bb1. Publisher page credit Anna Ohoiko.
+    V-487:
+      audio_source:
+        author: Ukrainian Lessons team
+        url: https://www.ukrainianlessons.com/vocabulary-spring/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-487
+      models:
+        letters: []
+        segment: 0–1.369969
+        words:
+        - W-130
+      url: /audio/a1/reading-ukrainian/word-rain.mp3
+      use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2017/01/9_doshch.mp3. Full-file
+        SHA-256 60ac4d3365b560f485983f366c035f2f9b6a9e61d002231c539b5c3f8575fbf8. Publisher page credit Ukrainian Lessons
+        team.
+    V-509:
+      channel: Anna Ohoiko · Ukrainian Lessons
+      checked:
+        content_type: application/json
+        date: '2026-12-09'
+        final_url: https://www.youtube.com/watch?v=UsJkbdsY2RA
+        http_status: 200
+      id: V-509
+      models:
+        letters:
+        - Ч
+        segment: null
+        words: []
+      title: 'Ukrainian Alphabet: How to pronounce Ч in Ukrainian'
+      url: https://www.youtube.com/watch?v=UsJkbdsY2RA
+      use: Optional pronunciation model for Ч ч.
+    V-510:
+      channel: Anna Ohoiko · Ukrainian Lessons
+      checked:
+        content_type: application/json
+        date: '2026-12-09'
+        final_url: https://www.youtube.com/watch?v=1D-6MIw3OXY
+        http_status: 200
+      id: V-510
+      models:
+        letters:
+        - Ш
+        segment: null
+        words: []
+      title: 'Ukrainian Alphabet: How to pronounce Ш in Ukrainian'
+      url: https://www.youtube.com/watch?v=1D-6MIw3OXY
+      use: Optional pronunciation model for Ш ш.
+    V-511:
+      channel: Anna Ohoiko · Ukrainian Lessons
+      checked:
+        content_type: application/json
+        date: '2026-12-09'
+        final_url: https://www.youtube.com/watch?v=QmBLieIuf6Q
+        http_status: 200
+      id: V-511
+      models:
+        letters:
+        - Щ
+        segment: null
+        words: []
+      title: 'Ukrainian Alphabet: How to pronounce Щ in Ukrainian'
+      url: https://www.youtube.com/watch?v=QmBLieIuf6Q
+      use: Optional pronunciation model for Щ щ.
+plan:
+  entry:
+    activities:
+    - focus: Try each sound immediately after its clip. Trace the matching capital and small shape.
+      id: a1
+      learner_reads: []
+      placement: inline
+      targets: []
+      type: observe
+    - focus: Read the two worked labels. Cover each model and try it aloud before the larger drill.
+      id: a0
+      learner_reads: []
+      placement: inline
+      targets:
+      - W-221
+      - W-257
+      type: observe
+    - focus: For the three optional word clips, try matching each to the printed pen, board or rain label, then open Check.
+        Use the final two optional clips to match a letter to its printed shape. Each row is guided.
+      id: a2
+      learner_reads: []
+      placement: workbook
+      practice:
+      - guided: true
+        host:
+          kind: video
+          ref: V-486
+      - guided: true
+        host:
+          kind: video
+          ref: V-487
+      - guided: true
+        host:
+          kind: video
+          ref: V-485
+      - guided: true
+        host:
+          kind: video
+          ref: V-466
+      - guided: true
+        host:
+          kind: video
+          ref: V-465
+      targets:
+      - W-257
+      - W-130
+      - W-221
+      type: observe
+    - focus: Put the letters of the pen and board labels in order. Supply the English meaning and give the same support as
+        the worked reading example. Check the letter sequence after the learner completes each label.
+      id: a3
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-221
+      - W-257
+      type: anagram
+    - focus: Show one capital and small pair. Use the printed clues to write the capital and small forms of Щ, Ч and Ш, in
+        that row order. Open Check to compare both shapes in each pair. The three letter-name recordings are optional. Then
+        show the familiar brother and bread labels, one per row with its meaning. Cover each printed word after reading it,
+        write it and use Check to compare the spelling. Offer both whole-word recordings as optional spelling cues.
+      id: a4
+      learner_reads: []
+      placement: workbook
+      practice:
+      - guided: true
+        host:
+          kind: video
+          ref: V-467
+      - guided: true
+        host:
+          kind: video
+          ref: V-465
+      - guided: true
+        host:
+          kind: video
+          ref: V-466
+      - guided: true
+        host:
+          kind: video
+          ref: V-477
+      - guided: true
+        host:
+          kind: video
+          ref: V-481
+      targets:
+      - W-239
+      - W-110
+      type: observe
+    - focus: Use the same three printed letter choices Ч, Ш and Щ in each item. Show the pen and board labels with their middle
+        consonant missing and the rain label with its final consonant missing, each with a picture or meaning. Choose a letter
+        and read the complete label in Check. Keep the question and its key entirely in print.
+      id: a5
+      item_kinds:
+      - kind: letter
+        option_records:
+        - Ш
+        - Щ
+        - Ч
+        options_from: letters
+        target_record: V-465
+      - kind: letter
+        option_records:
+        - Щ
+        - Ш
+        - Ч
+        options_from: letters
+        target_record: V-466
+      - kind: letter
+        option_records:
+        - Щ
+        - Ч
+        - Ш
+        options_from: letters
+        target_record: V-467
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-221
+      - W-257
+      - W-130
+      type: quiz
+    consolidation:
+    - a2
+    - a3
+    - a4
+    - a5
+    inventory:
+      grammar: []
+      phonetics:
+        letters:
+        - Ч
+        - Ш
+        - Щ
+        sounds: []
+      vocabulary:
+        core: []
+        incidental:
+        - evidence: W-239
+          lemma: брат
+        - evidence: W-110
+          lemma: хліб
+        - evidence: W-207
+          lemma: телефон
+        - evidence: W-204
+          lemma: книжка
+        - evidence: W-221
+          lemma: ручка
+        - evidence: W-257
+          lemma: дошка
+        - evidence: W-130
+          lemma: дощ
+        recycled: []
+    job: Read three short labels and choose the correct letter inside or at the end of each label.
+    kind: teach
+    n: 6
+    practice:
+      patterns: []
+      stress: []
+      vocabulary: core
+    rationale: Compare the written shapes of Ш and Щ and hear them in their own examples. Show which sound or letter changes
+      inside the board label and at the end of the rain label.
+    slug: hear-ch-sh-shch
+    steps:
+    - evidence:
+      - T-010
+      - T-102
+      - V-465
+      - V-466
+      - V-467
+      - V-509
+      - V-510
+      - V-511
+      id: s1
+      introduces:
+        grammar: []
+        letters:
+        - Ч
+        - Ш
+        - Щ
+        vocabulary: []
+      kind: teach
+      needs: []
+      practice:
+      - a1
+      teach: Read each of the three capital and small letter pairs and trace them. Play the credited letter models as optional
+        examples. Use the next step to read the full pen, board and rain labels. Offer Anna Ohoiko’s optional pronunciation
+        link beside each new printed letter. Keep these videos out of every exercise and score.
+      uses:
+        grammar: []
+        vocabulary: []
+    - evidence:
+      - V-485
+      - V-486
+      - V-487
+      - V-482
+      - V-484
+      - V-481
+      - V-477
+      id: s2
+      introduces:
+        grammar: []
+        letters: []
+        vocabulary: []
+      kind: teach
+      needs: []
+      practice:
+      - a0
+      teach: Play the whole-word models and display only words the learner can now decode. Make one worked blend with the
+        first new label. Give the learner a supported read-aloud attempt, then connect it to spelling from audio. Keep the
+        English meaning beside each new reading example. Work one contrast inside the words and another at the end of the
+        printed rain label. Point to the exact Ч in the pen label, Ш in the board label and Щ at the end of the rain label
+        before the print-only repair.
+      uses:
+        grammar: []
+        vocabulary: []
+    title: Read a pen, board and rain label
+    videos:
+    - evidence: V-465
+      use: Provide the recorded sound or word model beside its first exercise.
+    - evidence: V-466
+      use: Provide the recorded sound or word model beside its first exercise.
+    - evidence: V-467
+      use: Provide the recorded sound or word model beside its first exercise.
+    - evidence: V-485
+      use: Provide the recorded sound or word model beside its first exercise.
+    - evidence: V-486
+      use: Provide the recorded sound or word model beside its first exercise.
+    - evidence: V-487
+      use: Provide the recorded sound or word model beside its first exercise.
+    - evidence: V-482
+      use: Provide the recorded sound or word model beside its first exercise.
+    - evidence: V-484
+      use: Provide the recorded sound or word model beside its first exercise.
+    - evidence: V-481
+      use: Supply the spelling cue in its numbered notebook row.
+    - evidence: V-477
+      use: Supply the spelling cue in its numbered notebook row.
+    - evidence: V-509
+      use: Optional link beside Ч ч. Anna Ohoiko models its pronunciation.
+    - evidence: V-510
+      use: Optional link beside Ш ш. Anna Ohoiko models its pronunciation.
+    - evidence: V-511
+      use: Optional link beside Щ щ. Anna Ohoiko models its pronunciation.
+  has_next: true
+  index: 5
+  module:
+    arc_ref:
+      level: a1
+      position: 2
+    level: a1
+    slug: reading-ukrainian
+  path: curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml
+slug: reading-ukrainian
+words:
+  lock: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/_words.yaml
+  records:
+    W-110:
+      cefr:
+        level: A1
+        row_id: 355
+        row_sha256: 084f8cdbf07962fde0c6eaeb90b0f105955449c66886751e22945efefff881ed
+        source: puls
+      entry:
+        entry_id: 412841
+        source: vesum
+      forms:
+      - form: хлібові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: хлі́бові
+        tags: noun:inanim:m:v_dav
+      - form: хлібу
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: хлі́бу
+        tags: noun:inanim:m:v_dav
+      - form: хлібе
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: хлі́бе
+        tags: noun:inanim:m:v_kly
+      - form: хлібові
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: хлі́бові
+        tags: noun:inanim:m:v_mis
+      - form: хлібу
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: хлі́бу
+        tags: noun:inanim:m:v_mis
+      - form: хлібі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: хлі́бі
+        tags: noun:inanim:m:v_mis
+      - form: хліб
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: хліб
+        tags: noun:inanim:m:v_naz
+      - form: хлібом
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: хлі́бом
+        tags: noun:inanim:m:v_oru
+      - form: хліба
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: хлі́ба
+        tags: noun:inanim:m:v_rod
+      - form: хліб
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: хліб
+        tags: noun:inanim:m:v_zna
+      - form: хлібам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: хліба́м
+        tags: noun:inanim:p:v_dav
+      - form: хліби
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: хліби́
+        tags: noun:inanim:p:v_kly
+      - form: хлібах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: хліба́х
+        tags: noun:inanim:p:v_mis
+      - form: хліба
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: хліба́
+        tags: noun:inanim:p:v_naz
+      - form: хліби
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: хліби́
+        tags: noun:inanim:p:v_naz
+      - form: хлібами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: хліба́ми
+        tags: noun:inanim:p:v_oru
+      - form: хлібів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: хлібі́в
+        tags: noun:inanim:p:v_rod
+      - form: хліба
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: хліба́
+        tags: noun:inanim:p:v_zna
+      - form: хліби
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: хліби́
+        tags: noun:inanim:p:v_zna
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-110
+        locator: p204 Словничок#515
+        method: ohoiko_reference
+      gloss_en: bread
+      gloss_ref:
+        id: 1805
+        row_sha256: 5d4ee6287d32a40cbd6c88e4fcc6a4e289f60e8309b86988718ac849eb452883
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-110
+      lemma: хліб
+      note: Decodable Х word on primer part 2 printed page 20.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif: pending
+    W-130:
+      cefr:
+        level: A1
+        row_id: 4595
+        row_sha256: a582b1ad0f41d51e564b4fa76da8a9b8e9e500601e49c278e16c6b758066f4ca
+        source: puls
+      entry:
+        entry_id: 104727
+        source: vesum
+      forms:
+      - form: дощеві
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: доще́ві
+        tags: noun:inanim:m:v_dav
+      - form: дощу
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: дощу́
+        tags: noun:inanim:m:v_dav
+      - form: дощу
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: до́щу
+        tags: noun:inanim:m:v_kly
+      - form: дощеві
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: доще́ві
+        tags: noun:inanim:m:v_mis
+      - form: дощу
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: дощу́
+        tags: noun:inanim:m:v_mis
+      - form: дощі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: дощі́
+        tags: noun:inanim:m:v_mis
+      - form: дощ
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: дощ
+        tags: noun:inanim:m:v_naz
+      - form: дощем
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: доще́м
+        tags: noun:inanim:m:v_oru
+      - form: дощу
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: дощу́
+        tags: noun:inanim:m:v_rod
+      - form: дощ
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: дощ
+        tags: noun:inanim:m:v_zna
+      - form: дощам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: доща́м
+        tags: noun:inanim:p:v_dav
+      - form: дощі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: дощі́
+        tags: noun:inanim:p:v_kly
+      - form: дощах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: доща́х
+        tags: noun:inanim:p:v_mis
+      - form: дощі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: дощі́
+        tags: noun:inanim:p:v_naz
+      - form: дощами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: доща́ми
+        tags: noun:inanim:p:v_oru
+      - form: дощів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: дощі́в
+        tags: noun:inanim:p:v_rod
+      - form: дощі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: дощі́
+        tags: noun:inanim:p:v_zna
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-130
+        locator: p202 Словничок#251
+        method: ohoiko_reference
+      gloss_en: rain
+      gloss_ref:
+        id: 3919
+        row_sha256: 6720366ad7f22ce914026726805f602fa405e0a79bd7595aebc64b1f56872f80
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-130
+      lemma: дощ
+      note: T-007 final Щ word.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - дощ
+        - 1
+        row_sha256: 54f9158a6011ed2cf40217493ec22c46d247e53b38063b0faff48f636892c1e5
+        source: ulif
+    W-204:
+      cefr:
+        level: A1
+        row_id: 3764
+        row_sha256: f90ffb8616df8c0479156c56b9253e96e02319f6fa7df08b87ec1c2c4990689d
+        source: puls
+      entry:
+        entry_id: 168709
+        source: vesum
+      forms:
+      - form: книжці
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кни́жці
+        tags: noun:inanim:f:v_dav
+      - form: книжко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кни́жко
+        tags: noun:inanim:f:v_kly
+      - form: книжці
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кни́жці
+        tags: noun:inanim:f:v_mis
+      - form: книжка
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кни́жка
+        tags: noun:inanim:f:v_naz
+      - form: книжкою
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кни́жкою
+        tags: noun:inanim:f:v_oru
+      - form: книжки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кни́жки
+        tags: noun:inanim:f:v_rod
+      - form: книжку
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кни́жку
+        tags: noun:inanim:f:v_zna
+      - form: книжкам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: книжка́м
+        tags: noun:inanim:p:v_dav
+      - form: книжки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: книжки́
+        tags: noun:inanim:p:v_kly
+      - form: книжках
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: книжка́х
+        tags: noun:inanim:p:v_mis
+      - form: книжки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: книжки́
+        tags: noun:inanim:p:v_naz
+      - form: книжками
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: книжка́ми
+        tags: noun:inanim:p:v_oru
+      - form: книжок
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: книжо́к
+        tags: noun:inanim:p:v_rod
+      - form: книжки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: книжки́
+        tags: noun:inanim:p:v_zna
+      gloss_en: book
+      gloss_ref:
+        id: 622
+        row_sha256: 21362b116f32ca0dc144a9a8c7e6b5e71572edf98929f47b546e5736809b7a76
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-204
+      lemma: книжка
+      meaning: book
+      note: 'Pilot #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - кни́жка
+        - 1
+        row_sha256: f3746cc1135ff0903378f24b0869d9746d77bd2237ab50d11868d34b83905db7
+        source: ulif
+    W-207:
+      cefr:
+        level: A1
+        row_id: 717
+        row_sha256: 1172eeba24fea51c0b879d337ba6a4a7c550d39f4d0f21f067ca26f582753193
+        source: puls
+      entry:
+        entry_id: 383748
+        source: vesum
+      forms:
+      - form: телефонові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: телефо́нові
+        tags: noun:inanim:m:v_dav
+      - form: телефону
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: телефо́ну
+        tags: noun:inanim:m:v_dav
+      - form: телефоне
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: телефо́не
+        tags: noun:inanim:m:v_kly
+      - form: телефонові
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: телефо́нові
+        tags: noun:inanim:m:v_mis
+      - form: телефону
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: телефо́ну
+        tags: noun:inanim:m:v_mis
+      - form: телефоні
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: телефо́ні
+        tags: noun:inanim:m:v_mis
+      - form: телефон
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: телефо́н
+        tags: noun:inanim:m:v_naz
+      - form: телефоном
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: телефо́ном
+        tags: noun:inanim:m:v_oru
+      - form: телефона
+        learner: true
+        markers: []
+        stress_source: pending
+        tags: noun:inanim:m:v_rod
+      - form: телефону
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: телефо́ну
+        tags: noun:inanim:m:v_rod
+      - form: телефон
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: телефо́н
+        tags: noun:inanim:m:v_zna
+      - form: телефона
+        learner: true
+        markers: []
+        stress_source: pending
+        tags: noun:inanim:m:v_zna:var
+      - form: телефонам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: телефо́нам
+        tags: noun:inanim:p:v_dav
+      - form: телефони
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: телефо́ни
+        tags: noun:inanim:p:v_kly
+      - form: телефонах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: телефо́нах
+        tags: noun:inanim:p:v_mis
+      - form: телефони
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: телефо́ни
+        tags: noun:inanim:p:v_naz
+      - form: телефонами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: телефо́нами
+        tags: noun:inanim:p:v_oru
+      - form: телефонів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: телефо́нів
+        tags: noun:inanim:p:v_rod
+      - form: телефони
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: телефо́ни
+        tags: noun:inanim:p:v_zna
+      gloss_en: telephone
+      gloss_ref:
+        id: 2099
+        row_sha256: 329c6be9a5ada083bfd63a92a1672e6798d1062c4f997868e3dc83357ff8ab0a
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-207
+      lemma: телефон
+      meaning: telephone
+      note: Public gloss re-derived from Sources dmklinger_uk_en row 2099; see pilot-r6-public-provenance.yaml.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - телефо́н
+        - 1
+        row_sha256: daf887179a1f17caf7d1251e96903243b88c42fc59b9e9282cce64b493142a21
+        source: ulif
+    W-221:
+      cefr:
+        level: A1
+        row_id: 1336
+        row_sha256: f0ebd1950dbd42238dd416d3516c4171822471409fa880b8fb5eafb41096566c
+        source: puls
+      entry:
+        entry_id: 348397
+        source: vesum
+      forms:
+      - form: ручці
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ру́чці
+        tags: noun:inanim:f:v_dav
+      - form: ручко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ру́чко
+        tags: noun:inanim:f:v_kly
+      - form: ручці
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ру́чці
+        tags: noun:inanim:f:v_mis
+      - form: ручка
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ру́чка
+        tags: noun:inanim:f:v_naz
+      - form: ручкою
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ру́чкою
+        tags: noun:inanim:f:v_oru
+      - form: ручки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ру́чки
+        tags: noun:inanim:f:v_rod
+      - form: ручку
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ру́чку
+        tags: noun:inanim:f:v_zna
+      - form: ручкам
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Case=Dat
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ру́чкам
+          unstressed_form: ручкам
+          vesum: &id001
+            lemma: ручка
+            pos: noun
+            tags: noun:inanim:p:v_dav
+          vowel_index: 1
+          vowel_indices:
+          - 1
+        - override_applied: false
+          required_tags:
+          - Case=Dat
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ру́чка́м
+          unstressed_form: ручкам
+          vesum: *id001
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 4
+        stress_source: pending
+        tags: noun:inanim:p:v_dav
+        unresolvable_by_tags: true
+      - form: ручки
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Case=Voc
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ру́чки
+          unstressed_form: ручки
+          vesum: &id002
+            lemma: ручка
+            pos: noun
+            tags: noun:inanim:p:v_kly
+          vowel_index: 1
+          vowel_indices:
+          - 1
+        - override_applied: false
+          required_tags:
+          - Case=Voc
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ру́чки́
+          unstressed_form: ручки
+          vesum: *id002
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 4
+        stress_source: pending
+        tags: noun:inanim:p:v_kly
+        unresolvable_by_tags: true
+      - form: ручках
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Case=Loc
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ру́чках
+          unstressed_form: ручках
+          vesum: &id003
+            lemma: ручка
+            pos: noun
+            tags: noun:inanim:p:v_mis
+          vowel_index: 1
+          vowel_indices:
+          - 1
+        - override_applied: false
+          required_tags:
+          - Case=Loc
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ру́чка́х
+          unstressed_form: ручках
+          vesum: *id003
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 4
+        stress_source: pending
+        tags: noun:inanim:p:v_mis
+        unresolvable_by_tags: true
+      - form: ручки
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Case=Nom
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ру́чки
+          unstressed_form: ручки
+          vesum: &id004
+            lemma: ручка
+            pos: noun
+            tags: noun:inanim:p:v_naz
+          vowel_index: 1
+          vowel_indices:
+          - 1
+        - override_applied: false
+          required_tags:
+          - Case=Nom
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ру́чки́
+          unstressed_form: ручки
+          vesum: *id004
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 4
+        stress_source: pending
+        tags: noun:inanim:p:v_naz
+        unresolvable_by_tags: true
+      - form: ручками
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Case=Ins
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ру́чками
+          unstressed_form: ручками
+          vesum: &id005
+            lemma: ручка
+            pos: noun
+            tags: noun:inanim:p:v_oru
+          vowel_index: 1
+          vowel_indices:
+          - 1
+        - override_applied: false
+          required_tags:
+          - Case=Ins
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ру́чка́ми
+          unstressed_form: ручками
+          vesum: *id005
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 4
+        stress_source: pending
+        tags: noun:inanim:p:v_oru
+        unresolvable_by_tags: true
+      - form: ручок
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Case=Gen
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ру́чок
+          unstressed_form: ручок
+          vesum: &id006
+            lemma: ручка
+            pos: noun
+            tags: noun:inanim:p:v_rod
+          vowel_index: 1
+          vowel_indices:
+          - 1
+        - override_applied: false
+          required_tags:
+          - Case=Gen
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ру́чо́к
+          unstressed_form: ручок
+          vesum: *id006
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:inanim:p:v_rod
+        unresolvable_by_tags: true
+      - form: ручки
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Case=Acc
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ру́чки
+          unstressed_form: ручки
+          vesum: &id007
+            lemma: ручка
+            pos: noun
+            tags: noun:inanim:p:v_zna
+          vowel_index: 1
+          vowel_indices:
+          - 1
+        - override_applied: false
+          required_tags:
+          - Case=Acc
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ру́чки́
+          unstressed_form: ручки
+          vesum: *id007
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 4
+        stress_source: pending
+        tags: noun:inanim:p:v_zna
+        unresolvable_by_tags: true
+      gloss_en: pen
+      gloss_ref:
+        id: 6366
+        row_sha256: 45cd04fe76f49fc1b4e48ed1e2a92b15d43f0d71caf862db1f9de6b696dd0b2e
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-221
+      lemma: ручка
+      meaning: pen
+      note: 'Pilot #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif: pending
+    W-239:
+      cefr:
+        level: A1
+        row_id: 5658
+        row_sha256: 6d49917ccc636e182b1c4affd9f022ac2a33a6bcf01fde2fe22e1f81786875c1
+        source: puls
+      entry:
+        entry_id: 29314
+        source: vesum
+      forms:
+      - form: братові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: бра́тові
+        tags: noun:anim:m:v_dav
+      - form: брату
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: бра́ту
+        tags: noun:anim:m:v_dav
+      - form: брате
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: бра́те
+        tags: noun:anim:m:v_kly
+      - form: братові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: бра́тові
+        tags: noun:anim:m:v_mis
+      - form: брату
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: бра́ту
+        tags: noun:anim:m:v_mis
+      - form: браті
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: бра́ті
+        tags: noun:anim:m:v_mis
+      - form: брат
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: брат
+        tags: noun:anim:m:v_naz
+      - form: братом
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: бра́том
+        tags: noun:anim:m:v_oru
+      - form: брата
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: бра́та
+        tags: noun:anim:m:v_rod
+      - form: брата
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: бра́та
+        tags: noun:anim:m:v_zna
+      - form: братам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: брата́м
+        tags: noun:anim:p:v_dav
+      - form: брати
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: брати́
+        tags: noun:anim:p:v_kly
+      - form: братах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: брата́х
+        tags: noun:anim:p:v_mis
+      - form: брати
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: брати́
+        tags: noun:anim:p:v_naz
+      - form: братами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: брата́ми
+        tags: noun:anim:p:v_oru
+      - form: братів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: браті́в
+        tags: noun:anim:p:v_rod
+      - form: братів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: браті́в
+        tags: noun:anim:p:v_zna
+      - form: брати
+        learner: true
+        markers: []
+        stress_source: pending
+        tags: noun:anim:p:v_zna:rare
+      gloss_en: brother
+      gloss_ref:
+        id: 1591
+        row_sha256: d51ba3afd454d046dd9b6290b5893b6628a7466e5c19cf9e2bf42000c4cd75df
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-239
+      lemma: брат
+      meaning: brother
+      note: 'Pilot #8425 arc r6 position 4; VESUM analysis and ULIF local-copy evidence checked through Sources.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - брат
+        - 1
+        row_sha256: 70754b2155cda0f417c527d10fde1c865af99f482c3c626842ebf38b9f850878
+        source: ulif
+    W-257:
+      cefr:
+        level: A1
+        row_id: 4596
+        row_sha256: ee85ce9cbbd9fce088d9956a2b98702bb56611b6af3f2072cf2b6c97ea45bbe4
+        source: puls
+      entry:
+        entry_id: 104629
+        source: vesum
+      forms:
+      - form: дошці
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: до́шці
+        tags: noun:inanim:f:v_dav
+      - form: дошко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: до́шко
+        tags: noun:inanim:f:v_kly
+      - form: дошці
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: до́шці
+        tags: noun:inanim:f:v_mis
+      - form: дошка
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: до́шка
+        tags: noun:inanim:f:v_naz
+      - form: дошкою
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: до́шкою
+        tags: noun:inanim:f:v_oru
+      - form: дошки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: до́шки
+        tags: noun:inanim:f:v_rod
+      - form: дошку
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: до́шку
+        tags: noun:inanim:f:v_zna
+      - form: дошкам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: до́шкам
+        tags: noun:inanim:p:v_dav
+      - form: дошки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: до́шки
+        tags: noun:inanim:p:v_kly
+      - form: дошках
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: до́шках
+        tags: noun:inanim:p:v_mis
+      - form: дошки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: до́шки
+        tags: noun:inanim:p:v_naz
+      - form: дошками
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: до́шками
+        tags: noun:inanim:p:v_oru
+      - form: дощок
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: до́щок
+        tags: noun:inanim:p:v_rod
+      - form: дошок
+        learner: false
+        markers:
+        - marker: subst
+          marker_class: nonstandard
+          origin: tag
+        stress_source: pending
+        tags: noun:inanim:p:v_rod:subst
+      - form: дошки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: до́шки
+        tags: noun:inanim:p:v_zna
+      gloss_en: board
+      gloss_ref:
+        id: 3901
+        row_sha256: cf47bb6b68c437318312af0c160a3a651e9ca39870edcfe69540ecc1784c5dae
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-257
+      lemma: дошка
+      meaning: board
+      note: 'Pilot #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - до́шка
+        - 2
+        row_sha256: 4bf417eca814a9761eb1705d2011911553970dd817daf73478774c8a2018da72
+        source: ulif

@@ -1,0 +1,129 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-redesign-p6-contract1
+  attempt_id: a1-redesign-p6-v3
+  manifest_sha256: f884bc55297f679f14cae2ee2e8e1a2a9ea5f11d11381f93d96b5b4f8bd00ce8
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "709b910e22f183ca6d6f87971515462fd27efce42944c46a3a3b707318a80e80"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-2
+  - F-3
+  - F-4
+  evidence_fit: clean
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark:
+  - F-1
+  - F-5
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 3
+    step: s2
+    quote: Show a new set of named classmates with two photos.
+  dimension: ulp_style_benchmark
+  severity: MINOR
+  claim: Every family task in all three lessons uses supplied photo cards of other
+    people (Nina, Ivan, and new named classmates). No step asks learners to caption
+    their own family or a person they choose. The ULP lesson 7 model (search_text
+    chunk ulp-1-00-lesson-notes_l0007_w002) has the speaker present her own family
+    with whole captions before the photo question. The reviewed cut map (P6-D4) also
+    asks learners to supply a person of their choice. The recap could keep the supplied-fact
+    reply and add one caption about a relative the learner chooses, using only мій/моя
+    and the labels already taught.
+  evidence:
+    receipt: rr-9e17644f50ef60b2bb0a
+  expected: 'Іванка: Це — моя́ ма́ма Ivanka: This is my mother,'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 3
+    step: s2
+    quote: Use the same sibling question about the other photo after giving the reply
+  dimension: recap
+  severity: MINOR
+  claim: In the recap, the return-question turn copies the prompt word for word. When
+    the asker uses твоя about the listener's photo, the question asked back is the
+    identical string (Це твоя сестра?), so this turn involves no Ukrainian processing.
+    Only the reply (твоя→моя or Ні) and the father caption need a real choice. The
+    recap also repeats L3 workbook a3, which already asks for the same answer-and-ask-back
+    pair. It brings back nothing from L1's child, son and daughter labels. A different
+    relative in the return question, or one L1 label in the caption, would make each
+    turn a real retrieval. This finding also touches the activities_taught_only check,
+    but no untaught item is involved.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-9e17644f50ef60b2bb0a
+      outcome: hits_but_no_support
+- id: F-3
+  status: active
+  locations:
+  - lesson: 3
+    activity: a2
+    quote: Use one positive reply naming a brother, one naming a sister and one short
+      no when the
+  dimension: activity
+  severity: MINOR
+  claim: The three-item match-up can be solved by surface string matching without
+    looking at the pictures. Learners can pair the брат question with the брат answer
+    and the сестра question with the сестра answer, which leaves Ні for the third
+    item. With three items the last match is forced anyway. The pictured relationship
+    should decide the answer, for example with both a yes and a no item for the same
+    question, or with options that share the noun.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-f2f6fde1f51bb6837b41
+      outcome: hits_but_no_support
+- id: F-4
+  status: active
+  locations:
+  - lesson: 2
+    activity: a3
+    quote: Two new photo cards carry captions from the wrong viewpoint.
+  dimension: activity
+  severity: MINOR
+  claim: L2 a3 asks learners to rewrite captions that use the wrong viewpoint. That
+    is a find-and-fix operation, one of R-19's model types, but the plan types it
+    as translate. If the writer follows the declared type, it may produce English-to-Ukrainian
+    items and lose the error-spotting step the focus describes. Typing it as find-and-fix
+    would also add a fifth operation to the module's rotation.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-f2f6fde1f51bb6837b41
+      outcome: hits_but_no_support
+- id: F-5
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: Read the other labels from print.
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'Four of L1''s new core words (сім''я, дитина, син, донька) have no audio
+    model and are read from print only. сім''я has final stress (verify_stress: сім''я́),
+    which a decoding learner is likely to misplace. In L2 the only audio is the optional
+    son caption, so the eight whole possessive captions are never heard. The ULP pattern
+    and the A1 audio rule (D5) open lessons on audible Ukrainian. Optional episode
+    6 (V-351) is not tied to these labels. The pack should either source credited
+    clips for these labels and captions or record the owner decision on other audio.'
+  evidence:
+    receipt: rr-b7650faa288e31a44460
+  expected: 'сім''я — ok: сім''я́'

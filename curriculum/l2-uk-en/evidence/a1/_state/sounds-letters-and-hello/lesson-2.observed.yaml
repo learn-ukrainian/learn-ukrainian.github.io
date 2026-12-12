@@ -1,0 +1,25 @@
+lesson:
+  level: a1
+  n: 2
+  slug: sounds-letters-and-hello
+observed_schema: 1
+records:
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 1
+    tags: base
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 1
+      vpravy: 2
+    tags: noun:anim:f:v_naz
+  id: W-081
+  role: drilled
+untaught_forms:
+  count: 0
+  forms: []
+  share: 0.0

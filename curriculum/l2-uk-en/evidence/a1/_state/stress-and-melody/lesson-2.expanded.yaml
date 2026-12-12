@@ -1,0 +1,620 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 2
+  slug: stress-and-melody
+units:
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Look at a portrait with a partner. The first speaker asks “Is this Marina?” The second speaker answers “Yes, this
+    is Marina.” Marina is the person’s name. Listen for the first word of the recorded answer. It means “yes”. Listen to the
+    end of each line and echo it. Now read two lines about a father. Say the period line as an identification, then try the
+    question ending for the line that checks who is in the portrait. The label '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: мама
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' means “mother.” Use that label when you meet a different portrait in the Activities tab.'
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Question. Listen for how the speaker ends the check.
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Answer. Echo the end of the identification.
+- activity: null
+  block: bilingual_3_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Це тато.
+- activity: null
+  block: bilingual_3_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Це тато?
+- activity: null
+  block: bilingual_en_3_0
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: This is dad.
+- activity: null
+  block: bilingual_en_3_1
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: Is this dad?
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'Greet a friend with '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Привіт!
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' and ask '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Як справи?
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' (“How are you?”). Hear the three turns below and echo the last one. Compare '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Дуже добре!
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' with '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Дуже добре.
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' The exclamation mark fits a warm, emphatic reply. For an unfamiliar adult, try '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Добрий день!
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' Read '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Доброго ранку!
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' on a morning card and '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Добрий вечір!
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' on an evening card. Use '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: До побачення!
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' as you leave. To learn the adult’s name, ask '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Як вас звати?
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' Start your reply with '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Мене звати...
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' and add your name aloud.'
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Listen to the daytime greeting for an adult.
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Optional listening for the peer check-in.
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Optional listening for greetings and farewells.
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s3
+  tab: urok
+  text: An order label is enough to check what arrived. Look at the marked vowel. For your written question, use the earlier
+    question about the father as a model. Keep its opening word, swap in the drink label and end with a question mark. Think
+    about who will hear your greeting. After you write, use the three criteria below to check your own lines.
+- activity: null
+  block: recap_context_en
+  item: null
+  role: instruction
+  step: s3
+  tab: urok
+  text: At a cafe, a server you have never met brings an unlabelled drink. Your order card reads молоко.
+- activity: null
+  block: recap_instruction_en
+  item: null
+  role: instruction
+  step: s3
+  tab: urok
+  text: Read the order label and point to the vowel carrying the printed mark. Write a greeting for the unfamiliar server.
+    Then ask in writing whether the drink is the one on your card. Use the whole pointing pattern and its written question
+    mark. Check both written lines.
+- activity: null
+  block: recap_response_mode
+  item: null
+  role: instruction
+  step: s3
+  tab: urok
+  text: 'Response: written'
+- activity: null
+  block: recap_criterion_0
+  item: null
+  role: instruction
+  step: s3
+  tab: urok
+  text: You identify the mark on the last vowel of the order label.
+- activity: null
+  block: recap_criterion_1
+  item: null
+  role: instruction
+  step: s3
+  tab: urok
+  text: The greeting addresses an unfamiliar adult.
+- activity: null
+  block: recap_criterion_2
+  item: null
+  role: instruction
+  step: s3
+  tab: urok
+  text: The second line asks whether the drink is milk and ends with a question mark.
+- activity: null
+  block: recap_print_0
+  item: null
+  role: record_print
+  step: s3
+  tab: urok
+  text: молоко
+- activity: null
+  block: recap_attribution_0
+  item: null
+  role: vesum_exempt
+  step: s3
+  tab: urok
+  text: Захарійчук, «Українська мова. Буквар», 1 клас, ч. 2, 2025, с. 72
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Use the two father lines above. Start with the one that tells who is in the portrait. Point to its last mark. Then
+    point to the last mark of the line that checks whether the person in the portrait is the father. Check each line after
+    you point.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Which final mark tells you that the speaker is asking?
+- activity: a1
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Це тато.
+- activity: a1
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Це тато?
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Match each full line to what its speaker does. Use the person and the last mark.
+- activity: a2
+  block: pair_why_0
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The period closes the identification.
+- activity: a2
+  block: pair_why_1
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The question mark shows that the speaker checks.
+- activity: a2
+  block: pair_why_2
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The period closes the identification.
+- activity: a2
+  block: pair_why_3
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The question mark shows that the speaker checks.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Write both complete portrait lines. Find the mother label on the Lesson tab and follow the pattern in the two father
+    lines. Use Check to compare your spelling and final mark.
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: You want to check whether the person in the new photo is the mother. Write the question.
+- activity: a3
+  block: answer
+  item: 0
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Це мама?
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The question mark shows that you are checking.
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Your partner asks about the same picture. Identify the mother.
+- activity: a3
+  block: answer
+  item: 1
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Це мама.
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The period completes the identification.
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: Try saying the greeting, the check-in, and the warm answer in that order. Play any clip to hear the speaker. Use Check
+    on rows 2 and 3 to compare the marks on the question and the warm answer.
+- activity: a4
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Which mark closes the warm answer?
+- activity: a4
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Привіт!
+- activity: a4
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Як справи?
+- activity: a4
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Дуже добре!
+- activity: a5
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Put the three written turns in order for two friends.
+- activity: a5
+  block: explanation
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The greeting opens the exchange. The question invites the warm answer.
+- activity: a6
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Write the lines for the two cards. In the name reply, add your own name aloud after the opening.
+- activity: a6
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: At reception, ask an unfamiliar adult their name.
+- activity: a6
+  block: answer
+  item: 0
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Як вас звати?
+- activity: a6
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Use the formal question and finish with a question mark.
+- activity: a6
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: The adult asks your name in return. Write the two opening words, followed by three periods to show where your name
+    goes.
+- activity: a6
+  block: answer
+  item: 1
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Мене звати...
+- activity: a6
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This opening tells the listener that your name comes next.
+- activity: a6
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: On a separate card, write a warm farewell to the adult who helped you.
+- activity: a6
+  block: answer
+  item: 2
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: До побачення!
+- activity: a6
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Use the farewell and the exclamation mark to close the exchange warmly.
+- activity: null
+  block: res_T-104
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Заболотний, «Українська мова», 5 клас, 2022, с. 163
+- activity: null
+  block: res_T-105
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Заболотний, «Українська мова», 5 клас, 2022, с. 165
+- activity: null
+  block: res_T-106
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Захарійчук, «Українська мова. Буквар», 1 клас, ч. 2, 2025, с. 72
+- activity: null
+  block: res_V-404
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: це (this)
+- activity: null
+  block: res_V-405
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: це (this)
+- activity: null
+  block: res_V-409
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: привіт (hi)
+- activity: null
+  block: res_V-410
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: How are you?
+- activity: null
+  block: res_V-411
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Very well
+- activity: null
+  block: res_V-412
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Добрий день! (hello)
+- activity: null
+  block: res_V-406
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-407
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons

@@ -1,0 +1,49 @@
+blocked_by: []
+diff: null
+digest_generator_version: '4'
+inputs:
+  activity_data: []
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
+  gate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-2.gates.yaml
+    sha256: 1362419798192fcfc6127d72fbbeef395c9242638f2e7196c60c939896aab78b
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-2.learner-state.yaml
+    sha256: a1e476a31dc1bdb198d68fd095c704297c8a204d446f11e0b37dea26d7666fd6
+  lesson:
+    path: site/src/content/docs/a1/my-family/2.mdx
+    sha256: bd2d3e53e96b992f7d7ca12d8d9d6573f23492feeb2b22f2cb4f56fa7fa5b2aa
+  provenance:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-2.provenance.yaml
+    sha256: 7d3be8fd599ed70f4f863d859921667e678101d7d061670bd4e90b7bce7d07f0
+  slice:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-2.inputs.19f0a5348fdd312de08f593717c7821a442a75998859f4333b8bf2ded45e46c4.yaml
+    sha256: 19f0a5348fdd312de08f593717c7821a442a75998859f4333b8bf2ded45e46c4
+  style_card:
+    path: docs/style-cards/a1.md
+    sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+kind: lesson
+learner_state:
+  sha256: cd49609cb59d041693aa4cdedc7ebe6c3dfa8f3c79b87d5fdf2188ba3676f5e8
+  source: planned_state
+lesson: 2
+lesson_kind: lesson
+lesson_lock_entry:
+  entry_sha256: 56b0ef3ecbb14e0ddb73d3b78cf8b4d5473275a88178929c141379f49db7ddcc
+  lesson: 2
+  path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lessons.lock.yaml
+level: a1
+manifest_schema: 2
+module_digest:
+  path: curriculum/l2-uk-en/evidence/a1/_state/my-family/digest-upto-2.yaml
+  sha256: cd9623a22ba6f8ebebdd4413e89087b67888f2d1b9d85a9202791ffdbae51e57
+previous_attempt: null
+recap: false
+review_eligible: true
+slug: my-family
+upstream_lessons:
+- n: 1
+  path: site/src/content/docs/a1/my-family/1.mdx
+  sha256: 1b1dab8128ee55171882d205145ea59797d777f904e546a98ca68b50543d0ea6

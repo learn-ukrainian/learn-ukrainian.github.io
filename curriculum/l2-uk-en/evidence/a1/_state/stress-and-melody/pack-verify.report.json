@@ -1,0 +1,32 @@
+{
+  "chunk_id_moved": [],
+  "counts": {
+    "errors_count": 0,
+    "examples_count": 0,
+    "exercises_count": 0,
+    "notes_count": 0,
+    "standard_count": 2,
+    "texts_count": 6,
+    "unsupported_open_count": 0,
+    "unsupported_resolved_count": 3,
+    "videos_count": 17
+  },
+  "errors": [],
+  "kind": "pack-verify",
+  "level": "a1",
+  "not_checked": [],
+  "pack": {
+    "path": "curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml",
+    "sha256": "64e6cda68afbb7b2d19493eaacd85dce3ffdec677c974fb007625c26644f0272"
+  },
+  "pack_lock": {
+    "path": "curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml.lock",
+    "sha256": "1e80fc5c57a4474e826dff74301ef7f064139503e08bce69993eb0304987cf25"
+  },
+  "report_schema": 1,
+  "reports": [],
+  "slug": "stress-and-melody",
+  "status": "ok",
+  "strict": true,
+  "warnings": []
+}

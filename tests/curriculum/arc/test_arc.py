@@ -25,10 +25,12 @@ ARC_DOC = REPO_ROOT / "docs/epics/fresh-build-a1-arc.md"
 ARC_YAML = REPO_ROOT / "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml"
 
 
-POS1_ROW_FRAGMENT = "**12 letters**: А Е И І О М Н В П Р Т Я"
+POS1_ROW_FRAGMENT = "**9 letters**: А М О Т К Л И І П"
 POS42_ROW = "| 42 | `hey-friend` | A1.7 | Address people by name: vocative | — | 2 |"
-POS5_ROW = next(line for line in ARC_DOC.read_text().splitlines() if line.startswith("| 3 |"))
-STATED_TOTAL_SENTENCE = "The lesson counts above are estimates for\norientation only and total 162."
+POS3_ROW = next(line for line in ARC_DOC.read_text().splitlines() if line.startswith("| 3 |"))
+POS3_SKILLS = "| Li, S, R, W (`:571-572`, `:574-575`) | 3 |"
+POS2_SKILLS = "| Li, S, R, W (`:571-572`) | 8 |"
+STATED_TOTAL_SENTENCE = "The later navigation placeholders use earlier estimates for\norientation only and total 165 with A1.1."
 
 
 def _records(doc_path: Path = ARC_DOC) -> list[dict]:
@@ -57,18 +59,22 @@ def test_a1_has_55_contiguous_positions_with_unique_slugs() -> None:
 
 def test_literacy_positions_letters_and_lessons() -> None:
     records = _records()
-    assert records[0]["slug"] == "introduction-to-ukrainian"
-    assert records[0]["letters"] == []
-    assert [r["est_lessons"] for r in records[:7]] == [2, 5, 4, 4, 5, 3, 2]
-    letters = [letter for record in records[1:5] for letter in record["letters"]]
+    assert [r["slug"] for r in records[:7]] == [
+        "sounds-letters-and-hello", "reading-ukrainian", "special-signs", "stress-and-melody",
+        "who-am-i", "my-family", "checkpoint-first-contact",
+    ]
+    assert records[0]["letters"] == list("АМОТКЛИІП")
+    assert [r["est_lessons"] for r in records[:7]] == [6, 8, 3, 2, 4, 3, 2]
+    letters = [letter for record in records[:3] for letter in record["letters"]]
     assert len(letters) == len(set(letters)) == 33
-    assert set(letters) == set("АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩьЮЯ")
+    assert set(letters) == set("АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ")
 
 
 def test_standard_line_refs_parsing() -> None:
     records = {r["position"]: r for r in _records()}
-    assert records[3]["standard_line_refs"] == [[588, 588], [485, 485]]
-    assert records[5]["standard_line_refs"] == [[571, 572], [343, 344], [362, 365]]
+    assert records[2]["standard_line_refs"] == [[571, 572]]
+    assert records[3]["standard_line_refs"] == [[571, 572], [574, 575]]
+    assert records[5]["standard_line_refs"] == [[485, 485]]
     assert records[34]["standard_line_refs"] == [[523, 525], [345, 346], [352, 352], [361, 361], [377, 377]]
     assert records[28]["standard_line_refs"] == []
 
@@ -85,20 +91,20 @@ def test_mutation_one_lesson_count_fails_stated_total_check(tmp_path: Path) -> N
 
 
 def test_bolded_count_mismatch_fails_generation(tmp_path: Path) -> None:
-    mutated = _mutated_doc(tmp_path, POS1_ROW_FRAGMENT, POS1_ROW_FRAGMENT.replace("**12 letters**", "**11 letters**"))
+    mutated = _mutated_doc(tmp_path, POS1_ROW_FRAGMENT, POS1_ROW_FRAGMENT.replace("**9 letters**", "**8 letters**"))
     with pytest.raises(generate_arc.ArcGenerationError):
         generate_arc.generate_yaml(mutated)
 
 
 def test_literacy_row_missing_cell_fails_generation(tmp_path: Path) -> None:
-    mutated = _mutated_doc(tmp_path, POS5_ROW, POS5_ROW.rsplit("|", 2)[0] + "|")
+    mutated = _mutated_doc(tmp_path, POS3_ROW, POS3_ROW.rsplit("|", 2)[0] + "|")
     with pytest.raises(generate_arc.ArcGenerationError, match="cells"):
         generate_arc.generate_yaml(mutated)
 
 
 def test_est_lessons_total_emitted_and_matches_stated_total() -> None:
     data = yaml.safe_load(generate_arc.generate_yaml(ARC_DOC))
-    assert data["est_lessons_total"] == 162
+    assert data["est_lessons_total"] == 165
     assert data["est_lessons_total"] == sum(r["est_lessons"] for r in data["positions"])
 
 
@@ -109,19 +115,19 @@ def test_stated_total_sentence_removed_fails_generation(tmp_path: Path) -> None:
 
 
 def test_unknown_skills_code_fails_generation(tmp_path: Path) -> None:
-    mutated = _mutated_doc(tmp_path, POS5_ROW, POS5_ROW.replace("| Li, S, W (`:485`) | 4 |", "| X | 3 |"))
+    mutated = _mutated_doc(tmp_path, POS3_ROW, POS3_ROW.replace(POS3_SKILLS, "| X | 3 |"))
     with pytest.raises(generate_arc.ArcGenerationError):
         generate_arc.generate_yaml(mutated)
 
 
 def test_skills_trailing_comma_fails_generation(tmp_path: Path) -> None:
-    mutated = _mutated_doc(tmp_path, POS5_ROW, POS5_ROW.replace("| Li, S, W (`:485`) | 4 |", "| Li, | 3 |"))
+    mutated = _mutated_doc(tmp_path, POS3_ROW, POS3_ROW.replace(POS3_SKILLS, "| Li, | 3 |"))
     with pytest.raises(generate_arc.ArcGenerationError, match="empty skill token"):
         generate_arc.generate_yaml(mutated)
 
 
 def test_skills_duplicate_code_fails_generation(tmp_path: Path) -> None:
-    mutated = _mutated_doc(tmp_path, POS5_ROW, POS5_ROW.replace("| Li, S, W (`:485`) | 4 |", "| Li, Li | 3 |"))
+    mutated = _mutated_doc(tmp_path, POS3_ROW, POS3_ROW.replace(POS3_SKILLS, "| Li, Li | 3 |"))
     with pytest.raises(generate_arc.ArcGenerationError, match="repeats skill code"):
         generate_arc.generate_yaml(mutated)
 
@@ -133,13 +139,13 @@ def test_unbackticked_line_ref_fails_generation(tmp_path: Path) -> None:
 
 
 def test_backticked_ref_en_dash_fails_generation(tmp_path: Path) -> None:
-    mutated = _mutated_doc(tmp_path, "handwritten forms (`:571-572`, §13)", "handwritten forms (`:571–572`, §13)")
+    mutated = _mutated_doc(tmp_path, POS2_SKILLS, POS2_SKILLS.replace(":571-572", ":571–572"))
     with pytest.raises(generate_arc.ArcGenerationError, match="ASCII hyphen"):
         generate_arc.generate_yaml(mutated)
 
 
 def test_inverted_line_ref_range_fails_generation(tmp_path: Path) -> None:
-    mutated = _mutated_doc(tmp_path, "handwritten forms (`:571-572`, §13)", "handwritten forms (`:572-571`, §13)")
+    mutated = _mutated_doc(tmp_path, POS2_SKILLS, POS2_SKILLS.replace(":571-572", ":572-571"))
     with pytest.raises(generate_arc.ArcGenerationError, match="inverted range"):
         generate_arc.generate_yaml(mutated)
 
@@ -154,8 +160,8 @@ def test_loader_roundtrip() -> None:
     positions = loader.load_arc("a1")
     assert len(positions) == 55
     first = positions[0]
-    assert first.slug == "introduction-to-ukrainian"
-    assert first.letters == []
+    assert first.slug == "sounds-letters-and-hello"
+    assert first.letters == list("АМОТКЛИІП")
     assert positions[27].slug == "euphony"
     assert positions[27].skills == []
     assert positions[27].letters is None
@@ -169,7 +175,7 @@ def test_generated_a1_orientation_loads_all_55_positions(tmp_path: Path) -> None
     assert [p.position for p in positions] == list(range(1, 56))
     assert [(p.position, p.band_key) for p in positions if p.band_key is not None] == [(1, "a1-orientation")]
     assert len([p for p in positions if p.band_key is None]) == 54
-    assert sum(p.est_lessons for p in positions) == 162
+    assert sum(p.est_lessons for p in positions) == 165
 
 
 @pytest.mark.parametrize(
@@ -206,8 +212,8 @@ def test_loader_raises_on_schema_invalid_yaml(tmp_path: Path) -> None:
 def test_loader_raises_on_inverted_line_ref_range(tmp_path: Path) -> None:
     """The schema cannot express start <= end with prefixItems; the loader checks it."""
     data = yaml.safe_load(ARC_YAML.read_text(encoding="utf-8"))
-    refs = data["positions"][4]["standard_line_refs"]
-    assert refs == [[571, 572], [343, 344], [362, 365]]
+    refs = data["positions"][1]["standard_line_refs"]
+    assert refs == [[571, 572]]
     refs[0] = [572, 571]
     inverted = tmp_path / "_arc.yaml"
     inverted.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")

@@ -1,0 +1,1012 @@
+lesson: 3
+lesson_slice: 1
+lessons_lock:
+  entry:
+    entry_sha256: 4046dfcc3e0dd3c183262c2364aa5d4db737a3bbb6f14e75e3dfd49a3c75ce62
+    n: 3
+    records:
+    - id: T-102
+      sha256: fd2bd5cb25a6e6efbaf5d2471ce5c02924d9b3f5d7da1ed3247ff29ff897aa16
+    - id: T-103
+      sha256: 0c2c8def7056d07abddeea8cd6899141eb5be706306550e81bafc6699f231487
+    - id: T-113
+      sha256: 8a24ecff32f40891ab0d8ad12418bd3a731f0c1bc586e9ec847fc01d9e03bd26
+    - id: T-114
+      sha256: 2d223d038103e90ba6b59f09ea052ef09354ec2452939ff8567eafd4bdfd3293
+    - id: V-128
+      sha256: 25569ed83574d22fb9d60be97586e31ff2ebd448ce6beece8ef6efe83539727c
+    - id: V-137
+      sha256: 613fe07eaeb4309b7e380eb57c7ef3c252d5a15f436ff169d3e26cac437522d8
+    - id: V-138
+      sha256: de0c66a0c06551fad80471533bf0d82682278d9aea6fddaf0f539037fb8616ed
+    - id: V-139
+      sha256: 27724e3401a0e706ca33e101d12280edd5af49d2d352ed146f7fa1241b23a8e8
+    - id: V-140
+      sha256: e1b1c54985b51b96fabf556b9f9168a40b683a39d31cb2d9f8a67bf46c390776
+    - id: V-141
+      sha256: 3dad163bb338c5eab6e15efb04584543253d2912a3e63d73427de5889f36873b
+    - id: V-151
+      sha256: d9de3fd3dd65b3845e36780a1a3f8b2c08369009820f419f3360386308923add
+    - id: V-152
+      sha256: 989e1ba527a4b3ec23137e1456a3da102b8d152ba14e9bd085388d8180fb75a8
+    - id: V-153
+      sha256: fcc14c13f0b6a66f03e5dd360eecb49a165564ee925b6187dfc43ca1905ebe68
+    - id: W-081
+      sha256: 206005ab5ead95903564007a68bac7dc81570be4caa84bd6ee644da95e472a1d
+    - id: W-101
+      sha256: f3fa463d6b99c3fedd0f39ebc5f758308f25fe04acdefb9e6b37d6f49a5a8d29
+    - id: W-323
+      sha256: a0f8e3986806590b3fdcf0a8d2cc48a7181ffb75d1a4c70dd5517ddb0b5b760b
+  path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lessons.lock.yaml
+level: a1
+pack:
+  lock: curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml
+  records:
+    T-102:
+      id: T-102
+      quote: 'Мовні звуки: голосні та приголосні
+
+        Вимов перший звук у словах — назвах предметів.
+
+        Який це звук? Голосний звук позначаємо так: [•].
+
+        [ • ] [ • ]
+
+        Вимов перший звук у словах — назвах предме-
+
+        тів. Який це звук? Приголосний звук позначає-
+
+        мо так: [–].
+
+        [ – ] [ – ] [ – ]
+
+        [ – ]
+
+        Вимов голосні звуки в словах — назвах предме-
+
+        тів.
+
+        Вимов приголосні звуки в словах — назвах
+
+        предметів.
+
+        Який у тебе сьогодні настрій? Вибери.'
+      sha256: ce6ced60129acbab50e73f9e4852775b8874d16ce765ddd090e547834fbd159a
+      source:
+        author: zaharijchuk
+        chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0012
+        file: 1-klas-bukvar-zaharijchuk-2025-1
+        grade: '1'
+        kind: textbook
+        page: 15
+        row_sha256: 08b94515e5a3c8c8eb7f716c0e4c7002803687a510c51e45e516145108792741
+        section_id: 12963
+      supports: Begin with hearing and saying a sound, then connect it with its visible letter; adapt the operation to adult
+        communication.
+    T-103:
+      id: T-103
+      quote: 'Вимову одного зі складів з більшою силою голосу нази-
+
+        вають наголосом.
+
+        Склад, на який падає наголос, називають наголошеним,'
+      sha256: 6747dccfc9b5491671fd95949035b75c6675b88332815090890d5cdf217668af
+      source:
+        author: zabolotnyi
+        chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0069
+        file: 5-klas-ukrmova-zabolotnyi-2023
+        grade: '5'
+        kind: textbook
+        page: 93
+        row_sha256: 5557d7503bbea31ceeed9be516362f9a35ea1792ffd2201fa70149dbc598665e
+        section_id: 38999
+      supports: Stress is audible prominence; first model it by ear, and display stress marking only after the target word
+        is decodable.
+    T-113:
+      id: T-113
+      quote: 'Тверді приголосні М’які приголосні
+
+        [д], [дз], [т], [з], [с],
+
+        [ц], [л], [н], [р]
+
+        [д′], [дз′], [т′], [з′], [с′],
+
+        [ц′], [л′], [н′], [р′]
+
+        – [й]
+
+        Губні: [б], [п], [в], [м], [ф]–
+
+        Шиплячі'
+      sha256: b57495334fec85dbfe7ea09760e4a11c9c35883c19ffac2455ebb07bdaf29c94
+      source:
+        author: zabolotnyi
+        chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0056
+        file: 5-klas-ukrmova-zabolotnyi-2023
+        grade: '5'
+        kind: textbook
+        page: 78
+        row_sha256: 150907fc42316f566e86f406ad16da6bb1a0720995732aaf1ad2f1cad732ee10
+        section_id: 38986
+      supports: The two sounds represented by the letter Л form a hard and soft pair.
+    T-114:
+      id: T-114
+      quote: 2. Перед [і] приголосні м’які або напівпом’якшені.
+      sha256: 6328bfeafe27bb874eb35b27a4ec7baa415048bec4decbef616e85f10e9777a0
+      source:
+        author: zabolotnyi
+        chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0057
+        file: 5-klas-ukrmova-zabolotnyi-2023
+        grade: '5'
+        kind: textbook
+        page: 79
+        row_sha256: 009cce084f22b37f5e538d9ada8f35e2f2f41ecd801afeb49501f9a5054f64aa
+        section_id: 38987
+      supports: The opening consonant of the letter recording's example is the soft member of the pair; the milk recording
+        models the hard member.
+    V-128:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-alphabet/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-128
+      models:
+        letters:
+        - Т
+        segment: null
+        words: []
+      url: /audio/a1/sounds-letters-and-hello/letter-t.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_t_telefon.mp3.
+        Full-file SHA-256 ec5cba59ad71e395be458bc96b5445840abe1bc71f1e23c393a8cf92ca63aff6. Publisher page credit: Anna Ohoiko.'
+    V-137:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-alphabet/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-137
+      models:
+        letters:
+        - К
+        segment: null
+        words: []
+      url: /audio/a1/sounds-letters-and-hello/letter-k.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_k_knyzhka.mp3.
+        Full-file SHA-256 79f3a7c37dfa1bdefe1a203bf2be5704418219048e4604fbfab25b4cf38cc4f8. Publisher page credit: Anna Ohoiko.'
+    V-138:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-alphabet/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-138
+      models:
+        letters:
+        - Л
+        segment: null
+        words: []
+      url: /audio/a1/sounds-letters-and-hello/letter-l.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3. Full-file
+        SHA-256 1acd53759c6ee66d5f1be1870a7d580e8239824a9fd5ef879ec218de37c381d2. Publisher page credit: Anna Ohoiko.'
+    V-139:
+      audio_source:
+        author: Ukrainian Lessons team
+        url: https://www.ukrainianlessons.com/vocabulary-family/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-139
+      models:
+        letters: []
+        segment: 0–1.497688
+        words:
+        - W-081
+      url: /audio/a1/sounds-letters-and-hello/mom.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/4_mama.mp3. Full-file
+        SHA-256 a2d6e86bd0de7ca39421ddc680d4703705045a0a6f373875335bfbe0b056f22e. Publisher page credit: Ukrainian Lessons
+        team.'
+    V-140:
+      audio_source:
+        author: Ukrainian Lessons team
+        url: https://www.ukrainianlessons.com/vocabulary-family/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-140
+      models:
+        letters: []
+        segment: 0–1.428031
+        words:
+        - W-101
+      url: /audio/a1/sounds-letters-and-hello/dad.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/5_tato.mp3. Full-file
+        SHA-256 178971732ecd6454cfc784e4fa2f82dcaa027bc6245593a0435538f605b0ecec. Publisher page credit: Ukrainian Lessons
+        team.'
+    V-141:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-food/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-141
+      models:
+        letters: []
+        segment: 0–0.674580
+        words:
+        - W-323
+      url: /audio/a1/sounds-letters-and-hello/milk.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/51_moloko.mp3. Full-file
+        SHA-256 e73115fb196690f0e54fb5052eaa8ed6f491bed918d9b44391141d0a71a0a8b8. Publisher page credit: Anna Ohoiko.'
+    V-151:
+      channel: Anna Ohoiko · Ukrainian Lessons
+      checked:
+        content_type: application/json
+        date: '2026-12-09'
+        final_url: https://www.youtube.com/watch?v=m-jcLR_gK0k
+        http_status: 200
+      id: V-151
+      models:
+        letters:
+        - Т
+        segment: null
+        words: []
+      title: 'Ukrainian Alphabet: How to pronounce Т in Ukrainian'
+      url: https://www.youtube.com/watch?v=m-jcLR_gK0k
+      use: Optional pronunciation model for Т т.
+    V-152:
+      channel: Anna Ohoiko · Ukrainian Lessons
+      checked:
+        content_type: application/json
+        date: '2026-12-09'
+        final_url: https://www.youtube.com/watch?v=J7sGEI4-xJo
+        http_status: 200
+      id: V-152
+      models:
+        letters:
+        - К
+        segment: null
+        words: []
+      title: 'Ukrainian Alphabet: How to pronounce К in Ukrainian'
+      url: https://www.youtube.com/watch?v=J7sGEI4-xJo
+      use: Optional pronunciation model for К к.
+    V-153:
+      channel: Anna Ohoiko · Ukrainian Lessons
+      checked:
+        content_type: application/json
+        date: '2026-12-09'
+        final_url: https://www.youtube.com/watch?v=v6-3Xg52Buk
+        http_status: 200
+      id: V-153
+      models:
+        letters:
+        - Л
+        segment: null
+        words: []
+      title: 'Ukrainian Alphabet: How to pronounce Л in Ukrainian'
+      url: https://www.youtube.com/watch?v=v6-3Xg52Buk
+      use: Optional pronunciation model for Л л.
+plan:
+  entry:
+    activities:
+    - focus: Find each letter you heard and copy its two shapes.
+      id: a1
+      learner_reads: []
+      placement: inline
+      targets: []
+      type: letter-grid
+    - focus: Use printed small letters as cues and choose the matching capitals in the declared order. The three recordings
+        are optional models.
+      id: a2
+      item_kinds:
+      - kind: letter
+        option_records:
+        - Т
+        - К
+        - Л
+        options_from: letters
+        target_record: V-138
+      - kind: letter
+        option_records:
+        - К
+        - Т
+        - Л
+        options_from: letters
+        target_record: V-128
+      - kind: letter
+        option_records:
+        - К
+        - Л
+        - Т
+        options_from: letters
+        target_record: V-137
+      learner_reads: []
+      placement: inline
+      targets: []
+      type: quiz
+    - focus: Read, copy and tap the labels one syllable at a time with the recordings. Use the milk recording as a guided
+        three-beat model and compare the stressed beat with both family labels.
+      id: a3
+      learner_reads: []
+      placement: inline
+      targets:
+      - W-081
+      - W-101
+      - W-323
+      type: observe
+    - focus: Read the English meaning in each cue and choose the matching printed family label from the two choices. Explain
+        the meaning after selection. The corresponding recordings are optional models.
+      id: a4
+      item_kinds:
+      - kind: vocabulary
+        option_records:
+        - W-081
+        - W-101
+        options_from: words
+        target_record: W-081
+      - kind: vocabulary
+        option_records:
+        - W-081
+        - W-101
+        options_from: words
+        target_record: W-101
+      learner_reads: []
+      options:
+      - мама
+      - тато
+      placement: workbook
+      targets:
+      - W-081
+      - W-101
+      type: quiz
+    - focus: In each guided row, show the three candidate shapes. Play the recording if the learner chooses audio, have them
+        point to the shape for that sound, then reveal the matching print. Give the same printed letter as the cue when the
+        learner skips audio. Say the letter and copy both cases from that print cue, then open Check to compare the handwritten
+        pair. In the label exercise, read and choose the printed label that fits a new scene.
+      id: a5
+      learner_reads: []
+      placement: workbook
+      practice:
+      - guided: true
+        host:
+          kind: video
+          ref: V-137
+      - guided: true
+        host:
+          kind: video
+          ref: V-128
+      - guided: true
+        host:
+          kind: video
+          ref: V-138
+      targets: []
+      type: observe
+    - focus: Read the three familiar labels and choose the one that fits each situation. Explain where the stronger beat falls
+        after each choice.
+      id: a6
+      item_kinds:
+      - kind: vocabulary
+        option_records:
+        - W-081
+        - W-101
+        - W-323
+        options_from: words
+        target_record: W-101
+      - kind: vocabulary
+        option_records:
+        - W-323
+        - W-101
+        - W-081
+        options_from: words
+        target_record: W-081
+      - kind: vocabulary
+        option_records:
+        - W-081
+        - W-323
+        - W-101
+        options_from: words
+        target_record: W-323
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-101
+      - W-081
+      - W-323
+      type: quiz
+    - focus: Echo the first two recordings beat by beat. For the other two, say each recorded word smoothly in one breath.
+        Compare its stronger beat with the recording. Keep the written word behind Check and offer an optional voice recording.
+      id: a7
+      learner_reads: []
+      placement: workbook
+      practice:
+      - guided: true
+        host:
+          kind: video
+          ref: V-140
+      - guided: true
+        host:
+          kind: video
+          ref: V-141
+      - guided: true
+        host:
+          kind: video
+          ref: V-140
+      - guided: true
+        host:
+          kind: video
+          ref: V-141
+      targets:
+      - W-101
+      - W-323
+      type: observe
+    consolidation:
+    - a4
+    - a5
+    - a6
+    - a7
+    inventory:
+      grammar: []
+      phonetics:
+        letters:
+        - Т
+        - К
+        - Л
+        sounds: []
+      vocabulary:
+        core:
+        - evidence: W-101
+          forms:
+          - noun:anim:m:v_naz
+          lemma: тато
+        - evidence: W-323
+          forms:
+          - noun:inanim:n:v_naz
+          lemma: молоко
+        incidental: []
+        recycled:
+        - W-081
+    job: Join the sounds around each vowel and read a family label and a drink label.
+    kind: teach
+    n: 3
+    practice:
+      patterns: []
+      stress: []
+      vocabulary: core
+    rationale: Go from two to three beats using only the three familiar letters and the three taught here.
+    slug: read-one-syllable-at-a-time
+    steps:
+    - evidence:
+      - T-102
+      - T-113
+      - T-114
+      - V-128
+      - V-137
+      - V-138
+      - V-151
+      - V-152
+      - V-153
+      id: s1
+      introduces:
+        grammar: []
+        letters:
+        - Т
+        - К
+        - Л
+        vocabulary: []
+      kind: teach
+      needs: []
+      practice:
+      - a1
+      - a2
+      teach: After each letter name, isolate the first consonant of the example word. Teach both cases before combining any
+        new letter with a vowel. Use the tongue-contact cue for the first letter. Point out the soft first consonant in the
+        third recording's example word and contrast it with the hard consonant in the milk model later. Before blending, use
+        the primer to distinguish the two earlier open vowel sounds from the four consonants taught so far. Let the learner
+        try each kind of sound after the examples. Offer Anna Ohoiko’s optional pronunciation link beside each new printed
+        letter. Keep these videos out of every exercise and score.
+      uses:
+        grammar: []
+        vocabulary: []
+    - evidence:
+      - T-103
+      - T-113
+      - T-114
+      - V-139
+      - V-140
+      - V-141
+      id: s2
+      introduces:
+        grammar: []
+        letters: []
+        vocabulary:
+        - W-101
+        - W-323
+      kind: teach
+      needs: []
+      practice:
+      - a3
+      teach: Work through the credited mom, dad and milk recordings one beat at a time. Tap the strong syllable in each recording
+        and blend the beats back into the whole word. Limit the rounded-vowel cue to the milk recording; make no rule about
+        all unstressed vowels. Connect the printed stress mark to the vowel in the stronger beat before asking the learner
+        to find it by ear.
+      uses:
+        grammar: []
+        vocabulary:
+        - W-081
+    title: Read a word one syllable at a time
+    videos:
+    - evidence: V-128
+      use: Model the first consonant at the start of the example.
+    - evidence: V-137
+      use: Model the first consonant at the start of the example.
+    - evidence: V-138
+      use: Model the first consonant at the start of the example.
+    - evidence: V-139
+      use: Recall the two-beat family label.
+    - evidence: V-140
+      use: Model the first strong beat.
+    - evidence: V-141
+      use: Model the last strong beat and the whole word.
+    - evidence: V-151
+      use: Optional link beside Т т. Anna Ohoiko models its pronunciation.
+    - evidence: V-152
+      use: Optional link beside К к. Anna Ohoiko models its pronunciation.
+    - evidence: V-153
+      use: Optional link beside Л л. Anna Ohoiko models its pronunciation.
+  has_next: true
+  index: 2
+  module:
+    arc_ref:
+      level: a1
+      position: 1
+    level: a1
+    slug: sounds-letters-and-hello
+  path: curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml
+slug: sounds-letters-and-hello
+words:
+  lock: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/_words.yaml
+  records:
+    W-081:
+      cefr:
+        level: A1
+        row_id: 3332
+        row_sha256: 30594e98128f860eb1fa035b042452b9fbd1510a707104d2a1e569daec8b4bfa
+        source: puls
+      entry:
+        entry_id: 195009
+        source: vesum
+      forms:
+      - form: мамі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мі
+        tags: noun:anim:f:v_dav
+      - form: мамо
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мо
+        tags: noun:anim:f:v_kly
+      - form: ма
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: ма
+        tags: noun:anim:f:v_kly:short
+      - form: мам
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: мам
+        tags: noun:anim:f:v_kly:short
+      - form: мамі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мі
+        tags: noun:anim:f:v_mis
+      - form: мама
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́ма
+        tags: noun:anim:f:v_naz
+      - form: мамою
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мою
+        tags: noun:anim:f:v_oru
+      - form: мами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́ми
+        tags: noun:anim:f:v_rod
+      - form: маму
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́му
+        tags: noun:anim:f:v_zna
+      - form: мамам
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Dat
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ма́ма́м
+          unstressed_form: мамам
+          vesum:
+            lemma: мама
+            pos: noun
+            tags: noun:anim:p:v_dav
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:anim:p:v_dav
+      - form: мами
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Voc
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ма́ми́
+          unstressed_form: мами
+          vesum:
+            lemma: мама
+            pos: noun
+            tags: noun:anim:p:v_kly
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:anim:p:v_kly
+      - form: мамах
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Loc
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ма́ма́х
+          unstressed_form: мамах
+          vesum:
+            lemma: мама
+            pos: noun
+            tags: noun:anim:p:v_mis
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:anim:p:v_mis
+      - form: мами
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Nom
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ма́ми́
+          unstressed_form: мами
+          vesum:
+            lemma: мама
+            pos: noun
+            tags: noun:anim:p:v_naz
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:anim:p:v_naz
+      - form: мамами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мами
+        tags: noun:anim:p:v_oru
+      - form: мам
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: мам
+        tags: noun:anim:p:v_rod
+      - form: мамів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: мамі́в
+        tags: noun:anim:p:v_rod
+      - form: мам
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: мам
+        tags: noun:anim:p:v_zna
+      - form: мамів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: мамі́в
+        tags: noun:anim:p:v_zna
+      - form: мами
+        learner: true
+        markers: []
+        stress_source: pending
+        tags: noun:anim:p:v_zna:rare
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-081
+        locator: p200 Словничок#47
+        method: ohoiko_reference
+      gloss_en: mom
+      gloss_ref:
+        id: 1466
+        row_sha256: d5f9de7f1117c7fc09e215226baa3687441d7908fce2cb941885b973e0523fb0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-081
+      lemma: мама
+      note: First decodable CVCV word on primer letter pages.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - ма́ма
+        - 2
+        row_sha256: 0f1a4994c2ac233c90a4d7631ef85cbe9a4e24741a9e5bdab02a9914313a051a
+        source: ulif
+    W-101:
+      cefr:
+        level: A1
+        row_id: 747
+        row_sha256: 4d9f954eeec63d669bd463f10df98cf0b27b43b60690f172e03f70fd43f38370
+        source: puls
+      entry:
+        entry_id: 382151
+        source: vesum
+      forms:
+      - form: татові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́тові
+        tags: noun:anim:m:v_dav
+      - form: тату
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ту
+        tags: noun:anim:m:v_dav
+      - form: тату
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ту
+        tags: noun:anim:m:v_kly
+      - form: тат
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: тат
+        tags: noun:anim:m:v_kly:short
+      - form: татові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́тові
+        tags: noun:anim:m:v_mis
+      - form: тату
+        learner: true
+        markers: []
+        stress_source: pending
+        tags: noun:anim:m:v_mis
+      - form: таті
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ті
+        tags: noun:anim:m:v_mis
+      - form: тато
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́то
+        tags: noun:anim:m:v_naz
+      - form: татом
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́том
+        tags: noun:anim:m:v_oru
+      - form: тата
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́та
+        tags: noun:anim:m:v_rod
+      - form: тата
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́та
+        tags: noun:anim:m:v_zna
+      - form: татам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́там
+        tags: noun:anim:p:v_dav
+      - form: тати
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ти
+        tags: noun:anim:p:v_kly
+      - form: татах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́тах
+        tags: noun:anim:p:v_mis
+      - form: тати
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ти
+        tags: noun:anim:p:v_naz
+      - form: татами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́тами
+        tags: noun:anim:p:v_oru
+      - form: татів
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: та́тів
+        tags: noun:anim:p:v_rod
+      - form: тат
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: тат
+        tags: noun:anim:p:v_rod:up92
+      - form: татів
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: та́тів
+        tags: noun:anim:p:v_zna
+      - form: тати
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: та́ти
+        tags: noun:anim:p:v_zna:rare
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-101
+        locator: p205 Словничок#644
+        method: ohoiko_reference
+      gloss_en: dad
+      gloss_ref:
+        id: 4949
+        row_sha256: b3c5466c0880b4c6a64de2ca7092bcf16797ba50e0dfda128992fdff90e80544
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-101
+      lemma: тато
+      note: 'Primer part 1 printed page 86: first Т word, printed by syllables.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - та́то
+        - 1
+        row_sha256: b4a842fe28505096959d5627d7c2f1739c184413a43eac925e67194633287772
+        source: ulif
+    W-323:
+      cefr:
+        level: A1
+        row_id: 3149
+        row_sha256: 5d91fa467c367d5d05f5170d07fa75bda05e3f0291afeb40d67612169da4fdb0
+        source: puls
+      entry:
+        entry_id: 206584
+        source: vesum
+      forms:
+      - form: молоку
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоку́
+        tags: noun:inanim:n:v_dav
+      - form: молоко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоко́
+        tags: noun:inanim:n:v_kly
+      - form: молоку
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: молоку́
+        tags: noun:inanim:n:v_mis
+      - form: молоці
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоці́
+        tags: noun:inanim:n:v_mis
+      - form: молоко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоко́
+        tags: noun:inanim:n:v_naz
+      - form: молоком
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоко́м
+        tags: noun:inanim:n:v_oru
+      - form: молока
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молока́
+        tags: noun:inanim:n:v_rod
+      - form: молоко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоко́
+        tags: noun:inanim:n:v_zna
+      gloss_en: milk
+      gloss_ref:
+        id: 2384
+        row_sha256: 043f9223d99b8e3636c89a482a8099c9ad18138107de50a1348937b257959f8c
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-323
+      lemma: молоко
+      meaning: milk
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - молоко́
+        - 1
+        row_sha256: 104154466e0115e6087f433e8027c54aedcd1cbd991ed4b5203e89f7112d2739
+        source: ulif

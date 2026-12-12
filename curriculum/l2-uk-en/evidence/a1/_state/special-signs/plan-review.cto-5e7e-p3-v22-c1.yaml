@@ -1,0 +1,77 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-special-signs-plan
+  attempt_id: cto-5e7e-p3-v22-c1
+  manifest_sha256: 928c2d2167bbb5f15236f41dc6a8ecba48657fda9b5432fff5550c8b9a95cd48
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "69c32fe28f6e33bf0889156ca2b22cb5591a8e16c2f12eb1ad37bdc0774b1030"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  - F-2
+  evidence_fit: clean
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 3
+    step: s2
+    quote: mark the letter at the start that has two dots
+  dimension: recap
+  severity: MAJOR
+  claim: 'The closing recap checks the module''s two new letters only by giving away
+    the answer. The instruction tells the learner to mark the food label''s first
+    letter, the one with two dots, and to mark the colour word''s last letter. The
+    success criterion only asks that these letters are kept. Neither step asks the
+    learner to process Ukrainian, so for Є and Ї this is copying in disguise. The
+    primer teaches Ї by its sound value: search_text, chunk 1-klas-bukvar-zaharijchuk-2025-2_s0035,
+    "Бачу Ї, ї. Чую [й], [і]." The recap never asks for that value, and it never asks
+    the learner to tell Ї from І or Є from Е. The #10105 recap judgment rejects closures
+    without Ukrainian processing. The sign items in the same recap (ball, five, mother,
+    father, greeting) do require real decisions. Fix in the plan: make the letter
+    part of the recap a decision from a sound cue. For example, ask whether the food
+    label starts with Ї or І, and whether the colour word ends in є or е, as lesson
+    1 a2 already does.'
+  evidence:
+    receipt: rr-09157086a0b22b7379ed
+  expected: Бачу Ї, ї. Чую [й], [і].
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    activity: a4
+    quote: Show two guided models with the full rice and lynx labels
+  dimension: activity
+  severity: MINOR
+  claim: 'Lesson 2 teaches the soft sign, which is the module''s central spelling
+    decision, but its practice is thin. Three of its four activities are observe,
+    and one of them (workbook a4) is also listed as consolidation, even though it
+    is a guided model. The only independent soft-sign practice is a3. In a3 only one
+    lemma needs ь: день, written once alone and once inside Добрий день. кіт and тато
+    are the no-sign foils. The lesson''s workbook has no R-19 model (quiz or find-and-fix),
+    although the taught material allows one: the ь-or-nothing choice on день, кіт,
+    тато and мама that s1 already models. The source pedagogy practises the same contrast
+    in pairs: search_text, chunk 1-klas-bukvar-zaharijchuk-2025-1_s0100, тин/тінь,
+    син/синь, рис/рись. Suggested fix: replace the observe in the workbook with a
+    find-and-fix or quiz on ь versus no sign using taught labels.'
+  evidence:
+    receipt: rr-c9722c7cf5bf060e0624

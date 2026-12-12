@@ -1,0 +1,479 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 3
+  slug: who-am-i
+units:
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Read how two classmates introduce themselves as students. Both begin with '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (“I”). The numbered print profiles below show how each one can introduce any of the three roles.'
+- activity: null
+  block: dialogue_0
+  item: null
+  role: dialogue_line
+  step: s1
+  tab: urok
+  text: Я студентка.
+- activity: null
+  block: dialogue_1
+  item: null
+  role: dialogue_line
+  step: s1
+  tab: urok
+  text: Я студент.
+- activity: null
+  block: dialogue_translation_0
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: I am a student.
+- activity: null
+  block: dialogue_translation_1
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: I am a student.
+- activity: null
+  block: table_2_0_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Practice row
+- activity: null
+  block: table_2_0_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Printed profile
+- activity: null
+  block: table_2_0_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Complete introduction
+- activity: null
+  block: table_2_1_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '1'
+- activity: null
+  block: table_2_1_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Ivan is a man who studies at a university.
+- activity: null
+  block: table_2_1_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я студент.
+- activity: null
+  block: table_2_2_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '2'
+- activity: null
+  block: table_2_2_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Nina is a woman who studies at a university.
+- activity: null
+  block: table_2_2_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я студентка.
+- activity: null
+  block: table_2_3_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '3'
+- activity: null
+  block: table_2_3_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Ivan is a man who treats patients at a clinic.
+- activity: null
+  block: table_2_3_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я лікар.
+- activity: null
+  block: table_2_4_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '4'
+- activity: null
+  block: table_2_4_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Nina is a woman who treats patients at a clinic.
+- activity: null
+  block: table_2_4_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я лікарка.
+- activity: null
+  block: table_2_5_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '5'
+- activity: null
+  block: table_2_5_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Ivan is a man who teaches at a university.
+- activity: null
+  block: table_2_5_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я викладач.
+- activity: null
+  block: table_2_6_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '6'
+- activity: null
+  block: table_2_6_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Nina is a woman who teaches at a university.
+- activity: null
+  block: table_2_6_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я викладачка.
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Compare the two lines for each role. Ivan uses the form for a man. Nina uses the form for a woman. Look at the last
+    two letters of '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: студентка
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '. The same two letters end the other two role words Nina uses here. Both speakers start with '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: For the doctor pair, play the two role words. The first is Ivan’s doctor word. The second is Nina’s. Use the complete
+    written lines above when you introduce yourself.
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: For optional review, open the related work and role vocabulary under Videos in Resources.
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Read all six printed introductions in the table. Pick one profile and say its complete line aloud once. Use Check
+    on the practice row with that profile’s number to compare your line.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: The optional doctor recording on row 3 shows both role words in order.
+- activity: a1
+  block: opt_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я студент.
+- activity: a1
+  block: opt_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я студентка.
+- activity: a1
+  block: opt_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я лікар.
+- activity: a1
+  block: opt_3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я лікарка.
+- activity: a1
+  block: opt_4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я викладач.
+- activity: a1
+  block: opt_5
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я викладачка.
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Match each adult profile to its complete first-person line. Use the person and their job or studies to choose.
+- activity: a2
+  block: pair_why_0
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Mark is the speaker. The line uses the taught student word for a man.
+- activity: a2
+  block: pair_why_1
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Marta is the speaker. The line uses the taught student word for a woman.
+- activity: a2
+  block: pair_why_2
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Daniel is the speaker. The line uses the taught doctor word for a man.
+- activity: a2
+  block: pair_why_3
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Anna is the speaker. The line uses the taught doctor word for a woman.
+- activity: a2
+  block: pair_why_4
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Peter is the speaker. The line uses the taught college teacher word for a man.
+- activity: a2
+  block: pair_why_5
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Katia is the speaker. The line uses the taught college teacher word for a woman.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Write one complete role line for each adult. Start with the same first word as the models. The stress marks help you
+    read the feedback. Type ordinary Ukrainian spelling and check each line after you write it.
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Emma is a woman who studies at a university. Write her introduction about what she does.
+- activity: a3
+  block: answer
+  item: 0
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Я студентка.
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The speaker is a woman who studies, so use the woman’s student model.
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Alex is a man who treats patients at a hospital. Write his introduction about what he does.
+- activity: a3
+  block: answer
+  item: 1
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Я лікар.
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The speaker is a man who treats patients, so use the man’s doctor model.
+- activity: null
+  block: core_W-226
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: студент
+- activity: null
+  block: core_W-227
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: студентка
+- activity: null
+  block: core_W-245
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: лікар
+- activity: null
+  block: core_W-246
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: лікарка
+- activity: null
+  block: core_W-243
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: викладач
+- activity: null
+  block: core_W-244
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: викладачка
+- activity: null
+  block: res_T-205
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Авраменко, «Українська мова», 6 клас, 2023, с. 8
+- activity: null
+  block: res_T-209
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Anna Ohoiko, «Ukrainian Lessons Podcast, Season 1 lesson notes»
+- activity: null
+  block: res_V-252
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Jobs and professions (episode 8)
+- activity: null
+  block: res_V-255
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: лікар (physician), лікарка (physician)

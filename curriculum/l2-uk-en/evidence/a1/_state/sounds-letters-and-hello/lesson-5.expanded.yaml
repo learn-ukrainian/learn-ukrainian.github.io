@@ -1,0 +1,400 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 5
+  slug: sounds-letters-and-hello
+units:
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: You arrive for the first meeting of a class. A classmate sits down at the next desk. Learn the greetings by ear. Play
+    each model before you try its speaking row. Think about the time of day as you listen.
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Early morning. This greeting means “Good morning.”
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Daytime. This is a polite “Hello.” It also works when you are unsure which time-specific greeting to use.
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Evening. This greeting means “Good evening.”
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: You have greeted your classmate and want to ask their name politely. Try the two turns in different voices.
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play the question. It means “What’s your name?”
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play just the reply opening. It means “My name is …” Pause here and add your name aloud.
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Now swap roles. Ask first and use the question recording to compare. Reply again and add your own name.
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: In Activities, the last four clips bring back words from earlier letter lessons. Echo a whole word before looking
+    at its printed model. Say it again after Check.
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: In row 1 a classmate arrives early for class. In row 2 you meet someone at the desk during the day. Play each model
+    and say its greeting in your own voice.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Can you greet both people again without waiting for the recording?
+- activity: a1
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Compare the morning greeting.
+- activity: a1
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Compare the polite daytime greeting.
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: In row 1, play and echo the polite name question. In row 2, play the reply opening and add your own name aloud at
+    the pause. Switch roles and try it again.
+- activity: a2
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: When you switch voices, do you still leave a space for the other person to answer?
+- activity: a2
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Compare the question you asked.
+- activity: a2
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Compare the beginning of your reply.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Try saying the greeting before you play its model. Row 1 means “Good evening.” Row 2 is a polite “Hello.” Row 3 means
+    “Good morning.”
+- activity: a3
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Replay the line that was hardest to recall and echo it once more.
+- activity: a3
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare the evening greeting.
+- activity: a3
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare the polite hello.
+- activity: a3
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare the morning greeting.
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Try both voices at the same desk. In row 1 meet an evening classmate. In row 2 politely ask their name. In row 3,
+    switch voices, echo the reply opening and add your name. In rows 4 and 5, be the first speaker again. Say the evening
+    greeting and ask the question before replaying either model. You can record both voices on your device.
+- activity: a4
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Can you give the evening greeting and the name question smoothly as one turn?
+- activity: a4
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare how you greeted the classmate.
+- activity: a4
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare the polite question.
+- activity: a4
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare how you began your reply.
+- activity: a4
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare your evening greeting as the person who starts the exchange.
+- activity: a4
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare the question you add next.
+- activity: a5
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Say the greeting for each class arrival before hearing the comparison. In row 1 you meet a classmate before morning
+    class. In row 2 you meet just after lunch. In row 3 you meet before evening class.
+- activity: a5
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Can you recall the greeting that fits each arrival without replaying it first?
+- activity: a5
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare with the greeting for an early arrival.
+- activity: a5
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare with the polite greeting used after lunch.
+- activity: a5
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare with the greeting for evening class.
+- activity: a6
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Listen to each recording and echo the example word. Open Check to compare the printed word, then read it again.
+- activity: a6
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Tap once per syllable. Which printed word has one beat, and which has three? Replay the matching clips to compare
+    with your count.
+- activity: a6
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a6
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a6
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a6
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: кіт
+- activity: null
+  block: audio_V-118
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Good morning
+- activity: null
+  block: audio_V-117
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Hello
+- activity: null
+  block: audio_V-119
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Good evening
+- activity: null
+  block: audio_V-145
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: What's your name?
+- activity: null
+  block: audio_V-144
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: My name is
+- activity: null
+  block: res_T-106
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Avramenko, «Ukrainska mova», grade 8, 2025, p. 80
+- activity: null
+  block: res_V-118
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Good morning
+- activity: null
+  block: res_V-117
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Hello
+- activity: null
+  block: res_V-119
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Good evening
+- activity: null
+  block: res_V-144
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: My name is
+- activity: null
+  block: res_V-145
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: What's your name?
+- activity: null
+  block: res_V-139
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: мама (mom)
+- activity: null
+  block: res_V-140
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: тато (dad)
+- activity: null
+  block: res_V-141
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: молоко (milk)
+- activity: null
+  block: res_V-142
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: І і, кіт (cat)

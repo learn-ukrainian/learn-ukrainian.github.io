@@ -1,0 +1,66 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 7,
+    "slug": "checkpoint-first-contact",
+    "n": 1
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "Б",
+      "В",
+      "Г",
+      "Ґ",
+      "Д",
+      "Е",
+      "Є",
+      "Ж",
+      "З",
+      "И",
+      "І",
+      "Ї",
+      "Й",
+      "К",
+      "Л",
+      "М",
+      "Н",
+      "О",
+      "П",
+      "Р",
+      "С",
+      "Т",
+      "У",
+      "Ф",
+      "Х",
+      "Ц",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Ь",
+      "Ю",
+      "Я"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/module.md": "d442d9a5691bb3d0c3e4eca7d67660473c4b46a77435280714d0244fecc1aa02"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        81,
+        86
+      ],
+      "id": "P7-L1-B1"
+    }
+  ],
+  "fixes": {
+    "P7-D1": "Adapt the earlier short first-person introduction for the approved name, student role and son caption. Teach the two viewpoints visibly with Ivan and Nina before evaluating a new speaker.",
+    "P7-D2": "Use the three taught role choices and the two written photo cues. Keep the family audio optional and omit blind dictation. Each complete checked caption identifies the pictured family member from the named speaker viewpoint."
+  }
+}

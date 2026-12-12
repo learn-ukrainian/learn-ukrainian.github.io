@@ -1,0 +1,55 @@
+blocked_by: []
+diff:
+  path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-1.diff.a1-26-p2-21a2e0c510-l1.086783bc7c344f86.patch
+  sha256: 086783bc7c344f8648feaf542f7b815680c98b0127ba8001e4672a6711df7b76
+digest_generator_version: '4'
+inputs:
+  activity_data: []
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: c80f21bc78952179fbcdc5dd92d14f06906f18cb0aa41d61782a077e1085aba3
+  gate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-1.gates.yaml
+    sha256: 41222d4948bd04a29a49abb07d9a0960d03cf9b659d38ab4ed3cb38481f04061
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-1.learner-state.yaml
+    sha256: 53f6c321e76edf44205eda1d3c74353d2a666c30343e02d8ba8c312df984552b
+  lesson:
+    path: site/src/content/docs/a1/reading-ukrainian/1.mdx
+    sha256: 317b215a32aa55faa0c908d838b5fa020601264f51fb52d3638730f77f45bf38
+  provenance:
+    path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-1.provenance.yaml
+    sha256: a38654126925a7d302a1bda28f6817736d275d87505be532109bcd63359d5199
+  slice:
+    path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-1.inputs.063623385638569c3c8269d53474f7805b1d5b167b5f9e1db1c02d728ec001e7.yaml
+    sha256: 063623385638569c3c8269d53474f7805b1d5b167b5f9e1db1c02d728ec001e7
+  style_card:
+    path: docs/style-cards/a1.md
+    sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+kind: lesson
+learner_state:
+  sha256: b7c1f03c25a802c8391dc0e3fb5ce94fae55838b8e67830ed55caa487bfe9250
+  source: planned_state
+lesson: 1
+lesson_kind: lesson
+lesson_lock_entry:
+  entry_sha256: 34d809199ed7a766aed75eca02aa4f57b5b9ccd051dd809b54d2d6fe189ba634
+  lesson: 1
+  path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lessons.lock.yaml
+level: a1
+manifest_schema: 2
+module_digest:
+  path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/digest-upto-1.yaml
+  sha256: 4cc32b0f030aa9b74c9bc9392c9d6ad2ca898331dab50f08cf539608b0634dfc
+previous_attempt:
+  attempt_id: a1-26-p2-21a2e0c510-l1
+  ledger:
+    path: batch_state/review-receipts/a1-26-a1-1-p2-l1-contract2/a1-26-p2-21a2e0c510-l1.jsonl
+    sha256: ed1b8f460d0dd50551655fd8c0465e5cf7a3047373d64c79e63d0ffe919f5f47
+  review:
+    path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-1.review.a1-26-p2-21a2e0c510-l1.yaml
+    sha256: 03025c405fd687165c4c459868a165ace5849fee7e29084a50b57c7a11f712ae
+recap: false
+review_eligible: true
+slug: reading-ukrainian
+upstream_lessons: []

@@ -1,0 +1,46 @@
+blocked_by: []
+diff: null
+digest_generator_version: '4'
+inputs:
+  activity_data: []
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
+  gate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/lesson-1.gates.yaml
+    sha256: 6838cdc2b13a4d5362398ce45041506ab8e0f10b09949a9ee177e5768905d467
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/lesson-1.learner-state.yaml
+    sha256: ac57ce3676bbc3bf6b781c6f78095fb12ec2a5396a22144d991476ce0ad51956
+  lesson:
+    path: site/src/content/docs/a1/stress-and-melody/1.mdx
+    sha256: 993538c5aa6e70bcec00f0f0ce793d92dd39f5a7a8de94fa32adf260a1cdd45b
+  provenance:
+    path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/lesson-1.provenance.yaml
+    sha256: 1541372ea998f73449ceb3c5c2fd82a5f26ec5bc3064911e419e0237aedc873a
+  slice:
+    path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/lesson-1.inputs.886013e543a85563b19858c643d5d0da92977a7a99c51c161ea347af458261e8.yaml
+    sha256: 886013e543a85563b19858c643d5d0da92977a7a99c51c161ea347af458261e8
+  style_card:
+    path: docs/style-cards/a1.md
+    sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+kind: lesson
+learner_state:
+  sha256: 6461e07f6b17bc579808551941957c1ea9d0593b2e5e10663d55eab413274c3a
+  source: planned_state
+lesson: 1
+lesson_kind: lesson
+lesson_lock_entry:
+  entry_sha256: fe4323dceea9f8368a030738106cd4646e6466b4056e2b47f739a25410f6f7a5
+  lesson: 1
+  path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/lessons.lock.yaml
+level: a1
+manifest_schema: 2
+module_digest:
+  path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/digest-upto-1.yaml
+  sha256: 0e80c2a369c6133690f46660bebf09e28f8afc523baec1769defa5bebec6fa99
+previous_attempt: null
+recap: false
+review_eligible: true
+slug: stress-and-melody
+upstream_lessons: []

@@ -638,6 +638,8 @@ exercises:
 standard:
 - id: S-001
   lines: 571-572
+- id: S-002
+  lines: 574-575
 unsupported:
 - claim: The required named English-speaker teaching point classifying Ф as a visual look-alike has no identified supporting T- or X-
     source. T-008 establishes the native glyph and sound, T-012 establishes the alphabet table, and T-018 establishes F/ph-to-ф
@@ -684,7 +686,7 @@ unsupported:
     this content packet makes no engine edit. Rebuild with that merged engine before accepting Standard locator proof.'
 - id: U-003
   claim: No confirmed free recording models both W-119 and W-120 as the intact T-001/X-001 hard/soft pair required by lesson 1
-    s1/a1/a3/a5. V-001 has other example words and V-007 is generic hard/soft support; the corpus occurrence resembling W-119 is a
+    s1/a1/a3/a5. V-001 has other example words and the older optional audio gives general hard/soft examples; the corpus occurrence resembling W-119 is a
     broken ASR boundary, not the intended noun.
   searches:
   - tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript corpus scan
@@ -797,6 +799,17 @@ examples:
   - W-004
   - W-011
   - W-138
+- claim: L3.1 still needs a clean native recording of the exact post-consonant form in the blue label (W-126).
+  id: U-008
+  resolved_by: The credited publisher page appears in Resources as optional alphabet practice. Learners compare the exact
+    after-consonant form in print. The unavailable exact recording stays outside listening and dictation.
+  searches:
+  - query: Exact form search and the publisher transcript of ULP 1-25.
+    tool: Sources
+  - query: Commons, Tatoeba, Lingopolo, LibriVox and publisher audio.
+    tool: public catalogue search
+  - query: Two public-domain recitation crops and one contextual control. Final vowel and primary crop refused.
+    tool: blind read-only listening
 videos:
 - id: V-001
   url: https://www.youtube.com/watch?v=cJlal8XKBxo
@@ -850,10 +863,6 @@ videos:
     - W-075
     - W-076
     segment: 04:35–04:39
-- id: V-007
-  url: https://www.ukrainianlessons.com/episode15/
-  channel: Ukrainian Lessons Podcast
-  use: 'Listen to the hard and soft consonant examples with your teacher.'
 - id: V-008
   url: https://www.youtube.com/watch?v=UcjdjQXhAY8
   channel: Ukrainian Lessons
@@ -918,3 +927,8 @@ videos:
     - Я
     words: []
     segment: null
+- channel: Anna Ohoiko, Ukrainian Lessons
+  id: V-316
+  title: Alphabet pronunciation (publisher page)
+  url: https://www.ukrainianlessons.com/ph-alphabet/
+  use: Optional related alphabet pronunciation practice. The page does not give the exact after-consonant blue label.

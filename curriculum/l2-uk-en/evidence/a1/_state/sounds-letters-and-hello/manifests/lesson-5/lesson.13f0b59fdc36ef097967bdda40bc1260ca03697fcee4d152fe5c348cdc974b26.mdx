@@ -1,0 +1,177 @@
+---
+title: "Greet someone and give your name"
+description: ""
+sidebar:
+  order: 5
+  label: "05. Greet someone and give your name"
+pipeline: v7
+build_status: draft
+evidence:
+  lesson_entry_sha256: "dfe6aee847f82cfea51ae594d265f56208727a8681a7631c58776efb7d76deef"
+immersion: "a1-m01-03"
+job: "Open a greeting at the right time of day and take both turns of a first name exchange."
+prev: "/a1/sounds-letters-and-hello/4/"
+next: "/a1/sounds-letters-and-hello/6/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+Imagine a classmate comes up to your desk for the first time. Start with a polite greeting. You can use the general greeting at any hour, or choose the greeting for a morning or evening arrival. Listen to each model once, then replay it and say the greeting aloud.
+
+It&#x27;s early morning and a classmate stops at your desk.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/good-morning.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+It&#x27;s the middle of the day and a classmate stops at your desk. Listen to the general greeting.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/good-day.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+It&#x27;s evening and a classmate stops at your desk before class.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/good-evening.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+<Observe client:only='react' examples={JSON.parse(`["Morning arrival", "Daytime arrival"]`)} prompt={"Say each greeting again as if your classmate has just reached your desk."} instruction={"A classmate arrives at your desk early in the morning in row 1 and during the day in row 2. Play the model in each row, then echo it aloud."} practice={JSON.parse(`[{"audio": {"src": "/audio/a1/sounds-letters-and-hello/good-morning.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/good-day.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}]`)} />
+
+At the same desk, greet your classmate and then ask their name politely. Listen to how the two turns fit together. The asker finishes the question, and the responder answers right away.
+
+Asker. Play the polite question and listen to the whole turn.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/ask-name.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+Responder. Play the whole reply opener. When the clip ends, echo the opener and add your own name aloud.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/my-name.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+<Observe client:only='react' examples={JSON.parse(`["Asker", "Responder"]`)} prompt={"Switch roles. Ask first from memory, then play row 1 to compare. Take the answering turn again with your own name."} instruction={"In row 1, play and echo the polite question. In row 2, play the whole reply opener, echo it and add your own name aloud."} practice={JSON.parse(`[{"audio": {"src": "/audio/a1/sounds-letters-and-hello/ask-name.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/my-name.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}]`)} />
+
+For the notebook practice, give each response its own line so you can compare it with one model at a time.
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+**Good morning**
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/good-morning.mp3"} aria-label={"Good morning"} />
+
+<a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+**Hello**
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/good-day.mp3"} aria-label={"Hello"} />
+
+<a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+**Good evening**
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/good-evening.mp3"} aria-label={"Good evening"} />
+
+<a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+**What&#x27;s your name?**
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/ask-name.mp3"} aria-label={"What's your name?"} />
+
+<a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+**My name is**
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/my-name.mp3"} aria-label={"My name is"} />
+
+<a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which greeting did you hear?", "options": [{"text": "good morning", "correct": false}, {"text": "hello", "correct": false}, {"text": "good evening", "correct": true}], "explanation": "Use the greeting you heard when a classmate arrives at your desk before evening class.", "kind": "listening", "option_why": ["This choice matches the model for an early morning arrival.", "This choice matches the general greeting model you can use at any hour.", "This choice matches the greeting you heard for an evening arrival."], "host": {"kind": "video", "ref": "V-119", "url": "/audio/a1/sounds-letters-and-hello/good-evening.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}, "options_from": "glosses", "optionWhy": ["This choice matches the model for an early morning arrival.", "This choice matches the general greeting model you can use at any hour.", "This choice matches the greeting you heard for an evening arrival."]}, {"question": "Which greeting did you hear?", "options": [{"text": "good morning", "correct": false}, {"text": "hello", "correct": true}, {"text": "good evening", "correct": false}], "explanation": "You can use the greeting you heard whenever you meet someone at your desk, regardless of the hour.", "kind": "listening", "option_why": ["This choice matches the model specifically for a morning arrival.", "This choice matches the general greeting you heard.", "This choice matches the model specifically for an evening arrival."], "host": {"kind": "video", "ref": "V-117", "url": "/audio/a1/sounds-letters-and-hello/good-day.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}, "options_from": "glosses", "optionWhy": ["This choice matches the model specifically for a morning arrival.", "This choice matches the general greeting you heard.", "This choice matches the model specifically for an evening arrival."]}, {"question": "Which greeting did you hear?", "options": [{"text": "good morning", "correct": true}, {"text": "hello", "correct": false}, {"text": "good evening", "correct": false}], "explanation": "Use the greeting you heard when a classmate reaches your desk early in the morning.", "kind": "listening", "option_why": ["This choice matches the greeting you heard for the early morning arrival.", "This choice matches the separate model for the general greeting.", "This choice matches the model for arrival before evening class."], "host": {"kind": "video", "ref": "V-118", "url": "/audio/a1/sounds-letters-and-hello/good-morning.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}, "options_from": "glosses", "optionWhy": ["This choice matches the greeting you heard for the early morning arrival.", "This choice matches the separate model for the general greeting.", "This choice matches the model for arrival before evening class."]}]`)} instruction={"Play each clip, then choose the matching meaning."} />
+
+<Observe client:only='react' examples={JSON.parse(`["Evening greeting", "Asker's question", "Responder's opening followed by your name", "Starter's greeting", "Starter's question"]`)} prompt={"If you like, use your device to record the five turns. On playback, listen for a greeting before the question and your name right after the reply opener."} instruction={"Imagine a first meeting at your desk before evening class. In rows 1 and 2, play and echo the greeting and the polite question. In row 3, play and echo the whole reply opener, then add your own name aloud. In rows 4 and 5, take the lead again. Say the greeting, then ask the question. Try both turns from memory, then replay the greeting and question to compare."} practice={JSON.parse(`[{"audio": {"src": "/audio/a1/sounds-letters-and-hello/good-evening.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/ask-name.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/my-name.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/ask-name.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/my-name.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}]`)} />
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which greeting did you hear?", "options": [{"text": "good morning", "correct": false}, {"text": "hello", "correct": true}, {"text": "good evening", "correct": false}], "explanation": "The greeting in this clip works at a first meeting at any hour.", "kind": "listening", "option_why": ["This choice belongs to the model for greeting someone in the morning.", "This choice matches the all-hour greeting in the clip.", "This choice belongs to the model for greeting someone in the evening."], "host": {"kind": "video", "ref": "V-117", "url": "/audio/a1/sounds-letters-and-hello/good-day.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}, "options_from": "glosses", "optionWhy": ["This choice belongs to the model for greeting someone in the morning.", "This choice matches the all-hour greeting in the clip.", "This choice belongs to the model for greeting someone in the evening."]}, {"question": "Which greeting did you hear?", "options": [{"text": "good morning", "correct": true}, {"text": "hello", "correct": false}, {"text": "good evening", "correct": false}], "explanation": "The greeting in this clip fits the classmate who comes to your desk early in the morning.", "kind": "listening", "option_why": ["This choice matches the morning greeting in the clip.", "This choice belongs to the general greeting model.", "This choice belongs to the evening greeting model."], "host": {"kind": "video", "ref": "V-118", "url": "/audio/a1/sounds-letters-and-hello/good-morning.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}, "options_from": "glosses", "optionWhy": ["This choice matches the morning greeting in the clip.", "This choice belongs to the general greeting model.", "This choice belongs to the evening greeting model."]}, {"question": "Which greeting did you hear?", "options": [{"text": "good morning", "correct": false}, {"text": "hello", "correct": false}, {"text": "good evening", "correct": true}], "explanation": "The greeting in this clip fits the first meeting just before evening class.", "kind": "listening", "option_why": ["This choice belongs to the morning greeting model.", "This choice belongs to the greeting model for any hour.", "This choice matches the evening greeting in the clip."], "host": {"kind": "video", "ref": "V-119", "url": "/audio/a1/sounds-letters-and-hello/good-evening.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}, "options_from": "glosses", "optionWhy": ["This choice belongs to the morning greeting model.", "This choice belongs to the greeting model for any hour.", "This choice matches the evening greeting in the clip."]}]`)} instruction={"Play each clip, then choose the matching meaning."} />
+
+<Observe client:only='react' examples={JSON.parse(`["ма́ма", "та́то", "молоко́", "кіт", "кит"]`)} prompt={"If your spelling differs from the model, replay the clip and try writing the word again."} instruction={"In rows 1, 2, 4 and 5, play the recording before you write the word. In row 3, recall and write the drink label from Lesson 1.3, then play that row's recording to compare. After each attempt, press Check to see the written model."} practice={JSON.parse(`[{"audio": {"src": "/audio/a1/sounds-letters-and-hello/mom.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/dad.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/milk.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-food/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/cat.mp3", "credit": {"text": "Audio: Iryna Podoliak, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/whale.mp3", "credit": {"text": "Audio: Iryna Podoliak, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}}}]`)} />
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Avramenko, «Ukrainska mova», grade 8, 2025, p. 80**
+
+**🎧 Audio:**
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/good-evening.mp3"}>Good evening</a> — <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/good-morning.mp3"}>Good morning</a> — <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/good-day.mp3"}>Hello</a> — <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/my-name.mp3"}>My name is</a> — <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/ask-name.mp3"}>What&#x27;s your name?</a> — <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/whale.mp3"}>И и, кит (whale)</a> — <a href={"https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}>Audio: Iryna Podoliak, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/mom.mp3"}>ма́ма (mom)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/milk.mp3"}>молоко́ (milk)</a> — <a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/dad.mp3"}>та́то (dad)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/cat.mp3"}>І і, кіт (cat)</a> — <a href={"https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}>Audio: Iryna Podoliak, Ukrainian Lessons (padded with silence)</a>
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />

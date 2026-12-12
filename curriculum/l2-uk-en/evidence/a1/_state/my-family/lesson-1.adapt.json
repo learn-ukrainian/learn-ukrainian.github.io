@@ -1,0 +1,66 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 6,
+    "slug": "my-family",
+    "n": 1
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "Б",
+      "В",
+      "Г",
+      "Ґ",
+      "Д",
+      "Е",
+      "Є",
+      "Ж",
+      "З",
+      "И",
+      "І",
+      "Ї",
+      "Й",
+      "К",
+      "Л",
+      "М",
+      "Н",
+      "О",
+      "П",
+      "Р",
+      "С",
+      "Т",
+      "У",
+      "Ф",
+      "Х",
+      "Ц",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Ь",
+      "Ю",
+      "Я"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/my-family/module.md": "6698d84d640d4d7784110d9f995d3c2d7d6f392665c4ce8b7925d780fd9faf33"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        87,
+        88
+      ],
+      "id": "P6-L1-B2"
+    }
+  ],
+  "fixes": {
+    "P6-D1": "Adapt the family photo as the picture cue for the seven approved labels. Model the two familiar parent words and the five new labels in print. Give each child label its own distinct cue and use the family term only as a heading.",
+    "P6-D2": "Keep the four credited model performances optional. Match the seven printed labels to clear English picture cues, then have the learner write the two new photo labels before Check. Keep possessive caption work for the next lesson."
+  }
+}

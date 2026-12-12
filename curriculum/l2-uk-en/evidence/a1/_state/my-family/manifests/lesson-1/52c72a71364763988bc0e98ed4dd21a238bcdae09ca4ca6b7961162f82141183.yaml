@@ -1,0 +1,46 @@
+blocked_by: []
+diff: null
+digest_generator_version: '4'
+inputs:
+  activity_data: []
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
+  gate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-1.gates.yaml
+    sha256: 6548f307cd34cbb302fb774e8faba4ec4e2b03369284dedcfe44d65f974dc012
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-1.learner-state.yaml
+    sha256: 4ee441036e2ccb10a30857ee30e5429ae7088b4b78b3a74d33a8f1ae5435342e
+  lesson:
+    path: site/src/content/docs/a1/my-family/1.mdx
+    sha256: 1b1dab8128ee55171882d205145ea59797d777f904e546a98ca68b50543d0ea6
+  provenance:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-1.provenance.yaml
+    sha256: 7233dd04c69d82cc5390ab05c36dbf570efa46b9d3d68c0dbfaef663da3f0e63
+  slice:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-1.inputs.76dc1f974856f131bfd61338474f3dde4eb65d99e5057388d3b59c9964646ffe.yaml
+    sha256: 76dc1f974856f131bfd61338474f3dde4eb65d99e5057388d3b59c9964646ffe
+  style_card:
+    path: docs/style-cards/a1.md
+    sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+kind: lesson
+learner_state:
+  sha256: 941c868a831a26b29384bbb0472ff045e6d316e8786d3bbf2e774504d463a1dd
+  source: planned_state
+lesson: 1
+lesson_kind: lesson
+lesson_lock_entry:
+  entry_sha256: e030baf359485ac695cc62d9f490bdb8132b7ff61c6be8cb8575900098ce11c5
+  lesson: 1
+  path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lessons.lock.yaml
+level: a1
+manifest_schema: 2
+module_digest:
+  path: curriculum/l2-uk-en/evidence/a1/_state/my-family/digest-upto-1.yaml
+  sha256: 59144e9b4498f3d2476ae6144955033cb49d2da81200ecacfb0cbf842cb4864b
+previous_attempt: null
+recap: false
+review_eligible: true
+slug: my-family
+upstream_lessons: []

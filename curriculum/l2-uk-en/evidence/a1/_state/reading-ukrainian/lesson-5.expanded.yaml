@@ -1,0 +1,980 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 5
+  slug: reading-ukrainian
+units:
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Look at the letter pairs below. Point to a capital and then its small shape as you listen to each example.
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Play the model for '
+- activity: null
+  block: video_lead_1
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Ф ф
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: . The recording gives the letter name and an example word. Echo the first sound in the example. Find the upright line
+    through the middle of the oval. Trace both printed shapes.
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Optional pronunciation video for '
+- activity: null
+  block: video_lead_2
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Ф ф
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Play the model for '
+- activity: null
+  block: video_lead_3
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Ц ц
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: . The recording gives the letter name and an example word. Echo the first sound in the example. Find the two upright
+    lines and the short tail at the bottom right. Trace both printed shapes.
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Optional pronunciation video for '
+- activity: null
+  block: video_lead_4
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Ц ц
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Play the model for '
+- activity: null
+  block: video_lead_5
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Ж ж
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: . The recording gives the letter name and an example word. Echo the first sound in the example. Find the upright line
+    in the middle and the slanting lines on both sides. Trace both printed shapes.
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Optional pronunciation video for '
+- activity: null
+  block: video_lead_6
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Ж ж
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'On a card describing a phone, find '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: т
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: е
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: л
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: е
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' at the start of '
+- activity: null
+  block: 0
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-207}}'
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: '. Read the opening two beats. Point to the new letter '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: ф
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' and then read the last three letters as one beat. Slide your finger across the three beats and read the complete
+    label.'
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play the complete phone label if you want to compare its pronunciation.
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'On a card describing a book, read '
+- activity: null
+  block: 2
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-204}}'
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: '. Find the new letter '
+- activity: null
+  block: 2
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: ж
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' in the middle. Read up to and including that letter, then the last two letters. Blend the two parts.'
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play the complete book label if you want to compare its pronunciation.
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'Picture card showing someone pointing to a book close by. The short pointing word is '
+- activity: null
+  block: 4
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: це
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' (this). Point to its first letter.'
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play the pointing word if you want to hear it.
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'For a familiar reading model, follow '
+- activity: null
+  block: video_lead_6
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-110}}'
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' as you listen.'
+- activity: null
+  block: video_lead_7
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'Follow the familiar '
+- activity: null
+  block: video_lead_7
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-118}}'
+- activity: null
+  block: video_lead_7
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' label as you listen.'
+- activity: null
+  block: video_lead_8
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'The first notebook label is '
+- activity: null
+  block: video_lead_8
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: тато
+- activity: null
+  block: video_lead_8
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' (dad). Copy the print after covering it. The recording gives the pronunciation.'
+- activity: null
+  block: video_lead_9
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'The second notebook label is '
+- activity: null
+  block: video_lead_9
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-104}}'
+- activity: null
+  block: video_lead_9
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: . Read it from print. If you play the model, follow the print as you listen.
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Echo each sound after the example in its recording. Trace the matching capital and small shape.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Find the short tail on one pair and the oval on another.
+- activity: a1
+  block: opt_0
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Ф ф
+- activity: a1
+  block: opt_1
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Ц ц
+- activity: a1
+  block: opt_2
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Ж ж
+- activity: a0
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: Read the phone and book labels above. Cover each model and say it once. Uncover the print to compare.
+- activity: a0
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Use the letter with an oval in phone and the letter with slanting lines in book.
+- activity: a0
+  block: opt_0
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-207}}'
+- activity: a0
+  block: opt_1
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-204}}'
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: 'Use the letter pairs on the Lesson tab. For row 1, find the capital with slanting lines on both sides. For row 2,
+    find the capital with an oval. For row 3, find the capital with a short tail. Find the small form of '
+- activity: a2
+  block: instruction
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Ц
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' for row 4 and of '
+- activity: a2
+  block: instruction
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Ф
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' for row 5. Play any recording as an optional model.'
+- activity: a2
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Use Check on the same row number to compare the letter you pointed to.
+- activity: a2
+  block: opt_0
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Ж
+- activity: a2
+  block: opt_1
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Ф
+- activity: a2
+  block: opt_2
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Ц
+- activity: a2
+  block: opt_3
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: ц
+- activity: a2
+  block: opt_4
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: ф
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Read the three picture cards. Choose the printed label from the model with the same meaning on the Lesson tab.
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A mobile phone on a desk.
+- activity: a3
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: книжка
+- activity: a3
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: це
+- activity: a3
+  block: opt_2
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: телефон
+- activity: a3
+  block: explanation
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: телефон
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' means phone. Its first letter is '
+- activity: a3
+  block: explanation
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: т
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', and the new letter '
+- activity: a3
+  block: explanation
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: ф
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' is inside the word.'
+- activity: a3
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label means a book.
+- activity: a3
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label means this, for something close by.
+- activity: a3
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label means a phone.
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: An open book on a table.
+- activity: a3
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: книжка
+- activity: a3
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: телефон
+- activity: a3
+  block: opt_2
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: це
+- activity: a3
+  block: explanation
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: книжка
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' means book. Its first letter is '
+- activity: a3
+  block: explanation
+  item: 1
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: к
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', and the new letter '
+- activity: a3
+  block: explanation
+  item: 1
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: ж
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' is in the middle.'
+- activity: a3
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label means a book.
+- activity: a3
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label means a phone.
+- activity: a3
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label means this, for something close by.
+- activity: a3
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Someone points to an object right next to them. Use the short pointing label.
+- activity: a3
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: телефон
+- activity: a3
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: це
+- activity: a3
+  block: opt_2
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: книжка
+- activity: a3
+  block: explanation
+  item: 2
+  role: gloss_ref
+  step: null
+  tab: vpravy
+  text: '{{gloss:W-286}}'
+- activity: a3
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' is the pointing word. Its first letter is '
+- activity: a3
+  block: explanation
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: ц
+- activity: a3
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', with the short tail at the bottom right.'
+- activity: a3
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label means a phone.
+- activity: a3
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label means this, for something close by.
+- activity: a3
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This label means a book.
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Use the letter pairs in the Lesson tab as models. For row 1, write both shapes with short tails. For row 2, write
+    both shapes with slanting lines on both sides. For row 3, write both shapes with ovals. In row 4, read the dad label and
+    cover it before writing. Do the same for the winter label in row 5. You can compare the pronunciation with the optional
+    recordings.
+- activity: a4
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Use Check on each row to compare the letters you wrote.
+- activity: a4
+  block: opt_0
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Ц ц
+- activity: a4
+  block: opt_1
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Ж ж
+- activity: a4
+  block: opt_2
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Ф ф
+- activity: a4
+  block: opt_3
+  item: null
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a4
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' (dad)'
+- activity: a4
+  block: opt_4
+  item: null
+  role: gloss_ref
+  step: null
+  tab: vpravy
+  text: '{{gloss:W-104}}'
+- activity: null
+  block: core_W-286
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: це
+- activity: null
+  block: inc_W-104
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: зима
+- activity: null
+  block: inc_W-118
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: зуб
+- activity: null
+  block: inc_W-110
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: хліб
+- activity: null
+  block: inc_W-207
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: телефон
+- activity: null
+  block: inc_W-204
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: книжка
+- activity: null
+  block: res_T-102
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 13
+- activity: null
+  block: res_V-462
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Ф ф
+- activity: null
+  block: res_V-463
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Ц ц
+- activity: null
+  block: res_V-464
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Ж ж
+- activity: null
+  block: res_V-506
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce Ф in Ukrainian'
+- activity: null
+  block: res_V-507
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce Ц in Ukrainian'
+- activity: null
+  block: res_V-508
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce Ж in Ukrainian'
+- activity: null
+  block: res_V-482
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: телефон (telephone)
+- activity: null
+  block: res_V-484
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: книжка (book)
+- activity: null
+  block: res_V-483
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: це (this)
+- activity: null
+  block: res_V-481
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: хліб (bread)
+- activity: null
+  block: res_V-476
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: зуб (tooth)
+- activity: null
+  block: res_V-478
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: зима (winter)
+- activity: null
+  block: res_V-492
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: тато (dad)

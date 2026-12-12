@@ -1,0 +1,33 @@
+inputs:
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/plan-review.learner-state.yaml
+    sha256: 316e8a1e90e8627d07029ec04351f4946cfbd2a456a904638ef4469cfa7af8a2
+  pack:
+    path: curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml
+    sha256: b494ae1c0148394dadd95a1213dbac94f2d0a0663d037527c42040ba1123da66
+  pack_lock:
+    path: curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml.lock
+    sha256: 33d6a60dff86deb7e7b88049cb3dc75d9d0f3e01e018cc92f892e0d7faf07fb4
+  pack_verify_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/pack-verify.report.json
+    sha256: 4d05aa4d5f01d46b410e57a28aeb92def9bd1bcc1e9dfbcdada8bc479c71fdac
+  plan:
+    path: curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml
+    sha256: 6a999874b7db9f0333c048ee34289804126e5a206ed98efb7472622cc36aeb33
+  requirements:
+    path: docs/epics/fresh-build-requirements.md
+    sha256: 5fa5aebb0f02bbded16ded3210c7eb8af6a28562ddefee2509a2057e943b2526
+  scope:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_scope/stress-and-melody.yaml
+    sha256: a7122860a37234c51243edfbb1e6eed413e8603d88615add7d91e935f7708263
+  shared_context:
+    path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/plan-review.shared-context.fd9b8996d1fcfa0a949725b8faf432fa9dadd8269aab910fe8abadffbf89b916.yaml
+    sha256: fd9b8996d1fcfa0a949725b8faf432fa9dadd8269aab910fe8abadffbf89b916
+kind: plan
+learner_state:
+  sha256: 6461e07f6b17bc579808551941957c1ea9d0593b2e5e10663d55eab413274c3a
+  source: planned_state
+level: a1
+manifest_schema: 2
+position: 4
+slug: stress-and-melody

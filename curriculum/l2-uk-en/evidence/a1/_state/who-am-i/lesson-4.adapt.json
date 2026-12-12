@@ -1,0 +1,66 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 5,
+    "slug": "who-am-i",
+    "n": 4
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "Б",
+      "В",
+      "Г",
+      "Ґ",
+      "Д",
+      "Е",
+      "Є",
+      "Ж",
+      "З",
+      "И",
+      "І",
+      "Ї",
+      "Й",
+      "К",
+      "Л",
+      "М",
+      "Н",
+      "О",
+      "П",
+      "Р",
+      "С",
+      "Т",
+      "У",
+      "Ф",
+      "Х",
+      "Ц",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Ь",
+      "Ю",
+      "Я"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/who-am-i/module.md": "88fab706b85edb51fe38ac539f7ba7f5ae0e0b6e2cffe1d70c0cd07a3c51bbfe"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        249,
+        253
+      ],
+      "id": "P5-L4-B1"
+    }
+  ],
+  "fixes": {
+    "P5-D1": "Adapt the whole peer origin question and reply pattern. Teach both exact country replies from the approved cards. Include the approved place bank, treat the phrases as wholes and leave formal origin questions and case explanation for later.",
+    "P5-D2": "Keep the speaker relationship peer throughout. Show the difference between the complete name and origin questions before the three written choices. Use the new supplied name and origin on the written turn and in the two-person meeting card."
+  }
+}

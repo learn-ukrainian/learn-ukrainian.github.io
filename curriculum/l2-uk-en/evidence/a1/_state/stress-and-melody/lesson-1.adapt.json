@@ -1,0 +1,67 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 4,
+    "slug": "stress-and-melody",
+    "n": 1
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "М",
+      "О",
+      "Т",
+      "К",
+      "Л",
+      "И",
+      "І",
+      "П",
+      "У",
+      "Р",
+      "В",
+      "Е",
+      "Н",
+      "С",
+      "Д",
+      "Б",
+      "З",
+      "Г",
+      "Ґ",
+      "Х",
+      "Ф",
+      "Ц",
+      "Ж",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Й",
+      "Я",
+      "Ю",
+      "Є",
+      "Ї",
+      "Ь"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md": "0b6d381b2b76693f217aa5951b30d7c52601b05faa182500197248c005cd759a"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        41,
+        45
+      ],
+      "id": "P4-L1-B1"
+    }
+  ],
+  "fixes": {
+    "P4-D1": "Adapt the three-step printed stress routine to the four exact marked models in the promoted plan. Work the food label from marked print to an unmarked card and restore its mark in Check.",
+    "P4-D2": "Use the planned four guided model rows, four written syllable-number questions and three written picture labels. Keep the four scored items entirely answerable from printed teaching, with no playback in the quiz.",
+    "P4-D3": "Keep the earlier marked models available. Use ordinary spelling for the written labels and restore the reading stress marks in Check. Keep all credited listening and echoing optional."
+  }
+}

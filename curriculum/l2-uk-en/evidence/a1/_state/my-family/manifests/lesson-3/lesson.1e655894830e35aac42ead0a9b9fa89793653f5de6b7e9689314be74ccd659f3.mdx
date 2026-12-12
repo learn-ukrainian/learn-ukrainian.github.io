@@ -1,0 +1,142 @@
+---
+title: "Ask if it is someone’s sibling"
+description: ""
+sidebar:
+  order: 3
+  label: "03. Ask if it is someone’s sibling"
+pipeline: v7
+build_status: draft
+evidence:
+  lesson_entry_sha256: "802ea6ce1ae13dc4d38986bf5386de24e8b1131c7af41638cd72332cad451d25"
+immersion: "a1-m04-06"
+job: "Ask about a brother or sister in a photo, answer from the supplied relationship and ask the same question about a different photo."
+prev: "/a1/my-family/2/"
+next: "/a1/my-family/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+A parent points to their son in a family photo. Це мій син. “This is my son.” Read the caption. Play the recording if you want to hear it.
+
+<audio controls preload="none" src={"/audio/a1/my-family/oho-family-caption.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/oho-a1/"}>Audio: Anna Ohoiko, Oho! Ukrainian Grammar &amp; Workbook A1, Ukrainian Lessons</a>
+
+Read the questions as Nina and Ivan look at two family photos. Nina points to a man in Ivan’s photo. He is Ivan’s brother. Then Ivan points to a woman in Nina’s photo. She is Nina’s sister.
+
+<DialogueBox
+  client:only="react"
+  title="Dialogue"
+  exchanges={JSON.parse('[{"speaker":"Ніна","text":"Це твій брат?"},{"speaker":"Іван","text":"Так, це мій брат. Це твоя́ сестра́?"},{"speaker":"Ніна","text":"Так, це моя́ сестра́."}]')}
+  en={JSON.parse('"Is this your brother?\\nYes, this is my brother. Is this your sister?\\nYes, this is my sister."')}
+/>
+
+Так means “yes.” In the reply, the owner says мій брат (my brother) or моя́ сестра́ (my sister). In the question, the other person says твій брат (your brother) or твоя́ сестра́ (your sister).
+
+On a different card, the person in Nina’s photo is her ма́ма (mother). Ivan still asks Це твоя́ сестра́? “Is this your sister?” Nina answers Ні. “No.” If the card shows her дити́на (child), the same short reply fits.
+
+After answering, you can ask the same question back. Turn to the other person’s photo and ask them. For more listening practice, open Family and possession (episode 6) under Videos on the Resources tab.
+
+<Observe client:only='react' examples={JSON.parse(`["Це мій син.", "Це твій брат? Так, це мій брат.", "Це твоя́ сестра́? Так, це моя́ сестра́. Ні."]`)} prompt={"The person whose photo you are looking at gives the reply."} instruction={"Use the printed examples above as your cards. For row 1, read the son caption. For row 2, read Nina’s question and Ivan’s reply. For row 3, read Ivan’s question and compare the two possible replies from Nina. Use Check on the matching row to compare each example. Play the son caption if you wish."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/my-family/oho-family-caption.mp3", "credit": {"text": "Audio: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/oho-a1/"}}}, {"guided": true}, {"guided": true}]`)} />
+
+Use these two written photo cards for the final task. In card one Panas looks at Mariia’s photo and asks if the woman is her sister. She is Mariia’s sister. In card two Mariia looks at Panas’s photo. The photo shows his sister and his father.
+
+For card two, mark the person with the label та́то (father). He is Panas’s father. Write the father’s caption as Mariia speaks directly to Panas. Use the same sibling question from card one when you ask back about the woman.
+
+Two new named classmates are sharing photos. One classmate asks the other whether the person in the first photo is their sibling. Give the relationship in that photo. On the second card show the first speaker’s photo, mark its father portrait and name both speakers.
+
+Answer the sibling question for the first photo. Ask the same written question back, this time about the other photo. Then write a whole caption for the father in the second photo. Choose the caption from the named speaker’s viewpoint toward the named listener.
+
+Response: written
+
+The reply identifies the pictured sibling or says no, according to the given fact.
+
+The return question asks the other classmate about the same sibling relation in the other photo.
+
+The father caption uses the viewpoint of the named speaker toward the named listener.
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+<VocabCard client:only="react" words={JSON.parse(`[{"word":"так","translation":"yes","pos":"part","forms":["так"],"atlas_href":"/lexicon/так/"},{"word":"ні","translation":"no","pos":"part","forms":["ні"],"atlas_href":"/lexicon/ні/"}]`)} />
+
+<FlashcardDeck client:only="react" cards={JSON.parse(`[{"front":"так","back":"yes"},{"front":"ні","back":"no"}]`)} />
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "Це твій брат? Nina asks Ivan. The man in his photo is his brother.", "right": "Так, це мій брат.", "why": "Ivan says yes and identifies the man as his own brother."}, {"left": "Це твоя сестра? Ivan asks Nina. The woman in her photo is her sister.", "right": "Так, це моя сестра.", "why": "Nina says yes and identifies the woman as her own sister."}, {"left": "Це твоя сестра? Ivan asks Nina. The person in her photo is her mother.", "right": "Ні.", "why": "The person in the photo is Nina’s mother, so Nina gives the short no reply."}]`)} left_role={"question"} right_role={"answer"} instruction={"Match each printed question and its written photo description to the whole reply. Use the relationship written on the card."} />
+
+<Translate client:only='react' questions={JSON.parse(`[{"source": "Mariia asks Panas Це твоя́ сестра́? The woman in Panas’s photo is his sister. Answer as Panas.", "answer": "Так, це моя́ сестра́.", "explanation": "Panas says yes and identifies the woman as his own sister."}, {"source": "Panas now looks at Mariia’s photo. Ask Mariia the same question about the woman in her photo.", "answer": "Це твоя́ сестра́?", "explanation": "Panas asks Mariia about her sister. This written line ends with a question mark."}]`)} instruction={"Read the first card and write the fitting reply. On the second card, ask the same question back about the other photo. Use the complete words and the correct final mark. You can type ordinary Ukrainian spelling without reading stress marks."} />
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Большакова, «Українська мова та читання», 2 клас, ч. 1, 2019, с. 92**
+- 📚 **Заболотний, «Українська мова», 5 клас, 2022, с. 163**
+- 📚 **Літвінова, «Українська мова», 6 клас, 2023, с. 259**
+
+**📺 Videos:**
+- 📺 [Family and possession (episode 6)](https://www.ukrainianlessons.com/episode6/) — Anna Ohoiko, Ukrainian Lessons
+
+**🎧 Audio:**
+- 🎧 <a href={"/audio/a1/my-family/oho-family-caption.mp3"}>це (this), мій (my), син (son)</a> — <a href={"https://www.ukrainianlessons.com/oho-a1/"}>Audio: Anna Ohoiko, Oho! Ukrainian Grammar &amp; Workbook A1, Ukrainian Lessons</a>
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />

@@ -1,0 +1,113 @@
+checks:
+- check: 1
+  status: passed
+- check: 2
+  status: passed
+- check: 3
+  status: passed
+- check: 4
+  details:
+    draft_report:
+      lessons:
+      - explanation_coverage:
+          explained: 5
+          total: 5
+        n: 1
+        planned_workbook: 2
+        rendered_and_playable: not_available_at_this_stage
+        response_opportunities:
+          by_type:
+            observe: 0
+            quiz: 3
+            translate: 2
+          total: 5
+      - explanation_coverage: not_available_at_this_stage
+        n: 2
+        planned_workbook: 2
+        rendered_and_playable: not_available_at_this_stage
+        response_opportunities: not_available_at_this_stage
+      module:
+        explanation_coverage: not_available_at_this_stage
+        inline_activities: 2
+        inline_response_opportunities_total: not_available_at_this_stage
+        planned_workbook_total: 4
+        rendered_and_playable_total: not_available_at_this_stage
+        response_opportunities_by_type: not_available_at_this_stage
+        response_opportunities_total: not_available_at_this_stage
+        workbook_activities: 4
+        workbook_response_opportunities_total: not_available_at_this_stage
+      module_slug: checkpoint-first-contact
+      rendered: not_available_at_this_stage
+      stage: draft
+  status: passed
+- check: 5
+  status: passed
+- check: 6
+  details:
+    not_checked:
+    - lesson_structural_minimums_not_calibrated
+    ukrainian_share: 0.139286
+    ukrainian_tokens: 39
+    urok_tokens: 280
+  status: passed
+- check: 7
+  details:
+    open_questions: 7
+    requirement_receipts: []
+    tokens: 540
+  status: passed
+- check: 8
+  details:
+    answered: 7
+    questions: 7
+  status: passed
+- check: 9
+  status: passed
+- check: 10
+  reason: grammar_checker_undecided
+  status: not_checked
+- check: 11
+  details:
+    verify_shippable:
+      corpus_hammer_required: true
+      level: a1
+      render_fully_validated: true
+      shippable: true
+      slug: checkpoint-first-contact
+      steps:
+      - detail: all 1 planned lesson files present
+        missing_count: 0
+        missing_lesson_ids: []
+        passed: true
+        planned_count: 2
+        reason: planned_lessons_present
+        required_count: 1
+        required_lesson_ids:
+        - 1
+        step: fresh_lessons
+      - detail: 'lesson 1: all four tabs present'
+        lesson_id: 1
+        missing_tabs: []
+        passed: true
+        reason: lesson_tabs_present
+        step: fresh_tabs.1
+      - detail: page compiled with Astro MDX; all 4 JSON.parse(`…`) island prop(s) evaluate
+        layer: null
+        passed: true
+        step: mdx_compile.1
+      - detail: page compiled with Astro MDX; all 0 JSON.parse(`…`) island prop(s) evaluate
+        layer: null
+        passed: true
+        step: mdx_compile.index
+      - detail: compiled and evaluated 2/2 fresh MDX pages
+        passed: true
+        step: mdx_render
+      - detail: astro build green
+        layer: null
+        passed: true
+        step: astro_build
+  status: passed
+level: a1
+n: 1
+passed: true
+slug: checkpoint-first-contact

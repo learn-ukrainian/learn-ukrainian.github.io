@@ -1,0 +1,954 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 4
+  slug: who-am-i
+units:
+- activity: null
+  block: video_lead_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Nina and Ivan already use the informal form with each other. Nina asks '
+- activity: null
+  block: video_lead_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Звідки ти?
+- activity: null
+  block: video_lead_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (“Where are you from?”). Play the exact question and follow the print.'
+- activity: null
+  block: dialogue_0
+  item: null
+  role: dialogue_line
+  step: s1
+  tab: urok
+  text: Звідки ти?
+- activity: null
+  block: dialogue_1
+  item: null
+  role: dialogue_line
+  step: s1
+  tab: urok
+  text: Я з України.
+- activity: null
+  block: dialogue_translation_0
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: Where are you from?
+- activity: null
+  block: dialogue_translation_1
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: I am from Ukraine.
+- activity: null
+  block: table_2_0_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Place card
+- activity: null
+  block: table_2_0_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Complete reply
+- activity: null
+  block: table_2_1_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Україна
+- activity: null
+  block: table_2_1_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (Ukraine)'
+- activity: null
+  block: table_2_1_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я з України.
+- activity: null
+  block: table_2_2_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Канада
+- activity: null
+  block: table_2_2_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (Canada)'
+- activity: null
+  block: table_2_2_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я з Канади.
+- activity: null
+  block: table_2_3_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Америка
+- activity: null
+  block: table_2_3_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (America)'
+- activity: null
+  block: table_2_3_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я з Америки.
+- activity: null
+  block: table_2_4_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Австралія
+- activity: null
+  block: table_2_4_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (Australia)'
+- activity: null
+  block: table_2_4_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я з Австралії.
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'In these whole place replies, '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: з
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' means “from.” Say the complete line that matches the place, including the letters at the end of the place name.
+    On these cards, America means the United States of America. Australia is also called the Commonwealth of Australia. The
+    Vocabulary cards use the full country names.'
+- activity: null
+  block: table_4_0_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Example meeting card
+- activity: null
+  block: table_4_0_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: What the classmate says
+- activity: null
+  block: table_4_1_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Ім’я
+- activity: null
+  block: table_4_1_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (first name) '
+- activity: null
+  block: table_4_1_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Ніна
+- activity: null
+  block: table_4_1_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Мене звати Ніна.
+- activity: null
+  block: table_4_2_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Country card for Canada
+- activity: null
+  block: table_4_2_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я з Канади.
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Greet this classmate with '
+- activity: null
+  block: 5
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Привіт!
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' Ask a classmate '
+- activity: null
+  block: 5
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Як тебе звати?
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' when you want their name. Read the name reply before the place reply. For optional listening, open the conversation
+    about where people come from under Videos in Resources.'
+- activity: null
+  block: bilingual_6_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Хто це?
+- activity: null
+  block: bilingual_6_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це Іван.
+- activity: null
+  block: bilingual_6_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я студент.
+- activity: null
+  block: bilingual_6_3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я студентка.
+- activity: null
+  block: bilingual_6_4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я лікар.
+- activity: null
+  block: bilingual_6_5
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я лікарка.
+- activity: null
+  block: bilingual_6_6
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я викладач.
+- activity: null
+  block: bilingual_6_7
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я викладачка.
+- activity: null
+  block: bilingual_en_6_0
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: Who is this person?
+- activity: null
+  block: bilingual_en_6_1
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: This is Ivan.
+- activity: null
+  block: bilingual_en_6_2
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: I am a student (man).
+- activity: null
+  block: bilingual_en_6_3
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: I am a student (woman).
+- activity: null
+  block: bilingual_en_6_4
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: I am a doctor (man).
+- activity: null
+  block: bilingual_en_6_5
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: I am a doctor (woman).
+- activity: null
+  block: bilingual_en_6_6
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: I teach at a college or university (man).
+- activity: null
+  block: bilingual_en_6_7
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: I teach at a college or university (woman).
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Read the name, role and country on the first card before you start. Use the separate portrait card for the caption.
+- activity: null
+  block: table_1_0_0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Card
+- activity: null
+  block: table_1_0_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Information
+- activity: null
+  block: table_1_1_0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Classmate
+- activity: null
+  block: table_1_1_1
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Ім’я
+- activity: null
+  block: table_1_1_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' '
+- activity: null
+  block: table_1_1_1
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Марія
+- activity: null
+  block: table_1_1_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: '. She teaches at a university. Country: Ukraine. Origin question: '
+- activity: null
+  block: table_1_1_1
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Звідки ти?
+- activity: null
+  block: table_1_2_0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Portrait description
+- activity: null
+  block: table_1_2_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'An adult man. His name is '
+- activity: null
+  block: table_1_2_1
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Панас
+- activity: null
+  block: table_1_2_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: .
+- activity: null
+  block: recap_context_en
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: Two adult classmates who already use informal address are meeting. The card gives one classmate’s first name in the
+    first-name field, work or study activity and one of the modelled countries, and names a second person to identify.
+- activity: null
+  block: recap_instruction_en
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: Write the name question that fits the classmate, then write the reply from the name on the first card. Read the printed
+    origin question and write the matching reply. Add one line that fits the supplied work or study activity. Write the short
+    photo question about the second person and the caption giving their name. For an extra line, use a name or supported country
+    you choose.
+- activity: null
+  block: recap_response_mode
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: 'Response: written'
+- activity: null
+  block: recap_criterion_0
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: The name question fits the peer and the reply fits the supplied name.
+- activity: null
+  block: recap_criterion_1
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: The whole place reply matches the country on the card.
+- activity: null
+  block: recap_criterion_2
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: The role line fits the person on the meeting card.
+- activity: null
+  block: recap_criterion_3
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: The photo question asks who the person is and the caption gives their name.
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Look back at the printed question and place cards. On row 1, ask a peer the whole question and compare it with the
+    optional recording. On row 2, switch roles and read the complete replies for Ukraine and Canada. Open Check after you
+    speak to compare those two replies.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: For extra practice, take a different classmate role and choose one of the other two printed place cards.
+- activity: a1
+  block: opt_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Звідки ти?
+- activity: a1
+  block: opt_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я з України.
+- activity: a1
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: ' '
+- activity: a1
+  block: opt_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я з Канади.
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Choose the whole question that asks for the information each card needs. The two people always use the informal form.
+- activity: a2
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: An adult classmate has told you their name. Ask which country they are from.
+- activity: a2
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Звідки ти?
+- activity: a2
+  block: explanation
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Звідки ти?
+- activity: a2
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' asks for where the peer is from.'
+- activity: a2
+  block: option_why_0
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' asks for the peer’s name.'
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Звідки ти?
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' asks where the peer is from.'
+- activity: a2
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: An adult classmate tells you they are from Canada. Ask for their name.
+- activity: a2
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Звідки ти?
+- activity: a2
+  block: explanation
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' asks for the peer’s name.'
+- activity: a2
+  block: option_why_0
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' asks for the peer’s name.'
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Звідки ти?
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' asks where the peer is from.'
+- activity: a2
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A classmate has shared their first name. Ask where they come from.
+- activity: a2
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Звідки ти?
+- activity: a2
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: explanation
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Звідки ти?
+- activity: a2
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' asks for where the peer is from.'
+- activity: a2
+  block: option_why_0
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Звідки ти?
+- activity: a2
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' asks where the peer is from.'
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' asks for the peer’s name.'
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Read the questions as an informal exchange between classmates. Use the same profile in both rows. Type each whole
+    line in ordinary Ukrainian spelling and use Check to compare.
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'Card with '
+- activity: a3
+  block: prompt
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Ім’я
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' '
+- activity: a3
+  block: prompt
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Панас
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: '. Answer '
+- activity: a3
+  block: prompt
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' in Panas’s place.'
+- activity: a3
+  block: answer
+  item: 0
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Мене звати Панас.
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Use the whole name reply with the first name from the card.
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'Panas is from Canada. Answer '
+- activity: a3
+  block: prompt
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Звідки ти?
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' in his place.'
+- activity: a3
+  block: answer
+  item: 1
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Я з Канади.
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Use the whole place reply for Canada from the place cards.
+- activity: null
+  block: core_W-183
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: Україна
+- activity: null
+  block: core_W-195
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: Канада
+- activity: null
+  block: core_W-328
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: Звідки ти?
+- activity: null
+  block: core_W-021
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: з
+- activity: null
+  block: inc_W-330
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: Америка
+- activity: null
+  block: inc_W-331
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: Австралія
+- activity: null
+  block: res_T-205
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Авраменко, «Українська мова», 6 клас, 2023, с. 8
+- activity: null
+  block: res_T-208
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Anna Ohoiko, «Ukrainian Lessons Podcast, Season 1 lesson notes»
+- activity: null
+  block: res_T-218
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Пахомова, «Англійська мова», 5 клас, 2022, с. 151
+- activity: null
+  block: res_T-204
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Захарійчук, «Українська мова. Буквар», 1 клас, ч. 2, 2025, с. 62
+- activity: null
+  block: res_V-253
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Where you are from (episode 4)
+- activity: null
+  block: res_V-257
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Звідки ти? (Where are you from?)

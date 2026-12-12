@@ -1,0 +1,51 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 2,
+    "slug": "reading-ukrainian",
+    "n": 4
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "М",
+      "О",
+      "Т",
+      "К",
+      "Л",
+      "И",
+      "І",
+      "П",
+      "У",
+      "Р",
+      "В",
+      "Е",
+      "Н",
+      "С",
+      "Д",
+      "Б",
+      "З"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md": "e17e5632803ac56eafc1dbf4faff0fea7212bea32c48f18a2167f129f4723ee7"
+  },
+  "blocks": [
+    {
+      "id": "P2-L4-B1",
+      "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md",
+      "target": {
+        "step": "s2"
+      },
+      "lines": [
+        129,
+        133
+      ]
+    }
+  ],
+  "fixes": {
+    "P2-D1": "Use the old blend routine for the bread and coffee models. Teach the three letter shapes and their printed differences before the four written cue choices and the first-letter repair.",
+    "P2-D2": "Use the approved order, recorded hosts and exact writing and reading comparisons. Include every planned row. Offer hearing and imitation as guided practice and keep every scored answer available from print."
+  }
+}

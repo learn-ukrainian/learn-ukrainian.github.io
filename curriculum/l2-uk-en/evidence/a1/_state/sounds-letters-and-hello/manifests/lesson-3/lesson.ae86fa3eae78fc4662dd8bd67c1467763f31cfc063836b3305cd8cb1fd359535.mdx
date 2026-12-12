@@ -1,0 +1,182 @@
+---
+title: "Read a word one syllable at a time"
+description: ""
+sidebar:
+  order: 3
+  label: "03. Read a word one syllable at a time"
+pipeline: v7
+build_status: draft
+evidence:
+  lesson_entry_sha256: "08bf97c8a79b051ce4c05e7fe38277f7b5ab382b3d635eaa4402e29005f5b7c0"
+immersion: "a1-m01-03"
+job: "Join the sounds around each vowel and read a family label and a drink label."
+prev: "/a1/sounds-letters-and-hello/2/"
+next: "/a1/sounds-letters-and-hello/4/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+Lesson 1.2 showed you three uppercase letters and their three lowercase partners. Each of these clips starts with the letter name and then gives an example word. Listen for the first sound in that word, then connect it to the shapes you see.
+
+Play the clip and try saying just the sound that starts the example word.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/letter-t.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+Т т are the uppercase and lowercase shapes for the letter you just heard. Touch the tip of your tongue just behind your upper teeth, then let it go in a quick release.
+
+Play the next clip. Once the letter name is over, say just the first sound of the example word.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/letter-k.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+К к are the two shapes for this letter. Try the opening sound again and feel the quick release farther back in your mouth.
+
+Play the third clip. Pick out the sound at the start of the example word and say it on its own.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/letter-l.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+Л л are the two shapes for this letter. In this recording the example starts with the soft sound. Echo it, then listen for the hard sound when you reach the milk label.
+
+The sounds you know from А а and О о are vowels. Say each one and let the air flow through an open mouth. The sounds you&#x27;ve met with М м, Т т, К к and Л л are consonants. With these sounds, your lips or tongue narrow or close part of the opening. Try the sound of а, then close your lips and hum the sound of м to feel the difference.
+
+<LetterGrid client:only='react' letters={JSON.parse(`[{"lower": "т", "upper": "Т"}, {"lower": "к", "upper": "К"}, {"lower": "л", "upper": "Л"}]`)} instruction={"Replay the three letter clips. After each one, find the letter for the first sound of the example word. Copy its uppercase and lowercase shapes and say that sound once more."} />
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which letter matches the first sound of the example word?", "options": [{"text": "Т", "correct": false}, {"text": "К", "correct": false}, {"text": "Л", "correct": true}], "explanation": "Echo the start of the word and feel how your tongue can stay up as the sound continues.", "kind": "listening", "option_why": ["The quick release near your teeth for this letter is missing at the start of this word.", "The brief release at the back of your mouth for this letter is missing at the start of this word.", "This letter matches the opening sound you can hold with the tip of your tongue up."], "host": {"kind": "video", "ref": "V-138", "url": "/audio/a1/sounds-letters-and-hello/letter-l.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["The quick release near your teeth for this letter is missing at the start of this word.", "The brief release at the back of your mouth for this letter is missing at the start of this word.", "This letter matches the opening sound you can hold with the tip of your tongue up."]}, {"question": "Which letter matches the first sound of the example word?", "options": [{"text": "К", "correct": false}, {"text": "Т", "correct": true}, {"text": "Л", "correct": false}], "explanation": "Echo the start of the word and feel the quick release just behind your upper teeth.", "kind": "listening", "option_why": ["The release for this letter is farther back in the mouth than the one at the start of the word.", "This letter matches the short release near your teeth at the start of the word.", "This letter goes with a held sound, and what opens the word is a quick release."], "host": {"kind": "video", "ref": "V-128", "url": "/audio/a1/sounds-letters-and-hello/letter-t.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["The release for this letter is farther back in the mouth than the one at the start of the word.", "This letter matches the short release near your teeth at the start of the word.", "This letter goes with a held sound, and what opens the word is a quick release."]}, {"question": "Which letter matches the first sound of the example word?", "options": [{"text": "К", "correct": true}, {"text": "Л", "correct": false}, {"text": "Т", "correct": false}], "explanation": "Echo the opening sound and feel the brief release at the back of your mouth.", "kind": "listening", "option_why": ["This letter matches the quick release at the back of the mouth at the start of the word.", "The held sound with the tongue up for this letter is missing at the start of the word.", "The release for this letter is closer to the teeth than the one at the start of the word."], "host": {"kind": "video", "ref": "V-137", "url": "/audio/a1/sounds-letters-and-hello/letter-k.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["This letter matches the quick release at the back of the mouth at the start of the word.", "The held sound with the tongue up for this letter is missing at the start of the word.", "The release for this letter is closer to the teeth than the one at the start of the word."]}]`)} instruction={"Play each clip. Listen past the letter name and choose the letter for the first sound of the example word."} />
+
+For these labels, read from left to right. Find the first vowel and slide the consonant just before it into that vowel. Say the two sounds together in one beat, or syllable. Do the same at each vowel.
+
+Play the family label from Lesson 1.2. Tap once for each beat as you listen.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/mom.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+In ма́ма, join the lip hum to а, then repeat the same pair.
+The small mark above a vowel shows the stronger beat. That extra strength is called stress.
+Play the recording again and tap the first beat a little more firmly. Say both beats with the speaker.
+
+Play the second family label and follow it with two taps.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/dad.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+In та́то, start both beats with the quick release near your teeth.
+Join it to а in the first beat and о in the second.
+Tap the first beat firmly as you play the recording again, then read the whole label aloud.
+
+та́то (dad)
+
+Play the drink label. Tap along from the first beat to the last.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/milk.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+In молоко́, join м to the first о, л to the second, and к to the third.
+The sound of л before the second vowel here is hard. Listen to it, then replay the opening sound in the letter&#x27;s example to hear the soft one.
+
+As you echo this recording, round your lips for the vowel in each of its three beats.
+Tap the last beat a little more firmly and say the whole label with the same beat standing out.
+
+молоко́ (milk)
+
+<Observe client:only='react' examples={JSON.parse(`["ма́ма", "та́то", "молоко́"]`)} prompt={"Where does your firmer tap land in the third label compared with the first two?"} instruction={"Play the three label recordings in order. Point to each vowel as you read its beat and tap a little more firmly on the marked one. Copy each label, then read it back with the recording. For the third label, echo one beat at a time before you read all three together."} />
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+<VocabCard client:only="react" words={JSON.parse(`[{"word":"та́то","translation":"dad","pos":"noun","forms":["та́то"],"atlas_href":"/lexicon/тато/"},{"word":"молоко́","translation":"milk","pos":"noun","forms":["молоко́"],"atlas_href":"/lexicon/молоко/"}]`)} />
+
+<FlashcardDeck client:only="react" cards={JSON.parse(`[{"front":"та́то","back":"dad"},{"front":"молоко́","back":"milk"}]`)} />
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which letter matches the first sound of the example word?", "options": [{"text": "Т", "correct": false}, {"text": "К", "correct": true}, {"text": "Л", "correct": false}], "explanation": "Replay the start of the example word and copy the short release at the back of your mouth.", "kind": "listening", "option_why": ["The release for this letter is near the teeth, farther forward than the opening sound here.", "This letter fits the quick release toward the back of the mouth that opens the word.", "The hold you get with this letter is missing from the brief opening sound in the clip."], "host": {"kind": "video", "ref": "V-137", "url": "/audio/a1/sounds-letters-and-hello/letter-k.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["The release for this letter is near the teeth, farther forward than the opening sound here.", "This letter fits the quick release toward the back of the mouth that opens the word.", "The hold you get with this letter is missing from the brief opening sound in the clip."]}, {"question": "Which letter matches the first sound of the example word?", "options": [{"text": "Т", "correct": true}, {"text": "К", "correct": false}, {"text": "Л", "correct": false}], "explanation": "Repeat just the first sound and feel the tip of your tongue release behind your upper teeth.", "kind": "listening", "option_why": ["This letter fits the quick release behind the upper teeth at the start of the word.", "The release for this letter is farther back in the mouth than the opening sound in the clip.", "The hold you get with this letter is missing from the quick release in the clip."], "host": {"kind": "video", "ref": "V-128", "url": "/audio/a1/sounds-letters-and-hello/letter-t.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["This letter fits the quick release behind the upper teeth at the start of the word.", "The release for this letter is farther back in the mouth than the opening sound in the clip.", "The hold you get with this letter is missing from the quick release in the clip."]}, {"question": "Which letter matches the first sound of the example word?", "options": [{"text": "Т", "correct": false}, {"text": "К", "correct": false}, {"text": "Л", "correct": true}], "explanation": "Say the opening sound slowly and feel where your tongue rests as the sound continues.", "kind": "listening", "option_why": ["The sound for this letter has a brief release near the teeth, which you do not hear at the start of the word.", "The release at the back of the mouth for this letter is missing at the start of the word.", "This letter fits the opening sound you can hold with the front of your tongue up."], "host": {"kind": "video", "ref": "V-138", "url": "/audio/a1/sounds-letters-and-hello/letter-l.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["The sound for this letter has a brief release near the teeth, which you do not hear at the start of the word.", "The release at the back of the mouth for this letter is missing at the start of the word.", "This letter fits the opening sound you can hold with the front of your tongue up."]}, {"question": "What does the label you hear mean?", "options": [{"text": "mom", "correct": true}, {"text": "dad", "correct": false}], "explanation": "Listen to the two beats again and notice that the same pair of sounds repeats.", "kind": "listening", "option_why": ["This meaning goes with the family label from Lesson 1.2, whose first beat repeats.", "The label for this meaning changes its vowel in the second beat, while the clip repeats the same pair of sounds."], "host": {"kind": "video", "ref": "V-139", "url": "/audio/a1/sounds-letters-and-hello/mom.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}, "options_from": "glosses", "optionWhy": ["This meaning goes with the family label from Lesson 1.2, whose first beat repeats.", "The label for this meaning changes its vowel in the second beat, while the clip repeats the same pair of sounds."]}, {"question": "What does the label you hear mean?", "options": [{"text": "mom", "correct": false}, {"text": "dad", "correct": true}], "explanation": "Listen for the same quick release at the start of both beats and the vowel change in the second.", "kind": "listening", "option_why": ["The label for this meaning repeats its first beat, while the clip changes its vowel in the second.", "This meaning goes with the family label that changes its vowel on the second beat."], "host": {"kind": "video", "ref": "V-140", "url": "/audio/a1/sounds-letters-and-hello/dad.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}, "options_from": "glosses", "optionWhy": ["The label for this meaning repeats its first beat, while the clip changes its vowel in the second.", "This meaning goes with the family label that changes its vowel on the second beat."]}]`)} instruction={"Play each clip before you choose. In the first three, listen for the first sound of the word after the letter name. In the last two, listen to the whole label and choose its meaning. One of the family labels is from Lesson 1.2."} />
+
+<Observe client:only='react' examples={JSON.parse(`["К к", "Т т", "Л л", "та́то", "ма́ма"]`)} prompt={"After checking, can you read each label with the same stronger beat as its recording?"} instruction={"Play the clip in each row. For 1 to 3, listen for the start of the word after the letter name and write the letter in uppercase and lowercase. For 4 and 5, listen and write the full label. Write the ordinary letters. Use Check to compare your writing with the model, then read back what you wrote. Use the mark in the model as a guide to the stronger beat."} practice={JSON.parse(`[{"audio": {"src": "/audio/a1/sounds-letters-and-hello/letter-k.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/letter-t.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/letter-l.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/dad.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/mom.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}}]`)} />
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which letter matches the first sound of the example word?", "options": [{"text": "К", "correct": true}, {"text": "Л", "correct": false}, {"text": "Т", "correct": false}], "explanation": "Listen after the letter name and echo the quick release at the back of your mouth.", "kind": "listening", "option_why": ["This letter fits the short release at the back of the mouth at the start of the word.", "The held sound for this letter is missing at the start of the word.", "The release for this letter is closer to the teeth than the opening sound in the clip."], "host": {"kind": "video", "ref": "V-137", "url": "/audio/a1/sounds-letters-and-hello/letter-k.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["This letter fits the short release at the back of the mouth at the start of the word.", "The held sound for this letter is missing at the start of the word.", "The release for this letter is closer to the teeth than the opening sound in the clip."]}, {"question": "Which letter matches the first sound of the example word?", "options": [{"text": "т", "correct": false}, {"text": "л", "correct": true}, {"text": "к", "correct": false}], "explanation": "After the letter name, listen for the opening sound you can hold with the front of your tongue up.", "kind": "listening", "option_why": ["The quick release near the teeth for this letter is missing at the start of the word.", "This lowercase letter represents the opening sound you can hold with your tongue up.", "The brief release at the back of the mouth for this letter is missing at the start of the word."], "host": {"kind": "video", "ref": "V-138", "url": "/audio/a1/sounds-letters-and-hello/letter-l.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["The quick release near the teeth for this letter is missing at the start of the word.", "This lowercase letter represents the opening sound you can hold with your tongue up.", "The brief release at the back of the mouth for this letter is missing at the start of the word."]}, {"question": "You're adding a caption under a photo of your father. Which label fits?", "options": [{"text": "ма́ма", "correct": false}, {"text": "та́то", "correct": true}, {"text": "молоко́", "correct": false}], "explanation": "Say the two beats with the stress on the first beat, where you see the mark.", "kind": "vocabulary", "option_why": ["This label refers to a different person in the family.", "This family label belongs under the photo of your father.", "This label names something you drink."], "options_from": "words", "optionWhy": ["This label refers to a different person in the family.", "This family label belongs under the photo of your father.", "This label names something you drink."]}, {"question": "You're adding a caption under a photo of your mother. Which label fits?", "options": [{"text": "молоко́", "correct": false}, {"text": "та́то", "correct": false}, {"text": "ма́ма", "correct": true}], "explanation": "Say the same pair twice and put the stress on the first beat.", "kind": "vocabulary", "option_why": ["This label names something you can pour into a glass.", "This label refers to a different person in the family.", "This family label belongs under the photo of your mother."], "options_from": "words", "optionWhy": ["This label names something you can pour into a glass.", "This label refers to a different person in the family.", "This family label belongs under the photo of your mother."]}, {"question": "You're labeling a dairy carton of the white drink you pour over cereal. Which label fits?", "options": [{"text": "ма́ма", "correct": false}, {"text": "молоко́", "correct": true}, {"text": "та́то", "correct": false}], "explanation": "Say all three beats with the stress on the last beat.", "kind": "vocabulary", "option_why": ["This label would identify your mother in a family photo.", "This label fits the drink in the carton.", "This label would identify your father in a family photo."], "options_from": "words", "optionWhy": ["This label would identify your mother in a family photo.", "This label fits the drink in the carton.", "This label would identify your father in a family photo."]}]`)} instruction={"For the first two questions, play the clip and listen for the sound at the start of the example word. For the next three, read the labels and choose the one that fits the situation."} />
+
+<Observe client:only='react' examples={JSON.parse(`["та́то", "молоко́", "та́то", "молоко́", "та́то, молоко́"]`)} prompt={"When you say the two words in a row, where does the stronger beat fall in each?"} instruction={"Play recordings 1 and 2 and echo each beat as you hear it. Play 3 and 4 and say each word smoothly in one breath. For 5, recall both words and say them one after the other. Record yourself if you want to hear them back. Use the players in this set to compare your sounds and where each word has its stronger beat."} practice={JSON.parse(`[{"audio": {"src": "/audio/a1/sounds-letters-and-hello/dad.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/milk.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-food/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/dad.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/milk.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-food/"}}}, {}]`)} />
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Zabolotnyi, «Ukrainska mova», grade 5, 2022, p. 75**
+- 📚 **Zabolotnyi, «Ukrainska mova», grade 5, 2022, p. 76**
+- 📚 **Zabolotnyi, «Ukrainska mova», grade 5, 2022, p. 90**
+- 📚 **Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 13**
+
+**🎧 Audio:**
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/letter-k.mp3"}>К к</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/letter-l.mp3"}>Л л</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/mom.mp3"}>ма́ма (mom)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/milk.mp3"}>молоко́ (milk)</a> — <a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/letter-t.mp3"}>Т т</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/dad.mp3"}>та́то (dad)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />

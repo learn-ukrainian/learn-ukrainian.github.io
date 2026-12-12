@@ -1,0 +1,372 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 1
+  slug: sounds-letters-and-hello
+units:
+- activity: null
+  block: video_lead_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: A friend waves at the door. Play what she says as she walks in.
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: That was “Hi!” Wave back and echo the whole greeting. Pause, then try it once on your own.
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Stay with the same friend. You have said hello and want to ask how they are.
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play the first turn and echo the whole question.
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: The question means “How are you?” Now listen to the answer.
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play the second turn and echo it.
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: The answer means “Very well.” Try the question and answer in two voices. At the end of a shop visit, you need a different
+    line. Picture the shopkeeper holding the door for you as you leave.
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play the polite closing and say it back as you leave.
+- activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: That means “Goodbye.” Imagine you accidentally use it after your friend asks how you are. Replay the earlier answer
+    and try it again. Then replay the closing for the shopkeeper.
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Wave and echo the greeting after the clip. Wait a beat. Wave and say the line again on your own.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Did you remember the whole greeting after the pause?
+- activity: a1
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Compare your greeting with the recording just above.
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: A friend has just asked how you are. Say the positive reply aloud. Then play the clip to compare.
+- activity: a2
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Could you give the answer in one short turn?
+- activity: a2
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Listen to the comparison and say the reply once more.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Try each line before playing its recording. Row 1 asks how your friend is after you say hello. Row 2 ends a call with
+    a teacher. Row 3 greets a friend who just arrived. Row 4 answers a friend who asks how you are. Row 5 says goodbye to
+    a shopkeeper.
+- activity: a3
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Go back to any row where the recording sounds different from your response.
+- activity: a3
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare the question you asked.
+- activity: a3
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare the closing for your teacher.
+- activity: a3
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare your greeting.
+- activity: a3
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare the answer you gave.
+- activity: a3
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare the closing for the shopkeeper.
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Give five short spoken turns. Row 1 greets a friend who opens the door. Row 2 asks how that friend is. Row 3 answers
+    the question. Row 4 swaps speakers and gives the question and answer again. If you want to hear yourself, record those
+    two turns on your device. Row 5 closes a shop visit politely.
+- activity: a4
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Open the Lesson tab and compare your turns with its four spoken models.
+- activity: a4
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Replay the greeting model on the Lesson tab.
+- activity: a4
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Replay the question model on the Lesson tab.
+- activity: a4
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Replay the answer model on the Lesson tab.
+- activity: a4
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Replay the question and answer models in that order.
+- activity: a4
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Replay the polite closing model on the Lesson tab.
+- activity: a5
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: In row 1, check in with a friend you have greeted. In row 2, give the positive answer as that friend. Try each line
+    before you play its recording. In row 3, switch roles and say both turns.
+- activity: a5
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Can you keep the two turns in order when you switch roles?
+- activity: a5
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare your question.
+- activity: a5
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare your positive reply.
+- activity: a5
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Replay the question in row 1 and the answer in row 2. Compare them with your two turns.
+- activity: a6
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Try the next line before playing each recording. In row 1 a friend sits next to you at a club. In row 2 you leave
+    a counter after someone helped you. In row 3 you have just greeted a friend at a bus stop and want to see how they are.
+    In row 4 a friend has asked how you are.
+- activity: a6
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which line changed when you moved from talking to a friend to leaving the counter?
+- activity: a6
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare how you greeted your friend.
+- activity: a6
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare how you left the counter.
+- activity: a6
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare the question you asked.
+- activity: a6
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Compare the reply you gave.
+- activity: null
+  block: audio_V-105
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Hi
+- activity: null
+  block: audio_V-135
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: How are you?
+- activity: null
+  block: audio_V-136
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Very well
+- activity: null
+  block: audio_V-120
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Goodbye
+- activity: null
+  block: res_T-106
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Avramenko, «Ukrainska mova», grade 8, 2025, p. 80
+- activity: null
+  block: res_T-116
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Litvinova, «Ukrainska mova», grade 6, 2023, p. 221
+- activity: null
+  block: res_T-117
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Bilenko, «Tekhnolohii», grade 6, 2023, p. 239
+- activity: null
+  block: res_V-105
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Hi
+- activity: null
+  block: res_V-135
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: How are you?
+- activity: null
+  block: res_V-136
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Very well
+- activity: null
+  block: res_V-120
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Goodbye

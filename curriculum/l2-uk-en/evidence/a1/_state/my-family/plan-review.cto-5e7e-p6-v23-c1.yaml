@@ -1,0 +1,156 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-my-family-plan
+  attempt_id: cto-5e7e-p6-v23-c1
+  manifest_sha256: 72802e58878e05c7c066cf7397e0ba31c00947501779c04ae6c1e2de28f2dd8a
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "ac0f82c427a3fc02626115c6643022b661ce96129655600a4e76e3bc13f599f2"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-2
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-1
+  sizing: clean
+  inventory:
+  - F-6
+  activities:
+  - F-3
+  - F-4
+  evidence_fit:
+  - F-5
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 3
+    field: job
+    quote: Compare asking whether someone has a brother
+  - lesson: 3
+    step: s1
+    quote: Read У тебе є брат? and the answer Так, у мене є брат.
+  dimension: job
+  severity: MAJOR
+  claim: 'Lesson 3''s job starts with the possession contrast У тебе є брат? / Так,
+    у мене є брат. (W-301). This is also the part of the arc job ''ask who is in the
+    family''. The plan teaches it once at the end of s1 (''read it together once before
+    the recap''). No activity practises it: a1 covers the son caption and the photo
+    questions; a2 and a3 cover photo replies. The s2 recap does not use it either.
+    That breaks R-27 (small theory followed by practice): the plan never practises
+    the first thing the job names. The source cited for it, T-314 (search_text rr-5e4463f55491d5a8cede,
+    chunk 1-klas-bukvar-zaharijchuk-2025-1_s0031), follows the question with a learner
+    response prompt. Fix: add a short aligned practice item, such as choosing between
+    Так, у мене є брат. and Так, це мій брат. for a ''has'' cue and a ''pictured''
+    cue. Otherwise, drop the contrast from the job. W-301 is also listed as incidental
+    while the job is built on it (inventory check).'
+  evidence:
+    receipt: rr-5e4463f55491d5a8cede
+  expected: У тебе є кіт? Розкажи
+- id: F-2
+  status: active
+  locations:
+  - field: overview_en
+    quote: Read family labels on a photo.
+  - lesson: 3
+    field: job
+    quote: with asking who is in a photo
+  dimension: english
+  severity: MINOR
+  claim: 'overview_en opens with ''family labels'' and never names lesson 1''s words
+    (сестра, брат, дитина, син, донька, сім''я), so it is less concrete than check
+    2 requires. Lesson 3''s job says the possession question is compared ''with asking
+    who is in a photo''. The question it is actually contrasted with is Це твій брат?,
+    a yes/no identification question (s1: ''The earlier photo question asks whether
+    the pictured person is their brother''), not Хто це?. The job should name the
+    real contrast. All forms involved are attested (verify_words rr-22e078f1e399cb69ce5e).'
+  evidence:
+    receipt: rr-22e078f1e399cb69ce5e
+- id: F-3
+  status: active
+  locations:
+  - lesson: 1
+    activity: a3
+    quote: write their labels from the supplied picture cues before Check
+  - lesson: 2
+    activity: a3
+    quote: Two new photo cards carry captions from the wrong viewpoint.
+  dimension: activity
+  severity: MINOR
+  claim: 'Two activity types do not match what the learner does. Lesson 2 a3 is typed
+    translate, but the learner corrects a wrong-viewpoint Ukrainian caption. That
+    is a find-and-fix task, one of the R-19 model types, and textbooks phrase this
+    operation as find-and-correct (search_text rr-f9ea086bcf5ede3bbedf: ''знайди недолік.
+    Виправ недолік''). The label risks the writer producing an English-to-Ukrainian
+    translation item instead. Lesson 1 a3 is typed observe, but the learner writes
+    labels from picture cues, which is production. Its focus also asks for a choice
+    between the son and daughter labels, yet targets list W-229 and omit W-158 (син).'
+  evidence:
+    receipt: rr-f9ea086bcf5ede3bbedf
+  expected: знайди недолік. Виправ недолік
+- id: F-4
+  status: active
+  locations:
+  - lesson: 3
+    step: s2
+    quote: and write a whole caption for the father.
+  dimension: recap
+  severity: MINOR
+  claim: 'The embedded recap involves real Ukrainian production and a viewpoint choice
+    (Ні. / Це твій брат? / Це твій тато.), which is acceptable. But it recombines
+    only lessons 2–3: none of the labels new in lesson 1 (сестра, син, донька, дитина)
+    is processed in the recap; брат and тато were already familiar (recycled in lesson
+    1, s1). The recap also largely repeats lesson 3 a3 (reply, then ask back). Letting
+    one card show a son or daughter instead of the second father would make it a recap
+    of the whole module without adding load. Forms verified in verify_words rr-22e078f1e399cb69ce5e.'
+  evidence:
+    receipt: rr-22e078f1e399cb69ce5e
+- id: F-5
+  status: active
+  locations:
+  - lesson: 3
+    step: s2
+    quote: T-313
+  dimension: evidence_use
+  severity: MINOR
+  claim: T-313 (Заболотний 5 кл., p. 166) contrasts the same words as a statement
+    and a question ('Діти читають сучасні художні твори.' vs '...?'). Its pack 'supports'
+    note says to apply the same contrast to the family captions. Neither lesson 3
+    s1 nor the s2 recap sets up a same-word statement/question pair (e.g. Це твій
+    брат. / Це твій брат?). They only remind the learner to 'keep the full stop'.
+    The citation does not support anything the recap step actually does.
+  evidence:
+    receipt: rr-50bdda3f09ff98c0b5ed
+  expected: Діти читають сучасні художні твори?
+- id: F-6
+  status: active
+  locations: []
+  scope:
+    lesson: 1
+  dimension: evidence_gap
+  severity: MINOR
+  claim: Accepted arc r6 §(a) assigns the kinship and possession set to my-family,
+    including бабуся, дідусь, чоловік, дружина, батько, мати, наш and ваш. This plan
+    teaches parents, siblings, child, son and daughter only. It records nowhere where
+    the omitted items now go, and the evidence pack holds no records for them. The
+    changelog shows spouse and pet labels were removed under a later cut. The reassignment
+    should be recorded so that no position silently loses these items. This is a pack
+    and plan bookkeeping gap, not a demand to add content. A primer search finds бабуся/дідусь
+    in family texts but yields no record this plan could cite.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-fdae650801453173dcbb
+      outcome: hits_but_no_support

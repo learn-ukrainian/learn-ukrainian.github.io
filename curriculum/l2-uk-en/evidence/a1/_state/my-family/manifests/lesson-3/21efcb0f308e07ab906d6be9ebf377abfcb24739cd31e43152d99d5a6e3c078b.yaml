@@ -1,0 +1,52 @@
+blocked_by: []
+diff: null
+digest_generator_version: '4'
+inputs:
+  activity_data: []
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
+  gate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-3.gates.yaml
+    sha256: 13ab68215432e5597c40a99e54cb43619a58069364904372ac5f94d23c71e85d
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-3.learner-state.yaml
+    sha256: 0f84935baa7da625c9b3029b260638551849cb238757a0a07e17c18675b30fcc
+  lesson:
+    path: site/src/content/docs/a1/my-family/3.mdx
+    sha256: 858fed3e252cb79f833a2df1e37a443f482f351383c3386e360db3d7d730505e
+  provenance:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-3.provenance.yaml
+    sha256: 49bd964564a8a594300e215b55db317e137bfed943ec47eca59072f15c615042
+  slice:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-3.inputs.cac8b112bce48a18c26918b23ddabaa991598ee06a92c1a820030cd7cbf8b498.yaml
+    sha256: cac8b112bce48a18c26918b23ddabaa991598ee06a92c1a820030cd7cbf8b498
+  style_card:
+    path: docs/style-cards/a1.md
+    sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+kind: lesson
+learner_state:
+  sha256: de90003589347c549539879dd77c3d500f429524eae1d94eba2557a7a00f2c7f
+  source: planned_state
+lesson: 3
+lesson_kind: lesson
+lesson_lock_entry:
+  entry_sha256: b5f8ab94618db17e2e3d123445b41e59c7822bce208469b63d787cedf879321c
+  lesson: 3
+  path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lessons.lock.yaml
+level: a1
+manifest_schema: 2
+module_digest:
+  path: curriculum/l2-uk-en/evidence/a1/_state/my-family/digest-upto-3.yaml
+  sha256: da27cb6256c6214b79cdfc4e539c48ae9c6afe37401678ad1b5cce1073d2dc84
+previous_attempt: null
+recap: false
+review_eligible: true
+slug: my-family
+upstream_lessons:
+- n: 1
+  path: site/src/content/docs/a1/my-family/1.mdx
+  sha256: 1b1dab8128ee55171882d205145ea59797d777f904e546a98ca68b50543d0ea6
+- n: 2
+  path: site/src/content/docs/a1/my-family/2.mdx
+  sha256: bd2d3e53e96b992f7d7ca12d8d9d6573f23492feeb2b22f2cb4f56fa7fa5b2aa

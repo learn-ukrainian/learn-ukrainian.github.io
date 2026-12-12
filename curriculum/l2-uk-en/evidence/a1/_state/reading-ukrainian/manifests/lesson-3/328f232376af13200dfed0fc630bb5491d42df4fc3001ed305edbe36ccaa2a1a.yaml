@@ -1,0 +1,52 @@
+blocked_by: []
+diff: null
+digest_generator_version: '4'
+inputs:
+  activity_data: []
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
+  gate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-3.gates.yaml
+    sha256: a3755900385e25b4cb9315233f96391c767fb7025e8b8c816ed742a3cb50f555
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-3.learner-state.yaml
+    sha256: a6e8685bfb87c92df0c55398832e252aa8080caf798e82727109ff9bda589e37
+  lesson:
+    path: site/src/content/docs/a1/reading-ukrainian/3.mdx
+    sha256: 619568ae718ef27d7bfca49717b040c28b0230ebc3f7a8d984c679f8387d1ffc
+  provenance:
+    path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-3.provenance.yaml
+    sha256: bc9126bee33111c9face3cd65f83ba16dffff454be146e5f2da6d82e017b7fe7
+  slice:
+    path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-3.inputs.bcab58f05ffde2883f297f96a871588753a886b3069848fee8ca9e9ba6c7716e.yaml
+    sha256: bcab58f05ffde2883f297f96a871588753a886b3069848fee8ca9e9ba6c7716e
+  style_card:
+    path: docs/style-cards/a1.md
+    sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+kind: lesson
+learner_state:
+  sha256: 658d6ba929b241d721f9a13c5352c98dc06527f3bac2834dfb85236d245a3f23
+  source: planned_state
+lesson: 3
+lesson_kind: lesson
+lesson_lock_entry:
+  entry_sha256: 67749351114369c9de01746f10ffbf485291c071cf0fb9367320b7e34937bccb
+  lesson: 3
+  path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lessons.lock.yaml
+level: a1
+manifest_schema: 2
+module_digest:
+  path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/digest-upto-3.yaml
+  sha256: 838293022007daef4292363a0cc85f0612a4aa85bbcb9a2eebc1fb92dba03d4b
+previous_attempt: null
+recap: false
+review_eligible: true
+slug: reading-ukrainian
+upstream_lessons:
+- n: 1
+  path: site/src/content/docs/a1/reading-ukrainian/1.mdx
+  sha256: 317b215a32aa55faa0c908d838b5fa020601264f51fb52d3638730f77f45bf38
+- n: 2
+  path: site/src/content/docs/a1/reading-ukrainian/2.mdx
+  sha256: c0809f4072c534584c0aeee4f888e30e602d1529f35ef397566b4c6fcb4a87ed

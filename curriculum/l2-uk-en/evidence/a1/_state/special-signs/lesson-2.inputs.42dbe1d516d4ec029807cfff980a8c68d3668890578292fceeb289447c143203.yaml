@@ -1,0 +1,1237 @@
+lesson: 2
+lesson_slice: 1
+lessons_lock:
+  entry:
+    entry_sha256: 0a63576f68f983d4e4d936bccdb98d182524a4ded2c7dafeb2fedf1b9a91bcad
+    n: 2
+    records:
+    - id: S-002
+      sha256: 57af24ce9e7849f3fcf0c79a273a91ddf55217d1c757d3efa9943b1d23c470a0
+    - id: T-001
+      sha256: ff61ca9634701a04a5cfa099245c0235e34aee69279dc4b886e65e6ae18969d6
+    - id: T-014
+      sha256: 2645c3ca4e2b812597664124630e1e3503783b8e45c8450f30452ba90ef6104c
+    - id: V-001
+      sha256: cc37a6f1266f62046811fb63346b335743bd1454177c3b255f91d1bb5fcc868a
+    - id: V-305
+      sha256: 98e71c7c52f88293029583107684a415fc78580082498fe5c7b1d578ae974137
+    - id: V-306
+      sha256: e50ceaaa22749e6adf4d285affff7ada4825980e20b00bcce487f2689e7b591b
+    - id: W-076
+      sha256: d8b012015b8246d44c64ba4cf94cec829cacf3c4fed19ee738e4a58bb90c0b5d
+    - id: W-081
+      sha256: 206005ab5ead95903564007a68bac7dc81570be4caa84bd6ee644da95e472a1d
+    - id: W-101
+      sha256: f3fa463d6b99c3fedd0f39ebc5f758308f25fe04acdefb9e6b37d6f49a5a8d29
+    - id: W-177
+      sha256: d57843642121e0c56a9ab73256adc9eb7b47444bb75faad990b99daeb79ba71b
+    - id: W-178
+      sha256: 71900bb8ae45fafb92395e3231c36ef7b6407c0e8e468561424a528e5f95bd99
+    - id: W-203
+      sha256: 754c2fb5f784ff08f12b63e906e70a2537a7f2f61696142ae6d0079c4c615858
+    - id: W-287
+      sha256: 5ab8d31b175ded74fa98bcb0b5389c489a79b56cee2740771b7846a19d4391a1
+    - id: W-323
+      sha256: a0f8e3986806590b3fdcf0a8d2cc48a7181ffb75d1a4c70dd5517ddb0b5b760b
+  path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/lessons.lock.yaml
+level: a1
+pack:
+  lock: curriculum/l2-uk-en/evidence/a1/special-signs.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/special-signs.yaml
+  records:
+    S-002:
+      file_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
+      id: S-002
+      lines: 574-575
+      text: "     4.1.2. Апостроф: дев’ять, м’яч, п’ять.\n     4.1.3. М’який знак: Львів, шість."
+    T-001:
+      id: T-001
+      quote: 'тин [–• – ] син [–• – ] рис [–• – ]
+
+        тінь [=• = ] синь [–• =] рись [–• = ]'
+      sha256: eacb0509d3d61eaf052350d940d8b78d220b4e8a1842c81dd9632f57ddb6f9f7
+      source:
+        author: zaharijchuk
+        chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0100
+        file: 1-klas-bukvar-zaharijchuk-2025-1
+        grade: '1'
+        kind: textbook
+        page: 104
+        row_sha256: da3dce9c12bc826b835fd0312ca0a4cc9c8f6a1e60574034e1d1bae065ae942f
+        section_id: 13051
+      supports: 'Primer part 1, printed p. 102 (catalog heading p. 104): the soft sign and the sourced hard/soft pairs тин/тінь,
+        син/синь and рис/рись. This held-back letter precedes the part-2 inventory.'
+    T-014:
+      id: T-014
+      quote: 'До речі… М’який знак у транскрипції не вживають, оскільки він не позначає
+
+        звука, а вказує на м’якість попереднього приголосного: ось [ос′],
+
+        мальок [мал′ок].'
+      sha256: 0700669dab01cd66e35d95c0956c7d422904de032c93263ae0219b11c321a4b2
+      source:
+        author: avramenko
+        chunk_id: 5-klas-ukrmova-avramenko-2022_s0077
+        file: 5-klas-ukrmova-avramenko-2022
+        grade: '5'
+        kind: textbook
+        page: 76
+        row_sha256: e993a40a00063b777dbeb07bb6375848aa727bea19afbb9cef947d88a8a44fdd
+        section_id: 26254
+      supports: 'Avramenko, printed p. 76: the soft sign has no sound of its own and marks the preceding consonant as soft.'
+    V-001:
+      audio_source:
+        author: Anna Ohoiko, Ukrainian Lessons
+        url: https://www.ukrainianlessons.com/ukrainian-alphabet/
+      channel: Anna Ohoiko · Ukrainian Lessons
+      checked:
+        content_type: application/json
+        date: '2026-12-09'
+        final_url: https://www.youtube.com/watch?v=cJlal8XKBxo
+        http_status: 200
+      id: V-001
+      models:
+        letters:
+        - Ь
+        segment: null
+        words: []
+      title: 'Ukrainian Alphabet: How to pronounce Ь in Ukrainian'
+      url: https://www.youtube.com/watch?v=cJlal8XKBxo
+      use: Optional pronunciation model for Ь ь.
+    V-305:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-food/
+      channel: Ukrainian Lessons
+      checked: null
+      id: V-305
+      models:
+        letters: []
+        segment: 0–0.619864
+        words:
+        - W-177
+      url: /audio/a1/special-signs/word-rice.mp3
+      use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/38_rys.mp3. Original
+        SHA-256 012d4c6a34b386f371dd79368d2a1067adac6c64bc6fcc3db57820d3cc89357a.
+    V-306:
+      audio_source:
+        author: Tohaomg
+        url: https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D1%80%D0%B8%D1%81%D1%8C.wav
+      channel: Lingua Libre via Wikimedia Commons (CC BY-SA 4.0, unmodified)
+      checked: null
+      id: V-306
+      models:
+        letters: []
+        segment: 0–0.968000
+        words:
+        - W-178
+      url: /audio/a1/open/lynx.wav
+      use: Guided comparison only. License https://creativecommons.org/licenses/by-sa/4.0/. This speaker differs from the
+        rice recording.
+plan:
+  entry:
+    activities:
+    - focus: Use the two model recordings in the lesson. Point to each written label as you hear its ending in the worked
+        comparison. Compare what changes at the end.
+      id: a1
+      learner_reads: []
+      placement: inline
+      targets:
+      - W-177
+      type: observe
+    - focus: Read the rice and lynx labels with their pictures. Trace the sign that goes after the consonant in the animal
+        name. Point to the same final sign in the familiar printed daytime greeting. The two recordings are for listening
+        and echoing.
+      id: a2
+      learner_reads: []
+      placement: inline
+      targets:
+      - W-177
+      type: observe
+    - focus: Show two guided models with the full rice and lynx labels, their meanings and their hard or soft ending cues.
+        Compare the two endings in print and trace the final sign on the complete animal label. Open Check to compare where
+        the sign is printed.
+      id: a4
+      learner_reads: []
+      placement: workbook
+      practice:
+      - guided: true
+      - guided: true
+      targets:
+      - W-177
+      - W-178
+      type: observe
+    - focus: 'Use four independent written cues: the meaning of the word for day, a picture of a cat, a picture of a father
+        and a daytime greeting to an unfamiliar adult. Write the three labels and the whole known greeting from the cues.
+        Leave the worked models available for review away from the response card. Reveal the complete spellings and explain
+        the final sign or ordinary ending for each.'
+      id: a3
+      item_kinds: []
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-076
+      - W-203
+      - W-101
+      - W-287
+      type: translate
+    consolidation:
+    - a4
+    - a3
+    inventory:
+      grammar: []
+      phonetics:
+        letters:
+        - Ь
+        sounds: []
+      vocabulary:
+        core:
+        - evidence: W-177
+          forms:
+          - noun:inanim:m:v_naz
+          lemma: рис
+        - evidence: W-076
+          forms:
+          - noun:inanim:m:v_naz
+          lemma: день
+        incidental:
+        - evidence: W-178
+          lemma: рись
+        recycled:
+        - W-101
+        - W-287
+        - W-081
+        - W-323
+        - W-203
+    job: Use the soft sign to finish a familiar label with the intended ending.
+    kind: teach
+    n: 2
+    practice:
+      patterns: []
+      stress: []
+      vocabulary: core
+    rationale: A single visible difference ties the contrast to the final sound. An unscored comparison lets the learner attend
+      to the endings despite the two voices.
+    slug: read-a-soft-ending
+    steps:
+    - evidence:
+      - T-001
+      - T-014
+      - S-002
+      - V-305
+      - V-306
+      - V-001
+      id: s1
+      introduces:
+        grammar: []
+        letters:
+        - Ь
+        vocabulary:
+        - W-177
+        - W-076
+      kind: teach
+      needs: []
+      practice:
+      - a1
+      - a2
+      teach: Trace the printed small ь. Look at the matching capital Ь in the alphabet. Read the rice and lynx labels with
+        their meanings. At the end of a word, ь follows the letter for a soft consonant. It shows softness and has no separate
+        sound. The printed rice and lynx labels have the same last consonant letter. The soft ending of the lynx label has
+        ь. The hard ending of the rice label has no sign. Trace the sign in that position. Work a two-column sort with the
+        final sign in the day label and the final vowel in the father label. The two existing label clips and the publisher’s
+        soft-sign model are optional. Work the finished daytime greeting and point to ь after its last consonant. Model adding
+        ь after н in the standalone day label. Show the same two choices for a familiar label that already ends with a vowel.
+        Leave its gap empty. Keep the two choices available for each later card. Compare the soft н in the earlier colour
+        word with the soft final н in the day label. In the colour word, є shows the soft consonant and the vowel [е]. In
+        the day label, ь shows the soft consonant at the end and adds no sound. Offer Anna Ohoiko’s optional pronunciation
+        link beside each new printed letter. Keep these videos out of every exercise and score.
+      uses:
+        grammar: []
+        vocabulary:
+        - W-101
+        - W-287
+        - W-081
+        - W-323
+        - W-203
+    title: Read a soft ending
+    videos:
+    - evidence: V-305
+      use: Hear the harder final consonant in the rice label and compare it with your reading.
+    - evidence: V-306
+      use: Hear the softer final consonant in the animal example and find the sign in print.
+    - evidence: V-001
+      use: Optional link beside Ь ь. Anna Ohoiko models its pronunciation.
+  has_next: true
+  index: 1
+  module:
+    arc_ref:
+      level: a1
+      position: 3
+    level: a1
+    slug: special-signs
+  path: curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml
+slug: special-signs
+words:
+  lock: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/_words.yaml
+  records:
+    W-076:
+      cefr:
+        level: A1
+        row_id: 4799
+        row_sha256: abdf686c3b07dd85499653a90ba703a5a77b214a10a11cdc7c0c99db8067b9dd
+        source: puls
+      entry:
+        entry_id: 92026
+        source: vesum
+      forms:
+      - form: дневі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: дне́ві
+        tags: noun:inanim:m:v_dav
+      - form: дню
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: дню
+        tags: noun:inanim:m:v_dav
+      - form: дню
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: дню
+        tags: noun:inanim:m:v_kly
+      - form: дневі
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: дне́ві
+        tags: noun:inanim:m:v_mis
+      - form: дню
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: дню
+        tags: noun:inanim:m:v_mis
+      - form: дні
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: дні
+        tags: noun:inanim:m:v_mis
+      - form: день
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: день
+        tags: noun:inanim:m:v_naz
+      - form: днем
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: днем
+        tags: noun:inanim:m:v_oru
+      - form: дня
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: дня
+        tags: noun:inanim:m:v_rod
+      - form: день
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: день
+        tags: noun:inanim:m:v_zna
+      - form: дням
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: дням
+        tags: noun:inanim:p:v_dav
+      - form: дні
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: дні
+        tags: noun:inanim:p:v_kly
+      - form: днях
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: днях
+        tags: noun:inanim:p:v_mis
+      - form: дні
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: дні
+        tags: noun:inanim:p:v_naz
+      - form: днями
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: дня́ми
+        tags: noun:inanim:p:v_oru
+      - form: днів
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: днів
+        tags: noun:inanim:p:v_rod
+      - form: дні
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: дні
+        tags: noun:inanim:p:v_zna
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-076
+        locator: p200 Словничок#4
+        method: ohoiko_reference
+      gloss_en: day
+      gloss_ref:
+        id: 10903
+        row_sha256: f4cfedc3e4aebf44cdce35b74b0a6bc18ebb966d59792fc6ecbd7c68e10911dc
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-076
+      lemma: день
+      note: Part of the fixed formal greeting chunk, not noun grammar; ULP S1 lesson 2.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - день
+        - 1
+        row_sha256: 60c246de58afb64ff6eaa1b38dbe2c0ce5c1a5df26cea7bf8e50a83414499fd3
+        source: ulif
+    W-081:
+      cefr:
+        level: A1
+        row_id: 3332
+        row_sha256: 30594e98128f860eb1fa035b042452b9fbd1510a707104d2a1e569daec8b4bfa
+        source: puls
+      entry:
+        entry_id: 195009
+        source: vesum
+      forms:
+      - form: мамі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мі
+        tags: noun:anim:f:v_dav
+      - form: мамо
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мо
+        tags: noun:anim:f:v_kly
+      - form: ма
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: ма
+        tags: noun:anim:f:v_kly:short
+      - form: мам
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: мам
+        tags: noun:anim:f:v_kly:short
+      - form: мамі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мі
+        tags: noun:anim:f:v_mis
+      - form: мама
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́ма
+        tags: noun:anim:f:v_naz
+      - form: мамою
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мою
+        tags: noun:anim:f:v_oru
+      - form: мами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́ми
+        tags: noun:anim:f:v_rod
+      - form: маму
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́му
+        tags: noun:anim:f:v_zna
+      - form: мамам
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Dat
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ма́ма́м
+          unstressed_form: мамам
+          vesum:
+            lemma: мама
+            pos: noun
+            tags: noun:anim:p:v_dav
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:anim:p:v_dav
+      - form: мами
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Voc
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ма́ми́
+          unstressed_form: мами
+          vesum:
+            lemma: мама
+            pos: noun
+            tags: noun:anim:p:v_kly
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:anim:p:v_kly
+      - form: мамах
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Loc
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ма́ма́х
+          unstressed_form: мамах
+          vesum:
+            lemma: мама
+            pos: noun
+            tags: noun:anim:p:v_mis
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:anim:p:v_mis
+      - form: мами
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Nom
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ма́ми́
+          unstressed_form: мами
+          vesum:
+            lemma: мама
+            pos: noun
+            tags: noun:anim:p:v_naz
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:anim:p:v_naz
+      - form: мамами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мами
+        tags: noun:anim:p:v_oru
+      - form: мам
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: мам
+        tags: noun:anim:p:v_rod
+      - form: мамів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: мамі́в
+        tags: noun:anim:p:v_rod
+      - form: мам
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: мам
+        tags: noun:anim:p:v_zna
+      - form: мамів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: мамі́в
+        tags: noun:anim:p:v_zna
+      - form: мами
+        learner: true
+        markers: []
+        stress_source: pending
+        tags: noun:anim:p:v_zna:rare
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-081
+        locator: p200 Словничок#47
+        method: ohoiko_reference
+      gloss_en: mom
+      gloss_ref:
+        id: 1466
+        row_sha256: d5f9de7f1117c7fc09e215226baa3687441d7908fce2cb941885b973e0523fb0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-081
+      lemma: мама
+      note: First decodable CVCV word on primer letter pages.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - ма́ма
+        - 2
+        row_sha256: 0f1a4994c2ac233c90a4d7631ef85cbe9a4e24741a9e5bdab02a9914313a051a
+        source: ulif
+    W-101:
+      cefr:
+        level: A1
+        row_id: 747
+        row_sha256: 4d9f954eeec63d669bd463f10df98cf0b27b43b60690f172e03f70fd43f38370
+        source: puls
+      entry:
+        entry_id: 382151
+        source: vesum
+      forms:
+      - form: татові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́тові
+        tags: noun:anim:m:v_dav
+      - form: тату
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ту
+        tags: noun:anim:m:v_dav
+      - form: тату
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ту
+        tags: noun:anim:m:v_kly
+      - form: тат
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: тат
+        tags: noun:anim:m:v_kly:short
+      - form: татові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́тові
+        tags: noun:anim:m:v_mis
+      - form: тату
+        learner: true
+        markers: []
+        stress_source: pending
+        tags: noun:anim:m:v_mis
+      - form: таті
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ті
+        tags: noun:anim:m:v_mis
+      - form: тато
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́то
+        tags: noun:anim:m:v_naz
+      - form: татом
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́том
+        tags: noun:anim:m:v_oru
+      - form: тата
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́та
+        tags: noun:anim:m:v_rod
+      - form: тата
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́та
+        tags: noun:anim:m:v_zna
+      - form: татам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́там
+        tags: noun:anim:p:v_dav
+      - form: тати
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ти
+        tags: noun:anim:p:v_kly
+      - form: татах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́тах
+        tags: noun:anim:p:v_mis
+      - form: тати
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ти
+        tags: noun:anim:p:v_naz
+      - form: татами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́тами
+        tags: noun:anim:p:v_oru
+      - form: татів
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: та́тів
+        tags: noun:anim:p:v_rod
+      - form: тат
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: тат
+        tags: noun:anim:p:v_rod:up92
+      - form: татів
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: та́тів
+        tags: noun:anim:p:v_zna
+      - form: тати
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: та́ти
+        tags: noun:anim:p:v_zna:rare
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-101
+        locator: p205 Словничок#644
+        method: ohoiko_reference
+      gloss_en: dad
+      gloss_ref:
+        id: 4949
+        row_sha256: b3c5466c0880b4c6a64de2ca7092bcf16797ba50e0dfda128992fdff90e80544
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-101
+      lemma: тато
+      note: 'Primer part 1 printed page 86: first Т word, printed by syllables.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - та́то
+        - 1
+        row_sha256: b4a842fe28505096959d5627d7c2f1739c184413a43eac925e67194633287772
+        source: ulif
+    W-177:
+      cefr:
+        level: A1
+        row_id: 1481
+        row_sha256: 2d1ada97c1e8a191ef25f4aa9169a421cc4700da374ece7f53795645ef52a59d
+        source: puls
+      entry:
+        entry_id: 335541
+        source: vesum
+      forms:
+      - form: рисові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́сові
+        tags: noun:inanim:m:v_dav
+      - form: рису
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́су
+        tags: noun:inanim:m:v_dav
+      - form: рисе
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́се
+        tags: noun:inanim:m:v_kly
+      - form: рисові
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: ри́сові
+        tags: noun:inanim:m:v_mis
+      - form: рису
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́су
+        tags: noun:inanim:m:v_mis
+      - form: рисі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́сі
+        tags: noun:inanim:m:v_mis
+      - form: рис
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: рис
+        tags: noun:inanim:m:v_naz
+      - form: рисом
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́сом
+        tags: noun:inanim:m:v_oru
+      - form: рису
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́су
+        tags: noun:inanim:m:v_rod
+      - form: рис
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: рис
+        tags: noun:inanim:m:v_zna
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-177
+        locator: p202 Словничок#314
+        method: ohoiko_reference
+      gloss_en: rice
+      gloss_ref:
+        id: 18667
+        row_sha256: fafb1cf59aa03a388b2da6731002d3f102f6dc80d8c363158b91dd4a89c134a0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-177
+      lemma: рис
+      note: 'Full-access fix round 1: sourced primer constant-vowel pair or Avramenko apostrophe contrast; incidental decoding
+        only. Exact sense/POS and marker-free form required; no gloss drill.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - рис
+        - 1
+        row_sha256: 670bbf1abfd6dbb2b74c58b68f7b93d4c11dca7c83327ca7e29f88ea7e7c24eb
+        source: ulif
+    W-178:
+      cefr:
+        level: B2
+        row_id: 1478
+        row_sha256: 22d1756e07bdb3302b79a984dc462eb6b3a1e8877f06e25949f9f2e657dcd883
+        source: puls
+      entry:
+        entry_id: 335618
+        source: vesum
+      forms:
+      - form: рисі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́сі
+        tags: noun:anim:f:v_dav
+      - form: рисе
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́се
+        tags: noun:anim:f:v_kly
+      - form: рисі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́сі
+        tags: noun:anim:f:v_mis
+      - form: рись
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: рись
+        tags: noun:anim:f:v_naz
+      - form: риссю
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́ссю
+        tags: noun:anim:f:v_oru
+      - form: рисі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́сі
+        tags: noun:anim:f:v_rod
+      - form: рись
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: рись
+        tags: noun:anim:f:v_zna
+      - form: рисям
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́сям
+        tags: noun:anim:p:v_dav
+      - form: рисі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́сі
+        tags: noun:anim:p:v_kly
+      - form: рисях
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́сях
+        tags: noun:anim:p:v_mis
+      - form: рисі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́сі
+        tags: noun:anim:p:v_naz
+      - form: рисями
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́сями
+        tags: noun:anim:p:v_oru
+      - form: рисей
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́сей
+        tags: noun:anim:p:v_rod
+      - form: рисей
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́сей
+        tags: noun:anim:p:v_zna
+      - form: рисі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ри́сі
+        tags: noun:anim:p:v_zna
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-178
+        locator: p202 Словничок#315
+        method: ohoiko_reference
+      gloss_en: lynx
+      gloss_ref:
+        id: 14763
+        row_sha256: 11c069fb1986c87a008789e50da0024a5bc0d4c59d2a5d0f5817953e47dc0f96
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-178
+      lemma: рись
+      note: 'Full-access fix round 1: sourced primer constant-vowel pair or Avramenko apostrophe contrast; incidental decoding
+        only. Exact sense/POS and marker-free form required; no gloss drill.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif: pending
+    W-203:
+      cefr:
+        level: A1
+        row_id: 3788
+        row_sha256: 130eca6a58a3d27c17eabde2cb003ffb60d09482038491238e4b70e27895b3e4
+        source: puls
+      entry:
+        entry_id: 167171
+        source: vesum
+      forms:
+      - form: котові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кото́ві
+        tags: noun:anim:m:v_dav
+      - form: коту
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: коту́
+        tags: noun:anim:m:v_dav
+      - form: коте
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ко́те
+        tags: noun:anim:m:v_kly
+      - form: коть
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: коть
+        tags: noun:anim:m:v_kly:short
+      - form: котові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кото́ві
+        tags: noun:anim:m:v_mis
+      - form: коту
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: коту́
+        tags: noun:anim:m:v_mis
+      - form: коті
+        learner: true
+        markers: []
+        stress_source: pending
+        tags: noun:anim:m:v_mis
+      - form: кіт
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: кіт
+        tags: noun:anim:m:v_naz
+      - form: котом
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кото́м
+        tags: noun:anim:m:v_oru
+      - form: кота
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кота́
+        tags: noun:anim:m:v_rod
+      - form: кота
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кота́
+        tags: noun:anim:m:v_zna
+      - form: котам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кота́м
+        tags: noun:anim:p:v_dav
+      - form: коти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: коти́
+        tags: noun:anim:p:v_kly
+      - form: котах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кота́х
+        tags: noun:anim:p:v_mis
+      - form: коти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: коти́
+        tags: noun:anim:p:v_naz
+      - form: котами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кота́ми
+        tags: noun:anim:p:v_oru
+      - form: котів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: коті́в
+        tags: noun:anim:p:v_rod
+      - form: коти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: коти́
+        tags: noun:anim:p:v_zna
+      - form: котів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: коті́в
+        tags: noun:anim:p:v_zna
+      gloss_en: cat
+      gloss_ref:
+        id: 5719
+        row_sha256: 4e3db43e1ac5d8da3ab6067f9dd4c1eb3dedd65f8467fdde8dcbae20c6ffd3a7
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-203
+      lemma: кіт
+      meaning: cat
+      note: 'Pilot #8425 arc r6 position 4; VESUM analysis and ULIF local-copy evidence checked through Sources.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - кіт
+        - 2
+        row_sha256: 65129d275aa95af7914272438e012c0ee86210ce893bbb1aaccb7ad35b1d27d0
+        source: ulif
+    W-287:
+      definition_sha256: c8b4c3ef83161c43c860cc91e8fd4285881f5b827fd62abed716b144ca854248
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-287
+        method: formula_row.v1
+      gloss_en: hello
+      gloss_ref:
+        atom_index: 0
+        id: 27796
+        row_sha256: e259216b1c8ef76eec2c774b19007c3fb51f88c0295f3d28afe80a0a675f6ff5
+        span: hello
+        span_index: 0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-287
+      kind: formula
+      note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld
+        in pilot-r6-unresolved-formulas.yaml.
+      parts:
+      - form: Добрий
+        word: W-075
+      - form: день
+        word: W-076
+      text: Добрий день!
+    W-323:
+      cefr:
+        level: A1
+        row_id: 3149
+        row_sha256: 5d91fa467c367d5d05f5170d07fa75bda05e3f0291afeb40d67612169da4fdb0
+        source: puls
+      entry:
+        entry_id: 206584
+        source: vesum
+      forms:
+      - form: молоку
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоку́
+        tags: noun:inanim:n:v_dav
+      - form: молоко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоко́
+        tags: noun:inanim:n:v_kly
+      - form: молоку
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: молоку́
+        tags: noun:inanim:n:v_mis
+      - form: молоці
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоці́
+        tags: noun:inanim:n:v_mis
+      - form: молоко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоко́
+        tags: noun:inanim:n:v_naz
+      - form: молоком
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоко́м
+        tags: noun:inanim:n:v_oru
+      - form: молока
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молока́
+        tags: noun:inanim:n:v_rod
+      - form: молоко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоко́
+        tags: noun:inanim:n:v_zna
+      gloss_en: milk
+      gloss_ref:
+        id: 2384
+        row_sha256: 043f9223d99b8e3636c89a482a8099c9ad18138107de50a1348937b257959f8c
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-323
+      lemma: молоко
+      meaning: milk
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - молоко́
+        - 1
+        row_sha256: 104154466e0115e6087f433e8027c54aedcd1cbd991ed4b5203e89f7112d2739
+        source: ulif

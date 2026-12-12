@@ -1,0 +1,116 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-stress-and-melody-plan
+  attempt_id: cto-5e7e-p4-v10-c1
+  manifest_sha256: eed7107ed71e951f04792c2f26f171588cfa0091f0cecd57fde7e768cd5c56ed
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "938c6ad7fa6a0fca9522e65f64a261e3bc2df5dd39b767cd5283971fb68b4eda"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-4
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  - F-2
+  - F-3
+  evidence_fit: clean
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    quote: Contrasting a mark on the first vowel with a mark on the last vowel
+  - lesson: 1
+    activity: a2
+    quote: use the earlier marked examples to choose
+  dimension: activity
+  severity: MINOR
+  claim: 'The lesson 1 rationale says the lesson contrasts a first-vowel mark with
+    a last-vowel mark, but the practice does not test that contrast. In the a2 quiz,
+    three of the four items take the answer "syllable 1" (мама, тато, їжа) and only
+    молоко is final-stressed. The final-stressed сестра́ (verify_stress rr-87a8f891359af5aaef86)
+    and the first-stressed ка́ва appear only as optional replay. They are never used
+    as print items on which the learner reads a mark. їжа is also the worked example
+    in s1, so one quiz item repeats the model answer. The lesson is thin for its job:
+    four recycled words, a 4-item quiz and a 3-item spelling task (a3, where stress
+    appears only in Check). Adding the incidental marked words as "read the mark,
+    pick the syllable" items would balance first and last stress positions and test
+    mark-reading itself. This also bears on sizing.'
+  evidence:
+    receipt: rr-87a8f891359af5aaef86
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    activity: a1
+    quote: the same food word then appears without marks in the next exercise
+  dimension: plan_defect
+  severity: MINOR
+  claim: 'The a1 observe focus narrates the lesson''s exercise sequence ("In the stress
+    lesson, the first exercise shows...") instead of stating the observe operation.
+    It also misdescribes the next exercise: it says only the food word reappears unmarked,
+    but the a2 quiz shows all four labels (W-081, W-101, W-323, W-121) unmarked. s1
+    places the marked-then-unmarked food label inside the worked example. The writer
+    therefore receives two conflicting accounts of where the unmarked їжа appears.
+    The sentence about what exercises will do is also the narration that no_filler_prose
+    bans.'
+  evidence:
+    receipt: rr-5b36c9f57769b6eb3809
+- id: F-3
+  status: active
+  locations:
+  - lesson: 2
+    activity: a2
+    quote: Match each full stop to an identification and each question mark to a check
+  - lesson: 2
+    activity: a5
+    quote: Begin with the greeting, then
+  dimension: activity
+  severity: MINOR
+  claim: Two lesson 2 workbook items need no Ukrainian processing. In a2, each choice
+    is a full printed line, so the learner can match a full stop or question mark
+    to its line by the final glyph alone. With four items, the task is recall of the
+    English labels "identification/check", not reading Це мама. / Це мама? (see rule
+    3, activities_practise_language). a5 orders three turns right after a4 shows the
+    same three turns in order, and its focus itself states the order (greeting, then
+    question, then reply). The result is copying, not the R-19 engaging model. a3
+    then asks for the same mother lines that a2 has just displayed. Making a2 meaning-driven
+    (for example, the English situation "you are not sure who is in the photo" chooses
+    Це мама?) and dropping the stated order from a5 would make both tasks real processing.
+  evidence:
+    receipt: rr-8bbff55dc55d393a620a
+- id: F-4
+  status: active
+  locations:
+  - field: title
+    quote: Read familiar words and exchanges
+  - lesson: 1
+    quote: Read familiar labels
+  dimension: job
+  severity: MINOR
+  claim: The module title and the lesson 1 title never name stress marks. Yet lesson
+    1's whole job is reading and recalling the stressed syllable (молоко́, verify_stress
+    rr-d87df558991d79f97b40), and the subtitle lists materials ("Recorded examples,
+    printed labels and punctuation") rather than what is taught. Under R-07 the titles
+    should name the job, for example stress marks plus statement, question and exclamation
+    punctuation. The overview_en and the lesson slug do name stress; the two titles
+    do not.
+  evidence:
+    receipt: rr-d87df558991d79f97b40

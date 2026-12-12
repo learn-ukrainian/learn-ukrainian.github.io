@@ -1,10 +1,10 @@
-attempt_id: pos8v14-c1-04r2
+attempt_id: cto-5e7e-p6-v24-c1
 harness: claude
-manifest_sha256: 070f7f7c43498e8da0a0efd4a1b81fbd759921cb623265c07af6ebf90f8acbdb
-pack_sha256: cc348cf8497d6028b97d143aaf7c909301daf84c68524a2af682473cf6f94515
-promoted_at: '2026-12-04T22:21:35+00:00'
-promoted_plan_sha256: b009b72f7a7ccd1a26efa2daee7f8b2dfab941254ab3e52f08cb7f05cad14335
+manifest_sha256: 1ea1dcfde4534d1adca4580659bf535fa810d610e1a13a845b5928494e05371e
+pack_sha256: f88ca53e1a5044b0b55baee15153a81ec1b4c301c2931376ed3e766ed477d51e
+promoted_at: '2026-12-09T21:54:26+00:00'
+promoted_plan_sha256: ff55911bfc528b6e79d1361ca536014c6e326476b588d68da423f34febb32e1b
 review_access: full
-reviewed_plan_sha256: b009b72f7a7ccd1a26efa2daee7f8b2dfab941254ab3e52f08cb7f05cad14335
+reviewed_plan_sha256: b84c24e522788f17c24b36c56b66db92a7eabb2edd384a3391b91d09ef556e59
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5

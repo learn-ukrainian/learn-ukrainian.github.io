@@ -1,0 +1,11 @@
+request_schema: 1
+level: a1
+words:
+- kind: formula
+  text: Як тебе звати?
+  parts:
+  - {lemma: як, pos: adv}
+  - {lemma: ти, pos: noun}
+  - {lemma: звати, pos: verb}
+  want: new
+  note: Fixed informal name question. Ukrainian Lessons Podcast season 1, episode 3.

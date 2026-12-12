@@ -1,0 +1,48 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 2,
+    "slug": "reading-ukrainian",
+    "n": 3
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "М",
+      "О",
+      "Т",
+      "К",
+      "Л",
+      "И",
+      "І",
+      "П",
+      "У",
+      "Р",
+      "В",
+      "Е",
+      "Н",
+      "С"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md": "e17e5632803ac56eafc1dbf4faff0fea7212bea32c48f18a2167f129f4723ee7"
+  },
+  "blocks": [
+    {
+      "id": "P2-L3-B1",
+      "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md",
+      "target": {
+        "step": "s2"
+      },
+      "lines": [
+        129,
+        133
+      ]
+    }
+  ],
+  "fixes": {
+    "P2-D1": "Use the old printed reading routine with the approved winter, brother, tooth and ice models. Point out the target letters in print before the new ordering and different-letter tasks.",
+    "P2-D2": "Use the approved order, recorded hosts and exact writing and reading comparisons. Include every planned row. Offer hearing and imitation as guided practice and keep every scored answer available from print."
+  }
+}

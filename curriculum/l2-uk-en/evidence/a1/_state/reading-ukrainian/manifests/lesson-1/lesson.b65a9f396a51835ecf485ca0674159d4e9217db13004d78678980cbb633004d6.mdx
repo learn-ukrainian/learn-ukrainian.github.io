@@ -1,0 +1,169 @@
+---
+title: "Read with three new letters"
+description: ""
+sidebar:
+  order: 1
+  label: "01. Read with three new letters"
+pipeline: v7
+build_status: draft
+evidence:
+  lesson_entry_sha256: "34d809199ed7a766aed75eca02aa4f57b5b9ccd051dd809b54d2d6fe189ba634"
+immersion: "a1-m01-03"
+job: "Read the hand and coffee labels and find the three new shapes."
+prev: "/a1/reading-ukrainian/"
+next: "/a1/reading-ukrainian/2/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+Listen to the letter name and the example word. Echo the first sound of the word.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/letter-u.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+У у are the two shapes for the vowel you just heard. Round your lips and keep the air flowing as you say it. Listen for that same vowel after the first sound of the hand label.
+
+Listen to the letter name and the example word. Echo the first sound of the word.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/letter-r.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+Р р match the first consonant in this example. Listen to the start again and echo it with the vowel that follows.
+
+Listen to the letter name and the example word. Echo the first sound of the word.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/letter-v.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+В в match the first consonant in this example. Replay the two consonant clips and listen to how the examples begin differently.
+
+<Observe client:only='react' examples={JSON.parse(`["У у", "Р р", "В в"]`)} prompt={"Which sound can you hold with your lips rounded?"} instruction={"Replay the three letter clips in order. Echo the first sound of each example word as soon as the clip ends. Trace the matching capital and small shape with your finger."} />
+
+Play the whole label once. Listen for the rounded vowel near the start.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-hand.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-body/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+рука́ (hand). Say the sounds for р and у together. Then join the sounds for к and а. Say the two parts in one go and replay the clip to check.
+
+Play the whole label once. Listen for the sound just before the last vowel.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-coffee.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-drinks/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+ка́ва (coffee). Find в in the third spot. Read the label aloud in two parts, then say it again in one go. Replay the model to compare.
+
+<Observe client:only='react' examples={JSON.parse(`["та́то", "ма́ма"]`)} prompt={"Do the letters in your notebook match the model in the same order?"} instruction={"Play each clip. Write the familiar label and read your own writing aloud. Then select Check on that row to compare it with the model."} practice={JSON.parse(`[{"audio": {"src": "/audio/a1/sounds-letters-and-hello/dad.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}}, {"audio": {"src": "/audio/a1/sounds-letters-and-hello/mom.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}}]`)} />
+
+After checking both spellings, replay each clip and tap once for each part you hear. Then read both words from your notebook.
+
+:::tip[💡 Tip]
+For an optional handwriting comparison, find the same label in the sample by Natalia Pendiur and Anna Ohoiko, Ukrainian Lessons. [Ukrainian Handwriting Book sample, page 44](https://www.ukrainianlessons.com/wp-content/uploads/2023/04/Sample-Ukrainian-Handwriting-Book.pdf#page=10).
+:::
+
+Listen to the whole label, then read it aloud below.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/milk.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+молоко́ has the same round letter in each of its three parts. Follow those letters from left to right as you read, then replay the clip.
+
+<Observe client:only='react' examples={JSON.parse(`["рука́", "ка́ва"]`)} prompt={"Where in each label do you see a letter from the three clips?"} instruction={"Read each label with its model. Cover the label, say it aloud, then uncover it and read it again. Replay its whole-word clip to compare."} />
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+<VocabCard client:only="react" words={JSON.parse(`[{"word":"рука́","translation":"hand","pos":"noun","forms":["рука́"],"atlas_href":"/lexicon/рука/"},{"word":"ка́ва","translation":"coffee","pos":"noun","forms":["ка́ва"],"atlas_href":"/lexicon/кава/"}]`)} />
+
+<FlashcardDeck client:only="react" cards={JSON.parse(`[{"front":"рука́","back":"hand"},{"front":"ка́ва","back":"coffee"}]`)} />
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which capital letter does the recording model?", "options": [{"text": "У", "correct": false}, {"text": "Р", "correct": true}, {"text": "В", "correct": false}], "explanation": "Replay the first consonant model from the lesson and match its capital shape.", "kind": "listening", "option_why": ["This shape matches the vowel model.", "This shape matches the first consonant model you heard in the lesson.", "This shape matches the second consonant model you heard in the lesson."], "host": {"kind": "video", "ref": "V-451", "url": "/audio/a1/reading-ukrainian/letter-r.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["This shape matches the vowel model.", "This shape matches the first consonant model you heard in the lesson.", "This shape matches the second consonant model you heard in the lesson."]}, {"question": "Which capital letter does the recording model?", "options": [{"text": "У", "correct": true}, {"text": "Р", "correct": false}, {"text": "В", "correct": false}], "explanation": "Listen for the example word that begins with the vowel.", "kind": "listening", "option_why": ["This shape matches the vowel model.", "This shape matches the first consonant model you heard in the lesson.", "This shape matches the second consonant model you heard in the lesson."], "host": {"kind": "video", "ref": "V-450", "url": "/audio/a1/reading-ukrainian/letter-u.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["This shape matches the vowel model.", "This shape matches the first consonant model you heard in the lesson.", "This shape matches the second consonant model you heard in the lesson."]}, {"question": "Which capital letter does the recording model?", "options": [{"text": "У", "correct": false}, {"text": "Р", "correct": false}, {"text": "В", "correct": true}], "explanation": "Replay the second consonant model from the lesson and match its capital shape.", "kind": "listening", "option_why": ["This shape matches the vowel model.", "This shape matches the first consonant model you heard in the lesson.", "This shape matches the second consonant model you heard in the lesson."], "host": {"kind": "video", "ref": "V-452", "url": "/audio/a1/reading-ukrainian/letter-v.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["This shape matches the vowel model.", "This shape matches the first consonant model you heard in the lesson.", "This shape matches the second consonant model you heard in the lesson."]}, {"question": "Which small letter does the recording model?", "options": [{"text": "у", "correct": false}, {"text": "р", "correct": true}, {"text": "в", "correct": false}], "explanation": "Replay the first consonant model from the lesson and match its small shape.", "kind": "listening", "option_why": ["This is the small form of the vowel model.", "This is the small form of the first consonant model.", "This is the small form of the second consonant model."], "host": {"kind": "video", "ref": "V-451", "url": "/audio/a1/reading-ukrainian/letter-r.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["This is the small form of the vowel model.", "This is the small form of the first consonant model.", "This is the small form of the second consonant model."]}, {"question": "Which small letter does the recording model?", "options": [{"text": "у", "correct": true}, {"text": "р", "correct": false}, {"text": "в", "correct": false}], "explanation": "Listen for the vowel at the start of the example word.", "kind": "listening", "option_why": ["This is the small form of the vowel model.", "This is the small form of the first consonant model.", "This is the small form of the second consonant model."], "host": {"kind": "video", "ref": "V-450", "url": "/audio/a1/reading-ukrainian/letter-u.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["This is the small form of the vowel model.", "This is the small form of the first consonant model.", "This is the small form of the second consonant model."]}]`)} instruction={"Play each clip before you choose."} />
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "An anatomy card has an arrow pointing to the palm and fingers. Which label goes by the arrow?", "options": [{"text": "рука́", "correct": true}, {"text": "ма́ма", "correct": false}, {"text": "молоко́", "correct": false}], "explanation": "The forked small letter comes second in the label by the arrow.", "kind": "vocabulary", "option_why": ["This label names the part the arrow points to.", "This label would go beneath a photo of someone's mother.", "This label belongs on a carton in the fridge."], "options_from": "words", "optionWhy": ["This label names the part the arrow points to.", "This label would go beneath a photo of someone's mother.", "This label belongs on a carton in the fridge."]}, {"question": "A barista sets a cup of black coffee on the counter. Which label goes beside the cup?", "options": [{"text": "та́то", "correct": false}, {"text": "ка́ва", "correct": true}, {"text": "рука́", "correct": false}], "explanation": "Find the small shape with two rounded parts in the third spot of the cup's label.", "kind": "vocabulary", "option_why": ["This label identifies a father in a photo.", "This label names what's in the cup.", "This label would go by the palm and fingers on a diagram."], "options_from": "words", "optionWhy": ["This label identifies a father in a photo.", "This label names what's in the cup.", "This label would go by the palm and fingers on a diagram."]}, {"question": "A child points to her mother in a family photo. Which label goes beneath the person she's pointing to?", "options": [{"text": "молоко́", "correct": false}, {"text": "ка́ва", "correct": false}, {"text": "ма́ма", "correct": true}], "explanation": "The same two letters repeat in the same order in the label below her.", "kind": "vocabulary", "option_why": ["This label belongs on a milk carton.", "This label belongs beside a cup of coffee.", "The label fits the person the child points to in the photo."], "options_from": "words", "optionWhy": ["This label belongs on a milk carton.", "This label belongs beside a cup of coffee.", "The label fits the person the child points to in the photo."]}, {"question": "A child is making a name badge for his father at a family picnic. Which label fits his father?", "options": [{"text": "та́то", "correct": true}, {"text": "рука́", "correct": false}, {"text": "ма́ма", "correct": false}], "explanation": "The first letter returns in third place, and the badge label ends in a round letter.", "kind": "vocabulary", "option_why": ["This label fits the parent who will wear the badge.", "This label belongs next to the palm and fingers on a diagram.", "This label would fit the child's mother."], "options_from": "words", "optionWhy": ["This label fits the parent who will wear the badge.", "This label belongs next to the palm and fingers on a diagram.", "This label would fit the child's mother."]}, {"question": "A grocery shelf card goes beneath cartons of plain cow's milk. Which label belongs on the card?", "options": [{"text": "ка́ва", "correct": false}, {"text": "молоко́", "correct": true}, {"text": "та́то", "correct": false}], "explanation": "Follow the three round letters from left to right in the shelf label.", "kind": "vocabulary", "option_why": ["This label belongs beside a drink made from roasted beans.", "This label fits what is inside the cartons.", "This label identifies a father in a family photo."], "options_from": "words", "optionWhy": ["This label belongs beside a drink made from roasted beans.", "This label fits what is inside the cartons.", "This label identifies a father in a family photo."]}]`)} instruction={"Read all three labels and choose the one that fits the scene."} />
+
+<Observe client:only='react' examples={JSON.parse(`["Р р", "У у", "В в", "рука́", "ка́ва"]`)} prompt={"Does every letter in your notebook match the model in the same position?"} instruction={"Play each of the first three clips and write both shapes for the letter you hear, capital first. On row 4, write the hand label from memory. On row 5, write the coffee label from memory. Use Check on each row after you write."} practice={JSON.parse(`[{"audio": {"src": "/audio/a1/reading-ukrainian/letter-r.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/letter-u.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/letter-v.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {}, {}]`)} />
+
+<Observe client:only='react' examples={JSON.parse(`["р", "у", "в", "рука́", "ка́ва"]`)} prompt={"Which sound would you repeat after listening again?"} instruction={"On the first three rows, play the clip and echo the sound at the start of its example word. On rows 4 and 5, say the hand and coffee labels aloud in that order, then play each clip to compare. If you use your device's voice recorder, play back your attempt before replaying the model. Use Check after each attempt."} practice={JSON.parse(`[{"audio": {"src": "/audio/a1/reading-ukrainian/letter-r.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/letter-u.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/letter-v.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/word-hand.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-body/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/word-coffee.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-drinks/"}}}]`)} />
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 13**
+
+**🎧 Audio:**
+- 🎧 <a href={"/audio/a1/reading-ukrainian/letter-v.mp3"}>В в</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-coffee.mp3"}>ка́ва (coffee)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-drinks/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/mom.mp3"}>ма́ма (mom)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/milk.mp3"}>молоко́ (milk)</a> — <a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/letter-r.mp3"}>Р р</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-hand.mp3"}>рука́ (hand)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-body/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/dad.mp3"}>та́то (dad)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/letter-u.mp3"}>У у</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />

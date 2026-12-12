@@ -1,0 +1,628 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 1
+  slug: who-am-i
+units:
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: You are at a first meeting. Read the exchange between two classmates. Notice the greeting, the name question and the
+    reply in that order.
+- activity: null
+  block: dialogue_0
+  item: null
+  role: dialogue_line
+  step: s1
+  tab: urok
+  text: Привіт! Як тебе звати?
+- activity: null
+  block: dialogue_1
+  item: null
+  role: dialogue_line
+  step: s1
+  tab: urok
+  text: Мене звати Іван.
+- activity: null
+  block: dialogue_2
+  item: null
+  role: dialogue_line
+  step: s1
+  tab: urok
+  text: Як справи?
+- activity: null
+  block: dialogue_3
+  item: null
+  role: dialogue_line
+  step: s1
+  tab: urok
+  text: Дуже добре!
+- activity: null
+  block: dialogue_translation_0
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: Hi! What is your name?
+- activity: null
+  block: dialogue_translation_1
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: My name is Ivan.
+- activity: null
+  block: dialogue_translation_2
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: How are you?
+- activity: null
+  block: dialogue_translation_3
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: Very well!
+- activity: null
+  block: 2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Привіт!
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' means “Hi!” Use it with a new peer who is using informal address. '
+- activity: null
+  block: 2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Як тебе звати?
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' asks their name.'
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'At a reception, an unfamiliar adult greets you and asks your name. Read their two lines together. '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Добрий день! Як вас звати?
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' “Good afternoon! What is your name?” Reply with the same opening as in the peer dialogue. '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Мене звати Ніна.
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' “My name is Nina.”'
+- activity: null
+  block: 4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Доброго ранку!
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' is “Good morning!” '
+- activity: null
+  block: 4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Добрий вечір!
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' is “Good evening!” Use the greeting that fits the time. Use '
+- activity: null
+  block: 4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: тебе
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' in the question for a peer and '
+- activity: null
+  block: 4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: вас
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' for an unfamiliar adult. With an unfamiliar adult, keep the same question whichever greeting you use. At the end
+    of the meeting, '
+- activity: null
+  block: 4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: До побачення!
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' is “Goodbye!”'
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Two longer recordings of first meetings are available in Resources for optional listening.
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Now take the adult’s role. Look back at the complete reception exchange. Say the name question once, then replay the
+    third recording above to compare.
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Look back at the two printed exchanges. For rows one and two, read the greeting that fits the peer and then the unfamiliar
+    adult at reception. For rows three and four, read the adult’s name question and the opening of the reply. Try the peer’s
+    question on row five. The four short recordings are optional.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: What changes when the question is addressed to an unfamiliar adult?
+- activity: a1
+  block: opt_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Привіт!
+- activity: a1
+  block: opt_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Добрий день!
+- activity: a1
+  block: opt_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Як вас звати?
+- activity: a1
+  block: opt_3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Мене звати
+- activity: a1
+  block: opt_4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Як тебе звати?
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Use the two complete name questions from the Lesson tab to choose the right wording for each card.
+- activity: a2
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'A card for an adult instructor you have just met reads '
+- activity: a2
+  block: prompt
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' Which question corrects the card?'
+- activity: a2
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Як вас звати?
+- activity: a2
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Change the question for the new instructor. Use the same address as in the reception model.
+- activity: a2
+  block: option_why_0
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' is the question to use with a peer who has invited informal address.'
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як вас звати?
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' is the question to use with an unfamiliar adult.'
+- activity: a2
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A new classmate tells you to use informal address. Which complete question belongs on their card?
+- activity: a2
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Як вас звати?
+- activity: a2
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Keep the peer wording for this classmate. They have invited you to use informal address.
+- activity: a2
+  block: option_why_0
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' is the question to use with a peer who has invited informal address.'
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як вас звати?
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' is the question to use with an unfamiliar adult.'
+- activity: a2
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: You want to ask an unfamiliar adult their name at a reception. Which complete question belongs on the card?
+- activity: a2
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Як вас звати?
+- activity: a2
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Use the question in the reception model because the person is an unfamiliar adult.
+- activity: a2
+  block: option_why_0
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як вас звати?
+- activity: a2
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' is the question to use with an unfamiliar adult.'
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' is the question to use with a peer who has invited informal address.'
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Read each question and the name on its card. Write the complete name reply with a full stop. Use the same reply opening
+    in both situations.
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'A new peer asks '
+- activity: a3
+  block: prompt
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' Your name card says '
+- activity: a3
+  block: prompt
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Ніна
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: .
+- activity: a3
+  block: answer
+  item: 0
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Мене звати Ніна.
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The opening is the same as in the peer model. Finish with the name on the card and a full stop.
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'An unfamiliar adult asks '
+- activity: a3
+  block: prompt
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як вас звати?
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' Your name card says '
+- activity: a3
+  block: prompt
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Іван
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: .
+- activity: a3
+  block: answer
+  item: 1
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Мене звати Іван.
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Use the same opening with an unfamiliar adult. Finish with the new name and a full stop.
+- activity: null
+  block: core_W-329
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: Як тебе звати?
+- activity: null
+  block: inc_W-270
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: звати
+- activity: null
+  block: res_T-205
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Авраменко, «Українська мова», 6 клас, 2023, с. 8
+- activity: null
+  block: res_V-105
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: привіт (hi)
+- activity: null
+  block: res_V-117
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Добрий день! (hello)
+- activity: null
+  block: res_V-144
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Мене звати... (my name is)
+- activity: null
+  block: res_V-145
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Як вас звати? (what's your name?)
+- activity: null
+  block: res_V-251
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Introducing yourself (episode 3)
+- activity: null
+  block: res_V-256
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: School of Ukrainian Language and Culture UCU

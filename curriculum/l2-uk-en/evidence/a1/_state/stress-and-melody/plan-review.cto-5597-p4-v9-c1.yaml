@@ -1,0 +1,120 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-stress-and-melody-plan
+  attempt_id: cto-5597-p4-v9-c1
+  manifest_sha256: 742d2e78978e3c281887944657586974a07e80e89a1c94e78088b694dde21a3c
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "db8a9fd94d27b3613b0c3d56b34065953b680995fa7b7b4daffb6f8433954231"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-4
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  - F-2
+  - F-3
+  - F-5
+  evidence_fit: clean
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    activity: a2
+    quote: the number of the stressed syllable
+  dimension: activity
+  severity: MINOR
+  claim: The rationale for lesson 1 says the contrast between a first-vowel mark and
+    a last-vowel mark makes the cue useful. But the a2 quiz items мама, тато, їжа
+    and молоко have the answers 1, 1, 1 and 3, so a learner who always picks syllable
+    1 gets three of four right. The lesson already plays the recording for incidental
+    сестра, which verify_stress gives as stressed on the last syllable. Add it, or
+    another final-stress item, to the quiz so the contrast is actually practised.
+  expected: сестра́
+  evidence:
+    receipt: rr-e712e9700099c6c22bc1
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    activity: a3
+    quote: write the familiar label for mother, father or milk
+  dimension: activity
+  severity: MINOR
+  claim: In lesson 1, a3 asks the learner to spell three known nouns from English
+    cues. The stress mark appears only in Check, so this workbook item never tests
+    the lesson's job of finding the stressed syllable. R-19 names find-and-fix as
+    a model type. A find-and-fix item with a misplaced mark (for example a mark on
+    the first vowel of молоко, whose verified stress is молоко́) would test the lesson's
+    job and also rotate the workbook away from translate, which is 3 of 6 workbook
+    activities.
+  evidence:
+    receipt: rr-9c23d5ab5e92116ce756
+- id: F-3
+  status: active
+  locations:
+  - lesson: 2
+    activity: a5
+    quote: Begin with the greeting
+  dimension: activity
+  severity: MINOR
+  claim: 'The a5 order focus tells the learner the answer: greeting, then question,
+    then reply. Ordering then needs only the question mark on Як справи?, not recognition
+    of what each line means. Leave the sequence out of the instruction and reveal
+    it in Check. A textbook model for this kind of punctuation-and-sentence-type work
+    is the exercise where learners copy sentences and supply the missing marks (Zabolotnyi,
+    exercise 502).'
+  evidence:
+    receipt: rr-6da468d997edd60a7be2
+- id: F-4
+  status: active
+  locations:
+  - lesson: 2
+    step: s2
+    quote: a straightforward reply ending in a full stop
+  dimension: plan_defect
+  severity: MINOR
+  claim: 'Step s2 asks the writer to contrast Дуже добре! with an unnamed reply that
+    ends in a full stop. No such reply is in the step''s uses, so the writer has to
+    invent a model sentence. The source this step cites gives the exact contrast:
+    no exclamation mark and no exclamatory intonation means the sentence is not exclamatory.
+    The plan should name the pair, for example Дуже добре! against Дуже добре., which
+    uses only taught words, so the contrast is the mark alone and nothing untaught
+    is printed.'
+  expected: Відсутність знака оклику та окличної інтонації свідчить
+  evidence:
+    receipt: rr-6da468d997edd60a7be2
+- id: F-5
+  status: active
+  locations:
+  - lesson: 2
+    step: s3
+    quote: point to the vowel carrying the printed mark
+  dimension: recap
+  severity: MINOR
+  claim: 'The closing recap is otherwise sound. The learner chooses a greeting for
+    an unfamiliar adult and recombines Це + молоко + ? into a new written question,
+    which is real Ukrainian processing. Its stress criterion is weak, though: the
+    order card prints the stress mark (молоко́), so ''identify the mark on the last
+    vowel'' is visual matching, not retrieval. If the card shows молоко without the
+    mark and the learner restores it, the recap would revisit lesson 1''s stress job
+    instead of copying it.'
+  evidence:
+    receipt: rr-9c23d5ab5e92116ce756

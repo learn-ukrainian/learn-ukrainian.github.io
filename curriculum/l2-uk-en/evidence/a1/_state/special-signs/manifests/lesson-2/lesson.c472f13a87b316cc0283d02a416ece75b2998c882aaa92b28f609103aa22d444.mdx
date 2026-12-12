@@ -1,0 +1,148 @@
+---
+title: "Read a soft ending"
+description: ""
+sidebar:
+  order: 2
+  label: "02. Read a soft ending"
+pipeline: v7
+build_status: draft
+evidence:
+  lesson_entry_sha256: "0a63576f68f983d4e4d936bccdb98d182524a4ded2c7dafeb2fedf1b9a91bcad"
+immersion: "a1-m01-03"
+job: "Use the soft sign to finish a familiar label with the intended ending."
+prev: "/a1/special-signs/1/"
+next: "/a1/special-signs/3/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+Trace the small sign ь beside its capital Ь in print. The sign has no sound of its own. At the end of a word it follows the letter for a soft consonant and tells you to read that consonant as soft.
+
+Optional pronunciation video beside Ь ь. Trace the two shapes and then return to the print labels.
+
+<YouTubeVideo client:only="react" url="https://www.youtube.com/watch?v=cJlal8XKBxo" label="Anna Ohoiko · Ukrainian Lessons" />
+
+| | |
+| --- | --- |
+| рис | rice |
+| рись | a lynx |
+| день | day |
+| кіт | a cat |
+| та́то | dad |
+| ма́ма | mom |
+| молоко́ | milk |
+| До́брий день! | Good afternoon! |
+
+Compare the rice and lynx labels. Both have с as their last consonant letter. In рис (rice) the consonant is hard and there is no sign. In рись it is soft and ь comes after it. Trace the sign at the edge of the lynx label.
+
+Read the rice label first. Play the recording to compare the hard ending.
+
+<audio controls preload="none" src={"/audio/a1/special-signs/word-rice.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+
+Now read the lynx label. Play the recording to compare the soft ending.
+
+<audio controls preload="none" src={"/audio/a1/open/lynx.wav"} aria-label="Play audio" />
+
+<a href={"https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D1%80%D0%B8%D1%81%D1%8C.wav"}>Audio: Tohaomg, Lingua Libre via Wikimedia Commons (CC BY-SA 4.0, unmodified)</a>
+
+<Observe client:only='react' examples={JSON.parse(`["рис (rice)", "рись (a lynx)"]`)} prompt={"Use Check on the matching row to compare each whole label."} instruction={"Play the two short models if you wish. Point to the printed rice label on row 1 and the lynx label on row 2. Compare the endings as you listen."} />
+
+Point to the last sign in До́брий день! (Good afternoon!). Read the separate day label день (day) and show where the same sign comes after н.
+
+| Soft sign at the end | Vowel at the end |
+| --- | --- |
+| день (day) | та́то (dad) |
+
+For the day model, add ь to mark the final consonant soft. Try the same two choices on the dad label: add a soft sign or leave the gap empty. The dad label ends in the vowel о, so leave that gap empty. Use the same two choices when you review each answer below.
+
+Compare the soft consonant in the earlier blue label си́нє with the last consonant in день (day). In the blue label, є gives one vowel [е] and tells you to read the preceding consonant as soft. At the end of day, the soft sign marks the same soft consonant and adds no sound.
+
+<Observe client:only='react' examples={JSON.parse(`["рис (rice)", "рись (a lynx)", "До́брий день! (Good afternoon!)"]`)} prompt={"Read each complete model again after opening Check."} instruction={"Picture card 1 shows rice and card 2 shows a lynx. Read each model in print and trace the final sign on the lynx label. On row 3, find the same final sign in the printed daytime greeting above."} />
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+<VocabCard client:only="react" words={JSON.parse(`[{"word":"рис","translation":"rice","pos":"noun","forms":["рис"],"atlas_href":"/lexicon/рис/"},{"word":"день","translation":"day","pos":"noun","forms":["день"],"atlas_href":"/lexicon/день/"},{"word":"рись","translation":"lynx","pos":"noun","atlas_href":"/lexicon/рись/"}]`)} />
+
+<FlashcardDeck client:only="react" cards={JSON.parse(`[{"front":"рис","back":"rice"},{"front":"день","back":"day"},{"front":"рись","back":"lynx"}]`)} />
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+<Observe client:only='react' examples={JSON.parse(`["рис (rice, hard ending, no added sign)", "рись (a lynx, soft ending, add the final sign)"]`)} prompt={"Open Check on each row to compare the printed label and its ending."} instruction={"Compare the two worked labels. Read the rice model with the hard ending and the lynx model with the soft ending. Trace the last sign on the whole animal label."} practice={JSON.parse(`[{"guided": true}, {"guided": true}]`)} />
+
+<Translate client:only='react' questions={JSON.parse(`[{"source": "The period of light between morning and night. Write the word for day.", "answer": "день", "explanation": "The sign ь marks the final н as soft. It adds no vowel or other sound."}, {"source": "Picture card showing a pet cat. Write the label for the cat.", "answer": "кіт", "explanation": "The label ends with the ordinary letter т. Leave the space after it empty."}, {"source": "Picture card showing a father beside his child. Write the dad label.", "answer": "та́то", "explanation": "The last letter is the vowel о. Leave the space after it empty."}, {"source": "It is 14:00. You greet an adult you do not know. Write the complete daytime greeting.", "answer": "До́брий день!", "explanation": "The greeting ends with the word for day. Its final ь marks a soft consonant and adds no sound."}]`)} instruction={"Read each print cue and write the full label or greeting. For each ending decide whether to add the soft sign or leave that space empty. Open Check after writing and compare the entire spelling."} />
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Авраменко, «Українська мова», 5 клас, 2022, с. 76**
+- 📚 **Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 102**
+
+**📺 Videos:**
+- 📺 [Ukrainian Alphabet: How to pronounce Ь in Ukrainian](https://www.youtube.com/watch?v=cJlal8XKBxo) — Anna Ohoiko · Ukrainian Lessons
+
+**🎧 Audio:**
+- 🎧 <a href={"/audio/a1/special-signs/word-rice.mp3"}>рис (rice)</a> — <a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"/audio/a1/open/lynx.wav"}>рись (lynx)</a> — <a href={"https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D1%80%D0%B8%D1%81%D1%8C.wav"}>Audio: Tohaomg, Lingua Libre via Wikimedia Commons (CC BY-SA 4.0, unmodified)</a>
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />

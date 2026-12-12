@@ -1,0 +1,24 @@
+request_schema: 1
+level: a1
+words:
+- kind: formula
+  text: Як справи?
+  parts:
+  - {lemma: як, pos: adv}
+  - {lemma: справа, pos: noun}
+  want: new
+  note: Fixed spoken check-in.
+- kind: formula
+  text: Дуже добре!
+  parts:
+  - {lemma: дуже, pos: adv}
+  - {lemma: добре, pos: adv}
+  want: new
+  note: Fixed spoken reply to the check-in.
+- kind: formula
+  text: Звідки ти?
+  parts:
+  - {lemma: звідки, pos: adv}
+  - {lemma: ти, pos: noun}
+  want: new
+  note: Fixed spoken and written peer origin question.
