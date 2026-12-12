@@ -113,6 +113,8 @@ def _no_surviving_test_processes(tmp_path: Path):
 # for drivers). The inventory guard compares these cases with the tracked
 # product wrappers and the installed release inventory.
 WORKSPACE_CTO = f"{MACHINERY}/start-claude-cto.sh"
+WORKSPACE_CODEX_CTO = f"{MACHINERY}/start-codex-cto.sh"
+WORKSPACE_WRAPPERS = (WORKSPACE_CTO, WORKSPACE_CODEX_CTO)
 INTERACTIVE = {
     "start-claude.sh": ("claude", "claude"),
     "start-codex.sh": ("codex", "codex"),
@@ -128,6 +130,9 @@ DRIVERS = {
     WORKSPACE_CTO: ("claude", "epics"),
     f"{MACHINERY}/start-kube-dojo-driver.sh": ("claude", "kube-dojo"),
 }
+# The product pin can lag the wheel that adds this package entry point.
+if PurePosixPath("start-codex-cto.sh") in installed_machinery().files:
+    DRIVERS[WORKSPACE_CODEX_CTO] = ("codex", "epics")
 WRAPPERS = {**INTERACTIVE, **DRIVERS}
 
 
@@ -235,6 +240,14 @@ launcher_adapter_exec() {
 }
 """
 )
+_CODEX_CTO_ADAPTER = """
+launcher_codex_cto_workspace_check() { lu_test_event workspace-check; }
+launcher_codex_cto_route() {
+  [[ "$LC_CTO_ACCOUNT" == a && -f "$LC_CTO_ROLE_FILE" ]] || return 1
+  LC_MODEL=gpt-6.3-astra
+  LC_EFFORT=high
+}
+"""
 _PROVIDER = (
     "#!/usr/bin/env bash\n"
     + _EVENT
@@ -395,9 +408,11 @@ def _install_release(root: Path) -> tuple[Path, str]:
     assert core.resolve() == (release.directory / "lib/launcher_core.sh").resolve(), core
     for wrapper in _wrapper_inventory(REPO, ()):
         freeze_product_wrapper(REPO / wrapper, root / wrapper, release.name)
-    # The installed CTO wrapper requires an absolute path to a physical file.
-    workspace_cto = root / WORKSPACE_CTO
-    _write(workspace_cto, workspace_cto.read_text(), 0o755)
+    # The installed CTO wrappers require an absolute path to a physical file.
+    for wrapper in WORKSPACE_WRAPPERS:
+        if wrapper in DRIVERS:
+            path = root / wrapper
+            _write(path, path.read_text(), 0o755)
     return release.directory, release.name
 
 
@@ -426,7 +441,8 @@ def _checkout(tmp_path: Path) -> tuple[Path, dict[str, str]]:
         _write(handoff, "raise SystemExit('intercepted by the test interpreter')\n")
     _write(root / package / "ai_agent_bridge/inbox_watch.sh", "#!/usr/bin/env bash\nexec sleep 300\n", 0o755)
     for provider in _PROVIDERS:
-        _write(root / package / f"launchers/{provider}.sh", _ADAPTER)
+        adapter = _ADAPTER + _CODEX_CTO_ADAPTER if provider == "codex" else _ADAPTER
+        _write(root / package / f"launchers/{provider}.sh", adapter)
     interpreter = _PYTHON.format(
         event=_EVENT,
         python=shlex.quote(sys.executable),
@@ -465,7 +481,7 @@ def _launch(
     root: Path, env: dict[str, str], wrapper: str, *args: str, **extra: str
 ) -> subprocess.CompletedProcess[str]:
     cwd = root
-    if wrapper == WORKSPACE_CTO:
+    if wrapper in WORKSPACE_WRAPPERS:
         cwd = root.parent / "cto-workspace"
         cwd.mkdir(exist_ok=True)
         extra["LC_WORKSPACE_ROOT"] = str(cwd)
@@ -512,9 +528,12 @@ def _argv(env: dict[str, str]) -> list[str]:
     return raw[:-1].split("\0")
 
 
-def _case_args(wrapper: str) -> tuple[str, ...]:
+def _case_args(wrapper: str, tmp_path: Path) -> tuple[str, ...]:
     if wrapper in INTERACTIVE:
         return ("prompt text", "--", *TRICKY)
+    if wrapper == WORKSPACE_CODEX_CTO:
+        role_file = _write(tmp_path / "cto-workspace" / "role.md", "Test CTO role\n")
+        return ("--account", "a", "--role-file", str(role_file))
     # Lane wrappers fix their own --epic.
     if wrapper.endswith("-cto.sh") or wrapper == f"{MACHINERY}/start-kube-dojo-driver.sh":
         return ("--", *TRICKY)
@@ -538,7 +557,7 @@ def test_every_wrapper_enters_one_verified_scope_then_reaches_its_provider_once(
     provider, label = WRAPPERS[wrapper]
     mode = "interactive" if wrapper in INTERACTIVE else "driver"
     result = _launch(
-        root, env, wrapper, *_case_args(wrapper), TEST_PROVIDER_RC=str(PROVIDER_RC)
+        root, env, wrapper, *_case_args(wrapper, tmp_path), TEST_PROVIDER_RC=str(PROVIDER_RC)
     )
     assert result.returncode == PROVIDER_RC, result.stdout + result.stderr
     assert _lines(env["FAKE_STARTS"]) == ["start"]
@@ -570,11 +589,16 @@ def test_every_wrapper_enters_one_verified_scope_then_reaches_its_provider_once(
 
     events = _events(env)
     assert [name for name, _ in events].count("provider xdist=2") == 1, events
+    prepared = ("rules", "validate", "preflight", "deploy", "exec")
+    if wrapper == WORKSPACE_CODEX_CTO:
+        # The workspace is checked on admission and again during scope replay.
+        assert events.pop(0) == ("workspace-check", "outside.scope")
+        prepared = ("rules", "validate", "preflight", "workspace-check", "exec")
     # Everything after the launcher's own admission runs inside the new scope.
     assert all(cgroup == unit for _, cgroup in events), events
     names = [name for name, _ in events]
-    for prepared in ("rules", "validate", "preflight", "deploy", "exec"):
-        assert names.count(prepared) == 1, (prepared, events)
+    for step in prepared:
+        assert names.count(step) == 1, (step, events)
     if mode == "driver":
         assert names.count("lease-open") == names.count("lease-close") == 1
         # lu-machinery 0.1.32 (machinery #768) retired the pre-lease rollover-bundle
@@ -582,10 +606,14 @@ def test_every_wrapper_enters_one_verified_scope_then_reaches_its_provider_once(
         assert names.count("rollover-import") == 0, events
         assert names.index("lease-open") < names.index("provider xdist=2") < names.index("lease-close")
         # Caller arguments, then the driver binding (a lane agent may lead). The
-        # Claude CTO seat holds the epics lease but its state lane is cto (#12496).
+        # CTO seats hold the epics lease and use the cto state lane (#12496).
         forward = _argv(env)
-        assert forward[-1 - len(TRICKY) : -1] == list(TRICKY)
-        state_lane = "cto" if Path(wrapper).name == "start-claude-cto.sh" else label
+        if wrapper == WORKSPACE_CODEX_CTO:
+            assert identity["harness"] == "codex"
+            assert len(forward) == 1
+        else:
+            assert forward[-1 - len(TRICKY) : -1] == list(TRICKY)
+        state_lane = "cto" if wrapper in ("start-claude-cto.sh", *WORKSPACE_WRAPPERS) else label
         assert forward[-1].startswith(
             f"First run lu-driver-state render --lane {state_lane}, then lu-driver-state check --lane {state_lane}."
         )
