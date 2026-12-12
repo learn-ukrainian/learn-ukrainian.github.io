@@ -1395,6 +1395,52 @@ bindings:
   method: formula_row.v1
   receipt_sha256: 28ae7963902606e57b79482d226eb3b5e63a2c63154c3bc1ca9d611e556aa7c4
   word: W-319
+- attestation:
+    evidence_id: textbook:6-klas-ukrmova-litvinova-2023_s0226
+    gloss: How are you?
+    pack: sounds-letters-and-hello
+    quote: Як справи?
+    row_sha256: 88c54ddf8feb79867867e0b043cd493013252d71a17a0c25fc212790b3c3054d
+    text_id: T-116
+  definition_sha256: 318cd5aaaab2fc749a69259ed7da465333000308e477f95fc1672cef7ef1d30e
+  method: formula_row.v1
+  receipt_sha256: 828739cc0536b50a31989de98b05b67e52b8e4f5513537479b5c95269a27ff6e
+  word: W-326
+- attestation:
+    evidence_id: textbook:6-klas-tekhnolohiyi-bilenko-2023_s0237
+    gloss: Very well
+    pack: sounds-letters-and-hello
+    quote: Дуже добре.
+    row_sha256: 33e546ff919eeaf0a15454eb9af13134d1120cf31395d8d789dce3872bacc469
+    text_id: T-117
+  definition_sha256: dd6b0c0ef9e4511d0276543f80549f0d9161dda4430c4fcb3fd09991a62f2b69
+  method: formula_row.v1
+  receipt_sha256: 454cb6ba2072a81944e41f7d495c6dc394c65dfcde96518c8fd155275a67c6c8
+  word: W-327
+- attestation:
+    evidence_id: textbook:5-klas-angliiska-mova-pakhomova-2022_s0154
+    gloss: Where are you from?
+    pack: who-am-i
+    quote: 'Where are you from? [ ]
+
+      Звідки ти?'
+    row_sha256: 6817dc2352d5f89501a4692b53a67e6b37a64d750f57034d0160e25cee66009b
+    text_id: T-218
+  definition_sha256: 41f630fb75f67388f8e7a36a4ee30294f05c890a2c62b5230637fd50ba717839
+  method: formula_row.v1
+  receipt_sha256: 66cabf3a2a9f87d43e88f43f767fa3a72bb75da21f3db95d064cca48bc82eaf9
+  word: W-328
+- attestation:
+    evidence_id: textbook:6-klas-ukrmova-avramenko-2023_s0007
+    gloss: what's your name?
+    pack: who-am-i
+    quote: Як тебе (вас) звати?
+    row_sha256: 348ae03ef66d40ffd9bb6bdcdd70019249522c6963aba3b7e75007ca81397ebb
+    text_id: T-205
+  definition_sha256: fd412713dbc1a3ba4a99b7f4d5c5f38f51fd4657994b16f01486a14667e4877d
+  method: formula_row.v1
+  receipt_sha256: 0db731b4628943f88011ab9edb2a7bdf15df694da8147d17c1fcbd86383e7e6c
+  word: W-329
 bindings_schema: 1
 level: a1
 matcher: reference_sense_v1

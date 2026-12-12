@@ -1,0 +1,129 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-redesign-p4-contract1
+  attempt_id: a1-redesign-p4-v4
+  manifest_sha256: f9be8f39950a320aa148cfe330f9f36f6d94f5352b4c094d4ed1e00acc30c432
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "1aa0e1a17d30f9d526e35e4449a384d52c81907efe2514a3e991ea9607f94184"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  - F-3
+  - F-4
+  - F-5
+  evidence_fit: clean
+  standard_and_ulp:
+  - F-2
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: For an example, first show the marked food label and then show the same
+      label without its mark.
+  dimension: activity
+  severity: MINOR
+  claim: The s1 worked example already solves one of the four a2 quiz items. It shows
+    the marked food label, removes the mark, picks the first-syllable box and restores
+    the mark. a2's fourth item (target W-121 їжа) then asks for the same label and
+    the same answer. verify_stress rr-52e3f8b2240f942b466d confirms first-syllable
+    ї́жа. So a quarter of the retrieval quiz copies the model instead of transferring
+    it. Either work the model on a word that is not quizzed, or drop the їжа item
+    from a2 and keep the other three.
+  evidence:
+    receipt: rr-52e3f8b2240f942b466d
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: Read Це тато. as an identification and Це тато? as a check about the same
+      person.
+  dimension: job
+  severity: MINOR
+  claim: 'The module owes the Standard''s intonation line (S-102, statement and question
+    intonation), but L2 s1 contrasts Це тато. with Це тато? only as print and function:
+    an identification versus a check. It never says the key spoken fact: the words
+    and word order are identical, and in speech only the rise in pitch at the end
+    makes the line a question (in writing, only the question mark does). The ear-to-mark
+    link exists only as an optional echo turn. A university punctuation textbook in
+    the corpus (Marynenko, uni-ukrmova-punctuation-marynenko-2021_s0048) names a rise
+    of the voice at the end as a feature of question intonation. Without that statement,
+    the ''melody'' half of this stress-and-melody module rests on punctuation alone.
+    This finding also touches ulp_style_benchmark, because ULP explains this contrast
+    directly.'
+  evidence:
+    receipt: rr-476743b98318a1abbafb
+  expected: підвищення тону голосу наприкінці
+- id: F-3
+  status: active
+  locations: []
+  scope:
+    lesson: 2
+  dimension: activity
+  severity: MINOR
+  claim: L2's workbook (a2 match-up, a3 translate, a5 order, a6 translate) has no
+    R-19 model activity (quiz or find-and-fix), although the material invites one.
+    A find-and-fix in which the learner spots and corrects a wrong end mark on taught
+    lines (for example, an exclamation mark on a plain identification, or a full stop
+    on Як справи) would practise the lesson's exact skill. It follows the textbook
+    model of restoring sentence ends and explaining end marks (Vashulenko grade 2,
+    2-klas-ukrmova-vashulenko-2019-1_s0114). One of the two translate items could
+    be converted.
+  evidence:
+    receipt: rr-ebafa050de1ef8ab1d56
+  expected: Установіть межі речень і прочитайте текст.
+- id: F-4
+  status: active
+  locations:
+  - lesson: 2
+    activity: a3
+    quote: For a fresh mother photo, write the two complete lines that the earlier
+      father model shows how to form.
+  dimension: activity
+  severity: MINOR
+  claim: a3 calls its photo fresh, but the a2 match-up immediately before it already
+    prints both mother lines in full as choices. a3 therefore becomes copying from
+    the previous item, not production from the father model. Give a3 a person or object
+    whose lines were not printed in a2. Alternatively, keep a2 to the father pair
+    only, so that a3 is the first time the mother lines are written.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-ebafa050de1ef8ab1d56
+      outcome: hits_but_no_support
+- id: F-5
+  status: active
+  locations:
+  - lesson: 2
+    step: s3
+    quote: Read the order label and point to the vowel carrying the printed mark.
+  dimension: recap
+  severity: MINOR
+  claim: The recap's stress criterion only asks the learner to find a stress mark
+    that is already printed on the card, which is a visual search. That is weaker
+    than the retrieval L1's a2 already asked for (unmarked label, choose the stressed
+    syllable). For the recap to check what Lesson 1 taught, show молоко unmarked,
+    have the learner mark or choose the stressed syllable, then reveal молоко́. verify_stress
+    rr-937f6e6e5a20a97911cc confirms final-syllable stress. The greeting choice and
+    the Це молоко? line are sound, practical recombination and are not affected.
+  evidence:
+    receipt: rr-937f6e6e5a20a97911cc

@@ -1,51 +1,33 @@
 inputs:
-  arc:
-    path: curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml
-    sha256: 8d90727122e2446379c9287907078e02a8281a4751e85a746da69d35aebfade1
-  arc_source:
-    path: docs/epics/fresh-build-a1-arc.md
-    sha256: 6a228971fde445f8844d8121f57f287d41abcc8ae4094e7e3e22cf62c7e30335
-  decisions:
-    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
-    sha256: 618cd9691f054944a128b21a18cdd259f718439366eb6372a67821bed3a111fc
-  grammar:
-    path: curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml
-    sha256: 64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/plan-review.learner-state.yaml
-    sha256: 5dbd02dce18d81215205c21b6fc5eb3f96223c45eb734ad108cb25b0d3a72908
+    sha256: 591f36b16cafee32f5403029040d9ebae8c93db99275cfa377fe3df4d8b4dfcd
   pack:
     path: curriculum/l2-uk-en/evidence/a1/checkpoint-first-contact.yaml
-    sha256: 5c3eb847cd1cf1aabd10753a72cc345d3a5bb66953dffec7ffddd3ab21769b81
+    sha256: 8b920b12b6f83e6d8ba1ff4653a955ae145d76abc8d5a4c51ac2bde4b765e3fc
   pack_lock:
     path: curriculum/l2-uk-en/evidence/a1/checkpoint-first-contact.yaml.lock
-    sha256: 95874197ac8ab03838821ad5bf1a66619a075fac09825cab84eaadc296f936f8
+    sha256: f395c1f21ca8b7cadd831aabe26a5992bf54513d57c148386363d6a2b3255730
   pack_verify_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/pack-verify.report.json
-    sha256: 67c954aa3491c0af045a710275691be3eb2f07f86e734c78345bc6dd1d5c7314
+    sha256: be4eecdac744da1c82c417a9d0682fb954af25c41cd12c40fdb0ffee88ff9dcf
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/checkpoint-first-contact.yaml
-    sha256: 20eae6e2ece721ce9de36d567a089bab911c5bfdd2d84654a213894710dadaaf
+    sha256: da93b62bb4ffd7de4f296e4556aeaf115dd2a1ba47424535d8ae85348c63a516
   requirements:
     path: docs/epics/fresh-build-requirements.md
-    sha256: fbbe55990264441591b3158adb928621da26bf726c620729bcddd4f6b17ed67f
+    sha256: 5fa5aebb0f02bbded16ded3210c7eb8af6a28562ddefee2509a2057e943b2526
   scope:
     path: curriculum/l2-uk-en/lesson-plans/a1/_scope/checkpoint-first-contact.yaml
     sha256: e695ef74a9ee5af4c8c5af38d3afa6e1071177a9cfaf0e82988d85160abc272c
-  validate_report:
-    path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/plan-validate.report.json
-    sha256: 8290374df9934ebcfa16195b821e50e7bca77c9d643a6790d7edd0f9f2ef8356
-  words:
-    path: curriculum/l2-uk-en/evidence/a1/_words.yaml
-    sha256: 2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb
-  words_lock:
-    path: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
-    sha256: dcf134752cd941df791559fc640021a10fa44fa64b0adcfe2e695be0d161c0cf
+  shared_context:
+    path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/plan-review.shared-context.2b82e1992f79afbfa8e0238fd5c8e4847180ddbb6487d027b4504a89110d8c37.yaml
+    sha256: 2b82e1992f79afbfa8e0238fd5c8e4847180ddbb6487d027b4504a89110d8c37
 kind: plan
 learner_state:
-  sha256: d7761d91ed1a75319b756e1c74baa9b6a152cd205714f0201866cc693c37623c
+  sha256: 3a42cd0822647d5d9c505aadfe261b13b34ba2cb193492cbca626d52683475e4
   source: planned_state
 level: a1
-manifest_schema: 1
+manifest_schema: 2
 position: 7
 slug: checkpoint-first-contact

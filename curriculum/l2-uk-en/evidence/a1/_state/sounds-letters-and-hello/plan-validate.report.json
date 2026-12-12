@@ -13,16 +13,14 @@
           },
           "workbook": {
             "by_type": {
-              "match-up": 1,
-              "odd-one-out": 1
+              "observe": 2,
+              "quiz": 2
             },
-            "total": 2
+            "total": 4
           }
         },
         "distinct_types": [
-          "match-up",
           "observe",
-          "odd-one-out",
           "quiz"
         ],
         "has_workbook": true,
@@ -35,21 +33,22 @@
           "inline": {
             "by_type": {
               "letter-grid": 1,
+              "observe": 1,
               "quiz": 1
             },
-            "total": 2
+            "total": 3
           },
           "workbook": {
             "by_type": {
-              "group-sort": 1,
+              "observe": 3,
               "quiz": 1
             },
-            "total": 2
+            "total": 4
           }
         },
         "distinct_types": [
-          "group-sort",
           "letter-grid",
+          "observe",
           "quiz"
         ],
         "has_workbook": true,
@@ -62,21 +61,22 @@
           "inline": {
             "by_type": {
               "letter-grid": 1,
+              "observe": 1,
               "quiz": 1
             },
-            "total": 2
+            "total": 3
           },
           "workbook": {
             "by_type": {
-              "anagram": 1,
+              "observe": 2,
               "quiz": 2
             },
-            "total": 3
+            "total": 4
           }
         },
         "distinct_types": [
-          "anagram",
           "letter-grid",
+          "observe",
           "quiz"
         ],
         "has_workbook": true,
@@ -88,22 +88,22 @@
         "activities": {
           "inline": {
             "by_type": {
-              "observe": 1,
+              "letter-grid": 1,
               "quiz": 1
             },
             "total": 2
           },
           "workbook": {
             "by_type": {
-              "order": 1,
-              "quiz": 1
+              "observe": 2,
+              "quiz": 2
             },
-            "total": 2
+            "total": 4
           }
         },
         "distinct_types": [
+          "letter-grid",
           "observe",
-          "order",
           "quiz"
         ],
         "has_workbook": true,
@@ -115,22 +115,20 @@
         "activities": {
           "inline": {
             "by_type": {
-              "observe": 1,
-              "quiz": 1
+              "observe": 2
             },
             "total": 2
           },
           "workbook": {
             "by_type": {
-              "order": 1,
-              "quiz": 1
+              "observe": 2,
+              "quiz": 2
             },
-            "total": 2
+            "total": 4
           }
         },
         "distinct_types": [
           "observe",
-          "order",
           "quiz"
         ],
         "has_workbook": true,
@@ -141,15 +139,21 @@
       {
         "activities": {
           "inline": {
-            "by_type": {},
-            "total": 0
+            "by_type": {
+              "observe": 3,
+              "quiz": 1
+            },
+            "total": 4
           },
           "workbook": {
             "by_type": {},
             "total": 0
           }
         },
-        "distinct_types": [],
+        "distinct_types": [
+          "observe",
+          "quiz"
+        ],
         "has_workbook": false,
         "is_recap": true,
         "kind": "recap",
@@ -158,29 +162,20 @@
     ],
     "module": {
       "all_distinct_types": [
-        "anagram",
-        "group-sort",
         "letter-grid",
-        "match-up",
         "observe",
-        "odd-one-out",
-        "order",
         "quiz"
       ],
-      "inline_activities": 10,
-      "largest_workbook_type": "quiz",
-      "largest_workbook_type_share": 0.45454545454545453,
+      "inline_activities": 16,
+      "largest_workbook_type": "observe",
+      "largest_workbook_type_share": 0.55,
       "longest_same_type_workbook_run": 3,
-      "longest_same_type_workbook_run_type": "quiz",
+      "longest_same_type_workbook_run_type": "observe",
       "non_recap_lessons": 5,
       "non_recap_lessons_with_workbook": 5,
-      "workbook_activities": 11,
+      "workbook_activities": 20,
       "workbook_distinct_types": [
-        "anagram",
-        "group-sort",
-        "match-up",
-        "odd-one-out",
-        "order",
+        "observe",
         "quiz"
       ],
       "workbook_presence_complete": true
@@ -192,23 +187,24 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "dcf134752cd941df791559fc640021a10fa44fa64b0adcfe2e695be0d161c0cf",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "db16cd845aa217cce4fc549d56baa417d823d5f3789cd7090f82650d7d0bc394",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "64b8a9506d41f6ce6e6672959b10f2e14883458a7047da3443e66d9f44747ef9",
-    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "8d90727122e2446379c9287907078e02a8281a4751e85a746da69d35aebfade1",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "3782812e5df1fa5d8469a4860d24479f86b6da431fc264c9a7e5dde16b253ea1",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "5a4ba21042adc003feb63c7467a3cb2c429dd13240daecee581aa4e3afc4fe2e",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "456b72e33c763d7d025c726d88dfde0a85df9efa1af78c1045e963a8bc81d2bf",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "6b1416510138caea0a19b6779f7a9d4cadfb64c4b9defa58a119dfd945772b6e",
+    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "628c68ad0038e9560ccaf018211b4f7f7b90be34bb197c4b8fd95ac765675e93",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
-    "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "f5ca4e8e8fc3e8555a4d7f8f0cc9ecee9b8b555f39ef65269beed5ca9f67b6c4",
-    "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "5bc4cc36b705e7cc64e9b75ec7a7a03bfe8439f1feb235a59cc5533466a9c732",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "486947303131539091c4736be82328189289a604594a3834a67ce65431e43a7b",
-    "docs/epics/fresh-build-a1-arc.md": "6a228971fde445f8844d8121f57f287d41abcc8ae4094e7e3e22cf62c7e30335",
+    "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "5ca58b3c9a4a3d96c7b842c26a600270ab26416c790a17b2fa63f35841364046",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "ed4bd1615d4787aecdb3665f9362f8157d278df1a87c6cfafa346a09768d1129",
+    "docs/epics/fresh-build-a1-arc.md": "6247ec792964a706b57060c6ed3987095862a9ee9f3c0c65057e3d0b619bf730",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
-    "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
+    "schemas/activities-a1.schema.json": "1c368d39cfb80f14c9f3ca1e0376066e955e15504de8f550bb74d33ceebe5742",
     "schemas/arc.schema.json": "af1c1ee66c1e58fda00c975663fe409ad1e2b6033b699c916f36b23fdd5d75b2",
-    "schemas/module-plan-v2.schema.json": "112982f5ff3a7477596a52dce0003e3c7cf9579c98a41eca068a31f6087776e2",
+    "schemas/fresh-activity-constraints-v1.json": "b2442b572d7c3ab24f674f4eed49675d9c2d7e6bb1fab3959671760c9e1d7572",
+    "schemas/lesson-draft-a1-v1.schema.json": "5d4e49ec8a9dd59350947c762c1d5f7f54e8288eec9581edf391275208684890",
+    "schemas/module-plan-v2.schema.json": "f156d4adf7f6335987147873ffce9bfcd3a3ba63cf2d24e12fa20f1fdb680e4d",
     "scripts/curriculum/validate/config.py": "18fb421107953159b11c01ebb4620ed3213e0a37491f85f1dce38b207cebd6b0",
     "scripts/curriculum/validate/data/a1-closed-class.yaml": "c64d951304b79000dda4222a9db9b5f358c748c4fe9ef82378a541e85c599582",
-    "scripts/curriculum/validate/placement_table.yaml": "b3268a3feae54e4a91f28d5a0858989f291ed3280412345ef07f031075543234"
+    "scripts/curriculum/validate/placement_table.yaml": "4dfd90f1b97ebe8bd08940c1402a2ddea1695cf99bc74218596ceb9f21672908"
   },
   "level": "a1",
   "mode": "provisional",
@@ -232,19 +228,397 @@
       "step": null
     },
     {
-      "code": "pending_promotion",
-      "lesson": null,
-      "message": "evidence_ref.sha256 is ebda26e99d6d4784b35b00c70b8e70a16221083db71cfa1024759031a834270d and the provisional pack's sha256 is db16cd845aa217cce4fc549d56baa417d823d5f3789cd7090f82650d7d0bc394; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
-      "step": null
-    },
-    {
       "code": "mechanical_rule_not_checked",
       "lesson": null,
-      "message": "gate M5 was not checked: core word records carry no CEFR level: W-074, W-287, W-288, W-289, W-290, W-291, W-292, W-293, W-294, W-295",
+      "message": "gate M5 was not checked: core word records carry no CEFR level: W-074, W-287, W-288, W-289, W-290, W-296, W-298, W-326, W-327",
       "step": null
     }
   ],
   "notes": [
+    {
+      "code": "options_missing",
+      "lesson": 1,
+      "message": "activity a2 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
+      "lesson": 1,
+      "message": "activity a3 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
+      "lesson": 1,
+      "message": "activity a6 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
+      "lesson": 2,
+      "message": "activity a2 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
+      "lesson": 2,
+      "message": "activity a4 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
+      "lesson": 3,
+      "message": "activity a2 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
+      "lesson": 3,
+      "message": "activity a4 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
+      "lesson": 3,
+      "message": "activity a6 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
+      "lesson": 4,
+      "message": "activity a2 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
+      "lesson": 4,
+      "message": "activity a3 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
+      "lesson": 4,
+      "message": "activity a5 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
+      "lesson": 5,
+      "message": "activity a3 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
+      "lesson": 5,
+      "message": "activity a5 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "options_missing",
+      "lesson": 6,
+      "message": "activity a2 requires options (PR1 advisory)",
+      "step": null
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a2 (quiz) item 1: listening/clips can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a3 (quiz) item 1: listening/clips can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a3 (quiz) item 2: listening/clips can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a3 (quiz) item 3: listening/clips can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a3 (quiz) item 4: listening/clips can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a3 (quiz) item 5: listening/clips can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a6 (quiz) item 1: listening/clips can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a6 (quiz) item 2: listening/clips can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a6 (quiz) item 3: listening/clips can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a6 (quiz) item 4: listening/clips can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a2 (quiz) item 1: listening/letters can be built from the planned records",
+      "step": "s1"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a2 (quiz) item 2: listening/letters can be built from the planned records",
+      "step": "s1"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a2 (quiz) item 3: listening/letters can be built from the planned records",
+      "step": "s1"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a4 (quiz) item 1: listening/letters can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a4 (quiz) item 2: listening/letters can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a4 (quiz) item 3: listening/letters can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 3,
+      "message": "a2 (quiz) item 1: listening/letters can be built from the planned records",
+      "step": "s1"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 3,
+      "message": "a2 (quiz) item 2: listening/letters can be built from the planned records",
+      "step": "s1"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 3,
+      "message": "a2 (quiz) item 3: listening/letters can be built from the planned records",
+      "step": "s1"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 3,
+      "message": "a4 (quiz) item 1: listening/glosses can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 3,
+      "message": "a4 (quiz) item 2: listening/glosses can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 3,
+      "message": "a6 (quiz) item 1: vocabulary/words can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 3,
+      "message": "a6 (quiz) item 2: vocabulary/words can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 3,
+      "message": "a6 (quiz) item 3: vocabulary/words can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 4,
+      "message": "a2 (quiz) item 1: listening/letters can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 4,
+      "message": "a2 (quiz) item 2: listening/letters can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 4,
+      "message": "a3 (quiz) item 1: listening/letters can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 4,
+      "message": "a3 (quiz) item 2: listening/letters can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 4,
+      "message": "a3 (quiz) item 3: listening/letters can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 4,
+      "message": "a5 (quiz) item 1: vocabulary/words can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 4,
+      "message": "a5 (quiz) item 2: vocabulary/words can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 4,
+      "message": "a5 (quiz) item 3: vocabulary/words can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 4,
+      "message": "a5 (quiz) item 4: vocabulary/words can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 5,
+      "message": "a3 (quiz) item 1: listening/glosses can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 5,
+      "message": "a3 (quiz) item 2: listening/glosses can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 5,
+      "message": "a3 (quiz) item 3: listening/glosses can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 5,
+      "message": "a5 (quiz) item 1: listening/clips can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 5,
+      "message": "a5 (quiz) item 2: listening/clips can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 5,
+      "message": "a5 (quiz) item 3: listening/clips can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 6,
+      "message": "a2 (quiz) item 1: listening/glosses can be built from the planned records",
+      "step": "s1"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 6,
+      "message": "a2 (quiz) item 2: listening/glosses can be built from the planned records",
+      "step": "s1"
+    },
+    {
+      "code": "step_letter_not_practised",
+      "lesson": 2,
+      "message": "step s1 introduces the letter А, but no activity in its practice (a1, a2) names А in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
+      "step": "s1"
+    },
+    {
+      "code": "step_letter_not_practised",
+      "lesson": 2,
+      "message": "step s1 introduces the letter М, but no activity in its practice (a1, a2) names М in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
+      "step": "s1"
+    },
+    {
+      "code": "step_letter_not_practised",
+      "lesson": 2,
+      "message": "step s1 introduces the letter О, but no activity in its practice (a1, a2) names О in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
+      "step": "s1"
+    },
+    {
+      "code": "step_letter_not_practised",
+      "lesson": 3,
+      "message": "step s1 introduces the letter Т, but no activity in its practice (a1, a2) names Т in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
+      "step": "s1"
+    },
+    {
+      "code": "step_letter_not_practised",
+      "lesson": 3,
+      "message": "step s1 introduces the letter К, but no activity in its practice (a1, a2) names К in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
+      "step": "s1"
+    },
+    {
+      "code": "step_letter_not_practised",
+      "lesson": 3,
+      "message": "step s1 introduces the letter Л, but no activity in its practice (a1, a2) names Л in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
+      "step": "s1"
+    },
+    {
+      "code": "step_letter_not_practised",
+      "lesson": 4,
+      "message": "step s1 introduces the letter И, but no activity in its practice (a1) names И in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
+      "step": "s1"
+    },
+    {
+      "code": "step_letter_not_practised",
+      "lesson": 4,
+      "message": "step s1 introduces the letter І, but no activity in its practice (a1) names І in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
+      "step": "s1"
+    },
+    {
+      "code": "step_letter_not_practised",
+      "lesson": 4,
+      "message": "step s1 introduces the letter П, but no activity in its practice (a1) names П in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
+      "step": "s1"
+    },
     {
       "code": "a1_reference_word_missing",
       "lesson": 1,
@@ -252,21 +626,15 @@
       "step": "s1"
     },
     {
-      "code": "closed_class_a1",
+      "code": "a1_reference_word_missing",
       "lesson": 1,
-      "message": "C29: W-001 я: closed_class_a1 source attestation",
+      "message": "C29: W-326 Як справи?: absent from the A1 reference inventory; teaching replacements: no replacement found (#9582; enforcement=advisory)",
       "step": "s2"
     },
     {
-      "code": "closed_class_a1",
-      "lesson": 2,
-      "message": "C29: W-002 ти: closed_class_a1 source attestation",
-      "step": "s2"
-    },
-    {
-      "code": "closed_class_a1",
-      "lesson": 3,
-      "message": "C29: W-062 ні: closed_class_a1 source attestation",
+      "code": "a1_reference_word_missing",
+      "lesson": 1,
+      "message": "C29: W-327 Дуже добре!: absent from the A1 reference inventory; teaching replacements: no replacement found (#9582; enforcement=advisory)",
       "step": "s2"
     },
     {

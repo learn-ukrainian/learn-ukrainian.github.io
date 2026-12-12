@@ -1,0 +1,200 @@
+# Open-licence audio search for the A1.1 audio gaps (task a1-26-a1-audio, issue #13782).
+# Rule applied: try credited native-speaker recordings from open sources first; if none is
+# suitable or one fails the independent listening check, fall back to Ukrainian Lessons clips
+# only and rewrite the affected exercises so they need no recording we lack.
+# This file records evidence only. It binds nothing: no pack record or plan is changed here.
+schema: open-audio-candidates.v1
+task: a1-26-a1-audio
+issue: 13782
+inherited_content_head: e5fab01a0667560c6eaa19331e72a906d5cb7416
+searched_at: '2026-12-08, between task start 00:16:48Z and 00:46:16Z'
+
+search:
+  sources:
+    - name: Wikimedia Commons, Lingua Libre Ukrainian recordings
+      method: complete File title inventory, prefix 'LL-Q8798 (ukr)-' (Commons API list=allpages)
+      titles: 27409
+      inventory_sha256: 940688ec58e7e38b16eeb099afaea9867742ae3dbfa99045e1dca4942c0e2e5b
+    - name: Wikimedia Commons, Wiktionary and Shtooka Ukrainian recordings
+      method: complete File title inventory, prefixes 'Uk-' (16540 titles, sha256 8944df76245bf8b53097bc21f963e461932997fe3277d6835d173fbf19be9957) and 'Uk ' (708 titles, word images only)
+    - name: Wikimedia Commons full-text search
+      method: list=search in the File namespace, filetype:audio, for each target word or sentence
+    - name: Tatoeba
+      method: api.tatoeba.org/v1/sentences, lang=ukr, has_audio=yes, queries звати, кава, справи, тебе, метро, вода, Привіт, синє, замок, рись
+      result: no Ukrainian sentence with audio matches any target
+  not_used:
+    - source: Mozilla Common Voice
+      reason: dataset download requires an account; the brief forbids account logins.
+    - source: Forvo
+      reason: non-commercial no-derivatives terms are outside the permitted licences (CC0, CC BY, CC BY-SA, public domain).
+
+items:
+  - item: 1
+    lesson: L1.5
+    need: two complete spoken name replies with different names, in the taught frame 'Мене звати …' (V-144 supplies the frame and V-145 the polite question)
+    path_taken: fallback_ukrainian_lessons
+    queries:
+      - inventory grep for 'звати', 'звуть', 'Мене', 'мене' in both Commons inventories
+      - Commons search intitle:"Мене звати", intitle:звати, intitle:"LL-Q8798" intitle:звати
+      - Tatoeba звати
+    candidates_checked:
+      - file_page: https://commons.wikimedia.org/wiki/File:Uk-%D0%9C%D0%B5%D0%BD%D0%B5_%D0%B7%D0%B2%D0%B0%D1%82%D0%B8.ogg
+        title: Uk-Мене звати.ogg
+        licence: public domain
+        author: Василь Бабич
+        rejected: 'Downloaded (sha1 f1cc70f1e0905d4d5aad12aa2f0214c498d5f7b6 matches Commons): 1.68 s, the frame alone with no name. It duplicates V-144 and gives no complete reply.'
+      - file_page: https://commons.wikimedia.org/wiki/File:Uk-%D0%BC%D0%B5%D0%BD%D0%B5_%D0%B7%D0%B2%D1%83%D1%82%D1%8C_%D0%A1%D0%B2%D1%96%D1%82%D0%BB%D0%B0%D0%BD%D0%B0.ogg
+        title: Uk-мене звуть Світлана.ogg
+        licence: CC BY 3.0 US
+        author: Association Shtooka, Світлана Чурак
+        rejected: Uses the verb form звуть, not the taught frame 'Мене звати', and offers one name. Two different names by matched speakers are required.
+      - file_page: https://commons.wikimedia.org/wiki/File:Uk-%D0%BC%D0%B5%D0%BD%D0%B5_%D0%B7%D0%B2%D1%83%D1%82%D0%B8_%D0%A1%D0%B2%D1%96%D1%82%D0%BB%D0%B0%D0%BD%D0%B0.ogg
+        title: Uk-мене звути Світлана.ogg
+        licence: CC BY 3.0 US
+        author: Association Shtooka, Світлана Чурак
+        rejected: 'The form звути is absent from VESUM (Sources verify_words, 2026-12-08: found 6/7, звути not found), and the clip offers one name in a frame the lesson does not teach.'
+      - title: Uk-Як тебе звати?.ogg
+        rejected: A question in the informal register, not a reply; V-145 already supplies the polite question.
+    result: No open recording of a complete reply 'Мене звати <name>.' exists in either Commons inventory or on Tatoeba.
+
+  - item: 2
+    lesson: L3.1
+    need: credited after-consonant Є model for the positional comparison; the planned form is синє (W-126, lemma синій, store note 'T-005 post-consonant Є model'). Ї needs no after-consonant model, because the lesson teaches Ї as always [йі] and the existing Ї letter model covers it.
+    exact_text: синє
+    sources_check: 'verify_words синє: found, lemma синій, adj:n:v_naz|v_zna|v_kly'
+    path_taken: fallback_ukrainian_lessons
+    queries:
+      - inventory grep for 'синє', 'синій', 'синя', 'сині' (синє is the only post-consonant Є form the A1 store plans, W-126)
+      - Commons search intitle:синє, intitle:"LL-Q8798" intitle:синє
+      - Tatoeba синє
+    candidates_checked:
+      - title: Uk-синій.ogg
+        licence: CC BY 3.0 US
+        author: Галя Раптова, Nicolas Vion (Shtooka)
+        rejected: Masculine form синій, with no Є in it.
+      - title: LL-Q8798 (ukr)-Po ukraińsku (Andriana)-синєголов.wav
+        rejected: синє occurs only inside a compound. Cutting inside a word would alter the speech.
+      - title: LL-Q8798 (ukr)-Po ukraińsku (Andriana)-{біло,темно,яскраво,червоно-зелено}-синій.wav
+        rejected: Compounds of the masculine form, with no Є in them.
+    result: No open recording of синє.
+
+  - item: 3
+    lesson: L3.2
+    need: soft partner W-178 рись of the hard/soft pair; the hard final W-177 рис already has the Ukrainian Lessons model rice.mp3 (Anna Ohoiko)
+    exact_text: рись
+    path_taken: open_source_accepted
+    clip_path: site/public/audio/a1/open/lynx.wav
+    source:
+      title: LL-Q8798 (ukr)-Tohaomg-рись.wav
+      file_page: https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D1%80%D0%B8%D1%81%D1%8C.wav
+      media_url: https://upload.wikimedia.org/wikipedia/commons/d/d4/LL-Q8798_%28ukr%29-Tohaomg-%D1%80%D0%B8%D1%81%D1%8C.wav
+      project: Lingua Libre (recorded 2021-01-30)
+      licence: CC BY-SA 4.0
+      licence_url: https://creativecommons.org/licenses/by-sa/4.0
+      author: Tohaomg
+      credit_line: 'рись — Tohaomg, Lingua Libre, via Wikimedia Commons, CC BY-SA 4.0'
+      speaker_evidence: 'Lingua Libre speaker Q418040. The Commons user page declares Babel uk with no level, which means native speaker, and lists Kyiv and Wikimedia Ukraine membership.'
+      retrieved_at: '2026-12-08T00:37:14Z'
+      commons_sha1: 90282b4fe25cdfb79757523d6a97366984a1e760
+      original_sha256: 3901e3dfde29cb02f6214ca0f3438e34662f928b1fb1acad2cf5c3fc3d41aee0
+      shipped_sha256: 3901e3dfde29cb02f6214ca0f3438e34662f928b1fb1acad2cf5c3fc3d41aee0
+      format: WAV, PCM s16le, 48 kHz, mono, 0.968 s, 92972 bytes
+      trim: none. The file is byte-identical to the Commons original. The leading silence of about 0.24 s and the trailing silence were kept, because a -45 dB detector also marked the quiet final сь as silence.
+    sources_verification:
+      - facet: form
+        tool: verify_words
+        checked_form: рись
+        status: attested
+        receipt: lemma рись, noun f, v_naz and v_zna analyses
+      - facet: stress
+        tool: verify_stress
+        checked_form: рись
+        status: not_applicable
+        receipt: invalid_input, single-syllable word, no stress position to mark
+      - facet: meaning
+        tool: query_sum20
+        checked_form: рись
+        status: attested
+        receipt: 'СУМ-20 slovnyk.me mirror (not official), РИСЬ¹ a large wild cat, sha256 5fab8014c466bfba9972e47a694757a79eb53ef25642648bd386895c18fbf2f9. The gloss lynx agrees with store W-178.'
+      - facet: russian_shadow
+        tool: check_russian_shadow
+        checked_form: рись
+        status: attested
+        receipt: matches_russian false, confidence 0.0
+    listening_checks:
+      - task: a1-26-a1-audio-listen-rys-1
+        nonce: 151df1aa342c46a8a686d430d3a002a7
+        model: gemini-4-neon-high
+        harness: AGY read-only, silence-timeout 1800
+        result_sha256: 67454043e2d703b92eaeead97a6a2eeda7262e228d17e9e9ecba7efb78189918
+        blind_hearing: 'рись [rɪsʲ], one syllable, soft final, nothing else audible, native speaker: yes'
+        verdict: PASS
+        note: The rice.mp3 control could not be loaded, because the harness mounts inputs without file extensions. The check was repeated with a WAV control.
+      - task: a1-26-a1-audio-listen-rys-2
+        nonce: 0e26e8b113364951a75c4ce271d1b504
+        model: gemini-4-neon-high
+        harness: AGY read-only, silence-timeout 1800
+        result_sha256: d4078cbeec21934e16f403f7c045c2de5426ecf3806967e1664e976f5dddc8ed
+        design: 'Two blind clips in swapped order: clip-1 was a lossless WAV decode of rice.mp3 (sha256 6107d4e677943e0655ba5ddab224a276affc831ea6e367184f318f2b9597ea40) and clip-2 this file. The expected words were in a sealed file opened after the blind part.'
+        blind_hearing: 'clip-1 рис, hard final [s], female voice; clip-2 рись, soft final [sʲ], male voice; different words'
+        verdict: PASS (both clips)
+    binding_constraints:
+      - The pair is cross-speaker. рис is a female voice (Anna Ohoiko) and рись a male voice (Tohaomg). In a scored hard-or-soft item the voice and the credit can give the answer without the ending being heard. Use the pair for teaching, echo and guided comparison. A scored discrimination item needs a matched-voice pair, which neither Commons nor Ukrainian Lessons provides. Otherwise write the item so the voice cannot decide it.
+      - CC BY-SA 4.0 requires the credit line wherever the clip is used. The file is distributed unmodified, so share-alike creates no further obligation for the page.
+      - Durations differ (рись 0.968 s including silence; рис 0.620 s), so scored playback needs the engine's duration normalisation (census engine item 4).
+    search_note: Lingua Libre and Wiktionary have no other рись recording, and Lingua Libre has no рис by Tohaomg, so no same-speaker pair exists on Commons.
+
+  - item: 4
+    lesson: L4.1
+    need: matched castle/lock stress pair за́мок / замо́к
+    exact_text: [за́мок, замо́к]
+    sources_check: 'verify_words замок: found, two noun lemmas tagged xp1 and xp2 (homographs)'
+    path_taken: fallback_ukrainian_lessons
+    queries:
+      - inventory grep for 'замок', 'за́мок', 'замо́к'
+      - Commons search intitle:замок, intitle:"замо́к", intitle:"за́мок", intitle:"LL-Q8798" intitle:замок
+      - Tatoeba замок
+    candidates_checked:
+      - file_page: https://commons.wikimedia.org/wiki/File:Uk-%D0%B7%D0%B0%D0%BC%D0%BE%D0%BA.ogg
+        title: Uk-замок.ogg
+        licence: CC BY 3.0 US
+        author: Галя Раптова, Nicolas Vion (Shtooka)
+        rejected: One unlabelled reading by one speaker, with no recording of the other stress by the same speaker.
+      - file_page: https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Po_ukrai%C5%84sku_(Andriana)-%D0%BF%D0%BE%D1%86%D1%96%D0%BB%D1%83%D0%B2%D0%B0%D1%82%D0%B8_%D0%B7%D0%B0%D0%BC%D0%BE%D0%BA.wav
+        title: LL-Q8798 (ukr)-Po ukraińsku (Andriana)-поцілувати замок.wav
+        licence: CC0
+        author: Po ukraińsku (Andriana)
+        rejected: The word is inside an idiom and comes from a different speaker. Pairing it with Uk-замок.ogg would contrast two voices as well as two stresses, so the stress could not be heard as the only difference.
+      - title: Ru-замок*.ogg, LL-Q7737 (rus)-*, LL-Q9296 (mkd)-*
+        rejected: Not Ukrainian. Russian and Macedonian sources are excluded.
+    result: No matched open pair. Neither candidate was downloaded or put through a listening check, because each was rejected for its pairing before listening.
+
+  - item: 5
+    lesson: L4.2
+    need: the same words as a statement and as a yes/no question (for example 'Це ка́ва.' / 'Це ка́ва?', 'Це метро́.' / 'Це метро́?') from one speaker
+    path_taken: fallback_ukrainian_lessons
+    queries:
+      - inventory grep for 'Це ', 'кава', 'метро', 'вода' and for every title containing '?' or '!' (13 Ukrainian sentence titles, none of them a statement/question pair)
+      - Commons search intitle:"Це кава"; Tatoeba кава, метро, вода
+    candidates_checked:
+      - title: Uk-кава.ogg, Uk-метро.ogg, Uk-вода.ogg, Uk-це.ogg
+        rejected: Isolated headwords with no sentence intonation and no question contour.
+    result: No open recording of the same words as a statement and a question.
+
+  - item: 6
+    lesson: L4.3
+    need: a short recorded exchange with three contours (Привіт! ↘ / Як справи? ↘ / Добре! А у тебе? ↗ / Добре! ↘)
+    path_taken: fallback_ukrainian_lessons
+    queries:
+      - inventory grep for 'привіт', 'як справи', 'добре', 'а у тебе'
+      - Commons search intitle:"Як справи", intitle:"А у тебе"; Tatoeba справи, тебе, Привіт
+    candidates_checked:
+      - title: Uk-як справи.ogg
+        licence: CC BY 3.0 US
+        author: Association Shtooka, Світлана Чурак
+        rejected: A single phrase out of dialogue. The other turns have only separate headword clips (Uk-привіт.ogg, Uk-добре.ogg), and no 'А у тебе?' exists. Joining clips from different sources would invent an exchange that was never spoken.
+    result: No open recording of the exchange.
+
+summary:
+  open_source_accepted: [L3.2 рись]
+  fallback_ukrainian_lessons: [L1.5 two name replies, L3.1 синє, L4.1 за́мок/замо́к, L4.2 statement/question pair, L4.3 exchange]

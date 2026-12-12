@@ -1,0 +1,196 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 1,
+    "slug": "sounds-letters-and-hello",
+    "n": 3
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "М",
+      "О"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml": "eecf652a468979301424fcf82f8f2177c88e4c2b4ed6ecd1a718e8e267022de0",
+    "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md": "13114589fb1a190760930d5ad012d1e6fb9c92adfc2e27de64e690724411aa74"
+  },
+  "blocks": [
+    {
+      "id": "P1-L3-B1",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        130,
+        138
+      ]
+    },
+    {
+      "id": "P1-L3-B2",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s2"
+      },
+      "lines": [
+        105,
+        113
+      ]
+    },
+    {
+      "id": "P1-L3-B3",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s2"
+      },
+      "lines": [
+        115,
+        126
+      ]
+    },
+    {
+      "id": "P1-L3-B4",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s2"
+      },
+      "lines": [
+        175,
+        183
+      ]
+    },
+    {
+      "id": "P1-L3-B5",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 15
+      }
+    },
+    {
+      "id": "P1-L3-B6",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 16
+      }
+    },
+    {
+      "id": "P1-L3-B7",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 23
+      }
+    },
+    {
+      "id": "P1-L3-B8",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 19
+      }
+    },
+    {
+      "id": "P1-L3-B9",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a4"
+      },
+      "item": {
+        "activity": "act-10",
+        "n": 2
+      }
+    },
+    {
+      "id": "P1-L3-B10",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a5"
+      },
+      "item": {
+        "activity": "act-6",
+        "n": 1
+      }
+    },
+    {
+      "id": "P1-L3-B11",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a4"
+      },
+      "item": {
+        "activity": "act-2",
+        "n": 4
+      }
+    },
+    {
+      "id": "P1-L3-B12",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a5"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 23
+      }
+    },
+    {
+      "id": "P1-L3-B13",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a6"
+      },
+      "item": {
+        "activity": "act-3",
+        "n": 15
+      }
+    },
+    {
+      "id": "P1-L3-B14",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a6"
+      },
+      "item": {
+        "activity": "act-4",
+        "n": 4
+      }
+    },
+    {
+      "id": "P1-L3-B15",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a7"
+      },
+      "item": {
+        "activity": "act-10",
+        "n": 2
+      }
+    }
+  ],
+  "fixes": {
+    "D2": "Teach only the three letters in the plan for this lesson. Use previously taught shapes for practice. Leave other alphabet print out. After modelling the three new consonants in s1, explicitly distinguish the two earlier open vowel sounds from the four acquired consonants. Cite the assigned primer. Make this distinction before asking the learner to blend or find a vowel.",
+    "D6": "Explain that the example word follows the letter name. Recall the preceding lesson’s six letter shapes and the familiar family label where the reading activity needs them. Explain the stress mark before the learner uses it. Give the two a4 family recordings the same two meanings as options. In a5 use three numbered clips in the declared order. Write both cases of the letter that starts each example word, then open Check. In a6 read and choose among the three familiar printed labels in new situations. In a7 use four numbered practice rows. Echo the first two recordings beat by beat. For the other two, say each recorded word smoothly and compare its stronger beat. Keep the printed answers out of the spoken and dictation prompts. Offer an optional voice recording and keep the attached players and their credit in their own rows.",
+    "D7": "Limit the rounded-vowel cue to the milk recording. Do not infer a rule for all unstressed vowels from one model.",
+    "D8": "Use the word-store stress in decodable print. Avoid sample Ukrainian names in print. Keep any name work oral and model-based.",
+    "D10": "Use each evidence-bound Anna Ohoiko or owner-approved Ukrainian Lessons clip with its player credit. Treat old video links as source locators, not new playback models.",
+    "D11": "Use only the intended model and the plan’s acquired letters. In s2 show each complete decodable word as ordinary running text before any activity uses it. Give the English meaning separately and let the engine apply the verified stress. Gloss markup alone does not establish a taught form. Leave untaught examples, spellings and terminology out. Replace the earlier eye example with the previously taught two-beat family label. The publisher video requires login and no exact segment has been verified.",
+    "D12": "Defer spelling and euphony rules. Ask the learner to use the current sound, read a label or take a conversational turn."
+  }
+}

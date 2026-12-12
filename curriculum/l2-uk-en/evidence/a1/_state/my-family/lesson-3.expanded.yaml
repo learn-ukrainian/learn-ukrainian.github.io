@@ -1,0 +1,515 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 3
+  slug: my-family
+units:
+- activity: null
+  block: video_lead_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'A parent points to their son in a family photo. '
+- activity: null
+  block: video_lead_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це мій син.
+- activity: null
+  block: video_lead_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' “This is my son.” Read the caption. Play the recording if you want to hear it.'
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Read the questions as Nina and Ivan look at two family photos. Nina points to a man in Ivan’s photo. He is Ivan’s
+    brother. Then Ivan points to a woman in Nina’s photo. She is Nina’s sister.
+- activity: null
+  block: dialogue_0
+  item: null
+  role: dialogue_line
+  step: s1
+  tab: urok
+  text: Це твій брат?
+- activity: null
+  block: dialogue_1
+  item: null
+  role: dialogue_line
+  step: s1
+  tab: urok
+  text: Так, це мій брат. Це твоя сестра?
+- activity: null
+  block: dialogue_2
+  item: null
+  role: dialogue_line
+  step: s1
+  tab: urok
+  text: Так, це моя сестра.
+- activity: null
+  block: dialogue_translation_0
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: Is this your brother?
+- activity: null
+  block: dialogue_translation_1
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: Yes, this is my brother. Is this your sister?
+- activity: null
+  block: dialogue_translation_2
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: Yes, this is my sister.
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Так
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' means “yes.” In the reply, the owner says '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: мій брат
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (my brother) or '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: моя сестра
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (my sister). In the question, the other person says '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: твій брат
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (your brother) or '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: твоя сестра
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (your sister).'
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'On a different card, the person in Nina’s photo is her '
+- activity: null
+  block: 4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: мама
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (mother). Ivan still asks '
+- activity: null
+  block: 4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це твоя сестра?
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' “Is this your sister?” Nina answers '
+- activity: null
+  block: 4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Ні.
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' “No.” If the card shows her '
+- activity: null
+  block: 4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: дитина
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (child), the same short reply fits.'
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: After answering, you can ask the same question back. Turn to the other person’s photo and ask them. For more listening
+    practice, open Family and possession (episode 6) under Videos on the Resources tab.
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Use these two written photo cards for the final task. In card one Panas looks at Mariia’s photo and asks if the woman
+    is her sister. She is Mariia’s sister. In card two Mariia looks at Panas’s photo. The photo shows his sister and his father.
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'For card two, mark the person with the label '
+- activity: null
+  block: 1
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: тато
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' (father). He is Panas’s father. Write the father’s caption as Mariia speaks directly to Panas. Use the same sibling
+    question from card one when you ask back about the woman.'
+- activity: null
+  block: recap_context_en
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: Two new named classmates are sharing photos. One classmate asks the other whether the person in the first photo is
+    their sibling. Give the relationship in that photo. On the second card show the first speaker’s photo, mark its father
+    portrait and name both speakers.
+- activity: null
+  block: recap_instruction_en
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: Answer the sibling question for the first photo. Ask the same written question back, this time about the other photo.
+    Then write a whole caption for the father in the second photo. Choose the caption from the named speaker’s viewpoint toward
+    the named listener.
+- activity: null
+  block: recap_response_mode
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: 'Response: written'
+- activity: null
+  block: recap_criterion_0
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: The reply identifies the pictured sibling or says no, according to the given fact.
+- activity: null
+  block: recap_criterion_1
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: The return question asks the other classmate about the same sibling relation in the other photo.
+- activity: null
+  block: recap_criterion_2
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: The father caption uses the viewpoint of the named speaker toward the named listener.
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Use the printed examples above as your cards. For row 1, read the son caption. For row 2, read Nina’s question and
+    Ivan’s reply. For row 3, read Ivan’s question and compare the two possible replies from Nina. Use Check on the matching
+    row to compare each example. Play the son caption if you wish.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: The person whose photo you are looking at gives the reply.
+- activity: a1
+  block: opt_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це мій син.
+- activity: a1
+  block: opt_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це твій брат?
+- activity: a1
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: ' '
+- activity: a1
+  block: opt_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Так, це мій брат.
+- activity: a1
+  block: opt_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це твоя сестра?
+- activity: a1
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: ' '
+- activity: a1
+  block: opt_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Так, це моя сестра.
+- activity: a1
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: ' '
+- activity: a1
+  block: opt_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Ні.
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Match each printed question and its written photo description to the whole reply. Use the relationship written on
+    the card.
+- activity: a2
+  block: pair_why_0
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Ivan says yes and identifies the man as his own brother.
+- activity: a2
+  block: pair_why_1
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Nina says yes and identifies the woman as her own sister.
+- activity: a2
+  block: pair_why_2
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The person in the photo is Nina’s mother, so Nina gives the short no reply.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Read the first card and write the fitting reply. On the second card, ask the same question back about the other photo.
+    Use the complete words and the correct final mark. You can type ordinary Ukrainian spelling without reading stress marks.
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'Mariia asks Panas '
+- activity: a3
+  block: prompt
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Це твоя сестра?
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' The woman in Panas’s photo is his sister. Answer as Panas.'
+- activity: a3
+  block: answer
+  item: 0
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Так, це моя сестра.
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Panas says yes and identifies the woman as his own sister.
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Panas now looks at Mariia’s photo. Ask Mariia the same question about the woman in her photo.
+- activity: a3
+  block: answer
+  item: 1
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Це твоя сестра?
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Panas asks Mariia about her sister. This written line ends with a question mark.
+- activity: null
+  block: core_W-096
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: так
+- activity: null
+  block: core_W-062
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: ні
+- activity: null
+  block: res_T-308
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Літвінова, «Українська мова», 6 клас, 2023, с. 259
+- activity: null
+  block: res_T-313
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Заболотний, «Українська мова», 5 клас, 2022, с. 163
+- activity: null
+  block: res_T-312
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Большакова, «Українська мова та читання», 2 клас, ч. 1, 2019, с. 92
+- activity: null
+  block: res_V-351
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Family and possession (episode 6)
+- activity: null
+  block: res_V-353
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: це (this), мій (my), син (son)

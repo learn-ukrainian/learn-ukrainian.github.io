@@ -1,0 +1,45 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 2,
+    "slug": "reading-ukrainian",
+    "n": 2
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "М",
+      "О",
+      "Т",
+      "К",
+      "Л",
+      "И",
+      "І",
+      "П",
+      "У",
+      "Р",
+      "В"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md": "e17e5632803ac56eafc1dbf4faff0fea7212bea32c48f18a2167f129f4723ee7"
+  },
+  "blocks": [
+    {
+      "id": "P2-L2-B1",
+      "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md",
+      "target": {
+        "step": "s2"
+      },
+      "lines": [
+        129,
+        133
+      ]
+    }
+  ],
+  "fixes": {
+    "P2-D1": "Adapt the three-step reading routine to the son and spring cards. Tap the printed vowels and show the final mark on the spring card before the print-only label and syllable choices.",
+    "P2-D2": "Use the approved order, recorded hosts and exact writing and reading comparisons. Include every planned row. Offer hearing and imitation as guided practice and keep every scored answer available from print."
+  }
+}

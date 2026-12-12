@@ -1,0 +1,1441 @@
+lesson: 3
+lesson_slice: 1
+lessons_lock:
+  entry:
+    entry_sha256: 40cddd9a1439a1a12977a0f0b4911fd45f689261e23ad86986534cdc40c7ed84
+    n: 3
+    records:
+    - id: S-202
+      sha256: 5eeee5fc39ca18e6ff7c5bf20bf6e1e36ce661daab8aa34a158b09fde98c5cc3
+    - id: T-205
+      sha256: 75bd3b7e056e15ebabf201c073e7816b42ced64f41ffe37b9162d043a6f728a0
+    - id: T-209
+      sha256: cc6c7080040597ae35c6de370162f4f4d1a5768025d937ce0bf8e23c49a3d9cd
+    - id: V-252
+      sha256: 97aeac16efd0aa0c68350413db2706eb50c9ea5769dd5f3afc663385358c5346
+    - id: V-255
+      sha256: 16d864a71b92cd54d4054a230c01ddc9a60064cc3a1f75d98058d4873fe16945
+    - id: W-001
+      sha256: eeb962610a59a7dc9c91f4bdb698f3f0c49feff22611599c7fe047d7846b4a28
+    - id: W-091
+      sha256: 7c703fec87015467838825272dd4056565db8a7c15e6f17982152a4f6a7668ba
+    - id: W-093
+      sha256: 63a2ea5c81458260818ed1ba58b11b9ab402d54278e40d471294322a893524e0
+    - id: W-226
+      sha256: 6a2e2d31c26043b4565b312d87a50d6e52d637c1917283b53cb2f8b521a2f0b3
+    - id: W-227
+      sha256: a4587981eb2257fb7c9cea9186af8699aa57652fffd69cf24189fefd98a1c27e
+    - id: W-243
+      sha256: d8aa084669a5b50f67619c5162c523cf858c80ff84797d55e465df3d8dacbca6
+    - id: W-244
+      sha256: 8d10e141913f2d988f2b72162ae8f3e9d6d356a413b7dd5e54d41366e2b2f55a
+    - id: W-245
+      sha256: 8859059d6e10805b7e5e2fe61fc0ae8e8855fd0ccd63fcebe680dd93782eadc5
+    - id: W-246
+      sha256: 3885c13c4c0f6dea34b6fe12a24752136cf1c5824820b9a4aeaecbedac4b9156
+  path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/lessons.lock.yaml
+level: a1
+pack:
+  lock: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml
+  records:
+    S-202:
+      file_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
+      id: S-202
+      lines: 485-485
+      text: '     найпоширеніші професії і види занять;'
+    T-205:
+      id: T-205
+      quote: 'РОЗВИТОК
+
+        МОВЛЕННЯ
+
+        § 3
+
+        СКЛАДАННЯ ДІАЛОГІВ
+
+        ВІДПОВІДНО ДО
+
+        СИТУАЦІЇ СПІЛКУВАННЯ
+
+        1. Складіть і розіграйте діалог у трьох групах із використанням етикетних
+
+        формул (по п’ять-шість реплік).
+
+        1-ша група — вітання з адміністратором спортклубу та з’ясування
+
+        основ­ них правил поводження в залі.
+
+        2-га група — знайомство з однолітками в таборі відпочинку й розмова
+
+        про плани на літо.
+
+        3-тя група — пропозиція допомогти літній людині з важким пакунком
+
+        біля супермаркету.
+
+        Етикетні формули
+
+        вітання знайомство допомога
+
+        Привіт! Вітаю! Доброго
+
+        ранку! Добрий
+
+        день! Добрий вечір!
+
+        Бувай (бувайте)! До
+
+        побачення! Моє вам
+
+        шанування! Скільки
+
+        літ! Вітаннячко!
+
+        Дозвольте представитися.
+
+        Хочу познайомити вас із … .
+
+        Дуже приємно.
+
+        Як тебе (вас) звати?
+
+        Приємно було познайомитися.
+
+        Як ся маєш? Як ваші справи?
+
+        Чим я можу вам допомогти?
+
+        Ви мені дуже допомогли.
+
+        Будьте ласкаві … .
+
+        Якщо ваша ласка … .
+
+        Радий (рада) вам допомогти!
+
+        2. Складіть і розіграйте в парах діалог за однією із ситуацій (безпека спіл-
+
+        кування).
+
+        1. вам телефонує незнайома людина й просить сказати, де працюють
+
+        ваші батьки й коли повертаються з роботи додому.
+
+        2. вам написала в інстаграмі незнайома людина про те, що ви виграли
+
+        приз (мобільний телефон) і треба прийти за вказаною адресою, щоб забрати
+
+        його.
+
+        3. Розглянувши комікс, складіть і розіграйте діалог у парах (усно). Вико-
+
+        ристайте по три-чотири репліки до кожного сюжету.
+
+        8'
+      sha256: fab661906e98d00337458423fe49e2017481c149c68f22ef218cdd9924838628
+      source:
+        author: avramenko
+        chunk_id: 6-klas-ukrmova-avramenko-2023_s0007
+        file: 6-klas-ukrmova-avramenko-2023
+        grade: '6'
+        kind: textbook
+        page: 8
+        row_sha256: 348ae03ef66d40ffd9bb6bdcdd70019249522c6963aba3b7e75007ca81397ebb
+        section_id: 28663
+      supports: An introduction is a purposeful exchange; adapt the adult sport-club situation and retain only acquired language.
+    T-209:
+      id: T-209
+      quote: 'structure — “Subject — profession”:'
+      sha256: 270c34ec146d025bea6f6b14b5633b6915bf91a3982b32bf3f408531b601c637
+      source:
+        author: Ukrainian Lessons Podcast
+        chunk_id: ulp-1-00-lesson-notes_l0008_w003
+        file: ulp-1-00-lesson-notes
+        grade: ''
+        kind: textbook
+        page: null
+        row_sha256: 7d0d478899c16dffe478fa2e58450dc30a0a6caf30eaa6b8e2088916cb2a8d65
+        section_id: null
+      supports: Gives the subject-plus-profession frame used to state an occupation. Substitute only acquired names of professions.
+    V-252:
+      audio_source:
+        author: Anna Ohoiko, Ukrainian Lessons
+        url: https://www.ukrainianlessons.com/episode8/
+      channel: Anna Ohoiko, Ukrainian Lessons
+      checked: null
+      id: V-252
+      title: Jobs and professions (episode 8)
+      url: https://www.ukrainianlessons.com/episode8/
+      use: Optional public role vocabulary. The full episode is not the exact role-card answers needed here.
+    V-255:
+      audio_source:
+        author: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
+        url: https://www.ukrainianlessons.com/oho-a1/
+      channel: Ukrainian Lessons
+      checked: null
+      id: V-255
+      models:
+        letters: []
+        segment: 0–5.01
+        words:
+        - W-245
+        - W-246
+      url: /audio/a1/who-am-i/oho-doctor-role-pair.mp3
+      use: Oho! workbook track 19.2, 42.54–47.55 seconds. Unit 19, p. 55, occupation table.
+plan:
+  entry:
+    activities:
+    - focus: Read the six worked role replies. Play the exact male and female example words for doctor. Choose one adult profile
+        from the worked examples and say the whole introduction with Я once. Compare it with the whole written line.
+      id: a1
+      learner_reads: []
+      placement: inline
+      practice:
+      - guided: true
+      - guided: true
+      - guided: true
+        host:
+          kind: video
+          ref: V-255
+      - guided: true
+      - guided: true
+      - guided: true
+      targets:
+      - W-226
+      - W-227
+      - W-245
+      - W-246
+      - W-243
+      - W-244
+      type: observe
+    - focus: Match six different adult profiles to six Ukrainian first-person replies. Give each profile the person’s name
+        or a clear portrait and a short English cue for their work or studies. Use the person and their activity to choose
+        the whole reply. Reveal the completed pair and the reason in Check.
+      id: a2
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-226
+      - W-227
+      - W-245
+      - W-246
+      - W-243
+      - W-244
+      type: match-up
+    - focus: On two new profile cards, one woman studies at a university and one man treats patients. Write one complete introduction
+        with Я for each. Show neither Ukrainian role form until Check.
+      id: a3
+      item_kinds: []
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-001
+      - W-227
+      - W-245
+      type: translate
+    consolidation:
+    - a2
+    - a3
+    dialogue:
+      evidence:
+      - T-205
+      - T-209
+      register: informal
+      setting: Two adult classmates are introducing themselves to each other.
+      situation: Exchange short work and study introductions after meeting in class.
+      speakers:
+      - evidence: W-091
+        gender: f
+        name: Ніна
+        role: woman who introduces her role
+      - evidence: W-093
+        gender: m
+        name: Іван
+        role: man who introduces his role
+      step: s1
+      target_grammar: A single line starting with Я followed by one of the worked role forms.
+    inventory:
+      grammar: []
+      vocabulary:
+        core:
+        - evidence: W-226
+          forms:
+          - noun:anim:m:v_naz
+          lemma: студент
+        - evidence: W-227
+          forms:
+          - noun:anim:f:v_naz
+          lemma: студентка
+        - evidence: W-245
+          forms:
+          - noun:anim:m:v_naz
+          lemma: лікар
+        - evidence: W-246
+          forms:
+          - noun:anim:f:v_naz
+          lemma: лікарка
+        - evidence: W-243
+          forms:
+          - noun:anim:m:v_naz
+          lemma: викладач
+        - evidence: W-244
+          forms:
+          - noun:anim:f:v_naz
+          lemma: викладачка
+        incidental: []
+        recycled:
+        - W-001
+    job: Choose and write a short work or study reply for a person on a profile card.
+    kind: teach
+    n: 3
+    practice:
+      patterns: []
+      stress: []
+      vocabulary: core
+    rationale: A first introduction can add one short role. The three occupation and study pairs give each adult profile a
+      clear choice.
+    slug: say-what-you-do
+    steps:
+    - evidence:
+      - S-202
+      - T-205
+      - T-209
+      - V-252
+      - V-255
+      id: s1
+      introduces:
+        grammar: []
+        letters: []
+        vocabulary:
+        - W-226
+        - W-227
+        - W-245
+        - W-246
+        - W-243
+        - W-244
+      kind: teach
+      needs: []
+      practice:
+      - a1
+      teach: Use a peer exchange between Nina and Ivan to show the three ways to add a work or study line with Я. Work the
+        student, doctor and college teacher pairs separately. For each pair, the woman uses the form ending in ка, and the
+        man uses the other taught form. Read the whole lines and show each person’s role in English. Use the exact two physician
+        clips as optional models. In the English role cards, describe the teacher as someone teaching at a college or university.
+        Finish with an unscored speaking direction. Pick one of the worked role cards and say the full line with Я. Compare
+        it with the written model and replay the recorded doctor word if that is the card chosen.
+      uses:
+        grammar: []
+        vocabulary:
+        - W-001
+    title: Write a work or study label
+    videos:
+    - evidence: V-252
+      use: Optional Resources. Hear related work and role vocabulary in Ukrainian Lessons episode 8.
+    - evidence: V-255
+      use: Listen to the two physician labels.
+  has_next: true
+  index: 2
+  module:
+    arc_ref:
+      level: a1
+      position: 5
+    level: a1
+    slug: who-am-i
+  path: curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml
+slug: who-am-i
+words:
+  lock: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/_words.yaml
+  records:
+    W-001:
+      cefr:
+        level: A1
+        row_id: 37
+        row_sha256: 2b981c81d887b5b500417e2c91ac3290b53708e0e34e0d6fc436852d865042ad
+        source: puls
+      entry:
+        entry_id: 436573
+        source: vesum
+      forms:
+      - form: мені
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: мені́
+        tags: noun:anim:s:v_dav:pron:pers:1
+      - form: мені
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: мені́
+        tags: noun:anim:s:v_mis:pron:pers:1
+      - form: я
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: я
+        tags: noun:anim:s:v_naz:pron:pers:1
+      - form: мною
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: мно́ю
+        tags: noun:anim:s:v_oru:pron:pers:1
+      - form: мене
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: мене́
+        tags: noun:anim:s:v_rod:pron:pers:1
+      - form: мя
+        learner: false
+        markers:
+        - marker: arch
+          marker_class: archaic
+          origin: tag
+        stress_source: none
+        stressed: мя
+        tags: noun:anim:s:v_rod:pron:pers:1:arch
+      - form: мене
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: мене́
+        tags: noun:anim:s:v_zna:pron:pers:1
+      - form: мя
+        learner: false
+        markers:
+        - marker: arch
+          marker_class: archaic
+          origin: tag
+        stress_source: none
+        stressed: мя
+        tags: noun:anim:s:v_zna:pron:pers:1:arch
+      gloss_en: I
+      gloss_ref:
+        id: 15
+        row_sha256: 43139920eaad62eab01037a21d7cecae9ec23139f06d467e09b85a9262e31e86
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-001
+      lemma: я
+      meaning: I
+      note: 'closed class: personal pronoun (1st pers sing); basic speaker reference'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - я
+        - 1
+        row_sha256: cc167d6b7126af9c621233f97445641a9004facb2580d3dc78991030f0d84192
+        source: ulif
+    W-091:
+      entry:
+        entry_id: 239577
+        source: vesum
+      forms:
+      - form: Ніні
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́ні
+        tags: noun:anim:f:v_dav:prop:fname
+      - form: Ніно
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́но
+        tags: noun:anim:f:v_kly:prop:fname
+      - form: Ніні
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́ні
+        tags: noun:anim:f:v_mis:prop:fname
+      - form: Ніна
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́на
+        tags: noun:anim:f:v_naz:prop:fname
+      - form: Ніною
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́ною
+        tags: noun:anim:f:v_oru:prop:fname
+      - form: Ніни
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́ни
+        tags: noun:anim:f:v_rod:prop:fname
+      - form: Ніну
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́ну
+        tags: noun:anim:f:v_zna:prop:fname
+      - form: Нінам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́нам
+        tags: noun:anim:p:v_dav:prop:fname
+      - form: Ніни
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́ни
+        tags: noun:anim:p:v_kly:prop:fname
+      - form: Нінах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́нах
+        tags: noun:anim:p:v_mis:prop:fname
+      - form: Ніни
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́ни
+        tags: noun:anim:p:v_naz:prop:fname
+      - form: Нінами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Ні́нами
+        tags: noun:anim:p:v_oru:prop:fname
+      - form: Нін
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: Нін
+        tags: noun:anim:p:v_rod:prop:fname
+      - form: Нін
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: Нін
+        tags: noun:anim:p:v_zna:prop:fname
+      gloss_en: Nina
+      gloss_source: request_meaning
+      id: W-091
+      lemma: Ніна
+      meaning: Nina
+      note: 'Decodable personal name from primer reading page 60 (chunk 1-klas-bukvar-zaharijchuk-2025-1_s0058); taught letters
+        only. English name checked with Sources translate_en_uk: balla_en_uk row 43984; VESUM entry 239577; ULIF entry 137993
+        confirms feminine personal-name identity.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - Ні́на
+        - 1
+        row_sha256: 70a7cd630aab83eba54aa1e58508f889f58af8925adad21a2a9703f348eb0cae
+        source: ulif
+    W-093:
+      entry:
+        entry_id: 151545
+        source: vesum
+      forms:
+      - form: Іванові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́нові
+        tags: noun:anim:m:v_dav:prop:fname
+      - form: Івану
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́ну
+        tags: noun:anim:m:v_dav:prop:fname
+      - form: Іване
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́не
+        tags: noun:anim:m:v_kly:prop:fname
+      - form: Іванові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́нові
+        tags: noun:anim:m:v_mis:prop:fname
+      - form: Івану
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: Іва́ну
+        tags: noun:anim:m:v_mis:prop:fname
+      - form: Івані
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́ні
+        tags: noun:anim:m:v_mis:prop:fname
+      - form: Іван
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́н
+        tags: noun:anim:m:v_naz:prop:fname
+      - form: Іваном
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́ном
+        tags: noun:anim:m:v_oru:prop:fname
+      - form: Івана
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́на
+        tags: noun:anim:m:v_rod:prop:fname
+      - form: Івана
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́на
+        tags: noun:anim:m:v_zna:prop:fname
+      - form: Іванам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́нам
+        tags: noun:anim:p:v_dav:prop:fname
+      - form: Івани
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́ни
+        tags: noun:anim:p:v_kly:prop:fname
+      - form: Іванах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́нах
+        tags: noun:anim:p:v_mis:prop:fname
+      - form: Івани
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́ни
+        tags: noun:anim:p:v_naz:prop:fname
+      - form: Іванами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́нами
+        tags: noun:anim:p:v_oru:prop:fname
+      - form: Іванів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́нів
+        tags: noun:anim:p:v_rod:prop:fname
+      - form: Іванів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: Іва́нів
+        tags: noun:anim:p:v_zna:prop:fname
+      gloss_en: Ivan
+      gloss_ref:
+        id: 591
+        row_sha256: b94c4290fb515ea6a5da9a811743ccab15a9ac182a87304b30cfb1568dc03aee
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-093
+      lemma: Іван
+      note: Decodable personal name from primer reading page 60 (chunk 1-klas-bukvar-zaharijchuk-2025-1_s0058); taught letters
+        only.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - Іва́н
+        - 1
+        row_sha256: c48e63c0b0a22ba582f16533d6e38c4b9257681490fc51258517edb49bfc1055
+        source: ulif
+    W-226:
+      cefr:
+        level: A1
+        row_id: 865
+        row_sha256: 869192e418de956f92a9559e2f2092d84ab66eb9653bc0773d95632cc0542f71
+        source: puls
+      entry:
+        entry_id: 376091
+        source: vesum
+      forms:
+      - form: студентові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтові
+        tags: noun:anim:m:v_dav
+      - form: студенту
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нту
+        tags: noun:anim:m:v_dav
+      - form: студенте
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нте
+        tags: noun:anim:m:v_kly
+      - form: студентові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтові
+        tags: noun:anim:m:v_mis
+      - form: студенту
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: студе́нту
+        tags: noun:anim:m:v_mis
+      - form: студенті
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нті
+        tags: noun:anim:m:v_mis
+      - form: студент
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нт
+        tags: noun:anim:m:v_naz
+      - form: студентом
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтом
+        tags: noun:anim:m:v_oru
+      - form: студента
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нта
+        tags: noun:anim:m:v_rod
+      - form: студента
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нта
+        tags: noun:anim:m:v_zna
+      - form: студентам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтам
+        tags: noun:anim:p:v_dav
+      - form: студенти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нти
+        tags: noun:anim:p:v_kly
+      - form: студентах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтах
+        tags: noun:anim:p:v_mis
+      - form: студенти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нти
+        tags: noun:anim:p:v_naz
+      - form: студентами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтами
+        tags: noun:anim:p:v_oru
+      - form: студентів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтів
+        tags: noun:anim:p:v_rod
+      - form: студентів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтів
+        tags: noun:anim:p:v_zna
+      - form: студенти
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: студе́нти
+        tags: noun:anim:p:v_zna:rare
+      gloss_en: student
+      gloss_ref:
+        id: 416
+        row_sha256: 5a6f524546d55c5b0bed4acfa5be6341c4bd9062c8977f53a90821950cce5641
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-226
+      lemma: студент
+      meaning: student
+      note: 'Pilot #8425 arc r6 position 3; VESUM analysis and ULIF local-copy evidence checked through Sources.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - студе́нт
+        - 1
+        row_sha256: 38866983aa02af48696ec36c725ce016bcd1e98dd896adad057ad7f9b189dac3
+        source: ulif
+    W-227:
+      cefr:
+        level: A1
+        row_id: 863
+        row_sha256: 45a45213aef513f59141735dcda5e2620c99132582e1c75cca0ca8ca46215c6e
+        source: puls
+      entry:
+        entry_id: 376093
+        source: vesum
+      forms:
+      - form: студентці
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтці
+        tags: noun:anim:f:v_dav
+      - form: студентко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтко
+        tags: noun:anim:f:v_kly
+      - form: студентці
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтці
+        tags: noun:anim:f:v_mis
+      - form: студентка
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтка
+        tags: noun:anim:f:v_naz
+      - form: студенткою
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нткою
+        tags: noun:anim:f:v_oru
+      - form: студентки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтки
+        tags: noun:anim:f:v_rod
+      - form: студентку
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтку
+        tags: noun:anim:f:v_zna
+      - form: студенткам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нткам
+        tags: noun:anim:p:v_dav
+      - form: студентки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтки
+        tags: noun:anim:p:v_kly
+      - form: студентках
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтках
+        tags: noun:anim:p:v_mis
+      - form: студентки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтки
+        tags: noun:anim:p:v_naz
+      - form: студентками
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нтками
+        tags: noun:anim:p:v_oru
+      - form: студенток
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нток
+        tags: noun:anim:p:v_rod
+      - form: студенток
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: студе́нток
+        tags: noun:anim:p:v_zna
+      - form: студентки
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: студе́нтки
+        tags: noun:anim:p:v_zna:rare
+      gloss_en: student
+      gloss_ref:
+        id: 7355
+        row_sha256: 7bca953269c56954f682a5e0a6dd1c9090481c65623c2b0be37f9ae89185780a
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-227
+      lemma: студентка
+      meaning: student
+      note: 'Pilot #8425 arc r6 position 3; VESUM analysis and ULIF local-copy evidence checked through Sources.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - студе́нтка
+        - 1
+        row_sha256: d3fb885c166cc701dac0b25fbdb768a7ca343fd63dfa011fcc71a4e0f1b2be43
+        source: ulif
+    W-243:
+      cefr:
+        level: A1
+        row_id: 5430
+        row_sha256: 746a2b31c715f046876d4d5e0ddf3cb5d7d6e1599b29403a5d68c895d55c7e8e
+        source: puls
+      entry:
+        entry_id: 43968
+        source: vesum
+      forms:
+      - form: викладачеві
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: викладаче́ві
+        tags: noun:anim:m:v_dav
+      - form: викладачу
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: викладачу́
+        tags: noun:anim:m:v_dav
+      - form: викладачу
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: виклада́чу
+        tags: noun:anim:m:v_kly
+      - form: викладачеві
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: викладаче́ві
+        tags: noun:anim:m:v_mis
+      - form: викладачу
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: викладачу́
+        tags: noun:anim:m:v_mis
+      - form: викладачі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: викладачі́
+        tags: noun:anim:m:v_mis
+      - form: викладач
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: виклада́ч
+        tags: noun:anim:m:v_naz
+      - form: викладачем
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: викладаче́м
+        tags: noun:anim:m:v_oru
+      - form: викладача
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: викладача́
+        tags: noun:anim:m:v_rod
+      - form: викладача
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: викладача́
+        tags: noun:anim:m:v_zna
+      - form: викладачам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: викладача́м
+        tags: noun:anim:p:v_dav
+      - form: викладачі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: викладачі́
+        tags: noun:anim:p:v_kly
+      - form: викладачах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: викладача́х
+        tags: noun:anim:p:v_mis
+      - form: викладачі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: викладачі́
+        tags: noun:anim:p:v_naz
+      - form: викладачами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: викладача́ми
+        tags: noun:anim:p:v_oru
+      - form: викладачів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: викладачі́в
+        tags: noun:anim:p:v_rod
+      - form: викладачів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: викладачі́в
+        tags: noun:anim:p:v_zna
+      - form: викладачі
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: викладачі́
+        tags: noun:anim:p:v_zna:rare
+      gloss_en: teacher
+      gloss_ref:
+        id: 1195
+        row_sha256: 4d0327c06de3caf9deb19672579f5aea02411c16a455d180f7be567a883021c7
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-243
+      lemma: викладач
+      meaning: teacher
+      note: Public gloss re-derived from Sources dmklinger_uk_en row 1195; see pilot-r6-public-provenance.yaml.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - виклада́ч
+        - 1
+        row_sha256: 9f15630896da99042683b7e082453d528e474f58882783b812af92cc21bac403
+        source: ulif
+    W-244:
+      cefr:
+        level: A1
+        row_id: 5429
+        row_sha256: d3ef5cafec5bf5a95374f8e39c35f58df9b60861a118de2430dbe270f9a288c4
+        source: puls
+      entry:
+        entry_id: 43969
+        source: vesum
+      forms:
+      - form: викладачці
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: виклада́чці
+        tags: noun:anim:f:v_dav
+      - form: викладачко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: виклада́чко
+        tags: noun:anim:f:v_kly
+      - form: викладачці
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: виклада́чці
+        tags: noun:anim:f:v_mis
+      - form: викладачка
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: виклада́чка
+        tags: noun:anim:f:v_naz
+      - form: викладачкою
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: виклада́чкою
+        tags: noun:anim:f:v_oru
+      - form: викладачки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: виклада́чки
+        tags: noun:anim:f:v_rod
+      - form: викладачку
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: виклада́чку
+        tags: noun:anim:f:v_zna
+      - form: викладачкам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: виклада́чкам
+        tags: noun:anim:p:v_dav
+      - form: викладачки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: виклада́чки
+        tags: noun:anim:p:v_kly
+      - form: викладачках
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: виклада́чках
+        tags: noun:anim:p:v_mis
+      - form: викладачки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: виклада́чки
+        tags: noun:anim:p:v_naz
+      - form: викладачками
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: виклада́чками
+        tags: noun:anim:p:v_oru
+      - form: викладачок
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: виклада́чок
+        tags: noun:anim:p:v_rod
+      - form: викладачок
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: виклада́чок
+        tags: noun:anim:p:v_zna
+      - form: викладачки
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: виклада́чки
+        tags: noun:anim:p:v_zna:rare
+      gloss_en: teacher
+      gloss_ref:
+        id: 12968
+        row_sha256: 885aaa8080d1f75e7ff10c1f775624ea9675946f2846bb3a4d09cfae61ed0f05
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-244
+      lemma: викладачка
+      meaning: teacher
+      note: Public gloss re-derived from Sources dmklinger_uk_en row 12968; see pilot-r6-public-provenance.yaml.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - виклада́чка
+        - 1
+        row_sha256: c758126707e81adf5a6d599f1a0aab69862917005becb7ee0af25d2f42d95a3c
+        source: ulif
+    W-245:
+      cefr:
+        level: A1
+        row_id: 3445
+        row_sha256: 56b0563a64329469afdf041070e6d4f6b015d7038451358a463d759aa7af205f
+        source: puls
+      entry:
+        entry_id: 187809
+        source: vesum
+      forms:
+      - form: лікареві
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́кареві
+        tags: noun:anim:m:v_dav
+      - form: лікарю
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карю
+        tags: noun:anim:m:v_dav
+      - form: лікарю
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карю
+        tags: noun:anim:m:v_kly
+      - form: лікареві
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́кареві
+        tags: noun:anim:m:v_mis
+      - form: лікарю
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карю
+        tags: noun:anim:m:v_mis
+      - form: лікарі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карі
+        tags: noun:anim:m:v_mis
+      - form: лікар
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́кар
+        tags: noun:anim:m:v_naz
+      - form: лікарем
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карем
+        tags: noun:anim:m:v_oru
+      - form: лікаря
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́каря
+        tags: noun:anim:m:v_rod
+      - form: лікаря
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́каря
+        tags: noun:anim:m:v_zna
+      - form: лікарям
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лікаря́м
+        tags: noun:anim:p:v_dav
+      - form: лікарі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лікарі́
+        tags: noun:anim:p:v_kly
+      - form: лікарях
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лікаря́х
+        tags: noun:anim:p:v_mis
+      - form: лікарі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лікарі́
+        tags: noun:anim:p:v_naz
+      - form: лікарями
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лікаря́ми
+        tags: noun:anim:p:v_oru
+      - form: лікарів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лікарі́в
+        tags: noun:anim:p:v_rod
+      - form: лікарів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лікарі́в
+        tags: noun:anim:p:v_zna
+      - form: лікарі
+        learner: true
+        markers: []
+        stress_source: pending
+        tags: noun:anim:p:v_zna:rare
+      gloss_en: physician
+      gloss_ref:
+        id: 882
+        row_sha256: f453fbdba0f3a3ea04a0cbf5e7d48a7f1dd9f622085f6e40484f3a2b3fb1bdb1
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-245
+      lemma: лікар
+      meaning: physician
+      note: Public gloss re-derived from Sources dmklinger_uk_en row 882; see pilot-r6-public-provenance.yaml.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - лі́кар
+        - 1
+        row_sha256: 70dedc02ee54c9ebcd098de1f8867b4832a71ce787db4bc260e9448864bbeb29
+        source: ulif
+    W-246:
+      cefr:
+        level: A1
+        row_id: 3443
+        row_sha256: 842063ab38b3efaec5b520715b0c0f46127797d38630decadc31de8b9554354f
+        source: puls
+      entry:
+        entry_id: 187816
+        source: vesum
+      forms:
+      - form: лікарці
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карці
+        tags: noun:anim:f:v_dav
+      - form: лікарко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карко
+        tags: noun:anim:f:v_kly
+      - form: лікарці
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карці
+        tags: noun:anim:f:v_mis
+      - form: лікарка
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карка
+        tags: noun:anim:f:v_naz
+      - form: лікаркою
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́каркою
+        tags: noun:anim:f:v_oru
+      - form: лікарки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карки
+        tags: noun:anim:f:v_rod
+      - form: лікарку
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карку
+        tags: noun:anim:f:v_zna
+      - form: лікаркам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́каркам
+        tags: noun:anim:p:v_dav
+      - form: лікарки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карки
+        tags: noun:anim:p:v_kly
+      - form: лікарках
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карках
+        tags: noun:anim:p:v_mis
+      - form: лікарки
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карки
+        tags: noun:anim:p:v_naz
+      - form: лікарками
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карками
+        tags: noun:anim:p:v_oru
+      - form: лікарок
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карок
+        tags: noun:anim:p:v_rod
+      - form: лікарок
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: лі́карок
+        tags: noun:anim:p:v_zna
+      - form: лікарки
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: лі́карки
+        tags: noun:anim:p:v_zna:rare
+      gloss_en: physician
+      gloss_ref:
+        id: 15360
+        row_sha256: eb5257741c6e8ccdce6871c966cac094c198e47f0b693700010b88a9753efa2c
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-246
+      lemma: лікарка
+      meaning: physician
+      note: Public gloss re-derived from Sources dmklinger_uk_en row 15360; see pilot-r6-public-provenance.yaml.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - лі́карка
+        - 1
+        row_sha256: e175b1871c4e23a92c64d7be29cc24eeaafcb451fadce03e6db273baa09e18f7
+        source: ulif

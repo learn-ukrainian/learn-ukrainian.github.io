@@ -1,0 +1,154 @@
+lesson:
+  level: a1
+  n: 3
+  slug: reading-ukrainian
+observed_schema: 1
+records:
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 3
+      vpravy: 0
+    tags: prep
+  id: W-026
+  role: exposed
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 2
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 0
+      vpravy: 1
+    tags: noun:inanim:f:v_naz
+  id: W-104
+  role: incidental
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 0
+      vpravy: 1
+    tags: noun:inanim:m:v_naz
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 0
+      vpravy: 1
+    tags: noun:inanim:m:v_zna
+  id: W-118
+  role: incidental
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 2
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 1
+      urok: 0
+      vpravy: 0
+    tags: noun:inanim:m:v_naz
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 1
+      urok: 0
+      vpravy: 0
+    tags: noun:inanim:m:v_zna
+  id: W-147
+  role: incidental
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 0
+      vpravy: 1
+    tags: noun:inanim:f:v_naz
+  id: W-151
+  role: incidental
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 0
+      vpravy: 1
+    tags: noun:anim:m:v_naz
+  id: W-158
+  role: incidental
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 0
+      vpravy: 1
+    tags: noun:inanim:f:v_naz
+  id: W-160
+  role: incidental
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 0
+      vpravy: 1
+    tags: noun:anim:f:v_naz
+  id: W-206
+  role: incidental
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 2
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 1
+      slovnyk: 1
+      urok: 0
+      vpravy: 1
+    tags: noun:anim:m:v_naz
+  id: W-239
+  role: incidental
+untaught_forms:
+  count: 3
+  forms:
+  - category: prep
+    record: W-026
+    tags: prep
+  share: 1.0

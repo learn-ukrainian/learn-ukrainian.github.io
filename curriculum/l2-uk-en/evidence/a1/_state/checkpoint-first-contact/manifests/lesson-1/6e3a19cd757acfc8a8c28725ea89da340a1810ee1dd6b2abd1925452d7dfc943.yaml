@@ -1,0 +1,46 @@
+blocked_by: []
+diff: null
+digest_generator_version: '4'
+inputs:
+  activity_data: []
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
+  gate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/lesson-1.gates.yaml
+    sha256: a41a7f21a30671984a251401b430af6d222ab93d024a4cb5781bdb384d48a033
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/lesson-1.learner-state.yaml
+    sha256: 8d9800253cccecc9cf46b9898603ab159abd30284642e68f171c6ffdb803a694
+  lesson:
+    path: site/src/content/docs/a1/checkpoint-first-contact/1.mdx
+    sha256: 99d51e31437e760b388b39815e3878df9fb83df69be886482fa3350504c26283
+  provenance:
+    path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/lesson-1.provenance.yaml
+    sha256: 181e836e9bce2c3367212a4c95f8b6753981305f443d71def6c2aa29a0c6a960
+  slice:
+    path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/lesson-1.inputs.4f16e550032d7877c6ec9aa0bee781229f0ec62fc8c000ae9806db3f5ed0e73d.yaml
+    sha256: 4f16e550032d7877c6ec9aa0bee781229f0ec62fc8c000ae9806db3f5ed0e73d
+  style_card:
+    path: docs/style-cards/a1.md
+    sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+kind: lesson
+learner_state:
+  sha256: 3a42cd0822647d5d9c505aadfe261b13b34ba2cb193492cbca626d52683475e4
+  source: planned_state
+lesson: 1
+lesson_kind: lesson
+lesson_lock_entry:
+  entry_sha256: 1d5e7d6d59389b5d6807037875b750caad43488a2bd78330a8e2b4eb96ac8a3b
+  lesson: 1
+  path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/lessons.lock.yaml
+level: a1
+manifest_schema: 2
+module_digest:
+  path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/digest-upto-1.yaml
+  sha256: 40c671321b9c529581be53e827fc03861ad32ff46b036e401d0dbe9a59da1b54
+previous_attempt: null
+recap: false
+review_eligible: true
+slug: checkpoint-first-contact
+upstream_lessons: []

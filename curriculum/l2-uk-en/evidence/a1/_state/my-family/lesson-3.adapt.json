@@ -1,0 +1,66 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 6,
+    "slug": "my-family",
+    "n": 3
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "Б",
+      "В",
+      "Г",
+      "Ґ",
+      "Д",
+      "Е",
+      "Є",
+      "Ж",
+      "З",
+      "И",
+      "І",
+      "Ї",
+      "Й",
+      "К",
+      "Л",
+      "М",
+      "Н",
+      "О",
+      "П",
+      "Р",
+      "С",
+      "Т",
+      "У",
+      "Ф",
+      "Х",
+      "Ц",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Ь",
+      "Ю",
+      "Я"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/my-family/module.md": "6698d84d640d4d7784110d9f995d3c2d7d6f392665c4ce8b7925d780fd9faf33"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        52,
+        53
+      ],
+      "id": "P6-L3-B1"
+    }
+  ],
+  "fixes": {
+    "P6-D1": "Adapt the old sibling-photo exchange to the approved complete brother and sister questions with the named speakers and pictured relatives. Work the whole yes reply and the no reply before the new activity. Reuse the exact son model only as approved.",
+    "P6-D2": "Keep the three printed question-and-reply matches and the written answer then return question. Finish the photo task with the requested whole father caption from the named viewpoint. Use the approved direct photo questions and keep the related episode optional."
+  }
+}

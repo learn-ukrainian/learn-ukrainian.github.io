@@ -1,0 +1,631 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 1
+  slug: checkpoint-first-contact
+units:
+- activity: null
+  block: video_lead_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Replay the familiar '
+- activity: null
+  block: video_lead_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: мама
+- activity: null
+  block: video_lead_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (mother) model if you wish.'
+- activity: null
+  block: table_1_0_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Meeting card
+- activity: null
+  block: table_1_0_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Ivan’s information
+- activity: null
+  block: table_1_1_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Ім’я
+- activity: null
+  block: table_1_1_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (first name)'
+- activity: null
+  block: table_1_1_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Іван
+- activity: null
+  block: table_1_2_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Studies
+- activity: null
+  block: table_1_2_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Ivan studies at a university
+- activity: null
+  block: table_1_3_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Written photo card
+- activity: null
+  block: table_1_3_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Ivan shows a photo of his son to Nina
+- activity: null
+  block: bilingual_2_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Мене звати Іван.
+- activity: null
+  block: bilingual_2_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я студент.
+- activity: null
+  block: bilingual_2_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це мій син.
+- activity: null
+  block: bilingual_en_2_0
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: My name is Ivan.
+- activity: null
+  block: bilingual_en_2_1
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: I am a student.
+- activity: null
+  block: bilingual_en_2_2
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: This is my son.
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Ivan points to his own son in the photo and says '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це мій син.
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' Nina speaks directly to Ivan about the same photo. She says '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це твій син.
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' The person in the photo stays the same. The speaker and the listener switch.'
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'If you want another family model, play '
+- activity: null
+  block: video_lead_4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: тато
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (father).'
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'If you want another family model, play '
+- activity: null
+  block: video_lead_5
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: сестра
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (sister).'
+- activity: null
+  block: bilingual_6_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я студентка.
+- activity: null
+  block: bilingual_6_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я лікар.
+- activity: null
+  block: bilingual_6_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я лікарка.
+- activity: null
+  block: bilingual_6_3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: брат
+- activity: null
+  block: bilingual_en_6_0
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: I am a student (woman).
+- activity: null
+  block: bilingual_en_6_1
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: I am a doctor (man).
+- activity: null
+  block: bilingual_en_6_2
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: I am a doctor (woman).
+- activity: null
+  block: bilingual_en_6_3
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: brother
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: For a longer optional example, open First-contact review (episode 10) under Videos on the Resources tab.
+- activity: null
+  block: recap_context_en
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Nina is a doctor and has given you a photo of her father. She is writing from her own viewpoint.
+- activity: null
+  block: recap_instruction_en
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Write Nina’s role line and the complete caption that fits her family photo. Compare both lines with Check.
+- activity: null
+  block: recap_response_mode
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: 'Response: written'
+- activity: null
+  block: recap_criterion_0
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: The first line names the role form Nina uses.
+- activity: null
+  block: recap_criterion_1
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: The whole father caption fits the person who owns and captions the photo.
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Read Ivan’s printed introduction and point to his role and the person in the photo. Then write Nina’s two lines from
+    the task card below. Select Check here when you’re ready to compare both lines.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: The task card below has both writing prompts.
+- activity: a1
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: '**Ivan’s introduction** '
+- activity: a1
+  block: opt_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Мене звати Іван.
+- activity: a1
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: ' '
+- activity: a1
+  block: opt_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я студент.
+- activity: a1
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: ' '
+- activity: a1
+  block: opt_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це мій син.
+- activity: a1
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: ' **Nina’s role line** '
+- activity: a1
+  block: opt_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Я лікарка.
+- activity: a1
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: ' **Nina’s photo caption** '
+- activity: a1
+  block: opt_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це мій тато.
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Read the short profile and choose the role word that person would use in their own introduction.
+- activity: a2
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Halyna is a woman who studies at a university.
+- activity: a2
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: студент
+- activity: a2
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: студентка
+- activity: a2
+  block: explanation
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Я студентка.
+- activity: a2
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' is the complete introduction for a woman who studies.'
+- activity: a2
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the role word for a man who studies.
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the role word for a woman who studies.
+- activity: a2
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Orest is a man who treats patients at a clinic.
+- activity: a2
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: лікарка
+- activity: a2
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: лікар
+- activity: a2
+  block: explanation
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Я лікар.
+- activity: a2
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' is the complete introduction for a man who treats patients.'
+- activity: a2
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the role word for a woman who treats patients.
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the role word for a man who treats patients.
+- activity: a2
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Dariia is a woman who treats patients at a hospital.
+- activity: a2
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: лікар
+- activity: a2
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: лікарка
+- activity: a2
+  block: explanation
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Я лікарка.
+- activity: a2
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' is the complete introduction for a woman who treats patients.'
+- activity: a2
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the role word for a man who treats patients.
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the role word for a woman who treats patients.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Write one full caption for each written photo card. Read who owns the photo and who is speaking. After writing both,
+    use Check to compare the point of view. You can type ordinary Ukrainian spelling.
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Nina shows a classmate a photo of her own son. Write Nina’s whole caption.
+- activity: a3
+  block: answer
+  item: 0
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Це мій син.
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Nina is speaking about her own son.
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A classmate speaks directly to Ivan about a photo of Ivan’s father. Write the classmate’s whole caption.
+- activity: a3
+  block: answer
+  item: 1
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Це твій тато.
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The classmate is speaking directly to the person whose father is in the photo.
+- activity: null
+  block: res_T-606
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Anna Ohoiko, «Ukrainian Lessons Podcast, Season 1 lesson notes»
+- activity: null
+  block: res_V-139
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 1
+- activity: null
+  block: res_V-140
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 2
+- activity: null
+  block: res_V-475
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 3
+- activity: null
+  block: res_V-605
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: First-contact review (episode 10)

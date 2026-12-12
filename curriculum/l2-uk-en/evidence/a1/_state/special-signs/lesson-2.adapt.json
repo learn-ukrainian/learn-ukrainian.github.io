@@ -1,0 +1,65 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 3,
+    "slug": "special-signs",
+    "n": 2
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "М",
+      "О",
+      "Т",
+      "К",
+      "Л",
+      "И",
+      "І",
+      "П",
+      "У",
+      "Р",
+      "В",
+      "Е",
+      "Н",
+      "С",
+      "Д",
+      "Б",
+      "З",
+      "Г",
+      "Ґ",
+      "Х",
+      "Ф",
+      "Ц",
+      "Ж",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Й",
+      "Я",
+      "Ю",
+      "Є",
+      "Ї"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/special-signs/module.md": "fdd0721e7c538697d59d2a67bf5af278d9873b4eebc8f66b37145ba02c4ff7fe"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/special-signs/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        73,
+        75
+      ],
+      "id": "P3-L2-B1"
+    }
+  ],
+  "fixes": {
+    "P3-D1": "Use the legacy silent-sign explanation in the exact rice and lynx models. Give the printed ending clue before practice and keep recorded comparison guided. Write the four independent plan cues and reveal their written models after each attempt.",
+    "P3-D2": "Use the approved order, recorded hosts and exact writing and reading comparisons. Include every planned row. Offer hearing and imitation as guided practice and keep every scored answer available from print."
+  }
+}

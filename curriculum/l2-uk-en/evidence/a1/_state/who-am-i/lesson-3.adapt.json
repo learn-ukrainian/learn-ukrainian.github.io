@@ -1,0 +1,66 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 5,
+    "slug": "who-am-i",
+    "n": 3
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "Б",
+      "В",
+      "Г",
+      "Ґ",
+      "Д",
+      "Е",
+      "Є",
+      "Ж",
+      "З",
+      "И",
+      "І",
+      "Ї",
+      "Й",
+      "К",
+      "Л",
+      "М",
+      "Н",
+      "О",
+      "П",
+      "Р",
+      "С",
+      "Т",
+      "У",
+      "Ф",
+      "Х",
+      "Ц",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Ь",
+      "Ю",
+      "Я"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/who-am-i/module.md": "88fab706b85edb51fe38ac539f7ba7f5ae0e0b6e2cffe1d70c0cd07a3c51bbfe"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        212,
+        215
+      ],
+      "id": "P5-L3-B2"
+    }
+  ],
+  "fixes": {
+    "P5-D1": "Use the first-person role lines as the adaptation model. Teach the exact student, doctor and college-teacher pairs in six complete lines, with distinguishing English profile cues. Keep the separate role recordings optional.",
+    "P5-D2": "Use six independent written profile matches and two fresh written introductions. Each profile has enough information to choose one taught role. Hide the new answers until Check and keep the first-person model format throughout."
+  }
+}

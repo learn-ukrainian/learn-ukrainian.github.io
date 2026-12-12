@@ -1,0 +1,66 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 5,
+    "slug": "who-am-i",
+    "n": 2
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "Б",
+      "В",
+      "Г",
+      "Ґ",
+      "Д",
+      "Е",
+      "Є",
+      "Ж",
+      "З",
+      "И",
+      "І",
+      "Ї",
+      "Й",
+      "К",
+      "Л",
+      "М",
+      "Н",
+      "О",
+      "П",
+      "Р",
+      "С",
+      "Т",
+      "У",
+      "Ф",
+      "Х",
+      "Ц",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Ь",
+      "Ю",
+      "Я"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/who-am-i/module.md": "88fab706b85edb51fe38ac539f7ba7f5ae0e0b6e2cffe1d70c0cd07a3c51bbfe"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/who-am-i/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        160,
+        161
+      ],
+      "id": "P5-L2-B2"
+    }
+  ],
+  "fixes": {
+    "P5-D1": "Adapt the old pointing explanation to a portrait and to introducing a classmate who is present. Teach the first-name field with filled and empty badges. Use only the exact question, supplied names and taught family label required by the approved plan.",
+    "P5-D2": "Show the complete questions for a photo, a peer and an unfamiliar adult before the written matches. Keep the introduction, first-name field and separate parent caption bound to their own facts. Show complete written comparisons after each attempt."
+  }
+}

@@ -214,7 +214,7 @@ def test_cli_planned_json_output(tmp_path: Path) -> None:
 def test_cli_band_json_output(tmp_path: Path) -> None:
     orientation = load_arc("a1")[0]
     assert (orientation.position, orientation.slug, orientation.band_key) == (
-        1, "introduction-to-ukrainian", "a1-orientation")
+        1, "sounds-letters-and-hello", "a1-orientation")
     plans_dir, evidence_dir = _setup_fixture(tmp_path)
     res = subprocess.run(
         [

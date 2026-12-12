@@ -1,0 +1,66 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 6,
+    "slug": "my-family",
+    "n": 2
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "Б",
+      "В",
+      "Г",
+      "Ґ",
+      "Д",
+      "Е",
+      "Є",
+      "Ж",
+      "З",
+      "И",
+      "І",
+      "Ї",
+      "Й",
+      "К",
+      "Л",
+      "М",
+      "Н",
+      "О",
+      "П",
+      "Р",
+      "С",
+      "Т",
+      "У",
+      "Ф",
+      "Х",
+      "Ц",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Ь",
+      "Ю",
+      "Я"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/my-family/module.md": "6698d84d640d4d7784110d9f995d3c2d7d6f392665c4ce8b7925d780fd9faf33"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        172,
+        175
+      ],
+      "id": "P6-L2-B1"
+    }
+  ],
+  "fixes": {
+    "P6-D1": "Adapt the legacy complete captions for named speakers with the same photo. Work the mother, father, brother and sister models from the named speaker or listener viewpoint. Keep other possessive forms outside this lesson.",
+    "P6-D2": "For each of the four guided captions and four written quiz cards, show the speaker, listener and pictured relationship clearly. The two final written corrections use two new viewpoints. Reveal the whole correct caption and viewpoint after the attempt."
+  }
+}

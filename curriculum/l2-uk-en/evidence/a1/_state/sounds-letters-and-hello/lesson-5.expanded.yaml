@@ -1,0 +1,696 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 5
+  slug: sounds-letters-and-hello
+units:
+- activity: null
+  block: video_lead_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: It's 8 a.m. A classmate stops at your desk to meet you before class. Play the greeting, then replay it and echo it
+    aloud.
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: That greeting wishes your classmate a good morning.
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: It's just after lunch. Another classmate stops at your desk to meet you. Play the greeting, then replay it and echo
+    it aloud.
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: This polite greeting wishes your classmate a good day. You can also use it in the morning or evening.
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: It's 7 p.m. A classmate comes up to your desk before the evening class. Play the greeting, then replay it and echo
+    it aloud.
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: That greeting wishes your classmate a good evening. The morning and evening greetings are specific to those parts
+    of the day.
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: At the same desk, greet your new classmate before asking their name. Keep the first exchange polite.
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Listen to the Asker's polite name question. Replay it and echo the whole question.
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Listen to the Responder's reply opener all the way through. Pause at the end of the opener and add your own name aloud.
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Switch roles. As the Asker, say the question first, then replay the model and compare. Switch back to the Responder
+    and say the opener followed by your own name.
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: In the workbook dictation, listen for the sounds in order and write the whole word before you check the letters.
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Play the first row and echo the greeting for a classmate who arrives before morning class. Play the second row and
+    echo the greeting for a first meeting after lunch.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Say both greetings again in the same order. Replay each one to compare.
+- activity: a1
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: A classmate arrives before morning class.
+- activity: a1
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: A classmate comes by after lunch.
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: In row 1, be the Asker. Play and echo the polite question. In row 2, be the Responder. Play the whole opener, echo
+    it and add your own name aloud.
+- activity: a2
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Switch roles again. Ask first and replay row 1 to compare. Then take the reply turn with your own name.
+- activity: a2
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Asker. Ask your new classmate's name.
+- activity: a2
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Responder. Give your own name after the opener.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Play the recording in each row and choose its English meaning.
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which greeting did you hear?
+- activity: a3
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: good morning
+- activity: a3
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: hello
+- activity: a3
+  block: opt_2
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: good evening
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: You heard the greeting that wishes someone a good evening.
+- activity: a3
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The morning choice belongs to the recording you used before morning class.
+- activity: a3
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The daytime choice is the polite greeting you practised just after lunch.
+- activity: a3
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The evening choice matches what you heard before the evening class.
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which greeting did you hear?
+- activity: a3
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: good morning
+- activity: a3
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: hello
+- activity: a3
+  block: opt_2
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: good evening
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: You heard the polite greeting that wishes someone a good day and works at other times too.
+- activity: a3
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The morning choice singles out the early part of the day.
+- activity: a3
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The daytime choice matches the polite greeting you heard just after lunch.
+- activity: a3
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The evening choice singles out the later part of the day.
+- activity: a3
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which greeting did you hear?
+- activity: a3
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: good morning
+- activity: a3
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: hello
+- activity: a3
+  block: opt_2
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: good evening
+- activity: a3
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: You heard the greeting that wishes someone a good morning.
+- activity: a3
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The morning choice matches the greeting you heard before morning class.
+- activity: a3
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The daytime choice belongs to the more general greeting you practised after lunch.
+- activity: a3
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The evening choice belongs to the greeting you heard before the evening class.
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Picture a first meeting before evening class. In row 1, play and echo the greeting. In row 2, play and echo the polite
+    name question. In row 3, play the whole reply opener, echo it and add your name aloud. Then start the exchange yourself.
+    Greet the classmate in row 4 and ask their name in row 5.
+- activity: a4
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: If you like, record the last two turns on your device. Play them back and compare them with the greeting and question
+    models.
+- activity: a4
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Greeter. Echo the evening greeting.
+- activity: a4
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Asker. Echo the polite name question.
+- activity: a4
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Responder. Say the reply opener and your own name.
+- activity: a4
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Greeter. Say the greeting from memory.
+- activity: a4
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Asker. Ask the question from memory.
+- activity: a5
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Play all three clips in each row. Choose the recording you practised for that time of day.
+- activity: a5
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A new classmate arrives at your desk just before morning class. Which recording did you practise for this scene?
+- activity: a5
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a5
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a5
+  block: opt_2
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a5
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Before morning class is the cue for the greeting that wishes someone a good morning.
+- activity: a5
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This polite daytime greeting works here too, and its practice scene was just after lunch.
+- activity: a5
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This clip gives the morning greeting you practised before class.
+- activity: a5
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This clip gives the evening greeting you practised before the evening class.
+- activity: a5
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A new classmate stops at your desk just after lunch. Which recording did you practise for this scene?
+- activity: a5
+  block: opt_0
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a5
+  block: opt_1
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a5
+  block: opt_2
+  item: 1
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a5
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Just after lunch is the cue for the daytime model, the polite greeting that wishes someone a good day.
+- activity: a5
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This clip gives the polite daytime greeting you practised just after lunch.
+- activity: a5
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This clip gives the morning greeting you practised before morning class.
+- activity: a5
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This clip gives the evening greeting you practised before the evening class.
+- activity: a5
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: A new classmate comes up to your desk for an evening class. Which recording did you practise for this scene?
+- activity: a5
+  block: opt_0
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a5
+  block: opt_1
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a5
+  block: opt_2
+  item: 2
+  role: item_option
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a5
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The evening class is the cue for the greeting that wishes someone a good evening.
+- activity: a5
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This polite daytime greeting works in the evening too, and its practice scene was just after lunch.
+- activity: a5
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This clip gives the morning greeting you practised before morning class.
+- activity: a5
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This clip gives the evening greeting you practised before the evening class.
+- activity: a6
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: In each of the four rows, play the recording and write the whole word on paper. Then press Check to reveal the model
+    and compare your letters in order.
+- activity: a6
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: If any letters differ, replay that row and write the whole word again.
+- activity: a6
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: мама
+- activity: a6
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: тато
+- activity: a6
+  block: opt_2
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: молоко
+- activity: a6
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: кіт
+- activity: null
+  block: audio_V-118
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Good morning
+- activity: null
+  block: audio_V-117
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Hello
+- activity: null
+  block: audio_V-119
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: Good evening
+- activity: null
+  block: audio_V-145
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: What's your name?
+- activity: null
+  block: audio_V-144
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: slovnyk
+  text: My name is
+- activity: null
+  block: res_T-106
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Avramenko, «Ukrainska mova», grade 8, 2025, p. 80
+- activity: null
+  block: res_V-118
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 1
+- activity: null
+  block: res_V-117
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 2
+- activity: null
+  block: res_V-119
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 3
+- activity: null
+  block: res_V-144
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: My name is
+- activity: null
+  block: res_V-145
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: What's your name?
+- activity: null
+  block: res_V-139
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 6
+- activity: null
+  block: res_V-140
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 7
+- activity: null
+  block: res_V-141
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 8
+- activity: null
+  block: res_V-142
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: № 9

@@ -1,0 +1,1763 @@
+digest_schema: 1
+generator_version: '4'
+lessons:
+- dialogue: null
+  grammar:
+    encountered_unexplained: []
+    taught: []
+  lesson: 1
+  names: []
+  occurrences:
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: res_V-139
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: recycled
+    span_ref: V-139
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: res_V-140
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: V-140
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 6
+    locator:
+      activity: null
+      block: res_V-475
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-206
+    role: taught
+    span_ref: V-475
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: res_V-477
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-239
+    role: taught
+    span_ref: V-477
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz:xp1
+    length: 5
+    locator:
+      activity: null
+      block: core_W-138
+      item: null
+      span: 0
+      step: null
+      tab: slovnyk
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-138
+    role: taught
+    span_ref: W-138
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 3
+    locator:
+      activity: null
+      block: core_W-158
+      item: null
+      span: 0
+      step: null
+      tab: slovnyk
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-158
+    role: taught
+    span_ref: W-158
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 6
+    locator:
+      activity: null
+      block: core_W-202
+      item: null
+      span: 0
+      step: null
+      tab: slovnyk
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-202
+    role: taught
+    span_ref: W-202
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 6
+    locator:
+      activity: null
+      block: core_W-206
+      item: null
+      span: 0
+      step: null
+      tab: slovnyk
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-206
+    role: taught
+    span_ref: W-206
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 6
+    locator:
+      activity: null
+      block: core_W-229
+      item: null
+      span: 0
+      step: null
+      tab: slovnyk
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-229
+    role: drilled
+    span_ref: W-229
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: core_W-239
+      item: null
+      span: 0
+      step: null
+      tab: slovnyk
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-239
+    role: taught
+    span_ref: W-239
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 6
+    locator:
+      activity: null
+      block: inc_W-205
+      item: null
+      span: 0
+      step: null
+      tab: slovnyk
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-205
+    role: incidental
+    span_ref: W-205
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz:pron:int:rel
+    length: 3
+    locator:
+      activity: null
+      block: 1
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-162
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: question
+    forms:
+    - noun:inanim:n:v_naz:pron:dem
+    - noun:inanim:n:v_zna:pron:dem
+    length: 2
+    locator:
+      activity: null
+      block: 1
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 4
+    pos: noun
+    question_ref: question:codex@gpt-6.2-sol:Q-001
+    record: W-286
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz:xp1
+    length: 5
+    locator:
+      activity: null
+      block: table_0_0_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-138
+    role: taught
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: table_0_1_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: table_0_2_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 6
+    locator:
+      activity: null
+      block: table_0_3_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-206
+    role: taught
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: table_0_4_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-239
+    role: taught
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 6
+    locator:
+      activity: null
+      block: table_0_5_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-202
+    role: taught
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 3
+    locator:
+      activity: null
+      block: table_0_6_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-158
+    role: taught
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 6
+    locator:
+      activity: null
+      block: table_0_7_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-229
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: video_lead_2
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: video_lead_3
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 6
+    locator:
+      activity: null
+      block: video_lead_4
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-206
+    role: taught
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: video_lead_5
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-239
+    role: taught
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: a3
+      block: opt_0
+      item: null
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 6
+    locator:
+      activity: a3
+      block: opt_1
+      item: null
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-229
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+- dialogue: null
+  grammar:
+    encountered_unexplained: []
+    taught: []
+  lesson: 2
+  names: []
+  occurrences:
+  - chosen_by: question
+    forms:
+    - noun:inanim:n:v_naz:pron:dem
+    - noun:inanim:n:v_zna:pron:dem
+    length: 2
+    locator:
+      activity: null
+      block: res_V-353
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: question:codex@gpt-6.2-sol:Q-002
+    record: W-286
+    role: recycled
+    span_ref: V-353
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 3
+    locator:
+      activity: null
+      block: res_V-353
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 11
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: V-353
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 3
+    locator:
+      activity: null
+      block: res_V-353
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 21
+    pos: noun
+    question_ref: null
+    record: W-158
+    role: recycled
+    span_ref: V-353
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 3
+    locator:
+      activity: null
+      block: core_W-010
+      item: null
+      span: 0
+      step: null
+      tab: slovnyk
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: W-010
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 4
+    locator:
+      activity: null
+      block: core_W-011
+      item: null
+      span: 0
+      step: null
+      tab: slovnyk
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: drilled
+    span_ref: W-011
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 3
+    locator:
+      activity: null
+      block: 1
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:f:v_kly:pron:pos
+    - adj:f:v_naz:pron:pos
+    length: 3
+    locator:
+      activity: null
+      block: 1
+      item: null
+      span: 3
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: 1
+      item: null
+      span: 3
+      step: s1
+      tab: urok
+    offset: 4
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: 1
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 4
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 4
+    locator:
+      activity: null
+      block: 2
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:f:v_kly:pron:pos
+    - adj:f:v_naz:pron:pos
+    length: 4
+    locator:
+      activity: null
+      block: 2
+      item: null
+      span: 3
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: 2
+      item: null
+      span: 3
+      step: s1
+      tab: urok
+    offset: 5
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: 2
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 5
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 3
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:f:v_kly:pron:pos
+    - adj:f:v_naz:pron:pos
+    length: 3
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 3
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 3
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 9
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:f:v_kly:pron:pos
+    - adj:f:v_naz:pron:pos
+    length: 3
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 13
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 4
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 5
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:f:v_kly:pron:pos
+    - adj:f:v_naz:pron:pos
+    length: 4
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 7
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 4
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 11
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:f:v_kly:pron:pos
+    - adj:f:v_naz:pron:pos
+    length: 4
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 15
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 6
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 3
+      step: s1
+      tab: urok
+    offset: 4
+    pos: noun
+    question_ref: null
+    record: W-206
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 1
+      step: s1
+      tab: urok
+    offset: 4
+    pos: noun
+    question_ref: null
+    record: W-239
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 6
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 7
+      step: s1
+      tab: urok
+    offset: 5
+    pos: noun
+    question_ref: null
+    record: W-206
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: 3
+      item: null
+      span: 5
+      step: s1
+      tab: urok
+    offset: 5
+    pos: noun
+    question_ref: null
+    record: W-239
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:n:v_kly
+    - noun:inanim:n:v_naz
+    - noun:inanim:n:v_rod
+    - noun:inanim:n:v_zna
+    length: 4
+    locator:
+      activity: null
+      block: table_6_0_1
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-190
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 3
+    locator:
+      activity: null
+      block: table_6_1_4
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: table_6_1_4
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 4
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:f:v_kly:pron:pos
+    - adj:f:v_naz:pron:pos
+    length: 3
+    locator:
+      activity: null
+      block: table_6_2_4
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: table_6_2_4
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 4
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 4
+    locator:
+      activity: null
+      block: table_6_3_4
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: table_6_3_4
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 5
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:f:v_kly:pron:pos
+    - adj:f:v_naz:pron:pos
+    length: 4
+    locator:
+      activity: null
+      block: table_6_4_4
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: table_6_4_4
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 5
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 6
+    locator:
+      activity: null
+      block: video_lead_4
+      item: null
+      span: 2
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-202
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: question
+    forms:
+    - noun:inanim:n:v_naz:pron:dem
+    - noun:inanim:n:v_zna:pron:dem
+    length: 2
+    locator:
+      activity: null
+      block: video_lead_4
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: question:codex@gpt-6.2-sol:Q-001
+    record: W-286
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 3
+    locator:
+      activity: null
+      block: video_lead_4
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 3
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 3
+    locator:
+      activity: null
+      block: video_lead_4
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 7
+    pos: noun
+    question_ref: null
+    record: W-158
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 3
+    locator:
+      activity: a1
+      block: opt_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: a1
+      block: opt_0
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 4
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:f:v_kly:pron:pos
+    - adj:f:v_naz:pron:pos
+    length: 3
+    locator:
+      activity: a1
+      block: opt_1
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: a1
+      block: opt_1
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 4
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 4
+    locator:
+      activity: a1
+      block: opt_2
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: a1
+      block: opt_2
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 5
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:f:v_kly:pron:pos
+    - adj:f:v_naz:pron:pos
+    length: 4
+    locator:
+      activity: a1
+      block: opt_3
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: a1
+      block: opt_3
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 5
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 3
+    locator:
+      activity: a2
+      block: explanation
+      item: 0
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: a2
+      block: explanation
+      item: 0
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 4
+    pos: noun
+    question_ref: null
+    record: W-239
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: a2
+      block: prompt
+      item: 0
+      span: 1
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-239
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 4
+    locator:
+      activity: a2
+      block: explanation
+      item: 1
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: a2
+      block: explanation
+      item: 1
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 5
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: a2
+      block: prompt
+      item: 1
+      span: 1
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 4
+    locator:
+      activity: a2
+      block: explanation
+      item: 2
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: a2
+      block: explanation
+      item: 2
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 5
+    pos: noun
+    question_ref: null
+    record: W-239
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: a2
+      block: prompt
+      item: 2
+      span: 1
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-239
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 3
+    locator:
+      activity: a2
+      block: explanation
+      item: 3
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: a2
+      block: explanation
+      item: 3
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 4
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: a2
+      block: prompt
+      item: 3
+      span: 1
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:f:v_kly:pron:pos
+    - adj:f:v_naz:pron:pos
+    length: 4
+    locator:
+      activity: a3
+      block: answer
+      item: 0
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: a3
+      block: answer
+      item: 0
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 5
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:f:v_kly:pron:pos
+    - adj:f:v_naz:pron:pos
+    length: 3
+    locator:
+      activity: a3
+      block: prompt
+      item: 0
+      span: 1
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: a3
+      block: prompt
+      item: 0
+      span: 1
+      step: null
+      tab: vpravy
+    offset: 4
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 3
+    locator:
+      activity: a3
+      block: answer
+      item: 1
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-010
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: a3
+      block: answer
+      item: 1
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 4
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - adj:m:v_kly:pron:pos
+    - adj:m:v_naz:pron:pos
+    - adj:m:v_zna:rinanim:pron:pos
+    length: 4
+    locator:
+      activity: a3
+      block: prompt
+      item: 1
+      span: 1
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: adj
+    question_ref: null
+    record: W-011
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: a3
+      block: prompt
+      item: 1
+      span: 1
+      step: null
+      tab: vpravy
+    offset: 5
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+level: a1
+slug: my-family
+sources:
+- lesson: 1
+  mdx_sha256: aee6341e546b345dac08599bdfb1fc4f08576c20995269f90205b331f088067e
+  observed_sha256: 5d3fa8b54642e23252b8007b8a47e6f47f782c85e8fe5ab86d665e90b8f3b39c
+  provenance_sha256: de1dec2a1a819dee20f3b09c086bdd1e554bcc93c3bd05e0415eb3fc1e05d8ce
+  resolutions_sha256: 75ca299211449f0f119bc1bea5733b8d0a6008fade36c94c9e992fe89a80b627
+- lesson: 2
+  mdx_sha256: bd2d3e53e96b992f7d7ca12d8d9d6573f23492feeb2b22f2cb4f56fa7fa5b2aa
+  observed_sha256: 50a635af6ca62578ba9bd6fadb875235f89e6cef8b2d10b213274c715aadf0c1
+  provenance_sha256: 7d3be8fd599ed70f4f863d859921667e678101d7d061670bd4e90b7bce7d07f0
+  resolutions_sha256: 1b35061bb47f9ca3aac391b8299774cb335f18167e1abede0d8a74cb17510775
+up_to: 3

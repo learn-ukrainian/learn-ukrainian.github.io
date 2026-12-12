@@ -1,0 +1,149 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 1,
+    "slug": "sounds-letters-and-hello",
+    "n": 1
+  },
+  "prior": {
+    "letters": [],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml": "eecf652a468979301424fcf82f8f2177c88e4c2b4ed6ecd1a718e8e267022de0",
+    "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md": "13114589fb1a190760930d5ad012d1e6fb9c92adfc2e27de64e690724411aa74"
+  },
+  "blocks": [
+    {
+      "id": "P1-L1-B1",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        52,
+        62
+      ]
+    },
+    {
+      "id": "P1-L1-B2",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s2"
+      },
+      "lines": [
+        221,
+        236
+      ]
+    },
+    {
+      "id": "P1-L1-B3",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
+      "target": {
+        "step": "s2"
+      },
+      "lines": [
+        247,
+        265
+      ]
+    },
+    {
+      "id": "P1-L1-B4",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-5",
+        "n": 2
+      }
+    },
+    {
+      "id": "P1-L1-B5",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "item": {
+        "activity": "act-9",
+        "n": 5
+      }
+    },
+    {
+      "id": "P1-L1-B6",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "item": {
+        "activity": "act-9",
+        "n": 6
+      }
+    },
+    {
+      "id": "P1-L1-B7",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a4"
+      },
+      "item": {
+        "activity": "act-5",
+        "n": 1
+      }
+    },
+    {
+      "id": "P1-L1-B8",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a5"
+      },
+      "item": {
+        "activity": "act-5",
+        "n": 2
+      }
+    },
+    {
+      "id": "P1-L1-B9",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a5"
+      },
+      "item": {
+        "activity": "act-5",
+        "n": 5
+      }
+    },
+    {
+      "id": "P1-L1-B10",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a6"
+      },
+      "item": {
+        "activity": "act-9",
+        "n": 1
+      }
+    },
+    {
+      "id": "P1-L1-B11",
+      "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
+      "target": {
+        "activity": "a6"
+      },
+      "item": {
+        "activity": "act-9",
+        "n": 6
+      }
+    }
+  ],
+  "fixes": {
+    "D1": "Open with the spoken greeting and a response the learner can try. Remove orientation before that model.",
+    "D3": "Keep the undecodable greeting by ear. Do not isolate or print new letters from that word.",
+    "D4": "Give a credited spoken model, both conversational roles, and a learner’s own reply. Keep the script out of every printed field. Give the English meaning immediately after each whole check-in and response recording. Keep their incidental words within the phrases.",
+    "D5": "Keep the check-in and reply between friends. Model the polite farewell separately, with a shopkeeper or another person the learner addresses politely. Use a different polite context for scored practice. Keep every response option and all post-answer feedback consistent with the relationship. In the teacher-call item, describe the informal greeting distractor as a way to open a conversation and explain that the call is ending. Do not call it a suitable greeting for a teacher.",
+    "D6": "Use the sound or phrase in a new situation. Keep the teaching prose and practices spoken. Give a3 five scored choices and a4 five spoken cues. In a5 use three unscored practice rows in the declared order: ask and compare with the question recording, answer and compare with the reply, then switch roles and say both turns on the final guided row. Give a6 four scored audio choices. Do not assign reading or writing before the first letter. Offer the recorded model for self-check.",
+    "D9": "Give a situation or an unlabelled clip the learner must interpret. Keep the answer out of the cue. Replace the old farewell reply with a model already heard.",
+    "D10": "Use each evidence-bound Anna Ohoiko or owner-approved Ukrainian Lessons clip with its player credit. Treat old video links as source locators, not new playback models.",
+    "D11": "Use only the intended model and the plan’s acquired letters. Leave untaught examples, spellings and terminology out of the page and its activities."
+  }
+}

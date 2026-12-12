@@ -7,26 +7,23 @@
           "inline": {
             "by_type": {
               "letter-grid": 1,
-              "observe": 1,
-              "quiz": 1,
-              "watch-and-repeat": 1
+              "observe": 1
             },
-            "total": 4
+            "total": 2
           },
           "workbook": {
             "by_type": {
-              "match-up": 1,
+              "anagram": 1,
               "quiz": 1
             },
             "total": 2
           }
         },
         "distinct_types": [
+          "anagram",
           "letter-grid",
-          "match-up",
           "observe",
-          "quiz",
-          "watch-and-repeat"
+          "quiz"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -37,25 +34,21 @@
         "activities": {
           "inline": {
             "by_type": {
-              "letter-grid": 2,
-              "quiz": 2
+              "observe": 2
             },
-            "total": 4
+            "total": 2
           },
           "workbook": {
             "by_type": {
-              "anagram": 1,
-              "count-syllables": 1,
-              "quiz": 1
+              "observe": 1,
+              "translate": 1
             },
-            "total": 3
+            "total": 2
           }
         },
         "distinct_types": [
-          "anagram",
-          "count-syllables",
-          "letter-grid",
-          "quiz"
+          "observe",
+          "translate"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -66,210 +59,54 @@
         "activities": {
           "inline": {
             "by_type": {
-              "letter-grid": 2,
-              "quiz": 2
+              "observe": 2
             },
-            "total": 4
+            "total": 2
           },
           "workbook": {
             "by_type": {
-              "count-syllables": 1,
               "fill-in": 1,
-              "quiz": 1
+              "order": 1
             },
-            "total": 3
+            "total": 2
           }
         },
         "distinct_types": [
-          "count-syllables",
           "fill-in",
-          "letter-grid",
-          "quiz"
+          "observe",
+          "order"
         ],
         "has_workbook": true,
         "is_recap": false,
         "kind": "teach",
         "n": 3
-      },
-      {
-        "activities": {
-          "inline": {
-            "by_type": {
-              "letter-grid": 3,
-              "quiz": 3
-            },
-            "total": 6
-          },
-          "workbook": {
-            "by_type": {
-              "count-syllables": 1,
-              "fill-in": 1,
-              "match-up": 1,
-              "quiz": 1
-            },
-            "total": 4
-          }
-        },
-        "distinct_types": [
-          "count-syllables",
-          "fill-in",
-          "letter-grid",
-          "match-up",
-          "quiz"
-        ],
-        "has_workbook": true,
-        "is_recap": false,
-        "kind": "teach",
-        "n": 4
-      },
-      {
-        "activities": {
-          "inline": {
-            "by_type": {
-              "fill-in": 1,
-              "observe": 2,
-              "quiz": 1
-            },
-            "total": 4
-          },
-          "workbook": {
-            "by_type": {
-              "anagram": 1,
-              "count-syllables": 1,
-              "quiz": 1
-            },
-            "total": 3
-          }
-        },
-        "distinct_types": [
-          "anagram",
-          "count-syllables",
-          "fill-in",
-          "observe",
-          "quiz"
-        ],
-        "has_workbook": true,
-        "is_recap": false,
-        "kind": "teach",
-        "n": 5
-      },
-      {
-        "activities": {
-          "inline": {
-            "by_type": {
-              "fill-in": 1,
-              "letter-grid": 2,
-              "observe": 2
-            },
-            "total": 5
-          },
-          "workbook": {
-            "by_type": {
-              "fill-in": 1,
-              "quiz": 1,
-              "unjumble": 1
-            },
-            "total": 3
-          }
-        },
-        "distinct_types": [
-          "fill-in",
-          "letter-grid",
-          "observe",
-          "quiz",
-          "unjumble"
-        ],
-        "has_workbook": true,
-        "is_recap": false,
-        "kind": "teach",
-        "n": 6
-      },
-      {
-        "activities": {
-          "inline": {
-            "by_type": {
-              "letter-grid": 2,
-              "quiz": 1
-            },
-            "total": 3
-          },
-          "workbook": {
-            "by_type": {
-              "odd-one-out": 1,
-              "order": 1,
-              "quiz": 2
-            },
-            "total": 4
-          }
-        },
-        "distinct_types": [
-          "letter-grid",
-          "odd-one-out",
-          "order",
-          "quiz"
-        ],
-        "has_workbook": true,
-        "is_recap": false,
-        "kind": "teach",
-        "n": 7
-      },
-      {
-        "activities": {
-          "inline": {
-            "by_type": {
-              "letter-grid": 1,
-              "observe": 2,
-              "quiz": 1
-            },
-            "total": 4
-          },
-          "workbook": {
-            "by_type": {},
-            "total": 0
-          }
-        },
-        "distinct_types": [
-          "letter-grid",
-          "observe",
-          "quiz"
-        ],
-        "has_workbook": false,
-        "is_recap": true,
-        "kind": "recap",
-        "n": 8
       }
     ],
     "module": {
       "all_distinct_types": [
         "anagram",
-        "count-syllables",
         "fill-in",
         "letter-grid",
-        "match-up",
         "observe",
-        "odd-one-out",
         "order",
         "quiz",
-        "unjumble",
-        "watch-and-repeat"
+        "translate"
       ],
-      "inline_activities": 34,
+      "inline_activities": 6,
       "largest_workbook_type": "quiz",
-      "largest_workbook_type_share": 0.36363636363636365,
-      "longest_same_type_workbook_run": 2,
-      "longest_same_type_workbook_run_type": "count-syllables",
-      "non_recap_lessons": 7,
-      "non_recap_lessons_with_workbook": 7,
-      "workbook_activities": 22,
+      "largest_workbook_type_share": 0.16666666666666666,
+      "longest_same_type_workbook_run": 1,
+      "longest_same_type_workbook_run_type": "quiz",
+      "non_recap_lessons": 3,
+      "non_recap_lessons_with_workbook": 3,
+      "workbook_activities": 6,
       "workbook_distinct_types": [
         "anagram",
-        "count-syllables",
         "fill-in",
-        "match-up",
-        "odd-one-out",
+        "observe",
         "order",
         "quiz",
-        "unjumble"
+        "translate"
       ],
       "workbook_presence_complete": true
     },
@@ -280,24 +117,26 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "9b754018b20e06f598343811eacf29a53cf1ef2cafcbaa7e3d1b31d8ee6d3498",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "de1ec6f9fb924f672105346505bed78f2e6b6fc09aa8c3cf308f5df987b26e44",
-    "curriculum/l2-uk-en/evidence/a1/special-signs.yaml": "bd896925b2a8f4f09fb0d9f6206be87f2b326ce321dde08bd9638ffea83e7f54",
-    "curriculum/l2-uk-en/evidence/a1/special-signs.yaml.lock": "efdd2306a9322d997927e65c7e1510fabfca0e109c979e4caa63ad6be2ccabfa",
-    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "add9f849cceddfecdc99014c5e7b97f3919bd7b3c0ecba783dc89f65865781e2",
-    "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "20953589ab3a66944713a2559530cc9429c84ed65968634062309bf04337a33f",
-    "curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml": "5d45796b0a6fb52afb6c62c27ef9b47abede7c4e9bade3037a7a1e4e17331b5a",
-    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "d7561a1505d84ad0646574c25999442e95a4657318350a61d77726a298269309",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "23fd9608a2ef84c23001b05768ebf9aa0360302e05dbf99f34857452f2700e75",
-    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "74f2fca8de73eecf402c0795b19c93bbb8a9f59d9b1cad431cc389ffcfdcf373",
-    "docs/epics/fresh-build-a1-arc.md": "57faf9345686082cc88e32e865603babbdfbf23a2fb0043b0cd21264f78de371",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "3782812e5df1fa5d8469a4860d24479f86b6da431fc264c9a7e5dde16b253ea1",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "5a4ba21042adc003feb63c7467a3cb2c429dd13240daecee581aa4e3afc4fe2e",
+    "curriculum/l2-uk-en/evidence/a1/special-signs.yaml": "a5d1a59a3fe50ca82fd6acc7511b6019acbdbd071a83b9c6d1dcdd0a6c5242e4",
+    "curriculum/l2-uk-en/evidence/a1/special-signs.yaml.lock": "2b19b25b5b7b0296bbc06457261be8d9fd0a073f322105037319c8d138ddd512",
+    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "628c68ad0038e9560ccaf018211b4f7f7b90be34bb197c4b8fd95ac765675e93",
+    "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
+    "curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml": "3493b7d73b29a34dddb2e985c152f409f3ea1636964d6dd7ac42bb39bda436be",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "8c36406760e14fc761724e11dd6408df15f72e19ebc4bae4a24d1c9b3c426869",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "ed4bd1615d4787aecdb3665f9362f8157d278df1a87c6cfafa346a09768d1129",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "595605d1e17824a88fc76bedcdb0b8539feb432bd6f0f9b47cce46384c71e74e",
+    "docs/epics/fresh-build-a1-arc.md": "6247ec792964a706b57060c6ed3987095862a9ee9f3c0c65057e3d0b619bf730",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
-    "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
-    "schemas/arc.schema.json": "8c596c43d583998f026fe6f81607457604374e98abf87eafbb52e3a217b5fcf6",
-    "schemas/module-plan-v2.schema.json": "689f15c19ef78d6ab010c38a785d2ebb8acfb3ab3df2acac40ff45fadabd18b8",
+    "schemas/activities-a1.schema.json": "1c368d39cfb80f14c9f3ca1e0376066e955e15504de8f550bb74d33ceebe5742",
+    "schemas/arc.schema.json": "af1c1ee66c1e58fda00c975663fe409ad1e2b6033b699c916f36b23fdd5d75b2",
+    "schemas/fresh-activity-constraints-v1.json": "b2442b572d7c3ab24f674f4eed49675d9c2d7e6bb1fab3959671760c9e1d7572",
+    "schemas/lesson-draft-a1-v1.schema.json": "5d4e49ec8a9dd59350947c762c1d5f7f54e8288eec9581edf391275208684890",
+    "schemas/module-plan-v2.schema.json": "f156d4adf7f6335987147873ffce9bfcd3a3ba63cf2d24e12fa20f1fdb680e4d",
     "scripts/curriculum/validate/config.py": "18fb421107953159b11c01ebb4620ed3213e0a37491f85f1dce38b207cebd6b0",
     "scripts/curriculum/validate/data/a1-closed-class.yaml": "c64d951304b79000dda4222a9db9b5f358c748c4fe9ef82378a541e85c599582",
-    "scripts/curriculum/validate/placement_table.yaml": "c1c52672d76d54ac1c097e179a11bd9d68cfca201e132ccadcfe1b5bdb570387"
+    "scripts/curriculum/validate/placement_table.yaml": "4dfd90f1b97ebe8bd08940c1402a2ddea1695cf99bc74218596ceb9f21672908"
   },
   "level": "a1",
   "mode": "provisional",
@@ -306,18 +145,6 @@
       "code": "minutes_constants_undefined",
       "lesson": null,
       "message": "not_checked: minutes is computed, and the constants it needs do not exist yet (§2a)",
-      "step": null
-    },
-    {
-      "code": "word_target_not_calibrated",
-      "lesson": null,
-      "message": "not_checked: word_target presence and type are checked; the per-level minimum is not calibrated (§2a)",
-      "step": null
-    },
-    {
-      "code": "lesson_activity_minimums_not_calibrated",
-      "lesson": null,
-      "message": "not_checked: per-lesson inline/workbook activity minimums are not calibrated (§2a)",
       "step": null
     },
     {
@@ -331,398 +158,74 @@
       "lesson": null,
       "message": "no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
       "step": null
+    },
+    {
+      "code": "mechanical_rule_not_checked",
+      "lesson": null,
+      "message": "gate M5 was not checked: core word records carry no CEFR level: W-139, W-283",
+      "step": null
     }
   ],
   "notes": [
     {
+      "code": "closing_shape_b_needs_plan_review",
+      "lesson": 3,
+      "message": "the module closes with a teach lesson carrying closes_with_recap; the plan review must confirm this closing shape (rule 1b)",
+      "step": null
+    },
+    {
       "code": "options_missing",
       "lesson": 1,
-      "message": "activity a3 requires options (PR1 advisory)",
+      "message": "activity a2 requires options (PR1 advisory)",
       "step": null
     },
     {
-      "code": "options_missing",
+      "code": "a1_choice_checked",
       "lesson": 1,
-      "message": "activity a5 requires options (PR1 advisory)",
-      "step": null
+      "message": "a2 (quiz) item 1: letter/letters can be built from the planned records",
+      "step": "s2"
     },
     {
-      "code": "options_missing",
-      "lesson": 2,
-      "message": "activity a2 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 2,
-      "message": "activity a4 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 2,
-      "message": "activity a6 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 3,
-      "message": "activity a2 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 3,
-      "message": "activity a4 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 3,
-      "message": "activity a5 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 3,
-      "message": "activity a6 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 4,
-      "message": "activity a2 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 4,
-      "message": "activity a4 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 4,
-      "message": "activity a6 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 4,
-      "message": "activity a9 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 4,
-      "message": "activity a10 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 5,
-      "message": "activity a2 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 5,
-      "message": "activity a4 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 5,
-      "message": "activity a6 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 6,
-      "message": "activity a2 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 6,
-      "message": "activity a6 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 6,
-      "message": "activity a7 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 7,
-      "message": "activity a2 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 7,
-      "message": "activity a6 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 7,
-      "message": "activity a7 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 8,
-      "message": "activity a2 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "odd_one_out_feature_not_computed",
-      "lesson": 7,
-      "message": "activity a5 draws odd-one-out rows from T-012 (Аа Бб Вв Гг Ґґ Дд Ее Єє Жж Зз Ии Іі Її; Йй Кк Лл Мм Нн Оо Пп Рр Сс Тт Уу Фф; Хх Цц Чч Шш Щщ Ьь Юю Яя), and its focus states no feature the gate computes (initial or final letter, syllables, letter count); the plan review confirms each row has exactly one odd member (#9487 C11)",
-      "step": null
-    },
-    {
-      "code": "incidental_not_used",
-      "lesson": 7,
-      "message": "1 incidental record named by no step, activity or dialogue of the lesson, nor in a record it displays or a recording it cites: W-173 'алфавіт'; Словник lists every incidental, so learners would get cards for words the lesson does not use (#9487 C16)",
-      "step": null
-    },
-    {
-      "code": "sentence_decodable_earlier",
-      "lesson": 6,
-      "message": "example EX-001 ('Ось вона — твоя сім’я!') is cited first in lesson 6 but is decodable from lesson 2; the plan review confirms the placement and any rationale tying it to this lesson's letters (#9487 C19)",
-      "step": null
-    },
-    {
-      "code": "anagram_letters_form_other_word",
-      "lesson": 2,
-      "message": "anagram activity a7: the letters also spell W-101 тато → отта; W-101 тато → тота, VESUM or word-store forms; most such arrangements are rare inflected or archaic forms no learner builds, so the plan review confirms none is a word an A1 learner could build in its place (#9487 C23)",
-      "step": null
-    },
-    {
-      "code": "anagram_letters_form_other_word",
-      "lesson": 5,
-      "message": "anagram activity a5: the letters also spell W-134 дзиґа → ґазди, VESUM or word-store forms; most such arrangements are rare inflected or archaic forms no learner builds, so the plan review confirms none is a word an A1 learner could build in its place (#9487 C23)",
-      "step": null
-    },
-    {
-      "code": "comprehension_target_only_transcribed",
-      "lesson": 5,
-      "message": "comprehension activity a6 names W-134 'дзиґа', which no host (T-010, T-046) prints in spelling; a host holds a transcription, so the plan review confirms the host shows each word the items ask about (#9487 C26)",
-      "step": null
-    },
-    {
-      "code": "comprehension_target_unverified",
-      "lesson": 5,
-      "message": "comprehension activity a6 names W-132 'джміль' in «Inline a2 uses W-132/W-133 spelling and a4 uses isolated sound symbols, so these whole-word repair items are a further application» (the sentence names activity a2, a4); W-133 'джем' in «Inline a2 uses W-132/W-133 spelling and a4 uses isolated sound symbols, so these whole-word repair items are a further application» (the sentence names activity a2, a4), whose presence in the host (T-010, T-046) is unverified; whether this activity's items ask about the word, or what its host holds, is not read from the plan, so the plan review confirms every word the items ask about is in the host (#9487 C26)",
-      "step": null
-    },
-    {
-      "code": "comprehension_target_unverified",
-      "lesson": 8,
-      "message": "comprehension activity a2 names W-081 'мама' in «Ask Ukrainian-only what-plus-reading questions about W-081 and W-101»; W-101 'тато' in «Ask Ukrainian-only what-plus-reading questions about W-081 and W-101»; W-121 'їжа' in «their answers are the quoted food labels W-121 and W-143 respectively»; W-143 'пюре' in «their answers are the quoted food labels W-121 and W-143 respectively»; W-164 'що' in «Use the complete W-164 question chunk and already taught W-088 forms»; W-088 'читати' in «Use the complete W-164 question chunk and already taught W-088 forms»; W-162 'хто' in «Also ask W-162 who-plus-reading questions for the same two food labels, with W-081 and W-101 as the two actor keys», whose presence in the host (dialogue) is unverified; host dialogue is not a pack quote or a recording with models, so what it holds is not decided here (a dialogue is drafted by the writer); whether this activity's items ask about the word, or what its host holds, is not read from the plan, so the plan review confirms every word the items ask about is in the host (#9487 C26)",
-      "step": null
-    },
-    {
-      "code": "letter_teacher_modeled_only",
+      "code": "a1_choice_checked",
       "lesson": 1,
-      "message": "step s1 introduces ь, which no recording the lesson cites models (V-001, V-007, V-006; V-001, V-007 declare no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
+      "message": "a2 (quiz) item 2: letter/letters can be built from the planned records",
+      "step": "s2"
     },
     {
-      "code": "a1_reference_word_missing",
+      "code": "a1_choice_checked",
+      "lesson": 3,
+      "message": "a4 (fill-in) item 1: orthography/orthography_lists can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 3,
+      "message": "a4 (fill-in) item 2: orthography/orthography_lists can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 3,
+      "message": "a4 (fill-in) item 3: orthography/orthography_lists can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "step_letter_not_practised",
       "lesson": 2,
-      "message": "C29: W-122 яма: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, авто (#9582; enforcement=advisory)",
-      "step": "s3"
+      "message": "step s1 introduces the letter Ь, but no activity in its practice (a1, a2) names Ь in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
+      "step": "s1"
     },
     {
-      "code": "a1_reference_word_missing",
-      "lesson": 2,
-      "message": "C29: W-142 мільярд: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, авто (#9582; enforcement=advisory)",
-      "step": "s3"
+      "code": "earlier_core_not_recycled",
+      "lesson": null,
+      "message": "9 of 15 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-074 'привіт' (position 1), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-290 'До побачення!' (position 1), W-296 'Мене звати...' (position 1), W-298 'Як вас звати?' (position 1), W-326 'Як справи?' (position 1), W-327 'Дуже добре!' (position 1) (#9487 C6)",
+      "step": null
     },
     {
-      "code": "a1_reference_word_missing",
+      "code": "recap_task_quoted_ukrainian",
       "lesson": 3,
-      "message": "C29: W-124 юрта: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, авто (#9582; enforcement=advisory)",
-      "step": "s1"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 3,
-      "message": "C29: W-125 люпин: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, авто (#9582; enforcement=advisory)",
-      "step": "s1"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 3,
-      "message": "C29: W-185 кувати: absent from the A1 reference inventory; teaching replacements: бажати, бачити, бачитися (#9582; enforcement=advisory)",
-      "step": "s3"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 3,
-      "message": "C29: W-186 квітувати: absent from the A1 reference inventory; teaching replacements: бажати, бачити, бачитися (#9582; enforcement=advisory)",
-      "step": "s3"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 4,
-      "message": "C29: W-128 цимбали: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
-      "step": "s1"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 4,
-      "message": "C29: W-129 щука: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
+      "message": "Quoted Ukrainian ['Ї', 'йа', 'м', 'п', 'ь', 'є']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
       "step": "s2"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 5,
-      "message": "C29: W-132 джміль: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
-      "step": "s1"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 5,
-      "message": "C29: W-133 джем: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
-      "step": "s1"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 5,
-      "message": "C29: W-134 дзиґа: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
-      "step": "s2"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 5,
-      "message": "C29: W-135 дзюрчати: absent from the A1 reference inventory; teaching replacements: бажати, бачити, бачитися (#9582; enforcement=advisory)",
-      "step": "s2"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 6,
-      "message": "C29: W-136 пір'я: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
-      "step": "s1"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 6,
-      "message": "C29: W-142 мільярд: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
-      "step": "s1"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 6,
-      "message": "C29: W-144 пір'їна: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
-      "step": "s1"
-    },
-    {
-      "code": "closed_class_a1",
-      "lesson": 6,
-      "message": "C29: W-004 вона: closed_class_a1 source attestation",
-      "step": "s2"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 6,
-      "message": "C29: W-179 бюро: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
-      "step": "s1"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 6,
-      "message": "C29: W-182 зв'язок: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
-      "step": "s1"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 7,
-      "message": "C29: W-172 назва: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
-      "step": null
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 7,
-      "message": "C29: W-173 алфавіт: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
-      "step": null
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 7,
-      "message": "C29: W-174 знак: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
-      "step": null
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 7,
-      "message": "C29: W-187 м'який: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
-      "step": null
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 8,
-      "message": "C29: W-122 яма: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
-      "step": "s2"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 8,
-      "message": "C29: W-124 юрта: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
-      "step": "s2"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 8,
-      "message": "C29: W-128 цимбали: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
-      "step": "s2"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 8,
-      "message": "C29: W-129 щука: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
-      "step": "s2"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 8,
-      "message": "C29: W-132 джміль: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
-      "step": "s2"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 8,
-      "message": "C29: W-134 дзиґа: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
-      "step": "s2"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 8,
-      "message": "C29: W-136 пір'я: absent from the A1 reference inventory; teaching replacements: авокадо, австралійка, австралієць (#9582; enforcement=advisory)",
-      "step": "s2"
-    },
-    {
-      "code": "closed_class_a1",
-      "lesson": 8,
-      "message": "C29: W-001 я: closed_class_a1 source attestation",
-      "step": "s1"
-    },
-    {
-      "code": "closed_class_a1",
-      "lesson": 8,
-      "message": "C29: W-004 вона: closed_class_a1 source attestation",
-      "step": null
-    },
-    {
-      "code": "closed_class_a1",
-      "lesson": 8,
-      "message": "C29: W-050 і: closed_class_a1 source attestation",
-      "step": "s1"
     }
   ],
   "slug": "special-signs",

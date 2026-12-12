@@ -1,0 +1,957 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 7
+  slug: reading-ukrainian
+units:
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Trace each capital and its matching small form. Look for the part of the shape that appears in both.
+- activity: null
+  block: video_lead_1
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Й й
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: . Find the short curved mark at the top. The model gives the letter name and an example. Echo the sound from the example.
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Optional pronunciation video for '
+- activity: null
+  block: video_lead_2
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Й й
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: video_lead_3
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Я я
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: . Find the rounded part at the left of the tall stroke. The model gives the letter name and an example. Echo the sound
+    from the example.
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Optional pronunciation video for '
+- activity: null
+  block: video_lead_4
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Я я
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: video_lead_5
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Ю ю
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: . Find the tall stroke on the left and the oval on the right. The model gives the letter name and an example. Echo
+    the sound from the example.
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Optional pronunciation video for '
+- activity: null
+  block: video_lead_6
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Ю ю
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'The recording for '
+- activity: null
+  block: 7
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Ю ю
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' gives the Ukrainian name of Jupiter as its example. The printed capital '
+- activity: null
+  block: 7
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Ю
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' is its first letter. At the start of that name, it gives a sound like the y in “yes,” then a vowel like oo. Compare
+    that first letter with the small '
+- activity: null
+  block: 7
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: ю
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' in the complete backpack label on this page. In the backpack word, it follows a consonant. Read the consonant softly
+    and follow it with the oo vowel.'
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'A mother points to herself and says '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Я мама.
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' (“I am Mom”). Its first word '
+- activity: null
+  block: 0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: я
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' means “I.” That word is just one letter.'
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'The recording says only '
+- activity: null
+  block: video_lead_1
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: я
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' (“I”). Point to that one-letter word as you listen.'
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'Read '
+- activity: null
+  block: video_lead_2
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-109}}'
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: '. Find the vowel in the middle and the small '
+- activity: null
+  block: video_lead_2
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: й
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' at the end. Use the printed label and compare it with the optional recording.'
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'Read '
+- activity: null
+  block: video_lead_3
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-211}}'
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: '. Point to '
+- activity: null
+  block: video_lead_3
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: ю
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' after the first consonant. Read the opening three letters, then the last three. Put them together and compare with
+    the optional recording.'
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'Review the printed '
+- activity: null
+  block: video_lead_4
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-221}}'
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' label. Play the recording to compare.'
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'Review the printed '
+- activity: null
+  block: video_lead_5
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-130}}'
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' label. Play the recording to compare.'
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'The first notebook label is '
+- activity: null
+  block: video_lead_6
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-257}}'
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: . Read the model once before covering it.
+- activity: null
+  block: video_lead_7
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'The second notebook label is '
+- activity: null
+  block: video_lead_7
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-204}}'
+- activity: null
+  block: video_lead_7
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: . Use the print to compare your writing.
+- activity: null
+  block: bilingual_9_0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Привіт!
+- activity: null
+  block: bilingual_9_1
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Як справи?
+- activity: null
+  block: bilingual_9_2
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Дуже добре.
+- activity: null
+  block: bilingual_en_9_0
+  item: null
+  role: vesum_exempt
+  step: s2
+  tab: urok
+  text: Hi!
+- activity: null
+  block: bilingual_en_9_1
+  item: null
+  role: vesum_exempt
+  step: s2
+  tab: urok
+  text: How are you?
+- activity: null
+  block: bilingual_en_9_2
+  item: null
+  role: vesum_exempt
+  step: s2
+  tab: urok
+  text: Very well.
+- activity: null
+  block: 10
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Read the greeting in two beats and stress the last. Start the question with a short sound like the y in “yes.” Then
+    read the two words of the reply, stressing their first beats. You can replay the three pronunciation models in the first
+    lesson, Say hi and ask how someone is.
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Look back at the three printed pairs. Echo the sound from each example, then trace the matching capital and small
+    shape.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: The top mark, rounded left part and joined oval help you tell the three pairs apart.
+- activity: a1
+  block: opt_0
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Й й
+- activity: a1
+  block: opt_1
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Я я
+- activity: a1
+  block: opt_2
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Ю ю
+- activity: a0
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: Find the tea and backpack labels above. Read the tea label and cover it before saying it again. Repeat with the backpack
+    label.
+- activity: a0
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Uncover each print model and find the new letter again.
+- activity: a0
+  block: opt_0
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-109}}'
+- activity: a0
+  block: opt_1
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-211}}'
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Use the Lesson models. On row 1, point to the word for I. On row 2, point to the tea label. On row 3, point to the
+    backpack label. Say each word and find its new letter in print. Play the optional clips to compare.
+- activity: a2
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Use Check on the matching row to compare each printed word.
+- activity: a2
+  block: opt_0
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: я
+- activity: a2
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: ' (I)'
+- activity: a2
+  block: opt_1
+  item: null
+  role: gloss_ref
+  step: null
+  tab: vpravy
+  text: '{{gloss:W-109}}'
+- activity: a2
+  block: opt_2
+  item: null
+  role: gloss_ref
+  step: null
+  tab: vpravy
+  text: '{{gloss:W-211}}'
+- activity: a8
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Read all three printed examples and notice where each new letter is placed.
+- activity: a8
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which word has a new vowel letter directly after a consonant?
+- activity: a8
+  block: opt_0
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: я
+- activity: a8
+  block: opt_1
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: чай
+- activity: a8
+  block: opt_2
+  item: 0
+  role: item_option
+  step: null
+  tab: vpravy
+  text: рюкзак
+- activity: a8
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: 'In '
+- activity: a8
+  block: explanation
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: рюкзак
+- activity: a8
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a8
+  block: explanation
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: ю
+- activity: a8
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' follows '
+- activity: a8
+  block: explanation
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: р
+- activity: a8
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: '. In the pointing word '
+- activity: a8
+  block: explanation
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: я
+- activity: a8
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', the new vowel letter is at the start. The tea label ends in the new consonant letter '
+- activity: a8
+  block: explanation
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: й
+- activity: a8
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: .
+- activity: a8
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The vowel letter is at the start here.
+- activity: a8
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The new consonant letter is at the end here.
+- activity: a8
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The new vowel letter comes directly after the first consonant.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Match each picture card to the full word. Use the printed examples and short meanings on the Lesson tab.
+- activity: a3
+  block: pair_why_0
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the full label for tea.
+- activity: a3
+  block: pair_why_1
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the full label for a backpack.
+- activity: a3
+  block: pair_why_2
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the short word a speaker uses to mean I.
+- activity: a3
+  block: pair_why_3
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the full label for a pen.
+- activity: a3
+  block: pair_why_4
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: This is the full label for rain.
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Use the letter pairs on the Lesson tab. Write the pair with the joined oval on row 1, the pair with the rounded left
+    part on row 2 and the pair with the top mark on row 3. Cover and write the board label on row 4, then the book label on
+    row 5. Play any recording to compare the sound if you want to.
+- activity: a4
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Use Check on the matching row to compare every letter you wrote.
+- activity: a4
+  block: opt_0
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Ю ю
+- activity: a4
+  block: opt_1
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Я я
+- activity: a4
+  block: opt_2
+  item: null
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: Й й
+- activity: a4
+  block: opt_3
+  item: null
+  role: gloss_ref
+  step: null
+  tab: vpravy
+  text: '{{gloss:W-257}}'
+- activity: a4
+  block: opt_4
+  item: null
+  role: gloss_ref
+  step: null
+  tab: vpravy
+  text: '{{gloss:W-204}}'
+- activity: a6
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: urok
+  text: Read the printed greeting for row 1, the question for row 2 and the reply for row 3. Point to the question mark. Say
+    the reply from its print model, then use Check on each matching row.
+- activity: a6
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Follow the punctuation at the end of each printed line.
+- activity: a6
+  block: opt_0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Привіт!
+- activity: a6
+  block: opt_1
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Як справи?
+- activity: a6
+  block: opt_2
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Дуже добре.
+- activity: null
+  block: core_W-001
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: я
+- activity: null
+  block: inc_W-204
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: книжка
+- activity: null
+  block: inc_W-221
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: ручка
+- activity: null
+  block: inc_W-257
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: дошка
+- activity: null
+  block: inc_W-130
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: дощ
+- activity: null
+  block: inc_W-109
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: чай
+- activity: null
+  block: inc_W-211
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: рюкзак
+- activity: null
+  block: res_T-011
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 2, 2025, p. 16
+- activity: null
+  block: res_T-045
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 2, 2025, p. 44
+- activity: null
+  block: res_V-468
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Й й
+- activity: null
+  block: res_V-469
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Я я
+- activity: null
+  block: res_V-470
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Ю ю
+- activity: null
+  block: res_V-512
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce Й in Ukrainian'
+- activity: null
+  block: res_V-513
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce Я in Ukrainian'
+- activity: null
+  block: res_V-514
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: 'Ukrainian Alphabet: How to pronounce Ю in Ukrainian'
+- activity: null
+  block: res_V-488
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: чай (tea)
+- activity: null
+  block: res_V-490
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: рюкзак (backpack)
+- activity: null
+  block: res_V-489
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: я (I)
+- activity: null
+  block: res_V-485
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: ручка (pen)
+- activity: null
+  block: res_V-487
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: дощ (rain)
+- activity: null
+  block: res_V-484
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: книжка (book)
+- activity: null
+  block: res_V-486
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: дошка (board)

@@ -2341,3 +2341,91 @@
   id: W-321
   lemma: двері
   pos: noun
+- allocated_at_build: 96102fdbb912aa29f1d46526e2d7601624d67c957e92faf06c23621466971879
+  entry:
+    entry_id: 370584
+    source: vesum
+  id: W-322
+  lemma: справа
+  pos: noun
+- allocated_at_build: 96102fdbb912aa29f1d46526e2d7601624d67c957e92faf06c23621466971879
+  entry:
+    entry_id: 206584
+    source: vesum
+  id: W-323
+  lemma: молоко
+  pos: noun
+- allocated_at_build: 96102fdbb912aa29f1d46526e2d7601624d67c957e92faf06c23621466971879
+  entry:
+    entry_id: 165070
+    source: vesum
+  id: W-324
+  lemma: кит
+  pos: noun
+- allocated_at_build: 8b6e0618f0fad5eba5c7412718170a261f45db9a24425e2c936ea55001f5790b
+  entry:
+    entry_id: 141641
+    source: vesum
+  id: W-325
+  lemma: звідки
+  pos: adv
+- allocated_at_build: ff3e5f93ec86293ef924dcc9313d622d2055e8e2a0f9f020e54b3f28fab8bc7d
+  entry:
+    source: formula
+  id: W-326
+  kind: formula
+  parts:
+  - form: Як
+    word: W-279
+  - form: справи
+    word: W-322
+  text: Як справи?
+- allocated_at_build: ff3e5f93ec86293ef924dcc9313d622d2055e8e2a0f9f020e54b3f28fab8bc7d
+  entry:
+    source: formula
+  id: W-327
+  kind: formula
+  parts:
+  - form: Дуже
+    word: W-276
+  - form: добре
+    word: W-236
+  text: Дуже добре!
+- allocated_at_build: ff3e5f93ec86293ef924dcc9313d622d2055e8e2a0f9f020e54b3f28fab8bc7d
+  entry:
+    source: formula
+  id: W-328
+  kind: formula
+  parts:
+  - form: Звідки
+    word: W-325
+  - form: ти
+    word: W-002
+  text: Звідки ти?
+- allocated_at_build: 6f95372ae4d33f42a065122e561c79aaca3984b0c55cd70b06d70814f88336ca
+  entry:
+    source: formula
+  id: W-329
+  kind: formula
+  parts:
+  - form: Як
+    word: W-279
+  - form: тебе
+    word: W-002
+  - form: звати
+    word: W-270
+  text: Як тебе звати?
+- allocated_at_build: debf94944badc33523271dad995b961e7ec4c42f3807f5a2db39d685ad30dfec
+  entry:
+    entry_id: 6806
+    source: vesum
+  id: W-330
+  lemma: Америка
+  pos: noun
+- allocated_at_build: debf94944badc33523271dad995b961e7ec4c42f3807f5a2db39d685ad30dfec
+  entry:
+    entry_id: 1405
+    source: vesum
+  id: W-331
+  lemma: Австралія
+  pos: noun

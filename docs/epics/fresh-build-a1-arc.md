@@ -14,9 +14,9 @@
 > **Superseded for building A1 (owner decision 2026-12-07, A1-PHASED-1207, `dec-021`).** A1 is
 > the old A1 course cut into one-job lessons by the cut map in [`a1-cut-plan.md`](a1-cut-plan.md)
 > §5 and built in the engine's adapt mode (requirements, "A1 adapt mode"). The cut map's module
-> order, lessons, reorders and checkpoints govern what A1 builds. This arc's 55-position map (§5)
-> and the fresh-build A1 plans written from it, including `introduction-to-ukrainian` v26/v27 and
-> the module 2 wave, are retired for A1 and kept as reference only. The evidence and floor material
+> order, lessons, reorders and checkpoints govern what A1 builds. The A1.1 navigation rows below
+> project the cut map. Positions 8–55 provide placeholders for later phases. The earlier fresh-build
+> plans, including `introduction-to-ukrainian` v26/v27 and the module 2 wave, remain historical reference. The evidence and floor material
 > here (§1, §3, the State Standard floor ownership of §11, the OHO revision of §12, §13) stays
 > reference for the cut's lesson reviews. The accepted decision sections below keep their text as
 > the dated record.
@@ -120,33 +120,20 @@ a short trainer inside a lesson roughly every sixth module (и; soft consonants;
 | Verb aspect | **first awareness only**, tied to the perfective futures and past narration — ULP introduces the imperfective / perfective idea at S1 L34 | 49–52 | system is A2 |
 | Comparison of adjectives; 3rd-person imperative; oblique forms of він / вона / воно / вони; genitive, dative, instrumental of nouns as systems | **not in A1** — ULP itself systematises these in Season 2 lessons 46–62, which map to our A2 | — | A2 |
 
-## 4. Orientation and literacy (positions 1–5): communication first
+## 4. A1.1 sounds and first contact (positions 1–5)
 
-Position 1 is a standalone English orientation, with no acquired letters or new core
-words. Positions 2–5 connect useful spoken turns to sound, print and supported writing.
-The preparation's communication-led order replaces the old primer order; primer
-methodology still grounds sound before letter and contextual decoding. Private ULP
-pedagogy grounds the progression only and is never copied as learner text.
+The approved [A1 cut map](a1-cut-plan.md) sequences the first spoken exchanges,
+decoding, special signs, a short reading bridge and personal introductions. Spoken models
+can precede print. Each literacy lesson introduces at most three letters before
+using them in print. The phase keeps the English support in the A1 immersion band.
 
 | Pos | Slug | Phase | Job | Inventory (letters / signs) | Skills duty | Est. lessons |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `introduction-to-ukrainian` | A1.1 | Orient yourself in English: language identity, brief history, where spoken, alphabet overview, study method and outcomes | Overview only; no acquired letters | — | 2 |
-| 2 | `sounds-letters-and-hello` | A1.1 | Greet and take a first spoken turn; connect useful words with letters and supported writing | Unscored full printed alphabet reference (§13); **12 letters**: А Е И І О М Н В П Р Т Я; hear word stress in recorded speech (`:586`); preview descriptions of statement, question and exclamation contours without scoring (`:596`, §13) | Li, S, W (supported copying) | 5 |
-| 3 | `who-am-i` | A1.1 | Introduce yourself and ask identity; common professions and two fixed origin replies (§13) | **9 letters**: Д З К Л С У Х ь Г; hard/soft contrast and hardness before [е]; introduce voiced/voiceless base-pair families д–т, з–с, г–х; recycle stress and intonation; syllables (`:588`) | Li, S, W (`:485`) | 4 |
-| 4 | `my-family` | A1.1 | Introduce people in a chosen family photo or equivalent using supported possessive phrases | **5 letters**: Б Й Ї Ю Є; apostrophe; continue voiced/voiceless base-pair family б–п; recycle stress and intonation | Li, S, W (captions) | 4 |
-| 5 | `reading-ukrainian` | A1.1 | Complete the alphabet through useful labels and short exchanges; decode unfamiliar combinations of taught letters | **7 letters**: Ґ Ж Ч Ш Щ Ц Ф; дж and дз; complete voiced/voiceless base-pair families ґ–к, ж–ш, дж–ч, дз–ц; alphabet order, first letter-name instruction and first modelled handwritten forms (`:571-572`, §13) | Li, S, R, W (match printed/handwritten capitals and small letters; use capitals in Київ/київський and Україна/українець; complete writing own and other names/surnames; copy familiar labels; `:343-344`, `:362-365`) | 5 |
-
-Position 2 shows all 33 printed letters as an unscored reference (§13). Phonetics and sound-letter
-associations are staged across positions 2 to 5. Later positions recycle
-them. Per the adopted decision, the pilot rule capping new letters at 3 per lesson no longer applies to
-positions 2 to 5; printed words follow their constituent letter introductions inside each module;
-audio-supported oral chunks may precede decoding. The module plan's evidence pack fixes
-lesson-level sequencing and pronunciation; this arc does not claim mastery or widget
-availability. Heavy handwriting is deferred; recognising handwritten letters belongs to 5.
-
-The plan validator's generated scope sidecar must describe an active plan's actual
-inventory, never the preserved sidecar of a retired plan. Source-backed prosody recycles
-through the first ten; line-breaking ownership is recorded in §8.
+| 1 | `sounds-letters-and-hello` | A1.1 | Greet a friend, take both turns of a brief exchange and read the first short words | **9 letters**: А М О Т К Л И І П; hear greetings and practise the first three groups of letter sounds | Li, S, R, W | 6 |
+| 2 | `reading-ukrainian` | A1.1 | Hear, recognise and read short words with the next groups of letters | **21 letters**: У Р В Е Н С Д Б З Г Ґ Х Ф Ц Ж Ч Ш Щ Й Я Ю; identify the syllables in a short familiar word | Li, S, R, W (`:571-572`) | 8 |
+| 3 | `special-signs` | A1.1 | Read two more letter shapes, a softened ending and a word with an apostrophe | **3 letters**: Є Ї Ь; apostrophe | Li, S, R, W (`:571-572`, `:574-575`) | 3 |
+| 4 | `stress-and-melody` | A1.1 | Read familiar labels and choose punctuation for written statements, questions and replies | Printed examples of stress, optional credited sound models, and familiar exchanges | Li, S, R, W (`:586`, `:596`) | 2 |
+| 5 | `who-am-i` | A1.1 | Exchange names, introduce someone and say what you do and where you are from | Names, introductions and short occupation and origin replies | Li, S, R, W (`:485`) | 4 |
 
 ## 5. The 55 positions
 
@@ -156,8 +143,8 @@ Skills duty = the Standard skill the module must exercise beyond its language po
 
 | Pos | Slug | Phase | One-sentence job | Skills duty | L |
 | --- | --- | --- | --- | --- | --- |
-| 6 | `first-conversations` | A1.1 | Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and belongings; practise stressed/unstressed [е], [и] and recognise the pitch movement of a recorded formal question | Li, S, R, W (`:459`, `:239-243`, `:268-270`, `:410-432`, `:578-579`) | 3 |
-| 7 | `checkpoint-first-contact` | A1.1 | Complete an integrated first-contact task with previously introduced language | Li, S, R, W | 2 |
+| 6 | `my-family` | A1.1 | Name people in a family photo, say whose relation someone is and ask who is in the family | Li, S, R, W | 3 |
+| 7 | `checkpoint-first-contact` | A1.1 | Read a short first-contact card and take both turns of a new introduction | Li, S, R, W | 2 |
 | 8 | `things-have-gender` | A1.2 | Identify familiar belongings using noun gender and the complete singular possessive set, including наш, ваш, їхній | Li, S, R (`:661-662`) | 3 |
 | 9 | `what-is-it-like` | A1.2 | Describe and identify familiar objects using nominative adjective agreement | Li, S, R, W (describe a familiar object with 1-2 features; `:358-360`) | 3 |
 | 10 | `colors` | A1.2 | Use colours and agreeing hard/soft-group nominative descriptions of objects and appearance | Li, S, R, W (short description of a friend or parent; `:355-357`) (`:484`) | 2 |
@@ -207,8 +194,8 @@ Skills duty = the Standard skill the module must exercise beyond its language po
 | 54 | `emergencies` | A1.8 | Get help in an emergency | Li, S, R, W (help requests and important written phrases; `:272-275`, `:368-369`) | 2 |
 | 55 | `a1-finale` | A1.8 | Spend one full day in a Ukrainian city: integrated reuse of all taught Standard A1 intentions, themes and speech skills; no new language | all (Standard section 1 verification using taught inventory; source section 11) (`:228-451`, `:453-556`) | 3 |
 
-**Sizing (operator, 2026-09-21): nothing is forced.** The lesson counts above are estimates for
-orientation only and total 162. A module gets the lessons its content needs — not compressed to hit
+**Sizing.** The phase A1.1 counts record 28 planned jobs. The later navigation placeholders use earlier estimates for
+orientation only and total 165 with A1.1. The cut map uses 130 lessons as its upper bound (D6). A module gets the lessons its content needs — not compressed to hit
 a number, not stretched to fill one. The module plan decides the count; the plan review checks two
 things in both directions: no lesson that crams (too much new inventory for an hour) and no lesson
 that drags (a lesson whose job could be a step inside its neighbour). The reviewer's note that
@@ -696,3 +683,17 @@ nationality and profile instruction.
 
 T-208 also attests the example form Америки. Eligibility for a third scored country reply requires
 a reviewed word-store record for that form.
+
+## 14. A1.1 sound models and written practice (#8397)
+
+For positions 2–7, the level and assessment decision of 2026-12-08 supersedes the
+assessment schedule in §13 Decision A and the prosody explanations in §12(d). Show
+stress and speech melody through worked examples with credited existing recordings.
+In position 2, mark the stronger syllable on one decoded label and offer the exact
+recording. In position 4, let learners read the printed line and play the corresponding
+recording if helpful. Teach punctuation through written examples.
+
+Count or recognise features in print, choose written phrases and complete short
+written responses. Listening, guided sound-to-print and imitation are unscored.
+Position 4 keeps two lessons. The first reads marked labels. The second uses punctuation in a short
+written exchange, with recorded comparison and imitation as optional practice. Position 7 checks written language from the earlier positions.

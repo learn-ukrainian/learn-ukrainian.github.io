@@ -1,0 +1,67 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 4,
+    "slug": "stress-and-melody",
+    "n": 2
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "М",
+      "О",
+      "Т",
+      "К",
+      "Л",
+      "И",
+      "І",
+      "П",
+      "У",
+      "Р",
+      "В",
+      "Е",
+      "Н",
+      "С",
+      "Д",
+      "Б",
+      "З",
+      "Г",
+      "Ґ",
+      "Х",
+      "Ф",
+      "Ц",
+      "Ж",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Й",
+      "Я",
+      "Ю",
+      "Є",
+      "Ї",
+      "Ь"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md": "0b6d381b2b76693f217aa5951b30d7c52601b05faa182500197248c005cd759a"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        213,
+        215
+      ],
+      "id": "P4-L2-B3"
+    }
+  ],
+  "fixes": {
+    "P4-D1": "Adapt the legacy statement, question and reply structure to the exact recorded portrait model and the complete printed father contrast assigned by the promoted plan. Teach punctuation by visible example and omit voice contours.",
+    "P4-D2": "Give the guided portrait and check-in models with only their credited recordings and preserve the four required print activities and the written café recap. Keep written models available before transfer and reveal each comparison after the attempt.",
+    "P4-D3": "Use the taught greetings, final marks and name exchange as whole lines. Keep recordings, imitation and publisher links optional, with no scored audio dependency."
+  }
+}

@@ -1,0 +1,211 @@
+---
+title: "Read labels and familiar greetings"
+description: ""
+sidebar:
+  order: 7
+  label: "07. Read labels and familiar greetings"
+pipeline: v7
+build_status: draft
+evidence:
+  lesson_entry_sha256: "2f21d0da3fb2eb3566163c761d182f71191f013d08e4371a770203481fc0fbcd"
+immersion: "a1-m01-03"
+job: "Read the tea and backpack labels, locate the new letters, and read familiar spoken turns in print."
+prev: "/a1/reading-ukrainian/6/"
+next: "/a1/reading-ukrainian/8/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+Trace each capital and its matching small form. Look for the part of the shape that appears in both.
+
+Й й. Find the short curved mark at the top. The model gives the letter name and an example. Echo the sound from the example.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/letter-yot.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+Optional pronunciation video for Й й.
+
+<YouTubeVideo client:only="react" url="https://www.youtube.com/watch?v=aq0cjB90s3w" label="Anna Ohoiko · Ukrainian Lessons" />
+
+Я я. Find the rounded part at the left of the tall stroke. The model gives the letter name and an example. Echo the sound from the example.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/letter-ya.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+Optional pronunciation video for Я я.
+
+<YouTubeVideo client:only="react" url="https://www.youtube.com/watch?v=yhSAf41LX8I" label="Anna Ohoiko · Ukrainian Lessons" />
+
+Ю ю. Find the tall stroke on the left and the oval on the right. The model gives the letter name and an example. Echo the sound from the example.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/letter-yu.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+Optional pronunciation video for Ю ю.
+
+<YouTubeVideo client:only="react" url="https://www.youtube.com/watch?v=9JdIBYCTWGw" label="Anna Ohoiko · Ukrainian Lessons" />
+
+The recording for Ю ю gives the Ukrainian name of Jupiter as its example. The printed capital Ю is its first letter. At the start of that name, it gives a sound like the y in “yes,” then a vowel like oo. Compare that first letter with the small ю in the complete backpack label on this page. In the backpack word, it follows a consonant. Read the consonant softly and follow it with the oo vowel.
+
+<Observe client:only='react' examples={JSON.parse(`["Й й", "Я я", "Ю ю"]`)} prompt={"The top mark, rounded left part and joined oval help you tell the three pairs apart."} instruction={"Look back at the three printed pairs. Echo the sound from each example, then trace the matching capital and small shape."} />
+
+A mother points to herself and says Я ма́ма. (“I am Mom”). Its first word я means “I.” That word is just one letter.
+
+The recording says only я (“I”). Point to that one-letter word as you listen.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-i-pronoun.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+Read чай (tea). Find the vowel in the middle and the small й at the end. Use the printed label and compare it with the optional recording.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-tea.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-drinks/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+Read рюкза́к (backpack). Point to ю after the first consonant. Read the opening three letters, then the last three. Put them together and compare with the optional recording.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-backpack.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/winter-holiday-vocabulary/"}>Audio: Milana Sribniak, Ukrainian Lessons (padded with silence)</a>
+
+Review the printed ру́чка (pen) label. Play the recording to compare.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-pen.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-education/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+Review the printed дощ (rain) label. Play the recording to compare.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-rain.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-spring/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+The first notebook label is до́шка (board). Read the model once before covering it.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-board.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-education/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+The second notebook label is кни́жка (book). Use the print to compare your writing.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-book.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/winter-holiday-vocabulary/"}>Audio: Milana Sribniak, Ukrainian Lessons (padded with silence)</a>
+
+<Observe client:only='react' examples={JSON.parse(`["чай (tea)", "рюкза́к (backpack)"]`)} prompt={"Uncover each print model and find the new letter again."} instruction={"Find the tea and backpack labels above. Read the tea label and cover it before saying it again. Repeat with the backpack label."} />
+
+| | |
+| --- | --- |
+| Приві́т! | Hi! |
+| Як спра́ви? | How are you? |
+| Ду́же до́бре. | Very well. |
+
+:::tip[💡 Tip]
+Read the greeting in two beats and stress the last. Start the question with a short sound like the y in “yes.” Then read the two words of the reply, stressing their first beats. You can replay the three pronunciation models in the first lesson, Say hi and ask how someone is.
+:::
+
+<Observe client:only='react' examples={JSON.parse(`["Приві́т!", "Як спра́ви?", "Ду́же до́бре."]`)} prompt={"Follow the punctuation at the end of each printed line."} instruction={"Read the printed greeting for row 1, the question for row 2 and the reply for row 3. Point to the question mark. Say the reply from its print model, then use Check on each matching row."} practice={JSON.parse(`[{"guided": true}, {"guided": true}, {"guided": true}]`)} />
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+<VocabCard client:only="react" words={JSON.parse(`[{"word":"я","translation":"I","pos":"pronoun","forms":["я"],"atlas_href":"/lexicon/я/"},{"word":"кни́жка","translation":"book","pos":"noun","atlas_href":"/lexicon/книжка/"},{"word":"ру́чка","translation":"pen","pos":"noun","atlas_href":"/lexicon/ручка/"},{"word":"до́шка","translation":"board","pos":"noun","atlas_href":"/lexicon/дошка/"},{"word":"дощ","translation":"rain","pos":"noun","atlas_href":"/lexicon/дощ/"},{"word":"чай","translation":"tea","pos":"noun","atlas_href":"/lexicon/чай/"},{"word":"рюкза́к","translation":"backpack","pos":"noun","atlas_href":"/lexicon/рюкзак/"}]`)} />
+
+<FlashcardDeck client:only="react" cards={JSON.parse(`[{"front":"я","back":"I"},{"front":"кни́жка","back":"book"},{"front":"ру́чка","back":"pen"},{"front":"до́шка","back":"board"},{"front":"дощ","back":"rain"},{"front":"чай","back":"tea"},{"front":"рюкза́к","back":"backpack"}]`)} />
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+<Observe client:only='react' examples={JSON.parse(`["я (I)", "чай (tea)", "рюкза́к (backpack)"]`)} prompt={"Use Check on the matching row to compare each printed word."} instruction={"Use the Lesson models. On row 1, point to the word for I. On row 2, point to the tea label. On row 3, point to the backpack label. Say each word and find its new letter in print. Play the optional clips to compare."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/word-i-pronoun.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/word-tea.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-drinks/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/word-backpack.mp3", "credit": {"text": "Audio: Milana Sribniak, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/winter-holiday-vocabulary/"}}}]`)} />
+
+<OddOneOut client:only='react' instruction={"Read all three printed examples and notice where each new letter is placed."} items={JSON.parse(`[{"words": ["я", "чай", "рюкза́к"], "correct": 2, "explanation": "In рюкза́к, ю follows р. In the pointing word я, the new vowel letter is at the start. The tea label ends in the new consonant letter й.", "prompt": "Which word has a new vowel letter directly after a consonant?", "kind": "vocabulary", "option_why": ["The vowel letter is at the start here.", "The new consonant letter is at the end here.", "The new vowel letter comes directly after the first consonant."], "options_from": "words", "optionWhy": ["The vowel letter is at the start here.", "The new consonant letter is at the end here.", "The new vowel letter comes directly after the first consonant."]}]`)} />
+
+<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "A cup of tea", "right": "чай", "right_record": "W-109", "why": "This is the full label for tea."}, {"left": "A backpack resting on a chair", "right": "рюкзак", "right_record": "W-211", "why": "This is the full label for a backpack."}, {"left": "A speaker points to themself and means I", "right": "я", "right_record": "W-001", "why": "This is the short word a speaker uses to mean I."}, {"left": "A pen for writing", "right": "ручка", "right_record": "W-221", "why": "This is the full label for a pen."}, {"left": "Rain falling outside", "right": "дощ", "right_record": "W-130", "why": "This is the full label for rain."}]`)} left_role={"gloss"} right_role={"form"} instruction={"Match each picture card to the full word. Use the printed examples and short meanings on the Lesson tab."} />
+
+<Observe client:only='react' examples={JSON.parse(`["Ю ю", "Я я", "Й й", "до́шка (board)", "кни́жка (book)"]`)} prompt={"Use Check on the matching row to compare every letter you wrote."} instruction={"Use the letter pairs on the Lesson tab. Write the pair with the joined oval on row 1, the pair with the rounded left part on row 2 and the pair with the top mark on row 3. Cover and write the board label on row 4, then the book label on row 5. Play any recording to compare the sound if you want to."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-yu.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-ya.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/letter-yot.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/word-board.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-education/"}}}, {"guided": true, "audio": {"src": "/audio/a1/reading-ukrainian/word-book.mp3", "credit": {"text": "Audio: Milana Sribniak, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/winter-holiday-vocabulary/"}}}]`)} />
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 2, 2025, p. 16**
+- 📚 **Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 2, 2025, p. 44**
+
+**📺 Videos:**
+- 📺 [Ukrainian Alphabet: How to pronounce Й in Ukrainian](https://www.youtube.com/watch?v=aq0cjB90s3w) — Anna Ohoiko · Ukrainian Lessons
+- 📺 [Ukrainian Alphabet: How to pronounce Ю in Ukrainian](https://www.youtube.com/watch?v=9JdIBYCTWGw) — Anna Ohoiko · Ukrainian Lessons
+- 📺 [Ukrainian Alphabet: How to pronounce Я in Ukrainian](https://www.youtube.com/watch?v=yhSAf41LX8I) — Anna Ohoiko · Ukrainian Lessons
+
+**🎧 Audio:**
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-board.mp3"}>до́шка (board)</a> — <a href={"https://www.ukrainianlessons.com/ph-education/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-rain.mp3"}>дощ (rain)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-spring/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/letter-yot.mp3"}>Й й</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-book.mp3"}>кни́жка (book)</a> — <a href={"https://www.ukrainianlessons.com/winter-holiday-vocabulary/"}>Audio: Milana Sribniak, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-pen.mp3"}>ру́чка (pen)</a> — <a href={"https://www.ukrainianlessons.com/ph-education/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-backpack.mp3"}>рюкза́к (backpack)</a> — <a href={"https://www.ukrainianlessons.com/winter-holiday-vocabulary/"}>Audio: Milana Sribniak, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-tea.mp3"}>чай (tea)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-drinks/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/letter-yu.mp3"}>Ю ю</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-i-pronoun.mp3"}>я (I)</a> — <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/letter-ya.mp3"}>Я я</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />

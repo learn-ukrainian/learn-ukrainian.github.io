@@ -1,0 +1,2207 @@
+adapt:
+  fixes:
+    D1: Open with the spoken greeting and a response the learner can try. Remove orientation before that model.
+    D10: Use each evidence-bound Anna Ohoiko or owner-approved Ukrainian Lessons clip with its player credit. Treat old video
+      links as source locators, not new playback models.
+    D11: Use only the intended model and the plan’s acquired letters. Leave untaught examples, spellings and terminology out
+      of the page and its activities.
+    D3: Keep the undecodable greeting by ear. Do not isolate or print new letters from that word.
+    D4: Give a credited spoken model, both conversational roles, and a learner’s own reply. Keep the script out of every printed
+      field. Give the English meaning immediately after each whole check-in and response recording. Keep their incidental
+      words within the phrases.
+    D5: Keep the check-in and reply between friends. Model the polite farewell separately, with a shopkeeper or another person
+      the learner addresses politely. Use a different polite context for scored practice. Keep every response option and all
+      post-answer feedback consistent with the relationship. In the teacher-call item, describe the informal greeting distractor
+      as a way to open a conversation and explain that the call is ending. Do not call it a suitable greeting for a teacher.
+    D6: 'Use the sound or phrase in a new situation. Keep the teaching prose and practices spoken. Give a3 five scored choices
+      and a4 five spoken cues. In a5 use three unscored practice rows in the declared order: ask and compare with the question
+      recording, answer and compare with the reply, then switch roles and say both turns on the final guided row. Give a6
+      four scored audio choices. Do not assign reading or writing before the first letter. Offer the recorded model for self-check.'
+    D9: Give a situation or an unlabelled clip the learner must interpret. Keep the answer out of the cue. Replace the old
+      farewell reply with a model already heard.
+  lineage:
+    /activities/0:
+      disposition: new
+      fixes:
+      - D1
+      - D3
+      sources: []
+    /activities/0/examples/0:
+      disposition: new
+      fixes:
+      - D3
+      sources: []
+    /activities/0/examples/1:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /activities/1:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/1/items/0:
+      disposition: replaced
+      fixes:
+      - D4
+      - D9
+      - D11
+      sources:
+      - id: P1-L1-B4
+        lines:
+        - 248
+        - 253
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/2:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /activities/2/items/0:
+      disposition: adapted
+      fixes:
+      - D9
+      sources:
+      - id: P1-L1-B5
+        lines:
+        - 388
+        - 396
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/2/items/1:
+      disposition: adapted
+      fixes:
+      - D5
+      - D9
+      sources:
+      - id: P1-L1-B6
+        lines:
+        - 397
+        - 405
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/2/items/2:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /activities/2/items/3:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /activities/2/items/4:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /activities/3:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /activities/3/examples/0:
+      disposition: adapted
+      fixes:
+      - D3
+      - D6
+      sources:
+      - id: P1-L1-B7
+        lines:
+        - 242
+        - 247
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/3/examples/1:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /activities/3/examples/2:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /activities/3/examples/3:
+      disposition: new
+      fixes:
+      - D4
+      - D6
+      sources: []
+    /activities/3/examples/4:
+      disposition: new
+      fixes:
+      - D5
+      - D6
+      sources: []
+    /activities/4:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /activities/4/examples/0:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /activities/4/examples/1:
+      disposition: replaced
+      fixes:
+      - D4
+      - D6
+      sources:
+      - id: P1-L1-B8
+        lines:
+        - 248
+        - 253
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/4/examples/2:
+      disposition: replaced
+      fixes:
+      - D6
+      - D9
+      - D11
+      sources:
+      - id: P1-L1-B9
+        lines:
+        - 266
+        - 271
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/5:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /activities/5/items/0:
+      disposition: adapted
+      fixes:
+      - D6
+      - D9
+      sources:
+      - id: P1-L1-B10
+        lines:
+        - 352
+        - 360
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/5/items/1:
+      disposition: adapted
+      fixes:
+      - D5
+      - D6
+      - D9
+      sources:
+      - id: P1-L1-B11
+        lines:
+        - 397
+        - 405
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/5/items/2:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /activities/5/items/3:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /steps/0/blocks/0:
+      disposition: adapted
+      fixes:
+      - D1
+      - D3
+      - D10
+      sources:
+      - id: P1-L1-B1
+        lines:
+        - 52
+        - 62
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/0/blocks/1:
+      disposition: adapted
+      fixes:
+      - D1
+      - D3
+      - D11
+      sources:
+      - id: P1-L1-B1
+        lines:
+        - 52
+        - 62
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/0/blocks/2:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/1/blocks/0:
+      disposition: adapted
+      fixes:
+      - D4
+      - D5
+      - D10
+      sources:
+      - id: P1-L1-B3
+        lines:
+        - 247
+        - 265
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/1/blocks/1:
+      disposition: adapted
+      fixes:
+      - D4
+      sources:
+      - id: P1-L1-B2
+        lines:
+        - 221
+        - 236
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+      - id: P1-L1-B3
+        lines:
+        - 247
+        - 265
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/1/blocks/2:
+      disposition: replaced
+      fixes:
+      - D4
+      - D10
+      sources:
+      - id: P1-L1-B3
+        lines:
+        - 247
+        - 265
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/1/blocks/3:
+      disposition: adapted
+      fixes:
+      - D4
+      - D6
+      - D11
+      sources:
+      - id: P1-L1-B3
+        lines:
+        - 247
+        - 265
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/1/blocks/4:
+      disposition: adapted
+      fixes:
+      - D5
+      - D10
+      sources:
+      - id: P1-L1-B2
+        lines:
+        - 221
+        - 236
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/1/blocks/5:
+      disposition: new
+      fixes:
+      - D4
+      - D5
+      - D9
+      sources: []
+    /steps/1/blocks/6:
+      disposition: new
+      fixes: []
+      sources: []
+  selection:
+    path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-1.adapt.json
+    sha256: a6f9cebe5108edf733573119f92f02e567b27ece4b6acf3d70fb63e650df848a
+lesson:
+  level: a1
+  n: 1
+  slug: sounds-letters-and-hello
+provenance_schema: 1
+spans:
+- activity: null
+  block: video_lead_0
+  end: 57
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Play the recording. Picture a friend waving at your door.
+- activity: null
+  block: 1
+  end: 59
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: You just heard “Hi!” Wave back and echo the whole greeting.
+- activity: null
+  block: video_lead_0
+  end: 69
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Two friends have just greeted each other. Listen to the first friend.
+- activity: null
+  block: 1
+  end: 36
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: The first friend asks “How are you?”
+- activity: null
+  block: video_lead_2
+  end: 35
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Listen to the other friend’s reply.
+- activity: null
+  block: 3
+  end: 160
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: The reply means “Very well.” Replay the question and echo it. Then play the question again, give the whole reply aloud,
+    and compare it with the reply recording.
+- activity: null
+  block: video_lead_4
+  end: 91
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Now picture yourself leaving a shop after talking with the shopkeeper. Play this recording.
+- activity: null
+  block: 5
+  end: 280
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: That was a polite goodbye. If you use it right after a friend asks how you are, it closes the conversation and leaves
+    the question unanswered. Replay the question and follow it with the friend’s reply recording. Then play the question once
+    more and give that reply aloud yourself.
+- activity: a1
+  block: instruction
+  end: 63
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Keep the friend at the door in mind. Try these two turns aloud.
+- activity: a1
+  block: prompt
+  end: 66
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Can you say the greeting on your own? Replay the model to compare.
+- activity: a1
+  block: opt_0
+  end: 43
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Replay the greeting. Wave and echo it back.
+- activity: a1
+  block: opt_1
+  end: 89
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Pause. Imagine your friend waving again. Greet them this time without replaying the clip.
+- activity: a2
+  block: instruction
+  end: 46
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Play each clip, then choose the one that fits.
+- activity: a2
+  block: prompt
+  end: 72
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: A friend has just asked how you are. You’re doing well. What do you say?
+- activity: a2
+  block: opt_0
+  end: 6
+  is_key: false
+  item: 0
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-105
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Clip 1
+- activity: a2
+  block: opt_1
+  end: 6
+  is_key: true
+  item: 0
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-136
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Clip 2
+- activity: a2
+  block: opt_2
+  end: 6
+  is_key: false
+  item: 0
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-120
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Clip 3
+- activity: a2
+  block: explanation
+  end: 81
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Your friend has finished asking, so it’s your turn to tell them how you’re doing.
+- activity: a2
+  block: option_why_0
+  end: 67
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: This greeting opens a conversation, and yours is already under way.
+- activity: a2
+  block: option_why_1
+  end: 57
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: This reply tells your friend that you’re doing very well.
+- activity: a2
+  block: option_why_2
+  end: 85
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: This polite goodbye closes a conversation while your friend is waiting for an answer.
+- activity: a3
+  block: instruction
+  end: 64
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Play the clips for each situation and choose what you would say.
+- activity: a3
+  block: prompt
+  end: 94
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: You’ve already said hello to a friend and want to find out how they’re doing. Which clip fits?
+- activity: a3
+  block: opt_0
+  end: 6
+  is_key: false
+  item: 0
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-136
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a3
+  block: opt_1
+  end: 6
+  is_key: false
+  item: 0
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-120
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a3
+  block: opt_2
+  end: 6
+  is_key: true
+  item: 0
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-135
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a3
+  block: explanation
+  end: 57
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: You ask first and then give your friend a turn to answer.
+- activity: a3
+  block: option_why_0
+  end: 82
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This reply describes how you’re doing and gives your friend no question to answer.
+- activity: a3
+  block: option_why_1
+  end: 72
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This polite goodbye ends the exchange just as you want to keep it going.
+- activity: a3
+  block: option_why_2
+  end: 64
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This question invites your friend to tell you how they’re doing.
+- activity: a3
+  block: prompt
+  end: 71
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Your call with a teacher is ending. What do you say before you hang up?
+- activity: a3
+  block: opt_0
+  end: 6
+  is_key: true
+  item: 1
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-120
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a3
+  block: opt_1
+  end: 6
+  is_key: false
+  item: 1
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-135
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a3
+  block: opt_2
+  end: 6
+  is_key: false
+  item: 1
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-105
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a3
+  block: explanation
+  end: 74
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: The conversation is over, and you have one turn left to close it politely.
+- activity: a3
+  block: option_why_0
+  end: 55
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This polite goodbye fits the moment before you hang up.
+- activity: a3
+  block: option_why_1
+  end: 68
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This friendly question invites another turn when the call is ending.
+- activity: a3
+  block: option_why_2
+  end: 69
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This informal greeting opens a conversation, and your call is ending.
+- activity: a3
+  block: prompt
+  end: 67
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: A friend has just walked in and spotted you. What do you say first?
+- activity: a3
+  block: opt_0
+  end: 6
+  is_key: false
+  item: 2
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-136
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a3
+  block: opt_1
+  end: 6
+  is_key: true
+  item: 2
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-105
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a3
+  block: opt_2
+  end: 6
+  is_key: false
+  item: 2
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-135
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a3
+  block: explanation
+  end: 56
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Your first turn acknowledges your friend as they arrive.
+- activity: a3
+  block: option_why_0
+  end: 66
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This reply tells someone how you’re doing before anyone has asked.
+- activity: a3
+  block: option_why_1
+  end: 58
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This friendly greeting fits the moment you see each other.
+- activity: a3
+  block: option_why_2
+  end: 71
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This question checks how your friend is doing once you’ve greeted them.
+- activity: a3
+  block: prompt
+  end: 84
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Your friend has asked how you are. You’ve had a good day. Which clip fits your turn?
+- activity: a3
+  block: opt_0
+  end: 6
+  is_key: false
+  item: 3
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-135
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a3
+  block: opt_1
+  end: 6
+  is_key: false
+  item: 3
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-120
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a3
+  block: opt_2
+  end: 6
+  is_key: true
+  item: 3
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-136
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a3
+  block: explanation
+  end: 64
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: The question passes the turn to you to say how things are going.
+- activity: a3
+  block: option_why_0
+  end: 79
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This question asks about your friend while they’re waiting to hear how you are.
+- activity: a3
+  block: option_why_1
+  end: 75
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This polite goodbye would close the exchange without answering your friend.
+- activity: a3
+  block: option_why_2
+  end: 52
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This reply tells your friend you’re doing very well.
+- activity: a3
+  block: prompt
+  end: 95
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: You’ve finished talking with a shopkeeper and are about to step outside. What fits this moment?
+- activity: a3
+  block: opt_0
+  end: 6
+  is_key: false
+  item: 4
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-105
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a3
+  block: opt_1
+  end: 6
+  is_key: true
+  item: 4
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-120
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a3
+  block: opt_2
+  end: 6
+  is_key: false
+  item: 4
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-135
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a3
+  block: explanation
+  end: 63
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: You’re leaving, so your last turn closes the exchange politely.
+- activity: a3
+  block: option_why_0
+  end: 66
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This friendly greeting fits an arrival, and you’re about to leave.
+- activity: a3
+  block: option_why_1
+  end: 67
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This polite goodbye closes your conversation as you leave the shop.
+- activity: a3
+  block: option_why_2
+  end: 71
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This friendly question invites a longer exchange as you’re heading out.
+- activity: a4
+  block: instruction
+  end: 145
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Say a line aloud for each situation. For cue four, you can say both turns. If you use a recorder, record those same
+    two turns and play them back.
+- activity: a4
+  block: prompt
+  end: 118
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Open the Lesson tab and replay the four models. Compare your greeting, question, reply and closing with what you hear.
+- activity: a4
+  block: opt_0
+  end: 72
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: A friend waves as they join you outside. Say something as you wave back.
+- activity: a4
+  block: opt_1
+  end: 77
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: You’ve greeted your friend. Take the next turn to find out how they’re doing.
+- activity: a4
+  block: opt_2
+  end: 83
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Your friend has just asked about you, and you’re having a good day. Take your turn.
+- activity: a4
+  block: opt_3
+  end: 88
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Swap roles. As your friend, ask the same question. Switch voices and answer it yourself.
+- activity: a4
+  block: opt_4
+  end: 84
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: The shopkeeper hands you your bag, and you turn to leave. Say a polite closing line.
+- activity: a5
+  block: instruction
+  end: 241
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Say each turn before you check it. On row one, ask how your friend is, then tap Check and play the question. On row
+    two, give a positive reply aloud, then tap Check and play the reply. On row three, swap roles and say both turns from
+    memory.
+- activity: a5
+  block: prompt
+  end: 74
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Can you go straight from the question to the reply when you switch voices?
+- activity: a5
+  block: opt_0
+  end: 51
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Replay the question and ask it once more in one go.
+- activity: a5
+  block: opt_1
+  end: 55
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Hear the reply and try saying the whole line in one go.
+- activity: a5
+  block: opt_2
+  end: 81
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Take your friend’s part for the question, then switch voices and give your reply.
+- activity: a6
+  block: instruction
+  end: 78
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Play the choices for each situation. Choose the clip that fits your next turn.
+- activity: a6
+  block: prompt
+  end: 92
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: A friend sits next to you at a club meeting. You haven’t spoken yet. What’s your first line?
+- activity: a6
+  block: opt_0
+  end: 6
+  is_key: false
+  item: 0
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-120
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a6
+  block: opt_1
+  end: 6
+  is_key: true
+  item: 0
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-105
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a6
+  block: opt_2
+  end: 6
+  is_key: false
+  item: 0
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-136
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a6
+  block: explanation
+  end: 53
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: It’s your turn to greet your friend as they sit down.
+- activity: a6
+  block: option_why_0
+  end: 69
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This polite goodbye closes a conversation as your friend is arriving.
+- activity: a6
+  block: option_why_1
+  end: 50
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This greeting opens the exchange with your friend.
+- activity: a6
+  block: option_why_2
+  end: 67
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This reply tells your friend how you’re doing before they’ve asked.
+- activity: a6
+  block: prompt
+  end: 83
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Someone at a counter has finished helping you, and you’re leaving. What do you say?
+- activity: a6
+  block: opt_0
+  end: 6
+  is_key: false
+  item: 1
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-135
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a6
+  block: opt_1
+  end: 6
+  is_key: false
+  item: 1
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-136
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a6
+  block: opt_2
+  end: 6
+  is_key: true
+  item: 1
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-120
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a6
+  block: explanation
+  end: 66
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: You have the final turn, so use it to close the exchange politely.
+- activity: a6
+  block: option_why_0
+  end: 69
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This friendly question asks for another turn when you’re ready to go.
+- activity: a6
+  block: option_why_1
+  end: 84
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This reply describes how you’re doing, which the person at the counter hasn’t asked.
+- activity: a6
+  block: option_why_2
+  end: 55
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This polite goodbye fits your last turn at the counter.
+- activity: a6
+  block: prompt
+  end: 92
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: You’ve greeted a friend at the bus stop and want to hear how they’re doing. What comes next?
+- activity: a6
+  block: opt_0
+  end: 6
+  is_key: true
+  item: 2
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-135
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a6
+  block: opt_1
+  end: 6
+  is_key: false
+  item: 2
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-120
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a6
+  block: opt_2
+  end: 6
+  is_key: false
+  item: 2
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-105
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a6
+  block: explanation
+  end: 72
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: You take the next turn to ask, and your friend gets the turn after that.
+- activity: a6
+  block: option_why_0
+  end: 76
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This question hands the conversation back to your friend so they can answer.
+- activity: a6
+  block: option_why_1
+  end: 95
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This polite goodbye would end the exchange before your friend could tell you how they’re doing.
+- activity: a6
+  block: option_why_2
+  end: 57
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This greeting would repeat the turn you’ve already taken.
+- activity: a6
+  block: prompt
+  end: 84
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: A friend has just asked how you are. Things are going well for you. What comes next?
+- activity: a6
+  block: opt_0
+  end: 6
+  is_key: false
+  item: 3
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-120
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 1
+- activity: a6
+  block: opt_1
+  end: 6
+  is_key: true
+  item: 3
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-136
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 2
+- activity: a6
+  block: opt_2
+  end: 6
+  is_key: false
+  item: 3
+  option_origin: record_derived
+  record_kind: video
+  record_side: null
+  ref: V-135
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Clip 3
+- activity: a6
+  block: explanation
+  end: 76
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Your friend has finished asking. Your next turn tells them how you’re doing.
+- activity: a6
+  block: option_why_0
+  end: 86
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This polite goodbye ends the conversation while your friend is waiting for your reply.
+- activity: a6
+  block: option_why_1
+  end: 52
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This reply tells your friend you’re doing very well.
+- activity: a6
+  block: option_why_2
+  end: 80
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This question would ask about your friend before you’ve answered their question.
+- activity: null
+  block: audio_V-105
+  end: 2
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-105
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: Hi
+- activity: null
+  block: audio_V-135
+  end: 12
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-135
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: How are you?
+- activity: null
+  block: audio_V-136
+  end: 9
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-136
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: Very well
+- activity: null
+  block: audio_V-120
+  end: 7
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-120
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: Goodbye
+- activity: null
+  block: res_T-106
+  end: 49
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: resource
+  record_side: null
+  ref: T-106
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Avramenko, «Ukrainska mova», grade 8, 2025, p. 80
+- activity: null
+  block: res_T-116
+  end: 50
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: resource
+  record_side: null
+  ref: T-116
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Litvinova, «Ukrainska mova», grade 6, 2023, p. 221
+- activity: null
+  block: res_T-117
+  end: 45
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: resource
+  record_side: null
+  ref: T-117
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Bilenko, «Tekhnolohii», grade 6, 2023, p. 239
+- activity: null
+  block: res_V-105
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-105
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: № 1
+- activity: null
+  block: res_V-135
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-135
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: № 2
+- activity: null
+  block: res_V-136
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-136
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: № 3
+- activity: null
+  block: res_V-120
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-120
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: № 4

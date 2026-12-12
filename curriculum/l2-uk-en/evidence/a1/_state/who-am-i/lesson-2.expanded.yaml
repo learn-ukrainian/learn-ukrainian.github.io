@@ -1,0 +1,511 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 2
+  slug: who-am-i
+units:
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'The heading '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Ім’я
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' means “first name.” Find the name on the first badge. Then point to the empty space on the second badge. The last
+    row supplies the name for Card 1 in Activities.'
+- activity: null
+  block: table_1_0_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Badge
+- activity: null
+  block: table_1_0_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Ім’я
+- activity: null
+  block: table_1_1_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Filled badge
+- activity: null
+  block: table_1_1_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Марія
+- activity: null
+  block: table_1_2_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Empty badge
+- activity: null
+  block: table_1_2_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ________
+- activity: null
+  block: table_1_3_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Practice card first name
+- activity: null
+  block: table_1_3_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Панас
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Portrait card showing the person whose badge says '
+- activity: null
+  block: video_lead_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Марія
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '. Ask '
+- activity: null
+  block: video_lead_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Хто це?
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' “Who is this?” Play the exact question, then read the written reply '
+- activity: null
+  block: video_lead_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це Марія.
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' “This is Mariia.”'
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'On a different card, the pictured woman is the speaker’s mother. Read '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це мама.
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' “This is Mom.” On the next card the man is the speaker’s father. Read '
+- activity: null
+  block: 3
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це тато.
+- activity: null
+  block: 3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' “This is Dad.”'
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Mariia is now standing beside Ivan. Ivan introduces her to an adult in the room. He says the same line, '
+- activity: null
+  block: 4
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це Марія.
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' “This is Mariia.”'
+- activity: null
+  block: dialogue_0
+  item: null
+  role: dialogue_line
+  step: s1
+  tab: urok
+  text: Хто це?
+- activity: null
+  block: dialogue_1
+  item: null
+  role: dialogue_line
+  step: s1
+  tab: urok
+  text: Це Ніна.
+- activity: null
+  block: dialogue_translation_0
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: Who is this?
+- activity: null
+  block: dialogue_translation_1
+  item: null
+  role: vesum_exempt
+  step: s1
+  tab: urok
+  text: This is Nina.
+- activity: null
+  block: table_6_0_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Situation
+- activity: null
+  block: table_6_0_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Question to use
+- activity: null
+  block: table_6_0_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: What it asks
+- activity: null
+  block: table_6_1_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Ask someone to identify a person on a portrait card
+- activity: null
+  block: table_6_1_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Хто це?
+- activity: null
+  block: table_6_1_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Who is this person?
+- activity: null
+  block: table_6_2_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Ask a classmate directly
+- activity: null
+  block: table_6_2_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Як тебе звати?
+- activity: null
+  block: table_6_2_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: What is your name?
+- activity: null
+  block: table_6_3_0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Ask an unfamiliar adult directly
+- activity: null
+  block: table_6_3_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Як вас звати?
+- activity: null
+  block: table_6_3_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: What is your name?
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'In a direct name exchange you can start your reply with '
+- activity: null
+  block: 7
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Мене звати
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (“My name is”). Put your own first name after those words. For the portrait, answer with the name on the card instead.
+    You can open Introducing yourself (episode 3) under Videos for optional listening.'
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: urok
+  text: Practise aloud with the printed portrait card above. For row 1, say the question and compare it with the recording.
+    For row 2, read the printed reply. For row 3, read the same line as an introduction when Mariia is present. Use Check
+    on the matching row to compare each line.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: The same short line works for the portrait card and for the person standing beside you.
+- activity: a1
+  block: opt_0
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Хто це?
+- activity: a1
+  block: opt_1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це Марія.
+- activity: a1
+  block: opt_2
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це Марія.
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Match each whole printed question to the situation. Decide whether you are asking about somebody else or asking the
+    listener for their own name.
+- activity: a2
+  block: pair_why_0
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: You ask the classmate about the other person in the portrait.
+- activity: a2
+  block: pair_why_1
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: You are speaking directly to a peer and want their name.
+- activity: a2
+  block: pair_why_2
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: You are speaking directly to an adult you do not know.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Complete both cards in ordinary Ukrainian spelling. On the first card, copy the supplied first name into the badge
+    and write a separate line introducing that person. On the second card, write a caption for the pictured parent. Use Check
+    on each row to compare once you have written both cards.
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: 'Card 1, name badge. Look up the first name on the practice card in the Lesson tab. Copy it into the field headed '
+- activity: a3
+  block: prompt
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Ім’я
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: .
+- activity: a3
+  block: answer
+  item: 0
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Панас
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: The heading asks for the first name shown on the card.
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Card 1, introduction. The classmate named on the same practice card is beside you. Write the whole line to introduce
+    the classmate.
+- activity: a3
+  block: answer
+  item: 1
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Це Панас.
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Use the whole pointing line with the supplied first name.
+- activity: a3
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Card 2, portrait. The man in the photo is your father. Write the whole caption to identify him.
+- activity: a3
+  block: answer
+  item: 2
+  role: item_answer
+  step: null
+  tab: vpravy
+  text: Це тато.
+- activity: a3
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: Use the identification line and the familiar word for Dad.
+- activity: null
+  block: core_W-162
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: хто
+- activity: null
+  block: core_W-190
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: ім'я
+- activity: null
+  block: res_T-205
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Авраменко, «Українська мова», 6 клас, 2023, с. 8
+- activity: null
+  block: res_V-251
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Introducing yourself (episode 3)
+- activity: null
+  block: res_V-254
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: хто (who), це (this)

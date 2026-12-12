@@ -1,0 +1,169 @@
+---
+title: "Read spring and family labels"
+description: ""
+sidebar:
+  order: 2
+  label: "02. Read spring and family labels"
+pipeline: v7
+build_status: draft
+evidence:
+  lesson_entry_sha256: "ab142c3f3cc9a781a9538d2f69d2dadf5116f23c14e4f9d5d25ef762f7448ec3"
+immersion: "a1-m01-03"
+job: "Blend three new sounds into spring and family labels."
+prev: "/a1/reading-ukrainian/1/"
+next: "/a1/reading-ukrainian/3/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+Play the family label and tap once as you hear it.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-son.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+Read син (son) in one beat. Run the first sound into the middle vowel, then finish with the last sound.
+
+Listen to the letter name in each of the next three clips. Then echo the first sound of the example word. That is the sound to try when you see the letter in these labels.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/letter-e.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/letter-n.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/letter-s.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+In весна́ (spring), е comes after the first letter. The next two letters, с and н, lead into the final vowel. In сестра́ (sister), find е between two copies of с.
+
+<Observe client:only='react' examples={JSON.parse(`["Е е", "Н н", "С с"]`)} prompt={"Can you point to both shapes when you hear the example again?"} instruction={"Play the three letter clips from top to bottom. After each clip, say the sound that starts its example word, then trace the matching capital and small shapes with your finger."} />
+
+Play the whole label once and listen for two beats.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-spring.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-spring/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+In весна́, start by joining the sounds for в and е. For the next beat, slide from с into н and then а. Keep the two consonant sounds together without adding a vowel between them. Say both beats as one word, then replay the model and try it aloud again.
+
+Play the model for син. Echo it in one beat.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-son.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+Play the model for сестра́. Track the first three letters with your finger as you listen.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-sister.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+Play the model for рука́. Follow the letters with your finger, then say the whole word.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-hand.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-body/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+Play the model for ка́ва. Find the two matching vowel letters, then say the word.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-coffee.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-drinks/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+<Observe client:only='react' examples={JSON.parse(`["весна́", "син"]`)} prompt={"Can you cover the print, listen once more, and write the letters in the order you hear their sounds?"} instruction={"Read each label aloud. Cover the model, try the word again, then uncover it and read along with its recording."} />
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+<VocabCard client:only="react" words={JSON.parse(`[{"word":"весна́","translation":"spring","pos":"noun","forms":["весна́"],"atlas_href":"/lexicon/весна/"},{"word":"син","translation":"son","pos":"noun","forms":["син"],"atlas_href":"/lexicon/син/"},{"word":"сестра́","translation":"sister","pos":"noun","forms":["сестра́"],"atlas_href":"/lexicon/сестра/"}]`)} />
+
+<FlashcardDeck client:only="react" cards={JSON.parse(`[{"front":"весна́","back":"spring"},{"front":"син","back":"son"},{"front":"сестра́","back":"sister"}]`)} />
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which capital letter does the recording model?", "options": [{"text": "Е", "correct": false}, {"text": "Н", "correct": false}, {"text": "С", "correct": true}], "explanation": "Replay the example and listen for the hiss at its start.", "kind": "listening", "option_why": ["The three-bar capital represents the vowel, while this clip begins its example with a hiss.", "The capital with a crossbar represents the nasal sound, while this example opens with a hiss.", "The open curve represents the hissing sound at the start of this example."], "host": {"kind": "video", "ref": "V-455", "url": "/audio/a1/reading-ukrainian/letter-s.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["The three-bar capital represents the vowel, while this clip begins its example with a hiss.", "The capital with a crossbar represents the nasal sound, while this example opens with a hiss.", "The open curve represents the hissing sound at the start of this example."]}, {"question": "Which capital letter does the recording model?", "options": [{"text": "Е", "correct": true}, {"text": "Н", "correct": false}, {"text": "С", "correct": false}], "explanation": "Replay the example and listen for the vowel right at the start.", "kind": "listening", "option_why": ["The three-bar capital represents the vowel you hear first in the example.", "The capital with a crossbar represents the nasal sound, while the example here starts with a vowel.", "The open curve represents the hissing sound, while the example here starts with a vowel."], "host": {"kind": "video", "ref": "V-453", "url": "/audio/a1/reading-ukrainian/letter-e.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["The three-bar capital represents the vowel you hear first in the example.", "The capital with a crossbar represents the nasal sound, while the example here starts with a vowel.", "The open curve represents the hissing sound, while the example here starts with a vowel."]}, {"question": "Which capital letter does the recording model?", "options": [{"text": "Е", "correct": false}, {"text": "Н", "correct": true}, {"text": "С", "correct": false}], "explanation": "Replay the example and listen for the nasal sound at the start.", "kind": "listening", "option_why": ["The three-bar capital represents the vowel, while this example starts with the nasal sound.", "The capital with a crossbar represents the nasal sound at the start of this example.", "The open curve represents the hissing sound, while this clip opens its example with the nasal sound."], "host": {"kind": "video", "ref": "V-454", "url": "/audio/a1/reading-ukrainian/letter-n.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["The three-bar capital represents the vowel, while this example starts with the nasal sound.", "The capital with a crossbar represents the nasal sound at the start of this example.", "The open curve represents the hissing sound, while this clip opens its example with the nasal sound."]}, {"question": "Which small letter does the recording model?", "options": [{"text": "е", "correct": false}, {"text": "н", "correct": true}, {"text": "с", "correct": false}], "explanation": "Replay the example and listen for the nasal sound at the start.", "kind": "listening", "option_why": ["The small curve with an inner bar represents the vowel, while this example starts with the nasal sound.", "The small letter with two uprights joined by a bar represents the nasal sound you hear first in the example.", "The small open curve represents the hissing sound, while this example starts with the nasal sound."], "host": {"kind": "video", "ref": "V-454", "url": "/audio/a1/reading-ukrainian/letter-n.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["The small curve with an inner bar represents the vowel, while this example starts with the nasal sound.", "The small letter with two uprights joined by a bar represents the nasal sound you hear first in the example.", "The small open curve represents the hissing sound, while this example starts with the nasal sound."]}, {"question": "Which small letter does the recording model?", "options": [{"text": "е", "correct": true}, {"text": "н", "correct": false}, {"text": "с", "correct": false}], "explanation": "Replay the example and listen for the vowel right at the start.", "kind": "listening", "option_why": ["The small curve with an inner bar represents the vowel at the start of this example.", "The small letter with two uprights joined by a bar represents the nasal sound, while this example starts with a vowel.", "The small open curve represents the hissing sound, while this example starts with a vowel."], "host": {"kind": "video", "ref": "V-453", "url": "/audio/a1/reading-ukrainian/letter-e.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}, "options_from": "letters", "optionWhy": ["The small curve with an inner bar represents the vowel at the start of this example.", "The small letter with two uprights joined by a bar represents the nasal sound, while this example starts with a vowel.", "The small open curve represents the hissing sound, while this example starts with a vowel."]}]`)} instruction={"Play the recording before you choose. Listen for the letter name and the sound at the start of its example word."} />
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "A calendar display has an empty label between the winter and summer panels. Which label goes there?", "options": [{"text": "весна́", "correct": true}, {"text": "сестра́", "correct": false}, {"text": "ка́ва", "correct": false}], "explanation": "The label for that season begins with в. Read it in two beats.", "kind": "vocabulary", "option_why": ["This label belongs on the calendar panel between winter and summer.", "This label belongs beside a girl or woman in relation to her sibling.", "This label belongs on the coffee shop order slip for the brewed drink."], "options_from": "words", "optionWhy": ["This label belongs on the calendar panel between winter and summer.", "This label belongs beside a girl or woman in relation to her sibling.", "This label belongs on the coffee shop order slip for the brewed drink."]}, {"question": "A father points to his boy in a family album. Which label goes under the boy’s photo?", "options": [{"text": "рука́", "correct": false}, {"text": "син", "correct": true}, {"text": "весна́", "correct": false}], "explanation": "Look for the three-letter label with и in the middle and read it in one beat.", "kind": "vocabulary", "option_why": ["This label belongs beside the palm and fingers in a drawing.", "This label identifies the boy by his relationship to his father.", "This label belongs on a season panel in the calendar."], "options_from": "words", "optionWhy": ["This label belongs beside the palm and fingers in a drawing.", "This label identifies the boy by his relationship to his father.", "This label belongs on a season panel in the calendar."]}, {"question": "A girl and her brother stand together in a photo. Which label shows who the girl is to her brother?", "options": [{"text": "ка́ва", "correct": false}, {"text": "син", "correct": false}, {"text": "сестра́", "correct": true}], "explanation": "Look for the label that has с in both the first and third positions.", "kind": "vocabulary", "option_why": ["This label belongs on a coffee shop order slip for a drink.", "This label would identify a boy in relation to a parent.", "This label identifies the girl by her relationship to her brother."], "options_from": "words", "optionWhy": ["This label belongs on a coffee shop order slip for a drink.", "This label would identify a boy in relation to a parent.", "This label identifies the girl by her relationship to her brother."]}, {"question": "In a drawing of a person, an arrow points to the palm and fingers. Which label belongs at the arrow?", "options": [{"text": "рука́", "correct": true}, {"text": "весна́", "correct": false}, {"text": "сестра́", "correct": false}], "explanation": "The label starts with р and follows it with у.", "kind": "vocabulary", "option_why": ["This label names the part of the body shown by the arrow.", "This label names a season on a calendar.", "This label identifies a person by her relationship to a sibling."], "options_from": "words", "optionWhy": ["This label names the part of the body shown by the arrow.", "This label names a season on a calendar.", "This label identifies a person by her relationship to a sibling."]}, {"question": "At a coffee shop, the barista sets down a cup of the drink made from roasted beans. Which label belongs on the order slip?", "options": [{"text": "син", "correct": false}, {"text": "ка́ва", "correct": true}, {"text": "рука́", "correct": false}], "explanation": "The label starts with к and has а in both beats.", "kind": "vocabulary", "option_why": ["This label belongs under a boy’s photo in relation to his parents.", "This label identifies the drink the barista has just served.", "This label belongs next to the palm and fingers in a drawing."], "options_from": "words", "optionWhy": ["This label belongs under a boy’s photo in relation to his parents.", "This label identifies the drink the barista has just served.", "This label belongs next to the palm and fingers in a drawing."]}]`)} instruction={"Read each choice aloud and pick the label that fits the scene."} />
+
+<Observe client:only='react' examples={JSON.parse(`["С с", "Е е", "Н н", "весна́", "син"]`)} prompt={"Which letter would you rewrite if your line differs from the model?"} instruction={"For rows 1–3, play each clip and write the capital and the small form in your notebook. For rows 4 and 5, cover the lesson print and write the two worked labels in the order you read them. Select Check after each attempt, compare your writing with the model, then read back what you wrote."} practice={JSON.parse(`[{"audio": {"src": "/audio/a1/reading-ukrainian/letter-s.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/letter-e.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/letter-n.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {}, {}]`)} />
+
+<Observe client:only='react' examples={JSON.parse(`["с", "е", "н", "весна́", "син"]`)} prompt={"Which sound would you try again after listening to the model?"} instruction={"For rows 1–3, play each clip and echo the sound at the start of its example. For rows 4 and 5, play each clip and say the whole word. You can record your voice on your device. Replay the clip and compare it with your own attempt before you select Check."} practice={JSON.parse(`[{"audio": {"src": "/audio/a1/reading-ukrainian/letter-s.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/letter-e.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/letter-n.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/word-spring.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-spring/"}}}, {"audio": {"src": "/audio/a1/reading-ukrainian/word-son.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-essential/"}}}]`)} />
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 90**
+
+**🎧 Audio:**
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-spring.mp3"}>весна́ (spring)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-spring/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/letter-e.mp3"}>Е е</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-coffee.mp3"}>ка́ва (coffee)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-drinks/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/letter-n.mp3"}>Н н</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-hand.mp3"}>рука́ (hand)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-body/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/letter-s.mp3"}>С с</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-sister.mp3"}>сестра́ (sister)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-son.mp3"}>син (son)</a> — <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />

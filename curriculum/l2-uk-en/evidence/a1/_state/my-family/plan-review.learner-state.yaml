@@ -76,173 +76,215 @@ learner_state:
   core_ids:
     W-074:
       lesson: 1
-      position: 2
+      position: 1
     W-076:
       lesson: 2
-      position: 2
-    W-091:
-      lesson: 1
       position: 3
-    W-093:
-      lesson: 1
-      position: 3
-    W-096:
+    W-081:
       lesson: 2
-      position: 2
+      position: 1
+    W-101:
+      lesson: 3
+      position: 1
+    W-121:
+      lesson: 1
+      position: 3
+    W-126:
+      lesson: 1
+      position: 3
+    W-139:
+      lesson: 3
+      position: 3
+    W-162:
+      lesson: 2
+      position: 5
+    W-177:
+      lesson: 2
+      position: 3
+    W-183:
+      lesson: 4
+      position: 5
+    W-190:
+      lesson: 2
+      position: 5
     W-195:
-      lesson: 3
-      position: 3
-    W-196:
-      lesson: 3
-      position: 3
-    W-200:
-      lesson: 2
-      position: 2
-    W-220:
-      lesson: 2
-      position: 2
+      lesson: 4
+      position: 5
+    W-203:
+      lesson: 4
+      position: 1
     W-226:
-      lesson: 2
-      position: 3
-    W-227:
-      lesson: 2
-      position: 3
-    W-236:
       lesson: 3
-      position: 2
-    W-237:
-      lesson: 2
-      position: 2
+      position: 5
+    W-227:
+      lesson: 3
+      position: 5
+    W-243:
+      lesson: 3
+      position: 5
+    W-244:
+      lesson: 3
+      position: 5
     W-245:
-      lesson: 1
-      position: 3
+      lesson: 3
+      position: 5
     W-246:
-      lesson: 1
+      lesson: 3
+      position: 5
+    W-283:
+      lesson: 3
       position: 3
+    W-286:
+      lesson: 5
+      position: 2
     W-287:
       lesson: 5
-      position: 2
+      position: 1
     W-288:
       lesson: 5
-      position: 2
+      position: 1
     W-289:
       lesson: 5
-      position: 2
+      position: 1
     W-290:
-      lesson: 5
-      position: 2
-    W-291:
-      lesson: 4
-      position: 2
-    W-292:
-      lesson: 4
-      position: 2
-    W-293:
-      lesson: 4
-      position: 2
-    W-294:
-      lesson: 3
-      position: 2
-    W-295:
-      lesson: 3
-      position: 2
+      lesson: 1
+      position: 1
     W-296:
-      lesson: 2
-      position: 3
+      lesson: 5
+      position: 1
     W-298:
-      lesson: 2
-      position: 3
-    W-312:
+      lesson: 5
+      position: 1
+    W-323:
       lesson: 3
-      position: 3
-  cumulative_core_count: 27
-  grammar_ids:
-    G-a1-012:
+      position: 1
+    W-326:
       lesson: 1
-      position: 2
-    G-a1-013:
-      lesson: 2
-      position: 2
-    G-a1-014:
-      lesson: 4
-      position: 2
-    G-a1-016:
-      lesson: 2
-      position: 3
-    G-a1-017:
-      lesson: 3
-      position: 3
-    G-a1-018:
-      lesson: 4
-      position: 3
-    G-a1-031:
+      position: 1
+    W-327:
       lesson: 1
-      position: 3
+      position: 1
+    W-328:
+      lesson: 4
+      position: 5
+    W-329:
+      lesson: 1
+      position: 5
+  cumulative_core_count: 32
+  grammar_ids: {}
   lesson_n: 1
   letters:
     А:
-      lesson: 1
-      position: 2
-    І:
-      lesson: 1
-      position: 2
-    Я:
-      lesson: 1
-      position: 2
+      lesson: 2
+      position: 1
     М:
+      lesson: 2
+      position: 1
+    О:
+      lesson: 2
+      position: 1
+    Т:
+      lesson: 3
+      position: 1
+    К:
+      lesson: 3
+      position: 1
+    Л:
+      lesson: 3
+      position: 1
+    И:
+      lesson: 4
+      position: 1
+    І:
+      lesson: 4
+      position: 1
+    П:
+      lesson: 4
+      position: 1
+    У:
+      lesson: 1
+      position: 2
+    Р:
+      lesson: 1
+      position: 2
+    В:
       lesson: 1
       position: 2
     Е:
       lesson: 2
       position: 2
-    И:
-      lesson: 2
-      position: 2
-    О:
-      lesson: 2
-      position: 2
-    Т:
-      lesson: 2
-      position: 2
     Н:
-      lesson: 3
+      lesson: 2
       position: 2
-    В:
-      lesson: 3
-      position: 2
-    П:
-      lesson: 3
-      position: 2
-    Р:
-      lesson: 3
+    С:
+      lesson: 2
       position: 2
     Д:
-      lesson: 1
-      position: 3
-    К:
-      lesson: 1
-      position: 3
-    Л:
-      lesson: 1
-      position: 3
-    С:
-      lesson: 1
-      position: 3
+      lesson: 3
+      position: 2
+    Б:
+      lesson: 3
+      position: 2
     З:
-      lesson: 2
-      position: 3
-    У:
-      lesson: 2
-      position: 3
-    Х:
-      lesson: 2
-      position: 3
-    ь:
-      lesson: 2
-      position: 3
+      lesson: 3
+      position: 2
     Г:
+      lesson: 4
+      position: 2
+    Ґ:
+      lesson: 4
+      position: 2
+    Х:
+      lesson: 4
+      position: 2
+    Ф:
+      lesson: 5
+      position: 2
+    Ц:
+      lesson: 5
+      position: 2
+    Ж:
+      lesson: 5
+      position: 2
+    Ч:
+      lesson: 6
+      position: 2
+    Ш:
+      lesson: 6
+      position: 2
+    Щ:
+      lesson: 6
+      position: 2
+    Й:
+      lesson: 7
+      position: 2
+    Я:
+      lesson: 7
+      position: 2
+    Ю:
+      lesson: 7
+      position: 2
+    Є:
+      lesson: 1
+      position: 3
+    Ї:
+      lesson: 1
+      position: 3
+    Ь:
       lesson: 2
       position: 3
   level: a1
-  name_ids: {}
-  position: 4
+  name_ids:
+    W-091:
+      lesson: 1
+      position: 5
+    W-093:
+      lesson: 1
+      position: 5
+    W-100:
+      lesson: 2
+      position: 5
+    W-141:
+      lesson: 2
+      position: 5
+  position: 6
