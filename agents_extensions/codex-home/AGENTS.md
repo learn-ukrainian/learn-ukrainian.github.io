@@ -39,18 +39,21 @@
   investigation. Both explorer roles are read-only.
 - Use `terra_coder_high` for routine non-security implementation with explicit
   owned paths, a complete brief and verification command. Use `sol_coder_high`
-  for hard tasks. `luna_coder_high` remains an explicit bounded-work option.
+  for everyday Codex coding and `astra_coder_high` for difficult non-security
+  implementation. `luna_coder_high` remains an explicit bounded-work option.
 - Terra must not operate security tools or change security-sensitive code, perform
   destructive cleanup, drive or orchestrate a lane, review or critique work, give
-  designated approval, or author or judge Ukrainian content. Pin Sol explicitly
-  for reserved Codex roles. Terra returns blockers to the accountable lead.
-- Use `sol_red_team_high` for adversarial code review and
-  `sol_advisor_high` for consequential architecture and technical advice.
-  Both roles are read-only; the driver retains final judgment.
-- Advice and designated approval come from Opus 5.5 and Sol 6.2. Designated
-  approval comes from the operator, or from the two agreeing; when one of them
-  authored the proposal, the other's approval completes it, and a proposal by
-  any other agent needs both; if they disagree, the operator decides. `sol_advisor_high` supplies only the Sol half.
+  designated approval, or author or judge Ukrainian content. Terra returns
+  blockers to the accountable lead.
+- Use `astra_advisor_high` for read-only advice on consequential architecture
+  and difficult technical decisions. When Astra is unavailable, explicitly route
+  advisory work to `sol_advisor_high`. Sol also supplies Luna bounded-work
+  envelopes. The driver retains final judgment.
+- Run Astra advice in a read-only session and Astra coding in a workspace-write
+  session. Verify effective access when introducing either profile to a runtime.
+- Use `sol_red_team_high` for adversarial code review where eligible. Neither
+  Astra profile may issue a review of record. For designated approval, follow
+  the project's current operator policy.
 - Use `sol_ukrainian_content_high` for source-grounded Ukrainian authoring.
   Escalate difficult linguistic or pedagogical judgments to
   `sol_advisor_high`, and
