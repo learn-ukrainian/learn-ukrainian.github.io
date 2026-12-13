@@ -84,11 +84,11 @@ replacement. Older retired names
 manual inspection if present. Preserve unrelated profiles.
 
 Start a fresh task and inspect the loaded catalog after deployment. Codex
-custom agents inherit the parent session's sandbox. Run Astra advice in a
-read-only session and Astra coding in a workspace-write session. Check quota
-and health, then run a bounded representative spawn to verify model, effort,
-and effective access restrictions. Report remote activation separately from
-local validation. Keep complete host configuration and backups out of Git.
+custom agents inherit the parent session's sandbox. Match the parent sandbox
+to the required session access in the table for each profile. Check quota and
+health, then run a bounded representative spawn to verify model, effort, and
+effective access restrictions. Report remote activation separately from local
+validation. Keep complete host configuration and backups out of Git.
 See the [Codex custom agent file schema](https://developers.openai.com/codex/subagents/#custom-agent-file-schema).
 
 For rollback, use the receipt to restore replaced files and their original modes.

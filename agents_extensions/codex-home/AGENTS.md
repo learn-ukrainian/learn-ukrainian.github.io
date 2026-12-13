@@ -49,8 +49,10 @@
   and difficult technical decisions. When Astra is unavailable, explicitly route
   advisory work to `sol_advisor_high`. Sol also supplies Luna bounded-work
   envelopes. The driver retains final judgment.
-- Run Astra advice in a read-only session and Astra coding in a workspace-write
-  session. Verify effective access when introducing either profile to a runtime.
+- Match the parent session's sandbox to the profile's required access. Run
+  read-only profiles in a read-only session and workspace-write profiles in a
+  workspace-write session. Verify effective access when introducing a profile
+  to a runtime.
 - Use `sol_red_team_high` for adversarial code review where eligible. Neither
   Astra profile may issue a review of record. For designated approval, follow
   the project's current operator policy.
