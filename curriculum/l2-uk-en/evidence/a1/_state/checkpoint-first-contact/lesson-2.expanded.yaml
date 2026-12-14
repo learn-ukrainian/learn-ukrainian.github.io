@@ -551,14 +551,42 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Use this question with a peer who has invited informal address.
+  text: 'Use '
+- activity: a2
+  block: option_why_0
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' with a peer who has invited informal address.'
 - activity: a2
   block: option_why_1
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: Use this question for the unfamiliar adult or instructor.
+  text: 'Use '
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як вас звати?
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' for an unfamiliar adult or instructor.'
 - activity: a2
   block: prompt
   item: 1
@@ -614,14 +642,42 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Use this question for the unfamiliar adult or instructor.
+  text: 'Use '
+- activity: a2
+  block: option_why_0
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як вас звати?
+- activity: a2
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' for an unfamiliar adult or instructor.'
 - activity: a2
   block: option_why_1
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: Use this question with a peer who has invited informal address.
+  text: 'Use '
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' with a peer who has invited informal address.'
 - activity: a2
   block: prompt
   item: 2
@@ -677,22 +733,50 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Use this question for the unfamiliar adult or instructor.
+  text: 'Use '
+- activity: a2
+  block: option_why_0
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як вас звати?
+- activity: a2
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' for an unfamiliar adult or instructor.'
 - activity: a2
   block: option_why_1
   item: 2
   role: instruction
   step: null
   tab: vpravy
-  text: Use this question with a peer who has invited informal address.
+  text: 'Use '
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: quoted_term
+  step: null
+  tab: vpravy
+  text: Як тебе звати?
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' with a peer who has invited informal address.'
 - activity: a3
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Write one whole line per scene. Use ordinary Ukrainian spelling and an appropriate end mark. Compare each line with
-    Check after writing it.
+  text: Write one whole line per scene. Type the words without the printed stress marks. Finish each line with the appropriate
+    end mark. Compare each line with Check after writing it.
 - activity: a3
   block: prompt
   item: 0

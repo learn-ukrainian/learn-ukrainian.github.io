@@ -792,7 +792,7 @@ tokens:
   - W-286
   class: stress_certain_identity_open
   offset: 4
-  provenance: question:codex@gpt-6.2-sol:Q-001
+  provenance: question:claude@claude-opus-5-5:Q-001
   selected:
     forms:
     - noun:inanim:n:v_naz:pron:dem
@@ -968,7 +968,7 @@ tokens:
   - W-286
   class: stress_certain_identity_open
   offset: 0
-  provenance: question:codex@gpt-6.2-sol:Q-002
+  provenance: question:claude@claude-opus-5-5:Q-002
   selected:
     forms:
     - noun:inanim:n:v_naz:pron:dem
@@ -1201,7 +1201,7 @@ tokens:
   - W-286
   class: stress_certain_identity_open
   offset: 0
-  provenance: question:codex@gpt-6.2-sol:Q-004
+  provenance: question:claude@claude-opus-5-5:Q-004
   selected: &id001
     forms:
     - noun:inanim:n:v_naz:pron:dem
@@ -1421,7 +1421,7 @@ tokens:
   - W-286
   class: stress_certain_identity_open
   offset: 0
-  provenance: question:codex@gpt-6.2-sol:Q-004
+  provenance: question:claude@claude-opus-5-5:Q-004
   selected: *id001
   surface: sentence_token
   token: Це
@@ -1753,7 +1753,7 @@ tokens:
   - W-286
   class: stress_certain_identity_open
   offset: 0
-  provenance: question:codex@gpt-6.2-sol:Q-005
+  provenance: question:claude@claude-opus-5-5:Q-005
   selected:
     forms:
     - noun:inanim:n:v_naz:pron:dem
@@ -1848,7 +1848,7 @@ tokens:
   - W-286
   class: stress_certain_identity_open
   offset: 4
-  provenance: question:codex@gpt-6.2-sol:Q-006
+  provenance: question:claude@claude-opus-5-5:Q-006
   selected:
     forms:
     - noun:inanim:n:v_naz:pron:dem
@@ -1868,7 +1868,7 @@ tokens:
   - W-286
   class: stress_certain_identity_open
   offset: 0
-  provenance: question:codex@gpt-6.2-sol:Q-007
+  provenance: question:claude@claude-opus-5-5:Q-007
   selected:
     forms:
     - noun:inanim:n:v_naz:pron:dem
@@ -2223,7 +2223,7 @@ tokens:
   - W-286
   class: stress_certain_identity_open
   offset: 4
-  provenance: question:codex@gpt-6.2-sol:Q-008
+  provenance: question:claude@claude-opus-5-5:Q-008
   selected:
     forms:
     - noun:inanim:n:v_naz:pron:dem
@@ -4138,7 +4138,7 @@ tokens:
   - W-286
   class: stress_certain_identity_open
   offset: 4
-  provenance: question:codex@gpt-6.2-sol:Q-009
+  provenance: question:claude@claude-opus-5-5:Q-009
   selected:
     forms:
     - noun:inanim:n:v_naz:pron:dem
@@ -4158,7 +4158,7 @@ tokens:
   - W-286
   class: stress_certain_identity_open
   offset: 0
-  provenance: question:codex@gpt-6.2-sol:Q-010
+  provenance: question:claude@claude-opus-5-5:Q-010
   selected:
     forms:
     - noun:inanim:n:v_naz:pron:dem
@@ -4196,7 +4196,7 @@ tokens:
   - W-286
   class: stress_certain_identity_open
   offset: 0
-  provenance: question:codex@gpt-6.2-sol:Q-011
+  provenance: question:claude@claude-opus-5-5:Q-011
   selected:
     forms:
     - noun:inanim:n:v_naz:pron:dem
@@ -6239,7 +6239,7 @@ tokens:
   - W-286
   class: stress_certain_identity_open
   offset: 0
-  provenance: question:codex@gpt-6.2-sol:Q-012
+  provenance: question:claude@claude-opus-5-5:Q-012
   selected:
     forms:
     - noun:inanim:n:v_naz:pron:dem
@@ -6611,7 +6611,7 @@ tokens:
   - W-286
   class: stress_certain_identity_open
   offset: 0
-  provenance: question:codex@gpt-6.2-sol:Q-013
+  provenance: question:claude@claude-opus-5-5:Q-013
   selected:
     forms:
     - noun:inanim:n:v_naz:pron:dem
@@ -6977,7 +6977,7 @@ tokens:
   - W-286
   class: stress_certain_identity_open
   offset: 11
-  provenance: question:codex@gpt-6.2-sol:Q-014
+  provenance: question:claude@claude-opus-5-5:Q-014
   selected:
     forms:
     - noun:inanim:n:v_naz:pron:dem

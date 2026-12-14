@@ -1934,7 +1934,7 @@ lessons:
       tab: resursy
     offset: 11
     pos: noun
-    question_ref: question:codex@gpt-6.2-sol:Q-014
+    question_ref: question:claude@claude-opus-5-5:Q-014
     record: W-286
     role: recycled
     span_ref: V-254
@@ -2013,7 +2013,7 @@ lessons:
       tab: urok
     offset: 0
     pos: noun
-    question_ref: question:codex@gpt-6.2-sol:Q-004
+    question_ref: question:claude@claude-opus-5-5:Q-004
     record: W-286
     role: recycled
     span_ref: null
@@ -2032,7 +2032,7 @@ lessons:
       tab: urok
     offset: 0
     pos: noun
-    question_ref: question:codex@gpt-6.2-sol:Q-004
+    question_ref: question:claude@claude-opus-5-5:Q-004
     record: W-286
     role: recycled
     span_ref: null
@@ -2087,7 +2087,7 @@ lessons:
       tab: urok
     offset: 0
     pos: noun
-    question_ref: question:codex@gpt-6.2-sol:Q-005
+    question_ref: question:claude@claude-opus-5-5:Q-005
     record: W-286
     role: recycled
     span_ref: null
@@ -2161,7 +2161,7 @@ lessons:
       tab: urok
     offset: 4
     pos: noun
-    question_ref: question:codex@gpt-6.2-sol:Q-006
+    question_ref: question:claude@claude-opus-5-5:Q-006
     record: W-286
     role: recycled
     span_ref: null
@@ -2180,7 +2180,7 @@ lessons:
       tab: urok
     offset: 0
     pos: noun
-    question_ref: question:codex@gpt-6.2-sol:Q-007
+    question_ref: question:claude@claude-opus-5-5:Q-007
     record: W-286
     role: recycled
     span_ref: null
@@ -2238,7 +2238,7 @@ lessons:
       tab: urok
     offset: 4
     pos: noun
-    question_ref: question:codex@gpt-6.2-sol:Q-008
+    question_ref: question:claude@claude-opus-5-5:Q-008
     record: W-286
     role: recycled
     span_ref: null
@@ -2386,7 +2386,7 @@ lessons:
       tab: urok
     offset: 0
     pos: noun
-    question_ref: question:codex@gpt-6.2-sol:Q-002
+    question_ref: question:claude@claude-opus-5-5:Q-002
     record: W-286
     role: recycled
     span_ref: null
@@ -2405,7 +2405,7 @@ lessons:
       tab: urok
     offset: 4
     pos: noun
-    question_ref: question:codex@gpt-6.2-sol:Q-001
+    question_ref: question:claude@claude-opus-5-5:Q-001
     record: W-286
     role: recycled
     span_ref: null
@@ -2442,7 +2442,7 @@ lessons:
       tab: urok
     offset: 4
     pos: noun
-    question_ref: question:codex@gpt-6.2-sol:Q-009
+    question_ref: question:claude@claude-opus-5-5:Q-009
     record: W-286
     role: recycled
     span_ref: null
@@ -2461,7 +2461,7 @@ lessons:
       tab: urok
     offset: 0
     pos: noun
-    question_ref: question:codex@gpt-6.2-sol:Q-010
+    question_ref: question:claude@claude-opus-5-5:Q-010
     record: W-286
     role: recycled
     span_ref: null
@@ -2480,7 +2480,7 @@ lessons:
       tab: urok
     offset: 0
     pos: noun
-    question_ref: question:codex@gpt-6.2-sol:Q-011
+    question_ref: question:claude@claude-opus-5-5:Q-011
     record: W-286
     role: recycled
     span_ref: null
@@ -2520,7 +2520,7 @@ lessons:
       tab: vpravy
     offset: 0
     pos: noun
-    question_ref: question:codex@gpt-6.2-sol:Q-012
+    question_ref: question:claude@claude-opus-5-5:Q-012
     record: W-286
     role: recycled
     span_ref: null
@@ -2539,7 +2539,7 @@ lessons:
       tab: vpravy
     offset: 0
     pos: noun
-    question_ref: question:codex@gpt-6.2-sol:Q-013
+    question_ref: question:claude@claude-opus-5-5:Q-013
     record: W-286
     role: recycled
     span_ref: null
@@ -3364,10 +3364,10 @@ sources:
   provenance_sha256: 33447c7aa5f70a0d854a5c35cd7c20d2bb781622c5bbca940b8b590dfd052bb7
   resolutions_sha256: 88fbda894f7e900e7c327ed78e0499ff914da10db4d48e3c7a6bf9aa1a66f08a
 - lesson: 2
-  mdx_sha256: 36415333f007ec16c6122fb282c468bf9b45731e0186e37eb0f2afe96b11b579
+  mdx_sha256: d548c3476919121cda24e600415c6ba1399ea83bb42f3be6105cca3dd9a364b4
   observed_sha256: 9fe79b3f1ceea607d2a5dbc1ac820e5f4f3e069b8293d8e00f7c1e003d97ca7e
   provenance_sha256: 408bf66688ad333451293a0b11fe0635ba9298920b447bc552a258d2f89db9ee
-  resolutions_sha256: 27659b3eeef23beab093337959dc563f1838663394caed9e84f24fb15271e985
+  resolutions_sha256: 2ad3d100ccb05d6358a9a2a48c02e5b5fbf631f5b4e7e8996fa99bbc60487128
 - lesson: 3
   mdx_sha256: e1d38232b3b16415485178490367f732a11e0a08617fd19152f8f19e6981ba61
   observed_sha256: 05d6df2400a1cebd3c7fa4d73bdb1ad67d5c4cb1951b3d722d2ba1c5cd98dd41

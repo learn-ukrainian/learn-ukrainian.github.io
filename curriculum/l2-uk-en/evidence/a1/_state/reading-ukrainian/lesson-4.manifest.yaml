@@ -14,7 +14,7 @@ inputs:
     sha256: 64533583304427cb29bafb76f098b0802092acfe53b0de1d6bfeec3d21270c88
   lesson:
     path: site/src/content/docs/a1/reading-ukrainian/4.mdx
-    sha256: b1a469d88be2de0792f7533a7393ac48de70fec32e2a6aafc9f702f89395923c
+    sha256: 48d4a226706629efc0f81e38d014e694e684810d31c781cd833f4b2ccd91e23f
   provenance:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-4.provenance.yaml
     sha256: 0182e9a87f5d0100b77bb9e2594ca91755c647ce9c120379dc1c7c01a075a34a
@@ -38,7 +38,7 @@ level: a1
 manifest_schema: 2
 module_digest:
   path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/digest-upto-4.yaml
-  sha256: d095f519e3122d06bbe8f8621d09b20726809810095abfb8f5dcf9f4fd3387d8
+  sha256: a4bbddcc11e28dd52fd2b9a023d915ed63b7f9e2371bc70d3958cc75a238e66b
 previous_attempt: null
 recap: false
 review_eligible: true
@@ -52,4 +52,4 @@ upstream_lessons:
   sha256: 63ecbf9460d57d4be851008436abb9b6385d4aeda32bd07c96e5cbc2a71af477
 - n: 3
   path: site/src/content/docs/a1/reading-ukrainian/3.mdx
-  sha256: 619568ae718ef27d7bfca49717b040c28b0230ebc3f7a8d984c679f8387d1ffc
+  sha256: f41193a0d3472f525f31fee1c38796da6c375dcccf0244ecb5bfe2ae31ff4861

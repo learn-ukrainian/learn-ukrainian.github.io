@@ -389,7 +389,7 @@ spans:
     at its printed model. Say it again after Check.
 - activity: a1
   block: instruction
-  end: 155
+  end: 164
   is_key: null
   item: null
   option_origin: null
@@ -402,8 +402,8 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: In row 1 a classmate arrives early for class. In row 2 you meet someone at the desk during the day. Play each model
-    and say its greeting in your own voice.
+  text: In row 1 a classmate arrives for class in the morning. In row 2 you meet someone at the desk during the day. Play
+    each model and say its greeting in your own voice.
 - activity: a1
   block: prompt
   end: 66
@@ -747,7 +747,7 @@ spans:
   text: Can you recall the greeting that fits each arrival without replaying it first?
 - activity: a5
   block: opt_0
-  end: 47
+  end: 34
   is_key: null
   item: null
   option_origin: null
@@ -760,7 +760,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Compare with the greeting for an early arrival.
+  text: Compare with the morning greeting.
 - activity: a5
   block: opt_1
   end: 50
