@@ -6,12 +6,26 @@ adapt:
       Keep the four scored items entirely answerable from printed teaching, with no playback in the quiz.
     P4-D3: Keep the earlier marked models available. Use ordinary spelling for the written labels and restore the reading
       stress marks in Check. Keep all credited listening and echoing optional.
+    R3-ACTIONABLE-PRACTICE-CUES: Contract 2 finding F-1 and Check 7. Activity a1 has exactly four guided practice rows linked
+      to the plan's four audio entries. Make the visible instruction specify the action for each of the four rows in the plan
+      order. Learners can compare the mark with the already taught printed model and replay the optional clip. Place the printed
+      teaching model before that cue. Keep follow-up questions out of any shared prompt that has no response or feedback.
+    R3-ANSWER-FREE-WRITTEN-RECALL: Contract 2 finding F-2 and Check 8. Give a2 exactly four items with the unmarked label
+      visible once on each. Ask for its stressed syllable without naming its position and keep the marked spelling in the
+      response feedback. Give a3 the three distinct English situation cues in the plan and tell learners to try each from
+      memory before revisiting the Lesson tab. Keep full ordinary-spelling answers and marked comparisons out of the workbook's
+      pre-response instructions.
+    R3-PRINTED-SOUND-MODEL: Contract 2 finding F-3. Use T-103 to show how one pronounced vowel belongs to each syllable and
+      make the counting operation explicit in the written example before the syllable-number quiz. Use the existing source
+      and taught words.
   lineage:
     /activities/0:
       disposition: new
       fixes:
       - P4-D1
       - P4-D2
+      - P4-D3
+      - R3-ACTIONABLE-PRACTICE-CUES
       sources: []
     /activities/0/examples/0:
       disposition: new
@@ -33,6 +47,7 @@ adapt:
       disposition: new
       fixes:
       - P4-D2
+      - R3-ANSWER-FREE-WRITTEN-RECALL
       sources: []
     /activities/1/items/0:
       disposition: new
@@ -48,12 +63,15 @@ adapt:
       sources: []
     /activities/1/items/3:
       disposition: new
-      fixes: []
+      fixes:
+      - P4-D1
       sources: []
     /activities/2:
       disposition: new
       fixes:
+      - P4-D2
       - P4-D3
+      - R3-ANSWER-FREE-WRITTEN-RECALL
       sources: []
     /activities/2/items/0:
       disposition: new
@@ -68,6 +86,11 @@ adapt:
       fixes: []
       sources: []
     /steps/0/blocks/0:
+      disposition: new
+      fixes:
+      - R3-PRINTED-SOUND-MODEL
+      sources: []
+    /steps/0/blocks/1:
       disposition: adapted
       fixes:
       - P4-D1
@@ -77,7 +100,11 @@ adapt:
         - 41
         - 45
         path: curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md
-    /steps/0/blocks/1:
+    /steps/0/blocks/10:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/11:
       disposition: new
       fixes: []
       sources: []
@@ -86,28 +113,49 @@ adapt:
       fixes: []
       sources: []
     /steps/0/blocks/3:
-      disposition: new
-      fixes: []
-      sources: []
+      disposition: adapted
+      fixes:
+      - R3-PRINTED-SOUND-MODEL
+      sources:
+      - id: P4-L1-B1
+        lines:
+        - 41
+        - 45
+        path: curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md
     /steps/0/blocks/4:
       disposition: new
       fixes: []
       sources: []
     /steps/0/blocks/5:
-      disposition: new
-      fixes: []
-      sources: []
+      disposition: adapted
+      fixes:
+      - P4-D1
+      sources:
+      - id: P4-L1-B1
+        lines:
+        - 41
+        - 45
+        path: curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md
     /steps/0/blocks/6:
       disposition: new
       fixes: []
       sources: []
     /steps/0/blocks/7:
       disposition: new
+      fixes:
+      - P4-D1
+      sources: []
+    /steps/0/blocks/8:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/9:
+      disposition: new
       fixes: []
       sources: []
   selection:
     path: curriculum/l2-uk-en/evidence/a1/_state/stress-and-melody/lesson-1.adapt.json
-    sha256: 8ebbc501cbc7c174df6e9d43c15e8c06bba7cace19aee63bc7d78276c5fc8f0c
+    sha256: 37b2fb316b6b8dfe4e33a727e689e762a8665a86c8917e9cf9c0c00d22a11d2d
 lesson:
   level: a1
   n: 1
@@ -116,7 +164,7 @@ provenance_schema: 1
 spans:
 - activity: null
   block: 0
-  end: 163
+  end: 238
   is_key: null
   item: null
   option_origin: null
@@ -129,10 +177,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Find the short mark above a vowel. That mark shows which part of the word to emphasise. Point to the mark first. Say
-    that part on its own, then say the whole word.
+  text: Stress is the extra emphasis you hear on one syllable. The small mark above a vowel shows which syllable to emphasise.
+    Each syllable has one vowel sound. To number the syllables in these labels, count the vowel letters from left to right.
 - activity: null
-  block: video_lead_1
+  block: 1
   end: 5
   is_key: null
   item: null
@@ -148,7 +196,7 @@ spans:
   tab: urok
   text: ма́ма
 - activity: null
-  block: video_lead_1
+  block: 1
   end: 144
   is_key: null
   item: null
@@ -162,191 +210,10 @@ spans:
   start: 5
   step: s1
   tab: urok
-  text: ' (mother). Point to the mark above the first vowel. Say the first part, then say the whole word. Play the recording
-    if you want to compare.'
+  text: ' has its mark over the first vowel. Point to the mark, say the first syllable on its own, then read the whole word
+    with that same emphasis.'
 - activity: null
   block: video_lead_2
-  end: 7
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: молоко́
-- activity: null
-  block: video_lead_2
-  end: 146
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 1
-  start: 7
-  step: s1
-  tab: urok
-  text: ' (milk). This time the mark is above the last vowel. Say the last part, then say the whole word. Play the recording
-    if you want to compare.'
-- activity: null
-  block: video_lead_3
-  end: 5
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: та́то
-- activity: null
-  block: video_lead_3
-  end: 109
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 1
-  start: 5
-  step: s1
-  tab: urok
-  text: ' (father). Find the mark above the first vowel. The recording is available if you want to echo the word.'
-- activity: null
-  block: 4
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: ї́жа
-- activity: null
-  block: 4
-  end: 284
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 1
-  start: 4
-  step: s1
-  tab: urok
-  text: ' (food). Say the first part with the mark, then read the whole label. To try the label without the mark, cover the
-    mark with your finger. Say which part still needs emphasis. Open Check on row four to see the mark again. You can also
-    find the unmarked label on the Activities tab.'
-- activity: null
-  block: video_lead_5
-  end: 14
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: word
-  record_side: null
-  ref: W-151
-  role: gloss_ref
-  source: record
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: ка́ва (coffee)
-- activity: null
-  block: video_lead_5
-  end: 93
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 1
-  start: 14
-  step: s1
-  tab: urok
-  text: . Optional listening. Can you point to the marked vowel as the recording plays?
-- activity: null
-  block: video_lead_6
-  end: 16
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: word
-  record_side: null
-  ref: W-206
-  role: gloss_ref
-  source: record
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: сестра́ (sister)
-- activity: null
-  block: video_lead_6
-  end: 95
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 1
-  start: 16
-  step: s1
-  tab: urok
-  text: . Optional listening. Can you point to the marked vowel as the recording plays?
-- activity: a1
-  block: instruction
-  end: 338
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: Find the marked labels above. In row 1 use mother. In row 2 use father. In row 3 use milk. Point to the stressed part
-    in each printed label, then use Check to compare. For row 4, cover the mark on the food label above and say which part
-    still needs emphasis. Use Check to see the mark again. You can play each recording to listen or echo.
-- activity: a1
-  block: prompt
   end: 62
   is_key: null
   item: null
@@ -354,79 +221,15 @@ spans:
   record_kind: null
   record_side: null
   ref: null
-  role: item_prompt
+  role: narration
   source: writer_prose
   span: 0
   start: 0
   step: s1
   tab: urok
-  text: How does the mark help you say a label when you meet it again?
-- activity: a1
-  block: opt_0
-  end: 5
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: ма́ма
-- activity: a1
-  block: opt_0
-  end: 14
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 1
-  start: 5
-  step: s1
-  tab: urok
-  text: ' (mother)'
-- activity: a1
-  block: opt_1
-  end: 5
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: та́то
-- activity: a1
-  block: opt_1
-  end: 14
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 1
-  start: 5
-  step: s1
-  tab: urok
-  text: ' (father)'
-- activity: a1
-  block: opt_2
+  text: You can play the recording while you look at the marked vowel.
+- activity: null
+  block: 3
   end: 7
   is_key: null
   item: null
@@ -441,25 +244,42 @@ spans:
   step: s1
   tab: urok
   text: молоко́
-- activity: a1
-  block: opt_2
-  end: 14
+- activity: null
+  block: 3
+  end: 187
   is_key: null
   item: null
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: item_prompt
+  role: narration
   source: writer_prose
   span: 1
   start: 7
   step: s1
   tab: urok
-  text: ' (milk)'
-- activity: a1
-  block: opt_3
-  end: 4
+  text: ' has three vowel letters. Point to each one from left to right and count one, two, three. The mark is over vowel
+    three, so emphasise the last syllable when you read the whole word.'
+- activity: null
+  block: video_lead_4
+  end: 65
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: You can play the recording and follow the word to its last vowel.
+- activity: null
+  block: 5
+  end: 5
   is_key: null
   item: null
   option_origin: null
@@ -472,10 +292,158 @@ spans:
   start: 0
   step: s1
   tab: urok
+  text: та́то
+- activity: null
+  block: 5
+  end: 113
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 1
+  start: 5
+  step: s1
+  tab: urok
+  text: ' has the mark over the first vowel. Point to it, then read the whole word with the first syllable stronger. '
+- activity: null
+  block: 5
+  end: 117
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 2
+  start: 113
+  step: s1
+  tab: urok
   text: ї́жа
+- activity: null
+  block: 5
+  end: 222
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 3
+  start: 117
+  step: s1
+  tab: urok
+  text: ' has the mark over its very first letter. Let the first syllable stand out when you read the whole label.'
+- activity: null
+  block: 7
+  end: 153
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: The food label appears unmarked in the workbook. Use the marked model above to choose its syllable number. Check brings
+    back the full word with its mark.
+- activity: null
+  block: video_lead_8
+  end: 44
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: You can replay the father label and echo it.
+- activity: null
+  block: video_lead_9
+  end: 42
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: You can replay the food label and echo it.
+- activity: null
+  block: video_lead_10
+  end: 42
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: You can play the coffee label and echo it.
+- activity: null
+  block: video_lead_11
+  end: 42
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: You can play the sister label and echo it.
 - activity: a1
-  block: opt_3
-  end: 11
+  block: instruction
+  end: 380
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: For row 1, find the mark in the mother label above and say that syllable on its own. For row 2, point to the marked
+    vowel in the father label and read the whole word. For row 3, count to the marked vowel in the milk label and read the
+    word with that syllable stronger. For row 4, find the marked vowel in the food label and read the word. You can replay
+    any clip or echo the word.
+- activity: a1
+  block: prompt
+  end: 70
   is_key: null
   item: null
   option_origin: null
@@ -484,14 +452,78 @@ spans:
   ref: null
   role: item_prompt
   source: writer_prose
-  span: 1
-  start: 4
+  span: 0
+  start: 0
   step: s1
   tab: urok
-  text: ' (food)'
+  text: Use Check on each row to compare its marked word with the model above.
+- activity: a1
+  block: opt_0
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: ма́ма
+- activity: a1
+  block: opt_1
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: та́то
+- activity: a1
+  block: opt_2
+  end: 7
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: молоко́
+- activity: a1
+  block: opt_3
+  end: 4
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: ї́жа
 - activity: a2
   block: instruction
-  end: 155
+  end: 105
   is_key: null
   item: null
   option_origin: null
@@ -504,11 +536,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: For each label, choose the number of the stressed part. Use the marked models on the Lesson tab if you need to look
-    back. Check the mark after each choice.
+  text: Read each unmarked label. Use the marked models in the Lesson tab to choose its stressed syllable number.
 - activity: a2
   block: prompt
-  end: 14
+  end: 32
   is_key: null
   item: 0
   option_origin: null
@@ -521,39 +552,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Which part of '
-- activity: a2
-  block: prompt
-  end: 18
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 14
-  step: null
-  tab: vpravy
-  text: мама
-- activity: a2
-  block: prompt
-  end: 36
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 2
-  start: 18
-  step: null
-  tab: vpravy
-  text: ' is stressed? мама'
+  text: Which syllable is stressed? мама
 - activity: a2
   block: opt_0
   end: 1
@@ -604,7 +603,7 @@ spans:
   text: ма́ма
 - activity: a2
   block: explanation
-  end: 80
+  end: 78
   is_key: null
   item: 0
   option_origin: null
@@ -617,10 +616,10 @@ spans:
   start: 5
   step: null
   tab: vpravy
-  text: ' has the mark above its first vowel. Emphasise the first part of the label.'
+  text: ' has its mark over the first vowel. Give the first syllable the emphasis.'
 - activity: a2
   block: option_why_0
-  end: 33
+  end: 46
   is_key: null
   item: 0
   option_origin: null
@@ -633,10 +632,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The first vowel carries the mark.
+  text: The first vowel carries the mark in the model.
 - activity: a2
   block: option_why_1
-  end: 50
+  end: 42
   is_key: null
   item: 0
   option_origin: null
@@ -649,10 +648,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The second vowel has no mark in the reading model.
+  text: The second vowel is unmarked in the model.
 - activity: a2
   block: prompt
-  end: 14
+  end: 32
   is_key: null
   item: 1
   option_origin: null
@@ -665,39 +664,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Which part of '
-- activity: a2
-  block: prompt
-  end: 18
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 14
-  step: null
-  tab: vpravy
-  text: тато
-- activity: a2
-  block: prompt
-  end: 36
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 2
-  start: 18
-  step: null
-  tab: vpravy
-  text: ' is stressed? тато'
+  text: Which syllable is stressed? тато
 - activity: a2
   block: opt_0
   end: 1
@@ -748,7 +715,7 @@ spans:
   text: та́то
 - activity: a2
   block: explanation
-  end: 80
+  end: 78
   is_key: null
   item: 1
   option_origin: null
@@ -761,10 +728,10 @@ spans:
   start: 5
   step: null
   tab: vpravy
-  text: ' has the mark above its first vowel. Emphasise the first part of the label.'
+  text: ' has its mark over the first vowel. Give the first syllable the emphasis.'
 - activity: a2
   block: option_why_0
-  end: 33
+  end: 36
   is_key: null
   item: 1
   option_origin: null
@@ -777,10 +744,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The first vowel carries the mark.
+  text: The mark sits above the first vowel.
 - activity: a2
   block: option_why_1
-  end: 50
+  end: 46
   is_key: null
   item: 1
   option_origin: null
@@ -793,10 +760,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The second vowel has no mark in the reading model.
+  text: The second vowel comes after the marked vowel.
 - activity: a2
   block: prompt
-  end: 14
+  end: 34
   is_key: null
   item: 2
   option_origin: null
@@ -809,39 +776,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Which part of '
-- activity: a2
-  block: prompt
-  end: 20
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 14
-  step: null
-  tab: vpravy
-  text: молоко
-- activity: a2
-  block: prompt
-  end: 40
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 2
-  start: 20
-  step: null
-  tab: vpravy
-  text: ' is stressed? молоко'
+  text: Which syllable is stressed? молоко
 - activity: a2
   block: opt_0
   end: 1
@@ -908,7 +843,7 @@ spans:
   text: молоко́
 - activity: a2
   block: explanation
-  end: 81
+  end: 102
   is_key: null
   item: 2
   option_origin: null
@@ -921,7 +856,7 @@ spans:
   start: 7
   step: null
   tab: vpravy
-  text: ' has the mark above its last vowel. Emphasise the third part of the label.'
+  text: ' has its mark over the last vowel. Count the vowels from the beginning to reach syllable three.'
 - activity: a2
   block: option_why_0
   end: 49
@@ -937,10 +872,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The first vowel has no mark in the reading model.
+  text: The first vowel comes two vowels before the mark.
 - activity: a2
   block: option_why_1
-  end: 50
+  end: 46
   is_key: null
   item: 2
   option_origin: null
@@ -953,10 +888,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The second vowel has no mark in the reading model.
+  text: The middle vowel is one place before the mark.
 - activity: a2
   block: option_why_2
-  end: 42
+  end: 75
   is_key: null
   item: 2
   option_origin: null
@@ -969,10 +904,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The third and last vowel carries the mark.
+  text: The mark sits over the third vowel, so the last syllable gets the emphasis.
 - activity: a2
   block: prompt
-  end: 14
+  end: 31
   is_key: null
   item: 3
   option_origin: null
@@ -985,39 +920,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Which part of '
-- activity: a2
-  block: prompt
-  end: 17
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 14
-  step: null
-  tab: vpravy
-  text: їжа
-- activity: a2
-  block: prompt
-  end: 34
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 2
-  start: 17
-  step: null
-  tab: vpravy
-  text: ' is stressed? їжа'
+  text: Which syllable is stressed? їжа
 - activity: a2
   block: opt_0
   end: 1
@@ -1081,10 +984,10 @@ spans:
   start: 4
   step: null
   tab: vpravy
-  text: ' has the mark above its first vowel. Emphasise the first part of the label.'
+  text: ' has its mark over the opening vowel. The first syllable gets the emphasis.'
 - activity: a2
   block: option_why_0
-  end: 33
+  end: 56
   is_key: null
   item: 3
   option_origin: null
@@ -1097,10 +1000,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The first vowel carries the mark.
+  text: The opening vowel carries the mark in the reading model.
 - activity: a2
   block: option_why_1
-  end: 50
+  end: 48
   is_key: null
   item: 3
   option_origin: null
@@ -1113,10 +1016,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The second vowel has no mark in the reading model.
+  text: The last vowel is unmarked in the reading model.
 - activity: a3
   block: instruction
-  end: 150
+  end: 172
   is_key: null
   item: null
   option_origin: null
@@ -1129,11 +1032,11 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Read the three English cues. Write each familiar label from memory in ordinary spelling. The mark in Check shows which
-    part to emphasise when reading.
+  text: Write one familiar Ukrainian label for each picture cue. Try each from memory before looking back at the Lesson tab.
+    Use ordinary spelling and select Check after you write.
 - activity: a3
   block: prompt
-  end: 61
+  end: 40
   is_key: null
   item: 0
   option_origin: null
@@ -1146,7 +1049,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: A family photo shows your mother. Write the label for mother.
+  text: A photo of your mother in a family album
 - activity: a3
   block: answer
   end: 5
@@ -1165,23 +1068,7 @@ spans:
   text: ма́ма
 - activity: a3
   block: explanation
-  end: 5
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: ма́ма
-- activity: a3
-  block: explanation
-  end: 60
+  end: 89
   is_key: null
   item: 0
   option_origin: null
@@ -1190,14 +1077,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 5
+  span: 0
+  start: 0
   step: null
   tab: vpravy
-  text: ' has a mark above the first vowel in the reading model.'
+  text: Check the four letters in your label. The mark over the first vowel shows how to read it.
 - activity: a3
   block: prompt
-  end: 61
+  end: 41
   is_key: null
   item: 1
   option_origin: null
@@ -1210,7 +1097,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: A family photo shows your father. Write the label for father.
+  text: A photo of your father in a picture frame
 - activity: a3
   block: answer
   end: 5
@@ -1229,23 +1116,7 @@ spans:
   text: та́то
 - activity: a3
   block: explanation
-  end: 5
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: та́то
-- activity: a3
-  block: explanation
-  end: 60
+  end: 101
   is_key: null
   item: 1
   option_origin: null
@@ -1254,14 +1125,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 5
+  span: 0
+  start: 0
   step: null
   tab: vpravy
-  text: ' has a mark above the first vowel in the reading model.'
+  text: Compare your spelling with the full label. When you read it, emphasise the part with the first vowel.
 - activity: a3
   block: prompt
-  end: 59
+  end: 35
   is_key: null
   item: 2
   option_origin: null
@@ -1274,7 +1145,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: A picture shows a carton of milk. Write the label for milk.
+  text: A carton of milk on a kitchen shelf
 - activity: a3
   block: answer
   end: 7
@@ -1293,23 +1164,7 @@ spans:
   text: молоко́
 - activity: a3
   block: explanation
-  end: 7
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: молоко́
-- activity: a3
-  block: explanation
-  end: 61
+  end: 81
   is_key: null
   item: 2
   option_origin: null
@@ -1318,11 +1173,11 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 7
+  span: 0
+  start: 0
   step: null
   tab: vpravy
-  text: ' has a mark above the last vowel in the reading model.'
+  text: Check that you wrote all six letters. The reading mark goes over the third vowel.
 - activity: null
   block: inc_W-151
   end: 5

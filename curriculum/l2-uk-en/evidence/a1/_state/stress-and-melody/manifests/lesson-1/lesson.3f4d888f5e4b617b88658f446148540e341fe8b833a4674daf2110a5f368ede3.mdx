@@ -1,0 +1,151 @@
+---
+title: "Read familiar labels"
+description: ""
+sidebar:
+  order: 1
+  label: "01. Read familiar labels"
+pipeline: v7
+build_status: draft
+evidence:
+  lesson_entry_sha256: "fe4323dceea9f8368a030738106cd4646e6466b4056e2b47f739a25410f6f7a5"
+immersion: "a1-m01-03"
+job: "Read four familiar labels with stress marks, then identify the marked syllable from earlier print models."
+prev: "/a1/stress-and-melody/"
+next: "/a1/stress-and-melody/2/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+Stress is the extra emphasis you hear on one syllable. The small mark above a vowel shows which syllable to emphasise. Each syllable has one vowel sound. To number the syllables in these labels, count the vowel letters from left to right.
+
+ма́ма has its mark over the first vowel. Point to the mark, say the first syllable on its own, then read the whole word with that same emphasis.
+
+You can play the recording while you look at the marked vowel.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/mom.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+молоко́ has three vowel letters. Point to each one from left to right and count one, two, three. The mark is over vowel three, so emphasise the last syllable when you read the whole word.
+
+You can play the recording and follow the word to its last vowel.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/milk.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+
+та́то has the mark over the first vowel. Point to it, then read the whole word with the first syllable stronger. ї́жа has the mark over its very first letter. Let the first syllable stand out when you read the whole label.
+
+<Observe client:only='react' examples={JSON.parse(`["ма́ма", "та́то", "молоко́", "ї́жа"]`)} prompt={"Use Check on each row to compare its marked word with the model above."} instruction={"For row 1, find the mark in the mother label above and say that syllable on its own. For row 2, point to the marked vowel in the father label and read the whole word. For row 3, count to the marked vowel in the milk label and read the word with that syllable stronger. For row 4, find the marked vowel in the food label and read the word. You can replay any clip or echo the word."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/mom.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/dad.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/milk.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-food/"}}}, {"guided": true, "audio": {"src": "/audio/a1/special-signs/word-food.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-food/"}}}]`)} />
+
+The food label appears unmarked in the workbook. Use the marked model above to choose its syllable number. Check brings back the full word with its mark.
+
+You can replay the father label and echo it.
+
+<audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/dad.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+You can replay the food label and echo it.
+
+<audio controls preload="none" src={"/audio/a1/special-signs/word-food.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+
+You can play the coffee label and echo it.
+
+<audio controls preload="none" src={"/audio/a1/stress-and-melody/oho-coffee.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/oho-a1/"}>Audio: Anna Ohoiko, Oho! Ukrainian Grammar &amp; Workbook A1, Ukrainian Lessons</a>
+
+You can play the sister label and echo it.
+
+<audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-sister.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+<VocabCard client:only="react" words={JSON.parse(`[{"word":"ка́ва","translation":"coffee","pos":"noun","atlas_href":"/lexicon/кава/"},{"word":"сестра́","translation":"sister","pos":"noun","atlas_href":"/lexicon/сестра/"}]`)} />
+
+<FlashcardDeck client:only="react" cards={JSON.parse(`[{"front":"ка́ва","back":"coffee"},{"front":"сестра́","back":"sister"}]`)} />
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which syllable is stressed? мама", "options": [{"text": "1", "correct": true}, {"text": "2", "correct": false}], "explanation": "ма́ма has its mark over the first vowel. Give the first syllable the emphasis.", "kind": "feature", "option_why": ["The first vowel carries the mark in the model.", "The second vowel is unmarked in the model."], "options_from": "syllable-numbers", "optionWhy": ["The first vowel carries the mark in the model.", "The second vowel is unmarked in the model."]}, {"question": "Which syllable is stressed? тато", "options": [{"text": "1", "correct": true}, {"text": "2", "correct": false}], "explanation": "та́то has its mark over the first vowel. Give the first syllable the emphasis.", "kind": "feature", "option_why": ["The mark sits above the first vowel.", "The second vowel comes after the marked vowel."], "options_from": "syllable-numbers", "optionWhy": ["The mark sits above the first vowel.", "The second vowel comes after the marked vowel."]}, {"question": "Which syllable is stressed? молоко", "options": [{"text": "1", "correct": false}, {"text": "2", "correct": false}, {"text": "3", "correct": true}], "explanation": "молоко́ has its mark over the last vowel. Count the vowels from the beginning to reach syllable three.", "kind": "feature", "option_why": ["The first vowel comes two vowels before the mark.", "The middle vowel is one place before the mark.", "The mark sits over the third vowel, so the last syllable gets the emphasis."], "options_from": "syllable-numbers", "optionWhy": ["The first vowel comes two vowels before the mark.", "The middle vowel is one place before the mark.", "The mark sits over the third vowel, so the last syllable gets the emphasis."]}, {"question": "Which syllable is stressed? їжа", "options": [{"text": "1", "correct": true}, {"text": "2", "correct": false}], "explanation": "ї́жа has its mark over the opening vowel. The first syllable gets the emphasis.", "kind": "feature", "option_why": ["The opening vowel carries the mark in the reading model.", "The last vowel is unmarked in the reading model."], "options_from": "syllable-numbers", "optionWhy": ["The opening vowel carries the mark in the reading model.", "The last vowel is unmarked in the reading model."]}]`)} instruction={"Read each unmarked label. Use the marked models in the Lesson tab to choose its stressed syllable number."} />
+
+<Translate client:only='react' questions={JSON.parse(`[{"source": "A photo of your mother in a family album", "answer": "ма́ма", "explanation": "Check the four letters in your label. The mark over the first vowel shows how to read it.", "target_record": "W-081"}, {"source": "A photo of your father in a picture frame", "answer": "та́то", "explanation": "Compare your spelling with the full label. When you read it, emphasise the part with the first vowel.", "target_record": "W-101"}, {"source": "A carton of milk on a kitchen shelf", "answer": "молоко́", "explanation": "Check that you wrote all six letters. The reading mark goes over the third vowel.", "target_record": "W-323"}]`)} instruction={"Write one familiar Ukrainian label for each picture cue. Try each from memory before looking back at the Lesson tab. Use ordinary spelling and select Check after you write."} />
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Заболотний, «Українська мова», 5 клас, 2022, с. 90**
+
+**🎧 Audio:**
+- 🎧 <a href={"/audio/a1/stress-and-melody/oho-coffee.mp3"}>ка́ва (coffee)</a> — <a href={"https://www.ukrainianlessons.com/oho-a1/"}>Audio: Anna Ohoiko, Oho! Ukrainian Grammar &amp; Workbook A1, Ukrainian Lessons</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/mom.mp3"}>ма́ма (mom)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/milk.mp3"}>молоко́ (milk)</a> — <a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/reading-ukrainian/word-sister.mp3"}>сестра́ (sister)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/dad.mp3"}>та́то (dad)</a> — <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/special-signs/word-food.mp3"}>ї́жа (food)</a> — <a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />

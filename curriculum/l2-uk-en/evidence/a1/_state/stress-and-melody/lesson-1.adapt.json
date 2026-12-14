@@ -62,6 +62,9 @@
   "fixes": {
     "P4-D1": "Adapt the three-step printed stress routine to the four exact marked models in the promoted plan. Work the food label from marked print to an unmarked card and restore its mark in Check.",
     "P4-D2": "Use the planned four guided model rows, four written syllable-number questions and three written picture labels. Keep the four scored items entirely answerable from printed teaching, with no playback in the quiz.",
-    "P4-D3": "Keep the earlier marked models available. Use ordinary spelling for the written labels and restore the reading stress marks in Check. Keep all credited listening and echoing optional."
+    "P4-D3": "Keep the earlier marked models available. Use ordinary spelling for the written labels and restore the reading stress marks in Check. Keep all credited listening and echoing optional.",
+    "R3-ACTIONABLE-PRACTICE-CUES": "Contract 2 finding F-1 and Check 7. Activity a1 has exactly four guided practice rows linked to the plan's four audio entries. Make the visible instruction specify the action for each of the four rows in the plan order. Learners can compare the mark with the already taught printed model and replay the optional clip. Place the printed teaching model before that cue. Keep follow-up questions out of any shared prompt that has no response or feedback.",
+    "R3-ANSWER-FREE-WRITTEN-RECALL": "Contract 2 finding F-2 and Check 8. Give a2 exactly four items with the unmarked label visible once on each. Ask for its stressed syllable without naming its position and keep the marked spelling in the response feedback. Give a3 the three distinct English situation cues in the plan and tell learners to try each from memory before revisiting the Lesson tab. Keep full ordinary-spelling answers and marked comparisons out of the workbook's pre-response instructions.",
+    "R3-PRINTED-SOUND-MODEL": "Contract 2 finding F-3. Use T-103 to show how one pronounced vowel belongs to each syllable and make the counting operation explicit in the written example before the syllable-number quiz. Use the existing source and taught words."
   }
 }

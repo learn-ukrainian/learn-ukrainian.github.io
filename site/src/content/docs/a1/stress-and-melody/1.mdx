@@ -66,41 +66,53 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs syncKey="module-tab">
 <TabItem label="Урок — Lesson">
 
-Find the short mark above a vowel. That mark shows which part of the word to emphasise. Point to the mark first. Say that part on its own, then say the whole word.
+Stress is the extra emphasis you hear on one syllable. The small mark above a vowel shows which syllable to emphasise. Each syllable has one vowel sound. To number the syllables in these labels, count the vowel letters from left to right.
 
-ма́ма (mother). Point to the mark above the first vowel. Say the first part, then say the whole word. Play the recording if you want to compare.
+ма́ма has its mark over the first vowel. Point to the mark, say the first syllable on its own, then read the whole word with that same emphasis.
+
+You can play the recording while you look at the marked vowel.
 
 <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/mom.mp3"} aria-label="Play audio" />
 
 <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
 
-молоко́ (milk). This time the mark is above the last vowel. Say the last part, then say the whole word. Play the recording if you want to compare.
+молоко́ has three vowel letters. Point to each one from left to right and count one, two, three. The mark is over vowel three, so emphasise the last syllable when you read the whole word.
+
+You can play the recording and follow the word to its last vowel.
 
 <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/milk.mp3"} aria-label="Play audio" />
 
 <a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
 
-та́то (father). Find the mark above the first vowel. The recording is available if you want to echo the word.
+та́то has the mark over the first vowel. Point to it, then read the whole word with the first syllable stronger. ї́жа has the mark over its very first letter. Let the first syllable stand out when you read the whole label.
+
+<Observe client:only='react' examples={JSON.parse(`["ма́ма", "та́то", "молоко́", "ї́жа"]`)} prompt={"Use Check on each row to compare its marked word with the model above."} instruction={"For row 1, find the mark in the mother label above and say that syllable on its own. For row 2, point to the marked vowel in the father label and read the whole word. For row 3, count to the marked vowel in the milk label and read the word with that syllable stronger. For row 4, find the marked vowel in the food label and read the word. You can replay any clip or echo the word."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/mom.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/dad.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/milk.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-food/"}}}, {"guided": true, "audio": {"src": "/audio/a1/special-signs/word-food.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-food/"}}}]`)} />
+
+The food label appears unmarked in the workbook. Use the marked model above to choose its syllable number. Check brings back the full word with its mark.
+
+You can replay the father label and echo it.
 
 <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/dad.mp3"} aria-label="Play audio" />
 
 <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
 
-ї́жа (food). Say the first part with the mark, then read the whole label. To try the label without the mark, cover the mark with your finger. Say which part still needs emphasis. Open Check on row four to see the mark again. You can also find the unmarked label on the Activities tab.
+You can replay the food label and echo it.
 
-ка́ва (coffee). Optional listening. Can you point to the marked vowel as the recording plays?
+<audio controls preload="none" src={"/audio/a1/special-signs/word-food.mp3"} aria-label="Play audio" />
+
+<a href={"https://www.ukrainianlessons.com/ph-food/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+
+You can play the coffee label and echo it.
 
 <audio controls preload="none" src={"/audio/a1/stress-and-melody/oho-coffee.mp3"} aria-label="Play audio" />
 
 <a href={"https://www.ukrainianlessons.com/oho-a1/"}>Audio: Anna Ohoiko, Oho! Ukrainian Grammar &amp; Workbook A1, Ukrainian Lessons</a>
 
-сестра́ (sister). Optional listening. Can you point to the marked vowel as the recording plays?
+You can play the sister label and echo it.
 
 <audio controls preload="none" src={"/audio/a1/reading-ukrainian/word-sister.mp3"} aria-label="Play audio" />
 
 <a href={"https://www.ukrainianlessons.com/vocabulary-family/"}>Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)</a>
-
-<Observe client:only='react' examples={JSON.parse(`["ма́ма (mother)", "та́то (father)", "молоко́ (milk)", "ї́жа (food)"]`)} prompt={"How does the mark help you say a label when you meet it again?"} instruction={"Find the marked labels above. In row 1 use mother. In row 2 use father. In row 3 use milk. Point to the stressed part in each printed label, then use Check to compare. For row 4, cover the mark on the food label above and say which part still needs emphasis. Use Check to see the mark again. You can play each recording to listen or echo."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/mom.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/dad.mp3", "credit": {"text": "Audio: Ukrainian Lessons team, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/vocabulary-family/"}}}, {"guided": true, "audio": {"src": "/audio/a1/sounds-letters-and-hello/milk.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/ph-food/"}}}, {"guided": true, "audio": {"src": "/audio/a1/special-signs/word-food.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-food/"}}}]`)} />
 
 </TabItem>
 <TabItem label="Словник — Vocabulary">
@@ -112,9 +124,9 @@ Find the short mark above a vowel. That mark shows which part of the word to emp
 </TabItem>
 <TabItem label="Вправи — Activities">
 
-<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which part of мама is stressed? мама", "options": [{"text": "1", "correct": true}, {"text": "2", "correct": false}], "explanation": "ма́ма has the mark above its first vowel. Emphasise the first part of the label.", "kind": "feature", "option_why": ["The first vowel carries the mark.", "The second vowel has no mark in the reading model."], "options_from": "syllable-numbers", "optionWhy": ["The first vowel carries the mark.", "The second vowel has no mark in the reading model."]}, {"question": "Which part of тато is stressed? тато", "options": [{"text": "1", "correct": true}, {"text": "2", "correct": false}], "explanation": "та́то has the mark above its first vowel. Emphasise the first part of the label.", "kind": "feature", "option_why": ["The first vowel carries the mark.", "The second vowel has no mark in the reading model."], "options_from": "syllable-numbers", "optionWhy": ["The first vowel carries the mark.", "The second vowel has no mark in the reading model."]}, {"question": "Which part of молоко is stressed? молоко", "options": [{"text": "1", "correct": false}, {"text": "2", "correct": false}, {"text": "3", "correct": true}], "explanation": "молоко́ has the mark above its last vowel. Emphasise the third part of the label.", "kind": "feature", "option_why": ["The first vowel has no mark in the reading model.", "The second vowel has no mark in the reading model.", "The third and last vowel carries the mark."], "options_from": "syllable-numbers", "optionWhy": ["The first vowel has no mark in the reading model.", "The second vowel has no mark in the reading model.", "The third and last vowel carries the mark."]}, {"question": "Which part of їжа is stressed? їжа", "options": [{"text": "1", "correct": true}, {"text": "2", "correct": false}], "explanation": "ї́жа has the mark above its first vowel. Emphasise the first part of the label.", "kind": "feature", "option_why": ["The first vowel carries the mark.", "The second vowel has no mark in the reading model."], "options_from": "syllable-numbers", "optionWhy": ["The first vowel carries the mark.", "The second vowel has no mark in the reading model."]}]`)} instruction={"For each label, choose the number of the stressed part. Use the marked models on the Lesson tab if you need to look back. Check the mark after each choice."} />
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which syllable is stressed? мама", "options": [{"text": "1", "correct": true}, {"text": "2", "correct": false}], "explanation": "ма́ма has its mark over the first vowel. Give the first syllable the emphasis.", "kind": "feature", "option_why": ["The first vowel carries the mark in the model.", "The second vowel is unmarked in the model."], "options_from": "syllable-numbers", "optionWhy": ["The first vowel carries the mark in the model.", "The second vowel is unmarked in the model."]}, {"question": "Which syllable is stressed? тато", "options": [{"text": "1", "correct": true}, {"text": "2", "correct": false}], "explanation": "та́то has its mark over the first vowel. Give the first syllable the emphasis.", "kind": "feature", "option_why": ["The mark sits above the first vowel.", "The second vowel comes after the marked vowel."], "options_from": "syllable-numbers", "optionWhy": ["The mark sits above the first vowel.", "The second vowel comes after the marked vowel."]}, {"question": "Which syllable is stressed? молоко", "options": [{"text": "1", "correct": false}, {"text": "2", "correct": false}, {"text": "3", "correct": true}], "explanation": "молоко́ has its mark over the last vowel. Count the vowels from the beginning to reach syllable three.", "kind": "feature", "option_why": ["The first vowel comes two vowels before the mark.", "The middle vowel is one place before the mark.", "The mark sits over the third vowel, so the last syllable gets the emphasis."], "options_from": "syllable-numbers", "optionWhy": ["The first vowel comes two vowels before the mark.", "The middle vowel is one place before the mark.", "The mark sits over the third vowel, so the last syllable gets the emphasis."]}, {"question": "Which syllable is stressed? їжа", "options": [{"text": "1", "correct": true}, {"text": "2", "correct": false}], "explanation": "ї́жа has its mark over the opening vowel. The first syllable gets the emphasis.", "kind": "feature", "option_why": ["The opening vowel carries the mark in the reading model.", "The last vowel is unmarked in the reading model."], "options_from": "syllable-numbers", "optionWhy": ["The opening vowel carries the mark in the reading model.", "The last vowel is unmarked in the reading model."]}]`)} instruction={"Read each unmarked label. Use the marked models in the Lesson tab to choose its stressed syllable number."} />
 
-<Translate client:only='react' questions={JSON.parse(`[{"source": "A family photo shows your mother. Write the label for mother.", "answer": "ма́ма", "explanation": "ма́ма has a mark above the first vowel in the reading model."}, {"source": "A family photo shows your father. Write the label for father.", "answer": "та́то", "explanation": "та́то has a mark above the first vowel in the reading model."}, {"source": "A picture shows a carton of milk. Write the label for milk.", "answer": "молоко́", "explanation": "молоко́ has a mark above the last vowel in the reading model."}]`)} instruction={"Read the three English cues. Write each familiar label from memory in ordinary spelling. The mark in Check shows which part to emphasise when reading."} />
+<Translate client:only='react' questions={JSON.parse(`[{"source": "A photo of your mother in a family album", "answer": "ма́ма", "explanation": "Check the four letters in your label. The mark over the first vowel shows how to read it.", "target_record": "W-081"}, {"source": "A photo of your father in a picture frame", "answer": "та́то", "explanation": "Compare your spelling with the full label. When you read it, emphasise the part with the first vowel.", "target_record": "W-101"}, {"source": "A carton of milk on a kitchen shelf", "answer": "молоко́", "explanation": "Check that you wrote all six letters. The reading mark goes over the third vowel.", "target_record": "W-323"}]`)} instruction={"Write one familiar Ukrainian label for each picture cue. Try each from memory before looking back at the Lesson tab. Use ordinary spelling and select Check after you write."} />
 
 </TabItem>
 <TabItem label="Ресурси — Resources">
