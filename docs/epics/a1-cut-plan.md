@@ -199,15 +199,14 @@ Prerequisites / reorder: P2’s last lesson supplies Й, Я and Ю. Teach Ь bef
 | P3-D1 | pedagogy | `special-signs/module.md:38`, `special-signs/activities.yaml:8` | The first drill asks learners to explain apostrophe and softness before they have practised either independently. | OHO 3, 4, 7; `query_pravopys` 7, 26, 138 → separate spelling rules. | Move the two contrast questions after both models. Play the contrast before asking for a spelling. |
 | P3-D2 | pedagogy | `special-signs/activities.yaml:80`, `special-signs/activities.yaml:149`, `special-signs/module.md:189` | The spelling task requires parsing untaught sentences, then depends on a tutor for pronunciation feedback. | OHO 3, 14, 15 and Standard §1.1.1 | Use prepared short words or taught frames, a playable model, and a written repair before the learner reads aloud. |
 
-#### P4 stress-and-melody -> 3 lessons
+#### P4 stress-and-melody -> 2 lessons
 
 Lessons:
 
 - L4.1 “Read familiar labels” — read and match known family and cafe labels. Show stress marks on the printed examples and offer credited recordings for optional listening and imitation.
 - L4.2 “Say it or ask it in print” — read a worked cafe statement and question. Use their final marks to write both lines for a new object card.
-- L4.3 “Finish a short written exchange” — read a greeting, check-in and reply. Order the lines of a new exchange and write a reply and a checking question.
 
-The practice in all three lessons uses visible words or sentences. Recordings provide optional models. Keep P4 as a brief bridge into the written introductions at P5, so P2 and P3 can concentrate on reading letters and signs.
+The practice in both lessons uses visible words or sentences. Recordings provide optional models. Keep P4 as a brief bridge into the written introductions at P5, so P2 and P3 can concentrate on reading letters and signs.
 
 Prerequisites: Familiar words and spelling signs from P1–P3. Provide a gloss beside an early reading example if the relevant vocabulary is taught later in the arc.
 
