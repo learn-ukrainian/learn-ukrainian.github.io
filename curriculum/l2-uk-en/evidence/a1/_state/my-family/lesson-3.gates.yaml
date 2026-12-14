@@ -20,8 +20,8 @@ checks:
         rendered_and_playable: not_available_at_this_stage
         response_opportunities: not_available_at_this_stage
       - explanation_coverage:
-          explained: 5
-          total: 5
+          explained: 4
+          total: 4
         n: 3
         planned_workbook: 2
         rendered_and_playable: not_available_at_this_stage
@@ -29,8 +29,8 @@ checks:
           by_type:
             match-up: 3
             observe: 0
-            translate: 2
-          total: 5
+            translate: 1
+          total: 4
       module:
         explanation_coverage: not_available_at_this_stage
         inline_activities: 3
@@ -51,15 +51,15 @@ checks:
   details:
     not_checked:
     - lesson_structural_minimums_not_calibrated
-    ukrainian_share: 0.100143
-    ukrainian_tokens: 70
-    urok_tokens: 699
+    ukrainian_share: 0.119328
+    ukrainian_tokens: 71
+    urok_tokens: 595
   status: passed
 - check: 7
   details:
     open_questions: 17
     requirement_receipts: []
-    tokens: 943
+    tokens: 836
   status: passed
 - check: 8
   details:

@@ -1,0 +1,61 @@
+blocked_by: []
+diff:
+  path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-3.diff.opus-1.91b2998932d9cb69.patch
+  sha256: 91b2998932d9cb69dcb5139d2fba776a1d94afaae79a1e9444461d953741ab09
+digest_generator_version: '4'
+inputs:
+  activity_data: []
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022
+  gate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-3.gates.yaml
+    sha256: 656347dccf94ca7ea7ac76f457a1778fdc9614e83a824ab30f04687e2cbe9552
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-3.learner-state.yaml
+    sha256: 0f84935baa7da625c9b3029b260638551849cb238757a0a07e17c18675b30fcc
+  lesson:
+    path: site/src/content/docs/a1/my-family/3.mdx
+    sha256: 0b40aeb36ad5c2833ce220158ddea3dbae863975d3750d26a5a72d2a4c8df380
+  provenance:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-3.provenance.yaml
+    sha256: d1918ce866c76a0da43831b07a8ea1733be9fb2afa0588b8039052f22281487e
+  slice:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-3.inputs.cac8b112bce48a18c26918b23ddabaa991598ee06a92c1a820030cd7cbf8b498.yaml
+    sha256: cac8b112bce48a18c26918b23ddabaa991598ee06a92c1a820030cd7cbf8b498
+  style_card:
+    path: docs/style-cards/a1.md
+    sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+kind: lesson
+learner_state:
+  sha256: de90003589347c549539879dd77c3d500f429524eae1d94eba2557a7a00f2c7f
+  source: planned_state
+lesson: 3
+lesson_kind: lesson
+lesson_lock_entry:
+  entry_sha256: b5f8ab94618db17e2e3d123445b41e59c7822bce208469b63d787cedf879321c
+  lesson: 3
+  path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lessons.lock.yaml
+level: a1
+manifest_schema: 2
+module_digest:
+  path: curriculum/l2-uk-en/evidence/a1/_state/my-family/digest-upto-3.yaml
+  sha256: da27cb6256c6214b79cdfc4e539c48ae9c6afe37401678ad1b5cce1073d2dc84
+previous_attempt:
+  attempt_id: opus-1
+  ledger:
+    path: batch_state/review-receipts/core1-a1-r2-c2-l6-3/opus-1.jsonl
+    sha256: 9d1c380653ac677a59471a50a0348ac3e8775e629077ab8fd9032349f80bbe79
+  review:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/lesson-3.review.opus-1.yaml
+    sha256: 0c280f0cb97c393d639f15d4d9c989eb000c8917da30ef93988a5ee95b8f0e3a
+recap: false
+review_eligible: true
+slug: my-family
+upstream_lessons:
+- n: 1
+  path: site/src/content/docs/a1/my-family/1.mdx
+  sha256: 1b1dab8128ee55171882d205145ea59797d777f904e546a98ca68b50543d0ea6
+- n: 2
+  path: site/src/content/docs/a1/my-family/2.mdx
+  sha256: bd2d3e53e96b992f7d7ca12d8d9d6573f23492feeb2b22f2cb4f56fa7fa5b2aa

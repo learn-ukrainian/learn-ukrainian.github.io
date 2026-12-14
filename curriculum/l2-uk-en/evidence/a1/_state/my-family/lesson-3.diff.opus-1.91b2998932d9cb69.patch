@@ -1,0 +1,76 @@
+--- a/site/src/content/docs/a1/my-family/3.mdx@858fed3e252c
++++ b/site/src/content/docs/a1/my-family/3.mdx
+@@ -66,36 +66,49 @@
+ <Tabs syncKey="module-tab">
+ <TabItem label="Урок — Lesson">
+ 
+-A parent points to their son in a family photo. Це мій син. “This is my son.” Read the caption. Play the recording if you want to hear it.
++Look at the photo card marked ‘the speaker’s son.’ Play the recording, then open the first Check in the worked cards below and read the caption before moving to the next photo.
+ 
+ <audio controls preload="none" src={"/audio/a1/my-family/oho-family-caption.mp3"} aria-label="Play audio" />
+ 
+ <a href={"https://www.ukrainianlessons.com/oho-a1/"}>Audio: Anna Ohoiko, Oho! Ukrainian Grammar &amp; Workbook A1, Ukrainian Lessons</a>
+ 
+-Read the questions as Nina and Ivan look at two family photos. Nina points to a man in Ivan’s photo. He is Ivan’s brother. Then Ivan points to a woman in Nina’s photo. She is Nina’s sister.
++:::note[📝 Note]
++After class, Nina points to a man in Ivan’s photo. He is Ivan’s brother. Ivan answers, then points to a different photo. The woman in Nina’s photo is her sister.
++:::
+ 
+ <DialogueBox
+   client:only="react"
+   title="Dialogue"
+-  exchanges={JSON.parse('[{"speaker":"Ніна","text":"Це твій брат?"},{"speaker":"Іван","text":"Так, це мій брат. Це твоя́ сестра́?"},{"speaker":"Ніна","text":"Так, це моя́ сестра́."}]')}
+-  en={JSON.parse('"Is this your brother?\\nYes, this is my brother. Is this your sister?\\nYes, this is my sister."')}
++  exchanges={JSON.parse('[{"speaker":"Ніна","text":"Це твій брат?"},{"speaker":"Іван","text":"Так, це мій брат."},{"speaker":"Іван","text":"Це твоя́ сестра́?"},{"speaker":"Ніна","text":"Так, це моя́ сестра́."}]')}
+ />
+ 
+-Так means “yes.” In the reply, the owner says мій брат (my brother) or моя́ сестра́ (my sister). In the question, the other person says твій брат (your brother) or твоя́ сестра́ (your sister).
++In Це твій брат?, Nina asks about the man in Ivan’s photo. Ivan uses мій in his reply because he is talking about his own brother. When Ivan asks back, he points to Nina’s photo and uses твоя́ сестра́. Read each question with its question mark and each full yes reply with its full stop.
+ 
+-Now try another version of the same exchange. On this card, the person in Nina’s photo is her ма́ма (mother). Ivan still asks Це твоя́ сестра́? “Is this your sister?” Nina answers Ні. “No.” If the card shows her дити́на (child), the same short reply fits.
++Now keep Ivan’s question and give Nina a photo of her mother with a child. Ні. is Nina’s whole reply to the sister question. If Nina goes on to point out her mother, she can say Це моя́ ма́ма. She can point out the child with Це дити́на.
+ 
+-After answering, you can ask the same question back. Turn to the other person’s photo and ask them. For more listening practice, open Family and possession (episode 6) under Videos on the Resources tab.
++<Observe client:only='react' examples={JSON.parse(`["Це мій син.", "Nina asks Ivan about the man in his photo.\\nЦе твій брат?\\nIvan replies about his brother.\\nТак, це мій брат.", "Ivan points to the woman in Nina’s photo and asks Nina.\\nЦе твоя́ сестра́?\\nNina replies when the woman is her sister.\\nТак, це моя́ сестра́.\\nNina replies when the woman is her mother.\\nНі."]`)} prompt={"What changes when the person answering points to the other classmate’s photo to ask back?"} instruction={"Replay the son recording and open Check to read the caption beside the son’s photo. For the brother and sister cards, say the reply that fits the photo before you open Check. In the sister card, try the reply once for each photo."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/my-family/oho-family-caption.mp3", "credit": {"text": "Audio: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/oho-a1/"}}}, {"guided": true}, {"guided": true}]`)} />
+ 
+-Nina and Ivan are looking at the same man on a card marked as Nina’s father. Nina speaks to Ivan first. Her whole caption is Це мій та́то. Then Ivan speaks to Nina. His whole caption is Це твій та́то. Point to the speaker each time. The man stays the same and the caption changes with who is speaking.
++Look at the card marked ‘Nina’s father.’ Keep the same card for both captions.
+ 
+-Compare two questions. Це твій брат? checks whether the person in the photo is the listener’s brother. У те́бе є брат? asks if your classmate has a brother. In that case the answer can be Так, у ме́не є брат. Vocabulary lists бу́ти (to be) for the form є in the second question. Choose a question for each English cue. On card A, a boy stands by Ivan in a photograph. You think he might be Ivan’s brother and want to check. On card B, you want to know whether a new classmate has a brother. Make your choices before you reread the two models above. Use their meanings to check which question belongs on each card.
++Nina speaking to Ivan
+ 
+-<Observe client:only='react' examples={JSON.parse(`["Це мій син.", "Це твій брат? Так, це мій брат.", "Це твоя́ сестра́? Так, це моя́ сестра́. Ні."]`)} prompt={"The person whose photo you are looking at gives the reply."} instruction={"Use the printed examples above as your cards. For row 1, read the son caption. For row 2, read Nina’s question and Ivan’s reply. For row 3, read Ivan’s question and compare the two possible replies from Nina. Use Check on the matching row to compare each example. Play the son caption if you wish."} practice={JSON.parse(`[{"guided": true, "audio": {"src": "/audio/a1/my-family/oho-family-caption.mp3", "credit": {"text": "Audio: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/oho-a1/"}}}, {"guided": true}, {"guided": true}]`)} />
++Це мій та́то.
+ 
+-Read who is speaking on each card. Before you write the answer, check what the first card says about the man in the photo. After you write, compare your reply with both versions of the opening exchange. Compare your question with the sibling question in that exchange.
++Ivan speaking to Nina
+ 
+-For the last line, find who owns the second photo and who is speaking. Use the worked captions above to choose the whole line.
++Це твій та́то.
++
++У те́бе є брат? asks whether the classmate has a brother. The question uses є, a form of бу́ти (to be).
++
++Так, у ме́не є брат. answers that question. Keep У ме́не є... (I have...) together as the opening after the yes.
++
++Read Це твій брат? and У те́бе є брат? aloud. Have a partner say either “the person in the picture” or “having a brother.” Point to the question that fits the cue you hear.
++
++For optional listening, play the related episode on family and possession.
++
++[Anna Ohoiko, Ukrainian Lessons](https://www.ukrainianlessons.com/episode6/)
++
++On the father card above, the end mark stays the same when the speakers swap. Look at the opening of each caption to see whose viewpoint it follows.
+ 
+ Panas and Mariia are looking at two family photo cards. In the first, Panas asks whether the man in Mariia’s photo is her brother. The card identifies him as Mariia’s father. In the second, Mariia is speaking to Panas about his photo. The card shows his brother and marks his father’s portrait.
+ 
+@@ -119,9 +132,9 @@
+ </TabItem>
+ <TabItem label="Вправи — Activities">
+ 
+-<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "Це твій брат? Nina asks Ivan. The man in his photo is his brother.", "right": "Так, це мій брат.", "why": "Ivan says yes and identifies the man as his own brother."}, {"left": "Це твоя сестра? Ivan asks Nina. The woman in her photo is her sister.", "right": "Так, це моя сестра.", "why": "Nina says yes and identifies the woman as her own sister."}, {"left": "Це твоя сестра? Ivan asks Nina. The person in her photo is her mother.", "right": "Ні.", "why": "The person in the photo is Nina’s mother, so Nina gives the short no reply."}]`)} left_role={"question"} right_role={"answer"} instruction={"Match each printed question and its written photo description to the whole reply. Use the relationship written on the card."} />
++<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "Це твій брат? The man in Ivan’s photo is Ivan’s brother.", "right": "Так, це мій брат.", "why": "Ivan confirms the man is his brother, so the reply names the relationship from Ivan’s viewpoint."}, {"left": "Це твоя сестра? The woman in Nina’s photo is Nina’s sister.", "right": "Так, це моя сестра.", "why": "Nina confirms the woman is her sister, so the reply names the relationship from Nina’s viewpoint."}, {"left": "Це твій брат? The man in Nina’s photo is Nina’s father.", "right": "Ні.", "why": "The man is Nina’s father, so she gives the short negative reply to the brother question."}]`)} left_role={"question"} right_role={"answer"} instruction={"Read the question and the photo clue on each card. Match each card to the reply the person holding the photo would give. Check the full pairs."} />
+ 
+-<Translate client:only='react' questions={JSON.parse(`[{"source": "Mariia asks whether the woman in Panas’s photo is his sister. The woman is his sister. Write Panas’s complete reply, including the woman’s relationship to him.", "answer": "Так, це моя́ сестра́.", "explanation": "Panas says yes and identifies the woman as his own sister."}, {"source": "Panas now looks at Mariia’s photo. Write the question that asks whether the woman there is Mariia’s sister.", "answer": "Це твоя́ сестра́?", "explanation": "Panas asks Mariia about her sister. This written line ends with a question mark."}]`)} instruction={"Write a complete reply for the first card. On the second card, ask the same question about the other photo. Use the worked sibling exchange on the Lesson tab if you need a model. Include the final punctuation. The model shows stress marks, but you can leave them out."} />
++<Translate client:only='react' questions={JSON.parse(`[{"source": "You are Mariia. Panas points to a woman in your photo and asks if she is your sister. The woman is your mother. Reply to Panas, then point to the woman in his photo and ask if she is his sister.", "answer": "Ні.\\nЦе твоя́ сестра́?", "explanation": "The first line answers about your photo. The second asks Panas about his photo and ends with a question mark."}]`)} instruction={"Write the reply on the first line and the return question on the second. Use the short reply if the pictured person is someone else. If you need a model for the return question, look at Ivan’s sister question on the Lesson tab."} />
+ 
+ </TabItem>
+ <TabItem label="Ресурси — Resources">

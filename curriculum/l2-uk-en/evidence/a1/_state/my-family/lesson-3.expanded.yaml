@@ -10,29 +10,16 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: 'A parent points to their son in a family photo. '
-- activity: null
-  block: video_lead_0
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: Це мій син.
-- activity: null
-  block: video_lead_0
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: ' “This is my son.” Read the caption. Play the recording if you want to hear it.'
+  text: Look at the photo card marked ‘the speaker’s son.’ Play the recording, then open the first Check in the worked cards
+    below and read the caption before moving to the next photo.
 - activity: null
   block: 1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Read the questions as Nina and Ivan look at two family photos. Nina points to a man in Ivan’s photo. He is Ivan’s
-    brother. Then Ivan points to a woman in Nina’s photo. She is Nina’s sister.
+  text: After class, Nina points to a man in Ivan’s photo. He is Ivan’s brother. Ivan answers, then points to a different
+    photo. The woman in Nina’s photo is her sister.
 - activity: null
   block: dialogue_0
   item: null
@@ -46,91 +33,56 @@ units:
   role: dialogue_line
   step: s1
   tab: urok
-  text: Так, це мій брат. Це твоя сестра?
+  text: Так, це мій брат.
 - activity: null
   block: dialogue_2
   item: null
   role: dialogue_line
   step: s1
   tab: urok
+  text: Це твоя сестра?
+- activity: null
+  block: dialogue_3
+  item: null
+  role: dialogue_line
+  step: s1
+  tab: urok
   text: Так, це моя сестра.
 - activity: null
-  block: dialogue_translation_0
+  block: 3
   item: null
-  role: vesum_exempt
+  role: narration
   step: s1
   tab: urok
-  text: Is this your brother?
-- activity: null
-  block: dialogue_translation_1
-  item: null
-  role: vesum_exempt
-  step: s1
-  tab: urok
-  text: Yes, this is my brother. Is this your sister?
-- activity: null
-  block: dialogue_translation_2
-  item: null
-  role: vesum_exempt
-  step: s1
-  tab: urok
-  text: Yes, this is my sister.
+  text: 'In '
 - activity: null
   block: 3
   item: null
   role: quoted_term
   step: s1
   tab: urok
-  text: Так
+  text: Це твій брат?
 - activity: null
   block: 3
   item: null
   role: narration
   step: s1
   tab: urok
-  text: ' means “yes.” In the reply, the owner says '
+  text: ', Nina asks about the man in Ivan’s photo. Ivan uses '
 - activity: null
   block: 3
   item: null
   role: quoted_term
   step: s1
   tab: urok
-  text: мій брат
+  text: мій
 - activity: null
   block: 3
   item: null
   role: narration
   step: s1
   tab: urok
-  text: ' (my brother) or '
-- activity: null
-  block: 3
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: моя сестра
-- activity: null
-  block: 3
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: ' (my sister). In the question, the other person says '
-- activity: null
-  block: 3
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: твій брат
-- activity: null
-  block: 3
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: ' (your brother) or '
+  text: ' in his reply because he is talking about his own brother. When Ivan asks back, he points to Nina’s photo and uses '
 - activity: null
   block: 3
   item: null
@@ -144,42 +96,14 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' (your sister).'
+  text: . Read each question with its question mark and each full yes reply with its full stop.
 - activity: null
   block: 4
   item: null
   role: narration
   step: s1
   tab: urok
-  text: 'Now try another version of the same exchange. On this card, the person in Nina’s photo is her '
-- activity: null
-  block: 4
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: мама
-- activity: null
-  block: 4
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: ' (mother). Ivan still asks '
-- activity: null
-  block: 4
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: Це твоя сестра?
-- activity: null
-  block: 4
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: ' “Is this your sister?” Nina answers '
+  text: 'Now keep Ivan’s question and give Nina a photo of her mother with a child. '
 - activity: null
   block: 4
   item: null
@@ -193,37 +117,41 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' “No.” If the card shows her '
+  text: ' is Nina’s whole reply to the sister question. If Nina goes on to point out her mother, she can say '
 - activity: null
   block: 4
   item: null
   role: quoted_term
   step: s1
   tab: urok
-  text: дитина
+  text: Це моя мама.
 - activity: null
   block: 4
   item: null
   role: narration
   step: s1
   tab: urok
-  text: ' (child), the same short reply fits.'
+  text: ' She can point out the child with '
 - activity: null
-  block: 5
+  block: 4
   item: null
-  role: narration
+  role: quoted_term
   step: s1
   tab: urok
-  text: After answering, you can ask the same question back. Turn to the other person’s photo and ask them. For more listening
-    practice, open Family and possession (episode 6) under Videos on the Resources tab.
+  text: Це дитина.
 - activity: null
   block: 6
   item: null
   role: narration
   step: s1
   tab: urok
-  text: 'Nina and Ivan are looking at the same man on a card marked as Nina’s father. Nina speaks to Ivan first. Her whole
-    caption is '
+  text: 'Look at the card marked ‘Nina’s father.’ Keep the same card for both captions.
+
+
+    Nina speaking to Ivan
+
+
+    '
 - activity: null
   block: 6
   item: null
@@ -237,7 +165,13 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' Then Ivan speaks to Nina. His whole caption is '
+  text: '
+
+
+    Ivan speaking to Nina
+
+
+    '
 - activity: null
   block: 6
   item: null
@@ -245,34 +179,6 @@ units:
   step: s1
   tab: urok
   text: Це твій тато.
-- activity: null
-  block: 6
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: ' Point to the speaker each time. The man stays the same and the caption changes with who is speaking.'
-- activity: null
-  block: 7
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: 'Compare two questions. '
-- activity: null
-  block: 7
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: Це твій брат?
-- activity: null
-  block: 7
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: ' checks whether the person in the photo is the listener’s brother. '
 - activity: null
   block: 7
   item: null
@@ -286,35 +192,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' asks if your classmate has a brother. In that case the answer can be '
-- activity: null
-  block: 7
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: Так, у мене є брат.
-- activity: null
-  block: 7
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: ' Vocabulary lists '
-- activity: null
-  block: 7
-  item: null
-  role: gloss_ref
-  step: s1
-  tab: urok
-  text: '{{gloss:W-267}}'
-- activity: null
-  block: 7
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: ' for the form '
+  text: ' asks whether the classmate has a brother. The question uses '
 - activity: null
   block: 7
   item: null
@@ -328,26 +206,99 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' in the second question. Choose a question for each English cue. On card A, a boy stands by Ivan in a photograph.
-    You think he might be Ivan’s brother and want to check. On card B, you want to know whether a new classmate has a brother.
-    Make your choices before you reread the two models above. Use their meanings to check which question belongs on each card.'
+  text: ', a form of '
+- activity: null
+  block: 7
+  item: null
+  role: gloss_ref
+  step: s1
+  tab: urok
+  text: '{{gloss:W-267}}'
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: '.
+
+
+    '
+- activity: null
+  block: 7
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Так, у мене є брат.
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' answers that question. Keep '
+- activity: null
+  block: 7
+  item: null
+  role: gloss_ref
+  step: s1
+  tab: urok
+  text: '{{gloss:W-301}}'
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' together as the opening after the yes.
+
+
+    Read '
+- activity: null
+  block: 7
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Це твій брат?
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 7
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: У тебе є брат?
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' aloud. Have a partner say either “the person in the picture” or “having a brother.” Point to the question that fits
+    the cue you hear.'
+- activity: null
+  block: video_lead_8
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: For optional listening, play the related episode on family and possession.
 - activity: null
   block: 0
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Read who is speaking on each card. Before you write the answer, check what the first card says about the man in the
-    photo. After you write, compare your reply with both versions of the opening exchange. Compare your question with the
-    sibling question in that exchange.
-- activity: null
-  block: 1
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: For the last line, find who owns the second photo and who is speaking. Use the worked captions above to choose the
-    whole line.
+  text: On the father card above, the end mark stays the same when the speakers swap. Look at the opening of each caption
+    to see whose viewpoint it follows.
 - activity: null
   block: recap_context_en
   item: null
@@ -400,160 +351,113 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: Use the printed examples above as your cards. For row 1, read the son caption. For row 2, read Nina’s question and
-    Ivan’s reply. For row 3, read Ivan’s question and compare the two possible replies from Nina. Use Check on the matching
-    row to compare each example. Play the son caption if you wish.
+  text: Replay the son recording and open Check to read the caption beside the son’s photo. For the brother and sister cards,
+    say the reply that fits the photo before you open Check. In the sister card, try the reply once for each photo.
 - activity: a1
   block: prompt
   item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: The person whose photo you are looking at gives the reply.
+  text: What changes when the person answering points to the other classmate’s photo to ask back?
 - activity: a1
   block: opt_0
   item: null
-  role: quoted_term
+  role: item_prompt
   step: s1
   tab: urok
   text: Це мій син.
 - activity: a1
   block: opt_1
   item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: Це твій брат?
-- activity: a1
-  block: opt_1
-  item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: ' '
-- activity: a1
-  block: opt_1
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: Так, це мій брат.
-- activity: a1
-  block: opt_2
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: Це твоя сестра?
+  text: 'Nina asks Ivan about the man in his photo.
+
+    Це твій брат?
+
+    Ivan replies about his brother.
+
+    Так, це мій брат.'
 - activity: a1
   block: opt_2
   item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: ' '
-- activity: a1
-  block: opt_2
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: Так, це моя сестра.
-- activity: a1
-  block: opt_2
-  item: null
-  role: item_prompt
-  step: s1
-  tab: urok
-  text: ' '
-- activity: a1
-  block: opt_2
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: Ні.
+  text: 'Ivan points to the woman in Nina’s photo and asks Nina.
+
+    Це твоя сестра?
+
+    Nina replies when the woman is her sister.
+
+    Так, це моя сестра.
+
+    Nina replies when the woman is her mother.
+
+    Ні.'
 - activity: a2
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Match each printed question and its written photo description to the whole reply. Use the relationship written on
-    the card.
+  text: Read the question and the photo clue on each card. Match each card to the reply the person holding the photo would
+    give. Check the full pairs.
 - activity: a2
   block: pair_why_0
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Ivan says yes and identifies the man as his own brother.
+  text: Ivan confirms the man is his brother, so the reply names the relationship from Ivan’s viewpoint.
 - activity: a2
   block: pair_why_1
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Nina says yes and identifies the woman as her own sister.
+  text: Nina confirms the woman is her sister, so the reply names the relationship from Nina’s viewpoint.
 - activity: a2
   block: pair_why_2
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: The person in the photo is Nina’s mother, so Nina gives the short no reply.
+  text: The man is Nina’s father, so she gives the short negative reply to the brother question.
 - activity: a3
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Write a complete reply for the first card. On the second card, ask the same question about the other photo. Use the
-    worked sibling exchange on the Lesson tab if you need a model. Include the final punctuation. The model shows stress marks,
-    but you can leave them out.
+  text: Write the reply on the first line and the return question on the second. Use the short reply if the pictured person
+    is someone else. If you need a model for the return question, look at Ivan’s sister question on the Lesson tab.
 - activity: a3
   block: prompt
   item: 0
   role: item_prompt
   step: null
   tab: vpravy
-  text: Mariia asks whether the woman in Panas’s photo is his sister. The woman is his sister. Write Panas’s complete reply,
-    including the woman’s relationship to him.
+  text: You are Mariia. Panas points to a woman in your photo and asks if she is your sister. The woman is your mother. Reply
+    to Panas, then point to the woman in his photo and ask if she is his sister.
 - activity: a3
   block: answer
   item: 0
   role: item_answer
   step: null
   tab: vpravy
-  text: Так, це моя сестра.
+  text: 'Ні.
+
+    Це твоя сестра?'
 - activity: a3
   block: explanation
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: Panas says yes and identifies the woman as his own sister.
-- activity: a3
-  block: prompt
-  item: 1
-  role: item_prompt
-  step: null
-  tab: vpravy
-  text: Panas now looks at Mariia’s photo. Write the question that asks whether the woman there is Mariia’s sister.
-- activity: a3
-  block: answer
-  item: 1
-  role: item_answer
-  step: null
-  tab: vpravy
-  text: Це твоя сестра?
-- activity: a3
-  block: explanation
-  item: 1
-  role: instruction
-  step: null
-  tab: vpravy
-  text: Panas asks Mariia about her sister. This written line ends with a question mark.
+  text: The first line answers about your photo. The second asks Panas about his photo and ends with a question mark.
 - activity: null
   block: core_W-096
   item: null

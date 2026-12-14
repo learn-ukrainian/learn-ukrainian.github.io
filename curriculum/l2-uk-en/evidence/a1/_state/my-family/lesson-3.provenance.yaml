@@ -9,12 +9,12 @@ adapt:
   lineage:
     /activities/0:
       disposition: new
-      fixes:
-      - P6-D2
+      fixes: []
       sources: []
     /activities/0/examples/0:
       disposition: new
-      fixes: []
+      fixes:
+      - P6-D1
       sources: []
     /activities/0/examples/1:
       disposition: new
@@ -22,7 +22,8 @@ adapt:
       sources: []
     /activities/0/examples/2:
       disposition: new
-      fixes: []
+      fixes:
+      - P6-D1
       sources: []
     /activities/1:
       disposition: new
@@ -48,21 +49,10 @@ adapt:
       sources: []
     /activities/2/items/0:
       disposition: new
-      fixes: []
-      sources: []
-    /activities/2/items/1:
-      disposition: new
-      fixes: []
+      fixes:
+      - P6-D2
       sources: []
     /dialogue:
-      disposition: new
-      fixes: []
-      sources: []
-    /steps/0/blocks/0:
-      disposition: new
-      fixes: []
-      sources: []
-    /steps/0/blocks/1:
       disposition: adapted
       fixes:
       - P6-D1
@@ -72,17 +62,33 @@ adapt:
         - 52
         - 53
         path: curriculum/l2-uk-en/a1-v1/my-family/module.md
-    /steps/0/blocks/2:
+    /steps/0/blocks/0:
+      disposition: new
+      fixes:
+      - P6-D1
+      sources: []
+    /steps/0/blocks/1:
       disposition: new
       fixes: []
       sources: []
+    /steps/0/blocks/2:
+      disposition: adapted
+      fixes:
+      - P6-D1
+      sources:
+      - id: P6-L3-B1
+        lines:
+        - 52
+        - 53
+        path: curriculum/l2-uk-en/a1-v1/my-family/module.md
     /steps/0/blocks/3:
       disposition: new
       fixes: []
       sources: []
     /steps/0/blocks/4:
       disposition: new
-      fixes: []
+      fixes:
+      - P6-D1
       sources: []
     /steps/0/blocks/5:
       disposition: new
@@ -90,7 +96,8 @@ adapt:
       sources: []
     /steps/0/blocks/6:
       disposition: new
-      fixes: []
+      fixes:
+      - P6-D2
       sources: []
     /steps/0/blocks/7:
       disposition: new
@@ -98,13 +105,10 @@ adapt:
       sources: []
     /steps/0/blocks/8:
       disposition: new
-      fixes: []
+      fixes:
+      - P6-D2
       sources: []
     /steps/1/blocks/0:
-      disposition: new
-      fixes: []
-      sources: []
-    /steps/1/blocks/1:
       disposition: new
       fixes: []
       sources: []
@@ -119,7 +123,7 @@ provenance_schema: 1
 spans:
 - activity: null
   block: video_lead_0
-  end: 48
+  end: 176
   is_key: null
   item: null
   option_origin: null
@@ -132,42 +136,11 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'A parent points to their son in a family photo. '
-- activity: null
-  block: video_lead_0
-  end: 59
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 48
-  step: s1
-  tab: urok
-  text: Це мій син.
-- activity: null
-  block: video_lead_0
-  end: 138
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 59
-  step: s1
-  tab: urok
-  text: ' “This is my son.” Read the caption. Play the recording if you want to hear it.'
+  text: Look at the photo card marked ‘the speaker’s son.’ Play the recording, then open the first Check in the worked cards
+    below and read the caption before moving to the next photo.
 - activity: null
   block: 1
-  end: 189
+  end: 161
   is_key: null
   item: null
   option_origin: null
@@ -180,8 +153,8 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Read the questions as Nina and Ivan look at two family photos. Nina points to a man in Ivan’s photo. He is Ivan’s
-    brother. Then Ivan points to a woman in Nina’s photo. She is Nina’s sister.
+  text: After class, Nina points to a man in Ivan’s photo. He is Ivan’s brother. Ivan answers, then points to a different
+    photo. The woman in Nina’s photo is her sister.
 - activity: null
   block: dialogue_0
   end: 13
@@ -200,7 +173,7 @@ spans:
   text: Це твій брат?
 - activity: null
   block: dialogue_1
-  end: 35
+  end: 17
   is_key: null
   item: null
   option_origin: null
@@ -213,9 +186,25 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Так, це мій брат. Це твоя́ сестра́?
+  text: Так, це мій брат.
 - activity: null
   block: dialogue_2
+  end: 17
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: dialogue_line
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Це твоя́ сестра́?
+- activity: null
+  block: dialogue_3
   end: 21
   is_key: null
   item: null
@@ -231,54 +220,6 @@ spans:
   tab: urok
   text: Так, це моя́ сестра́.
 - activity: null
-  block: dialogue_translation_0
-  end: 21
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: vesum_exempt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: Is this your brother?
-- activity: null
-  block: dialogue_translation_1
-  end: 45
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: vesum_exempt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: Yes, this is my brother. Is this your sister?
-- activity: null
-  block: dialogue_translation_2
-  end: 23
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: vesum_exempt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: Yes, this is my sister.
-- activity: null
   block: 3
   end: 3
   is_key: null
@@ -287,176 +228,16 @@ spans:
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: Так
-- activity: null
-  block: 3
-  end: 46
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 1
-  start: 3
-  step: s1
-  tab: urok
-  text: ' means “yes.” In the reply, the owner says '
-- activity: null
-  block: 3
-  end: 54
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 2
-  start: 46
-  step: s1
-  tab: urok
-  text: мій брат
-- activity: null
-  block: 3
-  end: 71
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 3
-  start: 54
-  step: s1
-  tab: urok
-  text: ' (my brother) or '
-- activity: null
-  block: 3
-  end: 83
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 4
-  start: 71
-  step: s1
-  tab: urok
-  text: моя́ сестра́
-- activity: null
-  block: 3
-  end: 136
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 5
-  start: 83
-  step: s1
-  tab: urok
-  text: ' (my sister). In the question, the other person says '
-- activity: null
-  block: 3
-  end: 145
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 6
-  start: 136
-  step: s1
-  tab: urok
-  text: твій брат
-- activity: null
-  block: 3
-  end: 164
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 7
-  start: 145
-  step: s1
-  tab: urok
-  text: ' (your brother) or '
-- activity: null
-  block: 3
-  end: 177
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 8
-  start: 164
-  step: s1
-  tab: urok
-  text: твоя́ сестра́
-- activity: null
-  block: 3
-  end: 192
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 9
-  start: 177
-  step: s1
-  tab: urok
-  text: ' (your sister).'
-- activity: null
-  block: 4
-  end: 94
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
   role: narration
   source: writer_prose
   span: 0
   start: 0
   step: s1
   tab: urok
-  text: 'Now try another version of the same exchange. On this card, the person in Nina’s photo is her '
+  text: 'In '
 - activity: null
-  block: 4
-  end: 99
+  block: 3
+  end: 16
   is_key: null
   item: null
   option_origin: null
@@ -466,13 +247,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 1
-  start: 94
+  start: 3
   step: s1
   tab: urok
-  text: ма́ма
+  text: Це твій брат?
 - activity: null
-  block: 4
-  end: 126
+  block: 3
+  end: 69
   is_key: null
   item: null
   option_origin: null
@@ -482,13 +263,13 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 99
+  start: 16
   step: s1
   tab: urok
-  text: ' (mother). Ivan still asks '
+  text: ', Nina asks about the man in Ivan’s photo. Ivan uses '
 - activity: null
-  block: 4
-  end: 143
+  block: 3
+  end: 72
   is_key: null
   item: null
   option_origin: null
@@ -498,13 +279,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 3
-  start: 126
+  start: 69
   step: s1
   tab: urok
-  text: Це твоя́ сестра́?
+  text: мій
 - activity: null
-  block: 4
-  end: 180
+  block: 3
+  end: 187
   is_key: null
   item: null
   option_origin: null
@@ -514,142 +295,12 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 143
+  start: 72
   step: s1
   tab: urok
-  text: ' “Is this your sister?” Nina answers '
+  text: ' in his reply because he is talking about his own brother. When Ivan asks back, he points to Nina’s photo and uses '
 - activity: null
-  block: 4
-  end: 183
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 5
-  start: 180
-  step: s1
-  tab: urok
-  text: Ні.
-- activity: null
-  block: 4
-  end: 212
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 6
-  start: 183
-  step: s1
-  tab: urok
-  text: ' “No.” If the card shows her '
-- activity: null
-  block: 4
-  end: 219
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 7
-  start: 212
-  step: s1
-  tab: urok
-  text: дити́на
-- activity: null
-  block: 4
-  end: 255
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 8
-  start: 219
-  step: s1
-  tab: urok
-  text: ' (child), the same short reply fits.'
-- activity: null
-  block: 5
-  end: 202
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: After answering, you can ask the same question back. Turn to the other person’s photo and ask them. For more listening
-    practice, open Family and possession (episode 6) under Videos on the Resources tab.
-- activity: null
-  block: 6
-  end: 125
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'Nina and Ivan are looking at the same man on a card marked as Nina’s father. Nina speaks to Ivan first. Her whole
-    caption is '
-- activity: null
-  block: 6
-  end: 138
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 125
-  step: s1
-  tab: urok
-  text: Це мій та́то.
-- activity: null
-  block: 6
-  end: 186
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 138
-  step: s1
-  tab: urok
-  text: ' Then Ivan speaks to Nina. His whole caption is '
-- activity: null
-  block: 6
+  block: 3
   end: 200
   is_key: null
   item: null
@@ -659,126 +310,14 @@ spans:
   ref: null
   role: quoted_term
   source: writer_prose
-  span: 3
-  start: 186
-  step: s1
-  tab: urok
-  text: Це твій та́то.
-- activity: null
-  block: 6
-  end: 301
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 4
-  start: 200
-  step: s1
-  tab: urok
-  text: ' Point to the speaker each time. The man stays the same and the caption changes with who is speaking.'
-- activity: null
-  block: 7
-  end: 23
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'Compare two questions. '
-- activity: null
-  block: 7
-  end: 36
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 23
-  step: s1
-  tab: urok
-  text: Це твій брат?
-- activity: null
-  block: 7
-  end: 103
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 36
-  step: s1
-  tab: urok
-  text: ' checks whether the person in the photo is the listener’s brother. '
-- activity: null
-  block: 7
-  end: 118
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 3
-  start: 103
-  step: s1
-  tab: urok
-  text: У те́бе є брат?
-- activity: null
-  block: 7
-  end: 188
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 4
-  start: 118
-  step: s1
-  tab: urok
-  text: ' asks if your classmate has a brother. In that case the answer can be '
-- activity: null
-  block: 7
-  end: 208
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
   span: 5
-  start: 188
+  start: 187
   step: s1
   tab: urok
-  text: Так, у ме́не є брат.
+  text: твоя́ сестра́
 - activity: null
-  block: 7
-  end: 226
+  block: 3
+  end: 287
   is_key: null
   item: null
   option_origin: null
@@ -788,29 +327,13 @@ spans:
   role: narration
   source: writer_prose
   span: 6
-  start: 208
+  start: 200
   step: s1
   tab: urok
-  text: ' Vocabulary lists '
+  text: . Read each question with its question mark and each full yes reply with its full stop.
 - activity: null
-  block: 7
-  end: 239
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: word
-  record_side: null
-  ref: W-267
-  role: gloss_ref
-  source: record
-  span: 7
-  start: 226
-  step: s1
-  tab: urok
-  text: бу́ти (to be)
-- activity: null
-  block: 7
-  end: 253
+  block: 4
+  end: 75
   is_key: null
   item: null
   option_origin: null
@@ -819,14 +342,14 @@ spans:
   ref: null
   role: narration
   source: writer_prose
-  span: 8
-  start: 239
+  span: 0
+  start: 0
   step: s1
   tab: urok
-  text: ' for the form '
+  text: 'Now keep Ivan’s question and give Nina a photo of her mother with a child. '
 - activity: null
-  block: 7
-  end: 254
+  block: 4
+  end: 78
   is_key: null
   item: null
   option_origin: null
@@ -835,14 +358,202 @@ spans:
   ref: null
   role: quoted_term
   source: writer_prose
-  span: 9
-  start: 253
+  span: 1
+  start: 75
+  step: s1
+  tab: urok
+  text: Ні.
+- activity: null
+  block: 4
+  end: 178
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 78
+  step: s1
+  tab: urok
+  text: ' is Nina’s whole reply to the sister question. If Nina goes on to point out her mother, she can say '
+- activity: null
+  block: 4
+  end: 192
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 3
+  start: 178
+  step: s1
+  tab: urok
+  text: Це моя́ ма́ма.
+- activity: null
+  block: 4
+  end: 226
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 4
+  start: 192
+  step: s1
+  tab: urok
+  text: ' She can point out the child with '
+- activity: null
+  block: 4
+  end: 237
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 5
+  start: 226
+  step: s1
+  tab: urok
+  text: Це дити́на.
+- activity: null
+  block: 6
+  end: 103
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Look at the card marked ‘Nina’s father.’ Keep the same card for both captions.
+
+
+    Nina speaking to Ivan
+
+
+    '
+- activity: null
+  block: 6
+  end: 116
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 1
+  start: 103
+  step: s1
+  tab: urok
+  text: Це мій та́то.
+- activity: null
+  block: 6
+  end: 141
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 116
+  step: s1
+  tab: urok
+  text: '
+
+
+    Ivan speaking to Nina
+
+
+    '
+- activity: null
+  block: 6
+  end: 155
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 3
+  start: 141
+  step: s1
+  tab: urok
+  text: Це твій та́то.
+- activity: null
+  block: 7
+  end: 15
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: У те́бе є брат?
+- activity: null
+  block: 7
+  end: 76
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 1
+  start: 15
+  step: s1
+  tab: urok
+  text: ' asks whether the classmate has a brother. The question uses '
+- activity: null
+  block: 7
+  end: 77
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 2
+  start: 76
   step: s1
   tab: urok
   text: є
 - activity: null
   block: 7
-  end: 613
+  end: 89
   is_key: null
   item: null
   option_origin: null
@@ -851,16 +562,197 @@ spans:
   ref: null
   role: narration
   source: writer_prose
-  span: 10
-  start: 254
+  span: 3
+  start: 77
   step: s1
   tab: urok
-  text: ' in the second question. Choose a question for each English cue. On card A, a boy stands by Ivan in a photograph.
-    You think he might be Ivan’s brother and want to check. On card B, you want to know whether a new classmate has a brother.
-    Make your choices before you reread the two models above. Use their meanings to check which question belongs on each card.'
+  text: ', a form of '
+- activity: null
+  block: 7
+  end: 102
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-267
+  role: gloss_ref
+  source: record
+  span: 4
+  start: 89
+  step: s1
+  tab: urok
+  text: бу́ти (to be)
+- activity: null
+  block: 7
+  end: 105
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 5
+  start: 102
+  step: s1
+  tab: urok
+  text: '.
+
+
+    '
+- activity: null
+  block: 7
+  end: 125
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 6
+  start: 105
+  step: s1
+  tab: urok
+  text: Так, у ме́не є брат.
+- activity: null
+  block: 7
+  end: 154
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 7
+  start: 125
+  step: s1
+  tab: urok
+  text: ' answers that question. Keep '
+- activity: null
+  block: 7
+  end: 178
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-301
+  role: gloss_ref
+  source: record
+  span: 8
+  start: 154
+  step: s1
+  tab: urok
+  text: У ме́не є... (I have...)
+- activity: null
+  block: 7
+  end: 224
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 9
+  start: 178
+  step: s1
+  tab: urok
+  text: ' together as the opening after the yes.
+
+
+    Read '
+- activity: null
+  block: 7
+  end: 237
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 10
+  start: 224
+  step: s1
+  tab: urok
+  text: Це твій брат?
+- activity: null
+  block: 7
+  end: 242
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 11
+  start: 237
+  step: s1
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 7
+  end: 257
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 12
+  start: 242
+  step: s1
+  tab: urok
+  text: У те́бе є брат?
+- activity: null
+  block: 7
+  end: 391
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 13
+  start: 257
+  step: s1
+  tab: urok
+  text: ' aloud. Have a partner say either “the person in the picture” or “having a brother.” Point to the question that fits
+    the cue you hear.'
+- activity: null
+  block: video_lead_8
+  end: 74
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: For optional listening, play the related episode on family and possession.
 - activity: null
   block: 0
-  end: 268
+  end: 148
   is_key: null
   item: null
   option_origin: null
@@ -873,26 +765,8 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Read who is speaking on each card. Before you write the answer, check what the first card says about the man in the
-    photo. After you write, compare your reply with both versions of the opening exchange. Compare your question with the
-    sibling question in that exchange.
-- activity: null
-  block: 1
-  end: 126
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: For the last line, find who owns the second photo and who is speaking. Use the worked captions above to choose the
-    whole line.
+  text: On the father card above, the end mark stays the same when the speakers swap. Look at the opening of each caption
+    to see whose viewpoint it follows.
 - activity: null
   block: recap_context_en
   end: 294
@@ -995,7 +869,7 @@ spans:
   text: The father caption uses the viewpoint of the named speaker toward the named listener.
 - activity: a1
   block: instruction
-  end: 297
+  end: 229
   is_key: null
   item: null
   option_origin: null
@@ -1008,12 +882,11 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Use the printed examples above as your cards. For row 1, read the son caption. For row 2, read Nina’s question and
-    Ivan’s reply. For row 3, read Ivan’s question and compare the two possible replies from Nina. Use Check on the matching
-    row to compare each example. Play the son caption if you wish.
+  text: Replay the son recording and open Check to read the caption beside the son’s photo. For the brother and sister cards,
+    say the reply that fits the photo before you open Check. In the sister card, try the reply once for each photo.
 - activity: a1
   block: prompt
-  end: 58
+  end: 89
   is_key: null
   item: null
   option_origin: null
@@ -1026,7 +899,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: The person whose photo you are looking at gives the reply.
+  text: What changes when the person answering points to the other classmate’s photo to ask back?
 - activity: a1
   block: opt_0
   end: 11
@@ -1036,7 +909,7 @@ spans:
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
+  role: item_prompt
   source: writer_prose
   span: 0
   start: 0
@@ -1045,23 +918,29 @@ spans:
   text: Це мій син.
 - activity: a1
   block: opt_1
-  end: 13
+  end: 106
   is_key: null
   item: null
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
+  role: item_prompt
   source: writer_prose
   span: 0
   start: 0
   step: s1
   tab: urok
-  text: Це твій брат?
+  text: 'Nina asks Ivan about the man in his photo.
+
+    Це твій брат?
+
+    Ivan replies about his brother.
+
+    Так, це мій брат.'
 - activity: a1
-  block: opt_1
-  end: 14
+  block: opt_2
+  end: 185
   is_key: null
   item: null
   option_origin: null
@@ -1069,111 +948,25 @@ spans:
   record_side: null
   ref: null
   role: item_prompt
-  source: writer_prose
-  span: 1
-  start: 13
-  step: s1
-  tab: urok
-  text: ' '
-- activity: a1
-  block: opt_1
-  end: 31
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 2
-  start: 14
-  step: s1
-  tab: urok
-  text: Так, це мій брат.
-- activity: a1
-  block: opt_2
-  end: 17
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
   source: writer_prose
   span: 0
   start: 0
   step: s1
   tab: urok
-  text: Це твоя́ сестра́?
-- activity: a1
-  block: opt_2
-  end: 18
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 1
-  start: 17
-  step: s1
-  tab: urok
-  text: ' '
-- activity: a1
-  block: opt_2
-  end: 39
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 2
-  start: 18
-  step: s1
-  tab: urok
-  text: Так, це моя́ сестра́.
-- activity: a1
-  block: opt_2
-  end: 40
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 3
-  start: 39
-  step: s1
-  tab: urok
-  text: ' '
-- activity: a1
-  block: opt_2
-  end: 43
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 4
-  start: 40
-  step: s1
-  tab: urok
-  text: Ні.
+  text: 'Ivan points to the woman in Nina’s photo and asks Nina.
+
+    Це твоя́ сестра́?
+
+    Nina replies when the woman is her sister.
+
+    Так, це моя́ сестра́.
+
+    Nina replies when the woman is her mother.
+
+    Ні.'
 - activity: a2
   block: instruction
-  end: 123
+  end: 142
   is_key: null
   item: null
   option_origin: null
@@ -1186,11 +979,11 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Match each printed question and its written photo description to the whole reply. Use the relationship written on
-    the card.
+  text: Read the question and the photo clue on each card. Match each card to the reply the person holding the photo would
+    give. Check the full pairs.
 - activity: a2
   block: pair_why_0
-  end: 56
+  end: 96
   is_key: null
   item: null
   option_origin: null
@@ -1203,10 +996,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Ivan says yes and identifies the man as his own brother.
+  text: Ivan confirms the man is his brother, so the reply names the relationship from Ivan’s viewpoint.
 - activity: a2
   block: pair_why_1
-  end: 57
+  end: 97
   is_key: null
   item: null
   option_origin: null
@@ -1219,10 +1012,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Nina says yes and identifies the woman as her own sister.
+  text: Nina confirms the woman is her sister, so the reply names the relationship from Nina’s viewpoint.
 - activity: a2
   block: pair_why_2
-  end: 75
+  end: 88
   is_key: null
   item: null
   option_origin: null
@@ -1235,10 +1028,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The person in the photo is Nina’s mother, so Nina gives the short no reply.
+  text: The man is Nina’s father, so she gives the short negative reply to the brother question.
 - activity: a3
   block: instruction
-  end: 267
+  end: 227
   is_key: null
   item: null
   option_origin: null
@@ -1251,12 +1044,11 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Write a complete reply for the first card. On the second card, ask the same question about the other photo. Use the
-    worked sibling exchange on the Lesson tab if you need a model. Include the final punctuation. The model shows stress marks,
-    but you can leave them out.
+  text: Write the reply on the first line and the return question on the second. Use the short reply if the pictured person
+    is someone else. If you need a model for the return question, look at Ivan’s sister question on the Lesson tab.
 - activity: a3
   block: prompt
-  end: 159
+  end: 194
   is_key: null
   item: 0
   option_origin: null
@@ -1269,8 +1061,8 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Mariia asks whether the woman in Panas’s photo is his sister. The woman is his sister. Write Panas’s complete reply,
-    including the woman’s relationship to him.
+  text: You are Mariia. Panas points to a woman in your photo and asks if she is your sister. The woman is your mother. Reply
+    to Panas, then point to the woman in his photo and ask if she is his sister.
 - activity: a3
   block: answer
   end: 21
@@ -1286,10 +1078,12 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Так, це моя́ сестра́.
+  text: 'Ні.
+
+    Це твоя́ сестра́?'
 - activity: a3
   block: explanation
-  end: 58
+  end: 109
   is_key: null
   item: 0
   option_origin: null
@@ -1302,55 +1096,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Panas says yes and identifies the woman as his own sister.
-- activity: a3
-  block: prompt
-  end: 107
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Panas now looks at Mariia’s photo. Write the question that asks whether the woman there is Mariia’s sister.
-- activity: a3
-  block: answer
-  end: 17
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_answer
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Це твоя́ сестра́?
-- activity: a3
-  block: explanation
-  end: 80
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Panas asks Mariia about her sister. This written line ends with a question mark.
+  text: The first line answers about your photo. The second asks Panas about his photo and ends with a question mark.
 - activity: null
   block: core_W-096
   end: 3

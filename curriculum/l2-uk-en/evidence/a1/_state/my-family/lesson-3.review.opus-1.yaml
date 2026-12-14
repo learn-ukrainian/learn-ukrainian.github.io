@@ -1,0 +1,108 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: "core1-a1-r2-c2-l6-3"
+  attempt_id: "opus-1"
+  manifest_sha256: "21efcb0f308e07ab906d6be9ebf377abfcb24739cd31e43152d99d5a6e3c078b"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "claude"
+  prompt_sha256: "148236bce190780748349f9ccba94b31ab977f7b00e1889bd0a16161d5e9d751"
+checks:
+  job:
+  - F-2
+  # forms: verify_words rr-c510276b00ad965d422a (16/16 found); level: query_cefr_level rr-063eaec8660026535a5d (сестра A1), rr-48dd71a2aa2000b90aa2 (так A1 частка);
+  # shadow: check_russian_shadow rr-f1cdaf01fe33fc39de89 (тато), rr-34715a18214d9a1089cf (сестра) no match.
+  # stress: verify_stress gives bare мене́ (rr-381e36ac21c714788090) / тебе́ (rr-202868b0ef105e7e6184); the lesson's prepositional
+  # "у ме́не" / "у те́бе" matches ULP Key Vocabulary 1-06 (search_text rr-1cc9104a135557e5b3f5, chunk ulp-1-00-lesson-notes_l0006_w006: "У ме́не є…"), so no stress finding.
+  language: clean
+  learner_fit:
+  - F-4
+  activity:
+  - F-3
+  evidence_use: clean
+  english:
+  - F-1
+  fact: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+  # comparator: ULP Lesson 6 "Talking About Family in Ukrainian + I have", chunk ulp-1-00-lesson-notes_l0006_w006 (search_text rr-1cc9104a135557e5b3f5);
+  # this lesson's photo question / possession contrast is warmer and more situational than a list; line-level defects are filed as F-1..F-4.
+  teacher_review_vs_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - tab: urok
+    quote: "the person in Nina’s photo is her ма́ма (mother)."
+  - tab: urok
+    quote: "If the card shows her дити́на (child), the same short reply fits."
+  dimension: english
+  severity: MAJOR
+  claim: >-
+    Two English narration sentences embed Ukrainian nouns (мама, дитина; verify_words rr-c510276b00ad965d422a confirms both are
+    Ukrainian nouns) where the sentence is about the pictured person, not about the word. Per the language rule (style card §7,
+    writer contract §6) a quoted-term span standing where the sentence needs the English word ("mother", "child") is a mixed
+    sentence even though it is marked. Rewrite in English ("her mother", "her child") or turn each into a sentence about the word.
+  evidence:
+    receipt: rr-c510276b00ad965d422a
+  could_be_a_gate: "yes — flag a {{uk:}} span whose following text is a parenthesised English gloss inside a narration clause that is not about the word (heuristic pre-filter for review)"
+- id: F-2
+  status: active
+  locations:
+  - tab: urok
+    quote: "Make your choices before you reread the two models above."
+  dimension: job
+  severity: MINOR
+  claim: >-
+    The step's discrimination task (card A: is the boy Ivan's brother -> Це твій брат?; card B: does a classmate have a brother ->
+    У тебе є брат?) is set inside prose with no answer, check or feedback, and the instruction to choose "before you reread the two
+    models above" refers to sentences printed immediately before it. The plan's point-to-the-question practice therefore gives
+    the learner no confirmation; ULP's comparable family lesson pairs its У тебе є? prompts with printed answers
+    (search_text rr-1cc9104a135557e5b3f5). Supply the key after the cue or move the choice into a checked item.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-1cc9104a135557e5b3f5
+      outcome: hits_but_no_support
+  could_be_a_gate: "no"
+- id: F-3
+  status: active
+  locations:
+  - tab: urok
+    activity: a1
+    quote: "Так, це моя́ сестра́. Ні."
+  dimension: activity
+  severity: MINOR
+  claim: >-
+    Observe row 3 prints the two alternative replies run together as one string, so it reads as a single turn "Yes, this is my
+    sister. No." The rows also do not name speaker, listener and pictured person as the plan's focus asks, and the shared prompt
+    ("The person whose photo you are looking at gives the reply.") does not fit row 1, which is a caption with no reply.
+    Separate the yes and no replies (e.g. two rows or "or") and label who speaks about whom on each row.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-1cc9104a135557e5b3f5
+      outcome: hits_but_no_support
+  could_be_a_gate: "no"
+- id: F-4
+  status: active
+  locations:
+  - tab: urok
+    quote: "Read who is speaking on each card. Before you write the answer, check what the first card says about the man in the photo."
+  dimension: learner_fit
+  severity: MINOR
+  claim: >-
+    In the closing task the guidance paragraphs ("each card", "the first card", "the second photo") come before the paragraph
+    that introduces Panas, Mariia and their two cards, so the learner reads directions about cards not yet described. The
+    guidance also says to compare the reply with "both versions of the opening exchange", but the dialogue shows only the yes
+    version; the Ні version is in a later prose paragraph. Place the guidance after the context and point to the Ні paragraph.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-8982a220f4110f196f0e
+      outcome: hits_but_no_support
+  could_be_a_gate: "no"
