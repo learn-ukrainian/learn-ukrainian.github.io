@@ -11,7 +11,7 @@ dependencies = [
     # The pinned lu-machinery release, its runtime extras and its tested closure
     # (machinery docs/release.md, Consumers). [tool.uv.sources] names the release
     # wheel; uv.lock carries its SHA-256. A machinery release adoption updates both.
-    "lu-machinery[api,postgres,pytest]==0.1.106",
+    "lu-machinery[api,postgres,pytest]==0.1.123",
     # Repository runtime package (packages/v4-runtime).
     "learn-ukrainian-v4-runtime",
 
@@ -101,7 +101,7 @@ dependencies = [
 
 [dependency-groups]
 # Model runtimes and their closure. Every entry has a direct use. Default CI
-# installs this group without torch, torchvision, open-clip-torch and stanza
+# installs this group without torch, torchvision and open-clip-torch
 # (.github/actions/python-ci-env); pytest-slow-nightly.yml installs all of it.
 ml = [
     "torch>=2.13.0",  # CPU build ([tool.uv.sources])
@@ -111,8 +111,7 @@ ml = [
     "FlagEmbedding>=1.4.0",  # scripts/rag/embed.py, scripts/wiki/dense_rerank.py, scripts/rag/benchmark_embeddings.py
     "datasets>=5.0.1",  # scripts/dataset/train_gemma_huggingface.py (Gemma training)
     "peft>=0.20.0",  # scripts/projects/open_model_data/{train_and_eval_real_model,gemma_hardware_probe}.py, scripts/dataset/train_gemma_huggingface.py
-    "stanza>=1.15.0",  # scripts/pipeline/stress_annotator.py, scripts/vocab/rebuild_vocab_simple.py
-    "ukrainian-word-stress>=2,<3",  # requires stanza
+    "ukrainian-word-stress>=2,<3",  # dictionary mode only (see exclude-dependencies)
     "einops>=0.8.2",  # jinaai/jina-embeddings-v3 remote code (scripts/rag/benchmark_embeddings.py, trust_remote_code)
     "faster-whisper>=1.2.1",  # scripts/navsi200_asr_bakeoff.py (ASR bakeoff)
     "av>=18.1.0",  # scripts/navsi200_asr_bakeoff.py (audio decoding)
@@ -140,7 +139,7 @@ dev = [
 ]
 # Narrow workflow environments (uv sync --only-group) limit each job to its tools.
 pyyaml = ["pyyaml==6.0.3"]
-# Local pronunciation uses the packed stress trie without Stanza.
+# Local pronunciation uses the packed stress trie.
 tts = [
     { include-group = "pyyaml" },
     "marisa-trie==1.4.1",
@@ -151,7 +150,7 @@ tts = [
     "ukrainian-word-stress==2.1.0",
 ]
 # The lu-machinery release and its closure: jobs that run only its entry points.
-machinery = ["lu-machinery[api,postgres,pytest]==0.1.106"]
+machinery = ["lu-machinery[api,postgres,pytest]==0.1.123"]
 # Python advisory audits use the release and its resolver-free pip-audit entry point.
 audit = [{ include-group = "machinery" }, "pip-audit==2.10.1"]
 # deploy-pages.yml: the release plus the build scripts' YAML, schema and regex imports.
@@ -171,11 +170,14 @@ atlas = [
 # required-version.
 required-version = "==0.13.9"
 exclude-newer = "7 days"
+# Stress marks come from dictionaries, not from an NLP model. ukrainian-word-stress
+# declares stanza but needs it only for a stanza-mode Stressifier.
+exclude-dependencies = ["stanza"]
 # `uv sync` builds the whole environment; CI excludes packages by name.
 default-groups = ["ml", "dev"]
 
 [tool.uv.sources]
-lu-machinery = { url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.106/lu_machinery-0.1.106-py3-none-any.whl" }
+lu-machinery = { url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.123/lu_machinery-0.1.123-py3-none-any.whl" }
 learn-ukrainian-v4-runtime = { path = "packages/v4-runtime" }
 ipa-uk = { git = "https://github.com/lang-uk/ipa-uk.git", rev = "e7fc944faca090ca985d5ca09a24c59154d9dea1" }
 # The CPU builds the host and nightly CI run: no CUDA dependency closure.

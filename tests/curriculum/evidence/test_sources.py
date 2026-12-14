@@ -5,6 +5,7 @@ import sqlite3
 import pytest
 
 from scripts.curriculum.evidence import codes, sources
+from scripts.wiki.sources_db import CachedReaderConnection
 
 
 def test_paradigm_grouping_keeps_entry_identity_and_order(synthetic_vesum):
@@ -101,7 +102,12 @@ def test_readonly_uri_and_ulif_group_gate(monkeypatch, synthetic_sources):
             api._db().execute("DELETE FROM ulif_dictua_entries")
         assert api.journal_mode == "delete"
         assert api.snapshot_age() > 0
-    assert calls == [(synthetic_sources.resolve().as_uri() + "?mode=ro", {"uri": True, "isolation_level": None})]
+    assert calls == [
+        (
+            synthetic_sources.resolve().as_uri() + "?mode=ro",
+            {"uri": True, "isolation_level": None, "factory": CachedReaderConnection},
+        )
+    ]
     # rows-v2: the identity of a read is the digest of the rows it returned, never the file.
     assert result.content_hash == sources.batch_digest(result.raw)
     assert result.metadata == {"scheme": "rows-v2"}

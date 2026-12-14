@@ -2,7 +2,7 @@
 
 Extracts Ukrainian words with stress marks (combining acute accent U+0301)
 from module content, verifies each against the ukrainian-word-stress dictionary,
-and reports mismatches. Context-aware via Stanza for heteronym disambiguation.
+and reports mismatches. Dictionary lookup only: no context disambiguation.
 
 Issue: #961, #969 AC1
 """
@@ -36,11 +36,11 @@ _stressifier = None
 
 
 def _get_stressifier():
-    """Lazy load the Stressifier (loads Stanza model on first call)."""
+    """Lazy load the dictionary-only Stressifier."""
     global _stressifier
     if _stressifier is None:
         from ukrainian_word_stress import Stressifier, StressSymbol
-        _stressifier = Stressifier(stress_symbol=StressSymbol.CombiningAcuteAccent)
+        _stressifier = Stressifier(stress_symbol=StressSymbol.CombiningAcuteAccent, disambiguation="dictionary")
     return _stressifier
 
 

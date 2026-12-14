@@ -1223,7 +1223,6 @@
   "tests/test_store_generations.py": 24.401,
   "tests/test_stress_annotation.py": 2.868,
   "tests/test_stress_fixtures.py": 0.235,
-  "tests/test_stress_heteronyms.py": 0.0,
   "tests/test_stress_oracle.py": 3.217,
   "tests/test_stress_round4.py": 6.247,
   "tests/test_stress_verification.py": 0.495,

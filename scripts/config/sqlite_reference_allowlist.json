@@ -825,16 +825,6 @@
     ]
   },
   {
-    "path": "scripts/vocab/rebuild_vocab_simple.py",
-    "reference_count": 1,
-    "kind": "writer",
-    "target_db": "vocabulary.db",
-    "reason": "rebuilds vocabulary store",
-    "calls": [
-      "sqlite3.connect(DB_PATH)"
-    ]
-  },
-  {
     "path": "scripts/vocab/vocab_extract_proper.py",
     "reference_count": 1,
     "kind": "writer",

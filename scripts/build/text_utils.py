@@ -6,6 +6,25 @@ Common string operations used across fill_placeholders, dsl_to_mdx, and enrich.
 from __future__ import annotations
 
 import re
+from typing import overload
+
+_UKRAINIAN_APOSTROPHE_RE = re.compile(r"(?<=[\u0400-\u04ff\u0301])['\u02bc](?=[\u0400-\u04ff])")
+
+
+@overload
+def display_apostrophe(value: str) -> str: ...
+@overload
+def display_apostrophe(value: object) -> object: ...
+def display_apostrophe(value: object) -> object:
+    """Print the apostrophe inside a Cyrillic word as U+2019 (Правопис 2019 § 7).
+
+    Display text only: lookup keys keep the stored spelling.
+    """
+    if isinstance(value, str):
+        return _UKRAINIAN_APOSTROPHE_RE.sub("\u2019", value)
+    if isinstance(value, list):
+        return [display_apostrophe(part) for part in value]
+    return value
 
 
 def strip_stray_quotes(s: str) -> str:

@@ -553,7 +553,7 @@ def _deterministic_screen(ctx: ModuleContext, skip_review: bool = False,
         except Exception as e:
             logger.warning("D.0: Morphological validator failed: %s", e)
 
-    # 8.5 Stress mark verification (after VESUM, uses ukrainian-word-stress + Stanza)
+    # 8.5 Stress mark verification (after VESUM, uses ukrainian-word-stress)
     if content_text is not None:
         try:
             stress_issues = _run_stress_verification(content_text, ctx)

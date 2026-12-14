@@ -310,6 +310,11 @@ def test_delegate_persistent_cache_survives_restart_and_avoids_reparsing(tmp_pat
     assert res1["total"] == 1
     assert res1["tasks"][0]["task_id"] == "active"
 
+    # Wait for the queued writes before testing the on-disk cache.
+    cache_writer = getattr(delegate_router, "_TASK_CACHE_WRITER", None)
+    if cache_writer is not None:
+        cache_writer.submit(lambda: None).result(timeout=5)
+
     # Verify SQLite cache exists on disk
     cache_db = tasks_dir / ".task_cache.sqlite3"
     assert cache_db.exists()

@@ -11,6 +11,7 @@ from scripts.curriculum.evidence import lock
 from scripts.curriculum.evidence.sources import Sources, batch_digest
 from scripts.curriculum.resolver import codes, receipts
 from scripts.curriculum.resolver.inputs import ResolverError
+from scripts.wiki.sources_db import CachedReaderConnection
 from tests.curriculum.resolver.evidence_helpers import receipt_sources  # noqa: F401
 
 IDS = {
@@ -184,7 +185,10 @@ def test_one_readonly_database_snapshot_and_row_identity(request, monkeypatch):
         assert not api.resolve_evidence_ids(["grinchenko:2"]).raw["grinchenko:2"]
         assert api.resolve_evidence_ids(["grinchenko:11367"]) == first
         assert len(opened) == 1
-        assert opened[0] == (sources_db.resolve().as_uri() + "?mode=ro", {"uri": True, "isolation_level": None})
+        assert opened[0] == (
+            sources_db.resolve().as_uri() + "?mode=ro",
+            {"uri": True, "isolation_level": None, "factory": CachedReaderConnection},
+        )
         api.close()
         assert api.resolve_evidence_ids(["grinchenko:2"]).raw["grinchenko:2"]
     assert api._conn is None

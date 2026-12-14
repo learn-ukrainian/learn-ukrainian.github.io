@@ -15,6 +15,7 @@ Python helper chain without replacements.
 from __future__ import annotations
 
 import fcntl
+import json
 import os
 import re
 import select
@@ -32,6 +33,8 @@ from contextlib import suppress
 from pathlib import Path, PurePosixPath
 
 import pytest
+from lu_machinery.orchestration.issue_stream_audit import load_registry
+from lu_machinery.session_streams.model import canonical_json, sha256_text
 
 from tests.helpers import machinery_package
 from tests.launcher_libraries import (
@@ -69,6 +72,13 @@ DEADLINE_S = 60
 # Caller arguments a replay must keep byte for byte: spaces, quotes, a nested
 # separator, an empty value, a newline and unexpanded shell syntax.
 TRICKY = ("a b", "q'\"uote", "", "--", "line\nbreak", "$HOME", "*")
+# Designated Claude starts require an unambiguous inline role prompt.
+CTO_TRICKY = tuple(arg for arg in TRICKY if arg != "--")
+CTO_ROLE = "Test CTO role"
+CLAUDE_CTO_MODEL = "claude-opus-5-5"
+CODEX_CTO_MODEL = "gpt-6.3-astra"
+CODEX_CTO_ACCOUNT = "sub"
+CTO_EFFORT = "high"
 
 
 def _test_processes(tmp_path: Path) -> list[int]:
@@ -113,6 +123,8 @@ def _no_surviving_test_processes(tmp_path: Path):
 # for drivers). The inventory guard compares these cases with the tracked
 # product wrappers and the installed release inventory.
 WORKSPACE_CTO = f"{MACHINERY}/start-claude-cto.sh"
+WORKSPACE_CODEX_CTO = f"{MACHINERY}/start-codex-cto.sh"
+WORKSPACE_WRAPPERS = (WORKSPACE_CTO, WORKSPACE_CODEX_CTO)
 INTERACTIVE = {
     "start-claude.sh": ("claude", "claude"),
     "start-codex.sh": ("codex", "codex"),
@@ -128,6 +140,9 @@ DRIVERS = {
     WORKSPACE_CTO: ("claude", "epics"),
     f"{MACHINERY}/start-kube-dojo-driver.sh": ("claude", "kube-dojo"),
 }
+# The product pin can lag the wheel that adds this package entry point.
+if PurePosixPath("start-codex-cto.sh") in installed_machinery().files:
+    DRIVERS[WORKSPACE_CODEX_CTO] = ("codex", "epics")
 WRAPPERS = {**INTERACTIVE, **DRIVERS}
 
 
@@ -235,6 +250,14 @@ launcher_adapter_exec() {
 }
 """
 )
+_CODEX_CTO_ADAPTER = f"""
+launcher_codex_cto_workspace_check() {{ lu_test_event workspace-check; }}
+launcher_codex_cto_route() {{
+  [[ "$LC_CTO_ACCOUNT" == {CODEX_CTO_ACCOUNT} && -f "$LC_CTO_ROLE_FILE" ]] || return 1
+  LC_MODEL={CODEX_CTO_MODEL}
+  LC_EFFORT={CTO_EFFORT}
+}}
+"""
 _PROVIDER = (
     "#!/usr/bin/env bash\n"
     + _EVENT
@@ -278,6 +301,7 @@ argv=("$@")
 if [[ "${{1:-}}" == -I && "${{2:-}}" == -c && "${{3:-}}" == *"module bootstrap:"* ]]; then set -- "${{@:6}}"; fi
 case "${{1:-}}:${{2:-}}" in
   -m:{package}.session_supervisor)
+    if [ "${{3:-}}" = resolve-cto-designation ]; then exec {python} "${{argv[@]}}"; fi
     lu_test_event "lease-${{3:-}}"
     if [ "${{3:-}}" = open ]; then
       cat <<'JSON'
@@ -395,9 +419,11 @@ def _install_release(root: Path) -> tuple[Path, str]:
     assert core.resolve() == (release.directory / "lib/launcher_core.sh").resolve(), core
     for wrapper in _wrapper_inventory(REPO, ()):
         freeze_product_wrapper(REPO / wrapper, root / wrapper, release.name)
-    # The installed CTO wrapper requires an absolute path to a physical file.
-    workspace_cto = root / WORKSPACE_CTO
-    _write(workspace_cto, workspace_cto.read_text(), 0o755)
+    # The installed CTO wrappers require an absolute path to a physical file.
+    for wrapper in WORKSPACE_WRAPPERS:
+        if wrapper in DRIVERS:
+            path = root / wrapper
+            _write(path, path.read_text(), 0o755)
     return release.directory, release.name
 
 
@@ -426,7 +452,8 @@ def _checkout(tmp_path: Path) -> tuple[Path, dict[str, str]]:
         _write(handoff, "raise SystemExit('intercepted by the test interpreter')\n")
     _write(root / package / "ai_agent_bridge/inbox_watch.sh", "#!/usr/bin/env bash\nexec sleep 300\n", 0o755)
     for provider in _PROVIDERS:
-        _write(root / package / f"launchers/{provider}.sh", _ADAPTER)
+        adapter = _ADAPTER + _CODEX_CTO_ADAPTER if provider == "codex" else _ADAPTER
+        _write(root / package / f"launchers/{provider}.sh", adapter)
     interpreter = _PYTHON.format(
         event=_EVENT,
         python=shlex.quote(sys.executable),
@@ -465,7 +492,7 @@ def _launch(
     root: Path, env: dict[str, str], wrapper: str, *args: str, **extra: str
 ) -> subprocess.CompletedProcess[str]:
     cwd = root
-    if wrapper == WORKSPACE_CTO:
+    if wrapper in WORKSPACE_WRAPPERS:
         cwd = root.parent / "cto-workspace"
         cwd.mkdir(exist_ok=True)
         extra["LC_WORKSPACE_ROOT"] = str(cwd)
@@ -512,9 +539,72 @@ def _argv(env: dict[str, str]) -> list[str]:
     return raw[:-1].split("\0")
 
 
-def _case_args(wrapper: str) -> tuple[str, ...]:
+def _cto_case_args(wrapper: str, root: Path, env: dict[str, str]) -> tuple[str, ...]:
+    """Render the approved start inputs in the same detached layout as the host."""
+    workspace = root.parent / "cto-workspace"
+    config = root.parent / "cto-config"
+    config.mkdir(mode=0o700)
+    account_a = config / "claude-a"
+    account_a.mkdir(mode=0o700)
+    role_file = _write(config / "CTO-ROLE-PROMPT.txt", CTO_ROLE + "\n", 0o600)
+    home = Path(env["HOME"])
+    template = (root / MACHINERY / "lib/lu-start-cto.workspace.sh").read_text(encoding="utf-8")
+    values = {
+        "REPO": str(workspace),
+        "CFG": str(config),
+        "LAUNCHER": str(root / WORKSPACE_CTO),
+        "CODEX_LAUNCHER": str(root / WORKSPACE_CODEX_CTO),
+        "CODEX_ENABLED": "1",
+        "CODEX_ACCOUNT": CODEX_CTO_ACCOUNT,
+        "SELECTOR_PROFILE": str(config / "selector.sh"),
+        "MODEL": CLAUDE_CTO_MODEL,
+        "EFFORT": CTO_EFFORT,
+        "KICK": "kick",
+        "ACCOUNT_A": str(account_a),
+        "ACCOUNT_B": str(config / "claude-b"),
+    }
+    for key, value in values.items():
+        template = template.replace(f"@{key}@", shlex.quote(value))
+    _write(home / ".local/bin/lu-start-cto", template, 0o755)
+    # The resolver binds the entrypoint to the physical package holding it.
+    # The fixture already copies those entrypoints into the installed mirror.
+    supervisor = root / MACHINERY / "session_supervisor/__init__.py"
+    _write(supervisor, supervisor.read_text(encoding="utf-8"))
+    provider, account, model = (
+        ("codex", CODEX_CTO_ACCOUNT, CODEX_CTO_MODEL)
+        if wrapper == WORKSPACE_CODEX_CTO
+        else ("claude", "a", CLAUDE_CTO_MODEL)
+    )
+    seat = {"provider": provider, "account": account, "model": model, "effort": CTO_EFFORT}
+    seat["tuple_digest"] = sha256_text(canonical_json(seat))
+    # Schema v1 hashes the immutable fields before adding state and timestamp.
+    designation = {
+        "schema_version": 1,
+        "revision": 1,
+        "stream_id": f"epic:{load_registry()['epics'][0]}",
+        "approval_ref": "fixture-approval",
+        "rollback_of_revision": None,
+        "source": {**seat, "stream_generation": 1, "stream_lease_digest": "a" * 64},
+        **seat,
+    }
+    designation.update(
+        designation_digest=sha256_text(canonical_json(designation)),
+        state="confirmed",
+        updated_at="2026-01-01T00:00:00Z",
+        confirmed_generation=1,
+    )
+    _write(config / "cto-designation.v1.json", json.dumps(designation) + "\n", 0o600)
+    if wrapper == WORKSPACE_CODEX_CTO:
+        return ("--account", account, "--role-file", str(role_file))
+    env["CLAUDE_CONFIG_DIR"] = str(account_a)
+    return ("--model", model, "--effort", CTO_EFFORT, "--", "--append-system-prompt", CTO_ROLE, *CTO_TRICKY)
+
+
+def _case_args(wrapper: str, root: Path, env: dict[str, str]) -> tuple[str, ...]:
     if wrapper in INTERACTIVE:
         return ("prompt text", "--", *TRICKY)
+    if wrapper in WORKSPACE_WRAPPERS:
+        return _cto_case_args(wrapper, root, env)
     # Lane wrappers fix their own --epic.
     if wrapper.endswith("-cto.sh") or wrapper == f"{MACHINERY}/start-kube-dojo-driver.sh":
         return ("--", *TRICKY)
@@ -537,9 +627,8 @@ def test_every_wrapper_enters_one_verified_scope_then_reaches_its_provider_once(
     root, env = _checkout(tmp_path)
     provider, label = WRAPPERS[wrapper]
     mode = "interactive" if wrapper in INTERACTIVE else "driver"
-    result = _launch(
-        root, env, wrapper, *_case_args(wrapper), TEST_PROVIDER_RC=str(PROVIDER_RC)
-    )
+    args = _case_args(wrapper, root, env)
+    result = _launch(root, env, wrapper, *args, TEST_PROVIDER_RC=str(PROVIDER_RC))
     assert result.returncode == PROVIDER_RC, result.stdout + result.stderr
     assert _lines(env["FAKE_STARTS"]) == ["start"]
     start = re.search(
@@ -570,11 +659,16 @@ def test_every_wrapper_enters_one_verified_scope_then_reaches_its_provider_once(
 
     events = _events(env)
     assert [name for name, _ in events].count("provider xdist=2") == 1, events
+    prepared = ("rules", "validate", "preflight", "deploy", "exec")
+    if wrapper == WORKSPACE_CODEX_CTO:
+        # The workspace is checked on admission and again during scope replay.
+        assert events.pop(0) == ("workspace-check", "outside.scope")
+        prepared = ("rules", "validate", "preflight", "workspace-check", "exec")
     # Everything after the launcher's own admission runs inside the new scope.
     assert all(cgroup == unit for _, cgroup in events), events
     names = [name for name, _ in events]
-    for prepared in ("rules", "validate", "preflight", "deploy", "exec"):
-        assert names.count(prepared) == 1, (prepared, events)
+    for step in prepared:
+        assert names.count(step) == 1, (step, events)
     if mode == "driver":
         assert names.count("lease-open") == names.count("lease-close") == 1
         # lu-machinery 0.1.32 (machinery #768) retired the pre-lease rollover-bundle
@@ -582,10 +676,18 @@ def test_every_wrapper_enters_one_verified_scope_then_reaches_its_provider_once(
         assert names.count("rollover-import") == 0, events
         assert names.index("lease-open") < names.index("provider xdist=2") < names.index("lease-close")
         # Caller arguments, then the driver binding (a lane agent may lead). The
-        # Claude CTO seat holds the epics lease but its state lane is cto (#12496).
+        # CTO seats hold the epics lease and use the cto state lane (#12496).
         forward = _argv(env)
-        assert forward[-1 - len(TRICKY) : -1] == list(TRICKY)
-        state_lane = "cto" if Path(wrapper).name == "start-claude-cto.sh" else label
+        if wrapper == WORKSPACE_CODEX_CTO:
+            assert identity["harness"] == "codex"
+            assert len(forward) == 1
+        elif wrapper == WORKSPACE_CTO:
+            assert (identity["model"], identity["effort"]) == (CLAUDE_CTO_MODEL, CTO_EFFORT)
+            role_and_args = ["--append-system-prompt", CTO_ROLE, *CTO_TRICKY]
+            assert forward[-1 - len(role_and_args) : -1] == role_and_args
+        else:
+            assert forward[-1 - len(TRICKY) : -1] == list(TRICKY)
+        state_lane = "cto" if wrapper in ("start-claude-cto.sh", *WORKSPACE_WRAPPERS) else label
         assert forward[-1].startswith(
             f"First run lu-driver-state render --lane {state_lane}, then lu-driver-state check --lane {state_lane}."
         )

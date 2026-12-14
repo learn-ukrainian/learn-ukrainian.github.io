@@ -41,7 +41,7 @@ from scripts.curriculum.evidence import codes, db_identity, tags
 from scripts.lexicon.runner.ulif_dictua_parse import lookup_ulif_label
 from scripts.rag.word_identity import APOSTROPHES, normalize_evidence_form
 from scripts.verification import stress, vesum
-from scripts.wiki.sources_db import normalize_ulif_dictua_query, using_connection
+from scripts.wiki.sources_db import CachedReaderConnection, normalize_ulif_dictua_query, using_connection
 from scripts.wiki.sum20_official import live_article_predicate_for
 
 try:
@@ -784,14 +784,21 @@ def open_readonly(path: Path) -> SQLiteConnection:
     return conn
 
 
-def open_snapshot(path: Path) -> SQLiteConnection:
+def open_snapshot(path: Path, *, reader_cache: bool = False) -> SQLiteConnection:
     """Read-only connection pinned to one snapshot for its lifetime.
 
     isolation_level=None keeps Python's sqlite3 module from issuing its own
     BEGIN/COMMIT; the explicit deferred BEGIN plus the probe read is what fixes
     the read mark (a bare BEGIN pins nothing until the first read).
+    When ``reader_cache`` is True, opts into ``CachedReaderConnection`` via
+    ``open_readonly``'s ``factory`` option so reader-owned metadata caches live
+    on the pinned snapshot handle.
     """
-    conn = _open_readonly(Path(path), isolation_level=None)
+    conn = _open_readonly(
+        Path(path),
+        isolation_level=None,
+        factory=CachedReaderConnection if reader_cache else None,
+    )
     try:
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA busy_timeout=30000")
@@ -965,7 +972,7 @@ class Sources:
         if self._conn is None:
             if not self.sources_db.is_file():
                 raise FileNotFoundError(f"{codes.SOURCE_UNAVAILABLE}: {str(self.sources_db)!r}")
-            self._conn = open_snapshot(self.sources_db)
+            self._conn = open_snapshot(self.sources_db, reader_cache=True)
             self._snapshot_started = time.monotonic()
             self.journal_mode = str(self._conn.execute("PRAGMA journal_mode").fetchone()[0]).lower()
             self._wal_bytes_start = self.wal_bytes()

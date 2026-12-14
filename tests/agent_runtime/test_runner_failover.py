@@ -849,16 +849,13 @@ def test_codex_stream_outcome_decides_cooldown_and_rotation(tmp_path, monkeypatc
         assert RUNNER_FAILOVER_MARKER not in capsys.readouterr().err
 
 
-@pytest.mark.parametrize(
-    "pin,label,backend",
-    [
-        ("claude-sonnet-5-5-high", "Claude Sonnet 5.5 (High)", "claude-sonnet-5-5-high"),
-        ("claude-opus-5-5-high", "Claude Opus 5.5 (High)", "claude-opus-5-5-high"),
-    ],
-)
-@pytest.mark.parametrize("form", ["absent", "pin", "display", "backend", "different", "whitespace"])
+_AGY_OPUS_PIN = "claude-opus-5-5-high"
+_AGY_OBSERVED_SONNET = "claude-sonnet-5-5-high"
+
+
+@pytest.mark.parametrize("form", ["absent", "pin", "display", "sonnet-substitution", "different", "whitespace"])
 @pytest.mark.parametrize("path", ["ordinary", "failover"])
-def test_agy_real_parser_identity_reaches_runner_result(tmp_path, monkeypatch, pin, label, backend, form, path):
+def test_agy_real_parser_identity_reaches_runner_result(tmp_path, monkeypatch, form, path):
     import json
     from dataclasses import replace
 
@@ -868,6 +865,7 @@ def test_agy_real_parser_identity_reaches_runner_result(tmp_path, monkeypatch, p
     from scripts.eval.uk_preamble.common import SEATS, sha256_text
     from scripts.eval.uk_preamble.dispatch import TaskOutcome
 
+    pin = _AGY_OPUS_PIN
     conversation_id = "7cd3ba85-817f-4a03-8223-1ff39ca42419"
     app_data = tmp_path / "agy-data"
     transcript = app_data / "brain" / conversation_id / ".system_generated" / "logs" / "transcript.jsonl"
@@ -885,8 +883,8 @@ def test_agy_real_parser_identity_reaches_runner_result(tmp_path, monkeypatch, p
     value = {
         "absent": None,
         "pin": pin,
-        "display": label,
-        "backend": backend,
+        "display": "Claude Opus 5.5 (High)",
+        "sonnet-substitution": _AGY_OBSERVED_SONNET,
         "different": "gemini-4-hydrogen-medium",
         "whitespace": "   ",
     }[form]
@@ -954,7 +952,8 @@ def test_agy_real_parser_identity_reaches_runner_result(tmp_path, monkeypatch, p
     result = runner_mod.invoke("agy", "planned prompt\n", model=pin, mode="read-only", cwd=tmp_path,
                                task_id="fixture", tool_config={"run_nonce": "fixture-run"})
     assert len(parses) == 1
-    mismatch = form in {"different", "whitespace"}
+    substituted = form in {"sonnet-substitution", "different"}
+    mismatch = substituted or form == "whitespace"
     assert result.ok is (not mismatch and form != "absent")
     assert result.failure_code == ("provider_policy_refusal" if mismatch or form == "absent" else None)
     if form == "absent":
@@ -972,7 +971,7 @@ def test_agy_real_parser_identity_reaches_runner_result(tmp_path, monkeypatch, p
         "actual_model_known": form != "whitespace", "source": "provider-init", "substituted": mismatch,
     })
     assert result.usage_record == records[-1]
-    assert bool(result.substitution and result.substitution["substituted"]) is (form == "different")
+    assert bool(result.substitution and result.substitution["substituted"]) is substituted
     seat = replace(SEATS["claude-opus-5-5"], agent="agy", model=pin)
     digest = sha256_text("planned prompt\n")
     outcome = TaskOutcome(
@@ -988,18 +987,18 @@ def test_agy_real_parser_identity_reaches_runner_result(tmp_path, monkeypatch, p
     )
     # The real evaluator requires successful dispatch status as well as routing.
     assert (outcome.status == "done" and outcome.identity_problem(seat, digest) is None) is (
-        form in {"pin", "display", "backend"}
+        form in {"pin", "display"}
     )
 
 
-@pytest.mark.parametrize("pin", ["claude-sonnet-5-5-high", "claude-opus-5-5-high"])
 @pytest.mark.parametrize("case,known", [("terminal-session", False), ("duplicate-after", False),
                                        ("repeated-session", False), ("other-pin", True), ("repeated", True)])
-def test_agy_configured_failover_validates_before_projection(tmp_path, monkeypatch, pin, case, known):
+def test_agy_configured_failover_validates_before_projection(tmp_path, monkeypatch, case, known):
     from lu_machinery.agent_runtime.failover import FailoverChain, FailoverRoute
 
     from tests.agent_runtime.adapters.test_agy_claude_routes import consistency_stream, mock_agy_provider
 
+    pin = _AGY_OPUS_PIN
     launches, _, _ = mock_agy_provider(monkeypatch, tmp_path, runner_mod, stdout=consistency_stream(pin, case))
     chain = FailoverChain(agent_name="agy", routes=(FailoverRoute(provider="agy", model=pin),), cooldown_ttl_s=600)
     monkeypatch.setattr(runner_mod, "load_failover_chain", lambda *args, **kwargs: chain)
@@ -1010,13 +1009,15 @@ def test_agy_configured_failover_validates_before_projection(tmp_path, monkeypat
                                task_id="failover-context", tool_config={"run_nonce": "failover-run"},
                                event_sink=lambda *args, **kwargs: events.append((args, kwargs)))
     assert len(launches) == 1
+    command, _ = launches[0]
+    assert command[command.index("--model") + 1] == pin
     assert result.ok is False
     assert result.failure_code == "provider_policy_refusal"
     assert result.stderr_excerpt == "agy_model_event_mismatch"
     assert bool(result.model_identity and result.model_identity["actual_model_known"]) is known
     assert bool(records[-1].get("model_identity") and records[-1]["model_identity"]["actual_model_known"]) is known
     if known:
-        observed = ("claude-opus-5-5-high" if "sonnet" in pin else "claude-sonnet-5-5-high") if case == "other-pin" else pin
+        observed = _AGY_OBSERVED_SONNET if case == "other-pin" else pin
         assert result.model_identity["actual_model"] == observed
         assert result.substitution["actual_model"] == observed
         assert records[-1]["substitution"]["actual_model"] == observed
@@ -1033,7 +1034,7 @@ def test_watchdog_substitution_events_preserve_observed_identity(tmp_path, monke
 
     from tests.agent_runtime.adapters.test_agy_claude_routes import consistency_stream, mock_agy_provider
 
-    pin, observed = "claude-sonnet-5-5-high", "claude-opus-5-5-high"
+    pin, observed = _AGY_OPUS_PIN, _AGY_OBSERVED_SONNET
     launches, _, _ = mock_agy_provider(
         monkeypatch, tmp_path, runner_mod, stdout=consistency_stream(pin, "other-pin"), exit_kind="timeout",
     )
@@ -1069,10 +1070,6 @@ def test_watchdog_substitution_events_preserve_observed_identity(tmp_path, monke
     assert runner_mod._AGY_OBSERVED_IDENTITY.get() is None
 
 
-@pytest.mark.parametrize("pin,other", [
-    ("claude-sonnet-5-5-high", "claude-opus-5-5-high"),
-    ("claude-opus-5-5-high", "claude-sonnet-5-5-high"),
-])
 @pytest.mark.parametrize("path", ["normal", "failover"])
 @pytest.mark.parametrize("case,known,substituted", [
     ("matched", True, False), ("provider-failure", True, False),
@@ -1083,7 +1080,7 @@ def test_watchdog_substitution_events_preserve_observed_identity(tmp_path, monke
     ("terminal-session", False, False), ("repeated-model", False, False), ("configuration", False, False),
 ])
 def test_agy_substitution_summary_through_runner_and_saved_usage(
-    tmp_path, monkeypatch, pin, other, path, case, known, substituted,
+    tmp_path, monkeypatch, path, case, known, substituted,
 ):
     import json
 
@@ -1093,6 +1090,7 @@ def test_agy_substitution_summary_through_runner_and_saved_usage(
 
     from tests.agent_runtime.adapters.test_agy_claude_routes import consistency_stream, mock_agy_provider
 
+    pin = _AGY_OPUS_PIN
     launches, _, _ = mock_agy_provider(
         monkeypatch, tmp_path, runner_mod,
         stdout=consistency_stream(pin, "other-pin" if case in {"unbound", "stale-context"} else case),
@@ -1123,7 +1121,7 @@ def test_agy_substitution_summary_through_runner_and_saved_usage(
     if case not in {"matched", "provider-failure"}:
         assert result.failure_code == "provider_policy_refusal"
     assert bool(result.model_identity and result.model_identity["actual_model_known"]) is known
-    actual = {"other-pin": other, "other-family": "gemini-4-hydrogen-medium"}.get(case, pin)
+    actual = {"other-pin": _AGY_OBSERVED_SONNET, "other-family": "gemini-4-hydrogen-medium"}.get(case, pin)
     if known:
         assert result.model_identity["actual_model"] == actual
     saved, = [json.loads(line) for line in usage_file.read_text().splitlines()]

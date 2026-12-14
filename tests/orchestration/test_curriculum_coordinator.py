@@ -402,12 +402,18 @@ def _credit_snapshot(
     return snapshot
 
 
+def _codex_allowed_models() -> list[str]:
+    allowed = credit_lane.load_policy().lane_models("codex")
+    assert allowed
+    return list(allowed)
+
+
 def _published_credit(state: str = "credit_balance_present", *, fetched_at: datetime = CREDIT_NOW) -> dict[str, Any]:
     return {
         "state": state,
         "reason": "fixture",
         "credit_balance": 12.5,
-        "allowed_models": ["gpt-6.2-sol", "gpt-6-luna"],
+        "allowed_models": _codex_allowed_models(),
         "evidence": {"credit_fetched_at": fetched_at.isoformat().replace("+00:00", "Z")},
     }
 
@@ -417,6 +423,7 @@ def _build_group(assessment: dict[str, Any]) -> dict[str, Any]:
 
 
 def test_near_cap_lane_with_fresh_credit_balance_passes_wave_gate() -> None:
+    """Defect class: near-cap credit relief fails to open the wave gate or stops forwarding the credit_lane policy allowlist into the receipt."""
     config = coordinator.load_config()
     passed, assessment = _assess(
         _credit_snapshot(_published_credit(fetched_at=CREDIT_NOW - timedelta(seconds=60))),
@@ -432,7 +439,7 @@ def test_near_cap_lane_with_fresh_credit_balance_passes_wave_gate() -> None:
     assert lane["credit"] == {
         "state": "credit_balance_present",
         "reason": "fixture",
-        "allowed_models": ["gpt-6.2-sol", "gpt-6-luna"],
+        "allowed_models": _codex_allowed_models(),
         "wave_models": None,
         "model_check": coordinator.WAVE_MODELS_UNREADABLE,
     }

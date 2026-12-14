@@ -12,6 +12,13 @@ from lu_machinery.opsec import needles as nd
 
 from scripts.projects.open_model_data.v4_mine_stem_controls import ssh_or_host_re
 
+try:  # machinery#2405: a wheel with the shared resolver names its own config directory
+    from lu_machinery.common.user_config import CONFIG_DIR_NAME
+except ModuleNotFoundError as exc:
+    if exc.name != "lu_machinery.common.user_config":
+        raise
+    CONFIG_DIR_NAME = "learn-ukrainian"  # wheels without the resolver
+
 # Fictional deployment values; only their shape matters.
 FIXTURE_USER = "fixture-runner"
 FIXTURE_HOME = "/".join(("", "srv", "fixture-runner-home"))
@@ -34,7 +41,7 @@ def _write(path: Path, payload: object) -> Path:
 def test_location_honours_the_override_then_the_config_home(tmp_path: Path) -> None:
     assert nd.needles_file({nd.ENV_NEEDLES_FILE: str(tmp_path / "n.json")}) == tmp_path / "n.json"
     assert nd.needles_file({nd.ENV_NEEDLES_FILE: ""}) is None
-    assert nd.needles_file({"XDG_CONFIG_HOME": str(tmp_path)}) == (tmp_path / "learn-ukrainian" / nd.NEEDLES_FILE_NAME)
+    assert nd.needles_file({"XDG_CONFIG_HOME": str(tmp_path)}) == (tmp_path / CONFIG_DIR_NAME / nd.NEEDLES_FILE_NAME)
 
 
 def test_absent_file_yields_no_deployment_needles(tmp_path: Path) -> None:
@@ -60,7 +67,7 @@ def test_invalid_xdg_config_home_uses_the_home_default(
 ) -> None:
     monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
     environ = {} if base is None else {"XDG_CONFIG_HOME": base}
-    assert nd.needles_file(environ) == tmp_path / ".config" / "learn-ukrainian" / nd.NEEDLES_FILE_NAME
+    assert nd.needles_file(environ) == tmp_path / ".config" / CONFIG_DIR_NAME / nd.NEEDLES_FILE_NAME
 
 
 def test_valid_file_loads_users_and_homes(tmp_path: Path) -> None:
@@ -106,7 +113,7 @@ def test_directory_at_the_location_is_rejected(tmp_path: Path) -> None:
         nd.load_needles(target)
     with pytest.raises(nd.NeedlesError):
         nd.load_needles(environ={nd.ENV_NEEDLES_FILE: str(target)})
-    (tmp_path / "learn-ukrainian" / nd.NEEDLES_FILE_NAME).mkdir(parents=True)
+    (tmp_path / CONFIG_DIR_NAME / nd.NEEDLES_FILE_NAME).mkdir(parents=True)
     with pytest.raises(nd.NeedlesError):
         nd.load_needles(environ={"XDG_CONFIG_HOME": str(tmp_path)})
 
