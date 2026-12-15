@@ -451,7 +451,6 @@ describe('Fragment resolution and WAI-ARIA tab controller', () => {
       <button type="button" id="b-no-error">✓ У цьому реченні немає помилок</button>
       <button type="button" id="b-reveal">Показати виправлення</button>
       <button type="button" id="b-result">Результат</button>
-      <button type="button" id="b-video">▶ Дивитись відео</button>
       <button type="button" id="b-answer">Київ</button>
       <div id="fb-ok" data-correct="true">✓ Правильно!</div>
       <div id="fb-bad" data-correct="false">✗ Неправильно</div>
@@ -470,7 +469,6 @@ describe('Fragment resolution and WAI-ARIA tab controller', () => {
     expect(document.getElementById('b-no-error')?.getAttribute('data-tp-en-cue')).toBe('No error in this sentence');
     expect(document.getElementById('b-reveal')?.getAttribute('data-tp-en-cue')).toBe('Show correction');
     expect(document.getElementById('b-result')?.getAttribute('data-tp-en-cue')).toBe('Result');
-    expect(document.getElementById('b-video')?.getAttribute('data-tp-en-cue')).toBe('Play video');
     expect(document.getElementById('b-answer')?.hasAttribute('data-tp-en-cue')).toBe(false);
     expect(document.getElementById('fb-ok')?.getAttribute('data-tp-en-cue')).toBe('Correct');
     expect(document.getElementById('fb-bad')?.getAttribute('data-tp-en-cue')).toBe('Wrong');

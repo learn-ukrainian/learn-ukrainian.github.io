@@ -3,8 +3,9 @@
  *
  * Each small ornament (64x64 viewBox) is defined once per document inside a
  * hidden `<svg>` defs block and reused via `<use href="#tp-m-<id>">`.
- * Any `<title>` or `<desc>` inside source SVGs is stripped for decorative
- * symbol defs so assistive technology never announces decorative marks.
+ * Decorative ornament SVGs must stay free of HTML comments, `<title>`, and
+ * `<desc>` (provenance lives in `A1_ORNAMENT_PROVENANCE`); any forbidden
+ * token stops the build so assistive technology never announces decorative marks.
  */
 
 import gridRaw from './grid.svg?raw';
@@ -164,168 +165,53 @@ export class TrailPostMotifError extends Error {
   }
 }
 
-const FORBIDDEN_DECORATIVE_SVG_TOKEN_RE = /<\/?(?:title|desc)(?=[\s/>]|$)/i;
-
-function isTagNameDelimiter(ch: string | undefined): boolean {
-  return ch === undefined || ch === '>' || ch === '/' || /\s/.test(ch);
-}
-
-function findTagClose(markup: string, fromIndex: number): number {
-  let quote: '"' | "'" | null = null;
-  for (let i = fromIndex; i < markup.length; i += 1) {
-    const ch = markup[i];
-    if (quote !== null) {
-      if (ch === quote) quote = null;
-      continue;
-    }
-    if (ch === '"' || ch === "'") {
-      quote = ch;
-    } else if (ch === '>') {
-      return i;
-    }
-  }
-  return -1;
-}
-
-function findTagOpen(lower: string, tagName: 'title' | 'desc', fromIndex: number): number {
-  const needle = `<${tagName}`;
-  let idx = lower.indexOf(needle, fromIndex);
-  while (idx !== -1) {
-    if (isTagNameDelimiter(lower[idx + needle.length])) {
-      return idx;
-    }
-    idx = lower.indexOf(needle, idx + needle.length);
-  }
-  return -1;
-}
-
-function findClosingTag(
-  lower: string,
-  tagName: 'title' | 'desc',
-  fromIndex: number,
-): { start: number; end: number } | null {
-  const needle = `</${tagName}`;
-  let idx = lower.indexOf(needle, fromIndex);
-  while (idx !== -1) {
-    let cursor = idx + needle.length;
-    while (cursor < lower.length && /\s/.test(lower[cursor])) {
-      cursor += 1;
-    }
-    if (lower[cursor] === '>') {
-      return { start: idx, end: cursor };
-    }
-    idx = lower.indexOf(needle, idx + needle.length);
-  }
-  return null;
-}
-
-function stripHtmlComments(markup: string): string {
-  let current = markup;
-  while (true) {
-    const start = current.indexOf('<!--');
-    if (start === -1) return current;
-    const end = current.indexOf('-->', start + 4);
-    if (end === -1) {
-      throw new TrailPostMotifError('Decorative motif SVG contains an unclosed HTML comment.');
-    }
-    current = current.slice(0, start) + current.slice(end + 3);
-  }
-}
-
-function stripNamedElement(markup: string, tagName: 'title' | 'desc'): string {
-  let current = markup;
-  while (true) {
-    const lower = current.toLowerCase();
-    const start = findTagOpen(lower, tagName, 0);
-    if (start === -1) return current;
-
-    const openEnd = findTagClose(current, start + 1 + tagName.length);
-    if (openEnd === -1) {
-      throw new TrailPostMotifError(
-        `Decorative motif SVG contains a malformed <${tagName}> tag.`,
-      );
-    }
-
-    const isSelfClosing = current
-      .slice(start + 1 + tagName.length, openEnd)
-      .trimEnd()
-      .endsWith('/');
-    if (isSelfClosing) {
-      current = current.slice(0, start) + current.slice(openEnd + 1);
-      continue;
-    }
-
-    let depth = 1;
-    let searchFrom = openEnd + 1;
-    let closeEnd = -1;
-    while (depth > 0) {
-      const nextOpen = findTagOpen(lower, tagName, searchFrom);
-      const nextClose = findClosingTag(lower, tagName, searchFrom);
-      if (!nextClose) {
-        throw new TrailPostMotifError(
-          `Decorative motif SVG contains an unclosed <${tagName}> element.`,
-        );
-      }
-      if (nextOpen !== -1 && nextOpen < nextClose.start) {
-        const nestedOpenEnd = findTagClose(current, nextOpen + 1 + tagName.length);
-        if (nestedOpenEnd === -1) {
-          throw new TrailPostMotifError(
-            `Decorative motif SVG contains a malformed <${tagName}> tag.`,
-          );
-        }
-        const nestedSelfClosing = current
-          .slice(nextOpen + 1 + tagName.length, nestedOpenEnd)
-          .trimEnd()
-          .endsWith('/');
-        if (!nestedSelfClosing) {
-          depth += 1;
-        }
-        searchFrom = nestedOpenEnd + 1;
-      } else {
-        depth -= 1;
-        searchFrom = nextClose.end + 1;
-        if (depth === 0) {
-          closeEnd = nextClose.end;
-        }
-      }
-    }
-
-    current = current.slice(0, start) + current.slice(closeEnd + 1);
-  }
-}
+const FORBIDDEN_DECORATIVE_SVG_TOKENS = [
+  '<!--',
+  '-->',
+  '--!>',
+  '<title',
+  '</title',
+  '<desc',
+  '</desc',
+] as const;
 
 /**
  * Extract the inner drawing markup from a 64x64 motif SVG for decorative symbol
- * reuse, stripping `<title>`, `<desc>`, and HTML comments to a fixpoint and
- * failing closed if any forbidden token remains.
+ * reuse, stopping the build if the source SVG contains comments, `<title>`,
+ * or `<desc>`.
  */
 export function extractDecorativeSvgInner(rawSvg: string): string {
-  const openMatch = /^[\s\S]*?<svg\b[^>]*>/i.exec(rawSvg);
-  const closeMatch = /<\/svg>\s*$/i.exec(rawSvg);
-  if (!openMatch || !closeMatch || closeMatch.index < openMatch[0].length) {
+  const trimmed = rawSvg.trim();
+  const lower = trimmed.toLowerCase();
+  const afterSvg = lower[4];
+  const hasSvgOpen =
+    lower.startsWith('<svg') &&
+    (afterSvg === '>' ||
+      afterSvg === ' ' ||
+      afterSvg === '\t' ||
+      afterSvg === '\n' ||
+      afterSvg === '\r');
+  if (!hasSvgOpen || !lower.endsWith('</svg>')) {
     throw new TrailPostMotifError('Decorative motif SVG must wrap its drawing in <svg>...</svg>.');
   }
 
-  let inner = rawSvg.slice(openMatch[0].length, closeMatch.index);
-  let previous: string;
-  do {
-    previous = inner;
-    inner = stripHtmlComments(inner);
-    inner = stripNamedElement(inner, 'title');
-    inner = stripNamedElement(inner, 'desc');
-  } while (inner !== previous);
-
-  if (
-    inner.includes('<!--') ||
-    inner.includes('-->') ||
-    FORBIDDEN_DECORATIVE_SVG_TOKEN_RE.test(inner)
-  ) {
-    throw new TrailPostMotifError(
-      'Decorative motif SVG still contains comment, <title>, or <desc> markup after stripping.',
-    );
+  const openTagEnd = trimmed.indexOf('>');
+  const closeTagStart = trimmed.length - '</svg>'.length;
+  if (openTagEnd === -1 || closeTagStart <= openTagEnd) {
+    throw new TrailPostMotifError('Decorative motif SVG must wrap its drawing in <svg>...</svg>.');
   }
 
-  return inner.trim();
+  const inner = trimmed.slice(openTagEnd + 1, closeTagStart).trim();
+  const innerLower = inner.toLowerCase();
+  for (const token of FORBIDDEN_DECORATIVE_SVG_TOKENS) {
+    if (innerLower.includes(token)) {
+      throw new TrailPostMotifError(
+        `Decorative motif SVG contains forbidden token "${token}"; remove comments, <title>, and <desc> from the source SVG.`,
+      );
+    }
+  }
+
+  return inner;
 }
 
 export function getOrnamentSymbolId(id: A1OrnamentId): string {

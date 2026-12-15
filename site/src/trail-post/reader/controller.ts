@@ -28,8 +28,6 @@ const PAIRED_BUTTON_CUES: Readonly<Record<string, string>> = Object.freeze({
   'у цьому реченні немає помилок': 'No error in this sentence',
   'показати виправлення': 'Show correction',
   'результат': 'Result',
-  '▶ дивитись відео': 'Play video',
-  'дивитись відео': 'Play video',
 });
 
 const MOVE_TO_GROUP_RE = /^Перемістити до групи «(.+)»$/i;
