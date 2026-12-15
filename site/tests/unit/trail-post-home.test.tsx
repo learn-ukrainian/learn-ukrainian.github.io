@@ -8,6 +8,7 @@ import {
   A1_GROUP_ORNAMENTS,
   A1_ORNAMENT_IDS,
   A1_SCENE_PROVENANCE,
+  TrailPostMotifError,
   buildOrnamentSpriteMarkup,
   extractDecorativeSvgInner,
 } from '../../src/trail-post/art/motifs';
@@ -203,7 +204,7 @@ describe('Trail Post A1 home data, art, and frame contracts', () => {
     expect(A1_SCENE_PROVENANCE.day.recordId).toBe('1584');
     expect(A1_SCENE_PROVENANCE.night.recordId).toBe('1695');
 
-    // Defensive stripping of <title> and <desc> for decorative symbols.
+    // Defensive stripping of <title>, <desc>, and comments to a fixpoint for decorative symbols.
     const stripped = extractDecorativeSvgInner(
       '<svg viewBox="0 0 64 64"><title>Secret</title><desc>Details</desc><!-- note --><circle cx="32" cy="32" r="10"/></svg>',
     );
@@ -211,7 +212,7 @@ describe('Trail Post A1 home data, art, and frame contracts', () => {
 
     const sprite = buildOrnamentSpriteMarkup([...A1_ORNAMENT_IDS, 'lozenge']);
     expect(sprite).toContain('aria-hidden="true"');
-    expect(sprite).not.toMatch(/<title\b|<desc\b/i);
+    expect(sprite).not.toMatch(/<!--|-->|<title\b|<desc\b/i);
     for (const id of Object.values(A1_GROUP_ORNAMENTS)) {
       const matches = sprite.match(new RegExp(`id="tp-m-${id}"`, 'g')) ?? [];
       expect(matches).toHaveLength(1);
@@ -223,6 +224,41 @@ describe('Trail Post A1 home data, art, and frame contracts', () => {
       expect(filePath, `retired animal in filename ${filePath}`).not.toMatch(retiredPattern);
       const text = readFileSync(filePath, 'utf8');
       expect(text, `retired animal in content of ${filePath}`).not.toMatch(retiredPattern);
+    }
+  });
+
+  test('strips nested or interleaved SVG comments, title, and desc completely and stops the build if any piece remains (defect class: trail_post_svg_incomplete_sanitization_leaves_comment_or_metadata)', () => {
+    // Nested / interleaved sequences that a single-pass regex would leave behind.
+    expect(
+      extractDecorativeSvgInner(
+        '<svg viewBox="0 0 64 64"><!<!-- -->-- hidden --><path d="M0 0"/></svg>',
+      ),
+    ).toBe('<path d="M0 0"/>');
+    expect(
+      extractDecorativeSvgInner(
+        '<svg viewBox="0 0 64 64"><tit<!-- split -->le>Hidden</title><de<desc>inner</desc>sc data-x=">">Details</desc><title/><desc /><circle cx="1" cy="1" r="1"/></svg>',
+      ),
+    ).toBe('<circle cx="1" cy="1" r="1"/>');
+    expect(
+      extractDecorativeSvgInner(
+        '<svg viewBox="0 0 64 64"><title>Outer<title>Inner</title>Tail</title><rect width="4" height="4"/></svg>',
+      ),
+    ).toBe('<rect width="4" height="4"/>');
+
+    // Unclosed or stray comment / metadata tokens must stop the build.
+    const malformedSamples = [
+      '<svg viewBox="0 0 64 64"><!<!-- -->--<circle cx="1" cy="1" r="1"/></svg>',
+      '<svg viewBox="0 0 64 64"><!-- unclosed<circle cx="1" cy="1" r="1"/></svg>',
+      '<svg viewBox="0 0 64 64"><circle cx="1" cy="1" r="1"/>--></svg>',
+      '<svg viewBox="0 0 64 64"><title>Unclosed<circle cx="1" cy="1" r="1"/></svg>',
+      '<svg viewBox="0 0 64 64"><desc>Unclosed<circle cx="1" cy="1" r="1"/></svg>',
+      '<svg viewBox="0 0 64 64"><circle cx="1" cy="1" r="1"/></title></svg>',
+      '<svg viewBox="0 0 64 64"><circle cx="1" cy="1" r="1"/></desc></svg>',
+      '<svg viewBox="0 0 64 64"><title data-broken="unterminated"</svg>',
+      '<circle cx="1" cy="1" r="1"/>',
+    ];
+    for (const badSvg of malformedSamples) {
+      expect(() => extractDecorativeSvgInner(badSvg), badSvg).toThrow(TrailPostMotifError);
     }
   });
 

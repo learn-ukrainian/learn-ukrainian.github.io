@@ -1,5 +1,14 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import {
+  closeSync,
+  constants as fsConstants,
+  existsSync,
+  fstatSync,
+  mkdirSync,
+  openSync,
+  readdirSync,
+  readFileSync,
+} from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,30 +41,86 @@ const MIME_TYPES: Record<string, string> = {
   '.xml': 'application/xml; charset=utf-8',
 };
 
+const OPEN_READ_FLAGS = fsConstants.O_RDONLY | (fsConstants.O_NONBLOCK ?? 0);
+
+interface StaticPreviewRoute {
+  readonly filePath: string;
+  readonly mime: string;
+}
+
+function collectStaticPreviewRoutes(rootDir: string): ReadonlyMap<string, StaticPreviewRoute> {
+  const routes = new Map<string, StaticPreviewRoute>();
+  const stack: Array<{ dir: string; prefix: string }> = [{ dir: rootDir, prefix: '' }];
+
+  while (stack.length > 0) {
+    const current = stack.pop()!;
+    for (const entry of readdirSync(current.dir, { withFileTypes: true })) {
+      const fullPath = join(current.dir, entry.name);
+      const relPosix = current.prefix ? `${current.prefix}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) {
+        stack.push({ dir: fullPath, prefix: relPosix });
+      } else if (entry.isFile()) {
+        const record: StaticPreviewRoute = {
+          filePath: fullPath,
+          mime: MIME_TYPES[extname(entry.name).toLowerCase()] || 'application/octet-stream',
+        };
+        routes.set(`/${relPosix}`, record);
+        if (relPosix === 'index.html') {
+          routes.set('/', record);
+        } else if (relPosix.endsWith('/index.html')) {
+          const dirRoute = `/${relPosix.slice(0, -'index.html'.length)}`;
+          routes.set(dirRoute, record);
+          routes.set(dirRoute.slice(0, -1), record);
+        }
+      }
+    }
+  }
+
+  return routes;
+}
+
 async function startStaticPreviewServer(rootDir: string): Promise<{ server: Server; baseUrl: string }> {
   const resolvedRoot = resolve(rootDir);
+  const routes = collectStaticPreviewRoutes(resolvedRoot);
   const server = createServer((req, res) => {
-    const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
-    const safeRel = urlPath.replace(/^\/+/, '');
-    let candidate = resolve(resolvedRoot, safeRel);
-    if (!candidate.startsWith(resolvedRoot)) {
-      res.writeHead(403);
-      res.end('Forbidden');
+    let urlPath: string;
+    try {
+      urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+    } catch {
+      res.writeHead(400);
+      res.end('Bad request');
       return;
     }
-    if (existsSync(candidate) && statSync(candidate).isDirectory()) {
-      candidate = join(candidate, 'index.html');
-    } else if (!existsSync(candidate) && existsSync(join(candidate, 'index.html'))) {
-      candidate = join(candidate, 'index.html');
-    }
-    if (!existsSync(candidate) || !statSync(candidate).isFile()) {
+
+    const route = routes.get(urlPath);
+    if (!route) {
       res.writeHead(404);
       res.end('Not found');
       return;
     }
-    const mime = MIME_TYPES[extname(candidate).toLowerCase()] || 'application/octet-stream';
-    res.writeHead(200, { 'content-type': mime });
-    res.end(readFileSync(candidate));
+
+    let body: Buffer;
+    let fd: number | undefined;
+    try {
+      fd = openSync(route.filePath, OPEN_READ_FLAGS);
+      if (!fstatSync(fd).isFile()) {
+        res.writeHead(404);
+        res.end('Not found');
+        return;
+      }
+      body = readFileSync(fd);
+    } catch {
+      res.writeHead(404);
+      res.end('Not found');
+      return;
+    } finally {
+      if (fd !== undefined) {
+        closeSync(fd);
+      }
+    }
+
+    res.writeHead(200, { 'content-type': route.mime });
+    res.end(body);
   });
 
   await new Promise<void>((resolveListen, rejectListen) => {
