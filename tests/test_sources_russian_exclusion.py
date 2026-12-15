@@ -318,12 +318,12 @@ def test_tracked_russian_language_works_yaml_schema_and_denominator_integrity():
 
     ru_works = data["russian_works"]
     mixed_works = data["mixed_works"]
-    assert len(ru_works) == classes["russian"]["works"] == 26
-    assert sum(w["passages"] for w in ru_works) == classes["russian"]["passages"] == 1125
+    assert len(ru_works) == classes["russian"]["works"] == 24
+    assert sum(w["passages"] for w in ru_works) == classes["russian"]["passages"] == 883
     assert len(mixed_works) == classes["mixed"]["works"] == 43
-    assert sum(w["total_passages"] for w in mixed_works) == classes["mixed"]["passages"] == 28751
-    assert sum(w["excluded_passages"] for w in mixed_works) == classes["mixed"]["excluded_russian_passages"] == 4951
-    assert sum(w["kept_passages"] for w in mixed_works) == classes["mixed"]["kept_non_russian_passages"] == 23800
+    assert sum(w["total_passages"] for w in mixed_works) == classes["mixed"]["passages"] == 28929
+    assert sum(w["excluded_passages"] for w in mixed_works) == classes["mixed"]["excluded_russian_passages"] == 5143
+    assert sum(w["kept_passages"] for w in mixed_works) == classes["mixed"]["kept_non_russian_passages"] == 23786
 
     ru_ids = set()
     for entry in ru_works:

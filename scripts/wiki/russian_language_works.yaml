@@ -9,13 +9,15 @@
 # returns them with an explicit Russian-language notice.
 #
 # Mixed-passage boundary rule (#13958):
-# - Exclude passages that are wholly or predominantly Russian (>=~75% Russian
-#   literary/administrative prose, Russian editorial notes/prefaces/apparatus,
-#   long verbatim Russian quotations, or exclusively Russian bibliography blocks).
-# - Keep passages containing a substantial self-contained Ukrainian or old
-#   Ukrainian primary text (poem, multi-stanza folk song/duma, chronicle entry,
-#   or >=50% continuous Ukrainian prose/commentary), as well as Ukrainian prose
-#   with only short Russian quotations.
+# - Exclude passages that are >50% Russian literary/administrative prose,
+#   Russian editorial notes/prefaces/apparatus, long verbatim Russian
+#   quotations, or exclusively Russian bibliography blocks (including mixed-
+#   anthology chunks where Russian letters/memoirs are >50% of the chunk and
+#   no substantial Ukrainian poem/song is present).
+# - Keep passages that are >=50% Ukrainian or old Ukrainian book language
+#   (or non-Russian majority), contain a substantial (>=50 continuous words)
+#   self-contained Ukrainian poem, folk song, or duma, or belong to a
+#   Ukrainian essay framing a Russian quotation.
 
 version: 1
 source_db_denominator:
@@ -23,33 +25,34 @@ source_db_denominator:
   total_passages: 137723
   classes:
     ukrainian:
-      works: 3122
-      passages: 83793
-      note: Modern Ukrainian literary works, poetry, prose, monographs, essays, and Ukrainian folk songs/dumy
-        (including ukrlib-narod-dumy stored under language_period='middle_ukrainian').
+      works: 3124
+      passages: 83857
+      note: Modern Ukrainian literary works, poetry, prose, monographs, essays, and Ukrainian folk
+        songs/dumy (including ukrlib-narod-dumy stored under language_period='middle_ukrainian').
     old_east_slavic:
       works: 24
       passages: 10667
-      note: Kyivan Rus chronicles and Old East Slavic monuments (all 23 language_period='old_east_slavic' entries
-        plus bilingual PVL edition povist_vremyanykh_lit_pereklad_v_yaremenka); returned as before (AC-03).
+      note: Kyivan Rus chronicles and Old East Slavic monuments (all 23 language_period='old_east_slavic'
+        entries plus bilingual PVL edition povist_vremyanykh_lit_pereklad_v_yaremenka); returned as
+        before (AC-03).
     old_ukrainian_book_language:
       works: 97
       passages: 13387
-      note: Middle Ukrainian / Ruthenian book and chancery language (XIV-XVIII c.), including Cossack chronicles,
-        baroque poetry/fables/intermedii, grammars, and charters; kept in default search.
+      note: Middle Ukrainian / Ruthenian book and chancery language (XIV-XVIII c.), including Cossack
+        chronicles, baroque poetry/fables/intermedii, grammars, and charters; kept in default search.
     russian:
-      works: 26
-      passages: 1125
-      note: Works written wholly in Russian (18th-early 20th c.); excluded from default searches, reachable
-        via include_russian=True with a Russian-language notice.
+      works: 24
+      passages: 883
+      note: Works written wholly in Russian (18th-early 20th c.); excluded from default searches,
+        reachable via include_russian=True with a Russian-language notice.
     mixed:
       works: 43
-      passages: 28751
-      excluded_russian_passages: 4951
-      kept_non_russian_passages: 23800
-      note: Collections, editions, and monographs containing both Russian passages (or Russian editorial notes/prefaces)
-        and Ukrainian / old Ukrainian book language passages; split by passage so non-Russian passages stay
-        in default search.
+      passages: 28929
+      excluded_russian_passages: 5143
+      kept_non_russian_passages: 23786
+      note: Collections, editions, and monographs containing both Russian passages (or Russian editorial
+        notes/prefaces) and Ukrainian / old Ukrainian book language passages; split by passage so
+        non-Russian passages stay in default search.
 non_russian_classification_rules:
   old_east_slavic:
     language_periods:
@@ -86,24 +89,16 @@ russian_works:
   work: Іван Котляревський. Ода Сафо
   language_period: modern
   passages: 1
-  evidence: Ivan Kotliarevskyi's 1817 Russian-language translation 'Ода Сафо' ('Счастлив, кто близ тебя и о
-    тебе вздыхает!'; Ukrainian footnote appended in same chunk).
+  evidence: Ivan Kotliarevskyi's 1817 Russian-language translation 'Ода Сафо' ('Счастлив, кто близ
+    тебя и о тебе вздыхает!'; Ukrainian footnote appended in same chunk).
 - work_id: ivan_nechuy_levytskyy_lyubov_s_prehradamy
   source_file: ukrlib-nechuy
   author: Нечуй-Левицький І.
   work: Іван Нечуй-Левицький. Любовь с преградами
   language_period: modern
   passages: 35
-  evidence: Ivan Nechuy-Levytskyi's Russian-language story 'Любовь с преградами' ('В большое село Трашки...
-    приехала новая учительница...').
-- work_id: lesya_ukrayinka_impromptu
-  source_file: ukrlib-lesya
-  author: Українка Л.
-  work: Леся Українка. Impromptu
-  language_period: modern
-  passages: 1
-  evidence: Lesya Ukrainka's Russian-language poem 'Impromptu' ('Когда цветет никотиана / И точно светит из
-    тумана...'; Ukrainian editorial footnote appended in same chunk).
+  evidence: Ivan Nechuy-Levytskyi's Russian-language story 'Любовь с преградами' ('В большое село
+    Трашки... приехала новая учительница...').
 - work_id: lesya_ukrayinka_vrahy
   source_file: ukrlib-lesya
   author: Українка Л.
@@ -132,31 +127,32 @@ russian_works:
   work: Марко Вовчок. Червонный король
   language_period: modern
   passages: 23
-  evidence: Marko Vovchok's Russian-language story 'Червонный король' ('Как померла старая барыня, мы достались
-    молодым господам...').
+  evidence: Marko Vovchok's Russian-language story 'Червонный король' ('Как померла старая барыня,
+    мы достались молодым господам...').
 - work_id: marko_vovchok_kateryna
   source_file: ukrlib-vovchok
   author: Вовчок М.
   work: Марко Вовчок. Катерина
   language_period: modern
   passages: 10
-  evidence: Marko Vovchok's Russian-language story 'Катерина' ('Не нажить уж нам такой знахарки, как покойная
-    Даниловна!').
+  evidence: Marko Vovchok's Russian-language story 'Катерина' ('Не нажить уж нам такой знахарки, как
+    покойная Даниловна!').
 - work_id: marko_vovchok_kupecheskaya_dochka
   source_file: ukrlib-vovchok
   author: Вовчок М.
   work: Марко Вовчок. Купеческая дочка
   language_period: modern
   passages: 14
-  evidence: Marko Vovchok's story 'Купеческая дочка' from 'Рассказы из русского народного быта' in Russian.
+  evidence: Marko Vovchok's story 'Купеческая дочка' from 'Рассказы из русского народного быта' in
+    Russian.
 - work_id: marko_vovchok_lemeryvna
   source_file: ukrlib-vovchok
   author: Вовчок М.
   work: Марко Вовчок. Лемеривна
   language_period: modern
   passages: 14
-  evidence: Marko Vovchok's Russian-language novella 'Лемеривна' ('Молодой богатый козак Шкандыбенко стоял
-    над рекою...').
+  evidence: Marko Vovchok's Russian-language novella 'Лемеривна' ('Молодой богатый козак Шкандыбенко
+    стоял над рекою...').
 - work_id: marko_vovchok_masha
   source_file: ukrlib-vovchok
   author: Вовчок М.
@@ -185,15 +181,16 @@ russian_works:
   work: Марко Вовчок. Тюлевая баба
   language_period: modern
   passages: 31
-  evidence: Marko Vovchok's Russian-language story 'Тюлевая баба' ('Анна Федоровна Журбовская была отличная
-    хозяйка...').
+  evidence: Marko Vovchok's Russian-language story 'Тюлевая баба' ('Анна Федоровна Журбовская была
+    отличная хозяйка...').
 - work_id: marko_vovchok_yhrushechka
   source_file: ukrlib-vovchok
   author: Вовчок М.
   work: Марко Вовчок. Игрушечка
   language_period: modern
   passages: 47
-  evidence: Marko Vovchok's Russian-language story 'Игрушечка' ('Я родом-то издалёка, свой край чуть помню...').
+  evidence: Marko Vovchok's Russian-language story 'Игрушечка' ('Я родом-то издалёка, свой край чуть
+    помню...').
 - work_id: marko_vovchok_zateynyk
   source_file: ukrlib-vovchok
   author: Вовчок М.
@@ -207,16 +204,9 @@ russian_works:
   work: Повість про Україну під Литвою
   language_period: middle_ukrainian
   passages: 27
-  evidence: 1848 Moscow Bodianskyi edition ('ПовЂсть о томъ, что случилось на УкраинЂ...') written in 18th-c.
-    Russian with Church Slavonicisms ('утомленный подвигами войны', 'почувствовалъ приближающейся конецъ').
-- work_id: symonovskyy_korotkyy_opys_pro_kozatskyy_malorosiyskyy_narod
-  source_file: wave6-symonovskyi-korotky-opys
-  author: Симоновський П.
-  work: Симоновський — Короткий опис про козацький малоросійський народ
-  language_period: middle_ukrainian
-  passages: 241
-  evidence: Petro Symonovskyi's 1765 'Краткое описаніе о козацкомъ малороссійскомъ народЂ' (Moscow 1847 edition)
-    written in 18th-c. Russian.
+  evidence: 1848 Moscow Bodianskyi edition ('ПовЂсть о томъ, что случилось на УкраинЂ...') written
+    in 18th-c. Russian with Church Slavonicisms ('утомленный подвигами войны', 'почувствовалъ приближающейся
+    конецъ').
 - work_id: taras_shevchenko_avtobiohrafichnyy_narys
   source_file: ukrlib-shevchenko
   author: Шевченко Т.
@@ -231,40 +221,40 @@ russian_works:
   work: Тарас Шевченко. Художник
   language_period: modern
   passages: 121
-  evidence: Shevchenko's Russian-language novella 'Художник' ('Великий Торвальдсен начал свое блестящее артистическое
-    поприще...').
+  evidence: Shevchenko's Russian-language novella 'Художник' ('Великий Торвальдсен начал свое блестящее
+    артистическое поприще...').
 - work_id: taras_shevchenko_pesnya_karaulnoho_u_tyurm
   source_file: ukrlib-shevchenko
   author: Шевченко Т.
   work: Тарас Шевченко. Песня караульного у тюрьмы
   language_period: modern
   passages: 1
-  evidence: Shevchenko's Russian-language poem 'Песня караульного у тюрьмы' from drama 'Невеста' ('Старый гордый
-    воевода...').
+  evidence: Shevchenko's Russian-language poem 'Песня караульного у тюрьмы' from drama 'Невеста' ('Старый
+    гордый воевода...').
 - work_id: taras_shevchenko_razr_taya_mohyla
   source_file: ukrlib-shevchenko
   author: Шевченко Т.
   work: Тарас Шевченко. Разрытая могила
   language_period: modern
   passages: 1
-  evidence: Russian-language version/translation 'Разрытая могила' ('Край мой тихий, мать Украйна, / Чей ты
-    искупаешь...').
+  evidence: Russian-language version/translation 'Разрытая могила' ('Край мой тихий, мать Украйна,
+    / Чей ты искупаешь...').
 - work_id: taras_shevchenko_slepaya
   source_file: ukrlib-shevchenko
   author: Шевченко Т.
   work: Тарас Шевченко. Слепая
   language_period: modern
   passages: 14
-  evidence: Shevchenko's Russian-language narrative poem 'Слепая' ('Кого, рыдая, призову я / Делить тоску,
-    печаль мою?').
+  evidence: Shevchenko's Russian-language narrative poem 'Слепая' ('Кого, рыдая, призову я / Делить
+    тоску, печаль мою?').
 - work_id: taras_shevchenko_tryzna
   source_file: ukrlib-shevchenko
   author: Шевченко Т.
   work: Тарас Шевченко. Тризна
   language_period: modern
   passages: 8
-  evidence: Shevchenko's Russian-language poem 'Тризна' ('Душе с прекрасным назначеньем / Должно любить, терпеть,
-    страдать...').
+  evidence: Shevchenko's Russian-language poem 'Тризна' ('Душе с прекрасным назначеньем / Должно любить,
+    терпеть, страдать...').
 mixed_works:
 - work_id: anisov_sereda_litopys_zhyttya_shevchenka
   source_file: wave10-shevchenko-litopys-zhyttia
@@ -274,8 +264,8 @@ mixed_works:
   total_passages: 391
   excluded_passages: 2
   kept_passages: 389
-  evidence: Ukrainian chronicle of Shevchenko's life stays; 2 chunks dominated (>=81%) by 19th-c. Russian police
-    and Turgenev memoir quotations (c0086, c0263) are excluded (#13958).
+  evidence: Ukrainian chronicle of Shevchenko's life stays; 2 chunks dominated (>=81%) by 19th-c.
+    Russian police and Turgenev memoir quotations (c0086, c0263) are excluded (#13958).
   excluded_chunk_ranges:
   - - 5e5bf5d3_c0086
     - 5e5bf5d3_c0086
@@ -287,15 +277,15 @@ mixed_works:
   work: Антонович — Вибрані праці
   language_period: modern
   total_passages: 785
-  excluded_passages: 618
-  kept_passages: 167
+  excluded_passages: 615
+  kept_passages: 170
   evidence: '1995 Kyiv Lybid edition: V. Ulianovskyi''s Ukrainian introduction (c0000..c0103), Antonovych''s
-    Ukrainian essay (c0118..c0142), Ukrainian editorial commentaries (incl. c0295), embedded Middle Ukrainian
-    Cossack chronicles/petitions (c0313..c0326), and the Ukrainian folk duma on Palii & Mazepa (c0448) stay;
-    Antonovych''s Russian essays are excluded (#13958).'
+    Ukrainian essay (c0118..c0142), Ukrainian editorial commentaries (incl. c0295), embedded Middle
+    Ukrainian Cossack chronicles/petitions (c0313..c0326), and the Ukrainian folk duma on Palii &
+    Mazepa (c0448) stay; Antonovych''s Russian essays are excluded (#13958).'
   excluded_chunk_ranges:
   - - f4f6fb3d_c0104
-    - f4f6fb3d_c0117
+    - f4f6fb3d_c0116
   - - f4f6fb3d_c0143
     - f4f6fb3d_c0147
   - - f4f6fb3d_c0150
@@ -307,7 +297,7 @@ mixed_works:
   - - f4f6fb3d_c0215
     - f4f6fb3d_c0222
   - - f4f6fb3d_c0225
-    - f4f6fb3d_c0258
+    - f4f6fb3d_c0257
   - - f4f6fb3d_c0260
     - f4f6fb3d_c0264
   - - f4f6fb3d_c0266
@@ -317,6 +307,8 @@ mixed_works:
   - - f4f6fb3d_c0297
     - f4f6fb3d_c0312
   - - f4f6fb3d_c0327
+    - f4f6fb3d_c0363
+  - - f4f6fb3d_c0365
     - f4f6fb3d_c0447
   - - f4f6fb3d_c0449
     - f4f6fb3d_c0467
@@ -338,10 +330,10 @@ mixed_works:
   work: Біографія Шевченка за спогадами сучасників
   language_period: modern
   total_passages: 603
-  excluded_passages: 412
-  kept_passages: 191
-  evidence: '1958 Kyiv anthology of memoirs about Shevchenko: Ukrainian memoirs, preface, and editorial apparatus
-    stay; Russian-language contemporary memoirs are excluded by passage.'
+  excluded_passages: 411
+  kept_passages: 192
+  evidence: '1958 Kyiv anthology of memoirs about Shevchenko: Ukrainian memoirs, preface, and editorial
+    apparatus stay; Russian-language contemporary memoirs are excluded by passage.'
   excluded_chunk_ranges:
   - - 7ba5d6cc_c0004
     - 7ba5d6cc_c0004
@@ -358,6 +350,8 @@ mixed_works:
   - - 7ba5d6cc_c0090
     - 7ba5d6cc_c0093
   - - 7ba5d6cc_c0096
+    - 7ba5d6cc_c0111
+  - - 7ba5d6cc_c0113
     - 7ba5d6cc_c0130
   - - 7ba5d6cc_c0139
     - 7ba5d6cc_c0139
@@ -455,9 +449,9 @@ mixed_works:
   total_passages: 64
   excluded_passages: 10
   kept_passages: 54
-  evidence: 'Duplicate edition (wave2-chernihivskyi-litopys): 1989 Ukrainian introduction (c0000..c0002) and
-    Middle Ukrainian Chernihiv Chronicle (c0008..c0026, c0032..c0063) stay; Bilozerskyi''s and Lazarevskyi''s
-    Russian editorial prefaces (c0003..c0007, c0027..c0031) are excluded.'
+  evidence: 'Duplicate edition (wave2-chernihivskyi-litopys): 1989 Ukrainian introduction (c0000..c0002)
+    and Middle Ukrainian Chernihiv Chronicle (c0008..c0026, c0032..c0063) stay; Bilozerskyi''s and
+    Lazarevskyi''s Russian editorial prefaces (c0003..c0007, c0027..c0031) are excluded.'
   excluded_chunk_ranges:
   - - a7b59d43_c0003
     - a7b59d43_c0007
@@ -471,9 +465,9 @@ mixed_works:
   total_passages: 693
   excluded_passages: 80
   kept_passages: 613
-  evidence: '2003 Kyiv NANU edition: Ukrainian essays (including c0538, 92% ''Антична література в старій Україні'')
-    and Baroque Ukrainian primary quotations stay; the Russian-language essay on Slavic/Russian baroque (c0458..c0537)
-    is excluded (#13958 F1).'
+  evidence: '2003 Kyiv NANU edition: Ukrainian essays (including c0538, 92% ''Антична література в
+    старій Україні'') and Baroque Ukrainian primary quotations stay; the Russian-language essay on
+    Slavic/Russian baroque (c0458..c0537) is excluded (#13958 F1).'
   excluded_chunk_ranges:
   - - 41d0facc_c0458
     - 41d0facc_c0537
@@ -486,9 +480,9 @@ mixed_works:
   excluded_passages: 94
   kept_passages: 325
   evidence: '1888 Kyiv Archaeographic Commission collection: Middle Ukrainian, Latin, and Polish chronicles
-    (Lyzohub, Mhar, Yuzefovych, Pidhirtsi, etc.) stay; Antonovych''s 1888 Russian preface (c0000..c0053), Russian
-    notes (c0328..c0329), Pidhirtsi Russian editorial preface (c0373..c0374), and Russian indices (c0383..c0418)
-    are excluded (#13958).'
+    (Lyzohub, Mhar, Yuzefovych, Pidhirtsi, etc.) stay; Antonovych''s 1888 Russian preface (c0000..c0053),
+    Russian notes (c0328..c0329), Pidhirtsi Russian editorial preface (c0373..c0374), and Russian
+    indices (c0383..c0418) are excluded (#13958).'
   excluded_chunk_ranges:
   - - 879e5b8c_c0000
     - 879e5b8c_c0053
@@ -504,23 +498,25 @@ mixed_works:
   work: Драгоманов — Вибрані праці
   language_period: modern
   total_passages: 1042
-  excluded_passages: 314
-  kept_passages: 728
-  evidence: '1991 Kyiv Lybid edition: Drahomanov''s Ukrainian essays (incl. c0525), Ukrainian folk dumy/songs
-    (c0038, c0042..c0043, c0046, c0051), and Shevchenko verse excerpts (c0615, c0642) stay; his Russian essays
-    and long Russian quote blocks (incl. c0426) are excluded (#13958 F1).'
+  excluded_passages: 300
+  kept_passages: 742
+  evidence: '1991 Kyiv Lybid edition: Drahomanov''s Ukrainian essays (incl. c0525), Ukrainian folk
+    dumy/songs (c0038, c0042..c0043, c0046, c0051), and Shevchenko verse excerpts (c0615, c0642) stay;
+    his Russian essays and long Russian quote blocks (incl. c0426) are excluded (#13958 F1).'
   excluded_chunk_ranges:
   - - c846b4d3_c0001
-    - c846b4d3_c0037
+    - c846b4d3_c0013
+  - - c846b4d3_c0016
+    - c846b4d3_c0035
   - - c846b4d3_c0039
-    - c846b4d3_c0041
-  - - c846b4d3_c0044
-    - c846b4d3_c0045
+    - c846b4d3_c0039
   - - c846b4d3_c0047
-    - c846b4d3_c0050
-  - - c846b4d3_c0052
+    - c846b4d3_c0047
+  - - c846b4d3_c0053
     - c846b4d3_c0200
   - - c846b4d3_c0270
+    - c846b4d3_c0327
+  - - c846b4d3_c0329
     - c846b4d3_c0333
   - - c846b4d3_c0426
     - c846b4d3_c0426
@@ -529,7 +525,7 @@ mixed_works:
   - - c846b4d3_c0465
     - c846b4d3_c0465
   - - c846b4d3_c0526
-    - c846b4d3_c0527
+    - c846b4d3_c0526
   - - c846b4d3_c0605
     - c846b4d3_c0614
   - - c846b4d3_c0616
@@ -548,8 +544,8 @@ mixed_works:
   total_passages: 270
   excluded_passages: 1
   kept_passages: 269
-  evidence: 1566 Volyn Statute of the Grand Duchy of Lithuania in Middle Ukrainian chancery language stays;
-    I. Beliaev's 1855 Russian editorial preface (c0015) is excluded (#13958).
+  evidence: 1566 Volyn Statute of the Grand Duchy of Lithuania in Middle Ukrainian chancery language
+    stays; I. Beliaev's 1855 Russian editorial preface (c0015) is excluded (#13958).
   excluded_chunk_ranges:
   - - 3f4399ca_c0015
     - 3f4399ca_c0015
@@ -561,9 +557,9 @@ mixed_works:
   total_passages: 377
   excluded_passages: 21
   kept_passages: 356
-  evidence: Ivan Dziuba's Ukrainian treatise stays; 21 passages consisting wholly or overwhelmingly (>=82%)
-    of verbatim Russian quotations (10th/12th/16th party congresses, Gradovsky, Plotnikov, miners' letter)
-    are excluded (#13958 F2).
+  evidence: Ivan Dziuba's Ukrainian treatise stays; 21 passages consisting wholly or overwhelmingly
+    (>=82%) of verbatim Russian quotations (10th/12th/16th party congresses, Gradovsky, Plotnikov,
+    miners' letter) are excluded (#13958 F2).
   excluded_chunk_ranges:
   - - 3d51722e_c0039
     - 3d51722e_c0039
@@ -604,8 +600,8 @@ mixed_works:
   excluded_passages: 6
   kept_passages: 744
   evidence: George Grabowicz's Ukrainian literary history stays; 6 chunks consisting wholly or overwhelmingly
-    (>=75%) of 19th-c. Russian quotations (Nadezhdin, Belinsky, Aksakov, Kvitka's Russian letter) are excluded
-    (#13958).
+    (>=75%) of 19th-c. Russian quotations (Nadezhdin, Belinsky, Aksakov, Kvitka's Russian letter)
+    are excluded (#13958).
   excluded_chunk_ranges:
   - - 3588aaff_c0126
     - 3588aaff_c0127
@@ -647,9 +643,10 @@ mixed_works:
   total_passages: 1352
   excluded_passages: 61
   kept_passages: 1291
-  evidence: '1973 Kyiv Complete Works: Skovoroda''s own old Ukrainian book-language works, translations, letters,
-    and Ukrainian editorial notes stay; M. Kovalynskyi''s 1794 Russian biography ''Жизнь Григорія Сковороды''
-    (c1170..c1220) and 18th-c. Russian letters to Skovoroda (c1221..c1230) are excluded (#13958).'
+  evidence: '1973 Kyiv Complete Works: Skovoroda''s own old Ukrainian book-language works, translations,
+    letters, and Ukrainian editorial notes stay; M. Kovalynskyi''s 1794 Russian biography ''Жизнь
+    Григорія Сковороды'' (c1170..c1220) and 18th-c. Russian letters to Skovoroda (c1221..c1230) are
+    excluded (#13958).'
   excluded_chunk_ranges:
   - - 5c054efc_c1170
     - 5c054efc_c1230
@@ -661,8 +658,8 @@ mixed_works:
   total_passages: 37
   excluded_passages: 5
   kept_passages: 32
-  evidence: '1848 Moscow ChOIDR edition: the Middle Ukrainian Hustynia Monastery chronicle and appendices stay;
-    O. Bodianskyi''s 1848 Russian editorial preface (c0002..c0006) is excluded (#13958).'
+  evidence: '1848 Moscow ChOIDR edition: the Middle Ukrainian Hustynia Monastery chronicle and appendices
+    stay; O. Bodianskyi''s 1848 Russian editorial preface (c0002..c0006) is excluded (#13958).'
   excluded_chunk_ranges:
   - - 182ead6a_c0002
     - 182ead6a_c0006
@@ -674,9 +671,9 @@ mixed_works:
   total_passages: 359
   excluded_passages: 1
   kept_passages: 358
-  evidence: O. Biletskyi's anthology of Old East Slavic and Middle Ukrainian literature stays; chunk c0182
-    (1859 Moscow Russified edition of Yakiv Markovych's diary, explicitly marked by Biletskyi as 'мова автора
-    русифікована') is excluded (#13958).
+  evidence: O. Biletskyi's anthology of Old East Slavic and Middle Ukrainian literature stays; chunk
+    c0182 (1859 Moscow Russified edition of Yakiv Markovych's diary, explicitly marked by Biletskyi
+    as 'мова автора русифікована') is excluded (#13958).
   excluded_chunk_ranges:
   - - 59fd4e79_c0182
     - 59fd4e79_c0182
@@ -699,20 +696,30 @@ mixed_works:
   work: Костомаров — Слов'янська міфологія
   language_period: modern
   total_passages: 958
-  excluded_passages: 818
-  kept_passages: 140
-  evidence: '1994 Kyiv Lybid edition: M. T. Yatsenko''s Ukrainian introduction (c0002..c0066), Ukrainian editorial
-    commentary (c0441..c0504), and chunks carrying >=50% Ukrainian folk songs/dumy (c0076..c0077, c0109, c0118,
-    c0123, c0131, c0133, c0141, c0170..c0171, c0206) stay; Russian TOC and Kostomarov''s Russian works are
-    excluded (#13958 F1).'
+  excluded_passages: 796
+  kept_passages: 162
+  evidence: '1994 Kyiv Lybid edition: M. T. Yatsenko''s Ukrainian introduction (c0002..c0066), Ukrainian
+    editorial commentary (c0441..c0504), and chunks carrying >=50% Ukrainian folk songs/dumy (c0076..c0077,
+    c0109, c0118, c0123, c0131, c0133, c0141, c0170..c0171, c0206) stay; Russian TOC and Kostomarov''s
+    Russian works are excluded (#13958 F1).'
   excluded_chunk_ranges:
   - - 6890007d_c0000
     - 6890007d_c0001
   - - 6890007d_c0067
-    - 6890007d_c0075
-  - - 6890007d_c0078
-    - 6890007d_c0108
+    - 6890007d_c0074
+  - - 6890007d_c0079
+    - 6890007d_c0091
+  - - 6890007d_c0093
+    - 6890007d_c0093
+  - - 6890007d_c0095
+    - 6890007d_c0098
+  - - 6890007d_c0100
+    - 6890007d_c0102
+  - - 6890007d_c0105
+    - 6890007d_c0107
   - - 6890007d_c0110
+    - 6890007d_c0114
+  - - 6890007d_c0116
     - 6890007d_c0117
   - - 6890007d_c0119
     - 6890007d_c0122
@@ -723,26 +730,35 @@ mixed_works:
   - - 6890007d_c0134
     - 6890007d_c0140
   - - 6890007d_c0142
-    - 6890007d_c0169
+    - 6890007d_c0151
+  - - 6890007d_c0153
+    - 6890007d_c0164
+  - - 6890007d_c0166
+    - 6890007d_c0168
   - - 6890007d_c0172
+    - 6890007d_c0184
+  - - 6890007d_c0186
+    - 6890007d_c0191
+  - - 6890007d_c0193
+    - 6890007d_c0194
+  - - 6890007d_c0197
+    - 6890007d_c0203
+  - - 6890007d_c0205
     - 6890007d_c0205
   - - 6890007d_c0207
+    - 6890007d_c0208
+  - - 6890007d_c0210
+    - 6890007d_c0211
+  - - 6890007d_c0213
+    - 6890007d_c0213
+  - - 6890007d_c0215
+    - 6890007d_c0374
+  - - 6890007d_c0376
     - 6890007d_c0440
   - - 6890007d_c0505
+    - 6890007d_c0892
+  - - 6890007d_c0894
     - 6890007d_c0957
-- work_id: lesya_ukrayinka_poeziyi_zbirka
-  source_file: ukrlib-lesya
-  author: Українка Л.
-  work: Леся Українка. Поезії (збірка)
-  language_period: modern
-  total_passages: 63
-  excluded_passages: 1
-  kept_passages: 62
-  evidence: Ukrainian poetry collection stays; chunk c0014 containing the Russian poem 'Impromptu' ('Покорно
-    непонятной власти...') is excluded.
-  excluded_chunk_ranges:
-  - - 56f3e222_c0014
-    - 56f3e222_c0014
 - work_id: lesya_ukrayinka_prytcha_pro_chotyry_persteni
   source_file: ukrlib-lesya
   author: Українка Л.
@@ -751,7 +767,8 @@ mixed_works:
   total_passages: 3
   excluded_passages: 2
   kept_passages: 1
-  evidence: Ukrainian framing narrative (c0000) stays; Russian retelling of the parable (c0001..c0002) is excluded.
+  evidence: Ukrainian framing narrative (c0000) stays; Russian retelling of the parable (c0001..c0002)
+    is excluded.
   excluded_chunk_ranges:
   - - 5657f7e8_c0001
     - 5657f7e8_c0002
@@ -764,7 +781,8 @@ mixed_works:
   excluded_passages: 8
   kept_passages: 3
   evidence: '1978 publication: Middle Ukrainian brief chronicles of Yasynskyi and Krokovskyi (c0006..c0008)
-    stay; Yu. Mytsyk''s Russian-language article and notes (c0000..c0005, c0009..c0010) are excluded (#13958).'
+    stay; Yu. Mytsyk''s Russian-language article and notes (c0000..c0005, c0009..c0010) are excluded
+    (#13958).'
   excluded_chunk_ranges:
   - - 5f2476e8_c0000
     - 5f2476e8_c0005
@@ -778,10 +796,10 @@ mixed_works:
   total_passages: 1359
   excluded_passages: 128
   kept_passages: 1231
-  evidence: 'PSRL vols. 32 and 35: Middle Ukrainian/Ruthenian and Polish chronicles plus Ukrainian afterword
-    (c1315..c1325) stay; M. Ulashchyk''s Russian prefaces (c0002..c0032, c0563..c0603), Russian Avraamka note
-    (c1311..c1314), standalone/predominantly Russian paleographic apparatus chunks, and Russian index (c1326..c1358)
-    are excluded (#13958).'
+  evidence: 'PSRL vols. 32 and 35: Middle Ukrainian/Ruthenian and Polish chronicles plus Ukrainian
+    afterword (c1315..c1325) stay; M. Ulashchyk''s Russian prefaces (c0002..c0032, c0563..c0603),
+    Russian Avraamka note (c1311..c1314), standalone/predominantly Russian paleographic apparatus
+    chunks, and Russian index (c1326..c1358) are excluded (#13958).'
   excluded_chunk_ranges:
   - - 3bd1f572_c0002
     - 3bd1f572_c0032
@@ -837,8 +855,8 @@ mixed_works:
   total_passages: 408
   excluded_passages: 1
   kept_passages: 407
-  evidence: Teodor Matskiv's Ukrainian monograph stays; endnotes chunk c0286 consisting overwhelmingly of 19th-c.
-    Russian quotations from Solovyov is excluded (#13958).
+  evidence: Teodor Matskiv's Ukrainian monograph stays; endnotes chunk c0286 consisting overwhelmingly
+    of 19th-c. Russian quotations from Solovyov is excluded (#13958).
   excluded_chunk_ranges:
   - - e65c8b4f_c0286
     - e65c8b4f_c0286
@@ -848,12 +866,14 @@ mixed_works:
   work: Майк Йогансен. Як будується оповідання
   language_period: modern
   total_passages: 127
-  excluded_passages: 3
-  kept_passages: 124
-  evidence: Maik Yohansen's Ukrainian treatise stays; the three contiguous chunks of unframed Russian prose
-    quoted from Turgenev's 'Касьян с Красивой Мечи' (c0106..c0108) are excluded (#13958 F2).
+  excluded_passages: 2
+  kept_passages: 125
+  evidence: Ukrainian literary theory monograph; c0106 and c0108 are continuous Russian Turgenev landscape
+    quotes (c0107 between them is Yohansen's Ukrainian analysis and stays visible).
   excluded_chunk_ranges:
   - - 172f2637_c0106
+    - 172f2637_c0106
+  - - 172f2637_c0108
     - 172f2637_c0108
 - work_id: mykhaylo_kotsyubynskyy_lysty_do_oleksandry_aplaksinoyi
   source_file: ukrlib-kotsyubynsky
@@ -863,8 +883,8 @@ mixed_works:
   total_passages: 286
   excluded_passages: 268
   kept_passages: 18
-  evidence: Kotsiubynskyi's 3 Ukrainian letters (c0078..c0080) and O. Aplaksina's Ukrainian memoirs (c0270..c0284)
-    stay; Kotsiubynskyi's Russian letters (c0000..c0077, c0081..c0269, c0285) are excluded.
+  evidence: Kotsiubynskyi's 3 Ukrainian letters (c0078..c0080) and O. Aplaksina's Ukrainian memoirs
+    (c0270..c0284) stay; Kotsiubynskyi's Russian letters (c0000..c0077, c0081..c0269, c0285) are excluded.
   excluded_chunk_ranges:
   - - 59bbf782_c0000
     - 59bbf782_c0077
@@ -893,8 +913,8 @@ mixed_works:
   total_passages: 351
   excluded_passages: 1
   kept_passages: 350
-  evidence: Ivan Ohiienko's Ukrainian monograph stays; chunk c0276 (>92% 1784 imperial Russian decree of Metropolitan
-    Samuil Myslavskyi) is excluded (#13958 F2).
+  evidence: Ivan Ohiienko's Ukrainian monograph stays; chunk c0276 (>92% 1784 imperial Russian decree
+    of Metropolitan Samuil Myslavskyi) is excluded (#13958 F2).
   excluded_chunk_ranges:
   - - daf03296_c0276
     - daf03296_c0276
@@ -906,10 +926,10 @@ mixed_works:
   total_passages: 87
   excluded_passages: 37
   kept_passages: 50
-  evidence: '1856 Kyiv edition by M. Bilozerskyi: Middle Ukrainian chronicles (''Чернігівський літопис'' c0008..c0028,
-    early ''Хронологія'' c0031..c0053, ''Слово во время бездождыя'' and ''Ляментъ'' c0081..c0086) stay; Bilozerskyi''s
-    1856 Russian prefaces/notes (c0000..c0007, c0029..c0030, c0078..c0080) and 18th-c. Russian continuation/summary
-    (c0054..c0077) are excluded (#13958).'
+  evidence: '1856 Kyiv edition by M. Bilozerskyi: Middle Ukrainian chronicles (''Чернігівський літопис''
+    c0008..c0028, early ''Хронологія'' c0031..c0053, ''Слово во время бездождыя'' and ''Ляментъ''
+    c0081..c0086) stay; Bilozerskyi''s 1856 Russian prefaces/notes (c0000..c0007, c0029..c0030, c0078..c0080)
+    and 18th-c. Russian continuation/summary (c0054..c0077) are excluded (#13958).'
   excluded_chunk_ranges:
   - - 0db3aa6b_c0000
     - 0db3aa6b_c0007
@@ -925,8 +945,8 @@ mixed_works:
   total_passages: 174
   excluded_passages: 1
   kept_passages: 173
-  evidence: Hryhorii Pivtorak's Ukrainian linguistic monograph stays; chunk c0138 (>96% modern Russian quotations
-    from A. Zheleznyi's pamphlet) is excluded (#13958).
+  evidence: Hryhorii Pivtorak's Ukrainian linguistic monograph stays; chunk c0138 (>96% modern Russian
+    quotations from A. Zheleznyi's pamphlet) is excluded (#13958).
   excluded_chunk_ranges:
   - - ffcfbeb9_c0138
     - ffcfbeb9_c0138
@@ -936,16 +956,18 @@ mixed_works:
   work: Рігельман — Літописна оповідь про Малу Росію
   language_period: middle_ukrainian
   total_passages: 955
-  excluded_passages: 894
-  kept_passages: 61
-  evidence: '1994 Kyiv Lybid edition: P. M. Sas and V. O. Shcherbak''s Ukrainian scholarly introduction (c0006..c0056),
-    Khmelnytskyi''s 1649 Zboriv articles in Middle Ukrainian chancery (c0239), and Ukrainian commentary (c0946..c0954)
-    stay; Russian TOC (c0000..c0005) and Rigelman''s 1785 Russian narrative (c0057..c0238, c0240..c0945) are
-    excluded (#13958).'
+  excluded_passages: 892
+  kept_passages: 63
+  evidence: '1994 Kyiv Lybid edition: P. M. Sas and V. O. Shcherbak''s Ukrainian scholarly introduction
+    (c0006..c0056), Khmelnytskyi''s 1649 Zboriv articles in Middle Ukrainian chancery (c0239), and
+    Ukrainian commentary (c0946..c0954) stay; Russian TOC (c0000..c0005) and Rigelman''s 1785 Russian
+    narrative (c0057..c0238, c0240..c0945) are excluded (#13958).'
   excluded_chunk_ranges:
   - - 2468994c_c0000
-    - 2468994c_c0005
+    - 2468994c_c0004
   - - 2468994c_c0057
+    - 2468994c_c0219
+  - - 2468994c_c0221
     - 2468994c_c0238
   - - 2468994c_c0240
     - 2468994c_c0945
@@ -957,9 +979,9 @@ mixed_works:
   total_passages: 54
   excluded_passages: 53
   kept_passages: 1
-  evidence: Mislabeled in DB as 'Щоденник Хаєнка'; the 1895 Kievskaya Starina Russian translation of Petro
-    Apostol's French diary (c0000..c0018, c0020..c0053) is excluded, while the embedded 18th-c. Middle Ukrainian
-    silver tableware inventory (c0019) stays (#13958).
+  evidence: Mislabeled in DB as 'Щоденник Хаєнка'; the 1895 Kievskaya Starina Russian translation
+    of Petro Apostol's French diary (c0000..c0018, c0020..c0053) is excluded, while the embedded 18th-c.
+    Middle Ukrainian silver tableware inventory (c0019) stays (#13958).
   excluded_chunk_ranges:
   - - 12f6ca1d_c0000
     - 12f6ca1d_c0018
@@ -973,10 +995,10 @@ mixed_works:
   total_passages: 810
   excluded_passages: 43
   kept_passages: 767
-  evidence: Mykola Khanenko's 1719-1754 Hetmanate diary, testament, and General Chancery journal in 18th-c.
-    old Ukrainian book/chancery language stay; O. Lazarevskyi's 1884/1896 Russian prefaces and standalone biographical
-    footnotes (c0000..c0015, c0090, c0368, c0744) and O. Bodianskyi's 1858 Russian editorial notes/biographical
-    preface (c0594..c0605, c0635..c0646) are excluded (#13958).
+  evidence: Mykola Khanenko's 1719-1754 Hetmanate diary, testament, and General Chancery journal in
+    18th-c. old Ukrainian book/chancery language stay; O. Lazarevskyi's 1884/1896 Russian prefaces
+    and standalone biographical footnotes (c0000..c0015, c0090, c0368, c0744) and O. Bodianskyi's
+    1858 Russian editorial notes/biographical preface (c0594..c0605, c0635..c0646) are excluded (#13958).
   excluded_chunk_ranges:
   - - c07247b6_c0000
     - c07247b6_c0015
@@ -999,8 +1021,8 @@ mixed_works:
   excluded_passages: 442
   kept_passages: 193
   evidence: '1982 Kyiv archival collection: Ukrainian preface, abbreviations, commentary, majority-Ukrainian
-    editorial chunks (incl. c0057), and Ukrainian documents stay; Russian imperial administrative and police
-    documents are excluded by passage (#13958).'
+    editorial chunks (incl. c0057), and Ukrainian documents stay; Russian imperial administrative
+    and police documents are excluded by passage (#13958).'
   excluded_chunk_ranges:
   - - f876b8ed_c0006
     - f876b8ed_c0006
@@ -1122,9 +1144,9 @@ mixed_works:
   total_passages: 978
   excluded_passages: 26
   kept_passages: 952
-  evidence: '2003 Kyiv PZT Vol. 1: Ukrainian poetry and scholarly commentary (incl. c0376) stay; Russian poems
-    ''Слепая'' (c0340..c0353), ''Тризна'' (c0369..c0375), Russian variants (c0615..c0616), and long Russian
-    censor/memoir quotations (c0174, c0566, c0946) are excluded (#13958).'
+  evidence: '2003 Kyiv PZT Vol. 1: Ukrainian poetry and scholarly commentary (incl. c0376) stay; Russian
+    poems ''Слепая'' (c0340..c0353), ''Тризна'' (c0369..c0375), Russian variants (c0615..c0616), and
+    long Russian censor/memoir quotations (c0174, c0566, c0946) are excluded (#13958).'
   excluded_chunk_ranges:
   - - 9976239a_c0174
     - 9976239a_c0174
@@ -1144,10 +1166,10 @@ mixed_works:
   work: Шевченко в епістолярії (1966)
   language_period: modern
   total_passages: 542
-  excluded_passages: 161
-  kept_passages: 381
-  evidence: '1966 Kyiv epistolary collection: Ukrainian letters, editorial apparatus, and majority non-Russian
-    chunks (incl. c0451) stay; Russian-language letters are excluded by passage (#13958).'
+  excluded_passages: 157
+  kept_passages: 385
+  evidence: '1966 Kyiv epistolary collection: Ukrainian letters, editorial apparatus, and majority
+    non-Russian chunks (incl. c0451) stay; Russian-language letters are excluded by passage (#13958).'
   excluded_chunk_ranges:
   - - 4298bcca_c0052
     - 4298bcca_c0055
@@ -1158,6 +1180,8 @@ mixed_works:
   - - 4298bcca_c0075
     - 4298bcca_c0075
   - - 4298bcca_c0077
+    - 4298bcca_c0078
+  - - 4298bcca_c0080
     - 4298bcca_c0086
   - - 4298bcca_c0092
     - 4298bcca_c0095
@@ -1191,14 +1215,10 @@ mixed_works:
     - 4298bcca_c0157
   - - 4298bcca_c0159
     - 4298bcca_c0159
-  - - 4298bcca_c0162
-    - 4298bcca_c0162
   - - 4298bcca_c0165
     - 4298bcca_c0165
   - - 4298bcca_c0167
     - 4298bcca_c0167
-  - - 4298bcca_c0169
-    - 4298bcca_c0169
   - - 4298bcca_c0184
     - 4298bcca_c0185
   - - 4298bcca_c0199
@@ -1246,7 +1266,7 @@ mixed_works:
   - - 4298bcca_c0346
     - 4298bcca_c0348
   - - 4298bcca_c0355
-    - 4298bcca_c0356
+    - 4298bcca_c0355
   - - 4298bcca_c0364
     - 4298bcca_c0365
   - - 4298bcca_c0367
@@ -1307,13 +1327,29 @@ mixed_works:
   total_passages: 803
   excluded_passages: 2
   kept_passages: 801
-  evidence: 1982 Ukrainian memoir anthology stays; 2 unframed Russian-language Shevchenko excerpts ('Княгиня'
-    prose in c0040, 1861 Russian letter in c0643) are excluded (#13958).
+  evidence: 1982 Ukrainian memoir anthology stays; 2 unframed Russian-language Shevchenko excerpts
+    ('Княгиня' prose in c0040, 1861 Russian letter in c0643) are excluded (#13958).
   excluded_chunk_ranges:
   - - 955b1bc8_c0040
     - 955b1bc8_c0040
   - - 955b1bc8_c0643
     - 955b1bc8_c0643
+- work_id: symonovskyy_korotkyy_opys_pro_kozatskyy_malorosiyskyy_narod
+  source_file: wave6-symonovskyi-korotky-opys
+  author: Симоновський П.
+  work: Симоновський — Короткий опис про козацький малоросійський народ
+  language_period: middle_ukrainian
+  total_passages: 241
+  excluded_passages: 240
+  kept_passages: 1
+  evidence: 1765 Russian-language historical treatise ('Краткое описаніе о козацкомъ малороссійскомъ
+    народѣ', Moscow 1847 ed.); c0003 is a modern Ukrainian Encyclopedia of Ukraine biographical article
+    on Petro Symonovskyi and stays visible.
+  excluded_chunk_ranges:
+  - - 772ecb52_c0000
+    - 772ecb52_c0002
+  - - 772ecb52_c0004
+    - 772ecb52_c0240
 - work_id: taras_shevchenko_blyznets
   source_file: ukrlib-shevchenko
   author: Шевченко Т.
@@ -1322,9 +1358,9 @@ mixed_works:
   total_passages: 143
   excluded_passages: 137
   kept_passages: 6
-  evidence: Shevchenko's Russian-language novella 'Близнецы' (c0000..c0136) is excluded; Ukrainian editorial
-    notes 'Примітки' (c0137..c0142; c0137 is 55% Ukrainian notes after the novella's closing lines) stay (#13958
-    F1).
+  evidence: Shevchenko's Russian-language novella 'Близнецы' (c0000..c0136) is excluded; Ukrainian
+    editorial notes 'Примітки' (c0137..c0142; c0137 is 55% Ukrainian notes after the novella's closing
+    lines) stay (#13958 F1).
   excluded_chunk_ranges:
   - - 67c4c718_c0000
     - 67c4c718_c0136
@@ -1336,8 +1372,9 @@ mixed_works:
   total_passages: 240
   excluded_passages: 20
   kept_passages: 220
-  evidence: Ukrainian Kobzar poetry stays (including c0047, 86% 'Гамалія' after the closing lines of 'Слепая');
-    embedded Russian poems 'Слепая' (c0034..c0046) and 'Тризна' (c0050..c0056) are excluded (#13958 F1).
+  evidence: Ukrainian Kobzar poetry stays (including c0047, 86% 'Гамалія' after the closing lines
+    of 'Слепая'); embedded Russian poems 'Слепая' (c0034..c0046) and 'Тризна' (c0050..c0056) are excluded
+    (#13958 F1).
   excluded_chunk_ranges:
   - - d1b5c8a6_c0034
     - d1b5c8a6_c0046
@@ -1351,8 +1388,8 @@ mixed_works:
   total_passages: 11
   excluded_passages: 1
   kept_passages: 10
-  evidence: Ukrainian letters (c0000..c0008) and Ukrainian editorial footnotes (c0010) stay; the Russian letter
-    (c0009, 'Не пишу вам ничего о самом себе...') is excluded.
+  evidence: Ukrainian letters (c0000..c0008) and Ukrainian editorial footnotes (c0010) stay; the Russian
+    letter (c0009, 'Не пишу вам ничего о самом себе...') is excluded.
   excluded_chunk_ranges:
   - - 30fc38be_c0009
     - 30fc38be_c0009
@@ -1364,9 +1401,10 @@ mixed_works:
   total_passages: 224
   excluded_passages: 218
   kept_passages: 6
-  evidence: Shevchenko's 1857-1858 Russian diary (c0000..c0185, c0188..c0219) is excluded; chunks carrying
-    his Ukrainian verse ('Доля', 'Муза', 'Слава' in c0186..c0187; 'Сон' in c0223) and multi-stanza Ukrainian
-    folk songs ('Забіліли сніги', 'Повернувся я з Сибірі' in c0220..c0223) stay (#13958 F1).
+  evidence: Shevchenko's 1857-1858 Russian diary (c0000..c0185, c0188..c0219) is excluded; chunks
+    carrying his Ukrainian verse ('Доля', 'Муза', 'Слава' in c0186..c0187; 'Сон' in c0223) and multi-stanza
+    Ukrainian folk songs ('Забіліли сніги', 'Повернувся я з Сибірі' in c0220..c0223) stay (#13958
+    F1).
   excluded_chunk_ranges:
   - - 1fff4f35_c0000
     - 1fff4f35_c0185
@@ -1380,8 +1418,9 @@ mixed_works:
   total_passages: 208
   excluded_passages: 4
   kept_passages: 204
-  evidence: Ukrainian 19th-c. plays stay; K. Topolia's 1837 Russian preface and cast list to 'Чари' (c0084..c0085)
-    and predominantly Russian narrative stage-direction chunks (c0109, c0176) are excluded (#13958 F2).
+  evidence: Ukrainian 19th-c. plays stay; K. Topolia's 1837 Russian preface and cast list to 'Чари'
+    (c0084..c0085) and predominantly Russian narrative stage-direction chunks (c0109, c0176) are excluded
+    (#13958 F2).
   excluded_chunk_ranges:
   - - bf813e34_c0084
     - bf813e34_c0085
@@ -1397,10 +1436,10 @@ mixed_works:
   total_passages: 466
   excluded_passages: 28
   kept_passages: 438
-  evidence: '1983 Kyiv anthology of 18th-c. Ukrainian literature: Middle Ukrainian prose, poetry, intermedii,
-    and vertep stay; the late-18th-c. Russian satirical poem ''Плач дворянина'' (c0152..c0153) and Semen Divovych''s
-    1762 Russian-language verse dialogue ''Разговор Великороссии с Малороссиею'' (c0280..c0305, modernized
-    Russian orthography in the 1983 edition) are excluded (#13958 F2).'
+  evidence: '1983 Kyiv anthology of 18th-c. Ukrainian literature: Middle Ukrainian prose, poetry,
+    intermedii, and vertep stay; the late-18th-c. Russian satirical poem ''Плач дворянина'' (c0152..c0153)
+    and Semen Divovych''s 1762 Russian-language verse dialogue ''Разговор Великороссии с Малороссиею''
+    (c0280..c0305, modernized Russian orthography in the 1983 edition) are excluded (#13958 F2).'
   excluded_chunk_ranges:
   - - 21c791c4_c0152
     - 21c791c4_c0153
@@ -1414,8 +1453,8 @@ mixed_works:
   total_passages: 5555
   excluded_passages: 2
   kept_passages: 5553
-  evidence: Ukrainian Literary Encyclopedia stays; 2 standalone bibliography blocks listing exclusively Russian
-    titles (c2703, c2913) are excluded (#13958).
+  evidence: Ukrainian Literary Encyclopedia stays; 2 standalone bibliography blocks listing exclusively
+    Russian titles (c2703, c2913) are excluded (#13958).
   excluded_chunk_ranges:
   - - fc2291b5_c2703
     - fc2291b5_c2703
@@ -1429,8 +1468,8 @@ mixed_works:
   total_passages: 1242
   excluded_passages: 6
   kept_passages: 1236
-  evidence: Leontii Voitovych's Ukrainian monograph stays; 6 bibliography chunks containing exclusively Russian-language
-    book/archive titles (c1100, c1106..c1107, c1109, c1164, c1177) are excluded (#13958).
+  evidence: Leontii Voitovych's Ukrainian monograph stays; 6 bibliography chunks containing exclusively
+    Russian-language book/archive titles (c1100, c1106..c1107, c1109, c1164, c1177) are excluded (#13958).
   excluded_chunk_ranges:
   - - 6573f12d_c1100
     - 6573f12d_c1100
