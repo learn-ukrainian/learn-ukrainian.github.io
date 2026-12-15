@@ -1,4 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<!-- Kherson pysanky · Ivashkiv p.1281 | https://nz.lviv.ua/archiv/2024-5/24.pdf | Original digital interpretation. Colours and arrangement adapted. -->
 <path d="M32 62 32 21M32 54 10 35M32 54 54 35" fill="none" stroke="var(--green,#326548)" stroke-width="3"/><g transform="translate(10 38)"><path d="M0 0Q-11 0 -9 -20L-3 -13 0 -22 3 -13 9 -20Q10 0 0 0" fill="var(--red,#bd4021)" stroke="none" stroke-width="1"/></g><g transform="translate(32 24)"><path d="M0 0Q-11 0 -9 -20L-3 -13 0 -22 3 -13 9 -20Q10 0 0 0" fill="var(--red,#bd4021)" stroke="none" stroke-width="1"/></g><g transform="translate(54 38)"><path d="M0 0Q-11 0 -9 -20L-3 -13 0 -22 3 -13 9 -20Q10 0 0 0" fill="var(--red,#bd4021)" stroke="none" stroke-width="1"/></g>
 </svg>

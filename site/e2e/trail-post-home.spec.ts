@@ -163,7 +163,7 @@ if (HAS_PREVIEW_BUILD) {
       await new Promise<void>((resolveClose) => server.close(() => resolveClose()));
     });
 
-    test('renders all 8 groups, ornaments, 55 links matching a1-v1-modules.ts, start CTA, and empty extension slots (defect class: trail_post_a1_home_missing_lessons_or_slots)', async ({
+    test('renders all 8 groups, ornaments, 55 links matching a1-v1-modules.ts, start CTA, and extension slots (defect class: trail_post_a1_home_missing_lessons_or_slots)', async ({
       page,
     }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
@@ -220,7 +220,7 @@ if (HAS_PREVIEW_BUILD) {
         });
       }
 
-      // Click Start and verify lesson 1 opens in the Trail Post A1 lesson frame with empty saved-place slot.
+      // Click Start and verify lesson 1 opens in the Trail Post A1 lesson frame with the saved-place slot mounted.
       await page.locator('[data-tp-start-action]').click();
       await expect(page).toHaveURL(`${previewBaseUrl}/a1-v1/${EXPECTED_LESSONS[0].slug}/`);
       await expect(page.locator('html')).toHaveAttribute('data-trail-post-route', 'a1-lesson');
@@ -228,7 +228,7 @@ if (HAS_PREVIEW_BUILD) {
         '#tp-lesson-saved-place-slot[data-trail-post-slot="lesson-saved-place"]',
       );
       await expect(lessonSlot).toHaveCount(1);
-      expect(await lessonSlot.evaluate((el) => el.innerHTML)).toBe('');
+      await expect(lessonSlot.locator('[data-tp-place-action="stop"]')).toBeVisible();
 
       if (SCREENSHOT_DIR) {
         await page.screenshot({
@@ -455,7 +455,7 @@ if (HAS_PREVIEW_BUILD) {
       });
       const page = await ctx.newPage();
 
-      // Lesson 1: paired UI cue, English activity controls, Ukrainian above English on .lu-i18n, Trail Post border.
+      // Lesson 1: paired UI cue, Ukrainian exercise headings with paired English cues below, Ukrainian above English on .lu-i18n, Trail Post border.
       await page.goto(`${previewBaseUrl}/a1-v1/${EXPECTED_LESSONS[0].slug}/`);
       await expect(page.locator('html')).toHaveAttribute('data-tp-ui-cue', 'paired');
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -476,14 +476,24 @@ if (HAS_PREVIEW_BUILD) {
       expect(l1Companion.enVisible).toBe(true);
       expect(l1Companion.ukAboveEn).toBe(true);
 
-      // Open the Activities/Workbook tab and confirm English activity headers & help controls render (F1).
+      // Lesson 1 exercise controls show Ukrainian with paired English cue below.
+      const lessonCheckBtn = page
+        .locator('#tab-panel-0 .tp-exercise-slot button', { hasText: 'Перевірити' })
+        .first();
+      await expect(lessonCheckBtn).toBeVisible();
+      await expect(lessonCheckBtn).toHaveAttribute('data-tp-en-cue', 'Check');
+
+      // Open the Activities/Workbook tab and confirm Ukrainian tab label with English below
+      // and Ukrainian exercise headings & help controls render.
       const workbookTab = page.locator('[role="tab"]').nth(2);
+      await expect(workbookTab).toContainText('Вправи');
+      await expect(workbookTab.locator('small[lang="en"]')).toHaveText('Exercises');
       await workbookTab.click();
       const activePanel = page.locator('[role="tabpanel"]:not([hidden])');
       await expect(
-        activePanel.getByRole('button', { name: 'How does this activity work?' }).first(),
+        activePanel.getByRole('button', { name: 'Як працює ця вправа?' }).first(),
       ).toBeVisible();
-      await expect(activePanel.getByText('Quiz').first()).toBeVisible();
+      await expect(activePanel.getByText('Тест').first()).toBeVisible();
 
       // .lu-content wrapper is present so course.css table styles and scroll-region focus apply (F2).
       const lessonMetrics = await page.evaluate(() => ({

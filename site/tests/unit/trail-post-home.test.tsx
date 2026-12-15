@@ -7,18 +7,19 @@ import { A1_NON_MODULE_SLUGS, A1_UNITS } from '../../src/data/a1-v1-modules';
 import {
   A1_GROUP_ORNAMENTS,
   A1_ORNAMENT_IDS,
+  A1_ORNAMENT_PROVENANCE,
   A1_SCENE_PROVENANCE,
   TrailPostMotifError,
   buildOrnamentSpriteMarkup,
   extractDecorativeSvgInner,
 } from '../../src/trail-post/art/motifs';
+import { resolveA1RouteUiCue } from '../../src/trail-post/frame/a1-ui-cue';
 import {
   A1_UK_ONLY_BAND_KEY,
   TrailPostBandError,
   getA1UkOnlyBoundary,
-  resolveA1RouteUiCue,
   resolveA1UiCue,
-} from '../../src/trail-post/frame/a1-ui-cue';
+} from '../../src/trail-post/reader/a1-band';
 import {
   buildTrailPostFooterLinks,
   buildTrailPostHeaderLinks,
@@ -204,15 +205,23 @@ describe('Trail Post A1 home data, art, and frame contracts', () => {
     expect(A1_SCENE_PROVENANCE.day.recordId).toBe('1584');
     expect(A1_SCENE_PROVENANCE.night.recordId).toBe('1695');
 
-    // Defensive stripping of <title>, <desc>, and comments to a fixpoint for decorative symbols.
-    const stripped = extractDecorativeSvgInner(
-      '<svg viewBox="0 0 64 64"><title>Secret</title><desc>Details</desc><!-- note --><circle cx="32" cy="32" r="10"/></svg>',
+    // Clean decorative SVG extraction and provenance credits in motifs.ts.
+    const extracted = extractDecorativeSvgInner(
+      '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="10"/></svg>',
     );
-    expect(stripped).toBe('<circle cx="32" cy="32" r="10"/>');
+    expect(extracted).toBe('<circle cx="32" cy="32" r="10"/>');
+
+    for (const id of A1_ORNAMENT_IDS) {
+      expect(A1_ORNAMENT_PROVENANCE[id].source.length).toBeGreaterThan(0);
+      expect(A1_ORNAMENT_PROVENANCE[id].url.startsWith('https://')).toBe(true);
+    }
 
     const sprite = buildOrnamentSpriteMarkup([...A1_ORNAMENT_IDS, 'lozenge']);
     expect(sprite).toContain('aria-hidden="true"');
-    expect(sprite).not.toMatch(/<!--|-->|<title\b|<desc\b/i);
+    const spriteLower = sprite.toLowerCase();
+    for (const forbidden of ['<!--', '-->', '--!>', '<title', '</title', '<desc', '</desc']) {
+      expect(spriteLower, `unexpected token ${forbidden} in ornament sprite`).not.toContain(forbidden);
+    }
     for (const id of Object.values(A1_GROUP_ORNAMENTS)) {
       const matches = sprite.match(new RegExp(`id="tp-m-${id}"`, 'g')) ?? [];
       expect(matches).toHaveLength(1);
@@ -227,37 +236,23 @@ describe('Trail Post A1 home data, art, and frame contracts', () => {
     }
   });
 
-  test('strips nested or interleaved SVG comments, title, and desc completely and stops the build if any piece remains (defect class: trail_post_svg_incomplete_sanitization_leaves_comment_or_metadata)', () => {
-    // Nested / interleaved sequences that a single-pass regex would leave behind.
-    expect(
-      extractDecorativeSvgInner(
-        '<svg viewBox="0 0 64 64"><!<!-- -->-- hidden --><path d="M0 0"/></svg>',
-      ),
-    ).toBe('<path d="M0 0"/>');
-    expect(
-      extractDecorativeSvgInner(
-        '<svg viewBox="0 0 64 64"><tit<!-- split -->le>Hidden</title><de<desc>inner</desc>sc data-x=">">Details</desc><title/><desc /><circle cx="1" cy="1" r="1"/></svg>',
-      ),
-    ).toBe('<circle cx="1" cy="1" r="1"/>');
-    expect(
-      extractDecorativeSvgInner(
-        '<svg viewBox="0 0 64 64"><title>Outer<title>Inner</title>Tail</title><rect width="4" height="4"/></svg>',
-      ),
-    ).toBe('<rect width="4" height="4"/>');
-
-    // Unclosed or stray comment / metadata tokens must stop the build.
-    const malformedSamples = [
-      '<svg viewBox="0 0 64 64"><!<!-- -->--<circle cx="1" cy="1" r="1"/></svg>',
+  test('stops the build when a decorative ornament SVG contains comments, title, desc, or malformed wrapper (defect class: trail_post_svg_leaks_comment_or_metadata_into_sprite)', () => {
+    const forbiddenSamples = [
+      '<svg viewBox="0 0 64 64"><!-- credit --><circle cx="1" cy="1" r="1"/></svg>',
       '<svg viewBox="0 0 64 64"><!-- unclosed<circle cx="1" cy="1" r="1"/></svg>',
       '<svg viewBox="0 0 64 64"><circle cx="1" cy="1" r="1"/>--></svg>',
-      '<svg viewBox="0 0 64 64"><title>Unclosed<circle cx="1" cy="1" r="1"/></svg>',
-      '<svg viewBox="0 0 64 64"><desc>Unclosed<circle cx="1" cy="1" r="1"/></svg>',
+      '<svg viewBox="0 0 64 64"><circle cx="1" cy="1" r="1"/>--!></svg>',
+      '<!-- leading --><svg viewBox="0 0 64 64"><circle cx="1" cy="1" r="1"/></svg>',
+      '<svg viewBox="0 0 64 64"><title>Hidden</title><circle cx="1" cy="1" r="1"/></svg>',
+      '<svg viewBox="0 0 64 64"><TITLE>Hidden</TITLE><circle cx="1" cy="1" r="1"/></svg>',
+      '<svg viewBox="0 0 64 64"><desc>Details</desc><circle cx="1" cy="1" r="1"/></svg>',
+      '<svg viewBox="0 0 64 64"><DESC>Details</DESC><circle cx="1" cy="1" r="1"/></svg>',
       '<svg viewBox="0 0 64 64"><circle cx="1" cy="1" r="1"/></title></svg>',
       '<svg viewBox="0 0 64 64"><circle cx="1" cy="1" r="1"/></desc></svg>',
-      '<svg viewBox="0 0 64 64"><title data-broken="unterminated"</svg>',
+      '<svgx viewBox="0 0 64 64"><circle cx="1" cy="1" r="1"/></svg>',
       '<circle cx="1" cy="1" r="1"/>',
     ];
-    for (const badSvg of malformedSamples) {
+    for (const badSvg of forbiddenSamples) {
       expect(() => extractDecorativeSvgInner(badSvg), badSvg).toThrow(TrailPostMotifError);
     }
   });
@@ -314,7 +309,7 @@ describe('Trail Post A1 home data, art, and frame contracts', () => {
     expect(css).toContain('--lu-blue: #6AA9FF');
   });
 
-  test('resolves A1 UI cue boundary from A1_IMMERSION_BANDS a1-m35-54 (paired through lesson 34, uk from lesson 35) without reading outside site/ (defect class: trail_post_a1_ui_cue_boundary_wrong)', () => {
+  test('resolves A1 UI cue boundary via reader/a1-band.ts (paired through lesson 34, uk from lesson 35) (defect class: trail_post_a1_ui_cue_boundary_wrong)', () => {
     expect(A1_UK_ONLY_BAND_KEY).toBe('a1-m35-54');
     expect(getA1UkOnlyBoundary()).toBe(35);
 
@@ -324,19 +319,29 @@ describe('Trail Post A1 home data, art, and frame contracts', () => {
       cue: 'uk',
       bandKey: 'a1-m35-54',
       firstUkOnlyPosition: 35,
-      position: 35,
     });
     expect(resolveA1UiCue(55).cue).toBe('uk');
 
-    expect(resolveA1RouteUiCue('/a1-v1/').cue).toBe('paired');
-    expect(resolveA1RouteUiCue('/a1-v1/where-from/')).toMatchObject({ cue: 'paired', position: 34 });
+    expect(resolveA1RouteUiCue('/a1-v1/')).toMatchObject({
+      cue: 'paired',
+      firstUkOnlyPosition: 35,
+      position: null,
+    });
+    expect(resolveA1RouteUiCue('/a1-v1/where-from/')).toMatchObject({
+      cue: 'paired',
+      bandKey: 'a1-m25-34',
+      firstUkOnlyPosition: 35,
+      position: 34,
+    });
     expect(resolveA1RouteUiCue('/a1-v1/checkpoint-places/')).toMatchObject({
       cue: 'uk',
+      bandKey: 'a1-m35-54',
+      firstUkOnlyPosition: 35,
       position: 35,
     });
 
     expect(() => resolveA1UiCue(0)).toThrow(TrailPostBandError);
     expect(() => resolveA1RouteUiCue('/a1-v1/unknown-slug/')).toThrow(TrailPostBandError);
-    expect(() => getA1UkOnlyBoundary([{ key: 'a1-m01-03', maxModule: 3 }])).toThrow(TrailPostBandError);
+    expect(() => resolveA1RouteUiCue('/a2/')).toThrow(TrailPostBandError);
   });
 });
