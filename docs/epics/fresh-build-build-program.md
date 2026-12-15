@@ -8,14 +8,18 @@
 > [`fresh-build-requirements.md`](fresh-build-requirements.md), [`fresh-build-plan-schema.md`](fresh-build-plan-schema.md),
 > the writer contract (#8431, body r3), the review contract (#8430, body r4).
 
-> **A1 (owner decision 2026-12-07, A1-PHASED-1207, `dec-021`).** A1 is built in adapt mode from
-> the old A1 course, phase by phase, as [`a1-cut-plan.md`](a1-cut-plan.md) and the requirements'
-> "A1 adapt mode" set out. For A1, the position 8 pilot runbook (§5), its plan stage for positions
-> 1–7 and the fresh-build A1 plans (`introduction-to-ukrainian` v26/v27, the module 2 wave) are
-> retired and kept as reference only; the cut map, with one review of it per phase, takes their
-> place. The adapt mode itself is engine work with its own design and cross-family design review.
+> **Governing plans (`dec-022`, owner decision 2026-12-15; supersedes `dec-021` / `a1-cut-plan.md`).**
+> [`plans/a1-plan-v4.md`](../../plans/a1-plan-v4.md) (65 lessons, provisional count) and
+> [`plans/general-plan-v4.md`](../../plans/general-plan-v4.md) replace [`a1-cut-plan.md`](a1-cut-plan.md)
+> (`dec-021`, 2026-12-07) as the plans in force. The published A1 course (`/a1-v1/`) stays published
+> and unchanged, and building lessons under the new plan has not started. Every current adapt-mode
+> writing, review and safety rule stays in force until its change is separately approved
+> (`plans/general-plan-v4.md` §7 proposes trial rule changes; it does not enact them). For A1, the
+> position 8 pilot runbook (§5), its plan stage for positions 1–7 and the fresh-build A1 plans
+> (`introduction-to-ukrainian` v26/v27, the module 2 wave) remain retired and kept as reference only.
 > The rules of §3 bind A1 unchanged, including rule 4 (a contract change goes to two independent
-> seats before implementation) and rule 7 (module acceptance). A2–B2 are unchanged.
+> seats before implementation) and rule 7 (module acceptance). A2–B2 rules stay in force until
+> separately approved.
 
 ## 1. What the build orchestrator inherits
 
