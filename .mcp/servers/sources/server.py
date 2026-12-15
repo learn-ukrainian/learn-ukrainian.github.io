@@ -2974,9 +2974,10 @@ async def handle_get_chunk_context(args: dict):
 
     from wiki.sources_db import (
         _get_conn,
+        _load_russian_literary_exclusions,
         _transcription_filter,
         annotate_russian_literary_hit,
-        literary_russian_exclusion_sql,
+        is_russian_literary_row,
     )
 
     try:
@@ -2996,15 +2997,35 @@ async def handle_get_chunk_context(args: dict):
     # Search all tables for the chunk_id
     for table in ("textbooks", "literary_texts"):
         status_filter = _transcription_filter(conn, table, alias=table, include_superseded=include_superseded)
-        extra_sql = ""
-        extra_params: list[str] = []
         if table == "literary_texts" and not include_russian:
-            extra_sql, extra_params = literary_russian_exclusion_sql(table)
-        row = conn.execute(
-            f"SELECT * FROM {table} WHERE chunk_id = ? {status_filter} {extra_sql}",
-            (chunk_id, *extra_params),
-        ).fetchone()
-        if row:
+            _load_russian_literary_exclusions()
+        rows = conn.execute(
+            f"SELECT * FROM {table} WHERE chunk_id = ? {status_filter}",
+            (chunk_id,),
+        ).fetchall()
+        if rows:
+            if table == "literary_texts" and not include_russian:
+                non_ru = [
+                    r
+                    for r in rows
+                    if not is_russian_literary_row(str(r["work_id"] or ""), str(r["chunk_id"] or ""))
+                ]
+                if not non_ru:
+                    prose = (
+                        f"Chunk `{chunk_id}` exists in literary_texts but is withheld by default because it is "
+                        f"classified as Russian-language text (not Ukrainian). Pass `include_russian=true` to "
+                        f"retrieve it with a Russian-language notice."
+                    )
+                    envelope = build_search_envelope(
+                        tool="get_chunk_context",
+                        query=query_obj,
+                        hits=[],
+                        summary_prose=prose,
+                    )
+                    return [TextContent(type="text", text=prose)], envelope
+                row = non_ru[0]
+            else:
+                row = rows[0]
             row_dict = dict(row)
             if table == "literary_texts" and include_russian:
                 row_dict = annotate_russian_literary_hit(row_dict)
