@@ -1,0 +1,784 @@
+/**
+ * Trail Post lesson reader styles (preview only).
+ *
+ * Consumes only the shared `--lu-*` color tokens set by the page frame so the
+ * reader adapts cleanly in both day and night palettes without redefining
+ * root color variables or touching utility routes.
+ */
+
+.tp-reader {
+  --tp-font-serif: Georgia, 'Times New Roman', 'Noto Sans', serif;
+  --tp-font-sans: Arial, 'Noto Sans', sans-serif;
+  margin: 1.25rem 0 2rem;
+  color: var(--lu-text);
+  font-family: var(--tp-font-sans);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tp-reader *,
+.tp-reader *::before,
+.tp-reader *::after {
+  box-sizing: border-box;
+}
+
+/* ── Persistent four-tab bar (WAI-ARIA tabs pattern) ─────────────────── */
+.tp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--tp-rule, var(--lu-border));
+  padding-bottom: 0.85rem;
+  margin: 0 0 1.35rem;
+}
+
+.tp-tab-button {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.12rem;
+  flex: 0 1 auto;
+  min-height: 46px;
+  padding: 0.68em 1em;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--lu-text);
+  font-family: var(--tp-font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.28;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.tp-tab-button:hover {
+  color: var(--lu-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+}
+
+.tp-tab-button:active {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.tp-tab-button[aria-selected='true'] {
+  color: var(--lu-primary);
+  background: var(--lu-surface-muted);
+  box-shadow: inset 0 -3px var(--lu-primary);
+}
+
+.tp-tab-button:focus-visible {
+  outline: 3px solid var(--tp-focus, var(--lu-focus, var(--lu-primary)));
+  outline-offset: 3px;
+}
+
+.tp-en-cue {
+  display: block;
+  font-family: var(--tp-font-sans);
+  font-size: 0.87rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--lu-text-muted);
+  letter-spacing: normal;
+}
+
+.tp-tab-button[aria-selected='true'] .tp-en-cue {
+  color: var(--lu-text-muted);
+}
+
+/* ── Scripts-off contents navigation ─────────────────────────────────── */
+.tp-noscript-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--lu-border);
+  border-radius: 10px;
+  background: var(--lu-surface);
+}
+
+.tp-noscript-toc a {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--lu-border);
+  border-radius: 8px;
+  background: var(--lu-surface-muted);
+  color: var(--lu-primary);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.tp-noscript-toc a:hover,
+.tp-noscript-toc a:focus-visible {
+  text-decoration: underline;
+  outline: 3px solid var(--lu-focus, var(--lu-primary));
+  outline-offset: 3px;
+}
+
+/* ── Tab panels (Trail Post paper sheets) ────────────────────────────── */
+.tp-tab-panels {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tp-tab-panel {
+  background: var(--lu-surface);
+  border: 1px solid var(--lu-border);
+  border-radius: 10px;
+  padding: clamp(1rem, 2.7vw, 2.2rem);
+  color: var(--lu-text);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+/* Stacked spacing when scripts are off (all four panels visible in sequence). */
+.tp-reader:not(.is-ready) .tp-tab-panel + .tp-tab-panel {
+  margin-top: 1.5rem;
+}
+
+.tp-reader.is-ready .tp-tab-panel[hidden] {
+  display: none !important;
+}
+
+.tp-tab-panel:focus-visible {
+  outline: 3px solid var(--lu-focus, var(--lu-primary));
+  outline-offset: 4px;
+}
+
+/* Section heading shown above each panel when scripts are off; SR-only when tabs are active. */
+.lu-content .tp-panel-heading,
+.tp-panel-heading {
+  margin: 0 0 1.15rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--lu-border);
+  font-family: var(--tp-font-serif);
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  line-height: 1.22;
+  color: var(--lu-text);
+}
+
+.tp-reader.is-ready .tp-panel-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Reading typography & block grammar ──────────────────────────────── */
+.tp-tab-panel[data-tp-tab='lesson'],
+.tp-tab-panel[data-tp-tab='resources'] {
+  font-family: var(--tp-font-serif);
+  font-size: 1.23rem;
+  line-height: 1.61;
+}
+
+.tp-tab-panel :where(p, li) {
+  max-width: 67ch;
+  line-height: 1.61;
+}
+
+.tp-tab-panel p {
+  margin: 0 0 1rem;
+}
+
+.tp-tab-panel :where(ul, ol) {
+  margin: 0 0 1rem;
+  padding-inline-start: 1.35em;
+}
+
+.tp-tab-panel li + li {
+  margin-top: 0.35rem;
+}
+
+.tp-tab-panel h2:not(.tp-panel-heading) {
+  margin: 2rem 0 0.85rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--tp-rule, var(--lu-border));
+  font-family: var(--tp-font-serif);
+  font-size: clamp(1.48rem, 2.4vw, 2rem);
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  color: var(--lu-text);
+  text-wrap: balance;
+}
+
+.tp-tab-panel h2:not(.tp-panel-heading):first-of-type {
+  margin-top: 0.25rem;
+}
+
+.tp-tab-panel h3 {
+  margin: 1.5rem 0 0.65rem;
+  font-family: var(--tp-font-serif);
+  font-size: 1.38rem;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--lu-text);
+}
+
+.tp-tab-panel :where(h2, h3, h4, h5, h6, [data-tp-anchor]) {
+  scroll-margin-block-start: 4.75rem;
+}
+
+.tp-tab-panel a {
+  color: var(--lu-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.tp-tab-panel a:focus-visible {
+  outline: 3px solid var(--lu-focus, var(--lu-primary));
+  outline-offset: 3px;
+}
+
+/* Keep stress marks (combining U+0301) unclipped across prose, tables, and controls. */
+.tp-tab-panel strong,
+.tp-tab-panel em,
+.tp-tab-panel td,
+.tp-tab-panel th {
+  overflow: visible;
+}
+
+/* ── Tables (scrollable at narrow widths, never overflowing page) ────── */
+.tp-tab-panel table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  background: var(--lu-surface);
+  color: var(--lu-text);
+  border: 1px solid var(--lu-border);
+  border-radius: 8px;
+  font-family: var(--tp-font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  box-shadow: none;
+}
+
+.tp-tab-panel th,
+.tp-tab-panel td {
+  padding: 0.72rem 0.75rem;
+  border-bottom: 1px solid var(--lu-border);
+  border-right: 0;
+  vertical-align: top;
+  text-align: left;
+  min-width: 6.5rem;
+  overflow-wrap: break-word;
+}
+
+.tp-tab-panel th {
+  background: var(--lu-surface-muted);
+  color: var(--lu-text);
+  font-weight: 700;
+}
+
+.tp-tab-panel tbody tr:nth-child(even) {
+  background: var(--lu-surface-muted);
+}
+
+.tp-tab-panel tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ── Dialogues (fenced text blocks & DialogueBox) and notes ──────────── */
+.tp-tab-panel pre {
+  margin: 1.15rem 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--lu-border);
+  border-inline-start: 4px solid var(--lu-primary);
+  border-radius: 8px;
+  background: var(--lu-surface-muted);
+  color: var(--lu-text);
+  font-family: var(--tp-font-serif);
+  font-size: 1.14rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.tp-tab-panel pre code {
+  font-family: inherit;
+  font-size: inherit;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.tp-tab-panel blockquote,
+.tp-tab-panel .admonition {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--lu-border);
+  border-inline-start: 4px solid var(--lu-primary);
+  border-radius: 8px;
+  background: var(--lu-surface-muted);
+  color: var(--lu-text);
+  font-family: var(--tp-font-sans);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.tp-tab-panel .admonition-title {
+  margin: 0 0 0.45rem;
+  font-weight: 700;
+  color: var(--lu-text);
+}
+
+.tp-tab-panel blockquote > :last-child,
+.tp-tab-panel .admonition > :last-child {
+  margin-bottom: 0;
+}
+
+/* ── Exercises, vocabulary, and scripts-off notices ──────────────────── */
+.tp-exercise-slot {
+  margin: 1.25rem 0;
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--tp-font-sans);
+  font-size: 1.04rem;
+  line-height: 1.53;
+}
+
+.tp-exercise-slot [class*='activityContainer'] {
+  margin: 0;
+  border: 1px solid var(--lu-border);
+  border-radius: 10px;
+  background: var(--lu-surface);
+  color: var(--lu-text);
+  box-shadow: none;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.tp-exercise-slot button {
+  min-height: 44px;
+  touch-action: manipulation;
+  max-width: 100%;
+}
+
+.tp-exercise-slot [class*='activityHeader'] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.tp-exercise-slot [class*='helpContainer'] {
+  position: relative;
+  display: inline-flex;
+  margin-inline-start: auto;
+}
+
+.tp-exercise-slot [class*='helpButton'] {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--lu-border);
+  border-radius: 50%;
+  background: var(--lu-surface);
+  color: var(--lu-primary);
+  flex-shrink: 0;
+}
+
+.tp-exercise-slot [class*='activityIcon'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--lu-primary);
+  color: var(--lu-on-primary, var(--lu-on-accent, #ffffff));
+}
+
+.tp-exercise-slot [class*='checkButton']:not(:disabled),
+.tp-exercise-slot [class*='retryButton']:not(:disabled),
+.tp-exercise-slot [class*='submitButton']:not(:disabled),
+.tp-exercise-slot [class*='resetButton']:not(:disabled) {
+  background: var(--lu-primary);
+  color: var(--lu-on-primary-fill, var(--lu-on-accent, #ffffff));
+  border-color: var(--lu-primary);
+  opacity: 1;
+}
+
+.tp-exercise-slot [class*='checkButton']:disabled,
+.tp-exercise-slot [class*='submitButton']:disabled {
+  background: var(--lu-surface-muted);
+  color: var(--lu-text-muted);
+  border: 1px solid var(--lu-border);
+  opacity: 1;
+}
+
+.tp-exercise-slot [class*='feedbackCorrect'] {
+  background: var(--lu-surface-muted);
+  color: var(--lu-state-correct-fg);
+  border: 1px solid var(--lu-state-correct-fg);
+  border-inline-start: 4px solid var(--lu-state-correct-fg);
+}
+
+.tp-exercise-slot [class*='feedbackIncorrect'] {
+  background: var(--lu-surface-muted);
+  color: var(--lu-state-wrong-fg);
+  border: 1px solid var(--lu-state-wrong-fg);
+  border-inline-start: 4px solid var(--lu-state-wrong-fg);
+}
+
+.tp-exercise-slot [class*='feedback'] [class*='explanation'] {
+  color: var(--lu-text);
+}
+
+.tp-exercise-slot [class*='correctHint'] {
+  display: inline-block;
+  margin-inline-start: 0.5rem;
+  color: var(--lu-state-wrong-fg);
+  font-weight: 600;
+}
+
+/* MatchUp cells: replace legacy pale blue/pink tints with Trail Post tokens in day & night. */
+.tp-reader .matchColumn:first-child .matchItem {
+  background: var(--lu-surface-muted);
+  color: var(--lu-text);
+  border: 1px solid var(--lu-border);
+  text-align: left;
+}
+
+.tp-reader .matchColumn:last-child .matchItem {
+  background: var(--lu-surface);
+  color: var(--lu-text);
+  border: 1px dashed var(--lu-border);
+  text-align: left;
+}
+
+.tp-reader .matchItem:hover:not(:disabled) {
+  border-color: var(--lu-primary);
+  background: var(--lu-surface-muted);
+}
+
+.tp-reader .matchColumn .matchItem.selected {
+  background: var(--lu-primary);
+  color: var(--lu-on-primary, var(--lu-on-accent, #ffffff));
+  border-color: var(--lu-primary);
+}
+
+.tp-reader .matchColumn .matchItem.matched {
+  background: var(--lu-surface-muted);
+  color: var(--lu-text);
+  border-color: var(--lu-state-correct-fg);
+  box-shadow: inset 4px 0 0 var(--lu-state-correct-fg);
+}
+
+.tp-reader .matchColumn .matchItem.wrong {
+  background: var(--lu-surface-muted);
+  color: var(--lu-state-wrong-fg);
+  border-color: var(--lu-state-wrong-fg);
+}
+
+/* FlashcardDeck: adopt Trail Post surface/text/border tokens instead of legacy blue. */
+.tp-reader .flashcard-front {
+  background: var(--lu-surface-muted);
+  color: var(--lu-text);
+  border: 1px solid var(--lu-border);
+}
+
+.tp-reader .flashcard-front .flashcard-word {
+  color: var(--lu-text);
+}
+
+.tp-reader .flashcard-back {
+  background: var(--lu-primary);
+  color: var(--lu-on-primary, var(--lu-on-accent, #ffffff));
+  border: 1px solid var(--lu-primary);
+}
+
+.tp-reader .flashcard-hint {
+  color: var(--lu-text-muted);
+}
+
+.tp-exercise-slot button:focus-visible,
+.tp-exercise-slot select:focus-visible,
+.tp-exercise-slot input:focus-visible {
+  outline: 3px solid var(--tp-focus, var(--lu-focus, var(--lu-primary)));
+  outline-offset: 2px;
+}
+
+:where(.tp-exercise-slot select, .tp-exercise-slot input[type='text']) {
+  max-width: 100%;
+  min-height: 44px;
+  border: 1.5px solid var(--lu-border);
+  border-radius: 6px;
+  background: var(--lu-surface);
+  color: var(--lu-text);
+}
+
+/* Paired English cue below Ukrainian shared exercise controls on A1 lessons 1-34. */
+.tp-reader[data-tp-ui-cue='paired'] .tp-exercise-slot button[data-tp-en-cue] {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  line-height: 1.25;
+  padding-block: 0.5rem;
+}
+
+.tp-reader[data-tp-ui-cue='paired'] .tp-exercise-slot button[data-tp-en-cue]::after {
+  content: attr(data-tp-en-cue);
+  display: block;
+  font-size: 0.84em;
+  font-weight: 400;
+  line-height: 1.2;
+  opacity: 0.88;
+}
+
+.tp-reader[data-tp-ui-cue='paired'] .tp-exercise-slot [data-correct][data-tp-en-cue]::after {
+  content: attr(data-tp-en-cue);
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.86em;
+  font-weight: 400;
+  color: var(--lu-text-muted);
+}
+
+.tp-noscript-exercise {
+  margin: 0.5rem 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--lu-border);
+  border-inline-start: 4px solid var(--lu-primary);
+  border-radius: 8px;
+  background: var(--lu-surface-muted);
+  color: var(--lu-text);
+  font-family: var(--tp-font-sans);
+  font-size: 0.98rem;
+  line-height: 1.48;
+}
+
+.tp-noscript-vocab {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.tp-noscript-vocab-item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--lu-border);
+}
+
+.tp-noscript-vocab-item:last-child {
+  border-bottom: 0;
+}
+
+.tp-noscript-vocab-item dt {
+  font-family: var(--tp-font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--lu-text);
+}
+
+.tp-noscript-vocab-pos {
+  font-family: var(--tp-font-sans);
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--lu-text-muted);
+}
+
+.tp-noscript-vocab-item dd {
+  margin: 0.2rem 0 0;
+  font-family: var(--tp-font-sans);
+  font-size: 1rem;
+  line-height: 1.48;
+}
+
+.tp-noscript-vocab-trans {
+  color: var(--lu-text-muted);
+}
+
+/* ── Lesson companion card & fixed A1 prev/next navigation ───────────── */
+.lesson-shell:has(.tp-reader[data-tp-reader='a1']) .lesson-companion {
+  border: 1px solid var(--lu-border);
+  border-inline-start: 4px solid var(--lu-primary);
+  border-radius: 10px;
+  background: var(--lu-surface);
+  color: var(--lu-text);
+}
+
+.lesson-shell:has(.tp-reader[data-tp-reader='a1']) .lesson-companion .state-code {
+  color: var(--lu-primary);
+}
+
+.lesson-shell:has(.tp-reader[data-tp-reader='a1']) .lesson-companion h2 {
+  color: var(--lu-text);
+  border-bottom: 0;
+}
+
+.lesson-shell:has(.tp-reader[data-tp-reader='a1']) .lesson-next-prev a {
+  min-height: 46px;
+  padding: 0.55rem 1rem;
+  gap: 0.45rem;
+  border: 1px solid var(--lu-border);
+  border-radius: 8px;
+  background: var(--lu-surface);
+  color: var(--lu-primary);
+  font-family: var(--tp-font-sans);
+  font-weight: 700;
+}
+
+.lesson-shell:has(.tp-reader[data-tp-reader='a1']) .lesson-next-prev a:focus-visible {
+  outline: 3px solid var(--tp-focus, var(--lu-focus, var(--lu-primary)));
+  outline-offset: 3px;
+}
+
+.lesson-shell:has(.tp-reader[data-tp-reader='a1'][data-tp-ui-cue='paired']) .lesson-next-prev .lu-i18n {
+  display: inline-flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  line-height: 1.25;
+}
+
+.lesson-shell:has(.tp-reader[data-tp-reader='a1'][data-tp-ui-cue='paired']) .lesson-next-prev .lu-i18n [data-loc='uk'] {
+  display: block !important;
+  font-weight: 700;
+}
+
+.lesson-shell:has(.tp-reader[data-tp-reader='a1'][data-tp-ui-cue='paired']) .lesson-next-prev .lu-i18n [data-loc='en'] {
+  display: block !important;
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--lu-text-muted);
+}
+
+.lesson-shell:has(.tp-reader[data-tp-reader='a1'][data-tp-ui-cue='uk']) .lesson-next-prev .lu-i18n [data-loc='uk'] {
+  display: inline !important;
+}
+
+.lesson-shell:has(.tp-reader[data-tp-reader='a1'][data-tp-ui-cue='uk']) .lesson-next-prev .lu-i18n [data-loc='en'] {
+  display: none !important;
+}
+
+/* ── Responsive breakpoints matching Trail Post visual spec ──────────── */
+@media (max-width: 740px) {
+  .tp-tab-panel[data-tp-tab='lesson'],
+  .tp-tab-panel[data-tp-tab='resources'] {
+    font-size: 1.18rem;
+    line-height: 1.58;
+  }
+}
+
+@media (max-width: 590px) {
+  .tp-tabs {
+    gap: 0.35rem;
+  }
+
+  .tp-tab-button {
+    flex: 1 0 43%;
+    padding: 0.55rem 0.65rem;
+    font-size: 0.96rem;
+  }
+
+  .tp-tab-panel {
+    padding: 1rem;
+  }
+
+  .tp-tab-panel th,
+  .tp-tab-panel td {
+    padding: 0.6rem 0.55rem;
+    min-width: 5.25rem;
+    font-size: 0.94rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .tp-tab-button {
+    font-size: 0.92rem;
+    padding: 0.5rem 0.55rem;
+  }
+
+  .tp-en-cue {
+    font-size: 0.8rem;
+  }
+
+  .tp-tab-panel {
+    padding: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-reader,
+  .tp-reader * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .tp-tab-button,
+  .tp-tab-panel,
+  .tp-noscript-toc,
+  .tp-noscript-toc a,
+  .tp-noscript-exercise {
+    border: 1px solid ButtonText;
+  }
+
+  .tp-tab-button[aria-selected='true'] {
+    outline: 2px solid Highlight;
+    text-decoration: underline;
+  }
+
+  .tp-tab-button:focus-visible,
+  .tp-tab-panel:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+}
+
+@media print {
+  .tp-tabs,
+  .tp-noscript-toc {
+    display: none !important;
+  }
+
+  .tp-reader.is-ready .tp-tab-panel[hidden] {
+    display: block !important;
+  }
+
+  .tp-reader.is-ready .tp-panel-heading {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0 0.75rem;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .tp-tab-panel {
+    border: 0;
+    padding: 0;
+    background: white !important;
+    color: black !important;
+  }
+}

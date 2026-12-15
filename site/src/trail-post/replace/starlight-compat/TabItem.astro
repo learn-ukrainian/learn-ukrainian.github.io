@@ -1,0 +1,11 @@
+---
+interface TabItemProps {
+  label: string;
+}
+
+const { label } = Astro.props as TabItemProps;
+---
+
+<section class="lu-tab-panel tp-tab-panel" data-tp-tab-panel="true" data-label={label}>
+  <slot />
+</section>
