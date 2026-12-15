@@ -1,0 +1,199 @@
+/* Scoped Trail Post saved-place controls and Continue card.
+ * Uses only shared --lu-* tokens from Trail Post A1 frame (day + night). */
+
+[data-trail-post] .tp-place-bar,
+[data-trail-post] .tp-home-place-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--lu-border);
+  border-radius: 10px;
+  background: var(--lu-surface);
+  color: var(--lu-text);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+[data-trail-post] .tp-home-place-card {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+[data-trail-post] .tp-place-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+[data-trail-post] .tp-place-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+[data-trail-post] .tp-place-status-line {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--lu-text);
+}
+
+[data-trail-post] .tp-place-notice,
+[data-trail-post] .tp-place-live-msg,
+[data-trail-post] .tp-place-confirm-q {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+[data-trail-post] .tp-place-notice p,
+[data-trail-post] .tp-place-live-msg p,
+[data-trail-post] .tp-place-confirm-q p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+[data-trail-post] .tp-place-notice-uk,
+[data-trail-post] .tp-place-notice-en {
+  font-size: 0.92rem;
+  color: var(--lu-text-muted);
+}
+
+[data-trail-post] .tp-place-actions,
+[data-trail-post] .tp-place-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+[data-trail-post] .tp-place-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--lu-border);
+  border-radius: 8px;
+  background: var(--lu-surface-muted);
+  color: var(--lu-text);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+[data-trail-post] .tp-place-btn:hover {
+  text-decoration: underline;
+}
+
+[data-trail-post] .tp-place-btn:focus-visible,
+[data-trail-post] .tp-home-continue-link:focus-visible {
+  outline: 3px solid var(--tp-focus, #1146bf);
+  outline-offset: 3px;
+}
+
+[data-trail-post] .tp-place-btn-quiet {
+  background: var(--lu-surface);
+}
+
+[data-trail-post] .tp-place-btn-danger {
+  border-color: var(--lu-primary);
+  color: var(--lu-primary);
+  background: var(--lu-surface);
+}
+
+[data-trail-post] .tp-place-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--lu-primary);
+  border-radius: 8px;
+  background: var(--lu-surface-muted);
+}
+
+[data-trail-post] .tp-place-live {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.6rem 0.75rem;
+  border-left: 3px solid var(--lu-primary);
+  background: var(--lu-surface-muted);
+  border-radius: 4px;
+}
+
+[data-trail-post] .tp-home-place-kicker {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--lu-text-muted);
+}
+
+[data-trail-post] .tp-home-place-lesson {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+[data-trail-post] .tp-home-place-lesson-num {
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--lu-primary);
+}
+
+[data-trail-post] .tp-home-place-lesson-uk {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--lu-text);
+}
+
+[data-trail-post] .tp-home-place-lesson-en {
+  font-size: 0.92rem;
+  color: var(--lu-text-muted);
+}
+
+[data-trail-post] .tp-home-continue-link,
+[data-trail-post] .tp-home-continue-link:visited {
+  min-height: 48px;
+  color: var(--lu-on-accent);
+}
+
+[data-trail-post] .tp-button-secondary,
+[data-trail-post] .tp-button-secondary:visited {
+  background: var(--lu-surface);
+  color: var(--lu-text);
+  border: 1px solid var(--lu-border);
+}
+
+[data-trail-post] .tp-button-secondary .tp-bi-uk {
+  color: var(--lu-text);
+}
+
+[data-trail-post] .tp-button-secondary .tp-bi-en {
+  color: var(--lu-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-trail-post] .tp-place-btn {
+    transition: none;
+  }
+}
+
+@media print {
+  [data-trail-post] .tp-place-bar,
+  [data-trail-post] .tp-home-place-card {
+    display: none !important;
+  }
+}

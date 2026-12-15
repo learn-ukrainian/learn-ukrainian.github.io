@@ -1,6 +1,7 @@
 ---
 import '../../styles/course.css';
 import './trail-post-a1.css';
+import '../place/place.css';
 import {
   A1_BRAND_ORNAMENT,
   buildOrnamentSpriteMarkup,
@@ -354,8 +355,10 @@ const documentTitle = `${title} · ${TRAIL_POST_STRINGS.courseTitleSuffix.uk}`;
       {isLesson && (
         <script>
           import { keepScrollableTablesFocusable } from '../../lib/scroll-region-focus';
+          import { initAllTrailPostLessonPlaces } from '../place/lesson-place';
 
           keepScrollableTablesFocusable();
+          initAllTrailPostLessonPlaces();
         </script>
       )}
 
