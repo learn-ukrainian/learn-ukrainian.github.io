@@ -36,9 +36,9 @@ const CORE_TRACK_META: Record<string, { label: string; titleKey: ChromeKey; stat
 };
 
 const SEMINAR_TRACK_META: Record<string, { label: string; titleKey: ChromeKey; shortNameKey: ChromeKey; statusKey: ChromeKey }> = {
-  folk: { label: 'FOLK', titleKey: 'home.seminar.folk', shortNameKey: 'level.folk.name', statusKey: 'status.preview' },
-  hist: { label: 'HIST', titleKey: 'home.seminar.hist', shortNameKey: 'level.hist.name', statusKey: 'status.preview' },
-  bio: { label: 'BIO', titleKey: 'level.bio.name', shortNameKey: 'level.bio.name', statusKey: 'status.preview' },
+  folk: { label: 'FOLK', titleKey: 'home.seminar.folk', shortNameKey: 'level.folk.name', statusKey: 'status.inPreparation' },
+  hist: { label: 'HIST', titleKey: 'home.seminar.hist', shortNameKey: 'level.hist.name', statusKey: 'status.inPreparation' },
+  bio: { label: 'BIO', titleKey: 'level.bio.name', shortNameKey: 'level.bio.name', statusKey: 'status.inPreparation' },
 };
 
 const ROADMAP_CORE_KEYS: Record<string, ChromeKey> = {
@@ -80,11 +80,10 @@ const seminarTracks: (TrackRow & { shortNameKey?: ChromeKey })[] = PUBLIC_SEMINA
       titleKey: meta?.titleKey,
       titleFallback: id.toUpperCase(),
       shortNameKey: meta?.shortNameKey,
-      statusKey: meta?.statusKey ?? 'status.preview',
+      statusKey: meta?.statusKey ?? 'status.inPreparation',
       href: `/${id}/`,
     };
-  })
-  .filter((track) => moduleCount(track.id) > 0);
+  });
 
 const roadmapCoreRows: { label: string; descKey: ChromeKey }[] = [
   ...(a1Editions.length > 0 ? [{ label: 'A1', descKey: ROADMAP_CORE_KEYS.a1 }] : []),
@@ -229,7 +228,7 @@ const roadmapCoreRows: { label: string; descKey: ChromeKey }[] = [
                 <span class="track-title">
                   {track.titleKey ? <ChromeText k={track.titleKey} /> : track.titleFallback}
                 </span>
-                <span class="track-meta">{moduleCount(track.id)} <ChromeText k="stats.modules" /> · <ChromeText k={track.statusKey} /></span>
+                <span class="track-meta"><ChromeText k={track.statusKey} /></span>
               </a>
             </li>
           ))}

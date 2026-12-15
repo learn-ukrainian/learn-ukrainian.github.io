@@ -8,6 +8,7 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { Window } from 'happy-dom';
 import Home from '../../src/pages/index.astro';
 import CourseLayout from '../../src/layouts/CourseLayout.astro';
+import { CHROME_STRINGS } from '../../src/lib/i18n/chrome';
 import astroConfig from '../../astro.config.mjs';
 import {
   ALL_TRACK_IDS,
@@ -64,6 +65,19 @@ describe('public track visibility (#13937)', () => {
     const visibleText = doc.body.textContent ?? '';
     expect(visibleText).not.toMatch(/\b(C1|C2|ISTORIO|LIT-ESSAY|LIT-DRAMA|OES|RUTH|B2-PRO|C1-PRO)\b/);
     expect(visibleText).not.toMatch(/Planned seminar|Запланований семінар/i);
+
+    // #13937: folk, hist and bio keep their links and show In preparation with no module count.
+    for (const seminarId of ['folk', 'hist', 'bio']) {
+      const row = doc.querySelector(`.track-inventory-grid a.track-link[href="/${seminarId}/"]`);
+      expect(row, `home page missing seminar link /${seminarId}/`).not.toBeNull();
+      const meta = row!.querySelector('.track-meta');
+      expect(meta, `seminar /${seminarId}/ missing .track-meta`).not.toBeNull();
+      expect(meta!.querySelector('[data-loc="en"]')?.textContent).toBe(CHROME_STRINGS.en['status.inPreparation']);
+      expect(meta!.querySelector('[data-loc="uk"]')?.textContent).toBe(CHROME_STRINGS.uk['status.inPreparation']);
+      expect(meta!.textContent, `seminar /${seminarId}/ must not display module count or Preview`).not.toMatch(
+        /\d|modules|модулів|Preview|Анонс/i,
+      );
+    }
   });
 
   test('desktop, mobile and footer menus link no hidden track (defect class: hidden_track_linked_in_navigation_menus)', async () => {
