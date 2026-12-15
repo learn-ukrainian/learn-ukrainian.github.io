@@ -81,10 +81,21 @@ fi
 exec "$@"
 """)
     exe.chmod(0o755)
+    # The test process stands in for the CTO pane that starts the launcher.
+    exe = bindir / "tmux"
+    exe.write_text("""#!/usr/bin/env bash
+[ "$*" = "display-message -p -t =cto: #{pane_pid}" ] || exit 1
+echo "$FAKE_CTO_PANE"
+""")
+    exe.chmod(0o755)
     exe = bindir / "systemctl"
     exe.write_text("""#!/usr/bin/env bash
 printf 'systemctl %s\\n' "$*" >> "${FAKE_MANAGER_CALLS:-/dev/null}"
 [ "${FAKE_BUS_FAIL:-0}" = 0 ] || exit 1
+if [ "$*" = "--user show lu-cto.service -p InvocationID --value" ]; then
+  echo "$FAKE_CTO_INVOCATION"
+  exit 0
+fi
 if [[ "$*" == *--value* ]]; then
   if [ -n "${FAKE_SCOPE_STATE:-}" ]; then /bin/cat "$FAKE_SCOPE_STATE"; else printf 'inactive\\n'; fi
   exit 0
@@ -132,8 +143,12 @@ exit "${FAKE_LOGGER_RC:-0}"
     cgroup = tmp_path / "cgroup"
     cgroup.write_text("0::/test/outside.scope\n")
     guard = manager_guard(tmp_path / "manager-guard-bin")
+    invocation = "1234567890abcdef" * 2
     return {
         "PATH": f"{bindir}:{guard}:{os.defpath}",
+        "LU_CTO_INVOCATION": invocation,
+        "FAKE_CTO_INVOCATION": invocation,
+        "FAKE_CTO_PANE": str(os.getpid()),
         "FAKE_CGROUP": str(cgroup),
         "FAKE_STARTS": str(tmp_path / "scope-starts"),
         "FAKE_MANAGER_CALLS": str(tmp_path / "manager-calls"),
