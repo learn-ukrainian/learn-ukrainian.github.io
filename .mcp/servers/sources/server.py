@@ -1605,17 +1605,25 @@ async def handle_verify_quote(args: dict) -> list[TextContent]:
             return [TextContent(type="text", text=_unresolved_filter_text("verify_quote", unresolved))]
     candidates.sort(key=lambda item: item["confidence"], reverse=True)
     matched = bool(candidates and candidates[0]["confidence"] >= min_confidence)
-    result = {
-        "matched": matched,
-        "best_confidence": candidates[0]["confidence"] if candidates else 0.0,
-        "matched_lines": [item for item in candidates if item["confidence"] >= min_confidence][:3]
+    returned_lines = (
+        [item for item in candidates if item["confidence"] >= min_confidence][:3]
         if matched
-        else candidates[:3],
-        "search_normalized": {
-            "author_query": author_query,
-            "text_query": text_query,
-        },
-    }
+        else candidates[:3]
+    )
+    result: dict[str, Any] = {}
+    if any(item.get("language") == "ru" for item in returned_lines):
+        result["russian_language_notice"] = RUSSIAN_LITERARY_NOTICE
+    result.update(
+        {
+            "matched": matched,
+            "best_confidence": candidates[0]["confidence"] if candidates else 0.0,
+            "matched_lines": returned_lines,
+            "search_normalized": {
+                "author_query": author_query,
+                "text_query": text_query,
+            },
+        }
+    )
     return [TextContent(type="text", text=json.dumps(result, indent=2, ensure_ascii=False))]
 
 
@@ -1776,12 +1784,17 @@ async def handle_verify_source_attribution(args: dict) -> list[TextContent]:
             {**item, "explanation_language": "ru", "notice": GRINCHENKO_EXPLANATION_NOTICE}
             for item in evidence
         ]
-    payload: dict[str, Any] = {
-        "discusses": source != "sum11" and any(confidence >= 0.85 for _, confidence in scored),
-        "source": source,
-        "evidence_count": len(evidence),
-        "evidence": evidence,
-    }
+    payload: dict[str, Any] = {}
+    if any(item.get("language") == "ru" for item in evidence):
+        payload["russian_language_notice"] = RUSSIAN_LITERARY_NOTICE
+    payload.update(
+        {
+            "discusses": source != "sum11" and any(confidence >= 0.85 for _, confidence in scored),
+            "source": source,
+            "evidence_count": len(evidence),
+            "evidence": evidence,
+        }
+    )
     if source == "sum11":
         payload["verification_authority"] = False
         payload["notice"] = SUM11_AUTHORITY_NOTICE
@@ -2663,7 +2676,10 @@ async def handle_search_text(args: dict):
         )
         return [TextContent(type="text", text=prose)], envelope
 
-    lines = [f'Found {len(hits)} results for: "{query}"\n']
+    lines: list[str] = []
+    if any(isinstance(hit, dict) and hit.get("language") == "ru" for hit in hits):
+        lines.append(RUSSIAN_LITERARY_NOTICE)
+    lines.append(f'Found {len(hits)} results for: "{query}"\n')
     for i, hit in enumerate(hits, 1):
         lines.append(f"### Result {i}")
         lines.append(f"- **Section**: {hit.get('section_title', hit.get('title', ''))}")
@@ -2712,9 +2728,10 @@ async def handle_search_sources(args: dict):
         if "text" in compact_hit and compact_hit.get("full_text") == compact_hit["text"]:
             compact_hit.pop("full_text", None)
         compact_hits.append(compact_hit)
-    lines = [f"Found {len(hits)} results (returned ranking order):"]
+    lines: list[str] = []
     if any(isinstance(hit, dict) and hit.get("language") == "ru" for hit in hits):
-        lines.append(f"Note: {RUSSIAN_LITERARY_NOTICE}")
+        lines.append(RUSSIAN_LITERARY_NOTICE)
+    lines.append(f"Found {len(hits)} results (returned ranking order):")
     for rank, hit in enumerate(hits[:5], 1):
         source_id = hit.get("chunk_id") or hit.get("section_id") or hit.get("source_file") or hit.get("id") or "unknown"
         title = " ".join(str(hit.get("title") or "Untitled").split())[:80]
@@ -2759,7 +2776,10 @@ async def handle_search_literary(args: dict):
         )
         return [TextContent(type="text", text=prose)], envelope
 
-    lines = [f'Found {len(hits)} results for: "{query}"\n']
+    lines: list[str] = []
+    if any(isinstance(hit, dict) and hit.get("language") == "ru" for hit in hits):
+        lines.append(RUSSIAN_LITERARY_NOTICE)
+    lines.append(f'Found {len(hits)} results for: "{query}"\n')
     for i, hit in enumerate(hits, 1):
         lines.append(f"### Result {i}")
         if hit.get("language") == "ru":
@@ -2952,13 +2972,13 @@ async def handle_get_full_text(args: dict) -> list[TextContent]:
             break
         if h.get("language") == "ru":
             has_russian = True
-            chunk_text = f"[RUSSIAN-LANGUAGE PASSAGE — {h.get('russian_language_notice', RUSSIAN_LITERARY_NOTICE)}]\n{chunk_text}"
+            chunk_text = f"[{h.get('russian_language_notice', RUSSIAN_LITERARY_NOTICE)}]\n{chunk_text}"
         text_parts.append(chunk_text)
         total += len(chunk_text)
 
     body = "\n\n---\n\n".join(text_parts)
     if has_russian:
-        body = f"**[RUSSIAN-LANGUAGE TEXT]** {RUSSIAN_LITERARY_NOTICE}\n\n{body}"
+        body = f"{RUSSIAN_LITERARY_NOTICE}\n\n{body}"
     return [TextContent(type="text", text=body)]
 
 
@@ -3032,7 +3052,7 @@ async def handle_get_chunk_context(args: dict):
             prose = f"**[{chunk_id}]** — {row_dict.get('title', '')}\n\n{row_dict.get('text', '')}"
             if row_dict.get("language") == "ru":
                 notice = row_dict.get("russian_language_notice", RUSSIAN_LITERARY_NOTICE)
-                prose = f"**[RUSSIAN-LANGUAGE TEXT]** {notice}\n\n{prose}"
+                prose = f"{notice}\n\n{prose}"
             envelope = build_search_envelope(
                 tool="get_chunk_context",
                 query=query_obj,

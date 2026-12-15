@@ -662,13 +662,28 @@ def test_change4_review_prompts_allow_order_load_rejection_only_for_trial(templa
 # ---------------------------------------------------------------------------
 
 
-def test_stop1_unrecorded_dialogue_line_refused_in_check5():
-    """Defect class: Stop 1 — trial lesson allows printed dialogue line without its own matching recording."""
+def test_stop1_unrecorded_dialogue_line_refused_in_check5(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """Defect class: Stop 1 — trial lesson allows printed dialogue line without its own matching recording (#13965)."""
+    from types import SimpleNamespace
+
+    from tests.build.test_fresh_assemble import make_video_record, seed_publication_registry
+
+    seed_publication_registry(tmp_path)
+    monkeypatch.setattr(
+        assemble, "planned_state", lambda *a, **kw: SimpleNamespace(letters={}, cumulative_core_count=0, waiver=None)
+    )
+    monkeypatch.setattr(assemble, "body_english_support_allowed", lambda *a, **kw: True)
+
     settings = parse_a1_trial_bytes(yaml.safe_dump(_default_trial_doc(), sort_keys=False).encode("utf-8"))
     trial = settings.lesson_for("a1", "sounds-letters-and-hello", 1)
     w1 = make_word_record(1, "привіт", gloss_en="hi")
     words = make_words_store(words=[w1])
-    pack = make_pack()
+    clip = make_video_record(1, "/audio/a1/hi.mp3", "Publisher")
+    clip["audio_source"] = {"author": "Speaker", "url": "https://example.test/credits"}
+    audio_dir = tmp_path / "site" / "public" / "audio" / "a1"
+    audio_dir.mkdir(parents=True)
+    (audio_dir / "hi.mp3").write_bytes(b"ID3ok")
+    pack = make_pack(videos=[clip])
     step = {"id": "s1", "kind": "teach", "teach": "T", "introduces": {"letters": [], "grammar": [], "vocabulary": ["W-1"]}, "uses": {"grammar": [], "vocabulary": []}, "evidence": ["W-1"], "practice": []}
     lesson = make_plan_lesson(1, [step], core_words=[w1])
     lesson["dialogue"] = {
@@ -681,14 +696,36 @@ def test_stop1_unrecorded_dialogue_line_refused_in_check5():
         "speakers": [{"name": "Оксана", "role": "friend", "gender": "f", "evidence": "W-1"}],
     }
     plan = make_plan(module="sounds-letters-and-hello", lessons=[lesson])
-    draft = make_draft(
+    plan["arc_position"] = 1
+    draft_missing = make_draft(
         steps=[{"id": "s1", "blocks": [{"kind": "dialogue"}]}],
         dialogue={"lines": [{"speaker": "Оксана", "text": "Привіт!"}], "translation_en": ["Hi!"]},
     )
 
-    res = assemble.check_5_assembly(draft, plan, pack, words, "a1", "sounds-letters-and-hello", 1, trial=trial)
-    assert res.passed is False
-    assert res.code == CODE_DIALOGUE_LINE_UNRECORDED
+    # Delegates to #13965's dialogue_lines_without_audio and refuses trial draft missing audio_ref.
+    assert assemble.dialogue_lines_without_audio(draft_missing) == [(1, "Оксана", "Привіт!")]
+    res_fail = assemble.check_5_assembly(
+        draft_missing, plan, pack, words, "a1", "sounds-letters-and-hello", 1, repo_root=tmp_path, trial=trial
+    )
+    assert res_fail.passed is False
+    assert res_fail.code == CODE_DIALOGUE_LINE_UNRECORDED
+
+    # Non-trial lesson keeps today's rule (audio_ref optional) and passes Check 5.
+    res_nontrial = assemble.check_5_assembly(
+        draft_missing, plan, pack, words, "a1", "sounds-letters-and-hello", 1, repo_root=tmp_path, trial=None
+    )
+    assert res_nontrial.passed is True
+
+    # Trial lesson WITH valid audio_ref on every printed dialogue line passes Check 5.
+    draft_recorded = make_draft(
+        steps=[{"id": "s1", "blocks": [{"kind": "dialogue"}]}],
+        dialogue={"lines": [{"speaker": "Оксана", "text": "Привіт!", "audio_ref": "V-1"}], "translation_en": ["Hi!"]},
+    )
+    assert assemble.dialogue_lines_without_audio(draft_recorded) == []
+    res_pass = assemble.check_5_assembly(
+        draft_recorded, plan, pack, words, "a1", "sounds-letters-and-hello", 1, repo_root=tmp_path, trial=trial
+    )
+    assert res_pass.passed is True
 
 
 def test_stop2_and_ac04_answer_leak_covers_writer_added_activity_and_all_tabs():
@@ -728,6 +765,26 @@ def test_stop2_and_ac04_answer_leak_covers_writer_added_activity_and_all_tabs():
     assert leak.activity == "a_added"
     assert leak.target == "молоко"
     assert leak.code == listening.LISTENING_TARGET_PRINTED
+
+    # Dialogue audio exposing a scored recording on another tab is ALSO caught alongside trial flags (#13965).
+    dialogue_leak_mdx = (
+        "---\ntitle: Lesson 1\ndescription: Test\njob: Test\n---\n"
+        "<Tabs>\n"
+        '<TabItem label="Урок — Lesson">\n\n'
+        '<DialogueBox client:load exchanges={JSON.parse(\'[{"speaker":"Оксана","text":"Привіт!","audioUrl":"/audio/a1/scored.mp3"}]\')} />\n\n'
+        "</TabItem>\n"
+        "</Tabs>\n"
+    )
+    d_leak = listening.printed_listening_target(
+        dialogue_leak_mdx,
+        lesson_without_added,
+        {},
+        scored_urls={"/audio/a1/scored.mp3"},
+        all_tabs=True,
+        include_unlisted=True,
+    )
+    assert d_leak is not None
+    assert d_leak.code == listening.DIALOGUE_AUDIO_LEAK
 
 
 def test_stop2_unaided_reading_refuses_playable_audio_or_translation_before_first_try():

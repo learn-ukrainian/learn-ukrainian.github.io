@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import html
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping, Sequence, Set
 from dataclasses import dataclass
 from typing import Any
 
@@ -374,6 +374,7 @@ def ear_taught_coverage(
 LISTENING_TARGET_PRINTED = "listening_target_printed"
 BLIND_PRACTICE_CREDIT_VISIBLE = "blind_practice_credit_visible"
 SCORED_LISTENING_RESOURCE_TITLE = "scored_listening_resource_title"
+DIALOGUE_AUDIO_LEAK = "dialogue_audio_leak"
 
 
 def scored_listening_urls(
@@ -523,6 +524,12 @@ class ListeningTargetLeak:
                 f"answer support at {self.location} ({shown!r}) is visible or playable before the first try. "
                 "Unaided reading tasks must not expose a recording or translation before Check."
             )
+        if self.code == DIALOGUE_AUDIO_LEAK:
+            return (
+                f"{self.code}: {lesson}, activity {self.activity} {self.item}: "
+                f"dialogue audio at {self.location} ({shown!r}) exposes a scored recording before Check or first try. "
+                "Keep a scored line silent until after the learner's first try."
+            )
         return (
             f"{LISTENING_TARGET_PRINTED}: {lesson}, activity {self.activity} {self.item}: its answer {self.target!r} "
             f"is printed at {self.location} ({shown!r}), so a learner can answer it without listening. "
@@ -647,16 +654,47 @@ def _unaided_reading_exposure(
     return None
 
 
+def _dialogue_audio_lines(mdx: str) -> list[tuple[str, int, int, str, str]]:
+    """Return ``(tab, line, exchange_index, audio_url, text)`` for every playable DialogueBox line in ``mdx``."""
+    from scripts.build.fresh.learner_record_ids import _IMPORTS, _TAG, component_props_from_jsx
+    from scripts.generate_mdx.core import parse_frontmatter
+
+    _frontmatter, body = parse_frontmatter(mdx)
+    first_line = mdx.count("\n", 0, len(mdx) - len(body)) + 1
+    imports = _IMPORTS.match(body)
+    start = imports.end() if imports else 0
+    line = first_line + body.count("\n", 0, start)
+    tab = "page"
+    found: list[tuple[str, int, int, str, str]] = []
+    for match in _TAG.finditer(body, start):
+        line += body[start : match.start()].count("\n")
+        tag = match["tag"]
+        if tag == "TabItem":
+            tab = "page" if match["closing"] else str(component_props_from_jsx(match[0]).get("label") or "tab")
+        elif tag == "DialogueBox" and not match["closing"]:
+            props = component_props_from_jsx(match[0])
+            for idx, exchange in enumerate(props.get("exchanges") or []):
+                if not isinstance(exchange, dict):
+                    continue
+                audio_url = exchange.get("audioUrl")
+                if isinstance(audio_url, str) and audio_url.strip():
+                    found.append((tab, line, idx, audio_url.strip(), str(exchange.get("text") or "")))
+        line += match[0].count("\n")
+        start = match.end()
+    return found
+
+
 def printed_listening_target(
     mdx: str,
     lesson: dict[str, Any],
     activity_jsx: Mapping[str, Sequence[str]],
     *,
+    scored_urls: Set[str] | None = None,
     all_tabs: bool = False,
     include_unlisted: bool = False,
     draft: Mapping[str, Any] | None = None,
 ) -> ListeningTargetLeak | None:
-    """Return the first scored listening or dictation answer the rendered page prints in view.
+    """Return the first scored listening or dictation answer the rendered page prints or plays in view.
 
     A clip-backed practice row is a dictation by default. Its model is the answer, hidden until
     Check, and nothing else on the same tab (or any tab when ``all_tabs=True``) may print it.
@@ -664,8 +702,11 @@ def printed_listening_target(
     guided rows may show their credit before Check; an after-Check comparison clip and its credit
     appear only with the model. A listening quiz item prints its key among its options, so only its
     own question and player label (and instruction when ``all_tabs=True``) are checked.
-    When ``include_unlisted=True``, activities rendered in ``activity_jsx`` that are not named in
-    ``lesson["activities"]`` (such as trial writer-added activities) are checked too.
+    A dialogue line with playable audio must never expose a scored recording or dictation target before
+    Check or the learner's first try on any tab. When ``include_unlisted=True``, activities rendered
+    in ``activity_jsx`` that are not named in ``lesson["activities"]`` (such as trial writer-added
+    activities) are checked too. ``activity_jsx`` maps each activity id to its component JSX as it
+    stands in ``mdx``.
     """
     # Imported here: the page reader pulls in the MDX generator, which imports this module's users.
     from scripts.build.fresh.learner_record_ids import component_props_from_jsx, page_fields
@@ -675,6 +716,7 @@ def printed_listening_target(
         if match := _PAGE_LOCATION.match(location):
             fields.append((match["tab"], int(match["line"]), match["tag"], match["path"], location, text))
     tab_at = {line: tab for tab, line, _tag, _path, _location, _text in fields}
+    dialogue_audio = _dialogue_audio_lines(mdx)
 
     placed: dict[str, tuple[int, str, dict[str, Any]]] = {}
     for activity_id, blocks in activity_jsx.items():
@@ -727,12 +769,13 @@ def printed_listening_target(
         check_reading = all_tabs and activity_id in placed and bool(
             activity.get("learner_reads") or placed[activity_id][2].get("learner_reads")
         )
-        if not rows and not items and not check_reading:
+        if rows or items:
+            if activity_id not in placed or placed[activity_id][0] not in tab_at:
+                raise ValueError(f"{LISTENING_TARGET_PRINTED}: scored activity {activity_id} is not located on the page")
+        elif not check_reading and (not dialogue_audio or activity_id not in placed):
             continue
-        if activity_id not in placed or placed[activity_id][0] not in tab_at:
-            raise ValueError(f"{LISTENING_TARGET_PRINTED}: scored activity {activity_id} is not located on the page")
         line, tag, props = placed[activity_id]
-        tab = tab_at[line]
+        tab = tab_at.get(line, "page")
 
         if check_reading and (
             reading_leak := _unaided_reading_exposure(activity_id, activity, tab, line, tag, props)
@@ -745,8 +788,10 @@ def printed_listening_target(
             if row >= len(examples):
                 raise ValueError(f"{LISTENING_TARGET_PRINTED}: activity {activity_id} row {row + 1} has no model")
             target = str(examples[row])
-            if tag == "Observe" and row < len(practice):
+            row_audio: str | None = None
+            if tag == "Observe" and row < len(practice) and isinstance(practice[row], dict):
                 emitted = practice[row]
+                row_audio = (emitted.get("audio") or {}).get("src")
                 credit = (emitted.get("audio") or {}).get("credit")
                 if emitted.get("guided") is True and credit:
                     return ListeningTargetLeak(
@@ -774,6 +819,37 @@ def printed_listening_target(
                 # The activity's own model printed in view means the renderer dropped its Check.
                 layer = "engine" if field_line == line and path and _PRACTICE_MODEL.match(path) else "writer"
                 return ListeningTargetLeak(activity_id, f"dictation row {row + 1}", target, location, text, layer)
+            for d_tab, d_line, d_idx, d_audio, d_text in dialogue_audio:
+                if (row_audio and d_audio == row_audio) or _prints(d_text, needle):
+                    return ListeningTargetLeak(
+                        activity_id,
+                        f"dictation row {row + 1}",
+                        target,
+                        f"{d_tab}, line {d_line}, <DialogueBox>.exchanges[{d_idx}].audioUrl",
+                        d_text or d_audio,
+                        "writer",
+                        DIALOGUE_AUDIO_LEAK,
+                    )
+
+        if dialogue_audio and tag == "Observe":
+            for row, emitted in enumerate(practice):
+                if not isinstance(emitted, dict) or emitted.get("afterCheck") is not True:
+                    continue
+                row_audio = (emitted.get("audio") or {}).get("src")
+                if not isinstance(row_audio, str) or not row_audio:
+                    continue
+                row_target = str(examples[row]) if row < len(examples) else row_audio
+                for d_tab, d_line, d_idx, d_audio, d_text in dialogue_audio:
+                    if d_audio == row_audio:
+                        return ListeningTargetLeak(
+                            activity_id,
+                            f"practice row {row + 1}",
+                            row_target,
+                            f"{d_tab}, line {d_line}, <DialogueBox>.exchanges[{d_idx}].audioUrl",
+                            d_text or d_audio,
+                            "writer",
+                            DIALOGUE_AUDIO_LEAK,
+                        )
 
         questions = props.get("questions") or []
         for item in items:
@@ -799,4 +875,54 @@ def printed_listening_target(
                         return ListeningTargetLeak(
                             activity_id, f"listening item {item + 1}", target, location, shown, "writer"
                         )
+
+        if dialogue_audio and tag == "Quiz":
+            for q_idx, question in enumerate(questions):
+                if not isinstance(question, dict):
+                    continue
+                q_urls: set[str] = set()
+                host = question.get("host")
+                if isinstance(host, dict) and host.get("kind") == "video" and isinstance(host.get("url"), str):
+                    q_urls.add(host["url"])
+                for media_entry in question.get("option_media") or []:
+                    if (
+                        isinstance(media_entry, dict)
+                        and media_entry.get("kind") == "audio"
+                        and isinstance(media_entry.get("src"), str)
+                    ):
+                        q_urls.add(media_entry["src"])
+                if not q_urls:
+                    continue
+                key_target = next(
+                    (
+                        str(opt.get("text") or "")
+                        for opt in (question.get("options") or [])
+                        if isinstance(opt, dict) and opt.get("correct")
+                    ),
+                    next(iter(sorted(q_urls))),
+                )
+                for d_tab, d_line, d_idx, d_audio, d_text in dialogue_audio:
+                    if d_audio in q_urls:
+                        return ListeningTargetLeak(
+                            activity_id,
+                            f"listening item {q_idx + 1}",
+                            key_target,
+                            f"{d_tab}, line {d_line}, <DialogueBox>.exchanges[{d_idx}].audioUrl",
+                            d_text or d_audio,
+                            "writer",
+                            DIALOGUE_AUDIO_LEAK,
+                        )
+
+    if dialogue_audio and scored_urls:
+        for d_tab, d_line, d_idx, d_audio, d_text in dialogue_audio:
+            if d_audio in scored_urls:
+                return ListeningTargetLeak(
+                    "scored",
+                    "scored clip",
+                    d_audio,
+                    f"{d_tab}, line {d_line}, <DialogueBox>.exchanges[{d_idx}].audioUrl",
+                    d_text or d_audio,
+                    "writer",
+                    DIALOGUE_AUDIO_LEAK,
+                )
     return None

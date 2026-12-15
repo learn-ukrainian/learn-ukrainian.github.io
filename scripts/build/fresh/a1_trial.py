@@ -12,7 +12,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import re
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Mapping
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
@@ -636,28 +636,12 @@ def check_scored_activity_share(lesson: Mapping[str, Any]) -> tuple[bool, str | 
 
 def unrecorded_dialogue_lines(
     draft: Mapping[str, Any],
-    *,
-    pack: Mapping[str, Any] | None = None,
-) -> list[tuple[int, str]]:
-    """Stop 1: list 1-based ``(line_index, text)`` for printed dialogue lines missing their own recording.
+) -> list[tuple[int, str, str]]:
+    """Stop 1: list 1-based ``(line_number, speaker, text)`` for printed dialogue lines missing ``audio_ref``.
 
-    When #13965 lands its dialogue-line audio helper, this delegates directly to it.
+    Delegates directly to #13965's canonical ``dialogue_lines_without_audio`` helper in
+    ``scripts.build.fresh.assemble``.
     """
-    dialogue = draft.get("dialogue")
-    if not isinstance(dialogue, Mapping):
-        return []
-    lines = dialogue.get("lines")
-    if not isinstance(lines, Sequence) or isinstance(lines, (str, bytes)):
-        return []
-    missing: list[tuple[int, str]] = []
-    for idx, line in enumerate(lines, 1):
-        if not isinstance(line, Mapping):
-            continue
-        text = str(line.get("text") or "").strip()
-        if not text:
-            continue
-        # Check for per-line recording field (will delegate to #13965's canonical helper once merged).
-        audio = line.get("audio") or line.get("recording") or line.get("audio_ref")
-        if not audio or (isinstance(audio, str) and not audio.strip()):
-            missing.append((idx, text))
-    return missing
+    from scripts.build.fresh.assemble import dialogue_lines_without_audio
+
+    return dialogue_lines_without_audio(draft)
