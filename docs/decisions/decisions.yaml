@@ -612,3 +612,52 @@ decisions:
         rejected_because: "The plans are in force now while current writing, review and safety rules remain in force until each change is approved separately."
     superseded_by: null
     depends_on: [dec-015]
+
+  - id: dec-023
+    status: active
+    date: 2026-12-15
+    expires: 2027-03-15
+    scope: pipeline
+    title: "Revise A1 plan to draft 4.1: 24 edits, L9-14 existing audio, family trial after L13"
+    reasoning: >-
+      On 2026-12-15 the owner approved targeted revisions to plans/a1-plan-v4.md
+      (draft 4 to draft 4.1, sha256
+      e29ccb0c5016e404bf2ad23e9f62dee34b6de214c639b3add3e828d478901926) and minimal
+      consistency edits to plans/general-plan-v4.md (sha256
+      52b278e586efd99e17848f67ce7e0882bfb6a355e2d5d30fde1d40ab4516ee2d). The
+      approved changes are: (1) 24 edits across 18 A1 lesson rows (including
+      replacing L39 «У чи в?» with «Мій дім», moving у/в into L38 and і/й into
+      L54, replacing L55 «Я знаю, що…» with «У магазині», and moving old module
+      45 to A2 except for everyday phrases), five "What gets taught" lines, and
+      Open item P2, with the section map aligned to match; (2) lessons 9–14 rest
+      on existing recorded conversations (Ukrainian Lessons Podcast, 5 Minute
+      Ukrainian) with no new audio recorded, removing fresh-dialogue-by-default
+      and pilot recording-time assumptions for these lessons while keeping
+      line-by-line owner approval for any recording standing in for Anna Ohoiko;
+      (3) the family trial runs after Lesson 13 rather than after Lesson 12
+      because it covers both Lessons 12 and 13. The scope limits and open
+      approvals recorded in dec-022 remain in force; updates to
+      curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml and Section 2 detail follow
+      separately.
+    evidence:
+      - "Owner approval 2026-12-15 revising plans/a1-plan-v4.md from draft 4 to draft 4.1"
+      - "plans/a1-plan-v4.md sha256: e29ccb0c5016e404bf2ad23e9f62dee34b6de214c639b3add3e828d478901926"
+      - "plans/general-plan-v4.md sha256: 52b278e586efd99e17848f67ce7e0882bfb6a355e2d5d30fde1d40ab4516ee2d"
+      - "#13905, #7994"
+    alternatives:
+      - option: >-
+          Keep draft 4 unchanged with L39 («У чи в?»), L55 («Я знаю, що…»),
+          fresh dialogues by default, and the family trial framed around Lesson 12
+        rejected_because: >-
+          Left State Standard gaps (room words before L22, body parts, cutlery,
+          stem-changing plurals, non-food shopping), placed A2 що-clauses in A1,
+          assumed new recordings for L9–14, and misaligned the family trial with
+          L12–13 coverage.
+      - option: >-
+          Update curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml and Section 2
+          detail in the same revision
+        rejected_because: >-
+          Kept separate so the approved plan text lands cleanly before
+          machine-readable arc and Section 2 detail work follow.
+    superseded_by: null
+    depends_on: [dec-022]
