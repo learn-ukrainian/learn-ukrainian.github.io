@@ -278,7 +278,7 @@ describe('Trail Post A1 home data, art, and frame contracts', () => {
     expect(css).toContain('--lu-blue: #6AA9FF');
   });
 
-  test('resolves A1 UI cue boundary from pedagogy_config.py a1-m35-54 (paired through lesson 34, uk from lesson 35) (defect class: trail_post_a1_ui_cue_boundary_wrong)', () => {
+  test('resolves A1 UI cue boundary from A1_IMMERSION_BANDS a1-m35-54 (paired through lesson 34, uk from lesson 35) without reading outside site/ (defect class: trail_post_a1_ui_cue_boundary_wrong)', () => {
     expect(A1_UK_ONLY_BAND_KEY).toBe('a1-m35-54');
     expect(getA1UkOnlyBoundary()).toBe(35);
 
@@ -301,5 +301,6 @@ describe('Trail Post A1 home data, art, and frame contracts', () => {
 
     expect(() => resolveA1UiCue(0)).toThrow(TrailPostBandError);
     expect(() => resolveA1RouteUiCue('/a1-v1/unknown-slug/')).toThrow(TrailPostBandError);
+    expect(() => getA1UkOnlyBoundary([{ key: 'a1-m01-03', maxModule: 3 }])).toThrow(TrailPostBandError);
   });
 });
