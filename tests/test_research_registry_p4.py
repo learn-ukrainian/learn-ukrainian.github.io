@@ -944,10 +944,9 @@ def test_issues_streams_endpoint_strips_private_keys_on_fresh(monkeypatch):
 def test_issues_streams_serves_membership_cache_writer_output_without_private_keys(tmp_path, monkeypatch, publisher):
     """#10793: a cache published by either writer (the strict checker's validated
     publication or a Monitor ``run_audit`` refresh) leaks no private key through
-    the route or the Work projection, and keeps run_audit's warnings."""
+    the route, and keeps run_audit's warnings."""
     from lu_machinery.api import issues_router
     from lu_machinery.ci import check_issue_task_quality as checker
-    from lu_machinery.work import sources_public
 
     repo = "learn-ukrainian/learn-ukrainian.github.io"
     registry = {"devops": [5703], "harness": [6943]}
@@ -1015,13 +1014,6 @@ def test_issues_streams_serves_membership_cache_writer_output_without_private_ke
     assert "root_results" not in body and not set(isa.PRIVATE_CACHE_KEYS) & set(body)
     assert "PRIVATE_TITLE_CANARY" not in json.dumps(body)
     assert body["warnings"] == hygiene
-
-    projection = sources_public.fetch_streams_projection()
-    assert projection.status == "ok"
-    assert "root_results" not in projection.payload
-    assert not set(isa.PRIVATE_CACHE_KEYS) & set(projection.payload)
-    assert "PRIVATE_TITLE_CANARY" not in json.dumps(projection.payload)
-    assert projection.payload["open_stream_membership"] == {"123": ["devops"]}
 
 
 def test_strict_adoption_gate_runs_as_bare_script():

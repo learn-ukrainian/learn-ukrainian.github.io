@@ -2,21 +2,60 @@
 import type { ComponentProps } from 'astro/types';
 import BaseCourseLayout from '../../../layouts/CourseLayout.astro';
 import { TRAIL_POST_NOTICE_TEXT } from '../../../lib/trail-post-mode.mjs';
+import { A1_BRAND_ORNAMENT, A1_ORNAMENT_IDS } from '../../art/motifs';
+import TrailPostA1Frame from '../../frame/TrailPostA1Frame.astro';
+import {
+  isTrailPostA1HomePath,
+  isTrailPostA1LessonPath,
+} from '../../frame/route-scope';
+import TrailPostA1Home from '../../home/TrailPostA1Home.astro';
 
 type Props = ComponentProps<typeof BaseCourseLayout>;
 const props = Astro.props;
+const currentPath = props.currentPath ?? '/';
+const isA1Home = isTrailPostA1HomePath(currentPath);
+const isA1Lesson = isTrailPostA1LessonPath(currentPath);
 ---
 
-<BaseCourseLayout {...props}>
-  <Fragment slot="head">
-    <meta name="robots" content="noindex, nofollow" />
-    <slot name="head" />
-  </Fragment>
-  <div class="tp-preview-notice" role="status" data-trail-post-preview="notice">
-    {TRAIL_POST_NOTICE_TEXT}
-  </div>
-  <slot />
-</BaseCourseLayout>
+{isA1Home ? (
+  <TrailPostA1Frame
+    title={props.title}
+    description={props.description}
+    currentPath={currentPath}
+    isLesson={false}
+    spriteOrnaments={A1_ORNAMENT_IDS}
+  >
+    <Fragment slot="head">
+      <slot name="head" />
+    </Fragment>
+    <TrailPostA1Home pageTitle={props.title} />
+  </TrailPostA1Frame>
+) : isA1Lesson ? (
+  <TrailPostA1Frame
+    title={props.title}
+    description={props.description}
+    subtitle={props.subtitle}
+    currentPath={currentPath}
+    isLesson={true}
+    spriteOrnaments={[A1_BRAND_ORNAMENT]}
+  >
+    <Fragment slot="head">
+      <slot name="head" />
+    </Fragment>
+    <slot />
+  </TrailPostA1Frame>
+) : (
+  <BaseCourseLayout {...props}>
+    <Fragment slot="head">
+      <meta name="robots" content="noindex, nofollow" />
+      <slot name="head" />
+    </Fragment>
+    <div class="tp-preview-notice" role="status" data-trail-post-preview="notice">
+      {TRAIL_POST_NOTICE_TEXT}
+    </div>
+    <slot />
+  </BaseCourseLayout>
+)}
 
 <style>
   .tp-preview-notice {

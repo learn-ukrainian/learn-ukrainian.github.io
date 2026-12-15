@@ -1,0 +1,386 @@
+---
+import '../../styles/course.css';
+import './trail-post-a1.css';
+import {
+  A1_BRAND_ORNAMENT,
+  buildOrnamentSpriteMarkup,
+  getOrnamentSymbolId,
+  type A1OrnamentId,
+} from '../art/motifs';
+import { TRAIL_POST_STRINGS } from '../strings';
+import { resolveA1RouteUiCue } from './a1-ui-cue';
+import {
+  buildTrailPostFooterLinks,
+  buildTrailPostHeaderLinks,
+  buildTrailPostMenuDestinations,
+  normalizeTrailPostPath,
+} from './route-scope';
+
+interface Props {
+  title: string;
+  description?: string;
+  subtitle?: string;
+  currentPath?: string;
+  isLesson?: boolean;
+  spriteOrnaments?: readonly A1OrnamentId[];
+}
+
+const {
+  title,
+  description,
+  subtitle = description,
+  currentPath = '/a1-v1/',
+  isLesson = false,
+  spriteOrnaments = [A1_BRAND_ORNAMENT],
+} = Astro.props;
+
+const canonicalPath = normalizeTrailPostPath(currentPath);
+const uiCueResolution = resolveA1RouteUiCue(canonicalPath);
+const uiCue = uiCueResolution.cue;
+const useEnglishLessonChrome = isLesson && uiCue === 'paired';
+const headerLinks = buildTrailPostHeaderLinks(canonicalPath);
+const menuDestinations = buildTrailPostMenuDestinations(canonicalPath);
+const footerLinks = buildTrailPostFooterLinks(canonicalPath);
+const spriteMarkup = buildOrnamentSpriteMarkup([A1_BRAND_ORNAMENT, ...spriteOrnaments]);
+const brandSymbolHref = `#${getOrnamentSymbolId(A1_BRAND_ORNAMENT)}`;
+const documentTitle = `${title} · ${TRAIL_POST_STRINGS.courseTitleSuffix.uk}`;
+---
+
+<!doctype html>
+<html
+  lang={useEnglishLessonChrome ? 'en' : 'uk'}
+  data-trail-post
+  data-trail-post-route={isLesson ? 'a1-lesson' : 'a1-home'}
+  data-tp-ui-cue={uiCue}
+  data-chrome-locale={useEnglishLessonChrome ? 'en' : 'uk'}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://learn-ukrainian.goatcounter.com https://img.youtube.com; font-src 'self' data:; connect-src 'self' https://learn-ukrainian.goatcounter.com https://accounts.google.com https://www.googleapis.com; frame-src https://accounts.google.com https://www.youtube.com https://www.youtube-nocookie.com; media-src 'self'; object-src 'none'; base-uri 'self';"
+    />
+    <script is:inline>
+      if (window.top !== window.self) {
+        const antiClickjack = document.createElement('style');
+        antiClickjack.id = 'lu-anti-clickjack';
+        antiClickjack.textContent = 'body { display: none !important; }';
+        document.head.appendChild(antiClickjack);
+        try {
+          window.top.location = window.location.href;
+        } catch {
+          // Top navigation denied or sandboxed; body stays hidden via #lu-anti-clickjack
+        }
+      }
+    </script>
+    <title>{documentTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href="/favicon.svg" />
+    <slot name="head" />
+    <script is:inline>
+      (() => {
+        const query = window.matchMedia('(prefers-color-scheme: dark)');
+        const params = new URLSearchParams(window.location.search);
+        const requestedTheme = params.get('theme');
+        const isTheme = (value) => value === 'dark' || value === 'light';
+        const readStoredTheme = () => {
+          try {
+            const raw = window.localStorage.getItem('lu-theme');
+            return isTheme(raw) ? raw : null;
+          } catch {
+            return null;
+          }
+        };
+        const writeStoredTheme = (theme) => {
+          try {
+            window.localStorage.setItem('lu-theme', theme);
+          } catch {
+            // Storage can be unavailable in hardened browser contexts.
+          }
+        };
+
+        let explicitTheme = isTheme(requestedTheme) ? requestedTheme : readStoredTheme();
+        if (isTheme(requestedTheme)) {
+          writeStoredTheme(requestedTheme);
+        }
+
+        const resolveTheme = () => explicitTheme ?? (query.matches ? 'dark' : 'light');
+
+        const syncSceneMedia = (theme, waitForDecode) => {
+          const container = document.querySelector('[data-tp-scene-picture]');
+          if (!container) return;
+          const targetUrl =
+            theme === 'dark'
+              ? container.getAttribute('data-night-src')
+              : container.getAttribute('data-day-src');
+          if (!targetUrl) return;
+          let img = container.querySelector('[data-tp-scene-img]');
+          if (!img) {
+            img = document.createElement('img');
+            img.setAttribute('data-tp-scene-img', '');
+            img.alt = '';
+            img.width = 600;
+            img.height = 400;
+            img.decoding = 'async';
+            img.src = targetUrl;
+            container.appendChild(img);
+            return;
+          }
+          if (img.getAttribute('src') === targetUrl) return;
+          if (!waitForDecode) {
+            img.src = targetUrl;
+            return;
+          }
+          const probe = new Image();
+          probe.src = targetUrl;
+          const commit = () => {
+            if (document.documentElement.dataset.theme === theme) {
+              img.src = targetUrl;
+            }
+          };
+          if (typeof probe.decode === 'function') {
+            probe.decode().then(commit, commit);
+          } else {
+            commit();
+          }
+        };
+
+        const applyTheme = (waitForDecode) => {
+          const active = resolveTheme();
+          document.documentElement.dataset.theme = active;
+          syncSceneMedia(active, waitForDecode);
+        };
+
+        applyTheme(false);
+
+        query.addEventListener?.('change', () => {
+          if (explicitTheme !== null) return;
+          applyTheme(true);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+          syncSceneMedia(document.documentElement.dataset.theme || resolveTheme(), false);
+        });
+
+        document.addEventListener('click', (event) => {
+          const toggle = event.target.closest?.('#lu-theme-toggle');
+          if (toggle) {
+            const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            explicitTheme = next;
+            writeStoredTheme(next);
+            applyTheme(true);
+            return;
+          }
+          const openMenu = document.querySelector('[data-tp-menu][open]');
+          if (openMenu && !openMenu.contains(event.target)) {
+            openMenu.open = false;
+          }
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key !== 'Escape') return;
+          const openMenu = document.querySelector('[data-tp-menu][open]');
+          if (!openMenu) return;
+          const summary = openMenu.querySelector('summary');
+          openMenu.open = false;
+          summary?.focus();
+        });
+      })();
+    </script>
+    {useEnglishLessonChrome && (
+      <script is:inline>
+        {/* Preserve CourseLayout's pre-paint chrome locale detection on A1 lessons 1-34
+            so English-speaking beginners keep English activity labels, help, and feedback. */}
+        (() => {
+          const KEY = 'lu-chrome-locale';
+          const norm = (value) => (value === 'uk' || value === 'en' ? value : null);
+          const stored = (() => {
+            try {
+              return norm(window.localStorage.getItem(KEY));
+            } catch {
+              return null;
+            }
+          })();
+          const detect = () => {
+            if (stored) return stored;
+            const langs =
+              navigator.languages && navigator.languages.length
+                ? navigator.languages
+                : [navigator.language || ''];
+            const primary = String(langs[0] || '').toLowerCase().split('-')[0];
+            return primary === 'uk' ? 'uk' : 'en';
+          };
+          document.documentElement.dataset.chromeLocale = detect();
+        })();
+      </script>
+    )}
+  </head>
+  <body>
+    <Fragment set:html={spriteMarkup} />
+    <div class="tp-shell">
+      <a class="tp-skip-link" href="#main-content">
+        <span class="tp-bi">
+          <span class="tp-bi-uk" lang="uk">{TRAIL_POST_STRINGS.content.uk}</span>
+          <small class="tp-bi-en" lang="en">{TRAIL_POST_STRINGS.content.en}</small>
+        </span>
+      </a>
+
+      <div class="tp-preview-bar" role="status" data-trail-post-preview="notice">
+        <div class="tp-wrap tp-preview-bar-inner">
+          <span class="tp-preview-bar-uk" lang="uk">{TRAIL_POST_STRINGS.privatePreview.uk}</span>
+          <span class="tp-preview-bar-en" lang="en">{TRAIL_POST_STRINGS.privatePreview.en}</span>
+        </div>
+      </div>
+
+      <header class="tp-header">
+        <div class="tp-wrap tp-header-inner">
+          <a class="tp-logo" href="/">
+            <span class="tp-logo-emblem" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" focusable="false">
+                <use href={brandSymbolHref} />
+              </svg>
+            </span>
+            <span class="tp-logo-text">
+              <span class="tp-logo-uk" lang="uk">{TRAIL_POST_STRINGS.brand.uk}</span>
+              <small class="tp-logo-en" lang="en">{TRAIL_POST_STRINGS.brand.en}</small>
+            </span>
+          </a>
+
+          <nav class="tp-nav" aria-label={TRAIL_POST_STRINGS.courses.uk}>
+            {headerLinks.map((item) => (
+              <a
+                class="tp-nav-link"
+                href={item.href}
+                aria-current={item.active ? 'page' : undefined}
+              >
+                <span class="tp-bi">
+                  <span class="tp-bi-uk" lang="uk">{item.uk}</span>
+                  {item.en && <small class="tp-bi-en" lang="en">{item.en}</small>}
+                </span>
+              </a>
+            ))}
+          </nav>
+
+          <div class="tp-header-controls">
+            <details class="tp-menu" data-tp-menu>
+              <summary class="tp-menu-summary">
+                <span class="tp-bi">
+                  <span class="tp-bi-uk" lang="uk">{TRAIL_POST_STRINGS.tools.uk}</span>
+                  <small class="tp-bi-en" lang="en">{TRAIL_POST_STRINGS.tools.en}</small>
+                </span>
+                <span class="tp-menu-caret" aria-hidden="true">▾</span>
+              </summary>
+              <nav class="tp-menu-panel" aria-label={TRAIL_POST_STRINGS.tools.uk}>
+                <ul class="tp-menu-list">
+                  {menuDestinations.map((dest) => (
+                    <li>
+                      <a
+                        class="tp-menu-link"
+                        href={dest.href}
+                        aria-current={dest.active ? 'page' : undefined}
+                      >
+                        <span class="tp-bi">
+                          <span class="tp-bi-uk" lang={dest.en ? 'uk' : undefined}>{dest.uk}</span>
+                          {dest.en && <small class="tp-bi-en" lang="en">{dest.en}</small>}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </details>
+
+            <button id="lu-theme-toggle" class="tp-theme-toggle" type="button">
+              <span class="tp-theme-opt tp-theme-opt--to-night">
+                <span aria-hidden="true">☾</span>
+                <span class="tp-bi">
+                  <span class="tp-bi-uk" lang="uk">{TRAIL_POST_STRINGS.night.uk}</span>
+                  <small class="tp-bi-en" lang="en">{TRAIL_POST_STRINGS.night.en}</small>
+                </span>
+              </span>
+              <span class="tp-theme-opt tp-theme-opt--to-day">
+                <span aria-hidden="true">☀</span>
+                <span class="tp-bi">
+                  <span class="tp-bi-uk" lang="uk">{TRAIL_POST_STRINGS.day.uk}</span>
+                  <small class="tp-bi-en" lang="en">{TRAIL_POST_STRINGS.day.en}</small>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="tp-main" tabindex="-1">
+        {isLesson ? (
+          <article class="tp-lesson-page">
+            <nav class="tp-lesson-crumb" aria-label={TRAIL_POST_STRINGS.map.uk}>
+              <a class="tp-lesson-back" href="/a1-v1/">
+                <span aria-hidden="true">←</span>
+                <span class="tp-bi">
+                  <span class="tp-bi-uk" lang="uk">A1 · {TRAIL_POST_STRINGS.map.uk}</span>
+                  <small class="tp-bi-en" lang="en">{TRAIL_POST_STRINGS.map.en}</small>
+                </span>
+              </a>
+            </nav>
+
+            <header class="tp-lesson-header">
+              <h1 lang="uk">{title}</h1>
+              {subtitle && <p class="tp-lesson-subtitle" lang="uk">{subtitle}</p>}
+            </header>
+
+            {/* Extension slot for the next worker: mounts the browser saved-place notice and controls in the A1 lesson frame. */}
+            <div
+              id="tp-lesson-saved-place-slot"
+              class="tp-slot-lesson-saved-place"
+              data-trail-post-slot="lesson-saved-place"
+              data-course="a1-v1"
+              data-lesson-path={canonicalPath}
+            ></div>
+
+            <div class="tp-lesson-body lu-content">
+              <slot />
+            </div>
+          </article>
+        ) : (
+          <slot />
+        )}
+      </main>
+
+      {isLesson && (
+        <script>
+          import { keepScrollableTablesFocusable } from '../../lib/scroll-region-focus';
+
+          keepScrollableTablesFocusable();
+        </script>
+      )}
+
+      <footer class="tp-footer">
+        <div class="tp-wrap tp-footer-inner">
+          <div class="tp-footer-copy">
+            <p class="tp-footer-uk" lang="uk">{TRAIL_POST_STRINGS.courseFooter.uk}</p>
+            <p class="tp-footer-en" lang="en">{TRAIL_POST_STRINGS.courseFooter.en}</p>
+          </div>
+          <nav class="tp-footer-links" aria-label={TRAIL_POST_STRINGS.brand.uk}>
+            {footerLinks.map((item) => (
+              <a
+                class="tp-footer-link"
+                href={item.href}
+                aria-current={item.active ? 'page' : undefined}
+              >
+                <span class="tp-bi">
+                  <span class="tp-bi-uk" lang={item.en ? 'uk' : undefined}>{item.uk}</span>
+                  {item.en && <small class="tp-bi-en" lang="en">{item.en}</small>}
+                </span>
+              </a>
+            ))}
+          </nav>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
