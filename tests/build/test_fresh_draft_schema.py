@@ -148,3 +148,17 @@ def test_check_fails_when_a_committed_file_is_stale(tmp_path: Path) -> None:
     assert gen_draft_schemas.main(["--check", "--schemas-dir", str(tmp_path / "schemas")]) == 1
     assert gen_draft_schemas.main(["--write", "--schemas-dir", str(tmp_path / "schemas")]) == 0
     assert gen_draft_schemas.main(["--check", "--schemas-dir", str(tmp_path / "schemas")]) == 0
+
+
+@pytest.mark.parametrize("level", LEVELS)
+def test_dialogue_line_audio_ref_accepts_pack_record_and_rejects_url(level: str) -> None:
+    """Defect class: dialogue line schema accepts a raw web URL or rejects a valid V-n pack record id."""
+    draft, types = load_fixture(level)
+    draft["dialogue"]["lines"][0]["audio_ref"] = "V-1"
+    assert validate_draft(draft, level, activity_types=types) == []
+    assert validate_draft(draft, None) == []
+
+    for bad_value in ("https://example.test/line.mp3", "/audio/a1/line.mp3", "W-1", ""):
+        draft["dialogue"]["lines"][0]["audio_ref"] = bad_value
+        errors = validate_draft(draft, level, activity_types=types)
+        assert any(e.check == "schema" and e.path == "/dialogue/lines/0/audio_ref" for e in errors), (level, bad_value)

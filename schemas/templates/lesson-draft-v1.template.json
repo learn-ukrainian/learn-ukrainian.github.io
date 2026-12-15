@@ -130,6 +130,11 @@
               },
               "text": {
                 "$ref": "#/$defs/text"
+              },
+              "audio_ref": {
+                "type": "string",
+                "pattern": "^V-[0-9]+$",
+                "description": "Optional evidence-pack audio record id (V-...) for this line; never a URL."
               }
             }
           }

@@ -3364,3 +3364,212 @@ def test_numeric_options_share_declared_drill_range():
         declaration["option_range"] = 2
     with pytest.raises(ChoiceError, match="choice_option_range_excludes_key"):
         options(short, [2, 2, 2])
+
+
+def test_dialogue_line_audio_renders_with_deduped_credits_and_matches_unchanged_without_audio(
+    tmp_path: Path, monkeypatch
+):
+    """Defect class: recorded dialogue lines drop audioUrl or credits, break provenance/unit-map decoding,
+    or change rendered MDX for dialogues without recordings (AC-01, AC-05).
+    """
+    from copy import deepcopy
+    from types import SimpleNamespace
+
+    from scripts.build.fresh import assemble
+
+    word = make_word_record(1, "привіт", gloss_en="hi")
+    words = make_words_store(words=[word])
+    clip1 = make_video_record(1, "/audio/a1/l1-line1.mp3", "Ukrainian Lessons Podcast")
+    clip1["audio_source"] = {"author": "Anna Ohoiko", "url": "https://www.ukrainianlessons.com/episode1/"}
+    clip2 = make_video_record(2, "/audio/a1/l1-line2.mp3", "Ukrainian Lessons Podcast")
+    clip2["audio_source"] = {"author": "Anna Ohoiko", "url": "https://www.ukrainianlessons.com/episode1/"}
+    clip3 = make_video_record(3, "https://cdn.example.test/line3.mp3", "Second Publisher")
+    clip3["checked"] = {"outcome": "ok", "content_type": "audio/mpeg", "checked_at": "2026-12-15T00:00:00Z"}
+    clip3["audio_source"] = {"author": "Guest Speaker", "url": "https://cdn.example.test/credits"}
+
+    audio_dir = tmp_path / "site" / "public" / "audio" / "a1"
+    audio_dir.mkdir(parents=True)
+    (audio_dir / "l1-line1.mp3").write_bytes(b"ID3line1")
+    (audio_dir / "l1-line2.mp3").write_bytes(b"ID3line2")
+    pack = make_pack(videos=[clip1, clip2, clip3])
+
+    lesson = make_plan_lesson(
+        1,
+        [{"id": "s1", "kind": "teach"}],
+        core_words=[word],
+        videos=[{"evidence": "V-1", "use": "Line 1"}, {"evidence": "V-2", "use": "Line 2"}],
+    )
+    plan = make_plan(lessons=[lesson])
+    seed_publication_registry(tmp_path)
+    monkeypatch.setattr(
+        assemble, "planned_state", lambda *a, **kw: SimpleNamespace(letters={}, cumulative_core_count=0, waiver=None)
+    )
+    monkeypatch.setattr(lesson_lock, "check_lesson_lock", lambda *a, **kw: (True, ""))
+    monkeypatch.setattr(
+        lesson_lock, "compute_lesson_lock", lambda *a, **kw: {"lessons": [{"n": 1, "entry_sha256": "0" * 64}]}
+    )
+
+    draft_silent = make_draft(
+        steps=[{"id": "s1", "blocks": [{"kind": "dialogue"}]}],
+        dialogue={
+            "lines": [
+                {"speaker": "Оксана", "text": "Привіт!"},
+                {"speaker": "Тарас", "text": "Привіт!"},
+            ],
+            "translation_en": ["Hi!", "Hi!"],
+        },
+    )
+    exp_silent, prov_silent = assemble_expanded_document(
+        draft_silent, plan, pack, words, "a1", "sample-slug", 1, repo_root=tmp_path
+    )
+    res_silent = check_9_stress_and_render(
+        exp_silent, draft_silent, plan, pack, words, {"tokens": []}, "a1", "sample-slug", 1,
+        repo_root=tmp_path, provenance_doc=prov_silent,
+    )
+    assert res_silent.passed, res_silent.to_dict()
+    assert "audioUrl" not in res_silent.artifacts["mdx"]
+    assert "Audio: Anna Ohoiko" not in res_silent.artifacts["mdx"]
+
+    draft_audio = deepcopy(draft_silent)
+    draft_audio["dialogue"]["lines"][0]["audio_ref"] = "V-1"
+    draft_audio["dialogue"]["lines"][1]["audio_ref"] = "V-2"
+    draft_audio["dialogue"]["lines"].append({"speaker": "Олена", "text": "Привіт!", "audio_ref": "V-3"})
+    draft_audio["dialogue"]["translation_en"].append("Hi!")
+    exp_audio, prov_audio = assemble_expanded_document(
+        draft_audio, plan, pack, words, "a1", "sample-slug", 1, repo_root=tmp_path
+    )
+    res_audio = check_9_stress_and_render(
+        exp_audio, draft_audio, plan, pack, words, {"tokens": []}, "a1", "sample-slug", 1,
+        repo_root=tmp_path, provenance_doc=prov_audio,
+    )
+    assert res_audio.passed, res_audio.to_dict()
+    mdx = res_audio.artifacts["mdx"]
+    dlg_jsx = re.search(r"<DialogueBox[\s\S]*?/>", mdx)
+    assert dlg_jsx is not None
+    exchanges = assemble.component_props_from_jsx(dlg_jsx.group(0))["exchanges"]
+    assert [ex["audioUrl"] for ex in exchanges] == [
+        "/audio/a1/l1-line1.mp3",
+        "/audio/a1/l1-line2.mp3",
+        "https://cdn.example.test/line3.mp3",
+    ]
+    # Identical credits for lines 1 & 2 are deduplicated to one link; line 3's distinct credit also appears.
+    assert mdx.count('<a href={"https://www.ukrainianlessons.com/episode1/"}>Audio: Anna Ohoiko, Ukrainian Lessons Podcast</a>') == 1
+    assert '<a href={"https://cdn.example.test/credits"}>Audio: Guest Speaker, Second Publisher</a>' in mdx
+
+    # Check 9 also fails closed and names the line if a recording becomes unavailable after Check 5.
+    (audio_dir / "l1-line2.mp3").unlink()
+    res_missing = check_9_stress_and_render(
+        exp_audio, draft_audio, plan, pack, words, {"tokens": []}, "a1", "sample-slug", 1,
+        repo_root=tmp_path, provenance_doc=prov_audio,
+    )
+    assert not res_missing.passed
+    assert res_missing.code == "dialogue_audio_file_missing"
+    assert "dialogue line 2" in res_missing.reason
+
+
+@pytest.mark.parametrize(
+    ("case", "expected_code", "expected_layer"),
+    [
+        ("raw_url", "dialogue_audio_invalid", "writer"),
+        ("missing_record", "video_not_found", "pack"),
+        ("not_playable", "dialogue_audio_unplayable", "pack"),
+        ("missing_file", "dialogue_audio_file_missing", "pack"),
+        ("empty_file", "dialogue_audio_file_missing", "pack"),
+        ("missing_credit", "audio_attribution_missing", "pack"),
+        ("invalid_credit", "audio_attribution_invalid", "pack"),
+    ],
+)
+def test_dialogue_line_audio_refuses_bad_record_and_names_line(
+    tmp_path: Path, case: str, expected_code: str, expected_layer: str
+):
+    """Defect class: missing, unplayable, file-absent, or uncredited dialogue audio slips past assembly
+    without stopping the build and naming the offending line (AC-03).
+    """
+    word = make_word_record(1, "привіт", gloss_en="hi")
+    words = make_words_store(words=[word])
+    ok_clip = make_video_record(1, "/audio/a1/ok.mp3", "Publisher")
+    ok_clip["audio_source"] = {"author": "Speaker", "url": "https://example.test/credits"}
+    audio_dir = tmp_path / "site" / "public" / "audio" / "a1"
+    audio_dir.mkdir(parents=True)
+    (audio_dir / "ok.mp3").write_bytes(b"ID3ok")
+    (audio_dir / "empty.mp3").write_bytes(b"")
+
+    videos = [ok_clip]
+    line2_ref: Any = "V-2"
+    if case == "raw_url":
+        line2_ref = "https://example.test/raw.mp3"
+    elif case == "missing_record":
+        line2_ref = "V-99"
+    elif case == "not_playable":
+        bad = make_video_record(2, "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "Publisher")
+        bad["audio_source"] = {"author": "Speaker", "url": "https://example.test/credits"}
+        videos.append(bad)
+    elif case == "missing_file":
+        bad = make_video_record(2, "/audio/a1/absent.mp3", "Publisher")
+        bad["audio_source"] = {"author": "Speaker", "url": "https://example.test/credits"}
+        videos.append(bad)
+    elif case == "empty_file":
+        bad = make_video_record(2, "/audio/a1/empty.mp3", "Publisher")
+        bad["audio_source"] = {"author": "Speaker", "url": "https://example.test/credits"}
+        videos.append(bad)
+    elif case == "missing_credit":
+        bad = make_video_record(2, "/audio/a1/ok.mp3", "Publisher")
+        videos.append(bad)
+    elif case == "invalid_credit":
+        bad = make_video_record(2, "/audio/a1/ok.mp3", "Publisher")
+        bad["audio_source"] = {"author": "Speaker", "url": "http://insecure.example.test/credits"}
+        videos.append(bad)
+
+    pack = make_pack(videos=videos)
+    plan = make_plan(lessons=[make_plan_lesson(1, [{"id": "s1", "kind": "teach"}], core_words=[word])])
+    seed_publication_registry(tmp_path)
+    draft = make_draft(
+        steps=[{"id": "s1", "blocks": [{"kind": "dialogue"}]}],
+        dialogue={
+            "lines": [
+                {"speaker": "Оксана", "text": "Привіт!", "audio_ref": "V-1"},
+                {"speaker": "Тарас", "text": "Привіт!", "audio_ref": line2_ref},
+            ]
+        },
+        validate=False,
+    )
+
+    c5 = check_5_assembly(draft, plan, pack, words, "a1", "sample-slug", 1, repo_root=tmp_path)
+    assert not c5.passed
+    assert c5.code == expected_code
+    assert c5.layer == expected_layer
+    assert "dialogue line 2" in c5.reason
+
+
+def test_dialogue_lines_without_audio_reports_missing_printed_lines():
+    """Defect class: trial-gate helper misses an unrecorded printed dialogue line or falsely reports
+    lines when no dialogue block is placed (AC-04).
+    """
+    from scripts.build.fresh.assemble import dialogue_lines_without_audio
+
+    draft = {
+        "steps": [{"id": "s1", "blocks": [{"kind": "dialogue"}]}],
+        "dialogue": {
+            "lines": [
+                {"speaker": "Оксана", "text": "Привіт!", "audio_ref": "V-1"},
+                {"speaker": "Тарас", "text": "Добрий день!"},
+                {"speaker": "Олена", "text": "Бувай!", "audio_ref": ""},
+            ]
+        },
+    }
+    assert dialogue_lines_without_audio(draft) == [
+        (2, "Тарас", "Добрий день!"),
+        (3, "Олена", "Бувай!"),
+    ]
+
+    # Once every line carries audio_ref, none are reported.
+    draft["dialogue"]["lines"][1]["audio_ref"] = "V-2"
+    draft["dialogue"]["lines"][2]["audio_ref"] = "V-3"
+    assert dialogue_lines_without_audio(draft) == []
+
+    # When no step places a dialogue block, nothing is printed.
+    unplaced = {
+        "steps": [{"id": "s1", "blocks": [{"kind": "tip", "text": "No dialogue here."}]}],
+        "dialogue": {"lines": [{"speaker": "Тарас", "text": "Добрий день!"}]},
+    }
+    assert dialogue_lines_without_audio(unplaced) == []

@@ -585,3 +585,88 @@ def test_scored_listening_target_not_printed_outside_check_model(tmp_path, monke
     assert (leaked.check, leaked.passed, leaked.code, leaked.token) == (
         9, False, "scored_listening_resource_title", "V-1",
     )
+
+
+def test_dialogue_audio_obeys_listening_leak_checks():
+    """Defect class: a dialogue line plays a scored dictation, after-Check, listening-quiz, or recap
+    recording before the learner's first try while printed_listening_target ignores DialogueBox audio.
+    """
+    from scripts.build.fresh.listening import DIALOGUE_AUDIO_LEAK
+
+    def build_mdx(audio_url: str, activity_tag: str, *, line_text: str = "Привіт!", same_tab: bool = False) -> str:
+        exchanges = [{"speaker": "Оксана", "text": line_text, "audioUrl": audio_url}]
+        payload = str(exchanges).replace("'", '"')
+        dlg = (
+            '<DialogueBox\n'
+            '  client:only="react"\n'
+            '  title="Dialogue"\n'
+            f"  exchanges={{JSON.parse('{payload}')}}\n"
+            '/>'
+        )
+        if same_tab:
+            return (
+                '---\ntitle: "Test"\n---\n'
+                '<TabItem label="Урок — Lesson">\n'
+                f"{dlg}\n\n{activity_tag}\n"
+                "</TabItem>\n"
+            )
+        return (
+            '---\ntitle: "Test"\n---\n'
+            '<TabItem label="Урок — Lesson">\n'
+            f"{dlg}\n"
+            "</TabItem>\n"
+            '<TabItem label="Вправи — Activities">\n'
+            f"{activity_tag}\n"
+            "</TabItem>\n"
+        )
+
+    # 1. Cross-tab dictation row whose clip matches a DialogueBox line's audioUrl fails closed.
+    observe_dictation = (
+        '<Observe client:only="react" examples={JSON.parse(`["А а"]`)} '
+        'practice={JSON.parse(`[{"audio":{"src":"/audio/a1/dict.mp3"}}]`)} />'
+    )
+    lesson_dict = {
+        "activities": [{"id": "a1", "type": "observe", "practice": [{"host": {"kind": "video", "ref": "V-1"}}]}]
+    }
+    leak = printed_listening_target(build_mdx("/audio/a1/dict.mp3", observe_dictation), lesson_dict, {"a1": [observe_dictation]})
+    assert leak is not None
+    assert (leak.code, leak.activity, leak.item) == (DIALOGUE_AUDIO_LEAK, "a1", "dictation row 1")
+    assert "exposes a scored recording" in leak.reason("a1/l1")
+
+    # Different clip and unrelated text passes.
+    assert (
+        printed_listening_target(build_mdx("/audio/a1/greeting.mp3", observe_dictation), lesson_dict, {"a1": [observe_dictation]})
+        is None
+    )
+
+    # 2. Hostless after-Check comparison clip played by a DialogueBox line fails closed.
+    observe_after_check = (
+        '<Observe client:only="react" examples={JSON.parse(`["мама"]`)} '
+        'practice={JSON.parse(`[{"audio":{"src":"/audio/a1/mama.mp3"},"afterCheck":true}]`)} />'
+    )
+    lesson_after_check = {"activities": [{"id": "a1", "type": "observe", "practice": [{}]}]}
+    leak = printed_listening_target(
+        build_mdx("/audio/a1/mama.mp3", observe_after_check), lesson_after_check, {"a1": [observe_after_check]}
+    )
+    assert leak is not None
+    assert (leak.code, leak.activity, leak.item) == (DIALOGUE_AUDIO_LEAK, "a1", "practice row 1")
+
+    # 3. Listening quiz host clip played by a DialogueBox line fails closed.
+    quiz_listening = (
+        '<Quiz client:only="react" questions={JSON.parse(`[{"question":"Listen.","options":'
+        '[{"text":"Привіт","correct":true},{"text":"Бувай","correct":false}],'
+        '"host":{"kind":"video","ref":"V-1","url":"/audio/a1/q1.mp3"}}]`)} />'
+    )
+    lesson_quiz = {"activities": [{"id": "a1", "type": "quiz"}]}
+    leak = printed_listening_target(
+        build_mdx("/audio/a1/q1.mp3", quiz_listening), lesson_quiz, {"a1": [quiz_listening]}
+    )
+    assert leak is not None
+    assert (leak.code, leak.activity, leak.item) == (DIALOGUE_AUDIO_LEAK, "a1", "listening item 1")
+
+    # 4. Scored URL from recap/task passed via scored_urls is also caught.
+    leak = printed_listening_target(
+        build_mdx("/audio/a1/recap.mp3", ""), {"activities": []}, {}, scored_urls={"/audio/a1/recap.mp3"}
+    )
+    assert leak is not None
+    assert leak.code == DIALOGUE_AUDIO_LEAK

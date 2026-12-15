@@ -40,7 +40,7 @@ steps:                         # exactly the plan's step ids, in the plan's orde
       - { kind: activity, ref: a1 }                         # exactly the plan's `practice` ids, in order
 consolidation: { lead_in: "…", activities: [a5, a6, a7] }   # equals the plan's list
 dialogue:
-  lines: [ { speaker: Оксана, text: "…" } ]                 # speakers exactly as the plan names them
+  lines: [ { speaker: Оксана, text: "…", audio_ref: V-001 } ] # speakers exactly as the plan names them; optional `audio_ref` names a pack record (never a URL)
   translation_en: [ "…" ]                                   # one entry per line, or absent as a whole, per the immersion rule
 activities:
   - id: a1                    # id is the plan's; `type` and `placement` are NOT repeated here — the engine takes them from the plan (§2)
