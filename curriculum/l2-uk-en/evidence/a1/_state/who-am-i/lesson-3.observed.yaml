@@ -8,11 +8,44 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 16
-      vpravy: 2
+      urok: 15
+      vpravy: 3
     tags: noun:anim:s:v_naz:pron:pers:1
   id: W-001
   role: recycled
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 2
+      vpravy: 0
+    tags: noun:inanim:m:v_naz
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 2
+      vpravy: 0
+    tags: noun:inanim:m:v_zna
+  id: W-074
+  role: exposed
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:anim:f:v_naz:prop:fname
+  id: W-091
+  role: name
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:anim:m:v_naz:prop:fname
+  id: W-093
+  role: name
 - forms:
   - count_by_tab:
       resursy: 0
@@ -21,7 +54,7 @@ records:
       vpravy: 0
     tags: noun:anim:m:v_naz
   id: W-226
-  role: taught
+  role: drilled
 - forms:
   - count_by_tab:
       resursy: 0
@@ -39,7 +72,7 @@ records:
       vpravy: 0
     tags: noun:anim:m:v_naz
   id: W-243
-  role: taught
+  role: drilled
 - forms:
   - count_by_tab:
       resursy: 0
@@ -48,7 +81,7 @@ records:
       vpravy: 0
     tags: noun:anim:f:v_naz
   id: W-244
-  role: taught
+  role: drilled
 - forms:
   - count_by_tab:
       resursy: 1
@@ -66,8 +99,44 @@ records:
       vpravy: 0
     tags: noun:anim:f:v_naz
   id: W-246
-  role: taught
+  role: drilled
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 2
+      vpravy: 0
+    tags: noun:anim:s:v_rod:pron:pers:1
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 2
+      vpravy: 0
+    tags: noun:anim:s:v_zna:pron:pers:1
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 2
+      vpravy: 0
+    tags: verb:imperf:inf
+  id: W-296
+  role: exposed
 untaught_forms:
-  count: 0
-  forms: []
-  share: 0.0
+  count: 10
+  forms:
+  - category: v_naz
+    record: W-074
+    tags: noun:inanim:m:v_naz
+  - category: v_zna
+    record: W-074
+    tags: noun:inanim:m:v_zna
+  - category: v_rod
+    record: W-296
+    tags: noun:anim:s:v_rod:pron:pers:1
+  - category: v_zna
+    record: W-296
+    tags: noun:anim:s:v_zna:pron:pers:1
+  - category: inf
+    record: W-296
+    tags: verb:imperf:inf
+  share: 1.0
