@@ -478,7 +478,10 @@ def test_default_search_sources_and_neighbor_expansion_block_russian_leak(
         assert len(ru_hits) == 1
         assert ru_hits[0]["chunk_id"] == "shev_c0001"
         assert ru_hits[0]["language"] == "ru"
-        assert "Russian" in ru_hits[0]["russian_language_notice"]
+        assert ru_hits[0]["russian_language_notice"] == sdb.RUSSIAN_LITERARY_NOTICE
+        assert ru_hits[0]["russian_language_notice"].startswith(
+            "RUSSIAN SOURCE. DO NOT USE FOR TEXT, FACTS OR MEANING. "
+        )
 
         # Explicit include_russian=True on archaic_metadata returns Istoriya Rusiv labelled as Russian
         ru_archaic = sdb.search_sources(
@@ -530,7 +533,16 @@ def test_mcp_handlers_filter_russian_by_default_and_label_when_included(
         )
         assert len(env_ru["hits"]) == 1
         assert env_ru["hits"][0]["language"] == "ru"
-        assert "Russian" in content_ru[0].text
+        assert env_ru["hits"][0]["russian_language_notice"] == sdb.RUSSIAN_LITERARY_NOTICE
+        assert content_ru[0].text.splitlines()[0] == sdb.RUSSIAN_LITERARY_NOTICE
+        assert content_ru[0].text.startswith("RUSSIAN SOURCE. DO NOT USE FOR TEXT, FACTS OR MEANING. ")
+
+        # Ukrainian-only search_literary with include_russian=True must not prepend the Russian notice
+        content_ukr, env_ukr = _run(
+            server_module.handle_search_literary({"query": "поховайте могилі", "include_russian": True})
+        )
+        assert len(env_ukr["hits"]) == 1
+        assert not content_ukr[0].text.startswith("RUSSIAN SOURCE.")
 
         # 2. search_sources
         _, src_default = _run(server_module.handle_search_sources({"query": "обрезывая первую тетрадь"}))
@@ -541,15 +553,26 @@ def test_mcp_handlers_filter_russian_by_default_and_label_when_included(
         )
         assert len(src_env_ru["hits"]) == 1
         assert src_env_ru["hits"][0]["language"] == "ru"
+        assert src_env_ru["hits"][0]["russian_language_notice"] == sdb.RUSSIAN_LITERARY_NOTICE
+        assert src_content_ru[0].text.splitlines()[0] == sdb.RUSSIAN_LITERARY_NOTICE
         assert "[RUSSIAN — not Ukrainian]" in src_content_ru[0].text
+
+        src_content_ukr, src_env_ukr = _run(
+            server_module.handle_search_sources({"query": "поховайте могилі", "include_russian": True})
+        )
+        assert len(src_env_ukr["hits"]) == 1
+        assert not src_content_ukr[0].text.startswith("RUSSIAN SOURCE.")
 
         # 3. get_full_text
         full_default = _run(server_module.handle_get_full_text({"work": "обрезывая тетрадь"}))
         assert "No literary text found" in full_default[0].text
 
         full_ru = _run(server_module.handle_get_full_text({"work": "обрезывая тетрадь", "include_russian": True}))
-        assert "[RUSSIAN-LANGUAGE TEXT]" in full_ru[0].text
+        assert full_ru[0].text.splitlines()[0] == sdb.RUSSIAN_LITERARY_NOTICE
         assert "Обрезывая" in full_ru[0].text
+
+        full_ukr = _run(server_module.handle_get_full_text({"work": "поховайте могилі", "include_russian": True}))
+        assert not full_ukr[0].text.startswith("RUSSIAN SOURCE.")
 
         # 4. get_chunk_context
         ctx_default_content, ctx_default = _run(server_module.handle_get_chunk_context({"chunk_id": "ant_c0002"}))
@@ -564,12 +587,16 @@ def test_mcp_handlers_filter_russian_by_default_and_label_when_included(
         )
         assert len(ctx_env_ru["hits"]) == 1
         assert ctx_env_ru["hits"][0]["language"] == "ru"
-        assert "[RUSSIAN-LANGUAGE TEXT]" in ctx_content_ru[0].text
+        assert ctx_env_ru["hits"][0]["russian_language_notice"] == sdb.RUSSIAN_LITERARY_NOTICE
+        assert ctx_content_ru[0].text.splitlines()[0] == sdb.RUSSIAN_LITERARY_NOTICE
 
-        # Non-excluded Ukrainian chunk in same mixed work still accessible by default
-        _, ctx_ukr = _run(server_module.handle_get_chunk_context({"chunk_id": "ant_c0001"}))
+        # Non-excluded Ukrainian chunk in same mixed work still accessible by default and without Russian notice
+        ctx_ukr_content, ctx_ukr = _run(
+            server_module.handle_get_chunk_context({"chunk_id": "ant_c0001", "include_russian": True})
+        )
         assert len(ctx_ukr["hits"]) == 1
         assert "language" not in ctx_ukr["hits"][0]
+        assert not ctx_ukr_content[0].text.startswith("RUSSIAN SOURCE.")
 
         # 5. verify_quote
         vq_default = json.loads(
@@ -580,21 +607,37 @@ def test_mcp_handlers_filter_russian_by_default_and_label_when_included(
             )[0].text
         )
         assert vq_default["matched"] is False
+        assert "russian_language_notice" not in vq_default
 
-        vq_ru = json.loads(
+        vq_ru_raw = _run(
+            server_module.handle_verify_quote(
+                {
+                    "author": "Шевченко",
+                    "text": "Обрезывая сию первую тетрадь",
+                    "include_russian": True,
+                }
+            )
+        )[0].text
+        vq_ru = json.loads(vq_ru_raw)
+        assert vq_ru["matched"] is True
+        assert next(iter(vq_ru.keys())) == "russian_language_notice"
+        assert vq_ru["russian_language_notice"] == sdb.RUSSIAN_LITERARY_NOTICE
+        assert vq_ru["matched_lines"][0]["language"] == "ru"
+        assert vq_ru["matched_lines"][0]["russian_language_notice"] == sdb.RUSSIAN_LITERARY_NOTICE
+
+        vq_ukr = json.loads(
             _run(
                 server_module.handle_verify_quote(
                     {
                         "author": "Шевченко",
-                        "text": "Обрезывая сию первую тетрадь",
+                        "text": "Як умру, то поховайте мене на могилі",
                         "include_russian": True,
                     }
                 )
             )[0].text
         )
-        assert vq_ru["matched"] is True
-        assert vq_ru["matched_lines"][0]["language"] == "ru"
-        assert "Russian" in vq_ru["matched_lines"][0]["russian_language_notice"]
+        assert vq_ukr["matched"] is True
+        assert "russian_language_notice" not in vq_ukr
 
         # 6. verify_source_attribution(source="literary")
         vsa_default = json.loads(
@@ -606,6 +649,7 @@ def test_mcp_handlers_filter_russian_by_default_and_label_when_included(
         )
         assert vsa_default["discusses"] is False
         assert vsa_default["evidence"] == []
+        assert "russian_language_notice" not in vsa_default
 
         vsa_ru = json.loads(
             _run(
@@ -615,8 +659,20 @@ def test_mcp_handlers_filter_russian_by_default_and_label_when_included(
             )[0].text
         )
         assert vsa_ru["evidence_count"] == 1
+        assert next(iter(vsa_ru.keys())) == "russian_language_notice"
+        assert vsa_ru["russian_language_notice"] == sdb.RUSSIAN_LITERARY_NOTICE
         assert vsa_ru["evidence"][0]["language"] == "ru"
-        assert "Russian" in vsa_ru["evidence"][0]["russian_language_notice"]
+        assert vsa_ru["evidence"][0]["russian_language_notice"] == sdb.RUSSIAN_LITERARY_NOTICE
+
+        vsa_ukr = json.loads(
+            _run(
+                server_module.handle_verify_source_attribution(
+                    {"source": "literary", "claim": "поховайте могилі", "include_russian": True}
+                )
+            )[0].text
+        )
+        assert vsa_ukr["evidence_count"] == 1
+        assert "russian_language_notice" not in vsa_ukr
 
 
 def test_grinchenko_1907_results_warn_russian_explanations_across_db_and_mcp(server_module):

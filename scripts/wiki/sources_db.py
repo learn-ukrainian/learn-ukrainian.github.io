@@ -102,6 +102,7 @@ SOURCES_DB_PATH = PROJECT_ROOT / "data" / "sources.db"
 TRACK_PRIORS_PATH = PROJECT_ROOT / "scripts" / "wiki" / "track_priors.yaml"
 RUSSIAN_LANGUAGE_WORKS_PATH = PROJECT_ROOT / "scripts" / "wiki" / "russian_language_works.yaml"
 RUSSIAN_LITERARY_NOTICE = (
+    "RUSSIAN SOURCE. DO NOT USE FOR TEXT, FACTS OR MEANING. "
     "This literary passage is in Russian (excluded from default Ukrainian-only searches); "
     "do not quote or present it as Ukrainian text."
 )
