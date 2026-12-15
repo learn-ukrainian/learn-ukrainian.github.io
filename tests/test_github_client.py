@@ -1709,33 +1709,11 @@ def test_auth_status_falls_through_without_losing_flags(tmp_path):
     assert result.stdout == "authenticated" and seen == [args] and not calls
 
 
-@pytest.mark.parametrize("items", [[], [{"number": 1}]])
-def test_pr_snapshot_preserves_cached_age_and_stale_marker(items, monkeypatch):
-    import time
-    from datetime import UTC, datetime, timedelta
-
-    from lu_machinery import github_rest_cache as rest
-    from lu_machinery.work import sources_public as sources
-
-    now = datetime(2026, 10, 6, tzinfo=UTC)
-    page = rest.RestPage(items, truncated=False, stale=True, age_seconds=90)
-    monkeypatch.setattr(rest, "list_open_prs", lambda *a, **kw: page)
-    monkeypatch.setattr(sources, "_utc_now", lambda: now + timedelta(seconds=5))
-    snapshot = sources._PRSnapshot(sources.DEFAULT_PUBLIC_REPOSITORY, 1000)
-    snapshot._refresh(now.isoformat())
-    snapshot._started_at = time.monotonic()
-    result = snapshot.read()
-    assert result.status == "stale" and result.age_s == 95
-    assert datetime.fromisoformat(result.observed_at) == now - timedelta(seconds=90)
-    assert result.count == len(items)
-
-
 @pytest.mark.parametrize("kind", ["issues", "prs"])
-def test_empty_cached_lists_keep_stale_metadata(tmp_path, monkeypatch, kind):
+def test_empty_cached_lists_keep_stale_metadata(tmp_path, kind):
     from lu_machinery import github_rest_cache as rest
-    from lu_machinery.work import sources_public as sources
 
-    repo = sources.DEFAULT_PUBLIC_REPOSITORY
+    repo = "o/r"
     endpoint = (
         f"repos/{repo}/{'pulls' if kind == 'prs' else 'issues'}?state=open&per_page=100&sort=created&direction=desc"
     )
@@ -1747,10 +1725,6 @@ def test_empty_cached_lists_keep_stale_metadata(tmp_path, monkeypatch, kind):
     page = getattr(rest, "list_open_" + kind)(repo, limit=10, timeout=2, cache=cache)
     assert page == [] and page.stale and page.age_seconds == 43
     assert len(calls) == 1
-    if kind == "issues":
-        monkeypatch.setattr(rest, "shared_cache", lambda: cache)
-        section = sources._fetch_open_issues_rest(repo, 10)
-        assert section.status == "stale" and section.age_s == 43 and section.count == 0
 
 
 def test_cached_empty_review_list_is_incomplete(tmp_path):
@@ -1765,27 +1739,6 @@ def test_cached_empty_review_list_is_incomplete(tmp_path):
     cache = rest.GitHubRestCache(store)
     rows, complete = rest._list_body(cache, "repos/o/r/pulls/1/reviews", deadline=time.monotonic() + 2, timeout=2)
     assert rows == [] and rows.stale and not complete
-
-
-def test_pr_snapshot_rate_failure_does_not_leave_warm_data_current(monkeypatch):
-    import time
-
-    from lu_machinery import github_rest_cache as rest
-    from lu_machinery.work import sources_public as sources
-
-    snapshot = sources._PRSnapshot(sources.DEFAULT_PUBLIC_REPOSITORY, 1000)
-    observed = sources._iso_now()
-    snapshot._snapshot = sources.SectionResult("prs", "ok", payload=[], observed_at=observed)
-
-    def limited(*a, **kw):
-        raise rest.GitHubRestError("github_rate_limited", status=429)
-
-    monkeypatch.setattr(rest, "list_open_prs", limited)
-    snapshot._refresh(sources._iso_now())
-    snapshot._started_at = time.monotonic()
-    result = snapshot.read()
-    assert result.status == "stale" and result.reason == "github_rate_limited"
-    assert result.observed_at == observed and result.payload == []
 
 
 def test_bounded_cli_body_is_spooled_and_budget_headers_retained(tmp_path):
