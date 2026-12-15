@@ -41,15 +41,15 @@ source_db_denominator:
       note: Middle Ukrainian / Ruthenian book and chancery language (XIV-XVIII c.), including Cossack
         chronicles, baroque poetry/fables/intermedii, grammars, and charters; kept in default search.
     russian:
-      works: 24
-      passages: 883
+      works: 23
+      passages: 449
       note: Works written wholly in Russian (18th-early 20th c.); excluded from default searches,
         reachable via include_russian=True with a Russian-language notice.
     mixed:
-      works: 43
-      passages: 28929
-      excluded_russian_passages: 5143
-      kept_non_russian_passages: 23786
+      works: 44
+      passages: 29363
+      excluded_russian_passages: 5529
+      kept_non_russian_passages: 23834
       note: Collections, editions, and monographs containing both Russian passages (or Russian editorial
         notes/prefaces) and Ukrainian / old Ukrainian book language passages; split by passage so
         non-Russian passages stay in default search.
@@ -69,13 +69,6 @@ non_russian_classification_rules:
     override_source_files:
     - ukrlib-narod-dumy
 russian_works:
-- work_id: istoriya_rusiv
-  source_file: wave2-istoriya-rusiv
-  author: Невідомий
-  work: Історія Русів
-  language_period: middle_ukrainian
-  passages: 434
-  evidence: Early 19th-c. 'Исторія Русовъ, или Малой Россіи' (Moscow 1846 edition) written in Russian.
 - work_id: ivan_franko_rovta
   source_file: ukrlib-franko
   author: Франко І.
@@ -277,8 +270,8 @@ mixed_works:
   work: Антонович — Вибрані праці
   language_period: modern
   total_passages: 785
-  excluded_passages: 615
-  kept_passages: 170
+  excluded_passages: 614
+  kept_passages: 171
   evidence: '1995 Kyiv Lybid edition: V. Ulianovskyi''s Ukrainian introduction (c0000..c0103), Antonovych''s
     Ukrainian essay (c0118..c0142), Ukrainian editorial commentaries (incl. c0295), embedded Middle
     Ukrainian Cossack chronicles/petitions (c0313..c0326), and the Ukrainian folk duma on Palii &
@@ -297,6 +290,8 @@ mixed_works:
   - - f4f6fb3d_c0215
     - f4f6fb3d_c0222
   - - f4f6fb3d_c0225
+    - f4f6fb3d_c0252
+  - - f4f6fb3d_c0254
     - f4f6fb3d_c0257
   - - f4f6fb3d_c0260
     - f4f6fb3d_c0264
@@ -431,32 +426,36 @@ mixed_works:
   work: Чернігівський літопис
   language_period: middle_ukrainian
   total_passages: 65
-  excluded_passages: 11
-  kept_passages: 54
-  evidence: 1989 Ukrainian introduction (c0000..c0003) and Middle Ukrainian Chernihiv Chronicle (c0010..c0027,
-    c0033..c0064) stay; Bilozerskyi's 1856 and Lazarevskyi's 1890 Russian editorial prefaces (c0004..c0009,
-    c0028..c0032) are excluded.
+  excluded_passages: 8
+  kept_passages: 57
+  evidence: 17th-18th c. old Ukrainian Chernihiv Chronicle (kept, including opening c0009, Leontii
+    Bobolynskyi's Old Ukrainian letter to Mazepa c0029, and Persydskyi MS opening c0032); c0004..c0008,
+    c0028, and c0030..c0031 are 19th-c. Russian editorial prefaces by Bilozerskyi and Lazarevskyi.
   excluded_chunk_ranges:
   - - c5fa8b00_c0004
-    - c5fa8b00_c0009
+    - c5fa8b00_c0008
   - - c5fa8b00_c0028
-    - c5fa8b00_c0032
+    - c5fa8b00_c0028
+  - - c5fa8b00_c0030
+    - c5fa8b00_c0031
 - work_id: chernihivskyy_litopys_1587_1750
   source_file: wave2-chernihivskyi-litopys
   author: Невідомий
   work: Чернігівський літопис (1587-1750)
   language_period: middle_ukrainian
   total_passages: 64
-  excluded_passages: 10
-  kept_passages: 54
-  evidence: 'Duplicate edition (wave2-chernihivskyi-litopys): 1989 Ukrainian introduction (c0000..c0002)
-    and Middle Ukrainian Chernihiv Chronicle (c0008..c0026, c0032..c0063) stay; Bilozerskyi''s and
-    Lazarevskyi''s Russian editorial prefaces (c0003..c0007, c0027..c0031) are excluded.'
+  excluded_passages: 8
+  kept_passages: 56
+  evidence: 17th-18th c. old Ukrainian Chernihiv Chronicle (kept, including opening c0008, Leontii
+    Bobolynskyi's Old Ukrainian letter to Mazepa c0028, and Persydskyi MS opening c0031); c0003..c0007,
+    c0027, and c0029..c0030 are 19th-c. Russian editorial prefaces by Bilozerskyi and Lazarevskyi.
   excluded_chunk_ranges:
   - - a7b59d43_c0003
     - a7b59d43_c0007
   - - a7b59d43_c0027
-    - a7b59d43_c0031
+    - a7b59d43_c0027
+  - - a7b59d43_c0029
+    - a7b59d43_c0030
 - work_id: chyzhevskyy_ukrayinske_literaturne_baroko
   source_file: wave8-chyzhevsky-baroko
   author: Чижевський Д.
@@ -477,15 +476,15 @@ mixed_works:
   work: Добірка літописів (Київська археографічна комісія)
   language_period: middle_ukrainian
   total_passages: 419
-  excluded_passages: 94
-  kept_passages: 325
+  excluded_passages: 93
+  kept_passages: 326
   evidence: '1888 Kyiv Archaeographic Commission collection: Middle Ukrainian, Latin, and Polish chronicles
     (Lyzohub, Mhar, Yuzefovych, Pidhirtsi, etc.) stay; Antonovych''s 1888 Russian preface (c0000..c0053),
     Russian notes (c0328..c0329), Pidhirtsi Russian editorial preface (c0373..c0374), and Russian
     indices (c0383..c0418) are excluded (#13958).'
   excluded_chunk_ranges:
   - - 879e5b8c_c0000
-    - 879e5b8c_c0053
+    - 879e5b8c_c0052
   - - 879e5b8c_c0328
     - 879e5b8c_c0329
   - - 879e5b8c_c0373
@@ -498,23 +497,23 @@ mixed_works:
   work: Драгоманов — Вибрані праці
   language_period: modern
   total_passages: 1042
-  excluded_passages: 300
-  kept_passages: 742
+  excluded_passages: 297
+  kept_passages: 745
   evidence: '1991 Kyiv Lybid edition: Drahomanov''s Ukrainian essays (incl. c0525), Ukrainian folk
     dumy/songs (c0038, c0042..c0043, c0046, c0051), and Shevchenko verse excerpts (c0615, c0642) stay;
     his Russian essays and long Russian quote blocks (incl. c0426) are excluded (#13958 F1).'
   excluded_chunk_ranges:
   - - c846b4d3_c0001
-    - c846b4d3_c0013
+    - c846b4d3_c0012
   - - c846b4d3_c0016
     - c846b4d3_c0035
-  - - c846b4d3_c0039
-    - c846b4d3_c0039
   - - c846b4d3_c0047
     - c846b4d3_c0047
   - - c846b4d3_c0053
     - c846b4d3_c0200
   - - c846b4d3_c0270
+    - c846b4d3_c0318
+  - - c846b4d3_c0320
     - c846b4d3_c0327
   - - c846b4d3_c0329
     - c846b4d3_c0333
@@ -663,6 +662,24 @@ mixed_works:
   excluded_chunk_ranges:
   - - 182ead6a_c0002
     - 182ead6a_c0006
+- work_id: istoriya_rusiv
+  source_file: wave2-istoriya-rusiv
+  author: Невідомий
+  work: Історія Русів
+  language_period: middle_ukrainian
+  total_passages: 434
+  excluded_passages: 432
+  kept_passages: 2
+  evidence: Early 19th-c. 'Исторія Русовъ, или Малой Россіи' (Moscow 1846 ed.) written in Russian;
+    c0095 (Bohdan Khmelnytskyi's 1648 Old Ukrainian Bila Tserkva Universal) and c0158 (standalone
+    Ukrainian folk song) stay visible.
+  excluded_chunk_ranges:
+  - - f648356f_c0000
+    - f648356f_c0094
+  - - f648356f_c0096
+    - f648356f_c0157
+  - - f648356f_c0159
+    - f648356f_c0433
 - work_id: khrestomatiya_davnoyi_ukrayinskoyi_literatury_biletskyy
   source_file: wave5-biletsky-khrestomatiia
   author: Білецький О.
@@ -696,8 +713,8 @@ mixed_works:
   work: Костомаров — Слов'янська міфологія
   language_period: modern
   total_passages: 958
-  excluded_passages: 796
-  kept_passages: 162
+  excluded_passages: 794
+  kept_passages: 164
   evidence: '1994 Kyiv Lybid edition: M. T. Yatsenko''s Ukrainian introduction (c0002..c0066), Ukrainian
     editorial commentary (c0441..c0504), and chunks carrying >=50% Ukrainian folk songs/dumy (c0076..c0077,
     c0109, c0118, c0123, c0131, c0133, c0141, c0170..c0171, c0206) stay; Russian TOC and Kostomarov''s
@@ -725,8 +742,6 @@ mixed_works:
     - 6890007d_c0122
   - - 6890007d_c0124
     - 6890007d_c0130
-  - - 6890007d_c0132
-    - 6890007d_c0132
   - - 6890007d_c0134
     - 6890007d_c0140
   - - 6890007d_c0142
@@ -752,6 +767,8 @@ mixed_works:
   - - 6890007d_c0213
     - 6890007d_c0213
   - - 6890007d_c0215
+    - 6890007d_c0272
+  - - 6890007d_c0274
     - 6890007d_c0374
   - - 6890007d_c0376
     - 6890007d_c0440
@@ -794,8 +811,8 @@ mixed_works:
   work: Литовсько-білоруські літописи та хроніки
   language_period: middle_ukrainian
   total_passages: 1359
-  excluded_passages: 128
-  kept_passages: 1231
+  excluded_passages: 121
+  kept_passages: 1238
   evidence: 'PSRL vols. 32 and 35: Middle Ukrainian/Ruthenian and Polish chronicles plus Ukrainian
     afterword (c1315..c1325) stay; M. Ulashchyk''s Russian prefaces (c0002..c0032, c0563..c0603),
     Russian Avraamka note (c1311..c1314), standalone/predominantly Russian paleographic apparatus
@@ -805,24 +822,12 @@ mixed_works:
     - 3bd1f572_c0032
   - - 3bd1f572_c0041
     - 3bd1f572_c0041
-  - - 3bd1f572_c0043
-    - 3bd1f572_c0043
   - - 3bd1f572_c0061
     - 3bd1f572_c0061
-  - - 3bd1f572_c0101
-    - 3bd1f572_c0101
-  - - 3bd1f572_c0128
-    - 3bd1f572_c0128
-  - - 3bd1f572_c0130
-    - 3bd1f572_c0130
   - - 3bd1f572_c0140
     - 3bd1f572_c0140
-  - - 3bd1f572_c0148
-    - 3bd1f572_c0148
   - - 3bd1f572_c0166
     - 3bd1f572_c0166
-  - - 3bd1f572_c0193
-    - 3bd1f572_c0193
   - - 3bd1f572_c0247
     - 3bd1f572_c0247
   - - 3bd1f572_c0254
@@ -836,6 +841,8 @@ mixed_works:
   - - 3bd1f572_c0328
     - 3bd1f572_c0328
   - - 3bd1f572_c0563
+    - 3bd1f572_c0569
+  - - 3bd1f572_c0571
     - 3bd1f572_c0603
   - - 3bd1f572_c0728
     - 3bd1f572_c0728
@@ -924,18 +931,22 @@ mixed_works:
   work: Південноруські літописи (Білозерський)
   language_period: middle_ukrainian
   total_passages: 87
-  excluded_passages: 37
-  kept_passages: 50
-  evidence: '1856 Kyiv edition by M. Bilozerskyi: Middle Ukrainian chronicles (''Чернігівський літопис''
-    c0008..c0028, early ''Хронологія'' c0031..c0053, ''Слово во время бездождыя'' and ''Ляментъ''
-    c0081..c0086) stay; Bilozerskyi''s 1856 Russian prefaces/notes (c0000..c0007, c0029..c0030, c0078..c0080)
-    and 18th-c. Russian continuation/summary (c0054..c0077) are excluded (#13958).'
+  excluded_passages: 25
+  kept_passages: 62
+  evidence: 1856 Kyiv anthology of 17th-18th c. old Ukrainian chronicles (kept, including Chernihiv
+    opening c0007, Part III Khronologiya Hetmanate chronicle c0061..c0070, and 17th-c. Old Ukrainian
+    titles/colophon c0079); Bilozerskyi's Russian prefaces/notes and Shafonskyi's 1786 Russian hetman
+    register stay excluded.
   excluded_chunk_ranges:
   - - 0db3aa6b_c0000
-    - 0db3aa6b_c0007
+    - 0db3aa6b_c0006
   - - 0db3aa6b_c0029
     - 0db3aa6b_c0030
   - - 0db3aa6b_c0054
+    - 0db3aa6b_c0060
+  - - 0db3aa6b_c0071
+    - 0db3aa6b_c0078
+  - - 0db3aa6b_c0080
     - 0db3aa6b_c0080
 - work_id: pivtorak_pokhodzhennya_ukrayintsiv_rosiyan_bilorusiv_ta_yikhnikh_mov
   source_file: wave9-pivtorak-pokhodzhennia
@@ -956,20 +967,31 @@ mixed_works:
   work: Рігельман — Літописна оповідь про Малу Росію
   language_period: middle_ukrainian
   total_passages: 955
-  excluded_passages: 892
-  kept_passages: 63
-  evidence: '1994 Kyiv Lybid edition: P. M. Sas and V. O. Shcherbak''s Ukrainian scholarly introduction
-    (c0006..c0056), Khmelnytskyi''s 1649 Zboriv articles in Middle Ukrainian chancery (c0239), and
-    Ukrainian commentary (c0946..c0954) stay; Russian TOC (c0000..c0005) and Rigelman''s 1785 Russian
-    narrative (c0057..c0238, c0240..c0945) are excluded (#13958).'
+  excluded_passages: 884
+  kept_passages: 71
+  evidence: '1785-86 Russian-language chronicle (''Лѣтописное повѣствованіе о Малой Россіи'', Moscow
+    1847 ed.) with modern Ukrainian 1994 Kyiv edition framing/commentary (c0005..c0056) and embedded
+    Old Ukrainian documents kept visible: c0215 (1648 Khmelnytskyi Universal), c0220 (1648 Khmelnytskyi
+    letter), c0239 (1649 Zboriv articles), c0248 (1639/1649 Nizhyn charter), c0582 (1675 Sirko letter),
+    c0691 (1708 Skoropadskyi Universal), and c0718..c0721 (1709 Reshetylivka articles).'
   excluded_chunk_ranges:
   - - 2468994c_c0000
     - 2468994c_c0004
   - - 2468994c_c0057
+    - 2468994c_c0214
+  - - 2468994c_c0216
     - 2468994c_c0219
   - - 2468994c_c0221
     - 2468994c_c0238
   - - 2468994c_c0240
+    - 2468994c_c0247
+  - - 2468994c_c0249
+    - 2468994c_c0581
+  - - 2468994c_c0583
+    - 2468994c_c0690
+  - - 2468994c_c0692
+    - 2468994c_c0717
+  - - 2468994c_c0722
     - 2468994c_c0945
 - work_id: shchodennyk_khayenka
   source_file: wave6-khaenko-shchodennyk-rizne
@@ -1340,15 +1362,22 @@ mixed_works:
   work: Симоновський — Короткий опис про козацький малоросійський народ
   language_period: middle_ukrainian
   total_passages: 241
-  excluded_passages: 240
-  kept_passages: 1
+  excluded_passages: 234
+  kept_passages: 7
   evidence: 1765 Russian-language historical treatise ('Краткое описаніе о козацкомъ малороссійскомъ
-    народѣ', Moscow 1847 ed.); c0003 is a modern Ukrainian Encyclopedia of Ukraine biographical article
-    on Petro Symonovskyi and stays visible.
+    народѣ', Moscow 1847 ed.); c0003 (Ukrainian EU-II biography of Symonovskyi), c0012..c0015 (1675
+    Old Ukrainian letter of Ivan Sirko to the Crimean Khan), c0025 (1648 Khmelnytskyi Universal),
+    and c0180 (1708 Skoropadskyi Universal) stay visible.
   excluded_chunk_ranges:
   - - 772ecb52_c0000
     - 772ecb52_c0002
   - - 772ecb52_c0004
+    - 772ecb52_c0011
+  - - 772ecb52_c0016
+    - 772ecb52_c0024
+  - - 772ecb52_c0026
+    - 772ecb52_c0179
+  - - 772ecb52_c0181
     - 772ecb52_c0240
 - work_id: taras_shevchenko_blyznets
   source_file: ukrlib-shevchenko
@@ -1434,15 +1463,14 @@ mixed_works:
   work: Українська література XVIII ст.
   language_period: middle_ukrainian
   total_passages: 466
-  excluded_passages: 28
-  kept_passages: 438
-  evidence: '1983 Kyiv anthology of 18th-c. Ukrainian literature: Middle Ukrainian prose, poetry,
-    intermedii, and vertep stay; the late-18th-c. Russian satirical poem ''Плач дворянина'' (c0152..c0153)
-    and Semen Divovych''s 1762 Russian-language verse dialogue ''Разговор Великороссии с Малороссиею''
-    (c0280..c0305, modernized Russian orthography in the 1983 edition) are excluded (#13958 F2).'
+  excluded_passages: 27
+  kept_passages: 439
+  evidence: 18th-c. Ukrainian literature anthology; c0152 ('Плач дворянина' Russian verse; c0153 opens
+    Ukrainian 'Сатира на слобожан' and stays visible) and c0280..c0305 (Semen Divovych's 1762 Russian-language
+    dialogue 'Разговор Великороссии с Малороссией') are excluded.
   excluded_chunk_ranges:
   - - 21c791c4_c0152
-    - 21c791c4_c0153
+    - 21c791c4_c0152
   - - 21c791c4_c0280
     - 21c791c4_c0305
 - work_id: ukrayinska_literaturna_entsyklopediya_1988_1995
