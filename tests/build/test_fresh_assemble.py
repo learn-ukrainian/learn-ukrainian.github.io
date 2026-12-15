@@ -3384,7 +3384,12 @@ def test_dialogue_line_audio_renders_with_deduped_credits_and_matches_unchanged_
     clip2 = make_video_record(2, "/audio/a1/l1-line2.mp3", "Ukrainian Lessons Podcast")
     clip2["audio_source"] = {"author": "Anna Ohoiko", "url": "https://www.ukrainianlessons.com/episode1/"}
     clip3 = make_video_record(3, "https://cdn.example.test/line3.mp3", "Second Publisher")
-    clip3["checked"] = {"outcome": "ok", "content_type": "audio/mpeg", "checked_at": "2026-12-15T00:00:00Z"}
+    clip3["checked"] = {
+        "http_status": 200,
+        "final_url": "https://cdn.example.test/line3.mp3",
+        "content_type": "audio/mpeg",
+        "date": "2026-12-15",
+    }
     clip3["audio_source"] = {"author": "Guest Speaker", "url": "https://cdn.example.test/credits"}
 
     audio_dir = tmp_path / "site" / "public" / "audio" / "a1"
@@ -3517,7 +3522,7 @@ def test_dialogue_line_audio_refuses_bad_record_and_names_line(
         videos.append(bad)
     elif case == "invalid_credit":
         bad = make_video_record(2, "/audio/a1/ok.mp3", "Publisher")
-        bad["audio_source"] = {"author": "Speaker", "url": "http://insecure.example.test/credits"}
+        bad["audio_source"] = {"author": "Speaker", "url": "https://user@example.test/credits"}
         videos.append(bad)
 
     pack = make_pack(videos=videos)
