@@ -23,6 +23,7 @@ report, not in a generated checkout artifact.
 3. **Heritage / dictionaries** — `mcp__sources__search_heritage`, `mcp__sources__search_esum` (etymology), `mcp__sources__search_grinchenko_1907` (pre-Soviet attestation). Use for etymology claims and to distinguish authentic archaisms/dialectisms from russicisms.
 4. **Quote / attribution verification** — `mcp__sources__verify_quote` and `mcp__sources__verify_source_attribution` for any quotation or "as X wrote" attribution.
 5. **Ukrainian language** uses the pinned skill in Step 4.
+6. **Source rules** — follow `docs/best-practices/story-sources.md` for source language, provenance trails, quotations, and source notes.
 
 ## Step 1 — Extract the claims
 

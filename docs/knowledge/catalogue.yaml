@@ -398,6 +398,7 @@ entries:
       - {topic: ULP presentation pattern for A1/A2, path: docs/best-practices/ulp-presentation-pattern.md}
       - {topic: fleet roster and routing matrix, path: docs/best-practices/agent-activity-matrix.md}
       - {topic: git hygiene, path: docs/best-practices/git-hygiene.md}
+      - {topic: story and lesson source rules, path: docs/best-practices/story-sources.md}
     query:
       - {surface: api, how: "GET /artifacts/best-practices/<file>"}
       - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/best-practices"}
