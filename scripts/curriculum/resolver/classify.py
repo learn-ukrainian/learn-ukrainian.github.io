@@ -45,9 +45,18 @@ def _in_letter_model(text: str, token: Token) -> bool:
     )
 
 
-def classify_unit(unit: Unit, allowlist: Allowlist) -> list[Classified]:
+def classify_unit(
+    unit: Unit,
+    allowlist: Allowlist,
+    *,
+    allow_untaught_letters: bool | None = None,
+) -> list[Classified]:
     if unit.role == "gloss_ref":
         return _gloss_refs(unit, allowlist)
+    if allow_untaught_letters is None:
+        from scripts.build.fresh.a1_trial import allows_untaught_letters_for_label
+
+        allow_untaught_letters = allows_untaught_letters_for_label(allowlist.label)
     model_letters: tuple[str, ...] = ()
     if (
         unit.tab == "resursy"
@@ -71,7 +80,7 @@ def classify_unit(unit: Unit, allowlist: Allowlist) -> list[Classified]:
             or (unit.role == "record_print" and allowlist.letters and _in_letter_model(unit.text, token))
         ):
             outside = sorted({ch for ch in token.lookup.lower() if ch.isalpha()} - allowlist.letters)
-            if outside:
+            if outside and not allow_untaught_letters:
                 out.append(
                     Classified(
                         unit,

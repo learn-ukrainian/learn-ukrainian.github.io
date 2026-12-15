@@ -182,6 +182,13 @@ from jsonschema import Draft202012Validator
 
 from scripts.audit.bio_lit_cross_reference import transliterate_uk_to_en
 from scripts.audit.check_no_internal_ids import DOCS_DIR, INTERNAL_ID_PATTERNS, scan_text
+from scripts.build.fresh.a1_trial import (
+    CODE_DIALOGUE_LINE_UNRECORDED,
+    CODE_DIALOGUE_TRANSLATION_MISSING,
+    CODE_UNAIDED_READING_UNTAUGHT_LETTER,
+    A1TrialLesson,
+    unrecorded_dialogue_lines,
+)
 from scripts.build.fresh.adapt import INPUT_HASH, UNTAUGHT_LETTER, taught_letters, untaught_print
 from scripts.build.fresh.learner_record_ids import (
     RAW_RECORD_ID,
@@ -1054,6 +1061,7 @@ def assemble_expanded_document(
     adapt_word_ids: Set[str] = frozenset(),
     known_letters: Set[str] | None = None,
     allowlist: Allowlist | None = None,
+    trial: A1TrialLesson | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Assemble lesson draft into expanded document and provenance structures.
 
@@ -1465,9 +1473,9 @@ def assemble_expanded_document(
                     add_unit(act_tab, act_step, act_id, None, "prompt", role, span_text, source="writer_prose")
             for idx, example in enumerate(act.get("examples") or []):
                 example = str(example.get("text", "")) if isinstance(example, dict) else str(example)
-                # Only adapted letter drills use the phonetics allowlist.
+                # Only adapted letter drills (or A1 trial guided letter passes) use the phonetics allowlist.
                 letter_drill = (
-                    adapt_letters is not None
+                    (adapt_letters is not None or (trial is not None and trial.print_with_support))
                     and (tokens := tokenize(example))
                     and all(token.kind == "cyrillic" and len(token.lookup) == 1 for token in tokens)
                 )
@@ -1910,14 +1918,15 @@ def assemble_expanded_document(
             add_unit("slovnyk", None, None, None, f"inc_{wid}", "record_print", lemma, source="record", ref=wid)
 
     # 4. Tab: resursy (Resources) - CITED ids only
+    resursy_adapt_letters = None if (trial is not None and trial.print_with_support) else adapt_letters
     resources = build_resursy_entries(
         lesson_entry, pack, repo_root=repo_root,
-        adapt_letters=adapt_letters, adapt_word_ids=adapt_word_ids, words_store=words_store,
+        adapt_letters=resursy_adapt_letters, adapt_word_ids=adapt_word_ids, words_store=words_store,
         scored_urls=scored_listening_urls(lesson_entry, pack, draft, words_store),
     )
     for cid, clip in ear_vocabulary_entries(
         draft, pack, resources, ear_only_words,
-        adapt_letters=adapt_letters, adapt_word_ids=adapt_word_ids, words_store=words_store,
+        adapt_letters=resursy_adapt_letters, adapt_word_ids=adapt_word_ids, words_store=words_store,
     ):
         add_unit("slovnyk", None, None, None, f"audio_{cid}", "vesum_exempt", clip["title"], source="record", ref=cid)
     for cid, section, resource in resources:
@@ -2098,6 +2107,7 @@ def check_5_assembly(
     adapt_word_ids: Set[str] = frozenset(),
     known_letters: Set[str] | None = None,
     allowlist: Allowlist | None = None,
+    trial: A1TrialLesson | None = None,
 ) -> CheckResult:
     """Check 5: Assemble draft to expanded document, validate schema and accent ban.
 
@@ -2106,6 +2116,18 @@ def check_5_assembly(
     """
     if INPUT_HASH in draft.get("inputs", {}) and adapt_provenance is None:
         return CheckResult(check=5, passed=False, reason="adapt_selection_required: use build --adapt", layer="driver")
+    if trial is not None and trial.print_with_support:
+        missing_audio = unrecorded_dialogue_lines(draft, pack=pack)
+        if missing_audio:
+            line_idx, text = missing_audio[0]
+            return CheckResult(
+                check=5,
+                passed=False,
+                reason=f"{CODE_DIALOGUE_LINE_UNRECORDED}: dialogue line {line_idx} ({text!r}) has no matching recording",
+                layer="writer",
+                code=CODE_DIALOGUE_LINE_UNRECORDED,
+                token=text,
+            )
     excerpt_failure = _excerpt_course_failure(plan, pack, level, slug, lesson_n, repo_root)
     if excerpt_failure is not None:
         return CheckResult(
@@ -2116,7 +2138,7 @@ def check_5_assembly(
             draft, plan, pack, words_store, level, slug, lesson_n,
             repo_root=repo_root, ear_only_words=ear_only_words,
             adapt_letters=adapt_letters, adapt_word_ids=adapt_word_ids,
-            known_letters=known_letters, allowlist=allowlist,
+            known_letters=known_letters, allowlist=allowlist, trial=trial,
         )
     except AssemblerError as exc:
         return CheckResult(
@@ -3238,6 +3260,136 @@ def _page_unit_label(key: Any, stressed_doc: dict[str, Any]) -> str:
     return repr(key)
 
 
+def _trial_taught_letters(
+    p_state: Any, lesson_entry: dict[str, Any], known_letters: Set[str] | None
+) -> tuple[set[str], set[str], dict[str, set[str]]]:
+    try:
+        return taught_letters(p_state, lesson_entry)
+    except ValueError:
+        prior = {lookup_form(letter).casefold() for letter in getattr(p_state, "letters", ())}
+        inv_letters = ((lesson_entry.get("inventory") or {}).get("phonetics") or {}).get("letters") or []
+        cumulative = prior | {lookup_form(letter).casefold() for letter in inv_letters}
+        if known_letters is not None:
+            cumulative |= {lookup_form(letter).casefold() for letter in known_letters}
+        by_step: dict[str, set[str]] = {}
+        running = prior.copy()
+        for step in lesson_entry.get("steps") or []:
+            if isinstance(step, dict) and isinstance(step.get("id"), str):
+                running |= {
+                    lookup_form(letter).casefold() for letter in (step.get("introduces") or {}).get("letters") or []
+                }
+                by_step[step["id"]] = running.copy()
+        return prior, cumulative, by_step
+
+
+def _trial_unaided_reading_check(
+    draft: dict[str, Any],
+    lesson_entry: dict[str, Any],
+    pack: dict[str, Any],
+    page_jsx: dict[str, list[str]],
+    *,
+    cumulative: set[str],
+    by_step: dict[str, set[str]],
+    repo_root: Path | None = None,
+) -> CheckResult | None:
+    """Stop 5b + Change 1: unaided reading tasks may print only taught letters."""
+    from scripts.curriculum.validate.activity_report import UNSCORED_ACTIVITY_TYPES
+
+    step_for_activity: dict[str, str] = {}
+    for step in lesson_entry.get("steps") or []:
+        if isinstance(step, dict) and isinstance(step.get("id"), str):
+            for aid in step.get("practice") or []:
+                step_for_activity.setdefault(str(aid), step["id"])
+
+    draft_acts_by_id = {
+        str(act.get("id")): act for act in (draft.get("activities") or []) if isinstance(act, dict) and act.get("id")
+    }
+    pack_texts: dict[str, str] = {}
+    for section, text_field in (("texts", "quote"), ("examples", "text"), ("exercises", "items_sample")):
+        for rec in pack.get(section) or []:
+            if isinstance(rec, dict) and isinstance(rec.get("id"), str) and isinstance(rec.get(text_field), str):
+                pack_texts[rec["id"]] = rec[text_field]
+
+    for activity in lesson_entry.get("activities") or []:
+        if not isinstance(activity, dict):
+            continue
+        aid = str(activity.get("id") or "")
+        act_type = str(activity.get("type") or "")
+        step_id = step_for_activity.get(aid)
+        allowed = by_step.get(step_id, cumulative) if step_id is not None else cumulative
+
+        # 1. Explicit learner_reads declarations always enforce taught letters.
+        for selection in activity.get("learner_reads") or []:
+            if isinstance(selection, str):
+                text = pack_texts.get(selection, "")
+                if found := untaught_print(text, allowed):
+                    token, letter = found
+                    return CheckResult(
+                        check=9,
+                        passed=False,
+                        layer="plan",
+                        code=CODE_UNAIDED_READING_UNTAUGHT_LETTER,
+                        token=token,
+                        step=step_id,
+                        activity=aid,
+                        reason=(
+                            f"{CODE_UNAIDED_READING_UNTAUGHT_LETTER}: unaided reading learner_reads {selection} "
+                            f"in activity {aid} prints {token!r} with untaught letter {letter!r}"
+                        ),
+                    )
+            elif isinstance(selection, dict):
+                for word in selection.get("words") or []:
+                    if isinstance(word, str) and (found := untaught_print(word, allowed)):
+                        token, letter = found
+                        return CheckResult(
+                            check=9,
+                            passed=False,
+                            layer="plan",
+                            code=CODE_UNAIDED_READING_UNTAUGHT_LETTER,
+                            token=token,
+                            step=step_id,
+                            activity=aid,
+                            reason=(
+                                f"{CODE_UNAIDED_READING_UNTAUGHT_LETTER}: unaided reading learner_reads "
+                                f"{selection.get('ref')} in activity {aid} prints {token!r} with untaught letter {letter!r}"
+                            ),
+                        )
+
+        # 2. Rendered JSX of declared learner_reads or non-listening scored activities (no audio support).
+        if act_type in UNSCORED_ACTIVITY_TYPES and not activity.get("learner_reads"):
+            continue
+        draft_act = draft_acts_by_id.get(aid) or {}
+        draft_items = draft_act.get("items") or []
+        all_listening = bool(draft_items) and all(
+            isinstance(item, dict)
+            and (
+                item.get("kind") == "listening"
+                or (isinstance(item.get("host"), dict) and item["host"].get("kind") in {"video", "audio"})
+            )
+            for item in draft_items
+        )
+        if all_listening and not activity.get("learner_reads"):
+            continue
+        for jsx in page_jsx.get(aid, []):
+            for location, text in page_fields(jsx, lesson_content_only=True):
+                if found := untaught_print(text, allowed):
+                    token, letter = found
+                    return CheckResult(
+                        check=9,
+                        passed=False,
+                        layer="writer",
+                        code=CODE_UNAIDED_READING_UNTAUGHT_LETTER,
+                        token=token,
+                        step=step_id,
+                        activity=aid,
+                        reason=(
+                            f"{CODE_UNAIDED_READING_UNTAUGHT_LETTER}: unaided reading activity {aid} "
+                            f"prints {token!r} with untaught letter {letter!r} at {location}"
+                        ),
+                    )
+    return None
+
+
 def check_9_stress_and_render(
     expanded_doc: dict[str, Any],
     draft: dict[str, Any],
@@ -3258,6 +3410,7 @@ def check_9_stress_and_render(
     ear_only_words: frozenset[str] = frozenset(),
     adapt_word_ids: Set[str] = frozenset(),
     known_letters: Set[str] | None = None,
+    trial: A1TrialLesson | None = None,
 ) -> CheckResult:
     """Check 9: Apply stress, build Slovnyk and Resursy, verify locks, render MDX."""
     try:
@@ -3391,11 +3544,17 @@ def check_9_stress_and_render(
     except Exception as exc:
         return CheckResult(check=9, passed=False, reason=f"planned state computation failed: {exc}", layer="plan")
 
-    prior, cumulative, by_step = taught_letters(p_state, lesson_entry) if adapt else (set(), set(), {})
+    trial_print = trial is not None and trial.print_with_support
+    if trial_print:
+        prior, cumulative, by_step = _trial_taught_letters(p_state, lesson_entry, known_letters)
+    elif adapt:
+        prior, cumulative, by_step = taught_letters(p_state, lesson_entry)
+    else:
+        prior, cumulative, by_step = (set(), set(), {})
     scored_urls = scored_listening_urls(lesson_entry, pack, draft, words_store)
     resursy_entries = build_resursy_entries(
         lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root,
-        adapt_letters=cumulative if adapt else None, adapt_word_ids=adapt_word_ids, words_store=words_store,
+        adapt_letters=cumulative if (adapt and not trial_print) else None, adapt_word_ids=adapt_word_ids, words_store=words_store,
         scored_urls=scored_urls,
     )
     external_resources: dict[str, list[dict[str, Any]]] = {}
@@ -3489,7 +3648,7 @@ def check_9_stress_and_render(
     except AssemblerError as exc:
         return CheckResult(check=9, passed=False, reason=str(exc), layer=exc.layer, code=exc.code)
     urok_md, unit_map = _render_urok_markdown(
-        draft, stressed_doc, pack, words_store, include_english=include_english, repo_root=repo_root, adapt=adapt
+        draft, stressed_doc, pack, words_store, include_english=include_english, repo_root=repo_root, adapt=(adapt and not trial_print)
     )
     stressed_activities, activity_pieces = apply_stress_to_activities(
         choices,
@@ -3609,7 +3768,7 @@ def check_9_stress_and_render(
     try:
         audio_vocabulary = ear_vocabulary_entries(
             draft, pack, resursy_entries, ear_only_words,
-            adapt_letters=cumulative if adapt else None, adapt_word_ids=adapt_word_ids, words_store=words_store,
+            adapt_letters=cumulative if (adapt and not trial_print) else None, adapt_word_ids=adapt_word_ids, words_store=words_store,
         )
         mdx_content = generate_mdx(
             md_content=urok_md,
@@ -3676,7 +3835,14 @@ def check_9_stress_and_render(
             page_jsx.setdefault(str(key[1]), []).append(text)
     # A scored listening or dictation answer printed in view lets the learner answer without the sound.
     try:
-        listening_leak = printed_listening_target(mdx_content, lesson_entry, page_jsx)
+        listening_leak = printed_listening_target(
+            mdx_content,
+            lesson_entry,
+            page_jsx,
+            all_tabs=(trial is not None),
+            include_unlisted=(trial is not None),
+            draft=draft if trial is not None else None,
+        )
     except ValueError as exc:
         return CheckResult(check=9, passed=False, reason=str(exc), layer="engine", code=LISTENING_TARGET_PRINTED)
     if listening_leak is not None:
@@ -3708,7 +3874,45 @@ def check_9_stress_and_render(
     except AssemblerError as exc:
         return CheckResult(check=9, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer, code=exc.code)
 
-    if adapt:
+    if trial_print:
+        missing_audio = unrecorded_dialogue_lines(draft, pack=pack)
+        if missing_audio:
+            line_idx, text = missing_audio[0]
+            return CheckResult(
+                check=9,
+                passed=False,
+                layer="writer",
+                code=CODE_DIALOGUE_LINE_UNRECORDED,
+                token=text,
+                reason=f"{CODE_DIALOGUE_LINE_UNRECORDED}: dialogue line {line_idx} ({text!r}) has no matching recording",
+            )
+        dial = draft.get("dialogue") or {}
+        dial_lines = [line for line in dial.get("lines") or [] if isinstance(line, dict)]
+        if dial_lines:
+            dial_step = (lesson_entry.get("dialogue") or {}).get("step")
+            dial_known = by_step.get(dial_step, cumulative) if isinstance(dial_step, str) else cumulative
+            has_untaught_dial = any(untaught_print(str(line.get("text") or ""), dial_known) for line in dial_lines)
+            translations = dial.get("translation_en") or []
+            if has_untaught_dial and (
+                len(translations) != len(dial_lines)
+                or any(not isinstance(tr, str) or not tr.strip() for tr in translations)
+            ):
+                return CheckResult(
+                    check=9,
+                    passed=False,
+                    layer="writer",
+                    code=CODE_DIALOGUE_TRANSLATION_MISSING,
+                    reason=(
+                        f"{CODE_DIALOGUE_TRANSLATION_MISSING}: trial dialogue with untaught letters "
+                        "must provide non-empty English help (translation_en) for every line"
+                    ),
+                )
+        if reading_fail := _trial_unaided_reading_check(
+            draft, lesson_entry, pack, page_jsx, cumulative=cumulative, by_step=by_step, repo_root=repo_root
+        ):
+            return reading_fail
+
+    if adapt and not trial_print:
         spans = source_prov.get("spans", []) if source_prov is not None else []
         for idx, piece in rendered_by_unit.items():
             unit = stressed_doc["units"][idx]

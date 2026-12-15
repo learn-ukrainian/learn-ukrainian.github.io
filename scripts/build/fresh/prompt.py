@@ -455,6 +455,7 @@ def render_lesson_prompt(
     prompts_dir: Path | None = None,
     word_store: Mapping[str, Any] | None = None,
     grammar_registry: Mapping[str, str] | None = None,
+    trial: Any | None = None,
 ) -> str:
     """Render the lesson writer prompt for a standard lesson.
 
@@ -516,6 +517,7 @@ def render_lesson_prompt(
         words_lock=words_lock,
         lesson_lock_entry_sha256=lesson_lock_entry_sha256,
         learner_state_sha256=learner_state_sha256,
+        a1_trial=trial,
     )
     candidates = _render_form_candidates(pe, cited_records, level=level)
     return rendered + ("\n" + candidates if candidates else "")
@@ -541,6 +543,7 @@ def render_recap_prompt(
     prompts_dir: Path | None = None,
     word_store: Mapping[str, Any] | None = None,
     grammar_registry: Mapping[str, str] | None = None,
+    trial: Any | None = None,
 ) -> str:
     """Render the recap lesson prompt receiving built lessons 1..N-1 (``word_store`` and
     ``grammar_registry`` as in ``render_lesson_prompt``)."""
@@ -600,6 +603,7 @@ def render_recap_prompt(
         words_lock=words_lock,
         lesson_lock_entry_sha256=lesson_lock_entry_sha256,
         learner_state_sha256=learner_state_sha256,
+        a1_trial=trial,
     )
     candidates = _render_form_candidates(pe, cited_records, level=level)
     return rendered + ("\n" + candidates if candidates else "")

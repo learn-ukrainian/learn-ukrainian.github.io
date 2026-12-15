@@ -1,0 +1,17 @@
+schema: 1
+level: a1
+approval_ref: learn-ukrainian/learn-ukrainian.github.io#13905 (comment 7750386518)
+expires_at: a1-lesson-8-review
+expired: false
+changes:
+  print_with_support: true
+  planned_word_tiers: true
+  writer_step_freedom: true
+  reviewer_judges_structure: true
+lessons:
+  - slug: sounds-letters-and-hello
+    lesson: 1
+    role: opener
+  - slug: my-family
+    lesson: 1
+    role: family_confirmation

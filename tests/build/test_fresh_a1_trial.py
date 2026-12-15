@@ -1,0 +1,1037 @@
+"""Tests for the A1 trial switch (#13966, council decision #13905 comment 7750386518).
+
+Covers every acceptance criterion:
+- AC-01: settings file names L1 + family, refuses non-A1, requires expires_at, respects expired,
+  hashes into lesson inputs/slice/manifest & detects staleness, refuses writer self-enrolment.
+- AC-02: Changes 1-4 pass on trial lessons and fail on non-trial lessons; Change 3 refused without Change 4.
+- AC-03: All five stops refuse trial lessons.
+- AC-04: Writer-added activities unlisted in plan are covered by answer-leak check on all tabs.
+- AC-05: Non-trial lessons produce byte-identical outputs to main.
+"""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+import yaml
+
+from scripts.build.fresh import assemble, listening, manifest, prompt, runner
+from scripts.build.fresh.a1_trial import (
+    CODE_BROKEN_SOURCE_LINK,
+    CODE_CHANGE3_REQUIRES_CHANGE4,
+    CODE_CONFIG_INVALID,
+    CODE_DIALOGUE_LINE_UNRECORDED,
+    CODE_DRAFT_FORBIDDEN,
+    CODE_DUPLICATE_LESSON,
+    CODE_EXPIRY_MISSING,
+    CODE_FINAL_TASK_MODIFIED,
+    CODE_LEVEL_FORBIDDEN,
+    CODE_MISSING_GLOSS,
+    CODE_PLAN_LOCKED_FIELD,
+    CODE_TOO_MANY_UNSCORED,
+    CODE_UNAIDED_READING_UNTAUGHT_LETTER,
+    CODE_UNMODELLED_SCORED_WORD,
+    CODE_USE_ALONE_NOT_PRACTISED,
+    CODE_WORD_UNGLOSSED,
+    CODE_WRITER_STRUCTURE_FORBIDDEN,
+    SETTINGS_RELATIVE_PATH,
+    A1TrialConfigError,
+    A1TrialStructureError,
+    active_trial_context,
+    apply_writer_structure,
+    check_scored_activity_share,
+    load_a1_trial,
+    parse_a1_trial_bytes,
+    refuse_draft_trial_keys,
+)
+from scripts.build.fresh.adapt import AdaptSelection, SelectedBlock
+from scripts.curriculum.evidence import lesson_lock, lock
+from scripts.curriculum.learner_state import inventory_gate, planned
+from scripts.curriculum.resolver import classify
+from scripts.curriculum.resolver import codes as resolver_codes
+from scripts.curriculum.resolver.inputs import Allowlist, Unit
+from scripts.curriculum.validate import codes as validate_codes
+from scripts.curriculum.validate import validate as plan_validate
+from scripts.review.prompts import render as review_render
+from tests.build.test_fresh_assemble import (
+    make_draft,
+    make_pack,
+    make_plan,
+    make_plan_lesson,
+    make_text_record,
+    make_word_record,
+    make_words_store,
+)
+from tests.curriculum.test_plan_validate import LEVEL, SLUG, write_world
+from tests.curriculum.test_plan_validate_mechanical import (
+    mechanical_pack,
+    mechanical_plan,
+    mechanical_words,
+)
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _write_trial_yaml(root: Path, doc: dict) -> Path:
+    path = root / SETTINGS_RELATIVE_PATH
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
+    return path
+
+
+def _default_trial_doc(**overrides) -> dict:
+    doc = {
+        "schema": 1,
+        "level": "a1",
+        "approval_ref": "learn-ukrainian/learn-ukrainian.github.io#13905 (comment 7750386518)",
+        "expires_at": "a1-lesson-8-review",
+        "expired": False,
+        "changes": {
+            "print_with_support": True,
+            "planned_word_tiers": True,
+            "writer_step_freedom": True,
+            "reviewer_judges_structure": True,
+        },
+        "lessons": [
+            {"slug": "sounds-letters-and-hello", "lesson": 1, "role": "opener"},
+            {"slug": "my-family", "lesson": 1, "role": "family_confirmation"},
+        ],
+    }
+    doc.update(overrides)
+    return doc
+
+
+# ---------------------------------------------------------------------------
+# AC-01: Settings file, validation, non-A1 refusal, expiry, input hashing,
+#        and refusal of writer self-enrolment.
+# ---------------------------------------------------------------------------
+
+
+def test_committed_a1_trial_yaml_names_opener_and_family_with_expiry():
+    """Defect class: committed settings file misses required trial lessons, non-A1 guard, or end condition."""
+    settings = load_a1_trial(REPO_ROOT)
+    assert settings is not None
+    assert settings.level == "a1"
+    assert settings.expires_at == "a1-lesson-8-review"
+    assert settings.expired is False
+    assert settings.print_with_support is True
+    assert settings.planned_word_tiers is True
+    assert settings.writer_step_freedom is True
+    assert settings.reviewer_judges_structure is True
+    assert settings.lesson_for("a1", "sounds-letters-and-hello", 1) is not None
+    assert settings.lesson_for("a1", "my-family", 1) is not None
+    # Lessons outside the named list and every level above A1 stay strictly off.
+    assert settings.lesson_for("a1", "sounds-letters-and-hello", 2) is None
+    assert settings.lesson_for("a2", "sounds-letters-and-hello", 1) is None
+    assert settings.lesson_for("b1", "my-family", 1) is None
+
+
+@pytest.mark.parametrize("bad_level", ["a2", "b1", "b2", "c1", "A1", ""])
+def test_a1_trial_config_refuses_any_level_other_than_a1(bad_level):
+    """Defect class: trial switch activates for A2+ or malformed level."""
+    raw = yaml.safe_dump(_default_trial_doc(level=bad_level), sort_keys=False).encode("utf-8")
+    with pytest.raises(A1TrialConfigError) as exc:
+        parse_a1_trial_bytes(raw)
+    assert exc.value.code == CODE_LEVEL_FORBIDDEN
+
+
+def test_a1_trial_config_refuses_missing_expiry_and_honors_expired_flag():
+    """Defect class: trial switch omits mandatory end condition or stays active after expiry."""
+    raw_blank = yaml.safe_dump(_default_trial_doc(expires_at="  "), sort_keys=False).encode("utf-8")
+    with pytest.raises(A1TrialConfigError) as exc:
+        parse_a1_trial_bytes(raw_blank)
+    assert exc.value.code == CODE_EXPIRY_MISSING
+
+    expired = parse_a1_trial_bytes(yaml.safe_dump(_default_trial_doc(expired=True), sort_keys=False).encode("utf-8"))
+    assert expired.lesson_for("a1", "sounds-letters-and-hello", 1) is None
+    assert expired.lesson_for("a1", "my-family", 1) is None
+
+
+def test_a1_trial_config_refuses_change3_without_change4():
+    """Defect class: AC-02 coupling violation — Change 3 enabled without Change 4."""
+    doc = _default_trial_doc(
+        changes={
+            "print_with_support": True,
+            "planned_word_tiers": True,
+            "writer_step_freedom": True,
+            "reviewer_judges_structure": False,
+        }
+    )
+    with pytest.raises(A1TrialConfigError) as exc:
+        parse_a1_trial_bytes(yaml.safe_dump(doc, sort_keys=False).encode("utf-8"))
+    assert exc.value.code == CODE_CHANGE3_REQUIRES_CHANGE4
+
+
+def test_a1_trial_config_refuses_duplicate_lessons_and_symlinks(tmp_path):
+    """Defect class: duplicate lesson entry or symlinked settings file bypasses config guard."""
+    dup = _default_trial_doc(
+        lessons=[
+            {"slug": "my-family", "lesson": 1, "role": "first"},
+            {"slug": "my-family", "lesson": 1, "role": "second"},
+        ]
+    )
+    with pytest.raises(A1TrialConfigError) as exc:
+        parse_a1_trial_bytes(yaml.safe_dump(dup, sort_keys=False).encode("utf-8"))
+    assert exc.value.code == CODE_DUPLICATE_LESSON
+
+    real = tmp_path / "real.yaml"
+    real.write_text(yaml.safe_dump(_default_trial_doc(), sort_keys=False), encoding="utf-8")
+    link = tmp_path / SETTINGS_RELATIVE_PATH
+    link.parent.mkdir(parents=True, exist_ok=True)
+    link.symlink_to(real)
+    with pytest.raises(A1TrialConfigError) as exc2:
+        load_a1_trial(tmp_path)
+    assert exc2.value.code == CODE_CONFIG_INVALID
+
+
+def test_writer_draft_cannot_enrol_lesson_into_trial(tmp_path):
+    """Defect class: AC-01 writer self-enrolment via draft top-level or inputs keys."""
+    draft = make_draft(steps=[{"id": "s1", "blocks": [{"kind": "prose", "text": "hello", "explains": ["W-1"]}]}])
+    draft["a1_trial"] = True
+    assert CODE_DRAFT_FORBIDDEN in (refuse_draft_trial_keys(draft) or "")
+
+    draft2 = make_draft(steps=[{"id": "s1", "blocks": [{"kind": "prose", "text": "hello", "explains": ["W-1"]}]}])
+    draft2["inputs"]["a1_trial_sha256"] = "a" * 64
+    assert CODE_DRAFT_FORBIDDEN in (refuse_draft_trial_keys(draft2) or "")
+
+
+def test_plan_validate_reports_a1_trial_config_invalid_on_malformed_settings(tmp_path):
+    """Defect class: malformed a1_trial.yaml silently ignored by plan validator instead of failing closed."""
+    plan = mechanical_plan()
+    pack = mechanical_pack()
+    words = mechanical_words()
+    world = write_world(tmp_path, plan, pack, words)
+    bad = _default_trial_doc(level="a2")
+    _write_trial_yaml(tmp_path, bad)
+    report = plan_validate.validate_plan(LEVEL, SLUG, plan_path=world.plan_path)
+    assert any(f.code == validate_codes.A1_TRIAL_CONFIG_INVALID for f in report.failures)
+
+
+def test_a1_trial_hash_pinned_in_lesson_slice_and_stale_on_edit(tmp_path):
+    """Defect class: AC-01 trial settings edit fails to stale recorded lesson slice/manifest."""
+    slug = "sounds-letters-and-hello"
+    plans_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    ev_dir = tmp_path / "curriculum/l2-uk-en/evidence/a1"
+    state_dir = ev_dir / "_state" / slug
+    plans_dir.mkdir(parents=True)
+    state_dir.mkdir(parents=True)
+
+    w1 = make_word_record(1, "слово", gloss_en="word")
+    words_doc = make_words_store(words=[w1])
+    pack_doc = make_pack()
+    step = {
+        "id": "s1",
+        "kind": "teach",
+        "teach": "Teach",
+        "introduces": {"letters": [], "grammar": [], "vocabulary": ["W-1"]},
+        "uses": {"grammar": [], "vocabulary": []},
+        "evidence": [],
+        "practice": [],
+    }
+    lesson = make_plan_lesson(1, [step], core_words=[w1])
+    plan_doc = make_plan(module=slug, lessons=[lesson])
+    (plans_dir / f"{slug}.yaml").write_text(yaml.safe_dump(plan_doc, sort_keys=False), encoding="utf-8")
+    lock.write(ev_dir / f"{slug}.yaml", lock.yaml_bytes(pack_doc))
+    lock.write(ev_dir / "_words.yaml", lock.yaml_bytes(words_doc))
+    llock = lesson_lock.compute_lesson_lock(
+        "a1", slug, plan_dict=plan_doc, pack_dict=pack_doc, words_dict=words_doc, repo_root=tmp_path
+    )
+    lock_path = state_dir / "lessons.lock.yaml"
+    lock_path.write_bytes(lock.yaml_bytes(llock))
+
+    # Non-trial (no a1_trial.yaml): slice has NO a1_trial key.
+    non_trial_slice = manifest.project_lesson_slice(tmp_path, "a1", slug, 1, lock_path)
+    assert "a1_trial" not in non_trial_slice
+
+    # Install a1_trial.yaml: slice pins exact a1_trial sha256.
+    cfg_path = _write_trial_yaml(tmp_path, _default_trial_doc())
+    expected_sha = hashlib.sha256(cfg_path.read_bytes()).hexdigest()
+    trial_slice = manifest.project_lesson_slice(tmp_path, "a1", slug, 1, lock_path)
+    assert trial_slice["a1_trial"]["sha256"] == expected_sha
+    assert trial_slice["a1_trial"]["path"] == SETTINGS_RELATIVE_PATH.as_posix()
+
+    # Write slice file and build minimal schema-2 manifest doc to verify _slice_changes detects drift.
+    slice_bytes = lock.yaml_bytes(trial_slice)
+    slice_sha = hashlib.sha256(slice_bytes).hexdigest()
+    slice_file = manifest.lesson_slice_path(state_dir, 1, slice_sha)
+    slice_file.write_bytes(slice_bytes)
+    doc = {
+        "kind": "lesson",
+        "manifest_schema": 2,
+        "level": "a1",
+        "slug": slug,
+        "lesson": 1,
+        "inputs": {"slice": {"path": slice_file.relative_to(tmp_path).as_posix(), "sha256": slice_sha}},
+    }
+    assert manifest._slice_changes(doc, tmp_path) == []
+
+    # Mutate a1_trial.yaml (e.g., expire it): _slice_changes MUST report slice.a1_trial stale!
+    _write_trial_yaml(tmp_path, _default_trial_doc(expired=True))
+    changes = manifest._slice_changes(doc, tmp_path)
+    assert [c["input"] for c in changes] == ["slice.a1_trial"]
+
+
+# ---------------------------------------------------------------------------
+# AC-02 Change 1: Print from first lesson (classify.py, assemble.py, adapt.py,
+#                 review_gates.py) — pass for trial, fail for non-trial.
+# ---------------------------------------------------------------------------
+
+
+def test_change1_classify_allows_untaught_letters_only_for_trial():
+    """Defect class: classify.py refuses guided 33-letter pass on trial lesson OR leaks relaxation to non-trial."""
+    settings = parse_a1_trial_bytes(yaml.safe_dump(_default_trial_doc(), sort_keys=False).encode("utf-8"))
+    allowlist_trial = Allowlist.from_records(
+        [], letters=frozenset({"а", "м"}), label="plan a1/sounds-letters-and-hello lesson 1"
+    )
+    allowlist_other = Allowlist.from_records(
+        [], letters=frozenset({"а", "м"}), label="plan a1/sounds-letters-and-hello lesson 2"
+    )
+    unit = Unit(index=0, tab="urok", step="s1", activity=None, item=None, block=0, role="phonetics", text="Ї")
+
+    # Non-trial context: untaught letter fails LETTER_OUTSIDE_STATE.
+    res_off = classify.classify_unit(unit, allowlist_trial)
+    assert [c.final for c in res_off] == [resolver_codes.LETTER_OUTSIDE_STATE]
+
+    # Active trial context: trial lesson passes; lesson 2 (outside trial) still fails LETTER_OUTSIDE_STATE!
+    with active_trial_context(settings):
+        res_trial = classify.classify_unit(unit, allowlist_trial)
+        res_other = classify.classify_unit(unit, allowlist_other)
+    assert [c.final for c in res_trial] == [resolver_codes.LETTER_OR_SYLLABLE]
+    assert [c.final for c in res_other] == [resolver_codes.LETTER_OUTSIDE_STATE]
+    # Seeing a letter does NOT add it to taught letters.
+    assert "ї" not in allowlist_trial.letters
+
+
+def test_change1_adapt_prompt_section_switches_only_for_trial():
+    """Defect class: adapt prompt keeps untaught-letter ban for trial or mutates non-trial prompt."""
+    settings = parse_a1_trial_bytes(yaml.safe_dump(_default_trial_doc(), sort_keys=False).encode("utf-8"))
+    trial = settings.lesson_for("a1", "sounds-letters-and-hello", 1)
+    sel = AdaptSelection(
+        path=Path("curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-1.adapt.json"),
+        sha256="a" * 64,
+        blocks={"b1": SelectedBlock("b1", "x.md", 1, 2, {"step": "s1"}, "Привіт")},
+        fixes={"f1": "fix"},
+        letters=frozenset({"а"}),
+    )
+    non_trial_text = sel.prompt_section()
+    trial_text = sel.prompt_section(trial=trial)
+    assert "Print only letters already taught or introduced at that step." in non_trial_text
+    assert "A1 trial print rule (Change 1)" in trial_text
+    assert "Every printed dialogue line must carry its own matching recording." in trial_text
+
+
+def test_change1_plan_validate_relaxes_decodability_but_keeps_c21_learner_reads(tmp_path, monkeypatch):
+    """Defect class: Change 1 fails to relax C4/C10/C19 on trial OR accidentally weakens C21 learner_reads."""
+    from scripts.curriculum import pedagogy_config
+
+    monkeypatch.setattr(pedagogy_config, "_immersion_track_key", lambda track: str(track).lower().split("-")[0])
+    plan = mechanical_plan()
+    pack = mechanical_pack()
+    words = mechanical_words()
+    # Add an incidental word with untaught letter 'ж' and cite it in lesson 1 (trial target).
+    w_extra = {
+        "id": "W-299",
+        "lemma": "жаба",
+        "pos": "noun",
+        "gloss_en": "frog",
+        "forms": [{"form": "жаба", "tags": "noun:inanim:f:v_naz", "stressed": "жа\u0301ба", "stress_source": "ulif", "learner": True}],
+    }
+    words["words"].append(w_extra)
+    plan["lessons"][0]["inventory"]["vocabulary"]["incidental"].append({"evidence": "W-299", "lemma": "жаба"})
+
+    world = write_world(tmp_path, plan, pack, words)
+    # Non-trial: C4 fails INCIDENTAL_NOT_DECODABLE.
+    rep_non_trial = plan_validate.validate_plan(LEVEL, SLUG, plan_path=world.plan_path)
+    assert any(f.code == validate_codes.INCIDENTAL_NOT_DECODABLE for f in rep_non_trial.failures)
+
+    # Trial enabled for SLUG lesson 1: C4 passes, and a1_trial.yaml hash is recorded in report.inputs!
+    doc = _default_trial_doc(lessons=[{"slug": SLUG, "lesson": 1, "role": "opener"}])
+    cfg_path = _write_trial_yaml(tmp_path, doc)
+    rep_trial = plan_validate.validate_plan(LEVEL, SLUG, plan_path=world.plan_path)
+    assert not any(f.code == validate_codes.INCIDENTAL_NOT_DECODABLE for f in rep_trial.failures)
+    assert rep_trial.inputs[SETTINGS_RELATIVE_PATH.as_posix()] == hashlib.sha256(cfg_path.read_bytes()).hexdigest()
+
+    # Stop 5b: C21 learner_reads MUST STILL FAIL when it asks learner to read untaught letters!
+    pack["examples"].append(
+        {
+            "id": "EX-99",
+            "text": "жаба",
+            "translation_en": "frog",
+            "source": {"kind": "textbook", "author": "test", "file": "test", "grade": "1", "page": 1},
+            "sha256": "0" * 64,
+        }
+    )
+    plan["lessons"][0]["activities"][0]["learner_reads"] = ["EX-99"]
+    root2 = tmp_path / "c21"
+    world2 = write_world(root2, plan, pack, words)
+    _write_trial_yaml(root2, doc)
+    rep_c21 = plan_validate.validate_plan(LEVEL, SLUG, plan_path=world2.plan_path)
+    assert any(f.code == validate_codes.MODELED_PRINT_NOT_DECODABLE for f in rep_c21.failures)
+
+
+# ---------------------------------------------------------------------------
+# AC-02 Change 2: Planned words (planned.py, inventory_gate.py, runner.py)
+# ---------------------------------------------------------------------------
+
+
+def test_change2_planned_state_counts_only_use_alone_words_as_known(tmp_path):
+    """Defect class: use_with_model / recognise / incidental words leak into later lessons' planned core_ids."""
+    plans_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    ev_dir = tmp_path / "curriculum/l2-uk-en/evidence/a1"
+    plans_dir.mkdir(parents=True)
+    ev_dir.mkdir(parents=True)
+
+    w_base = make_word_record(90, "і", pos="conj", gloss_en="and")
+    w_use = make_word_record(1, "мама", gloss_en="mom")
+    w_model = make_word_record(2, "тато", gloss_en="dad")
+    w_inc = make_word_record(3, "дім", gloss_en="house")
+    words_doc = make_words_store(words=[w_base, w_use, w_model, w_inc])
+    lock.write(ev_dir / "_words.yaml", lock.yaml_bytes(words_doc))
+
+    step1 = {
+        "id": "s1",
+        "kind": "teach",
+        "teach": "Teach",
+        "introduces": {"letters": [], "grammar": [], "vocabulary": ["W-1", "W-2"]},
+        "uses": {"grammar": [], "vocabulary": []},
+        "evidence": [],
+        "practice": [],
+    }
+    l1 = make_plan_lesson(1, [step1], core_words=[w_use, w_model], incidental_words=[w_inc])
+    l2 = make_plan_lesson(2, [copy.deepcopy(step1)], core_words=[])
+    l2["steps"][0]["introduces"]["vocabulary"] = []
+    plan_doc = make_plan(module="family-test", lessons=[l1, l2])
+    # Mark W-2 as use_with_model so only W-1 is use_alone.
+    plan_doc["lessons"][0]["inventory"]["vocabulary"]["core"][1]["tier"] = "use_with_model"
+    (plans_dir / "family-test.yaml").write_text(yaml.safe_dump(plan_doc, sort_keys=False), encoding="utf-8")
+
+    base_req = tmp_path / "base.yaml"
+    base_req.write_text("words:\n  - lemma: і\n    pos: conj\n", encoding="utf-8")
+    state = planned.planned_state(
+        "a1", 1, 2, plans_dir=plans_dir, evidence_dir=ev_dir, base_request_path=base_req
+    )
+    assert "W-1" in state.core_ids
+    assert "W-2" not in state.core_ids
+    assert "W-3" not in state.core_ids
+
+
+def test_change2_check7_relaxes_recycled_and_forms_but_enforces_use_alone_and_model_order():
+    """Defect class: Change 2 fails on missing recycled/form OR allows unpractised/missing use-alone or unmodelled scored target."""
+    settings = parse_a1_trial_bytes(yaml.safe_dump(_default_trial_doc(), sort_keys=False).encode("utf-8"))
+    trial = settings.lesson_for("a1", "sounds-letters-and-hello", 1)
+
+    w1 = make_word_record(1, "слово", gloss_en="word")
+    w2 = make_word_record(2, "книга", gloss_en="book")
+    w_rec = make_word_record(3, "вода", gloss_en="water")
+    words_doc = make_words_store(words=[w1, w2, w_rec])
+    lesson = {
+        "n": 1,
+        "kind": "teach",
+        "steps": [
+            {"id": "s1", "kind": "teach", "practice": ["a1"]},
+            {"id": "s2", "kind": "teach", "practice": []},
+        ],
+        "activities": [{"id": "a1", "type": "quiz", "placement": "inline", "targets": ["W-1"]}],
+        "inventory": {
+            "vocabulary": {
+                "core": [{"evidence": "W-1", "lemma": "слово", "forms": ["noun:inanim:n:v_rod"]}],
+                "incidental": [{"evidence": "W-2", "lemma": "книга"}],
+                "recycled": ["W-3"],
+            }
+        },
+    }
+    draft = {
+        "steps": [
+            {"id": "s1", "blocks": [{"kind": "prose", "text": "слово"}, {"kind": "activity", "ref": "a1"}]},
+            {"id": "s2", "blocks": [{"kind": "prose", "text": "книга"}]},
+        ],
+        "activities": [{"id": "a1", "items": [{"target_record": "W-1"}]}],
+    }
+    allowlist = Allowlist.from_records([w1, w2, w_rec])
+    stream = SimpleNamespace(
+        failures=[],
+        lesson={"level": "a1"},
+        tokens=[
+            {"unit": {"tab": "urok", "step": "s1", "block": 0, "activity": None}, "candidates": ["W-1"], "readings": [{"forms": ["noun:inanim:n:v_naz"]}]},
+            {"unit": {"tab": "urok", "step": "s1", "block": "opt_0", "activity": "a1"}, "candidates": ["W-1"], "readings": [{"forms": ["noun:inanim:n:v_naz"]}]},
+        ],
+        open_tokens=lambda: [],
+    )
+    # Non-trial fails because recycled W-3 is absent (and v_rod form is absent).
+    non_trial_res = runner.check_7_deterministic(stream, lesson, draft, words=words_doc, allowlist=allowlist)
+    assert non_trial_res["status"] == "failed"
+    assert non_trial_res["reason"] == "recycled_record_absent"
+
+    # Trial passes: recycled W-3 absent and listed form v_rod absent are allowed; W-1 appears, is modelled before a1, and is practised!
+    trial_res = runner.check_7_deterministic(stream, lesson, draft, words=words_doc, allowlist=allowlist, trial=trial)
+    assert trial_res["status"] == "passed", trial_res
+
+    # Stop 5a: use-alone word W-1 absent -> MUST FAIL even in trial mode.
+    empty_stream = SimpleNamespace(failures=[], lesson={"level": "a1"}, tokens=[], open_tokens=lambda: [])
+    missing_core = runner.check_7_deterministic(empty_stream, lesson, draft, words=words_doc, allowlist=allowlist, trial=trial)
+    assert missing_core["status"] == "failed"
+    assert missing_core["reason"] == "core_record_absent"
+
+    # Change 2: use-alone word appears in prose only, NOT practised in any activity -> MUST FAIL.
+    unpractised_draft = copy.deepcopy(draft)
+    unpractised_draft["activities"] = [{"id": "a1", "items": [{"target_record": "W-2"}]}]
+    unpractised_lesson = copy.deepcopy(lesson)
+    unpractised_lesson["activities"][0]["targets"] = []
+    unpractised_stream = SimpleNamespace(
+        failures=[],
+        lesson={"level": "a1"},
+        tokens=[
+            {"unit": {"tab": "urok", "step": "s1", "block": 0, "activity": None}, "candidates": ["W-1"], "readings": []},
+            {"unit": {"tab": "urok", "step": "s1", "block": 0, "activity": None}, "candidates": ["W-2"], "readings": []},
+        ],
+        open_tokens=lambda: [],
+    )
+    unpractised = runner.check_7_deterministic(
+        unpractised_stream, unpractised_lesson, unpractised_draft, words=words_doc, allowlist=allowlist, trial=trial
+    )
+    assert unpractised["status"] == "failed"
+    assert unpractised["code"] == CODE_USE_ALONE_NOT_PRACTISED
+
+    # Change 2: scored activity a1 tests W-2 BEFORE W-2 is taught/modelled (W-2 only appears in s2) -> MUST FAIL.
+    bad_order_draft = copy.deepcopy(draft)
+    bad_order_draft["activities"] = [{"id": "a1", "items": [{"target_record": "W-1"}, {"target_record": "W-2"}]}]
+    bad_order_stream = SimpleNamespace(
+        failures=[],
+        lesson={"level": "a1"},
+        tokens=[
+            {"unit": {"tab": "urok", "step": "s1", "block": 0, "activity": None}, "candidates": ["W-1"], "readings": []},
+            {"unit": {"tab": "urok", "step": "s1", "block": "opt_0", "activity": "a1"}, "candidates": ["W-1"], "readings": []},
+            {"unit": {"tab": "urok", "step": "s2", "block": 0, "activity": None}, "candidates": ["W-2"], "readings": []},
+        ],
+        open_tokens=lambda: [],
+    )
+    bad_order = runner.check_7_deterministic(
+        bad_order_stream, lesson, bad_order_draft, words=words_doc, allowlist=allowlist, trial=trial
+    )
+    assert bad_order["status"] == "failed"
+    assert bad_order["code"] == CODE_UNMODELLED_SCORED_WORD
+
+    # Stop 4: word appearing without gloss_en -> MUST FAIL.
+    no_gloss_words = copy.deepcopy(words_doc)
+    no_gloss_words["words"][0]["gloss_en"] = ""
+    no_gloss = runner.check_7_deterministic(
+        stream, lesson, draft, words=no_gloss_words, allowlist=Allowlist.from_records(no_gloss_words["words"]), trial=trial
+    )
+    assert no_gloss["status"] == "failed"
+    assert no_gloss["code"] == CODE_MISSING_GLOSS
+
+
+# ---------------------------------------------------------------------------
+# AC-02 Change 3: Writer step freedom (keep Check 3, writer supplies step list)
+# ---------------------------------------------------------------------------
+
+
+def test_change3_writer_structure_passes_check3_and_locks_plan_fields():
+    """Defect class: Change 3 breaks Check 3, allows non-trial override, or permits mutating locked job/final task/sources."""
+    settings = parse_a1_trial_bytes(yaml.safe_dump(_default_trial_doc(), sort_keys=False).encode("utf-8"))
+    trial = settings.lesson_for("a1", "sounds-letters-and-hello", 1)
+    pack = make_pack(texts=[make_text_record(1, "Текст")])
+    plan_lesson = {
+        "n": 1,
+        "kind": "teach",
+        "title": "Lesson 1",
+        "job": "Greet someone in Ukrainian.",
+        "steps": [
+            {"id": "s1", "kind": "teach", "evidence": ["T-1"], "practice": ["a1"]},
+            {"id": "s2", "kind": "practice", "evidence": [], "practice": [], "task": {"context_en": "Say hello."}},
+        ],
+        "activities": [{"id": "a1", "type": "quiz", "placement": "inline", "learner_reads": ["T-1"]}],
+        "consolidation": [],
+    }
+    writer_struct = {
+        "steps": [
+            {"id": "s1", "kind": "teach", "evidence": ["T-1"], "practice": ["a1", "a_new"], "task": {"context_en": "Say hello."}},
+        ],
+        "activities": [
+            {"id": "a1", "type": "quiz", "placement": "inline"},
+            {"id": "a_new", "type": "match-up", "placement": "inline"},
+        ],
+        "consolidation": [],
+    }
+
+    # Non-trial MUST refuse writer_structure.
+    with pytest.raises(A1TrialStructureError) as exc_off:
+        apply_writer_structure(plan_lesson, writer_struct, level="a1", pack=pack, trial=None)
+    assert exc_off.value.code == CODE_WRITER_STRUCTURE_FORBIDDEN
+
+    # Trial applies cleanly: merged steps, added a_new, locked job/task/learner_reads preserved!
+    effective = apply_writer_structure(plan_lesson, writer_struct, level="a1", pack=pack, trial=trial)
+    assert [s["id"] for s in effective["steps"]] == ["s1"]
+    assert [a["id"] for a in effective["activities"]] == ["a1", "a_new"]
+    assert effective["job"] == "Greet someone in Ukrainian."
+    assert effective["activities"][0]["learner_reads"] == ["T-1"]
+
+    # Check 3 (unchanged!) passes when draft matches writer_structure and fails when draft mismatches it.
+    good_draft = {
+        "steps": [
+            {
+                "id": "s1",
+                "blocks": [
+                    {"kind": "prose", "text": "Hi", "explains": ["T-1"]},
+                    {"kind": "activity", "ref": "a1"},
+                    {"kind": "activity", "ref": "a_new"},
+                ],
+            }
+        ],
+        "activities": [{"id": "a1", "items": []}, {"id": "a_new", "pairs": []}],
+        "consolidation": {"activities": []},
+    }
+    assert runner.check_3_structure(good_draft, effective)["status"] == "passed"
+    bad_draft = copy.deepcopy(good_draft)
+    bad_draft["activities"] = [{"id": "a1", "items": []}]
+    assert runner.check_3_structure(bad_draft, effective)["status"] == "failed"
+
+    # Locked plan field (job) cannot be overridden by writer_structure.
+    with pytest.raises(A1TrialStructureError) as exc_job:
+        apply_writer_structure(plan_lesson, {**writer_struct, "job": "Different outcome"}, level="a1", pack=pack, trial=trial)
+    assert exc_job.value.code == CODE_PLAN_LOCKED_FIELD
+
+    # Final closing task cannot be dropped or altered.
+    no_task = copy.deepcopy(writer_struct)
+    no_task["steps"][0].pop("task")
+    with pytest.raises(A1TrialStructureError) as exc_task:
+        apply_writer_structure(plan_lesson, no_task, level="a1", pack=pack, trial=trial)
+    assert exc_task.value.code == CODE_FINAL_TASK_MODIFIED
+
+    # Stop 4: broken source link in writer_structure MUST FAIL.
+    bad_ref = copy.deepcopy(writer_struct)
+    bad_ref["steps"][0]["evidence"] = ["EX-999"]
+    with pytest.raises(A1TrialStructureError) as exc_ref:
+        apply_writer_structure(plan_lesson, bad_ref, level="a1", pack=pack, trial=trial)
+    assert exc_ref.value.code == CODE_BROKEN_SOURCE_LINK
+
+    # Change 3: a writer-made-up example can never be shown as a quotation (schema & pack ref check refuse it).
+    from scripts.build.fresh.draft_schema import validate_draft
+
+    made_up_quote = make_draft(steps=[{"id": "s1", "blocks": [{"kind": "quote", "ref": "T-1"}]}])
+    made_up_quote["steps"][0]["blocks"][0]["text"] = "Made-up text"
+    assert validate_draft(made_up_quote, "a1", activity_types={})
+    unknown_quote_ref = copy.deepcopy(good_draft)
+    unknown_quote_ref["steps"][0]["blocks"].insert(0, {"kind": "quote", "ref": "T-999"})
+    assert runner.check_3_structure(unknown_quote_ref, effective)["status"] == "failed"
+
+
+# ---------------------------------------------------------------------------
+# AC-02 Change 4: Reviewer prompt switches line 44/45 ONLY for trial lessons
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("template_name", ["lesson-review.md.j2", "lesson-rereview.md.j2"])
+def test_change4_review_prompts_allow_order_load_rejection_only_for_trial(template_name):
+    """Defect class: Change 4 fails to lift step-order ban for trial OR alters non-trial review prompt bytes."""
+    env = review_render.ImmutableSandboxedEnvironment(
+        loader=review_render.DictLoader({name: (review_render.PROMPTS_DIR / name).read_text(encoding="utf-8") for name in (template_name,)}),
+        undefined=review_render.StrictUndefined,
+    )
+    # Render just the first 50 lines via full template with minimal context keys using slice helper.
+    src = (review_render.PROMPTS_DIR / template_name).read_text(encoding="utf-8")
+    snippet = "\n".join(src.splitlines()[:50])
+    mini_env = review_render.ImmutableSandboxedEnvironment(
+        loader=review_render.DictLoader({"t": snippet}),
+        undefined=review_render.StrictUndefined,
+    )
+    base_ctx = {
+        "manifest": {"level": "a1", "slug": "sounds-letters-and-hello", "lesson": 1, "lesson_kind": "teach", "recap": False},
+        "manifest_sha256": "0" * 64,
+        "previous_attempt_id": "att-1",
+    }
+    non_trial_out = mini_env.get_template("t").render(**base_ctx, a1_trial_review=False)
+    default_out = mini_env.get_template("t").render(**base_ctx)
+    trial_out = mini_env.get_template("t").render(**base_ctx, a1_trial_review=True)
+
+    assert non_trial_out == default_out
+    assert "May not demand a different step order or inventory of the lesson" in non_trial_out
+    assert "A1 trial rule (Change 4)" not in non_trial_out
+
+    assert "A1 trial rule (Change 4): You may reject step order, load, or choice of material." in trial_out
+    assert "Preference alone does not block." in trial_out
+    assert "May not demand a different step order or inventory of the lesson" not in trial_out
+
+
+# ---------------------------------------------------------------------------
+# AC-03 & AC-04: All five stops + writer-added activity answer leak across tabs
+# ---------------------------------------------------------------------------
+
+
+def test_stop1_unrecorded_dialogue_line_refused_in_check5():
+    """Defect class: Stop 1 — trial lesson allows printed dialogue line without its own matching recording."""
+    settings = parse_a1_trial_bytes(yaml.safe_dump(_default_trial_doc(), sort_keys=False).encode("utf-8"))
+    trial = settings.lesson_for("a1", "sounds-letters-and-hello", 1)
+    w1 = make_word_record(1, "привіт", gloss_en="hi")
+    words = make_words_store(words=[w1])
+    pack = make_pack()
+    step = {"id": "s1", "kind": "teach", "teach": "T", "introduces": {"letters": [], "grammar": [], "vocabulary": ["W-1"]}, "uses": {"grammar": [], "vocabulary": []}, "evidence": ["W-1"], "practice": []}
+    lesson = make_plan_lesson(1, [step], core_words=[w1])
+    lesson["dialogue"] = {
+        "step": "s1",
+        "situation": "Greeting",
+        "setting": "Cafe",
+        "register": "informal",
+        "target_grammar": "Greeting phrase",
+        "evidence": [],
+        "speakers": [{"name": "Оксана", "role": "friend", "gender": "f", "evidence": "W-1"}],
+    }
+    plan = make_plan(module="sounds-letters-and-hello", lessons=[lesson])
+    draft = make_draft(
+        steps=[{"id": "s1", "blocks": [{"kind": "dialogue"}]}],
+        dialogue={"lines": [{"speaker": "Оксана", "text": "Привіт!"}], "translation_en": ["Hi!"]},
+    )
+
+    res = assemble.check_5_assembly(draft, plan, pack, words, "a1", "sounds-letters-and-hello", 1, trial=trial)
+    assert res.passed is False
+    assert res.code == CODE_DIALOGUE_LINE_UNRECORDED
+
+
+def test_stop2_and_ac04_answer_leak_covers_writer_added_activity_and_all_tabs():
+    """Defect class: Stop 2 / AC-04 — writer-added activity unlisted in plan or answer printed on another tab escapes leak check."""
+    dictation_jsx = (
+        "<Observe client:load "
+        'examples={JSON.parse(\'["молоко"]\')} '
+        'practice={JSON.parse(\'[{"guided":false,"audio":{"url":"https://example.com/a.mp3"}}]\')} '
+        "/>"
+    )
+    # Answer 'молоко' printed on Tab 1 (Урок) while dictation is on Tab 2 (Вправи), and activity 'a_added' is NOT in lesson['activities'].
+    mdx = (
+        "---\ntitle: Lesson 1\ndescription: Test\njob: Test\n---\n"
+        "<Tabs>\n"
+        '<TabItem label="Урок — Lesson">\n\n'
+        "Here is молоко in plain view.\n\n"
+        "</TabItem>\n"
+        '<TabItem label="Вправи — Activities">\n\n'
+        f"{dictation_jsx}\n\n"
+        "</TabItem>\n"
+        "</Tabs>\n"
+    )
+    lesson_without_added = {"activities": []}
+
+    # Non-trial defaults (all_tabs=False, include_unlisted=False): misses unlisted activity.
+    assert listening.printed_listening_target(mdx, lesson_without_added, {"a_added": [dictation_jsx]}) is None
+
+    # Trial mode (all_tabs=True, include_unlisted=True): catches writer-added activity leaking across tabs!
+    leak = listening.printed_listening_target(
+        mdx,
+        lesson_without_added,
+        {"a_added": [dictation_jsx]},
+        all_tabs=True,
+        include_unlisted=True,
+    )
+    assert leak is not None
+    assert leak.activity == "a_added"
+    assert leak.target == "молоко"
+    assert leak.code == listening.LISTENING_TARGET_PRINTED
+
+
+def test_stop2_unaided_reading_refuses_playable_audio_or_translation_before_first_try():
+    """Defect class: Stop 2 — unaided reading task exposes recording or English translation before first try."""
+    quiz_with_audio = (
+        "<Quiz client:load "
+        'questions={JSON.parse(\'[{"question":"Read","host":{"kind":"audio","url":"https://example.com/a.mp3"},'
+        '"options":[{"text":"мама","correct":true}]}]\')} />'
+    )
+    quiz_with_translation = (
+        "<Quiz client:load "
+        'questions={JSON.parse(\'[{"question":"Read","translation_en":"mom",'
+        '"options":[{"text":"мама","correct":true}]}]\')} />'
+    )
+    for jsx in (quiz_with_audio, quiz_with_translation):
+        mdx = f'---\ntitle: L1\ndescription: D\njob: J\n---\n<Tabs><TabItem label="Урок">\n{jsx}\n</TabItem></Tabs>\n'
+        lesson = {"activities": [{"id": "a1", "type": "quiz", "learner_reads": ["EX-1"]}]}
+        leak = listening.printed_listening_target(mdx, lesson, {"a1": [jsx]}, all_tabs=True, include_unlisted=True)
+        assert leak is not None
+        assert leak.code == listening.READING_ANSWER_EXPOSED
+
+
+def test_stop3_refuses_half_or_more_unscored_activities():
+    """Defect class: Stop 3 — trial lesson passes with >=50% unscored activities."""
+    # 1 scored + 1 unscored (50% unscored) -> REFUSED.
+    ok_half, reason_half = check_scored_activity_share(
+        {"kind": "teach", "activities": [{"id": "a1", "type": "observe"}, {"id": "a2", "type": "quiz"}]}
+    )
+    assert not ok_half
+    assert CODE_TOO_MANY_UNSCORED in (reason_half or "")
+
+    # 1 scored + 2 unscored (67% unscored) -> REFUSED.
+    ok_more, _ = check_scored_activity_share(
+        {
+            "kind": "teach",
+            "activities": [{"id": "a1", "type": "observe"}, {"id": "a2", "type": "letter-grid"}, {"id": "a3", "type": "quiz"}],
+        }
+    )
+    assert not ok_more
+
+    # 2 scored + 1 unscored (33% unscored) -> PASSES.
+    ok_pass, reason_pass = check_scored_activity_share(
+        {
+            "kind": "teach",
+            "activities": [{"id": "a1", "type": "observe"}, {"id": "a2", "type": "quiz"}, {"id": "a3", "type": "match-up"}],
+        }
+    )
+    assert ok_pass is True
+    assert reason_pass is None
+
+    # about lessons have 0 activities by contract -> PASSES.
+    assert check_scored_activity_share({"kind": "about", "activities": []}) == (True, None)
+
+
+def test_stop5b_unaided_reading_untaught_letters_refused_in_trial_assemble():
+    """Defect class: Stop 5b — trial Change 1 relaxation lets untaught letters slip into an unaided reading task."""
+    lesson = {
+        "steps": [{"id": "s1", "kind": "teach", "practice": ["a1"]}],
+        "activities": [{"id": "a1", "type": "quiz", "placement": "inline", "learner_reads": ["EX-1"]}],
+    }
+    draft = {"activities": [{"id": "a1", "items": [{"kind": "vocabulary"}]}]}
+    pack = {"examples": [{"id": "EX-1", "text": "жаба"}]}
+    res = assemble._trial_unaided_reading_check(
+        draft, lesson, pack, {"a1": []}, cumulative={"а", "м"}, by_step={"s1": {"а", "м"}}
+    )
+    assert res is not None
+    assert res.passed is False
+    assert res.code == CODE_UNAIDED_READING_UNTAUGHT_LETTER
+
+
+def test_stop4_and_change2_inventory_gate_refuses_unglossed_non_use_alone_word(tmp_path):
+    """Defect class: Stop 4 / Change 2 — non-use-alone word appears in prose without gloss or gloss_en."""
+    plans_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    ev_dir = tmp_path / "curriculum/l2-uk-en/evidence/a1"
+    plans_dir.mkdir(parents=True)
+    ev_dir.mkdir(parents=True)
+
+    w_base = make_word_record(90, "і", pos="conj", gloss_en="and")
+    w1 = make_word_record(1, "мама", gloss_en="mom")
+    w2 = make_word_record(2, "тато", gloss_en="dad")
+    words_doc = make_words_store(words=[w_base, w1, w2])
+    lock.write(ev_dir / "_words.yaml", lock.yaml_bytes(words_doc))
+    step = {
+        "id": "s1",
+        "kind": "teach",
+        "teach": "Teach",
+        "introduces": {"letters": [], "grammar": [], "vocabulary": ["W-1"]},
+        "uses": {"grammar": [], "vocabulary": []},
+        "evidence": [],
+        "practice": [],
+    }
+    lesson = make_plan_lesson(1, [step], core_words=[w1], incidental_words=[w2])
+    plan_doc = make_plan(module="sounds-letters-and-hello", lessons=[lesson])
+    (plans_dir / "sounds-letters-and-hello.yaml").write_text(yaml.safe_dump(plan_doc, sort_keys=False), encoding="utf-8")
+
+    exp_doc = SimpleNamespace(sha256="1" * 64, units=())
+    base_req = tmp_path / "base.yaml"
+    base_req.write_text("words:\n  - lemma: і\n    pos: conj\n", encoding="utf-8")
+    settings = parse_a1_trial_bytes(yaml.safe_dump(_default_trial_doc(), sort_keys=False).encode("utf-8"))
+    trial = settings.lesson_for("a1", "sounds-letters-and-hello", 1)
+
+    stream = SimpleNamespace(
+        inputs={"expanded_sha256": "1" * 64},
+        tokens=[
+            {
+                "unit": {"tab": "urok", "step": "s1", "block": 0, "activity": None, "role": "prose"},
+                "token": "мама",
+                "sentence": "мама",
+                "class": "resolved",
+                "surface": "sentence_token",
+                "selected": {"record": "W-1", "forms": ["noun:anim:f:v_naz"], "stressed": "ма\u0301ма"},
+            },
+            {
+                "unit": {"tab": "urok", "step": "s1", "block": 0, "activity": None, "role": "prose"},
+                "token": "тато",
+                "sentence": "тато",
+                "class": "resolved",
+                "surface": "sentence_token",
+                "selected": {"record": "W-2", "forms": ["noun:anim:m:v_naz"], "stressed": "та\u0301то"},
+            },
+        ],
+    )
+    rep_unglossed = inventory_gate.check_lesson(
+        "a1",
+        "sounds-letters-and-hello",
+        1,
+        stream,
+        plans_dir=plans_dir,
+        evidence_dir=ev_dir,
+        expanded=exp_doc,
+        base_request_path=base_req,
+        trial=trial,
+    )
+    assert any(f.code == CODE_WORD_UNGLOSSED for f in rep_unglossed.failures), rep_unglossed.failures
+
+    # Adding an inline gloss_ref for W-2 in s1 makes it pass!
+    stream_glossed = copy.deepcopy(stream)
+    stream_glossed.tokens.append(
+        {
+            "unit": {"tab": "urok", "step": "s1", "block": 0, "activity": None, "role": "gloss_ref"},
+            "token": "W-2",
+            "sentence": "W-2",
+            "class": "resolved",
+            "surface": resolver_codes.GLOSS_REF,
+            "selected": {"record": "W-2", "forms": [], "stressed": None},
+        }
+    )
+    rep_glossed = inventory_gate.check_lesson(
+        "a1",
+        "sounds-letters-and-hello",
+        1,
+        stream_glossed,
+        plans_dir=plans_dir,
+        evidence_dir=ev_dir,
+        expanded=exp_doc,
+        base_request_path=base_req,
+        trial=trial,
+    )
+    assert rep_glossed.ok, rep_glossed.failures
+
+
+# ---------------------------------------------------------------------------
+# AC-05: Non-trial prompt is byte-identical; trial prompt passes Check 0
+# ---------------------------------------------------------------------------
+
+
+def test_ac05_writer_prompt_non_trial_unchanged_and_trial_passes_check0(tmp_path):
+    """Defect class: trial template block alters non-trial prompt bytes or fails check_rendered_prompt."""
+    settings = parse_a1_trial_bytes(yaml.safe_dump(_default_trial_doc(), sort_keys=False).encode("utf-8"))
+    trial = settings.lesson_for("a1", "sounds-letters-and-hello", 1)
+
+    w1 = make_word_record(1, "слово", gloss_en="word")
+    step = {
+        "id": "s1",
+        "kind": "teach",
+        "teach": "Teach",
+        "introduces": {"letters": [], "grammar": [], "vocabulary": ["W-1"]},
+        "uses": {"grammar": [], "vocabulary": []},
+        "evidence": [],
+        "practice": [],
+    }
+    lesson = make_plan_lesson(1, [step], core_words=[w1])
+    lesson["slug"] = "sounds-letters-and-hello"
+    card_path = tmp_path / "a1.md"
+    card_path.write_text("Style card body.\n", encoding="utf-8")
+    l_state = planned.PlannedState(
+        level="a1",
+        position=1,
+        lesson_n=1,
+        base_ids=[],
+        core_ids={},
+        grammar_ids={},
+        letters={},
+        name_ids={},
+        cumulative_core_count=0,
+    )
+    imm = {
+        "band_key": "a1-0",
+        "advisory_uk_share": (15, 25),
+        "permitted_languages": {"prose": ["en"], "dialogue_line": ["uk"]},
+    }
+    cited = {"W-1": w1}
+
+    p_none = prompt.render_lesson_prompt(
+        lesson, cited, l_state, imm, level="a1", slug="sounds-letters-and-hello", lesson_n=1, style_card_path=card_path
+    )
+    p_trial = prompt.render_lesson_prompt(
+        lesson,
+        cited,
+        l_state,
+        imm,
+        level="a1",
+        slug="sounds-letters-and-hello",
+        lesson_n=1,
+        style_card_path=card_path,
+        trial=trial,
+    )
+    assert "A1 Trial Rules" not in p_none
+    assert f"A1 Trial Rules (Settings SHA-256: `{trial.sha256}`)" in p_trial
+
+    # Both non-trial and trial prompts MUST pass Check 0 cleanly (no unauthorized lesson numbers like 'lesson 8'!).
+    c0_none = prompt.check_rendered_prompt(p_none, lesson, card_path, learner_state=l_state)
+    c0_trial = prompt.check_rendered_prompt(p_trial, lesson, card_path, learner_state=l_state)
+    assert c0_none.passed, c0_none.errors
+    assert c0_trial.passed, c0_trial.errors
+
+
+def test_stop4_unknown_word_and_pending_stress_still_fail_in_trial():
+    """Defect class: Stop 4 — trial mode weakens unknown-word (LEMMA_OUTSIDE_STATE) or unverified-stress (PENDING_STRESS) stops."""
+    settings = parse_a1_trial_bytes(yaml.safe_dump(_default_trial_doc(), sort_keys=False).encode("utf-8"))
+    trial = settings.lesson_for("a1", "sounds-letters-and-hello", 1)
+    lesson = {"n": 1, "kind": "teach", "steps": [{"id": "s1", "kind": "teach", "practice": []}], "activities": [], "inventory": {"vocabulary": {"core": [], "incidental": [], "recycled": []}}}
+
+    stream_unknown = SimpleNamespace(
+        failures=[{"code": resolver_codes.LEMMA_OUTSIDE_STATE, "message": "unknown lemma", "token": "хтозна", "unit": {"step": "s1"}}],
+        tokens=[],
+        open_tokens=lambda: [],
+    )
+    res_unknown = runner.check_7_deterministic(stream_unknown, lesson, trial=trial)
+    assert res_unknown["status"] == "failed"
+    assert res_unknown["code"] == resolver_codes.LEMMA_OUTSIDE_STATE
+
+    stream_pending = SimpleNamespace(
+        failures=[{"code": resolver_codes.PENDING_STRESS, "message": "pending stress", "token": "слово", "unit": {"step": "s1"}}],
+        tokens=[],
+        open_tokens=lambda: [],
+    )
+    res_pending = runner.check_7_deterministic(stream_pending, lesson, trial=trial)
+    assert res_pending["status"] == "failed"
+    assert res_pending["code"] == resolver_codes.PENDING_STRESS
+
+
+def test_change4_review_context_enforces_change3_change4_coupling(tmp_path):
+    """Defect class: review prompt renderer accepts a tampered slice with Change 3 enabled and Change 4 disabled."""
+    slice_doc = {
+        "lesson_slice": 1,
+        "level": "a1",
+        "slug": "sounds-letters-and-hello",
+        "lesson": 1,
+        "plan": {"path": "p.yaml", "module": {}, "index": 0, "has_next": False, "entry": {"n": 1}},
+        "pack": {"path": "pk.yaml", "lock": "pk.yaml.lock", "records": {}},
+        "words": {"path": "w.yaml", "lock": "w.yaml.lock", "records": {}},
+        "lessons_lock": {"path": "l.yaml", "entry": {}},
+        "a1_trial": {
+            "path": SETTINGS_RELATIVE_PATH.as_posix(),
+            "sha256": "a" * 64,
+            "changes": {
+                "print_with_support": True,
+                "planned_word_tiers": True,
+                "writer_step_freedom": True,
+                "reviewer_judges_structure": False,
+            },
+        },
+    }
+    slice_path = tmp_path / "slice.yaml"
+    slice_bytes = lock.yaml_bytes(slice_doc)
+    slice_path.write_bytes(slice_bytes)
+    manifest_doc = {
+        "manifest_schema": 2,
+        "kind": "lesson",
+        "level": "a1",
+        "slug": "sounds-letters-and-hello",
+        "lesson": 1,
+        "inputs": {"slice": {"path": "slice.yaml", "sha256": hashlib.sha256(slice_bytes).hexdigest()}},
+    }
+    reader = review_render.ManifestReader(manifest_doc, tmp_path)
+    with pytest.raises(review_render.RenderError, match="a1_trial_change3_requires_change4"):
+        review_render._lesson_context(reader, manifest_doc)
+
+
+def test_ac05_non_trial_lesson_validate_plan_unchanged_with_a1_trial_installed(tmp_path, monkeypatch):
+    """Defect class: AC-05 — installing a1_trial.yaml alters validation outcome or inputs of a non-trial A1 lesson."""
+    from scripts.curriculum import pedagogy_config
+
+    monkeypatch.setattr(pedagogy_config, "_immersion_track_key", lambda track: str(track).lower().split("-")[0])
+    plan = mechanical_plan()
+    pack = mechanical_pack()
+    words = mechanical_words()
+    world = write_world(tmp_path, plan, pack, words)
+
+    before = plan_validate.validate_plan(LEVEL, SLUG, plan_path=world.plan_path).to_json()
+    # Install committed-shape a1_trial.yaml naming sounds-letters-and-hello & my-family (NOT SLUG!).
+    _write_trial_yaml(tmp_path, _default_trial_doc())
+    after = plan_validate.validate_plan(LEVEL, SLUG, plan_path=world.plan_path).to_json()
+
+    assert after == before
+    assert SETTINGS_RELATIVE_PATH.as_posix() not in after["inputs"]

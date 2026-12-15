@@ -353,7 +353,9 @@ def _step_introduces(step: dict) -> dict[str, list]:
     return {key: list(introduces.get(key) or []) for key in ("letters", "grammar", "vocabulary")}
 
 
-def _check_inventory_and_order(report: Report, plan: dict) -> None:
+def _check_inventory_and_order(
+    report: Report, plan: dict, *, trial_lessons: dict[int, object] | None = None
+) -> None:
     """Inventory equals declared introductions; the single-plan part of rule 4 (§2a)."""
     for lesson in plan["lessons"]:
         n = lesson["n"]
@@ -442,6 +444,8 @@ def _check_inventory_and_order(report: Report, plan: dict) -> None:
                     lesson=n,
                     step=step_id,
                 )
+        trial = (trial_lessons or {}).get(n)
+        relax_recycled = bool(trial is not None and getattr(trial, "planned_word_tiers", False))
         for item in recycled:
             if item in lesson_introduced_words:
                 _fail(
@@ -450,7 +454,7 @@ def _check_inventory_and_order(report: Report, plan: dict) -> None:
                     f"recycled id {item} is introduced by this same lesson (§2a)",
                     lesson=n,
                 )
-            if item not in {used for _, used in used_words}:
+            if not relax_recycled and item not in {used for _, used in used_words}:
                 _fail(
                     report,
                     codes.RECYCLED_NOT_USED,
@@ -465,6 +469,7 @@ def _check_activities(
     allowlist: set[str] | None,
     *,
     legacy_overlap_digest: str | None = None,
+    trial_lessons: dict[int, object] | None = None,
 ) -> None:
     """Rule 6 and the r9 error_refs/paradigm checks."""
     for lesson in plan["lessons"]:
@@ -569,16 +574,28 @@ def _check_activities(
         referenced: list[tuple[str, str | None]] = []
         consolidation = list(lesson.get("consolidation") or [])
         consolidation_ids = set(consolidation)
+        trial = (trial_lessons or {}).get(n)
+        step_freedom = bool(trial is not None and getattr(trial, "writer_step_freedom", False))
         for step in lesson["steps"]:
             step_practice = list(step.get("practice") or [])
             if step["kind"] == "teach" and not step_practice:
-                _fail(
-                    report,
-                    codes.TEACH_STEP_WITHOUT_PRACTICE,
-                    "a teach step lists at least one practice activity (rule 6)",
-                    lesson=n,
-                    step=step["id"],
-                )
+                if step_freedom:
+                    report.notes.append(
+                        Outcome(
+                            codes.TEACH_STEP_WITHOUT_PRACTICE,
+                            "a teach step lists no practice activity (advisory under A1 trial Change 3)",
+                            n,
+                            step["id"],
+                        )
+                    )
+                else:
+                    _fail(
+                        report,
+                        codes.TEACH_STEP_WITHOUT_PRACTICE,
+                        "a teach step lists at least one practice activity (rule 6)",
+                        lesson=n,
+                        step=step["id"],
+                    )
             referenced += [(activity_id, step["id"]) for activity_id in step_practice]
             seen_overlap: set[str] = set()
             for activity_id in step_practice:
@@ -1245,6 +1262,7 @@ def _input_files(context: dict) -> set[Path]:
         context.get("activity_schema_path"),
         context.get("placement_table_path") or REPO_ROOT / PLACEMENT_TABLE_REL,
         context.get("choice_constraints_path"),
+        context.get("a1_trial_path"),
         arc_path,
         registry_path_for(plan_path),
         scope_sidecar_path(plan_path, plan_path.stem),
@@ -1356,6 +1374,20 @@ def _validate_plan_run(
 
     report.not_checked.append(title_quantities_outcome(plan))
     root = evidence_root(plan_path)
+    tree_root = root.parent.parent
+    trial_lessons: dict[int, object] = {}
+    if level == "a1":
+        from scripts.build.fresh.a1_trial import SETTINGS_RELATIVE_PATH, A1TrialConfigError, load_a1_trial
+
+        try:
+            trial_settings = load_a1_trial(tree_root)
+        except A1TrialConfigError as trial_err:
+            _fail(report, codes.A1_TRIAL_CONFIG_INVALID, str(trial_err))
+            return report
+        if trial_settings is not None:
+            trial_lessons = dict(trial_settings.lessons_for_module(level, slug))
+            if trial_lessons:
+                context["a1_trial_path"] = tree_root / SETTINGS_RELATIVE_PATH
     words_path = words_path or root / f"evidence/{level}/_words.yaml"
     context["words_path"] = words_path
 
@@ -1423,7 +1455,7 @@ def _validate_plan_run(
 
     _check_lesson_shape(report, plan)
     _check_overview_en(report, plan, provisional=provisional_pack, strict=strict)
-    _check_inventory_and_order(report, plan)
+    _check_inventory_and_order(report, plan, trial_lessons=trial_lessons)
     _check_cyrillic(report, plan)
     context["activity_schema_path"] = activity_schema_path or REPO_ROOT / f"schemas/activities-{level}.schema.json"
     allowlist = _activity_allowlist(report, level, activity_schema_path)
@@ -1433,7 +1465,9 @@ def _validate_plan_run(
         if not provisional_pack and plan_digest == _LEGACY_OVERLAP_PROMOTED_PINS.get((level, slug))
         else None
     )
-    _check_activities(report, plan, allowlist, legacy_overlap_digest=legacy_overlap_digest)
+    _check_activities(
+        report, plan, allowlist, legacy_overlap_digest=legacy_overlap_digest, trial_lessons=trial_lessons
+    )
     context["placement_table_path"] = placement_table_path
     _check_workbook_presence(report, plan)
     _check_activity_placement(report, plan, level, allowlist, placement_table_path)
@@ -1511,6 +1545,7 @@ def _validate_plan_run(
             strict=strict,
             vesum_declared_unavailable=vesum_declared_unavailable,
             repo_root=evidence_root(plan_path).parents[1],
+            trial_lessons=trial_lessons,
         )
     registry_path = registry_path_for(plan_path)
     registry_failures: list[Outcome] = []

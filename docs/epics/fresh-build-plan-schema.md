@@ -680,7 +680,7 @@ lessons.)
 
 1. **Steps are fixed structure.** Which steps exist, their order, their evidence and their practice
    activities are binding and machine-checked; the wording inside a step is the writer's. An awkward
-   step order is fixed in the plan, not improvised around.
+   step order is fixed in the plan, not improvised around. *(A1 trial exception, `#13905` comment `7750386518` / `#13966`: only for A1 lessons explicitly named in `scripts/build/fresh/a1_trial.yaml` until `a1-lesson-8-review`, the trial writer may supply the step/activity list Check 3 validates against while locking `job`, closing `task`, and `inventory`, paired with Change 4 review judgement; all other lessons keep fixed plan steps unchanged.)*
 2. **Shared word store per level.** `curriculum/l2-uk-en/evidence/<level>/_words.yaml` (+ `.lock`)
    holds one record per lemma sense for the whole level, with where it is first introduced. Module
    packs keep texts, exercises, examples, errors, videos and standard lines, and reference words by

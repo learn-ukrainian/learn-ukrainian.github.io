@@ -239,13 +239,17 @@ def planned_state(
             # - For pos == position: lessons 1..lesson_n-1
             is_prior_vocab = (pos < position) or (pos == position and l_n < lesson_n)
             if is_prior_vocab:
-                # Core vocabulary (rule 1: ids only; rule 2: incidental never enters)
+                # Core vocabulary (rule 1: ids only; rule 2: incidental and non-use-alone tiers never enter)
+                from scripts.build.fresh.a1_trial import is_use_alone_word
+
                 vocab = inv.get("vocabulary") or {}
                 for item in vocab.get("core", []):
                     if not isinstance(item, dict):
                         continue
                     wid = item.get("evidence")
                     _validate_id(wid, f"position {pos} lesson {l_n} core vocabulary")
+                    if not is_use_alone_word(item, group="core"):
+                        continue
                     if wid not in core_ids:
                         core_ids[str(wid)] = {"position": pos, "lesson": l_n}
 
