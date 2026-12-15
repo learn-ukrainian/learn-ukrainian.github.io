@@ -2,6 +2,7 @@
 
 import { execFileSync } from 'node:child_process';
 import {
+  chmodSync,
   existsSync,
   mkdtempSync,
   mkdirSync,
@@ -535,5 +536,111 @@ export default defineConfig({
     expect(() =>
       assertPreviewReadyToServe({ siteRoot: siteDir, outDir: `./${TRAIL_POST_PREVIEW_OUT_DIR}` }),
     ).not.toThrow();
+  });
+
+  test('single-handle file checks refuse unreadable entries and non-regular files without TOCTOU races (defect class: trail_post_toctou_unreadable_or_non_regular_file)', () => {
+    const siteDir = makeTempDir('lu-tp00-toctou-');
+    const distDir = join(siteDir, 'dist');
+    mkdirSync(distDir, { recursive: true });
+    writeFileSync(join(distDir, 'index.html'), '<!doctype html><title>Public</title>');
+
+    // 1. Broken symlink (unreadable entry) is refused.
+    const brokenLink = join(distDir, 'broken.html');
+    symlinkSync(join(distDir, 'does-not-exist.html'), brokenLink);
+    expect(() =>
+      assertNoTrailPostPreviewArtifact({ siteRoot: siteDir, distDir: './dist', env: { LU_TRAIL_POST: 'off' } }),
+    ).toThrow(/unreadable entry broken\.html/);
+    rmSync(brokenLink, { force: true });
+
+    // 2. Unreadable regular file (chmod 000) is refused (when not running as root).
+    if (typeof process.getuid === 'function' && process.getuid() !== 0) {
+      const secretHtml = join(distDir, 'locked.html');
+      writeFileSync(secretHtml, '<!doctype html><title>Locked</title>');
+      chmodSync(secretHtml, 0o000);
+      try {
+        expect(() =>
+          assertNoTrailPostPreviewArtifact({ siteRoot: siteDir, distDir: './dist', env: { LU_TRAIL_POST: 'off' } }),
+        ).toThrow(/unreadable entry locked\.html/);
+      } finally {
+        chmodSync(secretHtml, 0o600);
+        rmSync(secretHtml, { force: true });
+      }
+    }
+
+    // 3. Non-regular file (FIFO) in dist/ is refused without blocking, and handle is closed.
+    const fifoPath = join(distDir, 'pipe.html');
+    execFileSync('mkfifo', [fifoPath]);
+    expect(() =>
+      assertNoTrailPostPreviewArtifact({ siteRoot: siteDir, distDir: './dist', env: { LU_TRAIL_POST: 'off' } }),
+    ).toThrow(/entry pipe\.html is not a regular file/);
+    rmSync(fifoPath, { force: true });
+
+    // 4. Directory symlink cycle still terminates safely and scans regular files once.
+    const subDir = join(distDir, 'sub');
+    mkdirSync(subDir, { recursive: true });
+    writeFileSync(join(subDir, 'page.html'), '<!doctype html><title>Sub</title>');
+    symlinkSync(distDir, join(subDir, 'loop'));
+    expect(
+      assertNoTrailPostPreviewArtifact({ siteRoot: siteDir, distDir: './dist', env: { LU_TRAIL_POST: 'off' } }),
+    ).toEqual({
+      filesScanned: 2,
+      htmlScanned: 2,
+    });
+    rmSync(subDir, { recursive: true, force: true });
+
+    // 5. Preview marker as directory or FIFO is refused as non-regular file; unreadable marker is refused.
+    const previewOut = join(siteDir, TRAIL_POST_PREVIEW_OUT_DIR);
+    mkdirSync(previewOut, { recursive: true });
+    const markerPath = join(previewOut, TRAIL_POST_MARKER_FILENAME);
+    mkdirSync(markerPath);
+    expect(() =>
+      assertPreviewReadyToServe({ siteRoot: siteDir, outDir: `./${TRAIL_POST_PREVIEW_OUT_DIR}` }),
+    ).toThrow(/is not a regular file/);
+    rmSync(markerPath, { recursive: true, force: true });
+
+    execFileSync('mkfifo', [markerPath]);
+    expect(() =>
+      assertPreviewReadyToServe({ siteRoot: siteDir, outDir: `./${TRAIL_POST_PREVIEW_OUT_DIR}` }),
+    ).toThrow(/is not a regular file/);
+    rmSync(markerPath, { force: true });
+
+    if (typeof process.getuid === 'function' && process.getuid() !== 0) {
+      writeFileSync(markerPath, '{"mode":"preview","commit":"abc"}\n');
+      chmodSync(markerPath, 0o000);
+      try {
+        expect(() =>
+          assertPreviewReadyToServe({ siteRoot: siteDir, outDir: `./${TRAIL_POST_PREVIEW_OUT_DIR}` }),
+        ).toThrow(/is unreadable/);
+      } finally {
+        chmodSync(markerPath, 0o600);
+        rmSync(markerPath, { force: true });
+      }
+    }
+
+    // 6. finalizeTrailPostPreviewBuild updates UTF-8 HTML through a single handle and refuses a FIFO HTML entry.
+    const utf8Html = join(previewOut, 'uk.html');
+    writeFileSync(utf8Html, '<!doctype html><html><head><title>Привіт</title></head><body>Урок</body></html>', 'utf8');
+    const summary = finalizeTrailPostPreviewBuild({
+      siteRoot: siteDir,
+      outDir: `./${TRAIL_POST_PREVIEW_OUT_DIR}`,
+      env: { GITHUB_SHA: '0123456789abcdef0123456789abcdef01234567' },
+    });
+    expect(summary.htmlChecked).toBe(1);
+    expect(summary.htmlUpdated).toBe(1);
+    const updated = readFileSync(utf8Html, 'utf8');
+    expect(updated).toContain('<meta name="robots" content="noindex, nofollow">');
+    expect(updated).toContain('Привіт');
+    expect(updated).toContain('Урок');
+
+    const badHtmlFifo = join(previewOut, 'fifo.html');
+    execFileSync('mkfifo', [badHtmlFifo]);
+    expect(() =>
+      finalizeTrailPostPreviewBuild({
+        siteRoot: siteDir,
+        outDir: `./${TRAIL_POST_PREVIEW_OUT_DIR}`,
+        env: { GITHUB_SHA: '0123456789abcdef0123456789abcdef01234567' },
+      }),
+    ).toThrow(/is not a regular file/);
+    rmSync(badHtmlFifo, { force: true });
   });
 });

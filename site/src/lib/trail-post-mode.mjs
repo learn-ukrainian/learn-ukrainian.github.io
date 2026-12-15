@@ -9,7 +9,7 @@
  *
  * Importing this module has no side effects.
  */
-import { lstatSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { closeSync, constants as fsConstants, fstatSync, lstatSync, openSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 export const TRAIL_POST_ENV = 'LU_TRAIL_POST';
@@ -146,19 +146,19 @@ export function assertNoTrailPostPreviewArtifact({ siteRoot, distDir, env = proc
     throw new TrailPostModeError(`Pages artifact directory is not a real directory: ${distPath}`);
   }
 
+  const openReadFlags = fsConstants.O_RDONLY | (fsConstants.O_NONBLOCK ?? 0);
+
   /** @type {Set<string>} */
   const visitedDirs = new Set();
-  /** @type {Array<{ dir: string, relPrefix: string }>} */
-  const pending = [{ dir: distPath, relPrefix: '' }];
+  /** @type {Array<{ dir: string, relPrefix: string, key: string }>} */
+  const pending = [{ dir: distPath, relPrefix: '', key: `${distStat.dev}:${distStat.ino}` }];
   let filesScanned = 0;
   let htmlScanned = 0;
 
   while (pending.length > 0) {
-    const current = /** @type {{ dir: string, relPrefix: string }} */ (pending.pop());
-    const realDirStat = statSync(current.dir);
-    const key = `${realDirStat.dev}:${realDirStat.ino}`;
-    if (visitedDirs.has(key)) continue;
-    visitedDirs.add(key);
+    const current = /** @type {{ dir: string, relPrefix: string, key: string }} */ (pending.pop());
+    if (visitedDirs.has(current.key)) continue;
+    visitedDirs.add(current.key);
 
     for (const entry of readdirSync(current.dir, { withFileTypes: true })) {
       const rel = current.relPrefix ? `${current.relPrefix}/${entry.name}` : entry.name;
@@ -170,40 +170,63 @@ export function assertNoTrailPostPreviewArtifact({ siteRoot, distDir, env = proc
         );
       }
 
-      /** @type {import('node:fs').Stats} */
-      let entryStat;
+      /** @type {number} */
+      let fd;
       try {
-        entryStat = statSync(fullPath);
+        fd = openSync(fullPath, openReadFlags);
       } catch (error) {
         throw new TrailPostModeError(
           `Refused Pages artifact: unreadable entry ${rel} (${error instanceof Error ? error.message : String(error)})`,
         );
       }
 
-      if (entryStat.isDirectory()) {
-        pending.push({ dir: fullPath, relPrefix: rel });
-        continue;
-      }
-
-      if (!entryStat.isFile()) {
-        continue;
-      }
-
-      filesScanned += 1;
-      const lower = entry.name.toLowerCase();
-      if (lower.endsWith('.html') || lower.endsWith('.htm')) {
-        htmlScanned += 1;
-        const html = readFileSync(fullPath, 'utf8');
-        if (html.includes(TRAIL_POST_NOTICE_ATTR)) {
+      try {
+        /** @type {import('node:fs').Stats} */
+        let entryStat;
+        try {
+          entryStat = fstatSync(fd);
+        } catch (error) {
           throw new TrailPostModeError(
-            `Refused Pages artifact: Trail Post preview marker attribute (${TRAIL_POST_NOTICE_ATTR}) found in ${rel}`,
+            `Refused Pages artifact: unreadable entry ${rel} (${error instanceof Error ? error.message : String(error)})`,
           );
         }
-        if (html.includes(TRAIL_POST_NOTICE_TEXT)) {
+
+        if (entryStat.isDirectory()) {
+          pending.push({ dir: fullPath, relPrefix: rel, key: `${entryStat.dev}:${entryStat.ino}` });
+          continue;
+        }
+
+        if (!entryStat.isFile()) {
           throw new TrailPostModeError(
-            `Refused Pages artifact: Trail Post preview notice ("${TRAIL_POST_NOTICE_TEXT}") found in ${rel}`,
+            `Refused Pages artifact: entry ${rel} is not a regular file.`,
           );
         }
+
+        filesScanned += 1;
+        const lower = entry.name.toLowerCase();
+        if (lower.endsWith('.html') || lower.endsWith('.htm')) {
+          htmlScanned += 1;
+          let html;
+          try {
+            html = readFileSync(fd, 'utf8');
+          } catch (error) {
+            throw new TrailPostModeError(
+              `Refused Pages artifact: unreadable entry ${rel} (${error instanceof Error ? error.message : String(error)})`,
+            );
+          }
+          if (html.includes(TRAIL_POST_NOTICE_ATTR)) {
+            throw new TrailPostModeError(
+              `Refused Pages artifact: Trail Post preview marker attribute (${TRAIL_POST_NOTICE_ATTR}) found in ${rel}`,
+            );
+          }
+          if (html.includes(TRAIL_POST_NOTICE_TEXT)) {
+            throw new TrailPostModeError(
+              `Refused Pages artifact: Trail Post preview notice ("${TRAIL_POST_NOTICE_TEXT}") found in ${rel}`,
+            );
+          }
+        }
+      } finally {
+        closeSync(fd);
       }
     }
   }

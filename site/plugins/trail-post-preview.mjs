@@ -20,13 +20,18 @@
  */
 import { execFileSync } from 'node:child_process';
 import {
-  existsSync,
+  closeSync,
+  constants as fsConstants,
+  fstatSync,
+  ftruncateSync,
   lstatSync,
   mkdirSync,
+  openSync,
   readFileSync,
   readdirSync,
   rmSync,
   writeFileSync,
+  writeSync,
 } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import {
@@ -73,11 +78,16 @@ export function discoverTrailPostReplacements(siteRoot) {
   /** @type {Map<string, string>} */
   const replacements = new Map();
 
-  if (!existsSync(replaceRoot)) {
-    return replacements;
+  /** @type {import('node:fs').Stats} */
+  let rootStat;
+  try {
+    rootStat = lstatSync(replaceRoot);
+  } catch (error) {
+    if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT') {
+      return replacements;
+    }
+    throw error;
   }
-
-  const rootStat = lstatSync(replaceRoot);
   if (rootStat.isSymbolicLink() || !rootStat.isDirectory()) {
     throw new TrailPostModeError(
       `Trail Post mirror directory ${TRAIL_POST_REPLACE_DIR} must be a real directory.`,
@@ -121,7 +131,16 @@ export function discoverTrailPostReplacements(siteRoot) {
           `Trail Post mirror target must map to src/ outside src/trail-post/: ${TRAIL_POST_REPLACE_DIR}/${relPosix}`,
         );
       }
-      if (!existsSync(originalAbs) || !lstatSync(originalAbs).isFile()) {
+      /** @type {import('node:fs').Stats | null} */
+      let originalStat = null;
+      try {
+        originalStat = lstatSync(originalAbs);
+      } catch (error) {
+        if (!(error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT')) {
+          throw error;
+        }
+      }
+      if (!originalStat || !originalStat.isFile()) {
         throw new TrailPostModeError(
           `Trail Post mirror file "${TRAIL_POST_REPLACE_DIR}/${relPosix}" has no existing original at "src/${relPosix}".`,
         );
@@ -366,6 +385,10 @@ export function finalizeTrailPostPreviewBuild({ siteRoot, outDir, env = process.
 
   let htmlChecked = 0;
   let htmlUpdated = 0;
+  const openHtmlFlags =
+    fsConstants.O_RDWR |
+    (fsConstants.O_NOFOLLOW ?? 0) |
+    (fsConstants.O_NONBLOCK ?? 0);
   /** @type {string[]} */
   const stack = [target];
   while (stack.length > 0) {
@@ -374,13 +397,37 @@ export function finalizeTrailPostPreviewBuild({ siteRoot, outDir, env = process.
       const fullPath = join(dir, entry.name);
       if (entry.isDirectory()) {
         stack.push(fullPath);
-      } else if (entry.isFile() && /\.(?:html|htm)$/i.test(entry.name)) {
-        htmlChecked += 1;
-        const original = readFileSync(fullPath, 'utf8');
-        const { html, modified } = ensureNoindexMeta(original);
-        if (modified) {
-          writeFileSync(fullPath, html, 'utf8');
-          htmlUpdated += 1;
+      } else if (!entry.isSymbolicLink() && /\.(?:html|htm)$/i.test(entry.name)) {
+        /** @type {number} */
+        let fd;
+        try {
+          fd = openSync(fullPath, openHtmlFlags);
+        } catch (error) {
+          throw new TrailPostModeError(
+            `Trail Post preview HTML file ${fullPath} is unreadable: ${error instanceof Error ? error.message : String(error)}`,
+          );
+        }
+        try {
+          const stat = fstatSync(fd);
+          if (!stat.isFile()) {
+            throw new TrailPostModeError(
+              `Trail Post preview HTML entry ${fullPath} is not a regular file.`,
+            );
+          }
+          htmlChecked += 1;
+          const original = readFileSync(fd, 'utf8');
+          const { html, modified } = ensureNoindexMeta(original);
+          if (modified) {
+            const payload = Buffer.from(html, 'utf8');
+            ftruncateSync(fd, 0);
+            let offset = 0;
+            while (offset < payload.length) {
+              offset += writeSync(fd, payload, offset, payload.length - offset, offset);
+            }
+            htmlUpdated += 1;
+          }
+        } finally {
+          closeSync(fd);
         }
       }
     }
@@ -406,15 +453,40 @@ export function finalizeTrailPostPreviewBuild({ siteRoot, outDir, env = process.
 export function assertPreviewReadyToServe({ siteRoot, outDir }) {
   const target = assertIsolatedPreviewOutDir(siteRoot, outDir);
   const markerPath = join(target, TRAIL_POST_MARKER_FILENAME);
-  if (!existsSync(markerPath)) {
+  const openReadFlags = fsConstants.O_RDONLY | (fsConstants.O_NONBLOCK ?? 0);
+  /** @type {number} */
+  let fd;
+  try {
+    fd = openSync(markerPath, openReadFlags);
+  } catch (error) {
+    if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT') {
+      throw new TrailPostModeError(
+        `Trail Post preview output is missing ${TRAIL_POST_MARKER_FILENAME} in ${target}; run "npm run build:trail-post" first.`,
+      );
+    }
     throw new TrailPostModeError(
-      `Trail Post preview output is missing ${TRAIL_POST_MARKER_FILENAME} in ${target}; run "npm run build:trail-post" first.`,
+      `Trail Post preview marker ${markerPath} is unreadable: ${error instanceof Error ? error.message : String(error)}`,
     );
   }
+
+  /** @type {string} */
+  let rawMarker;
+  try {
+    const markerStat = fstatSync(fd);
+    if (!markerStat.isFile()) {
+      throw new TrailPostModeError(
+        `Trail Post preview marker ${markerPath} is not a regular file.`,
+      );
+    }
+    rawMarker = readFileSync(fd, 'utf8');
+  } finally {
+    closeSync(fd);
+  }
+
   /** @type {unknown} */
   let parsed;
   try {
-    parsed = JSON.parse(readFileSync(markerPath, 'utf8'));
+    parsed = JSON.parse(rawMarker);
   } catch (error) {
     throw new TrailPostModeError(
       `Trail Post preview marker ${markerPath} is not valid JSON: ${error instanceof Error ? error.message : String(error)}`,

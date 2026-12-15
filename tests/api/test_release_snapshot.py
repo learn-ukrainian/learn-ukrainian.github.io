@@ -27,16 +27,20 @@ pytestmark = pytest.mark.reads_content
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 VENV_PYTHON = project_python()
+# Hang guard for the full-repo shared clone in real_release_live_checkout;
+# kept just under pytest's 120s per-test timeout so slow CI runners finish
+# while a genuinely wedged clone still fails before the test timeout.
+_REAL_RELEASE_CLONE_TIMEOUT_S = 110
 
 
-def _run_git(repo_root: Path, *args: str) -> str:
+def _run_git(repo_root: Path, *args: str, timeout: float = 30) -> str:
     result = subprocess.run(
         ["git", "-C", str(repo_root), *args],
         capture_output=True,
         check=True,
         env=sanitized_git_env(),
         text=True,
-        timeout=30,
+        timeout=timeout,
     )
     return result.stdout.strip()
 
@@ -149,7 +153,15 @@ def real_release_live_checkout(tmp_path: Path) -> tuple[Path, str]:
     """
     sha = _release_test_sha(PROJECT_ROOT)
     repo_root = tmp_path / "live"
-    _run_git(tmp_path, "clone", "--shared", "--no-checkout", str(PROJECT_ROOT), str(repo_root))
+    _run_git(
+        tmp_path,
+        "clone",
+        "--shared",
+        "--no-checkout",
+        str(PROJECT_ROOT),
+        str(repo_root),
+        timeout=_REAL_RELEASE_CLONE_TIMEOUT_S,
+    )
     _run_git(
         repo_root,
         "checkout",
