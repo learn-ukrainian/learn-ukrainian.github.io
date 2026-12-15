@@ -165,7 +165,7 @@ export const TRAIL_POST_STRINGS = defineTrailPostStrings({
   },
   clear: {
     key: 'clear',
-    uk: 'Очистити',
+    uk: 'Видалити',
     en: 'Clear',
     where: 'progress:dialog',
   },
@@ -225,7 +225,7 @@ export const TRAIL_POST_STRINGS = defineTrailPostStrings({
   },
   saveNotice: {
     key: 'saveNotice',
-    uk: 'Цей браузер запам’ятає ваш урок і місце в ньому. На спільному комп’ютері це можуть побачити інші люди. Ви можете очистити це будь-коли.',
+    uk: 'Цей браузер запам’ятає ваш урок і місце в ньому. На спільному комп’ютері це можуть побачити інші люди. Ви можете видалити ці дані будь-коли.',
     en: 'This browser will remember your lesson and your place in it. On a shared computer, other people can see this. You can clear it at any time.',
     where: 'progress:notice',
   },
@@ -249,13 +249,13 @@ export const TRAIL_POST_STRINGS = defineTrailPostStrings({
   },
   clearPlace: {
     key: 'clearPlace',
-    uk: 'Очистити моє місце',
+    uk: 'Видалити збережене місце',
     en: 'Clear my place',
     where: 'progress:controls',
   },
   clearPlaceQuestion: {
     key: 'clearPlaceQuestion',
-    uk: 'Очистити ваше збережене місце в цьому браузері?',
+    uk: 'Видалити ваше збережене місце з цього браузера?',
     en: 'Clear your saved place in this browser?',
     where: 'progress:dialog',
   },
@@ -267,7 +267,7 @@ export const TRAIL_POST_STRINGS = defineTrailPostStrings({
   },
   clearPlaceDone: {
     key: 'clearPlaceDone',
-    uk: 'Ваше збережене місце очищено.',
+    uk: 'Ваше збережене місце видалено.',
     en: 'Your saved place has been cleared.',
     where: 'progress:status',
   },
