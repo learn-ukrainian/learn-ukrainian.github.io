@@ -1,5 +1,8 @@
 """Regression checks for the GitHub Pages deployment workflow."""
 
+import os
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -256,3 +259,128 @@ def test_preview_pin_changes_keep_manual_deployment_semantics() -> None:
     assert decide_auto_deploy([pin]).reason == "content_drift"
     assert decide_auto_deploy(["scripts/deploy/prepare_word_card_preview.py"]).reason == "unknown_path"
     assert decide_auto_deploy([".github/workflows/deploy-pages.yml"]).reason == "unknown_path"
+
+
+def test_deploy_pages_pins_trail_post_off_for_push_and_manual_paths() -> None:
+    """TP-00 (#13903) defect class: trail_post_preview_unpinned_or_unguarded_in_pages_workflow."""
+    workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    # Both push (main) and workflow_dispatch inherit workflow-level env.
+    assert workflow[True]["push"]["branches"] == ["main"]
+    assert "workflow_dispatch" in workflow[True]
+    assert workflow["env"]["LU_TRAIL_POST"] == "off"
+
+    steps = workflow["jobs"]["build"]["steps"]
+    by_name = {step.get("name"): step for step in steps}
+
+    build_site = by_name["Build Site"]
+    assert build_site["env"]["LU_TRAIL_POST"] == "off"
+
+    refuse_preview = by_name["Refuse Trail Post preview artifacts"]
+    assert "if" not in refuse_preview
+    assert "continue-on-error" not in refuse_preview
+    assert "${{" not in refuse_preview["run"]
+
+    audit = by_name["Audit hidden Pages outputs (deployment marker only)"]
+    upload = by_name["Upload artifact"]
+    refuse_index = steps.index(refuse_preview)
+    for writer in (
+        "Build Site",
+        "Emit immutable deployment marker",
+        "Vendor Atlas runtime tree",
+        "Check published-site size (fail-closed)",
+    ):
+        assert steps.index(by_name[writer]) < refuse_index
+    assert refuse_index < steps.index(audit) < steps.index(upload)
+
+    for name in (".env", ".env.local", ".env.production", ".env.production.local", ".env.example"):
+        env_file = REPO_ROOT / "site" / name
+        if env_file.is_file():
+            assert "LU_TRAIL_POST" not in env_file.read_text(encoding="utf-8")
+
+
+def _prepare_site_fixture(tmp_path: Path) -> tuple[Path, Path]:
+    """Create a task-owned site fixture carrying the real trail-post-mode module and a stub npm."""
+    site = tmp_path / "site"
+    lib_dir = site / "src" / "lib"
+    lib_dir.mkdir(parents=True)
+    shutil.copy2(REPO_ROOT / "site" / "src" / "lib" / "trail-post-mode.mjs", lib_dir / "trail-post-mode.mjs")
+
+    stub_bin = tmp_path / "bin"
+    stub_bin.mkdir()
+    npm_stub = stub_bin / "npm"
+    npm_stub.write_text("#!/usr/bin/env bash\necho 'UNEXPECTED_NPM_RUN' >&2\nexit 99\n", encoding="utf-8")
+    npm_stub.chmod(0o755)
+    return site, stub_bin
+
+
+def _run_workflow_step(script: str, *, cwd: Path, env: dict[str, str]) -> subprocess.CompletedProcess[str]:
+    bash = shutil.which("bash")
+    assert bash is not None
+    return subprocess.run(
+        [bash, "-euo", "pipefail", "-c", script],
+        cwd=cwd,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+
+
+def test_deploy_pages_refuses_injected_preview_leftover_dir_and_preview_upload(tmp_path: Path) -> None:
+    """TP-00 (#13903) defect class: pages_workflow_fails_to_refuse_preview_env_dir_or_artifact."""
+    workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    steps = workflow["jobs"]["build"]["steps"]
+    by_name = {step.get("name"): step for step in steps}
+    build_run = by_name["Build Site"]["run"]
+    refuse_run = by_name["Refuse Trail Post preview artifacts"]["run"]
+
+    site, stub_bin = _prepare_site_fixture(tmp_path)
+    base_env = {"PATH": f"{stub_bin}:{os.environ.get('PATH', '')}"}
+
+    # 1. Injected LU_TRAIL_POST=preview (or unset / unknown) must fail before npm run build.
+    for injected in ("preview", "release", ""):
+        env = {**base_env, "LU_TRAIL_POST": injected}
+        result = _run_workflow_step(build_run, cwd=site, env=env)
+        assert result.returncode != 0, f"Build Site should refuse LU_TRAIL_POST={injected!r}"
+        assert "UNEXPECTED_NPM_RUN" not in result.stderr
+
+    # 2. Leftover preview output or cache directory must fail before npm run build AND before upload.
+    (site / "dist").mkdir()
+    (site / "dist" / "index.html").write_text("<!doctype html><title>Public</title>", encoding="utf-8")
+    for leftover in ("dist-trail-post", ".astro-trail-post"):
+        leftover_path = site / leftover
+        leftover_path.mkdir()
+        build_res = _run_workflow_step(build_run, cwd=site, env={**base_env, "LU_TRAIL_POST": "off"})
+        assert build_res.returncode != 0, f"Build Site should refuse leftover {leftover}"
+        assert "UNEXPECTED_NPM_RUN" not in build_res.stderr
+
+        upload_res = _run_workflow_step(refuse_run, cwd=site, env={**base_env, "LU_TRAIL_POST": "off"})
+        assert upload_res.returncode != 0, f"Refuse step should reject leftover {leftover}"
+        leftover_path.rmdir()
+
+    # 3. Attempted preview upload (preview marker or preview notice in site/dist) must fail.
+    marker = site / "dist" / "trail-post-preview.json"
+    marker.write_text('{"mode":"preview","commit":"abc"}\n', encoding="utf-8")
+    marker_res = _run_workflow_step(refuse_run, cwd=site, env={**base_env, "LU_TRAIL_POST": "off"})
+    assert marker_res.returncode != 0
+    assert "preview marker" in marker_res.stderr
+    marker.unlink()
+
+    notice_page = site / "dist" / "preview-notice.html"
+    notice_page.write_text("<!doctype html><div>Private preview</div>", encoding="utf-8")
+    notice_res = _run_workflow_step(refuse_run, cwd=site, env={**base_env, "LU_TRAIL_POST": "off"})
+    assert notice_res.returncode != 0
+    assert "preview notice" in notice_res.stderr
+    notice_page.unlink()
+
+    attr_page = site / "dist" / "preview-attr.html"
+    attr_page.write_text('<!doctype html><div data-trail-post-preview="notice">x</div>', encoding="utf-8")
+    attr_res = _run_workflow_step(refuse_run, cwd=site, env={**base_env, "LU_TRAIL_POST": "off"})
+    assert attr_res.returncode != 0
+    assert "data-trail-post-preview" in attr_res.stderr
+    attr_page.unlink()
+
+    # 4. Clean off artifact passes the pre-upload guard.
+    clean_res = _run_workflow_step(refuse_run, cwd=site, env={**base_env, "LU_TRAIL_POST": "off"})
+    assert clean_res.returncode == 0, clean_res.stderr

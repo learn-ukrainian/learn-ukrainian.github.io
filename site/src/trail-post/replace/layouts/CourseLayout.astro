@@ -1,0 +1,30 @@
+---
+import type { ComponentProps } from 'astro/types';
+import BaseCourseLayout from '../../../layouts/CourseLayout.astro';
+import { TRAIL_POST_NOTICE_TEXT } from '../../../lib/trail-post-mode.mjs';
+
+type Props = ComponentProps<typeof BaseCourseLayout>;
+const props = Astro.props;
+---
+
+<BaseCourseLayout {...props}>
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+    <slot name="head" />
+  </Fragment>
+  <div class="tp-preview-notice" role="status" data-trail-post-preview="notice">
+    {TRAIL_POST_NOTICE_TEXT}
+  </div>
+  <slot />
+</BaseCourseLayout>
+
+<style>
+  .tp-preview-notice {
+    margin: 0 0 1rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+</style>
