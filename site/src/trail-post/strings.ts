@@ -193,6 +193,12 @@ export const TRAIL_POST_STRINGS = defineTrailPostStrings({
     en: 'This lesson isn’t ready yet.',
     where: 'lesson:state',
   },
+  exerciseNeedsScript: {
+    key: 'exerciseNeedsScript',
+    uk: 'Для цієї вправи потрібен JavaScript.',
+    en: 'This exercise needs JavaScript.',
+    where: 'lesson:state',
+  },
   navPractice: {
     key: 'navPractice',
     uk: 'Практика',

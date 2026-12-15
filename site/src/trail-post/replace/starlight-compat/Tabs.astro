@@ -1,0 +1,165 @@
+---
+import '../../reader/reader.css';
+import {
+  parseA1LessonRoute,
+  resolveA1UiCue,
+  TrailPostBandError,
+  type TrailPostUiCue,
+} from '../../reader/a1-band';
+import { getLessonOrderForRoute } from '../../reader/lesson-meta';
+import { enhancePanelSlotHtml } from '../../reader/tabs-model';
+import { TRAIL_POST_STRINGS } from '../../strings';
+
+interface TabsProps {
+  syncKey?: string;
+}
+
+const { syncKey = 'tabs' } = Astro.props as TabsProps;
+
+const a1Route = parseA1LessonRoute(Astro.url.pathname);
+let isA1Lesson = false;
+let lessonOrder: number | undefined;
+let bandKey: string | undefined;
+let uiCue: TrailPostUiCue = 'uk';
+
+if (a1Route) {
+  isA1Lesson = true;
+  lessonOrder = await getLessonOrderForRoute(a1Route.routeId);
+  if (lessonOrder === undefined) {
+    throw new TrailPostBandError(
+      `Missing sidebar.order position for A1 lesson route "${a1Route.routeId}".`,
+    );
+  }
+  const resolved = resolveA1UiCue(lessonOrder);
+  uiCue = resolved.cue;
+  bandKey = resolved.bandKey;
+}
+
+const rawSlotHtml = await Astro.slots.render('default');
+const { html: enhancedPanelsHtml, panels } = enhancePanelSlotHtml(rawSlotHtml, { uiCue });
+
+const tablistAriaLabel =
+  uiCue === 'paired'
+    ? `${TRAIL_POST_STRINGS.lesson.uk} (${TRAIL_POST_STRINGS.lesson.en})`
+    : TRAIL_POST_STRINGS.lesson.uk;
+---
+
+<div
+  class="lu-tabs tp-reader"
+  data-sync-key={syncKey}
+  data-tp-reader={isA1Lesson ? 'a1' : 'other'}
+  data-tp-ui-cue={uiCue}
+  data-tp-lesson-order={lessonOrder !== undefined ? String(lessonOrder) : undefined}
+  data-tp-band={bandKey}
+>
+  <noscript>
+    <style>
+      .tp-reader .tp-tabs {
+        display: none !important;
+      }
+    </style>
+    <nav class="tp-noscript-toc" aria-label={tablistAriaLabel}>
+      {panels.map((panel) => (
+        <a href={`#${panel.id}`}>
+          <span lang="uk">{panel.spec.uk}</span>
+          {uiCue === 'paired' && panel.spec.en && (
+            <small class="tp-en-cue" lang="en">{panel.spec.en}</small>
+          )}
+        </a>
+      ))}
+    </nav>
+  </noscript>
+
+  <div class="tp-tabs" role="tablist" aria-label={tablistAriaLabel}>
+    {panels.map((panel) => (
+      <button
+        type="button"
+        class:list={['tp-tab-button', panel.index === 0 && 'is-active']}
+        role="tab"
+        id={panel.tabId}
+        aria-controls={panel.id}
+        aria-selected={panel.index === 0 ? 'true' : 'false'}
+        tabindex={panel.index === 0 ? '0' : '-1'}
+        data-tp-tab-index={String(panel.index)}
+        data-tp-tab={panel.spec.slot === 'custom' ? panel.spec.semanticSlug : panel.spec.slot}
+      >
+        <span lang="uk">{panel.spec.uk}</span>
+        {uiCue === 'paired' && panel.spec.en && (
+          <small class="tp-en-cue" lang="en">{panel.spec.en}</small>
+        )}
+      </button>
+    ))}
+  </div>
+
+  <div class="lu-tab-panels tp-tab-panels" set:html={enhancedPanelsHtml} />
+</div>
+
+<script is:inline>
+  (() => {
+    window.__learnUkrainianHashTabSyncInstalled = true;
+    const rawHash = window.location.hash || '';
+    const stripped = rawHash.startsWith('#') ? rawHash.slice(1) : rawHash;
+    let decoded = '';
+    if (stripped) {
+      try {
+        decoded = decodeURIComponent(stripped).trim();
+      } catch {
+        decoded = '';
+      }
+    }
+    const lower = decoded.toLowerCase();
+
+    document.querySelectorAll('.tp-reader').forEach((root) => {
+      if (root.dataset.tpBooted === 'true') return;
+      root.dataset.tpBooted = 'true';
+      root.dataset.tpInitialHash = rawHash;
+
+      const panels = Array.from(root.querySelectorAll(':scope > .tp-tab-panels > [role="tabpanel"]'));
+      const tabs = Array.from(root.querySelectorAll('[role="tablist"] [role="tab"]'));
+      if (panels.length === 0) return;
+
+      let initialIdx = 0;
+      if (decoded) {
+        const direct = document.getElementById(decoded);
+        if (direct) {
+          const directPanel = panels.indexOf(direct);
+          if (directPanel >= 0) {
+            initialIdx = directPanel;
+          } else {
+            const owner = panels.findIndex((p) => p.contains(direct));
+            if (owner >= 0) initialIdx = owner;
+          }
+        } else {
+          const matched = panels.findIndex((p) => {
+            if (p.id.toLowerCase() === lower) return true;
+            if ((p.dataset.tpSlug || '').toLowerCase() === lower) return true;
+            const aliases = (p.dataset.tpAliases || '').split(',');
+            return aliases.some((a) => a.trim().toLowerCase() === lower);
+          });
+          if (matched >= 0) initialIdx = matched;
+        }
+      }
+
+      panels.forEach((panel, idx) => {
+        const active = idx === initialIdx;
+        panel.classList.toggle('is-active', active);
+        panel.hidden = !active;
+        if (active) panel.tabIndex = 0;
+        else panel.removeAttribute('tabindex');
+      });
+      tabs.forEach((tab, idx) => {
+        const active = idx === initialIdx;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.tabIndex = active ? 0 : -1;
+      });
+      root.classList.add('is-ready');
+    });
+  })();
+</script>
+
+<script>
+  import { initAllTrailPostReaders } from '../../reader/controller';
+
+  initAllTrailPostReaders();
+</script>
