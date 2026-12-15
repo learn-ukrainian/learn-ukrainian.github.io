@@ -79,22 +79,32 @@ describe('public A1 edition entry points', () => {
     expect(ladder.querySelector('a[href="/a1/"]')?.textContent).toContain('in preparation');
   });
 
-  test('course map shows the manifest-derived module count on every linked track row (from curriculum.yaml)', () => {
-    // The manifest, not the generated JSON, is the oracle: a stale stats file must fail here.
+  test('course map shows manifest-derived module counts on core rows and In preparation without counts on seminar rows', () => {
+    // The manifest, not the generated JSON, is the oracle for core ladder counts: a stale stats file must fail here.
     const manifest = yaml.load(
       readFileSync(new URL('../../../curriculum/l2-uk-en/curriculum.yaml', import.meta.url), 'utf8'),
     ) as { levels: Record<string, { modules?: string[] }> };
-    const rows = [...home.querySelectorAll('.track-inventory-grid a.track-link')];
-    const shown = new Map(rows.map((row) => [
-      row.getAttribute('href')!.replaceAll('/', ''),
-      row.querySelector('.track-meta')!.textContent!.trim(),
-    ]));
-    // #9754: the tracks whose counts were stale must be on the map, with their current counts.
-    for (const id of ['c1', 'bio', 'folk']) {
-      expect(shown.has(id), id).toBe(true);
-    }
-    for (const [id, meta] of shown) {
+    const columns = [...home.querySelectorAll('.track-inventory-grid .track-column')];
+    expect(columns).toHaveLength(2);
+    const coreRows = [...columns[0].querySelectorAll('a.track-link')];
+    for (const row of coreRows) {
+      const id = row.getAttribute('href')!.replaceAll('/', '');
+      const meta = row.querySelector('.track-meta')!.textContent!.trim();
       expect(meta, id).toMatch(new RegExp(`^${manifest.levels[id].modules!.length}\\s`));
+    }
+    const seminarRows = new Map(
+      [...columns[1].querySelectorAll('a.track-link')].map((row) => [
+        row.getAttribute('href')!.replaceAll('/', ''),
+        row.querySelector('.track-meta')!,
+      ]),
+    );
+    // #13937: folk, hist and bio keep their links and show In preparation with no stale plan module counts.
+    for (const id of ['folk', 'hist', 'bio']) {
+      const metaEl = seminarRows.get(id);
+      expect(metaEl, id).toBeDefined();
+      expect(metaEl!.querySelector('[data-loc="en"]')?.textContent).toBe(CHROME_STRINGS.en['status.inPreparation']);
+      expect(metaEl!.querySelector('[data-loc="uk"]')?.textContent).toBe(CHROME_STRINGS.uk['status.inPreparation']);
+      expect(metaEl!.textContent, id).not.toMatch(/\d|modules|модулів|Preview|Анонс/i);
     }
   });
 

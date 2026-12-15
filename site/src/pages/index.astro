@@ -4,15 +4,21 @@ import ChromeText from '../components/chrome/ChromeText.astro';
 import type { ChromeKey } from '../lib/i18n/chrome';
 import curriculumStats from '../data/curriculum-stats.json';
 import { a1PrimaryEdition, a1SecondaryEdition } from '../lib/a1-entry';
+import {
+  PUBLIC_CORE_TRACK_IDS,
+  PUBLIC_SEMINAR_TRACK_IDS,
+  isPublicTrack,
+} from '../lib/public-tracks';
 
 type TrackStats = Record<string, { modules?: number } | number>;
 
 type TrackRow = {
   id: string;
   label: string;
-  titleKey: ChromeKey;
+  titleKey?: ChromeKey;
+  titleFallback?: string;
   statusKey: ChromeKey;
-  href?: string;
+  href: string;
 };
 
 const stats = curriculumStats as TrackStats;
@@ -21,49 +27,78 @@ const moduleCount = (id: string) => {
   return typeof entry === 'object' && entry ? entry.modules ?? 0 : 0;
 };
 
-// Tracks that have a generated `/{id}/` landing route — keep in sync with
-// `configuredTracks` in `[...slug].astro`. A course-map row links to its landing
-// only when its id is here, so a listed track without a landing (e.g. the lit-*
-// subgenres) stays plain text instead of linking to a 404.
-const LANDING_TRACKS = new Set([
-  'a1', 'a1-v1', 'a2', 'b1', 'b2', 'c1', 'c2',
-  'folk', 'bio', 'hist', 'istorio', 'lit', 'oes', 'ruth',
-]);
-const trackHref = (id: string) => (LANDING_TRACKS.has(id) ? `/${id}/` : undefined);
+const a1Editions = [a1PrimaryEdition, a1SecondaryEdition].filter((edition) => isPublicTrack(edition.id));
 
-const coreTracks: TrackRow[] = ([
-  { ...a1PrimaryEdition, label: 'A1' },
-  { ...a1SecondaryEdition, label: 'A1' },
-  { id: 'a2', label: 'A2', titleKey: 'home.track.preIntermediate', statusKey: 'status.released' },
-  { id: 'b1', label: 'B1', titleKey: 'home.track.intermediate', statusKey: 'status.released' },
-  { id: 'b2', label: 'B2', titleKey: 'home.track.upperIntermediate', statusKey: 'status.released' },
-  { id: 'c1', label: 'C1', titleKey: 'home.track.advanced', statusKey: 'status.available' },
-  { id: 'c2', label: 'C2', titleKey: 'home.track.mastery', statusKey: 'status.available' },
-] as TrackRow[]).map((track) => ({ ...track, href: trackHref(track.id) }));
+const CORE_TRACK_META: Record<string, { label: string; titleKey: ChromeKey; statusKey: ChromeKey }> = {
+  a2: { label: 'A2', titleKey: 'home.track.preIntermediate', statusKey: 'status.released' },
+  b1: { label: 'B1', titleKey: 'home.track.intermediate', statusKey: 'status.released' },
+  b2: { label: 'B2', titleKey: 'home.track.upperIntermediate', statusKey: 'status.released' },
+};
 
-const seminarTracks: TrackRow[] = ([
-  { id: 'folk', label: 'FOLK', titleKey: 'home.seminar.folk', statusKey: 'status.previewLive' },
-  { id: 'bio', label: 'BIO', titleKey: 'level.bio.name', statusKey: 'status.plannedSeminar' },
-  { id: 'hist', label: 'HIST', titleKey: 'home.seminar.hist', statusKey: 'status.plannedSeminar' },
-  { id: 'istorio', label: 'ISTORIO', titleKey: 'level.istorio.name', statusKey: 'status.plannedSeminar' },
-  { id: 'lit', label: 'LIT', titleKey: 'home.seminar.lit', statusKey: 'status.plannedSeminar' },
-  { id: 'lit-essay', label: 'LIT-ESSAY', titleKey: 'home.seminar.litEssay', statusKey: 'status.plannedSeminar' },
-  { id: 'lit-hist-fic', label: 'LIT-HIST-FIC', titleKey: 'home.seminar.litHistFic', statusKey: 'status.plannedSeminar' },
-  { id: 'lit-fantastika', label: 'LIT-FANTASTIKA', titleKey: 'home.seminar.litFantastika', statusKey: 'status.plannedSeminar' },
-  { id: 'lit-war', label: 'LIT-WAR', titleKey: 'home.seminar.litWar', statusKey: 'status.plannedSeminar' },
-  { id: 'lit-humor', label: 'LIT-HUMOR', titleKey: 'home.seminar.litHumor', statusKey: 'status.plannedSeminar' },
-  { id: 'lit-youth', label: 'LIT-YOUTH', titleKey: 'home.seminar.litYouth', statusKey: 'status.plannedSeminar' },
-  { id: 'lit-drama', label: 'LIT-DRAMA', titleKey: 'home.seminar.litDrama', statusKey: 'status.plannedSeminar' },
-  { id: 'oes', label: 'OES', titleKey: 'level.oes.name', statusKey: 'status.plannedSeminar' },
-  { id: 'ruth', label: 'RUTH', titleKey: 'home.seminar.ruth', statusKey: 'status.plannedSeminar' },
-] as TrackRow[])
-  .filter((track) => moduleCount(track.id) > 0)
-  .map((track) => ({ ...track, href: trackHref(track.id) }));
+const SEMINAR_TRACK_META: Record<string, { label: string; titleKey: ChromeKey; shortNameKey: ChromeKey; statusKey: ChromeKey }> = {
+  folk: { label: 'FOLK', titleKey: 'home.seminar.folk', shortNameKey: 'level.folk.name', statusKey: 'status.inPreparation' },
+  hist: { label: 'HIST', titleKey: 'home.seminar.hist', shortNameKey: 'level.hist.name', statusKey: 'status.inPreparation' },
+  bio: { label: 'BIO', titleKey: 'level.bio.name', shortNameKey: 'level.bio.name', statusKey: 'status.inPreparation' },
+};
+
+const ROADMAP_CORE_KEYS: Record<string, ChromeKey> = {
+  a1: 'home.roadmapA1',
+  a2: 'home.roadmapA2',
+  b1: 'home.roadmapB1',
+  b2: 'home.roadmapB2',
+};
+
+const coreTracks: TrackRow[] = [
+  ...a1Editions.map((edition) => ({
+    id: edition.id,
+    label: 'A1',
+    titleKey: edition.titleKey,
+    statusKey: edition.statusKey,
+    href: edition.href,
+  })),
+  ...PUBLIC_CORE_TRACK_IDS
+    .filter((id) => id !== 'a1' && id !== 'a1-v1')
+    .map((id) => {
+      const meta = CORE_TRACK_META[id];
+      return {
+        id,
+        label: meta?.label ?? id.toUpperCase(),
+        titleKey: meta?.titleKey,
+        titleFallback: id.toUpperCase(),
+        statusKey: meta?.statusKey ?? 'status.available',
+        href: `/${id}/`,
+      };
+    }),
+];
+
+const seminarTracks: (TrackRow & { shortNameKey?: ChromeKey })[] = PUBLIC_SEMINAR_TRACK_IDS
+  .map((id) => {
+    const meta = SEMINAR_TRACK_META[id];
+    return {
+      id,
+      label: meta?.label ?? id.toUpperCase(),
+      titleKey: meta?.titleKey,
+      titleFallback: id.toUpperCase(),
+      shortNameKey: meta?.shortNameKey,
+      statusKey: meta?.statusKey ?? 'status.inPreparation',
+      href: `/${id}/`,
+    };
+  });
+
+const roadmapCoreRows: { label: string; descKey: ChromeKey }[] = [
+  ...(a1Editions.length > 0 ? [{ label: 'A1', descKey: ROADMAP_CORE_KEYS.a1 }] : []),
+  ...PUBLIC_CORE_TRACK_IDS
+    .filter((id) => id !== 'a1' && id !== 'a1-v1')
+    .map((id) => ({
+      label: id.toUpperCase(),
+      descKey: ROADMAP_CORE_KEYS[id] ?? 'status.available',
+    })),
+];
 ---
 
 <CourseLayout
   title="Learn Ukrainian"
-  description="Start the available A1 Ukrainian course, continue through A2, B1, and B2, and explore C1 and C2 course maps and Word Atlas."
+  description="Start the available A1 Ukrainian course, continue through A2, B1, and B2, and explore Folklore, History, Biographies, Practice, Word Atlas, and Reading reference."
   eyebrowKey="home.eyebrow"
   subtitle="A practical English interface for learning Ukrainian."
   currentPath="/"
@@ -77,48 +112,69 @@ const seminarTracks: TrackRow[] = ([
         <ChromeText k="home.introBody" />
       </p>
       <div class="home-actions">
-        <a class="home-primary" href={a1PrimaryEdition.href}><ChromeText k="home.actionStartA1" /></a>
-        <a class="home-secondary" href={a1SecondaryEdition.href}><ChromeText k={a1SecondaryEdition.actionKey} /></a>
-        <a class="home-secondary" href="/b2/"><ChromeText k="home.actionOpenB2" /></a>
+        {a1Editions[0] && (
+          <a class="home-primary" href={a1Editions[0].href}><ChromeText k="home.actionStartA1" /></a>
+        )}
+        {a1Editions[1] && (
+          <a class="home-secondary" href={a1Editions[1].href}><ChromeText k={a1Editions[1].actionKey} /></a>
+        )}
+        {isPublicTrack('b2') && (
+          <a class="home-secondary" href="/b2/"><ChromeText k="home.actionOpenB2" /></a>
+        )}
       </div>
     </div>
     <aside class="roadmap-panel" aria-label="Roadmap">
-      <div><strong>A1</strong><span><ChromeText k="home.roadmapA1" /></span></div>
-      <div><strong>A2</strong><span><ChromeText k="home.roadmapA2" /></span></div>
-      <div><strong>B1</strong><span><ChromeText k="home.roadmapB1" /></span></div>
-      <div><strong>B2</strong><span><ChromeText k="home.roadmapB2" /></span></div>
-      <div><strong>C1</strong><span><ChromeText k="home.roadmapC1" /></span></div>
-      <div><strong>C2</strong><span><ChromeText k="home.roadmapC2" /></span></div>
+      {roadmapCoreRows.map((row) => (
+        <div><strong>{row.label}</strong><span><ChromeText k={row.descKey} /></span></div>
+      ))}
       <div><strong><ChromeText k="nav.atlas" /></strong><span><ChromeText k="home.roadmapAtlasDesc" /></span></div>
-      <div><strong><ChromeText k="home.roadmapSeminars" /></strong><span><ChromeText k="home.roadmapSeminarsNote" /></span></div>
+      {seminarTracks.length > 0 && (
+        <div>
+          <strong><ChromeText k="home.roadmapSeminars" /></strong>
+          <span>
+            {seminarTracks.map((track, index) => (
+              <>
+                {index > 0 && ' · '}
+                {track.shortNameKey ? <ChromeText k={track.shortNameKey} /> : track.label}
+              </>
+            ))}
+          </span>
+        </div>
+      )}
     </aside>
   </section>
 
   <section>
     <h2><ChromeText k="home.availableNow" /></h2>
     <div class="lu-card-grid">
-      {[a1PrimaryEdition, a1SecondaryEdition].map((edition) => (
+      {a1Editions.map((edition) => (
         <a class="lu-card" href={edition.href}>
           <span class="track-badge a1">A1</span>
           <h3><ChromeText k={edition.titleKey} /></h3>
           <p><ChromeText k={edition.descriptionKey} /></p>
         </a>
       ))}
-      <a class="lu-card" href="/a2/">
-        <span class="track-badge a2">A2</span>
-        <h3><ChromeText k="home.track.preIntermediate" /></h3>
-        <p><ChromeText k="home.cardA2Desc" /></p>
-      </a>
-      <a class="lu-card" href="/b1/">
-        <span class="track-badge b1"><ChromeText k="nav.b1" /></span>
-        <h3><ChromeText k="home.track.intermediate" /></h3>
-        <p><ChromeText k="home.cardB1Desc" /></p>
-      </a>
-      <a class="lu-card" href="/b2/">
-        <span class="track-badge b2"><ChromeText k="nav.b2" /></span>
-        <h3><ChromeText k="home.track.upperIntermediate" /></h3>
-        <p><ChromeText k="home.cardB2Desc" /></p>
-      </a>
+      {isPublicTrack('a2') && (
+        <a class="lu-card" href="/a2/">
+          <span class="track-badge a2">A2</span>
+          <h3><ChromeText k="home.track.preIntermediate" /></h3>
+          <p><ChromeText k="home.cardA2Desc" /></p>
+        </a>
+      )}
+      {isPublicTrack('b1') && (
+        <a class="lu-card" href="/b1/">
+          <span class="track-badge b1"><ChromeText k="nav.b1" /></span>
+          <h3><ChromeText k="home.track.intermediate" /></h3>
+          <p><ChromeText k="home.cardB1Desc" /></p>
+        </a>
+      )}
+      {isPublicTrack('b2') && (
+        <a class="lu-card" href="/b2/">
+          <span class="track-badge b2"><ChromeText k="nav.b2" /></span>
+          <h3><ChromeText k="home.track.upperIntermediate" /></h3>
+          <p><ChromeText k="home.cardB2Desc" /></p>
+        </a>
+      )}
       <a class="lu-card" href="/practice/">
         <span class="track-badge practice"><ChromeText k="label.practice" /></span>
         <h3><ChromeText k="nav.practice" /></h3>
@@ -151,19 +207,13 @@ const seminarTracks: TrackRow[] = ([
         <ul>
           {coreTracks.map((track) => (
             <li>
-              {track.href ? (
-                <a class="track-link" href={track.href}>
-                  <span class="track-code">{track.label}</span>
-                  <span class="track-title"><ChromeText k={track.titleKey} /></span>
-                  <span class="track-meta">{moduleCount(track.id)} <ChromeText k="stats.modules" /> · <ChromeText k={track.statusKey} /></span>
-                </a>
-              ) : (
-                <Fragment>
-                  <span class="track-code">{track.label}</span>
-                  <span class="track-title"><ChromeText k={track.titleKey} /></span>
-                  <span class="track-meta">{moduleCount(track.id)} <ChromeText k="stats.modules" /> · <ChromeText k={track.statusKey} /></span>
-                </Fragment>
-              )}
+              <a class="track-link" href={track.href}>
+                <span class="track-code">{track.label}</span>
+                <span class="track-title">
+                  {track.titleKey ? <ChromeText k={track.titleKey} /> : track.titleFallback}
+                </span>
+                <span class="track-meta">{moduleCount(track.id)} <ChromeText k="stats.modules" /> · <ChromeText k={track.statusKey} /></span>
+              </a>
             </li>
           ))}
         </ul>
@@ -173,19 +223,13 @@ const seminarTracks: TrackRow[] = ([
         <ul>
           {seminarTracks.map((track) => (
             <li>
-              {track.href ? (
-                <a class="track-link" href={track.href}>
-                  <span class="track-code">{track.label}</span>
-                  <span class="track-title"><ChromeText k={track.titleKey} /></span>
-                  <span class="track-meta">{moduleCount(track.id)} <ChromeText k="stats.modules" /> · <ChromeText k={track.statusKey} /></span>
-                </a>
-              ) : (
-                <Fragment>
-                  <span class="track-code">{track.label}</span>
-                  <span class="track-title"><ChromeText k={track.titleKey} /></span>
-                  <span class="track-meta">{moduleCount(track.id)} <ChromeText k="stats.modules" /> · <ChromeText k={track.statusKey} /></span>
-                </Fragment>
-              )}
+              <a class="track-link" href={track.href}>
+                <span class="track-code">{track.label}</span>
+                <span class="track-title">
+                  {track.titleKey ? <ChromeText k={track.titleKey} /> : track.titleFallback}
+                </span>
+                <span class="track-meta"><ChromeText k={track.statusKey} /></span>
+              </a>
             </li>
           ))}
         </ul>

@@ -13,6 +13,10 @@ import {
   atlasArtifactSelectionPlugin,
   installSelectedBrowseShards,
 } from './src/lib/lexicon/atlas-artifact-selection.mjs';
+import {
+  buildHiddenTrackRedirects,
+  isHiddenTrackPath,
+} from './src/lib/public-tracks.mjs';
 import remarkAdmonitions from './plugins/remark-admonitions.mjs';
 import { rawAtlasShardTransport } from './plugins/raw-atlas-shard-transport.mjs';
 import vocabEtymologyLinker from './plugins/vocab-etymology-link.mjs';
@@ -23,15 +27,18 @@ const starlightRoot = fileURLToPath(new URL('.', import.meta.url));
 const starlightNodeModules = realpathSync(fileURLToPath(new URL('./node_modules', import.meta.url)));
 
 
-// Re-homed routes. The practice surface moved from the Word Atlas (`/lexicon/`) to
-// Words of the Day (its real home). Astro emits a meta-refresh stub at the old path for
-// the static build (GitHub Pages has no real 301), and we keep the stub out of the sitemap
-// so we never publish two URLs for the same page.
+// Re-homed routes and hidden curriculum tracks. The practice surface moved from the Word
+// Atlas (`/lexicon/`) to Words of the Day (its real home), and hidden tracks redirect back
+// to `/` from the single list in `src/lib/public-tracks.mjs`. Astro emits a meta-refresh
+// stub at each old path for the static build (GitHub Pages has no real 301), and we keep
+// redirect sources out of the sitemap.
+const docsRoot = fileURLToPath(new URL('./src/content/docs', import.meta.url));
 const redirects = {
   '/lexicon/practice': '/practice/',
   '/words-of-the-day/practice': '/practice/',
   '/lexicon/проєк': '/lexicon/проєкт/',
   '/lexicon/%D0%BF%D1%80%D0%BE%D1%94%D0%BA': '/lexicon/проєкт/',
+  ...buildHiddenTrackRedirects(docsRoot),
 };
 
 /** @param {string} page */
@@ -160,7 +167,8 @@ export default defineConfig({
           !pathname.startsWith('/lexicon-v2/') &&
           pathname !== '/lexicon-review' &&
           !pathname.startsWith('/lexicon-review/') &&
-          !isRedirectSource(page)
+          !isRedirectSource(page) &&
+          !isHiddenTrackPath(pathname)
         );
       },
     }),
