@@ -649,8 +649,52 @@
   margin: 2rem 0;
 }
 
+.dialogueHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  max-width: 560px;
+  margin-bottom: 1rem;
+}
+
+.dialogueHeader .dialogueTitle {
+  margin-bottom: 0;
+}
+
 .dialogueTitle {
   margin-bottom: 1rem;
+}
+
+.dialoguePlayAllBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--lesson-blue, var(--ifm-color-primary));
+  background: var(--ifm-background-surface-color, transparent);
+  border: 1.5px solid var(--lesson-blue, var(--ifm-color-primary));
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.dialoguePlayAllBtn:hover,
+.dialoguePlayAllBtnActive {
+  background: var(--lesson-blue-band, var(--ifm-color-primary));
+  border-color: var(--lesson-blue-band, var(--ifm-color-primary));
+  color: #fff;
+}
+
+.dialoguePlayAllBtn:focus-visible,
+.dialogueLinePlayBtn:focus-visible {
+  outline: 2px solid var(--lesson-blue, var(--ifm-color-primary));
+  outline-offset: 2px;
 }
 
 .dialogueExchanges {
@@ -664,6 +708,7 @@
   padding: 0.75rem 1rem;
   border-radius: 16px;
   max-width: 85%;
+  transition: box-shadow 0.15s ease;
 }
 
 .dialogueBubbleLeft {
@@ -678,6 +723,46 @@
   border-bottom-right-radius: 4px;
 }
 
+.dialogueBubblePlaying {
+  box-shadow: 0 0 0 2px var(--lesson-blue, var(--ifm-color-primary));
+}
+
+.dialogueBubbleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dialogueBubbleBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.dialogueLinePlayBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--lesson-blue, var(--ifm-color-primary));
+  background: var(--ifm-background-surface-color, #fff);
+  color: var(--lesson-blue, var(--ifm-color-primary));
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.dialogueLinePlayBtn:hover,
+.dialogueLinePlayBtnActive {
+  background: var(--lesson-blue-band, var(--ifm-color-primary));
+  border-color: var(--lesson-blue-band, var(--ifm-color-primary));
+  color: #fff;
+}
+
 .dialogueSpeaker {
   font-size: 0.8rem;
   font-weight: 700;
@@ -689,6 +774,7 @@
   font-size: 1.05rem;
   line-height: 1.5;
   color: var(--ifm-heading-color);
+  overflow-wrap: break-word;
 }
 
 .dialogueTranslation {
@@ -696,6 +782,41 @@
   font-size: 0.9rem;
   line-height: 1.4;
   color: var(--ifm-color-emphasis-700);
+}
+
+.dialogueAudioError {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--lesson-red, #C62828);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  .dialogueBubbleWithAudio {
+    max-width: 92%;
+  }
+
+  .dialoguePlayAllBtn {
+    min-height: 40px;
+  }
+
+  .dialogueLinePlayBtn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
 }
 
 /* ─── Shared Animations ─── */

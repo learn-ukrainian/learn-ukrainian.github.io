@@ -196,7 +196,7 @@ from scripts.build.fresh.listening import (
     printed_listening_target,
     scored_listening_urls,
 )
-from scripts.build.fresh.path_guard import checked_existing_path
+from scripts.build.fresh.path_guard import checked_existing_path, checked_path
 from scripts.build.fresh.record_choices import (
     ChoiceError,
     ResolvedChoice,
@@ -255,6 +255,10 @@ PARADIGM_NOT_FOUND = "paradigm_not_found"
 WORD_NOT_FOUND = "word_not_found"
 FORM_NOT_FOUND = "form_not_found"
 VIDEO_NOT_FOUND = "video_not_found"
+DIALOGUE_AUDIO_INVALID = "dialogue_audio_invalid"
+DIALOGUE_AUDIO_UNPLAYABLE = "dialogue_audio_unplayable"
+DIALOGUE_AUDIO_FILE_MISSING = "dialogue_audio_file_missing"
+_VIDEO_REF_RE = re.compile(r"^V-[0-9]+$")
 ACTIVITY_NOT_FOUND = "activity_not_found"
 DRAFT_STATUS_NOT_OK = "draft_status_not_ok"
 PLAN_ARC_REF_INVALID = "plan_arc_ref_invalid"
@@ -1368,6 +1372,7 @@ def assemble_expanded_document(
                 dial = draft.get("dialogue") or {}
                 for line_idx, line in enumerate(dial.get("lines", [])):
                     if isinstance(line, dict):
+                        _resolve_dialogue_line_audio(line, line_idx + 1, videos_by_id, repo_root=repo_root)
                         l_text = str(line.get("text", ""))
                         for role, span_text in _split_inline_spans(page_text(l_text), "dialogue_line"):
                             add_unit(
@@ -2654,6 +2659,101 @@ def _adapt_audio_url(record: dict[str, Any]) -> str:
     return url
 
 
+def dialogue_lines_without_audio(draft: Mapping[str, Any]) -> list[tuple[int, str, str]]:
+    """Return ``(line_number, speaker, text)`` (1-based) for every printed dialogue line without ``audio_ref``.
+
+    A dialogue is printed only when a step in ``draft["steps"]`` places a ``{"kind": "dialogue"}`` block.
+    Returns an empty list when the draft prints no dialogue or when every printed line carries ``audio_ref``.
+    """
+    has_dialogue_block = any(
+        isinstance(block, Mapping) and block.get("kind") == "dialogue"
+        for step in (draft.get("steps") or [])
+        if isinstance(step, Mapping)
+        for block in (step.get("blocks") or [])
+    )
+    if not has_dialogue_block:
+        return []
+    dialogue = draft.get("dialogue")
+    if not isinstance(dialogue, Mapping):
+        return []
+    missing: list[tuple[int, str, str]] = []
+    for line_num, line in enumerate(dialogue.get("lines") or [], 1):
+        if not isinstance(line, Mapping):
+            continue
+        text = str(line.get("text") or "")
+        if not text.strip():
+            continue
+        audio_ref = line.get("audio_ref")
+        if not isinstance(audio_ref, str) or not audio_ref.strip():
+            missing.append((line_num, str(line.get("speaker") or ""), text))
+    return missing
+
+
+def _resolve_dialogue_line_audio(
+    line: Mapping[str, Any],
+    line_num: int,
+    videos_by_id: Mapping[str, dict[str, Any]],
+    *,
+    repo_root: Path | None = None,
+) -> tuple[str, dict[str, str]] | None:
+    """Validate a dialogue line's optional ``audio_ref`` against the pack, local asset, and credit."""
+    if "audio_ref" not in line or line["audio_ref"] is None:
+        return None
+    audio_ref = line["audio_ref"]
+    if not isinstance(audio_ref, str) or not _VIDEO_REF_RE.fullmatch(audio_ref):
+        raise AssemblerError(
+            DIALOGUE_AUDIO_INVALID,
+            f"dialogue line {line_num}: audio_ref {audio_ref!r} must name a pack record (V-...)",
+            layer="writer",
+        )
+    vid_rec = videos_by_id.get(audio_ref)
+    if vid_rec is None:
+        raise AssemblerError(
+            VIDEO_NOT_FOUND,
+            f"dialogue line {line_num}: audio record {audio_ref} not found in pack",
+            layer="pack",
+        )
+    if not is_adapt_audio(vid_rec):
+        raise AssemblerError(
+            DIALOGUE_AUDIO_UNPLAYABLE,
+            f"dialogue line {line_num}: audio record {audio_ref} is not a playable audio recording",
+            layer="pack",
+        )
+    try:
+        url = _adapt_audio_url(vid_rec)
+    except ValueError as exc:
+        raise AssemblerError(
+            DIALOGUE_AUDIO_UNPLAYABLE,
+            f"dialogue line {line_num}: {exc}",
+            layer="pack",
+        ) from exc
+    if is_local_audio_url(url) and repo_root is not None:
+        try:
+            audio_file = checked_path(repo_root, "site/public" + url, "site/public")
+        except (OSError, RuntimeError, ValueError) as exc:
+            raise AssemblerError(
+                DIALOGUE_AUDIO_UNPLAYABLE,
+                f"dialogue line {line_num}: audio record {audio_ref} has an invalid local path",
+                layer="pack",
+            ) from exc
+        if not audio_file.is_file() or audio_file.stat().st_size == 0:
+            raise AssemblerError(
+                DIALOGUE_AUDIO_FILE_MISSING,
+                f"dialogue line {line_num}: audio record {audio_ref} has no playable file at {url}",
+                layer="pack",
+            )
+    try:
+        credit = publication.audio_attribution(vid_rec)
+    except ValueError as exc:
+        code = str(exc).split(":", 1)[0]
+        raise AssemblerError(
+            code,
+            f"dialogue line {line_num}: {exc}",
+            layer="pack",
+        ) from exc
+    return url, credit
+
+
 def ear_vocabulary_entries(
     draft: dict[str, Any],
     pack: dict[str, Any],
@@ -2946,9 +3046,14 @@ def _render_urok_markdown(
                 # `exchanges` payload (the same JSX `generate_mdx` builds for legacy dialogues).
                 dial = draft.get("dialogue") or {}
                 payload: list[str | _UnitFragment] = [DIALOGUE_BOX_PAYLOAD_PREFIX, "["]
+                credits: list[dict[str, str]] = []
+                seen_credits: set[tuple[str, str]] = set()
                 for line_idx, line in enumerate(dial.get("lines", [])):
                     if not isinstance(line, dict):
                         continue
+                    resolved_audio = _resolve_dialogue_line_audio(
+                        line, line_idx + 1, videos_by_id, repo_root=repo_root
+                    )
                     if len(payload) > 2:
                         payload.append(",")
                     payload.append('{"speaker":"' + encode_js_json_string(str(line.get("speaker", ""))) + '","text":"')
@@ -2957,7 +3062,15 @@ def _render_urok_markdown(
                             step_id, f"dialogue_{line_idx}", line.get("text", ""), codec=CODEC_JS_JSON_STRING
                         )
                     )
-                    payload.append('"}')
+                    if resolved_audio is not None:
+                        audio_url, credit = resolved_audio
+                        payload.append('","audioUrl":"' + encode_js_json_string(audio_url) + '"}')
+                        credit_key = (credit["text"], credit["url"])
+                        if credit_key not in seen_credits:
+                            seen_credits.add(credit_key)
+                            credits.append(credit)
+                    else:
+                        payload.append('"}')
                 payload.extend(("]", DIALOGUE_BOX_PAYLOAD_SUFFIX))
                 for header_line in dialogue_box_header_lines("Dialogue" if adapt else DIALOGUE_BOX_DEFAULT_TITLE):
                     w.line(header_line)
@@ -2981,6 +3094,9 @@ def _render_urok_markdown(
                     english_payload.append("\"')}")
                     w.line(*english_payload)
                 w.line(DIALOGUE_BOX_CLOSING_LINE)
+                if credits:
+                    w.blank()
+                    w.line(" · ".join(audio_credit_mdx(credit) for credit in credits))
                 w.blank()
 
             elif kind == "activity":
@@ -3488,9 +3604,12 @@ def check_9_stress_and_render(
         apply_choice_stress(stressed_doc, resolved_choices, choices, words_store)
     except AssemblerError as exc:
         return CheckResult(check=9, passed=False, reason=str(exc), layer=exc.layer, code=exc.code)
-    urok_md, unit_map = _render_urok_markdown(
-        draft, stressed_doc, pack, words_store, include_english=include_english, repo_root=repo_root, adapt=adapt
-    )
+    try:
+        urok_md, unit_map = _render_urok_markdown(
+            draft, stressed_doc, pack, words_store, include_english=include_english, repo_root=repo_root, adapt=adapt
+        )
+    except AssemblerError as exc:
+        return CheckResult(check=9, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer, code=exc.code)
     stressed_activities, activity_pieces = apply_stress_to_activities(
         choices,
         stressed_doc,
@@ -3676,7 +3795,7 @@ def check_9_stress_and_render(
             page_jsx.setdefault(str(key[1]), []).append(text)
     # A scored listening or dictation answer printed in view lets the learner answer without the sound.
     try:
-        listening_leak = printed_listening_target(mdx_content, lesson_entry, page_jsx)
+        listening_leak = printed_listening_target(mdx_content, lesson_entry, page_jsx, scored_urls=scored_urls)
     except ValueError as exc:
         return CheckResult(check=9, passed=False, reason=str(exc), layer="engine", code=LISTENING_TARGET_PRINTED)
     if listening_leak is not None:
