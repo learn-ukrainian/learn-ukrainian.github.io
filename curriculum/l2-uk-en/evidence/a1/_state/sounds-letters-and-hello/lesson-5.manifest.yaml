@@ -14,10 +14,10 @@ inputs:
     sha256: 432c39e9c3255b81870efd98949539eda8ef4a02a101ff5064ee5b059d67395e
   lesson:
     path: site/src/content/docs/a1/sounds-letters-and-hello/5.mdx
-    sha256: 6f746a0c1a6e4d2a361340d9d0db1371a120324b636e15c6740730df66032d3c
+    sha256: 3e6dabc8a617874450a6bac49be3975accc8eb066172106fb99d4168eb4ffca1
   provenance:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-5.provenance.yaml
-    sha256: 956e0bdd526bcb81cfb066e547af093d6f97925de23277acc3b7ac3d572c541a
+    sha256: 50716d25db1a7af838ea66c49cc9bb25cdbecef00d3a3df0fc0432312aceab8e
   slice:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-5.inputs.4cd3843f40de422b48d845352b231883b90edcba7350e7bde99bf9ba304146a1.yaml
     sha256: 4cd3843f40de422b48d845352b231883b90edcba7350e7bde99bf9ba304146a1

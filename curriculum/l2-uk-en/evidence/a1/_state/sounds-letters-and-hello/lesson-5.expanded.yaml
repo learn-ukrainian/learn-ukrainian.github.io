@@ -10,261 +10,256 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: You arrive for the first meeting of a class. A classmate sits down at the next desk. Learn the greetings by ear. Play
-    each model before you try its speaking row. Think about the time of day as you listen.
+  text: A classmate sits down at the desk beside you. You're meeting for the first time, so open with a greeting. Listen to
+    the greeting for each arrival.
 - activity: null
   block: video_lead_1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Early morning. This greeting means “Good morning.”
+  text: Before morning class. Play “Good morning!” once, then replay it and echo it.
 - activity: null
   block: video_lead_2
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Daytime. This is a polite “Hello.” It also works when you are unsure which time-specific greeting to use.
+  text: Just after lunch. Play “Good day!” once, then replay it and echo it.
 - activity: null
   block: video_lead_3
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Evening. This greeting means “Good evening.”
+  text: Before evening class. Play “Good evening!” once, then replay it and echo it.
 - activity: null
   block: 0
   item: null
   role: narration
   step: s2
   tab: urok
-  text: You have greeted your classmate and want to ask their name politely. Try the two turns in different voices.
+  text: At the same desk, follow the greeting with the polite name question. The other person answers right away. Listen to
+    the two turns in order.
 - activity: null
   block: video_lead_1
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Play the question. It means “What’s your name?”
+  text: “What's your name?” Play the whole question and listen as if your classmate were asking you.
 - activity: null
   block: video_lead_2
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Play just the reply opening. It means “My name is …” Pause here and add your name aloud.
+  text: “My name is …” Play the whole opening. Pause as soon as the voice stops, then say your name aloud.
 - activity: null
-  block: 3
+  block: 4
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Now swap roles. Ask first and use the question recording to compare. Reply again and add your own name.
-- activity: null
-  block: 5
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: In Activities, the last four clips bring back words from earlier letter lessons. Echo a whole word before looking
-    at its printed model. Say it again after Check.
+  text: In the four numbered word rows at the end of the workbook, echo each recording before you check the written model.
 - activity: a1
   block: instruction
   item: null
   role: instruction
   step: s1
   tab: urok
-  text: In row 1 a classmate arrives for class in the morning. In row 2 you meet someone at the desk during the day. Play
-    each model and say its greeting in your own voice.
+  text: In row 1, a classmate arrives early for morning class. In row 2, you meet at your desk just after lunch. Play each
+    row and echo its greeting aloud.
 - activity: a1
   block: prompt
   item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: Can you greet both people again without waiting for the recording?
+  text: Now greet the classmate in each scene with the clips paused.
 - activity: a1
   block: opt_0
   item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: Compare the morning greeting.
+  text: Echo the greeting before morning class.
 - activity: a1
   block: opt_1
   item: null
   role: item_prompt
   step: s1
   tab: urok
-  text: Compare the polite daytime greeting.
+  text: Echo the greeting just after lunch.
 - activity: a2
   block: instruction
   item: null
   role: instruction
   step: s2
   tab: urok
-  text: In row 1, play and echo the polite name question. In row 2, play the reply opening and add your own name aloud at
-    the pause. Switch roles and try it again.
+  text: Play row 1 and echo the polite question. Play row 2, echo the whole reply opening, and add your name aloud. Switch
+    roles. Ask the question before playing row 1 again to compare. Then take the answering turn again using the opening in
+    row 2 and your own name.
 - activity: a2
   block: prompt
   item: null
   role: item_prompt
   step: s2
   tab: urok
-  text: When you switch voices, do you still leave a space for the other person to answer?
+  text: Try both turns in order without pausing between the question and the start of your answer.
 - activity: a2
   block: opt_0
   item: null
   role: item_prompt
   step: s2
   tab: urok
-  text: Compare the question you asked.
+  text: Ask your classmate's name.
 - activity: a2
   block: opt_1
   item: null
   role: item_prompt
   step: s2
   tab: urok
-  text: Compare the beginning of your reply.
+  text: Give your own name after the opening.
 - activity: a3
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Try saying the greeting before you play its model. Row 1 means “Good evening.” Row 2 is a polite “Hello.” Row 3 means
-    “Good morning.”
+  text: Read the English cues in order. Row 1 is “Good evening!”, row 2 is “Good day!”, and row 3 is “Good morning!”. For
+    each row, say the greeting aloud before you play the recording. Listen and say it once more.
 - activity: a3
   block: prompt
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Replay the line that was hardest to recall and echo it once more.
+  text: Repeat any greeting you had to stop and think about.
 - activity: a3
   block: opt_0
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Compare the evening greeting.
+  text: Good evening!
 - activity: a3
   block: opt_1
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Compare the polite hello.
+  text: Good day!
 - activity: a3
   block: opt_2
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Compare the morning greeting.
+  text: Good morning!
 - activity: a4
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Try both voices at the same desk. In row 1 meet an evening classmate. In row 2 politely ask their name. In row 3,
-    switch voices, echo the reply opening and add your name. In rows 4 and 5, be the first speaker again. Say the evening
-    greeting and ask the question before replaying either model. You can record both voices on your device.
+  text: Say one turn aloud per row. In row 1, echo the greeting for a first meeting before evening class. In row 2, echo the
+    polite question. In row 3, echo the whole reply opening and add your own name. Now start the exchange yourself. In row
+    4, greet your classmate. In row 5, ask their name using the same polite question. If you like, record the five turns on
+    your device.
 - activity: a4
   block: prompt
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Can you give the evening greeting and the name question smoothly as one turn?
+  text: If you recorded yourself, listen back for the moment your name follows the reply opening.
 - activity: a4
   block: opt_0
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Compare how you greeted the classmate.
+  text: Greet your classmate before evening class.
 - activity: a4
   block: opt_1
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Compare the polite question.
+  text: Echo the polite question.
 - activity: a4
   block: opt_2
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Compare how you began your reply.
+  text: Finish the reply with your name.
 - activity: a4
   block: opt_3
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Compare your evening greeting as the person who starts the exchange.
+  text: Start the exchange with the greeting.
 - activity: a4
   block: opt_4
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Compare the question you add next.
+  text: Follow your greeting with the polite question.
 - activity: a5
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Say the greeting for each class arrival before hearing the comparison. In row 1 you meet a classmate before morning
-    class. In row 2 you meet just after lunch. In row 3 you meet before evening class.
+  text: Imagine meeting a classmate at the desk. In row 1, you meet before morning class. In row 2, you meet just after lunch.
+    In row 3, you meet before evening class. Say the greeting that fits each scene, then play that row's recording to compare.
 - activity: a5
   block: prompt
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Can you recall the greeting that fits each arrival without replaying it first?
+  text: Try the three scenes again, starting with the evening scene.
 - activity: a5
   block: opt_0
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Compare with the morning greeting.
+  text: Before morning class.
 - activity: a5
   block: opt_1
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Compare with the polite greeting used after lunch.
+  text: Just after lunch.
 - activity: a5
   block: opt_2
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Compare with the greeting for evening class.
+  text: Before evening class.
 - activity: a6
   block: instruction
   item: null
   role: instruction
   step: null
   tab: vpravy
-  text: Listen to each recording and echo the example word. Open Check to compare the printed word, then read it again.
+  text: In rows 1 through 4, play the recording and echo the whole word aloud. Then select Check to compare with the written
+    model.
 - activity: a6
   block: prompt
   item: null
   role: item_prompt
   step: null
   tab: vpravy
-  text: Tap once per syllable. Which printed word has one beat, and which has three? Replay the matching clips to compare
-    with your count.
+  text: Replay any word you want to echo again, then say it once with the recording paused.
 - activity: a6
   block: opt_0
   item: null
