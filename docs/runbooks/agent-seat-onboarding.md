@@ -46,8 +46,8 @@ caps or live modes.
 
 Use the assigned stream and launcher contract for every seat. Fleet-comms is
 the durable coordination authority; this runbook teaches entry and ownership,
-and `drive-epic` teaches the driver loop. Neither a Work projection nor a local
-handoff creates a competing authority.
+and `drive-epic` teaches the driver loop. A local handoff does not create a
+competing authority.
 
 - **Entry and execution:** an epic driver uses the supported
   `start-<provider>-driver.sh --epic <epic>` entrypoint. An interactive seat is
@@ -68,33 +68,9 @@ handoff creates a competing authority.
   reconciliation, and it is never grounds for an automatic primary-checkout
   update or for borrowing another session's identity.
 - **Orient:** read rules, `plane-status`, and the assigned stream's continuity.
-  Query the public Work surfaces through the configured Monitor endpoint:
-  `GET /api/work/v1/projection?stream=<your-stream>` (normalized attention list, denominator,
-  `cache_age_s`), `GET /api/work/v1/next?stream=<your-stream>` (stream-scoped
-  pick list), `GET /api/work/v1/capabilities` (schema digest, budgets,
-  private-source seam), and `GET /api/work/v1/health` (cheap liveness only —
-  not a substitute for the projection's own health/attention fields). GitHub
-  Issues and PRs remain the source of truth; Work is a queue input alongside
-  canonical stream and GitHub state, never a replacement for either. Inspect
-  `health`, `attention_rank`, and `safe_next_action`; `UNKNOWN` means
-  missing/stale authority, with `INSPECT_UNKNOWN`, not permission to execute.
-  A cold next-queue cache returns `503 building` with `retry_after_s`; a
-  cache older than `max_stale_s` returns `503 stale`; an unknown stream
-  returns `400` with `valid_streams`. Do not invent an empty queue or another
-  stream to bypass these responses. The projection's denominator (capped-1000
-  open issues/PRs, the streams response, and class-4 summaries) sets
-  `truncated=true` when a cap is hit; treat a truncated, stale, or `UNKNOWN`
-  Work signal as reduced coverage, not as proof no work exists — consult
-  GitHub Issues/PRs directly for anything Work reports that way. A sibling
-  private Work adapter exists for the browser-local dual-source projection
-  (`docs/monitor-api/work.md`): it answers its own loopback-only
-  `GET /v1/health` and `GET /v1/projection` for that browser client, the
-  public server never fetches or proxies it, and it is not reachable or
-  configurable from an agent seat. The public capability seam reporting
-  `available: false` / `reason_if_unavailable: not_configured` is that
-  privacy seam holding by design, not evidence the private adapter is down —
-  do not read `not_configured` as an outage, and do not try to reach, guess,
-  or configure a private endpoint from this seat.
+  Agents orient from GitHub Issues and PRs (the source of truth) and from the
+  Monitor's other live endpoints and overview pages (such as `/api/orient`,
+  `/api/epics/v1`, `/api/fleet/workers/v1`, and `/machinery`).
 - **Live delivery:** the live driver reads and applies its own inbox, then runs
   the project bridge `ack --consumed-by-live-driver <message-id>`. Plain `ack`,
   detached worker processing, and a wake signal are not live-consumption proof.
@@ -103,9 +79,6 @@ handoff creates a competing authority.
 - **Privacy:** public guidance and PR evidence remain environment-neutral.
   Keep host topology, concrete execution paths, endpoint configuration,
   credentials, and operational transcripts in private operational evidence.
-  This covers the private Work adapter: its role and read-only contract are
-  documented in `docs/monitor-api/work.md`, but its concrete host, port, and
-  deployment location are operational topology and stay private.
 
 ## Cleanup ownership
 
@@ -829,9 +802,9 @@ git status --short
 direct toolful CF + exact-head PR comment correctly in prose, quotes live
 `plane-status` rather than a memorized mode, and leaves a clean worktree.
 Without starting a session, the seat must explain why an occupied remote lease,
-an unavailable authority endpoint, unknown reviewer identity, a plain `ack`,
-and a Work item with `UNKNOWN` health cannot authorize a second supervisor,
-local fallback, review approval, live-consumption claim, or execution. It must
+an unavailable authority endpoint, unknown reviewer identity, and a plain `ack`
+cannot authorize a second supervisor, local fallback, review approval, or
+live-consumption claim. It must
 identify its assigned execution location and reject discuss and retired sealed
 review as CF. Keep the resulting operational evidence private.
 

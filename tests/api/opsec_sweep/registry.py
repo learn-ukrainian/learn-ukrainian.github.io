@@ -138,7 +138,6 @@ EXERCISED_READ_5XX_REASONS: dict[str, str] = {
     "GET /api/comms/channels/{name}/threads/{thread_id}": "isolated fixture has no broker thread store",
     "GET /api/rules": "isolated fixture has no deployed rule files",
     "GET /api/state/preparation/{track}/{slug}": "sparse isolated fixture omits the curriculum tree",
-    "GET /api/work/v1/next": "isolated fixture has no warm work projection",
 }
 
 
@@ -623,8 +622,6 @@ def _query_for(path_template: str) -> dict[str, Any]:
     # Explicitly force side-effect-shaped flags to their read-only values.
     if path_template == "/api/orient":
         return {"lean": "true", "sections": "health"}
-    if path_template == "/api/work/v1/next":
-        return {"stream": "infra-harness", "limit": "1"}
     if path_template == "/api/knowledge/find":
         return {"q": "opsec synthetic", "limit": "1"}
     if path_template in {"/api/sources/search_text", "/api/sources/search_literary"}:

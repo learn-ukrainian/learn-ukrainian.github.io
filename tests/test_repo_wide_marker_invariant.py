@@ -90,7 +90,6 @@ KNOWN_REPO_WIDE_MODULES = frozenset(
         "tests/test_subprocess_timeout_guard.py",
         "tests/test_sum11_source_guard.py",
         "tests/test_threshold_source_of_truth.py",
-        "tests/test_work_privacy.py",
         "tests/validate/test_word_card_examples.py",
     }
 )

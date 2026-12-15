@@ -37,7 +37,7 @@ for the operator and for agents.
 - **Pages** — this checkout serves only the learn-ukrainian product pages: the
   5 files in `scripts/project_api/static/` (the home `index.html`, the
   curriculum dashboard, artifacts, the shared `monitor.css` and
-  `product-nav.js`). They are served only when the entry declares them. The machinery pages (fleet, epics, work, runtime, routing,
+  `product-nav.js`). They are served only when the entry declares them. The machinery pages (fleet, epics, runtime, routing,
   delegate, ACP, orient) are served by machinery at `/machinery`. `dashboards/`
   stays only as an empty placeholder, because the machinery release builder still
   lists it as a required live-data path.
@@ -82,7 +82,6 @@ Modern control-plane and fleet surfaces use an explicit path prefix:
 
 | Family | Prefix | Notes |
 | --- | --- | --- |
-| Work | `/api/work/v1/*` | projection, next, capabilities, health |
 | Epics | `/api/epics/v1/*` | claim / heartbeat / health |
 | Fleet workers / projects | `/api/fleet/workers/v1`, `/api/fleet/projects/v1` | |
 | Comms / session streams | `/api/comms/v1/*`, `/api/session-streams/v1/*` | |
@@ -98,7 +97,6 @@ Payload contracts protect clients from silent shape breaks. Examples:
 
 | Marker | Where |
 | --- | --- |
-| `schema_version: "work-projection.v1"` | Work projection (ADR-019) |
 | `response_schema_version: "authority.v2"` | `/api/state/preparation/{track}/{slug}` |
 | `response_schema_version: "orient.v2"` | `/api/orient` |
 | `response_schema_version: "comms.v2"` | `/api/comms` |
@@ -113,17 +111,6 @@ replacements listed in this file and in the contracts registry.
 ```bash
 curl -s http://localhost:8765/openapi.json | jq .info
 ```
-
-## Work control plane — `/api/work/v1`
-
-Read-only public Work attention projection (`FOUNDATION_COMPLETE` foundation only; no mutations). Operator detail: [`docs/monitor-api/work.md`](monitor-api/work.md). UI: served by machinery at `/machinery`. ADR: [`docs/decisions/ADR-019-work-control-plane.md`](decisions/ADR-019-work-control-plane.md).
-
-| Method | Path | Notes |
-| --- | --- | --- |
-| GET | `/api/work/v1/projection?stream=<lane>` | One lane's items + attention + source envelopes + `cache_age_s`. `stream` is required. |
-| GET | `/api/work/v1/next` | Stream-scoped actionable pick list (`stream=` required, `limit=` ≤25); warm cache only; 503 `building` / `stale` / `registry_unavailable` (unwrapped body) |
-| GET | `/api/work/v1/capabilities` | Schema digest, budgets, private-source seam (`not_configured`) |
-| GET | `/api/work/v1/health` | Work surface liveness |
 
 ## Optional Context Telemetry Footer
 
@@ -1265,9 +1252,9 @@ Public Monitor endpoints for SQLite FTS5 source corpora, textbook chunks, litera
 
 ### Service Boundaries: Public Monitor vs. Private Teacher
 
-- **Public Monitor (`127.0.0.1:8765`)**: Exposes pipeline dashboards, cold-start orient, state queries, comms, build events, work attention projection (`/api/work/v1`), and local sources (`/api/sources/*`).
+- **Public Monitor (`127.0.0.1:8765`)**: Exposes pipeline dashboards, cold-start orient, state queries, comms, build events, and local sources (`/api/sources/*`).
 - **Private Teacher (`127.0.0.1:8443` / `127.0.0.1:8788`)**: Hramatka lesson support, linguistics verification, and teacher dashboard services (`/api/hramatka/*`) run from `./services.sh` in the private repository and are **not** mounted on the public Monitor process.
-- **Health probes**: Public Monitor probes are `GET /api/health` and `GET /api/work/v1/health`. Kubernetes-style `/api/readyz` or `/readyz` probes are not mounted (return 404).
+- **Health probes**: Public Monitor's health probe is `GET /api/health`. Kubernetes-style `/api/readyz` or `/readyz` probes are not mounted (return 404).
 
 ---
 
