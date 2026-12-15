@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { TrailPostUiCue } from '../../reader/tabs-model';
+import type { TrailPostUiCue } from '../../../reader/tabs-model';
 
 export type ChromeLocale = 'en' | 'uk';
 

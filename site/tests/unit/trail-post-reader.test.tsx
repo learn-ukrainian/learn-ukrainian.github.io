@@ -266,6 +266,7 @@ describe('SSR panel enhancement, stable addresses, and scripts-off fallbacks', (
     expect(noscriptHtml).toContain(TRAIL_POST_STRINGS.exerciseNeedsScript.en);
     expect(noscriptHtml).toContain('tp-noscript-vocab');
     expect(noscriptHtml).toContain('звук');
+    expect(noscriptHtml).toContain('class="tp-noscript-vocab-pos" lang="en">(noun)</span>');
     expect(noscriptHtml).toContain('Це звук [а].');
 
     // From lesson 35 (`uk`), scripts-off exercise notice omits the English partner.
@@ -409,6 +410,31 @@ describe('Fragment resolution and WAI-ARIA tab controller', () => {
     expect(scrollSpy).not.toHaveBeenCalled();
   });
 
+  test('defect class: hashchange to external fragment like #main-content resetting active tab', () => {
+    const { root, tabs, panels } = mountReaderDom({ uiCue: 'paired' });
+    const main = document.createElement('main');
+    main.id = 'main-content';
+    document.body.appendChild(main);
+    cleanupController = initTrailPostReader(root);
+
+    // Switch to Vocabulary tab.
+    tabs[1].click();
+    expect(panels[1].hidden).toBe(false);
+    expect(panels[0].hidden).toBe(true);
+
+    // Hashchange to skip-link target outside the reader must leave Vocabulary active.
+    window.history.pushState(null, '', '/a1-v1/sounds-letters-and-hello/#main-content');
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect(panels[1].hidden).toBe(false);
+    expect(panels[0].hidden).toBe(true);
+
+    // Popstate back to an empty hash still restores the default Lesson tab.
+    window.history.replaceState(null, '', '/a1-v1/sounds-letters-and-hello/');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    expect(panels[0].hidden).toBe(false);
+    expect(panels[1].hidden).toBe(true);
+  });
+
   test('defect class: paired English cues missing on lesson 34 or leaking onto lesson 35+', () => {
     const { root } = mountReaderDom({ uiCue: 'paired' });
     const slot = root.querySelector('.tp-exercise-slot')!;
@@ -416,7 +442,11 @@ describe('Fragment resolution and WAI-ARIA tab controller', () => {
       <button type="button" id="b-check">Перевірити</button>
       <button type="button" id="b-retry">Спробувати знову</button>
       <button type="button" id="b-next">Далі →</button>
-      <button type="button" id="b-other">Правда</button>
+      <button type="button" id="b-true">Правда</button>
+      <button type="button" id="b-false">Неправда</button>
+      <button type="button" id="b-move">Перемістити до групи «Звідки?»</button>
+      <button type="button" id="b-return">↩ Повернути до нерозподілених слів</button>
+      <button type="button" id="b-other">Показати виправлення</button>
       <div id="fb-ok" data-correct="true">✓ Правильно!</div>
       <div id="fb-bad" data-correct="false">✗ Неправильно</div>
     `;
@@ -425,6 +455,10 @@ describe('Fragment resolution and WAI-ARIA tab controller', () => {
     expect(document.getElementById('b-check')?.getAttribute('data-tp-en-cue')).toBe('Check');
     expect(document.getElementById('b-retry')?.getAttribute('data-tp-en-cue')).toBe('Try again');
     expect(document.getElementById('b-next')?.getAttribute('data-tp-en-cue')).toBe('Next');
+    expect(document.getElementById('b-true')?.getAttribute('data-tp-en-cue')).toBe('True');
+    expect(document.getElementById('b-false')?.getAttribute('data-tp-en-cue')).toBe('False');
+    expect(document.getElementById('b-move')?.getAttribute('data-tp-en-cue')).toBe('Move to group "Звідки?"');
+    expect(document.getElementById('b-return')?.getAttribute('data-tp-en-cue')).toBe('Return to unsorted words');
     expect(document.getElementById('b-other')?.hasAttribute('data-tp-en-cue')).toBe(false);
     expect(document.getElementById('fb-ok')?.getAttribute('data-tp-en-cue')).toBe('Correct');
     expect(document.getElementById('fb-bad')?.getAttribute('data-tp-en-cue')).toBe('Wrong');
@@ -437,9 +471,17 @@ describe('Fragment resolution and WAI-ARIA tab controller', () => {
     // On lesson 35 (`uk`), initializing the controller must NOT add English cues.
     const ukDom = mountReaderDom({ uiCue: 'uk' });
     const ukSlot = ukDom.root.querySelector('.tp-exercise-slot')!;
-    ukSlot.innerHTML = `<button type="button" id="uk-check">Перевірити</button>`;
+    ukSlot.innerHTML = `
+      <button type="button" id="uk-check">Перевірити</button>
+      <button type="button" id="uk-true">Правда</button>
+      <button type="button" id="uk-move">Перемістити до групи «Де?»</button>
+      <button type="button" id="uk-return">↩ Повернути до нерозподілених слів</button>
+    `;
     const cleanupUk = initTrailPostReader(ukDom.root);
     expect(document.getElementById('uk-check')?.hasAttribute('data-tp-en-cue')).toBe(false);
+    expect(document.getElementById('uk-true')?.hasAttribute('data-tp-en-cue')).toBe(false);
+    expect(document.getElementById('uk-move')?.hasAttribute('data-tp-en-cue')).toBe(false);
+    expect(document.getElementById('uk-return')?.hasAttribute('data-tp-en-cue')).toBe(false);
     cleanupUk();
   });
 });

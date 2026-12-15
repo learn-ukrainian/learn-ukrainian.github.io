@@ -15,6 +15,7 @@
     "tests/fixtures/atlas/",
     "scripts/__init__.py",
     "scripts/atlas/",
+    "scripts/curriculum/pedagogy_config.py",
     "scripts/lexicon/",
     "scripts/etymology/transliterate.py",
     "scripts/audit/__init__.py",

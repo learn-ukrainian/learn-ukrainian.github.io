@@ -229,7 +229,10 @@ function renderExerciseNeedsScriptHtml(uiCue: TrailPostUiCue): string {
 function renderVocabNoscriptHtml(rows: readonly NoscriptVocabRow[]): string {
   const items = rows
     .map((row) => {
-      const posHtml = row.pos ? ` <span class="tp-noscript-vocab-pos">(${escapeHtml(row.pos)})</span>` : '';
+      const posLang = row.pos && !/[а-яіїєґ]/i.test(row.pos) ? ' lang="en"' : '';
+      const posHtml = row.pos
+        ? ` <span class="tp-noscript-vocab-pos"${posLang}>(${escapeHtml(row.pos)})</span>`
+        : '';
       const transHtml = row.translation
         ? `<dd class="tp-noscript-vocab-trans" lang="en">${escapeHtml(row.translation)}</dd>`
         : '';

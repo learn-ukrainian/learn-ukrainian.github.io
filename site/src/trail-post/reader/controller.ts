@@ -1,5 +1,5 @@
 import { TRAIL_POST_STRINGS } from '../strings';
-import { resolveHashTarget } from './tabs-model';
+import { resolveHashTarget, safeDecodeFragment } from './tabs-model';
 
 declare global {
   interface Window {
@@ -20,10 +20,26 @@ const PAIRED_BUTTON_CUES: Readonly<Record<string, string>> = Object.freeze({
   'далі →': TRAIL_POST_STRINGS.next.en,
   'назад': TRAIL_POST_STRINGS.back.en,
   '← назад': TRAIL_POST_STRINGS.back.en,
+  'правда': 'True',
+  'неправда': 'False',
+  '↩ повернути до нерозподілених слів': 'Return to unsorted words',
+  'повернути до нерозподілених слів': 'Return to unsorted words',
 });
 
+const MOVE_TO_GROUP_RE = /^Перемістити до групи «(.+)»$/i;
+
 function normalizeButtonLabel(raw: string | null | undefined): string {
-  return (raw ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+  return (raw ?? '').replace(/\s+/g, ' ').trim();
+}
+
+function resolvePairedButtonCue(raw: string | null | undefined): string | undefined {
+  const compact = normalizeButtonLabel(raw);
+  if (!compact) return undefined;
+  const direct = PAIRED_BUTTON_CUES[compact.toLowerCase()];
+  if (direct) return direct;
+  const moveMatch = compact.match(MOVE_TO_GROUP_RE);
+  if (moveMatch) return `Move to group "${moveMatch[1]}"`;
+  return undefined;
 }
 
 /**
@@ -34,8 +50,7 @@ function normalizeButtonLabel(raw: string | null | undefined): string {
 export function annotatePairedExerciseControls(root: HTMLElement): void {
   const buttons = root.querySelectorAll<HTMLButtonElement>('.tp-exercise-slot button');
   for (const button of buttons) {
-    const key = normalizeButtonLabel(button.textContent);
-    const cue = PAIRED_BUTTON_CUES[key];
+    const cue = resolvePairedButtonCue(button.textContent);
     const current = button.getAttribute('data-tp-en-cue');
     if (cue) {
       if (current !== cue) button.setAttribute('data-tp-en-cue', cue);
@@ -157,6 +172,12 @@ export function initTrailPostReader(
 
   const applyHash = (rawHash: string, isInitial: boolean) => {
     const resolved = resolveHashTarget(rawHash, panels, doc);
+    // On live hashchange/popstate, if the fragment targets an existing element outside the reader
+    // (e.g. the frame's #main-content skip link), leave the active tab unchanged.
+    if (!isInitial && resolved.kind === 'unknown') {
+      const decoded = safeDecodeFragment(rawHash);
+      if (decoded && doc.getElementById(decoded)) return;
+    }
     activatePanel(resolved.panelIndex, { focusTab: false, historyMode: 'none' });
 
     if (resolved.kind === 'descendant' && resolved.element) {
