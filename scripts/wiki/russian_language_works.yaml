@@ -48,8 +48,8 @@ source_db_denominator:
     mixed:
       works: 44
       passages: 29363
-      excluded_russian_passages: 5529
-      kept_non_russian_passages: 23834
+      excluded_russian_passages: 5525
+      kept_non_russian_passages: 23838
       note: Collections, editions, and monographs containing both Russian passages (or Russian editorial
         notes/prefaces) and Ukrainian / old Ukrainian book language passages; split by passage so
         non-Russian passages stay in default search.
@@ -668,13 +668,19 @@ mixed_works:
   work: Історія Русів
   language_period: middle_ukrainian
   total_passages: 434
-  excluded_passages: 432
-  kept_passages: 2
+  excluded_passages: 429
+  kept_passages: 5
   evidence: Early 19th-c. 'Исторія Русовъ, или Малой Россіи' (Moscow 1846 ed.) written in Russian;
-    c0095 (Bohdan Khmelnytskyi's 1648 Old Ukrainian Bila Tserkva Universal) and c0158 (standalone
-    Ukrainian folk song) stay visible.
+    c0021 (1409 Jagiello privilege, 80% Old Ukrainian), c0022 (1435 Wladyslaw II privilege, 67% Old
+    Ukrainian), c0044 (1579 Batory privilege, 94% Old Ukrainian), c0095 (Bohdan Khmelnytskyi's 1648
+    Old Ukrainian Bila Tserkva Universal), and c0158 (standalone Ukrainian folk song) stay visible
+    (#13958).
   excluded_chunk_ranges:
   - - f648356f_c0000
+    - f648356f_c0020
+  - - f648356f_c0023
+    - f648356f_c0043
+  - - f648356f_c0045
     - f648356f_c0094
   - - f648356f_c0096
     - f648356f_c0157
@@ -999,13 +1005,16 @@ mixed_works:
   work: Щоденник Хаєнка
   language_period: middle_ukrainian
   total_passages: 54
-  excluded_passages: 53
-  kept_passages: 1
+  excluded_passages: 52
+  kept_passages: 2
   evidence: Mislabeled in DB as 'Щоденник Хаєнка'; the 1895 Kievskaya Starina Russian translation
-    of Petro Apostol's French diary (c0000..c0018, c0020..c0053) is excluded, while the embedded 18th-c.
-    Middle Ukrainian silver tableware inventory (c0019) stays (#13958).
+    of Petro Apostol's French diary (c0000, c0002..c0018, c0020..c0053) is excluded, while embedded
+    18th-c. Middle Ukrainian texts — Danylo Apostol's 16 Nov 1708 letter (c0001, 56% Old Ukrainian)
+    and the silver tableware inventory (c0019) — stay (#13958).
   excluded_chunk_ranges:
   - - 12f6ca1d_c0000
+    - 12f6ca1d_c0000
+  - - 12f6ca1d_c0002
     - 12f6ca1d_c0018
   - - 12f6ca1d_c0020
     - 12f6ca1d_c0053
