@@ -89,8 +89,8 @@ describe('public A1 edition entry points', () => {
       row.getAttribute('href')!.replaceAll('/', ''),
       row.querySelector('.track-meta')!.textContent!.trim(),
     ]));
-    // #9754: the tracks whose counts were stale must be on the map, with their current counts.
-    for (const id of ['c1', 'bio', 'folk']) {
+    // #9754 / #13937: public seminar and core tracks on the map carry their current manifest counts.
+    for (const id of ['hist', 'bio', 'folk']) {
       expect(shown.has(id), id).toBe(true);
     }
     for (const [id, meta] of shown) {

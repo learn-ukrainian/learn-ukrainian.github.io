@@ -507,16 +507,12 @@ body {
   background: linear-gradient(135deg, #4E342E, #00695C);
 }
 
-.lu-hero.lit {
-  background: linear-gradient(135deg, #4A148C, #AD1457);
-}
-
 .lu-hero.history {
   background: linear-gradient(135deg, #BF360C, #6D4C41);
 }
 
 /* Хрестоматія (Readings) — a scholarly "reading-room" identity, distinct from the
-   folk/lit/lexicon heroes: deep ink-teal, neutral across all tracks. */
+   folk/lexicon heroes: deep ink-teal, neutral across all tracks. */
 .lu-hero.readings {
   background: linear-gradient(135deg, #14323B, #1F6E5C);
 }

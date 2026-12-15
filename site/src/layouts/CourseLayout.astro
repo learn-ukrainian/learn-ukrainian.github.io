@@ -2,7 +2,8 @@
 import '../styles/course.css';
 import ChromeText from '../components/chrome/ChromeText.astro';
 import type { ChromeKey, ChromeLocale } from '../lib/i18n/chrome';
-import { a1PrimaryHref, a1SecondaryEdition } from '../lib/a1-entry';
+import { a1PrimaryEdition, a1PrimaryHref, a1SecondaryEdition } from '../lib/a1-entry';
+import { PUBLIC_CORE_TRACK_IDS, isPublicTrack } from '../lib/public-tracks';
 
 type NavItem = {
   href: string;
@@ -42,7 +43,7 @@ type Props = {
   subtitle?: string;
   subtitleKey?: ChromeKey;
   currentPath?: string;
-  heroVariant?: 'core' | 'folk' | 'lexicon' | 'seminar' | 'lit' | 'history' | 'readings' | 'unavailable';
+  heroVariant?: 'core' | 'folk' | 'lexicon' | 'seminar' | 'history' | 'readings' | 'unavailable';
   wide?: boolean;
   navItems?: NavItem[];
   sidebar?: Sidebar;
@@ -73,19 +74,48 @@ const sidebarPct =
 
 const canonicalPath = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
 
-const topNav: { href: string; key: ChromeKey }[] = [
+type TopNavItem = {
+  href: string;
+  key?: ChromeKey;
+  label?: string;
+};
+
+const CORE_NAV_KEYS: Record<string, ChromeKey> = {
+  a2: 'nav.a2',
+  b1: 'nav.b1',
+  b2: 'nav.b2',
+};
+
+const a1PublicEditions = [a1PrimaryEdition, a1SecondaryEdition].filter((edition) => isPublicTrack(edition.id));
+const a1NavItems: TopNavItem[] = a1PublicEditions.map((edition, index) => ({
+  href: edition.href,
+  key: index === 0 ? 'nav.a1' : edition.navKey,
+}));
+const nonA1CoreNavItems: TopNavItem[] = PUBLIC_CORE_TRACK_IDS
+  .filter((id) => id !== 'a1' && id !== 'a1-v1')
+  .map((id) => ({
+    href: `/${id}/`,
+    key: CORE_NAV_KEYS[id],
+    label: id.toUpperCase(),
+  }));
+
+const topNav: TopNavItem[] = [
   { href: '/', key: 'nav.home' },
-  { href: a1PrimaryHref, key: 'nav.a1' },
-  { href: a1SecondaryEdition.href, key: a1SecondaryEdition.navKey },
-  { href: '/a2/', key: 'nav.a2' },
-  { href: '/b1/', key: 'nav.b1' },
-  { href: '/b2/', key: 'nav.b2' },
-  { href: '/c1/', key: 'nav.c1' },
-  { href: '/c2/', key: 'nav.c2' },
+  ...a1NavItems,
+  ...nonA1CoreNavItems,
   { href: '/words-of-the-day/', key: 'nav.dailyWords' },
   { href: '/practice/', key: 'nav.practice' },
   { href: '/lexicon/', key: 'nav.atlas' },
   { href: '/readings/', key: 'nav.readings' },
+];
+
+const footerCourseLinks: TopNavItem[] = [
+  ...(a1PublicEditions.length > 0 ? [{ href: a1PrimaryHref, key: 'nav.a1' as ChromeKey }] : []),
+  ...nonA1CoreNavItems,
+  { href: '/words-of-the-day/', key: 'nav.dailyWords' },
+  { href: '/practice/', key: 'nav.practice' },
+  { href: '/lexicon/', key: 'nav.atlas' },
+  { href: '/search/', key: 'nav.search' },
 ];
 
 const isActive = (href: string) => {
@@ -335,7 +365,7 @@ const isActive = (href: string) => {
           <nav class="lu-nav" aria-label="Primary">
             {topNav.map((item) => (
               <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
-                <ChromeText k={item.key} />
+                {item.key ? <ChromeText k={item.key} /> : item.label}
               </a>
             ))}
             <span class="lu-nav-divider" aria-hidden="true"></span>
@@ -363,7 +393,7 @@ const isActive = (href: string) => {
             <nav aria-label="Mobile primary">
               {topNav.map((item) => (
                 <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
-                  <ChromeText k={item.key} />
+                  {item.key ? <ChromeText k={item.key} /> : item.label}
                 </a>
               ))}
               <a href="/search/" aria-current={isActive('/search/') ? 'page' : undefined}>
@@ -382,7 +412,6 @@ const isActive = (href: string) => {
             heroVariant === 'folk' && 'folk',
             heroVariant === 'lexicon' && 'lexicon',
             heroVariant === 'seminar' && 'seminar',
-            heroVariant === 'lit' && 'lit',
             heroVariant === 'history' && 'history',
             heroVariant === 'readings' && 'readings',
             heroVariant === 'unavailable' && 'unavailable',
@@ -487,16 +516,11 @@ const isActive = (href: string) => {
             </section>
             <section>
               <h3><ChromeText k="footer.courseHeading" /></h3>
-              <a href={a1PrimaryHref}><ChromeText k="nav.a1" /></a>
-              <a href="/a2/"><ChromeText k="nav.a2" /></a>
-              <a href="/b1/"><ChromeText k="nav.b1" /></a>
-              <a href="/b2/"><ChromeText k="nav.b2" /></a>
-              <a href="/c1/"><ChromeText k="nav.c1" /></a>
-              <a href="/c2/"><ChromeText k="nav.c2" /></a>
-              <a href="/words-of-the-day/"><ChromeText k="nav.dailyWords" /></a>
-              <a href="/practice/"><ChromeText k="nav.practice" /></a>
-              <a href="/lexicon/"><ChromeText k="nav.atlas" /></a>
-              <a href="/search/"><ChromeText k="nav.search" /></a>
+              {footerCourseLinks.map((item) => (
+                <a href={item.href}>
+                  {item.key ? <ChromeText k={item.key} /> : item.label}
+                </a>
+              ))}
             </section>
             <section>
               <h3><ChromeText k="footer.externalHeading" /></h3>
