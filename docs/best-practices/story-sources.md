@@ -12,5 +12,7 @@ Apply these rules whenever you write or review a Ukrainian story or lesson.
 
 ## Practical notes
 
+- **Russian-language books list:** Check [russian-language-books.md](russian-language-books.md) before opening an outside collection, journal, or chronicle edition.
+- **Dictionaries:** Dictionaries follow `ukrainian-linguistics.md` section 4; rule 2 does not ban Грінченко (1907–1909) as a pre-Soviet headword witness (never quote its Russian glosses as meanings).
 - **Library search:** Search leaves Russian-language works out by default; pass `include_russian=true` only to check a trail, never to read or copy text.
 - **Source note:** Record the work, edition, page or library record, and the first print when it differs.
