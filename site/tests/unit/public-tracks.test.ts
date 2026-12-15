@@ -8,6 +8,7 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { Window } from 'happy-dom';
 import Home from '../../src/pages/index.astro';
 import CourseLayout from '../../src/layouts/CourseLayout.astro';
+import astroConfig from '../../astro.config.mjs';
 import {
   ALL_TRACK_IDS,
   HIDDEN_TRACK_IDS,
@@ -86,11 +87,21 @@ describe('public track visibility (#13937)', () => {
     }
   });
 
-  test('hidden track redirects cover landings and lessons, stay out of sitemap, and reverse in one list edit (defect class: hidden_track_missing_redirect_or_single_list_drift)', () => {
+  test('astro.config.mjs wires hidden-track redirects and single-list restoration reverses them (defect class: hidden_track_missing_redirect_or_single_list_drift)', () => {
     // Partition check: every known track is either public or hidden, never both.
     expect(new Set([...PUBLIC_TRACK_IDS, ...HIDDEN_TRACK_IDS]).size).toBe(ALL_TRACK_IDS.length);
     for (const id of PUBLIC_TRACK_IDS) {
       expect(HIDDEN_TRACK_IDS).not.toContain(id);
+    }
+
+    // Real astro.config.mjs wiring: every hidden track must be registered as a redirect to /
+    // and no public track may be registered as a redirect.
+    const configRedirects = (astroConfig.redirects ?? {}) as Record<string, string>;
+    for (const id of HIDDEN_TRACK_IDS) {
+      expect(configRedirects[`/${id}`], `astro.config.mjs missing redirect for /${id}`).toBe('/');
+    }
+    for (const id of PUBLIC_TRACK_IDS) {
+      expect(configRedirects[`/${id}`], `astro.config.mjs must not redirect public track /${id}`).toBeUndefined();
     }
 
     const fixtureRoot = mkdtempSync(join(tmpdir(), 'lu-public-tracks-'));

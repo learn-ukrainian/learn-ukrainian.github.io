@@ -138,7 +138,7 @@ const demodule = (src) => src
 const source = fs.readFileSync('site/src/pages/[...slug].astro', 'utf8').split('---')[1];
 const tree = ts.createSourceFile('route.ts', source, ts.ScriptTarget.Latest, true);
 const wanted = new Set(['TRACKS', 'HIDDEN_DOCS', 'normalizeId', 'allDocs', 'visibleDocs',
- 'deployedDocsByTrack', 'landingDocsByTrack', 'HIDDEN_LINK_TRACKS', 'hrefFromRoute', 'sidebar']);
+ 'deployedDocsByTrack', 'landingDocsByTrack', 'hrefFromRoute', 'sidebar']);
 const selected = tree.statements.filter(statement => {
  if (ts.isFunctionDeclaration(statement)) return statement.name?.text === 'getStaticPaths';
  if (ts.isVariableStatement(statement)) {
@@ -153,8 +153,9 @@ const selected = tree.statements.filter(statement => {
 const helper = demodule(fs.readFileSync('site/src/lib/a1-archive-routes.ts', 'utf8'));
 const nav = demodule(fs.readFileSync('site/src/lib/doc-nav.ts', 'utf8'));
 const entry = demodule(fs.readFileSync('site/src/lib/a1-entry.ts', 'utf8'));
+const publicTracks = demodule(fs.readFileSync('site/src/lib/public-tracks.mjs', 'utf8'));
 const arc = JSON.parse(fs.readFileSync('site/src/data/arc-a1.json', 'utf8'));
-const compiled = ts.transpileModule(helper + '\n' + nav + '\n' + entry + '\n' + selected, {
+const compiled = ts.transpileModule(publicTracks + '\n' + helper + '\n' + nav + '\n' + entry + '\n' + selected, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
 }).outputText.replace(/^\s*exports?\.[^\n]*\n/gm, '').replace(/^\s*export\s*\{\s*\}\s*;?\s*$/gm, '');
 const docs = JSON.parse(fs.readFileSync(0, 'utf8'));
