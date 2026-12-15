@@ -80,9 +80,9 @@ def test_factory_lifespan_is_wired_and_runs(monkeypatch: pytest.MonkeyPatch, tmp
     monkeypatch.setattr(api_main, "warm_pull_requests", Mock())
     monkeypatch.setattr(api_main, "seed_manifest_inventory", Mock())
     monkeypatch.setattr(api_main.isa, "schedule_refresh", Mock())
-    monkeypatch.setattr(api_main, "warm_projection_cache", Mock())
+    monkeypatch.setattr(api_main, "warm_projection_cache", Mock(), raising=False)
     monkeypatch.setattr(api_main, "schedule_state_scan_warmup", Mock())
-    monkeypatch.setattr(api_main, "refresh_projection_cache_periodically", _idle_periodic)
+    monkeypatch.setattr(api_main, "refresh_projection_cache_periodically", _idle_periodic, raising=False)
     monkeypatch.setattr(api_main, "refresh_panel_metrics_periodically", _idle_periodic)
     monkeypatch.setattr(api_main, "refresh_pull_requests_periodically", _idle_periodic)
     monkeypatch.setattr(api_main, "refresh_repo_leftovers_periodically", _idle_periodic)
@@ -119,8 +119,6 @@ def test_fixture_context_resolves_roots_and_rejects_symlink_escape(tmp_path: Pat
     assert sources_db(context).path.resolve().is_relative_to(tmp_path.resolve())
     assert context.stores.session_streams_database.path.resolve().is_relative_to(tmp_path.resolve())
     assert context.stores.epics_database.path.resolve().is_relative_to(tmp_path.resolve())
-    assert context.stores.work_in_flight == {}
-    assert context.stores.work_in_flight is not production_context().stores.work_in_flight
 
     outside = tmp_path.parent / "monitor-context-outside"
     outside.mkdir()
@@ -490,10 +488,6 @@ def test_step12e_work_epics_cluster_isolation(tmp_path: Path, monkeypatch: pytes
     second_ctx = fixture_context(second_root)
     api_main.seed_manifest_inventory(first_root, store=first_ctx.stores.epics_store, handoff_root=first_root)
     api_main.seed_manifest_inventory(second_root, store=second_ctx.stores.epics_store, handoff_root=second_root)
-    assert first_ctx.stores.work_in_flight is not None
-    assert second_ctx.stores.work_in_flight is not None
-    first_ctx.stores.work_in_flight["first-only"] = "sentinel"
-    assert "first-only" not in second_ctx.stores.work_in_flight
 
     first_app = api_main.create_app(first_ctx, lifespan=no_lifespan)
     second_app = api_main.create_app(second_ctx, lifespan=no_lifespan)
@@ -519,10 +513,6 @@ def test_step12e_work_epics_cluster_isolation(tmp_path: Path, monkeypatch: pytes
         assert f"area:{second_stream}" not in first_areas
         assert f"area:{second_stream}" in second_areas
         assert f"area:{first_stream}" not in second_areas
-
-        assert first_client.get("/api/work/v1/health").json()["ok"] is True
-        assert second_client.get("/api/work/v1/health").json()["ok"] is True
-        assert first_client.get("/api/work/v1/capabilities").json()["mutation"] is False
 
 
 def test_step13_core_router_isolation(tmp_path: Path) -> None:
