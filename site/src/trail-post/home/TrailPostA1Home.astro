@@ -1,0 +1,171 @@
+---
+import { getCollection } from 'astro:content';
+import { getOrnamentSymbolId } from '../art/motifs';
+import { A1_SCENE_URLS } from '../art/scenes';
+import { TRAIL_POST_STRINGS } from '../strings';
+import { buildA1HomeModel, extractPublishedA1V1Slugs } from './a1-home-data';
+
+interface Props {
+  pageTitle: string;
+}
+
+const { pageTitle } = Astro.props;
+const docs = await getCollection('docs');
+const publishedSlugs = extractPublishedA1V1Slugs(docs, import.meta.env.PROD);
+const model = buildA1HomeModel({ publishedSlugs, pageTitle });
+---
+
+<div class="tp-wrap">
+  <section class="tp-hero" aria-labelledby="tp-a1-home-heading">
+    <div class="tp-hero-copy">
+      <div class="tp-kicker">
+        <span class="tp-tag">{model.levelCode}</span>
+        <span class="tp-kicker-count">
+          <span class="tp-serial">{model.totalLessons} / {model.totalLessons}</span>
+          <span>{TRAIL_POST_STRINGS.available.uk}</span>
+          <small class="tp-bi-en" lang="en">{TRAIL_POST_STRINGS.available.en}</small>
+        </span>
+      </div>
+
+      <h1 id="tp-a1-home-heading">{model.titleUk}</h1>
+      <p class="tp-hero-hint" lang="en">{model.titleEn}</p>
+
+      <p class="tp-hero-first">
+        <span class="tp-hero-first-uk">{model.firstLesson.titleUk}</span>
+        <small class="tp-hero-first-en" lang="en">{model.firstLesson.titleEn}</small>
+      </p>
+
+      <div class="tp-hero-actions">
+        <a
+          class="tp-button tp-button-primary"
+          href={model.firstLesson.href}
+          data-tp-start-action
+        >
+          <span class="tp-bi">
+            <span class="tp-bi-uk">{TRAIL_POST_STRINGS.start.uk}</span>
+            <small class="tp-bi-en" lang="en">{TRAIL_POST_STRINGS.start.en}</small>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <a class="tp-hero-map-link" href="#a1-course-map">
+          <span class="tp-bi">
+            <span class="tp-bi-uk">{TRAIL_POST_STRINGS.map.uk}</span>
+            <small class="tp-bi-en" lang="en">{TRAIL_POST_STRINGS.map.en}</small>
+          </span>
+        </a>
+
+        {/* Extension slot for the next worker: mounts "Continue where you stopped" in the A1 home first-action area. */}
+        <div
+          id="tp-home-resume-slot"
+          class="tp-slot-home-resume"
+          data-trail-post-slot="home-resume"
+          data-course="a1-v1"
+        ></div>
+      </div>
+    </div>
+
+    <div class="tp-pic-stage" aria-hidden="true">
+      <div class="tp-pic">
+        <picture
+          class="tp-hero-picture"
+          data-tp-scene-picture
+          data-day-src={A1_SCENE_URLS.day}
+          data-night-src={A1_SCENE_URLS.night}
+        >
+          <source
+            data-tp-scene-source
+            media="(prefers-color-scheme: dark)"
+            srcset={A1_SCENE_URLS.night}
+          />
+          <img
+            data-tp-scene-img
+            src={A1_SCENE_URLS.day}
+            alt=""
+            width="600"
+            height="400"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </picture>
+        <script is:inline>
+          (() => {
+            const source = document.querySelector('[data-tp-scene-source]');
+            const theme = document.documentElement.dataset.theme;
+            if (!source || (theme !== 'dark' && theme !== 'light')) return;
+            try {
+              const stored = window.localStorage.getItem('lu-theme');
+              const param = new URLSearchParams(window.location.search).get('theme');
+              if (stored === 'dark' || stored === 'light' || param === 'dark' || param === 'light') {
+                source.media = theme === 'dark' ? 'all' : 'not all';
+              }
+            } catch {
+              // Storage unavailable; keep prefers-color-scheme media query.
+            }
+          })();
+        </script>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="a1-course-map"
+    class="tp-section tp-rule"
+    aria-labelledby="a1-course-map-heading"
+  >
+    <div class="tp-section-head">
+      <h2 id="a1-course-map-heading">
+        <span class="tp-bi">
+          <span class="tp-bi-uk">{TRAIL_POST_STRINGS.lessons.uk}</span>
+          <small class="tp-bi-en" lang="en">{TRAIL_POST_STRINGS.lessons.en}</small>
+        </span>
+      </h2>
+      <span class="tp-section-total" data-tp-lesson-count={model.totalLessons}>
+        {model.totalLessons}
+      </span>
+    </div>
+
+    <ol class="tp-groups" data-tp-groups>
+      {model.groups.map((group) => (
+        <li class="tp-group-card" data-tp-group={group.code}>
+          <div class="tp-group-header">
+            <span
+              class="tp-group-ornament"
+              aria-hidden="true"
+              data-ornament={group.ornament}
+            >
+              <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false">
+                <use href={`#${getOrnamentSymbolId(group.ornament)}`} />
+              </svg>
+            </span>
+            <div class="tp-group-heading">
+              <div class="tp-group-meta">
+                <span>{group.code}</span>
+                <span class="tp-group-range">{group.rangeLabel}</span>
+              </div>
+              <h3 class="tp-group-title">
+                {group.titleUk}
+                <small class="tp-group-title-en" lang="en">{group.titleEn}</small>
+              </h3>
+            </div>
+          </div>
+
+          <ol class="tp-lesson-list" start={group.startNum}>
+            {group.lessons.map((lesson) => (
+              <li class="tp-lesson-item">
+                <a class="tp-lesson-link" href={lesson.href} data-tp-lesson-num={lesson.num}>
+                  <span class="tp-lesson-num">{lesson.numPadded}</span>
+                  <span class="tp-lesson-titles">
+                    <span class="tp-lesson-uk">{lesson.titleUk}</span>
+                    <small class="tp-lesson-en" lang="en">{lesson.titleEn}</small>
+                  </span>
+                  <span class="tp-lesson-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </li>
+      ))}
+    </ol>
+  </section>
+</div>

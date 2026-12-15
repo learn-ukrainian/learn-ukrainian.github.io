@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!-- Podillia vytynanka · folded tree | https://esu.com.ua/article-34221 | Original digital adaptation, including colour and composition. -->
+<path d="M32 1L18 17L26 16L29 24Q17 22 9 10Q4 32 29 30L29 40L14 33L1 23Q2 48 28 46L20 53L8 51L14 62L32 57Z" fill="var(--stem,#176353)"/><path d="M8 35L17 42L11 41Z M14 23L21 26L15 26Z" fill="#fff2ce"/><g transform="translate(64) scale(-1 1)"><path d="M32 1L18 17L26 16L29 24Q17 22 9 10Q4 32 29 30L29 40L14 33L1 23Q2 48 28 46L20 53L8 51L14 62L32 57Z" fill="var(--stem,#176353)"/><path d="M8 35L17 42L11 41Z M14 23L21 26L15 26Z" fill="#fff2ce"/></g><path d="M32 8l-3 5 3 6 3 -6Z" fill="#fff2ce"/>
+</svg>

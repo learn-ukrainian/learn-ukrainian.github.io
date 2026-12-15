@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!-- Kosmach Hutsul pysanka · Ivan Honchar Museum · Konyky, NDF-4447 | https://honchar.org.ua/collections/detail/1584 | Original digital interpretation. Colours and arrangement adapted. -->
+<path d="M1 32 32 4 63 32 32 60Z" fill="var(--red,#bd4021)" stroke="none" stroke-width="1"/><path d="M8 32 32 10 56 32 32 54Z" fill="var(--gold,#efab32)" stroke="var(--line,#172e2c)" stroke-width="3"/><path d="M16 32 32 17 48 32 32 47Z" fill="var(--line,#172e2c)" stroke="none" stroke-width="1"/><path d="M24 32 32 24 40 32 32 40Z" fill="var(--milk,#fff0cf)" stroke="none" stroke-width="1"/>
+</svg>
