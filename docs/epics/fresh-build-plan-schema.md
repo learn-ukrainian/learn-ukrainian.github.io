@@ -638,10 +638,16 @@ immersion rule for it; the fixed style card (ULP practices, voice,
 four tabs). Not the other lessons' plans, not the whole pack, not any earlier edition — except, at
 A1, the labelled old blocks below.
 
-**A1 adapt mode (owner decision 2026-12-07, A1-PHASED-1207; requirements "A1 adapt mode").** An A1
+**A1 adapt mode (`dec-021`, 2026-12-07; governing plan replaced by `dec-022`, 2026-12-15; requirements "A1 adapt mode").**
+On 2026-12-15 (`dec-022`), [`plans/a1-plan-v4.md`](../../plans/a1-plan-v4.md) (65 lessons, provisional count)
+and [`plans/general-plan-v4.md`](../../plans/general-plan-v4.md) replaced [`a1-cut-plan.md`](a1-cut-plan.md)
+(`dec-021`) as the plans in force; building under the new plan has not started and `/a1-v1/` stays published.
+The adapt-mode input, writing, review and safety rules below stay in force until a change to them is
+separately approved (`plans/general-plan-v4.md` §7 proposes trial rule changes; it does not enact them).
+Under those rules, an A1
 lesson's writer also receives, as one labelled input, the old A1 module blocks
 (`curriculum/l2-uk-en/a1-v1/`) of that lesson's block selection, with its fix list, both fixed by
-the phase's review of the cut map in [`a1-cut-plan.md`](a1-cut-plan.md) §5; the cut-map entry
+the phase's review of the cut map (originally [`a1-cut-plan.md`](a1-cut-plan.md) §5, now replaced as the plan in force by `plans/a1-plan-v4.md`); the entry
 gives the lesson's job and scope. Nothing
 else from the earlier edition is an input. This qualifies §7 decision 4 ("Start clean") for A1
 lesson material only: no v1 plan is converted, v1 plans stay on disk as the record of `/a1-v1/` and

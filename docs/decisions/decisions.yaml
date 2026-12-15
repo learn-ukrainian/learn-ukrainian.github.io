@@ -190,8 +190,10 @@ decisions:
       Superseded by dec-015 and the fresh A1–B2 rebuild accepted by the operator
       2026-09-21 (docs/epics/fresh-build-requirements.md header). The A1-only
       import exception from 2026-10-16 (#10881, design PR #10882) was superseded
-      by dec-020, itself superseded by dec-021 (2026-12-07): A1 is built by
-      adapting the old A1 course in the lesson engine; the blind comparison is dropped.
+      by dec-020, then dec-021 (2026-12-07), and now dec-022 (2026-12-15), which
+      adopts plans/general-plan-v4.md and plans/a1-plan-v4.md as the plans in
+      force while current writing, review and safety rules remain in force until
+      explicitly amended.
     depends_on: []
 
   - id: dec-009
@@ -533,7 +535,7 @@ decisions:
     depends_on: [dec-015]
 
   - id: dec-021
-    status: active
+    status: superseded
     date: 2026-12-07
     expires: 2027-03-07
     scope: pipeline
@@ -564,5 +566,49 @@ decisions:
         rejected_because: "No provenance gates and cannot scale to 130 lessons safely; the engine's checks and reviews must run on every lesson."
       - option: "Keep 55 long pages"
         rejected_because: "Keeps the overload the audits document; one job per lesson."
+    superseded_by: dec-022
+    superseded_note: >-
+      Superseded on 2026-12-15 by dec-022: the draft-4 general curriculum plan
+      (plans/general-plan-v4.md) and draft-4 A1 plan (plans/a1-plan-v4.md)
+      replace docs/epics/a1-cut-plan.md as the plans in force. Current writing,
+      review and safety rules remain in force until each proposed trial rule
+      change in general-plan-v4.md section 7 receives explicit approval.
+    depends_on: [dec-015]
+
+  - id: dec-022
+    status: active
+    date: 2026-12-15
+    expires: 2027-03-15
+    scope: pipeline
+    title: "Adopt draft-4 general curriculum plan and A1 plan in place of the A1 cut plan"
+    reasoning: >-
+      On 2026-12-15 the owner decided that the draft-4 general curriculum plan
+      (plans/general-plan-v4.md, sha256
+      13c52742be6333788b663d02f8b8291b1b5274c3c95f37a7c4b7ebfc8ab40399) and the
+      draft-4 A1 plan (plans/a1-plan-v4.md, sha256
+      980258ea89496cb16d858bf9885f801e443bacc6a5389646b7e9f71966293c31) replace
+      the previous A1 cut plan (docs/epics/a1-cut-plan.md, dec-021) as the plans
+      in force, subject to any adjustments the owner makes after reading them.
+      Scope and limits: (1) the 65-lesson A1 outline is a provisional count, to
+      be settled after the Standard coverage audit, pilot observations and L8
+      calibration; (2) the published A1 course (/a1-v1/) remains published and
+      unchanged; (3) building lessons under the new plan has not started;
+      (4) every current writing, review and safety rule stays in force until its
+      change is separately approved — section 7 of plans/general-plan-v4.md
+      proposes rule changes for the A1 trial and does not enact them. Separate
+      approvals also remain open for any non-Anna recording substitution (line by
+      line, owner), any numeric A1 immersion floor change (separate proposal,
+      designated approval), the final A1 lesson count, the blind choice among
+      passing pilot opener candidates, and any paid spend (owner).
+    evidence:
+      - "Owner decision 2026-12-15 adopting plans/a1-plan-v4.md and plans/general-plan-v4.md"
+      - "plans/a1-plan-v4.md sha256: 980258ea89496cb16d858bf9885f801e443bacc6a5389646b7e9f71966293c31"
+      - "plans/general-plan-v4.md sha256: 13c52742be6333788b663d02f8b8291b1b5274c3c95f37a7c4b7ebfc8ab40399"
+      - "#13905, #7994"
+    alternatives:
+      - option: "Keep docs/epics/a1-cut-plan.md (dec-021, 130 one-job lessons) as the governing A1 plan"
+        rejected_because: "Replaced by the owner's 2026-12-15 decision to put both draft-4 plans in force."
+      - option: "Wait to record the plans until every open rule change in section 7 is approved"
+        rejected_because: "The plans are in force now while current writing, review and safety rules remain in force until each change is approved separately."
     superseded_by: null
     depends_on: [dec-015]

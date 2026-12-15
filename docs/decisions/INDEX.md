@@ -6,7 +6,8 @@ Staleness check: `.venv/bin/python scripts/check_decisions.py`
 
 | ID | Date | Expires | Scope | Status | Title |
 | ---- | ------ | --------- | ------- | -------- | ------- |
-| dec-021 | 2026-12-07 | 2027-03-07 | pipeline | active | Build A1 by adapting the A1-v1 course in the lesson engine (A1-PHASED-1207) |
+| dec-022 | 2026-12-15 | 2027-03-15 | pipeline | active | Adopt draft-4 general curriculum plan and A1 plan in place of the A1 cut plan |
+| dec-021 | 2026-12-07 | 2027-03-07 | pipeline | superseded | Build A1 by adapting the A1-v1 course in the lesson engine (A1-PHASED-1207) |
 | dec-020 | 2026-11-30 | 2027-02-28 | pipeline | superseded | Start the new A1 without A1-v1 lesson text |
 | dec-019 | 2026-11-15 | 2027-02-13 | harness | active | Machinery-classified product paths are frozen; fixes ship by release (FIXES-FIRST-1115) |
 | dec-018 | 2026-11-13 | 2027-02-11 | harness | superseded | Machinery paths change in agentic-machinery/machinery first (TWIN-FREEZE-1113) |

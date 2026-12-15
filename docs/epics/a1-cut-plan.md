@@ -1,6 +1,14 @@
+---
+lifecycle: superseded
+superseded_by: plans/a1-plan-v4.md
+---
 # A1 cut plan: the earlier A1 course, cut into lessons and fixed
 
-> Decision record: A1-PHASED-1207 (2026-12-07) adopts this plan phase by phase with the recommended defaults D1-D6; phase 1 is reviewed before phase 2. Committed verbatim from the staged plan (sha256 `675fb61aeedc4ba0aabe81be7e74f770bc9b6ea6a824889b71fc7ce5622e1a7d`) except one path in section 6, replaced with plain words. The appendices are frozen audit evidence. Rules: [`fresh-build-requirements.md`](fresh-build-requirements.md) (A1 adapt mode), decision `dec-021` in [`../decisions/decisions.yaml`](../decisions/decisions.yaml).
+> **Superseded by:** [plans/a1-plan-v4.md](../../plans/a1-plan-v4.md)
+>
+> **Replaced on 2026-12-15 (`dec-022`).** [`plans/a1-plan-v4.md`](../../plans/a1-plan-v4.md) (draft 4, 65 lessons provisional) and [`plans/general-plan-v4.md`](../../plans/general-plan-v4.md) (draft 4) replace this cut plan (`dec-021`) as the plans in force. The published A1 course (`/a1-v1/`) stays published and unchanged, and building lessons under the new plan has not started. Every current writing, review and safety rule stays in force until its change is separately approved (`plans/general-plan-v4.md` §7 proposes trial rule changes; it does not enact them). The text and appendices below stay intact as the dated 2026-12-07 record.
+
+> Decision record (superseded 2026-12-15 by `dec-022`): A1-PHASED-1207 (2026-12-07) adopts this plan phase by phase with the recommended defaults D1-D6; phase 1 is reviewed before phase 2. Committed verbatim from the staged plan (sha256 `675fb61aeedc4ba0aabe81be7e74f770bc9b6ea6a824889b71fc7ce5622e1a7d`) except one path in section 6, replaced with plain words. The appendices are frozen audit evidence. Rules: [`fresh-build-requirements.md`](fresh-build-requirements.md) (A1 adapt mode), decision `dec-021` (superseded by `dec-022`) in [`../decisions/decisions.yaml`](../decisions/decisions.yaml).
 
 Decision page for the owner. Prepared by turn-a1-23 (2026-12-07) from two independent audits of all 55 old A1 modules (`curriculum/l2-uk-en/a1-v1/`, main 1b67b54ad2), each Ukrainian claim checked with the Sources dictionaries, plus a pilot of module 1 (section 6).
 

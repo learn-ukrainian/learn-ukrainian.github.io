@@ -1,15 +1,22 @@
+---
+lifecycle: superseded
+superseded_by: plans/a1-plan-v4.md
+---
 # A1-v1 input to the fresh lesson engine
 
-> **Superseded on 2026-12-07 by owner decision A1-PHASED-1207 (`dec-021`).** A1 is built
-> by adapting the old A1 course in the lesson engine, phase by phase, as
-> [`a1-cut-plan.md`](a1-cut-plan.md) sets out; the rules are the
-> [A1 adapt mode](fresh-build-requirements.md#build-engine). The blind A/B gate below is
-> dropped: the owner has already chosen the old course as the base. The one-lesson
-> pilot scope is replaced by the cut map. The adapt-mode engine design lands with the
-> engine change (`docs/epics/fresh-build-a1-adapt-mode.md`, a separate PR). The
-> 2026-11-30 clean start (DEC-397F-A1CLEAN, `dec-020`) that superseded this design
-> earlier is itself superseded. The design below records the former import proposal;
-> its "Contract revision owed" table was carried out on 2026-12-07 (see the note there).
+> **Superseded by:** [plans/a1-plan-v4.md](../../plans/a1-plan-v4.md)
+>
+> **Superseded on 2026-12-15 by `dec-022` (previously superseded on 2026-12-07 by `dec-021`, A1-PHASED-1207).**
+> [`plans/a1-plan-v4.md`](../../plans/a1-plan-v4.md) (65 lessons, provisional count) and
+> [`plans/general-plan-v4.md`](../../plans/general-plan-v4.md) replace [`a1-cut-plan.md`](a1-cut-plan.md)
+> (`dec-021`) as the plans in force. The published A1 course (`/a1-v1/`) stays published and unchanged,
+> and building lessons under the new plan has not started. Every current adapt-mode writing, review and
+> safety rule in [A1 adapt mode](fresh-build-requirements.md#build-engine) stays in force until its
+> change is separately approved (`plans/general-plan-v4.md` §7 proposes trial rule changes; it does not
+> enact them). The blind A/B gate below was dropped under `dec-021`; the adapt-mode engine design is in
+> `docs/epics/fresh-build-a1-adapt-mode.md`. The 2026-11-30 clean start (DEC-397F-A1CLEAN, `dec-020`)
+> that superseded this design earlier is itself superseded. The design below records the former import
+> proposal; its "Contract revision owed" table was carried out on 2026-12-07 (see the note there).
 
 Design for #10881, recorded at 2026-10-16 22:58:09 UTC (`date -u`).
 Code anchors use base `066525c9ad3282a3ebedd43a38b31c5b4fe05158`.
@@ -224,7 +231,9 @@ three rows) for A1 lesson material (§7 itself is the accepted record and keeps 
 text); the writer contract's "exactly four things" sentence and its rendered-prompt
 check in [`fresh-build-writer-contract.md`](fresh-build-writer-contract.md). Old
 plans stay out of every input; citation re-verification stays required. The
-position-8-first runbook does not apply to A1.
+position-8-first runbook does not apply to A1. On 2026-12-15 (`dec-022`),
+[`plans/a1-plan-v4.md`](../../plans/a1-plan-v4.md) and [`plans/general-plan-v4.md`](../../plans/general-plan-v4.md)
+replaced `a1-cut-plan.md` as the plans in force while current writing, review and safety rules remain in force until amended.
 
 ## Later falsifiers and completion
 

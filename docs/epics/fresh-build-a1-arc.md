@@ -1,4 +1,10 @@
+---
+lifecycle: superseded
+superseded_by: plans/a1-plan-v4.md
+---
 # Fresh lesson-based build — A1 arc (module grain)
+
+> **Superseded by:** [plans/a1-plan-v4.md](../../plans/a1-plan-v4.md)
 
 > Sub-epic #8397, child 4. Status: **revision r4, designated approval recorded in §8 (#10108)**.
 > Historical r3 was prepared by the curriculum-upgrade driver. r1 was reviewed by
@@ -11,15 +17,17 @@
 > are settled in the evidence packs by tools and the language lanes.
 > The intonation assessment amendment is recorded in §13.
 
-> **Superseded for building A1 (owner decision 2026-12-07, A1-PHASED-1207, `dec-021`).** A1 is
-> the old A1 course cut into one-job lessons by the cut map in [`a1-cut-plan.md`](a1-cut-plan.md)
-> §5 and built in the engine's adapt mode (requirements, "A1 adapt mode"). The cut map's module
-> order, lessons, reorders and checkpoints govern what A1 builds. This arc's 55-position map (§5)
+> **Superseded for building A1 (`dec-022`, owner decision 2026-12-15; previously superseded by `dec-021` on 2026-12-07).**
+> [`plans/a1-plan-v4.md`](../../plans/a1-plan-v4.md) (65 lessons, provisional count) and
+> [`plans/general-plan-v4.md`](../../plans/general-plan-v4.md) replace [`a1-cut-plan.md`](a1-cut-plan.md)
+> as the plans in force. The published A1 course (`/a1-v1/`) stays published and unchanged, and
+> building lessons under the new plan has not started. Every current adapt-mode writing, review and
+> safety rule stays in force until its change is separately approved (`plans/general-plan-v4.md` §7
+> proposes trial rule changes; it does not enact them). This arc's 55-position map (§5)
 > and the fresh-build A1 plans written from it, including `introduction-to-ukrainian` v26/v27 and
-> the module 2 wave, are retired for A1 and kept as reference only. The evidence and floor material
+> the module 2 wave, stay retired for A1 and kept as reference only. The evidence and floor material
 > here (§1, §3, the State Standard floor ownership of §11, the OHO revision of §12, §13) stays
-> reference for the cut's lesson reviews. The accepted decision sections below keep their text as
-> the dated record.
+> reference. The accepted decision sections below keep their text as the dated record.
 
 ## 1. Evidence this arc is built on
 
