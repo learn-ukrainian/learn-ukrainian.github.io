@@ -112,6 +112,8 @@ SUM11_AUTHORITY_NOTICE = (
     "NEVER use it for meaning, stress, part of speech, or word validity. "
     "Use query_sum20 / ВТС / query_ulif / VESUM / Грінченко."
 )
+GRINCHENKO_EXPLANATION_NOTICE = sources_db_short_name.GRINCHENKO_EXPLANATION_NOTICE
+RUSSIAN_LITERARY_NOTICE = sources_db_short_name.RUSSIAN_LITERARY_NOTICE
 
 
 def _tool(**kwargs: Any) -> Tool:
@@ -139,7 +141,11 @@ COMPLETENESS_NOTES = {
         "СУМ-11: contrast only, verification_authority=false; "
         "Soviet-era political/ideological coverage flagged via sovietization_risk metadata."
     ),
-    "grinchenko_1907": "Грінченко 1907: 67K entries; lexicographic snapshot circa 1907, NOT etymology.",
+    "grinchenko_1907": (
+        "Грінченко 1907: 67K entries; lexicographic snapshot circa 1907, NOT etymology. "
+        "Explanations are in Russian — use only for historical Ukrainian headword/usage "
+        "attestation, never quote explanations as a meaning."
+    ),
     "esum": "ЕСУМ: etymological dictionary; coverage skewed toward inherited vocabulary.",
     "wikipedia": "Live source; results reflect current uk.wikipedia.org state.",
 }
@@ -157,7 +163,10 @@ async def list_tools() -> list[Tool]:
             description=(
                 "Unified Ukrainian source search across textbooks, literary corpora, "
                 "Wikipedia, external articles, AND the ukrainian_wiki corpus "
-                "(compiled Ukrainian textbook pedagogy). Use this for general retrieval "
+                "(compiled Ukrainian textbook pedagogy). Excludes Russian-language "
+                "literary works and Russian passages of mixed editions by default; "
+                "pass include_russian=true to include them labelled as Russian. "
+                "Use this for general retrieval "
                 "when you want all relevant Ukrainian-source content in one query. "
                 "Use the corpus-specific tools (search_text, search_literary, etc.) "
                 "only when you need to scope to a single source. The structured result "
@@ -179,6 +188,11 @@ async def list_tools() -> list[Tool]:
                         "type": "integer",
                         "description": "Max results to return (default 10, max 20)",
                         "default": 10,
+                    },
+                    "include_russian": {
+                        "type": "boolean",
+                        "default": False,
+                        "description": "Explicitly include Russian-language literary passages (labelled as Russian; default false).",
                     },
                 },
                 "required": ["query"],
@@ -226,6 +240,8 @@ async def list_tools() -> list[Tool]:
             name="search_literary",
             description=(
                 "FTS5 search across Ukrainian literary primary sources (chronicles, poetry, prose, legal texts). "
+                "Excludes Russian-language works and Russian passages of mixed editions by default; "
+                "pass include_russian=true to include them labelled as Russian. "
                 "Returns text chunks with author, source file, chunk ID, and text."
             ),
             inputSchema={
@@ -239,6 +255,11 @@ async def list_tools() -> list[Tool]:
                         "type": "integer",
                         "description": "Max results to return (default 5, max 20)",
                         "default": 5,
+                    },
+                    "include_russian": {
+                        "type": "boolean",
+                        "default": False,
+                        "description": "Explicitly include Russian-language literary passages (labelled as Russian; default false).",
                     },
                 },
                 "required": ["query"],
@@ -343,7 +364,8 @@ async def list_tools() -> list[Tool]:
             description=(
                 "Load text chunks of a literary work from the sources database. "
                 "Returns matching chunks concatenated in order. Best for short works under ~20 pages. "
-                "Caps at max_chars (default 50,000 characters)."
+                "Excludes Russian-language literary passages by default; pass include_russian=true "
+                "to include them labelled as Russian. Caps at max_chars (default 50,000 characters)."
             ),
             inputSchema={
                 "type": "object",
@@ -357,19 +379,33 @@ async def list_tools() -> list[Tool]:
                         "description": "Max characters to return (default 50000)",
                         "default": 50000,
                     },
+                    "include_russian": {
+                        "type": "boolean",
+                        "default": False,
+                        "description": "Explicitly include Russian-language literary passages (labelled as Russian; default false).",
+                    },
                 },
                 "required": ["work"],
             },
         ),
         _tool(
             name="get_chunk_context",
-            description=("Get text chunk by chunk_id from textbooks or literary_texts collections."),
+            description=(
+                "Get text chunk by chunk_id from textbooks or literary_texts collections. "
+                "Excludes Russian-language literary chunks by default; pass include_russian=true "
+                "to retrieve them labelled as Russian."
+            ),
             inputSchema={
                 "type": "object",
                 "properties": {
                     "include_superseded": {
                         "type": "boolean", "default": False,
                         "description": "Explicitly retrieve a superseded historical chunk (default false).",
+                    },
+                    "include_russian": {
+                        "type": "boolean",
+                        "default": False,
+                        "description": "Explicitly retrieve a Russian-language literary chunk (labelled as Russian; default false).",
                     },
                     "chunk_id": {"type": "string", "description": "Chunk ID from search results"},
                 },
@@ -473,6 +509,11 @@ async def list_tools() -> list[Tool]:
                         "description": "Minimum fuzzy-match confidence to count as 'matched' (0.0-1.0). Default 0.80.",
                         "default": 0.80,
                     },
+                    "include_russian": {
+                        "type": "boolean",
+                        "default": False,
+                        "description": "Explicitly include Russian-language literary passages when checking a quotation (labelled as Russian; default false).",
+                    },
                 },
                 "required": ["author", "text"],
             },
@@ -504,6 +545,11 @@ async def list_tools() -> list[Tool]:
                         "type": "integer",
                         "description": "Max evidence chunks to return (default 5).",
                         "default": 5,
+                    },
+                    "include_russian": {
+                        "type": "boolean",
+                        "default": False,
+                        "description": "For source='literary', explicitly include Russian-language literary passages (labelled as Russian; default false).",
                     },
                 },
                 "required": ["source", "claim"],
@@ -1117,8 +1163,11 @@ async def list_tools() -> list[Tool]:
             description=(
                 "Search Грінченко «Словарь української мови» (1907) — historical "
                 "Ukrainian lexicographic dictionary. Coverage: 67,275 of canonical "
-                "~67K entries (~100% indexed). **NOT etymology** — this is "
-                "lexicographic (definitions + usage citations), not diachronic "
+                "~67K entries (~100% indexed). **Explanations are in Russian** "
+                "(pre-1918 lexicographic metalanguage): NEVER quote its explanations "
+                "as a Ukrainian meaning; use `query_sum20` / ВТС / `query_ulif` for modern meanings. "
+                "**NOT etymology** — this is "
+                "lexicographic (headwords + Russian explanations + Ukrainian usage citations), not diachronic "
                 "word-origin analysis. True "
                 "etymology lives in `search_esum` (ЕСУМ, all 6 volumes А–Я live, "
                 "~36K entries). **Systematic exclusion: proper nouns** — toponyms "
@@ -1515,11 +1564,15 @@ async def handle_verify_quote(args: dict) -> list[TextContent]:
         raise ValueError("text is required")
 
     min_confidence = max(0.0, min(float(args.get("min_confidence", 0.80)), 1.0))
+    include_russian = args.get("include_russian", False) is True
     keywords = {word for word in text_query.split() if len(word) >= 3}
 
     from wiki.sources_db import search_literary
 
-    hits = await asyncio.to_thread(search_literary, keywords, 20)
+    if include_russian:
+        hits = await asyncio.to_thread(search_literary, keywords, 20, include_russian=True)
+    else:
+        hits = await asyncio.to_thread(search_literary, keywords, 20)
     candidates = []
     from rapidfuzz import fuzz
 
@@ -1529,15 +1582,19 @@ async def handle_verify_quote(args: dict) -> list[TextContent]:
         chunk_text = hit.get("text", "")
         line = _best_quote_excerpt(text_query, chunk_text)
         confidence = fuzz.partial_ratio(text_query, _normalize_quote_text(chunk_text)) / 100
-        candidates.append(
-            {
-                "line": line,
-                "work": hit.get("title") or hit.get("source_file") or "",
-                "year": hit.get("year"),
-                "confidence": round(confidence, 4),
-                "context_chunk_id": hit.get("chunk_id"),
-            }
-        )
+        candidate: dict[str, Any] = {
+            "line": line,
+            "work": hit.get("title") or hit.get("source_file") or "",
+            "year": hit.get("year"),
+            "confidence": round(confidence, 4),
+            "context_chunk_id": hit.get("chunk_id"),
+        }
+        if hit.get("language") == "ru":
+            candidate["language"] = "ru"
+            candidate["russian_language_notice"] = hit.get(
+                "russian_language_notice", RUSSIAN_LITERARY_NOTICE
+            )
+        candidates.append(candidate)
 
     if not candidates:
         from wiki.sources_db import literary_authors
@@ -1612,12 +1669,21 @@ def _attribution_evidence(hit: dict[str, Any], confidence: float) -> dict[str, A
         or hit.get("work")
         or None
     )
-    return {
+    item: dict[str, Any] = {
         "chunk": _attribution_chunk(hit),
         "section": section,
         "page": hit.get("page"),
         "confidence": round(confidence, 3),
     }
+    if hit.get("language") == "ru":
+        item["language"] = "ru"
+        item["russian_language_notice"] = hit.get(
+            "russian_language_notice", RUSSIAN_LITERARY_NOTICE
+        )
+    if hit.get("source_family") == "grinchenko" or hit.get("explanation_language") == "ru":
+        item["explanation_language"] = "ru"
+        item["notice"] = hit.get("notice", GRINCHENKO_EXPLANATION_NOTICE)
+    return item
 
 
 def _parse_wikipedia_search_hits(text: str) -> list[dict[str, Any]]:
@@ -1647,6 +1713,7 @@ async def handle_verify_source_attribution(args: dict) -> list[TextContent]:
     source = str(args.get("source", ""))
     claim = str(args.get("claim", "")).strip()
     limit = max(1, min(int(args.get("limit", 5)), 20))
+    include_russian = args.get("include_russian", False) is True
 
     if source not in VERIFY_SOURCE_ATTRIBUTION_SOURCES:
         allowed = ", ".join(VERIFY_SOURCE_ATTRIBUTION_SOURCES)
@@ -1667,7 +1734,10 @@ async def handle_verify_source_attribution(args: dict) -> list[TextContent]:
         hits = await asyncio.to_thread(sdb.search_style_guide, claim, limit)
     elif source == "literary":
         keywords = {word for word in claim.lower().split() if len(word) >= 3}
-        hits = await asyncio.to_thread(sdb.search_literary, keywords, limit)
+        if include_russian:
+            hits = await asyncio.to_thread(sdb.search_literary, keywords, limit, include_russian=True)
+        else:
+            hits = await asyncio.to_thread(sdb.search_literary, keywords, limit)
     elif source == "heritage":
         heritage_outages: list[dict] = []
         hits = await asyncio.to_thread(
@@ -1701,6 +1771,11 @@ async def handle_verify_source_attribution(args: dict) -> list[TextContent]:
     evidence = [_attribution_evidence(hit, confidence) for hit, confidence in scored[:limit]]
     if source == "sum11":
         evidence = [{**item, "verification_authority": False, "notice": SUM11_AUTHORITY_NOTICE} for item in evidence]
+    elif source == "grinchenko_1907":
+        evidence = [
+            {**item, "explanation_language": "ru", "notice": GRINCHENKO_EXPLANATION_NOTICE}
+            for item in evidence
+        ]
     payload: dict[str, Any] = {
         "discusses": source != "sum11" and any(confidence >= 0.85 for _, confidence in scored),
         "source": source,
@@ -1711,6 +1786,9 @@ async def handle_verify_source_attribution(args: dict) -> list[TextContent]:
         payload["verification_authority"] = False
         payload["notice"] = SUM11_AUTHORITY_NOTICE
         payload["contrast_match"] = any(confidence >= 0.85 for _, confidence in scored)
+    elif source == "grinchenko_1907":
+        payload["explanation_language"] = "ru"
+        payload["notice"] = GRINCHENKO_EXPLANATION_NOTICE
     if completeness_note:
         payload["completeness_note"] = completeness_note
     elif source in COMPLETENESS_NOTES:
@@ -2607,11 +2685,19 @@ async def handle_search_sources(args: dict):
     # string queries without needing a concrete curriculum track.
     track = str(args.get("track", "") or "")
     limit = min(args.get("limit", 10), 20)
-    query_obj = {"query": query, "track": track, "limit": limit}
+    include_russian = args.get("include_russian", False) is True
+    query_obj: dict[str, Any] = {"query": query, "track": track, "limit": limit}
+    if include_russian:
+        query_obj["include_russian"] = True
 
     from wiki.sources_db import search_sources
 
-    hits = await asyncio.to_thread(search_sources, query, track=track, limit=limit)
+    if include_russian:
+        hits = await asyncio.to_thread(
+            search_sources, query, track=track, limit=limit, include_russian=True
+        )
+    else:
+        hits = await asyncio.to_thread(search_sources, query, track=track, limit=limit)
 
     if not hits:
         prose = "No results found."
@@ -2627,12 +2713,15 @@ async def handle_search_sources(args: dict):
             compact_hit.pop("full_text", None)
         compact_hits.append(compact_hit)
     lines = [f"Found {len(hits)} results (returned ranking order):"]
+    if any(isinstance(hit, dict) and hit.get("language") == "ru" for hit in hits):
+        lines.append(f"Note: {RUSSIAN_LITERARY_NOTICE}")
     for rank, hit in enumerate(hits[:5], 1):
         source_id = hit.get("chunk_id") or hit.get("section_id") or hit.get("source_file") or hit.get("id") or "unknown"
         title = " ".join(str(hit.get("title") or "Untitled").split())[:80]
         source_id = " ".join(str(source_id).split())[:80]
         ranking = " ".join(str(hit.get("ranking") or "unspecified").split())[:40]
-        lines.append(f"{rank}. {source_id} — {title} ({ranking})")
+        ru_tag = " [RUSSIAN — not Ukrainian]" if hit.get("language") == "ru" else ""
+        lines.append(f"{rank}. {source_id} — {title} ({ranking}){ru_tag}")
     if len(hits) > 5:
         lines.append(f"{len(hits) - 5} more results in structured hits.")
     prose = "\n".join(lines)
@@ -2646,12 +2735,18 @@ async def handle_search_sources(args: dict):
 async def handle_search_literary(args: dict):
     query = args["query"]
     limit = min(args.get("limit", 5), 20)
-    query_obj = {"query": query, "limit": limit}
+    include_russian = args.get("include_russian", False) is True
+    query_obj: dict[str, Any] = {"query": query, "limit": limit}
+    if include_russian:
+        query_obj["include_russian"] = True
 
     from wiki.sources_db import search_literary
 
     keywords, dropped = split_fts_keywords(query)
-    hits = await asyncio.to_thread(search_literary, keywords, limit)
+    if include_russian:
+        hits = await asyncio.to_thread(search_literary, keywords, limit, include_russian=True)
+    else:
+        hits = await asyncio.to_thread(search_literary, keywords, limit)
 
     if not hits:
         prose = "No literary results found."
@@ -2667,6 +2762,9 @@ async def handle_search_literary(args: dict):
     lines = [f'Found {len(hits)} results for: "{query}"\n']
     for i, hit in enumerate(hits, 1):
         lines.append(f"### Result {i}")
+        if hit.get("language") == "ru":
+            notice = hit.get("russian_language_notice", RUSSIAN_LITERARY_NOTICE)
+            lines.append(f"- **Language**: Russian — {notice}")
         lines.append(f"- **Author**: {hit.get('author', '?')}")
         lines.append(f"- **Source**: {hit.get('source_file', '?')}")
         lines.append(f"- **Chunk ID**: `{hit.get('chunk_id', '')}`")
@@ -2831,11 +2929,15 @@ async def handle_search_ua_gec_errors(args: dict) -> list[TextContent]:
 async def handle_get_full_text(args: dict) -> list[TextContent]:
     work = args["work"]
     max_chars = args.get("max_chars", 50000)
+    include_russian = args.get("include_russian", False) is True
 
     from wiki.sources_db import search_literary
 
     keywords = {w for w in work.lower().split() if len(w) >= 3}
-    hits = await asyncio.to_thread(search_literary, keywords, 100)
+    if include_russian:
+        hits = await asyncio.to_thread(search_literary, keywords, 100, include_russian=True)
+    else:
+        hits = await asyncio.to_thread(search_literary, keywords, 100)
 
     if not hits:
         return [TextContent(type="text", text=f"No literary text found for: '{work}'")]
@@ -2843,24 +2945,39 @@ async def handle_get_full_text(args: dict) -> list[TextContent]:
     # Concatenate all matching chunks up to max_chars
     text_parts = []
     total = 0
+    has_russian = False
     for h in hits:
         chunk_text = h.get("text", "")
         if total + len(chunk_text) > max_chars:
             break
+        if h.get("language") == "ru":
+            has_russian = True
+            chunk_text = f"[RUSSIAN-LANGUAGE PASSAGE — {h.get('russian_language_notice', RUSSIAN_LITERARY_NOTICE)}]\n{chunk_text}"
         text_parts.append(chunk_text)
         total += len(chunk_text)
 
-    return [TextContent(type="text", text="\n\n---\n\n".join(text_parts))]
+    body = "\n\n---\n\n".join(text_parts)
+    if has_russian:
+        body = f"**[RUSSIAN-LANGUAGE TEXT]** {RUSSIAN_LITERARY_NOTICE}\n\n{body}"
+    return [TextContent(type="text", text=body)]
 
 
 async def handle_get_chunk_context(args: dict):
     chunk_id = args["chunk_id"]
     include_superseded = args.get("include_superseded", False) is True
-    query_obj = {"chunk_id": chunk_id, "include_superseded": include_superseded}
+    include_russian = args.get("include_russian", False) is True
+    query_obj: dict[str, Any] = {"chunk_id": chunk_id, "include_superseded": include_superseded}
+    if include_russian:
+        query_obj["include_russian"] = True
 
     from lu_machinery.storage.topology import ActiveDatabaseNetworkError
 
-    from wiki.sources_db import _get_conn, _transcription_filter
+    from wiki.sources_db import (
+        _get_conn,
+        _transcription_filter,
+        annotate_russian_literary_hit,
+        literary_russian_exclusion_sql,
+    )
 
     try:
         conn = _get_conn()
@@ -2879,10 +2996,22 @@ async def handle_get_chunk_context(args: dict):
     # Search all tables for the chunk_id
     for table in ("textbooks", "literary_texts"):
         status_filter = _transcription_filter(conn, table, alias=table, include_superseded=include_superseded)
-        row = conn.execute(f"SELECT * FROM {table} WHERE chunk_id = ? {status_filter}", (chunk_id,)).fetchone()
+        extra_sql = ""
+        extra_params: list[str] = []
+        if table == "literary_texts" and not include_russian:
+            extra_sql, extra_params = literary_russian_exclusion_sql(table)
+        row = conn.execute(
+            f"SELECT * FROM {table} WHERE chunk_id = ? {status_filter} {extra_sql}",
+            (chunk_id, *extra_params),
+        ).fetchone()
         if row:
             row_dict = dict(row)
+            if table == "literary_texts" and include_russian:
+                row_dict = annotate_russian_literary_hit(row_dict)
             prose = f"**[{chunk_id}]** — {row_dict.get('title', '')}\n\n{row_dict.get('text', '')}"
+            if row_dict.get("language") == "ru":
+                notice = row_dict.get("russian_language_notice", RUSSIAN_LITERARY_NOTICE)
+                prose = f"**[RUSSIAN-LANGUAGE TEXT]** {notice}\n\n{prose}"
             envelope = build_search_envelope(
                 tool="get_chunk_context",
                 query=query_obj,
@@ -4552,6 +4681,8 @@ async def handle_dict_search(args: dict, collection: str, label: str):
         prose = f'No results in {label} for: "{query}"'
         if collection == "sum11":
             prose = f"{SUM11_AUTHORITY_NOTICE}\n{prose}"
+        elif collection == "grinchenko_dict":
+            prose = f"{GRINCHENKO_EXPLANATION_NOTICE}\n{prose}"
         envelope = build_search_envelope(tool=tool_name, query=query_obj, hits=[], summary_prose=prose)
         return [TextContent(type="text", text=prose)], envelope
 
@@ -4559,10 +4690,18 @@ async def handle_dict_search(args: dict, collection: str, label: str):
     if collection == "sum11":
         lines.append(f"verification_authority: false. {SUM11_AUTHORITY_NOTICE}\n")
         hits = [{**hit, "verification_authority": False, "notice": SUM11_AUTHORITY_NOTICE} for hit in hits]
+    elif collection == "grinchenko_dict":
+        lines.append(f"{GRINCHENKO_EXPLANATION_NOTICE}\n")
+        hits = [
+            {**hit, "explanation_language": "ru", "notice": GRINCHENKO_EXPLANATION_NOTICE}
+            for hit in hits
+        ]
     for i, hit in enumerate(hits, 1):
         lines.append(f"### Result {i}")
         if collection == "sum11":
             lines.append(f"- verification_authority: false. {SUM11_AUTHORITY_NOTICE}")
+        elif collection == "grinchenko_dict":
+            lines.append(f"- **Explanation language**: Russian — {GRINCHENKO_EXPLANATION_NOTICE}")
         word = hit.get("word", hit.get("words", ""))
         if word:
             lines.append(f"- **Headword**: {word}")
@@ -4584,7 +4723,12 @@ async def handle_dict_search(args: dict, collection: str, label: str):
             )
         definition = hit.get("definition", hit.get("definitions", ""))
         if definition:
-            field = "Contrast excerpt" if collection == "sum11" else "Definition"
+            if collection == "sum11":
+                field = "Contrast excerpt"
+            elif collection == "grinchenko_dict":
+                field = "Russian explanation (do not quote as meaning)"
+            else:
+                field = "Definition"
             lines.append(f"- **{field}**: {_quote_balanced_clip(str(definition), 500)}")
         text = hit.get("text", "")
         if text and text != definition:
@@ -4713,6 +4857,9 @@ async def handle_search_heritage(args: dict) -> list[TextContent]:
         lines.append(f"### Evidence {i}")
         lines.append(f"- **Source family**: {hit.get('source_family', '')}")
         lines.append(f"- **Source**: {hit.get('source', '')}")
+        if hit.get("source_family") == "grinchenko" or hit.get("explanation_language") == "ru":
+            notice = hit.get("notice", GRINCHENKO_EXPLANATION_NOTICE)
+            lines.append(f"- **Explanation language**: Russian — {notice}")
         lines.append(f"- **Headword**: {hit.get('word', '')}")
         lines.append(f"- **Classification**: {hit.get('classification', '')}")
         lines.append(f"- **Authentic Ukrainian**: {bool(hit.get('is_authentic_ukrainian'))}")

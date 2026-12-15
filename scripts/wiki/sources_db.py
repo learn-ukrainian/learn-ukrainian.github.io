@@ -27,6 +27,7 @@ import functools
 import hashlib
 import json
 import os
+import re
 import sqlite3
 import sys
 import threading
@@ -34,6 +35,7 @@ from collections import defaultdict
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -98,6 +100,16 @@ from .textbook_subjects import normalize_subject_slug
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SOURCES_DB_PATH = PROJECT_ROOT / "data" / "sources.db"
 TRACK_PRIORS_PATH = PROJECT_ROOT / "scripts" / "wiki" / "track_priors.yaml"
+RUSSIAN_LANGUAGE_WORKS_PATH = PROJECT_ROOT / "scripts" / "wiki" / "russian_language_works.yaml"
+RUSSIAN_LITERARY_NOTICE = (
+    "This literary passage is in Russian (excluded from default Ukrainian-only searches); "
+    "do not quote or present it as Ukrainian text."
+)
+GRINCHENKO_EXPLANATION_NOTICE = (
+    "Hrinchenko (1907) explanations are in Russian (pre-1918 lexicographic metalanguage); "
+    "use only for historical Ukrainian headword/usage attestation, NEVER quote its "
+    "explanations as a meaning."
+)
 # Per-component path length limit is ~255 bytes on macOS HFS+/APFS and most
 # Linux filesystems. Long Cyrillic plan-topic concatenations (>1 KB) trigger
 # OSError "File name too long" inside Path.exists(). Caller fallbacks can
@@ -2547,12 +2559,211 @@ def _fts_terms(bucket_a_phrases: list[str], bucket_b_keywords: set[str]) -> list
     return [*_bucket_a_plaintext(bucket_a_phrases), *sorted(bucket_b_keywords)]
 
 
+@dataclass(frozen=True)
+class _RussianLiteraryExclusions:
+    russian_work_ids: tuple[str, ...]
+    russian_work_id_set: frozenset[str]
+    mixed_ranges: tuple[tuple[str, tuple[tuple[str, str], ...]], ...]
+    mixed_ranges_by_work: dict[str, tuple[tuple[str, str], ...]]
+
+
+_RUSSIAN_EXCLUSIONS_CACHE: dict[tuple[str, int, int, int], _RussianLiteraryExclusions] = {}
+_RUSSIAN_EXCLUSIONS_LOCK = threading.Lock()
+_SQL_IDENTIFIER_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+
+
+def _load_russian_literary_exclusions(
+    path: Path | None = None,
+) -> _RussianLiteraryExclusions:
+    """Load and validate the tracked Russian-language literary exclusion list (#13951).
+
+    Fails closed (raises ``RuntimeError`` / ``ValueError``) if the list is missing,
+    unreadable, or structurally invalid so writer/reviewer searches never silently
+    fall back to returning unfiltered Russian-language works.
+    """
+    resolved = (path or RUSSIAN_LANGUAGE_WORKS_PATH).resolve()
+    try:
+        st = resolved.stat()
+    except OSError as exc:
+        raise RuntimeError(
+            f"Russian-language literary exclusion list is unavailable at {resolved}: {exc}"
+        ) from exc
+
+    cache_key = (str(resolved), st.st_mtime_ns, st.st_size, st.st_ino)
+    with _RUSSIAN_EXCLUSIONS_LOCK:
+        cached = _RUSSIAN_EXCLUSIONS_CACHE.get(cache_key)
+        if cached is not None:
+            return cached
+
+    try:
+        raw_text = resolved.read_text(encoding="utf-8")
+        data = yaml.safe_load(raw_text)
+    except (OSError, yaml.YAMLError) as exc:
+        raise RuntimeError(
+            f"Failed to parse Russian-language literary exclusion list {resolved}: {exc}"
+        ) from exc
+
+    if not isinstance(data, dict) or data.get("version") != 1:
+        raise ValueError(
+            f"Invalid Russian-language literary exclusion list {resolved}: expected mapping with version == 1"
+        )
+
+    raw_russian = data.get("russian_works")
+    raw_mixed = data.get("mixed_works")
+    if not isinstance(raw_russian, list) or not isinstance(raw_mixed, list):
+        raise ValueError(
+            f"Invalid Russian-language literary exclusion list {resolved}: "
+            "'russian_works' and 'mixed_works' must be lists"
+        )
+
+    russian_ids: list[str] = []
+    seen_russian: set[str] = set()
+    for entry in raw_russian:
+        if not isinstance(entry, dict):
+            raise ValueError(f"Invalid russian_works entry in {resolved}: expected mapping")
+        work_id = entry.get("work_id")
+        if not isinstance(work_id, str) or not work_id.strip():
+            raise ValueError(f"Invalid russian_works work_id in {resolved}: {work_id!r}")
+        work_id = work_id.strip()
+        if work_id in seen_russian:
+            raise ValueError(f"Duplicate work_id in russian_works ({resolved}): {work_id!r}")
+        seen_russian.add(work_id)
+        russian_ids.append(work_id)
+
+    mixed_by_work: dict[str, tuple[tuple[str, str], ...]] = {}
+    for entry in raw_mixed:
+        if not isinstance(entry, dict):
+            raise ValueError(f"Invalid mixed_works entry in {resolved}: expected mapping")
+        work_id = entry.get("work_id")
+        if not isinstance(work_id, str) or not work_id.strip():
+            raise ValueError(f"Invalid mixed_works work_id in {resolved}: {work_id!r}")
+        work_id = work_id.strip()
+        if work_id in seen_russian:
+            raise ValueError(
+                f"work_id appears in both russian_works and mixed_works ({resolved}): {work_id!r}"
+            )
+        if work_id in mixed_by_work:
+            raise ValueError(f"Duplicate work_id in mixed_works ({resolved}): {work_id!r}")
+        raw_ranges = entry.get("excluded_chunk_ranges")
+        if not isinstance(raw_ranges, list) or not raw_ranges:
+            raise ValueError(
+                f"mixed_works entry {work_id!r} in {resolved} must declare non-empty excluded_chunk_ranges"
+            )
+        parsed_ranges: list[tuple[str, str]] = []
+        for rng in raw_ranges:
+            if (
+                not isinstance(rng, (list, tuple))
+                or len(rng) != 2
+                or not isinstance(rng[0], str)
+                or not isinstance(rng[1], str)
+                or not rng[0].strip()
+                or not rng[1].strip()
+            ):
+                raise ValueError(
+                    f"Invalid chunk range {rng!r} for {work_id!r} in {resolved}: expected [start, end] strings"
+                )
+            lo, hi = rng[0].strip(), rng[1].strip()
+            if lo > hi:
+                raise ValueError(
+                    f"Inverted chunk range [{lo!r}, {hi!r}] for {work_id!r} in {resolved}"
+                )
+            parsed_ranges.append((lo, hi))
+        mixed_by_work[work_id] = tuple(sorted(parsed_ranges))
+
+    russian_sorted = tuple(sorted(russian_ids))
+    mixed_sorted = tuple(sorted(mixed_by_work.items()))
+    loaded = _RussianLiteraryExclusions(
+        russian_work_ids=russian_sorted,
+        russian_work_id_set=frozenset(russian_sorted),
+        mixed_ranges=mixed_sorted,
+        mixed_ranges_by_work=mixed_by_work,
+    )
+    with _RUSSIAN_EXCLUSIONS_LOCK:
+        for stale in [k for k in _RUSSIAN_EXCLUSIONS_CACHE if k[0] == str(resolved) and k != cache_key]:
+            del _RUSSIAN_EXCLUSIONS_CACHE[stale]
+        _RUSSIAN_EXCLUSIONS_CACHE[cache_key] = loaded
+    return loaded
+
+
+def literary_russian_exclusion_sql(alias: str = "s") -> tuple[str, list[str]]:
+    """SQL ``AND`` clauses and parameters dropping Russian-language ``literary_texts`` rows.
+
+    Shared by every writer/reviewer reader of ``literary_texts`` (#13951).
+    Uses ``coalesce(..., '')`` on both ``work_id`` and ``chunk_id`` so NULL values
+    never trigger SQL three-valued logic drops.
+    """
+    if not _SQL_IDENTIFIER_RE.match(alias):
+        raise ValueError(f"Invalid SQL table alias: {alias!r}")
+    exclusions = _load_russian_literary_exclusions()
+    clauses: list[str] = []
+    params: list[str] = []
+    if exclusions.russian_work_ids:
+        slots = ", ".join("?" for _ in exclusions.russian_work_ids)
+        clauses.append(f"AND coalesce({alias}.work_id, '') NOT IN ({slots})")
+        params.extend(exclusions.russian_work_ids)
+    if exclusions.mixed_ranges:
+        work_clauses: list[str] = []
+        for work_id, ranges in exclusions.mixed_ranges:
+            range_clauses: list[str] = []
+            params.append(work_id)
+            for lo, hi in ranges:
+                if lo == hi:
+                    range_clauses.append(f"coalesce({alias}.chunk_id, '') = ?")
+                    params.append(lo)
+                else:
+                    range_clauses.append(f"coalesce({alias}.chunk_id, '') BETWEEN ? AND ?")
+                    params.extend((lo, hi))
+            work_clauses.append(f"(coalesce({alias}.work_id, '') = ? AND ({' OR '.join(range_clauses)}))")
+        clauses.append(f"AND NOT ({' OR '.join(work_clauses)})")
+    return "\n".join(clauses), params
+
+
+def is_russian_literary_row(work_id: str, chunk_id: str = "") -> bool:
+    """Return True if a ``literary_texts`` row is classed as Russian-language."""
+    exclusions = _load_russian_literary_exclusions()
+    clean_work_id = str(work_id or "").strip()
+    if not clean_work_id:
+        return False
+    if clean_work_id in exclusions.russian_work_id_set:
+        return True
+    ranges = exclusions.mixed_ranges_by_work.get(clean_work_id)
+    if not ranges:
+        return False
+    clean_chunk_id = str(chunk_id or "").strip()
+    if not clean_chunk_id:
+        return False
+    return any(lo <= clean_chunk_id <= hi for lo, hi in ranges)
+
+
+def annotate_russian_literary_hit(
+    hit: dict[str, Any],
+    *,
+    work_id: str | None = None,
+) -> dict[str, Any]:
+    """Attach Russian-language metadata when ``hit`` is a Russian literary passage.
+
+    Non-Russian hits are returned unmodified so caller schemas stay unchanged.
+    """
+    resolved_work_id = str(
+        work_id if work_id is not None else (hit.get("work_id") or hit.get("parent_key") or "")
+    ).strip()
+    resolved_chunk_id = str(hit.get("chunk_id") or "").strip()
+    if is_russian_literary_row(resolved_work_id, resolved_chunk_id):
+        return {
+            **hit,
+            "language": "ru",
+            "russian_language_notice": RUSSIAN_LITERARY_NOTICE,
+        }
+    return hit
+
+
 def _search_literary_candidates(
     bucket_a_phrases: list[str],
     bucket_b_keywords: set[str],
     *,
     corpus: str,
     candidate_k: int,
+    include_russian: bool = False,
 ) -> list[dict]:
     try:
         conn = _get_conn()
@@ -2565,6 +2776,10 @@ def _search_literary_candidates(
 
     periods = ("modern",) if corpus == "modern_literary" else ("middle_ukrainian", "old_east_slavic")
     placeholders = ",".join("?" * len(periods))
+    excluded_sql = ""
+    excluded_params: list[str] = []
+    if not include_russian:
+        excluded_sql, excluded_params = literary_russian_exclusion_sql("s")
     rows = conn.execute(
         f"""
         SELECT
@@ -2583,14 +2798,16 @@ def _search_literary_candidates(
         JOIN literary_texts s ON s.id = literary_fts.rowid
         WHERE literary_fts MATCH ?
           AND s.language_period IN ({placeholders})
+        {excluded_sql}
         ORDER BY rank, s.id
         LIMIT ?
         """,
-        (fts_query, *periods, candidate_k),
+        (fts_query, *periods, *excluded_params, candidate_k),
     ).fetchall()
 
-    return [
-        {
+    results: list[dict] = []
+    for row in rows:
+        item: dict[str, Any] = {
             "unit_key": f"{corpus}:{row['chunk_id']}",
             "corpus": corpus,
             "source_type": "literary",
@@ -2607,8 +2824,10 @@ def _search_literary_candidates(
             "fts_score": float(row["rank"] or 0.0),
             "row_id": int(row["id"]),
         }
-        for row in rows
-    ]
+        if include_russian:
+            item = annotate_russian_literary_hit(item, work_id=str(row["work_id"] or ""))
+        results.append(item)
+    return results
 
 
 def _search_external_candidates(
@@ -2953,6 +3172,7 @@ def _dispatch_corpus_search(
     dense_query: str,
     track: str,
     candidate_k_per_corpus: int,
+    include_russian: bool = False,
 ) -> list[dict]:
     if corpus == "textbook_sections":
         textbook_candidates = _search_sections_fts5(
@@ -2986,6 +3206,7 @@ def _dispatch_corpus_search(
             bucket_b_keywords,
             corpus=corpus,
             candidate_k=candidate_k_per_corpus,
+            include_russian=include_russian,
         )
     elif corpus == "external":
         candidates = _search_external_candidates(
@@ -3040,7 +3261,7 @@ def _dispatch_corpus_search(
     return reranked
 
 
-def _expand_literary_neighbors(match: dict) -> dict:
+def _expand_literary_neighbors(match: dict, *, include_russian: bool = False) -> dict:
     try:
         conn = _get_conn()
     except FileNotFoundError:
@@ -3048,14 +3269,19 @@ def _expand_literary_neighbors(match: dict) -> dict:
 
     parent_key = str(match.get("parent_key", "")).strip()
     chunk_id = str(match.get("chunk_id", "")).strip()
+    excluded_sql = ""
+    excluded_params: list[str] = []
+    if not include_russian:
+        excluded_sql, excluded_params = literary_russian_exclusion_sql("literary_texts")
     rows = conn.execute(
-        """
-        SELECT id, chunk_id, text
+        f"""
+        SELECT id, chunk_id, work_id, text
         FROM literary_texts
-        WHERE work_id = ? OR source_file = ?
+        WHERE (work_id = ? OR source_file = ?)
+        {excluded_sql}
         ORDER BY id
         """,
-        (parent_key, parent_key),
+        (parent_key, parent_key, *excluded_params),
     ).fetchall()
     if not rows:
         return match
@@ -3075,11 +3301,18 @@ def _expand_literary_neighbors(match: dict) -> dict:
     end = min(len(rows), target_index + 2)
     context_rows = rows[start:end]
     full_text = "\n\n".join(str(row["text"] or "") for row in context_rows if str(row["text"] or "").strip())
-    return {
+    expanded = {
         **match,
         "full_text": full_text or str(match.get("full_text", "")),
         "context_unit_keys": [f"{match['corpus']}:{row['chunk_id']}" for row in context_rows],
     }
+    if include_russian and any(
+        is_russian_literary_row(str(row["work_id"] or ""), str(row["chunk_id"] or ""))
+        for row in context_rows
+    ):
+        expanded["language"] = "ru"
+        expanded["russian_language_notice"] = RUSSIAN_LITERARY_NOTICE
+    return expanded
 
 
 def _expand_wikipedia_neighbors(match: dict) -> dict:
@@ -3154,10 +3387,10 @@ def _expand_ukrainian_wiki_neighbors(match: dict) -> dict:
 
 
 @_one_generation_lookup
-def _expand_neighbor_context(match: dict) -> dict:
+def _expand_neighbor_context(match: dict, *, include_russian: bool = False) -> dict:
     corpus = str(match.get("corpus", ""))
     if corpus in {"modern_literary", "archaic_literary"}:
-        return _expand_literary_neighbors(match)
+        return _expand_literary_neighbors(match, include_russian=include_russian)
     if corpus == "wikipedia":
         return _expand_wikipedia_neighbors(match)
     if corpus == "ukrainian_wiki":
@@ -3205,12 +3438,14 @@ def _search_archaic_metadata(
     bucket_b_keywords: set[str],
     *,
     limit: int,
+    include_russian: bool = False,
 ) -> list[dict]:
     candidates = _search_literary_candidates(
         bucket_a_phrases,
         bucket_b_keywords,
         corpus="archaic_literary",
         candidate_k=limit,
+        include_russian=include_russian,
     )
     return [
         {
@@ -3236,6 +3471,7 @@ def search_sources(
     strategy: str = "unified_dense",
     limit: int = 10,
     candidate_k_per_corpus: int = 30,
+    include_russian: bool = False,
 ) -> list[dict]:
     """Unified source search entry point for compile-layer retrieval."""
     if strategy == "archaic_metadata":
@@ -3246,6 +3482,7 @@ def search_sources(
                 bucket_a_phrases,
                 bucket_b_keywords,
                 limit=limit,
+                include_russian=include_russian,
             ),
         )
     require_textbook_section = strategy == "modern_dense_section"
@@ -3271,6 +3508,7 @@ def search_sources(
                 dense_query=dense_query,
                 track=track,
                 candidate_k_per_corpus=candidate_k_per_corpus,
+                include_russian=include_russian,
             )
             for corpus in _CORPORA
         ]
@@ -3295,7 +3533,13 @@ def search_sources(
                 str(row.get("unit_key", "")),
             )
         )
-    expanded = [_expand_neighbor_context(match) for match in merged[:max(limit * 3, limit)]]
+    if include_russian:
+        expanded = [
+            _expand_neighbor_context(match, include_russian=True)
+            for match in merged[:max(limit * 3, limit)]
+        ]
+    else:
+        expanded = [_expand_neighbor_context(match) for match in merged[:max(limit * 3, limit)]]
     capped = _apply_context_cap(track, expanded)
     # The guarantee applies to what the caller receives, so check the
     # returned slice, not the longer capped list.
@@ -3676,13 +3920,35 @@ def search_external(
     return results[:max_total]
 
 
-def search_literary(ukr_keywords: set[str], max_total: int = 20) -> list[dict]:
-    """Deprecated chunk-level literary FTS5 search kept for backward compatibility."""
-    rows = _fts_search("literary_fts", "literary_texts", ukr_keywords, max_total)
+def search_literary(
+    ukr_keywords: set[str],
+    max_total: int = 20,
+    *,
+    include_russian: bool = False,
+) -> list[dict]:
+    """Chunk-level literary FTS5 search; excludes Russian-language works/passages by default."""
+    extra_where = ""
+    extra_params: tuple[str, ...] = ()
+    if not include_russian:
+        excluded_sql, excluded_params = literary_russian_exclusion_sql("s")
+        extra_where = excluded_sql
+        extra_params = tuple(excluded_params)
+    rows = _fts_search(
+        "literary_fts",
+        "literary_texts",
+        ukr_keywords,
+        max_total,
+        extra_where=extra_where,
+        extra_params=extra_params,
+    )
+    results: list[dict] = []
     for r in rows:
         r["_kw_score"] = _kw_score(r.get("text", ""), r.get("title", ""), ukr_keywords)
         r["source_type"] = "literary"
-    return rows
+        if include_russian:
+            r = annotate_russian_literary_hit(r)
+        results.append(r)
+    return results
 
 
 @_one_generation_lookup
@@ -3952,8 +4218,12 @@ def search_grinchenko_1907(
     *,
     db_path: str | Path | None = None,
 ) -> list[dict]:
-    """Look up word in Грінченко (historical dictionary)."""
-    return _dict_lookup("grinchenko", word, limit, db_path=db_path)
+    """Look up word in Грінченко (historical dictionary; explanations are in Russian)."""
+    rows = _dict_lookup("grinchenko", word, limit, db_path=db_path)
+    return [
+        {**row, "explanation_language": "ru", "notice": GRINCHENKO_EXPLANATION_NOTICE}
+        for row in rows
+    ]
 
 
 def search_grinchenko_batch(
@@ -3962,7 +4232,14 @@ def search_grinchenko_batch(
     db_path: str | Path | None = None,
 ) -> dict[str, list[dict]]:
     """Return the best Грінченко hit for each requested word in batched SQL."""
-    return _batch_dict_lookup("grinchenko", words, limit=1, db_path=db_path)
+    grouped = _batch_dict_lookup("grinchenko", words, limit=1, db_path=db_path)
+    return {
+        key: [
+            {**row, "explanation_language": "ru", "notice": GRINCHENKO_EXPLANATION_NOTICE}
+            for row in rows
+        ]
+        for key, rows in grouped.items()
+    }
 
 
 def search_balla_en_uk_batch(
@@ -5021,6 +5298,8 @@ def search_heritage(
             "source": hit.get("source", "Грінченко"),
             "word": hit.get("word", ""),
             "text": text,
+            "explanation_language": "ru",
+            "notice": GRINCHENKO_EXPLANATION_NOTICE,
             "classification": "pre_soviet_ukrainian_attestation",
             "is_authentic_ukrainian": True,
             "is_russianism": False,
