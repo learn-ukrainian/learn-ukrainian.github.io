@@ -17,6 +17,10 @@ permissions:
   contents: read
   deployments: read
 
+# TP-00 (#13903): pin Trail Post off for both push and workflow_dispatch paths.
+env:
+  LU_TRAIL_POST: 'off'
+
 concurrency:
   group: ${{ github.ref == 'refs/heads/main' && 'pages' || format('pages-proof-{0}', github.ref) }}
   cancel-in-progress: false
@@ -317,6 +321,7 @@ jobs:
       # absent here (Vite inlines it); the build refuses to start if it is set.
       - name: Build Site
         env:
+          LU_TRAIL_POST: 'off'
           ATLAS_SEARCH_RUNTIME_TREE: ${{ runner.temp }}/atlas-search-runtime
           ATLAS_STATIC_ROUTES: 'a1'
           ATLAS_WORD_CARD_PREVIEW: '1'
@@ -327,6 +332,14 @@ jobs:
             echo "::error title=Word-card preview refused::PUBLIC_ATLAS_WORD_CARD_PREVIEW_CONTROLS must be absent from the public build"
             exit 1
           fi
+          if [[ "${LU_TRAIL_POST:-}" != "off" ]]; then
+            echo "::error title=Trail Post preview refused::LU_TRAIL_POST must be pinned to 'off' for Pages builds"
+            exit 1
+          fi
+          node --input-type=module <<'EOF'
+          import { assertPagesBuildIsolated } from './src/lib/trail-post-mode.mjs';
+          assertPagesBuildIsolated(process.cwd(), process.env);
+          EOF
           npm run build
 
       - name: Verify the installed Chrome sandbox
@@ -395,6 +408,15 @@ jobs:
           overwrite: true
           if-no-files-found: error
           retention-days: 30
+
+      # TP-00 (#13903): refuse to upload if LU_TRAIL_POST is not pinned off,
+      # a leftover preview directory exists, or site/dist carries the preview
+      # marker or preview notice. Runs unconditionally before the hidden-file audit.
+      - name: Refuse Trail Post preview artifacts
+        run: >-
+          node --input-type=module -e
+          "import { assertNoTrailPostPreviewArtifact } from './src/lib/trail-post-mode.mjs';
+          assertNoTrailPostPreviewArtifact({ siteRoot: process.cwd(), distDir: './dist', env: process.env });"
 
       # #11194: the pinned upload action drops every dot-named path unless
       # include-hidden-files is true, which silently removed the .well-known

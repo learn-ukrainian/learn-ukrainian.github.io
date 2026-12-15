@@ -17,6 +17,10 @@ import {
   buildHiddenTrackRedirects,
   isHiddenTrackPath,
 } from './src/lib/public-tracks.mjs';
+import {
+  getTrailPostPreviewPaths,
+  resolveTrailPostMode,
+} from './src/lib/trail-post-mode.mjs';
 import remarkAdmonitions from './plugins/remark-admonitions.mjs';
 import { rawAtlasShardTransport } from './plugins/raw-atlas-shard-transport.mjs';
 import vocabEtymologyLinker from './plugins/vocab-etymology-link.mjs';
@@ -62,12 +66,91 @@ const rawAtlasPreviewAdapter = {
   entrypointResolution: 'auto',
 };
 let isPreviewCommand = false;
+const trailPostMode = resolveTrailPostMode();
+const isTrailPostPreview = trailPostMode === 'preview';
+const trailPostPreviewPaths = isTrailPostPreview ? getTrailPostPreviewPaths(starlightRoot) : null;
+let trailPostResolvedOutDir = trailPostPreviewPaths?.outDirAbs ?? '';
+
+/** @type {import('astro').AstroIntegration} */
+const goatcounterAnalyticsIntegration = {
+  // GoatCounter — privacy-friendly analytics (no cookies, no PII). Injected on
+  // every page from astro.config so coverage does not depend on any single layout.
+  // Site code is hardcoded (always active in the production build — no env var that
+  // can silently be unset in CI), and the loader is self-hosted at /count.js
+  // (public/count.js) to avoid a third-party CDN dependency.
+  name: 'goatcounter-analytics',
+  hooks: {
+    'astro:config:setup': ({ injectScript }) => {
+      injectScript(
+        'page',
+        "if (!document.querySelector('script[data-goatcounter]')) {" +
+          "var s=document.createElement('script');" +
+          "s.async=true;s.src='/count.js';" +
+          "s.setAttribute('data-goatcounter','https://learn-ukrainian.goatcounter.com/count');" +
+          'document.head.appendChild(s);}',
+      );
+    },
+  },
+};
+
+/** @type {import('astro').AstroIntegration} */
+const trailPostPreviewIntegration = {
+  // Loaded dynamically in preview mode only so `off` imports zero Trail Post modules or CSS.
+  name: 'trail-post-preview',
+  hooks: {
+    'astro:config:setup': async ({ command, updateConfig }) => {
+      const { assertPreviewReadyToServe, createTrailPostVitePlugin } = await import(
+        './plugins/trail-post-preview.mjs'
+      );
+      if (command === 'preview' && trailPostPreviewPaths) {
+        assertPreviewReadyToServe({
+          siteRoot: starlightRoot,
+          outDir: trailPostPreviewPaths.outDirAbs,
+        });
+      }
+      if (command === 'build' || command === 'dev') {
+        updateConfig({
+          vite: {
+            plugins: [
+              createTrailPostVitePlugin({
+                siteRoot: starlightRoot,
+              }),
+            ],
+          },
+        });
+      }
+    },
+    'astro:config:done': ({ config }) => {
+      trailPostResolvedOutDir = fileURLToPath(config.outDir);
+    },
+    'astro:build:start': async () => {
+      const { cleanTrailPostPreviewOutDir } = await import('./plugins/trail-post-preview.mjs');
+      cleanTrailPostPreviewOutDir({
+        siteRoot: starlightRoot,
+        outDir: trailPostResolvedOutDir,
+      });
+    },
+    'astro:build:done': async ({ dir }) => {
+      const { finalizeTrailPostPreviewBuild } = await import('./plugins/trail-post-preview.mjs');
+      finalizeTrailPostPreviewBuild({
+        siteRoot: starlightRoot,
+        outDir: fileURLToPath(dir),
+      });
+    },
+  },
+};
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://learn-ukrainian.github.io',
   trailingSlash: 'always',
   redirects,
+  ...(trailPostPreviewPaths
+    ? {
+        outDir: trailPostPreviewPaths.outDir,
+        cacheDir: trailPostPreviewPaths.cacheDir,
+      }
+    : {}),
 
   compressHTML: true,
 
@@ -77,6 +160,7 @@ export default defineConfig({
 
   // Prevent duplicate React instances (SSR + client hydration)
   vite: {
+    ...(trailPostPreviewPaths ? { cacheDir: trailPostPreviewPaths.viteCacheDir } : {}),
     // Pinned builds (ATLAS_SEARCH_RUNTIME_TREE) read the ignored .atlas-pinned/ set (#12527).
     plugins: [rawAtlasShardTransport(), atlasArtifactSelectionPlugin({ siteRoot: starlightRoot })],
     server: {
@@ -117,26 +201,7 @@ export default defineConfig({
         },
       },
     },
-    // GoatCounter — privacy-friendly analytics (no cookies, no PII). Injected on
-    // every page from astro.config so coverage does not depend on any single layout.
-    // Site code is hardcoded (always active in the production build — no env var that
-    // can silently be unset in CI), and the loader is self-hosted at /count.js
-    // (public/count.js) to avoid a third-party CDN dependency.
-    {
-      name: 'goatcounter-analytics',
-      hooks: {
-        'astro:config:setup': ({ injectScript }) => {
-          injectScript(
-            'page',
-            "if (!document.querySelector('script[data-goatcounter]')) {" +
-              "var s=document.createElement('script');" +
-              "s.async=true;s.src='/count.js';" +
-              "s.setAttribute('data-goatcounter','https://learn-ukrainian.goatcounter.com/count');" +
-              'document.head.appendChild(s);}',
-          );
-        },
-      },
-    },
+    ...(isTrailPostPreview ? [trailPostPreviewIntegration] : [goatcounterAnalyticsIntegration]),
     // Provide a minimal fallback pronunciation manifest when local WAVs are not generated (#8378).
     // Avoids tracked stub files colliding with scripts/audio/generate_pronunciation.py.
     {
@@ -160,18 +225,22 @@ export default defineConfig({
     },
     mdx(),
     react(),
-    sitemap({
-      filter: (page) => {
-        const { pathname } = new URL(page);
-        return (
-          !pathname.startsWith('/lexicon-v2/') &&
-          pathname !== '/lexicon-review' &&
-          !pathname.startsWith('/lexicon-review/') &&
-          !isRedirectSource(page) &&
-          !isHiddenTrackPath(pathname)
-        );
-      },
-    }),
+    ...(isTrailPostPreview
+      ? []
+      : [
+          sitemap({
+            filter: (page) => {
+              const { pathname } = new URL(page);
+              return (
+                !pathname.startsWith('/lexicon-v2/') &&
+                pathname !== '/lexicon-review' &&
+                !pathname.startsWith('/lexicon-review/') &&
+                !isRedirectSource(page) &&
+                !isHiddenTrackPath(pathname)
+              );
+            },
+          }),
+        ]),
     {
       name: 'atlas-word-card-publication-config',
       hooks: {

@@ -1,7 +1,9 @@
 # build output
 dist/
-# generated types
+dist-trail-post/
+# generated types and isolated preview cache
 .astro/
+.astro-trail-post/
 
 # dependencies
 node_modules/

@@ -62,13 +62,39 @@ Run from `starlight/`:
 | `npm run dev`             | Node-only dev server on `http://localhost:4321`  |
 | `npm run build`           | Hydrate and build the production publisher site  |
 | `npm run build:shell`     | Build the client shell from committed artifacts  |
+| `npm run build:trail-post` | Build the isolated Trail Post private preview (`dist-trail-post/`) |
 | `npm run preview`         | Preview built site locally                       |
+| `npm run preview:trail-post` | Serve the Trail Post preview on `127.0.0.1` only |
 | `npm test`                | Run unit tests and built-output quality gates    |
 | `npm run astro check`     | Type-check MDX + content collections             |
 
 The `services.sh start` helper in the repo root launches `npm run dev` in
 parallel with the RAG MCP server and monitor API, so you can run the whole
 stack with one command.
+
+## Trail Post private preview
+
+`LU_TRAIL_POST` selects the site build mode in `site/src/lib/trail-post-mode.mjs`:
+
+- Unset, empty, or `off` builds the current public site into `site/dist/` without importing any Trail Post module.
+- `preview` builds the isolated preview into `site/dist-trail-post/` with its own caches (`site/.astro-trail-post/`, `site/node_modules/.vite-trail-post/`), `noindex` on every page, no analytics, `Disallow: /` in `robots.txt`, and a root `trail-post-preview.json` marker naming the mode and source commit.
+- Any other value fails the build.
+
+### Prerequisites
+
+- Node.js matching `.nvmrc` (`24.22.3`) and dependencies installed (`npm ci` in `site/`).
+- Full checkout containing `site/src/content/` and committed `site/src/data/` artifacts (run `npm run hydrate` in `site/` first only if you need freshly hydrated release decks).
+
+### Build and serve locally
+
+Run from `site/`:
+
+```bash
+npm run build:trail-post
+npm run preview:trail-post
+```
+
+`npm run preview:trail-post` binds only to `127.0.0.1` (localhost) and refuses to start if `site/dist-trail-post/trail-post-preview.json` is missing. Open the printed `http://127.0.0.1:<port>/` URL in a browser, and stop the server with `Ctrl-C` when finished.
 
 ## Word-card local preview
 
