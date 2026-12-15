@@ -12,6 +12,13 @@ import {
   extractDecorativeSvgInner,
 } from '../../src/trail-post/art/motifs';
 import {
+  A1_UK_ONLY_BAND_KEY,
+  TrailPostBandError,
+  getA1UkOnlyBoundary,
+  resolveA1RouteUiCue,
+  resolveA1UiCue,
+} from '../../src/trail-post/frame/a1-ui-cue';
+import {
   buildTrailPostFooterLinks,
   buildTrailPostHeaderLinks,
   buildTrailPostMenuDestinations,
@@ -260,12 +267,39 @@ describe('Trail Post A1 home data, art, and frame contracts', () => {
       expect(line, `unscoped CSS selector: ${line}`).toContain('[data-trail-post]');
     }
 
-    // Both documented empty extension slots must exist.
+    // Both documented empty extension slots and lesson .lu-content wrapper must exist.
     const homeSource = readFileSync(join(TRAIL_POST_ROOT, 'home/TrailPostA1Home.astro'), 'utf8');
     const frameSource = readFileSync(join(TRAIL_POST_ROOT, 'frame/TrailPostA1Frame.astro'), 'utf8');
     expect(homeSource).toContain('id="tp-home-resume-slot"');
     expect(homeSource).toContain('data-trail-post-slot="home-resume"');
     expect(frameSource).toContain('id="tp-lesson-saved-place-slot"');
     expect(frameSource).toContain('data-trail-post-slot="lesson-saved-place"');
+    expect(frameSource).toContain('class="tp-lesson-body lu-content"');
+    expect(css).toContain('--lu-blue: #6AA9FF');
+  });
+
+  test('resolves A1 UI cue boundary from pedagogy_config.py a1-m35-54 (paired through lesson 34, uk from lesson 35) (defect class: trail_post_a1_ui_cue_boundary_wrong)', () => {
+    expect(A1_UK_ONLY_BAND_KEY).toBe('a1-m35-54');
+    expect(getA1UkOnlyBoundary()).toBe(35);
+
+    expect(resolveA1UiCue(1).cue).toBe('paired');
+    expect(resolveA1UiCue(34).cue).toBe('paired');
+    expect(resolveA1UiCue(35)).toMatchObject({
+      cue: 'uk',
+      bandKey: 'a1-m35-54',
+      firstUkOnlyPosition: 35,
+      position: 35,
+    });
+    expect(resolveA1UiCue(55).cue).toBe('uk');
+
+    expect(resolveA1RouteUiCue('/a1-v1/').cue).toBe('paired');
+    expect(resolveA1RouteUiCue('/a1-v1/where-from/')).toMatchObject({ cue: 'paired', position: 34 });
+    expect(resolveA1RouteUiCue('/a1-v1/checkpoint-places/')).toMatchObject({
+      cue: 'uk',
+      position: 35,
+    });
+
+    expect(() => resolveA1UiCue(0)).toThrow(TrailPostBandError);
+    expect(() => resolveA1RouteUiCue('/a1-v1/unknown-slug/')).toThrow(TrailPostBandError);
   });
 });

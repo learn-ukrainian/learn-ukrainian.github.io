@@ -67,43 +67,47 @@ const model = buildA1HomeModel({ publishedSlugs, pageTitle });
 
     <div class="tp-pic-stage" aria-hidden="true">
       <div class="tp-pic">
-        <picture
+        <div
           class="tp-hero-picture"
           data-tp-scene-picture
           data-day-src={A1_SCENE_URLS.day}
           data-night-src={A1_SCENE_URLS.night}
         >
-          <source
-            data-tp-scene-source
-            media="(prefers-color-scheme: dark)"
-            srcset={A1_SCENE_URLS.night}
-          />
-          <img
-            data-tp-scene-img
-            src={A1_SCENE_URLS.day}
-            alt=""
-            width="600"
-            height="400"
-            decoding="async"
-            fetchpriority="high"
-          />
-        </picture>
-        <script is:inline>
-          (() => {
-            const source = document.querySelector('[data-tp-scene-source]');
-            const theme = document.documentElement.dataset.theme;
-            if (!source || (theme !== 'dark' && theme !== 'light')) return;
-            try {
-              const stored = window.localStorage.getItem('lu-theme');
-              const param = new URLSearchParams(window.location.search).get('theme');
-              if (stored === 'dark' || stored === 'light' || param === 'dark' || param === 'light') {
-                source.media = theme === 'dark' ? 'all' : 'not all';
-              }
-            } catch {
-              // Storage unavailable; keep prefers-color-scheme media query.
-            }
-          })();
-        </script>
+          <noscript>
+            <picture>
+              <source
+                media="(prefers-color-scheme: dark)"
+                srcset={A1_SCENE_URLS.night}
+              />
+              <img
+                src={A1_SCENE_URLS.day}
+                alt=""
+                width="600"
+                height="400"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </picture>
+          </noscript>
+          <script is:inline>
+            (() => {
+              const container = document.currentScript?.parentElement;
+              if (!container) return;
+              const isDark = document.documentElement.dataset.theme === 'dark';
+              const src = container.getAttribute(isDark ? 'data-night-src' : 'data-day-src');
+              if (!src) return;
+              const img = document.createElement('img');
+              img.setAttribute('data-tp-scene-img', '');
+              img.alt = '';
+              img.width = 600;
+              img.height = 400;
+              img.decoding = 'async';
+              img.setAttribute('fetchpriority', 'high');
+              img.src = src;
+              container.appendChild(img);
+            })();
+          </script>
+        </div>
       </div>
     </div>
   </section>

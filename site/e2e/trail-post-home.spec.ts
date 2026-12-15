@@ -229,6 +229,29 @@ if (HAS_PREVIEW_BUILD) {
       expect(darkSceneRequests.some((u) => u.includes('bend-night'))).toBe(true);
       expect(darkSceneRequests.some((u) => u.includes('bend-day'))).toBe(false);
       await darkCtx.close();
+
+      // 3. Returning learner with saved lu-theme='dark' on a light-mode OS (uncached):
+      // only bend-night is fetched; bend-day is never requested (F4).
+      const mismatchCtx = await browser.newContext({
+        viewport: { width: 1280, height: 900 },
+        colorScheme: 'light',
+      });
+      await mismatchCtx.addInitScript(() => {
+        window.localStorage.setItem('lu-theme', 'dark');
+      });
+      const mismatchPage = await mismatchCtx.newPage();
+      const mismatchRequests: string[] = [];
+      mismatchPage.on('request', (req) => {
+        const url = req.url();
+        if (url.includes('bend-day') || url.includes('bend-night')) {
+          mismatchRequests.push(url);
+        }
+      });
+      await mismatchPage.goto(`${previewBaseUrl}/a1-v1/`);
+      await expect(mismatchPage.locator('html')).toHaveAttribute('data-theme', 'dark');
+      expect(mismatchRequests.some((u) => u.includes('bend-night'))).toBe(true);
+      expect(mismatchRequests.some((u) => u.includes('bend-day'))).toBe(false);
+      await mismatchCtx.close();
     });
 
     for (const width of [320, 768, 1280] as const) {
@@ -338,8 +361,117 @@ if (HAS_PREVIEW_BUILD) {
             fullPage: false,
           });
         }
+
+        // Lesson page with scripts off must keep dark accent token contrast and stay readable (F3).
+        await page.goto(`${previewBaseUrl}/a1-v1/${EXPECTED_LESSONS[0].slug}/`);
+        const lessonNoscript = await page.evaluate(() => ({
+          hasLuContent: document.querySelector('.tp-lesson-body.lu-content') !== null,
+          nextLinkColor: document.querySelector('.lesson-next-prev a')
+            ? getComputedStyle(document.querySelector('.lesson-next-prev a')!).color
+            : null,
+          bg: getComputedStyle(document.body).backgroundColor,
+        }));
+        expect(lessonNoscript.hasLuContent).toBe(true);
+        expect(lessonNoscript.bg).toBe(theme === 'light' ? 'rgb(250, 245, 232)' : 'rgb(16, 35, 43)');
+        if (theme === 'dark') {
+          expect(lessonNoscript.nextLinkColor).toBe('rgb(255, 184, 134)');
+        }
         await ctx.close();
       }
+    });
+
+    test('preserves paired Ukrainian-first/English-below chrome through lesson 34, switches to Ukrainian-only at lesson 35, removes old blue companion border, and keeps .lu-content healthy (defect class: trail_post_lesson_frame_breaks_english_chrome_or_lu_content)', async ({
+      browser,
+    }) => {
+      const ctx = await browser.newContext({
+        viewport: { width: 320, height: 900 },
+        locale: 'en-US',
+        colorScheme: 'light',
+      });
+      const page = await ctx.newPage();
+
+      // Lesson 1: paired UI cue, English activity controls, Ukrainian above English on .lu-i18n, Trail Post border.
+      await page.goto(`${previewBaseUrl}/a1-v1/${EXPECTED_LESSONS[0].slug}/`);
+      await expect(page.locator('html')).toHaveAttribute('data-tp-ui-cue', 'paired');
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+      await expect(page.locator('html')).toHaveAttribute('data-chrome-locale', 'en');
+
+      const l1Companion = await page.locator('.lesson-companion').evaluate((el) => {
+        const uk = el.querySelector('h2 [data-loc="uk"]')?.getBoundingClientRect();
+        const en = el.querySelector('h2 [data-loc="en"]')?.getBoundingClientRect();
+        return {
+          borderLeftColor: getComputedStyle(el).borderLeftColor,
+          ukVisible: !!uk && uk.height > 0,
+          enVisible: !!en && en.height > 0,
+          ukAboveEn: !!uk && !!en && uk.top < en.top,
+        };
+      });
+      expect(l1Companion.borderLeftColor).toBe('rgb(161, 52, 28)');
+      expect(l1Companion.ukVisible).toBe(true);
+      expect(l1Companion.enVisible).toBe(true);
+      expect(l1Companion.ukAboveEn).toBe(true);
+
+      // Open the Activities/Workbook tab and confirm English activity headers & help controls render (F1).
+      const workbookTab = page.locator('[role="tab"]').nth(2);
+      await workbookTab.click();
+      const activePanel = page.locator('[role="tabpanel"]:not([hidden])');
+      await expect(
+        activePanel.getByRole('button', { name: 'How does this activity work?' }).first(),
+      ).toBeVisible();
+      await expect(activePanel.getByText('Quiz').first()).toBeVisible();
+
+      // .lu-content wrapper is present so course.css table styles and scroll-region focus apply (F2).
+      const lessonMetrics = await page.evaluate(() => ({
+        hasLuContent: document.querySelector('.tp-lesson-body.lu-content') !== null,
+        tableCount: document.querySelectorAll('.lu-content table').length,
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+      }));
+      expect(lessonMetrics.hasLuContent).toBe(true);
+      expect(lessonMetrics.tableCount).toBeGreaterThan(0);
+      expect(lessonMetrics.scrollWidth).toBeLessThanOrEqual(lessonMetrics.clientWidth);
+
+      const axeResults = await new AxeBuilder({ page }).analyze();
+      const serious = axeResults.violations.filter((v) =>
+        ['serious', 'critical'].includes(v.impact ?? ''),
+      );
+      expect(
+        serious,
+        `axe violations on A1 lesson 1 at 320px: ${JSON.stringify(serious.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length })))}`,
+      ).toEqual([]);
+
+      // Boundary check — Lesson 34 (last paired lesson): both Ukrainian and English visible, Ukrainian above English.
+      const lesson34 = EXPECTED_LESSONS[33];
+      expect(lesson34.num).toBe(34);
+      await page.goto(`${previewBaseUrl}/a1-v1/${lesson34.slug}/`);
+      await expect(page.locator('html')).toHaveAttribute('data-tp-ui-cue', 'paired');
+      const l34Check = await page.evaluate(() => {
+        const compUk = document.querySelector('.lesson-companion h2 [data-loc="uk"]')?.getBoundingClientRect();
+        const compEn = document.querySelector('.lesson-companion h2 [data-loc="en"]')?.getBoundingClientRect();
+        const navUk = document.querySelector('.lesson-next-prev a [data-loc="uk"]')?.getBoundingClientRect();
+        const navEn = document.querySelector('.lesson-next-prev a [data-loc="en"]')?.getBoundingClientRect();
+        const frameEn = document.querySelector('header .tp-bi-en')?.getBoundingClientRect();
+        return {
+          compPaired: !!compUk && !!compEn && compUk.height > 0 && compEn.height > 0 && compUk.top < compEn.top,
+          navPaired: !!navUk && !!navEn && navUk.height > 0 && navEn.height > 0 && navUk.top < navEn.top,
+          frameEnVisible: !!frameEn && frameEn.height > 0,
+        };
+      });
+      expect(l34Check).toEqual({ compPaired: true, navPaired: true, frameEnVisible: true });
+
+      // Boundary check — Lesson 35 (first Ukrainian-only lesson, a1-m35-54): Ukrainian shown, English hidden.
+      const lesson35 = EXPECTED_LESSONS[34];
+      expect(lesson35.num).toBe(35);
+      await page.goto(`${previewBaseUrl}/a1-v1/${lesson35.slug}/`);
+      await expect(page.locator('html')).toHaveAttribute('data-tp-ui-cue', 'uk');
+      await expect(page.locator('html')).toHaveAttribute('data-chrome-locale', 'uk');
+      await expect(page.locator('.lesson-companion h2 [data-loc="uk"]')).toBeVisible();
+      await expect(page.locator('.lesson-companion h2 [data-loc="en"]')).toBeHidden();
+      await expect(page.locator('.lesson-next-prev a [data-loc="uk"]').first()).toBeVisible();
+      await expect(page.locator('.lesson-next-prev a [data-loc="en"]').first()).toBeHidden();
+      await expect(page.locator('header .tp-bi-en').first()).toBeHidden();
+
+      await ctx.close();
     });
 
     test('supports keyboard-only navigation including skip link, menu Escape focus return, theme toggle, and visible focus (defect class: trail_post_keyboard_focus_or_escape_broken)', async ({

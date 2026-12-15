@@ -118,6 +118,34 @@
     --tp-stamp-paper: #fff1cf;
     --tp-stamp-ink: #472a23;
 
+    /* Mirror course.css dark accent & neutral tokens so lesson links/labels stay AA with scripts off. */
+    --lu-blue: #6AA9FF;
+    --lu-blue-dark: #A8CFFF;
+    --lu-blue-light: rgba(106, 169, 255, 0.16);
+    --lu-yellow: #FFD84D;
+    --lu-yellow-dark: #FFE58A;
+    --lu-yellow-light: rgba(255, 216, 77, 0.12);
+    --lu-yellow-text: #FFE58A;
+    --lu-green: #7BCF86;
+    --lu-green-light: rgba(123, 207, 134, 0.14);
+    --lu-red: #F47770;
+    --lu-red-light: rgba(244, 119, 112, 0.14);
+    --lu-purple: #C58BFF;
+    --lu-purple-light: rgba(197, 139, 255, 0.14);
+    --lu-orange: #FFB061;
+    --lu-orange-light: rgba(255, 176, 97, 0.14);
+    --lu-teal: #7AD7CB;
+    --lu-teal-light: rgba(122, 215, 203, 0.14);
+    --lu-brown: #D5A28A;
+    --lu-brown-light: rgba(213, 162, 138, 0.14);
+    --lu-gray-50: #111418;
+    --lu-gray-100: #171B21;
+    --lu-gray-200: #262D36;
+    --lu-gray-300: #394554;
+    --lu-gray-600: #A9B2BF;
+    --lu-gray-800: #D8DEE8;
+    --lu-gray-900: #F4F7FB;
+
     --sl-color-bg: var(--lu-surface);
     --sl-color-text: var(--lu-text);
     --sl-color-accent: var(--lu-primary);
@@ -521,10 +549,85 @@ html[data-trail-post],
   display: none;
 }
 
-/* Course mode keeps fixed Ukrainian chrome for legacy ChromeText nodes inside lesson slots. */
-[data-trail-post] .lu-i18n [data-loc='en'],
-[data-trail-post] .lu-i18n-block [data-loc='en'] {
+/* A1 interface cue boundary (a1-m35-54):
+   - Home & lessons 1-34 (`data-tp-ui-cue="paired"`): Ukrainian first, English below
+     across every `.lu-i18n` and `.lu-i18n-block` pair inside the lesson page.
+   - Lessons 35+ (`data-tp-ui-cue="uk"`): Ukrainian-only interface (hide English half
+     and frame secondary English cues). */
+html[data-trail-post][data-tp-ui-cue='paired'] .lu-i18n {
+  display: inline-flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  line-height: 1.3;
+  gap: 0.1rem;
+}
+
+html[data-trail-post][data-tp-ui-cue='paired'] .lu-i18n-block {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 0.18rem;
+}
+
+html[data-trail-post][data-tp-ui-cue='paired'] .lu-i18n [data-loc='uk'],
+html[data-trail-post][data-tp-ui-cue='paired'] .lu-i18n-block [data-loc='uk'] {
+  display: block;
+}
+
+html[data-trail-post][data-tp-ui-cue='paired'] .lu-i18n [data-loc='en'],
+html[data-trail-post][data-tp-ui-cue='paired'] .lu-i18n-block [data-loc='en'] {
+  display: block;
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--lu-text-muted);
+}
+
+html[data-trail-post][data-tp-ui-cue='uk'] .lu-i18n [data-loc='uk'] {
+  display: inline;
+}
+
+html[data-trail-post][data-tp-ui-cue='uk'] .lu-i18n-block [data-loc='uk'] {
+  display: block;
+}
+
+html[data-trail-post][data-tp-ui-cue='uk'] .lu-i18n [data-loc='en'],
+html[data-trail-post][data-tp-ui-cue='uk'] .lu-i18n-block [data-loc='en'],
+html[data-trail-post][data-tp-ui-cue='uk'] .tp-bi-en,
+html[data-trail-post][data-tp-ui-cue='uk'] .tp-logo-en,
+html[data-trail-post][data-tp-ui-cue='uk'] .tp-footer-en {
   display: none;
+}
+
+/* Align legacy lesson companion card and prev/next navigation to Trail Post tokens
+   (removes legacy azure blue left bar and yellow heading underline). */
+[data-trail-post] .lesson-companion {
+  border: 1px solid var(--lu-border);
+  border-inline-start: 4px solid var(--lu-primary);
+  border-radius: 10px;
+  background: var(--lu-surface-muted);
+  color: var(--lu-text);
+}
+
+[data-trail-post] .lesson-companion .state-code {
+  color: var(--lu-primary);
+}
+
+[data-trail-post] .lesson-companion h2 {
+  color: var(--lu-text);
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+[data-trail-post] .lesson-next-prev a {
+  border-color: var(--lu-border);
+  background: var(--lu-surface);
+  color: var(--lu-primary);
+}
+
+[data-trail-post] .lesson-next-prev a:hover {
+  background: var(--lu-surface-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
 }
 
 /* A1 Home Hero */
@@ -736,6 +839,12 @@ html[data-trail-post],
   width: 100%;
   aspect-ratio: 3 / 2;
   background: var(--tp-a1-band-tint);
+}
+
+[data-trail-post] .tp-hero-picture picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 [data-trail-post] .tp-hero-picture img {
