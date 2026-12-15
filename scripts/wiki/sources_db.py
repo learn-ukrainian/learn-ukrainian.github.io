@@ -3267,21 +3267,20 @@ def _expand_literary_neighbors(match: dict, *, include_russian: bool = False) ->
     except FileNotFoundError:
         return match
 
+    if not include_russian:
+        # Validate the exclusion list up front so missing/malformed YAML fails closed.
+        _load_russian_literary_exclusions()
+
     parent_key = str(match.get("parent_key", "")).strip()
     chunk_id = str(match.get("chunk_id", "")).strip()
-    excluded_sql = ""
-    excluded_params: list[str] = []
-    if not include_russian:
-        excluded_sql, excluded_params = literary_russian_exclusion_sql("literary_texts")
     rows = conn.execute(
-        f"""
+        """
         SELECT id, chunk_id, work_id, text
         FROM literary_texts
         WHERE (work_id = ? OR source_file = ?)
-        {excluded_sql}
         ORDER BY id
         """,
-        (parent_key, parent_key, *excluded_params),
+        (parent_key, parent_key),
     ).fetchall()
     if not rows:
         return match
@@ -3297,9 +3296,23 @@ def _expand_literary_neighbors(match: dict, *, include_russian: bool = False) ->
     if target_index is None:
         return match
 
+    if not include_russian and is_russian_literary_row(
+        str(rows[target_index]["work_id"] or ""),
+        str(rows[target_index]["chunk_id"] or ""),
+    ):
+        return match
+
     start = max(0, target_index - 1)
     end = min(len(rows), target_index + 2)
-    context_rows = rows[start:end]
+    window = rows[start:end]
+    if include_russian:
+        context_rows = window
+    else:
+        context_rows = [
+            row
+            for row in window
+            if not is_russian_literary_row(str(row["work_id"] or ""), str(row["chunk_id"] or ""))
+        ]
     full_text = "\n\n".join(str(row["text"] or "") for row in context_rows if str(row["text"] or "").strip())
     expanded = {
         **match,

@@ -139,7 +139,7 @@ def _build_literary_and_dict_db() -> sqlite3.Connection:
             "chronicle",
             "middle_ukrainian",
         ),
-        # 3-5. Mixed collection (Antonovych): Ukrainian chunk flanked by Russian chunk
+        # 3-6. Mixed collection (Antonovych): Ukrainian chunk flanked by Russian chunk, plus adjacent Ukrainian pair
         (
             3,
             "ant_c0001",
@@ -179,6 +179,20 @@ def _build_literary_and_dict_db() -> sqlite3.Connection:
             "Вибрані праці",
             "antonovych_vybrani_pratsi",
             1889,
+            "essay",
+            "modern",
+        ),
+        (
+            10,
+            "ant_c0004",
+            "Антонович. Вибрані праці",
+            "Просвітницьке товариство видавало підручники для народних читалень." + pad,
+            "wave10-antonovych",
+            "https://example.invalid/antonovych",
+            "Антонович В.",
+            "Вибрані праці",
+            "antonovych_vybrani_pratsi",
+            1890,
             "essay",
             "modern",
         ),
@@ -304,12 +318,12 @@ def test_tracked_russian_language_works_yaml_schema_and_denominator_integrity():
 
     ru_works = data["russian_works"]
     mixed_works = data["mixed_works"]
-    assert len(ru_works) == classes["russian"]["works"] == 30
-    assert sum(w["passages"] for w in ru_works) == classes["russian"]["passages"] == 2356
-    assert len(mixed_works) == classes["mixed"]["works"] == 20
-    assert sum(w["total_passages"] for w in mixed_works) == classes["mixed"]["passages"] == 9799
-    assert sum(w["excluded_passages"] for w in mixed_works) == classes["mixed"]["excluded_russian_passages"] == 4361
-    assert sum(w["kept_passages"] for w in mixed_works) == classes["mixed"]["kept_non_russian_passages"] == 5438
+    assert len(ru_works) == classes["russian"]["works"] == 23
+    assert sum(w["passages"] for w in ru_works) == classes["russian"]["passages"] == 449
+    assert len(mixed_works) == classes["mixed"]["works"] == 44
+    assert sum(w["total_passages"] for w in mixed_works) == classes["mixed"]["passages"] == 29363
+    assert sum(w["excluded_passages"] for w in mixed_works) == classes["mixed"]["excluded_russian_passages"] == 5529
+    assert sum(w["kept_passages"] for w in mixed_works) == classes["mixed"]["kept_non_russian_passages"] == 23834
 
     ru_ids = set()
     for entry in ru_works:
@@ -538,8 +552,12 @@ def test_mcp_handlers_filter_russian_by_default_and_label_when_included(
         assert "Обрезывая" in full_ru[0].text
 
         # 4. get_chunk_context
-        _, ctx_default = _run(server_module.handle_get_chunk_context({"chunk_id": "ant_c0002"}))
+        ctx_default_content, ctx_default = _run(server_module.handle_get_chunk_context({"chunk_id": "ant_c0002"}))
         assert ctx_default["hits"] == []
+        assert "withheld" in ctx_default_content[0].text.lower()
+        assert "russian" in ctx_default_content[0].text.lower()
+        assert "include_russian=true" in ctx_default_content[0].text
+        assert "Моя исповедь" not in ctx_default_content[0].text
 
         ctx_content_ru, ctx_env_ru = _run(
             server_module.handle_get_chunk_context({"chunk_id": "ant_c0002", "include_russian": True})
@@ -658,3 +676,90 @@ def test_grinchenko_1907_results_warn_russian_explanations_across_db_and_mcp(ser
         assert vsa_gr["evidence"][0]["explanation_language"] == "ru"
         assert "Russian" in vsa_gr["evidence"][0]["notice"]
         assert "Russian" in vsa_gr["completeness_note"]
+
+
+def test_expand_literary_neighbors_does_not_bridge_across_excluded_russian_chunks(
+    fixture_exclusion_yaml: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """Defect class: neighbor expansion splicing non-adjacent passages across an excluded Russian gap (#13958 F3)."""
+    conn = _build_literary_and_dict_db()
+    with sdb.using_connection(conn):
+        # ant_c0001 (UK) -> ant_c0002 (RU, excluded) -> ant_c0003 (UK) -> ant_c0004 (UK)
+        left_hit = {
+            "corpus": "modern_literary",
+            "parent_key": "antonovych_vybrani_pratsi",
+            "chunk_id": "ant_c0001",
+            "full_text": "Три національні типи народні.",
+        }
+        expanded_left = sdb._expand_literary_neighbors(left_hit)
+        assert expanded_left["context_unit_keys"] == ["modern_literary:ant_c0001"]
+        assert "исповедь" not in expanded_left["full_text"]
+        assert "Київська громада" not in expanded_left["full_text"]
+
+        # Expanding ant_c0003 keeps truly adjacent Ukrainian neighbor ant_c0004,
+        # without reaching backward across excluded ant_c0002 into ant_c0001.
+        right_hit = {
+            "corpus": "modern_literary",
+            "parent_key": "antonovych_vybrani_pratsi",
+            "chunk_id": "ant_c0003",
+            "full_text": "Київська громада.",
+        }
+        expanded_right = sdb._expand_literary_neighbors(right_hit)
+        assert expanded_right["context_unit_keys"] == [
+            "modern_literary:ant_c0003",
+            "modern_literary:ant_c0004",
+        ]
+        assert "Три національні типи" not in expanded_right["full_text"]
+        assert "Просвітницьке товариство" in expanded_right["full_text"]
+
+        # With include_russian=True, the real adjacent neighbor ant_c0002 is included and labelled.
+        expanded_ru = sdb._expand_literary_neighbors(left_hit, include_russian=True)
+        assert expanded_ru["context_unit_keys"] == [
+            "modern_literary:ant_c0001",
+            "modern_literary:ant_c0002",
+        ]
+        assert expanded_ru["language"] == "ru"
+
+        # Missing exclusion YAML fails closed instead of silently returning unfiltered neighbors.
+        monkeypatch.setattr(sdb, "RUSSIAN_LANGUAGE_WORKS_PATH", tmp_path / "missing.yaml")
+        with pytest.raises(RuntimeError, match="unavailable"):
+            sdb._expand_literary_neighbors(left_hit)
+
+
+def test_get_chunk_context_reports_withheld_russian_chunk_distinct_from_missing(
+    server_module, fixture_exclusion_yaml: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """Defect class: get_chunk_context reporting an excluded Russian chunk as not found (#13958 F4)."""
+    conn = _build_literary_and_dict_db()
+    with sdb.using_connection(conn):
+        # 1. Excluded chunk in mixed work: no text returned, explains Russian withholding and opt-in flag.
+        mixed_content, mixed_env = _run(server_module.handle_get_chunk_context({"chunk_id": "ant_c0002"}))
+        assert mixed_env["hits"] == []
+        mixed_text = mixed_content[0].text
+        assert "No context found" not in mixed_text
+        assert "ant_c0002" in mixed_text
+        assert "Russian" in mixed_text
+        assert "include_russian=true" in mixed_text
+        assert "Моя исповедь" not in mixed_text
+
+        # 2. Excluded chunk in whole-work Russian entry: same distinct withholding notice.
+        whole_content, whole_env = _run(server_module.handle_get_chunk_context({"chunk_id": "shev_c0001"}))
+        assert whole_env["hits"] == []
+        whole_text = whole_content[0].text
+        assert "No context found" not in whole_text
+        assert "shev_c0001" in whole_text
+        assert "Russian" in whole_text
+        assert "include_russian=true" in whole_text
+        assert "Обрезывая" not in whole_text
+
+        # 3. Truly non-existent chunk ID still reports "No context found".
+        missing_content, missing_env = _run(
+            server_module.handle_get_chunk_context({"chunk_id": "nonexistent_c9999"})
+        )
+        assert missing_env["hits"] == []
+        assert missing_content[0].text == "No context found for chunk: nonexistent_c9999"
+
+        # 4. Missing exclusion YAML fails closed.
+        monkeypatch.setattr(sdb, "RUSSIAN_LANGUAGE_WORKS_PATH", tmp_path / "missing.yaml")
+        with pytest.raises(RuntimeError, match="unavailable"):
+            _run(server_module.handle_get_chunk_context({"chunk_id": "ant_c0001"}))
