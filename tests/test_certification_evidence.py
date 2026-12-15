@@ -20,6 +20,7 @@ from lu_machinery.common.repo_root import machinery_path
 from lu_machinery.orchestration import curriculum_readiness
 
 from scripts.audit import llm_reviewer_dispatch, qg_workflow
+from scripts.deploy import main_atlas_serving
 
 pytestmark = pytest.mark.reads_content
 
@@ -1820,9 +1821,33 @@ def test_runtime_qg_decision_card_and_human_arming_are_independent_and_idempoten
         )
 
 
-def test_deployment_receipt_requires_exact_merge_sha_and_target_marker() -> None:
+def _json_deployment_marker(sha: str, **overrides: Any) -> bytes:
+    """Atlas site split v10 §4.1: the canonical JSON deployment marker of ``sha``."""
+    doc: dict[str, Any] = {
+        "sha": sha,
+        "run_id": 29435984531,
+        "run_attempt": 1,
+        "served_pin_sha256": None,
+        "mode": "bootstrap",
+        "tree_digest": "c" * 64,
+        "route_set_sha256": "d" * 64,
+        "l2_fallback_sha": None,
+        "pin": {
+            "source_repo": "learn-ukrainian/atlas",
+            "source_sha": "1" * 40,
+            "asset_id": 4242,
+            "asset_sha256": "a" * 64,
+            "data_version": "atlas-v1-0123456789abcdef",
+            "manifest_sha256": "b" * 64,
+        },
+    }
+    doc.update(overrides)
+    return main_atlas_serving.canonical_json(doc)
+
+
+def _deployment_receipt_value() -> dict[str, Any]:
     marker = "b1/adjectives-comparative"
-    value = {
+    return {
         "schema_version": "certification-evidence.v1",
         "kind": "deployment",
         "target": marker,
@@ -1862,6 +1887,10 @@ def test_deployment_receipt_requires_exact_merge_sha_and_target_marker() -> None
             },
         },
     }
+
+
+def test_deployment_receipt_requires_exact_merge_sha_and_target_marker() -> None:
+    value = _deployment_receipt_value()
     ce.validate_evidence_value(value)
     artifact = ce.EvidenceArtifact(Path("/outside/deployment.json"), _sha("deployment"), value)
     assert ce.deployment_passes(
@@ -1881,6 +1910,39 @@ def test_deployment_receipt_requires_exact_merge_sha_and_target_marker() -> None
         artifact,
         publication={"pr": 5255, "merge_sha": "a" * 40},
         expected_workflow_identity=_sha("deploy-workflow"),
+    )
+
+
+@pytest.mark.parametrize(
+    ("body", "recorded", "passes"),
+    [
+        (_json_deployment_marker("a" * 40), None, True),
+        (_json_deployment_marker("d" * 40), None, False),
+        (_json_deployment_marker("a" * 40), hashlib.sha256(b"other").hexdigest(), False),
+        (_json_deployment_marker("a" * 40).replace(b",", b", "), None, False),
+        (_json_deployment_marker("a" * 40, served_pin_sha256="e" * 64), None, False),
+    ],
+    ids=["head-marker", "other-commit", "hash-mismatch", "not-canonical", "bootstrap-with-served-pin"],
+)
+def test_deployment_receipt_json_marker_must_be_the_canonical_marker_of_the_head(
+    body: bytes, recorded: str | None, passes: bool
+) -> None:
+    """Defect class: certification accepts a JSON deployment marker that names another commit,
+    whose body differs from the recorded hash, or that is not the canonical v10 marker; or it
+    refuses the valid JSON marker of the deployed head."""
+    value = _deployment_receipt_value()
+    verification = value["deployment"]["verification"]
+    verification["deployment_marker_body"] = body.decode("ascii")
+    verification["deployment_marker_body_sha256"] = recorded or hashlib.sha256(body).hexdigest()
+    ce.validate_evidence_value(value)
+    artifact = ce.EvidenceArtifact(Path("/outside/deployment.json"), _sha("deployment"), value)
+    assert (
+        ce.deployment_passes(
+            artifact,
+            publication={"pr": 5255, "merge_sha": "a" * 40},
+            expected_workflow_identity=_sha("deploy-workflow"),
+        )
+        is passes
     )
 
 
@@ -2131,6 +2193,40 @@ def test_deployment_verifier_queries_exact_run_and_production_bytes(
     assert receipt["deployment"]["verification"]["marker"] == inputs["target"]
     assert receipt["deployment"]["verification"]["deployed_head_sha"] == workflow_payload["head_sha"]
     assert json.loads(out.read_text(encoding="utf-8")) == receipt
+    assert "deployment_marker_body" not in receipt["deployment"]["verification"]
+
+    json_marker = _json_deployment_marker(workflow_payload["head_sha"])
+
+    def json_marker_urlopen(request: Any, **_kwargs: Any) -> Response:
+        if "/.well-known/" in request.full_url:
+            return Response(json_marker)
+        return Response(f"<html>{inputs['target']}</html>".encode())
+
+    monkeypatch.setattr(tc.urllib.request, "urlopen", json_marker_urlopen)
+    _written, json_receipt = tc.verify_deployment_receipt(
+        inputs["target"],
+        run_id=ledger["run"]["run_id"],
+        workflow_run_id=workflow_run_id,
+        url="https://learn-ukrainian.github.io/b1/adjectives-comparative/",
+        out=tmp_path / "outside-evidence/json-marker-deployment.json",
+        repo_root=repo,
+        config_path=config_path,
+        ledger_root=ledger_root,
+    )
+    assert json_receipt["deployment"]["verification"]["deployment_marker_body"] == json_marker.decode("ascii")
+    json_marker = _json_deployment_marker("d" * 40)
+    with pytest.raises(tc.CompletionError, match="exact workflow head"):
+        tc.verify_deployment_receipt(
+            inputs["target"],
+            run_id=ledger["run"]["run_id"],
+            workflow_run_id=workflow_run_id,
+            url="https://learn-ukrainian.github.io/b1/adjectives-comparative/",
+            out=tmp_path / "outside-evidence/json-marker-other-commit.json",
+            repo_root=repo,
+            config_path=config_path,
+            ledger_root=ledger_root,
+        )
+    monkeypatch.setattr(tc.urllib.request, "urlopen", fake_urlopen)
 
     workflow_payload["event"] = "push"
     with pytest.raises(tc.CompletionError, match="successful canonical run"):

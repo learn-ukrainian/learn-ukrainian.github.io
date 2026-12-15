@@ -369,9 +369,24 @@ def deployment_passes(
             "https://learn-ukrainian.github.io/.well-known/"
             f"learn-ukrainian-deployment-{workflow['head_sha']}.txt"
         )
-        and verification["deployment_marker_body_sha256"]
-        == _sha256(f"{workflow['head_sha']}\n".encode())
+        and _deployment_marker_passes(verification, head=workflow["head_sha"])
     )
+
+
+def _deployment_marker_passes(verification: Mapping[str, Any], *, head: str) -> bool:
+    """Accept the pre-split plain marker or the atlas site split v10 §4.1 JSON marker of ``head``."""
+    recorded = verification["deployment_marker_body_sha256"]
+    body = verification.get("deployment_marker_body")
+    if body is None:
+        return recorded == _sha256(f"{head}\n".encode())
+    from scripts.deploy.main_atlas_serving import parse_deployment_marker
+
+    try:
+        encoded = body.encode("ascii")
+        parse_deployment_marker(encoded, sha=head)
+    except (UnicodeEncodeError, ValueError):
+        return False
+    return recorded == _sha256(encoded)
 
 
 def current_qg_facts(*, target: str, module_dir: Path) -> dict[str, str]:

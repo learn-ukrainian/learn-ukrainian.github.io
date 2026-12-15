@@ -186,11 +186,13 @@ def test_pages_marker_is_audited_then_uploaded_with_hidden_files() -> None:
     steps = workflow["jobs"]["build"]["steps"]
     by_name = {step.get("name"): step for step in steps}
 
-    emit = by_name["Emit immutable deployment marker"]
-    assert emit["run"].splitlines() == [
-        "mkdir -p dist/.well-known",
-        'printf \'%s\\n\' "$GITHUB_SHA" > "dist/.well-known/learn-ukrainian-deployment-${GITHUB_SHA}.txt"',
-    ]
+    # Atlas site split v10 §4.1: the marker is written after vendoring, from the
+    # serving plan and the vendored tree's identity.
+    emit = by_name["Check Atlas serving rules and emit the deployment identity"]
+    assert emit["working-directory"] == "."
+    assert emit["run"].startswith(".venv/bin/python scripts/deploy/main_atlas_serving.py emit site/dist ")
+    assert '--sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT"' in emit["run"]
+    assert steps.index(by_name["Vendor Atlas runtime tree"]) < steps.index(emit)
 
     audit = by_name["Audit hidden Pages outputs (deployment marker only)"]
     upload = by_name["Upload artifact"]
@@ -204,11 +206,19 @@ def test_pages_marker_is_audited_then_uploaded_with_hidden_files() -> None:
 
     audit_index = steps.index(audit)
     assert steps.index(upload) == audit_index + 1
-    for writer in ("Build Site", "Emit immutable deployment marker", "Vendor Atlas runtime tree"):
+    for writer in (
+        "Build Site",
+        "Vendor Atlas runtime tree",
+        "Check Atlas serving rules and emit the deployment identity",
+    ):
         assert steps.index(by_name[writer]) < audit_index
 
     assert upload["uses"].startswith("actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9")
-    assert upload["with"] == {"path": "./site/dist", "include-hidden-files": True}
+    # Atlas site split v10 §4: the artifact name is attempt-specific on both ends.
+    artifact = "pages-${{ github.run_id }}-${{ github.run_attempt }}"
+    assert upload["with"] == {"name": artifact, "path": "./site/dist", "include-hidden-files": True}
+    deploy_step = next(s for s in workflow["jobs"]["deploy"]["steps"] if s.get("name") == "Deploy to GitHub Pages")
+    assert deploy_step["with"] == {"artifact_name": artifact}
 
 
 def test_pages_preview_wiring_has_no_controls_flag_secrets_or_dispatch_inputs() -> None:
@@ -223,14 +233,14 @@ def test_pages_preview_wiring_has_no_controls_flag_secrets_or_dispatch_inputs() 
     for scope in (workflow, build, deploy, *steps, *deploy["steps"]):
         assert "PUBLIC_ATLAS_WORD_CARD_PREVIEW_CONTROLS" not in (scope.get("env") or {})
     assert "PUBLIC_ATLAS_WORD_CARD_PREVIEW_CONTROLS:" not in workflow_text
-    # PyYAML reads the bare ``on`` key as boolean True.
-    assert workflow[True]["workflow_dispatch"] is None
-    assert build["permissions"] == {"contents": "read"}
+    # PyYAML reads the bare ``on`` key as boolean True. Atlas site split v10 §4:
+    # dispatch chooses deploy or settle; no input reaches the preview or the build.
+    assert set(workflow[True]["workflow_dispatch"]["inputs"]) == {"mode", "run_id", "run_attempt"}
+    assert workflow[True]["workflow_dispatch"]["inputs"]["mode"]["options"] == ["deploy", "settle"]
+    assert build["permissions"] == {"contents": "read", "actions": "read", "deployments": "read"}
     assert "environment" not in build
     assert deploy["needs"] == "build"
-    assert deploy["if"] == (
-        "!cancelled() && needs.build.result == 'success' && github.ref == 'refs/heads/main'"
-    )
+    assert deploy["if"] == ("!cancelled() && needs.build.result == 'success' && github.ref == 'refs/heads/main'")
     assert deploy["environment"]["name"] == "github-pages"
     assert deploy["permissions"] == {"contents": "read", "pages": "write", "id-token": "write"}
 

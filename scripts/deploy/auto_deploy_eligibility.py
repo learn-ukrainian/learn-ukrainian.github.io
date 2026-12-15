@@ -5,6 +5,11 @@ The decision and its fail-closed rule live in the machinery reader
 is product data in ``scripts/curriculum/deploy_paths.v1.json``. This command
 reads the NUL-delimited changed-path list, asks the reader, and writes the
 fixed-format workflow outputs and job summary.
+
+A change to main's served Atlas pin (``deploy/atlas-site/served-pin.json``,
+atlas site split v10 §6.1) never auto-deploys: it is deployed by a
+``workflow_dispatch`` after merge, so it is classified here first, as
+``served_pin_change``, whatever else changed.
 """
 
 from __future__ import annotations
@@ -22,6 +27,17 @@ import scripts  # noqa: F401  (binds the product roots for the installed release
 # isort: split
 
 from lu_machinery.ci.deploy_paths import AutoDeployDecision, decide_auto_deploy
+
+from scripts.deploy.main_atlas_serving import SERVED_PIN_PATH
+
+SERVED_PIN_CHANGE = "served_pin_change"
+
+
+def classify_changed_paths(paths: Sequence[str]) -> AutoDeployDecision:
+    """The auto-deploy decision, with a served-pin change classified before the path reader."""
+    if SERVED_PIN_PATH in paths:
+        return AutoDeployDecision(deploy=False, reason=SERVED_PIN_CHANGE, offending_paths=(SERVED_PIN_PATH,))
+    return decide_auto_deploy(paths)
 
 
 def read_nul_delimited_paths(path: Path) -> tuple[str, ...]:
@@ -92,7 +108,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
-    decision = decide_auto_deploy(read_nul_delimited_paths(args.changed_paths))
+    decision = classify_changed_paths(read_nul_delimited_paths(args.changed_paths))
     write_github_output(args.github_output, decision)
 
     summary_path = args.github_step_summary or (

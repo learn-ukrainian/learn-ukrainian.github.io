@@ -459,6 +459,7 @@ _GREEN = {
     "DEPENDENCY_AUDIT": "success",
     "PYTEST": "success",
     "PYTEST_REPORT": "success",
+    "SERVED_PIN": "success",
 }
 
 
@@ -518,6 +519,7 @@ def _run_gate(
             "PYTEST_REPORT": "pytest-report",
             "METADATA_SCAN": "queue-metadata-scan",
             "PR_SCOPE": "pr-scope",
+            "SERVED_PIN": "served-pin-check",
         }
         needs = {mapping.get(name, name): {"result": value} for name, value in jobs.items()}
         if needs["pr-scope"]["result"] == "success":
