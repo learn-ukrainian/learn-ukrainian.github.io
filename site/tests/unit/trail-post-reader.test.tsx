@@ -441,12 +441,18 @@ describe('Fragment resolution and WAI-ARIA tab controller', () => {
     slot.innerHTML = `
       <button type="button" id="b-check">Перевірити</button>
       <button type="button" id="b-retry">Спробувати знову</button>
+      <button type="button" id="b-retry-short">Ще раз</button>
       <button type="button" id="b-next">Далі →</button>
+      <button type="button" id="b-back">← Назад</button>
       <button type="button" id="b-true">Правда</button>
       <button type="button" id="b-false">Неправда</button>
       <button type="button" id="b-move">Перемістити до групи «Звідки?»</button>
       <button type="button" id="b-return">↩ Повернути до нерозподілених слів</button>
-      <button type="button" id="b-other">Показати виправлення</button>
+      <button type="button" id="b-no-error">✓ У цьому реченні немає помилок</button>
+      <button type="button" id="b-reveal">Показати виправлення</button>
+      <button type="button" id="b-result">Результат</button>
+      <button type="button" id="b-video">▶ Дивитись відео</button>
+      <button type="button" id="b-answer">Київ</button>
       <div id="fb-ok" data-correct="true">✓ Правильно!</div>
       <div id="fb-bad" data-correct="false">✗ Неправильно</div>
     `;
@@ -454,17 +460,23 @@ describe('Fragment resolution and WAI-ARIA tab controller', () => {
     annotatePairedExerciseControls(root);
     expect(document.getElementById('b-check')?.getAttribute('data-tp-en-cue')).toBe('Check');
     expect(document.getElementById('b-retry')?.getAttribute('data-tp-en-cue')).toBe('Try again');
+    expect(document.getElementById('b-retry-short')?.getAttribute('data-tp-en-cue')).toBe('Try again');
     expect(document.getElementById('b-next')?.getAttribute('data-tp-en-cue')).toBe('Next');
+    expect(document.getElementById('b-back')?.getAttribute('data-tp-en-cue')).toBe('Back');
     expect(document.getElementById('b-true')?.getAttribute('data-tp-en-cue')).toBe('True');
     expect(document.getElementById('b-false')?.getAttribute('data-tp-en-cue')).toBe('False');
     expect(document.getElementById('b-move')?.getAttribute('data-tp-en-cue')).toBe('Move to group "Звідки?"');
     expect(document.getElementById('b-return')?.getAttribute('data-tp-en-cue')).toBe('Return to unsorted words');
-    expect(document.getElementById('b-other')?.hasAttribute('data-tp-en-cue')).toBe(false);
+    expect(document.getElementById('b-no-error')?.getAttribute('data-tp-en-cue')).toBe('No error in this sentence');
+    expect(document.getElementById('b-reveal')?.getAttribute('data-tp-en-cue')).toBe('Show correction');
+    expect(document.getElementById('b-result')?.getAttribute('data-tp-en-cue')).toBe('Result');
+    expect(document.getElementById('b-video')?.getAttribute('data-tp-en-cue')).toBe('Play video');
+    expect(document.getElementById('b-answer')?.hasAttribute('data-tp-en-cue')).toBe(false);
     expect(document.getElementById('fb-ok')?.getAttribute('data-tp-en-cue')).toBe('Correct');
     expect(document.getElementById('fb-bad')?.getAttribute('data-tp-en-cue')).toBe('Wrong');
 
-    // Changing a button to a non-shared label removes any stale cue.
-    document.getElementById('b-next')!.textContent = 'Результат';
+    // Changing a button to a non-control content label removes any stale cue.
+    document.getElementById('b-next')!.textContent = 'Львів';
     annotatePairedExerciseControls(root);
     expect(document.getElementById('b-next')?.hasAttribute('data-tp-en-cue')).toBe(false);
 
@@ -476,12 +488,18 @@ describe('Fragment resolution and WAI-ARIA tab controller', () => {
       <button type="button" id="uk-true">Правда</button>
       <button type="button" id="uk-move">Перемістити до групи «Де?»</button>
       <button type="button" id="uk-return">↩ Повернути до нерозподілених слів</button>
+      <button type="button" id="uk-no-error">✓ У цьому реченні немає помилок</button>
+      <button type="button" id="uk-result">Результат</button>
+      <button type="button" id="uk-reveal">Показати виправлення</button>
     `;
     const cleanupUk = initTrailPostReader(ukDom.root);
     expect(document.getElementById('uk-check')?.hasAttribute('data-tp-en-cue')).toBe(false);
     expect(document.getElementById('uk-true')?.hasAttribute('data-tp-en-cue')).toBe(false);
     expect(document.getElementById('uk-move')?.hasAttribute('data-tp-en-cue')).toBe(false);
     expect(document.getElementById('uk-return')?.hasAttribute('data-tp-en-cue')).toBe(false);
+    expect(document.getElementById('uk-no-error')?.hasAttribute('data-tp-en-cue')).toBe(false);
+    expect(document.getElementById('uk-result')?.hasAttribute('data-tp-en-cue')).toBe(false);
+    expect(document.getElementById('uk-reveal')?.hasAttribute('data-tp-en-cue')).toBe(false);
     cleanupUk();
   });
 });

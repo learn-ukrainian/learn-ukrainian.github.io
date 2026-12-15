@@ -24,6 +24,12 @@ const PAIRED_BUTTON_CUES: Readonly<Record<string, string>> = Object.freeze({
   'неправда': 'False',
   '↩ повернути до нерозподілених слів': 'Return to unsorted words',
   'повернути до нерозподілених слів': 'Return to unsorted words',
+  '✓ у цьому реченні немає помилок': 'No error in this sentence',
+  'у цьому реченні немає помилок': 'No error in this sentence',
+  'показати виправлення': 'Show correction',
+  'результат': 'Result',
+  '▶ дивитись відео': 'Play video',
+  'дивитись відео': 'Play video',
 });
 
 const MOVE_TO_GROUP_RE = /^Перемістити до групи «(.+)»$/i;
