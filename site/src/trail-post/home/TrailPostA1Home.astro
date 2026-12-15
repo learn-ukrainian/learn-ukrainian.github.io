@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { getOrnamentSymbolId } from '../art/motifs';
 import { A1_SCENE_URLS } from '../art/scenes';
+import '../place/place.css';
 import { TRAIL_POST_STRINGS } from '../strings';
 import { buildA1HomeModel, extractPublishedA1V1Slugs } from './a1-home-data';
 
@@ -173,3 +174,9 @@ const model = buildA1HomeModel({ publishedSlugs, pageTitle });
     </ol>
   </section>
 </div>
+
+<script>
+  import { initAllTrailPostHomePlaces } from '../place/home-place';
+
+  initAllTrailPostHomePlaces();
+</script>
