@@ -676,11 +676,13 @@ lessons.)
 | immersion | existing structural gates, keyed by learner position |
 | review | cross-family content review (LLM) — the only non-deterministic gate; specified in full by the review contracts, [`fresh-build-review-contracts.md`](fresh-build-review-contracts.md) (#8430 r4): one task per lesson, receipts for every language claim, an active validator, a seeded-defect measurement of every reviewer seat, the settle step, the fix loop with its budgets |
 
+**A1 trial switch (`#13905` comment `7750386518`, `#13966`):** Only for the A1 trial lessons named in `scripts/build/fresh/a1_trial.yaml` until `a1-lesson-8-review` (refused for any level other than `a1`), the trial switch enables Changes 1–4 (print with recording/stress/English support while keeping `learner_reads` and C21 intact, planned word tiers where only `use_alone` words count as known and must appear/be practised, writer step/activity freedom checked by Check 3 against the writer's step list while locking `job`, closing `task`, and `inventory`, and Change 4 reviewer structure judgement) and enforces all five program stops. Every other lesson keeps all gates above unchanged.
+
 ## 7. Design decisions (operator accepted the driver's recommendations, 2026-09-21)
 
 1. **Steps are fixed structure.** Which steps exist, their order, their evidence and their practice
    activities are binding and machine-checked; the wording inside a step is the writer's. An awkward
-   step order is fixed in the plan, not improvised around. *(A1 trial exception, `#13905` comment `7750386518` / `#13966`: only for A1 lessons explicitly named in `scripts/build/fresh/a1_trial.yaml` until `a1-lesson-8-review`, the trial writer may supply the step/activity list Check 3 validates against while locking `job`, closing `task`, and `inventory`, paired with Change 4 review judgement; all other lessons keep fixed plan steps unchanged.)*
+   step order is fixed in the plan, not improvised around.
 2. **Shared word store per level.** `curriculum/l2-uk-en/evidence/<level>/_words.yaml` (+ `.lock`)
    holds one record per lemma sense for the whole level, with where it is first introduced. Module
    packs keep texts, exercises, examples, errors, videos and standard lines, and reference words by
