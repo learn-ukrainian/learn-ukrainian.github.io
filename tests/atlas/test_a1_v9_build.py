@@ -7231,9 +7231,26 @@ def test_binding_takeover_preserves_valid_entry_decision_and_rejects_stale_or_un
 
 
 def test_preview_renders_singular_only_and_literary_verse_line_break_notices() -> None:
-    """Defect class: preview waiting notices falsely imply some senses carry «тільки одн.»
-    when zero senses do, or mislabel a literary verse line-break refusal as a dictionary quotation."""
+    """Defect class: preview waiting notices omit the absent or partial «тільки одн.» condition,
+    falsely imply some senses carry «тільки одн.» when zero senses do, or mislabel a literary
+    verse line-break refusal as a dictionary quotation."""
     base_rec = next(r for r in _committed_records() if r["publication"]["status"] == "ready" and len(r["senses"]) >= 2)
+
+    def _assert_singular_only_notice(html: str) -> None:
+        banner = _parse_html(html).find(cls="wc-banner")
+        assert banner is not None
+        notice = banner.visible_text().lower()
+        assert "noun_number_restriction_unreviewed" not in notice
+        assert re.search(r"\bмножин\w*\b", notice)
+        assert "тільки одн." in notice
+        assert re.search(r"\b(?:немає|відсутн\w*)\b", notice)
+        assert re.search(r"\bне\s+(?:для\s+|до\s+)?всіх\s+значень\b", notice)
+        assert re.search(
+            r"(?:\b(?:немає|відсутн\w*)\b.*\b(?:або|чи)\b.*\bне\s+(?:для\s+|до\s+)?всіх\s+значень\b"
+            r"|\bне\s+(?:для\s+|до\s+)?всіх\s+значень\b.*\b(?:або|чи)\b.*\b(?:немає|відсутн\w*)\b)",
+            notice,
+        )
+        assert not re.search(r"\b(?:частин[аиіу]|деяк(?:их|і)|окрем(?:их|і))\s+значен", notice)
 
     # Case 1a: zero of three senses marked singular-only (like жито).
     zero_sg = copy.deepcopy(base_rec)
@@ -7246,13 +7263,7 @@ def test_preview_renders_singular_only_and_literary_verse_line_break_notices() -
         {**zero_sg["senses"][0], "sense_id": "s3", "number": 3, "singular_only": [], "qualifier": "тільки мн."},
     ]
     zero_html = preview.render_card(zero_sg, finished=False, waiting_reasons=["noun_number_restriction_unreviewed"])
-    zero_text = _parse_html(zero_html).visible_text()
-    expected_sg = (
-        "форми множини ще не прив'язано до значень картки, а в словнику немає позначки «тільки одн.» "
-        "або вона стосується не всіх значень"
-    )
-    assert expected_sg in zero_text
-    assert "для частини значень" not in zero_text
+    _assert_singular_only_notice(zero_html)
 
     # Case 1b: some senses marked singular-only, others unmarked.
     partial_sg = copy.deepcopy(zero_sg)
@@ -7260,7 +7271,7 @@ def test_preview_renders_singular_only_and_literary_verse_line_break_notices() -
     partial_html = preview.render_card(
         partial_sg, finished=False, waiting_reasons=["noun_number_restriction_unreviewed"]
     )
-    assert expected_sg in _parse_html(partial_html).visible_text()
+    _assert_singular_only_notice(partial_html)
 
     # Case 2: literary fable passage rejected for verse line break renders «приклад» with verse detail.
     lit_card = copy.deepcopy(base_rec)
