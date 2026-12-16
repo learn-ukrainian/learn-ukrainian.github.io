@@ -58,21 +58,21 @@ def clip_models_text(video: dict, text: Any, words: dict) -> bool:
     return False
 
 
-def comparison_clip(text: Any, lesson: dict[str, Any], videos_by_id: dict[str, Any], words: dict) -> str | None:
-    """The first locally served audio clip the lesson cites whose models say this printed text, or None.
-
-    An observe practice row without a plan host plays this clip after the learner's Check. Remote
-    audio is skipped: a practice clip must be served locally, and a skipped record never blocks a
-    later local match.
-    """
+def comparison_clip(
+    text: Any, lesson: dict[str, Any], videos_by_id: dict[str, Any], words: dict, *, closing_word: str | None = None,
+) -> str | None:
+    """Match ordinary rows locally. A closing comparison requires the exact cited word recording."""
     for cited in lesson.get("videos") or []:
         ref = cited.get("evidence") if isinstance(cited, dict) else None
         video = videos_by_id.get(ref) if isinstance(ref, str) else None
-        if (
-            isinstance(video, dict)
-            and is_local_audio_url(str(video.get("url") or ""))
-            and clip_models_text(video, text, words)
-        ):
+        if not isinstance(video, dict):
+            continue
+        if closing_word is not None:
+            if (video.get("models") or {}).get("words") != [closing_word] or not is_adapt_audio(video):
+                continue
+        elif not is_local_audio_url(str(video.get("url") or "")):
+            continue
+        if clip_models_text(video, text, words):
             return ref
     return None
 
@@ -474,7 +474,6 @@ _FEEDBACK_AFTER_ANSWER = frozenset(
     }
 )
 _PRACTICE_MODEL = re.compile(r"^examples\[\d+\]$")
-_REFERENCE_TABS = ("Словник", "Ресурси", "Vocabulary", "Resources")
 _PRINT_TOKEN = re.compile(r"[^\W_]+(?:['’ʼ][^\W_]+)*")
 _STRESS_MARK = re.compile("[̀́]")
 
@@ -505,6 +504,7 @@ class ClosingReading:
     word_ids: frozenset[str] = frozenset()
     glosses: frozenset[str] = frozenset()
     urls: frozenset[str] = frozenset()
+    source_urls: frozenset[str] = frozenset()
 
 
 def _reading_tokens(text: str) -> list[str]:
@@ -554,8 +554,15 @@ def closing_reading(lesson: dict, pack: dict, words: dict, text: Sequence[str]) 
         video["url"] for video in pack.get("videos") or []
         if word_ids.intersection((video.get("models") or {}).get("words") or [])
     }
+    # Shared episode pages also credit teaching clips. Reserve only the reading's own source pages.
+    sources: set[str] = set()
+    shared: set[str] = set()
+    for video in pack.get("videos") or []:
+        if source := (video.get("audio_source") or {}).get("url"):
+            (sources if video.get("url") in urls else shared).add(source)
     return ClosingReading(
         frozenset((read | headwords) - taught), frozenset(word_ids), frozenset(glosses - taught_glosses), frozenset(urls),
+        frozenset(sources - shared),
     )
 
 
@@ -761,6 +768,22 @@ def printed_closing_reading_answer(mdx: str, reading: ClosingReading) -> Listeni
     """Check the emitted page with the mapped recap print and credit already masked."""
     from scripts.build.fresh.learner_record_ids import _TAG, component_props_from_jsx, page_fields
 
+    # Only the closing Check hides this whole set of examples. An ordinary Observe,
+    # or the instruction/prompt of any practice, is still inspected.
+    hidden_models: set[int] = set()
+    for match in _TAG.finditer(mdx):
+        if match["tag"] != "Observe" or match["closing"]:
+            continue
+        props = component_props_from_jsx(match[0])
+        rows = props.get("practice")
+        if (
+            isinstance(rows, list) and rows and len(rows) == len(props.get("examples") or [])
+            and all(isinstance(row, dict) and row.get("closingRead") is True and row.get("afterCheck") is True
+                    for row in rows)
+            and (rows[0].get("audio") or {}).get("src") in reading.urls
+        ):
+            hidden_models.add(mdx.count("\n", 0, match.start()) + 1)
+
     for location, text in page_fields(mdx, lesson_content_only=True):
         field = _PAGE_LOCATION.fullmatch(location)
         path = field["path"] if field else None
@@ -768,14 +791,14 @@ def printed_closing_reading_answer(mdx: str, reading: ClosingReading) -> Listeni
         if path and (
             (tag in _FEEDBACK_AFTER_ANSWER and _ANSWER_FEEDBACK.search(path))
             or (tag == "Translate" and _WRITTEN_TRANSLATION_KEY.fullmatch(path))
+            or (tag == "Observe" and _PRACTICE_MODEL.fullmatch(path) and field and int(field["line"]) in hidden_models)
         ):
             continue
         tokens = _reading_tokens(text)
         target = next((token for token in tokens if token in reading.words), None)
-        if not target and location.startswith(_REFERENCE_TABS):
-            meaning = " ".join(tokens)
-            if meaning in reading.glosses:
-                target = text
+        meaning = f" {' '.join(tokens)} "
+        if not target and any(f" {gloss} " in meaning for gloss in reading.glosses if gloss):
+            target = text
         if target:
             return ListeningTargetLeak("recap", "closing read", target, location, text, "writer", READING_ANSWER_EXPOSED)
 
@@ -783,7 +806,7 @@ def printed_closing_reading_answer(mdx: str, reading: ClosingReading) -> Listeni
         return None
     tab = "page"
     start = 0
-    targets = re.compile("(?:" + "|".join(re.escape(url) for url in sorted(reading.urls)) + r")(?=$|[\s\"')#<>])")
+    targets = re.compile("(?:" + "|".join(re.escape(url) for url in sorted(reading.urls | reading.source_urls)) + r")(?=$|[\s\"')#<>])")
     for match in _TAG.finditer(mdx):
         if audio := targets.search(html.unescape(mdx[start:match.start()])):
             return ListeningTargetLeak("recap", "closing read", audio[0], tab, "visible audio link",
@@ -792,10 +815,9 @@ def printed_closing_reading_answer(mdx: str, reading: ClosingReading) -> Listeni
             tab = "page" if match["closing"] else str(component_props_from_jsx(match[0]).get("label", "tab"))
         elif match["tag"] and not match["closing"]:
             props = component_props_from_jsx(match[0])
-            if match["tag"] == "Observe" and isinstance(props.get("practice"), list):
-                # Observe renders these rows' comparison players only after Check.
-                props["practice"] = [row for row in props["practice"]
-                                     if not isinstance(row, dict) or row.get("afterCheck") is not True]
+            if match["tag"] == "Observe" and mdx.count("\n", 0, match.start()) + 1 in hidden_models:
+                # A separate activity's Check is not the closing attempt.
+                props.pop("practice")
             if url := next((url for url in _media_urls(props) if targets.match(url)), None):
                 return ListeningTargetLeak("recap", "closing read", url, tab, "playable link or audio",
                                            "writer", READING_ANSWER_EXPOSED)
@@ -953,6 +975,12 @@ def printed_listening_target(
         if dialogue_audio and tag == "Observe":
             for row, emitted in enumerate(practice):
                 if not isinstance(emitted, dict) or emitted.get("afterCheck") is not True:
+                    continue
+                # A guided sound cue may replay a teaching line. The first row is always the
+                # comparison itself, and the page-wide scored URL check still covers every row.
+                planned = activity.get("practice") or []
+                if (row > 0 and emitted.get("closingRead") is True and emitted.get("guided") is True
+                        and row < len(planned) and planned[row].get("guided") is True and planned[row].get("host")):
                     continue
                 row_audio = (emitted.get("audio") or {}).get("src")
                 if not isinstance(row_audio, str) or not row_audio:
