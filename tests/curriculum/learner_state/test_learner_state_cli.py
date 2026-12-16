@@ -305,6 +305,7 @@ def test_cli_planned_a1_reads_plan_v4_histories_and_only_use_alone_counts_defect
     from scripts.curriculum.validate.loader import active_plan_paths, load_plan
 
     level_dir = Path("curriculum/l2-uk-en/lesson-plans/a1")
+    arc_positions = load_arc("a1")
     planned_positions = {
         int(plan["arc_ref"]["position"])
         for plan_path in active_plan_paths(level_dir)
@@ -336,17 +337,31 @@ def test_cli_planned_a1_reads_plan_v4_histories_and_only_use_alone_counts_defect
             recognise_forms = {w["form"] for w in hist["recognise"]}
             if 1 in expected_history_positions:
                 assert "привіт" in use_alone_forms
-                assert "кіт" in recognise_forms and "кіт" not in use_alone_forms
             else:
                 # Position 1 has an active plan: use_alone W-074 (привіт) enters core_ids,
                 # while recognise W-203 (кіт) must not.
                 assert "W-074" in payload["core_ids"]
                 assert "W-203" not in payload["core_ids"]
+            if 1 in expected_history_positions or 4 in expected_history_positions:
+                # Position 4 (and position 1 before its plan) supplies recognise "кіт" (W-203).
+                assert "кіт" in recognise_forms and "кіт" not in use_alone_forms
             if pos > 12 and 12 in planned_positions:
                 # Position 12 teaches family nouns as use_with_model: W-081 (мама) stays out of core_ids.
                 assert "W-081" not in payload["core_ids"]
             if 3 in expected_history_positions:
                 assert "кава" in model_forms and "кава" not in use_alone_forms
+            expected_tiers = {
+                item.tier
+                for entry in arc_positions
+                if entry.position in expected_history_positions and entry.history is not None
+                for item in entry.history.words
+            }
+            if "use_alone" in expected_tiers:
+                assert use_alone_forms
+            if "use_with_model" in expected_tiers:
+                assert model_forms
+            if "recognise" in expected_tiers:
+                assert recognise_forms
             assert all("source" in w and "line" in w for tier in ("use_alone", "use_with_model", "recognise") for w in hist[tier])
             # Only use_alone mapped words enter core_ids; recognise/use_with_model W-ids must not.
             model_and_rec_wids = {
