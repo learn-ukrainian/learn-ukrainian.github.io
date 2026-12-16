@@ -1455,6 +1455,125 @@ def test_slovnyk_selected_sense_and_forms_and_pending_stress(monkeypatch):
     assert slovnyk[1]["translation"] == "word"
 
 
+def test_slovnyk_and_paradigm_select_plain_third_person_pronoun_forms(monkeypatch):
+    """Defect class (#13994): slovnyk and paradigm readers print post-preposition нього/неї instead of plain його/її."""
+    from scripts.build.fresh.assemble import assemble_expanded_document
+
+    monkeypatch.setattr("scripts.build.fresh.assemble.atlas_href_for", lambda lemma, **_sense: f"/lexicon/{lemma}/")
+    vin = make_word_record(
+        3,
+        "він",
+        gloss_en="he",
+        forms=[
+            {
+                "form": "він",
+                "tags": "noun:unanim:m:v_naz:pron:pers:3",
+                "stress_source": "none",
+                "stressed": "він",
+                "markers": [],
+                "learner": True,
+            },
+            {
+                "form": "його",
+                "tags": "noun:unanim:m:v_zna:pron:pers:3",
+                "stress_source": "trie",
+                "stressed": "його́",
+                "markers": [],
+                "learner": True,
+            },
+            {
+                "form": "нього",
+                "tags": "noun:unanim:m:v_zna:pron:pers:3",
+                "stress_source": "pending",
+                "markers": [],
+                "learner": True,
+            },
+            {
+                "form": "ньому",
+                "tags": "noun:unanim:n:v_mis:pron:pers:3",
+                "stress_source": "trie",
+                "stressed": "ньо́му",
+                "markers": [],
+                "learner": True,
+            },
+        ],
+    )
+    # Deliberately place 'неї' after 'її' so last-wins would print 'неї' without the fix.
+    vona = make_word_record(
+        4,
+        "вона",
+        gloss_en="she",
+        forms=[
+            {
+                "form": "вона",
+                "tags": "noun:unanim:f:v_naz:pron:pers:3",
+                "stress_source": "trie",
+                "stressed": "вона́",
+                "markers": [],
+                "learner": True,
+            },
+            {
+                "form": "її",
+                "tags": "noun:unanim:f:v_zna:pron:pers:3",
+                "stress_source": "trie",
+                "stressed": "її́",
+                "markers": [],
+                "learner": True,
+            },
+            {
+                "form": "неї",
+                "tags": "noun:unanim:f:v_zna:pron:pers:3",
+                "stress_source": "trie",
+                "stressed": "не́ї",
+                "markers": [],
+                "learner": True,
+            },
+        ],
+    )
+    words_store = make_words_store(words=[vin, vona])
+    lesson = {
+        "n": 1,
+        "steps": [
+            {
+                "id": "s1",
+                "paradigm": {
+                    "id": "P-1",
+                    "word": "W-3",
+                    "forms": ["noun:unanim:m:v_zna:pron:pers:3", "noun:unanim:n:v_mis:pron:pers:3"],
+                },
+            },
+            {
+                "id": "s2",
+                "paradigm": {"id": "P-2", "word": "W-4", "forms": ["noun:unanim:f:v_zna:pron:pers:3"]},
+            },
+        ],
+        "inventory": {
+            "vocabulary": {
+                "core": [
+                    {"evidence": "W-3", "lemma": "він", "forms": ["noun:unanim:m:v_zna:pron:pers:3"]},
+                    {"evidence": "W-4", "lemma": "вона", "forms": ["noun:unanim:f:v_zna:pron:pers:3"]},
+                ]
+            }
+        },
+    }
+
+    slovnyk = build_slovnyk_tab(lesson, words_store)
+    assert slovnyk[0]["forms"] == ["його́"]
+    assert slovnyk[1]["forms"] == ["її́"]
+
+    plan = {"arc_ref": {"position": 1}, "lessons": [lesson]}
+    draft = {
+        "status": "ok",
+        "steps": [
+            {"id": "s1", "blocks": [{"kind": "paradigm", "ref": "P-1"}]},
+            {"id": "s2", "blocks": [{"kind": "paradigm", "ref": "P-2"}]},
+        ],
+    }
+    expanded, _provenance = assemble_expanded_document(draft, plan, {}, words_store, "a1", "my-family", 1)
+    paradigm_texts = [u["text"] for u in expanded["units"] if str(u.get("block", "")).startswith("paradigm_")]
+    assert paradigm_texts == ["його", "ньому", "її"]
+
+
 def test_check_9_lock_mismatch_and_missing_lock_fails(monkeypatch):
     """Major 6: check 9 compares against on-disk lock and draft entry; missing fails."""
     w1 = make_word_record(1, "слово", gloss_en="word")

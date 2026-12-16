@@ -683,3 +683,117 @@ def test_preflight_recap_only_print_with_unreadable_registry_is_a_gap(
     result = preflight_lesson(lesson, pack=clean_pack, word_store=clean_word_store)
     assert not result.passed
     assert any(gap.detail.startswith("publication_registry_unreadable:") for gap in result.gaps)
+
+
+def test_preflight_multi_form_tag_checks_selected_form_stress(clean_pack):
+    """Defect class (#13994): preflight fails on unselected post-preposition pronoun form or misses pending stress on the chosen form of several."""
+
+    def _pronoun_store(plain_pending: bool, post_prep_pending: bool) -> dict:
+        plain = {
+            "form": "його",
+            "tags": "noun:unanim:m:v_zna:pron:pers:3",
+            "stress_source": "pending" if plain_pending else "trie",
+            "learner": True,
+            "markers": [],
+        }
+        if not plain_pending:
+            plain["stressed"] = "його́"
+        post_prep = {
+            "form": "нього",
+            "tags": "noun:unanim:m:v_zna:pron:pers:3",
+            "stress_source": "pending" if post_prep_pending else "trie",
+            "learner": True,
+            "markers": [],
+        }
+        if not post_prep_pending:
+            post_prep["stressed"] = "ньо́го"
+        return {
+            "words": [
+                {
+                    "id": "W-003",
+                    "lemma": "він",
+                    "forms": [
+                        {
+                            "form": "він",
+                            "tags": "noun:unanim:m:v_naz:pron:pers:3",
+                            "stressed": "він",
+                            "stress_source": "none",
+                            "learner": True,
+                            "markers": [],
+                        },
+                        plain,
+                        post_prep,
+                    ],
+                },
+                {
+                    "id": "W-202",
+                    "lemma": "дитина",
+                    "forms": [
+                        {
+                            "form": "дитина",
+                            "tags": "noun:anim:f:v_naz",
+                            "stressed": "дити́на",
+                            "stress_source": "trie",
+                            "learner": True,
+                            "markers": [],
+                        },
+                        {
+                            "form": "дитини",
+                            "tags": "noun:anim:p:v_naz",
+                            "stressed": "дити́ни",
+                            "stress_source": "trie",
+                            "learner": True,
+                            "markers": [],
+                        },
+                        {
+                            "form": "діти",
+                            "tags": "noun:anim:p:v_naz",
+                            "stress_source": "pending",
+                            "learner": True,
+                            "markers": [],
+                        },
+                    ],
+                },
+            ]
+        }
+
+    plan_core_and_paradigm = {
+        "steps": [
+            {
+                "id": "s1",
+                "needs": ["paradigm"],
+                "paradigm": {"id": "P-1", "word": "W-003", "forms": ["noun:unanim:m:v_zna:pron:pers:3"]},
+            }
+        ],
+        "inventory": {
+            "vocabulary": {"core": [{"evidence": "W-003", "lemma": "він", "forms": ["noun:unanim:m:v_zna:pron:pers:3"]}]}
+        },
+    }
+
+    # Plain 'його' settled, post-preposition 'нього' pending -> passes both core and paradigm checks.
+    ok_res = preflight_lesson(
+        plan_core_and_paradigm, pack=clean_pack, word_store=_pronoun_store(plain_pending=False, post_prep_pending=True)
+    )
+    assert ok_res.passed is True, ok_res.gaps
+
+    # Plain 'його' pending, post-preposition 'нього' settled -> still fails for 'його' in both core and paradigm.
+    pending_plain = preflight_lesson(
+        plan_core_and_paradigm, pack=clean_pack, word_store=_pronoun_store(plain_pending=True, post_prep_pending=False)
+    )
+    assert pending_plain.passed is False
+    assert [g.need for g in pending_plain.gaps] == ["cited_form_stress_pending", "cited_form_stress_pending"]
+    assert all("'його'" in g.detail for g in pending_plain.gaps)
+
+    # Chosen form of several non-pronoun forms ('діти') has pending stress -> still fails.
+    plan_multi_pending = {
+        "steps": [{"id": "s1"}],
+        "inventory": {
+            "vocabulary": {"core": [{"evidence": "W-202", "lemma": "дитина", "forms": ["noun:anim:p:v_naz"]}]}
+        },
+    }
+    multi_res = preflight_lesson(
+        plan_multi_pending, pack=clean_pack, word_store=_pronoun_store(plain_pending=False, post_prep_pending=True)
+    )
+    assert multi_res.passed is False
+    assert [g.need for g in multi_res.gaps] == ["cited_form_stress_pending"]
+    assert "'діти'" in multi_res.gaps[0].detail
