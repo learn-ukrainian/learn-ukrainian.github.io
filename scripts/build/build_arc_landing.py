@@ -58,7 +58,11 @@ import yaml
 if __package__ in (None, ""):  # run as a file: put the repository root on sys.path
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from scripts.curriculum.arc.loader import ArcPosition, load_arc
+from scripts.curriculum.arc.loader import ArcPosition, load_published_arc
+
+# Alias kept so scripts/audit/check_mdx_source_parity.py and tests patching
+# build_arc_landing.load_arc continue to resolve the published-pages order.
+load_arc = load_published_arc
 from scripts.curriculum.validate.loader import PlanError, check_plan_slug, load_plan, retirement_record
 
 REPO_ROOT = Path(__file__).resolve().parents[2]

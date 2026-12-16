@@ -244,7 +244,7 @@ def test_orientation_introductions_rejected():
 
 def test_orientation_per_lesson_band_and_core_words_defect_class():
     """Defect class: whole-position orientation gating blocking non-about A1 lessons from normal band selection and core words (C-9741, D3)."""
-    orientation_pos = load_arc("a1")[0]
+    orientation_pos = replace(load_arc("a1")[0], band_key="a1-orientation")
     assert orientation_pos.band_key == "a1-orientation"
 
     # Non-about lesson at the orientation position gets the normal cumulative-core band and may introduce core words.

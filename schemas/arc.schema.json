@@ -100,12 +100,34 @@
       "properties": {
         "path": {
           "type": "string",
-          "description": "Repo-relative path of the arc document this file was generated from"
+          "description": "Repo-relative path of the arc or plan document this file was generated from"
         },
         "sha256": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$",
-          "description": "SHA-256 of the arc document bytes at generation time; loaders must re-verify it"
+          "description": "SHA-256 of the source document bytes at generation time; loaders must re-verify it"
+        },
+        "section_details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "description": "Optional companion section-detail files whose content feeds lesson histories; loaders re-verify each sha256"
         }
       }
     },
@@ -246,6 +268,86 @@
             "type": "string",
             "minLength": 1,
             "description": "Immersion band key: a1-orientation only at A1 position 1; non-A1 keys are filled by the generator from immersion_bands so consumers never expand ranges themselves"
+          },
+          "title_uk": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Verbatim Ukrainian lesson title from plans/a1-plan-v4.md (A1 plan 4.1)"
+          },
+          "plan_line": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1-based line number of this lesson's row in the source plan document"
+          },
+          "letter_rulings": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Builder rulings attributing letters not explicitly placed by the plan text"
+          },
+          "history": {
+            "type": "object",
+            "required": [
+              "words"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "provisional": {
+                "type": "boolean",
+                "description": "True when derived from the plan summary table before the section detail file lands"
+              },
+              "words": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "form",
+                    "tier",
+                    "source",
+                    "line"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "form": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "VESUM-attested bare Ukrainian word form"
+                    },
+                    "tier": {
+                      "type": "string",
+                      "enum": [
+                        "use_alone",
+                        "use_with_model",
+                        "recognise"
+                      ],
+                      "description": "Planned word tier; only use_alone counts as known in later lessons"
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Repo-relative plan file the word comes from"
+                    },
+                    "line": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "1-based line number in source where the word appears"
+                    },
+                    "ruling": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Optional builder ruling note when resolving a plan contradiction"
+                    },
+                    "careful_mark": {
+                      "type": "boolean",
+                      "description": "True when the plan left the tier open and the more careful mark was chosen"
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Word history left behind by this lesson for downstream planned-state and trial validation"
           }
         }
       }
