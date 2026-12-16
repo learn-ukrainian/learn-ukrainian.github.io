@@ -6,7 +6,7 @@
     "exercises_count": 0,
     "notes_count": 0,
     "standard_count": 0,
-    "texts_count": 6,
+    "texts_count": 9,
     "unsupported_open_count": 0,
     "unsupported_resolved_count": 0,
     "videos_count": 30
@@ -17,11 +17,11 @@
   "not_checked": [],
   "pack": {
     "path": "curriculum/l2-uk-en/evidence/a1/my-family.yaml",
-    "sha256": "230762c0cf137e67a9d276fecdd985623b5187c6f5071bd0d41de5e2b25ca3e9"
+    "sha256": "b7bb4f80a6500fa93ed30997c6e969f457945869e3b1c81636cec2fc80d7a079"
   },
   "pack_lock": {
     "path": "curriculum/l2-uk-en/evidence/a1/my-family.yaml.lock",
-    "sha256": "00a7833c9df0d98d732e8acf49d2a2a1073dfb57f71683ecea93708ad6149b6c"
+    "sha256": "2f67691575d50c3e1f4260f53234e828079a09a730f790ed381be14889f76027"
   },
   "report_schema": 1,
   "reports": [],

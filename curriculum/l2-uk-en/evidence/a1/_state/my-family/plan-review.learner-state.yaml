@@ -866,9 +866,6 @@ learner_state:
       position: 6
   level: a1
   name_ids:
-    W-332:
-      lesson: 1
-      position: 12
     W-333:
       lesson: 1
       position: 1
@@ -876,6 +873,12 @@ learner_state:
       lesson: 1
       position: 1
     W-340:
+      lesson: 1
+      position: 12
+    W-347:
+      lesson: 1
+      position: 12
+    W-348:
       lesson: 1
       position: 12
   position: 12
