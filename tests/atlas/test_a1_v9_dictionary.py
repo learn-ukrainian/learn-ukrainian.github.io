@@ -1,0 +1,498 @@
+"""Defect-class tests for A1 v9 dictionary header parsing and stress fallback (no live stores)."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from scripts.atlas.a1_v9 import dictionary as dic
+from scripts.atlas.a1_v9 import paradigm
+from scripts.atlas.word_card_meanings import mirror_partitions, vts_partitions
+
+
+def _mirror(aid: int, headword: str, text: str) -> dict[str, Any]:
+    return {
+        "table": "sum20_mirror_articles",
+        "id": aid,
+        "headword": headword,
+        "article_text": text,
+        "sha256": "0" * 64,
+    }
+
+
+def _vts(aid: int, text: str) -> dict[str, Any]:
+    return {
+        "table": "slovnyk_me_entries",
+        "id": aid,
+        "headword": text.split()[0],
+        "article_text": text,
+        "sha256": "0" * 64,
+    }
+
+
+def _sum20(aid: int, headword: str, text: str) -> dict[str, Any]:
+    return {
+        "table": "sum20_articles",
+        "id": aid,
+        "headword": headword,
+        "article_text": text,
+        "sha256": "0" * 64,
+    }
+
+
+def _fit(source: dict[str, Any], spelling: str, pos: str) -> list[dict[str, Any]]:
+    return [p for p in dic.partitions(source, spelling) if dic._pos_fits(pos, dic.partition_pos(source, p))]
+
+
+def test_mirror_period_head_and_roman_pos_sections_bind_only_matching_pos():
+    """Defect class: period-terminated СУМ-20 mirror headers and multi-POS articles unresolved or binding wrong POS."""
+    poky = _mirror(
+        90708,
+        "поки",
+        "поки ПО́КИ. 1. присл. У даний момент, зараз. 2. спол. До того часу, як щось відбудеться. Джерело: СУМ-20",
+    )
+    adv_parts = _fit(poky, "поки", "adv")
+    conj_parts = _fit(poky, "поки", "conj")
+    assert len(adv_parts) == 1 and len(conj_parts) == 1
+    assert adv_parts[0]["span"] != conj_parts[0]["span"]
+    assert adv_parts[0]["head"] == "по́ки" and conj_parts[0]["head"] == "по́ки"
+    conj_senses = dic.senses(poky, conj_parts[0])
+    assert [s["number"] for s in conj_senses["senses"]] == [2]
+    assert conj_senses["senses"][0]["definition"] == "До того часу, як щось відбудеться."
+
+    chomu = _mirror(
+        157376,
+        "чому",
+        "чому ЧОМУ́. 1. займ., дав. відм. від що 1. 2. у знач. присл. Уживається на початку речення. Джерело: СУМ-20",
+    )
+    assert len(_fit(chomu, "чому", "pron")) == 1
+    chomu_adv = _fit(chomu, "чому", "adv")
+    assert len(chomu_adv) == 1
+    assert dic.senses(chomu, chomu_adv[0])["senses"][0]["definition"] == "Уживається на початку речення."
+
+    tak = _mirror(
+        137235,
+        "так",
+        "так ТАК. I. присл. 1. Означає спосіб дії. II. част. 1. Виражає ствердження. Джерело: СУМ-20",
+    )
+    tak_adv = _fit(tak, "так", "adv")
+    tak_part = _fit(tak, "так", "part")
+    assert len(tak_adv) == 1 and tak_adv[0]["partition"] == "I"
+    assert len(tak_part) == 1 and tak_part[0]["partition"] == "II"
+    assert dic.senses(tak, tak_part[0])["senses"][0]["definition"] == "Виражає ствердження."
+
+    # Non-contiguous sections of the same class must both remain so the compiler holds them as unbound homonyms.
+    dup = _mirror(
+        1,
+        "поки",
+        "поки ПО́КИ. 1. присл. Перше значення. 2. спол. Друге значення. 3. присл. Третє значення. Джерело: СУМ-20",
+    )
+    assert len(_fit(dup, "поки", "adv")) == 2
+
+    # Parenthetical variant before period («УЖЕ́ (ВЖЕ).») and unnumbered «Присл. до ...» («ПРИЄ́МНО.»).
+    uzhe = _mirror(144539, "уже", "уже УЖЕ́ (ВЖЕ). 1. присл. Указує на остаточне здійснення дії. Джерело: СУМ-20")
+    assert len(_fit(uzhe, "уже", "adv")) == 1 and _fit(uzhe, "уже", "adv")[0]["head"] == "уже́"
+    pryiemno = _mirror(103550, "приємно", "приємно ПРИЄ́МНО. Присл. до приє́мний. Джерело: СУМ-20")
+    p_adv = _fit(pryiemno, "приємно", "adv")
+    assert len(p_adv) == 1
+    assert dic.senses(pryiemno, p_adv[0])["senses"][0]["definition"] == "Присл. до приє́мний."
+
+
+def test_mirror_parenthetical_i_variants_space_headers_and_missed_period_homonym():
+    """Defect class: variant/space СУМ-20 mirror headers unresolved or verb «; мн.» misclassified as noun."""
+    vulytsia = _mirror(
+        22322,
+        "вулиця",
+        "вулиця ВУ́ЛИЦЯ (заст. У́ЛИЦЯ), і, ж. 1. Обмежений двома рядами будинків простір. Джерело: СУМ-20",
+    )
+    v_parts = _fit(vulytsia, "вулиця", "noun")
+    assert len(v_parts) == 1 and v_parts[0]["head"] == "ву́лиця"
+    assert vulytsia["article_text"][v_parts[0]["span"][0] :].startswith("ВУ́ЛИЦЯ (заст. У́ЛИЦЯ)")
+
+    pozn = _mirror(
+        90427,
+        "познайомитися",
+        "познайомитися ПОЗНАЙО́МИТИСЯ і розм., рідко ПОЗНАКО́МИТИСЯ, млюся, мишся; мн. познайо́мляться. "
+        "Док. до знайо́митися. Джерело: СУМ-20",
+    )
+    pozn_parts = dic.partitions(pozn, "познайомитися")
+    assert len(pozn_parts) == 1
+    assert dic.partition_pos(pozn, pozn_parts[0]) == {"verb"}
+    assert len(_fit(pozn, "познайомитися", "verb")) == 1
+    assert len(_fit(pozn, "познайомитися", "noun")) == 0
+
+    hobi = _mirror(152813, "хобі", "хобі ХО́БІ невідм., с. Яке-небудь захоплення. Джерело: СУМ-20")
+    assert len(_fit(hobi, "хобі", "noun")) == 1 and _fit(hobi, "хобі", "noun")[0]["head"] == "хо́бі"
+
+    neistota = _mirror(68498, "неістота", "неістота НЕІСТО́ТА лінгв. Граматична категорія. Джерело: СУМ-20")
+    assert len(_fit(neistota, "неістота", "noun")) == 1
+
+    # «ТЕПЛО́, а́, с. … ТЕ́ПЛО. 1. Присл. …»: second period-terminated head must not be swallowed by the noun.
+    teplo = _mirror(
+        138705,
+        "тепло",
+        "тепло ТЕПЛО́, а́, с. 1. Те саме, що теплота́ 1. ТЕ́ПЛО. 1. Присл. до те́плий. Джерело: СУМ-20",
+    )
+    assert len(_fit(teplo, "тепло", "noun")) == 1 and _fit(teplo, "тепло", "noun")[0]["head"] == "тепло́"
+    assert len(_fit(teplo, "тепло", "adv")) == 1 and _fit(teplo, "тепло", "adv")[0]["head"] == "те́пло"
+
+
+def test_mirror_single_letter_and_mixed_redirect_homonyms_isolate_each_class():
+    """Defect class: single-letter headers missed, quoted letters misparsed, or redirect homonyms colliding."""
+    ya = _mirror(
+        162470,
+        "я",
+        "я Я¹, невідм., с. Тридцять третя літера. – “Я, я”! Я², мене́, займ. особ. 1. Уживається мовцем. Джерело: СУМ-20",
+    )
+    parts = dic.partitions(ya, "я")
+    assert [p["partition"] for p in parts] == ["Я¹", "Я²"]
+    assert len(_fit(ya, "я", "pron")) == 1 and _fit(ya, "я", "pron")[0]["partition"] == "Я²"
+
+    v = _mirror(
+        10936,
+        "в",
+        "в В¹, невідм., с. Третя літера. В² (У), рідко УВ – із знах. в.; прийм. 1. Уживається на означення. Джерело: СУМ-20",
+    )
+    assert len(_fit(v, "в", "prep")) == 1 and _fit(v, "в", "prep")[0]["partition"] == "В²"
+
+    u = _mirror(
+        143528,
+        "у",
+        "у У¹, невідм., с. Двадцять четверта літера. У² (В), рідко УВ, УВІ́ див. в². У³, У-У, виг. 1. Виражає почуття. Джерело: СУМ-20",
+    )
+    u_parts = dic.partitions(u, "у")
+    assert [(p["partition"], p["pos"], p.get("redirect_to")) for p in u_parts] == [
+        ("У¹", "noun", None),
+        ("У²", "redirect", "в"),
+        ("У³", "intj", None),
+    ]
+    assert _fit(u, "у", "prep") == []  # Redirect homonym never binds as a blank definition.
+
+    ta = _mirror(137023, "та", "та ТА¹ див. той. ТА², спол. 1. Поєднує однорідні члени. Джерело: СУМ-20")
+    ta_conj = _fit(ta, "та", "conj")
+    assert len(ta_conj) == 1 and ta_conj[0]["partition"] == "ТА²"
+
+    pity = _mirror(
+        112449,
+        "піти",
+        "піти ПІ́ТИ див. пі́яти. ПІТИ́, піду́, пі́деш; док. 1. Почати пересуватися. Джерело: СУМ-20",
+    )
+    pity_verb = _fit(pity, "піти", "verb")
+    assert len(pity_verb) == 1 and pity_verb[0]["head"] == "піти́"
+
+
+def test_mirror_distinct_stress_headers_with_acute_adj_and_preposition_notes():
+    """Defect class: unnumbered distinct-stress pairs and «у сполуч. із займ.» misclassified or unresolved."""
+    pered = _mirror(
+        81714,
+        "перед",
+        "перед ПЕРЕ́Д, у, ч. Передня частина. ПЕ́РЕД, у сполуч. із займ. “я” в оруд. в. одн. пе́реді, прийм. "
+        "1. Уживається при позначенні. Джерело: СУМ-20",
+    )
+    assert len(_fit(pered, "перед", "prep")) == 1 and _fit(pered, "перед", "prep")[0]["head"] == "пе́ред"
+    assert len(_fit(pered, "перед", "pron")) == 0
+
+    biuro = _mirror(
+        10126,
+        "бюро",
+        "бюро БЮ́РО, невідм., с., зах. Письмовий стіл. БЮРО́, невідм., с. Керівний орган. Джерело: СУМ-20",
+    )
+    b_parts = _fit(biuro, "бюро", "noun")
+    assert [p["head"] for p in b_parts] == ["бю́ро", "бюро́"]
+
+    typovyi = _mirror(
+        139553,
+        "типовий",
+        "типовий ТИПОВИ́Й, а́, е́. Який є зразком. ТИПО́ВИЙ, а, е. Який відзначається ознаками. Джерело: СУМ-20",
+    )
+    assert [p["head"] for p in _fit(typovyi, "типовий", "adj")] == ["типови́й", "типо́вий"]
+
+    pravylnyi = _mirror(
+        99294,
+        "правильний",
+        "правильний ПРАВИ́ЛЬНИЙ, а, е, спец. 1. Прикм. до прави́ло. ПРА́ВИЛЬНИЙ, а, е. 1. Який відповідає правилам. Джерело: СУМ-20",
+    )
+    assert [p["head"] for p in _fit(pravylnyi, "правильний", "adj")] == ["прави́льний", "пра́вильний"]
+
+
+def test_vts_implicit_head_genitive_pos_and_roman_partitions_filter_cross_refs():
+    """Defect class: ВТС implicit-head nouns/preps/numerals, glued heads, and inline cross-ref Romans unresolved."""
+    dub = _vts(2619, "дуб -а, ч. 1》 Багаторічне листяне дерево. Джерело: ВТС")
+    assert len(_fit(dub, "дуб", "noun")) == 1
+    assert dic.senses(dub, _fit(dub, "дуб", "noun")[0])["senses"][0]["definition"] == "Багаторічне листяне дерево."
+
+    zub = _vts(4655, "зуб -а, ч. 1》 мн. зуби, -ів. Кістковий утвір у роті людини. Джерело: ВТС")
+    z_sense = dic.senses(zub, _fit(zub, "зуб", "noun")[0])["senses"][0]
+    assert z_sense["qualifier"] == "мн. зуби, -ів."
+    assert z_sense["definition"] == "Кістковий утвір у роті людини."
+
+    ukr = _vts(11965, "українці -ів, мн. (одн. українець, -нця, ч.; українка, -и, ж.). Нація України. Джерело: ВТС")
+    assert len(_fit(ukr, "українці", "noun")) == 1
+    assert dic.senses(ukr, _fit(ukr, "українці", "noun")[0])["senses"][0]["definition"] == "Нація України."
+
+    dlia = _vts(2193, "для прийм., з род. в. 1》 Указує на особу. Джерело: ВТС")
+    assert len(_fit(dlia, "для", "prep")) == 1
+
+    dva = _vts(1858, "два ч. і с., дві, ж., двох, числ. кільк. 1》 Назва числа 2. Джерело: ВТС")
+    assert len(_fit(dva, "два", "numr")) == 1
+
+    z = _vts(
+        3237,
+        "з I невідм., с. Десята літера. II із, зі, рідко зо, прийм., з род. в. 1》 Вказує на предмет. Джерело: ВТС",
+    )
+    assert len(_fit(z, "з", "prep")) == 1 and _fit(z, "з", "prep")[0]["partition"] == "II"
+
+    zaraz = _vts(3754, "зараз I з`аразприсл. 1》 В той самий момент. II зар`азприсл. 1》 Другий. Джерело: ВТС")
+    assert [p["head"] for p in _fit(zaraz, "зараз", "adv")] == ["за́раз", "зара́з"]
+
+    zakhidnyi = _vts(
+        3949,
+        "західний I зах`ідний-а, -е. 1》 Стос. до заходу (див. захід III 3)). II з`ахідний-а, -е. Прикм. до захід I; прот. східний. Джерело: ВТС",
+    )
+    zakh_parts = _fit(zakhidnyi, "західний", "adj")
+    assert [(p["partition"], p["head"]) for p in zakh_parts] == [("I", "захі́дний"), ("II", "за́хідний")]
+
+    kava = _vts(4779, "кава ка́ва I -и, ж. 1》 Тропічне дерево. II -и, ж., діал. Галка. III -и, ж. Напій. Джерело: ВТС")
+    assert len(_fit(kava, "кава", "noun")) == 3  # All three remain so compiler holds as dictionary_homonym_unbound.
+
+
+def test_redirects_empty_stubs_and_lowercase_vts_senses():
+    """Defect class: bare/homonym redirects missed, empty mirror stubs given fake senses, lowercase VTS senses blank."""
+    for src, target, hom in (
+        (_mirror(143876, "уві", "уві УВІ́ див. в². Джерело: СУМ-20"), "в", "²"),
+        (_mirror(81735, "передати", "передати ПЕРЕДА́ТИ див. передава́ти¹. Джерело: СУМ-20"), "передавати", "¹"),
+        (_vts(13016, "із див. з II. Джерело: ВТС"), "з", "II"),
+        (_vts(4700, "зі див. з. Джерело: ВТС"), "з", None),
+        (_vts(4766, "йти див. іти. Джерело: ВТС"), "іти", None),
+    ):
+        assert dic.redirect_target(src) == target
+        assert dic.redirect_homonym(src) == hom
+
+    stub = _mirror(55072, "молодший", "молодший МОЛО́ДШИЙ. Джерело: СУМ-20")
+    assert dic.is_empty_stub(stub)
+    assert dic.partitions(stub, "молодший") == []
+
+    syno = _mirror(126653, "синьо-жовтий", "синьо-жовтий СИ́НЬО-ЖО́ВТИЙ, а , е. Джерело: СУМ-20")
+    assert dic.is_empty_stub(syno)
+    syno_senses = dic.senses(syno, dic.partitions(syno, "синьо-жовтий")[0])
+    assert syno_senses["senses"][0]["definition"] == ""
+
+    vts_lower = _vts(
+        2075,
+        "дивитися диви́тися дивлюся, дивишся; мн. дивляться; недок. 1》 Спрямовувати погляд. 2》 розм. те саме, що бачити. Джерело: ВТС",
+    )
+    s = dic.senses(vts_lower, _fit(vts_lower, "дивитися", "verb")[0])
+    assert s["senses"][1]["definition"] == "те саме, що бачити."
+
+
+class _MockReaders:
+    def __init__(
+        self,
+        *,
+        stress_result: dict[str, Any] | None = None,
+        ulif_rows: dict[int, list[dict[str, Any]]] | None = None,
+        sum20: list[dict[str, Any]] | None = None,
+        mirror: list[dict[str, Any]] | None = None,
+        vts: list[dict[str, Any]] | None = None,
+    ) -> None:
+        self._stress = stress_result or {"state": "unresolved", "reason": "no_dictionary_reading", "readings": []}
+        self._ulif = ulif_rows or {}
+        self._sum20 = sum20 or []
+        self._mirror = mirror or []
+        self._vts = vts or []
+
+    def stress(self, form: str, tags: str | None, lemma: str | None) -> dict[str, Any]:
+        return self._stress
+
+    def ulif_forms(self, entry_id: int) -> list[dict[str, Any]]:
+        return self._ulif.get(entry_id, [])
+
+    def sum20_official(self, lemma: str) -> list[dict[str, Any]]:
+        return self._sum20
+
+    def sum20_mirror(self, lemma: str) -> list[dict[str, Any]]:
+        return self._mirror
+
+    def vts(self, lemma: str) -> list[dict[str, Any]]:
+        return self._vts
+
+
+def test_stress_fallback_order_ulif_sum20_vts_and_disagreement_waits():
+    """Defect class: missing ULIF slot ignores СУМ-20/ВТС headers, leaks wrong POS, or hides source disagreement."""
+    # 1. Pronoun with ULIF parse_error reads headword and header forms from СУМ-20 mirror; omitted forms stay unresolved.
+    vin_mirror = _mirror(
+        26323,
+        "він",
+        "він ВІН, його́ (з прийм. від ньо́го, у ньо́го і т. ін.), займ. особ. 3 ос. одн., ч. 1. Уживається. Джерело: СУМ-20",
+    )
+    vin_ctx = paradigm.StressContext(
+        _MockReaders(mirror=[vin_mirror]), "він", {"state": "unresolved:ulif_entry_unparsed", "candidates": []}
+    )
+    yoho = vin_ctx.helper("його", "noun:unanim:m:v_rod:pron:pers:3")
+    assert yoho["state"] == "marked" and yoho["source"] == "sum20_mirror"
+    assert yoho["readings"][0]["reading"] == "його́"
+    assert yoho["readings"][0]["evidence"][0].startswith("sum20_mirror_head:sum20_mirror_articles:26323")
+    nyoho = vin_ctx.helper("нього", "noun:unanim:m:v_rod:pron:pers:3")
+    assert nyoho["state"] == "marked" and nyoho["readings"][0]["reading"] == "ньо́го"
+    yomu = vin_ctx.helper("йому", "noun:unanim:m:v_dav:pron:pers:3")
+    assert yomu["state"] == "unresolved:ulif_entry_unparsed" and yomu["readings"] == []
+
+    # 2. POS filtering: «вона» pron ignores noun «ВО́НА, и, ж.» in СУМ-20 mirror and reads VTS partition II «вона́».
+    vona_mirror = _mirror(20332, "вона", "вона ВО́НА, и, ж. Назва грошових одиниць Кореї. Джерело: СУМ-20")
+    vona_vts = _vts(
+        46527,
+        "вона I в`она-и, ж. Грошова одиниця Кореї. II вон`аїї (з прийм. до неї), займ. особ. 3 ос. Джерело: ВТС",
+    )
+    vona_ctx = paradigm.StressContext(
+        _MockReaders(mirror=[vona_mirror], vts=[vona_vts]),
+        "вона",
+        {"state": "unresolved:ulif_entry_unparsed", "candidates": []},
+    )
+    vona_res = vona_ctx.helper("вона", "noun:unanim:f:v_naz:pron:pers:3")
+    assert vona_res["state"] == "marked" and vona_res["source"] == "vts"
+    assert vona_res["readings"][0]["reading"] == "вона́"
+
+    # 3. Order СУМ-20 official -> СУМ-20 mirror -> ВТС when sources agree.
+    agree_ctx = paradigm.StressContext(
+        _MockReaders(
+            sum20=[_sum20(10, "по́ки", "ПО́КИ. 1. спол. До того часу.")],
+            mirror=[_mirror(90708, "поки", "поки ПО́КИ. 1. присл. Зараз. 2. спол. До того часу. Джерело: СУМ-20")],
+            vts=[_vts(800, "поки по́ки 1》 присл. Зараз. 2》 спол. До того часу. Джерело: ВТС")],
+        ),
+        "поки",
+        {"state": "unresolved:pos_label_conflict", "candidates": []},
+    )
+    poky_res = agree_ctx.helper("поки", "conj:subord")
+    assert poky_res["state"] == "marked" and poky_res["source"] == "sum20"
+    assert poky_res["readings"][0]["reading"] == "по́ки"
+
+    # 4. Redirect article reads only its own headword, never the redirect target after «див.».
+    peredi = _mirror(82089, "переді", "переді ПЕ́РЕДІ див. пе́ред. Джерело: СУМ-20")
+    peredi_ctx = paradigm.StressContext(
+        _MockReaders(mirror=[peredi]), "переді", {"state": "unresolved:ulif_entry_missing", "candidates": []}
+    )
+    assert peredi_ctx.helper("переді", "prep")["readings"][0]["reading"] == "пе́реді"
+    assert peredi_ctx.helper("перед", "prep")["state"] == "unresolved:ulif_entry_missing"
+
+    # 5. Source disagreement waits with empty `readings` (certify invariant) and both readings recorded in `conflicts`.
+    conflict_ctx = paradigm.StressContext(
+        _MockReaders(
+            mirror=[_mirror(69103, "ноутбук", "ноутбук НО́УТБУК, а, ч. Портативний комп'ютер. Джерело: СУМ-20")],
+            vts=[_vts(7000, "ноутбук ноутбу́к -а, ч. Портативний комп'ютер. Джерело: ВТС")],
+        ),
+        "ноутбук",
+        {"state": "unresolved:ulif_entry_missing", "candidates": []},
+    )
+    conf = conflict_ctx.helper("ноутбук", "noun:inanim:m:v_naz")
+    assert conf["state"] == "unresolved:dictionary_stress_conflict"
+    assert conf["readings"] == []
+    assert {(c["reading"], c["source"]) for c in conf["conflicts"]} == {
+        ("но́утбук", "sum20_mirror"),
+        ("ноутбу́к", "vts"),
+    }
+
+
+def test_ulif_same_entry_multiple_readings_and_plural_numeral_slot():
+    """Defect class: same-entry ULIF stress variants flagged unresolved, or cross-entry conflict silently merged."""
+    # Single bound ULIF entry printing two stress readings for the same form in the same slot.
+    readers = _MockReaders(
+        ulif_rows={
+            13600: [
+                {"id": 101, "form": "дневі", "stressed": "дне́ві", "tags": ["v_mis", "s"], "variant": 1},
+                {"id": 102, "form": "дневі", "stressed": "дневі́", "tags": ["v_mis", "s"], "variant": 2},
+            ]
+        }
+    )
+    ctx = paradigm.StressContext(readers, "день", {"state": "bound", "ulif_entry_id": 13600})
+    res = ctx.helper("дневі", "noun:inanim:m:v_mis")
+    assert res["state"] == "marked"
+    assert [r["reading"] for r in res["readings"]] == ["дне́ві", "дневі́"]
+    assert [r["evidence"] for r in res["readings"]] == [["ulif_forms:101"], ["ulif_forms:102"]]
+
+    # Multiple bound ULIF entries that disagree on the slot must still wait as ambiguous_homograph.
+    cross_readers = _MockReaders(
+        ulif_rows={
+            1: [{"id": 10, "form": "ручки", "stressed": "ру́чки", "tags": ["v_naz", "p"], "variant": 1}],
+            2: [{"id": 20, "form": "ручки", "stressed": "ручки́", "tags": ["v_naz", "p"], "variant": 1}],
+        }
+    )
+    cross_ctx = paradigm.StressContext(
+        cross_readers,
+        "ручка",
+        {"state": "bound", "decided_by": "test", "ulif_entry_id": 1, "ulif_entry_ids": [1, 2]},
+    )
+    assert cross_ctx.helper("ручки", "noun:inanim:p:v_naz")["state"] == "unresolved:ambiguous_homograph"
+
+    # Plural-only numeral «два» («двома» VESUM `numr:p:v_oru`, ULIF `['v_oru', 'm']` & `['v_oru', 'f']`).
+    dva_readers = _MockReaders(
+        ulif_rows={
+            57577: [
+                {"id": 1, "form": "двома", "stressed": "двома́", "tags": ["v_oru", "m"], "variant": 1},
+                {"id": 2, "form": "двома", "stressed": "двома́", "tags": ["v_oru", "f"], "variant": 1},
+            ]
+        }
+    )
+    dva_ctx = paradigm.StressContext(dva_readers, "два", {"state": "bound", "ulif_entry_id": 57577})
+    dva_res = dva_ctx.helper("двома", "numr:p:v_oru")
+    assert dva_res["state"] == "marked" and dva_res["readings"][0]["reading"] == "двома́"
+
+
+def test_already_read_header_shapes_keep_identical_partitions_and_spans():
+    """Defect class: new header rules changing partition output or spans for shapes the code already reads."""
+    mirror_cases = [
+        (
+            "любити",
+            _mirror(
+                100,
+                "любити",
+                "любити ЛЮБИ́ТИ, люблю́, лю́биш; мн. лю́блять; недок. 1. Відчувати глибоку прихильність. Джерело: СУМ-20",
+            ),
+        ),
+        (
+            "стіл",
+            _mirror(
+                134865,
+                "стіл",
+                "стіл СТІЛ¹, стола́ і сто́лу, ч. 1. Вид меблів. СТІЛ², стола́ і сто́лу, ч. 1. Харчування. Джерело: СУМ-20",
+            ),
+        ),
+        (
+            "ферма",
+            _mirror(
+                149265,
+                "ферма",
+                "ферма ФЕ́РМА¹, и, ж. 1. Приватне підприємство. ФЕ́РМА², и, ж. 1. Споруда. Джерело: СУМ-20",
+            ),
+        ),
+        (
+            "книжка",
+            _mirror(200, "книжка", "книжка КНИ́ЖКА, и, ж. 1. Зброшуровані аркуші. Джерело: СУМ-20"),
+        ),
+    ]
+    for spelling, src in mirror_cases:
+        expected = mirror_partitions(
+            {"headword": src["headword"], "article_text": src["article_text"]}, spelling, a1_rules=True
+        )
+        assert expected, f"fixture must be an already-read mirror shape: {spelling}"
+        assert dic.partitions(src, spelling) == expected
+
+    vts_cases = [
+        ("день", _vts(1958, "день дня, ч. 1》 Частина доби від сходу до заходу сонця. Джерело: ВТС")),
+        (
+            "дивитися",
+            _vts(
+                2075, "дивитися диви́тися дивлюся, дивишся; мн. дивляться; недок. 1》 Спрямовувати погляд. Джерело: ВТС"
+            ),
+        ),
+        (
+            "зв'язок",
+            _vts(
+                190156,
+                "зв'язок I зв'`язок-зка, ч., діал. В'язка. II зв'яз`ок-зку, ч. 1》 Спілкування. Джерело: ВТС",
+            ),
+        ),
+        ("капуста", _vts(4928, "капуста капу́ста -и, ж. 1》 Городня рослина. Джерело: ВТС")),
+    ]
+    for spelling, src in vts_cases:
+        expected = vts_partitions(src["article_text"], spelling, a1_rules=True)
+        assert expected, f"fixture must be an already-read VTS shape: {spelling}"
+        assert dic.partitions(src, spelling) == expected

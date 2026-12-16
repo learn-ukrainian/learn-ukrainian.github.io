@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from . import dictionary as dic
 from .sources import ACUTE, Refusal, require, single_mark_readings
 
 VOWELS = frozenset("аеєиіїоуюяАЕЄИІЇОУЮЯ")
@@ -105,6 +106,28 @@ def transfer_marks(marked: str, written: str) -> str:
     return "".join(out)
 
 
+def _teaching_from_tags(tags: str | None) -> str | None:
+    if not tags:
+        return None
+    parts = tag_parts(tags)
+    if parts[0] in ("noun", "adj") and "pron" in parts:
+        return "pron"
+    if parts[0] == "adj" and "numr" in parts:
+        return "numr"
+    return parts[0] or None
+
+
+def _aspect_from_tags(tags: str | None) -> str | None:
+    if not tags:
+        return None
+    parts = tag_parts(tags)
+    if "perf" in parts:
+        return "perf"
+    if "imperf" in parts:
+        return "imperf"
+    return None
+
+
 class StressContext:
     """Stress lookups for one lexeme, with v9 reason codes for unresolved readings."""
 
@@ -112,7 +135,8 @@ class StressContext:
         self.readers = readers
         self.lemma = lemma
         self.binding = ulif_binding
-        self._entry_rows: list[dict[str, Any]] | None = None
+        self._entry_rows_by_entry: list[tuple[int, list[dict[str, Any]]]] | None = None
+        self._dict_cache: dict[tuple[str, str | None, str | None], list[tuple[str, dict[str, dict[str, Any]]]]] = {}
 
     def lists(self, form: str, tags: str | None) -> bool:
         """The bound ULIF entry prints this form in this slot (stress marked or not)."""
@@ -120,56 +144,184 @@ class StressContext:
             return False
         return bool(self._slot_rows(form, tags, stressed_only=False))
 
-    def _slot_rows(self, form: str, tags: str | None, *, stressed_only: bool = True) -> list[dict[str, Any]]:
-        if self._entry_rows is None:
+    def _load_entries(self) -> list[tuple[int, list[dict[str, Any]]]]:
+        if self._entry_rows_by_entry is None:
             # A homonym card may bind several same-stress ULIF entries (one per ULIF sense
             # group); a slot's readings must then agree across all of them.
             entry_ids = self.binding.get("ulif_entry_ids") or [self.binding["ulif_entry_id"]]
-            self._entry_rows = [row for entry in entry_ids for row in self.readers.ulif_forms(entry)]
+            self._entry_rows_by_entry = [(entry, self.readers.ulif_forms(entry)) for entry in entry_ids]
+        return self._entry_rows_by_entry
+
+    @staticmethod
+    def _filter_rows(
+        rows: list[dict[str, Any]], form: str, tags: str | None, *, stressed_only: bool = True
+    ) -> list[dict[str, Any]]:
         parts = set(tag_parts(tags or ""))
         if parts & {"m", "f", "n"}:
             parts.add("s")  # VESUM past and adjective genders imply the singular ULIF prints
+        if "numr" in parts and "p" in parts and not (parts & {"m", "f", "n"}):
+            # Plural-only numerals («два» → «двома») print identical oblique forms per gender in ULIF.
+            parts |= {"m", "f", "n"}
         # A ULIF row fits when every slot tag it prints is in the VESUM analysis.
-        return [
+        matched = [
             row
-            for row in self._entry_rows
+            for row in rows
             if row["form"] == form.lower()
             and (ACUTE in (row["stressed"] or "") or not stressed_only)
             and all(tag in parts for tag in row["tags"] if tag in SLOT_TAGS)
         ]
+        matched.sort(key=lambda row: (row.get("variant") or 1, row["id"]))
+        return matched
+
+    def _slot_rows(self, form: str, tags: str | None, *, stressed_only: bool = True) -> list[dict[str, Any]]:
+        return [
+            row
+            for _, entry_rows in self._load_entries()
+            for row in self._filter_rows(entry_rows, form, tags, stressed_only=stressed_only)
+        ]
 
     def _from_bound_entry(self, form: str, tags: str | None) -> dict[str, Any]:
-        rows = self._slot_rows(form, tags)
-        stressed = sorted({row["stressed"] for row in rows})
-        if not rows:
+        loaded = self._load_entries()
+        per_entry_readings: list[frozenset[str]] = []
+        evidence_by_reading: dict[str, list[str]] = {}
+        order: list[str] = []
+        any_rows = False
+        for _, entry_rows in loaded:
+            matched = self._filter_rows(entry_rows, form, tags)
+            if not matched:
+                per_entry_readings.append(frozenset())
+                continue
+            any_rows = True
+            entry_set: set[str] = set()
+            for row in matched:
+                ev = f"ulif_forms:{row['id']}"
+                for reading in dic.split_stress_readings(row["stressed"]):
+                    entry_set.add(reading)
+                    if reading not in evidence_by_reading:
+                        evidence_by_reading[reading] = []
+                        order.append(reading)
+                    if ev not in evidence_by_reading[reading]:
+                        evidence_by_reading[reading].append(ev)
+            per_entry_readings.append(frozenset(entry_set))
+        if not any_rows:
             return {"state": "unresolved:ulif_slot_omitted", "readings": []}
-        if len(stressed) > 1:
+        # Within a single bound ULIF entry, multiple readings in the same slot are source-printed
+        # variants (e.g. locative variants); show all of them. Across multiple bound entries,
+        # every entry must agree on the same set of readings.
+        if len(loaded) > 1 and (not all(per_entry_readings) or len(set(per_entry_readings)) > 1):
             return {"state": "unresolved:ambiguous_homograph", "readings": []}
-        evidence = [f"ulif_forms:{row['id']}" for row in rows]
         return {
             "state": "marked",
             "readings": [
-                {"reading": transfer_marks(reading, form), "evidence": evidence}
-                for reading in single_mark_readings(stressed[0])
+                {"reading": transfer_marks(reading, form), "evidence": evidence_by_reading[reading]}
+                for reading in order
+            ],
+        }
+
+    def _dict_tiers(
+        self, target_lemma: str, teaching: str | None, aspect: str | None
+    ) -> list[tuple[str, dict[str, dict[str, Any]]]]:
+        key = (target_lemma, teaching, aspect)
+        if key not in self._dict_cache:
+            tiers: list[tuple[str, dict[str, dict[str, Any]]]] = []
+            for tier_name, method in (("sum20", "sum20_official"), ("sum20_mirror", "sum20_mirror"), ("vts", "vts")):
+                reader = getattr(self.readers, method, None)
+                if reader is None:
+                    continue
+                merged: dict[str, dict[str, Any]] = {}
+                for source in reader(target_lemma):
+                    forms_map = dic.header_stress_forms(source, target_lemma, teaching, aspect)
+                    for plain_form, payload in forms_map.items():
+                        if plain_form not in merged:
+                            merged[plain_form] = {
+                                "readings": list(payload["readings"]),
+                                "conflict": bool(payload["conflict"]),
+                            }
+                            continue
+                        existing_set = {r["reading"] for r in merged[plain_form]["readings"]}
+                        new_set = {r["reading"] for r in payload["readings"]}
+                        if existing_set != new_set or payload["conflict"]:
+                            merged[plain_form]["conflict"] = True
+                        for item in payload["readings"]:
+                            if all(r["reading"] != item["reading"] for r in merged[plain_form]["readings"]):
+                                merged[plain_form]["readings"].append(item)
+                if merged:
+                    tiers.append((tier_name, merged))
+            self._dict_cache[key] = tiers
+        return self._dict_cache[key]
+
+    def _dict_stress(self, form: str, target_lemma: str, tags: str | None) -> dict[str, Any] | None:
+        """Header stress fallback in strict order: СУМ-20 (official, mirror), then ВТС.
+
+        When sources agree, the highest-precedence source supplies the reading and is named.
+        When sources disagree (or two fitting homonyms within one source disagree), the slot
+        waits with `unresolved:dictionary_stress_conflict` and all competing readings recorded.
+        """
+        teaching = _teaching_from_tags(tags)
+        aspect = _aspect_from_tags(tags) if teaching == "verb" else None
+        form_key = form.lower()
+        hits: list[tuple[str, list[dict[str, Any]], bool]] = []
+        for tier_name, forms_map in self._dict_tiers(target_lemma, teaching, aspect):
+            entry = forms_map.get(form_key)
+            if entry and entry["readings"]:
+                hits.append((tier_name, entry["readings"], entry["conflict"]))
+        if not hits:
+            return None
+        reading_sets = {frozenset(item["reading"] for item in items) for _, items, _ in hits}
+        has_conflict = any(conflict for _, _, conflict in hits) or len(reading_sets) > 1
+        if has_conflict:
+            conflicts: list[dict[str, Any]] = []
+            seen: set[tuple[str, str]] = set()
+            for _, items, _ in hits:
+                for item in items:
+                    pair = (item["reading"], item["source"])
+                    if pair in seen:
+                        continue
+                    seen.add(pair)
+                    conflicts.append(
+                        {
+                            "reading": transfer_marks(item["reading"], form),
+                            "source": item["source"],
+                            "evidence": [f"{item['source']}_head:{item['locator']}"],
+                        }
+                    )
+            return {
+                "state": "unresolved:dictionary_stress_conflict",
+                "readings": [],
+                "conflicts": conflicts,
+            }
+        chosen_tier, chosen_items, _ = hits[0]
+        return {
+            "state": "marked",
+            "source": chosen_tier,
+            "readings": [
+                {
+                    "reading": transfer_marks(item["reading"], form),
+                    "source": item["source"],
+                    "evidence": [f"{item['source']}_head:{item['locator']}"],
+                }
+                for item in chosen_items
             ],
         }
 
     def helper(self, form: str, tags: str | None, lemma: str | None = None) -> dict[str, Any]:
         if syllables(form) <= 1:
             return {"state": "none", "readings": []}
+        target_lemma = lemma or self.lemma
         binding_state = self.binding.get("state") or ""
-        if binding_state in (
-            "unresolved:aspect_label_conflict",
-            "unresolved:pos_label_conflict",
-            "unresolved:homonym_ulif_entry_missing",
-        ):
-            # ULIF prints this spelling under another aspect or POS: no reading of it is evidence
-            # for this lexeme, and a fallback reading must not hide the conflict.
+        if binding_state == "unresolved:homonym_ulif_entry_missing":
+            return {"state": binding_state, "readings": []}
+        if binding_state in ("unresolved:aspect_label_conflict", "unresolved:pos_label_conflict"):
+            # ULIF prints this spelling under another aspect or POS: never read ULIF, but a
+            # POS-/aspect-matched СУМ-20 or ВТС header may supply the stress for this slot.
+            fallback = self._dict_stress(form, target_lemma, tags)
+            if fallback is not None:
+                return fallback
             return {"state": binding_state, "readings": []}
         if self.binding.get("decided_by"):
             # A homonym chosen through СУМ-20: every slot takes its stress from that ULIF entry.
             return self._from_bound_entry(form, tags)
-        result = self.readers.stress(form.lower(), tags, lemma or self.lemma)
+        result = self.readers.stress(form.lower(), tags, target_lemma)
         if result["state"] == "marked":
             return {
                 "state": "marked",
@@ -178,7 +330,16 @@ class StressContext:
                     for item in result["readings"]
                 ],
             }
+        if self.binding.get("state") == "bound":
+            bound_res = self._from_bound_entry(form, tags)
+            if bound_res["state"] == "marked":
+                return bound_res
         reason = result["reason"]
+        if reason == "ambiguous_homograph":
+            return {"state": "unresolved:ambiguous_homograph", "readings": []}
+        fallback = self._dict_stress(form, target_lemma, tags)
+        if fallback is not None:
+            return fallback
         if reason == "no_dictionary_reading":
             state = self.binding.get("state") or "unresolved:ulif_entry_missing"
             reason = "ulif_slot_omitted" if state == "bound" else state.removeprefix("unresolved:")
