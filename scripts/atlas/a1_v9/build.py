@@ -17,7 +17,7 @@ from typing import Any
 from .decisions import DECISIONS_DIR, apply_decision, load_decisions
 from .paradigm import AuxForms, is_clean
 from .preview import render_browse_page
-from .sources import ACUTE, Refusal, canonical
+from .sources import ACUTE, Refusal, canonical, text_sha256
 from .words import PILOT, WORDS_FILE, normalize_key, parse_plan_word_order
 
 SUMMARY_SCHEMA = "a1-v9-build-summary.v1"
@@ -90,6 +90,8 @@ def _lookup_reference_sense(
             "target": target,
             "sense_number": chosen["number"],
             "definition": chosen["definition"],
+            "definition_locator": chosen.get("definition_locator") or "",
+            "definition_sha256": text_sha256(chosen["definition"]),
             "source": block["source"],
             "source_label": block["source_label"],
             "id": block["id"],
@@ -372,6 +374,18 @@ def build_course(
                 homonym,
                 None,
             )
+            record.setdefault("views", {}).setdefault("a1", {"sense_id": None})["lesson"] = lesson
+            resolve_cross_references(record, readers)
+            own_forms = {
+                f["form"].lower()
+                for eid in record.get("identity", {}).get("vesum_entry_ids") or []
+                for f in readers.entry_forms(eid)
+                if is_clean(f["tags"])
+            }
+            decision_outcome = apply_decision(
+                record, decisions_by_card.get(card_id), readers, own_forms, admit_fn=admit_fn
+            )
+            is_finished, reasons = evaluate_card(record, decision_outcome)
         except Refusal as refusal:
             reason = (
                 "proper_name_excluded"
@@ -391,7 +405,7 @@ def build_course(
                 }
             )
             continue
-        except Exception as exc:  # isolate per-word compiler failure
+        except Exception as exc:  # isolate per-word compiler, cross-ref, and decision failures
             waiting_rows.append(
                 {
                     "card_id": card_id,
@@ -406,16 +420,6 @@ def build_course(
             )
             continue
 
-        record.setdefault("views", {}).setdefault("a1", {"sense_id": None})["lesson"] = lesson
-        resolve_cross_references(record, readers)
-        own_forms = {
-            f["form"].lower()
-            for eid in record.get("identity", {}).get("vesum_entry_ids") or []
-            for f in readers.entry_forms(eid)
-            if is_clean(f["tags"])
-        }
-        decision_outcome = apply_decision(record, decisions_by_card.get(card_id), readers, own_forms, admit_fn=admit_fn)
-        is_finished, reasons = evaluate_card(record, decision_outcome)
         compiled_cards.append(record)
         if is_finished:
             finished_ids.add(card_id)

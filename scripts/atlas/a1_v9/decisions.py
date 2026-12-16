@@ -15,14 +15,14 @@ import re
 from pathlib import Path
 from typing import Any
 
+from .examples import MODEL_FAMILIES, UKRAINIAN_REVIEWERS
 from .sources import Refusal, digest, text_sha256
-from .words import ALPHABET, normalize_key
+from .words import ALPHABET, PILOT, ROOT, normalize_key
 
 SCHEMA = "a1-v9-decisions.v1"
 DECISIONS_DIR = "registry/atlas/a1-v9/decisions"
 AT_RE = re.compile(r"^([a-zA-Z0-9_]+):(\d+)\s+\[(\d+):(\d+)\]$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
-UKRAINIAN_REVIEWERS = {"gpt-6.2-sol": "openai", "gemini-4-neon-high": "google", "claude-opus-5-5": "anthropic"}
 
 
 def parse_at(locator: str) -> tuple[str, int, list[int]] | None:
@@ -94,7 +94,7 @@ def _normalize_actor(actor: dict[str, Any] | None) -> dict[str, str]:
     if not isinstance(actor, dict):
         return {"model": "", "family": "", "task": ""}
     model = str(actor.get("model") or "").strip()
-    family = str(actor.get("family") or UKRAINIAN_REVIEWERS.get(model, "")).strip()
+    family = MODEL_FAMILIES.get(model, "")
     task = str(actor.get("task") or actor.get("id") or "").strip()
     return {"model": model, "family": family, "task": task}
 
@@ -104,27 +104,122 @@ def _actor_from_doc(doc: Any, field: str, override: dict[str, Any] | None = None
     if isinstance(doc, dict):
         raw = doc.get(field) or doc.get("by") or doc.get("actor")
         if isinstance(raw, dict):
-            base.update(raw)
-        for key in ("model", "family", "task"):
+            base.update({k: raw[k] for k in ("model", "task", "id") if k in raw})
+        for key in ("model", "task"):
             if not base.get(key) and doc.get(key):
                 base[key] = doc[key]
     if override:
-        for key, val in override.items():
-            if val:
-                base[key] = val
+        for key in ("model", "task"):
+            if override.get(key):
+                base[key] = override[key]
     return _normalize_actor(base)
 
 
+def _resolve_row_actor(
+    row_raw: Any,
+    doc_actor: dict[str, str],
+    cli_model: str,
+    cli_task: str,
+    mismatch_reason: str,
+) -> tuple[dict[str, str] | None, str | None]:
+    """Resolve one row's actor; CLI attestation wins and any disagreeing row model is skipped."""
+    if row_raw is None:
+        return doc_actor, None
+    if not isinstance(row_raw, dict):
+        return None, mismatch_reason
+    row_actor = _normalize_actor(row_raw)
+    if cli_model and row_actor["model"] and row_actor["model"] != cli_model:
+        return None, mismatch_reason
+    model = cli_model or row_actor["model"] or doc_actor["model"]
+    task = cli_task or row_actor["task"] or doc_actor["task"]
+    return {"model": model, "family": MODEL_FAMILIES.get(model, ""), "task": task}, None
+
+
 def _is_independent(picked_by: dict[str, str], approved_by: dict[str, str]) -> bool:
-    if not (picked_by.get("model") and picked_by.get("family") and picked_by.get("task")):
+    if not (picked_by.get("model") and picked_by.get("task")):
         return False
-    if not (approved_by.get("model") and approved_by.get("family") and approved_by.get("task")):
+    if not (approved_by.get("model") and approved_by.get("task")):
         return False
-    p_family = UKRAINIAN_REVIEWERS.get(picked_by["model"], picked_by["family"])
-    a_family = UKRAINIAN_REVIEWERS.get(approved_by["model"], approved_by["family"])
+    p_family = MODEL_FAMILIES.get(picked_by["model"])
+    a_family = UKRAINIAN_REVIEWERS.get(approved_by["model"])
     if not p_family or not a_family:
         return False
     return p_family != a_family
+
+
+def _load_pilot_homonyms(root: Path | None) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    base = root or ROOT
+    pilot_path = base / PILOT
+    if not pilot_path.exists():
+        return {}, {}
+    pilot = json.loads(pilot_path.read_text())
+    homonym_decisions = pilot.get("homonym_decisions") or {}
+    a1_homonyms: dict[str, dict[str, Any]] = {}
+    for word_id, group in (pilot.get("homonym_cards") or {}).items():
+        for card in group.get("cards") or []:
+            if card.get("a1_view"):
+                a1_homonyms[word_id] = {**card, "decided_by": group.get("decided_by", "")}
+                break
+    return homonym_decisions, a1_homonyms
+
+
+def _read_store_sense(
+    readers: Any,
+    word_row: dict[str, Any],
+    entry: int,
+    sense_id: str,
+    *,
+    homonym: dict[str, Any] | None = None,
+    homonym_decisions: dict[str, dict[str, Any]] | None = None,
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Re-read one sense directly from the dictionary store for `(word_row, entry, sense_id)`."""
+    if not all(hasattr(readers, attr) for attr in ("sum20_official", "sum20_mirror", "vts")):
+        return None, None
+    from . import compiler
+    from .paradigm import StressContext, verb_aspect
+
+    lemma = str(word_row["word"])
+    forms = readers.entry_forms(entry) if hasattr(readers, "entry_forms") else []
+    cite: dict[str, Any] | None = None
+    if forms:
+        try:
+            cite = compiler.citation(forms, lemma)
+        except Refusal:
+            cite = None
+    teaching = compiler.teaching_pos(cite["tags"]) if cite is not None else str(word_row.get("pos") or "noun")
+    head_readings: list[str] = []
+    binding: dict[str, Any] | None = None
+    if cite is not None and hasattr(readers, "ulif_entries") and hasattr(readers, "stress"):
+        aspect = verb_aspect(cite["tags"]) if teaching == "verb" else None
+        word_id = word_row.get("word_id")
+        decision = (homonym_decisions or {}).get(word_id) if word_id else None
+        try:
+            if homonym is not None:
+                binding = compiler.decided_ulif_binding(
+                    readers, lemma, teaching, homonym["ulif"], homonym["decided_by"]
+                )
+            else:
+                binding = compiler.ulif_binding(readers, lemma, teaching, aspect, decision, cite["tags"])
+            stress = StressContext(readers, lemma, binding)
+            headword_stress = stress.helper(lemma, cite["tags"])
+            head_readings = [r["reading"].lower() for r in headword_stress["readings"]]
+        except Refusal:
+            binding = None
+            head_readings = []
+
+    if homonym is not None and binding is not None:
+        try:
+            block, _ = compiler.decided_dictionary_block(
+                readers, lemma, {**homonym["dictionary"], "vesum_entry_id": entry}, binding
+            )
+        except Refusal:
+            return None, teaching
+    else:
+        block = compiler.dictionary_block(readers, lemma, teaching, head_readings)
+    if block.get("state") != "bound":
+        return None, teaching
+    sense = next((s for s in block.get("senses") or [] if s.get("sense_id") == sense_id), None)
+    return sense, teaching
 
 
 def _word_index(
@@ -213,14 +308,35 @@ def decide(
     *,
     picked_by_override: dict[str, str] | None = None,
     approved_by_override: dict[str, str] | None = None,
+    picks_sha256: str | None = None,
+    root: Path | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Turn a picks file and a review file into a verified `a1-v9-decisions.v1` file.
 
     Returns `(decision_doc, skipped_reports)`. Any row or example failing a check is
     recorded in `skipped_reports` and omitted; it never stops processing the rest.
     """
+    from . import build as build_mod
+
     picks_bytes = picks_path.read_bytes()
     review_bytes = review_path.read_bytes()
+    actual_picks_sha = hashlib.sha256(picks_bytes).hexdigest()
+    picks_sha_matched = False
+    if picks_sha256 is not None:
+        expected_picks_sha = picks_sha256.strip().lower()
+        if not SHA256_RE.fullmatch(expected_picks_sha) or expected_picks_sha != actual_picks_sha:
+            raise Refusal("picks_sha256_mismatch")
+        picks_sha_matched = True
+
+    cli_picked_model = str((picked_by_override or {}).get("model") or "").strip()
+    cli_picked_task = str((picked_by_override or {}).get("task") or "").strip()
+    cli_approved_model = str((approved_by_override or {}).get("model") or "").strip()
+    cli_approved_task = str((approved_by_override or {}).get("task") or "").strip()
+    if cli_picked_model and cli_picked_model not in MODEL_FAMILIES:
+        raise Refusal(f"unknown_picker_model:{cli_picked_model}")
+    if cli_approved_model and cli_approved_model not in UKRAINIAN_REVIEWERS:
+        raise Refusal(f"unknown_reviewer_model:{cli_approved_model}")
+
     picks_doc = json.loads(picks_bytes)
     review_doc = json.loads(review_bytes)
 
@@ -228,6 +344,7 @@ def decide(
     review_rows = _extract_rows(review_doc, ("rows", "reviews", "items"))
     doc_picked_by = _actor_from_doc(picks_doc, "picked_by", picked_by_override)
     doc_approved_by = _actor_from_doc(review_doc, "approved_by", approved_by_override)
+    homonym_decisions, a1_homonyms = _load_pilot_homonyms(root)
 
     reviews_by_entry: dict[int, dict[str, Any]] = {}
     for rrow in review_rows:
@@ -262,8 +379,24 @@ def decide(
             )
             continue
 
-        picked_by = _normalize_actor(pick.get("picked_by")) if pick.get("picked_by") else doc_picked_by
-        approved_by = _normalize_actor(review.get("approved_by")) if review.get("approved_by") else doc_approved_by
+        picked_by, p_err = _resolve_row_actor(
+            pick.get("picked_by"), doc_picked_by, cli_picked_model, cli_picked_task, "picker_model_mismatch"
+        )
+        if p_err or picked_by is None:
+            skipped.append({"entry": entry, "word": word, "reason": p_err or "picker_model_mismatch"})
+            continue
+        approved_by, a_err = _resolve_row_actor(
+            review.get("approved_by"), doc_approved_by, cli_approved_model, cli_approved_task, "reviewer_model_mismatch"
+        )
+        if a_err or approved_by is None:
+            skipped.append({"entry": entry, "word": word, "reason": a_err or "reviewer_model_mismatch"})
+            continue
+        if picked_by["model"] not in MODEL_FAMILIES:
+            skipped.append({"entry": entry, "word": word, "reason": "unknown_picker_model"})
+            continue
+        if approved_by["model"] not in UKRAINIAN_REVIEWERS:
+            skipped.append({"entry": entry, "word": word, "reason": "unknown_reviewer_model"})
+            continue
         if not _is_independent(picked_by, approved_by):
             skipped.append({"entry": entry, "word": word, "reason": "review_not_independent"})
             continue
@@ -274,11 +407,68 @@ def decide(
             skipped.append({"entry": entry, "word": word, "reason": "missing_sense_or_digest"})
             continue
 
+        review_sense_id = str(review.get("sense_id") or "").strip()
+        if review_sense_id:
+            if review_sense_id != sense_id:
+                skipped.append({"entry": entry, "word": word, "reason": "review_sense_mismatch"})
+                continue
+        elif not picks_sha_matched:
+            skipped.append({"entry": entry, "word": word, "reason": "review_sense_id_missing"})
+            continue
+        review_def_sha = str(review.get("definition_sha256") or "").strip()
+        if review_def_sha and review_def_sha != def_sha:
+            skipped.append({"entry": entry, "word": word, "reason": "review_definition_digest_mismatch"})
+            continue
+
         word_row = _resolve_word_row(entry, word, by_entry_word, by_entry, by_word, reserved_ids, readers)
         if word_row is None:
             skipped.append({"entry": entry, "word": word, "reason": "unknown_word_entry"})
             continue
         card_id = word_row["card_id"]
+
+        word_id = word_row.get("word_id")
+        homonym = a1_homonyms.get(word_id) if word_id else None
+        h_decisions = homonym_decisions if (homonym is None and word_id in homonym_decisions) else None
+        store_sense, store_pos = _read_store_sense(
+            readers, word_row, entry, sense_id, homonym=homonym, homonym_decisions=h_decisions
+        )
+        if store_sense is None or not store_sense.get("definition"):
+            skipped.append({"entry": entry, "word": word, "reason": "store_sense_missing"})
+            continue
+        if text_sha256(store_sense["definition"]) != def_sha:
+            skipped.append({"entry": entry, "word": word, "reason": "definition_digest_mismatch"})
+            continue
+
+        cross_reference: dict[str, Any] | None = None
+        parsed_ref = build_mod.parse_cross_reference(store_sense["definition"], store_pos)
+        if parsed_ref is not None and parsed_ref[0] != normalize_key(word_row["word"]):
+            target, preferred_pos, sense_num = parsed_ref
+            resolved = build_mod._lookup_reference_sense(readers, target, preferred_pos, sense_num)
+            if resolved is None:
+                skipped.append({"entry": entry, "word": word, "reason": "cross_reference_target_missing"})
+                continue
+            cross_reference = {
+                "target": resolved["target"],
+                "source": resolved["source"],
+                "id": int(resolved["id"]),
+                "sense_number": int(resolved["sense_number"]),
+                "locator": str(resolved.get("definition_locator") or ""),
+                "definition_sha256": text_sha256(resolved["definition"]),
+            }
+            ref_mismatch_reason: str | None = None
+            for side_name, side_obj in (("pick", pick), ("review", review)):
+                declared_ref = side_obj.get("cross_reference")
+                if isinstance(declared_ref, dict):
+                    decl_sha = str(declared_ref.get("definition_sha256") or "").strip()
+                    decl_loc = str(declared_ref.get("locator") or "").strip()
+                    if (decl_sha and decl_sha != cross_reference["definition_sha256"]) or (
+                        decl_loc and decl_loc != cross_reference["locator"]
+                    ):
+                        ref_mismatch_reason = f"{side_name}_cross_reference_mismatch"
+                        break
+            if ref_mismatch_reason is not None:
+                skipped.append({"entry": entry, "word": word, "reason": ref_mismatch_reason})
+                continue
 
         review_ex_by_at = {
             str(ex.get("at") or "").strip(): ex
@@ -340,11 +530,13 @@ def decide(
         }
         if word_row.get("pos"):
             card_entry["pos"] = word_row["pos"]
+        if cross_reference is not None:
+            card_entry["cross_reference"] = cross_reference
         cards[card_id] = card_entry
 
     doc: dict[str, Any] = {
         "schema": SCHEMA,
-        "picks_sha256": hashlib.sha256(picks_bytes).hexdigest(),
+        "picks_sha256": actual_picks_sha,
         "review_sha256": hashlib.sha256(review_bytes).hexdigest(),
         "cards": dict(sorted(cards.items())),
     }
@@ -433,6 +625,27 @@ def apply_decision(
         return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_sense_missing"]}
     if text_sha256(sense["definition"]) != def_sha:
         return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_definition_digest_mismatch"]}
+
+    live_ref = sense.get("cross_reference")
+    dec_ref = decision.get("cross_reference")
+    if live_ref is not None:
+        if live_ref.get("status") != "resolved" or not live_ref.get("definition"):
+            return {"sense_approved": False, "admitted_examples": 0, "reasons": ["sense_reference_missing"]}
+        if not isinstance(dec_ref, dict):
+            return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_cross_reference_unbound"]}
+        live_sha = text_sha256(live_ref["definition"])
+        live_loc = str(live_ref.get("definition_locator") or "")
+        dec_loc = str(dec_ref.get("locator") or "")
+        if (
+            dec_ref.get("source") != live_ref.get("source")
+            or dec_ref.get("id") != live_ref.get("id")
+            or dec_ref.get("sense_number") != live_ref.get("sense_number")
+            or dec_ref.get("definition_sha256") != live_sha
+            or ((live_loc or dec_loc) and dec_loc != live_loc)
+        ):
+            return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_cross_reference_changed"]}
+    elif dec_ref is not None:
+        return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_cross_reference_changed"]}
 
     # Approved cross-family sense matches the live store definition.
     record.setdefault("views", {}).setdefault("a1", {})["sense_id"] = sense_id

@@ -69,10 +69,13 @@ REASONS = {
     "decision_passage_missing": "уривка з прикладом немає в корпусі підручників",
     "decision_passage_changed": "текст уривка підручника змінився після затвердження прикладу",
     "decision_passage_malformed": "некоректне посилання на уривок підручника в рішенні",
+    "decision_cross_reference_unbound": "значення посилається на іншу статтю, але цільове тлумачення не закріплено в рішенні",
+    "decision_cross_reference_changed": "цільове тлумачення, на яке посилається значення, змінилося після затвердження рішення",
     "example_unavailable": "на картці немає схваленого прикладу",
     "example_candidate_pending_admission": (
-        "кандидата прикладу не допущено: приклад на картці можливий лише з уривка підручника після незалежної перевірки"
+        "кандидата прикладу не допущено: приклад на картці можливий лише після незалежної перевірки"
     ),
+    "example_admission_failed": "приклад не пройшов перевірку допуску",
     "example_admission_review_missing": "незалежний рецензент ще не схвалив вибраного прикладу",
     "example_admission_review_rejected": "незалежний рецензент відхилив вибраний приклад",
     "example_card_not_ready": "прикладу не допускаємо, доки картка не готова до публікації",
@@ -80,13 +83,24 @@ REASONS = {
         "приклад, його значення або зв'язок значення з формами змінено після перевірки, потрібна нова перевірка"
     ),
     "example_admission_review_not_independent": "рецензент прикладу не є незалежним",
+    "example_admission_sense_missing": "значення, до якого прив'язано приклад, немає у словниковій статті",
+    "example_admission_passage_missing": "уривка з прикладом немає в дозволених джерелах",
+    "example_admission_passage_table_unsupported": "джерело прикладу не входить до дозволеного переліку",
     "example_in_excluded_scope": (
         "уривок не може бути джерелом прикладу: у ньому є вправа, завдання, правило або виправлення помилок"
     ),
-    "example_outside_corpus": "уривок не належить до дозволеного корпусу підручників",
-    "example_admission_passage_changed": "уривок підручника змінився після перевірки прикладу",
-    "example_admission_text_not_verbatim": "текст прикладу не збігається дослівно з уривком підручника",
+    "example_outside_corpus": "уривок не належить до дозволеного корпусу джерел",
+    "example_admission_passage_changed": "уривок джерела змінився після перевірки прикладу",
+    "example_admission_text_not_verbatim": "текст прикладу не збігається дослівно з уривком джерела",
+    "example_dictionary_anonymous_source": "словникову цитату наведено без імені автора",
+    "example_dictionary_archaic_or_dialect": "словникова цитата належить до застарілого або діалектного значення",
+    "example_dictionary_author_missing": "у словниковій цитаті не вказано автора",
+    "example_dictionary_excluded_marker": "словникова цитата походить із переносного значення, фразеологізму або порівняння",
+    "example_dictionary_russian_or_soviet_author": "словникова цитата походить із російськомовного або радянського джерела",
+    "example_dictionary_russian_translation": "словникова цитата є перекладом, а не оригінальним українським текстом",
+    "example_dictionary_verse_line_break": "приклад містить перенос віршованого рядка",
     "example_sentence_not_a1_readable": "приклад містить слова поза рівнем A1/A2",
+    "example_sentence_not_standard_ukrainian": "приклад містить ненормативну або застарілу форму слова",
     "example_sentence_too_long": "приклад задовгий для картки A1",
     "example_sentence_without_lexeme_form": "у прикладі немає форми цього слова",
     "example_sentence_fragment": "приклад є неповним фрагментом речення",
@@ -100,6 +114,12 @@ REASONS = {
     "example_sentence_incomplete": "приклад не є завершеним реченням",
     "held:meaning_form_link_unresolved": "повний набір форм цього омоніма не підтверджено",
     "held:homonym_ulif_entry_missing": "повний набір форм цього омоніма не підтверджено",
+    "held:aspect_pair_unreviewed": "видову пару ще не підтверджено словником",
+    "held:redirect_dictionary_entry_missing": "словникова стаття посилається на інше слово, якого немає в словниках",
+    "held:redirect_dictionary_homonym_unbound": "словникова стаття посилається на омонім без прив'язки",
+    "held:redirect_dictionary_pos_mismatch": "частина мови цільової статті-посилання у словнику не збігається",
+    "held:redirect_dictionary_partition_unresolved": "не вдалося визначити омонім цільової статті-посилання",
+    "held:redirect_chain": "словникове посилання веде на інше посилання без тлумачення",
 }
 WITHHELD_LABELS = {
     "vesum_rare": "рідковживаний",
@@ -159,6 +179,9 @@ CELL_REASONS = {
     "pluralia_tantum_unconfirmed": "не підтверджено як множинний іменник",
     "constituent_form_unresolved": "складник не засвідчено",
     "vesum_futr_synthetic_absent": "немає в прив'язаній статті ВЕСУМ",
+    "no_dictionary_reading": "немає запису з наголосом у словнику",
+    "homonym_ulif_entry_missing": "у словнику УМІФ немає статті для цього омоніма",
+    "same_label_homonyms": "кілька омонімів в УМІФ з однаковою позначкою",
 }
 SOURCE_NAMES = {
     "sum20_articles": "СУМ-20",
@@ -188,11 +211,13 @@ def reason_text(code: str) -> str:
     prefix = code.split(":", 1)[0]
     if prefix in REASONS:
         return REASONS[prefix]
+    if code.startswith("held:redirect_"):
+        return "стаття-посилання у словнику веде на непідтверджене слово"
     if code.startswith("refusal:"):
         return "компілятор не зміг зібрати картку за правилами джерел"
     if code.startswith("error:"):
         return "під час складання картки сталася помилка"
-    return code
+    return "потребує додаткової перевірки"
 
 
 def stress_text(form: dict[str, Any]) -> str:
@@ -319,7 +344,7 @@ def render_cell(cell: dict[str, Any] | None) -> str:
         reason = state.split(":", 1)[1]
         return (
             f'<td class="wc-unresolved"><span class="wc-flag">не підтверджено</span>'
-            f"<small> {escape(CELL_REASONS.get(reason, reason))}</small></td>"
+            f"<small> {escape(CELL_REASONS.get(reason, 'потребує перевірки'))}</small></td>"
         )
     parts = []
     for index, form in enumerate(cell["forms"]):
@@ -327,7 +352,8 @@ def render_cell(cell: dict[str, Any] | None) -> str:
         if form["stress"]["state"].startswith("unresolved:"):
             reason = form["stress"]["state"].split(":", 1)[1]
             text += (
-                f" <small class='wc-flag'>наголос не підтверджено: {escape(CELL_REASONS.get(reason, reason))}</small>"
+                f" <small class='wc-flag'>наголос не підтверджено: "
+                f"{escape(CELL_REASONS.get(reason, 'потребує перевірки'))}</small>"
             )
         if form.get("condition"):
             text += f" <small>({escape(form['condition'])})</small>"

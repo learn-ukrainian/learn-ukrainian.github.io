@@ -3,24 +3,30 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import sqlite3
 from pathlib import Path
 from typing import Any
 
+import pytest
 import yaml
 
-from scripts.atlas.a1_v9 import build, decisions, preview, sources, words
+from scripts.atlas.a1_v9 import build, decisions, examples, preview, sources, words
 
 
 class _FakeReaders:
     """Minimal in-memory reader stand-in for `decide` and `build_course` tests (no store access)."""
 
     def __init__(
-        self, passages: dict[tuple[str, int], dict[str, Any]], forms_by_entry: dict[int, list[dict[str, Any]]]
+        self,
+        passages: dict[tuple[str, int], dict[str, Any]],
+        forms_by_entry: dict[int, list[dict[str, Any]]],
+        dict_articles: dict[str, list[dict[str, Any]]] | None = None,
     ) -> None:
         self._passages = passages
         self._forms = forms_by_entry
+        self._dict_articles = dict_articles or {}
 
     def pins(self) -> dict[str, str]:
         return {
@@ -40,6 +46,25 @@ class _FakeReaders:
 
     def ulif_entries(self, lemma: str) -> list[dict[str, Any]]:
         return []
+
+    def sum20_official(self, key: str) -> list[dict[str, Any]]:
+        return list(self._dict_articles.get(key, []))
+
+    def sum20_mirror(self, key: str) -> list[dict[str, Any]]:
+        return []
+
+    def vts(self, key: str) -> list[dict[str, Any]]:
+        return []
+
+
+def _sum20_article(row_id: int, headword: str, text: str) -> dict[str, Any]:
+    return {
+        "table": "sum20_articles",
+        "id": row_id,
+        "headword": headword,
+        "article_text": text,
+        "sha256": sources.text_sha256(text),
+    }
 
 
 def _committed_records() -> list[dict[str, Any]]:
@@ -270,6 +295,11 @@ def test_decide_keeps_approved_rows_recomputes_digests_and_isolates_failures(tmp
             }
         },
         forms_by_entry={},
+        dict_articles={
+            "мама": [_sum20_article(1, "МАМА", "МА́МА, и, ж. 1. Жінка стосовно її дітей.")],
+            "тато": [_sum20_article(2, "ТАТО", "ТА́ТО, а, ч. 1. Жінка стосовно її дітей.")],
+            "сік": [_sum20_article(3, "СІК", "СІК, со́ку, ч. 1. Жінка стосовно її дітей.")],
+        },
     )
     words_doc = {
         "rows": [
@@ -318,6 +348,7 @@ def test_decide_keeps_approved_rows_recomputes_digests_and_isolates_failures(tmp
             {
                 "entry": 100,
                 "sense": "approve",
+                "sense_id": "s1",
                 "examples": [
                     {"at": f"textbooks:123 [{start}:{end}]", "verdict": "approve"},
                     {"at": "textbooks:123 [0:6]", "verdict": "doubt"},
@@ -327,6 +358,7 @@ def test_decide_keeps_approved_rows_recomputes_digests_and_isolates_failures(tmp
             {
                 "entry": 102,
                 "sense": "approve",
+                "sense_id": "s1",
                 "approved_by": {"model": "gemini-4-neon-high", "family": "google", "task": "self-rev"},
                 "examples": [],
                 "reason": "",
@@ -684,6 +716,17 @@ def test_decide_reads_dictionary_and_literary_tables_and_creates_multi_entry_car
                 return [{"form": "коли", "pos": "conj", "tags": "conj:subord"}]
             return []
 
+        def sum20_official(self, key: str) -> list[dict[str, Any]]:
+            if key == "коли":
+                return [_sum20_article(30, "КОЛИ", "КОЛИ́. 1. В який час.")]
+            return []
+
+        def sum20_mirror(self, key: str) -> list[dict[str, Any]]:
+            return []
+
+        def vts(self, key: str) -> list[dict[str, Any]]:
+            return []
+
     words_doc = {
         "rows": [
             {
@@ -723,11 +766,13 @@ def test_decide_reads_dictionary_and_literary_tables_and_creates_multi_entry_car
             {
                 "entry": 170386,
                 "sense": "approve",
+                "sense_id": "s1",
                 "examples": [{"at": f"sum20_articles:10 [{q_start}:{q_start + len(quote)}]", "verdict": "approve"}],
             },
             {
                 "entry": 170387,
                 "sense": "approve",
+                "sense_id": "s1",
                 "examples": [{"at": f"literary_texts:20 [{l_start}:{len(lit_sent)}]", "verdict": "approve"}],
             },
         ],
@@ -920,3 +965,567 @@ def test_page_hides_technical_internals_resolves_cross_ref_filters_gov_and_order
     gov_section = html.split("<h3>Керування</h3>", 1)[1].split("</ul>", 1)[0]
     assert "1: чого" in gov_section
     assert "перен" not in gov_section
+
+
+def test_f1_same_family_via_declared_label_unknown_model_or_row_override_is_refused(tmp_path: Path) -> None:
+    """Defect class (F1): same-family approval slips through via a declared-family label in answer files,
+    an unknown model name, or a per-row actor override that contradicts CLI attestation."""
+    def_text = "Жінка стосовно її дітей."
+    def_sha = sources.text_sha256(def_text)
+    readers = _FakeReaders(
+        passages={},
+        forms_by_entry={},
+        dict_articles={
+            "мама": [_sum20_article(1, "МАМА", f"МА́МА, и, ж. 1. {def_text}")],
+            "тато": [_sum20_article(2, "ТАТО", f"ТА́ТО, а, ч. 1. {def_text}")],
+            "дім": [_sum20_article(3, "ДІМ", f"ДІМ, до́му, ч. 1. {def_text}")],
+        },
+    )
+    words_doc = {
+        "rows": [
+            {"card_id": "wc_000000000001", "word": "мама", "entry": 100, "pos": "noun", "kind": "word", "lesson": 1},
+            {"card_id": "wc_000000000002", "word": "тато", "entry": 101, "pos": "noun", "kind": "word", "lesson": 1},
+            {"card_id": "wc_000000000003", "word": "дім", "entry": 102, "pos": "noun", "kind": "word", "lesson": 1},
+        ]
+    }
+    picks_path = tmp_path / "picks.json"
+    review_path = tmp_path / "review.json"
+    out_path = tmp_path / "dec.json"
+
+    # Case 1: hydrogen declares family "gemini" and neon (google) reviews -> MUST be refused as same-family.
+    picks_path.write_text(
+        json.dumps(
+            {
+                "picked_by": {"model": "gemini-4-hydrogen-medium", "family": "gemini", "task": "pick-h"},
+                "rows": [
+                    {"entry": 100, "word": "мама", "sense_id": "s1", "definition_sha256": def_sha, "examples": []},
+                ],
+            },
+            ensure_ascii=False,
+        )
+    )
+    review_path.write_text(
+        json.dumps(
+            {
+                "approved_by": {"model": "gemini-4-neon-high", "family": "google", "task": "rev-n"},
+                "rows": [{"entry": 100, "sense": "approve", "sense_id": "s1", "examples": []}],
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc1, skipped1 = decisions.decide(picks_path, review_path, out_path, readers, words_doc)
+    assert doc1["cards"] == {}
+    assert [s["reason"] for s in skipped1] == ["review_not_independent"]
+
+    # Case 2: CLI attests neon as picker; row 100 claims gpt-6.2-sol -> skipped as picker_model_mismatch;
+    # row 101 omits row picked_by and is approved by Sol -> accepted with neon/google;
+    # row 102 has review override naming claude-opus-5-5 when CLI attests Sol -> skipped as reviewer_model_mismatch.
+    picks_path.write_text(
+        json.dumps(
+            {
+                "picked_by": {"model": "gpt-6.2-sol", "family": "fake", "task": "pick-doc"},
+                "rows": [
+                    {
+                        "entry": 100,
+                        "word": "мама",
+                        "sense_id": "s1",
+                        "definition_sha256": def_sha,
+                        "picked_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "spoof"},
+                        "examples": [],
+                    },
+                    {"entry": 101, "word": "тато", "sense_id": "s1", "definition_sha256": def_sha, "examples": []},
+                    {"entry": 102, "word": "дім", "sense_id": "s1", "definition_sha256": def_sha, "examples": []},
+                ],
+            },
+            ensure_ascii=False,
+        )
+    )
+    review_path.write_text(
+        json.dumps(
+            {
+                "approved_by": {"model": "gpt-6.2-sol", "family": "wrong-label", "task": "rev-doc"},
+                "rows": [
+                    {"entry": 100, "sense": "approve", "sense_id": "s1", "examples": []},
+                    {"entry": 101, "sense": "approve", "sense_id": "s1", "examples": []},
+                    {
+                        "entry": 102,
+                        "sense": "approve",
+                        "sense_id": "s1",
+                        "approved_by": {"model": "claude-opus-5-5", "family": "anthropic", "task": "spoof-rev"},
+                        "examples": [],
+                    },
+                ],
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc2, skipped2 = decisions.decide(
+        picks_path,
+        review_path,
+        out_path,
+        readers,
+        words_doc,
+        picked_by_override={"model": "gemini-4-neon-high", "task": "cli-pick"},
+        approved_by_override={"model": "gpt-6.2-sol", "task": "cli-rev"},
+    )
+    assert set(doc2["cards"]) == {"wc_000000000002"}
+    assert doc2["cards"]["wc_000000000002"]["picked_by"] == {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cli-pick",
+    }
+    assert doc2["cards"]["wc_000000000002"]["approved_by"] == {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cli-rev",
+    }
+    assert {s["reason"] for s in skipped2} == {"picker_model_mismatch", "reviewer_model_mismatch"}
+
+    # Case 3: unknown model refused in CLI override, answer file, and apply_decision.
+    with pytest.raises(sources.Refusal, match="unknown_picker_model"):
+        decisions.decide(
+            picks_path,
+            review_path,
+            out_path,
+            readers,
+            words_doc,
+            picked_by_override={"model": "unknown-llm-9", "task": "t1"},
+        )
+    committed = next(r for r in _committed_records() if r["publication"]["status"] == "ready")
+    rec = copy.deepcopy(committed)
+    sense = rec["senses"][0]
+    for bad_picked in (
+        {"model": "gemini-4-hydrogen-medium", "family": "gemini", "task": "p1"},
+        {"model": "unknown-llm-9", "family": "other", "task": "p1"},
+    ):
+        outcome = decisions.apply_decision(
+            rec,
+            {
+                "entry": rec["identity"]["vesum_entry_ids"][0],
+                "sense_id": sense["sense_id"],
+                "definition_sha256": sources.text_sha256(sense["definition"]),
+                "picked_by": bad_picked,
+                "approved_by": {"model": "gemini-4-neon-high", "family": "google", "task": "r1"},
+                "examples": [],
+            },
+            readers,
+            {rec["headword"]},
+        )
+        assert outcome["sense_approved"] is False
+        assert outcome["reasons"] == ["decision_review_not_independent"]
+
+
+def test_f2_sense_approval_requires_bound_sense_id_or_matching_picks_sha256_and_live_store_digest(
+    tmp_path: Path,
+) -> None:
+    """Defect class (F2): a review approval without sense_id silently binds to a changed picks file,
+    a review naming a different sense_id is accepted, or decide skips re-reading the live store definition."""
+    def1 = "Жінка стосовно її дітей."
+    def2 = "Звертання до матері."
+    sha1 = sources.text_sha256(def1)
+    readers = _FakeReaders(
+        passages={},
+        forms_by_entry={},
+        dict_articles={
+            "мама": [_sum20_article(1, "МАМА", f"МА́МА, и, ж. 1. {def1} 2. {def2}")],
+        },
+    )
+    words_doc = {
+        "rows": [
+            {"card_id": "wc_000000000001", "word": "мама", "entry": 100, "pos": "noun", "kind": "word", "lesson": 1}
+        ]
+    }
+    picks_path = tmp_path / "picks.json"
+    review_path = tmp_path / "review.json"
+    out_path = tmp_path / "dec.json"
+
+    picks_bytes = json.dumps(
+        {
+            "picked_by": {"model": "gemini-4-neon-high", "task": "p1"},
+            "rows": [{"entry": 100, "word": "мама", "sense_id": "s1", "definition_sha256": sha1, "examples": []}],
+        },
+        ensure_ascii=False,
+    ).encode()
+    picks_path.write_bytes(picks_bytes)
+    picks_sha = hashlib.sha256(picks_bytes).hexdigest()
+
+    # 1. Review without sense_id is skipped when --picks-sha256 is not supplied.
+    review_path.write_text(
+        json.dumps(
+            {
+                "approved_by": {"model": "gpt-6.2-sol", "task": "r1"},
+                "rows": [{"entry": 100, "sense": "approve", "examples": []}],
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc_no_sha, sk_no_sha = decisions.decide(picks_path, review_path, out_path, readers, words_doc)
+    assert doc_no_sha["cards"] == {}
+    assert [s["reason"] for s in sk_no_sha] == ["review_sense_id_missing"]
+
+    # 2. Wrong --picks-sha256 raises Refusal.
+    with pytest.raises(sources.Refusal, match="picks_sha256_mismatch"):
+        decisions.decide(picks_path, review_path, out_path, readers, words_doc, picks_sha256="0" * 64)
+
+    # 3. Exact --picks-sha256 allows legacy review rows without sense_id.
+    doc_ok, sk_ok = decisions.decide(picks_path, review_path, out_path, readers, words_doc, picks_sha256=picks_sha)
+    assert set(doc_ok["cards"]) == {"wc_000000000001"}
+    assert sk_ok == []
+
+    # 4. Review naming a different sense_id is skipped even with matching --picks-sha256.
+    review_path.write_text(
+        json.dumps(
+            {
+                "approved_by": {"model": "gpt-6.2-sol", "task": "r1"},
+                "rows": [{"entry": 100, "sense": "approve", "sense_id": "s2", "examples": []}],
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc_mis, sk_mis = decisions.decide(picks_path, review_path, out_path, readers, words_doc, picks_sha256=picks_sha)
+    assert doc_mis["cards"] == {}
+    assert [s["reason"] for s in sk_mis] == ["review_sense_mismatch"]
+
+    # 5. Pick digest that disagrees with live store definition is skipped by decide.
+    picks_path.write_text(
+        json.dumps(
+            {
+                "picked_by": {"model": "gemini-4-neon-high", "task": "p1"},
+                "rows": [
+                    {
+                        "entry": 100,
+                        "word": "мама",
+                        "sense_id": "s1",
+                        "definition_sha256": sources.text_sha256("Застаріле значення."),
+                        "examples": [],
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        )
+    )
+    review_path.write_text(
+        json.dumps(
+            {
+                "approved_by": {"model": "gpt-6.2-sol", "task": "r1"},
+                "rows": [{"entry": 100, "sense": "approve", "sense_id": "s1", "examples": []}],
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc_stale, sk_stale = decisions.decide(picks_path, review_path, out_path, readers, words_doc)
+    assert doc_stale["cards"] == {}
+    assert [s["reason"] for s in sk_stale] == ["definition_digest_mismatch"]
+
+
+def test_f3_cross_reference_target_locator_and_digest_pinned_in_decision_and_verified_at_build(
+    tmp_path: Path,
+) -> None:
+    """Defect class (F3): a cross-reference target definition is shown without a recorded locator/digest
+    in the decision, or a changed target article fails to put the card back on the waiting list."""
+    ref_def = "Те саме, що кав'я́рня."
+    target_def = "Невеликий заклад, де подають каву й чай."
+    target_article = f"КАВ'Я́РНЯ, і, ж. 1. {target_def}"
+    readers = _FakeReaders(
+        passages={},
+        forms_by_entry={},
+        dict_articles={
+            "кафе": [_sum20_article(10, "КАФЕ", f"КАФЕ́, невідм., с. 1. {ref_def}")],
+            "кав'ярня": [_sum20_article(20, "КАВ'ЯРНЯ", target_article)],
+        },
+    )
+    words_doc = {
+        "rows": [
+            {"card_id": "wc_000000000010", "word": "кафе", "entry": 200, "pos": "noun", "kind": "word", "lesson": 1}
+        ]
+    }
+    picks_path = tmp_path / "picks.json"
+    review_path = tmp_path / "review.json"
+    out_path = tmp_path / "dec.json"
+    picks_path.write_text(
+        json.dumps(
+            {
+                "picked_by": {"model": "gemini-4-neon-high", "task": "p1"},
+                "rows": [
+                    {
+                        "entry": 200,
+                        "word": "кафе",
+                        "sense_id": "s1",
+                        "definition_sha256": sources.text_sha256(ref_def),
+                        "examples": [],
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        )
+    )
+    review_path.write_text(
+        json.dumps(
+            {
+                "approved_by": {"model": "gpt-6.2-sol", "task": "r1"},
+                "rows": [{"entry": 200, "sense": "approve", "sense_id": "s1", "examples": []}],
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc, skipped = decisions.decide(picks_path, review_path, out_path, readers, words_doc)
+    assert skipped == []
+    card_dec = doc["cards"]["wc_000000000010"]
+    assert card_dec["cross_reference"]["source"] == "sum20_articles"
+    assert card_dec["cross_reference"]["id"] == 20
+    assert card_dec["cross_reference"]["sense_number"] == 1
+    assert card_dec["cross_reference"]["locator"].startswith("sum20_articles:20 [")
+    assert card_dec["cross_reference"]["definition_sha256"] == sources.text_sha256(target_def)
+
+    # At build time, apply_decision accepts the matching target, rejects an unbound decision, and rejects a changed target.
+    base_rec = copy.deepcopy(next(r for r in _committed_records() if r["publication"]["status"] == "ready"))
+    base_rec["card_id"] = "wc_000000000010"
+    base_rec["headword"] = "кафе"
+    base_rec["grammar"]["pos"] = "noun"
+    base_rec["identity"]["vesum_entry_ids"] = [200]
+    base_rec["senses"] = [{"sense_id": "s1", "number": 1, "definition": ref_def}]
+
+    rec_ok = copy.deepcopy(base_rec)
+    build.resolve_cross_references(rec_ok, readers)
+    out_ok = decisions.apply_decision(rec_ok, card_dec, readers, {"кафе"})
+    assert out_ok["sense_approved"] is True
+
+    # Missing cross_reference in decision -> waiting (`decision_cross_reference_unbound`).
+    rec_unbound = copy.deepcopy(base_rec)
+    build.resolve_cross_references(rec_unbound, readers)
+    dec_no_ref = {k: v for k, v in card_dec.items() if k != "cross_reference"}
+    out_unbound = decisions.apply_decision(rec_unbound, dec_no_ref, readers, {"кафе"})
+    assert out_unbound["sense_approved"] is False
+    assert out_unbound["reasons"] == ["decision_cross_reference_unbound"]
+
+    # Changed target article -> waiting (`decision_cross_reference_changed`).
+    changed_readers = _FakeReaders(
+        passages={},
+        forms_by_entry={},
+        dict_articles={
+            "кав'ярня": [_sum20_article(20, "КАВ'ЯРНЯ", "КАВ'Я́РНЯ, і, ж. 1. Інше тлумачення кав'ярні.")],
+        },
+    )
+    rec_changed = copy.deepcopy(base_rec)
+    build.resolve_cross_references(rec_changed, changed_readers)
+    out_changed = decisions.apply_decision(rec_changed, card_dec, changed_readers, {"кафе"})
+    assert out_changed["sense_approved"] is False
+    assert out_changed["reasons"] == ["decision_cross_reference_changed"]
+
+
+def test_f4_reason_text_maps_every_emitted_admit_and_decision_code_to_ukrainian() -> None:
+    """Defect class (F4): unmapped example/decision/compiler reason codes leak as raw English IDs
+    outside the closed Перевірка block."""
+    admit_codes = (
+        "admission_passage_changed",
+        "admission_passage_missing",
+        "admission_passage_table_unsupported",
+        "admission_review_missing",
+        "admission_review_not_independent",
+        "admission_review_rejected",
+        "admission_review_reopened",
+        "admission_sense_missing",
+        "admission_text_not_verbatim",
+        "dictionary_anonymous_source",
+        "dictionary_archaic_or_dialect",
+        "dictionary_author_missing",
+        "dictionary_excluded_marker",
+        "dictionary_russian_or_soviet_author",
+        "dictionary_russian_translation",
+        "dictionary_verse_line_break",
+        "example_in_excluded_scope:error_correction",
+        "example_outside_corpus",
+        "literature_example_requires_readable_first",
+        "pupil_prompt",
+        "sentence_fragment",
+        "sentence_incomplete",
+        "sentence_mixed_or_gapped",
+        "sentence_not_a1_readable",
+        "sentence_not_standard_ukrainian",
+        "sentence_too_long",
+        "sentence_too_short",
+        "sentence_unknown_vesum_word",
+        "sentence_without_lexeme_form",
+    )
+    decision_and_build_codes = (
+        "decision_cross_reference_changed",
+        "decision_cross_reference_unbound",
+        "decision_definition_digest_mismatch",
+        "decision_duplicate_card",
+        "decision_entry_mismatch",
+        "decision_example_digest_mismatch",
+        "decision_passage_changed",
+        "decision_passage_malformed",
+        "decision_passage_missing",
+        "decision_review_not_independent",
+        "decision_sense_missing",
+        "example_admission_failed",
+        "example_card_not_ready",
+        "example_unavailable",
+        "held:aspect_pair_unreviewed",
+        "held:redirect_chain",
+        "held:redirect_dictionary_entry_missing",
+        "held:redirect_dictionary_homonym_unbound",
+        "held:redirect_dictionary_partition_unresolved",
+        "held:redirect_dictionary_pos_mismatch",
+        "sense_not_chosen",
+        "sense_reference_missing",
+        "refusal:synthetic_refusal",
+        "error:RuntimeError:boom",
+    )
+    all_codes = [
+        *(c if c.startswith("example_") else f"example_{c}" for c in admit_codes),
+        *decision_and_build_codes,
+    ]
+    for code in all_codes:
+        text = preview.reason_text(code)
+        assert text != code, f"Code fell through unmapped: {code}"
+        assert code.split(":")[0] not in text, f"Raw code leaked: {code} -> {text}"
+        assert any("а" <= ch.lower() <= "я" or ch.lower() in "іїєґ" for ch in text), (code, text)
+
+    # Even an unknown future code falls back to plain Ukrainian, never the raw English code.
+    unknown_text = preview.reason_text("brand_new_unmapped_reason")
+    assert unknown_text != "brand_new_unmapped_reason"
+    assert "brand_new" not in unknown_text
+
+    # Unmapped cell reasons also fall back to Ukrainian in render_cell.
+    cell_html = preview.render_cell(
+        {"form_state": "unresolved:future_cell_reason", "obligation": "required", "forms": []}
+    )
+    assert "future_cell_reason" not in cell_html
+    assert "потребує перевірки" in cell_html
+
+
+def test_f6_build_isolates_post_compile_cross_ref_and_decision_exceptions(tmp_path: Path) -> None:
+    """Defect class (F6): an unexpected exception in entry_forms, resolve_cross_references, or
+    apply_decision after compile stops the entire build instead of isolating that word."""
+    committed = [r for r in _committed_records() if r["publication"]["status"] == "ready"]
+    rec_boom = copy.deepcopy(committed[0])
+    rec_ok = copy.deepcopy(committed[1])
+
+    words_path = tmp_path / "words.json"
+    words_path.write_text(
+        json.dumps(
+            {
+                "schema": "a1-v9-words.v1",
+                "rows": [
+                    {
+                        "card_id": rec_boom["card_id"],
+                        "word": rec_boom["headword"],
+                        "pos": rec_boom["grammar"]["pos"],
+                        "entry": rec_boom["identity"]["vesum_entry_ids"][0],
+                        "kind": "word",
+                        "lesson": 1,
+                        "word_id": rec_boom["word_id"],
+                        "reason": None,
+                    },
+                    {
+                        "card_id": rec_ok["card_id"],
+                        "word": rec_ok["headword"],
+                        "pos": rec_ok["grammar"]["pos"],
+                        "entry": rec_ok["identity"]["vesum_entry_ids"][0],
+                        "kind": "word",
+                        "lesson": 1,
+                        "word_id": rec_ok["word_id"],
+                        "reason": None,
+                    },
+                ],
+            },
+            ensure_ascii=False,
+        )
+    )
+
+    class _ExplodingPostCompileReaders(_FakeReaders):
+        def entry_forms(self, entry_id: int) -> list[dict[str, Any]]:
+            if entry_id == rec_boom["identity"]["vesum_entry_ids"][0]:
+                raise RuntimeError("post_compile_boom")
+            return []
+
+    records_by_id = {rec_boom["card_id"]: rec_boom, rec_ok["card_id"]: rec_ok}
+
+    def fake_compile(selection: dict[str, Any], *_args: Any) -> dict[str, Any]:
+        return copy.deepcopy(records_by_id[selection["card_id"]])
+
+    out_dir = tmp_path / "out"
+    summary = build.build_course(
+        tmp_path,
+        _ExplodingPostCompileReaders({}, {}),
+        out_dir,
+        words_path=words_path,
+        decisions_dir=tmp_path / "no_decisions",
+        compile_fn=fake_compile,
+    )
+    assert summary["total"] == 2
+    assert summary["compiled"] == 1
+    assert summary["waiting"] == 2
+    waiting_out = {
+        row["card_id"]: row
+        for row in (json.loads(line) for line in (out_dir / "waiting.jsonl").read_text().split("\n") if line)
+    }
+    assert waiting_out[rec_boom["card_id"]]["status"] == "error"
+    assert waiting_out[rec_boom["card_id"]]["reasons"] == ["error:RuntimeError:post_compile_boom"]
+    assert rec_ok["card_id"] in waiting_out
+
+
+def test_examples_admit_f1_ignores_declared_family_and_refuses_unknown_contributor() -> None:
+    """Defect class (F1 in examples.admit): declared contributor family bypasses same-family refusal
+    for gemini-4-hydrogen-medium or allows an unknown contributor model."""
+    chunk = "Ранок.\n\nМама готує сніданок.\n"
+    sent = "Мама готує сніданок."
+    start = chunk.index(sent)
+    sense = {"sense_id": "s1", "definition": "Жінка стосовно її дітей."}
+    passage = {
+        "table": "textbooks",
+        "id": 10,
+        "chunk_id": "tb_10",
+        "source_file": "1-klas-test",
+        "chunk_sha256": sources.text_sha256(chunk),
+        "span": [start, start + len(sent)],
+    }
+
+    class _MinReaders:
+        def __init__(self) -> None:
+            self.sources = self
+
+        def execute(self, sql: str, params: tuple[Any, ...]) -> Any:
+            class _C:
+                def fetchone(self_inner) -> tuple[Any, ...]:
+                    return (10, "tb_10", "1-klas-test", "1", "Буквар", "", "Автор", chunk)
+
+            return _C()
+
+        def analyses(self, word: str) -> list[dict[str, str]]:
+            return [{"lemma": word, "tags": "noun:inanim:m:v_naz"}]
+
+        def puls_level(self, lemma: str) -> str:
+            return "A1"
+
+    link = "1" * 64
+    val_sha = examples.review_value("wc_000000000001", sent, passage, sense, link)
+    for bad_contrib, rev_model in (
+        ({"model": "gemini-4-hydrogen-medium", "family": "gemini"}, "gemini-4-neon-high"),
+        ({"model": "unknown-model", "family": "other"}, "gpt-6.2-sol"),
+    ):
+        res = examples.admit(
+            _MinReaders(),
+            {
+                "text": sent,
+                "passage": passage,
+                "sense_id": "s1",
+                "contributor": bad_contrib,
+                "review": {
+                    "id": "rev-1",
+                    "reviewer_model": rev_model,
+                    "verdict": "APPROVE",
+                    "value_sha256": val_sha,
+                    "pinned_head": "a" * 40,
+                    "recorded_at": "",
+                },
+            },
+            "wc_000000000001",
+            [sense],
+            {"мама"},
+            link,
+        )
+        assert res["state"] == "pending_admission"
+        assert res["reason"] == "admission_review_not_independent"

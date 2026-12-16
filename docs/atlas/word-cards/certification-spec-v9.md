@@ -148,7 +148,7 @@ these hold on every compile:
    named Ukrainian-language author (work title recorded when printed, not required). Excluded: text after
    `//` or `||` in the sense, idioms after `◇`, `Образно.`, `У порівн.`, ellipses `..`, editorial `[...]`,
    verse line breaks, archaic, dialectal or Sovietized wording, Latin lookalikes, СУМ-11, Russian-language
-   authors, translations from Russian (`пер. з тв. ...`), and anonymous sources (`з газ.`, `з навч. літ.`,
+   authors, any attribution carrying a translator's credit (`пер.`, `перекл.`, `переклад`), and anonymous sources (`з газ.`, `з навч. літ.`,
    `з наук. літ.`, `із журн.`, `з усн. мови`, `прислів'я`). Modern literary passages from `literary_texts`
    are admitted when `language_period='modern'`, `genre IN ('prose', 'fable')`, author and work are named,
    and spelling is modern standard Ukrainian.
@@ -207,17 +207,23 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
   are minted once and preserved on rerun.
 - **Decisions (`registry/atlas/a1-v9/decisions/*.json`, schema `a1-v9-decisions.v1`):**
   `python -m scripts.atlas.a1_v9 decide --picks P --review R --out registry/atlas/a1-v9/decisions/NAME.json`
-  keeps only cross-family approved rows and examples, re-reads every approved example substring from the
-  store and records `picks_sha256`, `review_sha256`, `chunk_sha256` and `value_sha256`. Failing rows or
-  examples are printed with their reason and omitted without stopping the batch.
+  keeps only cross-family approved rows and examples (deriving family solely from the closed
+  model-to-family map, refusing unknown models, ignoring declared `family` labels, and letting CLI
+  attestation win over row identity), re-reads each chosen sense definition and approved example
+  substring from the store, verifies the review's `sense_id` (allowing missing `sense_id` on 2026-12-16
+  answers only when `--picks-sha256` matches the picks file), pins any resolved cross-reference target's
+  locator and digest, and records `picks_sha256`, `review_sha256`, `chunk_sha256` and `value_sha256`.
+  Failing rows or examples are printed with their reason and omitted without stopping the batch.
 - **Isolated build (`python -m scripts.atlas.a1_v9 build --out DIR`):** compiles each row of `words.json`
   on its own (`--lessons 1-8` and `--word X` filter the run). A `Refusal`, hold, blocker or exception
-  affects that word alone. Approved decisions fill `views.a1.sense_id` and pass examples through
-  `examples.admit`; stale digests are ignored and recorded as waiting reasons. Verified decisions naming
+  during compile, cross-reference resolution or decision application affects that word alone. Approved
+  decisions fill `views.a1.sense_id` and pass examples through `examples.admit`; stale definition,
+  cross-reference target, or passage digests are ignored and recorded as waiting reasons. Verified decisions naming
   explicit VESUM entries for `several_dictionary_entries` words (e.g. `коли` 170386 `adv` and 170387
   `conj`) expand into separate deterministic cards at build time. Cross-reference senses («Те саме, що …»,
   «Присл. до …») resolve their target article definition once and show it underneath with its source; a
-  lesson sense whose reference target cannot be found keeps the card waiting (`sense_reference_missing`).
+  lesson sense whose reference target is missing, unbound or changed keeps the card waiting
+  (`sense_reference_missing`, `decision_cross_reference_unbound`, `decision_cross_reference_changed`).
   A card is **finished** only when `publication.status == "ready"`, a cross-family approved sense is
   verified (and resolved if it is a cross-reference), and at least one example is admitted. Outputs (not
   committed to Git): `cards.jsonl`, `waiting.jsonl`, `summary.json` and the self-contained offline

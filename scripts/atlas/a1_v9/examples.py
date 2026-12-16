@@ -69,6 +69,15 @@ SOURCE_LABELS = {
 }
 MIN_WORDS = 3
 MAX_WORDS = 10
+# Closed model-to-family map for A1 v9 pickers and Ukrainian-language reviewers (rules core P2).
+MODEL_FAMILIES = {
+    "gemini-4-neon-high": "google",
+    "gemini-4-hydrogen-medium": "google",
+    "gpt-6.2-sol": "openai",
+    "gpt-6.3-astra": "openai",
+    "claude-opus-5-5": "anthropic",
+    "claude-sonnet-5-5": "anthropic",
+}
 # Ukrainian-language review seats outside the contributor's family (rules core P2).
 UKRAINIAN_REVIEWERS = {"gpt-6.2-sol": "openai", "gemini-4-neon-high": "google", "claude-opus-5-5": "anthropic"}
 FUNCTION_POS = frozenset({"prep", "conj", "part", "intj"})
@@ -476,7 +485,11 @@ DICT_REGISTER_EXCLUDE = re.compile(
     re.IGNORECASE,
 )
 DICT_ATTRIBUTION = re.compile(r"\s*\(([^()]{1,120})\)")
-DICT_RUSSIAN_TRANSLATION = re.compile(r"пер(?:екл)?\.\s*з\s*(?:тв\.|рос\.)|\bз\s+рос\.", re.IGNORECASE)
+DICT_RUSSIAN_TRANSLATION = re.compile(
+    r"(?<![А-ЯІЇЄҐа-яіїєґ])(?:пер(?:екл)?\.|переклад(?:ач\w*)?(?![А-ЯІЇЄҐа-яіїєґ]))"
+    r"|(?<![А-ЯІЇЄҐа-яіїєґ])з\s+рос\.",
+    re.IGNORECASE,
+)
 DICT_ANONYMOUS_SOURCE = re.compile(
     r"^(?:і?з\s+(?:газ\.|навч\.\s*літ\.|наук\.\s*літ\.|журн\.|усн\.\s*мови|нар\.|фольк|інтернет|словн\.|розм\.|підруч|літоп)"
     r"|прислів'я|приказк|нар\.\s*(?:тв\.|пісн|казк)|укр\.\s*нар\.|фольк\.|пор\.|див\.)",
@@ -484,9 +497,19 @@ DICT_ANONYMOUS_SOURCE = re.compile(
 )
 RUSSIAN_OR_SOVIET_AUTHOR = re.compile(
     r"(?<![А-ЯІЇЄҐа-яіїєґ])(?:"
-    r"пушкін|толстой|горьк\w*|чехов|лермонтов|тургенєв|достоєвськ|маяковськ|некрасов|крилов"
-    r"|шолохов|бєлінськ|чернишевськ|добролюбов|герцен|салтиков|гончаров|фадєєв|твардовськ"
-    r"|симонов|блок|єсенін|паустовськ|лен[іi]н|стал[іi]н|маркс|енгельс|кпрс|рад\.\s*україна|комуніст\s+україни"
+    r"пушкін[а-яіїєґ]{0,3}|толст(?:ой|ого|ому|им|ім)|горьк[а-яіїєґ]{1,4}|чехов[а-яіїєґ]{0,3}"
+    r"|лермонтов[а-яіїєґ]{0,3}|тургенєв[а-яіїєґ]{0,3}|достоєвськ[а-яіїєґ]{1,3}|маяковськ[а-яіїєґ]{1,3}"
+    r"|некрасов[а-яіїєґ]{0,3}|крилов[а-яіїєґ]{0,3}|шолохов[а-яіїєґ]{0,3}|бєлінськ[а-яіїєґ]{1,3}"
+    r"|чернишевськ[а-яіїєґ]{1,3}|добролюбов[а-яіїєґ]{0,3}|герцен[а-яіїєґ]{0,3}|салтиков[а-яіїєґ]{0,3}"
+    r"|гончаров[а-яіїєґ]{0,3}|фадєєв[а-яіїєґ]{0,3}|твардовськ[а-яіїєґ]{1,3}"
+    r"|к\.\s*симонов[а-яіїєґ]{0,3}|(?<!м\.\s)симонов[а-яіїєґ]{0,3}|блок(?:а|у|ом|ові)?|єсенін[а-яіїєґ]{0,3}"
+    r"|паустовськ[а-яіїєґ]{1,3}|гогол[ьяеюі][а-яіїєґ]{0,2}|(?:[мо]\.\s*)?островськ[а-яіїєґ]{1,3}"
+    r"|фурманов[а-яіїєґ]{0,3}|лихоносов[а-яіїєґ]{0,3}|драбкін[а-яіїєґ]{1,3}|богучаров[а-яіїєґ]{0,3}"
+    r"|в\.\s*добровольськ[а-яіїєґ]{1,3}|воскобойников[а-яіїєґ]{0,3}|с\.\s*іванов(?:а|у|ом|ові|и)?"
+    r"|(?:б\.\s*)?камов[а-яіїєґ]{0,3}|м\.\s*колесников[а-яіїєґ]{0,3}|стаднюк[а-яіїєґ]{0,3}"
+    r"|в\.\s*попов(?:а|у|ом|ові|и)?|панфьоров[а-яіїєґ]{0,3}"
+    r"|лен[іi]н[а-яіїєґ]{0,3}|стал[іi]н[а-яіїєґ]{0,3}|маркс[а-яіїєґ]{0,3}|енгельс[а-яіїєґ]{0,3}"
+    r"|кпрс|рад\.\s*україн[аиіуою]|комуніст\s+україни"
     r")(?![А-ЯІЇЄҐа-яіїєґ])",
     re.IGNORECASE,
 )
@@ -1067,7 +1090,10 @@ def admit(
     value = review_value(card_id, text, passage, sense, link)
     review = admission.get("review") or {}
     contributor = admission.get("contributor") or {}
-    contributor_family = UKRAINIAN_REVIEWERS.get(contributor.get("model", ""), contributor.get("family"))
+    contributor_model = str(contributor.get("model") or "").strip()
+    contributor_family = MODEL_FAMILIES.get(contributor_model)
+    reviewer_model = str(review.get("reviewer_model") or "").strip()
+    reviewer_family = UKRAINIAN_REVIEWERS.get(reviewer_model)
     if review.get("id") and review.get("verdict") in ("REQUEST_CHANGES", "BLOCKED"):
         # A recorded rejection keeps the pick in the audit with the reviewer's finding.
         return {**pending("admission_review_rejected"), "finding": review.get("finding")}
@@ -1079,10 +1105,7 @@ def admit(
     if not review.get("id") or review.get("verdict") != "APPROVE" or not (has_head or has_review_sha):
         # An approval counts only with its task id and either a Git head or the answer file SHA-256.
         return pending("admission_review_missing")
-    if not contributor_family or UKRAINIAN_REVIEWERS.get(review.get("reviewer_model", "")) in (
-        None,
-        contributor_family,
-    ):
+    if not contributor_family or reviewer_family is None or reviewer_family == contributor_family:
         return pending("admission_review_not_independent")
     if review.get("value_sha256") != value:
         # A rewrite after review reopens the decision (design §6.A.5).

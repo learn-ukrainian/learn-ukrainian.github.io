@@ -1144,3 +1144,57 @@ def test_fault3_fault4_fault5_and_truncated_dictionary_quote() -> None:
     res_cut = examples.admit(readers_dict, _approved_pick(cut_quote, passage_dict), CARD_ID, [SENSE], {"тепер"}, LINK)
     assert res_cut["state"] == "pending_admission", res_cut
     assert res_cut["reason"] == "sentence_fragment"
+
+
+def test_f5_broad_translator_credits_and_store_russian_authors_refused_without_blocking_ukrainian() -> None:
+    """Defect class (F5): dictionary quotations carrying translator credits (пер., перекл., Переклад)
+    or Russian-language authors found in СУМ-20/ВТС slip past the filter, or Ukrainian homonymous
+    surnames are falsely blocked."""
+    quote = "Чиста вода тече в річці"
+    for attr, expected in (
+        ("Гоголь, Тарас Бульба, пер.", "dictionary_russian_translation"),
+        ("Пер. О. Кундзіча", "dictionary_russian_translation"),
+        ("Переклад М. Лукаша", "dictionary_russian_translation"),
+        ("Біблія. Пер. І. Огієнка", "dictionary_russian_translation"),
+        ("перекл. І. Франка", "dictionary_russian_translation"),
+        ("М. Островський", "dictionary_russian_or_soviet_author"),
+        ("Фурманов, Чапаєв", "dictionary_russian_or_soviet_author"),
+        ("Ф. Достоєвський", "dictionary_russian_or_soviet_author"),
+        ("В. Лихоносов", "dictionary_russian_or_soviet_author"),
+        ("Є. Драбкіна", "dictionary_russian_or_soviet_author"),
+        ("М. Богучаров", "dictionary_russian_or_soviet_author"),
+        ("В. Добровольський", "dictionary_russian_or_soviet_author"),
+        ("В. Воскобойников", "dictionary_russian_or_soviet_author"),
+        ("С. Іванов", "dictionary_russian_or_soviet_author"),
+        ("Б. Камов", "dictionary_russian_or_soviet_author"),
+        ("М. Колесников", "dictionary_russian_or_soviet_author"),
+        ("І. Стаднюк", "dictionary_russian_or_soviet_author"),
+        ("В. Попов", "dictionary_russian_or_soviet_author"),
+        ("Ф. Панфьоров", "dictionary_russian_or_soviet_author"),
+    ):
+        article = f"ВОДА́, и́, ж. 1. Рідина. {quote} ({attr})."
+        start = article.index(quote)
+        readers = _FakeReaders(rows={("sum20_articles", 55): (55, "вода", article, "")})
+        passage = {
+            "table": "sum20_articles",
+            "id": 55,
+            "chunk_sha256": examples.text_sha256(article),
+            "span": [start, start + len(quote)],
+        }
+        res = examples.admit(readers, _approved_pick(quote, passage), CARD_ID, [SENSE], {"вода"}, LINK)
+        assert res["state"] == "pending_admission", (attr, res)
+        assert res["reason"] == expected, (attr, res)
+
+    # Ukrainian authors with similar surnames stay admitted.
+    for uk_author in ("С. Добровольський", "В. Іванович", "П. Колесник", "О. Гончар"):
+        article = f"ВОДА́, и́, ж. 1. Рідина. {quote} ({uk_author})."
+        start = article.index(quote)
+        readers = _FakeReaders(rows={("sum20_articles", 56): (56, "вода", article, "")})
+        passage = {
+            "table": "sum20_articles",
+            "id": 56,
+            "chunk_sha256": examples.text_sha256(article),
+            "span": [start, start + len(quote)],
+        }
+        res = examples.admit(readers, _approved_pick(quote, passage), CARD_ID, [SENSE], {"вода"}, LINK)
+        assert res["state"] == "admitted", (uk_author, res)
