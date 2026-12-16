@@ -190,7 +190,7 @@ Detail for Section 2 of `plans/a1-plan-v4.md` (State Standard 2024, A1: §§1.3�
   *Allowed help:* Instructions in English and the cards. For the field `Мо́ва` only, a strip with `украї́нська`, `англі́йська`. Record any other phrase the learner is given as help. Retry the conversation with a new card and the ULP 1-37 questions. Finish with a short "I can" list.
 - **Comes back from / comes back in:** From spelling a name (L8), numbers 0–10 (L7), greetings (L6) and all of L9–13. Returns in L22 and L62 (family), L45 (addresses) and L65 (first contact and the form).
 - **Existing recordings:** 14-A1 to 14-E9. 14-C4 is the surname `Тарасю́к`.
-  *Single words:* `До́брий ве́чір.` 14-w01, `До поба́чення.` 14-w02, `мій но́мер телефо́ну` 14-w03, `Як пи́шеться ва́ше ім'я́?` 14-w04, `Ва́ше прі́звище, ім'я́ і но́мер телефо́ну, будь ла́ска.` 14-w05.
+  *Single words:* `До́брий ве́чір.` 14-w01, `До поба́чення.` 14-w02, `мій но́мер телефо́ну` 14-w03, `Як пи́шеться ва́ше ім'я́?` 14-w04.
   *No recording found:* `націона́льність`.
   **Cut with care:** near the end of ULP 1-37 the guest lists her languages and names Russian. Never use that answer or the explanation of it. In FMU 1-14 use only the two questions and the surname: the phone number there is said in groups of digits, which the learner cannot yet follow.
 - **Load / scope note:** Nationality and languages are on the form, so the conversation stays short. Age (L19), jobs (L16), street addresses (L45) and calling people by name (L52) stay out.
