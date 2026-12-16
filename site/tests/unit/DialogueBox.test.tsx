@@ -1,11 +1,15 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { evaluate } from '@mdx-js/mdx';
 import * as runtime from 'react/jsx-runtime';
 import DialogueBox from '@site/src/components/DialogueBox';
-import { resetPageClipPlayerForTest } from '@site/src/lib/audio/clip-playback';
+import {
+  createClipPlaybackController,
+  resetPageClipPlayerForTest,
+  type ClipMediaElement,
+} from '@site/src/lib/audio/clip-playback';
 
 const exchanges = [
   { speaker: 'First', text: 'Dialogue first' },
@@ -274,5 +278,88 @@ describe('DialogueBox line and sequential audio playback', () => {
     audio.currentTime = 117.75;
     fireEvent.timeUpdate(audio);
     expect(playAllBtn).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('defect class: dialogue_same_episode_async_pause_breaks_stop keeps Play dialogue and line Stop working across same-episode switches (AC-01)', async () => {
+    const user = userEvent.setup();
+    const listeners = new Map<string, Set<EventListener>>();
+    const emit = (type: string) => {
+      for (const fn of [...(listeners.get(type) ?? [])]) fn(new Event(type));
+    };
+    let playCount = 0;
+    const fakeMedia: ClipMediaElement = {
+      src: '',
+      preload: 'none',
+      currentTime: 0,
+      paused: true,
+      seeking: false,
+      readyState: 4,
+      playbackRate: 1,
+      getAttribute(name: string) {
+        return name === 'src' ? this.src || null : null;
+      },
+      play() {
+        playCount += 1;
+        this.paused = false;
+        queueMicrotask(() => emit('play'));
+        return Promise.resolve();
+      },
+      pause() {
+        this.paused = true;
+        queueMicrotask(() => emit('pause'));
+      },
+      addEventListener(type, fn) {
+        if (!listeners.has(type)) listeners.set(type, new Set());
+        listeners.get(type)!.add(fn);
+      },
+      removeEventListener(type, fn) {
+        listeners.get(type)?.delete(fn);
+      },
+    };
+    resetPageClipPlayerForTest(
+      createClipPlaybackController({ createMediaElement: () => fakeMedia }),
+    );
+
+    render(<DialogueBox exchanges={clippedExchanges} isUkrainian={false} />);
+
+    // 1. Mid-play line 1 -> line 2 switch within one episode, then Stop on line 2.
+    const line1Btn = screen.getByRole('button', {
+      name: 'Play line 1: Оксана — Добрий день! Вам допомогти?',
+    });
+    const line2Btn = screen.getByRole('button', {
+      name: 'Play line 2: Тарас — А у вас є такі джинси, але сірі?',
+    });
+    await user.click(line1Btn);
+    await user.click(line2Btn);
+    expect(line2Btn).toHaveAttribute('aria-pressed', 'true');
+    const playsBeforeLineStop = playCount;
+    await user.click(line2Btn);
+    expect(fakeMedia.paused).toBe(true);
+    expect(line2Btn).toHaveAttribute('aria-pressed', 'false');
+    expect(playCount).toBe(playsBeforeLineStop);
+
+    // 2. Play dialogue auto-advances from line 1 to line 2 on the same episode;
+    //    the header Stop dialogue button stays pressed and stops playback on click.
+    const playAllBtn = screen.getByRole('button', { name: 'Play dialogue' });
+    await user.click(playAllBtn);
+    act(() => {
+      fakeMedia.currentTime = 102.43;
+      emit('loadedmetadata');
+      emit('playing');
+      fakeMedia.currentTime = 104.35;
+      emit('timeupdate');
+    });
+
+    await waitFor(() => {
+      expect(playAllBtn).toHaveAttribute('aria-pressed', 'true');
+      expect(playAllBtn).toHaveAccessibleName('Stop dialogue');
+      expect(line2Btn).toHaveAttribute('aria-pressed', 'true');
+    });
+
+    const playsBeforeDialogueStop = playCount;
+    await user.click(playAllBtn);
+    expect(fakeMedia.paused).toBe(true);
+    expect(playAllBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(playCount).toBe(playsBeforeDialogueStop);
   });
 });

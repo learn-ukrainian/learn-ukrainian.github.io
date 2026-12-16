@@ -318,7 +318,7 @@ describe('createClipPlaybackController', () => {
     expect(Math.abs(fakeAudio.currentTime - 88.54)).toBeLessThanOrEqual(0.02);
   });
 
-  test('defect class: clip_playback_pause_resume_and_replay supports pause, resume, stop, and replay', () => {
+  test('defect class: clip_playback_stop_and_replay stops mid-clip, rewinds to start, and replays cleanly to end (AC-01)', () => {
     const fakeAudio = new FakeMediaElement();
     const controller = createClipPlaybackController({
       createMediaElement: () => fakeAudio,
@@ -344,21 +344,15 @@ describe('createClipPlaybackController', () => {
     fakeAudio.advanceWhilePlaying(300, 5);
     expect(fakeAudio.currentTime).toBeCloseTo(5.3, 2);
 
-    // Pause mid-clip; advancing time while paused must not end the clip.
-    controller.pause(playRes.token);
+    // Stop mid-clip; advancing time while stopped must not trigger ended.
+    controller.stop(playRes.token);
     expect(fakeAudio.paused).toBe(true);
+    expect(fakeAudio.currentTime).toBe(5.0);
+    expect(states).toEqual(['playing', 'idle']);
     vi.advanceTimersByTime(1500);
     expect(endedCount).toBe(0);
 
-    // Resume and finish at 6.0s.
-    expect(controller.resume(playRes.token)).toBe(true);
-    expect(fakeAudio.paused).toBe(false);
-    fakeAudio.advanceWhilePlaying(800, 5);
-    expect(fakeAudio.paused).toBe(true);
-    expect(endedCount).toBe(1);
-    expect(Math.abs(fakeAudio.currentTime - 6.0)).toBeLessThanOrEqual(0.02);
-
-    // Replay the same clip from start (5.0s -> 6.0s).
+    // Replay the same clip from start (5.0s -> 6.0s) and let it stop automatically at 6.0s.
     controller.play(
       { url: '/audio/a1/clip.mp3', start: 5.0, end: 6.0 },
       {
@@ -372,8 +366,78 @@ describe('createClipPlaybackController', () => {
     fakeAudio.emit('playing');
     fakeAudio.advanceWhilePlaying(1100, 5);
     expect(fakeAudio.paused).toBe(true);
-    expect(endedCount).toBe(2);
+    expect(endedCount).toBe(1);
     expect(Math.abs(fakeAudio.currentTime - 6.0)).toBeLessThanOrEqual(0.02);
+  });
+
+  test('defect class: clip_playback_async_pause_event_breaks_same_episode_switch_and_stop ignores stale queued pause and clears external pause (AC-01)', () => {
+    // Model real HTML5 media event queueing: pause() and play() enqueue events
+    // asynchronously rather than dispatching synchronously.
+    class AsyncEventFakeMedia extends FakeMediaElement {
+      override play(): Promise<void> {
+        const res = super.play();
+        setTimeout(() => this.emit('play'), 0);
+        return res;
+      }
+
+      override pause(): void {
+        super.pause();
+        setTimeout(() => this.emit('pause'), 0);
+      }
+    }
+
+    const fakeAudio = new AsyncEventFakeMedia();
+    const controller = createClipPlaybackController({
+      createMediaElement: () => fakeAudio,
+      requestFrame: (cb) => Number(setTimeout(cb, 16)),
+      cancelFrame: (id) => clearTimeout(id),
+    });
+
+    const episodeUrl =
+      'https://www.buzzsprout.com/1370695/episodes/7427965-fmu-1-35.mp3';
+
+    const statesA: string[] = [];
+    controller.play(
+      { url: episodeUrl, start: 10.0, end: 14.0 },
+      { onStateChange: (s) => statesA.push(s) },
+    );
+    fakeAudio.loadMetadata(10.0);
+    vi.advanceTimersByTime(0); // flush clip A's queued 'play'
+    fakeAudio.advanceWhilePlaying(500, 10);
+
+    // Switch mid-play to clip B on the SAME episode URL.
+    // stop() inside play() queues a 'pause' task that runs after clip B is installed.
+    const statesB: string[] = [];
+    const resB = controller.play(
+      { url: episodeUrl, start: 30.0, end: 34.0 },
+      { onStateChange: (s) => statesB.push(s) },
+    );
+    expect(resB.ok).toBe(true);
+    if (!resB.ok) return;
+
+    // Flush the stale queued 'pause' from clip A and clip B's queued 'play'.
+    vi.advanceTimersByTime(0);
+    expect(statesB).toEqual(['playing']);
+    expect(controller.getActiveToken()).toBe(resB.token);
+    expect(fakeAudio.paused).toBe(false);
+
+    // Stopping clip B must pause the element and clear the active token.
+    controller.stop(resB.token);
+    expect(fakeAudio.paused).toBe(true);
+    expect(controller.getActiveToken()).toBeNull();
+    expect(statesB).toEqual(['playing', 'idle']);
+
+    // External OS/browser pause ends the session cleanly so no orphaned handle stays active.
+    const statesC: string[] = [];
+    controller.play(
+      { url: episodeUrl, start: 30.0, end: 34.0 },
+      { onStateChange: (s) => statesC.push(s) },
+    );
+    vi.advanceTimersByTime(0);
+    fakeAudio.pause(); // external pause (not via controller.stop)
+    vi.advanceTimersByTime(0);
+    expect(statesC).toEqual(['playing', 'idle']);
+    expect(controller.getActiveToken()).toBeNull();
   });
 
   test('defect class: clip_playback_whole_file_unchanged keeps whole-file playback untouched without start/end (AC-01)', () => {

@@ -89,8 +89,6 @@ export interface ClipPlaybackControllerOptions {
 
 export interface ClipPlaybackController {
   play(request: ClipPlaybackRequest, callbacks: ClipPlaybackCallbacks): ClipPlayResult;
-  pause(token?: number): void;
-  resume(token: number): boolean;
   stop(token?: number): void;
   getActiveToken(): number | null;
   getAudioElement(): ClipMediaElement | null;
@@ -205,7 +203,6 @@ interface ActiveSession {
   callbacks: ClipPlaybackCallbacks;
   awaitingInitialSeek: boolean;
   reseekAttempts: number;
-  paused: boolean;
 }
 
 function createDefaultAudioElement(): ClipMediaElement {
@@ -308,7 +305,6 @@ export function createClipPlaybackController(
       active !== session ||
       !audio ||
       !session.bounds ||
-      session.paused ||
       session.awaitingInitialSeek
     ) {
       return;
@@ -331,7 +327,7 @@ export function createClipPlaybackController(
       if (requestFrame) {
         const tick = () => {
           rafId = null;
-          if (active !== session || !audio || session.paused) return;
+          if (active !== session || !audio) return;
           if (checkStopNow(session)) return;
           const nowRemainingMs =
             ((session.bounds!.end - audio.currentTime) / rate) * 1000;
@@ -397,19 +393,9 @@ export function createClipPlaybackController(
 
   const handlePlaying = () => {
     if (!active) return;
-    active.paused = false;
     if (active.awaitingInitialSeek) {
       settleInitialSeekIfReady(active, true);
     } else {
-      scheduleStopMonitor(active);
-    }
-  };
-
-  const handlePlay = () => {
-    if (!active) return;
-    if (active.paused) {
-      active.paused = false;
-      active.callbacks.onStateChange('playing');
       scheduleStopMonitor(active);
     }
   };
@@ -435,7 +421,9 @@ export function createClipPlaybackController(
   };
 
   const handlePause = () => {
-    if (internalPause || !active || !audio) return;
+    // Ignore stale queued 'pause' events from a previous stop() when a newer
+    // play() has already resumed the shared media element (`!audio.paused`).
+    if (internalPause || !active || !audio || !audio.paused) return;
     clearMonitors();
     const session = active;
     if (
@@ -446,7 +434,9 @@ export function createClipPlaybackController(
       finishClip(session);
       return;
     }
-    session.paused = true;
+    // End the session cleanly on an external browser/OS pause so UI components
+    // never hold a stale active session after reporting 'idle'.
+    active = null;
     session.callbacks.onStateChange('idle');
   };
 
@@ -466,7 +456,6 @@ export function createClipPlaybackController(
     el.addEventListener('loadedmetadata', handleLoadedMetadata);
     el.addEventListener('seeked', handleSeeked);
     el.addEventListener('playing', handlePlaying);
-    el.addEventListener('play', handlePlay);
     el.addEventListener('timeupdate', handleTimeUpdate);
     el.addEventListener('waiting', handleWaiting);
     el.addEventListener('stalled', handleWaiting);
@@ -489,42 +478,6 @@ export function createClipPlaybackController(
     }
     active = null;
     prev.callbacks.onStateChange('idle');
-  };
-
-  const pause = (token?: number) => {
-    if (!active) return;
-    if (token !== undefined && active.token !== token) return;
-    if (active.paused) return;
-    clearMonitors();
-    pauseMediaSilently();
-    active.paused = true;
-    active.callbacks.onStateChange('idle');
-  };
-
-  const resume = (token: number): boolean => {
-    if (!active || active.token !== token || !audio) return false;
-    const session = active;
-    if (!session.paused) return true;
-    session.paused = false;
-    session.callbacks.onStateChange('playing');
-
-    let playResult: Promise<void> | void;
-    try {
-      playResult = audio.play();
-    } catch {
-      failSession(session, 'playback_failed');
-      return false;
-    }
-
-    if (playResult && typeof playResult.catch === 'function') {
-      playResult.catch(() => {
-        if (active === session) {
-          failSession(session, 'playback_failed');
-        }
-      });
-    }
-    scheduleStopMonitor(session);
-    return true;
   };
 
   const play = (
@@ -556,7 +509,6 @@ export function createClipPlaybackController(
       callbacks,
       awaitingInitialSeek: false,
       reseekAttempts: 0,
-      paused: false,
     };
     active = session;
     callbacks.onStateChange('playing');
@@ -622,7 +574,6 @@ export function createClipPlaybackController(
     audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
     audio.removeEventListener('seeked', handleSeeked);
     audio.removeEventListener('playing', handlePlaying);
-    audio.removeEventListener('play', handlePlay);
     audio.removeEventListener('timeupdate', handleTimeUpdate);
     audio.removeEventListener('waiting', handleWaiting);
     audio.removeEventListener('stalled', handleWaiting);
@@ -639,8 +590,6 @@ export function createClipPlaybackController(
 
   return {
     play,
-    pause,
-    resume,
     stop,
     getActiveToken: () => active?.token ?? null,
     getAudioElement: () => audio,

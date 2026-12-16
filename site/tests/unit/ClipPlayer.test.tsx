@@ -6,7 +6,11 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import userEvent from '@testing-library/user-event';
 import ClipPlayer, { ClipPreviewList, type PreviewClipRecord } from '@site/src/components/ClipPlayer';
 import DialogueBox from '@site/src/components/DialogueBox';
-import { resetPageClipPlayerForTest } from '@site/src/lib/audio/clip-playback';
+import {
+  createClipPlaybackController,
+  resetPageClipPlayerForTest,
+  type ClipMediaElement,
+} from '@site/src/lib/audio/clip-playback';
 import previewClips from '@site/src/data/a1-clips-preview.json';
 
 describe('ClipPlayer component', () => {
@@ -170,6 +174,87 @@ describe('ClipPlayer component', () => {
 
     expect(screen.queryByRole('button')).toBeNull();
     expect(screen.getByText('Некоректні межі')).toBeInTheDocument();
+  });
+
+  test('defect class: clip_player_same_episode_switch_stop_restarts_clip stops cleanly after switching mid-play within one episode (AC-01)', async () => {
+    const user = userEvent.setup();
+    const listeners = new Map<string, Set<EventListener>>();
+    const emit = (type: string) => {
+      for (const fn of [...(listeners.get(type) ?? [])]) fn(new Event(type));
+    };
+    let playCount = 0;
+    const fakeMedia: ClipMediaElement = {
+      src: '',
+      preload: 'none',
+      currentTime: 0,
+      paused: true,
+      seeking: false,
+      readyState: 4,
+      playbackRate: 1,
+      getAttribute(name: string) {
+        return name === 'src' ? this.src || null : null;
+      },
+      play() {
+        playCount += 1;
+        this.paused = false;
+        queueMicrotask(() => emit('play'));
+        return Promise.resolve();
+      },
+      pause() {
+        this.paused = true;
+        queueMicrotask(() => emit('pause'));
+      },
+      addEventListener(type, fn) {
+        if (!listeners.has(type)) listeners.set(type, new Set());
+        listeners.get(type)!.add(fn);
+      },
+      removeEventListener(type, fn) {
+        listeners.get(type)?.delete(fn);
+      },
+    };
+    resetPageClipPlayerForTest(
+      createClipPlaybackController({ createMediaElement: () => fakeMedia }),
+    );
+
+    const episodeUrl = 'https://www.buzzsprout.com/1370695/episodes/7427965-fmu-1-35.mp3';
+    render(
+      <>
+        <ClipPlayer
+          audioUrl={episodeUrl}
+          audioStart={42.33}
+          audioEnd={45.07}
+          text="вчитель, вчителька"
+          sourceEpisode="FMU 1-35"
+          isUkrainian={false}
+        />
+        <ClipPlayer
+          audioUrl={episodeUrl}
+          audioStart={62.87}
+          audioEnd={65.37}
+          text="лікар, лікарка"
+          sourceEpisode="FMU 1-35"
+          isUkrainian={false}
+        />
+      </>,
+    );
+
+    const btnA = screen.getByRole('button', { name: 'Play clip: вчитель, вчителька' });
+    const btnB = screen.getByRole('button', { name: 'Play clip: лікар, лікарка' });
+
+    await user.click(btnA);
+    expect(btnA).toHaveAttribute('aria-pressed', 'true');
+
+    // Switch mid-play to clip B on the same episode; queued 'pause' from A must not break B.
+    await user.click(btnB);
+    expect(btnA).toHaveAttribute('aria-pressed', 'false');
+    expect(btnB).toHaveAttribute('aria-pressed', 'true');
+    const playsBeforeStop = playCount;
+
+    // Pressing Stop on clip B must actually pause and NOT restart playback.
+    await user.click(btnB);
+    expect(fakeMedia.paused).toBe(true);
+    expect(btnB).toHaveAttribute('aria-pressed', 'false');
+    expect(playCount).toBe(playsBeforeStop);
   });
 });
 
