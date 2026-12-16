@@ -2,7 +2,7 @@ schema_version: "1.0"
 generator_version: "1.0.0"
 generated_from:
   components_dir: site/src/components/{*.tsx, *.astro}
-  components_sha256: 31cdce09235c88327d966cc49648824e428ee1ea8a8d1d31b2d11df0b1ec7fe1
+  components_sha256: a3669259f4966c5ffc9dba41c8044b6122e52104f29cb243385a4938d0d11be9
   config_tables_sha256: 630f93d171d2daa5a6b90fc452350fe1915a503db02207c72716ad38e570bad1
   lesson_contract_sha256: aa26f331d9277420224d39028ebaa1ebee39b7590a62d53764366a88afdf067b
 components:
@@ -141,6 +141,85 @@ components:
       instruction: Приклад
     deprecated: true
     deprecation_reason: Deprecated; subsumed by group-sort.
+  ClipPlayer:
+    tab: lesson
+    level_scope: &id001
+    - a1
+    - a2
+    - b1
+    - b2
+    - c1
+    - c2
+    - hist
+    - bio
+    - istorio
+    - lit
+    - folk
+    - oes
+    - ruth
+    activity_type: null
+    placement: n/a
+    props:
+      required:
+      - name: audioUrl
+        type: string
+        description: Playable audio URL (local /audio/... path or HTTPS episode URL).
+        ukrainian_text: 'false'
+      optional:
+      - name: audioStart
+        type: number
+        description: Optional clip start time in seconds (requires audioEnd).
+        ukrainian_text: 'false'
+      - name: audioEnd
+        type: number
+        description: Optional clip end time in seconds (requires audioStart).
+        ukrainian_text: 'false'
+      - name: text
+        type: string
+        description: Ukrainian word or line displayed beside the player.
+        ukrainian_text: 'true'
+      - name: clipId
+        type: string
+        description: Optional short clip identifier shown on review cards (for example, 15-A).
+        ukrainian_text: 'false'
+      - name: lesson
+        type: number
+        description: Optional lesson number shown on review cards.
+        ukrainian_text: 'false'
+      - name: sourceProgramme
+        type: string
+        description: Source programme name credited for the clip (for example, Ukrainian Lessons Podcast).
+        ukrainian_text: 'false'
+      - name: sourceEpisode
+        type: string
+        description: Source episode label credited for the clip (for example, ULP 1-36).
+        ukrainian_text: 'false'
+      - name: sourceUrl
+        type: string
+        description: Source episode link for attribution and playback fallback.
+        ukrainian_text: 'false'
+      - name: label
+        type: string
+        description: Optional accessible label describing the clip when text is omitted.
+        ukrainian_text: 'false'
+      - name: variant
+        type: '''inline'' | ''card'''
+        description: 'Display mode: inline for single words/phrases, card for standalone or preview clips.'
+        ukrainian_text: 'false'
+      - name: showRange
+        type: boolean
+        description: Show formatted clip start and end timestamps beside the credit.
+        ukrainian_text: 'false'
+      - name: isUkrainian
+        type: boolean
+        description: UI language flag for Ukrainian labels and feedback.
+        ukrainian_text: 'false'
+        default: false
+    nested_types: {}
+    example:
+      audioUrl: Приклад
+    deprecated: false
+    deprecation_reason: null
   Cloze:
     tab: activities
     level_scope:
@@ -299,20 +378,7 @@ components:
     deprecation_reason: null
   CoursesTrack:
     tab: lesson
-    level_scope: &id001
-    - a1
-    - a2
-    - b1
-    - b2
-    - c1
-    - c2
-    - hist
-    - bio
-    - istorio
-    - lit
-    - folk
-    - oes
-    - ruth
+    level_scope: *id001
     activity_type: null
     placement: n/a
     props:
@@ -588,6 +654,26 @@ components:
       - name: audioUrl
         type: string
         description: Optional playable recording URL for this line, resolved from a locked evidence-pack record.
+        ukrainian_text: 'false'
+      - name: audioStart
+        type: number
+        description: Optional clip start time in seconds (requires audioEnd).
+        ukrainian_text: 'false'
+      - name: audioEnd
+        type: number
+        description: Optional clip end time in seconds (requires audioStart).
+        ukrainian_text: 'false'
+      - name: audioProgramme
+        type: string
+        description: Optional source programme name credited for a podcast clip.
+        ukrainian_text: 'false'
+      - name: audioEpisode
+        type: string
+        description: Optional source episode label credited for a podcast clip.
+        ukrainian_text: 'false'
+      - name: audioSourceUrl
+        type: string
+        description: Optional source episode link for attribution and playback fallback.
         ukrainian_text: 'false'
     example:
       title: Приклад

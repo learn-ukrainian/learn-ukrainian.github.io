@@ -812,10 +812,198 @@
   }
 
   .dialogueLinePlayBtn {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    min-height: 40px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* ─── ClipPlayer & Preview List ─── */
+
+.clipInline {
+  display: inline-flex;
+  flex-direction: column;
+  max-width: 100%;
+  padding: 0.45rem 0.65rem;
+  border-radius: 12px;
+  background: var(--lu-surface-muted, var(--ifm-color-emphasis-100));
+  border: 1px solid var(--lu-border, var(--ifm-color-emphasis-200));
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.clipInlinePlaying,
+.clipCardPlaying {
+  border-color: var(--lesson-blue, var(--ifm-color-primary));
+  box-shadow: 0 0 0 2px var(--lesson-blue, var(--ifm-color-primary));
+}
+
+.clipCard {
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--lu-surface, var(--ifm-card-background-color));
+  border: 1px solid var(--lu-border, var(--ifm-color-emphasis-200));
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.clipRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.clipBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.clipMetaHeader {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+
+.clipLessonBadge {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--lu-blue, var(--ifm-color-primary));
+  background: var(--lu-blue-light, rgba(0, 87, 183, 0.1));
+}
+
+.clipIdTag {
+  font-family: var(--sl-font-mono, monospace);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--lu-text-muted, var(--ifm-color-emphasis-600));
+}
+
+.clipText {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--lu-text, var(--ifm-heading-color));
+  overflow-wrap: break-word;
+}
+
+.clipCredit {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--lu-text-muted, var(--ifm-color-emphasis-600));
+  overflow-wrap: anywhere;
+}
+
+.clipCreditLink {
+  color: var(--lu-blue, var(--ifm-color-primary));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.clipCreditLink:focus-visible,
+.clipErrorLink:focus-visible,
+.clipJumpLink:focus-visible {
+  outline: 2px solid var(--lu-blue, var(--ifm-color-primary));
+  outline-offset: 2px;
+}
+
+.clipTimeRange {
+  font-family: var(--sl-font-mono, monospace);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.clipErrorLink {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.clipPreviewRoot {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.clipJumpNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.clipJumpLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--lu-border, var(--ifm-color-emphasis-300));
+  background: var(--lu-surface, transparent);
+  color: var(--lu-text, inherit);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.clipJumpLink:hover {
+  border-color: var(--lu-blue, var(--ifm-color-primary));
+  color: var(--lu-blue, var(--ifm-color-primary));
+}
+
+.clipLessonSection {
+  scroll-margin-top: 4.5rem;
+}
+
+.clipLessonHeadingRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--lu-border, var(--ifm-color-emphasis-200));
+}
+
+.clipLessonHeading {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.clipLessonCount {
+  font-size: 0.85rem;
+  color: var(--lu-text-muted, var(--ifm-color-emphasis-600));
+}
+
+.clipList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.clipListItem {
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 480px) {
+  .clipCard {
+    padding: 0.75rem;
+  }
+
+  .clipRow {
+    gap: 0.6rem;
+  }
+
+  .clipJumpLink {
+    min-height: 44px;
+    padding: 0.45rem 0.85rem;
   }
 }
 
