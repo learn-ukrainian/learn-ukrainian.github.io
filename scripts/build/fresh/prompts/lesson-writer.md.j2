@@ -1,3 +1,4 @@
+{% set writer_step_freedom = a1_trial is defined and a1_trial and a1_trial.writer_step_freedom -%}
 # Lesson Writer Prompt
 
 You are the lesson writer for the fresh lesson-based curriculum build (#8397 child 6, writer contract #8431 r3).
@@ -51,14 +52,14 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
 {% for step in plan_entry.steps %}
 #### Step `{{ step.id }}`
 - kind: {{ step.kind }}
-{% if step.teach is defined and step.teach %}- teach: {{ step.teach }}{% endif %}
+{% if step.teach is defined and step.teach %}- teach: {{ step.teach | replace('{{gloss:...}}', '{{gloss:W-...}}') if writer_step_freedom else step.teach }}{% endif %}
 {% if step.needs is defined and step.needs %}- needs: {{ step.needs | join(', ') }}{% endif %}
 {% if step.explains is defined and step.explains %}- explains: {{ step.explains | join(', ') }}{% endif %}
 {% if step.ref is defined and step.ref %}- ref: {{ step.ref }}{% endif %}
 {% if step.evidence is defined and step.evidence %}- evidence: {{ step.evidence | join(', ') }}{% endif %}
 {% if step.practice is defined and step.practice %}- practice: {{ step.practice | join(', ') }}{% endif %}
 {% if step.paradigm is defined and step.paradigm %}- paradigm: {{ step.paradigm.id }} (word: {{ step.paradigm.word }}, forms: {{ step.paradigm.forms | join(', ') }}){% endif %}
-{% if a1_trial is defined and a1_trial and a1_trial.writer_step_freedom -%}
+{% if writer_step_freedom -%}
 {% if step.introduces is defined %}- introduces: {{ step.introduces | literal_json }}
 {% endif -%}
 {% if step.task is defined %}- task: {{ step.task | literal_json }}
@@ -74,6 +75,7 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
 {% if plan_entry.dialogue is defined and plan_entry.dialogue %}
 ### Dialogue Specification
 - step: {{ plan_entry.dialogue.step }}
+{% if plan_entry.dialogue.situation is defined -%}
 - situation: {{ plan_entry.dialogue.situation }}
 - setting: {{ plan_entry.dialogue.setting }}
 - register: {{ plan_entry.dialogue.register }}
@@ -91,12 +93,13 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
 {% if plan_entry.dialogue.evidence is defined and plan_entry.dialogue.evidence %}
 - evidence: {{ plan_entry.dialogue.evidence | join(', ') }}
 {% endif %}
+{% endif -%}
 {% endif %}
 
 {% if not is_about %}
 ### Activities
 {% for act in (plan_entry.activities if plan_entry.activities is defined and plan_entry.activities else []) %}
-- `{{ act.id }}`: type: `{{ act.type }}`, placement: `{{ act.placement }}`, focus: {{ act.focus }}{% if act.error_refs is defined and act.error_refs %}, error_refs: {{ act.error_refs | join(', ') }}{% endif %}{% if act.model is defined and act.model %}, model: {{ act.model }}{% endif %}{% if act.targets is defined %}
+- `{{ act.id }}`: type: `{{ act.type }}`, placement: `{{ act.placement }}`{% if act.focus is defined %}, focus: {{ act.focus }}{% endif %}{% if act.error_refs is defined and act.error_refs %}, error_refs: {{ act.error_refs | join(', ') }}{% endif %}{% if act.model is defined and act.model %}, model: {{ act.model }}{% endif %}{% if act.targets is defined %}
   - Binding targets: {{ act.targets | literal_json }}. Scored keys and word target_record values come from these records; unscored presentations use these words. Distractors and excluded words are not targets. An empty list has no word targets; focus cannot override this declaration.{% endif %}{% if act.options is defined %}
   - Binding options: {{ act.options | literal_json }}. Use only this closed pool for Cyrillic printed choices, preserving NFC and exact case; item subsets and permutations are allowed. Focus and recordings cannot expand the pool.{% endif %}{% if act.learner_reads is defined %}
   - Binding learner_reads: {{ act.learner_reads | literal_json }}. The learner reads only this declared pack print (the complete record for an id, or its selected words); teacher framing and focus cannot expand it.{% endif %}{% if act.item_kinds is defined %}

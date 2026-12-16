@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import os
 import re
@@ -15,7 +16,13 @@ import yaml
 
 from scripts.build.fresh import assemble, module, runner, writer
 from scripts.build.fresh.preflight import PreflightResult
-from scripts.build.fresh.regeneration import invalidate_lesson_resolution, load_ledger, record_failure
+from scripts.build.fresh.regeneration import (
+    invalidate_lesson_resolution,
+    load_ledger,
+    record_failure,
+    record_success,
+    writer_inputs,
+)
 from scripts.curriculum.evidence import lock
 from scripts.curriculum.learner_state.inventory_gate import GateFailure, GateReport
 from scripts.curriculum.learner_state.planned import PlannedState
@@ -42,15 +49,15 @@ pytestmark = pytest.mark.reads_content
 ROOT = Path(__file__).resolve().parents[2]
 
 
-@pytest.mark.parametrize("saved", ["valid", "stale", "malformed", "symlink", "dangling", "replaced"])
+@pytest.mark.parametrize("saved", ["valid", "stale", "malformed", "symlink", "dangling", "replaced", "generated"])
 def test_module_build_checks_saved_steps_when_writer_omits_structure(tmp_path, monkeypatch, saved):
-    """A missing writer_structure must not discard the only copy of the active step and activity list."""
+    """A prewritten structure must reach the writer and survive a reply that omits writer_structure."""
     slug = "sounds-letters-and-hello"
     _, state, plan, _, _ = _seed_build_module_world(tmp_path)
     lesson = plan["lessons"][0]
     structure = {
-        "steps": [dict(lesson["steps"][0], id="s3")],
-        "activities": [dict(lesson["activities"][0], type="order")],
+        "steps": [dict(lesson["steps"][0], id="s3", evidence=["T-1", "T-2"], teach="Use the {{gloss:...}} marker.")],
+        "activities": [{"id": "a1", "type": "order", "placement": "inline"}],
     }
     steps = state / "lesson-1.steps.yaml"
     original = b"# Prewritten steps\n" + lock.yaml_bytes(structure)
@@ -65,7 +72,7 @@ def test_module_build_checks_saved_steps_when_writer_omits_structure(tmp_path, m
         if saved == "symlink":
             target.write_bytes(original)
         steps.symlink_to(target)
-    else:
+    elif saved != "generated":
         steps.write_bytes(original)
 
     monkeypatch.setattr(module, "planned_state", lambda *a, **kw: PlannedState("a1", 1, 1, (), {}, {}, {}, {}, 0))
@@ -75,15 +82,42 @@ def test_module_build_checks_saved_steps_when_writer_omits_structure(tmp_path, m
         lambda *a, **kw: {"band_key": "a1-0", "advisory_uk_share": (15, 25), "permitted_languages": {"prose": ["en"]}},
     )
     monkeypatch.setattr(module, "preflight_lesson", lambda *a, **kw: PreflightResult(True, "ok", [], [], 0))
-    # End the real runner after Check 3 without reaching the resolver or any paid seat.
-    monkeypatch.setattr(
-        runner, "check_4_activities", lambda *a, **kw: (runner.failure(4, "fixture_boundary", "engine"), None)
-    )
+
+    class CheckedStructure(Exception):
+        pass
+
+    def stop_after_structure(*args, **kwargs):
+        raise CheckedStructure
+
+    monkeypatch.setattr(runner, "check_4_activities", stop_after_structure)
+    ledger_path = state / "lesson-1.regeneration.yaml"
+
+    def finish_after_structure(*args, **kwargs):
+        # Exercise the real structure gate, then provide the successful ledger
+        # snapshot that the later checks would record.
+        try:
+            report = runner.run_lesson(*args, **kwargs)
+        except CheckedStructure:
+            inputs = kwargs["expected_inputs"]
+            snapshot = writer_inputs(inputs, inputs["style_card_sha256"], inputs["prompt_sha256"])
+            snapshot["draft_sha256"] = hashlib.sha256((state / "lesson-1.draft.yaml").read_bytes()).hexdigest()
+            record_success(ledger_path, slug, 1, snapshot)
+            return {"passed": True, "manifest_sha256": "a" * 64}
+        pytest.fail(f"Expected to reach Check 4: {report}")
 
     def dispatch(**kwargs):
         reply = make_draft(
             module=f"a1/{slug}",
-            steps=[{"id": "s3", "blocks": [{"kind": "quote", "ref": "T-1"}, {"kind": "activity", "ref": "a1"}]}],
+            steps=[
+                {
+                    "id": "s3",
+                    "blocks": [
+                        {"kind": "quote", "ref": "T-1"},
+                        {"kind": "quote", "ref": "T-2"},
+                        {"kind": "activity", "ref": "a1"},
+                    ],
+                },
+            ],
             activities=[
                 {
                     "id": "a1",
@@ -95,28 +129,60 @@ def test_module_build_checks_saved_steps_when_writer_omits_structure(tmp_path, m
             ],
             validate=False,
         )
-        if saved == "replaced":
+        if saved in {"replaced", "generated"}:
             reply["writer_structure"] = structure
 
         def fake_seat(task_id, prompt_file, result_file):
-            echoed = dict(re.findall(r'^  (\w+): "([0-9a-f]{64})"$', prompt_file.read_text(), re.MULTILINE))
+            prompt = prompt_file.read_text(encoding="utf-8")
+            if saved == "valid":
+                assert "#### Step `s3`" in prompt
+                assert "#### Step `s1`" not in prompt
+                assert "- `a1`: type: `order`" in prompt
+                assert "### Record `T-2`" in prompt
+                assert "- teach: Use the {{gloss:W-...}} marker." in prompt
+            echoed = dict(re.findall(r'^  (\w+): "([0-9a-f]{64})"$', prompt, re.MULTILINE))
             reply["inputs"] = {key: echoed[key] for key in reply["inputs"]}
             result_file.write_bytes(lock.yaml_bytes(reply))
 
-        return writer.dispatch_writer(**kwargs, fake_seat=fake_seat)
+        written = writer.dispatch_writer(**kwargs, fake_seat=fake_seat)
+        if saved == "valid":
+            actual_prompt = state / "lesson-1.attempt-1.prompt.md"
+            assert written["prompt_sha256"] == hashlib.sha256(actual_prompt.read_bytes()).hexdigest()
+            assert written["prompt_sha256"] != kwargs["prompt_sha256"]
+        return written
 
     result = module.build_module(
-        "a1", slug, repo_root=tmp_path, lesson_n=1, writer_seat="agy:fixture", writer_dispatch=dispatch
+        "a1",
+        slug,
+        repo_root=tmp_path,
+        lesson_n=1,
+        writer_seat="agy:fixture",
+        writer_dispatch=dispatch,
+        runner=finish_after_structure,
     )["lessons"][0]
-    if saved in {"valid", "replaced"}:
-        assert result["reason"] == "fixture_boundary", result
-        assert result["stopping_check"] == 4
-        checks = yaml.safe_load((state / "lesson-1.gates.yaml").read_bytes())["checks"]
-        assert [row["status"] for row in checks[:3]] == ["passed"] * 3
+    if saved in {"valid", "replaced", "generated"}:
+        assert result["passed"], result
         if saved == "valid":
             assert steps.read_bytes() == original
         else:
             assert yaml.safe_load(steps.read_bytes()) == structure
+        if saved == "generated":
+            ledger_before = ledger_path.read_bytes()
+
+            def unexpected_writer(**kwargs):
+                pytest.fail("A current successful draft must not make another writer call")
+
+            rerun = module.build_module(
+                "a1",
+                slug,
+                repo_root=tmp_path,
+                lesson_n=1,
+                writer_seat="agy:fixture",
+                writer_dispatch=unexpected_writer,
+                runner=finish_after_structure,
+            )
+            assert rerun["complete"]
+            assert ledger_path.read_bytes() == ledger_before
     else:
         code = "a1_trial_plan_locked_field" if saved == "stale" else "a1_trial_writer_structure_invalid"
         assert result["reason"].startswith(code), result
