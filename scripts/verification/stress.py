@@ -157,6 +157,13 @@ def _snapshot_overrides() -> _OverridesSnapshot:
     return (None, data, exact)
 
 
+def _has_scoped_override(form: str, *, override_data: dict[str, Any] | None = None) -> bool:
+    """True if any scoped_overrides entry governs this surface spelling."""
+    data = override_data if override_data is not None else _load_override_data()
+    normalized = form.casefold().translate(str.maketrans("’ʼ", "''"))
+    return any(entry.get("form") == normalized for entry in data.get("scoped_overrides", []))
+
+
 def _scoped_override_readings(
     form: str, analyses: list[dict], *, override_data: dict[str, Any] | None = None
 ) -> list[dict[str, Any]]:
@@ -651,6 +658,9 @@ def _verify_stress_pinned(
         selected = select_analyses(vesum, supplied, lemma)
         if vesum and not selected:
             result["reason"] = "no VESUM analysis matches supplied context"
+            return result
+        if not vesum and _has_scoped_override(lookup_key, override_data=snapshot_data):
+            result["reason"] = "VESUM morphology unavailable to verify scoped stress override"
             return result
         matches = _scoped_override_readings(lookup_key, selected, override_data=snapshot_data)
         remaining = [v for v in selected if not any(v in m["vesum_analyses"] for m in matches)]
