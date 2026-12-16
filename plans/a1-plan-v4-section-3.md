@@ -5,9 +5,9 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
 ## Rules for all eight lessons
 
 - **Lesson order (L15–21).** Set the scene in one or two English sentences. Show the whole conversation with stress marks and play it twice. Explain each whole phrase, then give its English. Offer two or three replies and the return turn. Teach one pattern. Pause for a personal answer. Replay. Finish with the scored task.
-- **Scored tasks.** The learner answers before seeing any transcript, translation, table or model. The scored items do not appear with their answers anywhere earlier in the lesson, its workbook or its clips. If you change a teaching example, check the scored list again. After the last answer, show the stressed text, the audio where it exists, and the reason for each correction.
+- **Scored tasks.** The learner answers before seeing any transcript, translation, table or model. The scored items do not appear with their answers anywhere earlier in the lesson, its workbook or its clips. The one exception is L21, part 2: it checks plurals learned as pairs in that lesson, in phrases not shown before. If you change a teaching example, check the scored list again. After the last answer, show the stressed text, the audio where it exists, and the reason for each correction.
 - **Stress in scored answers.** Correct a wrong stress in the feedback. Do not take a point for it.
-- **Recordings.** Conversations come from the Ukrainian Lessons Podcast (ULP) and 5 Minute Ukrainian (FMU). Each has a clip code, such as **15-A**. Codes with a number, such as 16-D1 and 16-D2, are parts of one clip. The table at the end gives the episode, first and last words, and times. Single words have codes with `w`, such as 15-w04; they are listed before that table. Links, times and lines of all clips are in [`a1-plan-v4-clips.json`](a1-plan-v4-clips.json). Look for a missing word in [`a1-sound-index.json`](a1-sound-index.json) first: a recording counts as missing only after a search there. Play only the words printed here. Several clips stop just before Russian is mentioned, before an untaught form, or before a word that is not literary Ukrainian. Do not extend them.
+- **Recordings.** Conversations come from the Ukrainian Lessons Podcast (ULP) and 5 Minute Ukrainian (FMU). Each has a clip code, such as **15-A**. Codes with a number, such as 16-D1 and 16-D2, are parts of one clip. The table at the end gives the episode, first and last words, and times. Single words have codes with `w`, such as 15-w04; they are listed before that table. Links, times and lines of all clips are in [`a1-plan-v4-clips.json`](a1-plan-v4-clips.json). Look for a missing word in [`a1-sound-index.json`](a1-sound-index.json) first: a recording counts as missing only after a search there. Play only the words printed here. Several clips stop just before Russian is mentioned, before an untaught form, or before a word that is not literary Ukrainian. Do not extend them. Speech recognition set the times and then read each cut clip again. Nobody has listened to the clips yet.
 - **Lines without a recording.** These are marked ✎. Print them with stress marks and the words "Read this aloud yourself", and show no play button. What the learner says or writes needs no recording.
 - **Known words.** A noun called "known" must be in the approved word list of an earlier lesson. If it is not, gloss it where it first appears.
 - **Words to recognise** are glossed on the page and never scored.
@@ -30,7 +30,7 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
 - **Other clips:** 15-B, people and drinks sorted by gender. 15-C, the possessives with `та́то`, `ма́ма`, `мі́сто`, `брати́`. 15-D, the pronouns.
 - **Words to use:** він, вона́, воно́; мій, моя́, моє́; твій, твоя́, твоє́; вікно́, мі́сце ("place, seat").
 - **Words to recognise:** улю́блений / улю́блена / улю́блене (active in L18), село́, хло́пець, чолові́к, ді́вчина, жі́нка, ба́тько, кака́о, капучи́но, пи́во, вино́; наш, ваш, ї́хній and their forms (active from L16 and L20); його́, її́, which never change.
-- **Pattern:** Every Ukrainian noun is `він`, `вона́` or `воно́`, and the last letter usually tells you which.
+- **Pattern:** A Ukrainian noun in the singular is `він`, `вона́` or `воно́`, and the last letter usually tells you which. (A few nouns, such as `две́рі` in L20, have only a plural.)
 
   | Ending | Say | Examples |
   |---|---|---|
@@ -38,7 +38,7 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
   | -а, -я | вона́, моя́, твоя́ | кни́жка, ка́ва, краї́на |
   | -о, -е | воно́, моє́, твоє́ | вікно́, молоко́, мі́сце |
 
-  So a table is `він`, "he", and a book is `вона́`, "she". For people, meaning wins: `та́то` and `ба́тько` end in -о, but each is `він`. A few words do not follow the table. For example, `ім'я́` ("name") is `воно́`. Learn such words together with `він`, `вона́` or `воно́`.
+  So a table is `він`, "he", and a book is `вона́`, "she". A few words do not follow the table. `Та́то` and `ба́тько` end in -о, but each is `він`. `Ім'я́` ("name") ends in -я, but it is `воно́`. Learn such words together with `він`, `вона́` or `воно́`.
 - **Practice (with a model):**
   1. Play 15-B and stop after each drink. The learner puts `чай`, `ка́ва`, `вода́`, `кака́о`, `капучи́но`, `пи́во`, `вино́` on one of three trays, then says what the words on each tray have in common. Show the table only after that.
   2. Play 15-D and 15-C and repeat.
@@ -46,10 +46,10 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
   4. Say three true sentences about things in reach: `Це мій телефо́н. Це моя́ ру́чка. Це моє́ мі́сце.`
   5. Act out `Де мій…? — Він там.` with your own things.
 - **Scored task (alone, new words):**
-  1. Eight pictures with the bare noun: `хліб`, `сік`, `кіт`, `су́мка`, `кімна́та`, `мо́ре`, `я́блуко`, `та́то`. Choose `він`, `вона́` or `воно́`.
+  1. Seven pictures with the bare noun: `хліб`, `сік`, `кіт`, `су́мка`, `апте́ка`, `мо́ре`, `я́блуко`. Choose `він`, `вона́` or `воно́`.
   2. Three things that are yours, `кіт`, `су́мка`, `я́блуко`: say `Це мій…`, `Це моя́…` or `Це моє́…`.
 
-  *Allowed help:* the pictures and nouns. No table. Seven nouns are new to this exercise. `Та́то` was taught above and checks the exception.
+  *Allowed help:* the pictures and nouns. No table. All seven nouns come from lessons 1–11 and are not sorted or shown with a pronoun earlier in this lesson. The exceptions are not scored.
 - **Comes back from:** the pronouns (L9), `Це…` (L11), `мій, моя́, мої́` (L12), `де`, `там` (L2). **Comes back in:** every lesson of this section.
 - **Scope:** Only two new nouns. Do not teach consonant-ending feminine nouns here. `Річ` comes with its plural in L21.
 
@@ -60,22 +60,24 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
 - **Goal:** Say your job and another person's job in the right male or female form, ask about a job, and introduce a colleague and a neighbour.
 - **Conversation (16-A, two friends talk about their families):**
   — Ким працю́ють твої́ батьки́? *("What do your parents do?")*
-  — Моя́ ма́ма — журналі́стка у місце́вій газе́ті, а та́то — худо́жник. *("at a local newspaper"; "artist")*
+  — Моя́ ма́ма — журналі́стка в місце́вій газе́ті, а та́то — худо́жник. *("at a local newspaper"; "artist")*
   — Ого́! Які́ ціка́ві профе́сії! *("Wow! What interesting jobs!")*
   — Ага́, тво́рчі. *("Yeah, creative ones.")*
   — А твоя́ сестра́ працю́є чи вчи́ться? *("Does your sister work or study?")*
   — І те, і те. Вона́ студе́нтка і фотографи́ня. *("Both. She's a student and a photographer.")*
 - **Second conversation (16-B, one family):**
   — Ким працю́ють твої́ батьки́?
-  — Моя́ ма́ма — лі́кар, та́то — виклада́ч, а бабу́ся і діду́сь — пенсіоне́ри. *("doctor", "lecturer", "retired")*
-  — Так, а брати́ і сестра́?
+  — Моя́ ма́ма — лі́кар, та́то — виклада́ч. *("doctor", "lecturer")*
+  — А бабу́ся і діду́сь — пенсіоне́ри? *("retired")*
+  — Так.
+  — А брати́ і сестра́?
   — Дени́с — програмі́ст, а Ка́тя — диза́йнер.
   — А Іва́н?
   — Він ще студе́нт. *("He's still a student.")*
 - **Other clips:** 16-C, the question to a friend and to an adult you don't know well. 16-D, five job pairs. 16-E, `Це моя́ сусі́дка Христи́на. Вона́ америка́нка.` 16-F, `сусі́д або́ сусі́дка`. 16-G, `ваш коле́га`.
-- **Words to use:** профе́сія; `Ким ти працю́єш?`, `Ким ви працю́єте?`, `Ким працю́є…?` as whole questions; вчи́тель / вчи́телька, лі́кар / лі́карка, інжене́р / інжене́рка, програмі́ст / програмі́стка, студе́нт / студе́нтка, журналі́ст / журналі́стка; коле́га; сусі́д / сусі́дка ("neighbour", also "flatmate"); наш / на́ша, ваш / ва́ша with people. Each learner also looks up their own job.
+- **Words to use:** профе́сія; `Ким ти працю́єш?`, `Ким ви працю́єте?`, `Ким працю́є…?` as whole questions; вчи́тель / вчи́телька, лі́кар / лі́карка, інжене́р / інжене́рка, програмі́ст / програмі́стка, студе́нт / студе́нтка, журналі́ст / журналі́стка; коле́га; сусі́д / сусі́дка ("neighbour"; in a talk about a shared flat, as in 16-F, "flatmate"); наш / на́ша, ваш / ва́ша with people. Each learner also looks up their own job.
 - **Words to recognise:** виклада́ч / виклада́чка, диза́йнер / диза́йнерка, худо́жник / худо́жниця, фото́граф / фотографи́ня, продаве́ць / продавчи́ня, пенсіоне́р / пенсіоне́рка, ще, і те, і те.
-- **Pattern:** Put the job straight after the person. There is no word for "am" or "is": `Я вчи́телька. Він інжене́р. Це Окса́на. Вона́ лі́карка.` Most female forms add `-ка`: `лі́кар → лі́карка`. Words in `-ник` change to `-ниця`: `худо́жник → худо́жниця`. Words in `-ець` change to `-чиня`: `продаве́ць → продавчи́ня`. `Коле́га` is one word for men and women, so `мій` or `моя́` shows which: `мій коле́га Оста́п`, `моя́ коле́га Окса́на`.
+- **Pattern:** Put the job straight after the person. There is no word for "am" or "is": `Я вчи́телька. Він інжене́р. Це Окса́на. Вона́ лі́карка.` Many female forms add `-ка`: `лі́кар → лі́карка`. Some jobs have another ending. Learn these as pairs: `худо́жник – худо́жниця`, `продаве́ць – продавчи́ня`, `фото́граф – фотографи́ня`. `Коле́га` is one word for men and women, so `мій` or `моя́` shows which: `мій коле́га Оста́п`, `моя́ коле́га Окса́на`.
 - **Usage notes:** `Учи́тель` and `вчи́тель` are both correct. You will hear some people use the male form for a woman, as in 16-B (`Моя́ ма́ма — лі́кар`). Use the female form yourself. The answer to `Ким ти працю́єш?` is just the job: `Я інжене́р.`
 - **Practice (with a model):**
   1. Play 16-A twice, then 16-D and repeat the pairs.
@@ -103,7 +105,7 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
   — Невели́чка, але́ суча́сна. *("Small but modern.")*
 - **Other clips:** 17-B, `А у те́бе, я ба́чу, нови́й рюкза́к!` *("And I see you've got a new backpack!")*. 17-C, `Це га́рне, комфо́ртне і деше́ве мі́сто.` 17-D, `Яки́й твій улю́блений ко́лір? Яка́ твоя́ улю́блена кни́га? Яке́ твоє́ улю́блене кіно́?` 17-E, `Борщ смачни́й, ка́ша смачна́, рагу́ ду́же смачне́.` 17-F, `Це ціка́вий факт.`
 - **Words to use:** яки́й / яка́ / яке́; вели́кий, мале́нький, нови́й, стари́й, га́рний, ціка́вий, сві́тлий, смачни́й, each with -а and -е; але́.
-- **Words to recognise:** до́брий, пога́ний, дороги́й, деше́вий, суча́сний, те́мний, чи́стий; кварти́ра, спа́льня, ку́хня, рюкза́к; просто́ра, невели́чка, непога́на. `Клас!` is informal: say it to friends.
+- **Words to recognise:** до́брий, пога́ний, дороги́й, деше́вий, суча́сний, те́мний, чи́стий; кімна́та ("room"), кварти́ра, спа́льня, ку́хня, рюкза́к; просто́ра, невели́чка, непога́на. `Клас!` is informal: say it to friends.
 - **Pattern:** The noun decides the ending of the adjective, as it decided `мій / моя́ / моє́`.
 
   | | Question | Adjective | Example |
@@ -140,10 +142,10 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
 - **Second conversation (18-B, in a shoe shop):**
   — Чо́рні чи кори́чневі? *("Black or brown?")*
   — М-м, чо́рні. Ні, кори́чневі.
-- **Other clips:** 18-C, the colours one by one. 18-D, colours with nouns. 18-E, `Яки́й ваш улю́блений ко́лір? — Мій улю́блений ко́лір — си́ній.` 18-I, the same question with `твій`. 18-F, `воло́сся`, `о́чі`, `блаки́тні о́чі`. 18-G, `зеле́ні о́чі`. 18-H, `сві́тле воло́сся`.
+- **Other clips:** 18-C, the colours one by one. 18-D, colours with nouns. 18-E, `Яки́й ваш улю́блений ко́лір? — Мій улю́блений ко́лір — си́ній.` 18-I, the same question with `твій`. 18-E1, only the question with `ваш`: it is the cue of scored task 2, so play neither 18-E nor 18-E1 before that task. 18-F, `воло́сся`, `о́чі`, `блаки́тні о́чі`. 18-G, `зеле́ні о́чі`. 18-H, `сві́тле воло́сся`.
 - **Words to use:** ко́лір; улю́блений; бі́лий, чо́рний, черво́ний, зеле́ний, жо́втий, блаки́тний, сі́рий, кори́чневий; си́ній / си́ня / си́нє; воло́сся, о́чі; висо́кий / висо́ка; те́мний. Learn one pair whole: `ка́рі о́чі` ("brown eyes").
-- **Words to recognise:** роже́вий, помара́нчевий, фіоле́товий; голуби́й (another word for `блаки́тний`); о́ко, низьки́й; джи́нси; не́бо, сніг, ву́лиця, пого́да; пра́пор.
-- **Pattern:** Colours are adjectives: `бі́лий стіл, бі́ла ла́мпа, бі́ле вікно́`. `Си́ній` has soft endings: `си́ній, си́ня, си́нє`. Ukrainian has two words for blue: `си́ній` is dark blue and `блаки́тний` is light blue. `Воло́сся` ("hair") is `воно́`: `чо́рне воло́сся`. `О́чі` ("eyes") is plural, and plural adjectives end in `-і`: `зеле́ні о́чі, си́ні о́чі`. Brown eyes are `ка́рі`, not `кори́чневі`.
+- **Words to recognise:** друг ("friend"); роже́вий, помара́нчевий, фіоле́товий; голуби́й (another word for `блаки́тний`); о́ко, низьки́й; джи́нси; не́бо, сніг, ву́лиця, пого́да; пра́пор.
+- **Pattern:** Colours are adjectives: `бі́лий стіл, бі́ла кни́жка, бі́ле вікно́`. `Си́ній` has soft endings: `си́ній, си́ня, си́нє`. This lesson teaches two words for blue: `си́ній` for blue, including dark blue, and `блаки́тний` for light blue. `Воло́сся` ("hair") is `воно́`: `чо́рне воло́сся`. `О́чі` ("eyes") is plural, and plural adjectives end in `-і`: `зеле́ні о́чі, си́ні о́чі`. Brown eyes are `ка́рі`, not `кори́чневі`.
 - **Describing a person, the model ✎:**
   `Це мій друг Оста́п. Він студе́нт. Він висо́кий. Його́ воло́сся чо́рне. Його́ о́чі ка́рі.`
   `Це моя́ коле́га Окса́на. Вона́ лі́карка. Її́ воло́сся сві́тле. Її́ о́чі зеле́ні.`
@@ -151,12 +153,12 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
 - **Practice (with a model):**
   1. Play 18-C and point to each colour. Play 18-D and repeat.
   2. Play 18-A1 and 18-A2 twice. Which colour does the customer want? Which colour does the shop have? Play 18-B. Which colour does the customer choose?
-  3. Ask and answer: `Яки́й твій улю́блений ко́лір? — Зеле́ний. А твій?` Use `ваш` with someone you don't know well.
+  3. Ask and answer: `Яки́й твій улю́блений ко́лір? — Зеле́ний. А твій?` Keep the question with `ваш` for the scored task.
   4. Play 18-F, 18-G and 18-H. Then describe a friend with the model.
   5. Culture note: `Украї́нський пра́пор си́ній і жо́втий.` ✎ Many people see a blue sky over a field of yellow wheat in it.
 - **Scored task:**
-  1. *Colours, alone:* five pictures. Say the colour and the noun: a black phone, white bread, a dark blue pen, a light blue bag, a yellow apple. (Answers: `чо́рний телефо́н`, `бі́лий хліб`, `си́ня ру́чка`, `блаки́тна су́мка`, `жо́вте я́блуко`.)
-  2. *Favourite colour, alone:* answer the question in 18-E for yourself and ask it back.
+  1. *Colours, alone:* five pictures. Say the colour and the noun: a black phone, white bread, a blue pen, a light blue bag, a yellow apple. (Answers: `чо́рний телефо́н`, `бі́лий хліб`, `си́ня ру́чка`, `блаки́тна су́мка`, `жо́вте я́блуко`.)
+  2. *Favourite colour, alone:* an adult you have just met asks the question (18-E1). Answer for yourself and ask it back with the right word for "your". Play the full 18-E only as feedback.
   3. *A person, with phrase frames:* a new picture card with a name, a job, hair and eyes. Write two or three short sentences. The frames `Це… Він / Вона́… Його́ / Її́ воло́сся… Його́ / Її́ о́чі…` stay visible. Record this part as done with a model. The Ukrainian for the job, the hair colour and the eye colour is not shown, and the card differs from both people in the model.
 
   *Allowed help:* the pictures, and in part 3 the frames.
@@ -172,16 +174,16 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
   — До́брий день! А мо́рква скі́льки ко́штує? *("And how much are the carrots?")*
   — П'ятна́дцять гри́вень. Ду́же смачна́!
   — Дава́йте кілогра́м. А скі́льки карто́пля? *("Give me a kilo. And how much are the potatoes?")*
-  — Отака́ — п'ять, а отака́ — де́сять. *("This kind is five, and this kind is ten.")*
+  — Отака́ — п'ять, а отака́ — де́сять. *("This kind is five, and this kind is ten.")* <!-- VERIFY by ear, 19-A: the published notes print «а така» the second time; the speech recogniser heard «а отака» -->
   — Дава́йте за де́сять. *("Give me the ones for ten.")*
 - **Second conversation (19-B, a phone number):**
   — І́нно, скажи́ мені́ свій но́мер телефо́ну. *("Inna, tell me your phone number.")* <!-- VERIFY by ear, 19-B1: the published notes print «Інно»; the machine alignment heard both «Інно» and «Інна» -->
   — Запи́суй. *("Write it down.")*
   Stop the clip before the number. It is a full mobile number, so do not print it or score it. The course gives an invented number instead. A second short clip has the reply `Так, пра́вильно.` *("Yes, that's right.")*
-- **Other clips:** 19-C, 1 to 19. 19-D, the tens, then 45, 55, 42, 76 and 34. 19-E, `одна́ гри́вня, дві гри́вні, сім гри́вень`. 19-F, `З вас со́рок п'ять гри́вень.` *("That's 45 hryvnias, please.")* 19-G, `Скі́льки тобі́ ро́ків?` 19-H, `Скі́льки їм ро́ків? — Макси́му двана́дцять, а Марі́йці де́сять.`
+- **Other clips:** 19-C, 1 to 19. 19-D1, the tens. 19-D2, the number 45. 19-D3, four more numbers: it is the cue of scored task 2, so do not play it or print its numbers before that task. 19-E, `одна́ гри́вня, дві гри́вні, сім гри́вень`. 19-F, `З вас со́рок п'ять гри́вень.` *("That's 45 hryvnias, please.")* 19-G, `Скі́льки тобі́ ро́ків?` 19-H, `Скі́льки їм ро́ків? — Макси́му двана́дцять, а Марі́йці де́сять.`
 - **Words to use:** numbers 11–100; `Скі́льки ко́штує…?`; гри́вня / гри́вні / гри́вень; `Скі́льки тобі́ ро́ків?`, `Скі́льки вам ро́ків?`, `Мені́…`; рік / ро́ки / ро́ків; пра́вильно.
 - **Words to recognise:** мо́рква, карто́пля, кілогра́м, дава́йте, отака́, запи́суй, свій, `з вас`.
-- **Pattern:** For 11–19 add `-на́дцять`: `п'ятна́дцять`. Above twenty, say the ten and then the unit: `со́рок п'ять`, `сімдеся́т шість`. Two tens are irregular: `со́рок` (40) and `дев'яно́сто` (90). The last word of the number decides the next word:
+- **Pattern:** Learn 11–19 from the list in 19-C2. Each ends in `-на́дцять`, but the first part can change: `чоти́ри – чотирна́дцять`, `шість – шістна́дцять`. The tens and `сто` are single words. Between them, from 21 to 99, say the ten and then the unit: `со́рок п'ять`, `сімдеся́т ві́сім`. Two tens are irregular: `со́рок` (40) and `дев'яно́сто` (90). The last word of the number decides the next word:
 
   | Last word | Money | Years |
   |---|---|---|
@@ -192,14 +194,14 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
   So: `два́дцять одна́ гри́вня`, `три́дцять два ро́ки`, but `двана́дцять гри́вень`. Note `одна́, дві` with `гри́вня` and `оди́н, два` with `рік`. For age, Ukrainian says "to me" and the years: `Мені́ два́дцять п'ять ро́ків.` ✎ Learn `мені́`, `тобі́` and `вам` inside these phrases.
 - **Usage notes:** Ask children and friends `Скі́льки тобі́ ро́ків?` Ask an adult you don't know `Скі́льки вам ро́ків?` (19-w19) only when there is a reason, such as a form. `Ко́штує` and `кошту́є` are both correct, and so are `ро́ки` and `роки́`. The course prints the first of each. For a phone number, read a group of three figure by figure and a pair as one number: `43` is `со́рок три`. Figure by figure all the way is also fine.
 - **Practice (with a model):**
-  1. Play 19-C and 19-D. Write down the numbers you hear.
+  1. Play 19-C, 19-D1 and 19-D2. Write down the numbers you hear.
   2. Play 19-A twice. How much is a kilo of carrots? Which potatoes does the customer take?
   3. Play 19-E. Then read out: 1, 3, 12, 24, 30 and 91 hryvnias.
   4. Play 19-G and 19-H. Say your own age.
   5. Dictate an invented seven-figure number to a partner. Check with `Так, пра́вильно.`
 - **Scored task (alone, new numbers):**
   1. *Prices:* three price tags, a notebook 63, a pen 81, bread 57. Ask `Скі́льки ко́штує…?` and say each price. (Answers: `шістдеся́т три гри́вні`, `вісімдеся́т одна́ гри́вня`, `п'ятдеся́т сім гри́вень`.)
-  2. *Phone number:* hear four recorded numbers from 19-D in a new order (76, 42, 55, 34) and write them down. Then read out the printed number 215 68 92.
+  2. *Phone number:* hear the four recorded numbers in 19-D3 for the first time (55, 42, 76, 34) and write them down. Then read out the printed number 215 68 92.
   3. *Age:* play 19-G. Answer for two cards, 33 and 48. (Answers: `Мені́ три́дцять три ро́ки.` `Мені́ со́рок ві́сім ро́ків.`)
 
   *Allowed help:* the tags and cards. No number list and no table.
@@ -214,7 +216,7 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
 - **Conversation (20-A, at a flea market):**
   — До́брий день!
   — До́брий!
-  — А скі́льки ко́штує цей капелю́х? *("And how much is this hat?")*
+  — А скі́льки ко́штує цей капелю́х? *("And how much is this hat?")* <!-- VERIFY by ear, 20-A: the published notes have no «А» at the start; the speech recogniser heard it twice -->
   — А скі́льки дасте́? *("How much will you give?")*
   — Хм, ну, гри́вень сто. *("Hm, well, about a hundred.")*
   — До́бре, забира́йте! *("Fine, take it!")*
@@ -243,7 +245,7 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
   3. Compare near and far ✎: `Ця ла́мпа бі́ла, а та жо́вта.` `Цей стіле́ць нови́й, а той стари́й.` `Це вікно́ вели́ке, а те мале́ньке.` `Ці две́рі бі́лі, а ті кори́чневі.`
   4. Say whose it is ✎: `На́ше вікно́ вели́ке. Ва́ше лі́жко нове́? Ї́хній стіл стари́й. Ї́хня кімна́та сві́тла.`
   5. Point to three real things in your room and say something about each.
-- **Scored task (alone, a new room):** One picture with three pairs, one thing near and one far: a black table and a white table; a new bed and an old bed; a grey door and a green door. Say one sentence for each of the six things. Then point to the window and the lamp in the picture and name them with `цей` or `той` in the right form. (Answers: `Цей стіл чо́рний, а той бі́лий.` `Це лі́жко нове́, а те старе́.` `Ці две́рі сі́рі, а ті зеле́ні.`)
+- **Scored task (alone, a new room):** One picture with three pairs, one thing near and one far: a black phone and a white phone; a red book and a green book; a white bed and a brown bed. Say one sentence for each pair, three sentences in all, and compare the near thing with the far one. (Answers: `Цей телефо́н чо́рний, а той бі́лий.` `Ця кни́жка черво́на, а та зеле́на.` `Це лі́жко бі́ле, а те кори́чневе.`) The plural `ці` and `ті` is scored in L21, part 3. Do not use these three pairs earlier in the lesson.
 
   *Allowed help:* the picture. No labels, no table and no hints about gender.
 - **Comes back from:** `де, там, он` (L2), gender (L15), adjectives and colours (L17–18), prices (L19). **Comes back in:** L21 (these nouns in the plural), L22, L39 (Мій дім), L49, L55 (У магазині).
@@ -259,30 +261,30 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
   — Невели́чка, але́ у нас все є: три лі́жка, два столи́, дві ла́мпи, чоти́ри стільці́. На стіні́ є три поли́ці, дві карти́ни і бага́то фотогра́фій. *("Small, but we have everything: … On the wall there are three shelves, two pictures and a lot of photos.")* Та́кож є дві ша́фи, і ще є вазо́ни — ду́же га́рні кві́ти. *("There are also two wardrobes, and there are potted plants too, very nice flowers.")* <!-- VERIFY by ear, 21-A: та́кож and тако́ж are both correct; print the stress she uses -->
   — Кла́сно! *("Great!")*
 - **Other clips:** 21-B, pairs from the same episode: `стіл – столи́`, `ша́фа – ша́фи`, `лі́жко – лі́жка`, `вікно́ – ві́кна`, `стіле́ць – стільці́`, `кіт – коти́`, `річ – ре́чі`, `буди́нок – буди́нки`. 21-C, more pairs: `лі́кар – лікарі́`, `чай – чаї́`, `сім'я́ – сі́м'ї`, `я́блуко – я́блука`, `мо́ре – моря́`. 21-D, `Оди́н хло́пець і одна́ ді́вчина. Вони́ америка́нці.` 21-E, `нові́ буди́нки`, `мої́ дру́зі`. 15-C again, for `мої́, твої́, на́ші, ва́ші, ї́хні`.
-- **Words to use:** the plurals of known nouns; `стіл – столи́`, `стіле́ць – стільці́`, `буди́нок – буди́нки`, `кіт – коти́`, `рік – ро́ки`, `річ – ре́чі`; adjectives with -і; мої́, твої́, на́ші, ва́ші, ї́хні; ці, ті; які́.
+- **Words to use:** the plurals of known nouns; `стіл – столи́`, `стіле́ць – стільці́`, `буди́нок – буди́нки` ("building, house"), `кіт – коти́`, `рік – ро́ки`, `річ – ре́чі` ("thing"); adjectives with -і; мої́, твої́, на́ші, ва́ші, ї́хні; ці, ті; які́.
 - **Words to recognise:** бага́то ("many"); ніж – ножі́, па́лець – па́льці, інститу́т – інститу́ти; друг – дру́зі, лю́ди, ді́ти; хло́пець – хло́пці, ді́вчина – дівча́та; кві́ти; на стіні́.
-- **Pattern:**
+- **Pattern:** These are common patterns, shown with words of this course. They are not rules for every noun, so use them with the words printed here and look up the plural of a new noun.
 
   | Singular | Plural | Examples |
   |---|---|---|
-  | hard consonant, -а | -и | ла́мпа – ла́мпи, зо́шит – зо́шити, кни́жка – книжки́ |
+  | most other consonants, and -а after them | -и | ла́мпа – ла́мпи, зо́шит – зо́шити, кни́жка – книжки́ |
   | -ь, -ць, -ця; ж, ч, ш, щ; some words in -р | -і | стіле́ць – стільці́, поли́ця – поли́ці, виклада́ч – викладачі́, лі́кар – лікарі́ |
   | -й, -'я | -ї | чай – чаї́, сім'я́ – сі́м'ї |
   | -о | -а | вікно́ – ві́кна, лі́жко – лі́жка |
-  | -е | -я | мо́ре – моря́ |
+  | -е in these words | -я | мо́ре – моря́, мі́сце – місця́ |
 
-  After `г, к, х` the ending is `-и`: `книжки́`, not *книжкі*. The stress can move: `вікно́ – ві́кна`. A few words change inside. Learn them as pairs: `стіл – столи́`, `буди́нок – буди́нки`, `кіт – коти́`, `рік – ро́ки`, `річ – ре́чі`.
+  In `кни́жка – книжки́` the ending after `к` is `-и`, not *-і*. The stress can move: `вікно́ – ві́кна`. A few words change inside. Learn them as pairs: `стіл – столи́`, `буди́нок – буди́нки`, `кіт – коти́`, `рік – ро́ки`, `річ – ре́чі`.
 
   Adjectives are easy. In the plural there is one ending, `-і`, for all three genders: `нові́ столи́, нові́ ла́мпи, нові́ ві́кна`.
-- **Usage note:** After 2, 3 and 4 use the form you have just learned: `два столи́, дві ла́мпи`. After `бага́то` the noun takes another form (`бага́то фотогра́фій`), which belongs to a later level. Do not ask for it.
+- **Usage note:** After 2, 3 and 4 use the form you have just learned: `два буди́нки, дві ла́мпи`. The ending stays the same, but in some words the stress moves: `брати́`, but `два бра́ти`; `се́стри`, but `дві сестри́`. Learn those two as phrases. In a recorded line, print the stress the speaker uses. After `бага́то` the noun takes another form (`бага́то фотогра́фій`), which belongs to a later level. Do not ask for it.
 - **Practice (with a model):**
   1. Play 21-A twice. Tick what is in the room and how many.
   2. Play 21-B and 21-C and say the plural before the speaker does.
   3. Make phrases ✎: `Ці столи́ нові́.` `На́ші ві́кна вели́кі.` `Мої́ книжки́ ціка́ві.` `Ї́хні ла́мпи старі́.`
   4. Look around and name three things in the plural, with a colour or another adjective.
 - **Scored task (alone):**
-  1. *New words:* pictures of one and then several, `телефо́н`, `ру́чка`, `музе́й`, `мі́сто`. Say the plural with the adjective shown in English: black, dark blue, interesting, big. (Answers: `чо́рні телефо́ни`, `си́ні ру́чки`, `ціка́ві музе́ї`, `вели́кі міста́`.)
-  2. *Learned pairs:* `буди́нок` (tall), `стіле́ць` (red), `кіт` (white), and `рік` without an adjective. (Answers: `висо́кі буди́нки`, `черво́ні стільці́`, `бі́лі коти́`, `ро́ки`.)
+  1. *New words:* pictures of one and then several, `телефо́н`, `ру́чка`, `музе́й`, `мі́сто`. Say the plural with the adjective shown in English: black, blue, interesting, big. (Answers: `чо́рні телефо́ни`, `си́ні ру́чки`, `ціка́ві музе́ї`, `вели́кі міста́`.)
+  2. *Learned pairs:* `буди́нок` (tall), `стіле́ць` (red), `кіт` (white), `річ` (old). (Answers: `висо́кі буди́нки`, `черво́ні стільці́`, `бі́лі коти́`, `старі́ ре́чі`.) These check plurals learned as pairs in this lesson, in new phrases. Do not print or play these four phrases before the task.
   3. Put `мій`, `наш` and `цей` in the right form before three of your answers.
 
   *Allowed help:* the pictures, the singular nouns and the English adjectives. No table and no list of pairs. Report parts 1 and 2 separately.
@@ -296,7 +298,7 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
 - **Goal:** Describe a room alone from a new picture, understand a short description, write picture captions, and order a drink with the model in view. Nothing new is taught.
 - **Recording (22-A, slow version, one speaker):**
   «У нас в кімна́ті є два лі́жка, ша́фа, стіл, два стільці́ і поли́ця. На столі́ є комп'ю́тер, ла́мпа, а на поли́ці — книжки́, при́нтер і на́ші фотогра́фії. Це мале́нька кімна́та, але́ у нас є балко́н.»
-  Before playing it, say only that a woman is describing a room in her family home. `При́нтер` and `балко́н` are not tested.
+  Before playing it, say only that a woman is describing a room in her family home. `При́нтер` and `балко́н` are not tested. <!-- VERIFY by ear, 22-A: the published notes print «комп'ютер і лампа»; the speech recogniser heard no «і» -->
 - **Order model (from L5):**
   — Чай, будь ла́ска.
   — Чо́рний чи зеле́ний?
@@ -323,9 +325,9 @@ Most are whole sound files from the phrase pages of ukrainianlessons.com; the ot
 
 | Lesson | Word and clip | No recording found |
 |---|---|---|
-| 15 | `ба́тько` 15-w01, `село́` 15-w02, `вікно́` 15-w03, `мі́сце` 15-w04, `хло́пець` 15-w05, `ді́вчина` 15-w06, `жі́нка` 15-w07, `чай` 15-w08, `ка́ва` 15-w09, `вода́` 15-w10, `кака́о` 15-w11, `капучи́но` 15-w12, `пи́во` 15-w13, `вино́` 15-w14, `хліб` 15-w15, `кімна́та` 15-w16, `наш` 15-w17, `наш, на́ша, на́ше, на́ші` 15-w18, `ваш, ва́ша, ва́ше, ва́ші` 15-w19, `ї́хній` 15-w20, `ї́хній, ї́хня, ї́хнє, ї́хні` 15-w21, `де` 15-w22, `там` 15-w23 | `сік`; `молоко́` (said in FMU 1-48, time not set) |
+| 15 | `ба́тько` 15-w01, `село́` 15-w02, `вікно́` 15-w03, `мі́сце` 15-w04, `хло́пець` 15-w05, `ді́вчина` 15-w06, `жі́нка` 15-w07, `чай` 15-w08, `ка́ва` 15-w09, `вода́` 15-w10, `кака́о` 15-w11, `капучи́но` 15-w12, `пи́во` 15-w13, `вино́` 15-w14, `хліб` 15-w15, `наш` 15-w17, `наш, на́ша, на́ше, на́ші` 15-w18, `ваш, ва́ша, ва́ше, ва́ші` 15-w19, `ї́хній` 15-w20, `ї́хній, ї́хня, ї́хнє, ї́хні` 15-w21, `де` 15-w22, `там` 15-w23 | `сік`; `молоко́` (said in FMU 1-48, time not set). `Апте́ка` has a file in the sound index, not opened yet |
 | 16 | `вчи́тель, вчи́телька` 16-w01, `студе́нт, студе́нтка` 16-w02, `виклада́ч, виклада́чка` 16-w03, `програмі́ст` 16-w04, `диза́йнер, диза́йнерка` 16-w05, `худо́жник, худо́жниця` 16-w06, `фото́граф, фотографи́ня` 16-w07, `продаве́ць, продавчи́ня` 16-w08, `пенсіоне́р, пенсіоне́рка` 16-w09, `профе́сія` 16-w10 | none |
-| 17 | `Яки́й? Яка́? Яке́? Які́?` 17-w01, `вели́кий` 17-w02, `мале́нький` 17-w03, `нови́й` 17-w04, `стари́й` 17-w05, `га́рний` 17-w06, `дороги́й` 17-w07, `деше́вий` 17-w08, `чи́стий` 17-w09, `ку́хня` 17-w10, `кварти́ра` 17-w11 | `сві́тлий`, `суча́сний` (17-A has `сві́тла`, `суча́сна`), `пога́ний`, `те́мний`; most forms in -а and -е |
+| 17 | `Яки́й? Яка́? Яке́? Які́?` 17-w01, `вели́кий` 17-w02, `мале́нький` 17-w03, `нови́й` 17-w04, `стари́й` 17-w05, `га́рний` 17-w06, `дороги́й` 17-w07, `деше́вий` 17-w08, `чи́стий` 17-w09, `ку́хня` 17-w10, `кварти́ра` 17-w11, `кімна́та` 17-w12 | `сві́тлий`, `суча́сний` (17-A has `сві́тла`, `суча́сна`), `пога́ний`, `те́мний`; most forms in -а and -е |
 | 18 | `бі́лий` 18-w01, `чо́рний` 18-w02, `черво́ний` 18-w03, `зеле́ний` 18-w04, `жо́втий` 18-w05, `блаки́тний` 18-w06, `голуби́й` 18-w07, `сі́рий` 18-w08, `кори́чневий` 18-w09, `си́ній` 18-w10, `роже́вий` 18-w11, `помара́нчевий` 18-w12, `фіоле́товий` 18-w13, `джи́нси` 18-w14, `ву́лиця` 18-w15, `Держа́вний Пра́пор Украї́ни` 18-w16 | `висо́кий`, `низьки́й`, `те́мний`, `ка́рі о́чі`, `си́нє` |
 | 19 | `одина́дцять` 19-w01, `двана́дцять` 19-w02, `трина́дцять` 19-w03, `чотирна́дцять` 19-w04, `п'ятна́дцять` 19-w05, `шістна́дцять` 19-w06, `сімна́дцять` 19-w07, `вісімна́дцять` 19-w08, `дев'ятна́дцять` 19-w09, `два́дцять` 19-w10, `три́дцять` 19-w11, `со́рок` 19-w12, `п'ятдеся́т` 19-w13, `шістдеся́т` 19-w14, `сімдеся́т` 19-w15, `вісімдеся́т` 19-w16, `дев'яно́сто` 19-w17, `сто` 19-w18, `Скі́льки вам ро́ків?` 19-w19, `Скі́льки це ко́штує?` 19-w20, `рік` 19-w21, `оди́н рік` 19-w22, `два, три, чоти́ри ро́ки` 19-w23, `п'ять, шість… ро́ків` 19-w24, `дві, три, чоти́ри гри́вні` 19-w25, `п'ять, шість… гри́вень` 19-w26 | none |
 | 20 | `тут` 20-w01, `ось` 20-w02, `он там` 20-w03, `стіле́ць` 20-w04, `лі́жко` 20-w05, `ла́мпа` 20-w06, `две́рі` 20-w07, `ша́фа` 20-w08, `поли́ця` 20-w09, `карти́на` 20-w10, `фотогра́фія` 20-w11, `вазо́н` 20-w12, `комп'ю́тер` 20-w13, `ва́ша кімна́та` 20-w14, `ва́ше лі́жко` 20-w15 | `ця`, `ці`, `та`, `ті` (`цей` is in 20-A, `той` in 20-C); `ме́блі`, `крі́сло`, `дзе́ркало` |
@@ -336,7 +338,7 @@ Most are whole sound files from the phrase pages of ukrainianlessons.com; the ot
 
 ## Clips
 
-Times are minutes and seconds in the published episode audio. They come from a machine alignment, so listen to the start and end of each clip before publishing it. Where a lesson prints fewer words than a clip contains, play only the printed words.
+Times are minutes and seconds in the published episode audio. They come from speech recognition. Nobody has listened to the clips yet, so listen to the start and end of each one before publishing it. Where a lesson prints fewer words than a clip contains, play only the printed words.
 
 | Clip | First and last words | Episode | Start | End |
 |---|---|---|---|---|
@@ -345,7 +347,7 @@ Times are minutes and seconds in the published episode audio. They come from a m
 | 15-C | моя мама, моє місто … їхній тато … їхні брати | [ULP 1-07] | 4:13.4 | 5:44.7 |
 | 15-D | я, ти, він, вона, воно, ми, ви, вони | [ULP 1-02] | 10:36.7 | 10:42.9 |
 | 16-A | Ким працюють твої батьки? … Вона студентка і фотографиня. | [FMU 1-34] | 0:34.7 | 0:50.5 |
-| 16-A slow | 16-A, slow version | [FMU 1-34] | 1:00.8 | 1:28.9 |
+| 16-A slow | Ким працюють твої батьки? … Вона студентка і фотографиня. | [FMU 1-34] | 1:00.8 | 1:28.9 |
 | 16-B | Ким працюють твої батьки? … Він ще студент. | [ULP 1-08] | 2:38.9 | 2:56.7 |
 | 16-C | Ким ти працюєш? … Ким ви працюєте? | [FMU 1-34] | 4:42.9 | 4:50.7 |
 | 16-D1 | вчитель, вчителька | [FMU 1-35] | 0:42.3 | 0:45.0 |
@@ -357,7 +359,7 @@ Times are minutes and seconds in the published episode audio. They come from a m
 | 16-F | сусід або сусідка | [ULP 3-83] | 2:45.6 | 2:47.9 |
 | 16-G | ваш колега | [ULP 2-54] | 11:43.8 | 11:44.9 |
 | 17-A | Гарна квартира? — Так … Невеличка, але сучасна. | [FMU 1-43] | 0:49.5 | 0:57.4 |
-| 17-A slow | 17-A, slow version | [FMU 1-43] | 1:29.1 | 1:43.3 |
+| 17-A slow | Гарна квартира? — Так … Невеличка, але сучасна. | [FMU 1-43] | 1:29.1 | 1:43.3 |
 | 17-B | А у тебе, я бачу, новий рюкзак! | [FMU 1-39] | 0:41.8 | 0:44.4 |
 | 17-C | Це гарне, комфортне і дешеве місто. | [ULP 1-20] | 4:54.2 | 4:57.2 |
 | 17-D | Який твій улюблений колір? … Яке твоє улюблене кіно? | [ULP 1-35] | 7:24.1 | 7:40.4 |
@@ -370,6 +372,7 @@ Times are minutes and seconds in the published episode audio. They come from a m
 | 18-D1 | червоний борщ, чорна кава, синя лінія | [ULP 1-25] | 1:27.6 | 1:32.7 |
 | 18-D2 | чорний чай, жовтий будинок … блакитне небо, червоні автобуси | [ULP 1-25] | 5:32.0 | 7:05.7 |
 | 18-E | Який ваш улюблений колір? — Мій улюблений колір — синій. | [ULP 1-25] | 7:24.2 | 7:29.3 |
+| 18-E1 | Який ваш улюблений колір? | [ULP 1-25] | 7:24.2 | 7:26.4 |
 | 18-F1 | волосся, око, очі | [FMU 1-52] | 1:01.6 | 1:06.9 |
 | 18-F2 | блакитні очі | [FMU 1-52] | 4:29.5 | 4:32.1 |
 | 18-G | зелені очі | [ULP 2-45] | 17:53.2 | 17:55.0 |
