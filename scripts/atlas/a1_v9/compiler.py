@@ -1446,6 +1446,9 @@ def compile_card(
     grammar: dict[str, Any] = {"pos": teaching, "pos_label": pos_label, "stored_pos": stored}
     entries = clean_entries(readers, lemma, stored)
     aspect = verb_aspect(cite["tags"]) if teaching == "verb" else None
+    from .decisions import two_family_decided
+
+    link_decided = two_family_decided(selection["entry"].get("decided_by"))
     if teaching == "verb":
         aspects = {verb_aspect(citation(readers.entry_forms(e), lemma)["tags"]): e for e in entries}
         biaspectual_ulif = [
@@ -1460,12 +1463,12 @@ def compile_card(
             grammar["aspect_label"] = "двовидове дієслово"
             own_entries = sorted(entries)
         else:
-            if len(entries) > 1:
+            if len(entries) > 1 and not link_decided:
                 holds.append("held:meaning_form_link_unreviewed")
             grammar["aspect"] = aspect
             grammar["aspect_label"] = "недоконаний вид" if aspect == "imperf" else "доконаний вид"
             own_entries = [entry_id]
-    elif len(entries) > 1:
+    elif len(entries) > 1 and not link_decided:
         holds.append("held:meaning_form_link_unreviewed")
     decision = (homonym_decisions or {}).get(selection["word_id"])
     conflict = None
