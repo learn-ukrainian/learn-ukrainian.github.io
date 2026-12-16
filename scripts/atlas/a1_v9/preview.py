@@ -52,7 +52,7 @@ REASONS = {
     "held:ulif_homonyms_unseparated": (
         "у словнику УМІФ два омоніми з різним наголосом, а СУМ-20 не показує, котрий із них на картці"
     ),
-    "held:dictionary_partition_unresolved": "картку ще не прив'язано до відповідного омоніма словникової статті",
+    "held:dictionary_partition_unresolved": "картку ще не прив'язано до відповідного омоніма цього слова у словнику",
     "held:dictionary_entry_missing": "немає статті в дозволених словниках",
     "held:dictionary_pos_mismatch": "частина мови у словнику не збігається з частиною мови у ВЕСУМ",
     "held:dictionary_sense_unparsed": "не вдалося розібрати одне зі значень словникової статті",
@@ -485,11 +485,14 @@ def withheld_reason(card: dict[str, Any]) -> str:
     """The recorded conflict of a withheld homonym card, stated once in Ukrainian."""
     conflict = (card.get("homonym") or {}).get("meaning_form_conflict") or {}
     if conflict.get("kind") == "printed_genitive_not_in_vesum_entry":
-        found = ", ".join(conflict["vesum_genitive_singular"]) or "жодної форми"
-        return (
-            f"словник подає скорочений запис родового відмінка «{conflict['printed']}», "
-            f"а спільна стаття ВЕСУМ має лише форму «{found}»"
-        )
+        forms = [str(form) for form in (conflict.get("vesum_genitive_singular") or []) if form]
+        lead = f"словник подає скорочений запис родового відмінка «{conflict['printed']}»"
+        if not forms:
+            return f"{lead}, а спільна стаття ВЕСУМ не має форм родового відмінка однини"
+        if len(forms) == 1:
+            return f"{lead}, а спільна стаття ВЕСУМ має лише форму «{forms[0]}»"
+        quoted = ", ".join(f"«{form}»" for form in forms)
+        return f"{lead}, а спільна стаття ВЕСУМ має лише форми {quoted}"
     if conflict.get("kind") == "ulif_animacy_differs_from_vesum_entry":
         ulif, vesum = ("істоту", "неістоту") if "істота" in conflict["ulif"] else ("неістоту", "істоту")
         return f"УМІФ подає цей омонім як {ulif}, а спільна стаття ВЕСУМ — як {vesum}"

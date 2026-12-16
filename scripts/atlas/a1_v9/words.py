@@ -346,6 +346,27 @@ DECIDED_ROWS: dict[str, list[dict[str, Any]]] = {
             "why": "Lesson 61 ('Давай зустрінемося о п'ятій'): future of зустрітися (150972), not зустрінутися.",
         },
     ],
+    "відколи": [
+        {
+            "entry": 55066,
+            "pos": "adv",
+            "lemma": "відколи",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 54 direct questions ('Відколи ти тут?'): adverb 55066, not conjunction 55067.",
+        },
+    ],
+    "один бік": [
+        {
+            "word": "в один бік",
+            "entry": None,
+            "pos": None,
+            "lemma": None,
+            "kind": "phrase",
+            "reason": None,
+            "why": "Lesson 43 ('В один бік чи туди й назад?'): taught phrase is в один бік.",
+        },
+    ],
 }
 
 

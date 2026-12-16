@@ -9376,6 +9376,16 @@
       "form_of": "wc_5fxp3178p3cz"
     },
     {
+      "word": "в один бік",
+      "pos": null,
+      "entry": null,
+      "kind": "phrase",
+      "lesson": 43,
+      "word_id": null,
+      "reason": null,
+      "card_id": "wc_bebvt5byqqcw"
+    },
+    {
       "word": "виходити",
       "pos": null,
       "entry": null,
@@ -9454,16 +9464,6 @@
       "word_id": null,
       "reason": null,
       "card_id": "wc_q6h8rmkqvjc2"
-    },
-    {
-      "word": "один бік",
-      "pos": null,
-      "entry": null,
-      "kind": "phrase",
-      "lesson": 43,
-      "word_id": null,
-      "reason": null,
-      "card_id": "wc_bebvt5byqqcw"
     },
     {
       "word": "пасажир",
@@ -11987,8 +11987,8 @@
     },
     {
       "word": "відколи",
-      "pos": "conj",
-      "entry": 55067,
+      "pos": "adv",
+      "entry": 55066,
       "kind": "word",
       "lesson": 54,
       "word_id": null,

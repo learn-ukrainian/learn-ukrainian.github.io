@@ -724,6 +724,16 @@ def test_build_isolates_refusal_and_exception_and_applies_finished_gate(tmp_path
                 "word_id": None,
                 "reason": "several_dictionary_entries",
             },
+            {
+                "card_id": "wc_caplemma0001",
+                "word": "Великдень",
+                "pos": "noun",
+                "entry": 37660,
+                "kind": "word",
+                "lesson": 6,
+                "word_id": None,
+                "reason": None,
+            },
         ],
     }
     words_path.write_text(json.dumps(words_doc, ensure_ascii=False))
@@ -788,6 +798,14 @@ def test_build_isolates_refusal_and_exception_and_applies_finished_gate(tmp_path
             raise sources.Refusal("synthetic_refusal")
         if cid == "wc_crash0000001":
             raise RuntimeError("synthetic_boom")
+        if cid == "wc_caplemma0001":
+            if selection["text"] != "великдень":
+                raise sources.Refusal("vesum_citation_form_missing")
+            rec = copy.deepcopy(rec_no_dec)
+            rec["card_id"] = cid
+            rec["headword"] = selection["text"]
+            rec["identity"]["vesum_entry_ids"] = [37660]
+            return rec
         return copy.deepcopy(records_by_id[cid])
 
     def fake_admit(_readers: Any, admission: dict[str, Any], _card_id: str, *_args: Any) -> dict[str, Any]:
@@ -819,6 +837,7 @@ def test_build_isolates_refusal_and_exception_and_applies_finished_gate(tmp_path
                 {"form": rec_finished["headword"], "tags": "verb:imperf:inf"}
             ],
             415172: [{"form": "хто", "tags": "noun:anim:m:v_naz:pron:int:rel"}],
+            37660: [{"form": "великдень", "lemma": "великдень", "tags": "noun:inanim:m:v_naz"}],
         },
     )
 
@@ -832,10 +851,10 @@ def test_build_isolates_refusal_and_exception_and_applies_finished_gate(tmp_path
         compile_fn=fake_compile,
         admit_fn=fake_admit,
     )
-    assert summary["total"] == 7
-    assert summary["compiled"] == 3
+    assert summary["total"] == 8
+    assert summary["compiled"] == 4
     assert summary["finished"] == 1
-    assert summary["waiting"] == 6
+    assert summary["waiting"] == 7
 
     cards_out = [json.loads(line) for line in (out_dir / "cards.jsonl").read_text().split("\n") if line]
     waiting_out = {
@@ -854,8 +873,14 @@ def test_build_isolates_refusal_and_exception_and_applies_finished_gate(tmp_path
     assert waiting_out["wc_refpron00001"]["teaching_pos"] == "pron"
     assert "error:RuntimeError:synthetic_boom" in waiting_out["wc_crash0000001"]["reasons"]
     assert waiting_out["wc_ambig0000001"]["reasons"] == ["several_dictionary_entries"]
+    assert cards_by_id["wc_caplemma0001"]["headword"] == "Великдень"
+    assert waiting_out["wc_caplemma0001"]["word"] == "Великдень"
 
     page = _parse_html((out_dir / "index.html").read_text())
+    cap_article = page.find(tag="article", elem_id="wc_caplemma0001")
+    assert cap_article is not None
+    cap_head = cap_article.find(tag="h2")
+    assert cap_head is not None and cap_head.visible_text() == "Великдень"
     pron_article = page.find(tag="article", elem_id="wc_refpron00001")
     assert pron_article is not None
     pron_facts = pron_article.find(tag="dl", cls="wc-facts")

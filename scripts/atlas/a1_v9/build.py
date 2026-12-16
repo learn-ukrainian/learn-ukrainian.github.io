@@ -272,6 +272,23 @@ def _binding_decided_by_text(binding: dict[str, Any]) -> str:
     return ", ".join(p for p in parts if p)
 
 
+def _vesum_entry_lemma(word: str, entry_id: int, readers: Any) -> str:
+    """Return VESUM's own clean citation lemma for `entry_id` when it matches `word` after key normalization."""
+    if not hasattr(readers, "entry_forms"):
+        return word
+    forms = readers.entry_forms(entry_id)
+    if not forms:
+        return word
+    if any(f.get("form") == word and is_clean(f.get("tags") or "") for f in forms):
+        return word
+    key = normalize_key(word)
+    for form in forms:
+        lemma = str(form.get("lemma") or "").strip()
+        if lemma and form.get("form") == lemma and normalize_key(lemma) == key and is_clean(form.get("tags") or ""):
+            return lemma
+    return word
+
+
 def _binding_lemma(row_word: str, entry_id: int, readers: Any) -> str:
     """Resolve the VESUM lemma for a bound entry when `words.json` recorded an inflected form (e.g. `хочеш`, `друзі`)."""
     if not hasattr(readers, "entry_forms"):
@@ -857,21 +874,22 @@ def build_course(
             )
             continue
 
-        lemma_text = word_ctx["lemma_text"]
+        display_word = word_ctx["lemma_text"]
         entry_payload: dict[str, Any] = {"entry_id": int(effective_entry), "source": "vesum"}
         if resolved_binding is not None and resolved_binding["bound_entry"] is not None:
             entry_payload["decided_by"] = resolved_binding["decided_by"]
-        selection = {
-            "word_id": word_ctx["word_key"],
-            "card_id": card_id,
-            "text": lemma_text,
-            "pos": row.get("pos"),
-            "entry": entry_payload,
-        }
         homonym = word_ctx["homonym"]
         h_decisions = word_ctx["h_decisions"]
 
         try:
+            lemma_text = _vesum_entry_lemma(display_word, int(effective_entry), readers)
+            selection = {
+                "word_id": word_ctx["word_key"],
+                "card_id": card_id,
+                "text": lemma_text,
+                "pos": row.get("pos"),
+                "entry": entry_payload,
+            }
             card_aux = get_aux() if (using_default_compiler and row.get("pos") in (None, "verb")) else None
             record = compile_fn(
                 selection,
@@ -882,6 +900,10 @@ def build_course(
                 homonym,
                 None,
             )
+            if display_word != record.get("headword") and normalize_key(display_word) == normalize_key(
+                str(record.get("headword") or "")
+            ):
+                record["headword"] = display_word
             record.setdefault("views", {}).setdefault("a1", {"sense_id": None})["lesson"] = lesson
             resolve_cross_references(record, readers)
             own_forms = {
