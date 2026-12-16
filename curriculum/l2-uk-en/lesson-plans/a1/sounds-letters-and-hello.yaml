@@ -315,20 +315,24 @@ lessons:
       id: t1
       action: respond
       context_en: >-
-        Closing pilot check with the lesson closed and no script, translations, coaching, or hints, plus a
-        separate unaided blending check on unseen combinations made strictly from the twelve taught letters
-        (А, О, У, Е, І, М, Н, Т, К, Л, С, Р).
+        Closing pilot check with two parts scored separately: (1) a short spoken first exchange on a fresh cue
+        separate from the teaching dialogue, using Привіт and Мене звати without help and check-in / return
+        phrases from the taught models (recording any assistance separately); (2) a separate unaided reading
+        and blending check on unseen syllables and short words made strictly from the twelve taught letters
+        (А, О, У, Е, І, М, Н, Т, К, Л, С, Р) with zero audio, stress marks, translations, or hints before the
+        first try.
       instruction_en: >-
-        Hold a short spoken first exchange without looking at notes — greet your partner, ask how they are,
-        answer when asked, ask back, give your name and find out theirs (and say goodbye if closing) — then
-        read aloud unseen syllables and short words made only from the twelve taught letters with sound and
-        English help hidden until after your first try.
+        First, hold a short spoken exchange — greet your partner, ask how they are, answer when asked, ask
+        back, give your name and find out theirs (and say goodbye if closing) — without looking at notes for
+        Привіт and Мене звати. Second, read aloud unseen syllables and short words built only from the twelve
+        taught letters with sound and English help hidden until after your first try.
       response_mode: spoken
       success_criteria_en:
       - 'Completes all five spoken actions on the first attempt without hints: greeting, asking how the partner
         is, answering, asking back, and exchanging names (giving own name and asking theirs).'
-      - Uses Привіт and Мене звати independently; keeps the exchange short and natural on a cue separate from
-        the teaching dialogue.
+      - Uses Привіт and Мене звати independently (use_alone words), and handles the modelled check-in and
+        return turns (Як справи? and добре are use_with_model until Lesson 3); any assistance is recorded
+        separately.
       - Blends unseen syllables and short words built strictly from А, О, У, Е, І, М, Н, Т, К, Л, С, Р with
         audio, stress marks, and English glosses hidden until after the first response; conversation and
         blending are scored separately.
@@ -372,6 +376,13 @@ lessons:
       options_from: letters
       host:
         kind: video
+        ref: V-122
+      target_record: О
+      option_records: [О, А, У, І]
+    - kind: listening
+      options_from: letters
+      host:
+        kind: video
         ref: V-125
       target_record: І
       option_records: [І, Е, О, У]
@@ -386,21 +397,29 @@ lessons:
       options_from: letters
       host:
         kind: video
-        ref: V-130
-      target_record: Л
-      option_records: [Л, С, Р, Т]
+        ref: V-128
+      target_record: Т
+      option_records: [Т, К, Л, С]
+    - kind: listening
+      options_from: letters
+      host:
+        kind: video
+        ref: V-132
+      target_record: Р
+      option_records: [Р, Л, С, Н]
   - id: a2
     type: quiz
     placement: workbook
     focus: >-
-      Scored listening meaning check on the taught opening phrases using Anna Ohoiko recordings (V-101, V-103,
-      V-109). Keep Ukrainian transcripts and translations hidden until all first responses are recorded; the
-      writer may expand workbook practice under Change 3 while keeping every tested word taught or modelled
-      before the task.
+      Scored listening meaning check on single-word opening expressions using Anna Ohoiko recordings (V-101
+      «Привіт.», V-110 «Непогано.», V-115 «Взаємно.»), each matched directly to its English meaning. Keep
+      Ukrainian transcripts and translations hidden until all first responses are recorded; the writer may
+      expand workbook practice under Change 3 while keeping every tested word taught or modelled before the
+      task.
     targets:
     - W-074
-    - W-270
-    - W-236
+    - W-329
+    - W-330
     options: []
     item_kinds:
     - kind: listening
@@ -409,21 +428,21 @@ lessons:
         kind: video
         ref: V-101
       target_record: W-074
-      option_records: [W-074, W-270, W-236]
+      option_records: [W-074, W-329, W-330]
     - kind: listening
       options_from: glosses
       host:
         kind: video
-        ref: V-103
-      target_record: W-270
-      option_records: [W-270, W-074, W-236]
+        ref: V-110
+      target_record: W-329
+      option_records: [W-329, W-074, W-330]
     - kind: listening
       options_from: glosses
       host:
         kind: video
-        ref: V-109
-      target_record: W-236
-      option_records: [W-236, W-074, W-270]
+        ref: V-115
+      target_record: W-330
+      option_records: [W-330, W-074, W-329]
   videos:
   - evidence: V-117
     use: Full recorded meeting dialogue between Olena and John from ULP 1-03 (clip 9-A, 183.19 to 200.51 s).

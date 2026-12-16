@@ -324,10 +324,14 @@ lessons:
       id: t1
       action: personalize
       context_en: >-
-        Closing family check using eight separate single pictures in random order (never a whole family group
-        to introduce) and a short spoken exchange answering Хто це? about the learner's own close family.
-        Allowed help: the separate single pictures with their English family labels and first names on two
-        pictures; no Ukrainian family words, no мій / моя / мої chart, and no written model before the first try.
+        Closing family check with two parts: (1) eight separate single pictures in random order (never a whole
+        family group to introduce), each marked "my" with an English family label and two carrying a first name;
+        (2) a short spoken exchange answering Хто це? about two or three members of the learner's own close
+        family (adults who need чоловік, дружина, син, or донька / дочка from the modelled recognise list may
+        use them). Allowed help: the separate single pictures with their English family labels and first names;
+        no Ukrainian word bank, no мій / моя / мої chart, and no answer-revealing audio or written model before
+        all first responses are recorded (record any supplied Ukrainian phrase model during the personal exchange
+        as help).
       instruction_en: >-
         Identify each separate single picture using Це plus the matching мій, моя, or мої family pair (adding
         Його звати or Її звати when a first name appears), then complete a short spoken exchange answering
