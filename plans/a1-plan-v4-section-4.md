@@ -84,7 +84,7 @@ Lesson-by-lesson detail for Section 4 of [the A1 plan](a1-plan-v4.md). State Sta
 - **Words to use:** `хоті́ти` (want), `могти́` (be able to), `сього́дні` (today), `за́втра` (tomorrow), `ра́зом` (together), `на жаль` (unfortunately). Teach `Мо́жеш повтори́ти?` as a useful whole question.
 - **Words to recognise:** `мо́жна` (it’s possible, it’s allowed; “sure” in this reply), `тре́ба` (need to), `подиви́тися кіно́` (watch a film), `Як назива́ється?` (What’s it called?), `споча́тку` (first), `пої́сти` (have something to eat).
 - **Pattern:** Change the first verb for the person, and keep the following action in the dictionary form. Read the pairs `хо́чу / мо́жу`, `хо́чеш / мо́жеш`, `хо́че / мо́же`, `хо́чемо / мо́жемо`, `хо́чете / мо́жете`, `хо́чуть / мо́жуть`. Show `не` with the first verb when saying you cannot. The film reply `Мо́жна` and the separate `тре́ба` example are ready-made phrases.
-- **Practice (with a model):** Answer what the friend suggests and how the other friend responds. ✎ Model a low-stakes invitation to go for a walk, first accepting with `Так, з ра́дістю.` and then declining with `На жаль, не мо́жу.` Ask to hear a question again. Practise want and ability with reading and cooking pictures.
+- **Practice (with a model):** Answer what the friend suggests and how the other friend responds. ✎ Model a low-stakes invitation to go for a walk, first accepting with `Так, з ра́дістю.` and then declining for a third person with `Ви́бач, але́ він не мо́же.` Ask to hear a question again. Practise want and ability with reading and cooking pictures.
 - **Scored task (alone, unseen cues):** Card 1 shows a friend who wants to travel. Report that wish. Card 2 is a friend’s invitation to swim today, with a cross on today and a tick on tomorrow. Decline today and offer tomorrow as a complete reply. Score the wish, the decline and the new offer separately. Accept either an individual offer or a proposal to go together.
 
   *Allowed help:* the friend’s invitation, day labels and bare action verbs. Close the form list and hide example replies.
@@ -98,7 +98,7 @@ Lesson-by-lesson detail for Section 4 of [the A1 plan](a1-plan-v4.md). State Sta
 - **Goal:** Say and ask about eating, drinking and sleeping. Use a familiar feminine singular thing as a direct object.
 - **Conversation (27-A, ULP 2-48, an interviewer asks a woman about breakfast):**
   — Що ви їсте́ і п’єте́ на сніда́нок? *(What do you eat and drink for breakfast?)*
-  — Я їм вівся́нку або́ мю́слі, п’ю зеле́ний чай без цу́кру. І́ноді за́мість ча́ю я п’ю кака́о або́ про́сто во́ду. *(I eat oatmeal or muesli and drink green tea without sugar. Sometimes instead of tea I drink cocoa or just water.)* <!-- VERIFY by ear, 27-A: stress on «мюслі» and the speaker’s stress on «воду». -->
+  — Я їм вівся́нку або́ мю́слі, п’ю зеле́ний чай без цу́кру. І́ноді за́мість ча́ю я п’ю кака́о або́ про́сто воду́. *(I eat oatmeal or muesli and drink green tea without sugar. Sometimes instead of tea I drink cocoa or just water.)* <!-- VERIFY by ear, 27-A: stress on «мюслі» and the speaker’s stress on «воду». -->
 - **Words to use:** `ї́сти` (eat), `пи́ти` (drink), `спа́ти` (sleep), `сніда́нок` (breakfast), `ка́ша` (porridge), `карто́пля` (potatoes), plus familiar `ка́ва` (coffee), `вода́` (water), `чай` (tea) and `хліб` (bread).
 - **Words to recognise:** `вівся́нка` (oatmeal), `мю́слі` (muesli, as heard in 27-A), `без цу́кру` (without sugar), `і́ноді` (sometimes), `за́мість ча́ю` (instead of tea), `обі́д` (lunch), `вече́ря` (dinner).
 - **Pattern:** Hear `ви їсте́ — я їм` and `ви п’єте́ — я п’ю` first. Compare `я сплю — ви спите́`, with the same added `л` as in `роблю́`. Read the full person sets with a model.
@@ -156,7 +156,7 @@ Lesson-by-lesson detail for Section 4 of [the A1 plan](a1-plan-v4.md). State Sta
 - **Words to recognise:** `о во́сьмій` (at eight), `в о́фісі` (in an office), `беру́ся до робо́ти` (I get down to work), `вчи́тися` (study), `зустріча́тися` (meet up), `вмива́тися` (wash one’s face), `одяга́тися` (get dressed).
 - **Pattern:** Compare `прокида́юсь` and `прокида́юся` in the two recordings. Use the learned person ending with `-ся` after it, with the stem changes appropriate to each verb. Show `прокида́юся, прокида́єшся, прокида́ється` and the Standard’s `дивлю́ся, ди́вишся, ди́виться, ди́вимося, ди́витеся, ди́вляться`. Use `-ся` in written models and accept attested `-сь` variants. For `-шся` and `-ться`, use 29-C: «Ти прокида́єшся, він прокида́ється».
 - **Practice (with a model):** Put Andrii’s actions in order. Say how the two speakers take their morning drinks. ✎ Tell a model morning using coffee and breakfast, then change one action. Put evening and daytime pictures in order separately.
-- **Scored task (alone, unseen cue):** Three pictures show a woman waking up, having breakfast, then watching a film. Tell the morning in order as someone describing her to a friend. The breakfast picture shows tea so that an already practised coffee phrase provides no answer. Score the sequence, one accurate `-ся` verb, and at least two further actions. Accept natural word order and omitted subjects when the person is clear.
+- **Scored task (alone, unseen cue):** Three pictures show two friends (“they”) waking up, having breakfast, then watching a film. Tell their morning in order as someone describing them to a friend. The breakfast picture shows tea so that an already practised coffee phrase provides no answer. Score the sequence, one accurate plural `-ся` wake-up form (not shown in the pattern or clips), and at least two further actions. Accept natural word order and omitted subjects when the person is clear.
 
   *Allowed help:* the pictures and the dictionary verbs for watching and having breakfast. Keep the model morning and verb forms closed.
 - **Comes back from:** L24–25 (present groups), L26 (`споча́тку`), L27 (breakfast), L28 (questions). **Comes back in:** L30–32 and L35.
@@ -215,7 +215,7 @@ Times are minutes and seconds in the published episode audio. Speech recognition
 | 26-A | Хо́чеш подиви́тися кіно́? … нови́й украї́нський фільм, назива́ється «Жива́». | [ULP 1-34] | 2:12.9 | 2:22.8 |
 | 26-B | Ті́льки споча́тку тре́ба пої́сти. | [ULP 1-34] | 3:45.1 | 3:48.1 |
 | 26-C | Мо́жеш повтори́ти? | [FMU 1-02] | 2:30.8 | 2:33.4 |
-| 27-A | Що ви їсте́ і п’єте́ … п’ю кака́о або́ про́сто во́ду. | [ULP 2-48] | 6:04.8 | 6:20.6 |
+| 27-A | Що ви їсте́ і п’єте́ … п’ю кака́о або́ про́сто воду́. | [ULP 2-48] | 6:04.8 | 6:20.6 |
 | 28-A | Ти за́раз вчи́шся чи працю́єш? … Я працю́ю. | [ULP 1-37] | 2:29.7 | 2:34.2 |
 | 28-B | Чи ти голо́дна? … Ні, я не голо́дна. | [ULP 3-109] | 3:21.0 | 3:24.1 |
 | 28-C1 | Reserved for scored listening (see Reserved assessment material) | [ULP 1-35] | 3:04.4 | 3:06.0 |
@@ -260,7 +260,7 @@ The written source for L30 task 2 is available only in the reading view. Remove 
 - **L26.** Possible turns ✎: `Вона́ хо́че подорожува́ти.` and `Сього́дні не мо́жу. А за́втра мо́жемо пла́вати ра́зом.` Use a woman on the wish card.
 - **L27.** Possible turns ✎: `Вона́ їсть ка́шу. Вони́ п’ють молоко́. Ми не спимо́.`
 - **L28.** The speaker’s labels for 28-C1–C4 are statement, question, statement, question. Possible production ✎: `Хто готу́є? Коли́ ти працю́єш? Чи це наш авто́бус? Він не пла́ває.`
-- **L29.** Possible retelling ✎: `Вона́ прокида́ється. По́тім вона́ сні́дає і п’є чай. По́тім вона́ ди́виться фільм.`
+- **L29.** Possible retelling ✎: `Вони́ прокида́ються. По́тім вони́ сні́дають і п’ють чай. По́тім вони́ ди́вляться фільм.`
 - **L30.** Listening accepts “tea” and “works”. The short reading supplies a job and three routine facts. For the schedule score, accept an evening-work reply and the preference for music, along with two intelligible return questions of different types. In the routine score, accept any accurate feminine object from the cues and any three clear actions in their pictured order.
 
 **Reserved listening transcripts (release only after all first attempts)**

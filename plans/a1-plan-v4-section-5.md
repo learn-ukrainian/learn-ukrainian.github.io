@@ -94,8 +94,8 @@ Lesson-by-lesson detail for Section 5 of `plans/a1-plan-v4.md`. State Standard 2
   | о́сінь — восени́ (“autumn — in autumn”) | ве́ресень, жо́втень, листопа́д |
 
 - **Pattern.** Compare `у лю́тому` and `у бе́резні` when you only need the month. Learn `у тра́вні` and `у ве́ресні` the same way. To say when something happens on a particular date, start with the day: `Коли́…? — Пе́ршого бе́резня.` Read the other three day forms and the four month forms separately, then join them on the calendar. Month names take lower case inside a sentence.
-- **Practice (with a model).** Find the months in the conversation and the day when Lesia returns. Place the season labels on the strip. Use `Уро́ки у тра́вні` (“Lessons are in May”) ✎ as a month model. Ask and answer `Коли́ день наро́дження?` with two different dates (2 May and 5 September) ✎. For your real date, use a calendar that gives the exact day and month forms. Match familiar nouns with the ordinal forms on a strip ✎: `пе́рший день, пе́рша зу́стріч, пе́рше число́`. Read `дру́гий / дру́га / дру́ге` and `тре́тій / тре́тя / тре́тє` in the same three slots with the strip visible.
-- **Scored task (alone).** Read two short notices, `Зу́стріч восени́` and `Уро́ки у сі́чні`. Match each notice to a season picture or a month on a bare calendar strip. For production, put the strip away. Answer `Коли́…?` once for lessons in **September** and once for a birthday on **3 August**. The production card supplies only the English event and month or numeric date.
+- **Practice (with a model).** Find the months in the conversation and the day when Lesia returns. Place the season labels on the strip. Use `Уро́ки в тра́вні` (“Lessons are in May”) ✎ as a month model. Ask and answer `Коли́ день наро́дження?` with two different dates (2 May and 5 September) ✎. For your real date, use a calendar that gives the exact day and month forms. Match familiar nouns with the ordinal forms on a strip ✎: `пе́рший день, пе́рша зу́стріч, пе́рше число́`. Read `дру́гий / дру́га / дру́ге` and `тре́тій / тре́тя / тре́тє` in the same three slots with the strip visible.
+- **Scored task (alone).** Read two short notices, `Зу́стріч восени́` and `Уро́ки в сі́чні`. Match each notice to a season picture or a month on a bare calendar strip. For production, put the strip away. Answer `Коли́…?` once for lessons in **September** and once for a birthday on **3 August**. The production card supplies only the English event and month or numeric date.
 - **Comes back from** L15, L17–18 (agreement), L31–32 (ordinal hours and weekdays). **Comes back in** L34, L37, L38–42 (case choices), L61 and L65.
 - **Scope.** One date frame for independent use, a small month set for saying when, and a labelled calendar for the rest. The gender strip is a short modelled exercise. Keep the “today's date” question and season adverbs at recognition.
 
@@ -197,7 +197,7 @@ For lesson production. Times are minutes and seconds in the published episode au
 
 | Clip | First and last words | Episode | Start | End |
 |---|---|---|---:|---:|
-| 31-A | О котрі́й годи́ні є фі́льми? … За́раз пів на дру́гу. | [ULP 2-67] | 7:60.0 | 8:14.1 |
+| 31-A | О котрі́й годи́ні є фі́льми? … За́раз пів на дру́гу. | [ULP 2-67] | 8:00.0 | 8:14.1 |
 | 31-C | За́раз п'я́та годи́на де́сять хвили́н, або́ за́раз п'я́та де́сять. | [ULP 2-67] | 6:13.8 | 6:22.8 |
 | 31-E | Reserved for scored listening | Numbers, whole phrase file | 0:00.0 | 0:02.8 |
 | 32-A | У субо́ту, тре́тього бе́резня … Чудо́во, мені́ підхо́дить! | [ULP 2-68] | 8:14.3 | 8:27.9 |
