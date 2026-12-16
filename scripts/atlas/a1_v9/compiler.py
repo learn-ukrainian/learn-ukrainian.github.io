@@ -154,15 +154,20 @@ def _ulif_pick_matches(entry: dict[str, Any], pick: dict[str, Any]) -> bool:
     Requires exact `sense_gloss` when ULIF prints one; accepts an empty ULIF `sense_gloss` only when
     the recorded pick also has an empty gloss and matches the entry's exact stressed `headword`.
     """
-    if pick.get("sha256") and entry.get("sha256") != pick["sha256"]:
+    if not isinstance(pick, dict):
         return False
-    if pick.get("headword") and entry["headword"] != pick["headword"]:
+    sha = pick.get("sha256")
+    if sha is not None and (not isinstance(sha, str) or (sha and entry.get("sha256") != sha)):
+        return False
+    headword = pick.get("headword")
+    if headword is not None and (not isinstance(headword, str) or (headword and entry["headword"] != headword)):
+        return False
+    gloss = pick.get("sense_gloss")
+    if gloss is not None and not isinstance(gloss, str):
         return False
     if entry["gloss"]:
-        return bool(entry["gloss"] == pick.get("sense_gloss"))
-    return (
-        (pick.get("sense_gloss") or "") == "" and bool(pick.get("headword")) and entry["headword"] == pick["headword"]
-    )
+        return bool(entry["gloss"] == gloss)
+    return (gloss or "") == "" and bool(headword) and entry["headword"] == headword
 
 
 def gloss_homonym(
@@ -212,9 +217,22 @@ def label_homonym(candidates: list[dict[str, Any]], tags: str) -> tuple[dict[str
     return entry, f"ulif_dictua_entries:{entry['id']} label {entry['label']} = VESUM {tags}"
 
 
-def _ulif_forms_signature(forms: list[dict[str, Any]]) -> frozenset[tuple[str, str, tuple[str, ...]]]:
+def _ulif_forms_signature(forms: Any) -> frozenset[tuple[str, str, tuple[str, ...]]] | None:
     """Canonical set of (form, stressed, sorted tags) for comparing ULIF homonym paradigms."""
-    return frozenset((f["form"].lower(), (f["stressed"] or "").lower(), tuple(sorted(f["tags"]))) for f in forms)
+    if not isinstance(forms, list):
+        return None
+    out: set[tuple[str, str, tuple[str, ...]]] = set()
+    for f in forms:
+        if not isinstance(f, dict) or not isinstance(f.get("form"), str):
+            return None
+        stressed = f.get("stressed")
+        if stressed is not None and not isinstance(stressed, str):
+            return None
+        tags = f.get("tags")
+        if not isinstance(tags, list) or not all(isinstance(t, str) for t in tags):
+            return None
+        out.add((f["form"].lower(), (stressed or "").lower(), tuple(sorted(tags))))
+    return frozenset(out)
 
 
 def _identical_ulif_homonyms(readers: SourceReaders, matching: list[dict[str, Any]]) -> bool:
@@ -225,7 +243,9 @@ def _identical_ulif_homonyms(readers: SourceReaders, matching: list[dict[str, An
     if forms_fn is None:
         return False
     sigs = [_ulif_forms_signature(forms_fn(e["id"])) for e in matching]
-    return bool(sigs[0]) and len(set(sigs)) == 1
+    if any(sig is None or not sig for sig in sigs):
+        return False
+    return len(set(sigs)) == 1
 
 
 def ulif_binding(
@@ -994,6 +1014,8 @@ def number_restriction(block: dict[str, Any]) -> dict[str, Any]:
     senses = block.get("senses") or []
     covered = {}
     for sense in senses:
+        if sense.get("plural_only"):
+            continue
         evidence = header.get("singular_only", []) + sense["singular_only"]
         if evidence:
             covered[sense["sense_id"]] = evidence
@@ -1045,28 +1067,45 @@ def _page_has_complete_sg_and_no_pl(page: dict[str, Any] | None, failure: str | 
     rows = page.get("rows")
     if not isinstance(rows, list) or len(rows) < 8:
         return False
-    header = [str(cell).replace("\xa0", " ").strip().casefold() for cell in rows[0]]
+    if not isinstance(rows[0], list) or not all(isinstance(cell, str) for cell in rows[0]):
+        return False
+    header = [cell.replace("\xa0", " ").strip().casefold() for cell in rows[0]]
     if "відмінок" not in header or "однина" not in header:
         return False
     sg_idx = header.index("однина")
     pl_idx = header.index("множина") if "множина" in header else None
     seen_cases: set[str] = set()
     for row in rows[1:]:
-        if not isinstance(row, list) or len(row) <= sg_idx:
+        if not isinstance(row, list) or len(row) <= sg_idx or not all(isinstance(cell, str) for cell in row):
             return False
         if pl_idx is None and len(row) > sg_idx + 1:
             return False
-        case_label = str(row[0]).replace("\xa0", " ").strip().casefold()
-        sg_val = str(row[sg_idx]).replace("\xa0", " ").strip()
+        case_label = row[0].replace("\xa0", " ").strip().casefold()
+        sg_val = row[sg_idx].replace("\xa0", " ").strip()
         if case_label in ULIF_SEVEN_CASES:
             if not sg_val or sg_val in ("-", "—", "–"):
                 return False
             seen_cases.add(case_label)
         if pl_idx is not None and len(row) > pl_idx:
-            pl_val = str(row[pl_idx]).replace("\xa0", " ").strip()
+            pl_val = row[pl_idx].replace("\xa0", " ").strip()
             if pl_val:
                 return False
     return seen_cases == ULIF_SEVEN_CASES
+
+
+def _ulif_forms_have_plural_or_unreadable(rows: Any) -> bool:
+    """True if any stored ULIF form carries a plural tag or cannot be type-checked as a list of string tags."""
+    if not isinstance(rows, list):
+        return True
+    for row in rows:
+        if not isinstance(row, dict):
+            return True
+        tags = row.get("tags")
+        if not isinstance(tags, list) or not all(isinstance(tag, str) for tag in tags):
+            return True
+        if "p" in tags:
+            return True
+    return False
 
 
 def ulif_page_has_no_plural(readers: Any, binding: dict[str, Any], lemma: str) -> bool:
@@ -1085,7 +1124,7 @@ def ulif_page_has_no_plural(readers: Any, binding: dict[str, Any], lemma: str) -
         if not _page_has_complete_sg_and_no_pl(page, failure):
             return False
         forms_fn = getattr(readers, "ulif_forms", None)
-        if forms_fn is not None and any("p" in f["tags"] for f in forms_fn(entry_id)):
+        if forms_fn is not None and _ulif_forms_have_plural_or_unreadable(forms_fn(entry_id)):
             return False
     # If the binding was not explicitly decided by a homonym sense decision, verify no same-grammar-class
     # sibling ULIF homonym for this lemma prints a plural (or fails to parse).
@@ -1106,7 +1145,7 @@ def ulif_page_has_no_plural(readers: Any, binding: dict[str, Any], lemma: str) -
                 if not _page_has_complete_sg_and_no_pl(other_page, other_fail):
                     return False
                 forms_fn = getattr(readers, "ulif_forms", None)
-                if forms_fn is not None and any("p" in f["tags"] for f in forms_fn(other["id"])):
+                if forms_fn is not None and _ulif_forms_have_plural_or_unreadable(forms_fn(other["id"])):
                     return False
     return True
 
@@ -1166,15 +1205,21 @@ def noun_number(
             for row in table["cells"]["p"]
         ]
         return "pluralia_tantum", restrictions
-    ulif_no_plural = bool(
-        readers is not None and lemma is not None and ulif_page_has_no_plural(readers, binding, lemma)
+    has_plural_only_sense = any(sense.get("plural_only") for sense in (block.get("senses") or []))
+    ulif_no_plural = (
+        not has_plural_only_sense
+        and readers is not None
+        and lemma is not None
+        and ulif_page_has_no_plural(readers, binding, lemma)
     )
     if "p" in keys:
         if ulif_no_plural and "s" in keys:
             table["columns"] = [c for c in table["columns"] if c["key"] != "p"]
             table["cells"].pop("p", None)
             table["plural_note"] = ULIF_NO_PLURAL_NOTE
-            table["unshown_plural"] = _vesum_plural_record(forms)
+            unshown = _vesum_plural_record(forms)
+            if unshown:
+                table["unshown_plural"] = unshown
             return "ulif_no_plural", restrictions
         return "both", restrictions
     rule = number_restriction(block)
@@ -1194,7 +1239,6 @@ def noun_number(
         return "singularia_tantum", restrictions
     if ulif_no_plural and "s" in keys:
         table["plural_note"] = ULIF_NO_PLURAL_NOTE
-        table["unshown_plural"] = []
         return "ulif_no_plural", restrictions
     table["columns"].append({"key": "p", "label": "множина"})
     table["cells"]["p"] = [
@@ -1533,11 +1577,29 @@ def compile_card(
                         for reading in dic.split_stress_readings(head_str)
                     ],
                 }
+    omitted_senses: list[dict[str, Any]] = []
     if block["state"] not in ("bound", "held_identity"):
         holds.append("held:" + block["state"].removeprefix("unresolved:"))
-    elif any(not sense["definition"] for sense in block["senses"]):
-        # A sense whose definition did not parse is never shown blank: the card is held.
-        holds.append("held:dictionary_sense_unparsed")
+    elif block["state"] == "bound":
+        kept_senses: list[dict[str, Any]] = []
+        has_blank_sense = False
+        for sense in block.get("senses") or []:
+            if sense["definition"]:
+                kept_senses.append(sense)
+            elif sense.get("qualifier"):
+                omitted_senses.append(
+                    {
+                        "sense_id": sense["sense_id"],
+                        "number": sense["number"],
+                        "qualifier": sense["qualifier"],
+                        "locator": sense["qualifier_locator"],
+                    }
+                )
+            else:
+                has_blank_sense = True
+        block["senses"] = kept_senses
+        if has_blank_sense or not kept_senses:
+            holds.append("held:dictionary_sense_unparsed")
     paradigm: dict[str, Any]
     restrictions: list[dict[str, Any]] = []
     partners: list[dict[str, Any]] = []
@@ -1713,7 +1775,7 @@ def compile_card(
         status = "held"
     else:
         status = "ready"
-    return {
+    record: dict[str, Any] = {
         "schema": SCHEMA,
         "card_id": card_id,
         "word_id": selection["word_id"],
@@ -1735,7 +1797,6 @@ def compile_card(
         "dictionary_header": block.get("header"),
         "aspect_partners": partners,
         "paradigm": paradigm,
-        "plural_note": paradigm.get("plural_note"),
         "restrictions": restrictions,
         "withheld": withheld,
         "omitted_variants": omitted_variants,
@@ -1751,6 +1812,9 @@ def compile_card(
             "notices": sorted(set(notes)),
         },
     }
+    if omitted_senses:
+        record["omitted_senses"] = omitted_senses
+    return record
 
 
 # ---------------------------------------------------------------------- batch

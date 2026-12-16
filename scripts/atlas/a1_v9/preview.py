@@ -203,7 +203,11 @@ def render_nominal(paradigm: dict[str, Any]) -> str:
     rows = [
         (label, [next((c for c in table["cells"][k] if c["label"] == label), None) for k in keys]) for label in labels
     ]
-    return _table("Відмінювання", head, rows)
+    html = _table("Відмінювання", head, rows)
+    note = paradigm.get("plural_note")
+    if isinstance(note, str) and note:
+        html += f"<p class='wc-note'>{escape(note)}</p>"
+    return html
 
 
 def governs(sense: dict[str, Any]) -> bool:

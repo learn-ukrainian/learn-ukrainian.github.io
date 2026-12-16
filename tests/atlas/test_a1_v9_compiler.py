@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from scripts.atlas.a1_v9 import compiler, examples, paradigm
+from html.parser import HTMLParser
+
+from scripts.atlas.a1_v9 import compiler, examples, paradigm, preview
 
 
 class _Stress:
@@ -339,16 +341,19 @@ _MOLOKO_ULIF_ROWS = [
 
 
 def test_ulif_no_plural_rule_blocks_partial_cut_plural_only_and_sibling_plural():
-    """Defect class: partial plural, truncated/failed ULIF page, plural-only noun, or plural-bearing sibling triggers no-plural rule."""
+    """Defect class: partial plural, unreadable/malformed ULIF JSON, plural-only word/sense, or plural-bearing sibling triggers no-plural rule."""
     block = {"header": {"singular_only": []}, "senses": [{"sense_id": "s1", "singular_only": []}]}
     binding = {"state": "bound", "ulif_entry_id": 1, "headword": "молоко́", "label": "іменник середнього роду"}
 
     # 1. Partial plural printed in page table (even with empty ulif_forms) still blocks.
     partial_rows = [list(r) for r in _MOLOKO_ULIF_ROWS]
     partial_rows[1][2] = "молока́"
-    # 2. Truncated rows, missing singular case, cut HTML, missing page, or parser failure all block.
+    # 2. Truncated rows, missing singular case, cut HTML, missing page, parser failure, or non-list/non-str JSON rows all block without TypeError.
     missing_case_rows = [list(r) for r in _MOLOKO_ULIF_ROWS]
     missing_case_rows[7][0] = "інший"
+    non_str_header = [["відмінок", None, "множина"], *_MOLOKO_ULIF_ROWS[1:]]
+    non_str_cell = [list(r) for r in _MOLOKO_ULIF_ROWS]
+    non_str_cell[1][1] = None
     for page, fail in (
         ({"rows": partial_rows, "raw_html": "<table><tr><td>відмінок</td></tr></table>"}, None),
         ({"rows": _MOLOKO_ULIF_ROWS[:5], "raw_html": "<table></table>"}, None),
@@ -356,6 +361,12 @@ def test_ulif_no_plural_rule_blocks_partial_cut_plural_only_and_sibling_plural()
         ({"rows": _MOLOKO_ULIF_ROWS, "raw_html": "<table><tr><td>cut"}, None),
         (None, None),
         ({"rows": _MOLOKO_ULIF_ROWS, "raw_html": "<table></table>"}, "extraction_defect: unrecognized_article"),
+        ({"rows": [None, *_MOLOKO_ULIF_ROWS[1:]], "raw_html": "<table></table>"}, None),
+        ({"rows": [123, *_MOLOKO_ULIF_ROWS[1:]], "raw_html": "<table></table>"}, None),
+        ({"rows": ["відмінок", *_MOLOKO_ULIF_ROWS[1:]], "raw_html": "<table></table>"}, None),
+        ({"rows": [{"a": 1}, *_MOLOKO_ULIF_ROWS[1:]], "raw_html": "<table></table>"}, None),
+        ({"rows": non_str_header, "raw_html": "<table></table>"}, None),
+        ({"rows": non_str_cell, "raw_html": "<table></table>"}, None),
     ):
         readers = _UlifPageReaders(
             entries={"молоко": [{"id": 1, "headword": "молоко́", "label": "іменник середнього роду", "status": "ok"}]},
@@ -367,6 +378,54 @@ def test_ulif_no_plural_rule_blocks_partial_cut_plural_only_and_sibling_plural()
         number, _ = compiler.noun_number(table, _sg_forms("молоко", _MOLOKO_CASES), binding, block, readers, "молоко")
         assert number == "plural_unverified"
         assert all(paradigm.blockers(c) == ["noun_number_restriction_unreviewed"] for c in table["cells"]["p"])
+
+    # Malformed stored JSON in ulif_forms (`tags` not a list of strings) also fails closed without TypeError.
+    for bad_forms in (
+        [{"id": 1, "form": "молоко", "stressed": "молоко́", "tags": None, "variant": 1}],
+        [{"id": 1, "form": "молоко", "stressed": "молоко́", "tags": 123, "variant": 1}],
+        [{"id": 1, "form": "молоко", "stressed": "молоко́", "tags": [1, "s"], "variant": 1}],
+    ):
+        bad_form_readers = _UlifPageReaders(
+            entries={"молоко": [{"id": 1, "headword": "молоко́", "label": "іменник середнього роду", "status": "ok"}]},
+            forms={1: bad_forms},
+            pages={1: {"rows": _MOLOKO_ULIF_ROWS, "raw_html": "<table></table>"}},
+        )
+        assert not compiler.ulif_page_has_no_plural(bad_form_readers, binding, "молоко")
+        dup_readers = _DictReaders(
+            ulif_entries={
+                "молоко": [
+                    {"id": 1, "headword": "молоко́", "label": "іменник середнього роду", "status": "ok", "sha256": "a"},
+                    {"id": 2, "headword": "молоко́", "label": "іменник середнього роду", "status": "ok", "sha256": "b"},
+                ]
+            },
+            ulif_forms={1: bad_forms, 2: bad_forms},
+        )
+        bad_ctx = paradigm.StressContext(dup_readers, "молоко", binding)
+        assert bad_ctx.helper("молоко", "noun:inanim:n:v_naz")["state"] == "unresolved:ulif_slot_omitted"
+        assert compiler.ulif_binding(dup_readers, "молоко", "noun", None)["state"] == "unresolved:same_label_homonyms"
+
+    # 2b. An included sense marked plural-only («жито», ВТС 3159 sense 3) keeps the number hold even when ULIF shows no plural.
+    zhyto_block = {
+        "header": {"singular_only": []},
+        "senses": [
+            {"sense_id": "s1", "singular_only": [], "plural_only": []},
+            {"sense_id": "s2", "singular_only": [], "plural_only": []},
+            {"sense_id": "s3", "singular_only": [], "plural_only": ["slovnyk_me_entries:3159 [116:126]"]},
+        ],
+    }
+    zhyto_readers = _UlifPageReaders(
+        entries={"жито": [{"id": 70921, "headword": "жи́то", "label": "іменник середнього роду", "status": "ok"}]},
+        forms={70921: [{"id": 1, "form": "жито", "stressed": "жи́то", "tags": ["v_naz", "s"], "variant": 1}]},
+        pages={70921: {"rows": _MOLOKO_ULIF_ROWS, "raw_html": "<table></table>"}},
+    )
+    zhyto_binding = {"state": "bound", "ulif_entry_id": 70921, "headword": "жи́то", "label": "іменник середнього роду"}
+    zhyto_table = _sg_table(_MOLOKO_CASES)
+    number, _ = compiler.noun_number(
+        zhyto_table, _sg_forms("жито", _MOLOKO_CASES), zhyto_binding, zhyto_block, zhyto_readers, "жито"
+    )
+    assert number == "plural_unverified"
+    assert "plural_note" not in zhyto_table
+    assert all(paradigm.blockers(c) == ["noun_number_restriction_unreviewed"] for c in zhyto_table["cells"]["p"])
 
     # 3. Plural-only noun («двері») never triggers the singular-only rule, even if page looks singular-complete;
     # an unconfirmed plural-only noun still blocks on singular cells.
@@ -441,7 +500,7 @@ def test_ulif_no_plural_rule_accepts_moloko_and_keeps_vesum_plural_for_kava():
     assert [c["key"] for c in table["columns"]] == ["s"]
     assert "p" not in table["cells"]
     assert isinstance(table["plural_note"], str) and table["plural_note"]
-    assert table["unshown_plural"] == []
+    assert "unshown_plural" not in table
 
     # When VESUM has plural forms (кава: 91699 inanimate has no plural; 91700 animate sibling has plural),
     # the bound inanimate entry shows only singular + note and preserves VESUM plural in the record with its source.
@@ -517,6 +576,119 @@ def test_ulif_no_plural_rule_accepts_moloko_and_keeps_vesum_plural_for_kava():
     assert len(kava_table["unshown_plural"]) == 7
     assert all(item["source"] == "vesum" and item["vesum_form_id"] for item in kava_table["unshown_plural"])
     assert {item["plain"] for item in kava_table["unshown_plural"]} == set(kava_pl.values())
+
+    # Compiled records store plural_note and unshown_plural only under paradigm when present,
+    # and preview HTML renders the escaped plural_note inside <section class="wc-paradigm"> after </table>.
+    class _ParadigmParser(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__()
+            self.in_paradigm = False
+            self.saw_table_close = False
+            self.in_note = False
+            self.notes: list[tuple[bool, str]] = []
+            self.unexpected_tags: list[str] = []
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            cls = dict(attrs).get("class") or ""
+            if tag == "section" and "wc-paradigm" in cls.split():
+                self.in_paradigm = True
+                self.saw_table_close = False
+            elif self.in_paradigm and tag == "p" and "wc-note" in cls.split():
+                self.in_note = True
+                self.notes.append((self.saw_table_close, ""))
+            elif self.in_note:
+                self.unexpected_tags.append(tag)
+
+        def handle_endtag(self, tag: str) -> None:
+            if self.in_paradigm and tag == "table":
+                self.saw_table_close = True
+            elif self.in_note and tag == "p":
+                self.in_note = False
+            elif self.in_paradigm and tag == "section":
+                self.in_paradigm = False
+
+        def handle_data(self, data: str) -> None:
+            if self.in_note:
+                after_table, prev = self.notes[-1]
+                self.notes[-1] = (after_table, prev + data)
+
+    class _FullPageReaders(_FullReaders):
+        def __init__(self, *, pages: dict[int, dict | None], **kwargs) -> None:
+            super().__init__(**kwargs)
+            self._pages = pages
+
+        def ulif_paradigm_page(self, entry_id: int) -> tuple[dict | None, str | None]:
+            return self._pages.get(entry_id), None
+
+    moloko_entries = {
+        1: [
+            {
+                "id": idx,
+                "entry_id": 1,
+                "form": form,
+                "lemma": "молоко",
+                "pos": "noun",
+                "tags": f"noun:inanim:n:{case}",
+            }
+            for idx, (case, form) in enumerate(_MOLOKO_CASES.items(), start=1)
+        ]
+    }
+    moloko_ulif_forms = [
+        {"id": idx, "form": form, "stressed": form + "́", "tags": [case, "s"], "variant": 1}
+        for idx, (case, form) in enumerate(_MOLOKO_CASES.items(), start=1)
+    ]
+    full_readers = _FullPageReaders(
+        entry_forms_map=moloko_entries,
+        ulif_entries={
+            "молоко": [
+                {
+                    "id": 121107,
+                    "headword": "молоко́",
+                    "label": "іменник середнього роду",
+                    "status": "ok",
+                    "sha256": "m",
+                    "gloss": "",
+                }
+            ]
+        },
+        ulif_forms={121107: moloko_ulif_forms},
+        mirror={"молоко": [_mirror(55091, "молоко", "молоко МОЛОКО́, а́, с. 1. Біла рідина. Джерело: СУМ-20")]},
+        pages={121107: {"rows": _MOLOKO_ULIF_ROWS, "raw_html": "<table></table>"}},
+    )
+    moloko_card = compiler.compile_card(
+        {"word_id": "W-1", "card_id": "wc_moloko000001", "text": "молоко", "entry": {"entry_id": 1}},
+        full_readers,
+        _Aux(),
+        {},
+    )
+    assert "plural_note" not in moloko_card
+    assert "unshown_plural" not in moloko_card["paradigm"]
+    note_text = moloko_card["paradigm"]["plural_note"]
+    assert isinstance(note_text, str) and note_text
+
+    receipt = {
+        "count": 1,
+        "status": {"ready": 1, "held": 0, "blocked": 0},
+        "pins": {"sources_generation": "test-gen"},
+    }
+    for rendered in (preview.render_card(moloko_card), preview.render_page([moloko_card], receipt)):
+        parser = _ParadigmParser()
+        parser.feed(rendered)
+        assert parser.notes == [(True, note_text)]
+        assert parser.unexpected_tags == []
+
+    # Escaping check: HTML metacharacters in plural_note stay literal text and never create tags.
+    escaped_card = {**moloko_card, "paradigm": {**moloko_card["paradigm"], "plural_note": "Примітка <script>&\"'"}}
+    esc_parser = _ParadigmParser()
+    esc_parser.feed(preview.render_card(escaped_card))
+    assert esc_parser.notes == [(True, "Примітка <script>&\"'")]
+    assert esc_parser.unexpected_tags == []
+
+    # When plural_note is absent, no wc-note paragraph appears inside the paradigm section.
+    plain_paradigm = {k: v for k, v in moloko_card["paradigm"].items() if k != "plural_note"}
+    plain_parser = _ParadigmParser()
+    plain_parser.feed(preview.render_card({**moloko_card, "paradigm": plain_paradigm}))
+    assert plain_parser.notes == []
 
 
 class _DictReaders:
@@ -1398,3 +1570,148 @@ def test_decided_ulif_binding_empty_gloss_requires_exact_stressed_headword():
             assert "homonym_decision_gloss_mismatch" in str(exc)
         else:
             raise AssertionError(f"expected refusal for {bad_pick}")
+
+
+def test_qualifier_only_empty_sense_omitted_with_locator_and_held_only_when_none_left():
+    """Defect class: qualifier-only numbered point without definition («до» s12, «думати» s3, «ласка» s2) holds a card that still has defined senses, or fails to hold when none remain."""
+    do_vts = _vts(
+        2199,
+        "до I прийм., з род. в. 1》 Уживається на означення місця. "
+        "2》 у сполуч. з прийм. від (див. від 13)). "
+        "3》 Уживається на означення мети. Джерело: ВТС",
+    )
+    dumaty_vts = _vts(
+        2652,
+        "думати ду́мати -аю, -аєш, недок. 1》 Розмірковувати. "
+        "2》 зі спол. що. || на кого, розм. Вважати винним. Джерело: ВТС",
+    )
+    laska_mir = _mirror(
+        48615,
+        "ласка",
+        "ласка ЛА́СКА, и, ж. 1. Доброзичливе ставлення. 2. у знач. присл. ла́скою. 3. Милування. Джерело: СУМ-20",
+    )
+    empty_only = _vts(2200, "при прийм., з місц. в. 1》 у сполуч. з прийм. від (див. від 13)). Джерело: ВТС")
+    readers = _FullReaders(
+        entry_forms_map={
+            1: [{"id": 1, "entry_id": 1, "form": "до", "lemma": "до", "pos": "prep", "tags": "prep:rv_rod"}],
+            2: _verb_rows(
+                "думати",
+                {
+                    "pres:s:1": "думаю",
+                    "pres:s:2": "думаєш",
+                    "pres:s:3": "думає",
+                    "pres:p:1": "думаємо",
+                    "pres:p:2": "думаєте",
+                    "pres:p:3": "думають",
+                    "past:m": "думав",
+                    "past:f": "думала",
+                    "past:n": "думало",
+                    "past:p": "думали",
+                    "impr:s:2": "думай",
+                    "impr:p:1": "думаймо",
+                    "impr:p:2": "думайте",
+                },
+            ),
+            3: [
+                {
+                    "id": 30,
+                    "entry_id": 3,
+                    "form": "ласка",
+                    "lemma": "ласка",
+                    "pos": "noun",
+                    "tags": "noun:inanim:f:v_naz:nv",
+                }
+            ],
+            4: [{"id": 40, "entry_id": 4, "form": "при", "lemma": "при", "pos": "prep", "tags": "prep:rv_mis"}],
+        },
+        ulif_entries={
+            "до": [{"id": 10, "headword": "до", "label": "прийменник", "status": "ok", "sha256": "a", "gloss": ""}],
+            "думати": [
+                {
+                    "id": 20,
+                    "headword": "ду́мати",
+                    "label": "дієслово недоконаного виду",
+                    "status": "ok",
+                    "sha256": "b",
+                    "gloss": "",
+                }
+            ],
+            "ласка": [
+                {
+                    "id": 30,
+                    "headword": "ла́ска",
+                    "label": "іменник жіночого роду",
+                    "status": "ok",
+                    "sha256": "c",
+                    "gloss": "",
+                }
+            ],
+            "при": [{"id": 40, "headword": "при", "label": "прийменник", "status": "ok", "sha256": "d", "gloss": ""}],
+        },
+        ulif_forms={
+            20: [
+                {
+                    "id": idx,
+                    "form": r["form"],
+                    "stressed": r["form"].replace("у", "у́", 1),
+                    "tags": r["tags"].split(":")[2:],
+                    "variant": 1,
+                }
+                for idx, r in enumerate(
+                    _verb_rows(
+                        "думати",
+                        {
+                            "pres:s:1": "думаю",
+                            "pres:s:2": "думаєш",
+                            "pres:s:3": "думає",
+                            "pres:p:1": "думаємо",
+                            "pres:p:2": "думаєте",
+                            "pres:p:3": "думають",
+                            "past:m": "думав",
+                            "past:f": "думала",
+                            "past:n": "думало",
+                            "past:p": "думали",
+                            "impr:s:2": "думай",
+                            "impr:p:1": "думаймо",
+                            "impr:p:2": "думайте",
+                        },
+                    ),
+                    start=1,
+                )
+            ],
+            30: [{"id": 1, "form": "ласка", "stressed": "ла́ска", "tags": ["v_naz", "s"], "variant": 1}],
+        },
+        vts={"до": [do_vts], "думати": [dumaty_vts], "при": [empty_only]},
+        mirror={"ласка": [laska_mir]},
+    )
+
+    for word, eid, src, expected_senses, omitted_id in (
+        ("до", 1, do_vts, ["s1", "s3"], "s2"),
+        ("думати", 2, dumaty_vts, ["s1", "s2.1"], "s2"),
+        ("ласка", 3, laska_mir, ["s1", "s3"], "s2"),
+    ):
+        card = compiler.compile_card(
+            {"word_id": f"W-{eid}", "card_id": f"wc_qual0000000{eid}", "text": word, "entry": {"entry_id": eid}},
+            readers,
+            _Aux(),
+            {},
+        )
+        assert card["publication"]["status"] == "ready", (word, card["publication"])
+        assert [s["sense_id"] for s in card["senses"]] == expected_senses
+        assert all(s["definition"] for s in card["senses"])
+        omitted = card.get("omitted_senses") or []
+        assert len(omitted) == 1 and omitted[0]["sense_id"] == omitted_id
+        a, b = [int(n) for n in omitted[0]["locator"].split("[")[1].rstrip("]").split(":")]
+        assert src["article_text"][a:b] == omitted[0]["qualifier"]
+
+    # When no sense with a definition remains, the card is held with dictionary_sense_unparsed.
+    held_card = compiler.compile_card(
+        {"word_id": "W-4", "card_id": "wc_qual00000004", "text": "при", "entry": {"entry_id": 4}},
+        readers,
+        _Aux(),
+        {},
+    )
+    assert held_card["senses"] == []
+    assert held_card["publication"]["status"] == "held"
+    assert "held:dictionary_sense_unparsed" in held_card["publication"]["holds"]
+    assert len(held_card["omitted_senses"]) == 1 and held_card["omitted_senses"][0]["sense_id"] == "s1"

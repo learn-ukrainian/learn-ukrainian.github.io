@@ -167,13 +167,23 @@ class StressContext:
         target = form.lower()
 
         def _match(allowed: set[str]) -> list[dict[str, Any]]:
-            return [
-                row
-                for row in rows
-                if row["form"].lower() == target
-                and (ACUTE in (row["stressed"] or "") or not stressed_only)
-                and all(tag in allowed for tag in row["tags"] if tag in SLOT_TAGS)
-            ]
+            out: list[dict[str, Any]] = []
+            for row in rows:
+                if not isinstance(row, dict) or not isinstance(row.get("form"), str):
+                    continue
+                stressed = row.get("stressed")
+                if stressed is not None and not isinstance(stressed, str):
+                    continue
+                row_tags = row.get("tags")
+                if not isinstance(row_tags, list) or not all(isinstance(tag, str) for tag in row_tags):
+                    continue
+                if (
+                    row["form"].lower() == target
+                    and (ACUTE in (stressed or "") or not stressed_only)
+                    and all(tag in allowed for tag in row_tags if tag in SLOT_TAGS)
+                ):
+                    out.append(row)
+            return out
 
         matched = _match(parts)
         if not matched and "noun" in parts and "inanim" in parts and "v_zna" in parts:
@@ -684,7 +694,11 @@ def verb_column(
         part = (conditional_particle(main[0]), {"state": "none", "readings": []}) if main else None
         conditional.append(_synth_cell(f"conditional:{key}", label, "required", [main, part], RULE_CONDITIONAL))
     sections["conditional"] = conditional
-    ulif_impr = [form for form in ulif_forms if "impr" in form["tags"]]
+    ulif_impr = [
+        form
+        for form in ulif_forms
+        if isinstance(form, dict) and isinstance(form.get("tags"), list) and "impr" in form["tags"]
+    ]
     impr_reason = "impr_ulif_only" if ulif_impr else "vesum_impr_absent"
     sections["impr_synthetic"] = [
         make_cell(f"impr_synthetic:{key}", label, "conditional_required", items(("impr", key)), unresolved=impr_reason)
@@ -727,6 +741,8 @@ def verb_derivatives(readers: Any, ulif_forms: list[dict[str, Any]]) -> tuple[di
     out: dict[str, list[dict[str, Any]]] = {"adjp": [], "advp": []}
     withheld = []
     for ulif in ulif_forms:
+        if not isinstance(ulif, dict) or not isinstance(ulif.get("tags"), list):
+            continue
         kind = "adjp" if "adjp" in ulif["tags"] else "advp" if "advp" in ulif["tags"] else None
         if kind is None:
             continue
