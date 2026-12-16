@@ -10,6 +10,7 @@ A1_REFERENCE_WORD_MISSING = "a1_reference_word_missing"
 A1_REFERENCE_EXCEPTION_INVALID = "a1_reference_exception_invalid"
 A1_REFERENCE_INVALID = "a1_reference_invalid"
 A1_REFERENCE_CLOSED_CLASS_A1 = "closed_class_a1"
+A1_TRIAL_CONFIG_INVALID = "a1_trial_config_invalid"
 
 # --- input and loader failures -------------------------------------------
 PLAN_NOT_FOUND = "plan_not_found"
@@ -444,6 +445,7 @@ DESCRIPTIONS = {
     OVERVIEW_EN_LEVEL: "failure (R-15): overview_en is A1-only; a plan above A1 carries no English overview",
     LEARNER_READ_REF_NOT_PRINTABLE: "failure (C21): learner_reads references a record without printable pack text",
     LEARNER_READ_WORD_NOT_IN_PRINT: "failure (C21): a learner_reads selection does not occur in the record's exact print",
+    A1_TRIAL_CONFIG_INVALID: "failure (#13966): scripts/build/fresh/a1_trial.yaml is malformed, non-A1, missing expires_at, enables Change 3 without Change 4, or a non-trial lesson declares vocabulary tier",
 }
 
 NOTE_CODES = frozenset(

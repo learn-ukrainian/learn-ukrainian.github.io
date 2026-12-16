@@ -63,3 +63,14 @@ The critique of `6a8b13bb75ea8abbe097cd4ef8dc0fb2667b3ba4` came from a separate 
 ## Proof
 
 For the L1.2 writer call, success means a learner hears the three planned letter models, meets each printed letter before using it, and can decode the lesson's first word. The build must pass the existing gates, retain their existing `not_checked` states, and recover the selected old lines and fixes through its manifest. Stop at an unavailable verified audio model, an invalid lock or upstream artifact, an unresolved language finding, or a failed semantic outcome. Record the writer seat, input digests, gate report, page path, and lineage excerpt for the exact build. The independent engineer reviews the code and proof. The phase owner reviews the learner content before publishing.
+
+## A1 trial switch (#13966)
+
+Under the council decision on `#13905` (comment `7750386518`), `scripts/build/fresh/a1_trial.yaml` (loaded by `scripts/build/fresh/a1_trial.py`) scopes four temporary rule changes to the named A1 trial lessons (`sounds-letters-and-hello` lesson 1 and `my-family` lesson 1), expiring at the lesson 8 review (`expires_at: a1-lesson-8-review`) and refused for any level above A1:
+
+1. **Print with support (Change 1):** trial pages may print Ukrainian that has a matching recording, checked stress, and English help beside it, skipping whole-page `adapt_untaught_print_letter` and Latin Resursy transliteration while keeping `learner_reads` / C21 and unaided-reading letter checks intact.
+2. **Planned words (Change 2):** only `use_alone` (`core`) words must appear, be practised, and count as known in later lessons; non-use-alone words require a gloss where they appear and never fail when omitted; every word tested by a scored task must be taught or modelled before that task.
+3. **Writer step freedom (Change 3):** the approved plan fixes `job`, closing `task`, `inventory`, and allowed help, while the trial writer supplies the step/activity list (`lesson-<n>.steps.yaml`) that Check 3 compares against. Change 3 cannot be enabled without Change 4.
+4. **Reviewer structure judgement (Change 4):** the lesson review and re-review prompts permit rejecting step order, load, or choice of material when the finding names the place and what the learner cannot do because of it (preference alone does not block; the approved outcome stays fixed).
+
+All five program stops apply to every trial lesson (printed dialogue line without its own recording, answer visible or playable before the first try on any tab including writer-added activities, half or more of activities unscored, unknown word / pending stress / missing gloss / broken source link, and missing use-alone word or untaught letters in unaided reading). The settings file hash is pinned inside the lesson slice (`inputs.slice`) and gate report. Lessons outside the settings file keep all existing rules unchanged.

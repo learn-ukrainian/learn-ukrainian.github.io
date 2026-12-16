@@ -41,8 +41,9 @@ You evaluate whether the built lesson achieves its educational job and upholds U
    - May not rewrite content;
    - May not rule on Ukrainian from its own authority;
    - May not ask for less Ukrainian (R-15);
-   - May not demand a different step order or inventory of the lesson — but it must report a plan defect that only shows once the lesson is built (a dialogue that needs a construction the plan teaches later), as a finding with dimension: plan_defect;
-   - May not object that a summary previews later material where the plan says it does.
+{% if a1_trial_review is defined and a1_trial_review %}   - A1 trial rule (Change 4): You may reject step order, load, or choice of material. Every such finding must name the exact place in the lesson and what the learner cannot do because of it. Preference alone does not block. You may not change the approved outcome (job) or closing task; report a defect in the approved plan itself as dimension: plan_defect;
+{% else %}   - May not demand a different step order or inventory of the lesson — but it must report a plan defect that only shows once the lesson is built (a dialogue that needs a construction the plan teaches later), as a finding with dimension: plan_defect;
+{% endif %}   - May not object that a summary previews later material where the plan says it does.
 
 ---
 
@@ -294,6 +295,11 @@ The planned learner state, immersion rule, gate report, style card and any built
 
 ### Lesson Plan Entry
 {{ lesson_plan_yaml | fence("yaml") }}
+{% if writer_structure_yaml is defined and writer_structure_yaml %}
+
+### Writer's Step And Activity List (A1 Trial Change 3 — Writer-Controlled Structure)
+{{ writer_structure_yaml | fence("yaml") }}
+{% endif %}
 
 ### Learner State Before This Lesson (Planned, Complete)
 {{ learner_state_yaml | fence("yaml") }}

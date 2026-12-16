@@ -181,6 +181,7 @@ def build_module(
     adapt: bool = False,
 ) -> dict[str, Any]:
     """Build lessons in plan order and leave an atomic, deterministic module report."""
+    from scripts.build.fresh.a1_trial import load_a1_trial
     from scripts.build.fresh.cli import (
         _compute_input_hashes,
         _load_cited_records,
@@ -190,6 +191,7 @@ def build_module(
 
     if adapt and (level != "a1" or lesson_n is None):
         raise ValueError("adapt_lesson_required: select one A1 lesson")
+    trial_settings = load_a1_trial(repo_root)
     plan, _, _, _, paths = _load_lesson_data(level, slug, lesson_n or 1, repo_root=repo_root)
     state_dir = checked_existing_path(repo_root, paths["state_dir"] / slug, "curriculum/l2-uk-en/evidence")
     state_dir.mkdir(parents=True, exist_ok=True)
@@ -255,15 +257,16 @@ def build_module(
                     )
                 },
             )
+            trial = trial_settings.lesson_for(level, slug, n) if trial_settings is not None else None
             if entry.get("kind") == "recap":
-                prompt = render_recap_prompt(entry, built_lessons=built, **common)
+                prompt = render_recap_prompt(entry, built_lessons=built, **common, trial=trial)
             else:
-                prompt = render_lesson_prompt(entry, **common)
+                prompt = render_lesson_prompt(entry, **common, trial=trial)
             prompt_check = partial(
                 _check_prompt, entry=entry, card_path=card_path, built=built, learner=learner, state_sources=state_sources
             )
             if selection is not None:
-                prompt += selection.prompt_section()
+                prompt += selection.prompt_section(trial=trial)
             checked = prompt_check(prompt)
             if not checked.passed:
                 raise ValueError(f"rendered_prompt_invalid: {checked.errors}")
@@ -352,6 +355,7 @@ def build_module(
                             plan_activity_types={a["id"]: a["type"] for a in entry.get("activities") or []},
                             repo_root=repo_root,
                             **({"validate_prompt": prompt_check} if selection is not None else {}),
+                            **({"trial": trial, "plan_lesson": entry, "pack": pack} if trial is not None else {}),
                         )
                     except (OSError, ValueError, KeyError, TypeError, WriterCallError) as err:
                         error_reason = public_diagnostic(str(err), repo_root)

@@ -495,9 +495,12 @@ def _prints(text: str, target: list[str]) -> bool:
     return bool(target) and any(tokens[i : i + len(target)] == target for i in range(len(tokens) - len(target) + 1))
 
 
+READING_ANSWER_EXPOSED = "a1_trial_reading_answer_exposed"
+
+
 @dataclass(frozen=True)
 class ListeningTargetLeak:
-    """A scored listening or dictation answer that the learner can read without playing the sound."""
+    """A scored listening, dictation, or unaided-reading answer exposed before the learner's first try."""
 
     activity: str
     item: str
@@ -515,6 +518,12 @@ class ListeningTargetLeak:
                 f"the clip credit at {self.location} ({shown!r}) is visible before Check. "
                 "Only plan-marked guided rows may show a credit before Check."
             )
+        if self.code == READING_ANSWER_EXPOSED:
+            return (
+                f"{self.code}: {lesson}, activity {self.activity} {self.item}: "
+                f"answer support at {self.location} ({shown!r}) is visible or playable before the first try. "
+                "Unaided reading tasks must not expose a recording or translation before Check."
+            )
         if self.code == DIALOGUE_AUDIO_LEAK:
             return (
                 f"{self.code}: {lesson}, activity {self.activity} {self.item}: "
@@ -526,6 +535,123 @@ class ListeningTargetLeak:
             f"is printed at {self.location} ({shown!r}), so a learner can answer it without listening. "
             "Print a scored listening answer only behind the practice Check or among the quiz options."
         )
+
+
+def _inferred_dictation_rows(tag: str, props: Mapping[str, Any]) -> list[int]:
+    if tag != "Observe":
+        return []
+    rows: list[int] = []
+    for index, row in enumerate(props.get("practice") or []):
+        if not isinstance(row, dict) or row.get("guided") is True or row.get("afterCheck") is True:
+            continue
+        if row.get("audio") or (row.get("host") or {}).get("kind") == "video":
+            rows.append(index)
+    return rows
+
+
+def _inferred_listening_items(
+    props: Mapping[str, Any], draft_activity: Mapping[str, Any] | None
+) -> list[int]:
+    indices: set[int] = set()
+    for index, question in enumerate(props.get("questions") or []):
+        if not isinstance(question, dict):
+            continue
+        host = question.get("host")
+        if isinstance(host, dict) and (host.get("kind") in {"video", "audio"} or host.get("audioUrl") or host.get("url")):
+            indices.add(index)
+    if isinstance(draft_activity, Mapping):
+        for index, item in enumerate(draft_activity.get("items") or []):
+            if isinstance(item, Mapping) and item.get("kind") == "listening":
+                indices.add(index)
+    return sorted(indices)
+
+
+def _unaided_reading_exposure(
+    activity_id: str,
+    activity: Mapping[str, Any],
+    tab: str,
+    line: int,
+    tag: str,
+    props: Mapping[str, Any],
+) -> ListeningTargetLeak | None:
+    """Refuse playable recordings or visible translations before Check on an unaided reading task."""
+    if not activity.get("learner_reads") and not props.get("learner_reads"):
+        return None
+    top_audio = props.get("audio") or props.get("host")
+    if (
+        isinstance(top_audio, dict)
+        and top_audio.get("afterCheck") is not True
+        and (top_audio.get("kind") in {"video", "audio"} or top_audio.get("url") or top_audio.get("audioUrl"))
+    ):
+        return ListeningTargetLeak(
+            activity_id,
+            "unaided reading",
+            str(top_audio.get("label") or top_audio.get("url") or "audio"),
+            f"{tab}, line {line}, <{tag}>.audio",
+            str(top_audio.get("label") or top_audio.get("url") or "playable audio"),
+            "writer",
+            READING_ANSWER_EXPOSED,
+        )
+    for key in ("translation_en", "translation", "en"):
+        shown = props.get(key)
+        if isinstance(shown, str) and shown.strip():
+            return ListeningTargetLeak(
+                activity_id,
+                "unaided reading",
+                shown,
+                f"{tab}, line {line}, <{tag}>.{key}",
+                shown,
+                "writer",
+                READING_ANSWER_EXPOSED,
+            )
+    for list_key in ("questions", "items"):
+        for item_idx, item in enumerate(props.get(list_key) or []):
+            if not isinstance(item, dict):
+                continue
+            for audio_key in ("audio", "host"):
+                media = item.get(audio_key)
+                if (
+                    isinstance(media, dict)
+                    and media.get("afterCheck") is not True
+                    and (media.get("kind") in {"video", "audio"} or media.get("url") or media.get("audioUrl"))
+                ):
+                    return ListeningTargetLeak(
+                        activity_id,
+                        f"reading item {item_idx + 1}",
+                        str(media.get("label") or media.get("url") or "audio"),
+                        f"{tab}, line {line}, <{tag}>.{list_key}[{item_idx}].{audio_key}",
+                        str(media.get("label") or media.get("url") or "playable audio"),
+                        "writer",
+                        READING_ANSWER_EXPOSED,
+                    )
+            for media_idx, opt_media in enumerate(item.get("option_media") or []):
+                if (
+                    isinstance(opt_media, dict)
+                    and opt_media.get("kind") == "audio"
+                    and opt_media.get("afterCheck") is not True
+                ):
+                    return ListeningTargetLeak(
+                        activity_id,
+                        f"reading item {item_idx + 1}",
+                        str(opt_media.get("label") or "audio"),
+                        f"{tab}, line {line}, <{tag}>.{list_key}[{item_idx}].option_media[{media_idx}]",
+                        str(opt_media.get("label") or "playable audio"),
+                        "writer",
+                        READING_ANSWER_EXPOSED,
+                    )
+            for tr_key in ("translation_en", "translation", "en"):
+                shown = item.get(tr_key)
+                if isinstance(shown, str) and shown.strip():
+                    return ListeningTargetLeak(
+                        activity_id,
+                        f"reading item {item_idx + 1}",
+                        shown,
+                        f"{tab}, line {line}, <{tag}>.{list_key}[{item_idx}].{tr_key}",
+                        shown,
+                        "writer",
+                        READING_ANSWER_EXPOSED,
+                    )
+    return None
 
 
 def _dialogue_audio_lines(mdx: str) -> list[tuple[str, int, int, str, str]]:
@@ -564,17 +690,23 @@ def printed_listening_target(
     activity_jsx: Mapping[str, Sequence[str]],
     *,
     scored_urls: Set[str] | None = None,
+    all_tabs: bool = False,
+    include_unlisted: bool = False,
+    draft: Mapping[str, Any] | None = None,
 ) -> ListeningTargetLeak | None:
     """Return the first scored listening or dictation answer the rendered page prints or plays in view.
 
     A clip-backed practice row is a dictation by default. Its model is the answer, hidden until
-    Check, and nothing else on the same tab may print it. The plan may explicitly mark a row as
-    guided practice, so it has no answer to protect. Only guided rows may show their credit before
-    Check; an after-Check comparison clip and its credit appear only with the model. A listening
-    quiz item prints its key among its options, so only its own question and player label are checked.
+    Check, and nothing else on the same tab (or any tab when ``all_tabs=True``) may print it.
+    The plan may explicitly mark a row as guided practice, so it has no answer to protect. Only
+    guided rows may show their credit before Check; an after-Check comparison clip and its credit
+    appear only with the model. A listening quiz item prints its key among its options, so only its
+    own question and player label (and instruction when ``all_tabs=True``) are checked.
     A dialogue line with playable audio must never expose a scored recording or dictation target before
-    Check or the learner's first try on any tab. ``activity_jsx`` maps each activity id to its component
-    JSX as it stands in ``mdx``.
+    Check or the learner's first try on any tab. When ``include_unlisted=True``, activities rendered
+    in ``activity_jsx`` that are not named in ``lesson["activities"]`` (such as trial writer-added
+    activities) are checked too. ``activity_jsx`` maps each activity id to its component JSX as it
+    stands in ``mdx``.
     """
     # Imported here: the page reader pulls in the MDX generator, which imports this module's users.
     from scripts.build.fresh.learner_record_ids import component_props_from_jsx, page_fields
@@ -603,9 +735,22 @@ def printed_listening_target(
         if isinstance(row, dict) and (row.get("guided") is not True or row.get("afterCheck") is True)
     }
 
-    for activity in lesson.get("activities") or []:
-        if not isinstance(activity, dict):
-            continue
+    draft_acts_by_id: dict[str, Mapping[str, Any]] = {}
+    if isinstance(draft, Mapping):
+        for act in draft.get("activities") or []:
+            if isinstance(act, Mapping) and act.get("id") is not None:
+                draft_acts_by_id[str(act["id"])] = act
+
+    activities_to_check: list[dict[str, Any]] = [
+        act for act in (lesson.get("activities") or []) if isinstance(act, dict)
+    ]
+    if include_unlisted:
+        known_ids = {str(act.get("id")) for act in activities_to_check}
+        for activity_id in placed:
+            if activity_id not in known_ids:
+                activities_to_check.append({"id": activity_id})
+
+    for activity in activities_to_check:
         activity_id = str(activity.get("id"))
         rows = [
             index
@@ -617,13 +762,25 @@ def printed_listening_target(
             for index, kind in enumerate(activity.get("item_kinds") or [])
             if isinstance(kind, dict) and kind.get("kind") == "listening"
         ]
+        if include_unlisted and activity_id in placed:
+            _line, _tag, _props = placed[activity_id]
+            rows = sorted(set(rows) | set(_inferred_dictation_rows(_tag, _props)))
+            items = sorted(set(items) | set(_inferred_listening_items(_props, draft_acts_by_id.get(activity_id))))
+        check_reading = all_tabs and activity_id in placed and bool(
+            activity.get("learner_reads") or placed[activity_id][2].get("learner_reads")
+        )
         if rows or items:
             if activity_id not in placed or placed[activity_id][0] not in tab_at:
                 raise ValueError(f"{LISTENING_TARGET_PRINTED}: scored activity {activity_id} is not located on the page")
-        elif not dialogue_audio or activity_id not in placed:
+        elif not check_reading and (not dialogue_audio or activity_id not in placed):
             continue
         line, tag, props = placed[activity_id]
         tab = tab_at.get(line, "page")
+
+        if check_reading and (
+            reading_leak := _unaided_reading_exposure(activity_id, activity, tab, line, tag, props)
+        ):
+            return reading_leak
 
         examples = props.get("examples") or []
         practice = props.get("practice") or []
@@ -648,7 +805,7 @@ def printed_listening_target(
                     )
             needle = _target_tokens(target)
             for field_tab, field_line, field_tag, path, location, text in fields:
-                if field_tab != tab or not _prints(text, needle):
+                if (not all_tabs and field_tab != tab) or not _prints(text, needle):
                     continue
                 if path and (
                     (field_line, path) in hidden_credits
@@ -706,10 +863,13 @@ def printed_listening_target(
                 if index < len(media) and isinstance(media[index], dict) and media[index].get("kind") == "audio":
                     continue  # The key is a clip; its option label names no answer.
                 target = str(option.get("text") or "")
-                for path, shown in (
+                checked_fields: list[tuple[str, Any]] = [
                     (f"questions[{item}].question", question.get("question")),
                     (f"questions[{item}].host.label", (question.get("host") or {}).get("label")),
-                ):
+                ]
+                if all_tabs:
+                    checked_fields.append(("instruction", props.get("instruction")))
+                for path, shown in checked_fields:
                     if isinstance(shown, str) and _prints(shown, _target_tokens(target)):
                         location = f"{tab}, line {line}, <{tag}>.{path}"
                         return ListeningTargetLeak(

@@ -243,6 +243,7 @@ def check_lesson(
     pack: dict[str, Any] | None = None,
     allow_missing_prior: bool = False,
     strict: bool = False,
+    trial: Any | None = None,
 ) -> GateReport:
     """Validate a built lesson's resolution stream against inventory rules."""
     plans_root = plans_dir or (REPO_ROOT / f"curriculum/l2-uk-en/lesson-plans/{level}")
@@ -895,8 +896,28 @@ def check_lesson(
             seen_records |= ear_words
             seen_teaching_forms |= ear_forms
 
-    # Core vocabulary of this lesson must appear
-    for core_id in sorted(this_lesson_core_ids):
+    # Core vocabulary of this lesson must appear (Change 2: only use-alone words)
+    trial_word_tiers = trial is not None and bool(getattr(trial, "planned_word_tiers", False))
+    if trial_word_tiers:
+        from scripts.build.fresh.a1_trial import (
+            CODE_MISSING_GLOSS,
+            CODE_WORD_UNGLOSSED,
+            is_use_alone_word,
+        )
+
+        use_alone_ids = {
+            item["evidence"]
+            for item in this_lesson_core_items
+            if isinstance(item, dict)
+            and isinstance(item.get("evidence"), str)
+            and is_use_alone_word(item, group="core")
+        }
+        non_use_alone_ids = (this_lesson_core_ids - use_alone_ids) | this_lesson_incidental_ids
+    else:
+        use_alone_ids = this_lesson_core_ids
+        non_use_alone_ids = set()
+
+    for core_id in sorted(use_alone_ids):
         if core_id not in seen_records:
             failures.append(
                 GateFailure(
@@ -912,46 +933,127 @@ def check_lesson(
                 )
             )
 
-    # Recycled vocabulary of this lesson must appear
-    for rec_id in sorted(this_lesson_recycled_ids):
-        if rec_id not in seen_records:
-            failures.append(
-                GateFailure(
-                    code=codes.RECYCLED_NOT_USED,
-                    level=level,
-                    slug=slug,
-                    lesson=lesson_n,
-                    tab="lesson",
-                    token=None,
-                    sentence=None,
-                    record=rec_id,
-                    message=f"recycled vocabulary record {rec_id} declared in plan was not used in lesson",
+    # Recycled vocabulary of this lesson must appear (relaxed under Change 2: no lesson fails for missing other words)
+    if not trial_word_tiers:
+        for rec_id in sorted(this_lesson_recycled_ids):
+            if rec_id not in seen_records:
+                failures.append(
+                    GateFailure(
+                        code=codes.RECYCLED_NOT_USED,
+                        level=level,
+                        slug=slug,
+                        lesson=lesson_n,
+                        tab="lesson",
+                        token=None,
+                        sentence=None,
+                        record=rec_id,
+                        message=f"recycled vocabulary record {rec_id} declared in plan was not used in lesson",
+                    )
                 )
-            )
 
     # Forms listed in the plan's forms for core lemmas must appear in a teaching position
-    for c_item in this_lesson_core_items:
-        if isinstance(c_item, dict):
-            c_id = c_item.get("evidence")
-            if isinstance(c_id, str):
-                for ftag in c_item.get("forms") or []:
-                    if (c_id, ftag) not in seen_teaching_forms:
-                        failures.append(
-                            GateFailure(
-                                code=codes.TAUGHT_FORM_ABSENT,
-                                level=level,
-                                slug=slug,
-                                lesson=lesson_n,
-                                tab="lesson",
-                                token=None,
-                                sentence=None,
-                                record=c_id,
-                                message=(
-                                    f"taught form {ftag!r} for core record {c_id} does not appear in a teaching position "
-                                    f"(record_print, item_prompt, item_answer, or introducing step)"
-                                ),
+    # (relaxed under Change 2: no lesson fails because a listed form is missing)
+    if not trial_word_tiers:
+        for c_item in this_lesson_core_items:
+            if isinstance(c_item, dict):
+                c_id = c_item.get("evidence")
+                if isinstance(c_id, str):
+                    for ftag in c_item.get("forms") or []:
+                        if (c_id, ftag) not in seen_teaching_forms:
+                            failures.append(
+                                GateFailure(
+                                    code=codes.TAUGHT_FORM_ABSENT,
+                                    level=level,
+                                    slug=slug,
+                                    lesson=lesson_n,
+                                    tab="lesson",
+                                    token=None,
+                                    sentence=None,
+                                    record=c_id,
+                                    message=(
+                                        f"taught form {ftag!r} for core record {c_id} does not appear in a teaching position "
+                                        f"(record_print, item_prompt, item_answer, or introducing step)"
+                                    ),
+                                )
                             )
-                        )
+
+    if trial_word_tiers:
+        # Stop 4 + Change 2: every seen lesson word needs a non-empty gloss_en in the word store,
+        # and every non-use-alone word appearing in prose needs a gloss where it appears.
+        for rid in sorted((this_lesson_core_ids | this_lesson_incidental_ids) & seen_records):
+            w_rec = store_words.get(rid)
+            gloss_en = w_rec.get("gloss_en") if isinstance(w_rec, dict) else None
+            if not isinstance(gloss_en, str) or not gloss_en.strip():
+                failures.append(
+                    GateFailure(
+                        code=CODE_MISSING_GLOSS,
+                        level=level,
+                        slug=slug,
+                        lesson=lesson_n,
+                        tab="lesson",
+                        token=None,
+                        sentence=None,
+                        record=rid,
+                        message=f"word record {rid} appears in trial lesson without a non-empty gloss_en",
+                    )
+                )
+        # Track inline gloss references by step and which blocks carry paired English support.
+        glossed_steps: dict[str, set[str]] = {}
+        dial_has_en = bool(
+            isinstance(draft, dict)
+            and isinstance(draft.get("dialogue"), dict)
+            and (draft["dialogue"].get("translation_en") or [])
+        )
+        for token in tokens:
+            if not isinstance(token, dict):
+                continue
+            unit = token.get("unit") or {}
+            sel = token.get("selected")
+            if not isinstance(sel, dict) or not sel.get("record"):
+                continue
+            if token.get("surface") == resolver_codes.GLOSS_REF:
+                step_id = str(unit.get("step") or "")
+                glossed_steps.setdefault(str(sel["record"]), set()).add(step_id)
+        for token in tokens:
+            if not isinstance(token, dict):
+                continue
+            unit = token.get("unit") or {}
+            if unit.get("tab") != "urok":
+                continue
+            if token.get("surface") == resolver_codes.GLOSS_REF:
+                continue
+            sel = token.get("selected")
+            if not isinstance(sel, dict):
+                continue
+            rec = sel.get("record")
+            if not isinstance(rec, str) or rec not in non_use_alone_ids:
+                continue
+            block_key = str(unit.get("block") or "")
+            role = token.get("role") or unit.get("role") or ""
+            # Dialogue lines with translation_en, bilingual blocks, and examples with translation_en
+            # already display English support right beside the Ukrainian text.
+            if block_key.startswith("dialogue_") and dial_has_en:
+                continue
+            if block_key.startswith(("bilingual_", "example_", "ex_")) or role == "record_print":
+                continue
+            step_id = str(unit.get("step") or "")
+            if step_id not in glossed_steps.get(rec, set()):
+                failures.append(
+                    GateFailure(
+                        code=CODE_WORD_UNGLOSSED,
+                        level=level,
+                        slug=slug,
+                        lesson=lesson_n,
+                        tab="urok",
+                        token=str(token.get("token") or ""),
+                        sentence=str(token.get("sentence") or ""),
+                        record=rec,
+                        message=(
+                            f"non-use-alone word {rec} ({token.get('token')!r}) appears in step {step_id!r} "
+                            "without a gloss ({{gloss:...}}) or paired English translation"
+                        ),
+                    )
+                )
 
     return GateReport(
         level=level,

@@ -1220,7 +1220,16 @@ def test_code_registry_matches_produced_codes(tmp_path: Path, draft_invalid_step
     produced |= produced_review_of_record_codes(tmp_path / "review-of-record")
     produced |= run_case(tmp_path / "overlap", _activity_overlap_case()).codes()
     produced |= _produced_about_codes(tmp_path / "about")
+    produced |= _produced_a1_trial_codes(tmp_path / "a1-trial")
     assert produced == set(codes.DESCRIPTIONS)
+
+
+def _produced_a1_trial_codes(root: Path) -> set[str]:
+    """Produce ``a1_trial_config_invalid`` by declaring vocabulary ``tier`` on a non-trial lesson."""
+    plan, pack, words = build_legacy_base()
+    plan["lessons"][0]["inventory"]["vocabulary"]["core"][0]["tier"] = "use_with_model"
+    world = write_world(root, plan, pack, words)
+    return validate_plan(LEVEL, SLUG, plan_path=world.plan_path).codes()
 
 
 def _about_plan(*, with_activity: bool = False, with_closing_recap: bool = True) -> tuple[dict, dict, dict]:

@@ -470,7 +470,7 @@ def project_lesson_slice(
     )
     if not lock_entry or not lock_entry.get("entry_sha256"):
         raise ManifestInputError(lock_path, f"missing lesson lock entry {n}", root)
-    return {
+    document: dict[str, Any] = {
         "lesson_slice": 1,
         "level": level,
         "slug": slug,
@@ -494,6 +494,50 @@ def project_lesson_slice(
         },
         "lessons_lock": {"path": lock_path.relative_to(root).as_posix(), "entry": lock_entry},
     }
+    from scripts.build.fresh.a1_trial import (
+        SETTINGS_RELATIVE_PATH,
+        A1TrialConfigError,
+        A1TrialStructureError,
+        apply_writer_structure,
+        load_a1_trial,
+        parse_writer_structure_bytes,
+        writer_structure_path,
+    )
+
+    try:
+        trial_settings = load_a1_trial(root, read=read)
+    except A1TrialConfigError as err:
+        raise ManifestInputError(root / SETTINGS_RELATIVE_PATH, str(err), root) from err
+    trial = trial_settings.lesson_for(level, slug, n) if trial_settings is not None else None
+    if trial is not None:
+        document["a1_trial"] = trial.to_pin()
+        if trial.writer_step_freedom:
+            steps_path = writer_structure_path(lock_path.parent, n)
+            if steps_path.exists():
+                checked_steps = checked_existing_path(root, steps_path, EVIDENCE_ROOT)
+                if checked_steps.is_file():
+                    steps_bytes = read(checked_steps)
+                    try:
+                        ws_data = parse_writer_structure_bytes(steps_bytes, name=checked_steps.name)
+                        effective_entry = apply_writer_structure(
+                            entry, ws_data, level=level, pack=pack_doc, trial=trial
+                        )
+                    except A1TrialStructureError as err:
+                        raise ManifestInputError(checked_steps, str(err), root) from err
+                    extra_resolved = _load_cited_records(effective_entry, pack_doc, words_doc)
+                    merged_resolved = {**resolved, **extra_resolved}
+                    document["pack"]["records"] = {
+                        rid: rec for rid, rec in merged_resolved.items() if rid not in word_ids
+                    }
+                    document["words"]["records"] = {
+                        rid: rec for rid, rec in merged_resolved.items() if rid in word_ids
+                    }
+                    document["writer_structure"] = {
+                        "path": checked_steps.resolve().relative_to(root).as_posix(),
+                        "sha256": hashlib.sha256(steps_bytes).hexdigest(),
+                        "structure": ws_data,
+                    }
+    return document
 
 
 def lesson_slice_path(state_dir: Path, n: int, digest: str) -> Path:
@@ -540,12 +584,22 @@ def _slice_changes(doc: dict[str, Any], root: Path) -> list[dict[str, Any]]:
     except (OSError, ValueError, KeyError, TypeError, AttributeError, yaml.YAMLError):  # ManifestInputError is one
         live = None
     changes = []
-    for section in SLICE_SECTIONS:
+    sections = list(SLICE_SECTIONS)
+    for optional in ("a1_trial", "writer_structure"):
+        if optional in recorded or (live is not None and optional in live):
+            sections.append(optional)
+    for section in sections:
         then = recorded.get(section)
         now = live.get(section) if live is not None else None
         if live is not None and now == then:
             continue
-        source = then.get("path") if isinstance(then, dict) and isinstance(then.get("path"), str) else pin["path"]
+        source = (
+            then.get("path")
+            if isinstance(then, dict) and isinstance(then.get("path"), str)
+            else now.get("path")
+            if isinstance(now, dict) and isinstance(now.get("path"), str)
+            else pin["path"]
+        )
         changes.append({
             "input": f"slice.{section}",
             "entry": {"path": source, "sha256": _section_sha256(then)},

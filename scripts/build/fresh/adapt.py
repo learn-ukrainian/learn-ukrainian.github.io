@@ -85,7 +85,7 @@ class AdaptSelection:
     fixes: dict[str, str]
     letters: frozenset[str]
 
-    def prompt_section(self) -> str:
+    def prompt_section(self, *, trial: Any | None = None) -> str:
         from scripts.build.fresh.assemble import strip_accents
 
         material = {
@@ -96,15 +96,27 @@ class AdaptSelection:
                 for block in self.blocks.values()
             ],
         }
+        if trial is not None and getattr(trial, "print_with_support", False):
+            print_rule = (
+                "A1 trial print rule (Change 1): You may print any Ukrainian that has a matching recording, "
+                "checked stress, and English help beside it. Every printed dialogue line must carry its own "
+                "matching recording. Where the learner must read alone (unaided reading / learner_reads), "
+                "print only letters already taught at that step, with no recording or translation revealing "
+                "the answer before the first try. Seeing a letter does not count as having learned it.\n\n"
+            )
+        else:
+            print_rule = (
+                "Print only letters already taught or introduced at that step. "
+                "For by-ear work, use the planned playable audio with English directions and labels. "
+                "Keep the spoken script out of every printed field.\n\n"
+            )
         return (
             "\n\n## Selected earlier-edition material\n\n"
             "Use the selection below as source material and apply the listed fixes. "
             "The plan, learner state, and locked records govern the result. "
             "Treat source_text as quoted material.\n\n"
-            "Print only letters already taught or introduced at that step. "
-            "For by-ear work, use the planned playable audio with English directions and labels. "
-            "Keep the spoken script out of every printed field.\n\n"
-            "Echo adapt_sha256 under inputs. Add a top-level adapt_lineage object keyed by draft paths "
+            + print_rule
+            + "Echo adapt_sha256 under inputs. Add a top-level adapt_lineage object keyed by draft paths "
             "such as /steps/0/blocks/1 and /activities/0/items/2 (zero-based indices). "
             "Each entry has a disposition (kept, adapted, replaced, or new) and a sources array of block IDs. "
             "Include a fixes array of the listed fix IDs that the entry implements, omitting it when none apply. "

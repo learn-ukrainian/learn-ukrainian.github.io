@@ -20,6 +20,14 @@ be loaded at this pin or a required check has no evidence.
 3. **Stop, do not improvise.** Missing evidence is reported as a gap (`status: evidence_gap`).
 4. **Nothing about yourself.** No commentary, no self-assessment, no notes to the reviewer.
 5. **Plain text only.** A combining accent anywhere in the draft fails the schema gate.
+{% if a1_trial is defined and a1_trial %}
+
+## A1 Trial Rules (Settings SHA-256: `{{ a1_trial.sha256 }}`)
+- Settings file: `{{ a1_trial.path }}` (role: `{{ a1_trial.role }}`; do not add trial keys to the draft).
+{% if a1_trial.print_with_support %}- **Print with support (Change 1):** You may print any Ukrainian that has a matching recording, checked stress, and English help beside it. Every printed dialogue line must carry its own matching recording. Where the learner must read alone (`learner_reads` or unaided reading tasks), print only taught letters, with no recording or translation revealing the answer before the first try. Seeing a letter does not count as having learned it.
+{% endif %}{% if a1_trial.planned_word_tiers %}- **Planned words (Change 2):** Only `use_alone` (`core`) words must appear, be practised, and count as known afterwards. All other words (`use_with_model`, `recognise`, `incidental`) need a gloss where they appear and never fail the build if omitted. Every word a scored task tests must be taught or modelled before that task.
+{% endif %}{% if a1_trial.writer_step_freedom %}- **Step freedom (Change 3):** The approved plan fixes the outcome (`job`), `inventory` (including the exact union of introduced letters, grammar, and vocabulary), closing `task`, `learner_reads` tasks, and allowed help. You may merge, reorder, add, or drop steps, activities, and examples by including a top-level `writer_structure` mapping in your YAML reply with `steps` (non-empty list of step specs with `id`, `kind`, `evidence`, optional `introduces`, `uses`, `practice`, `task`), optional `activities` (list of `{id, type, placement, ...}`), optional `consolidation` (list of activity ids), and optional `dialogue_step` (step id or null). The engine extracts `writer_structure`, validates it, saves it as `lesson-{{ plan_entry.lesson.n }}.steps.yaml`, and checks the built page against it. Added examples pass the same word, stress, and source checks, and an example you make up is never shown as a `quote`. Strictly more than half of the activities must be scored.
+{% endif %}{% endif %}
 
 ---
 

@@ -226,11 +226,12 @@ import hashlib
 import re
 import unicodedata
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from functools import cached_property, lru_cache
 from itertools import permutations
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -618,9 +619,30 @@ class ReviewGates(Gates):
     pack: Pack = field(kw_only=True)
     #: The plan's tree; C7 checks recap quote rights against its source registry and owned-rights overlay (#13494).
     repo_root: Path | None = field(default=None, kw_only=True)
+    #: Optional per-lesson A1 trial settings (#13966), keyed by lesson number.
+    trial_lessons: Mapping[int, Any] = field(default_factory=dict, kw_only=True)
+
+    def _trial(self, lesson_n: int | None) -> Any | None:
+        return self.trial_lessons.get(lesson_n) if lesson_n is not None else None
+
+    def _trial_print(self, lesson_n: int | None) -> bool:
+        trial = self._trial(lesson_n)
+        return bool(trial is not None and getattr(trial, "print_with_support", False))
+
+    def _trial_step_freedom(self, lesson_n: int | None) -> bool:
+        trial = self._trial(lesson_n)
+        return bool(trial is not None and getattr(trial, "writer_step_freedom", False))
 
     def fail(self, code: str, message: str, lesson: int | None, step: str | None = None) -> None:
         self.report.failures.append(Outcome(code, message, lesson, step))
+
+    def fail_or_trial_note(
+        self, code: str, message: str, lesson: int | None, step: str | None = None, *, trial_note: bool
+    ) -> None:
+        if trial_note:
+            self.note(code, message, lesson, step)
+        else:
+            self.fail(code, message, lesson, step)
 
     @staticmethod
     def _activity_step(lesson: dict, activity_id: str) -> str | None:
@@ -736,11 +758,12 @@ class ReviewGates(Gates):
                 by_focus.setdefault(_normalized(activity["focus"]), []).append(activity["id"])
             for focus, activity_ids in by_focus.items():
                 if len(activity_ids) > 1:
-                    self.fail(
+                    self.fail_or_trial_note(
                         codes.DUPLICATE_ACTIVITY_FOCUS,
                         f"activities {', '.join(activity_ids)} carry the same focus text {focus[:80]!r}"
                         f"{'…' if len(focus) > 80 else ''}; each activity states its own operation (#9487 C2)",
                         lesson["n"],
+                        trial_note=self._trial_step_freedom(lesson["n"]),
                     )
 
     # -- C3 -------------------------------------------------------------------
@@ -775,6 +798,8 @@ class ReviewGates(Gates):
         if through is None:
             return  # not a letter-stage module, or its arc is unavailable (skipped above)
         for lesson in lessons:
+            if self._trial_print(lesson["n"]):
+                continue
             taught = through.get(lesson["n"], set())
             if not taught:
                 continue  # before the first taught letter nothing is read
@@ -1090,12 +1115,13 @@ class ReviewGates(Gates):
                     if not item.startswith("W-") and item in self.pack.ids and item not in cited and item not in own
                 ]
                 if missing:
-                    self.fail(
+                    self.fail_or_trial_note(
                         codes.FOCUS_EVIDENCE_NOT_IN_STEPS,
                         f"activity {activity['id']} focus names {', '.join(missing)}, which no step of this lesson "
                         "cites as evidence and which is not the activity's model or error_refs; the writer receives "
                         "only the records the lesson cites (R-26) (#9487 C9)",
                         lesson["n"],
+                        trial_note=self._trial_step_freedom(lesson["n"]),
                     )
 
     # -- C10 ------------------------------------------------------------------
@@ -1134,6 +1160,8 @@ class ReviewGates(Gates):
         if self.letter_state_or_skip("C10", cyrillic) is None or self.taught_before is None:
             return
         for lesson in self.plan["lessons"]:
+            if self._trial_print(lesson["n"]):
+                continue
             lesson_videos = [video["evidence"] for video in lesson.get("videos") or []]
             lesson_videos += [
                 item for step in lesson["steps"] for item in step.get("evidence") or [] if item.startswith("V-")
@@ -1396,13 +1424,14 @@ class ReviewGates(Gates):
                     repeated = [ref for ref in sorted(prior_shown & shown) if ref not in recalled]
                     recall = sorted(prior_shown & shown & recalled)
                     if repeated:
-                        self.fail(
+                        self.fail_or_trial_note(
                             codes.ADJACENT_STEP_SAME_DISPLAY,
                             f"steps {prior_id} and {step['id']} both display {', '.join(repeated)}; steps and their "
                             "evidence are binding (plan schema §7 decision 1), so the writer prints the same record "
                             "twice in a row; keep one display step and drop the directive from the other (#9487 C15)",
                             lesson["n"],
                             step["id"],
+                            trial_note=self._trial_step_freedom(lesson["n"]),
                         )
                     if recall:
                         self.note(
@@ -1530,7 +1559,18 @@ class ReviewGates(Gates):
                     at = taught_at.get(step_id, taught)
                     options = dict.fromkeys([*(activity.get("options") or []), *letter_options])
                     missing = [option for option in options if not self._readable(option, at)]
-                    if missing:
+                    is_audio_supported_trial = (
+                        self._trial_print(lesson["n"])
+                        and not activity.get("learner_reads")
+                        and (
+                            bool(activity.get("item_kinds"))
+                            and all(
+                                isinstance(k, dict) and k.get("kind") == "listening"
+                                for k in activity.get("item_kinds") or []
+                            )
+                        )
+                    )
+                    if missing and not is_audio_supported_trial:
                         self.fail(
                             codes.CHOICE_OPTION_NOT_DECODABLE,
                             f"activity {activity['id']} options {self._needs(missing, at)} need untaught "
@@ -1577,6 +1617,8 @@ class ReviewGates(Gates):
             return
         first_lesson = self.plan["lessons"][0]["n"]
         for item, host in hosts.items():
+            if self._trial_print(host):
+                continue
             text = self.pack.examples[item][0]
             letters = self._letters(text)
             missing = sorted(letters - self.taught_through[host])
@@ -1910,12 +1952,13 @@ class ReviewGates(Gates):
                         if records and not records & held:
                             missing.append(f"«{token}» ({', '.join(self._shown_records(records))})")
                     if missing:
-                        self.fail(
+                        self.fail_or_trial_note(
                             codes.RECYCLED_CATEGORY_NOT_IN_LIST,
                             f"the lesson {field_name} says it recycles {', '.join(missing)}, but none of those word "
                             "records is in the lesson's recycled list or inventory; correct the claim or recycle the "
                             "records (#9487 C24)",
                             lesson["n"],
+                            trial_note=self._trial_step_freedom(lesson["n"]),
                         )
 
     def _shown_records(self, ids: set[str]) -> list[str]:
@@ -1932,13 +1975,14 @@ class ReviewGates(Gates):
                     continue
                 if step.get("task") or step.get("paradigm") or step["id"] == dialogue_step:
                     continue
-                self.fail(
+                self.fail_or_trial_note(
                     codes.PRACTICE_STEP_EMPTY,
                     f"practice step {step['id']} links no activity, needs no block (quote, example, video …), hosts "
                     "no dialogue and carries no paradigm or task; steps are fixed structure (plan schema §7 decision 1), so "
                     "the writer must produce an empty section; merge it into the step it prepares (#9487 C25)",
                     lesson["n"],
                     step["id"],
+                    trial_note=self._trial_step_freedom(lesson["n"]),
                 )
 
     # -- C26 ------------------------------------------------------------------
@@ -2328,6 +2372,7 @@ def check_review_gates(
     strict: bool = False,
     vesum_declared_unavailable: bool = False,
     repo_root: Path | None = None,
+    trial_lessons: Mapping[int, Any] | None = None,
 ) -> None:
     """Run gates C1–C29 on a plan that already passed the schema, with its pack and word store loaded."""
     gates = ReviewGates(
@@ -2342,6 +2387,7 @@ def check_review_gates(
         strict=strict,
         vesum_declared_unavailable=vesum_declared_unavailable,
         repo_root=repo_root,
+        trial_lessons=trial_lessons or {},
     )
     gates.check_named_before_introduction()
     gates.check_duplicate_focus()

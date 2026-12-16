@@ -65,6 +65,23 @@ import yaml
 from jsonschema import Draft202012Validator
 from lu_machinery.common.jsonl import jsonl_lines
 
+from scripts.build.fresh.a1_trial import (
+    CODE_MISSING_GLOSS,
+    CODE_TOO_MANY_UNSCORED,
+    CODE_UNMODELLED_SCORED_WORD,
+    CODE_USE_ALONE_NOT_PRACTISED,
+    A1TrialConfigError,
+    A1TrialLesson,
+    A1TrialSettings,
+    A1TrialStructureError,
+    active_trial_context,
+    apply_writer_structure,
+    check_scored_activity_share,
+    is_use_alone_word,
+    load_a1_trial,
+    load_writer_structure,
+    refuse_draft_trial_keys,
+)
 from scripts.build.fresh.adapt import INPUT_HASH, AdaptSelection
 from scripts.build.fresh.assemble import (
     check_5_assembly,
@@ -1429,6 +1446,182 @@ def _lesson_taught_letters(lesson: dict[str, Any], allowlist: Allowlist | None, 
     return level_str, None
 
 
+_INDEXED_BLOCK_KEY_RE = re.compile(r"^(?:bilingual(?:_en)?|table|paradigm)_(\d+)_")
+
+
+def _trial_block_index(step_blocks: list[Any], block_key: Any) -> int:
+    if type(block_key) is int:
+        return block_key
+    key = str(block_key or "")
+    if key == "lead_in":
+        return -1
+    if key.startswith("dialogue_"):
+        for idx, blk in enumerate(step_blocks):
+            if isinstance(blk, dict) and blk.get("kind") == "dialogue":
+                return idx
+        return len(step_blocks)
+    if match := _INDEXED_BLOCK_KEY_RE.match(key):
+        return int(match.group(1))
+    if key.startswith("recap_"):
+        return len(step_blocks)
+    # Unknown block key fails closed by placing it after every block in the step.
+    return len(step_blocks)
+
+
+def _trial_check_scored_word_order(
+    stream: Any,
+    lesson: dict[str, Any],
+    draft: dict[str, Any] | None,
+    *,
+    pack: dict[str, Any] | None,
+    allowlist: Allowlist | None,
+) -> dict[str, Any] | None:
+    """Change 2: every word a scored task tests must be taught or modelled before that task."""
+    from scripts.curriculum.validate.activity_report import UNSCORED_ACTIVITY_TYPES
+
+    steps = lesson.get("steps") or []
+    step_order = {s["id"]: idx for idx, s in enumerate(steps) if isinstance(s, dict) and "id" in s}
+    draft_steps_by_id = {
+        s["id"]: s for s in ((draft or {}).get("steps") or []) if isinstance(s, dict) and "id" in s
+    }
+    plan_acts_by_id = {
+        a["id"]: a for a in (lesson.get("activities") or []) if isinstance(a, dict) and "id" in a
+    }
+    draft_acts_by_id = {
+        a["id"]: a for a in ((draft or {}).get("activities") or []) if isinstance(a, dict) and "id" in a
+    }
+
+    vocab = (lesson.get("inventory") or {}).get("vocabulary") or {}
+    this_lesson_ids = {
+        item["evidence"]
+        for group in ("core", "incidental")
+        for item in (vocab.get(group) or [])
+        if isinstance(item, dict) and isinstance(item.get("evidence"), str)
+    }
+
+    # Activity positions: inline at (step_idx, block_idx); workbook/consolidation after all steps.
+    activity_pos: dict[str, tuple[int, int]] = {}
+    for sid, s_idx in step_order.items():
+        dblocks = (draft_steps_by_id.get(sid) or {}).get("blocks") or []
+        for b_idx, blk in enumerate(dblocks):
+            if isinstance(blk, dict) and blk.get("kind") == "activity" and isinstance(blk.get("ref"), str):
+                activity_pos.setdefault(blk["ref"], (s_idx, b_idx))
+        for aid in (steps[s_idx].get("practice") or []):
+            activity_pos.setdefault(str(aid), (s_idx, len(dblocks)))
+    for aid in plan_acts_by_id:
+        activity_pos.setdefault(aid, (len(steps), 0))
+
+    # Earliest (step_idx, block_idx) where each word is taught or modelled.
+    first_pos: dict[str, tuple[int, int]] = {}
+
+    def mark(rid: str, pos: tuple[int, int]) -> None:
+        if rid not in first_pos or pos < first_pos[rid]:
+            first_pos[rid] = pos
+
+    if allowlist is not None:
+        for rid in allowlist.records:
+            if rid not in this_lesson_ids:
+                mark(rid, (-1, -1))
+
+    # Video models placed in steps model their declared words at that block.
+    video_models = {
+        v["id"]: set((v.get("models") or {}).get("words") or [])
+        for v in ((pack or {}).get("videos") or [])
+        if isinstance(v, dict) and isinstance(v.get("id"), str)
+    }
+    for sid, s_idx in step_order.items():
+        dblocks = (draft_steps_by_id.get(sid) or {}).get("blocks") or []
+        for b_idx, blk in enumerate(dblocks):
+            if isinstance(blk, dict) and blk.get("kind") == "video" and isinstance(blk.get("ref"), str):
+                for wid in video_models.get(blk["ref"], ()):
+                    mark(wid, (s_idx, b_idx))
+
+    # Tokens appearing in teaching blocks or unscored presentation activities model their words.
+    for tok in stream.tokens:
+        unit = tok.get("unit") or {}
+        if unit.get("tab") != "urok":
+            continue
+        act_id = unit.get("activity")
+        if act_id is not None:
+            act_type = (plan_acts_by_id.get(str(act_id)) or {}).get("type")
+            if act_type not in UNSCORED_ACTIVITY_TYPES:
+                continue
+            pos = activity_pos.get(str(act_id), (len(steps), 0))
+        else:
+            sid = unit.get("step")
+            if sid not in step_order:
+                continue
+            s_idx = step_order[sid]
+            dblocks = (draft_steps_by_id.get(sid) or {}).get("blocks") or []
+            pos = (s_idx, _trial_block_index(dblocks, unit.get("block")))
+        sel = tok.get("selected")
+        rids = [sel["record"]] if isinstance(sel, dict) and sel.get("record") else list(tok.get("candidates") or [])
+        for rid in rids:
+            if isinstance(rid, str) and rid.startswith("W-"):
+                mark(rid, pos)
+
+    # Check every scored activity: every tested word must be taught/modelled strictly before it.
+    for aid, plan_act in plan_acts_by_id.items():
+        act_type = str(plan_act.get("type") or "")
+        if act_type in UNSCORED_ACTIVITY_TYPES:
+            continue
+        act_pos = activity_pos[aid]
+        tested: set[str] = set()
+        for t in plan_act.get("targets") or []:
+            if isinstance(t, str) and t.startswith("W-"):
+                tested.add(t)
+        d_act = draft_acts_by_id.get(aid) or {}
+        for item in d_act.get("items") or []:
+            if not isinstance(item, dict):
+                continue
+            for field in ("target_record", "record"):
+                val = item.get(field)
+                if isinstance(val, str) and val.startswith("W-"):
+                    tested.add(val)
+            opt_recs = item.get("option_records") or []
+            opts = item.get("options") or item.get("words") or []
+            key_idx = _choice_key(item, act_type, opts) if isinstance(opts, list) else None
+            if (
+                key_idx is not None
+                and isinstance(opt_recs, list)
+                and 0 <= key_idx < len(opt_recs)
+                and isinstance(opt_recs[key_idx], str)
+                and opt_recs[key_idx].startswith("W-")
+            ):
+                tested.add(opt_recs[key_idx])
+        for pair in d_act.get("pairs") or []:
+            if isinstance(pair, dict):
+                for field in ("left_record", "right_record"):
+                    val = pair.get(field)
+                    if isinstance(val, str) and val.startswith("W-"):
+                        tested.add(val)
+        for group in d_act.get("groups") or []:
+            if isinstance(group, dict):
+                for entry in (group.get("entries") or group.get("items") or []):
+                    if isinstance(entry, dict) and isinstance(entry.get("record"), str) and entry["record"].startswith("W-"):
+                        tested.add(entry["record"])
+        for tok in stream.tokens:
+            unit = tok.get("unit") or {}
+            if unit.get("activity") != aid or (tok.get("role") or unit.get("role")) != "item_answer":
+                continue
+            sel = tok.get("selected")
+            rids = [sel["record"]] if isinstance(sel, dict) and sel.get("record") else list(tok.get("candidates") or [])
+            for rid in rids:
+                if isinstance(rid, str) and rid.startswith("W-"):
+                    tested.add(rid)
+        for rid in sorted(tested):
+            if rid not in first_pos or not (first_pos[rid] < act_pos):
+                return failure(
+                    7,
+                    f"{CODE_UNMODELLED_SCORED_WORD}: scored activity {aid} tests {rid} before it is taught or modelled",
+                    "writer",
+                    code=CODE_UNMODELLED_SCORED_WORD,
+                    activity=aid,
+                    token=rid,
+                )
+    return None
+
+
 def check_7_deterministic(
     stream: Any,
     lesson: dict[str, Any],
@@ -1438,6 +1631,7 @@ def check_7_deterministic(
     pack: dict[str, Any] | None = None,
     words: dict[str, Any] | None = None,
     allowlist: Allowlist | None = None,
+    trial: A1TrialLesson | None = None,
 ) -> dict[str, Any]:
     for forms in (form_options or {}).values():
         for form in forms:
@@ -1473,8 +1667,20 @@ def check_7_deterministic(
     ear_words, ear_forms = ear_taught_coverage(
         draft, lesson, pack, words_doc, level=level_str, taught_letters=taught_letters
     )
-    for group in ("core", "recycled"):
-        for item in vocab.get(group) or []:
+    trial_word_tiers = trial is not None and trial.planned_word_tiers
+    groups_to_check: tuple[tuple[str, list[Any]], ...]
+    if trial_word_tiers:
+        core_items = [
+            item
+            for item in (vocab.get("core") or [])
+            if isinstance(item, dict) and is_use_alone_word(item, group="core")
+        ]
+        groups_to_check = (("core", core_items),)
+    else:
+        groups_to_check = (("core", list(vocab.get("core") or [])), ("recycled", list(vocab.get("recycled") or [])))
+
+    for group, items in groups_to_check:
+        for item in items:
             rid = item["evidence"] if isinstance(item, dict) else item
             if any(
                 t["unit"].get("tab") in {"urok", "vpravy"} and rid in t.get("candidates", []) for t in stream.tokens
@@ -1483,19 +1689,96 @@ def check_7_deterministic(
             if rid in ear_words:
                 continue
             return failure(7, f"{group}_record_absent", "writer", token=rid)
-    for item in vocab.get("core") or []:
-        rid = item["evidence"]
-        for tag in item.get("forms") or []:
-            if (rid, tag) in drilled_forms or (rid, tag) in ear_forms:
-                continue
-            if any(
-                rid in t.get("candidates", [])
-                and any(tag in r.get("forms", []) for r in t.get("readings", []))
-                and (t["unit"].get("step") is not None or t["unit"].get("activity") is not None)
-                for t in stream.tokens
-            ):
-                continue
-            return failure(7, "taught_form_not_in_teaching_position", "writer", token=f"{rid}:{tag}")
+
+    if trial_word_tiers:
+        # Change 2: use-alone words must also be practised in an activity (for lessons with activities).
+        if lesson.get("kind") != "about" and (lesson.get("activities") or []):
+            practised: set[str] = set(ear_words) | {r for r, _tag in drilled_forms}
+            for tok in stream.tokens:
+                if tok["unit"].get("activity") is not None:
+                    practised.update(tok.get("candidates") or [])
+            for act in lesson.get("activities") or []:
+                if isinstance(act, dict):
+                    for target in act.get("targets") or []:
+                        if isinstance(target, str) and target.startswith("W-"):
+                            practised.add(target)
+            for act in (draft or {}).get("activities") or []:
+                if not isinstance(act, dict):
+                    continue
+                for item in act.get("items") or []:
+                    if not isinstance(item, dict):
+                        continue
+                    for field in ("target_record", "record"):
+                        val = item.get(field)
+                        if isinstance(val, str) and val.startswith("W-"):
+                            practised.add(val)
+                    for opt_rec in item.get("option_records") or []:
+                        if isinstance(opt_rec, str) and opt_rec.startswith("W-"):
+                            practised.add(opt_rec)
+                for pair in act.get("pairs") or []:
+                    if isinstance(pair, dict):
+                        for field in ("left_record", "right_record"):
+                            val = pair.get(field)
+                            if isinstance(val, str) and val.startswith("W-"):
+                                practised.add(val)
+                for grp in act.get("groups") or []:
+                    if isinstance(grp, dict):
+                        for entry in (grp.get("entries") or grp.get("items") or []):
+                            if isinstance(entry, dict) and isinstance(entry.get("record"), str):
+                                practised.add(entry["record"])
+            for item in core_items:
+                rid = item["evidence"]
+                if rid not in practised:
+                    return failure(
+                        7,
+                        f"{CODE_USE_ALONE_NOT_PRACTISED}: use-alone word {rid} appears but is not practised in any activity",
+                        "writer",
+                        code=CODE_USE_ALONE_NOT_PRACTISED,
+                        token=rid,
+                    )
+        # Stop 4: every word appearing in the lesson must carry a non-empty gloss_en.
+        words_by_id = {
+            w["id"]: w for w in ((words_doc or {}).get("words") or []) if isinstance(w, dict) and isinstance(w.get("id"), str)
+        }
+        lesson_word_ids = {
+            item["evidence"]
+            for grp in ("core", "incidental")
+            for item in (vocab.get(grp) or [])
+            if isinstance(item, dict) and isinstance(item.get("evidence"), str)
+        }
+        seen_in_body = {
+            rid
+            for tok in stream.tokens
+            if tok["unit"].get("tab") in {"urok", "vpravy"}
+            for rid in (tok.get("candidates") or [])
+        } | set(ear_words)
+        for rid in sorted(lesson_word_ids & seen_in_body):
+            w_rec = words_by_id.get(rid)
+            gloss_en = w_rec.get("gloss_en") if isinstance(w_rec, dict) else None
+            if not isinstance(gloss_en, str) or not gloss_en.strip():
+                return failure(
+                    7,
+                    f"{CODE_MISSING_GLOSS}: word record {rid} has no gloss_en",
+                    "pack",
+                    code=CODE_MISSING_GLOSS,
+                    token=rid,
+                )
+        if unmodelled := _trial_check_scored_word_order(stream, lesson, draft, pack=pack, allowlist=allowlist):
+            return unmodelled
+    else:
+        for item in vocab.get("core") or []:
+            rid = item["evidence"]
+            for tag in item.get("forms") or []:
+                if (rid, tag) in drilled_forms or (rid, tag) in ear_forms:
+                    continue
+                if any(
+                    rid in t.get("candidates", [])
+                    and any(tag in r.get("forms", []) for r in t.get("readings", []))
+                    and (t["unit"].get("step") is not None or t["unit"].get("activity") is not None)
+                    for t in stream.tokens
+                ):
+                    continue
+                return failure(7, "taught_form_not_in_teaching_position", "writer", token=f"{rid}:{tag}")
     return _pass(7, {"tokens": len(stream.tokens), "open_questions": len(stream.open_tokens())})
 
 
@@ -1613,6 +1896,8 @@ def run_lesson(
     render_check: Callable[..., Any] = check_11_render,
     publish_manifest: bool = True,
     adapt_selection: AdaptSelection | None = None,
+    trial_settings: A1TrialSettings | None = None,
+    writer_structure: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Stop at the first failed check; write a schema-valid gate report each run."""
     from scripts.curriculum.evidence.sources import Sources
@@ -1678,7 +1963,28 @@ def run_lesson(
     if load_ledger(ledger_path, slug, n)["attempts"]:
         invalidate_lesson_resolution(state_dir, n)
 
+    try:
+        active_trial_settings = trial_settings if trial_settings is not None else load_a1_trial(repo_root)
+    except A1TrialConfigError as trial_err:
+        return finish(failure(1, str(trial_err), "engine", code=trial_err.code))
+    trial = active_trial_settings.lesson_for(level, slug, n) if active_trial_settings is not None else None
+
+    if trial_draft_err := refuse_draft_trial_keys(draft):
+        return finish(failure(1, trial_draft_err, "writer", code="a1_trial_draft_forbidden"))
+
     lesson = _lesson(plan, n)
+    effective_plan = plan
+    try:
+        resolved_structure = writer_structure if writer_structure is not None else load_writer_structure(state_dir, n)
+        if resolved_structure is not None:
+            lesson = apply_writer_structure(lesson, resolved_structure, level=level, pack=pack, trial=trial)
+            effective_plan = {
+                **plan,
+                "lessons": [lesson if isinstance(item, dict) and item.get("n") == n else item for item in plan["lessons"]],
+            }
+    except A1TrialStructureError as struct_err:
+        return finish(failure(1, str(struct_err), struct_err.layer, code=struct_err.code))
+
     activity_types = {a["id"]: a["type"] for a in lesson.get("activities") or []}
     errors = validate_draft(draft, level, activity_types=activity_types)
     if errors:
@@ -1703,7 +2009,7 @@ def run_lesson(
     for key, value in inputs.items():
         if key in draft["inputs"] and draft["inputs"][key] != value:
             return finish(failure(1, f"input_hash_mismatch: {key}", "writer"))
-    rows.append(_pass(1))
+    rows.append(_pass(1, {"a1_trial": trial.to_pin()} if trial is not None else None))
     if draft["status"] == "evidence_gap":
         gap = draft["gaps"][0]
         return finish(
@@ -1722,8 +2028,12 @@ def run_lesson(
     row, form_options = check_4_activities(draft, lesson, words, pack, level=level)
     if row["status"] == "failed":
         return finish(row)
+    if trial is not None:
+        scored_ok, scored_reason = check_scored_activity_share(lesson)
+        if not scored_ok:
+            return finish(failure(4, scored_reason or CODE_TOO_MANY_UNSCORED, "writer", code=CODE_TOO_MANY_UNSCORED))
     if level == "a1":
-        row["details"] = {"draft_report": draft_report(plan, [draft])}
+        row["details"] = {"draft_report": draft_report(effective_plan, [draft])}
     rows.append(row)
     try:
         selected_allowlist = allowlist or load_allowlist(level, slug, n, plans_dir=plans_dir, evidence_dir=evidence_dir)
@@ -1737,16 +2047,17 @@ def run_lesson(
     adapt_word_ids = frozenset(selected_allowlist.records) if adapt_selection is not None else frozenset()
     ear_only_words = (
         adapt_ear_only_words(draft, lesson, pack, words, adapt_selection.letters)
-        if adapt_selection is not None
+        if adapt_selection is not None and not (trial is not None and trial.print_with_support)
         else frozenset()
     )
     assembled = check_5_assembly(
-        draft, plan, pack, words, level, slug, n, output_dir=state_dir, repo_root=repo_root,
+        draft, effective_plan, pack, words, level, slug, n, output_dir=state_dir, repo_root=repo_root,
         adapt_provenance=adapt_provenance, ear_only_words=ear_only_words,
         adapt_letters=adapt_selection.letters if adapt_selection is not None else None,
         adapt_word_ids=adapt_word_ids,
         known_letters=selected_allowlist.letters,
         allowlist=selected_allowlist,
+        trial=trial,
     )
     if not assembled.passed:
         return finish(
@@ -1772,14 +2083,15 @@ def run_lesson(
             expanded_obj = ExpandedDocument.from_data(expanded)
             if sources is None:
                 sources = source_session.enter_context(Sources())
-            stream = resolve(
-                expanded_obj,
-                selected_allowlist,
-                sources,
-                source_quote_units=plan_quote_units(
-                    expanded_obj, assembled.artifacts["provenance"], draft, lesson, pack
-                ),
-            )
+            with active_trial_context(active_trial_settings if trial is not None else None):
+                stream = resolve(
+                    expanded_obj,
+                    selected_allowlist,
+                    sources,
+                    source_quote_units=plan_quote_units(
+                        expanded_obj, assembled.artifacts["provenance"], draft, lesson, pack
+                    ),
+                )
         except ResolverError as err:
             layer = "pack" if err.code in {codes.UNKNOWN_WORD_ID, codes.LOCK_MISMATCH} else "engine"
             return finish(failure(7, err.message, layer, code=err.code))
@@ -1788,7 +2100,7 @@ def run_lesson(
         except Exception as err:
             return finish(failure(7, f"resolver_error: {err}", "engine"))
         row = check_7_deterministic(
-            stream, lesson, draft, form_options, pack=pack, words=words, allowlist=selected_allowlist
+            stream, lesson, draft, form_options, pack=pack, words=words, allowlist=selected_allowlist, trial=trial
         )
         if row["status"] == "failed":
             return finish(row)
@@ -1916,6 +2228,7 @@ def run_lesson(
             resolutions_path=receipt_path,
             draft=draft,
             pack=pack,
+            **({"trial": trial} if trial is not None else {}),
         )
     except Exception as err:
         return finish(failure(7, f"inventory_gate_error: {err}", "engine"))
@@ -1941,7 +2254,7 @@ def run_lesson(
         rendered = check_9_stress_and_render(
             expanded,
             draft,
-            plan,
+            effective_plan,
             pack,
             words,
             stream,
@@ -1957,6 +2270,7 @@ def run_lesson(
             ear_only_words=ear_only_words,
             adapt_word_ids=adapt_word_ids,
             known_letters=selected_allowlist.letters,
+            trial=trial,
         )
     except Exception as err:
         return finish(failure(9, f"stress_or_render_error: {err}", "engine"))
