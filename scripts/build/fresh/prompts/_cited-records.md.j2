@@ -63,6 +63,11 @@
 {%- if r.record.russianism_pattern %}
 - Russianism pattern: {{ r.record.russianism_pattern }}
 {%- endif %}
+{%- elif r.kind == "image" %}
+- Picture ({{ r.record.origin }}). Description: {{ r.record.alt_en }}
+- Separate English label: {{ r.record.label_en }}
+- Depicts: {{ r.record.depicts | join(', ') }}
+- Cite by ID only. The engine supplies the picture, label and credit. Never type a path, caption or answer.
 {%- elif r.kind == "video" %}
 - Channel: {{ r.record.channel }}
 - URL: {{ r.record.url }}
@@ -91,3 +96,7 @@
 No external cited records required.
 {%- endfor %}
 <!-- END CITED_RECORDS -->
+{% if level == "a1" and (cited_records | selectattr("kind", "equalto", "image") | list) %}
+### Picture cues
+Use a block `{kind: image, refs: [I-…]}` for the step's planned pictures in display order. Use each cue once per step, counting cues already used by planned practice. Ground English framing in any non-picture evidence for the step using `explains`. For an unaided picture task with no learner print, use only image blocks and English prose. A shared `target_record` must be depicted by every picture in that block. In practice, bind image choices by the planned `option_records` or `cue_record`. Never type a path, Markdown image, label, alt text or credit. If a cue is missing, return an evidence gap with `need: image`. Preserve the closing task's picture set. Leave the Ukrainian answers, models and answer audio out of the unaided task until the learner has attempted it.
+{% endif %}

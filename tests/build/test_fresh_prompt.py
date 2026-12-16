@@ -1344,3 +1344,20 @@ def test_cited_record_body_ids_admitted_while_headings_and_prose_stay_gated(samp
     errors = _check(no_markers, plan, sample_learner_state).errors
     assert any(e.startswith("missing_cited_records_marker") for e in errors)
     assert any("uncited_record_id" in e and "W-274" in e for e in errors)
+
+
+def test_cited_pictures_reach_the_writer_without_paths_or_review_metadata(tmp_path, sample_plan_entry, sample_learner_state):
+    from scripts.build.fresh.cli import _load_cited_records
+    from tests.curriculum.evidence.test_pack import picture_pair
+
+    images = picture_pair(tmp_path)
+    plan = _citing(sample_plan_entry, ["I-1", "I-2"])
+    cited = _load_cited_records(plan, {"images": images}, {})
+    assert set(cited) == {"I-1", "I-2"}
+    prompt = _render(plan, sample_learner_state, cited)
+    assert not _check(prompt, plan, sample_learner_state).errors
+    assert "need: image" in prompt and "kind: image, refs:" in prompt
+    for image in images:
+        assert image["alt_en"] in prompt and image["label_en"] in prompt
+        assert image["file"] not in prompt
+    assert "fixture-check-2" not in prompt

@@ -1666,7 +1666,7 @@ def _image_to_letter_fixture() -> tuple[dict, dict, dict, dict]:
         {
             "id": "a4",
             "instruction": "Img",
-            "items": [{"image": "image.png", "letter": "слово", "options": ["слово", "слова"], "explanation": "E"}],
+            "items": [{"image": "📕", "letter": "слово", "options": ["слово", "слова"], "explanation": "E"}],
         }
     ]
     validate_fixture_plan(plan)
@@ -1679,6 +1679,11 @@ def test_live_runner_image_to_letter_locates_spans_on_the_page(tmp_path: Path, m
     # while the ActivityParser dropped image/letter/options. Since #8716 the parser reads them, so
     # the same fixture passes check 9 with the a4 spans located on the page.
     draft, plan, pack, words = _image_to_letter_fixture()
+    # The former unverified filename now stops before provenance. Keep the span proof on a valid emoji.
+    typed = copy.deepcopy(draft)
+    typed["activities"][0]["items"][0]["image"] = "image.png"
+    error, _ = runner.check_4_activities(typed, plan["lessons"][0], words, pack, level="a1")
+    assert error["reason"] == "image_path_not_allowed"
     report, state, _ = _run_with_fixture_receipts(tmp_path, monkeypatch, draft, plan, pack, words)
     assert report["passed"] is True, report
     prov_doc = yaml.safe_load((state / "lesson-1.provenance.yaml").read_text(encoding="utf-8"))

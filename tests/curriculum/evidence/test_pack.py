@@ -1392,3 +1392,99 @@ def test_pack_verify_owned_excerpt_budget_and_private_refusal(
     else:
         assert result["status"] == "failed"
         assert any(error.startswith(code + ":") for error in result["errors"]), result["errors"]
+
+
+def picture_pair(root, count=2):
+    """Distinct fixture assets, each pinned to its own bytes."""
+    from PIL import Image
+
+    images = []
+    colors = ("orange", "green", "red", "blue", "purple", "gray", "pink", "yellow")
+    for i, color in enumerate(colors[:count], 1):
+        path = root / f"site/public/card-{i}.png"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (20, 20), color).save(path)
+        images.append({
+            "id": f"I-{i}", "file": path.relative_to(root).as_posix(),
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "depicts": ["W-001"], "alt_en": f"Solid {color} square", "label_en": f"Card {i}", "text_inside": "",
+        })
+    images[0].update(
+        origin="sourced", author="Fixture artist", owner="Fixture archive", source_url="https://example.org/art",
+        license="CC-BY-4.0", license_url="https://creativecommons.org/licenses/by/4.0/", adapted=False,
+    )
+    for i, image in enumerate(images[1:], 2):
+        image.update(
+            origin="drawn", maker="Learn Ukrainian", tool="Pillow", style="Flat colour",
+            blind_check={"receipt_id": f"fixture-check-{i}", "reviewer": "Independent fixture reviewer",
+                         "image_sha256": image["sha256"], "verdict": "pass", "observed_en": image["alt_en"],
+                         "text_inside": ""},
+        )
+    return images
+
+
+def test_picture_pack_binds_plan_credit_and_bytes_at_build_and_strict_verify(
+    synthetic_sources, synthetic_standard, synthetic_word_store, tmp_path,
+):
+    """A changed local file or a re-locked record for another cue must invalidate the pack."""
+    from scripts.curriculum.evidence import lesson_lock
+
+    images = picture_pair(tmp_path)
+    plans = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    plan = {"lessons": [{"n": 1, "inventory": {}, "steps": [{"id": "s1", "evidence": ["I-2", "I-1"]}]}]}
+    (plans / "test-mod.yaml").write_text(yaml.safe_dump(plan))
+    request = tmp_path / "request.yaml"
+
+    def build(rows):
+        request.write_text(yaml.safe_dump({"request_schema": 1, "module": "a1/test-mod", "images": rows}))
+        return pack.build_pack("a1", "test-mod", request, sources_instance=src, plans_dir=plans,
+                               evidence_dir=synthetic_word_store, repo_root=tmp_path)
+
+    def verify_images():
+        return _verify(synthetic_sources, synthetic_standard, synthetic_word_store, strict=True)
+
+    with sources.Sources(sources_db=synthetic_sources, standard_path=synthetic_standard) as src:
+        result = build(images)
+        assert result["pack"]["images"] == images
+        assert verify_images()["status"] == "ok"
+        lesson = lesson_lock.compute_lesson_lock(
+            "a1", "test-mod", plan_dict=plan, evidence_dir=synthetic_word_store, plans_dir=tmp_path / "plans",
+        )["lessons"][0]
+        assert lesson["records"] == [{"id": row["id"], "sha256": pack.record_hash(row, row["id"])} for row in images]
+        for rows, reason in [
+            (images[:1], "I-2"), ([images[0], images[0]], "duplicate"),
+            ([images[0], dict(images[1], id="I-3")], "I-3"),
+            ([dict(images[0], depicts=["W-999"]), images[1]], "W-999"),
+            ([dict(images[0], author=" "), images[1]], "invalid_request"),
+            ([dict(images[0], owner="unknown"), images[1]], "invalid_request"),
+            ([images[0], dict(images[1], tool="unspecified")], "invalid_request"),
+            ([dict(images[0], license="unknown"), images[1]], "invalid_request"),
+            ([dict(images[0], license_url="https://example.org/unrelated"), images[1]], "license"),
+            ([dict(images[0], file="site/public/../other.png"), images[1]], "invalid_request"),
+            ([dict(images[0], text_inside="answer"), images[1]], "invalid_request"),
+            ([dict(images[0], alt_en=chr(0x410)), images[1]], "invalid_request"),
+            ([images[0], dict(images[1], author="invented")], "invalid_request"),
+            ([images[0], dict(images[1], blind_check={})], "invalid_request"),
+            ([images[0], dict(images[1], tool="Independent fixture reviewer")], "blind"),
+        ]:
+            with pytest.raises(ValueError, match=reason):
+                build(rows)
+        pack_path = synthetic_word_store / "test-mod.yaml"
+        changed = dict(images[1], style="Changed style")
+        assert pack.record_hash(changed, "I-2") != lesson["records"][1]["sha256"]
+        lock.write(pack_path, lock.yaml_bytes(dict(result["pack"], images=[images[0], dict(images[1], id="I-3")])))
+        assert any("I-3" in err for err in verify_images()["errors"])
+        build(images)
+        path = tmp_path / images[1]["file"]
+        path.write_bytes((tmp_path / images[0]["file"]).read_bytes())
+        assert any(codes.LOCK_MISMATCH in err for err in verify_images()["errors"])
+        with pytest.raises(ValueError, match=codes.LOCK_MISMATCH):
+            build(images)
+        with pytest.raises(ValueError, match="blind"):
+            build([images[0], dict(images[1], sha256=images[0]["sha256"])])
+        outside = tmp_path / "other.png"
+        path.rename(outside)
+        with pytest.raises(ValueError, match=codes.SOURCE_UNAVAILABLE):
+            build(images)
+        path.symlink_to(outside)
+        assert any(codes.SOURCE_UNAVAILABLE in err for err in verify_images()["errors"])

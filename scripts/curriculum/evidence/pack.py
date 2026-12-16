@@ -16,8 +16,10 @@ import subprocess
 import sys
 from collections.abc import Callable, Iterable
 from datetime import UTC, datetime
+from io import BytesIO
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
 from jsonschema import Draft202012Validator
@@ -197,6 +199,111 @@ def extract_span(chunk_text: str, first_words: str, last_words: str, record_id: 
     return chunk_text[orig_start : orig_end + 1]
 
 
+_LICENSE_PATHS = {
+    "CC0-1.0": "publicdomain/zero/1.0",
+    "CC-BY-3.0-US": "licenses/by/3.0/us",
+    "CC-BY-4.0": "licenses/by/4.0",
+    "CC-BY-SA-3.0": "licenses/by-sa/3.0",
+    "CC-BY-SA-4.0": "licenses/by-sa/4.0",
+    "CC-BY-NC-SA-4.0": "licenses/by-nc-sa/4.0",
+}
+
+
+def image_file_digest(image: dict[str, Any], *, repo_root: Path | None = None) -> str:
+    """Recheck the credit and the actual public asset, including for a previously saved draft."""
+    from PIL import Image
+
+    schema = load_schema("evidence-pack-v1.schema.json")["$defs"]["image_record"]
+    if error := next(Draft202012Validator(schema).iter_errors(image), None):
+        raise ValueError(f"{codes.INVALID_REQUEST}: invalid image: {error.message}")
+    rid = image["id"]
+    for fields in (image, image.get("blind_check", {})):
+        for name, value in fields.items():
+            if isinstance(value, str) and value.strip().casefold() in {"unknown", "n/a", "none", "tbd", "unspecified"}:
+                raise ValueError(f"{codes.INVALID_REQUEST}: image {rid} needs an explicit {name}")
+    if image["origin"] == "drawn":
+        check = image["blind_check"]
+        if check["image_sha256"] != image["sha256"] or check["reviewer"].strip().casefold() in {
+            image["maker"].strip().casefold(), image["tool"].strip().casefold()
+        }:
+            raise ValueError(f"{codes.INVALID_REQUEST}: image {rid} needs an independent blind check of these bytes")
+    else:
+        source = urlsplit(image["source_url"])
+        if (
+            not source.hostname or "." not in source.hostname or source.username is not None
+            or "\\" in image["source_url"] or image["source_url"] != image["source_url"].strip()
+        ):
+            raise ValueError(f"{codes.INVALID_REQUEST}: image {rid} needs a public source URL")
+        if image["license_url"].rstrip("/") != "https://creativecommons.org/" + _LICENSE_PATHS[image["license"]]:
+            raise ValueError(f"{codes.INVALID_REQUEST}: image {rid} license and license URL disagree")
+
+    root = (repo_root or REPO_ROOT).resolve()
+    try:
+        path = (root / image["file"]).resolve(strict=True)
+        if not path.is_relative_to(root / "site/public") or not path.is_file():
+            raise ValueError(f"{codes.SOURCE_UNAVAILABLE}: image {rid} is not a regular file under site/public")
+        data = path.read_bytes()
+    except (OSError, RuntimeError) as exc:
+        raise ValueError(f"{codes.SOURCE_UNAVAILABLE}: image {rid} is missing or unreadable") from exc
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != image["sha256"]:
+        raise ValueError(f"{codes.LOCK_MISMATCH}: image {rid} differs from its pinned sha256")
+    try:
+        with Image.open(BytesIO(data), formats=["PNG", "JPEG", "WEBP"]) as picture:
+            if picture.format != Image.registered_extensions()[Path(image["file"]).suffix] or getattr(picture, "is_animated", False):
+                raise ValueError("expected a static picture matching its extension")
+            picture.load()
+    except (OSError, ValueError, Image.DecompressionBombError) as exc:
+        raise ValueError(f"{codes.SOURCE_UNAVAILABLE}: image {rid} is not a readable static picture") from exc
+    return digest
+
+
+def check_planned_images(
+    images: list[dict], plan: dict, evidence_dir: Path, repo_root: Path, *, words: dict | None = None
+) -> None:
+    """The module pack holds exactly the union of the steps' locked picture cues."""
+    planned = set()
+    for lesson in plan.get("lessons") or []:
+        for step in lesson.get("steps") or []:
+            refs = [ref for ref in step.get("evidence") or [] if ref.startswith("I-")]
+            if "image" in (step.get("needs") or []) and not refs:
+                raise ValueError(f"{codes.UNRESOLVED_CITED}: image need has no planned I- record")
+            planned.update(refs)
+    if not isinstance(images, list) or any(
+        not isinstance(image, dict) or not isinstance(image.get("id"), str) for image in images
+    ):
+        raise ValueError(f"{codes.INVALID_REQUEST}: expected image records with ids")
+    ids = {image["id"] for image in images}
+    if len(ids) != len(images):
+        raise ValueError(f"{codes.INVALID_REQUEST}: duplicate image id")
+    if planned != ids:
+        raise ValueError(
+            f"{codes.UNRESOLVED_CITED}: missing images {sorted(planned - ids)}, unplanned images {sorted(ids - planned)}"
+        )
+    if not images:
+        return
+    try:
+        store = words if words is not None else yaml.safe_load((evidence_dir / "_words.yaml").read_text(encoding="utf-8"))
+        known = {word["id"]: word for word in store["words"]}
+    except (OSError, yaml.YAMLError, KeyError, TypeError) as exc:
+        raise ValueError(f"{codes.SOURCE_UNAVAILABLE}: cannot read image word bindings") from exc
+    seen = set()
+    for image in images:
+        digest = image_file_digest(image, repo_root=repo_root)
+        if unknown := set(image["depicts"]) - known.keys():
+            raise ValueError(f"{codes.UNRESOLVED_CITED}: unknown depicted words {sorted(unknown)}")
+        # A credit can legitimately contain a Ukrainian name, but cannot print the answer.
+        credit = " ".join(image.get(key, "") for key in ("author", "owner", "adaptation", "tool", "style"))
+        for ref in image["depicts"]:
+            word = known[ref]
+            for text in [word.get("lemma"), *(form.get("form") for form in word.get("forms") or [])]:
+                if text and re.search(rf"(?<!\w){re.escape(text)}(?!\w)", credit.replace("\u0301", ""), re.I):
+                    raise ValueError(f"{codes.INVALID_REQUEST}: image {image['id']} credit discloses {ref}")
+        if digest in seen:
+            raise ValueError(f"{codes.INVALID_REQUEST}: duplicate image bytes for {image['id']}")
+        seen.add(digest)
+
+
 def build_pack(
     level: str,
     slug: str,
@@ -209,16 +316,17 @@ def build_pack(
     offline: bool = False,
     dry_run: bool = False,
     stamp: bool = False,
+    repo_root: Path | None = None,
     report: Callable[[str], None] | None = None,
 ) -> dict[str, Any]:
     """Build a module evidence pack from a request YAML."""
+    tree = repo_root or REPO_ROOT
     plans_base = (
-        Path(plans_dir) if plans_dir is not None else REPO_ROOT / "curriculum/l2-uk-en/lesson-plans" / level
+        Path(plans_dir) if plans_dir is not None else tree / "curriculum/l2-uk-en/lesson-plans" / level
     )
     retirement_record(plans_base)
     plan_path = plans_base / f"{slug}.yaml"
-    if plan_path.is_file():
-        read_plan_text(plan_path)
+    plan_text = read_plan_text(plan_path) if plan_path.is_file() else ""
     request_path = Path(request_path)
     if not request_path.is_file():
         raise FileNotFoundError(f"{codes.SOURCE_UNAVAILABLE}: request file not found at {request_path}")
@@ -247,9 +355,12 @@ def build_pack(
         )
 
     evidence_base = (
-        Path(evidence_dir) if evidence_dir is not None else REPO_ROOT / "curriculum/l2-uk-en/evidence" / level
+        Path(evidence_dir) if evidence_dir is not None else tree / "curriculum/l2-uk-en/evidence" / level
     )
     pack_path = evidence_base / f"{slug}.yaml"
+
+    images = request_raw.get("images", [])
+    check_planned_images(images, yaml.safe_load(plan_text) or {}, evidence_base, tree)
 
     # Rule 7: Check previous build for dropped unsupported records
     if pack_path.is_file():
@@ -593,6 +704,8 @@ def build_pack(
             pack_doc["notes"] = notes_out
         if videos_out:
             pack_doc["videos"] = videos_out
+        if images:
+            pack_doc["images"] = images
         if standard_out:
             pack_doc["standard"] = standard_out
         if unsupported_out:
@@ -631,6 +744,7 @@ def build_pack(
             "errors_count": len(errors_out),
             "notes_count": len(notes_out),
             "videos_count": len(videos_out),
+            "images_count": len(images),
             "standard_count": len(standard_out),
             "unsupported_open_count": open_unsupported_count,
             "unsupported_resolved_count": len(unsupported_out) - open_unsupported_count,
@@ -650,6 +764,7 @@ PACK_RECORD_LISTS = (
     "errors",
     "notes",
     "videos",
+    "images",
     "standard",
     "unsupported",
 )
@@ -796,7 +911,7 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"Counts: texts={result['texts_count']}, exercises={result['exercises_count']}, "
             f"examples={result['examples_count']}, errors={result['errors_count']}, "
-            f"notes={result['notes_count']}, videos={result['videos_count']}, "
+            f"notes={result['notes_count']}, videos={result['videos_count']}, images={result['images_count']}, "
             f"standard={result['standard_count']}"
         )
         print(f"Unsupported: {result['unsupported_open_count']} open, {result['unsupported_resolved_count']} resolved")

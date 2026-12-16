@@ -65,6 +65,7 @@ import yaml
 from jsonschema import Draft202012Validator
 from lu_machinery.common.jsonl import jsonl_lines
 
+from scripts.build.activity_renderer import image_to_letter_image_kind
 from scripts.build.fresh.a1_trial import (
     CODE_MISSING_GLOSS,
     CODE_TOO_MANY_UNSCORED,
@@ -120,6 +121,7 @@ from scripts.build.fresh.regeneration import (
 )
 from scripts.build.fresh.writer import strip_markdown_fence
 from scripts.curriculum.evidence import lock
+from scripts.curriculum.evidence import pack as pack_module
 from scripts.curriculum.evidence.tags import to_oracle
 from scripts.curriculum.evidence.word_records import printed
 from scripts.curriculum.learner_state import codes as learner_codes
@@ -268,6 +270,28 @@ def check_3_structure(draft: dict[str, Any], lesson: dict[str, Any]) -> dict[str
         if sum(b["kind"] == "dialogue" for b in blocks) != int(host == sid):
             return failure(3, "dialogue_placement", "writer", step=sid)
         expected = set(planned.get("evidence") or [])
+        # Prose that merely explains a picture cannot stand in for showing it.
+        pictures = [ref for block in blocks if block["kind"] == "image" for ref in block["refs"]]
+        expected_pictures = {ref for ref in expected if ref.startswith("I-")}
+        practice_pictures = {
+            ref
+            for aid in refs
+            for item in plan_acts.get(aid, {}).get("item_kinds") or []
+            for ref in [item.get("cue_record"), *(item.get("option_records") or [])]
+            if ref and ref.startswith("I-")
+        }
+        if set(pictures) | practice_pictures != expected_pictures or len(set(pictures)) != len(pictures):
+            return failure(3, "image_evidence_mismatch", "writer", step=sid)
+        # With no planned print, an unaided picture task admits only the cues and English framing.
+        task = planned.get("task")
+        if expected_pictures and task and not task.get("learner_reads"):
+            for block in blocks:
+                if block["kind"] != "image" and (
+                    block["kind"] != "prose" or re.search(r"[\u0400-\u052F{]", block.get("text", ""))
+                ):
+                    return failure(3, "image_task_answer_support", "writer", step=sid)
+        # Pictures have already been checked exactly above. Other evidence can be explained in prose.
+        expected -= expected_pictures
         cited = set()
         text_seen = False
         for block in blocks:
@@ -1123,8 +1147,15 @@ def check_4_activities(
     records = {w["id"]: w for w in words.get("words") or []}
     errors = {e["id"]: e for e in pack.get("errors") or []}
     planned = {a["id"]: a for a in lesson.get("activities") or []}
+    images = {image["id"]: image for image in pack.get("images") or []}
     for step in draft.get("steps") or []:
         for block in step.get("blocks") or []:
+            if block.get("kind") == "image":
+                for ref in block["refs"]:
+                    if ref not in images:
+                        return failure(4, "image_not_found", "pack", step=step["id"], token=ref), {}
+                    if block.get("target_record") and block["target_record"] not in images[ref]["depicts"]:
+                        return failure(4, "image_target_not_depicted", "writer", step=step["id"], token=ref), {}
             if block.get("kind") == "video" and block.get("target_record"):
                 ref = block.get("ref")
                 if ref not in {v.get("evidence") for v in lesson.get("videos") or []}:
@@ -1154,6 +1185,8 @@ def check_4_activities(
         # than by the per-object answer-key and choice rules.
         items = [] if typ == "order" else activity.get("items") or []
         for idx, item in enumerate(items):
+            if mod_level == "a1" and typ == "image-to-letter" and image_to_letter_image_kind(item.get("image")) == "asset":
+                return failure(4, "image_path_not_allowed", "writer", activity=aid), {}
             if mod_level == "a1" and "options_from" in item:
                 continue  # Assembly and check 7 derive the key from the plan.
             if typ == "fill-in" and item.get("mode") == "form-choice":
@@ -1923,7 +1956,9 @@ def run_lesson(
     gate_path = state_dir / f"lesson-{n}.gates.yaml"
     ledger_path = state_dir / f"lesson-{n}.regeneration.yaml"
 
-    def finish(row: dict[str, Any] | None = None, *, awaiting_requires: bool = False) -> dict[str, Any]:
+    def finish(
+        row: dict[str, Any] | None = None, *, awaiting_requires: bool = False, record_attempt: bool = True
+    ) -> dict[str, Any]:
         if row is not None:
             row = {**row, "reason": public_diagnostic(row["reason"], repo_root)}
             rows[:] = [prior for prior in rows if prior["check"] != row["check"]]
@@ -1949,7 +1984,7 @@ def run_lesson(
         ).validate(doc)
         lock.write(gate_path, lock.yaml_bytes(doc))
         bad = next((r for r in rows if r["status"] == "failed"), None)
-        if bad is not None and not awaiting_requires:
+        if bad is not None and not awaiting_requires and record_attempt:
             record_failure(ledger_path, slug, n, bad, ledger_inputs)
         result = {**doc, "passed_through": bad["check"] if bad else 11, "manifest_sha256": None}
         if awaiting_requires:
@@ -2025,6 +2060,11 @@ def run_lesson(
     if row["status"] == "failed":
         return finish(row)
     rows.append(row)
+    # A saved draft can bypass preflight. A changed file is a checkout problem, not a writer attempt.
+    try:
+        pack_module.check_planned_images(pack.get("images", []), plan, evidence_dir, repo_root, words=words)
+    except ValueError as exc:
+        return finish(failure(4, str(exc), "pack", code="image_file_unverified"), record_attempt=False)
     row, form_options = check_4_activities(draft, lesson, words, pack, level=level)
     if row["status"] == "failed":
         return finish(row)

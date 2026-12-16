@@ -701,3 +701,21 @@ def test_vocabulary_words_admitted_across_plan_schema_and_resolver(tmp_path):
         ChoiceRecords(lesson, pack, words).resolve("quiz", {**declaration, "option_records": ["W-001", "W-002"]})
     with pytest.raises(ChoiceError, match=r"^choice_word_not_cited$"):
         ChoiceRecords(lesson, pack, words).resolve("quiz", {**declaration, "option_records": ["W-003", "W-999"]})
+
+
+def test_picture_choice_uses_declared_order_and_never_invents_a_drawing_licence(tmp_path):
+    from scripts.build.fresh.record_choices import ChoiceRecords
+    from tests.curriculum.evidence.test_pack import picture_pair
+
+    lesson, pack, words = _record_choice_world(tmp_path)
+    pack["images"] = picture_pair(tmp_path)
+    pack["images"][1]["depicts"] = ["W-002"]
+    choice = ChoiceRecords(lesson, pack, words, repo_root=tmp_path).resolve("quiz", {
+        "kind": "listening", "options_from": "images", "target_record": "W-001",
+        "host": {"kind": "video", "ref": "V-1"}, "option_records": ["I-2", "I-1"],
+    })
+    drawn, sourced = [option.media for option in choice.options]
+    assert choice.key == 1
+    assert drawn["src"] == drawn["credit_url"] == "/card-2.png"
+    assert drawn["credit"] == "Drawn by Learn Ukrainian with Pillow · Flat colour"
+    assert sourced["src"] == "/card-1.png" and sourced["credit_url"] == pack["images"][0]["license_url"]

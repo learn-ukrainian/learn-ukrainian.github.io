@@ -1527,3 +1527,103 @@ def test_ear_taught_word_credited_via_cited_clip_while_decodable_word_requires_p
         "a1", "sample-slug", 1, unprinted_mama, plans_dir=tmp_path, evidence_dir=tmp_path, expanded=expanded_stub, draft=draft, pack=pack
     )
     assert any(f.code == "core_not_introduced" and f.record == "W-1" for f in ig_need_print.failures)
+
+
+def _picture_lesson(tmp_path):
+    from tests.curriculum.evidence.test_pack import picture_pair
+
+    draft, plan, pack, words = _fixture()
+    images = picture_pair(tmp_path)
+    for image in images:
+        image["depicts"] = ["W-1"]
+    pack["images"] = images
+    step = plan["lessons"][0]["steps"][0]
+    step["needs"] = ["image"]
+    step["evidence"].extend(["I-1", "I-2"])
+    draft["steps"][0]["blocks"].append({"kind": "image", "refs": ["I-2", "I-1"], "target_record": "W-1"})
+    return draft, plan, pack, words
+
+
+def test_picture_placement_and_each_depicted_target_are_bound_to_the_step(tmp_path):
+    draft, plan, pack, words = _picture_lesson(tmp_path)
+    lesson = plan["lessons"][0]
+    block = draft["steps"][0]["blocks"][-1]
+    assert runner.check_3_structure(draft, lesson)["status"] == "passed"
+    pack["images"][0]["depicts"] = ["W-2"]
+    error, _ = runner.check_4_activities(draft, lesson, words, pack, level="a1")
+    assert error["reason"] == "image_target_not_depicted" and error["token"] == "I-1"
+    block.pop("target_record")
+    for refs in (["I-1"], ["I-1", "I-3"], ["I-1", "I-1", "I-2"]):
+        block["refs"] = refs
+        assert runner.check_3_structure(draft, lesson)["reason"] == "image_evidence_mismatch"
+
+
+def test_saved_draft_rechecks_changed_picture_before_assembly_and_recovers(tmp_path, monkeypatch):
+    draft, plan, pack, words = _picture_lesson(tmp_path)
+    path = tmp_path / pack["images"][0]["file"]
+    original = path.read_bytes()
+    path.write_bytes(b"changed")
+    report, _, _ = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)
+    assert report["checks"][3]["code"] == "image_file_unverified"
+    assert not (tmp_path / "site/1.mdx").exists()
+    path.write_bytes(original)
+    report, _, _ = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)
+    assert report["passed"], report
+    page = (tmp_path / "site/1.mdx").read_text()
+    assert page.index("/card-2.png") < page.index("/card-1.png")
+    assert "Drawn by Learn Ukrainian with Pillow" in page and "Fixture artist, Fixture archive (CC-BY-4.0)" in page
+    assert "fixture-check-2" not in page
+
+
+def _picture_assessment(root):
+    from tests.build.test_fresh_recap_contract import task
+    from tests.curriculum.evidence.test_pack import picture_pair
+
+    draft, plan, pack, words = _fixture()
+    pack["images"] = picture_pair(root, 8)
+    for image in pack["images"]:
+        image["depicts"] = ["W-1"]
+    refs = [image["id"] for image in pack["images"]]
+    plan["lessons"][0]["steps"].append({
+        "id": "s2", "kind": "recap", "needs": ["image"], "evidence": refs,
+        "uses": {"grammar": [], "vocabulary": ["W-1"]}, "practice": [],
+        "task": dict(task(), response_mode="spoken", instruction_en="Describe the eight pictures aloud."),
+    })
+    draft["steps"].append({"id": "s2", "blocks": [{"kind": "image", "refs": refs[::-1]}]})
+    return draft, plan, pack, words
+
+
+def test_eight_picture_assessment_keeps_order_without_printing_or_playing_the_answer(tmp_path, monkeypatch):
+    draft, plan, pack, words = _picture_assessment(tmp_path)
+    lesson = plan["lessons"][0]
+    for leak in ({"kind": "prose", "text": words["words"][0]["lemma"]}, {"kind": "video", "ref": "V-1"}):
+        draft["steps"][1]["blocks"].append(leak)
+        assert runner.check_3_structure(draft, lesson)["reason"] == "image_task_answer_support"
+        draft["steps"][1]["blocks"].pop()
+    pack["images"][0]["owner"] = words["words"][0]["lemma"]
+    with pytest.raises(ValueError, match="credit discloses"):
+        runner.pack_module.check_planned_images(pack["images"], plan, tmp_path, tmp_path, words=words)
+    pack["images"][0]["owner"] = "Fixture archive"
+    report, _, _ = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)
+    assert report["passed"], report
+    page = (tmp_path / "site/1.mdx").read_text()
+    cues = page[page.index("<figure>"):page.index("Describe the eight pictures aloud.")]
+    assert cues.count("<figure>") == 8
+    assert words["words"][0]["lemma"] not in cues.replace("\u0301", "")
+    assert [int(part.split(".png")[0]) for part in cues.split("/card-")[1:]] == list(range(8, 0, -1))
+
+
+def test_practice_consumes_only_planned_images_and_rejects_a_typed_asset(tmp_path):
+    draft, plan, pack, words = _picture_lesson(tmp_path)
+    lesson = plan["lessons"][0]
+    lesson["activities"] = [{"id": "a1", "type": "image-to-letter", "item_kinds": [{"cue_record": "I-1"}]}]
+    lesson["steps"][0]["practice"] = ["a1"]
+    blocks = draft["steps"][0]["blocks"]
+    blocks[-1]["refs"] = ["I-2"]
+    blocks.append({"kind": "activity", "ref": "a1"})
+    draft["activities"] = [{"id": "a1", "items": [{"image": "/images/unlocked.png", "options_from": "letters"}]}]
+    assert runner.check_3_structure(draft, lesson)["status"] == "passed"
+    error, _ = runner.check_4_activities(draft, lesson, words, pack, level="a1")
+    assert error["reason"] == "image_path_not_allowed"
+    lesson["activities"][0]["item_kinds"][0]["cue_record"] = "I-3"
+    assert runner.check_3_structure(draft, lesson)["reason"] == "image_evidence_mismatch"

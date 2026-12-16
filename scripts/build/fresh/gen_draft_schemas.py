@@ -199,6 +199,12 @@ def render_schema(template: dict, level: str | None, level_schemas: dict[str, di
         ]
         activity, activity_types = build_activity_defs(level, level_schemas[level])
     rendered = copy.deepcopy(template)
+    if level != "a1":
+        # Pictures are an A1-only writer contract. Keep the other published schemas unchanged.
+        definitions = rendered["$defs"]
+        definitions["block"]["oneOf"].remove({"$ref": "#/$defs/block_image"})
+        del definitions["block_image"]
+        definitions["gap"]["properties"]["need"]["enum"].remove("image")
     if level not in (None, "a1"):
         rendered["properties"]["inputs"]["properties"].pop("adapt_sha256")
         rendered["properties"].pop("adapt_lineage")

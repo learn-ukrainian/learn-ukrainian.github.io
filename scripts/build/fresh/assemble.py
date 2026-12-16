@@ -210,13 +210,14 @@ from scripts.build.fresh.path_guard import checked_existing_path, checked_path
 from scripts.build.fresh.record_choices import (
     ChoiceError,
     ResolvedChoice,
+    image_credit,
     learner_form_stress,
     materialize_activities,
 )
 from scripts.build.text_utils import display_apostrophe
 from scripts.curriculum import pedagogy_config as config
 from scripts.curriculum.evidence import lesson_lock, lock, publication
-from scripts.curriculum.evidence.pack import is_local_audio_url
+from scripts.curriculum.evidence.pack import image_file_digest, is_local_audio_url
 from scripts.curriculum.evidence.sources import Sources
 from scripts.curriculum.evidence.word_records import form_for_tag, printed
 from scripts.curriculum.learner_state.immersion import compute_lesson_immersion_band
@@ -320,6 +321,7 @@ def derive_record_kind(ref: str | None, tab: str | None = None) -> str:
       E-  -> error
       N-  -> note
       V-  -> video
+      I-  -> image
       T-  -> resource (resursy tab) or quote (urok tab)
     Any unknown prefix fails with unknown_record_prefix (layer engine).
     """
@@ -337,6 +339,8 @@ def derive_record_kind(ref: str | None, tab: str | None = None) -> str:
         return "note"
     if ref.startswith("V-"):
         return "video"
+    if ref.startswith("I-"):
+        return "image"
     if ref.startswith("T-"):
         if tab == "resursy":
             return "resource"
@@ -408,6 +412,18 @@ LEARNER_TEXT_ALLOWLIST = {
     "plan.lessons.*.reading_passages.*.genre": "Hosted reading genre label.",
     "pack.examples.*.text": "Example bytes explicitly selected by the draft.",
     "pack.examples.*.translation_en": "Example translation with A1 scaffolding.",
+    "pack.images.*.file": "Verified public picture asset.",
+    "pack.images.*.alt_en": "Accessible picture description.",
+    "pack.images.*.label_en": "Separate A1 picture label.",
+    "pack.images.*.author": "Source attribution.",
+    "pack.images.*.owner": "Rights holder.",
+    "pack.images.*.source_url": "Original source page.",
+    "pack.images.*.license": "Source licence.",
+    "pack.images.*.license_url": "Source licence link.",
+    "pack.images.*.adaptation": "Adaptation notice.",
+    "pack.images.*.maker": "Drawing credit.",
+    "pack.images.*.tool": "Reported drawing tool.",
+    "pack.images.*.style": "Drawing style.",
     "pack.videos.*.title": "Public video title.",
     "pack.videos.*.channel": "Public media attribution.",
     "pack.videos.*.url": "Public media link.",
@@ -2874,7 +2890,7 @@ class _UrokWriter:
                 encoded = (
                     encode_js_json_string(fragment.piece)
                     if fragment.codec == CODEC_JS_JSON_STRING
-                    else mdx_safe_text(fragment.piece, preserve_heading_markup=True)
+                    else mdx_safe_text(fragment.piece, preserve_heading_markup=True).replace("[", "&#91;")
                 )
                 # Plain units track their source entities; check 9 decodes them
                 # only after verifying their exact location in the final page.
@@ -2899,6 +2915,29 @@ class _UrokWriter:
         for index, start, end, piece, codec in self._ranges:
             unit_map.track(index, start, end, piece, codec)
         return text, unit_map
+
+
+def _picture_lines(record: dict, repo_root: Path | None) -> list[str]:
+    """Print only the verified public fields. Metadata stays out of vocabulary resolution."""
+    try:
+        image_file_digest(record, repo_root=repo_root)
+    except ValueError as exc:
+        raise AssemblerError("image_file_invalid", str(exc), layer="pack") from exc
+
+    def literal(value: str) -> str:
+        # Keep names and descriptions literal in MDX, including braces and quotes.
+        return "{" + json.dumps(value, ensure_ascii=False) + "}"
+
+    src = literal(record["file"].removeprefix("site/public"))
+    credit = literal(image_credit(record))
+    if record["origin"] == "sourced":
+        credit += f' · <a href={literal(record["source_url"])}>Source</a> · <a href={literal(record["license_url"])}>Licence</a>'
+    return [
+        "<figure>",
+        f'<img src={src} alt={literal(record["alt_en"])} loading="lazy" />',
+        f'<figcaption><strong>{literal(record["label_en"])}</strong><br /><small>{credit}</small></figcaption>',
+        "</figure>",
+    ]
 
 
 def _render_urok_markdown(
@@ -2961,7 +3000,7 @@ def _render_urok_markdown(
         return [
             encode_js_json_string(piece)
             if codec == CODEC_JS_JSON_STRING
-            else mdx_safe_text(piece, preserve_heading_markup=True)
+            else mdx_safe_text(piece, preserve_heading_markup=True).replace("[", "&#91;")
         ]
 
     def joined(cells: list[list[str | _UnitFragment]], separator: str) -> list[str | _UnitFragment]:
@@ -2972,6 +3011,7 @@ def _render_urok_markdown(
             out.extend(cell)
         return out
 
+    images = {image["id"]: image for image in pack.get("images") or []}
     w = _UrokWriter()
 
     for step in draft.get("steps", []):
@@ -3159,6 +3199,14 @@ def _render_urok_markdown(
                     w.line(*english_payload)
                 w.line(DIALOGUE_BOX_CLOSING_LINE)
                 w.blank()
+
+            elif kind == "image":
+                for ref in block["refs"]:
+                    if ref not in images:
+                        raise AssemblerError("image_not_found", f"missing picture {ref}", layer="pack")
+                    for line in _picture_lines(images[ref], repo_root):
+                        w.line(line)
+                    w.blank()
 
             elif kind == "activity":
                 ref_id = block.get("ref", "")
@@ -3840,7 +3888,7 @@ def check_9_stress_and_render(
             act_payload["title"] = ""
         if act_payload.get("type") in _PAGE_INSTRUCTION_FIELD and act_payload.get("instruction"):
             act_payload["title"] = act_payload["instruction"]
-        act_payload["title"] = mdx_safe_text(act_payload["title"])
+        act_payload["title"] = mdx_safe_text(act_payload["title"]).replace("[", "&#91;")
         if "practice" in act_payload:
             # Only the plan can permit a credit to appear before Check. A comparison clip the draft binds
             # to a hostless row plays only after Check, with the model.
