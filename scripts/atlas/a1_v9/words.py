@@ -23,6 +23,8 @@ from typing import Any
 
 import yaml
 
+from scripts.curriculum.evidence.lock import atomic_write
+
 from .paradigm import is_clean, nonstandard, tag_parts
 from .sources import ACUTE, Refusal, SourceReaders, require
 
@@ -127,6 +129,28 @@ DECIDED_ROWS: dict[str, list[dict[str, Any]]] = {
             "kind": "phrase",
             "reason": None,
             "why": "Правопис 2019 § 25 п. 2: із before initial з- (свистячий).",
+        },
+    ],
+    "а у тебе": [
+        {
+            "word": "а в тебе",
+            "entry": None,
+            "pos": None,
+            "lemma": None,
+            "kind": "phrase",
+            "reason": None,
+            "why": "Правопис 2019 § 23 п. 2.6: в after vowel а before consonant т; A1 plan writes «А в тебе?».",
+        },
+    ],
+    "брати душ": [
+        {
+            "word": "приймати душ",
+            "entry": None,
+            "pos": None,
+            "lemma": None,
+            "kind": "phrase",
+            "reason": None,
+            "why": "Ukrainian collocation attested in school textbooks (5–11 kl., e.g. 5-klas-etyka, 6/7-klas-zdorovia, 8-klas-ukrmova); «брати душ» has 0 hits.",
         },
     ],
     "та": [
@@ -1587,6 +1611,5 @@ def write_word_list(
         if not target.exists() or target.read_text() != payload:
             raise Refusal("words_list_drift")
         return doc
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(payload)
+    atomic_write(target, payload.encode("utf-8"))
     return doc

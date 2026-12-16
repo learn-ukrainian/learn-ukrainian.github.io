@@ -16,7 +16,9 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .examples import MODEL_FAMILIES, UKRAINIAN_REVIEWERS, meaning_form_link
+from scripts.curriculum.evidence.lock import atomic_write
+
+from .examples import MODEL_FAMILIES, SUPPORTED_TABLES, UKRAINIAN_REVIEWERS, meaning_form_link
 from .sources import Refusal, digest, text_sha256
 from .words import ALPHABET, PILOT, ROOT, normalize_key
 
@@ -730,10 +732,6 @@ def decide(
     minted_ids: dict[tuple[int, str], str] = {}
     get_aux = build_mod.make_aux_loader(readers)
 
-    cli_binding_deciders = [
-        {"model": cli_picked_model, "family": MODEL_FAMILIES[cli_picked_model], "task": cli_picked_task},
-        {"model": cli_approved_model, "family": MODEL_FAMILIES[cli_approved_model], "task": cli_approved_task},
-    ]
     cards: dict[str, dict[str, Any]] = {}
     bindings: dict[str, dict[str, Any]] = {}
     skipped: list[dict[str, Any]] = []
@@ -1066,12 +1064,23 @@ def decide(
                 if not _bindings_agree(pick_b, rev_b):
                     skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "binding_mismatch"})
                     continue
+                if not picked_by["task"] or not approved_by["task"]:
+                    skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "binding_task_missing"})
+                    continue
+                binding_deciders = [
+                    {"model": cli_picked_model, "family": MODEL_FAMILIES[cli_picked_model], "task": picked_by["task"]},
+                    {
+                        "model": cli_approved_model,
+                        "family": MODEL_FAMILIES[cli_approved_model],
+                        "task": approved_by["task"],
+                    },
+                ]
                 candidate_ulif = [{k: v for k, v in u.items() if k != "sha256"} for u in pick_b["ulif"]]
                 candidate_binding: dict[str, Any] = {
                     "entry": pick_b["entry"],
                     "ulif": candidate_ulif,
                     "partition": pick_b["partition"],
-                    "decided_by": cli_binding_deciders,
+                    "decided_by": binding_deciders,
                 }
                 raw_dict_spec = pick_b["dictionary"] or rev_b["dictionary"]
                 if raw_dict_spec is not None:
@@ -1105,7 +1114,7 @@ def decide(
                     "entry": resolved_binding["bound_entry"],
                     "ulif": resolved_binding["verified_ulif"],
                     "partition": resolved_binding["partition"],
-                    "decided_by": cli_binding_deciders,
+                    "decided_by": binding_deciders,
                 }
                 if resolved_binding["homonym"] is not None:
                     binding_record["dictionary"] = resolved_binding["homonym"]["dictionary"]
@@ -1360,6 +1369,7 @@ def decide(
                     review_ex_by_at[rat_key] = rex
 
             verified_examples: list[dict[str, Any]] = []
+            stale_example_reasons: set[str] = set()
             seen_verified_at: set[str] = set()
             for ex in pick_examples:
                 if not isinstance(ex, dict):
@@ -1443,6 +1453,8 @@ def decide(
                     skipped.append(
                         {"card_id": card_id, "entry": entry, "word": word, "at": at, "reason": "passage_missing"}
                     )
+                    if table in SUPPORTED_TABLES:
+                        stale_example_reasons.add("decision_passage_missing")
                     continue
                 chunk_text = passage_data["text"]
                 if text_sha256(chunk_text) != pick_chunk_sha:
@@ -1455,6 +1467,8 @@ def decide(
                             "reason": "example_chunk_sha256_mismatch",
                         }
                     )
+                    if table in SUPPORTED_TABLES:
+                        stale_example_reasons.add("decision_passage_changed")
                     continue
                 start, end = span
                 if end > len(chunk_text):
@@ -1496,6 +1510,8 @@ def decide(
                 card_entry["pos"] = word_row["pos"]
             if cross_reference is not None:
                 card_entry["cross_reference"] = cross_reference
+            if stale_example_reasons:
+                card_entry["waiting_reasons"] = sorted(stale_example_reasons)
             cards[card_id] = card_entry
         except Exception as exc:
             skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": _exc_reason(exc)})
@@ -1508,8 +1524,7 @@ def decide(
         "cards": dict(sorted(cards.items())),
         "bindings": dict(sorted(bindings.items())),
     }
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    atomic_write(out_path, (json.dumps(doc, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     return doc, skipped
 
 
@@ -1664,6 +1679,11 @@ def apply_decision(
     }
 
     reasons: list[str] = []
+    raw_waiting_reasons = decision.get("waiting_reasons")
+    if isinstance(raw_waiting_reasons, list):
+        for wcode in raw_waiting_reasons:
+            if isinstance(wcode, str) and wcode.strip():
+                reasons.append(wcode.strip())
     admitted_readable: list[dict[str, Any]] = []
     admitted_literature: list[dict[str, Any]] = []
     pending_list: list[dict[str, Any]] = []

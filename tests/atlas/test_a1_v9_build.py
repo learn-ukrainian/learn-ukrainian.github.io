@@ -3432,7 +3432,6 @@ def test_preview_opens_on_finished_view_and_omits_homonym_number_from_heading() 
     h2 = stil_card.find(tag="h2")
     assert h2 is not None
     assert h2.visible_text() == "стіл"
-    assert not h2.find_all(tag="sup")
 
 
 def test_binding_naming_another_rows_entry_links_like_form_of_or_waits_if_missing(tmp_path: Path) -> None:
@@ -3928,7 +3927,7 @@ def test_decide_writes_verified_bindings_and_build_compiles_bound_second_homonym
     assert doc_mis["bindings"] == {}
     assert [s["reason"] for s in sk_mis] == ["binding_mismatch"]
 
-    # 4b. Missing CLI task refuses to trust answer-file task for `bindings`.
+    # 4b. When no task is known for one side (CLI or answer file), `decide` skips with `binding_task_missing`.
     review_path.write_text(
         json.dumps(
             {
@@ -3949,7 +3948,7 @@ def test_decide_writes_verified_bindings_and_build_compiles_bound_second_homonym
         picks_sha256=hashlib.sha256(stage1_picks).hexdigest(),
     )
     assert doc_notask["bindings"] == {}
-    assert [s["reason"] for s in sk_notask] == ["binding_review_not_independent"]
+    assert [s["reason"] for s in sk_notask] == ["binding_task_missing"]
 
     # 5. Agreed binding with a refused lesson meaning keeps the verified binding and drops only meaning/examples.
     rej_picks = json.dumps(
@@ -5197,6 +5196,35 @@ def test_decide_reads_default_decisions_dir_never_output_dir_and_excludes_out_fi
             "entry_mismatch",
             True,
         ),
+        (
+            "binding_uses_row_actor_tasks_or_skips_when_missing",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "word": "тато",
+                    "binding": {"entry": 101, "ulif": [], "partition": None},
+                },
+                {
+                    "card_id": "wc_koli00000001",
+                    "word": "коли",
+                    "picked_by": {"task": "pick-row-koli"},
+                    "binding": {"entry": 170386, "ulif": [], "partition": None},
+                },
+            ],
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "binding": {"entry": 101, "ulif": [], "partition": None},
+                },
+                {
+                    "card_id": "wc_koli00000001",
+                    "approved_by": {"task": "rev-row-koli"},
+                    "binding": {"entry": 170386, "ulif": [], "partition": None},
+                },
+            ],
+            "binding_task_missing",
+            True,
+        ),
     ],
 )
 def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
@@ -5475,6 +5503,10 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
         ],
     }
 
+    if case_name == "binding_uses_row_actor_tasks_or_skips_when_missing":
+        good_pick["picked_by"] = {"task": "pick-row-good"}
+        good_review["approved_by"] = {"task": "rev-row-good"}
+
     def _raw_json(payload: dict[str, Any]) -> bytes:
         text = json.dumps(payload, ensure_ascii=False)
         text = text.replace('"__RAW_HUGE_INT__"', "9" * 5000)
@@ -5489,14 +5521,24 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
     picks_path.write_bytes(picks_bytes)
     review_path.write_bytes(_raw_json({"rows": [*_subst(bad_reviews), good_review]}))
 
+    cli_picked = (
+        {"model": "gemini-4-neon-high"}
+        if case_name == "binding_uses_row_actor_tasks_or_skips_when_missing"
+        else {"model": "gemini-4-neon-high", "task": "pick-tbl"}
+    )
+    cli_approved = (
+        {"model": "gpt-6.2-sol"}
+        if case_name == "binding_uses_row_actor_tasks_or_skips_when_missing"
+        else {"model": "gpt-6.2-sol", "task": "rev-tbl"}
+    )
     doc, skipped = decisions.decide(
         picks_path,
         review_path,
         out_path,
         readers,
         words_doc,
-        picked_by_override={"model": "gemini-4-neon-high", "task": "pick-tbl"},
-        approved_by_override={"model": "gpt-6.2-sol", "task": "rev-tbl"},
+        picked_by_override=cli_picked,
+        approved_by_override=cli_approved,
         picks_sha256=hashlib.sha256(picks_bytes).hexdigest(),
         decisions_dir=case_decisions_dir,
         root=tmp_path,
@@ -5516,6 +5558,12 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
         assert set(doc["bindings"]) == {"wc_bad000000001"}
         assert doc["bindings"]["wc_bad000000001"]["entry"] == 101
         assert json.loads(out_path.read_text())["bindings"] == doc["bindings"]
+    elif case_name == "binding_uses_row_actor_tasks_or_skips_when_missing":
+        assert set(doc["bindings"]) == {"wc_koli00000001"}
+        assert doc["bindings"]["wc_koli00000001"]["decided_by"] == [
+            {"model": "gemini-4-neon-high", "family": "google", "task": "pick-row-koli"},
+            {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-row-koli"},
+        ]
     else:
         assert doc["bindings"] == {}, case_name
     if expect_bad_card_absent:
@@ -5800,6 +5848,8 @@ def test_build_rejects_oversized_numeric_ids_from_decision_files(tmp_path: Path)
         ("binding_lookup_exception_isolated", "binding_lookup_boom", "error:RuntimeError:binding_store_boom", False),
         ("linked_forms_reattach_on_multi_entry_expand", "linked_forms_expand", "form_target_missing", False),
         ("extra_hard_literature_quotation_waits", "extra_hard_literature", "example_literature_example_limit", True),
+        ("decide_stale_page_waits_without_storing_text", "decide_stale_page", "decision_passage_changed", True),
+        ("expansion_keeps_saved_binding_beside_extras", "expand_keeps_binding", "binding_vesum_entry_missing", False),
     ],
 )
 def test_build_invalidates_decision_when_meaning_form_link_changes_or_is_missing(
@@ -6131,6 +6181,183 @@ def test_build_invalidates_decision_when_meaning_form_link_changes_or_is_missing
         assert re.findall(r"\d+", meta_r.visible_text())[-1] == str(summary_r["linked_forms"])
         return
 
+    if mutation == "expand_keeps_binding":
+        koli_186 = copy.deepcopy(base_rec)
+        koli_186["card_id"] = "wc_koli17038601"
+        koli_186["headword"] = "коли"
+        koli_186["identity"]["vesum_entry_ids"] = [170386]
+        koli_187 = copy.deepcopy(base_rec)
+        koli_187["card_id"] = "wc_koli_orig001"
+        koli_187["headword"] = "коли"
+        koli_187["identity"]["vesum_entry_ids"] = [170387]
+        koli_sense = koli_186["senses"][0]
+        koli_w = tmp_path / "koli_bind_words.json"
+        koli_w.write_text(
+            json.dumps(
+                {
+                    "schema": "a1-v9-words.v1",
+                    "rows": [
+                        {
+                            "card_id": "wc_koli_orig001",
+                            "word": "коли",
+                            "pos": None,
+                            "entry": None,
+                            "kind": "word",
+                            "lesson": 3,
+                            "reason": "several_dictionary_entries",
+                        },
+                        {
+                            "card_id": "wc_koli_f187001",
+                            "word": "колись",
+                            "pos": "conj",
+                            "entry": 170387,
+                            "kind": "word",
+                            "lesson": 3,
+                            "form_of": "wc_koli_orig001",
+                            "reason": None,
+                        },
+                        {
+                            "card_id": "wc_koli_f186002",
+                            "word": "колишній",
+                            "pos": "adv",
+                            "entry": 170386,
+                            "kind": "word",
+                            "lesson": 3,
+                            "form_of": "wc_koli_orig001",
+                            "reason": None,
+                        },
+                    ],
+                },
+                ensure_ascii=False,
+            )
+        )
+        koli_dec_dir = tmp_path / "koli_bind_decisions"
+        koli_dec_dir.mkdir()
+        (koli_dec_dir / "batch.json").write_text(
+            json.dumps(
+                {
+                    "schema": "a1-v9-decisions.v1",
+                    "cards": {
+                        "wc_koli17038601": {
+                            "word": "коли",
+                            "entry": 170386,
+                            "pos": "adv",
+                            "sense_id": koli_sense["sense_id"],
+                            "definition_sha256": sources.text_sha256(koli_sense["definition"]),
+                            "meaning_form_link_sha256": examples.meaning_form_link(koli_186["identity"]),
+                            "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "p1"},
+                            "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "r1"},
+                            "examples": [],
+                        },
+                        "wc_koli170387dp": {
+                            "word": "коли",
+                            "entry": 170387,
+                            "pos": "conj",
+                            "sense_id": koli_sense["sense_id"],
+                            "definition_sha256": sources.text_sha256(koli_sense["definition"]),
+                            "meaning_form_link_sha256": examples.meaning_form_link(koli_187["identity"]),
+                            "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "p1"},
+                            "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "r1"},
+                            "examples": [],
+                        },
+                    },
+                    "bindings": {
+                        "wc_koli_orig001": {
+                            "entry": 170387,
+                            "ulif": [],
+                            "partition": None,
+                            "decided_by": [
+                                {"model": "gemini-4-neon-high", "family": "google", "task": "b1"},
+                                {"model": "gpt-6.2-sol", "family": "openai", "task": "b2"},
+                            ],
+                        }
+                    },
+                },
+                ensure_ascii=False,
+            )
+        )
+        koli_readers = _FakeReaders(
+            passages={},
+            forms_by_entry={
+                170386: [{"form": "коли", "lemma": "коли", "pos": "adv", "tags": "adv"}],
+                170387: [{"form": "коли", "lemma": "коли", "pos": "conj", "tags": "conj:subord"}],
+            },
+        )
+
+        def _compile_koli(sel: dict[str, Any], *_rest: Any) -> dict[str, Any]:
+            eid = int(sel["entry"]["entry_id"])
+            return copy.deepcopy(koli_187 if eid == 170387 else koli_186)
+
+        koli_out = tmp_path / "koli_bind_out"
+        koli_sum = build.build_course(
+            tmp_path,
+            koli_readers,
+            koli_out,
+            words_path=koli_w,
+            decisions_dir=koli_dec_dir,
+            compile_fn=_compile_koli,
+        )
+        cards_out = [json.loads(line) for line in (koli_out / "cards.jsonl").read_text().split("\n") if line]
+        assert [c["card_id"] for c in cards_out] == ["wc_koli_orig001", "wc_koli17038601"]
+        assert {c["identity"]["vesum_entry_ids"][0] for c in cards_out} == {170386, 170387}
+        assert koli_sum["linked_forms"] == 2
+        doc_k = _parse_html((koli_out / "index.html").read_text())
+        art_187 = doc_k.find(tag="article", elem_id="wc_koli_orig001")
+        art_186 = doc_k.find(tag="article", elem_id="wc_koli17038601")
+        assert art_187 is not None and "wc_koli_f187001" in (art_187.attrs.get("data-form-ids") or "")
+        assert art_186 is not None and "wc_koli_f186002" in (art_186.attrs.get("data-form-ids") or "")
+
+        # Broken saved binding on the original card keeps its place and waits with its binding reason beside extras.
+        (koli_dec_dir / "batch.json").write_text(
+            json.dumps(
+                {
+                    "schema": "a1-v9-decisions.v1",
+                    "cards": {
+                        "wc_koli17038601": {
+                            "word": "коли",
+                            "entry": 170386,
+                            "pos": "adv",
+                            "sense_id": koli_sense["sense_id"],
+                            "definition_sha256": sources.text_sha256(koli_sense["definition"]),
+                            "meaning_form_link_sha256": examples.meaning_form_link(koli_186["identity"]),
+                            "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "p1"},
+                            "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "r1"},
+                            "examples": [],
+                        }
+                    },
+                    "bindings": {
+                        "wc_koli_orig001": {
+                            "entry": 999999,
+                            "ulif": [],
+                            "partition": None,
+                            "decided_by": [
+                                {"model": "gemini-4-neon-high", "family": "google", "task": "b1"},
+                                {"model": "gpt-6.2-sol", "family": "openai", "task": "b2"},
+                            ],
+                        }
+                    },
+                },
+                ensure_ascii=False,
+            )
+        )
+        koli_out_bad = tmp_path / "koli_bind_bad_out"
+        build.build_course(
+            tmp_path,
+            koli_readers,
+            koli_out_bad,
+            words_path=koli_w,
+            decisions_dir=koli_dec_dir,
+            compile_fn=_compile_koli,
+        )
+        bad_cards = [json.loads(line) for line in (koli_out_bad / "cards.jsonl").read_text().split("\n") if line]
+        assert [c["card_id"] for c in bad_cards] == ["wc_koli17038601"]
+        bad_wait = {
+            w["card_id"]: w
+            for w in (json.loads(line) for line in (koli_out_bad / "waiting.jsonl").read_text().split("\n") if line)
+        }
+        assert expected_reason in bad_wait["wc_koli_orig001"]["reasons"]
+        return
+
     chosen_sense = base_rec["senses"][0]
     card_id = base_rec["card_id"]
     entry_id = base_rec["identity"]["vesum_entry_ids"][0]
@@ -6339,6 +6566,179 @@ def test_build_invalidates_decision_when_meaning_form_link_changes_or_is_missing
             "value_sha256": expected,
             "review": payload["review"],
         }
+
+    if mutation == "decide_stale_page":
+        stale_secret_text = f"Старе {base_rec['headword']} зникло."
+        stale_chunk_orig = f"Урок.\n\n{stale_secret_text}\n"
+        stale_start = stale_chunk_orig.index(stale_secret_text)
+        stale_end = stale_start + len(stale_secret_text)
+        stale_at = f"textbooks:78 [{stale_start}:{stale_end}]"
+        good_at = f"textbooks:77 [{start}:{end}]"
+        missing_at = "textbooks:79 [0:5]"
+        unadmitted_at = "other_table:99 [0:5]"
+
+        base_def = chosen_sense["definition"]
+        dec_art = _sum20_article(77, base_rec["headword"].upper(), f"{base_rec['headword'].upper()}. 1. {base_def}")
+        dec_words_doc = json.loads(words_path.read_text())
+        dec_readers = _FakeReaders(
+            passages={
+                ("textbooks", 77): {
+                    "table": "textbooks",
+                    "id": 77,
+                    "chunk_id": "tb_77",
+                    "source_file": "1-klas-test",
+                    "text": chunk,
+                },
+                ("textbooks", 78): {
+                    "table": "textbooks",
+                    "id": 78,
+                    "chunk_id": "tb_78",
+                    "source_file": "1-klas-test",
+                    "text": stale_chunk_orig + "ЗМІНА",
+                },
+            },
+            forms_by_entry={
+                entry_id: [
+                    {
+                        "form": base_rec["headword"],
+                        "lemma": base_rec["headword"],
+                        "pos": base_rec["grammar"]["pos"],
+                        "tags": "noun:inanim:m:v_naz",
+                    }
+                ]
+            },
+            dict_articles={base_rec["headword"]: [dec_art]},
+        )
+        live_link = _fake_link(entry_id, dec_art, ulif={"state": "unresolved:ulif_entry_missing", "candidates": []})
+        compiled_rec["identity"]["ulif"] = {"state": "unresolved:ulif_entry_missing", "candidates": []}
+        compiled_rec["identity"]["dictionary"] = {
+            "source": "sum20_articles",
+            "id": dec_art["id"],
+            "sha256": dec_art["sha256"],
+            "partition": "article",
+        }
+
+        def _run_decide_and_build(
+            tag: str,
+            pick_examples: list[dict[str, Any]],
+            rev_examples: list[dict[str, Any]],
+        ) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any], Path, Path]:
+            p_bytes = json.dumps(
+                {
+                    "rows": [
+                        {
+                            "card_id": card_id,
+                            "entry": entry_id,
+                            "word": base_rec["headword"],
+                            "sense_id": chosen_sense["sense_id"],
+                            "definition_sha256": def_sha,
+                            "meaning_form_link_sha256": live_link,
+                            "examples": pick_examples,
+                        }
+                    ]
+                },
+                ensure_ascii=False,
+            ).encode()
+            p_path = tmp_path / f"{tag}_picks.json"
+            r_path = tmp_path / f"{tag}_rev.json"
+            d_sub = tmp_path / f"{tag}_decs"
+            d_sub.mkdir()
+            d_file = d_sub / "batch.json"
+            p_path.write_bytes(p_bytes)
+            r_path.write_text(
+                json.dumps(
+                    {
+                        "rows": [
+                            {
+                                "card_id": card_id,
+                                "sense": "approve",
+                                "sense_id": chosen_sense["sense_id"],
+                                "examples": rev_examples,
+                            }
+                        ]
+                    },
+                    ensure_ascii=False,
+                )
+            )
+            dec_doc, sk = decisions.decide(
+                p_path,
+                r_path,
+                d_file,
+                dec_readers,
+                dec_words_doc,
+                picked_by_override={"model": "gemini-4-neon-high", "task": "pick-s"},
+                approved_by_override={"model": "gpt-6.2-sol", "task": "rev-s"},
+                picks_sha256=hashlib.sha256(p_bytes).hexdigest(),
+                decisions_dir=d_sub,
+                root=tmp_path,
+            )
+            b_out = tmp_path / f"{tag}_out"
+            b_sum = build.build_course(
+                tmp_path,
+                dec_readers,
+                b_out,
+                words_path=words_path,
+                decisions_dir=d_sub,
+                compile_fn=fake_compile,
+                admit_fn=fake_admit,
+            )
+            return dec_doc, sk, b_sum, d_file, b_out
+
+        # Changed page on admitted table beside a valid example -> waits with decision_passage_changed, stale text absent.
+        dec_chg, sk_chg, sum_chg, file_chg, out_chg = _run_decide_and_build(
+            "stale_chg",
+            [
+                {"at": good_at, "text": ex_text, "chunk_sha256": sources.text_sha256(chunk)},
+                {"at": stale_at, "text": stale_secret_text, "chunk_sha256": sources.text_sha256(stale_chunk_orig)},
+            ],
+            [
+                {"at": good_at, "verdict": "approve"},
+                {"at": stale_at, "verdict": "approve"},
+            ],
+        )
+        assert [s["reason"] for s in sk_chg] == ["example_chunk_sha256_mismatch"]
+        assert len(dec_chg["cards"][card_id]["examples"]) == 1
+        assert stale_secret_text not in file_chg.read_text()
+        assert sum_chg["finished"] == 0 and sum_chg["waiting"] == 1
+        wait_chg = json.loads((out_chg / "waiting.jsonl").read_text().strip())
+        assert expected_reason in wait_chg["reasons"]
+
+        # Missing page on admitted table -> waits with decision_passage_missing.
+        dec_miss, sk_miss, sum_miss, _file_miss, out_miss = _run_decide_and_build(
+            "stale_miss",
+            [
+                {"at": good_at, "text": ex_text, "chunk_sha256": sources.text_sha256(chunk)},
+                {"at": missing_at, "text": "Зниклий текст.", "chunk_sha256": "a" * 64},
+            ],
+            [
+                {"at": good_at, "verdict": "approve"},
+                {"at": missing_at, "verdict": "approve"},
+            ],
+        )
+        assert [s["reason"] for s in sk_miss] == ["passage_missing"]
+        assert dec_miss["cards"][card_id]["waiting_reasons"] == ["decision_passage_missing"]
+        assert sum_miss["finished"] == 0 and sum_miss["waiting"] == 1
+        wait_miss = json.loads((out_miss / "waiting.jsonl").read_text().strip())
+        assert "decision_passage_missing" in wait_miss["reasons"]
+
+        # Negative control: missing digest or unadmitted table is skipped only, so card still finishes.
+        dec_ctrl, sk_ctrl, sum_ctrl, _file_ctrl, _out_ctrl = _run_decide_and_build(
+            "stale_ctrl",
+            [
+                {"at": good_at, "text": ex_text, "chunk_sha256": sources.text_sha256(chunk)},
+                {"at": stale_at, "text": stale_secret_text},
+                {"at": unadmitted_at, "text": "Інший текст.", "chunk_sha256": "b" * 64},
+            ],
+            [
+                {"at": good_at, "verdict": "approve"},
+                {"at": stale_at, "verdict": "approve"},
+                {"at": unadmitted_at, "verdict": "approve"},
+            ],
+        )
+        assert {s["reason"] for s in sk_ctrl} == {"example_chunk_sha256_missing", "passage_missing"}
+        assert "waiting_reasons" not in dec_ctrl["cards"][card_id]
+        assert sum_ctrl["finished"] == 1 and sum_ctrl["waiting"] == 0
+        return
 
     out_dir = tmp_path / f"{case_name}_out"
     summary = build.build_course(

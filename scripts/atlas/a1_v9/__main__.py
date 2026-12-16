@@ -8,6 +8,8 @@ import sys
 from contextlib import ExitStack
 from pathlib import Path
 
+from scripts.curriculum.evidence.lock import atomic_write
+
 from .build import build_course, parse_lesson_spec
 from .decisions import DECISIONS_DIR, decide, validate_attestation
 from .paradigm import is_clean
@@ -250,8 +252,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         receipt = json.loads((ROOT / RECEIPT).read_text())
         lessons_map = _load_lessons_map(ROOT)
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(render_page(records, receipt, lessons=lessons_map))
+        atomic_write(args.out, render_page(records, receipt, lessons=lessons_map).encode("utf-8"))
         print(args.out)
         return 0
     except Refusal as refusal:

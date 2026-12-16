@@ -205,6 +205,11 @@ def test_ordinary_textbook_page_with_numbered_task_admits_prose_but_refuses_inst
             "1. пишу / пише\nУ лісі квітнуть підсніжники.\n",
             "form_choice_or_gap_drill",
         ),
+        (
+            51591,
+            "1. пишу/пише\nУ лісі квітнуть підсніжники.\n",
+            "form_choice_or_gap_drill",
+        ),
     ],
 )
 def test_appendix_defective_pages_excluded_as_a_whole(page_id: int, snippet: str, expected_kind: str):
@@ -228,6 +233,11 @@ def test_appendix_defective_pages_excluded_as_a_whole(page_id: int, snippet: str
             "Правило: займенники він/вона позначають особу.\nУ лісі квітнуть підсніжники.\n",
         ):
             assert examples.defective_page_marks(clean_page) == []
+    if page_id == 51591:
+        assert (
+            examples.defective_page_marks("1. Займенники він/вона позначають особу.\nУ лісі квітнуть підсніжники.\n")
+            == []
+        )
 
 
 def test_appendix_52726_page_stays_but_answer_key_and_worked_answer_are_refused():
@@ -805,6 +815,16 @@ def _learner_passage(
             {},
             "example_in_excluded_scope:",
         ),
+        (
+            "answer_key_with_number_sign",
+            54625,
+            "ulp-6-00-lesson-notes",
+            "Відповіді до вправи № 3\n\n1.   Ми любимо читати книжки.\n",
+            "Ми любимо читати книжки.",
+            {"книжки"},
+            {},
+            "example_in_excluded_scope:",
+        ),
         # 4. Instruction to the learner
         (
             "instruction_ulp5",
@@ -988,6 +1008,22 @@ def test_learner_books_refusal_set(
             LINK,
         )
         assert res_prose["state"] == "admitted", res_prose
+    if kind == "answer_key_with_number_sign":
+        assert "answer_key" in res["excluded_scope"], res
+        c_hdr = f"Відповіді: вправа №3\n\n1.   {sentence}\n"
+        r_hdr = _FakeReaders(
+            rows={("textbooks", row_id): _textbook_row(row_id, c_hdr, grade="", source_file=source_file)}
+        )
+        res_hdr = examples.admit(
+            r_hdr,
+            _approved_pick(sentence, _learner_passage(row_id, source_file, c_hdr, sentence)),
+            CARD_ID,
+            [SENSE],
+            forms,
+            LINK,
+        )
+        assert res_hdr["state"] == "pending_admission", res_hdr
+        assert "answer_key" in res_hdr["excluded_scope"], res_hdr
 
 
 def test_approved_learner_books_admit_clean_first_example_and_refuse_unknown_source() -> None:

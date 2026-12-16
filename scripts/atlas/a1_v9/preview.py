@@ -47,7 +47,7 @@ REASONS = {
     "attested_slot_stress_unresolved": "наголос засвідченої форми не підтверджено (не вгадуємо)",
     "impr_absence_unreviewed": "наказового способу немає в прив'язаній статті ВЕСУМ, обмеження не перевірено",
     "noun_number_restriction_unreviewed": (
-        "форми множини ще не прив'язано до значень картки, а позначки «тільки одн.» немає для кожного значення"
+        "форми множини ще не прив'язано до значень картки, а для частини значень у словнику немає позначки «тільки одн.»"
     ),
     "held:meaning_form_link_unreviewed": "зв'язок значення і форм не перевірено",
     "held:dictionary_homonym_unbound": "у словнику кілька омонімів, і значення картки не прив'язано до жодного",
@@ -120,7 +120,7 @@ REASONS = {
     "example_dictionary_excluded_marker": "словникова цитата походить із переносного значення, фразеологізму або порівняння",
     "example_dictionary_russian_or_soviet_author": "словникова цитата походить із російськомовного або радянського джерела",
     "example_dictionary_russian_translation": "словникова цитата є перекладом, а не оригінальним українським текстом",
-    "example_dictionary_verse_line_break": "приклад містить перенос віршованого рядка",
+    "example_dictionary_verse_line_break": "словникова цитата містить перенесення рядка",
     "example_sentence_not_a1_readable": "приклад містить слова поза рівнем A1/A2",
     "example_sentence_not_standard_ukrainian": "приклад містить ненормативну або застарілу форму слова",
     "example_sentence_too_long": "приклад задовгий для картки A1",
@@ -319,8 +319,8 @@ def _human_book_label(
     ulp_m = ULP_SEASON_RE.match(source_file or "")
     if ulp_m:
         if include_original_title:
-            return f"подкаст «Ukrainian Lessons» (Ukrainian Lessons Podcast), сезон {ulp_m.group(1)}{lesson_note}"
-        return f"подкаст «Ukrainian Lessons», сезон {ulp_m.group(1)}{lesson_note}"
+            return f"подкаст Анни Огойко («Ukrainian Lessons Podcast»), сезон {ulp_m.group(1)}{lesson_note}"
+        return f"подкаст Анни Огойко, сезон {ulp_m.group(1)}{lesson_note}"
     if source_file == "anna-ohoiko-1000-words-2nd-ed":
         return "Анна Огойко, «1000 найуживаніших українських слів»"
     if source_file == "anna-ohoiko-500-verbs":

@@ -61,6 +61,16 @@
   ],
   "rows": [
     {
+      "word": "а в тебе",
+      "pos": null,
+      "entry": null,
+      "kind": "phrase",
+      "lesson": 1,
+      "word_id": null,
+      "reason": null,
+      "card_id": "wc_y1gfzh2st04b"
+    },
+    {
       "word": "а тебе",
       "pos": null,
       "entry": null,
@@ -69,16 +79,6 @@
       "word_id": null,
       "reason": null,
       "card_id": "wc_s26v8yy6r5hk"
-    },
-    {
-      "word": "а у тебе",
-      "pos": null,
-      "entry": null,
-      "kind": "phrase",
-      "lesson": 1,
-      "word_id": null,
-      "reason": null,
-      "card_id": "wc_y1gfzh2st04b"
     },
     {
       "word": "абетка",
@@ -8129,16 +8129,6 @@
       "card_id": "wc_7w0ja7afhtk5"
     },
     {
-      "word": "брати душ",
-      "pos": null,
-      "entry": null,
-      "kind": "phrase",
-      "lesson": 35,
-      "word_id": null,
-      "reason": null,
-      "card_id": "wc_sa9rhmtfh77d"
-    },
-    {
       "word": "ввечері",
       "pos": "adv",
       "entry": 36114,
@@ -8247,6 +8237,16 @@
       "word_id": null,
       "reason": null,
       "card_id": "wc_ybynwvhmq0pm"
+    },
+    {
+      "word": "приймати душ",
+      "pos": null,
+      "entry": null,
+      "kind": "phrase",
+      "lesson": 35,
+      "word_id": null,
+      "reason": null,
+      "card_id": "wc_sa9rhmtfh77d"
     },
     {
       "word": "після",

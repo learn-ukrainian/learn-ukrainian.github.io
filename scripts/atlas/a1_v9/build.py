@@ -14,6 +14,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from scripts.curriculum.evidence.lock import atomic_write
+
 from .decisions import (
     DECISIONS_DIR,
     apply_decision,
@@ -1046,15 +1048,43 @@ def build_course(
     for items in extra_dec_by_word.values():
         items.sort(key=lambda item: (item[1], item[0]))
 
+    occupied_by_word: dict[str, set[int]] = {}
+    for row in selected_rows:
+        wkey = normalize_key(row["word"])
+        r_entry = parse_id(row.get("entry"))
+        if r_entry is not None:
+            occupied_by_word.setdefault(wkey, set()).add(r_entry)
+        res_b = resolved_bindings.get(row["card_id"], (None, None))[0]
+        if res_b is not None and res_b.get("effective_entry") is not None:
+            occupied_by_word.setdefault(wkey, set()).add(int(res_b["effective_entry"]))
+
     expanded_rows: list[dict[str, Any]] = []
     for row in selected_rows:
         old_cid = row["card_id"]
-        extras = extra_dec_by_word.get(normalize_key(row["word"])) if row.get("entry") is None else None
+        wkey = normalize_key(row["word"])
+        extras = extra_dec_by_word.get(wkey) if row.get("entry") is None else None
         if extras:
+            has_saved_binding = old_cid in bindings_by_card
+            res_b = resolved_bindings.get(old_cid, (None, None))[0] if has_saved_binding else None
+            bound_entry = (
+                int(res_b["effective_entry"])
+                if res_b is not None and res_b.get("effective_entry") is not None
+                else None
+            )
             expanded_by_entry: dict[int, str] = {}
+            word_occupied = occupied_by_word.setdefault(wkey, set())
+            added_extras: list[dict[str, Any]] = []
+            if has_saved_binding:
+                expanded_rows.append(row)
+                if bound_entry is not None:
+                    expanded_by_entry[bound_entry] = old_cid
+                    word_occupied.add(bound_entry)
             for cid, dec_entry, dec in extras:
-                expanded_by_entry.setdefault(dec_entry, cid)
-                expanded_rows.append(
+                if dec_entry in expanded_by_entry or dec_entry in word_occupied:
+                    continue
+                expanded_by_entry[dec_entry] = cid
+                word_occupied.add(dec_entry)
+                added_extras.append(
                     {
                         "card_id": cid,
                         "word": dec["word"],
@@ -1066,11 +1096,17 @@ def build_course(
                         "reason": None,
                     }
                 )
+            if not has_saved_binding and not added_extras:
+                expanded_rows.append(row)
+                continue
+            expanded_rows.extend(added_extras)
             for linked_row, linked_entry, missing_reason in linked_rows_by_head.pop(old_cid, []):
                 if linked_entry is not None and linked_entry in expanded_by_entry:
                     linked_rows_by_head.setdefault(expanded_by_entry[linked_entry], []).append(
                         (linked_row, linked_entry, missing_reason)
                     )
+                elif has_saved_binding and bound_entry is None:
+                    linked_rows_by_head.setdefault(old_cid, []).append((linked_row, linked_entry, missing_reason))
                 else:
                     seen_linked_ids.discard(linked_row["card_id"])
                     broken_form_rows.append((linked_row, missing_reason))
@@ -1321,10 +1357,9 @@ def build_course(
         },
     }
 
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "cards.jsonl").write_bytes(b"".join(canonical(c) + b"\n" for c in compiled_cards))
-    (out_dir / "waiting.jsonl").write_bytes(b"".join(canonical(w) + b"\n" for w in waiting_rows))
-    (out_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
+    atomic_write(out_dir / "cards.jsonl", b"".join(canonical(c) + b"\n" for c in compiled_cards))
+    atomic_write(out_dir / "waiting.jsonl", b"".join(canonical(w) + b"\n" for w in waiting_rows))
+    atomic_write(out_dir / "summary.json", (json.dumps(summary, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     html = render_browse_page(
         compiled_cards,
         waiting_rows,
@@ -1334,5 +1369,5 @@ def build_course(
         plan_order=parse_plan_word_order(root),
         linked_forms=linked_forms_by_head,
     )
-    (out_dir / "index.html").write_text(html)
+    atomic_write(out_dir / "index.html", html.encode("utf-8"))
     return summary
