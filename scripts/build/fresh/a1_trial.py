@@ -581,6 +581,16 @@ def apply_writer_structure(
                 f"the approved plan's introduces.{field} ({sorted(plan_intro[field])})",
             )
 
+    # Step freedom cannot drop approved pictures or move a cue into or out of the assessment.
+    def picture_uses(steps):
+        return sorted(
+            (bool(step.get("task")), ref)
+            for step in steps for ref in step.get("evidence") or [] if ref.startswith("I-")
+        )
+
+    if picture_uses(new_steps) != picture_uses(effective.get("steps") or []):
+        raise A1TrialStructureError(CODE_BROKEN_SOURCE_LINK, "writer_structure must preserve planned picture cues")
+
     # Lock the plan's closing task(s): the writer may not drop or alter the approved final task.
     if plan_tasks and preserved_tasks != plan_tasks:
         raise A1TrialStructureError(

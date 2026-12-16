@@ -3723,3 +3723,19 @@ def test_dialogue_lines_without_audio_reports_missing_printed_lines():
         "dialogue": {"lines": [{"speaker": "Тарас", "text": "Добрий день!"}]},
     }
     assert dialogue_lines_without_audio(unplaced) == []
+
+
+def test_picture_captions_use_locked_fields_and_do_not_leak_the_blind_check(tmp_path):
+    from tests.curriculum.evidence.test_pack import picture_pair
+
+    images = picture_pair(tmp_path)
+    images[0].update(adapted=True, adaptation="Cropped", owner='Archive "B"')
+    draft = {"steps": [{"id": "s1", "blocks": [{"kind": "image", "refs": ["I-1", "I-2"]}]}]}
+    mdx, _ = _render_urok_markdown(draft, {}, {"images": images}, {}, repo_root=tmp_path)
+    sourced, drawn = mdx.split("</figure>")[:2]
+    assert 'alt={"Solid orange square"}' in sourced and '<strong>{"Card 1"}</strong>' in sourced
+    assert "Cropped" in sourced and images[0]["source_url"] in sourced and images[0]["license_url"] in sourced
+    assert "Drawn by Learn Ukrainian with Pillow" in drawn
+    assert "https:" not in drawn and "Independent fixture reviewer" not in drawn and "W-001" not in drawn
+    with pytest.raises(AssemblerError, match="missing picture"):
+        _render_urok_markdown(draft, {}, {"images": images[1:]}, {}, repo_root=tmp_path)

@@ -151,27 +151,36 @@ def learner_form_stress(record: dict, text: str) -> str | None:
     )
 
 
+def image_credit(record: dict) -> str:
+    """Visible attribution shared by inline figures and practice choices."""
+    if record.get("origin") == "drawn":
+        return f"Drawn by {record['maker']} with {record['tool']} · {record['style']}"
+    credit = f"{record['author']}, {record['owner']} ({record['license']})"
+    if record.get("adapted"):
+        credit += f" · Adapted: {record['adaptation']}"
+    return credit
+
+
 def _image_media(record: dict) -> dict:
     file = record.get("file") or ""
+    drawn = record.get("origin") == "drawn"
+    fields = ("maker", "tool", "style") if drawn else ("author", "owner", "license", "license_url")
+    if not drawn and record.get("adapted"):
+        fields = (*fields, "adaptation")
     if (
         not isinstance(file, str)
         or not _IMAGE_FILE.fullmatch(file)
-        or not all(
-            isinstance(record.get(key), str) and record[key].strip()
-            for key in ("alt_en", "author", "owner", "license", "license_url")
-        )
-        or not record["license_url"].startswith("https://")
+        or not all(isinstance(record.get(key), str) and record[key].strip() for key in ("alt_en", *fields))
+        or (not drawn and not record["license_url"].startswith("https://"))
     ):
         raise ChoiceError("choice_image_unavailable")
-    credit = f"{record['author']}, {record['owner']} ({record['license']})"
-    if record.get("adapted") and record.get("adaptation"):
-        credit += f"; adapted: {record['adaptation']}"
+    src = file.removeprefix("site/public")
     return {
         "kind": "image",
-        "src": file.removeprefix("site/public"),
+        "src": src,
         "alt": record["alt_en"],
-        "credit": credit,
-        "credit_url": record["license_url"],
+        "credit": image_credit(record),
+        "credit_url": src if drawn else record["license_url"],
     }
 
 

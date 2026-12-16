@@ -908,7 +908,8 @@ def verify_pack(
 
         schema = load_schema("evidence-pack-v1.schema.json")
         validator = Draft202012Validator(schema)
-        for err in validator.iter_errors(pack_doc):
+        schema_errors = list(validator.iter_errors(pack_doc))
+        for err in schema_errors:
             errors.append(f"{codes.FORM_MISMATCH}: schema error: {err.message}")
     except Exception as exc:
         errors.append(f"{codes.INVALID_REQUEST}: failed parsing {pack_path}: {exc}")
@@ -1100,6 +1101,11 @@ def verify_pack(
             errors.append(
                 f"{codes.PUBLICATION_PLAN_UNRESOLVED}: cannot resolve planned quote use: {type(exc).__name__}"
             )
+        if not schema_errors:
+            try:
+                pack.check_planned_images(pack_doc.get("images", []), budget_plan or {}, evidence_base, tree)
+            except ValueError as exc:
+                errors.append(str(exc))
         registry_loaded = False
         try:
             publication_registry = publication.load_registry(repo_root=repo_root)

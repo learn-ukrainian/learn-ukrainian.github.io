@@ -36,6 +36,7 @@ steps:                         # exactly the plan's step ids, in the plan's orde
       - { kind: summary, text: "…" }
       - { kind: callout, text: "…" }
       - { kind: video, ref: V-002, lead_in: "…" }
+      - { kind: image, refs: [I-001, I-002] }               # A1 only, in display order
       - { kind: dialogue }                                  # placed once, in the step whose id the plan's `dialogue.step` names (plan schema addition, §1b)
       - { kind: activity, ref: a1 }                         # exactly the plan's `practice` ids, in order
 consolidation: { lead_in: "…", activities: [a5, a6, a7] }   # equals the plan's list
@@ -56,10 +57,27 @@ r2 required a `T-` record's quoted text to appear verbatim in any step it ground
 - **`quote` blocks** are the only place source prose reaches the page. The engine prints the pack's `quote` bytes exactly (verbatim check against the record, before stress annotation, NFC-normalised), attributed. A plan that wants a quote on the page lists the record and the step; the writer places the block. **Publication right (r3):** the pack's source metadata (`kind, file, grade, author, page`) records provenance, not permission; the per-source `publish: { allowed: bool, limit_chars, attribution }` field now exists in the `sources` entries of `docs/l2-uk-direct/textbook-selection.yaml`, keyed by the exact corpus `source_file`. `pack-verify` checks the plan’s quote needs against this registry; preflight checks the same permission and per-excerpt character limit, and the quote renderer prints the required Ukrainian citation from registry-owned author, confirmed Ukrainian book title, grade range, recorded part (when applicable), year and positive integer page. Titles and parts come from the catalogue heading for the recorded book slug or its corpus title pages, with per-entry provenance; source identifiers are never titles. Grounding (`explains`) never requires a publication right and never blocks assembly for missing citation metadata. Ресурси prints the unchanged Ukrainian bibliographic citation for a citable public textbook. The eight denied ULP/Ohoiko sources have registry-owned `resource_credit` metadata: lesson notes credit «Ukrainian Lessons Podcast — Анна Огойко» with the Ukrainian Lessons homepage and the episode URL when the record carries one; books credit the author and title as published and link to the book. Their source text is never printed. A source without citable metadata (including the withheld Біленко 2026 book and unregistered `uni-*` sources) is omitted from Ресурси with a typed `resource_citation_omitted` warning in the build report, rather than a failure. Quote blocks from denied or unregistered sources still refuse with `publication_right`. Registry-validated bibliography uses the existing `vesum_exempt` metadata role, retaining source provenance and exact rendered byte mapping; quote prose remains subject to the lesson vocabulary checks. The `ukrainian-short` attribution format uses only `клас`, `ч.` and `с.` labels. Missing title confirmation withholds publication; an unreadable or malformed registry reports `publication_registry_unreadable`, and a missing or unreadable plan reports `publication_plan_unresolved` rather than skipping verification. Only explicit `allowed: true` permits a quote; an absent or denied entry, an over-limit excerpt or incomplete attribution stays a gap (`need: publication_right`, with a typed reason), and the plan cites the record through `explains` only. Pack metadata cannot grant permission; this is not a licence finding.
 - `example`, `error`, `video` and `paradigm` reach the page only by `ref`, printed by the engine from the record, so they cannot be cited without being used.
 
+**A1 picture cues (#13686).** Pictures are sourced, or drawn by us and marked as drawn.
+A step with `needs: [image]` lists each picture ID in `evidence`.
+Use each picture once in an `image` block of up to eight records or in its planned practice. An optional
+`target_record` applies to every picture in that block. For practice, the planned
+`option_records` or `cue_record` select the picture, and `depicts` binds it to a word.
+Keep the closing task's cue set intact. Report a missing picture as an `image` gap.
+Never type a path, Markdown image, attribution or label into the draft.
+
+The request pins each local file under `site/public/` by SHA-256. The pack carries the
+word IDs, `alt_en`, a separate `label_en` and empty `text_inside`. Describe visible features
+in English without printing the Ukrainian answer. A sourced record gives the source page,
+author, owner, licence and licence link, plus any adaptation. A drawn record gives the
+course as maker, the tool or model as reported and the style. Its independent reviewer
+records what they saw without the label or answer. The blind-check receipt includes the
+reviewer, receipt ID, image digest, observation, empty text finding and passing verdict.
+Only the drawing credit is public. Do not invent a source, illustrator or licence.
+
 ### 1b. Plan-schema additions this contract needs (a small revision 9 of the plan schema, docs PR)
 - `dialogue.step: <step id>` — the step that hosts the dialogue (r2 said "the step the plan names"; the plan had no such field).
 - `steps[].paradigm: { id: P-01, word: W-042, forms: [<form tags>] }` — as r2 proposed; the engine generates the table from the word record in that order.
-- `steps[].needs: [example | quote | error | video | culture | paradigm]` — the **declared demand** of a step, so that the preflight (§4) can check that the records a step needs exist; r2's "each step has the records its kind needs" had no executable demand.
+- `steps[].needs: [example | quote | error | video | image | culture | paradigm]` — the **declared demand** of a step, so that the preflight (§4) can check that the records a step needs exist; r2's "each step has the records its kind needs" had no executable demand.
 - `activities[].error_refs` moves to the plan as a requirement (`type: error-correction` ⇒ the plan lists the `E-` ids the activity may draw on) and the draft binds each **item** to one of them (§1c).
 
 ### 1c. Activity items — the existing per-type schemas, not a generic item (r3)
@@ -184,7 +202,7 @@ When a lesson plan entry has `kind: about`, the lesson teaches about Ukrainian w
 ## 4. When the evidence is not enough
 **Most gaps are found before the call, by script — availability, not adequacy (r3).** The preflight checks that each step has the records its declared `needs` (§1b) call for: an error-correction activity its `E-` records, an `example` need its `EX-`, a `paradigm` its word's forms with non-pending stress, a `video` its `V-`, a `culture` need its `T-`, a `quote` its record with a publication right (§1a). It proves existence, type, lock integrity and required fields. It cannot prove that a quote supports the explanation, that an example shows the intended contrast, or that the allowlist supports the situation naturally — those gaps only a writer or a reviewer can see. For what only the writer can see, it returns `status: evidence_gap` with
 ```yaml
-gaps: [ { step: s2, need: example | quote | error | word_form | video | standard_line | publication_right, detail: "One sentence: what is missing and for which teaching point." } ]
+gaps: [ { step: s2, need: example | quote | error | word_form | video | image | standard_line | publication_right, detail: "One sentence: what is missing and for which teaching point." } ]
 ```
 **Executable invariants (r3):** with `status: evidence_gap`, `gaps` is non-empty, every `gaps[].step` is a plan step id, and the blocks of **exactly** those steps are empty; with `status: ok`, `gaps` is empty and no step is empty. Any other combination fails the schema gate. What the schema **cannot** catch: a writer that returns `status: ok` and fills a step from memory. That is a concealed gap; the reference checks (an `example` must be a `ref`, a fact must carry `explains`) narrow where it can hide, the reviewer's `evidence_use` and `fact` dimensions are where it is found, and the seeded-defect set plants it. The driver routes a declared gap to the pack builder (or to the plan, if the plan asked for something the sources do not have).
 

@@ -14,6 +14,8 @@ Before any paid writer call, verifies availability of evidence records:
   * video: V- record exists with right kind ('video') and locked bytes
   * culture: T- record exists with right kind ('culture') and locked bytes
   * paradigm: word record and forms exist with non-pending stress
+  * image: the step cites an I- record; every I- record a step cites exists in the pack's images
+    list and its committed file matches the pinned sha256 (#13687)
 - cited forms have non-pending stress (R-23)
 - homograph list (candidates for the resolver) is computed over the lesson's allowed words
 - failed preflight writes the gap report atomically (mode 0o644) and makes NO call.
@@ -37,6 +39,7 @@ from scripts.curriculum.resolver.inputs import Allowlist
 from scripts.curriculum.resolver.narrow import FormIndex, learner_usable
 from scripts.curriculum.resolver.tokenize import lookup_form
 from scripts.curriculum.validate import quote_bytes
+from scripts.curriculum.validate.loader import PlanError, read_plan_text
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -227,7 +230,22 @@ def preflight_lesson(
         elif not lock.check(words_path):
             gaps.append(Gap(step=first_step_id, need="words_lock", detail=f"words lock mismatch for {words_path}"))
 
-    if level is not None and slug is not None:
+    # Validate the module union before the writer call. Isolated callers supply one lesson.
+    if pack and pack.get("images"):
+        tree = repo_root or REPO_ROOT
+        try:
+            plan = {"lessons": [plan_entry]}
+            if level and slug:
+                base = plans_dir or tree / "curriculum/l2-uk-en/lesson-plans" / level
+                plan = yaml.safe_load(read_plan_text(base / f"{slug}.yaml"))
+            pack_module.check_planned_images(
+                pack["images"], plan, evidence_dir or tree, tree, words=word_store or {"words": []}
+            )
+        except (PlanError, ValueError, OSError, yaml.YAMLError) as exc:
+            gaps.append(Gap(step=first_step_id, need="image", detail=str(exc)))
+
+    # Recomputing a lesson lock also parses the plan. A rejected picture input is already a hard gap.
+    if level is not None and slug is not None and not any(g.need == "image" for g in gaps):
         resolved_repo_root = repo_root or REPO_ROOT
         resolved_plans_dir = plans_dir
         resolved_evidence_dir = evidence_dir or (pack_path.parent if pack_path is not None else None)
@@ -347,6 +365,10 @@ def preflight_lesson(
                             )
                         )
 
+            elif need == "image":
+                if not any(rid.startswith("I-") for rid in all_step_citations):
+                    gaps.append(Gap(step=step_id, need="image", detail=f"step {step_id} needs image but cites no I- record"))
+
             elif need == "paradigm":
                 paradigm = step.get("paradigm")
                 if not paradigm:
@@ -384,6 +406,13 @@ def preflight_lesson(
                                         detail=f"word_store: cited paradigm form {chosen_form.get('form')!r} ({p_tag}) in {wid} has pending stress",
                                     )
                                 )
+
+        # Every cited picture, needed or not, must be a locked record whose file still matches (#13687).
+        for rid in dict.fromkeys(all_step_citations):
+            if not rid.startswith("I-"):
+                continue
+            if record_list_map.get(rid) != "images":
+                gaps.append(Gap(step=step_id, need="image", detail=f"image record {rid} missing from pack images"))
 
     # 4a. Owned attributed excerpts (#10106): the lesson's prints against its registry budget and the
     # combined-tree course caps (this lesson replaces its own on-disk counterpart; nothing counts twice).

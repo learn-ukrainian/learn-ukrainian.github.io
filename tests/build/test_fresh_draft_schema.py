@@ -162,3 +162,21 @@ def test_dialogue_line_audio_ref_accepts_pack_record_and_rejects_url(level: str)
         draft["dialogue"]["lines"][0]["audio_ref"] = bad_value
         errors = validate_draft(draft, level, activity_types=types)
         assert any(e.check == "schema" and e.path == "/dialogue/lines/0/audio_ref" for e in errors), (level, bad_value)
+
+
+def test_eight_picture_cues_are_a1_only_and_never_accept_writer_paths():
+    """Reject hand-typed media and duplicate cues while admitting a complete assessment."""
+    for level in LEVELS:
+        draft, types = load_fixture(level)
+        block = {"kind": "image", "refs": [f"I-{i}" for i in range(1, 9)]}
+        draft["steps"][0]["blocks"].append(block)
+        errors = validate_draft(draft, level, activity_types=types)
+        if level != "a1":
+            assert errors
+            continue
+        assert not errors
+        for changes in ({"file": "card.webp"}, {"refs": ["I-2", "I-2"]}, {"refs": ["V-2"]}, {"label_en": "Typed"}):
+            draft["steps"][0]["blocks"][-1] = {**block, **changes}
+            assert validate_draft(draft, level, activity_types=types)
+        draft["steps"][0]["blocks"][-1] = {"kind": "tip", "text": "![card](/unplanned.png)"}
+        assert any(e.check == "no_markdown_image" for e in validate_draft(draft, level, activity_types=types))
