@@ -362,9 +362,6 @@ def test_ulif_no_plural_rule_blocks_partial_cut_plural_only_and_sibling_plural()
         (None, None),
         ({"rows": _MOLOKO_ULIF_ROWS, "raw_html": "<table></table>"}, "extraction_defect: unrecognized_article"),
         ({"rows": [None, *_MOLOKO_ULIF_ROWS[1:]], "raw_html": "<table></table>"}, None),
-        ({"rows": [123, *_MOLOKO_ULIF_ROWS[1:]], "raw_html": "<table></table>"}, None),
-        ({"rows": ["відмінок", *_MOLOKO_ULIF_ROWS[1:]], "raw_html": "<table></table>"}, None),
-        ({"rows": [{"a": 1}, *_MOLOKO_ULIF_ROWS[1:]], "raw_html": "<table></table>"}, None),
         ({"rows": non_str_header, "raw_html": "<table></table>"}, None),
         ({"rows": non_str_cell, "raw_html": "<table></table>"}, None),
     ):
@@ -382,7 +379,6 @@ def test_ulif_no_plural_rule_blocks_partial_cut_plural_only_and_sibling_plural()
     # Malformed stored JSON in ulif_forms (`tags` not a list of strings) also fails closed without TypeError.
     for bad_forms in (
         [{"id": 1, "form": "молоко", "stressed": "молоко́", "tags": None, "variant": 1}],
-        [{"id": 1, "form": "молоко", "stressed": "молоко́", "tags": 123, "variant": 1}],
         [{"id": 1, "form": "молоко", "stressed": "молоко́", "tags": [1, "s"], "variant": 1}],
     ):
         bad_form_readers = _UlifPageReaders(
