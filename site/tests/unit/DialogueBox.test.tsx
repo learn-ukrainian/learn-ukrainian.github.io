@@ -1,10 +1,15 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { evaluate } from '@mdx-js/mdx';
 import * as runtime from 'react/jsx-runtime';
 import DialogueBox from '@site/src/components/DialogueBox';
+import {
+  createClipPlaybackController,
+  resetPageClipPlayerForTest,
+  type ClipMediaElement,
+} from '@site/src/lib/audio/clip-playback';
 
 const exchanges = [
   { speaker: 'First', text: 'Dialogue first' },
@@ -14,6 +19,29 @@ const exchanges = [
 const recordedExchanges = [
   { speaker: 'Оксана', text: 'Привіт!', audioUrl: '/audio/a1/line-1.mp3' },
   { speaker: 'Тарас', text: 'Добрий день!', audioUrl: '/audio/a1/line-2.mp3' },
+];
+
+const clippedExchanges = [
+  {
+    speaker: 'Оксана',
+    text: 'Добрий день! Вам допомогти?',
+    audioUrl: 'https://www.buzzsprout.com/1370836/episodes/5566246-ulp-1-32.mp3',
+    audioStart: 102.43,
+    audioEnd: 104.35,
+    audioProgramme: 'Ukrainian Lessons Podcast',
+    audioEpisode: 'ULP 1-32',
+    audioSourceUrl: 'https://www.buzzsprout.com/1370836/episodes/5566246-ulp-1-32.mp3',
+  },
+  {
+    speaker: 'Тарас',
+    text: 'А у вас є такі джинси, але сірі?',
+    audioUrl: 'https://www.buzzsprout.com/1370836/episodes/5566246-ulp-1-32.mp3',
+    audioStart: 112.29,
+    audioEnd: 117.75,
+    audioProgramme: 'Ukrainian Lessons Podcast',
+    audioEpisode: 'ULP 1-32',
+    audioSourceUrl: 'https://www.buzzsprout.com/1370836/episodes/5566246-ulp-1-32.mp3',
+  },
 ];
 
 function expectTranslationAfterDialogue(container: HTMLElement) {
@@ -61,11 +89,14 @@ describe('DialogueBox line and sequential audio playback', () => {
   let pauseSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
+    resetPageClipPlayerForTest();
     playSpy = vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve());
     pauseSpy = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
   });
 
   afterEach(() => {
+    cleanup();
+    resetPageClipPlayerForTest();
     playSpy.mockRestore();
     pauseSpy.mockRestore();
   });
@@ -73,31 +104,37 @@ describe('DialogueBox line and sequential audio playback', () => {
   test('defect class: dialogue without recordings renders no audio controls or audio element (AC-05)', () => {
     const { container } = render(<DialogueBox exchanges={exchanges} isUkrainian={false} />);
     expect(container.querySelector('audio')).toBeNull();
+    expect(document.querySelector('audio')).toBeNull();
     expect(container.querySelector('button')).toBeNull();
     expect(container.querySelector('[role="status"]')).toBeNull();
   });
 
-  test('defect class: starting a second line fails to stop the first or lacks accessible line labels (AC-01/AC-02)', async () => {
+  test('defect class: starting a second line fails to stop the first or preloads audio before press (AC-01/AC-02/AC-03)', async () => {
     const user = userEvent.setup();
-    const { container } = render(<DialogueBox exchanges={recordedExchanges} isUkrainian={false} />);
-    const audio = container.querySelector('audio')!;
-    expect(audio).not.toBeNull();
+    render(<DialogueBox exchanges={recordedExchanges} isUkrainian={false} />);
+
+    // AC-03: no audio element exists before the first press.
+    expect(document.querySelectorAll('audio')).toHaveLength(0);
 
     const line1Btn = screen.getByRole('button', { name: 'Play line 1: Оксана — Привіт!' });
     const line2Btn = screen.getByRole('button', { name: 'Play line 2: Тарас — Добрий день!' });
 
-    // Keyboard activation (Enter) starts line 1 and announces which line is playing.
+    // Keyboard activation (Enter) starts line 1 and lazily creates one shared audio element.
     line1Btn.focus();
     await user.keyboard('{Enter}');
+    const audio = document.querySelector('audio')!;
+    expect(audio).not.toBeNull();
+    expect(document.querySelectorAll('audio')).toHaveLength(1);
     expect(playSpy).toHaveBeenCalledTimes(1);
     expect(audio.getAttribute('src')).toBe('/audio/a1/line-1.mp3');
     expect(line1Btn).toHaveAttribute('aria-pressed', 'true');
     expect(line1Btn).toHaveAccessibleName('Stop line 1: Оксана — Привіт!');
     expect(screen.getByRole('status')).toHaveTextContent('Playing line 1: Оксана — Привіт!');
 
-    // Starting line 2 stops line 1 first and switches to line 2.
+    // Starting line 2 stops line 1 first and switches to line 2 on the same audio element.
     await user.click(line2Btn);
     expect(pauseSpy).toHaveBeenCalled();
+    expect(document.querySelectorAll('audio')).toHaveLength(1);
     expect(audio.getAttribute('src')).toBe('/audio/a1/line-2.mp3');
     expect(line1Btn).toHaveAttribute('aria-pressed', 'false');
     expect(line2Btn).toHaveAttribute('aria-pressed', 'true');
@@ -117,8 +154,7 @@ describe('DialogueBox line and sequential audio playback', () => {
       { speaker: 'Наратор', text: 'Тиша.' },
       recordedExchanges[1],
     ];
-    const { container } = render(<DialogueBox exchanges={mixed} isUkrainian={false} />);
-    const audio = container.querySelector('audio')!;
+    render(<DialogueBox exchanges={mixed} isUkrainian={false} />);
 
     // Only recorded lines get line play buttons (plus one Play dialogue button).
     expect(screen.getAllByRole('button')).toHaveLength(3);
@@ -126,6 +162,7 @@ describe('DialogueBox line and sequential audio playback', () => {
     const playAllBtn = screen.getByRole('button', { name: 'Play dialogue' });
     await user.click(playAllBtn);
 
+    const audio = document.querySelector('audio')!;
     expect(playAllBtn).toHaveAttribute('aria-pressed', 'true');
     expect(playAllBtn).toHaveAccessibleName('Stop dialogue');
     expect(audio.getAttribute('src')).toBe('/audio/a1/line-1.mp3');
@@ -163,33 +200,239 @@ describe('DialogueBox line and sequential audio playback', () => {
     await user.click(secondBtn);
     expect(firstBtn).toHaveAttribute('aria-pressed', 'false');
     expect(secondBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(document.querySelectorAll('audio')).toHaveLength(1);
   });
 
-  test('defect class: unsafe audioUrl scheme renders an unvalidated player or Ukrainian labels fail', async () => {
+  test('defect class: unsafe audioUrl scheme or malformed clip bounds renders an unvalidated player', async () => {
     const user = userEvent.setup();
-    const { container } = render(
+    render(
       <DialogueBox
         exchanges={[
           { speaker: 'Оксана', text: 'Привіт!', audioUrl: 'javascript:alert(1)' },
           { speaker: 'Тарас', text: 'Добрий день!', audioUrl: '/audio/a1/../secret.mp3' },
+          { speaker: 'Іван', text: 'Без кінця', audioUrl: '/audio/a1/clip.mp3', audioStart: 10 },
           { speaker: 'Олена', text: 'Як справи?', audioUrl: 'https://cdn.example.test/clip.mp3' },
         ]}
         isUkrainian={true}
       />,
     );
 
-    // Unsafe URLs are rejected; only the valid HTTPS recording gets a line button (+ Play dialogue).
+    // Only the valid HTTPS recording gets a line button (+ Play dialogue).
     expect(screen.getAllByRole('button')).toHaveLength(2);
     const playAllUk = screen.getByRole('button', { name: 'Послухати діалог' });
-    const line3Uk = screen.getByRole('button', { name: 'Послухати репліку 3: Олена — Як справи?' });
+    const line4Uk = screen.getByRole('button', { name: 'Послухати репліку 4: Олена — Як справи?' });
     expect(playAllUk).toBeInTheDocument();
 
     playSpy.mockImplementationOnce(() => Promise.reject(new Error('network error')));
-    await user.click(line3Uk);
+    await user.click(line4Uk);
     await waitFor(() => {
       expect(screen.getByRole('status')).toHaveTextContent('Аудіо недоступне. Спробуйте ще раз.');
     });
-    expect(line3Uk).toHaveAttribute('aria-pressed', 'false');
-    expect(container.querySelector('audio')).not.toBeNull();
+    expect(screen.getByRole('link', { name: 'Відкрити епізод' })).toHaveAttribute(
+      'href',
+      'https://cdn.example.test/clip.mp3',
+    );
+    expect(line4Uk).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('defect class: dialogue_clip_missing_credit_or_bounds_stop plays bounded podcast clips with credits and stops at audioEnd (AC-01/AC-04)', async () => {
+    const user = userEvent.setup();
+    render(<DialogueBox exchanges={clippedExchanges} isUkrainian={false} />);
+
+    // Credits show programme and episode links with #t=start,end.
+    expect(screen.getAllByText('Ukrainian Lessons Podcast')).toHaveLength(2);
+    const episodeLinks = screen.getAllByRole('link', { name: 'ULP 1-32' });
+    expect(episodeLinks[0]).toHaveAttribute(
+      'href',
+      'https://www.buzzsprout.com/1370836/episodes/5566246-ulp-1-32.mp3#t=102.43,104.35',
+    );
+    expect(episodeLinks[1]).toHaveAttribute(
+      'href',
+      'https://www.buzzsprout.com/1370836/episodes/5566246-ulp-1-32.mp3#t=112.29,117.75',
+    );
+
+    const playAllBtn = screen.getByRole('button', { name: 'Play dialogue' });
+    await user.click(playAllBtn);
+
+    const audio = document.querySelector('audio')!;
+    expect(audio.getAttribute('src')).toBe(
+      'https://www.buzzsprout.com/1370836/episodes/5566246-ulp-1-32.mp3#t=102.43',
+    );
+
+    // Simulate metadata load at line 1 start, then progress to line 1 end (104.35).
+    Object.defineProperty(audio, 'readyState', { configurable: true, value: 4 });
+    audio.currentTime = 102.43;
+    fireEvent(audio, new Event('loadedmetadata'));
+    fireEvent(audio, new Event('playing'));
+
+    // Reaching 104.35 must stop clip 1 and advance Play dialogue to clip 2 at 112.29!
+    audio.currentTime = 104.35;
+    fireEvent.timeUpdate(audio);
+
+    expect(
+      screen.getByRole('button', { name: 'Stop line 2: Тарас — А у вас є такі джинси, але сірі?' }),
+    ).toHaveAttribute('aria-pressed', 'true');
+    expect(audio.currentTime).toBeCloseTo(112.29, 2);
+
+    // Reaching clip 2 end (117.75) stops playback cleanly.
+    audio.currentTime = 117.75;
+    fireEvent.timeUpdate(audio);
+    expect(playAllBtn).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('defect class: dialogue_same_episode_async_pause_breaks_stop keeps Play dialogue and line Stop working across same-episode switches (AC-01)', async () => {
+    const user = userEvent.setup();
+    const listeners = new Map<string, Set<EventListener>>();
+    const emit = (type: string) => {
+      for (const fn of [...(listeners.get(type) ?? [])]) fn(new Event(type));
+    };
+    let playCount = 0;
+    const fakeMedia: ClipMediaElement = {
+      src: '',
+      preload: 'none',
+      currentTime: 0,
+      paused: true,
+      ended: false,
+      seeking: false,
+      readyState: 4,
+      playbackRate: 1,
+      getAttribute(name: string) {
+        return name === 'src' ? this.src || null : null;
+      },
+      play() {
+        playCount += 1;
+        this.paused = false;
+        queueMicrotask(() => emit('play'));
+        return Promise.resolve();
+      },
+      pause() {
+        this.paused = true;
+        queueMicrotask(() => emit('pause'));
+      },
+      addEventListener(type, fn) {
+        if (!listeners.has(type)) listeners.set(type, new Set());
+        listeners.get(type)!.add(fn);
+      },
+      removeEventListener(type, fn) {
+        listeners.get(type)?.delete(fn);
+      },
+    };
+    resetPageClipPlayerForTest(
+      createClipPlaybackController({ createMediaElement: () => fakeMedia }),
+    );
+
+    render(<DialogueBox exchanges={clippedExchanges} isUkrainian={false} />);
+
+    // 1. Mid-play line 1 -> line 2 switch within one episode, then Stop on line 2.
+    const line1Btn = screen.getByRole('button', {
+      name: 'Play line 1: Оксана — Добрий день! Вам допомогти?',
+    });
+    const line2Btn = screen.getByRole('button', {
+      name: 'Play line 2: Тарас — А у вас є такі джинси, але сірі?',
+    });
+    await user.click(line1Btn);
+    await user.click(line2Btn);
+    expect(line2Btn).toHaveAttribute('aria-pressed', 'true');
+    const playsBeforeLineStop = playCount;
+    await user.click(line2Btn);
+    expect(fakeMedia.paused).toBe(true);
+    expect(line2Btn).toHaveAttribute('aria-pressed', 'false');
+    expect(playCount).toBe(playsBeforeLineStop);
+
+    // 2. Play dialogue auto-advances from line 1 to line 2 on the same episode;
+    //    the header Stop dialogue button stays pressed and stops playback on click.
+    const playAllBtn = screen.getByRole('button', { name: 'Play dialogue' });
+    await user.click(playAllBtn);
+    act(() => {
+      fakeMedia.currentTime = 102.43;
+      emit('loadedmetadata');
+      emit('playing');
+      fakeMedia.currentTime = 104.35;
+      emit('timeupdate');
+    });
+
+    await waitFor(() => {
+      expect(playAllBtn).toHaveAttribute('aria-pressed', 'true');
+      expect(playAllBtn).toHaveAccessibleName('Stop dialogue');
+      expect(line2Btn).toHaveAttribute('aria-pressed', 'true');
+    });
+
+    const playsBeforeDialogueStop = playCount;
+    await user.click(playAllBtn);
+    expect(fakeMedia.paused).toBe(true);
+    expect(playAllBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(playCount).toBe(playsBeforeDialogueStop);
+  });
+
+  test('defect class: dialogue_whole_file_natural_end_pause_drops_onEnded advances Play dialogue when browser emits pause before ended (AC-01)', async () => {
+    const user = userEvent.setup();
+    const listeners = new Map<string, Set<EventListener>>();
+    const emit = (type: string) => {
+      for (const fn of [...(listeners.get(type) ?? [])]) fn(new Event(type));
+    };
+    const fakeMedia: ClipMediaElement & { paused: boolean; ended: boolean } = {
+      src: '',
+      preload: 'none',
+      currentTime: 0,
+      paused: true,
+      ended: false,
+      seeking: false,
+      readyState: 4,
+      playbackRate: 1,
+      getAttribute(name: string) {
+        return name === 'src' ? this.src || null : null;
+      },
+      play() {
+        this.paused = false;
+        this.ended = false;
+        return Promise.resolve();
+      },
+      pause() {
+        this.paused = true;
+      },
+      addEventListener(type, fn) {
+        if (!listeners.has(type)) listeners.set(type, new Set());
+        listeners.get(type)!.add(fn);
+      },
+      removeEventListener(type, fn) {
+        listeners.get(type)?.delete(fn);
+      },
+    };
+    resetPageClipPlayerForTest(
+      createClipPlaybackController({ createMediaElement: () => fakeMedia }),
+    );
+
+    render(<DialogueBox exchanges={recordedExchanges} isUkrainian={false} />);
+
+    const playAllBtn = screen.getByRole('button', { name: 'Play dialogue' });
+    await user.click(playAllBtn);
+    expect(fakeMedia.src).toBe('/audio/a1/line-1.mp3');
+    expect(playAllBtn).toHaveAttribute('aria-pressed', 'true');
+
+    // HTML Standard end-of-media steps: set paused=true, ended=true, fire 'pause', then fire 'ended'.
+    act(() => {
+      fakeMedia.paused = true;
+      fakeMedia.ended = true;
+      emit('pause');
+      emit('ended');
+    });
+
+    // Play dialogue must advance to line 2 rather than stopping after line 1.
+    expect(fakeMedia.src).toBe('/audio/a1/line-2.mp3');
+    expect(playAllBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Stop line 2: Тарас — Добрий день!' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    // Natural end of line 2 finishes Play dialogue cleanly.
+    act(() => {
+      fakeMedia.paused = true;
+      fakeMedia.ended = true;
+      emit('pause');
+      emit('ended');
+    });
+    expect(playAllBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(playAllBtn).toHaveAccessibleName('Play dialogue');
   });
 });

@@ -679,15 +679,19 @@ def v1_totals_document(root: Path, level: str, slug: str) -> dict[str, Any]:
 
 
 def _arc_source_path(root: Path, arc_path: Path) -> Path:
-    """The arc source document ``_arc.yaml`` names in ``source.path`` (a repo-relative docs/epics markdown file)."""
+    """The arc source document ``_arc.yaml`` names in ``source.path`` (docs/epics or plans/a1-plan-v4.md)."""
     try:
         recorded = yaml.safe_load(arc_path.read_bytes())["source"]["path"]
     except (OSError, yaml.YAMLError, KeyError, TypeError) as error:
         raise PlanReviewError(ARC_UNREADABLE, f"{_relative(root, arc_path)} names no source document") from error
     relative = Path(str(recorded))
-    if relative.is_absolute() or ".." in relative.parts or relative.parts[:2] != ("docs", "epics"):
+    is_allowed_plan_source = relative == Path("plans/a1-plan-v4.md")
+    if relative.is_absolute() or ".." in relative.parts or (
+        relative.parts[:2] != ("docs", "epics") and not is_allowed_plan_source
+    ):
         raise PlanReviewError(
-            ARC_UNREADABLE, f"{_relative(root, arc_path)} source.path {recorded!r} is not under docs/epics"
+            ARC_UNREADABLE,
+            f"{_relative(root, arc_path)} source.path {recorded!r} is not under docs/epics or plans/a1-plan-v4.md",
         )
     path = root / relative
     if not path.is_file():

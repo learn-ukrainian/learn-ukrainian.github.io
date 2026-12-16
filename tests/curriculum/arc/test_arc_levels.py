@@ -106,8 +106,11 @@ def test_loader_band_keys() -> None:
     assert loader.load_arc("b1")[0].band_key == "b1-core"
     assert loader.load_arc("b2")[0].band_key == "b2+"
     a1 = loader.load_arc("a1")
-    assert a1[0].band_key == "a1-orientation"
-    assert all(position.band_key is None for position in a1[1:])
+    assert len(a1) == 65
+    assert all(position.band_key is None for position in a1)
+    published_a1 = loader.load_published_arc("a1")
+    assert published_a1[0].band_key == "a1-orientation"
+    assert all(position.band_key is None for position in published_a1[1:])
 
 
 @pytest.mark.parametrize("level", ("a1", *sorted(LEVELS)))
@@ -119,15 +122,20 @@ def test_standard_line_refs_have_no_duplicate_pairs(level: str) -> None:
         )
 
 
-def test_a1_arc_preserves_orientation_and_amended_positions() -> None:
+def test_a1_arc_follows_plan_v4_and_published_arc_stays_archived() -> None:
+    """Defect class: Plan 4.1 A1 _arc.yaml regressing to 55 old positions or mutating archived published arc."""
     text = A1_ARC_YAML.read_text(encoding="utf-8")
     data = yaml.safe_load(text)
     assert data["level"] == "a1"
+    assert data["source"]["path"] == "plans/a1-plan-v4.md"
     assert "immersion_bands" not in data
-    assert len(data["positions"]) == 55
-    declared = [(record["position"], record["band_key"]) for record in data["positions"] if "band_key" in record]
-    assert declared == [(1, "a1-orientation")]
-    block = text[text.index("positions:\n") :]
+    assert len(data["positions"]) == 65
+    assert data["positions"][0]["slug"] == "sounds-letters-and-hello"
+    assert data["positions"][11]["slug"] == "my-family"
+    assert all("band_key" not in record for record in data["positions"])
+
+    published_text = generate_arc.generate_yaml(A1_ARC_DOC, "a1")
+    block = published_text[published_text.index("positions:\n") :]
     assert block.count("  band_key: a1-orientation\n") == 1
     assert hashlib.sha256(block.encode()).hexdigest() == A1_POSITIONS_BLOCK_SHA256
 

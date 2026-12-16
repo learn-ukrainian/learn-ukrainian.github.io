@@ -3,14 +3,13 @@
 
 Earlier plans are found by reading every ``<slug>.yaml`` (names beginning with
 ``_`` skipped) under ``curriculum/l2-uk-en/lesson-plans/<level>/`` and ordering
-them by their own ``arc_ref.position`` — the arc is not an input to rule 4.
+them by their own ``arc_ref.position``. For gaps, rule 4 reads the arc histories.
 Two plans claiming one position fail. A sibling that cannot be read fails
 closed: its introductions cannot be trusted. ``incidental`` items never count
 as introduced (introductions come from steps' ``introduces`` only, which by
 design never list incidental words).
 
-Missing earlier plans fail closed: if any position below the plan's own has no
-plan file, validation fails listing the missing positions.
+Earlier positions without a plan or an arc history fail closed.
 ``--allow-missing-prior`` turns exactly that failure into the printed,
 machine-readable waiver ``waived: prior_plans_missing``; an id that cannot be
 found in the plans that do exist then yields ``not_checked:
@@ -34,12 +33,15 @@ from pathlib import Path
 
 import yaml
 
-from ..arc.loader import ArcPosition, ArcStaleError, load_arc
+from scripts.build.fresh.a1_trial import WORD_TIER_USE_ALONE
+
+from ..arc.loader import ArcPosition, ArcStaleError, cumulative_arc_history, load_arc
 from . import codes
 from .loader import PlanError, active_plan_paths, evidence_root
 from .report import Outcome, Report
 
 _INTRO_KINDS = ("letters", "grammar", "vocabulary")
+_APOSTROPHE_TRANS = str.maketrans({"\u2019": "'", "\u02bc": "'", "\u2018": "'"})
 
 
 @dataclass
@@ -50,6 +52,18 @@ class LevelPlans:
     # by file name, so a duplicate position never changes rule 4's answer
     by_position: dict[int, tuple[str, dict, Path]] = field(default_factory=dict)
     failures: list[Outcome] = field(default_factory=list)
+
+    def missing_before(self, position: int) -> list[int]:
+        return [prior for prior in range(1, position) if prior not in self.by_position]
+
+
+@dataclass(frozen=True)
+class PriorHistory:
+    """Missing positions and taught records supplied by history for active-plan gaps."""
+
+    missing: list[int]
+    letters: set[str] = field(default_factory=set)
+    word_positions: dict[str, int] = field(default_factory=dict)
 
 
 def load_level_plans(level_dir: Path) -> LevelPlans:
@@ -100,19 +114,84 @@ def load_level_plans(level_dir: Path) -> LevelPlans:
     return result
 
 
-def collect_introductions(plan: dict) -> dict[str, set[str]]:
-    """The ids a plan introduces, from its steps' introduces (incidental never counts)."""
+def collect_introductions(plan: dict, *, use_alone_only: bool = False) -> dict[str, set[str]]:
+    """Collect step introductions, using only independently taught core words for trial prior state."""
     introduced: dict[str, set[str]] = {kind: set() for kind in _INTRO_KINDS}
     for lesson in plan.get("lessons") or []:
         if not isinstance(lesson, dict):
             continue
+        if use_alone_only:
+            inventory = (lesson.get("inventory") or {}).get("vocabulary") or {}
+            introduced["vocabulary"].update(
+                item["evidence"]
+                for item in inventory.get("core") or []
+                if isinstance(item, dict)
+                and isinstance(item.get("evidence"), str)
+                and item.get("tier") in (None, WORD_TIER_USE_ALONE)
+            )
         for step in lesson.get("steps") or []:
             if not isinstance(step, dict):
                 continue
             introduces = step.get("introduces") or {}
             for kind in _INTRO_KINDS:
-                introduced[kind].update(introduces.get(kind) or [])
+                if kind != "vocabulary" or not use_alone_only:
+                    introduced[kind].update(introduces.get(kind) or [])
     return introduced
+
+
+def read_prior_history(
+    plan_path: Path,
+    level: str,
+    position: int,
+    level_plans: LevelPlans,
+    *,
+    words_path: Path | None = None,
+) -> PriorHistory:
+    """Read prior letters and use_alone word IDs from ``_arc.yaml`` history for missing positions."""
+    missing = level_plans.missing_before(position)
+    arc_path = plan_path.parent / "_arc.yaml"
+    if not missing or not arc_path.is_file():
+        return PriorHistory(missing)
+    curriculum = evidence_root(plan_path)
+    try:
+        source_rel = (yaml.safe_load(arc_path.read_text(encoding="utf-8")) or {}).get("source", {}).get("path")
+        doc_path = curriculum.parent.parent / source_rel if isinstance(source_rel, str) else None
+        arc = load_arc(level, arc_path=arc_path, doc_path=doc_path)
+    except (OSError, ValueError, ArcStaleError, yaml.YAMLError, AttributeError):
+        return PriorHistory(missing)
+
+    hist = cumulative_arc_history(
+        [entry for entry in arc if entry.position in missing and entry.history is not None], position
+    )
+    still_missing = [prior for prior in missing if prior not in hist.covered_positions]
+    if not hist.covered_positions:
+        return PriorHistory(still_missing)
+
+    word_positions: dict[str, int] = {}
+    words_file = words_path or curriculum / "evidence" / level / "_words.yaml"
+    if words_file.is_file():
+        try:
+            words_doc = yaml.safe_load(words_file.read_text(encoding="utf-8")) or {}
+        except (OSError, yaml.YAMLError):
+            words_doc = {}
+        lemma_map: dict[str, str] = {}
+        form_map: dict[str, str] = {}
+        for rec in (words_doc.get("words") or []) if isinstance(words_doc, dict) else []:
+            if not isinstance(rec, dict) or not isinstance(rec.get("id"), str):
+                continue
+            wid = rec["id"]
+            if isinstance(rec.get("lemma"), str):
+                lemma_map.setdefault(rec["lemma"].strip().translate(_APOSTROPHE_TRANS).casefold(), wid)
+            for form_rec in rec.get("forms") or []:
+                if isinstance(form_rec, dict) and isinstance(form_rec.get("form"), str):
+                    form_map.setdefault(form_rec["form"].strip().translate(_APOSTROPHE_TRANS).casefold(), wid)
+        form_index = {**form_map, **lemma_map}
+        for item in hist.use_alone:
+            wid = form_index.get(item.form.translate(_APOSTROPHE_TRANS).casefold())
+            if wid is not None:
+                origin = hist.word_positions[item.form]
+                word_positions[wid] = min(origin, word_positions.get(wid, origin))
+    return PriorHistory(still_missing, set(hist.letters), word_positions)
 
 
 def check_rule4(
@@ -122,6 +201,8 @@ def check_rule4(
     *,
     allow_missing_prior: bool,
     level_plans: LevelPlans | None = None,
+    history: PriorHistory | None = None,
+    use_alone_only: bool = False,
 ) -> None:
     """Rule 4: every used or recycled id was introduced in an earlier lesson of this
     plan or in the plan of an earlier arc position (§2a)."""
@@ -129,11 +210,12 @@ def check_rule4(
     report.failures.extend(level_plans.failures)
 
     position = plan["arc_ref"]["position"]
+    level = plan["arc_ref"]["level"]
     present_prior = sorted(p for p in level_plans.by_position if p < position)
-    missing = [p for p in range(1, position) if p not in level_plans.by_position]
+    history = history if history is not None else read_prior_history(plan_path, level, position, level_plans)
     waived = False
-    if missing:
-        message = f"missing positions: {', '.join(map(str, missing))}"
+    if history.missing:
+        message = f"missing positions: {', '.join(map(str, history.missing))}"
         if allow_missing_prior:
             report.waivers.append(Outcome(codes.WAIVER_PRIOR_PLANS_MISSING, message))
             waived = True
@@ -146,10 +228,10 @@ def check_rule4(
                 )
             )
 
-    prior_introduced: dict[str, set[str]] = {kind: set() for kind in _INTRO_KINDS}
+    prior_introduced = {"letters": set(history.letters), "grammar": set(), "vocabulary": set(history.word_positions)}
     for prior_position in present_prior:
         _slug, prior_plan, _path = level_plans.by_position[prior_position]
-        for kind, ids in collect_introductions(prior_plan).items():
+        for kind, ids in collect_introductions(prior_plan, use_alone_only=use_alone_only).items():
             prior_introduced[kind].update(ids)
 
     def unverifiable(item: str, lesson_n: int, step_id: str | None, what: str) -> None:

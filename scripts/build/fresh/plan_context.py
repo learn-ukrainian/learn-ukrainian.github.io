@@ -89,19 +89,25 @@ def snapshot_sections(data: bytes) -> dict[str, str]:
 
 
 ARC_SECTION = re.compile(r"(?ms)^## 3\..*?(?=^## |\Z)")
+PLAN_V4_SECTION_MAP = re.compile(r"(?ms)^## Section map\b.*?(?=^## |\Z)")
 TABLE_SEPARATOR = re.compile(r"\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?")
+A1_PLAN_V4_SOURCE_REL = "plans/a1-plan-v4.md"
 
 
 def arc_table(arc_source: str, path: str) -> str:
-    """The system-or-chunk table of the arc source (the tables in its section 3), nothing else.
+    """The system-or-chunk / section-map table of the arc source, nothing else.
 
-    Each arc document keeps that table under its ``## 3.`` heading. A source without the
-    section, or a section without a table, is refused by name: the reviewer never receives
-    another part of the document, so another module's content cannot arrive with it.
+    Legacy arc documents keep that table under ``## 3.``; A1 Plan 4.1
+    (``plans/a1-plan-v4.md``) keeps its section-level overview table under
+    ``## Section map``. A source without the expected section or table is
+    refused by name so another module's lesson detail cannot arrive with it.
     """
-    section = ARC_SECTION.search(arc_source)
+    is_plan_v4 = path == A1_PLAN_V4_SOURCE_REL or path.endswith("/a1-plan-v4.md")
+    pattern = PLAN_V4_SECTION_MAP if is_plan_v4 else ARC_SECTION
+    section_label = "section '## Section map'" if is_plan_v4 else "section 3 (system or chunk table)"
+    section = pattern.search(arc_source)
     if section is None:
-        raise ValueError(f"the arc source {path} has no section 3 (system or chunk table)")
+        raise ValueError(f"the arc source {path} has no {section_label}")
     tables: list[list[str]] = []
     current: list[str] = []
     for line in [*section.group(0).splitlines(), ""]:
@@ -116,7 +122,7 @@ def arc_table(arc_source: str, path: str) -> str:
         if len(rows) >= 3 and TABLE_SEPARATOR.fullmatch(rows[1].strip().replace(" ", ""))
     ]
     if not rendered:
-        raise ValueError(f"section 3 of the arc source {path} holds no table")
+        raise ValueError(f"{section_label} of the arc source {path} holds no table")
     return "\n\n".join(rendered)
 
 
@@ -233,9 +239,14 @@ def project(root: Path, level: str, slug: str, plan: dict) -> dict[str, str]:
             raise ValueError(f"position {position} is ambiguous or does not identify {slug}")
         neighbours = neighbour_positions(arc, position)
         section = "arc_table"
-        source_path = root / "docs" / "epics" / f"fresh-build-{level}-arc.md"
-        if arc["source"]["path"] != source_path.relative_to(root).as_posix():
-            raise ValueError(f"the arc source must be {source_path.relative_to(root)}")
+        allowed_sources = {f"docs/epics/fresh-build-{level}-arc.md"}
+        if level == "a1":
+            allowed_sources.add(A1_PLAN_V4_SOURCE_REL)
+        recorded_source = arc["source"]["path"]
+        if recorded_source not in allowed_sources:
+            expected = " or ".join(sorted(allowed_sources))
+            raise ValueError(f"the arc source must be {expected}")
+        source_path = root / recorded_source
         source = read_tree_file(root, source_path)
         load_arc(level, arc_path=arc_path, doc_path=source_path)
         table = arc_table(source.decode("utf-8"), source_path.relative_to(root).as_posix())

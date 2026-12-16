@@ -1,864 +1,1836 @@
 arc_schema: 1
 level: a1
 source:
-  path: docs/epics/fresh-build-a1-arc.md
-  sha256: b5627bed66024d354d322d02010056de5a387db4cccedc2e81ad54b1b719f9ef
-est_lessons_total: 162
+  path: plans/a1-plan-v4.md
+  sha256: 445a6c2375349c5e3fcfaafabb5ea4669a1c1353338a41f86088271ec0d3b833
+  section_details:
+  - path: plans/a1-plan-v4-section-2.md
+    sha256: 61cd5c585e71e7270a162fd1b833575a6b60d754d0ff51164d09c7b89287a885
+est_lessons_total: 65
 positions:
 - position: 1
-  slug: introduction-to-ukrainian
-  est_lessons: 2
-  job: 'Orient yourself in English: language identity, brief history, where spoken, alphabet overview, study method and outcomes'
-  inventory_text: Overview only; no acquired letters
+  slug: sounds-letters-and-hello
+  title_uk: Перші літери, перші слова
+  plan_line: 71
+  est_lessons: 1
+  job: blend taught letters and carry a first greeting, check-in and name exchange
+  inventory_text: 'Letters for blending (12): А О У Е І М Н Т К Л С Р'
+  phase: A1.1
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+  letters:
+  - А
+  - О
+  - У
+  - Е
+  - І
+  - М
+  - Н
+  - Т
+  - К
+  - Л
+  - С
+  - Р
+  history:
+    words:
+    - form: привіт
+      tier: use_alone
+      source: plans/a1-plan-v4.md
+      line: 71
+    - form: мене
+      tier: use_alone
+      source: plans/a1-plan-v4.md
+      line: 71
+    - form: звати
+      tier: use_alone
+      source: plans/a1-plan-v4.md
+      line: 71
+    - form: як
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 183
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: справи
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 183
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: добре
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 183
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: мама
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 187
+      careful_mark: true
+    - form: тато
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 187
+      careful_mark: true
+    - form: сестра
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 187
+      careful_mark: true
+    - form: метро
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 187
+      careful_mark: true
+    - form: місто
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 187
+      careful_mark: true
+    - form: молоко
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 187
+      careful_mark: true
+    - form: море
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 187
+      careful_mark: true
+    - form: кіт
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 187
+      careful_mark: true
+    - form: ніс
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 187
+      careful_mark: true
+    - form: сік
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 187
+      careful_mark: true
+- position: 2
+  slug: whole-alphabet
+  title_uk: Уся абетка
+  plan_line: 72
+  est_lessons: 1
+  job: match taught sounds and find one place; practise the whole alphabet with a model
+  inventory_text: 'Whole alphabet with model; taught letter (ruling): В'
+  phase: A1.1
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+  letters:
+  - В
+  letter_rulings:
+    В: 'ruling: claude-cto 2026-12-16'
+  history:
+    words:
+    - form: вибачте
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 194
+      careful_mark: true
+    - form: де
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 194
+      careful_mark: true
+    - form: там
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 194
+      careful_mark: true
+    - form: дякую
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 194
+      careful_mark: true
+    - form: он
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 193
+      careful_mark: true
+    - form: банк
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 195
+    - form: парк
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 195
+    - form: музей
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 195
+    - form: театр
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 195
+    - form: аптека
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 195
+    - form: пошта
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 195
+    - form: таксі
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 195
+    - form: телефон
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 195
+    - form: кава
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 195
+    - form: чай
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 195
+- position: 3
+  slug: vowels-and-stress
+  title_uk: Голосні й наголос
+  plan_line: 73
+  est_lessons: 1
+  job: say the six vowel sounds; hear и against і; hear where the stress is
+  inventory_text: '6 vowel sounds, word stress; taught letter: И'
+  phase: A1.1
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+  letters:
+  - И
+  history:
+    words:
+    - form: як
+      tier: use_alone
+      source: plans/a1-plan-v4.md
+      line: 203
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: справи
+      tier: use_alone
+      source: plans/a1-plan-v4.md
+      line: 203
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: добре
+      tier: use_alone
+      source: plans/a1-plan-v4.md
+      line: 203
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: теж
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 203
+      careful_mark: true
+    - form: повторіть
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 203
+      careful_mark: true
+    - form: будь
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 203
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: ласка
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 203
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: а
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 202
+      careful_mark: true
+    - form: в
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 202
+      careful_mark: true
+    - form: тебе
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 202
+      careful_mark: true
+    - form: замок
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 201
+    - form: кіт
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 204
+    - form: кит
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 204
+    - form: дім
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 204
+    - form: дим
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 204
+- position: 4
+  slug: ya-yu-ye-yi
+  title_uk: Я, ю, є, ї
+  plan_line: 74
+  est_lessons: 1
+  job: identify one or two sounds in modelled examples
+  inventory_text: Iotated vowels Я Ю Є Ї plus Й (ruling)
+  phase: A1.1
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+  letters:
+  - Я
+  - Ю
+  - Є
+  - Ї
+  - Й
+  letter_rulings:
+    Й: 'ruling: claude-cto 2026-12-16'
+  history:
+    words:
+    - form: я
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 212
+      careful_mark: true
+    - form: ні
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 212
+      careful_mark: true
+    - form: так
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 212
+      careful_mark: true
+    - form: потім
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 212
+      careful_mark: true
+    - form: моя
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 213
+    - form: яблуко
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 213
+    - form: Україна
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 213
+    - form: Київ
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 213
+    - form: Львів
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 213
+    - form: Одеса
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 213
+    - form: Харків
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 213
+    - form: Європа
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 213
+    - form: це
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 211
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: Тернопіль
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 211
+      careful_mark: true
+- position: 5
+  slug: voiced-and-voiceless
+  title_uk: Дзвінкі й глухі
+  plan_line: 75
+  est_lessons: 1
+  job: hear taught sound contrasts and order one drink with a model
+  inventory_text: 'Voiced/voiceless pairs, дж/дз, щ, plus Ф (ruling) (13 letters): Б П Д З Ж Ш Ч Ц Г Х Ґ Щ Ф'
+  phase: A1.1
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+  letters:
+  - Б
+  - П
+  - Д
+  - З
+  - Ж
+  - Ш
+  - Ч
+  - Ц
+  - Г
+  - Х
+  - Ґ
+  - Щ
+  - Ф
+  letter_rulings:
+    Ф: 'ruling: claude-cto 2026-12-16'
+  history:
+    words:
+    - form: чай
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 221
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: кава
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 221
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: вода
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 221
+    - form: сік
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 221
+    - form: чорний
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 221
+    - form: зелений
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 221
+    - form: прошу
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 221
+    - form: хліб
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 222
+    - form: борщ
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 222
+    - form: джем
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 222
+    - form: дзвоник
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 222
+    - form: гриб
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 222
+    - form: чи
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 220
+      careful_mark: true
+    - form: підземний
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 219
+- position: 6
+  slug: soft-consonants-and-soft-sign
+  title_uk: М'які приголосні, м'який знак
+  plan_line: 76
+  est_lessons: 1
+  job: hear soft sounds; read and write ь
+  inventory_text: 'Soft consonants and soft sign: ь'
+  phase: A1.1
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+  letters:
+  - ь
+  history:
+    words:
+    - form: добрий
+      tier: use_alone
+      source: plans/a1-plan-v4.md
+      line: 230
+    - form: день
+      tier: use_alone
+      source: plans/a1-plan-v4.md
+      line: 230
+    - form: доброго
+      tier: use_alone
+      source: plans/a1-plan-v4.md
+      line: 230
+    - form: ранку
+      tier: use_alone
+      source: plans/a1-plan-v4.md
+      line: 230
+    - form: вечір
+      tier: use_alone
+      source: plans/a1-plan-v4.md
+      line: 230
+    - form: до
+      tier: use_alone
+      source: plans/a1-plan-v4.md
+      line: 230
+    - form: побачення
+      tier: use_alone
+      source: plans/a1-plan-v4.md
+      line: 230
+    - form: на
+      tier: use_alone
+      source: plans/a1-plan-v4.md
+      line: 230
+    - form: все
+      tier: use_alone
+      source: plans/a1-plan-v4.md
+      line: 230
+    - form: добре
+      tier: use_alone
+      source: plans/a1-plan-v4.md
+      line: 230
+    - form: сьогодні
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 230
+      careful_mark: true
+- position: 7
+  slug: apostrophe-and-numbers-0-10
+  title_uk: Апостроф. Числа 0–10
+  plan_line: 77
+  est_lessons: 1
+  job: choose the apostrophe in familiar words and record a phone number
+  inventory_text: Apostrophe (sign, no new letters) and numbers 0–10
   phase: A1.1
   skills_text: —
   skills: []
   standard_line_refs: []
   letters: []
-  band_key: a1-orientation
-- position: 2
-  slug: sounds-letters-and-hello
-  est_lessons: 5
-  job: Greet and take a first spoken turn; connect useful words with letters and supported writing
-  inventory_text: 'Unscored full printed alphabet reference (§13); **12 letters**: А Е И І О М Н В П Р Т Я; hear word stress in recorded speech (`:586`); preview descriptions of statement, question and exclamation contours without scoring (`:596`, §13)'
-  phase: A1.1
-  skills_text: Li, S, W (supported copying)
-  skills:
-  - Li
-  - S
-  - W
-  standard_line_refs:
-  - - 586
-    - 586
-  - - 596
-    - 596
-  letters:
-  - А
-  - Е
-  - И
-  - І
-  - О
-  - М
-  - Н
-  - В
-  - П
-  - Р
-  - Т
-  - Я
-- position: 3
-  slug: who-am-i
-  est_lessons: 4
-  job: Introduce yourself and ask identity; common professions and two fixed origin replies (§13)
-  inventory_text: '**9 letters**: Д З К Л С У Х ь Г; hard/soft contrast and hardness before [е]; introduce voiced/voiceless base-pair families д–т, з–с, г–х; recycle stress and intonation; syllables (`:588`)'
-  phase: A1.1
-  skills_text: Li, S, W (`:485`)
-  skills:
-  - Li
-  - S
-  - W
-  standard_line_refs:
-  - - 588
-    - 588
-  - - 485
-    - 485
-  letters:
-  - Д
-  - З
-  - К
-  - Л
-  - С
-  - У
-  - Х
-  - ь
-  - Г
-- position: 4
-  slug: my-family
-  est_lessons: 4
-  job: Introduce people in a chosen family photo or equivalent using supported possessive phrases
-  inventory_text: '**5 letters**: Б Й Ї Ю Є; apostrophe; continue voiced/voiceless base-pair family б–п; recycle stress and intonation'
-  phase: A1.1
-  skills_text: Li, S, W (captions)
-  skills:
-  - Li
-  - S
-  - W
-  standard_line_refs: []
-  letters:
-  - Б
-  - Й
-  - Ї
-  - Ю
-  - Є
-- position: 5
-  slug: reading-ukrainian
-  est_lessons: 5
-  job: Complete the alphabet through useful labels and short exchanges; decode unfamiliar combinations of taught letters
-  inventory_text: '**7 letters**: Ґ Ж Ч Ш Щ Ц Ф; дж and дз; complete voiced/voiceless base-pair families ґ–к, ж–ш, дж–ч, дз–ц; alphabet order, first letter-name instruction and first modelled handwritten forms (`:571-572`, §13)'
-  phase: A1.1
-  skills_text: Li, S, R, W (match printed/handwritten capitals and small letters; use capitals in Київ/київський and Україна/українець; complete writing own and other names/surnames; copy familiar labels; `:343-344`, `:362-365`)
-  skills:
-  - Li
-  - S
-  - R
-  - W
-  standard_line_refs:
-  - - 571
-    - 572
-  - - 343
-    - 344
-  - - 362
-    - 365
-  letters:
-  - Ґ
-  - Ж
-  - Ч
-  - Ш
-  - Щ
-  - Ц
-  - Ф
-- position: 6
-  slug: first-conversations
-  est_lessons: 3
-  job: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and belongings; practise stressed/unstressed [е], [и] and recognise the pitch movement of a recorded formal question
-  inventory_text: null
-  phase: A1.1
-  skills_text: Li, S, R, W (`:459`, `:239-243`, `:268-270`, `:410-432`, `:578-579`)
-  skills:
-  - Li
-  - S
-  - R
-  - W
-  standard_line_refs:
-  - - 459
-    - 459
-  - - 239
-    - 243
-  - - 268
-    - 270
-  - - 410
-    - 432
-  - - 578
-    - 579
-- position: 7
-  slug: checkpoint-first-contact
-  est_lessons: 2
-  job: Complete an integrated first-contact task with previously introduced language
-  inventory_text: null
-  phase: A1.1
-  skills_text: Li, S, R, W
-  skills:
-  - Li
-  - S
-  - R
-  - W
-  standard_line_refs: []
+  history:
+    words:
+    - form: нуль
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 238
+      careful_mark: true
+    - form: один
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 238
+      careful_mark: true
+    - form: два
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 238
+      careful_mark: true
+    - form: три
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 238
+      careful_mark: true
+    - form: чотири
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 238
+      careful_mark: true
+    - form: п'ять
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 238
+      careful_mark: true
+    - form: шість
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 238
+      careful_mark: true
+    - form: сім
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 238
+      careful_mark: true
+    - form: вісім
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 238
+      careful_mark: true
+    - form: дев'ять
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 238
+      careful_mark: true
+    - form: десять
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 238
+      careful_mark: true
+    - form: номер
+      tier: use_with_model
+      source: plans/a1-plan-v4.md
+      line: 238
+      careful_mark: true
+    - form: сім'я
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 239
+    - form: ім'я
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 239
+    - form: м'ясо
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 239
+    - form: м'яч
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 239
+    - form: комп'ютер
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 239
+    - form: який
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 237
+      careful_mark: true
+    - form: у
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 237
+      careful_mark: true
+    - form: з'їсти
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 236
+    - form: свято
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 236
 - position: 8
-  slug: things-have-gender
-  est_lessons: 3
-  job: Identify familiar belongings using noun gender and the complete singular possessive set, including наш, ваш, їхній
-  inventory_text: null
-  phase: A1.2
-  skills_text: Li, S, R (`:661-662`)
-  skills:
-  - Li
-  - S
-  - R
-  standard_line_refs:
-  - - 661
-    - 662
-- position: 9
-  slug: what-is-it-like
-  est_lessons: 3
-  job: Describe and identify familiar objects using nominative adjective agreement
-  inventory_text: null
-  phase: A1.2
-  skills_text: Li, S, R, W (describe a familiar object with 1-2 features; `:358-360`)
-  skills:
-  - Li
-  - S
-  - R
-  - W
-  standard_line_refs:
-  - - 358
-    - 360
-- position: 10
-  slug: colors
-  est_lessons: 2
-  job: Use colours and agreeing hard/soft-group nominative descriptions of objects and appearance
-  inventory_text: null
-  phase: A1.2
-  skills_text: Li, S, R, W (short description of a friend or parent; `:355-357`) (`:484`)
-  skills:
-  - Li
-  - S
-  - R
-  - W
-  standard_line_refs:
-  - - 355
-    - 357
-  - - 484
-    - 484
-- position: 11
-  slug: how-many
-  est_lessons: 4
-  job: Understand and say fixed number phrases for prices, age, phone numbers
-  inventory_text: null
-  phase: A1.2
-  skills_text: Li (numbers by ear)
-  skills:
-  - Li
+  slug: review-reading
+  title_uk: 'Повторення: читаю!'
+  plan_line: 78
+  est_lessons: 1
+  job: read a new passage and a short sign, and show what they mean
+  inventory_text: Section 1 reading review; no new letters
+  phase: A1.1
+  skills_text: —
+  skills: []
   standard_line_refs: []
-- position: 12
-  slug: this-and-that
-  est_lessons: 2
-  job: 'Point at things: цей / той in three genders'
+  letters: []
+  history:
+    words:
+    - form: вас
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 246
+      careful_mark: true
+    - form: Ярина
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 246
+      careful_mark: true
+    - form: Бойко
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 246
+      careful_mark: true
+- position: 9
+  slug: who-am-i
+  title_uk: Хто я?
+  plan_line: 84
+  est_lessons: 1
+  job: say who you are; choose ти or ви
   inventory_text: null
   phase: A1.2
   skills_text: —
   skills: []
   standard_line_refs: []
-- position: 13
-  slug: many-things
-  est_lessons: 3
-  job: 'Go from one to many: nominative nouns with vowel alternation, agreeing adjectives, possessives and demonstratives'
+  history:
+    words:
+    - form: ти
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: ви
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: як
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: тебе
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: звати
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: вас
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: дуже
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: приємно
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: взаємно
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: звідки
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: можна
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+      careful_mark: true
+    - form: на
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+      careful_mark: true
+    - form: непогано
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+      careful_mark: true
+    - form: а
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: з
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: Канади
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: Англії
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: Нью-Йорка
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: зі
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: США
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: він
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: вона
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: воно
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: ми
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: вони
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: але
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: зараз
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: я
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: живу
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: в
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: Києві
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: ім'я
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: прізвище
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: місто
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: ваш
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: ваше
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+- position: 10
+  slug: language-and-nationality
+  title_uk: Мова і національність
+  plan_line: 85
+  est_lessons: 1
+  job: say your nationality and name the languages you speak in a modelled frame
   inventory_text: null
   phase: A1.2
-  skills_text: — (`:606-609`, `:636-638`, `:666-667`)
+  skills_text: —
   skills: []
-  standard_line_refs:
-  - - 606
-    - 609
-  - - 636
-    - 638
-  - - 666
-    - 667
-- position: 14
-  slug: checkpoint-my-world
-  est_lessons: 2
-  job: 'Self-check: describe, count, point'
+  standard_line_refs: []
+  history:
+    words:
+    - form: українець
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: українка
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: американець
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: американка
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: канадець
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: канадка
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: я
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: говорю
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: англійською
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+      careful_mark: true
+    - form: українською
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+      careful_mark: true
+    - form: трохи
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: і
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: англієць
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: англійка
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: польською
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: іспанською
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: французькою
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: якими
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: мовами
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: ти
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: говориш
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: ви
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: говорите
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: моя
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: рідна
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: мова
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: українська
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: країна
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: національність
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: англійська
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+- position: 11
+  slug: who-and-what
+  title_uk: Хто це? Що це?
+  plan_line: 86
+  est_lessons: 1
+  job: point at people and things; say yes and no
   inventory_text: null
   phase: A1.2
-  skills_text: R
-  skills:
-  - R
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+  history:
+    words:
+    - form: хто
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+    - form: що
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+    - form: це
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: не
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+    - form: книжка
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+    - form: книга
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+    - form: зошит
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+    - form: ручка
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+    - form: стіл
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+    - form: таке
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 94
+    - form: халва
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 94
+    - form: сумка
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 94
+    - form: олівець
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 94
+- position: 12
+  slug: my-family
+  title_uk: Моя сім'я
+  plan_line: 87
+  est_lessons: 1
+  job: name your family; мій, моя, мої
+  inventory_text: null
+  phase: A1.2
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+  history:
+    words:
+    - form: сім'я
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: мама
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: тато
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: брат
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: сестра
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: бабуся
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: дідусь
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: батьки
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: брати
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: мій
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: моя
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: мої
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: його
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: звати
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: її
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: твій
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: твоя
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: твої
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: сестри
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: син
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: донька
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: дочка
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: чоловік
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: дружина
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: діти
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: родина
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: на
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: фотографії
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: класно
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+- position: 13
+  slug: i-have
+  title_uk: У мене є…
+  plan_line: 88
+  est_lessons: 1
+  job: say what you have, ask what someone has (things, brothers and sisters), and answer yes or no
+  inventory_text: null
+  phase: A1.2
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+  history:
+    words:
+    - form: у
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: мене
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: є
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: тебе
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: вас
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: так
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: ні
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: немає
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: брати
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: чи
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: сестри
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: на
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: жаль
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: скажіть
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: будь
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: ласка
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: один
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: брат
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: одна
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: сестра
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: два
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: тільки
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: ого
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+- position: 14
+  slug: review-meeting-people
+  title_uk: Повторення 2
+  plan_line: 89
+  est_lessons: 1
+  job: hold a first conversation and introduce a relative with a learned phrase
+  inventory_text: null
+  phase: A1.2
+  skills_text: —
+  skills: []
   standard_line_refs: []
 - position: 15
-  slug: what-i-like
-  est_lessons: 3
-  job: 'Say what you like doing: infinitive, люблю + infinitive and direct object (люблю Україну)'
+  slug: things-have-gender
+  title_uk: Він, вона, воно
+  plan_line: 95
+  est_lessons: 1
+  job: tell a noun's gender from its ending
   inventory_text: null
   phase: A1.3
   skills_text: —
   skills: []
   standard_line_refs: []
 - position: 16
-  slug: verbs-group-one
-  est_lessons: 3
-  job: Conjugate читати, працювати, жити, знати, іти, їхати in the present; transitive direct object with читати
+  slug: professions
+  title_uk: Професії
+  plan_line: 96
+  est_lessons: 1
+  job: say jobs, male and female forms; name a colleague and a neighbour
   inventory_text: null
   phase: A1.3
-  skills_text: — (`:704-708`)
+  skills_text: —
   skills: []
-  standard_line_refs:
-  - - 704
-    - 708
+  standard_line_refs: []
 - position: 17
-  slug: verbs-group-two
-  est_lessons: 3
-  job: Conjugate сидіти and дивитися in the present, including the reflexive paradigm; distinguish the two conjugations
+  slug: what-is-it-like
+  title_uk: Який? Яка? Яке?
+  plan_line: 97
+  est_lessons: 1
+  job: describe things with adjectives
   inventory_text: null
   phase: A1.3
-  skills_text: — (`:708-709`)
+  skills_text: —
   skills: []
-  standard_line_refs:
-  - - 708
-    - 709
+  standard_line_refs: []
 - position: 18
-  slug: i-want-i-can
-  est_lessons: 3
-  job: Say what you want, can and must do using modal plus infinitive; conjugate могти in the present
+  slug: colors
+  title_uk: Кольори
+  plan_line: 98
+  est_lessons: 1
+  job: name colours, your favourite colour; describe a person in two or three model phrases
   inventory_text: null
   phase: A1.3
-  skills_text: — (`:706-707`)
+  skills_text: —
   skills: []
-  standard_line_refs:
-  - - 706
-    - 707
+  standard_line_refs: []
 - position: 19
-  slug: questions
-  est_lessons: 3
-  job: Ask and answer simple questions; negate
+  slug: numbers-to-100
+  title_uk: Числа до 100
+  plan_line: 99
+  est_lessons: 1
+  job: say prices, phone numbers, your age
   inventory_text: null
   phase: A1.3
-  skills_text: Li
-  skills:
-  - Li
+  skills_text: —
+  skills: []
   standard_line_refs: []
 - position: 20
-  slug: my-morning
-  est_lessons: 3
-  job: Describe a morning routine with reflexive verbs; divide written words at line breaks using syllables from position 3
+  slug: this-and-that
+  title_uk: Цей і той
+  plan_line: 100
+  est_lessons: 1
+  job: say this one and that one about things in a room
   inventory_text: null
   phase: A1.3
-  skills_text: W (short note) (`:588`)
-  skills:
-  - W
-  standard_line_refs:
-  - - 588
-    - 588
+  skills_text: —
+  skills: []
+  standard_line_refs: []
 - position: 21
-  slug: checkpoint-actions
-  est_lessons: 2
-  job: 'Self-check: say what you do, want, ask'
+  slug: many-things
+  title_uk: Багато
+  plan_line: 101
+  est_lessons: 1
+  job: make familiar nominative plurals, with a few that change inside (будинок – будинки, рік – роки), and match the adjective
   inventory_text: null
   phase: A1.3
-  skills_text: R
-  skills:
-  - R
+  skills_text: —
+  skills: []
   standard_line_refs: []
 - position: 22
-  slug: what-time
-  est_lessons: 3
-  job: Master systematic cardinal numerals (0–1000) and tell the time using ordinal forms in all three genders; reuse date phrases at 23
+  slug: review-my-world
+  title_uk: Повторення 3
+  plan_line: 102
+  est_lessons: 1
+  job: describe your room independently and practise an order with a model
   inventory_text: null
-  phase: A1.4
-  skills_text: Li, R (timetable) (`:652-654`, `:664-665`)
-  skills:
-  - Li
-  - R
-  standard_line_refs:
-  - - 652
-    - 654
-  - - 664
-    - 665
+  phase: A1.3
+  skills_text: —
+  skills: []
+  standard_line_refs: []
 - position: 23
-  slug: days-and-months
-  est_lessons: 4
-  job: Use days, months, seasons and dates in set phrases
+  slug: what-i-like
+  title_uk: Я люблю…
+  plan_line: 108
+  est_lessons: 1
+  job: say what you like
   inventory_text: null
   phase: A1.4
-  skills_text: R (calendar)
-  skills:
-  - R
+  skills_text: —
+  skills: []
   standard_line_refs: []
 - position: 24
-  slug: weather
-  est_lessons: 3
-  job: Talk about weather, plants, pets and landscape
+  slug: verbs-group-one
+  title_uk: Що ти робиш?
+  plan_line: 109
+  est_lessons: 1
+  job: use the first verb group
   inventory_text: null
   phase: A1.4
-  skills_text: Li (forecast; `:549-551`), S, W (describe weather or an animal with 1-2 features; `:358-360`, `:401-404`) (`:547-551`)
-  skills:
-  - Li
-  - S
-  - W
-  standard_line_refs:
-  - - 549
-    - 551
-  - - 358
-    - 360
-  - - 401
-    - 404
-  - - 547
-    - 551
+  skills_text: —
+  skills: []
+  standard_line_refs: []
 - position: 25
-  slug: my-day
-  est_lessons: 3
-  job: Tell your day in order, including a work day, a day off, lunch break, and the start and end of work
+  slug: verbs-group-two
+  title_uk: Я говорю
+  plan_line: 110
+  est_lessons: 1
+  job: use the second verb group
   inventory_text: null
   phase: A1.4
-  skills_text: Li, S, R, W (work-day/day-off information and colleague exchanges; `:239-243`, `:277-288`, `:325-336`, `:379-388`, `:511-515`)
-  skills:
-  - Li
-  - S
-  - R
-  - W
-  standard_line_refs:
-  - - 239
-    - 243
-  - - 277
-    - 288
-  - - 325
-    - 336
-  - - 379
-    - 388
-  - - 511
-    - 515
+  skills_text: —
+  skills: []
+  standard_line_refs: []
 - position: 26
-  slug: free-time
-  est_lessons: 3
-  job: Talk about hobbies, sports and leisure venues; invite someone
+  slug: i-want-i-can
+  title_uk: Хочу і можу
+  plan_line: 111
+  est_lessons: 1
+  job: say what you want and can do
   inventory_text: null
   phase: A1.4
-  skills_text: R, W (read and write an SMS invitation; `:323`, `:348-351`) (`:517-519`)
-  skills:
-  - R
-  - W
-  standard_line_refs:
-  - - 323
-    - 323
-  - - 348
-    - 351
-  - - 517
-    - 519
+  skills_text: —
+  skills: []
+  standard_line_refs: []
 - position: 27
-  slug: checkpoint-time-nature
-  est_lessons: 2
-  job: 'Self-check: time, week plan, weather'
+  slug: eat-drink-sleep
+  title_uk: Їсти, пити, спати
+  plan_line: 112
+  est_lessons: 1
+  job: use common irregular verbs
   inventory_text: null
   phase: A1.4
-  skills_text: R
-  skills:
-  - R
+  skills_text: —
+  skills: []
   standard_line_refs: []
 - position: 28
-  slug: euphony
-  est_lessons: 2
-  job: Choose у / в, і / й, з / із / зі
+  slug: questions
+  title_uk: Питання
+  plan_line: 113
+  est_lessons: 1
+  job: ask with question words and with чи
   inventory_text: null
-  phase: A1.5
+  phase: A1.4
   skills_text: —
   skills: []
   standard_line_refs: []
 - position: 29
-  slug: where-is-it
-  est_lessons: 4
-  job: 'Express destination and direction: accusative case with в, у, на and agreeing hard/soft-group adjectives in all three genders'
+  slug: my-morning
+  title_uk: Мій ранок
+  plan_line: 114
+  est_lessons: 1
+  job: tell your morning (-ся verbs)
   inventory_text: null
-  phase: A1.5
-  skills_text: — (`:610-630`, `:639-650`, `:683-684`)
+  phase: A1.4
+  skills_text: —
   skills: []
-  standard_line_refs:
-  - - 610
-    - 630
-  - - 639
-    - 650
-  - - 683
-    - 684
+  standard_line_refs: []
 - position: 30
-  slug: my-city
-  est_lessons: 3
-  job: Name city institutions, worship buildings, public facilities and streets; directional motion and destinations in the city
+  slug: review-actions
+  title_uk: Повторення 4
+  plan_line: 115
+  est_lessons: 1
+  job: tell a normal day
   inventory_text: null
-  phase: A1.5
-  skills_text: Li, S, R, W (city signs/map, short city description and captions; `:372-376`, `:496-503`) (`:496-498`, `:499-500`, `:503`)
-  skills:
-  - Li
-  - S
-  - R
-  - W
-  standard_line_refs:
-  - - 372
-    - 376
-  - - 496
-    - 503
-  - - 496
-    - 498
-  - - 499
-    - 500
-  - - 503
-    - 503
-- position: 31
-  slug: where-to
-  est_lessons: 3
-  job: 'Say where you are going: motion verbs (іти, їхати) with в, у, на and accusative direction'
-  inventory_text: null
-  phase: A1.5
-  skills_text: — (`:610-630`, `:639-650`, `:683-684`)
+  phase: A1.4
+  skills_text: —
   skills: []
-  standard_line_refs:
-  - - 610
-    - 630
-  - - 639
-    - 650
-  - - 683
-    - 684
+  standard_line_refs: []
+- position: 31
+  slug: what-time
+  title_uk: Котра година?
+  plan_line: 121
+  est_lessons: 1
+  job: tell the time
+  inventory_text: null
+  phase: A1.5
+  skills_text: —
+  skills: []
+  standard_line_refs: []
 - position: 32
-  slug: transport
-  est_lessons: 3
-  job: 'Get around: travel hubs including автовокзал, public transport and taxi; іти, їхати in basic phrases'
+  slug: days-of-the-week
+  title_uk: Дні тижня
+  plan_line: 122
+  est_lessons: 1
+  job: say days and make a plan for the week
   inventory_text: null
   phase: A1.5
-  skills_text: Li, S, R, W (traveller/passenger roles; tickets, timetables, illustrated advertisements; slow clear announcements for topic/detail; `:245-252`, `:310-321`, `:379-388`) (`:522`, `:501-502`, `:524`)
-  skills:
-  - Li
-  - S
-  - R
-  - W
-  standard_line_refs:
-  - - 245
-    - 252
-  - - 310
-    - 321
-  - - 379
-    - 388
-  - - 522
-    - 522
-  - - 501
-    - 502
-  - - 524
-    - 524
+  skills_text: —
+  skills: []
+  standard_line_refs: []
 - position: 33
-  slug: around-the-city
-  est_lessons: 3
-  job: Ask for and follow directions
+  slug: months-and-seasons
+  title_uk: Місяці й пори року
+  plan_line: 123
+  est_lessons: 1
+  job: give a date in a taught frame, say in which month (у травні), and recognise seasons and months on a calendar
   inventory_text: null
   phase: A1.5
-  skills_text: Li
-  skills:
-  - Li
+  skills_text: —
+  skills: []
   standard_line_refs: []
 - position: 34
-  slug: where-from
-  est_lessons: 3
-  job: Say where you and things are from; parts of the world (continents); at the border
+  slug: weather
+  title_uk: Погода
+  plan_line: 124
+  est_lessons: 1
+  job: talk about the weather and how you feel; name a few plants, animals and places in nature
   inventory_text: null
   phase: A1.5
-  skills_text: 'W (`:523-525`; full address: country, city, street, house/building-section/apartment numbers; form and envelope; `:345-346`, `:352`, `:361`, `:377`)'
-  skills:
-  - W
-  standard_line_refs:
-  - - 523
-    - 525
-  - - 345
-    - 346
-  - - 352
-    - 352
-  - - 361
-    - 361
-  - - 377
-    - 377
+  skills_text: —
+  skills: []
+  standard_line_refs: []
 - position: 35
-  slug: checkpoint-places
-  est_lessons: 2
-  job: 'Self-check: find your way'
+  slug: my-day
+  title_uk: Мій день
+  plan_line: 125
+  est_lessons: 1
+  job: tell your day with times, including work hours and the lunch break
   inventory_text: null
   phase: A1.5
-  skills_text: R
-  skills:
-  - R
+  skills_text: —
+  skills: []
   standard_line_refs: []
 - position: 36
-  slug: food-and-drink
-  est_lessons: 3
-  job: Name food and drink; say what Ukrainians eat
+  slug: free-time
+  title_uk: Вільний час
+  plan_line: 126
+  est_lessons: 1
+  job: talk about hobbies; invite someone
   inventory_text: null
-  phase: A1.6
-  skills_text: R (menu)
-  skills:
-  - R
+  phase: A1.5
+  skills_text: —
+  skills: []
   standard_line_refs: []
 - position: 37
-  slug: i-eat-i-drink
-  est_lessons: 3
-  job: 'Say what you eat and drink: food and beverage choices, ordering language, and transitive direct objects'
+  slug: review-time
+  title_uk: Повторення 5
+  plan_line: 127
+  est_lessons: 1
+  job: agree on a meeting time
   inventory_text: null
-  phase: A1.6
-  skills_text: — (`:610-630`, `:639-650`, `:680`)
+  phase: A1.5
+  skills_text: —
   skills: []
-  standard_line_refs:
-  - - 610
-    - 630
-  - - 639
-    - 650
-  - - 680
-    - 680
+  standard_line_refs: []
 - position: 38
-  slug: at-the-cafe
-  est_lessons: 3
-  job: Order and pay in a café; locative case of place with в, у, на in dining environments (у кафе, в ресторані)
+  slug: where-is-it
+  title_uk: Де?
+  plan_line: 133
+  est_lessons: 1
+  job: say where something is (у, на); hear when у becomes в
   inventory_text: null
   phase: A1.6
-  skills_text: Li, S, R, W (guest/customer exchanges and short notes; extract menu/bill information; `:310-311`, `:379-388`) (`:536-539`, `:272-275`, `:690-692`)
-  skills:
-  - Li
-  - S
-  - R
-  - W
-  standard_line_refs:
-  - - 310
-    - 311
-  - - 379
-    - 388
-  - - 536
-    - 539
-  - - 272
-    - 275
-  - - 690
-    - 692
-- position: 39
-  slug: shopping
-  est_lessons: 3
-  job: Ask prices and buy food, toiletries including шампунь, and stationery; locative of place in shops and markets (у магазині, на базарі)
-  inventory_text: null
-  phase: A1.6
-  skills_text: Li, S, R, W (customer roles; seller in speaking; price tags; `:531-533`; illustrated advertisements, promotions and product-choice instructions; `:261-266`, `:318-321`, `:379-388`, `:447-448`) (`:528-534`, `:690-692`)
-  skills:
-  - Li
-  - S
-  - R
-  - W
-  standard_line_refs:
-  - - 531
-    - 533
-  - - 261
-    - 266
-  - - 318
-    - 321
-  - - 379
-    - 388
-  - - 447
-    - 448
-  - - 528
-    - 534
-  - - 690
-    - 692
-- position: 40
-  slug: people-around-me
-  est_lessons: 3
-  job: 'Talk about people you see and know: accusative animate nouns and personal pronouns (мене, тебе, нас, вас); locative of place in personal settings (на роботі, у парку) and agreeing adjectives; `про` + accusative'
-  inventory_text: null
-  phase: A1.6
-  skills_text: — (`:610-650`, `:656-657`, `:678-688`, `:690-692`)
+  skills_text: —
   skills: []
-  standard_line_refs:
-  - - 610
-    - 650
-  - - 656
-    - 657
-  - - 678
-    - 688
-  - - 690
-    - 692
-- position: 41
-  slug: checkpoint-food-shopping
-  est_lessons: 2
-  job: 'Self-check: order and buy'
+  standard_line_refs: []
+- position: 39
+  slug: my-home
+  title_uk: Мій дім
+  plan_line: 134
+  est_lessons: 1
+  job: describe your home and say where things are in it
   inventory_text: null
   phase: A1.6
-  skills_text: R
-  skills:
-  - R
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+- position: 40
+  slug: my-city
+  title_uk: Моє місто
+  plan_line: 135
+  est_lessons: 1
+  job: name places in town
+  inventory_text: null
+  phase: A1.6
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+- position: 41
+  slug: where-to
+  title_uk: Куди?
+  plan_line: 136
+  est_lessons: 1
+  job: say where you are going
+  inventory_text: null
+  phase: A1.6
+  skills_text: —
+  skills: []
   standard_line_refs: []
 - position: 42
-  slug: hey-friend
-  est_lessons: 2
-  job: 'Address people by name: vocative'
+  slug: around-the-city
+  title_uk: Де чи куди?
+  plan_line: 137
+  est_lessons: 1
+  job: give and follow simple directions
+  inventory_text: null
+  phase: A1.6
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+- position: 43
+  slug: transport
+  title_uk: Транспорт
+  plan_line: 138
+  est_lessons: 1
+  job: take a bus or the metro
+  inventory_text: null
+  phase: A1.6
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+- position: 44
+  slug: where-from
+  title_uk: Звідки?
+  plan_line: 139
+  est_lessons: 1
+  job: say where you and others are from (з, із, зі)
+  inventory_text: null
+  phase: A1.6
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+- position: 45
+  slug: review-places
+  title_uk: Повторення 6
+  plan_line: 140
+  est_lessons: 1
+  job: explain where you live and how you get around
+  inventory_text: null
+  phase: A1.6
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+- position: 46
+  slug: food-and-drink
+  title_uk: Їжа і напої
+  plan_line: 146
+  est_lessons: 1
+  job: name food and drinks; with and without milk
   inventory_text: null
   phase: A1.7
   skills_text: —
   skills: []
   standard_line_refs: []
-- position: 43
-  slug: please-do-this
-  est_lessons: 3
-  job: Ask someone to do something and prohibit an action; all Standard imperative pairs, second person singular and plural
-  inventory_text: null
-  phase: A1.7
-  skills_text: Li, S, R, W (illustrated instructions and prohibitions; copy familiar signs; `:264-266`, `:299`, `:314-315`, `:362-364`) (`:721-725`, `:475`)
-  skills:
-  - Li
-  - S
-  - R
-  - W
-  standard_line_refs:
-  - - 264
-    - 266
-  - - 299
-    - 299
-  - - 314
-    - 315
-  - - 362
-    - 364
-  - - 721
-    - 725
-  - - 475
-    - 475
-- position: 44
-  slug: linking-ideas
-  est_lessons: 2
-  job: 'Join ideas: і, а, але, бо, тому що'
-  inventory_text: null
-  phase: A1.7
-  skills_text: W
-  skills:
-  - W
-  standard_line_refs: []
-- position: 45
-  slug: when-and-where
-  est_lessons: 4
-  job: 'Build first complex sentences with що, де, коли — talking about your home: housing, rooms, furniture, what is where'
-  inventory_text: null
-  phase: A1.7
-  skills_text: R, W (read an illustrated short description for gist, topic and details; describe your room; `:294-311`, `:358-360`, `:489-493`)
-  skills:
-  - R
-  - W
-  standard_line_refs:
-  - - 294
-    - 311
-  - - 358
-    - 360
-  - - 489
-    - 493
-- position: 46
-  slug: holidays
-  est_lessons: 3
-  job: Greet people on holidays; state and religious holidays, birthdays, weddings and gifts
-  inventory_text: null
-  phase: A1.7
-  skills_text: Li, S, R, W (read postcards, SMS and email; write or copy greetings, wishes, thanks and a greeting from a place; `:300`, `:323`, `:348-351`, `:553-556`)
-  skills:
-  - Li
-  - S
-  - R
-  - W
-  standard_line_refs:
-  - - 300
-    - 300
-  - - 323
-    - 323
-  - - 348
-    - 351
-  - - 553
-    - 556
 - position: 47
-  slug: checkpoint-communication
-  est_lessons: 2
-  job: 'Self-check: address, ask, connect'
+  slug: i-eat-i-drink
+  title_uk: Я їм, я п'ю
+  plan_line: 147
+  est_lessons: 1
+  job: say what you eat and drink
   inventory_text: null
   phase: A1.7
-  skills_text: R, W
-  skills:
-  - R
-  - W
+  skills_text: —
+  skills: []
   standard_line_refs: []
 - position: 48
-  slug: what-happened
-  est_lessons: 4
-  job: Say what happened using past forms, including reflexive verbs and бути
+  slug: at-the-cafe
+  title_uk: У кафе
+  plan_line: 148
+  est_lessons: 1
+  job: order in a café; ask for a spoon, fork or glass
   inventory_text: null
-  phase: A1.8
-  skills_text: — (`:713-714`)
+  phase: A1.7
+  skills_text: —
   skills: []
-  standard_line_refs:
-  - - 713
-    - 714
+  standard_line_refs: []
 - position: 49
-  slug: yesterday
-  est_lessons: 3
-  job: Tell yesterday as a connected story
+  slug: shopping
+  title_uk: Покупки
+  plan_line: 149
+  est_lessons: 1
+  job: buy food in a shop or at a market; prices, weights and amounts
   inventory_text: null
-  phase: A1.8
-  skills_text: W
-  skills:
-  - W
+  phase: A1.7
+  skills_text: —
+  skills: []
   standard_line_refs: []
 - position: 50
-  slug: what-will-happen
-  est_lessons: 3
-  job: Say what will happen using all future forms of бути and the compound imperfective future
+  slug: people-around-me
+  title_uk: Кого ти бачиш?
+  plan_line: 150
+  est_lessons: 1
+  job: talk about people you see and know
   inventory_text: null
-  phase: A1.8
-  skills_text: — (`:710-711`, `:715-717`)
+  phase: A1.7
+  skills_text: —
   skills: []
-  standard_line_refs:
-  - - 710
-    - 711
-  - - 715
-    - 717
+  standard_line_refs: []
 - position: 51
-  slug: my-plans
-  est_lessons: 3
-  job: Make plans and arrange to meet using selected perfective futures зможу, скажете, прочитають; recycle at 52
+  slug: review-food-and-shopping
+  title_uk: Повторення 7
+  plan_line: 151
+  est_lessons: 1
+  job: shop and order without help
   inventory_text: null
-  phase: A1.8
-  skills_text: W (SMS) (`:718-719`)
-  skills:
-  - W
-  standard_line_refs:
-  - - 718
-    - 719
+  phase: A1.7
+  skills_text: —
+  skills: []
+  standard_line_refs: []
 - position: 52
-  slug: my-story
-  est_lessons: 3
-  job: Tell your life in three tenses and complete a personal profile, including gender, date/place of birth and education
+  slug: hey-friend
+  title_uk: Звертання
+  plan_line: 157
+  est_lessons: 1
+  job: call people by name, politely or as friends
   inventory_text: null
   phase: A1.8
-  skills_text: R, W, S (read and complete a personal-data form, write and tell a short biography, retell a simple text; `:322`, `:352-353`, `:405-406`, `:422-436`) (`:343-347`, `:370-377`, `:482-485`)
-  skills:
-  - R
-  - W
-  - S
-  standard_line_refs:
-  - - 322
-    - 322
-  - - 352
-    - 353
-  - - 405
-    - 406
-  - - 422
-    - 436
-  - - 343
-    - 347
-  - - 370
-    - 377
-  - - 482
-    - 485
+  skills_text: —
+  skills: []
+  standard_line_refs: []
 - position: 53
-  slug: health
-  est_lessons: 3
-  job: Say what hurts, including injury and high temperature; at the pharmacy and doctor
+  slug: please-do-this
+  title_uk: Прохання
+  plan_line: 158
+  est_lessons: 1
+  job: ask someone to do something or not to do it; read signs such as «Не курити!»
   inventory_text: null
   phase: A1.8
-  skills_text: Li, S, R, W (patient exchanges, signs and short personal-data notes; `:287`, `:335`, `:387`, `:449`, `:541-545`)
-  skills:
-  - Li
-  - S
-  - R
-  - W
-  standard_line_refs:
-  - - 287
-    - 287
-  - - 335
-    - 335
-  - - 387
-    - 387
-  - - 449
-    - 449
-  - - 541
-    - 545
+  skills_text: —
+  skills: []
+  standard_line_refs: []
 - position: 54
-  slug: emergencies
-  est_lessons: 2
-  job: Get help in an emergency
+  slug: linking-ideas
+  title_uk: Бо і тому що
+  plan_line: 159
+  est_lessons: 1
+  job: join ideas (і/й, а, але) and give reasons
   inventory_text: null
   phase: A1.8
-  skills_text: Li, S, R, W (help requests and important written phrases; `:272-275`, `:368-369`)
-  skills:
-  - Li
-  - S
-  - R
-  - W
-  standard_line_refs:
-  - - 272
-    - 275
-  - - 368
-    - 369
+  skills_text: —
+  skills: []
+  standard_line_refs: []
 - position: 55
-  slug: a1-finale
-  est_lessons: 3
-  job: 'Spend one full day in a Ukrainian city: integrated reuse of all taught Standard A1 intentions, themes and speech skills; no new language'
+  slug: at-the-shop
+  title_uk: У магазині
+  plan_line: 160
+  est_lessons: 1
+  job: ask for everyday things in a shop, understand the price and pay
   inventory_text: null
   phase: A1.8
-  skills_text: all (Standard section 1 verification using taught inventory; source section 11) (`:228-451`, `:453-556`)
-  skills:
-  - W
-  - Li
-  - R
-  - S
-  standard_line_refs:
-  - - 228
-    - 451
-  - - 453
-    - 556
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+- position: 56
+  slug: holidays
+  title_uk: Свята
+  plan_line: 161
+  est_lessons: 1
+  job: wish people a happy holiday
+  inventory_text: null
+  phase: A1.8
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+- position: 57
+  slug: review-talking-to-people
+  title_uk: Повторення 8
+  plan_line: 162
+  est_lessons: 1
+  job: write a short message to a friend
+  inventory_text: null
+  phase: A1.8
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+- position: 58
+  slug: what-happened
+  title_uk: Що ти робив?
+  plan_line: 168
+  est_lessons: 1
+  job: use the past tense
+  inventory_text: null
+  phase: A1.9
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+- position: 59
+  slug: yesterday
+  title_uk: Учора
+  plan_line: 169
+  est_lessons: 1
+  job: tell what you did yesterday
+  inventory_text: null
+  phase: A1.9
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+- position: 60
+  slug: what-will-happen
+  title_uk: Що ти будеш робити?
+  plan_line: 170
+  est_lessons: 1
+  job: use the future tense
+  inventory_text: null
+  phase: A1.9
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+- position: 61
+  slug: my-plans
+  title_uk: Мої плани
+  plan_line: 171
+  est_lessons: 1
+  job: make plans and invite; say what you dream about (мрію про…)
+  inventory_text: null
+  phase: A1.9
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+- position: 62
+  slug: my-story
+  title_uk: Моя історія
+  plan_line: 172
+  est_lessons: 1
+  job: tell a short life story
+  inventory_text: null
+  phase: A1.9
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+- position: 63
+  slug: health
+  title_uk: Здоров'я
+  plan_line: 173
+  est_lessons: 1
+  job: name parts of the body and say what hurts; at the pharmacy
+  inventory_text: null
+  phase: A1.9
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+- position: 64
+  slug: emergencies
+  title_uk: Допоможіть!
+  plan_line: 174
+  est_lessons: 1
+  job: ask for help and give the location in a simulated emergency
+  inventory_text: null
+  phase: A1.9
+  skills_text: —
+  skills: []
+  standard_line_refs: []
+- position: 65
+  slug: a1-finale
+  title_uk: Фінал A1
+  plan_line: 175
+  est_lessons: 1
+  job: complete the seven city-day tasks listed above
+  inventory_text: null
+  phase: A1.9
+  skills_text: —
+  skills: []
+  standard_line_refs: []

@@ -847,6 +847,105 @@ def test_real_position2_letters_through_load_arc(tmp_path: Path) -> None:
     assert any(o.code == codes.ARC_HAS_NO_STRUCTURED_GRAMMAR_OR_VOCABULARY for o in report.not_checked)
 
 
+def test_plan_v4_trial_positions_and_prior_history_validated_defect_class(tmp_path: Path) -> None:
+    """Defect class: plan validator rejecting Plan 4.1 trial positions (L1 opener, L12 my-family) or failing closed on non-trial gaps (AC-03)."""
+    _skip_if_arc_absent()
+    from scripts.curriculum.arc.generate_arc import A1_PLAN_V4_DOC_REL, render_arc_yaml
+    from scripts.curriculum.arc.loader import load_arc
+
+    plan_v4_doc = REPO_ROOT / A1_PLAN_V4_DOC_REL
+    real_arc = load_arc("a1")
+    l1_letters = list(real_arc[0].letters or [])
+    assert real_arc[0].slug == "sounds-letters-and-hello"
+    assert len(l1_letters) == 12
+    assert real_arc[11].slug == "my-family"
+    assert real_arc[11].letters is None
+
+    # 1. Opener at Plan 4.1 position 1 with the exact 12 blending letters passes Rule 5 + Rule 4.
+    opener_root = tmp_path / "opener"
+    opener_paths = write_level(
+        opener_root,
+        plans=[
+            make_plan(
+                "sounds-letters-and-hello",
+                1,
+                [
+                    teach_lesson(1, "lesson-one", letters=l1_letters),
+                    recap_lesson(2),
+                ],
+                title="Перші літери: " + ", ".join(l1_letters),
+            )
+        ],
+        arc=None,
+    )
+    opener_plan_dir = opener_paths["sounds-letters-and-hello"].parent
+    opener_plan_dir.joinpath("_arc.yaml").write_text(
+        render_arc_yaml(plan_v4_doc.read_bytes(), A1_PLAN_V4_DOC_REL), encoding="utf-8"
+    )
+    dst_plan = opener_root / A1_PLAN_V4_DOC_REL
+    dst_plan.parent.mkdir(parents=True, exist_ok=True)
+    dst_plan.write_bytes(plan_v4_doc.read_bytes())
+    opener_report = validate_plan(LEVEL, "sounds-letters-and-hello", plan_path=opener_paths["sounds-letters-and-hello"])
+    assert opener_report.ok, opener_report.render_text()
+
+    # 2. Family trial at Plan 4.1 position 12 (no prior plan files on disk) passes Rule 4 + Rule 5
+    # via the L1–11 arc histories without needing --allow-missing-prior.
+    family_root = tmp_path / "family"
+    family_paths = write_level(
+        family_root,
+        plans=[
+            make_plan(
+                "my-family",
+                12,
+                [
+                    teach_lesson(1, "family-lesson", letters=()),
+                    recap_lesson(2),
+                ],
+                title="Моя сім'я",
+            )
+        ],
+        arc=None,
+    )
+    family_plan_dir = family_paths["my-family"].parent
+    family_plan_dir.joinpath("_arc.yaml").write_text(
+        render_arc_yaml(plan_v4_doc.read_bytes(), A1_PLAN_V4_DOC_REL), encoding="utf-8"
+    )
+    family_doc = family_root / A1_PLAN_V4_DOC_REL
+    family_doc.parent.mkdir(parents=True, exist_ok=True)
+    family_doc.write_bytes(plan_v4_doc.read_bytes())
+    family_report = validate_plan(LEVEL, "my-family", plan_path=family_paths["my-family"])
+    assert family_report.ok, family_report.render_text()
+    assert not any(o.code == codes.PRIOR_PLANS_MISSING for o in family_report.failures)
+
+    # 3. A lesson beyond L14 (e.g. position 20) with no prior plans still fails closed with PRIOR_PLANS_MISSING.
+    later_root = tmp_path / "later"
+    later_slug = real_arc[19].slug
+    later_paths = write_level(
+        later_root,
+        plans=[
+            make_plan(
+                later_slug,
+                20,
+                [
+                    teach_lesson(1, "later-lesson", letters=()),
+                    recap_lesson(2),
+                ],
+                title="Цей і той",
+            )
+        ],
+        arc=None,
+    )
+    later_plan_dir = later_paths[later_slug].parent
+    later_plan_dir.joinpath("_arc.yaml").write_text(
+        render_arc_yaml(plan_v4_doc.read_bytes(), A1_PLAN_V4_DOC_REL), encoding="utf-8"
+    )
+    later_doc = later_root / A1_PLAN_V4_DOC_REL
+    later_doc.parent.mkdir(parents=True, exist_ok=True)
+    later_doc.write_bytes(plan_v4_doc.read_bytes())
+    later_report = validate_plan(LEVEL, later_slug, plan_path=later_paths[later_slug])
+    assert any(o.code == codes.PRIOR_PLANS_MISSING for o in later_report.failures)
+
+
 # --- scope sidecar behavior ---------------------------------------------------
 
 
