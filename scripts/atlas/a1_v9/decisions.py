@@ -205,7 +205,7 @@ def _is_independent(picked_by: dict[str, str], approved_by: dict[str, str]) -> b
     return p_family != a_family
 
 
-def _load_pilot_homonyms(root: Path | None) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+def load_pilot_homonyms(root: Path | None) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
     base = root or ROOT
     pilot_path = base / PILOT
     if not pilot_path.exists():
@@ -221,60 +221,139 @@ def _load_pilot_homonyms(root: Path | None) -> tuple[dict[str, dict[str, Any]], 
     return homonym_decisions, a1_homonyms
 
 
+def _parse_int(value: Any) -> int | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str) and value.strip().isdigit():
+        return int(value.strip())
+    return None
+
+
+def _normalize_binding_input(raw: Any) -> tuple[dict[str, Any] | None, str | None]:
+    """Parse one `binding` object from a pick or review row into a normalized shape."""
+    if raw is None:
+        return None, None
+    if not isinstance(raw, dict):
+        return None, "binding_malformed"
+    entry_val = raw.get("entry")
+    entry: int | None = None
+    if entry_val is not None:
+        entry = _parse_int(entry_val)
+        if entry is None:
+            return None, "binding_malformed"
+
+    raw_ulif = raw.get("ulif")
+    ulif: list[dict[str, Any]] = []
+    if raw_ulif is not None:
+        if not isinstance(raw_ulif, list):
+            return None, "binding_malformed"
+        for item in raw_ulif:
+            if not isinstance(item, dict):
+                return None, "binding_malformed"
+            uid = _parse_int(item.get("ulif_entry_id"))
+            if uid is None:
+                return None, "binding_malformed"
+            u_entry: dict[str, Any] = {
+                "ulif_entry_id": uid,
+                "sense_gloss": str(item.get("sense_gloss") or ""),
+            }
+            if item.get("headword"):
+                u_entry["headword"] = str(item["headword"])
+            if item.get("sha256"):
+                u_entry["sha256"] = str(item["sha256"])
+            ulif.append(u_entry)
+
+    raw_dict = raw.get("dictionary")
+    raw_part = raw.get("partition")
+    dictionary: dict[str, Any] | None = None
+    partition: str | None = None
+    if raw_dict is not None:
+        if not isinstance(raw_dict, dict):
+            return None, "binding_malformed"
+        table = str(raw_dict.get("table") or "").strip()
+        dict_id = _parse_int(raw_dict.get("id"))
+        part_str = str(raw_dict.get("partition") or raw_part or "").strip()
+        if not (table and dict_id is not None and part_str):
+            return None, "binding_malformed"
+        dictionary = {"table": table, "id": dict_id, "partition": part_str}
+        if raw_dict.get("sha256"):
+            dictionary["sha256"] = str(raw_dict["sha256"])
+        partition = part_str
+    elif raw_part is not None:
+        if not isinstance(raw_part, str):
+            return None, "binding_malformed"
+        partition = raw_part.strip() or None
+
+    if entry is None and not ulif and partition is None:
+        return None, "binding_malformed"
+
+    out: dict[str, Any] = {"entry": entry, "ulif": ulif, "dictionary": dictionary, "partition": partition}
+    if raw.get("homonym_key"):
+        out["homonym_key"] = str(raw["homonym_key"]).strip()
+    return out, None
+
+
+def _bindings_agree(pick_b: dict[str, Any], rev_b: dict[str, Any]) -> bool:
+    """True when picker and reviewer name the same VESUM entry, ULIF id set, and dictionary partition."""
+    if pick_b["entry"] != rev_b["entry"]:
+        return False
+    if {u["ulif_entry_id"] for u in pick_b["ulif"]} != {u["ulif_entry_id"] for u in rev_b["ulif"]}:
+        return False
+    if pick_b["partition"] != rev_b["partition"]:
+        return False
+    p_dict, r_dict = pick_b["dictionary"], rev_b["dictionary"]
+    return not (
+        p_dict is not None
+        and r_dict is not None
+        and (p_dict["table"] != r_dict["table"] or p_dict["id"] != r_dict["id"])
+    )
+
+
+def _resolve_decisions_dir(
+    decisions_dir: Path | None,
+    out_path: Path,
+    picks_path: Path,
+    review_path: Path,
+    root: Path | None,
+) -> Path | None:
+    if decisions_dir is not None:
+        return decisions_dir
+    out_parent = out_path.parent
+    if out_parent.is_dir():
+        out_res = out_parent.resolve()
+        if out_res not in {picks_path.parent.resolve(), review_path.parent.resolve()}:
+            return out_parent
+    if root is not None:
+        candidate = root / DECISIONS_DIR
+        if candidate.is_dir():
+            return candidate
+    return None
+
+
 def _read_store_sense(
     readers: Any,
     word_row: dict[str, Any],
     entry: int,
     sense_id: str,
     *,
-    homonym: dict[str, Any] | None = None,
+    resolved_binding: dict[str, Any] | None = None,
+    a1_homonyms: dict[str, dict[str, Any]] | None = None,
     homonym_decisions: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[dict[str, Any] | None, str | None]:
-    """Re-read one sense directly from the dictionary store for `(word_row, entry, sense_id)`."""
-    if not all(hasattr(readers, attr) for attr in ("sum20_official", "sum20_mirror", "vts")):
-        return None, None
-    from . import compiler
-    from .paradigm import StressContext, verb_aspect
+    """Re-read one sense directly from the dictionary store using the same resolution path as `build`."""
+    from . import build as build_mod
 
-    lemma = str(word_row["word"])
-    forms = readers.entry_forms(entry) if hasattr(readers, "entry_forms") else []
-    cite: dict[str, Any] | None = None
-    if forms:
-        try:
-            cite = compiler.citation(forms, lemma)
-        except Refusal:
-            cite = None
-    teaching = compiler.teaching_pos(cite["tags"]) if cite is not None else str(word_row.get("pos") or "noun")
-    head_readings: list[str] = []
-    binding: dict[str, Any] | None = None
-    if cite is not None and hasattr(readers, "ulif_entries") and hasattr(readers, "stress"):
-        aspect = verb_aspect(cite["tags"]) if teaching == "verb" else None
-        word_id = word_row.get("word_id")
-        decision = (homonym_decisions or {}).get(word_id) if word_id else None
-        try:
-            if homonym is not None:
-                binding = compiler.decided_ulif_binding(
-                    readers, lemma, teaching, homonym["ulif"], homonym["decided_by"]
-                )
-            else:
-                binding = compiler.ulif_binding(readers, lemma, teaching, aspect, decision, cite["tags"])
-            stress = StressContext(readers, lemma, binding)
-            headword_stress = stress.helper(lemma, cite["tags"])
-            head_readings = [r["reading"].lower() for r in headword_stress["readings"]]
-        except Refusal:
-            binding = None
-            head_readings = []
-
-    if homonym is not None and binding is not None:
-        try:
-            block, _ = compiler.decided_dictionary_block(
-                readers, lemma, {**homonym["dictionary"], "vesum_entry_id": entry}, binding
-            )
-        except Refusal:
-            return None, teaching
-    else:
-        block = compiler.dictionary_block(readers, lemma, teaching, head_readings)
-    if block.get("state") != "bound":
+    block, teaching = build_mod.resolve_bound_sense_block(
+        readers,
+        word_row,
+        entry,
+        resolved_binding=resolved_binding,
+        a1_homonyms=a1_homonyms,
+        homonym_decisions=homonym_decisions,
+    )
+    if block is None or block.get("state") != "bound":
         return None, teaching
     sense = next((s for s in block.get("senses") or [] if s.get("sense_id") == sense_id), None)
     return sense, teaching
@@ -283,11 +362,13 @@ def _read_store_sense(
 def _word_index(
     words_doc: dict[str, Any],
 ) -> tuple[
+    dict[str, dict[str, Any]],
     dict[tuple[int, str], dict[str, Any]],
     dict[int, list[dict[str, Any]]],
     dict[str, list[dict[str, Any]]],
     set[str],
 ]:
+    by_card_id: dict[str, dict[str, Any]] = {}
     by_entry_word: dict[tuple[int, str], dict[str, Any]] = {}
     by_entry: dict[int, list[dict[str, Any]]] = {}
     by_word: dict[str, list[dict[str, Any]]] = {}
@@ -295,7 +376,9 @@ def _word_index(
     for row in words_doc.get("rows") or []:
         cid = row.get("card_id")
         if cid:
-            used_card_ids.add(str(cid))
+            cid_s = str(cid)
+            used_card_ids.add(cid_s)
+            by_card_id[cid_s] = row
         norm = normalize_key(row["word"])
         by_word.setdefault(norm, []).append(row)
         entry = row.get("entry")
@@ -304,7 +387,7 @@ def _word_index(
         eid = int(entry)
         by_entry_word[(eid, norm)] = row
         by_entry.setdefault(eid, []).append(row)
-    return by_entry_word, by_entry, by_word, used_card_ids
+    return by_card_id, by_entry_word, by_entry, by_word, used_card_ids
 
 
 def _deterministic_card_id(entry: int, word: str, reserved: set[str]) -> str:
@@ -329,6 +412,7 @@ def _resolve_word_row(
     by_word: dict[str, list[dict[str, Any]]],
     reserved: set[str],
     readers: Any = None,
+    existing_bindings: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any] | None:
     norm = normalize_key(word)
     direct = by_entry_word.get((entry, norm))
@@ -337,9 +421,14 @@ def _resolve_word_row(
     matches = by_entry.get(entry, [])
     if len(matches) == 1:
         return matches[0]
+    word_rows = by_word.get(norm, [])
+    if existing_bindings:
+        for row in word_rows:
+            bound = existing_bindings.get(row["card_id"])
+            if bound is not None and _parse_int(bound.get("entry")) == entry:
+                return row
     # A pick naming an explicit VESUM entry for a word marked `several_dictionary_entries`
     # (e.g. `коли` 170386 adv and 170387 conj) gets its own deterministic card for that entry.
-    word_rows = by_word.get(norm, [])
     ambig = next((r for r in word_rows if r.get("entry") is None), None)
     if ambig is None:
         return None
@@ -367,14 +456,15 @@ def decide(
     picked_by_override: dict[str, str] | None = None,
     approved_by_override: dict[str, str] | None = None,
     picks_sha256: str | None = None,
+    decisions_dir: Path | None = None,
     root: Path | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Turn a picks file and a review file into a verified `a1-v9-decisions.v1` file.
 
     Requires CLI attestation (`picked_by_override['model']`, `approved_by_override['model']`,
     and `picks_sha256`) before reading any answer file. Returns `(decision_doc, skipped_reports)`.
-    Any row or example failing a check is recorded in `skipped_reports` and omitted; it never
-    stops processing the rest.
+    Any row, binding, or example failing a check is recorded in `skipped_reports` and omitted;
+    it never stops processing the rest.
     """
     from . import build as build_mod
 
@@ -396,46 +486,94 @@ def decide(
     review_rows = _extract_rows(review_doc, ("rows", "reviews", "items"))
     doc_picked_declared = _actor_from_doc(picks_doc, "picked_by")
     doc_approved_declared = _actor_from_doc(review_doc, "approved_by")
-    homonym_decisions, a1_homonyms = _load_pilot_homonyms(root)
+    homonym_decisions, a1_homonyms = load_pilot_homonyms(root)
+    resolved_d_dir = _resolve_decisions_dir(decisions_dir, out_path, picks_path, review_path, root)
+    existing_bindings = load_bindings(resolved_d_dir, exclude=out_path) if resolved_d_dir is not None else {}
 
+    reviews_by_card_id: dict[str, dict[str, Any]] = {}
     reviews_by_entry: dict[int, dict[str, Any]] = {}
     for rrow in review_rows:
-        if rrow.get("entry") is not None:
-            reviews_by_entry[int(rrow["entry"])] = rrow
+        rcid = str(rrow.get("card_id") or "").strip()
+        if rcid:
+            reviews_by_card_id[rcid] = rrow
+        rentry = _parse_int(rrow.get("entry"))
+        if rentry is None and isinstance(rrow.get("binding"), dict):
+            rentry = _parse_int(rrow["binding"].get("entry"))
+        if rentry is not None:
+            reviews_by_entry[rentry] = rrow
 
-    by_entry_word, by_entry, by_word, reserved_ids = _word_index(words_doc)
+    by_card_id, by_entry_word, by_entry, by_word, reserved_ids = _word_index(words_doc)
+    cli_binding_deciders = [
+        {"model": cli_picked_model, "family": MODEL_FAMILIES[cli_picked_model], "task": cli_picked_task},
+        {"model": cli_approved_model, "family": MODEL_FAMILIES[cli_approved_model], "task": cli_approved_task},
+    ]
     cards: dict[str, dict[str, Any]] = {}
+    bindings: dict[str, dict[str, Any]] = {}
     skipped: list[dict[str, Any]] = []
 
     for pick in picks_rows:
+        pick_card_id = str(pick.get("card_id") or "").strip()
+        raw_pick_binding = pick.get("binding")
         entry_raw = pick.get("entry")
+        if entry_raw is None and isinstance(raw_pick_binding, dict):
+            entry_raw = raw_pick_binding.get("entry")
         word = str(pick.get("word") or "").strip()
-        if entry_raw is None or not word:
-            skipped.append({"entry": entry_raw, "word": word, "reason": "missing_entry_or_word"})
-            continue
-        entry = int(entry_raw)
+
         if pick.get("doubt"):
-            skipped.append({"entry": entry, "word": word, "reason": "pick_doubt"})
+            skipped.append({"card_id": pick_card_id or None, "entry": entry_raw, "word": word, "reason": "pick_doubt"})
             continue
-        review = reviews_by_entry.get(entry)
-        if review is None:
-            skipped.append({"entry": entry, "word": word, "reason": "review_missing"})
-            continue
-        if review.get("sense") != "approve":
-            skipped.append(
-                {
-                    "entry": entry,
-                    "word": word,
-                    "reason": f"sense_not_approved:{review.get('sense') or 'missing'}",
-                }
+
+        word_row: dict[str, Any] | None = None
+        if pick_card_id:
+            word_row = by_card_id.get(pick_card_id)
+            if word_row is None:
+                skipped.append(
+                    {"card_id": pick_card_id, "entry": entry_raw, "word": word, "reason": "unknown_word_entry"}
+                )
+                continue
+            if not word:
+                word = str(word_row["word"])
+            if entry_raw is None and word_row.get("entry") is not None:
+                entry_raw = word_row["entry"]
+        else:
+            parsed_entry = _parse_int(entry_raw)
+            if parsed_entry is None or not word:
+                skipped.append({"entry": entry_raw, "word": word, "reason": "missing_entry_or_word"})
+                continue
+            word_row = _resolve_word_row(
+                parsed_entry,
+                word,
+                by_entry_word,
+                by_entry,
+                by_word,
+                reserved_ids,
+                readers,
+                existing_bindings={**existing_bindings, **bindings},
             )
+            if word_row is None:
+                skipped.append({"entry": parsed_entry, "word": word, "reason": "unknown_word_entry"})
+                continue
+
+        card_id = word_row["card_id"]
+        word_key = word_row.get("word_id") or card_id
+        entry = _parse_int(entry_raw)
+
+        review = reviews_by_card_id.get(pick_card_id) if pick_card_id else None
+        if review is None:
+            review = reviews_by_card_id.get(card_id)
+        if review is None and entry is not None:
+            review = reviews_by_entry.get(entry)
+        if review is None:
+            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "review_missing"})
             continue
 
         picked_by, p_err = _resolve_row_actor(
             pick.get("picked_by"), doc_picked_declared, cli_picked_model, cli_picked_task, "picker_model_mismatch"
         )
         if p_err or picked_by is None:
-            skipped.append({"entry": entry, "word": word, "reason": p_err or "picker_model_mismatch"})
+            skipped.append(
+                {"card_id": card_id, "entry": entry, "word": word, "reason": p_err or "picker_model_mismatch"}
+            )
             continue
         approved_by, a_err = _resolve_row_actor(
             review.get("approved_by"),
@@ -445,44 +583,145 @@ def decide(
             "reviewer_model_mismatch",
         )
         if a_err or approved_by is None:
-            skipped.append({"entry": entry, "word": word, "reason": a_err or "reviewer_model_mismatch"})
+            skipped.append(
+                {"card_id": card_id, "entry": entry, "word": word, "reason": a_err or "reviewer_model_mismatch"}
+            )
             continue
-        if not _is_independent(picked_by, approved_by):
-            skipped.append({"entry": entry, "word": word, "reason": "review_not_independent"})
-            continue
+
+        raw_rev_binding = review.get("binding")
+        has_pick_binding = raw_pick_binding is not None
+        has_rev_binding = raw_rev_binding is not None
+        resolved_binding: dict[str, Any] | None = None
+        if has_pick_binding or has_rev_binding:
+            if not (has_pick_binding and has_rev_binding):
+                reason = "binding_review_missing" if has_pick_binding else "binding_mismatch"
+                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": reason})
+                continue
+            pick_b, pb_err = _normalize_binding_input(raw_pick_binding)
+            rev_b, rb_err = _normalize_binding_input(raw_rev_binding)
+            if pb_err or rb_err or pick_b is None or rev_b is None:
+                skipped.append(
+                    {
+                        "card_id": card_id,
+                        "entry": entry,
+                        "word": word,
+                        "reason": pb_err or rb_err or "binding_malformed",
+                    }
+                )
+                continue
+            pick_top_entry = _parse_int(pick.get("entry"))
+            if pick_top_entry is not None and pick_b["entry"] is not None and pick_top_entry != pick_b["entry"]:
+                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "binding_entry_mismatch"})
+                continue
+            if not _bindings_agree(pick_b, rev_b):
+                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "binding_mismatch"})
+                continue
+            if review.get("doubt"):
+                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "review_doubt"})
+                continue
+            candidate_binding: dict[str, Any] = {
+                "entry": pick_b["entry"],
+                "ulif": pick_b["ulif"],
+                "partition": pick_b["partition"],
+                "decided_by": cli_binding_deciders,
+            }
+            dict_spec = pick_b["dictionary"] or rev_b["dictionary"]
+            if dict_spec is not None:
+                candidate_binding["dictionary"] = dict_spec
+            if pick_b.get("homonym_key"):
+                candidate_binding["homonym_key"] = pick_b["homonym_key"]
+            resolved_binding, bind_err = build_mod._resolve_verified_binding(
+                candidate_binding, card_id, word_key, word_row["word"], word_row.get("entry"), readers
+            )
+            if bind_err is not None or resolved_binding is None:
+                skipped.append(
+                    {"card_id": card_id, "entry": entry, "word": word, "reason": bind_err or "binding_invalid"}
+                )
+                continue
+            binding_record: dict[str, Any] = {
+                "entry": resolved_binding["bound_entry"],
+                "ulif": resolved_binding["verified_ulif"],
+                "partition": resolved_binding["partition"],
+                "decided_by": cli_binding_deciders,
+            }
+            if resolved_binding["homonym"] is not None:
+                binding_record["dictionary"] = resolved_binding["homonym"]["dictionary"]
+            if resolved_binding.get("vesum_entry_sha256"):
+                binding_record["vesum_entry_sha256"] = resolved_binding["vesum_entry_sha256"]
+            if candidate_binding.get("homonym_key"):
+                binding_record["homonym_key"] = candidate_binding["homonym_key"]
+            if card_id in bindings and bindings[card_id] != binding_record:
+                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "binding_duplicate_card"})
+                continue
+            bindings[card_id] = binding_record
+            if resolved_binding["effective_entry"] is not None:
+                entry = int(resolved_binding["effective_entry"])
+        else:
+            existing_b = bindings.get(card_id) or existing_bindings.get(card_id)
+            if existing_b is not None:
+                resolved_binding, bind_err = build_mod._resolve_verified_binding(
+                    existing_b, card_id, word_key, word_row["word"], word_row.get("entry"), readers
+                )
+                if bind_err is not None or resolved_binding is None:
+                    skipped.append(
+                        {"card_id": card_id, "entry": entry, "word": word, "reason": bind_err or "binding_invalid"}
+                    )
+                    continue
+                if entry is None and resolved_binding["effective_entry"] is not None:
+                    entry = int(resolved_binding["effective_entry"])
 
         sense_id = str(pick.get("sense_id") or "").strip()
         def_sha = str(pick.get("definition_sha256") or "").strip()
+        raw_examples = pick.get("examples") or []
+        if has_pick_binding and not sense_id and not def_sha and not raw_examples:
+            continue
+
+        if review.get("sense") != "approve":
+            skipped.append(
+                {
+                    "card_id": card_id,
+                    "entry": entry,
+                    "word": word,
+                    "reason": f"sense_not_approved:{review.get('sense') or 'missing'}",
+                }
+            )
+            continue
+        if not _is_independent(picked_by, approved_by):
+            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "review_not_independent"})
+            continue
+
         if not sense_id or not SHA256_RE.fullmatch(def_sha):
-            skipped.append({"entry": entry, "word": word, "reason": "missing_sense_or_digest"})
+            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "missing_sense_or_digest"})
+            continue
+        if entry is None:
+            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "missing_entry_or_word"})
             continue
 
         review_sense_id = str(review.get("sense_id") or "").strip()
         if review_sense_id and review_sense_id != sense_id:
-            skipped.append({"entry": entry, "word": word, "reason": "review_sense_mismatch"})
+            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "review_sense_mismatch"})
             continue
         review_def_sha = str(review.get("definition_sha256") or "").strip()
         if review_def_sha and review_def_sha != def_sha:
-            skipped.append({"entry": entry, "word": word, "reason": "review_definition_digest_mismatch"})
+            skipped.append(
+                {"card_id": card_id, "entry": entry, "word": word, "reason": "review_definition_digest_mismatch"}
+            )
             continue
 
-        word_row = _resolve_word_row(entry, word, by_entry_word, by_entry, by_word, reserved_ids, readers)
-        if word_row is None:
-            skipped.append({"entry": entry, "word": word, "reason": "unknown_word_entry"})
-            continue
-        card_id = word_row["card_id"]
-
-        word_id = word_row.get("word_id")
-        homonym = a1_homonyms.get(word_id) if word_id else None
-        h_decisions = homonym_decisions if (homonym is None and word_id in homonym_decisions) else None
         store_sense, store_pos = _read_store_sense(
-            readers, word_row, entry, sense_id, homonym=homonym, homonym_decisions=h_decisions
+            readers,
+            word_row,
+            entry,
+            sense_id,
+            resolved_binding=resolved_binding,
+            a1_homonyms=a1_homonyms,
+            homonym_decisions=homonym_decisions,
         )
         if store_sense is None or not store_sense.get("definition"):
-            skipped.append({"entry": entry, "word": word, "reason": "store_sense_missing"})
+            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "store_sense_missing"})
             continue
         if text_sha256(store_sense["definition"]) != def_sha:
-            skipped.append({"entry": entry, "word": word, "reason": "definition_digest_mismatch"})
+            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "definition_digest_mismatch"})
             continue
 
         cross_reference: dict[str, Any] | None = None
@@ -605,6 +844,7 @@ def decide(
         "picks_sha256": actual_picks_sha,
         "review_sha256": hashlib.sha256(review_bytes).hexdigest(),
         "cards": dict(sorted(cards.items())),
+        "bindings": dict(sorted(bindings.items())),
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
@@ -636,12 +876,15 @@ def load_decisions(decisions_dir: Path) -> tuple[dict[str, dict[str, Any]], list
     return loaded, files
 
 
-def load_bindings(decisions_dir: Path) -> dict[str, dict[str, Any]]:
+def load_bindings(decisions_dir: Path, *, exclude: Path | None = None) -> dict[str, dict[str, Any]]:
     """Read optional top-level `bindings` maps from `decisions_dir/*.json`."""
     if not decisions_dir.is_dir():
         return {}
+    excluded = exclude.resolve() if exclude is not None else None
     loaded: dict[str, dict[str, Any]] = {}
     for path in sorted(decisions_dir.glob("*.json")):
+        if excluded is not None and path.resolve() == excluded:
+            continue
         raw = path.read_bytes()
         file_sha = hashlib.sha256(raw).hexdigest()
         doc = json.loads(raw)

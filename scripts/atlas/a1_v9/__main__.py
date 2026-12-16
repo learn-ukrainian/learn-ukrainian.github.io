@@ -89,6 +89,12 @@ def main(argv: list[str] | None = None) -> int:
     d_cmd.add_argument("--review", required=True, type=Path, help="review JSON path")
     d_cmd.add_argument("--out", required=True, type=Path, help="output decision JSON path")
     d_cmd.add_argument("--words", type=Path, default=None, help="override words.json path")
+    d_cmd.add_argument(
+        "--decisions-dir",
+        type=Path,
+        default=None,
+        help=f"override decisions directory for existing bindings (default: {DECISIONS_DIR})",
+    )
     d_cmd.add_argument("--picked-by-model", required=True, help="attested picker model name (required)")
     d_cmd.add_argument("--picked-by-task", default=None, help="attested picker task id")
     d_cmd.add_argument("--approved-by-model", required=True, help="attested reviewer model name (required)")
@@ -180,6 +186,7 @@ def main(argv: list[str] | None = None) -> int:
                     picked_by_override=picked_override or None,
                     approved_by_override=approved_override or None,
                     picks_sha256=args.picks_sha256,
+                    decisions_dir=args.decisions_dir,
                     root=ROOT,
                 )
             for item in skipped:
@@ -190,7 +197,12 @@ def main(argv: list[str] | None = None) -> int:
                 )
             print(
                 json.dumps(
-                    {"cards": len(doc["cards"]), "skipped": len(skipped), "out": str(args.out)},
+                    {
+                        "cards": len(doc["cards"]),
+                        "bindings": len(doc.get("bindings") or {}),
+                        "skipped": len(skipped),
+                        "out": str(args.out),
+                    },
                     ensure_ascii=False,
                 )
             )

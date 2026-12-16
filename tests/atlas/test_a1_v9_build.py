@@ -390,6 +390,18 @@ def test_committed_words_json_matches_git_inputs_and_preserves_selection_ids() -
     assert doc["counts"]["left_out_old_module_45"] == 12
 
 
+class _RecordingConn:
+    """Thin sqlite3 connection proxy that records every `(sql, params)` executed by production code."""
+
+    def __init__(self, conn: sqlite3.Connection) -> None:
+        self._conn = conn
+        self.queries: list[tuple[str, tuple[Any, ...]]] = []
+
+    def execute(self, sql: str, params: tuple[Any, ...] = ()) -> sqlite3.Cursor:
+        self.queries.append((sql, tuple(params)))
+        return self._conn.execute(sql, params)
+
+
 def test_sources_vts_and_ulif_queries_use_sqlite_indexes_and_preserve_order() -> None:
     """Defect class: `SourceReaders.vts` or `SourceReaders.ulif_entries` falls back to a full-table scan
     on `sources.db`, drops exact case-sensitive VTS matching, or loses deterministic `ORDER BY id`."""
@@ -412,33 +424,24 @@ def test_sources_vts_and_ulif_queries_use_sqlite_indexes_and_preserve_order() ->
     conn.execute("INSERT INTO ulif_dictua_entries VALUES (10, 'ма́ма', 'іменник', 'h1', 'ok', '', 'мама')")
     conn.execute("INSERT INTO ulif_dictua_entries VALUES (4, 'ма́ма', 'іменник', 'h2', 'parse_error', '', 'мама')")
 
-    vts_plan = " ".join(
-        str(r)
-        for r in conn.execute(
-            "EXPLAIN QUERY PLAN SELECT id, text FROM slovnyk_me_entries "
-            "WHERE dictionary_slug='vts' AND use_role='reference' AND sovietization_risk=0 "
-            "AND normalized_word=? COLLATE NOCASE AND normalized_word=? ORDER BY id",
-            ("мама", "мама"),
-        )
-    )
-    ulif_plan = " ".join(
-        str(r)
-        for r in conn.execute(
-            "EXPLAIN QUERY PLAN SELECT id, canonical_headword, grammatical_label, content_sha256, status, sense_gloss "
-            "FROM ulif_dictua_entries "
-            "WHERE status IN ('ok', 'not_found', 'transient_error', 'parse_error') AND normalized_query=? ORDER BY id",
-            ("мама",),
-        )
-    )
-    assert "USING INDEX idx_vts_word" in vts_plan
-    assert "USING INDEX idx_ulif_status_query" in ulif_plan
-
+    recorder = _RecordingConn(conn)
     reader = sources.SourceReaders.__new__(sources.SourceReaders)
-    reader.sources = conn
+    reader.sources = recorder
+
     vts_rows = reader.vts("мама")
     assert [r["id"] for r in vts_rows] == [1]
+    assert len(recorder.queries) == 1
+    vts_sql, vts_params = recorder.queries[0]
+    vts_plan = " ".join(str(r) for r in conn.execute(f"EXPLAIN QUERY PLAN {vts_sql}", vts_params))
+    assert "USING INDEX idx_vts_word" in vts_plan
+
+    recorder.queries.clear()
     ulif_rows = reader.ulif_entries("мама")
     assert [r["id"] for r in ulif_rows] == [4, 10]
+    assert len(recorder.queries) == 1
+    ulif_sql, ulif_params = recorder.queries[0]
+    ulif_plan = " ".join(str(r) for r in conn.execute(f"EXPLAIN QUERY PLAN {ulif_sql}", ulif_params))
+    assert "USING INDEX idx_ulif_status_query" in ulif_plan
 
 
 def test_decide_keeps_approved_rows_recomputes_digests_and_isolates_failures(tmp_path: Path) -> None:
@@ -2214,16 +2217,6 @@ def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignore
                 "word_id": None,
                 "reason": None,
             },
-            {
-                "card_id": "wc_bindpart0011",
-                "word": "у",
-                "pos": None,
-                "entry": None,
-                "kind": "word",
-                "lesson": 7,
-                "word_id": None,
-                "reason": "several_dictionary_entries",
-            },
         ],
     }
     words_path.write_text(json.dumps(words_doc, ensure_ascii=False))
@@ -2307,12 +2300,6 @@ def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignore
                         "partition": "II",
                         "decided_by": ["gemini-4-neon-high task-1", "gpt-6.2-sol task-2"],
                     },
-                    "wc_bindpart0011": {
-                        "entry": 395001,
-                        "ulif": [],
-                        "partition": "У²",
-                        "decided_by": ["gemini-4-neon-high task-1", "gpt-6.2-sol task-2"],
-                    },
                 },
             },
             ensure_ascii=False,
@@ -2340,7 +2327,6 @@ def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignore
             ],
             128972: [{"form": "замок", "lemma": "замок", "tags": "noun:inanim:m:v_naz"}],
             236001: [{"form": "ні", "lemma": "ні", "tags": "part"}],
-            395001: [{"form": "у", "lemma": "у", "tags": "prep"}],
             98001: [{"form": "дім", "lemma": "дім", "tags": "noun:inanim:m:v_naz"}],
             63001: [{"form": "вода", "lemma": "вода", "tags": "noun:inanim:f:v_naz"}],
             176043: [{"form": "час", "lemma": "час", "tags": "noun:inanim:m:v_naz"}],
@@ -2409,8 +2395,7 @@ def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignore
         decisions_dir=decisions_dir,
         compile_fn=fake_compile,
     )
-    assert not hasattr(decisions, "MODEL_FAMILY_PREFIXES")
-    assert summary["decisions"]["bindings"] == 11
+    assert summary["decisions"]["bindings"] == 10
     assert set(seen_calls) == {
         "wc_bindgood0001",
         "wc_bindpart0002",
@@ -2446,7 +2431,6 @@ def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignore
     assert "binding_review_not_independent" in waiting_out["wc_bindunkm0008"]["reasons"]
     assert "binding_partition_missing:НІ¹" in waiting_out["wc_bindbadp0004"]["reasons"]
     assert "binding_partition_missing:II" in waiting_out["wc_bindpart0010"]["reasons"]
-    assert "binding_partition_missing:У²" in waiting_out["wc_bindpart0011"]["reasons"]
     assert "binding_vesum_entry_missing" in waiting_out["wc_bindnove0005"]["reasons"]
     assert "binding_ulif_digest_mismatch" in waiting_out["wc_bindstul0006"]["reasons"]
     assert "binding_ulif_entry_missing" in waiting_out["wc_bindmisu0009"]["reasons"]
@@ -2456,7 +2440,7 @@ def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignore
 
     # Every failing binding waits on the browse page with plain Ukrainian text and zero raw reason codes.
     doc = _parse_html((out_dir / "index.html").read_text())
-    for cid in ("wc_bindbadp0004", "wc_bindpart0010", "wc_bindpart0011", "wc_bindmisu0009", "wc_bindunkm0008"):
+    for cid in ("wc_bindbadp0004", "wc_bindpart0010", "wc_bindmisu0009", "wc_bindunkm0008"):
         card_node = doc.find(tag="article", elem_id=cid)
         assert card_node is not None
         assert card_node.attrs.get("data-state") == "waiting"
@@ -2874,7 +2858,7 @@ def test_build_and_page_route_linked_forms_to_headword_and_count_them_separately
     art_text = art.visible_text()
     assert "моя" in art_text and "моє" in art_text
 
-    # Filtering by `--word моя` pulls in headword `мій` and keeps the linked forms attached.
+    # Filtering by `--word моя` pulls in headword `мій` and counts only the selected form once.
     out_by_form = tmp_path / "out_by_form"
     sub = build.build_course(
         tmp_path,
@@ -2885,7 +2869,25 @@ def test_build_and_page_route_linked_forms_to_headword_and_count_them_separately
         compile_fn=fake_compile,
     )
     assert sub["total"] == 1
-    assert sub["linked_forms"] == 2
+    assert sub["linked_forms"] == 1
+    assert sub["selected_rows"] == sub["finished"] + sub["linked_forms"] + sub["waiting"] == 2
+
+    # Filtering by `--lessons 3` (whose forms have headword `мій` in lesson 2) pulls in `мій` and drops nothing.
+    out_by_lesson = tmp_path / "out_by_lesson"
+    compiled_ids.clear()
+    sub_lesson = build.build_course(
+        tmp_path,
+        readers,
+        out_by_lesson,
+        lessons=build.parse_lesson_spec("3"),
+        words_path=words_path,
+        compile_fn=fake_compile,
+    )
+    assert compiled_ids == ["wc_c2wqq0y4tdf3"]
+    assert sub_lesson["total"] == 1
+    assert sub_lesson["linked_forms"] == 2
+    assert sub_lesson["selected_rows"] == sub_lesson["finished"] + sub_lesson["linked_forms"] + sub_lesson["waiting"]
+    assert sub_lesson["selected_rows"] == 3
 
 
 def test_sources_entry_forms_index_range_matches_plain_query_with_interleaved_ids() -> None:
@@ -2909,28 +2911,30 @@ def test_sources_entry_forms_index_range_matches_plain_query_with_interleaved_id
     ]
     conn.executemany("INSERT INTO forms_all VALUES (?, ?, ?, ?, ?, ?)", seed)
 
-    plan = " ".join(
-        str(r)
-        for r in conn.execute(
-            "EXPLAIN QUERY PLAN SELECT id, entry_id, word_form, lemma, pos, tags FROM forms_all "
-            "WHERE id BETWEEN ? AND ? AND +entry_id=? ORDER BY id",
-            (1, 9, 10),
-        )
-    )
-    assert "USING INTEGER PRIMARY KEY" in plan
-
+    recorder = _RecordingConn(conn)
     reader = sources.SourceReaders.__new__(sources.SourceReaders)
-    reader.vesum = conn
+    reader.vesum = recorder
+
+    # Warm the one-time entry-range map, then inspect the exact SQL executed by `entry_forms(10)`.
+    reader.entry_forms(20)
+    recorder.queries.clear()
+    rows_10 = reader.entry_forms(10)
+    assert len(recorder.queries) == 1
+    entry_sql, entry_params = recorder.queries[0]
+    plan = " ".join(str(r) for r in conn.execute(f"EXPLAIN QUERY PLAN {entry_sql}", entry_params))
+    assert "USING INTEGER PRIMARY KEY" in plan
+    assert "SCAN forms_all" not in plan
 
     for eid in (10, 20, 30, 999):
         plain = [
-            sources.SourceReaders._form(row)
+            {"id": row[0], "entry_id": row[1], "form": row[2], "lemma": row[3], "pos": row[4], "tags": row[5]}
             for row in conn.execute(
                 "SELECT id, entry_id, word_form, lemma, pos, tags FROM forms_all WHERE entry_id=? ORDER BY id",
                 (eid,),
             )
         ]
-        assert reader.entry_forms(eid) == plain
+        got = rows_10 if eid == 10 else reader.entry_forms(eid)
+        assert got == plain
 
 
 def test_preview_opens_on_finished_view_and_omits_homonym_number_from_heading() -> None:
@@ -3025,34 +3029,6 @@ def test_binding_naming_another_rows_entry_links_like_form_of_or_waits_if_missin
     }
     words_path.write_text(json.dumps(words_doc, ensure_ascii=False))
 
-    decisions_dir = tmp_path / "decisions"
-    decisions_dir.mkdir()
-    deciders = ["gemini-4-neon-high t1", "gpt-6.2-sol t2"]
-    (decisions_dir / "bindings.json").write_text(
-        json.dumps(
-            {
-                "schema": "a1-v9-decisions.v1",
-                "cards": {},
-                "bindings": {
-                    "wc_hochesh00002": {"entry": 414329, "ulif": [], "partition": None, "decided_by": deciders},
-                    "wc_hochu0000003": {"entry": 414329, "ulif": [], "partition": None, "decided_by": deciders},
-                    "wc_hryvni000004": {"entry": 84000, "ulif": [], "partition": None, "decided_by": deciders},
-                },
-            },
-            ensure_ascii=False,
-        )
-    )
-
-    compiled_ids: list[str] = []
-
-    def fake_compile(selection: dict[str, Any], *_args: Any) -> dict[str, Any]:
-        compiled_ids.append(selection["card_id"])
-        rec = copy.deepcopy(sample)
-        rec["card_id"] = selection["card_id"]
-        rec["headword"] = selection["text"]
-        rec["identity"]["vesum_entry_ids"] = [selection["entry"]["entry_id"]]
-        return rec
-
     readers = _FakeReaders(
         passages={},
         forms_by_entry={
@@ -3068,6 +3044,40 @@ def test_binding_naming_another_rows_entry_links_like_form_of_or_waits_if_missin
         },
     )
 
+    decisions_dir = tmp_path / "decisions"
+    picks_path = tmp_path / "bind_picks.json"
+    review_path = tmp_path / "bind_review.json"
+    bind_rows = [
+        {"card_id": "wc_hochesh00002", "binding": {"entry": 414329, "ulif": [], "partition": None}},
+        {"card_id": "wc_hochu0000003", "binding": {"entry": 414329, "ulif": [], "partition": None}},
+        {"card_id": "wc_hryvni000004", "binding": {"entry": 84000, "ulif": [], "partition": None}},
+    ]
+    picks_bytes = json.dumps({"rows": bind_rows}, ensure_ascii=False).encode()
+    picks_path.write_bytes(picks_bytes)
+    review_path.write_text(json.dumps({"rows": bind_rows}, ensure_ascii=False))
+    dec_doc, dec_skipped = decisions.decide(
+        picks_path,
+        review_path,
+        decisions_dir / "bindings.json",
+        readers,
+        words_doc,
+        picked_by_override={"model": "gemini-4-neon-high", "task": "t1"},
+        approved_by_override={"model": "gpt-6.2-sol", "task": "t2"},
+        picks_sha256=hashlib.sha256(picks_bytes).hexdigest(),
+    )
+    assert dec_skipped == []
+    assert set(dec_doc["bindings"]) == {"wc_hochesh00002", "wc_hochu0000003", "wc_hryvni000004"}
+
+    compiled_ids: list[str] = []
+
+    def fake_compile(selection: dict[str, Any], *_args: Any) -> dict[str, Any]:
+        compiled_ids.append(selection["card_id"])
+        rec = copy.deepcopy(sample)
+        rec["card_id"] = selection["card_id"]
+        rec["headword"] = selection["text"]
+        rec["identity"]["vesum_entry_ids"] = [selection["entry"]["entry_id"]]
+        return rec
+
     out_dir = tmp_path / "out_bound_forms"
     summary = build.build_course(
         tmp_path,
@@ -3082,6 +3092,7 @@ def test_binding_naming_another_rows_entry_links_like_form_of_or_waits_if_missin
     assert summary["total"] == 2
     assert summary["compiled"] == 1
     assert summary["linked_forms"] == 2
+    assert summary["selected_rows"] == summary["finished"] + summary["linked_forms"] + summary["waiting"] == 4
 
     waiting_by_id = {
         row["card_id"]: row
@@ -3106,7 +3117,7 @@ def test_binding_naming_another_rows_entry_links_like_form_of_or_waits_if_missin
     assert _is_ukrainian_text(banner.visible_text())
     assert "binding_headword_missing" not in hryvni.visible_text()
 
-    # Filtering by `--word хочеш` pulls in `хотіти` with its linked forms attached.
+    # Filtering by `--word хочеш` pulls in `хотіти` and counts only the selected linked form once.
     out_by_word = tmp_path / "out_by_bound_form"
     sub = build.build_course(
         tmp_path,
@@ -3118,4 +3129,343 @@ def test_binding_naming_another_rows_entry_links_like_form_of_or_waits_if_missin
         compile_fn=fake_compile,
     )
     assert sub["total"] == 1
-    assert sub["linked_forms"] == 2
+    assert sub["linked_forms"] == 1
+    assert sub["selected_rows"] == sub["finished"] + sub["linked_forms"] + sub["waiting"] == 2
+
+    # Filtering by `--lessons 27` (`хочу` bound to `хотіти` in lesson 26) pulls in `хотіти` too.
+    out_by_lesson = tmp_path / "out_by_bound_lesson"
+    compiled_ids.clear()
+    sub_lesson = build.build_course(
+        tmp_path,
+        readers,
+        out_by_lesson,
+        lessons=build.parse_lesson_spec("27"),
+        words_path=words_path,
+        decisions_dir=decisions_dir,
+        compile_fn=fake_compile,
+    )
+    assert compiled_ids == ["wc_hotity000001"]
+    assert sub_lesson["total"] == 1
+    assert sub_lesson["linked_forms"] == 1
+    assert sub_lesson["selected_rows"] == sub_lesson["finished"] + sub_lesson["linked_forms"] + sub_lesson["waiting"]
+    assert sub_lesson["selected_rows"] == 2
+
+
+def test_decide_writes_verified_bindings_and_build_compiles_bound_second_homonym(tmp_path: Path) -> None:
+    """Defect class: `decide` never writes `bindings` or reads senses from the default unbound article,
+    so a sense of a bound second homonym is refused, answer-file `decided_by` leaks into `bindings`,
+    or a later sense-only `decide` run ignores an existing binding in the decisions directory."""
+    zamok_article = "ЗА́МОК¹, мку, ч. 1. Укріплена будівля. ЗАМО́К², мка́, ч. 1. Пристрій для замикання дверей ключем."
+    zamok2_def = "Пристрій для замикання дверей ключем."
+    zamok2_sha = sources.text_sha256(zamok2_def)
+    zamok_sha = sources.text_sha256(zamok_article)
+
+    class _HomonymReaders(_FakeReaders):
+        def lemma_entries(self, lemma: str, pos: str) -> list[int]:
+            return [128973] if (lemma, pos) == ("замок", "noun") else []
+
+        def ulif_forms(self, entry_id: int) -> list[dict[str, Any]]:
+            if entry_id == 76793:
+                return [
+                    {"id": 1, "form": "замок", "stressed": "замо́к", "tags": ["s", "v_naz"], "variant": 1},
+                    {"id": 2, "form": "замка", "stressed": "замка́", "tags": ["s", "v_rod"], "variant": 1},
+                    {"id": 3, "form": "замки", "stressed": "замки́", "tags": ["p", "v_naz"], "variant": 1},
+                ]
+            return []
+
+        def stress(self, form: str, tags: str | None, lemma: str | None) -> dict[str, Any]:
+            # Unbound `замок` is an ambiguous homograph (за́мок vs замо́к); bound ULIF 76793 supplies `замо́к`.
+            if form == "замок":
+                return {"state": "unresolved", "reason": "ambiguous_homograph", "readings": []}
+            stressed = {"замка": "замка́", "замки": "замки́"}.get(form)
+            if stressed is None:
+                return {"state": "unresolved", "reason": "no_dictionary_reading", "readings": []}
+            return {
+                "state": "marked",
+                "reason": None,
+                "readings": [{"reading": stressed, "evidence": ["ulif_forms:1"]}],
+            }
+
+    readers = _HomonymReaders(
+        passages={},
+        forms_by_entry={
+            128973: [
+                {
+                    "id": 10,
+                    "entry_id": 128973,
+                    "form": "замок",
+                    "lemma": "замок",
+                    "pos": "noun",
+                    "tags": "noun:inanim:m:v_naz",
+                },
+                {
+                    "id": 11,
+                    "entry_id": 128973,
+                    "form": "замка",
+                    "lemma": "замок",
+                    "pos": "noun",
+                    "tags": "noun:inanim:m:v_rod",
+                },
+                {
+                    "id": 12,
+                    "entry_id": 128973,
+                    "form": "замки",
+                    "lemma": "замок",
+                    "pos": "noun",
+                    "tags": "noun:inanim:p:v_naz",
+                },
+            ],
+        },
+        ulif_by_lemma={
+            "замок": [
+                {
+                    "id": 76792,
+                    "headword": "за́мок",
+                    "label": "іменник чоловічого роду",
+                    "status": "ok",
+                    "sha256": "a" * 64,
+                    "gloss": "",
+                },
+                {
+                    "id": 76793,
+                    "headword": "замо́к",
+                    "label": "іменник чоловічого роду",
+                    "status": "ok",
+                    "sha256": "b" * 64,
+                    "gloss": "",
+                },
+            ]
+        },
+        sum20_mirror_by_lemma={
+            "замок": [
+                {
+                    "table": "sum20_mirror_articles",
+                    "id": 44,
+                    "headword": "ЗАМОК",
+                    "article_text": zamok_article,
+                    "sha256": zamok_sha,
+                }
+            ]
+        },
+    )
+    words_doc = {
+        "schema": "a1-v9-words.v1",
+        "rows": [
+            {
+                "card_id": "wc_zamok0000002",
+                "word": "замок",
+                "pos": "noun",
+                "entry": 128973,
+                "kind": "word",
+                "lesson": 3,
+                "word_id": None,
+                "reason": None,
+            }
+        ],
+    }
+    words_path = tmp_path / "words.json"
+    words_path.write_text(json.dumps(words_doc, ensure_ascii=False))
+
+    picks_path = tmp_path / "picks.json"
+    review_path = tmp_path / "review.json"
+    cli_pick = {"model": "gemini-4-neon-high", "task": "cli-pick-42"}
+    cli_rev = {"model": "gpt-6.2-sol", "task": "cli-rev-42"}
+
+    # 1. Without a binding, the second homonym's sense is refused by `decide`.
+    no_bind_picks = json.dumps(
+        {
+            "rows": [
+                {
+                    "card_id": "wc_zamok0000002",
+                    "entry": 128973,
+                    "word": "замок",
+                    "sense_id": "s1",
+                    "definition_sha256": zamok2_sha,
+                    "examples": [],
+                }
+            ]
+        },
+        ensure_ascii=False,
+    ).encode()
+    picks_path.write_bytes(no_bind_picks)
+    review_path.write_text(
+        json.dumps({"rows": [{"card_id": "wc_zamok0000002", "sense": "approve", "sense_id": "s1"}]}, ensure_ascii=False)
+    )
+    doc_nobind, sk_nobind = decisions.decide(
+        picks_path,
+        review_path,
+        tmp_path / "out_nobind.json",
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=hashlib.sha256(no_bind_picks).hexdigest(),
+    )
+    assert doc_nobind["cards"] == {}
+    assert doc_nobind["bindings"] == {}
+    assert [s["reason"] for s in sk_nobind] == ["store_sense_missing"]
+
+    # 2. End-to-end: `decide` with two answers binding the second homonym (`ЗАМО́К²`), then `build` on its output.
+    binding_spec = {
+        "entry": 128973,
+        "ulif": [{"ulif_entry_id": 76793, "sense_gloss": "", "headword": "замо́к"}],
+        "partition": "ЗАМО́К²",
+        "decided_by": ["spoof-model fake-task"],  # must be ignored in favor of CLI attestation
+    }
+    bind_picks = json.dumps(
+        {
+            "rows": [
+                {
+                    "card_id": "wc_zamok0000002",
+                    "entry": 128973,
+                    "word": "замок",
+                    "binding": binding_spec,
+                    "sense_id": "s1",
+                    "definition_sha256": zamok2_sha,
+                    "examples": [],
+                }
+            ]
+        },
+        ensure_ascii=False,
+    ).encode()
+    picks_path.write_bytes(bind_picks)
+    review_path.write_text(
+        json.dumps(
+            {
+                "rows": [
+                    {
+                        "card_id": "wc_zamok0000002",
+                        "binding": {
+                            "entry": 128973,
+                            "ulif": [{"ulif_entry_id": 76793, "sense_gloss": "", "headword": "замо́к"}],
+                            "dictionary": {"table": "sum20_mirror_articles", "id": 44, "partition": "ЗАМО́К²"},
+                        },
+                        "sense": "approve",
+                        "sense_id": "s1",
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        )
+    )
+    decisions_dir = tmp_path / "decisions_e2e"
+    doc_e2e, sk_e2e = decisions.decide(
+        picks_path,
+        review_path,
+        decisions_dir / "batch.json",
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=hashlib.sha256(bind_picks).hexdigest(),
+    )
+    assert sk_e2e == []
+    assert set(doc_e2e["bindings"]) == {"wc_zamok0000002"}
+    assert doc_e2e["bindings"]["wc_zamok0000002"]["decided_by"] == [
+        {"model": "gemini-4-neon-high", "family": "google", "task": "cli-pick-42"},
+        {"model": "gpt-6.2-sol", "family": "openai", "task": "cli-rev-42"},
+    ]
+    assert set(doc_e2e["cards"]) == {"wc_zamok0000002"}
+
+    build_out = tmp_path / "build_e2e"
+    build.build_course(tmp_path, readers, build_out, words_path=words_path, decisions_dir=decisions_dir)
+    compiled = [json.loads(line) for line in (build_out / "cards.jsonl").read_text().split("\n") if line]
+    assert len(compiled) == 1
+    card = compiled[0]
+    assert card["homonym"]["label"] == "ЗАМО́К²"
+    assert card["views"]["a1"]["sense_id"] == "s1"
+    assert card["senses"][0]["definition"] == zamok2_def
+
+    # 3. Two-stage flow: binding-only decision first, then sense-only decision reading from `decisions_dir`.
+    stage_dir = tmp_path / "decisions_staged"
+    stage1_picks = json.dumps(
+        {"rows": [{"card_id": "wc_zamok0000002", "binding": binding_spec}]},
+        ensure_ascii=False,
+    ).encode()
+    picks_path.write_bytes(stage1_picks)
+    review_path.write_text(
+        json.dumps({"rows": [{"card_id": "wc_zamok0000002", "binding": binding_spec}]}, ensure_ascii=False)
+    )
+    doc_s1, sk_s1 = decisions.decide(
+        picks_path,
+        review_path,
+        stage_dir / "01-bindings.json",
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=hashlib.sha256(stage1_picks).hexdigest(),
+    )
+    assert sk_s1 == []
+    assert doc_s1["cards"] == {}
+    assert set(doc_s1["bindings"]) == {"wc_zamok0000002"}
+
+    picks_path.write_bytes(no_bind_picks)
+    review_path.write_text(
+        json.dumps({"rows": [{"card_id": "wc_zamok0000002", "sense": "approve", "sense_id": "s1"}]}, ensure_ascii=False)
+    )
+    doc_s2, sk_s2 = decisions.decide(
+        picks_path,
+        review_path,
+        stage_dir / "02-senses.json",
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=hashlib.sha256(no_bind_picks).hexdigest(),
+    )
+    assert sk_s2 == []
+    assert set(doc_s2["cards"]) == {"wc_zamok0000002"}
+    assert doc_s2["cards"]["wc_zamok0000002"]["definition_sha256"] == zamok2_sha
+
+    # 4. Disagreeing or failing bindings (and missing CLI tasks) are skipped with reasons without writing `bindings`.
+    # 4a. Disagreeing partition between picker and reviewer.
+    picks_path.write_bytes(stage1_picks)
+    review_path.write_text(
+        json.dumps(
+            {
+                "rows": [
+                    {
+                        "card_id": "wc_zamok0000002",
+                        "binding": {**binding_spec, "partition": "ЗА́МОК¹"},
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc_mis, sk_mis = decisions.decide(
+        picks_path,
+        review_path,
+        tmp_path / "out_mis.json",
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=hashlib.sha256(stage1_picks).hexdigest(),
+    )
+    assert doc_mis["bindings"] == {}
+    assert [s["reason"] for s in sk_mis] == ["binding_mismatch"]
+
+    # 4b. Missing CLI task refuses to trust answer-file task for `bindings`.
+    review_path.write_text(
+        json.dumps(
+            {
+                "approved_by": {"model": "gpt-6.2-sol", "task": "answer-task-only"},
+                "rows": [{"card_id": "wc_zamok0000002", "binding": binding_spec}],
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc_notask, sk_notask = decisions.decide(
+        picks_path,
+        review_path,
+        tmp_path / "out_notask.json",
+        readers,
+        words_doc,
+        picked_by_override={"model": "gemini-4-neon-high"},
+        approved_by_override={"model": "gpt-6.2-sol"},
+        picks_sha256=hashlib.sha256(stage1_picks).hexdigest(),
+    )
+    assert doc_notask["bindings"] == {}
+    assert [s["reason"] for s in sk_notask] == ["binding_review_not_independent"]

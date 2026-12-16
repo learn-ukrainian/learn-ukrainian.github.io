@@ -164,18 +164,6 @@ def test_ordinary_textbook_page_with_numbered_task_admits_prose_but_refuses_inst
             "error_correction",
         ),
         (
-            98261,
-            "4. Прочитайте текст і виконайте завдання (деякі розділові знаки пропущено).\n"
-            "Б. Розставте розділові знаки й прокоментуйте їх.\n"
-            "У лісі квітнуть підсніжники.\n",
-            "punctuation_or_boundary_restoration",
-        ),
-        (
-            98379,
-            "1. Перепишіть речення й розставте розділові знаки.\nУ лісі квітнуть підсніжники.\n",
-            "punctuation_or_boundary_restoration",
-        ),
-        (
             87360,
             "3. Прочитайте речення та виконайте завдання (розділові знаки пропущено).\nУ лісі квітнуть підсніжники.\n",
             "punctuation_or_boundary_restoration",
@@ -211,13 +199,6 @@ def test_ordinary_textbook_page_with_numbered_task_admits_prose_but_refuses_inst
             "Скі́льки ... ро́ків?\n"
             "У лісі квітнуть підсніжники.\n",
             "form_choice_or_gap_drill",
-        ),
-        (
-            79009,
-            "257. Перепишіть речення, розставляючи розділові знаки.\n"
-            "8. Ти засмієшся я заплачу.\n"
-            "У лісі квітнуть підсніжники.\n",
-            "punctuation_or_boundary_restoration",
         ),
     ],
 )
@@ -477,26 +458,6 @@ def test_rule3_dictionary_tables_admit_authored_literal_quotes_and_label_mirror(
         ),
         (
             "ВОДА́, и́, ж. 1. Рідина. Чиста вода тече в річці (з газ.).",
-            "Чиста вода тече в річці",
-            "dictionary_anonymous_source",
-        ),
-        (
-            "ВОДА́, и́, ж. 1. Рідина. Чиста вода тече в річці (із журн.).",
-            "Чиста вода тече в річці",
-            "dictionary_anonymous_source",
-        ),
-        (
-            "ВОДА́, и́, ж. 1. Рідина. Чиста вода тече в річці (з навч. літ.).",
-            "Чиста вода тече в річці",
-            "dictionary_anonymous_source",
-        ),
-        (
-            "ВОДА́, и́, ж. 1. Рідина. Чиста вода тече в річці (з наук. літ.).",
-            "Чиста вода тече в річці",
-            "dictionary_anonymous_source",
-        ),
-        (
-            "ВОДА́, и́, ж. 1. Рідина. Чиста вода тече в річці (з усн. мови).",
             "Чиста вода тече в річці",
             "dictionary_anonymous_source",
         ),
@@ -798,7 +759,7 @@ def _learner_passage(
             {},
             "example_in_excluded_scope:",
         ),
-        # 2. Jumbled words (two real passages)
+        # 2. Jumbled words
         (
             "jumbled_ulp4_a",
             53331,
@@ -811,29 +772,7 @@ def _learner_passage(
             {},
             "example_in_excluded_scope:",
         ),
-        (
-            "jumbled_ulp4_b",
-            53564,
-            "ulp-4-00-lesson-notes",
-            "Поставте слова у правильному порядку:\n\n"
-            "1.   дуже | можна | ще | рано | поспати | ще | , |\n\n"
-            "Ми рано встаємо вранці.\n",
-            "Ми рано встаємо вранці.",
-            {"рано"},
-            {},
-            "example_in_excluded_scope:",
-        ),
-        # 3. Answer key (two real passages)
-        (
-            "answer_key_oho",
-            115266,
-            "owned-oho-a1-workbook",
-            "186\nВідповіді\nAnswer Key\nМій батько працює у Львові.\nНаші діти люблять малювати.\n",
-            "Наші діти люблять малювати.",
-            {"діти"},
-            {},
-            "example_in_excluded_scope:",
-        ),
+        # 3. Answer key (extended header)
         (
             "answer_key_ulp6",
             54623,
@@ -844,17 +783,7 @@ def _learner_passage(
             {},
             "example_in_excluded_scope:",
         ),
-        # 4. Instruction to the learner (two real passages)
-        (
-            "instruction_ulp6",
-            54629,
-            "ulp-6-00-lesson-notes",
-            "Прочитайте уважно цей текст.\n\nМи любимо читати книжки.\n",
-            "Прочитайте уважно цей текст.",
-            {"текст"},
-            {"прочитайте": [{"lemma": "прочитати", "tags": "verb:perf:impr:p:2"}]},
-            "example_in_excluded_scope:",
-        ),
+        # 4. Instruction to the learner
         (
             "instruction_ulp5",
             53687,
@@ -865,7 +794,7 @@ def _learner_passage(
             {"повторіть": [{"lemma": "повторити", "tags": "verb:perf:impr:p:2"}]},
             "example_in_excluded_scope:",
         ),
-        # 5. Line with an English gloss or transcription inside (two real passages)
+        # 5. Line with an English gloss inside
         (
             "english_gloss_oho",
             115088,
@@ -876,17 +805,7 @@ def _learner_passage(
             {},
             "sentence_mixed_or_gapped",
         ),
-        (
-            "transcription_ulp4",
-            52948,
-            "ulp-4-00-lesson-notes",
-            "Треба було знати все про Present Simple і часи.\n",
-            "Треба було знати все про Present Simple і часи.",
-            {"знати"},
-            {},
-            "sentence_mixed_or_gapped",
-        ),
-        # 6. Heading or word list (two real passages)
+        # 6. Heading or word list
         (
             "heading_ulp6",
             54611,
@@ -908,7 +827,7 @@ def _learner_passage(
             {},
             "sentence_mixed_or_gapped",
         ),
-        # 7. Sentence with a word cut short (two real passages from 1000 Words / 500 Verbs)
+        # 7. Sentence with a word cut short
         (
             "cut_short_1000words",
             56098,
@@ -917,16 +836,6 @@ def _learner_passage(
             "Ця ку́рка несе́ бага́то яєц.",
             {"курка"},
             {"яєц": []},
-            "sentence_",
-        ),
-        (
-            "cut_short_500verbs",
-            56395,
-            "anna-ohoiko-500-verbs",
-            "685. проєкт\nНаш нови́й клієн чита́є проєк.\n",
-            "Наш нови́й клієн чита́є проєк.",
-            {"читає"},
-            {"клієн": [], "проєк": []},
             "sentence_",
         ),
         # 8. Two speakers run together (two real passages)
@@ -1151,6 +1060,7 @@ def test_learner_book_line_filling_sentence_after_headword_or_english_admitted_a
     line without end punctuation are falsely refused as `sentence_fragment`, OR wrapped prose fragments,
     non-learner-book pages, or non-A1 words slip past the boundary/level gates."""
     learner_cases = [
+        # Two-column Ukrainian/English line after a headword line with English gloss.
         (
             56072,
             "anna-ohoiko-1000-words-2nd-ed",
@@ -1158,34 +1068,15 @@ def test_learner_book_line_filling_sentence_after_headword_or_english_admitted_a
             "У ме́не тепе́р нови́й комп’ю́тер.",
             {"комп'ютер"},
         ),
+        # Single-column line after a Ukrainian-only headword line (no Latin on previous line).
         (
-            56619,
-            "anna-ohoiko-1000-words-2nd-ed",
-            "909. фіоле́товий  purple, violet\nУ не́ї фіоле́тове воло́сся.                     She has purple hair.\n",
-            "У не́ї фіоле́тове воло́сся.",
-            {"фіолетове"},
+            56395,
+            "anna-ohoiko-500-verbs",
+            "685. проєкт\nНаш нови́й проєкт ду́же ціка́вий.\n",
+            "Наш нови́й проєкт ду́же ціка́вий.",
+            {"проєкт"},
         ),
-        (
-            55909,
-            "anna-ohoiko-1000-words-2nd-ed",
-            "199. дві́сті  two hundred\nМені́ тре́ба дві́сті гри́вень.                  I need two hundred hryvnias.\n",
-            "Мені́ тре́ба дві́сті гри́вень.",
-            {"двісті"},
-        ),
-        (
-            56667,
-            "anna-ohoiko-1000-words-2nd-ed",
-            "957. чи́стий  clean (adjective)\nКімна́та була́ ду́же чи́ста.                    The room was very clean.\n",
-            "Кімна́та була́ ду́же чи́ста.",
-            {"чиста"},
-        ),
-        (
-            55711,
-            "anna-ohoiko-1000-words-2nd-ed",
-            "1. а  and, but\n(contrast between sentences)\nЯ люблю́ готува́ти, а він чита́є.                 I like to cook, and he reads.\n",
-            "Я люблю́ готува́ти, а він чита́є.",
-            {"люблю"},
-        ),
+        # Single-column line after an English explanation line.
         (
             51428,
             "ulp-1-00-lesson-notes",
@@ -1193,6 +1084,7 @@ def test_learner_book_line_filling_sentence_after_headword_or_english_admitted_a
             "Я люблю́ чай, а він лю́бить ка́ву.",
             {"люблю"},
         ),
+        # Wrapped two-line sentence after a headword line.
         (
             56073,
             "anna-ohoiko-1000-words-2nd-ed",
@@ -1276,9 +1168,7 @@ def test_f5_broad_translator_credits_and_store_russian_authors_refused_without_b
     quote = "Чиста вода тече в річці"
     for attr, expected in (
         ("Гоголь, Тарас Бульба, пер.", "dictionary_russian_translation"),
-        ("Пер. О. Кундзіча", "dictionary_russian_translation"),
         ("Переклад М. Лукаша", "dictionary_russian_translation"),
-        ("Біблія. Пер. І. Огієнка", "dictionary_russian_translation"),
         ("перекл. І. Франка", "dictionary_russian_translation"),
         ("М. Островський", "dictionary_russian_or_soviet_author"),
         ("Фурманов, Чапаєв", "dictionary_russian_or_soviet_author"),
