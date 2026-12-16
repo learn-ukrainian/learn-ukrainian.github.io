@@ -9,7 +9,7 @@ from contextlib import ExitStack
 from pathlib import Path
 
 from .build import build_course, parse_lesson_spec
-from .decisions import DECISIONS_DIR, decide
+from .decisions import DECISIONS_DIR, decide, validate_attestation
 from .paradigm import is_clean
 from .preview import render_page
 from .sources import Refusal, SourceReaders
@@ -42,6 +42,7 @@ def main(argv: list[str] | None = None) -> int:
             "  .venv/bin/python -m scripts.atlas.a1_v9 build --out /tmp/a1-v9-build\n"
             "  .venv/bin/python -m scripts.atlas.a1_v9 build --out /tmp/a1-v9-l1-8 --lessons 1-8\n"
             "  .venv/bin/python -m scripts.atlas.a1_v9 decide --picks picks.json --review review.json "
+            "--picked-by-model MODEL --approved-by-model MODEL --picks-sha256 SHA256 "
             "--out registry/atlas/a1-v9/decisions/batch.json\n"
             "  .venv/bin/python -m scripts.atlas.a1_v9 certify\n"
             "  .venv/bin/python -m scripts.atlas.a1_v9 preview --out /tmp/word-cards-v9.html\n\n"
@@ -88,16 +89,20 @@ def main(argv: list[str] | None = None) -> int:
     d_cmd.add_argument("--review", required=True, type=Path, help="review JSON path")
     d_cmd.add_argument("--out", required=True, type=Path, help="output decision JSON path")
     d_cmd.add_argument("--words", type=Path, default=None, help="override words.json path")
-    d_cmd.add_argument("--picked-by-model", default=None, help="attested picker model name (wins over answer files)")
+    d_cmd.add_argument("--picked-by-model", required=True, help="attested picker model name (required)")
     d_cmd.add_argument("--picked-by-task", default=None, help="attested picker task id")
-    d_cmd.add_argument(
-        "--approved-by-model", default=None, help="attested reviewer model name (wins over answer files)"
-    )
+    d_cmd.add_argument("--approved-by-model", required=True, help="attested reviewer model name (required)")
     d_cmd.add_argument("--approved-by-task", default=None, help="attested reviewer task id")
     d_cmd.add_argument(
         "--picks-sha256",
+        required=True,
+        help="expected SHA-256 of the picks file the reviewer was given (required)",
+    )
+    d_cmd.add_argument(
+        "--reviewed-targets",
+        type=Path,
         default=None,
-        help="expected SHA-256 of the picks file (required to allow review rows without sense_id)",
+        help="optional JSON object mapping card entry to {locator, definition_sha256} for reviewed cross-references",
     )
 
     cert = sub.add_parser(
@@ -151,8 +156,6 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 0
         if args.command == "decide":
-            w_path = args.words or (ROOT / WORDS_FILE)
-            words_doc = json.loads(w_path.read_text())
             picked_override = {
                 k: v
                 for k, v in (
@@ -169,6 +172,9 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 if v
             }
+            validate_attestation(picked_override or None, approved_override or None, args.picks_sha256)
+            w_path = args.words or (ROOT / WORDS_FILE)
+            words_doc = json.loads(w_path.read_text())
             with ExitStack() as stack:
                 readers = SourceReaders(ROOT, stack)
                 doc, skipped = decide(
@@ -180,6 +186,7 @@ def main(argv: list[str] | None = None) -> int:
                     picked_by_override=picked_override or None,
                     approved_by_override=approved_override or None,
                     picks_sha256=args.picks_sha256,
+                    reviewed_targets_path=args.reviewed_targets,
                     root=ROOT,
                 )
             for item in skipped:

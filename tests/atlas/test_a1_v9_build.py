@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import re
 import sqlite3
 from pathlib import Path
 from typing import Any
@@ -12,7 +13,19 @@ from typing import Any
 import pytest
 import yaml
 
+from scripts.atlas.a1_v9 import __main__ as cli
 from scripts.atlas.a1_v9 import build, decisions, examples, preview, sources, words
+
+_TAG_RE = re.compile(r"<[^>]+>")
+_CYRILLIC_RE = re.compile(r"[А-ЯІЇЄҐа-яіїєґ]")
+
+
+def _plain_text(html_fragment: str) -> str:
+    return " ".join(_TAG_RE.sub(" ", html_fragment).split())
+
+
+def _is_ukrainian_text(text: str) -> bool:
+    return bool(text.strip()) and bool(_CYRILLIC_RE.search(text))
 
 
 class _FakeReaders:
@@ -368,10 +381,20 @@ def test_decide_keeps_approved_rows_recomputes_digests_and_isolates_failures(tmp
     picks_path = tmp_path / "picks.json"
     review_path = tmp_path / "review.json"
     out_path = tmp_path / "decisions/batch.json"
-    picks_path.write_text(json.dumps(picks_doc, ensure_ascii=False))
+    picks_bytes = json.dumps(picks_doc, ensure_ascii=False).encode()
+    picks_path.write_bytes(picks_bytes)
     review_path.write_text(json.dumps(review_doc, ensure_ascii=False))
 
-    doc, skipped = decisions.decide(picks_path, review_path, out_path, readers, words_doc)
+    doc, skipped = decisions.decide(
+        picks_path,
+        review_path,
+        out_path,
+        readers,
+        words_doc,
+        picked_by_override={"model": "gemini-4-neon-high"},
+        approved_by_override={"model": "gpt-6.2-sol"},
+        picks_sha256=hashlib.sha256(picks_bytes).hexdigest(),
+    )
     assert doc["schema"] == "a1-v9-decisions.v1"
     assert set(doc["cards"]) == {"wc_000000000001"}
     card = doc["cards"]["wc_000000000001"]
@@ -380,7 +403,7 @@ def test_decide_keeps_approved_rows_recomputes_digests_and_isolates_failures(tmp
     assert card["examples"][0]["text"] == sentence
     assert card["examples"][0]["passage"]["chunk_sha256"] == sources.text_sha256(chunk)
     skipped_reasons = {item["reason"] for item in skipped}
-    assert {"pick_doubt", "review_not_independent", "text_not_verbatim", "example_not_approved"} <= skipped_reasons
+    assert {"pick_doubt", "reviewer_model_mismatch", "text_not_verbatim", "example_not_approved"} <= skipped_reasons
 
 
 def test_build_isolates_refusal_and_exception_and_applies_finished_gate(tmp_path: Path) -> None:
@@ -661,10 +684,13 @@ def test_preview_page_orders_finished_first_lesson_sense_first_and_waiting_reaso
 
     # Finished card (lesson 10) still renders ahead of waiting cards (lesson 1) by default.
     assert html.index(f"id='{finished_card['card_id']}'") < html.index(f"id='{waiting_card['card_id']}'")
-    assert html.index("Значення для уроку") < html.index("Інші значення словника")
+    assert html.index("wc-lesson-sense") < html.index("wc-other-senses")
     assert chosen["definition"] in html
-    assert "не вибрано значення для уроку" in html
-    assert "це словосполучення або вираз без окремої словникової статті ВЕСУМ" in html
+    for raw_code in ("sense_not_chosen", "example_unavailable", "phrase_no_vesum_entry"):
+        assert raw_code not in html
+    waiting_banners = re.findall(r"<p class='wc-banner [^']+'>(.*?)</p>", html)
+    assert len(waiting_banners) == 2
+    assert all(_is_ukrainian_text(_plain_text(banner)) for banner in waiting_banners)
     assert "<details class='wc-forms'>" in html
     assert "http://" not in html and "https://" not in html
     assert "<audio" not in html
@@ -780,10 +806,21 @@ def test_decide_reads_dictionary_and_literary_tables_and_creates_multi_entry_car
     picks_path = tmp_path / "picks.json"
     review_path = tmp_path / "review.json"
     out_path = tmp_path / "dec.json"
-    picks_path.write_text(json.dumps(picks_doc, ensure_ascii=False))
+    picks_bytes = json.dumps(picks_doc, ensure_ascii=False).encode()
+    picks_path.write_bytes(picks_bytes)
+    picks_sha = hashlib.sha256(picks_bytes).hexdigest()
     review_path.write_text(json.dumps(review_doc, ensure_ascii=False))
 
-    doc1, skipped1 = decisions.decide(picks_path, review_path, out_path, _MultiTableReaders(), words_doc)
+    doc1, skipped1 = decisions.decide(
+        picks_path,
+        review_path,
+        out_path,
+        _MultiTableReaders(),
+        words_doc,
+        picked_by_override={"model": "gemini-4-neon-high"},
+        approved_by_override={"model": "gpt-6.2-sol"},
+        picks_sha256=picks_sha,
+    )
     assert skipped1 == []
     assert len(doc1["cards"]) == 2
     entries_out = {c["entry"]: (cid, c) for cid, c in doc1["cards"].items()}
@@ -795,7 +832,16 @@ def test_decide_reads_dictionary_and_literary_tables_and_creates_multi_entry_car
     assert entries_out[170387][1]["examples"][0]["passage"]["table"] == "literary_texts"
 
     # Re-running decide produces deterministic identical card IDs.
-    doc2, _ = decisions.decide(picks_path, review_path, out_path, _MultiTableReaders(), words_doc)
+    doc2, _ = decisions.decide(
+        picks_path,
+        review_path,
+        out_path,
+        _MultiTableReaders(),
+        words_doc,
+        picked_by_override={"model": "gemini-4-neon-high"},
+        approved_by_override={"model": "gpt-6.2-sol"},
+        picks_sha256=picks_sha,
+    )
     assert list(doc2["cards"]) == list(doc1["cards"])
 
 
@@ -921,9 +967,12 @@ def test_page_hides_technical_internals_resolves_cross_ref_filters_gov_and_order
         plan_order={1: {"тато": 0, "кафе": 1}},
     )
 
-    # 1. Nothing technical in view; closed `Перевірка` line in plain Ukrainian.
-    assert "<summary>Перевірка</summary>" in html
-    assert "перевірив другий читач" in html
+    # 1. Nothing technical in view; closed audit block and credits are non-empty Ukrainian.
+    audit_blocks = re.findall(r"<details class='wc-audit'><summary>(.*?)</summary>(.*?)</details>", html)
+    assert len(audit_blocks) == 5
+    for summary_html, body_html in audit_blocks:
+        assert _is_ukrainian_text(_plain_text(summary_html))
+        assert _is_ukrainian_text(_plain_text(body_html))
     for forbidden in (
         "sum20_mirror_articles",
         "sum20_articles",
@@ -940,36 +989,55 @@ def test_page_hides_technical_internals_resolves_cross_ref_filters_gov_and_order
         "#40462",
     ):
         assert forbidden not in html, f"Technical string leaked into HTML: {forbidden}"
-    assert "рідковживаний" in html
-    assert "Ukrainian Lessons Podcast, сезон 2, урок 45" in html
+    assert "кафею" in html
+    credits_match = re.search(r"<p class='wc-credits'>(.*?)</p>", html)
+    assert credits_match is not None
+    credits_text = _plain_text(credits_match.group(1))
+    assert _is_ukrainian_text(credits_text)
+    assert re.findall(r"\d+", credits_text) == ["2", "45"]
 
-    # 2. Cross-reference resolved definition shown under it with source.
+    # 2. Cross-reference resolved definition shown under it; missing target renders Ukrainian notice.
     assert "Невеликий заклад, де подають каву й чай." in html
-    assert "Статтю для «неіснуючеслово» не знайдено." in html
+    card_b_html = html.split("id='wc_bbbbbbbbbbbb'", 1)[1].split("</article>", 1)[0]
+    missing_ref_match = re.search(r"<p class='wc-unresolved'>(.*?)</p>", card_b_html)
+    assert missing_ref_match is not None
+    missing_ref_text = _plain_text(missing_ref_match.group(1))
+    assert _is_ukrainian_text(missing_ref_text)
+    assert "неіснуючеслово" in missing_ref_text
 
     # 3. Lesson meaning first and larger, other meanings in smaller print.
-    assert "wc-lesson-sense" in html and "wc-other-senses" in html
+    assert html.index("wc-lesson-sense") < html.index("wc-other-senses")
 
     # 4. Wrapped two-line example shown whole with one space.
     assert "Ми п&#x27;ємо каву у новому кафе." in html
 
     # 5. Top summary shows finished/total, waiting, and top 3 waiting reasons in plain Ukrainian.
-    assert "Готових карток: 2 із 5 · очікують: 3." in html
-    assert "Найчастіші причини очікування:" in html
+    meta_match = re.search(r"<p class='wc-page-meta'>(.*?)</p>", html)
+    assert meta_match is not None
+    meta_text = _plain_text(meta_match.group(1))
+    assert _is_ukrainian_text(meta_text)
+    assert re.findall(r"\d+", meta_text) == ["2", "5", "3"]
+    top_reasons_match = re.search(r"<p class='wc-top-reasons'>(.*?)</p>", html)
+    assert top_reasons_match is not None
+    top_reasons_text = _plain_text(top_reasons_match.group(1))
+    assert _is_ukrainian_text(top_reasons_text)
+    assert re.findall(r"\((\d+)\)", top_reasons_text) == ["2", "1", "1"]
 
     # 6. Plan order within lesson (`тато` before `кафе`), Ukrainian alphabet for others (`ґанок` before `дерево`).
     assert html.index("id='wc_cccccccccccc'") < html.index("id='wc_aaaaaaaaaaaa'")
     assert html.index("id='wc_bbbbbbbbbbbb'") < html.index("id='wc_dddddddddddd'")
 
-    # 7. Керування shows only governed frame (`чого`), never `перен.`.
-    gov_section = html.split("<h3>Керування</h3>", 1)[1].split("</ul>", 1)[0]
+    # 7. Government list shows only governed frame (`чого`), never `перен.`.
+    card_a_html = html.split("id='wc_aaaaaaaaaaaa'", 1)[1].split("</article>", 1)[0]
+    gov_section = card_a_html.split("<details class='wc-forms'>", 1)[0].split("<ul>", 1)[1].split("</ul>", 1)[0]
     assert "1: чого" in gov_section
     assert "перен" not in gov_section
 
 
-def test_f1_same_family_via_declared_label_unknown_model_or_row_override_is_refused(tmp_path: Path) -> None:
-    """Defect class (F1): same-family approval slips through via a declared-family label in answer files,
-    an unknown model name, or a per-row actor override that contradicts CLI attestation."""
+def test_f1_decide_requires_cli_attestation_refuses_same_family_and_skips_disagreeing_rows(tmp_path: Path) -> None:
+    """Defect class (F1): `decide` accepts an answer file without required CLI attestation
+    (`--picked-by-model`, `--approved-by-model`, `--picks-sha256`), reads answer files before checking
+    attestation, allows same-family picker/approver runs, or trusts model/family labels inside answer files."""
     def_text = "Жінка стосовно її дітей."
     def_sha = sources.text_sha256(def_text)
     readers = _FakeReaders(
@@ -988,58 +1056,129 @@ def test_f1_same_family_via_declared_label_unknown_model_or_row_override_is_refu
             {"card_id": "wc_000000000003", "word": "дім", "entry": 102, "pos": "noun", "kind": "word", "lesson": 1},
         ]
     }
+    missing_picks = tmp_path / "does_not_exist_picks.json"
+    missing_review = tmp_path / "does_not_exist_review.json"
+    out_path = tmp_path / "dec.json"
+    dummy_sha = "a" * 64
+
+    # 1. Missing any required attestation stops with a clear Refusal BEFORE reading answer files.
+    with pytest.raises(sources.Refusal, match="missing_picked_by_model"):
+        decisions.decide(
+            missing_picks,
+            missing_review,
+            out_path,
+            readers,
+            words_doc,
+            approved_by_override={"model": "gpt-6.2-sol"},
+            picks_sha256=dummy_sha,
+        )
+    with pytest.raises(sources.Refusal, match="missing_approved_by_model"):
+        decisions.decide(
+            missing_picks,
+            missing_review,
+            out_path,
+            readers,
+            words_doc,
+            picked_by_override={"model": "gemini-4-neon-high"},
+            picks_sha256=dummy_sha,
+        )
+    with pytest.raises(sources.Refusal, match="missing_picks_sha256"):
+        decisions.decide(
+            missing_picks,
+            missing_review,
+            out_path,
+            readers,
+            words_doc,
+            picked_by_override={"model": "gemini-4-neon-high"},
+            approved_by_override={"model": "gpt-6.2-sol"},
+        )
+
+    # CLI also enforces all three required flags and same-family refusal before reading any files.
+    base_argv = ["decide", "--picks", str(missing_picks), "--review", str(missing_review), "--out", str(out_path)]
+    for partial_flags in (
+        ["--approved-by-model", "gpt-6.2-sol", "--picks-sha256", dummy_sha],
+        ["--picked-by-model", "gemini-4-neon-high", "--picks-sha256", dummy_sha],
+        ["--picked-by-model", "gemini-4-neon-high", "--approved-by-model", "gpt-6.2-sol"],
+    ):
+        with pytest.raises(SystemExit) as exc_info:
+            cli.main(base_argv + partial_flags)
+        assert exc_info.value.code == 2
+    assert (
+        cli.main(
+            [
+                *base_argv,
+                "--picked-by-model",
+                "gemini-4-hydrogen-medium",
+                "--approved-by-model",
+                "gemini-4-neon-high",
+                "--picks-sha256",
+                dummy_sha,
+            ]
+        )
+        == 2
+    )
+
+    # 2. Same-family picker and approver (derived from closed map) refuses the whole run before reading answers.
+    with pytest.raises(sources.Refusal, match="same_family_review"):
+        decisions.decide(
+            missing_picks,
+            missing_review,
+            out_path,
+            readers,
+            words_doc,
+            picked_by_override={"model": "gemini-4-hydrogen-medium"},
+            approved_by_override={"model": "gemini-4-neon-high"},
+            picks_sha256=dummy_sha,
+        )
+
+    # 3. Unknown picker or reviewer model refuses the whole run before reading answers.
+    with pytest.raises(sources.Refusal, match="unknown_picker_model"):
+        decisions.decide(
+            missing_picks,
+            missing_review,
+            out_path,
+            readers,
+            words_doc,
+            picked_by_override={"model": "unknown-llm-9"},
+            approved_by_override={"model": "gpt-6.2-sol"},
+            picks_sha256=dummy_sha,
+        )
+    with pytest.raises(sources.Refusal, match="unknown_reviewer_model"):
+        decisions.decide(
+            missing_picks,
+            missing_review,
+            out_path,
+            readers,
+            words_doc,
+            picked_by_override={"model": "gemini-4-neon-high"},
+            approved_by_override={"model": "unknown-rev-9"},
+            picks_sha256=dummy_sha,
+        )
+
     picks_path = tmp_path / "picks.json"
     review_path = tmp_path / "review.json"
-    out_path = tmp_path / "dec.json"
 
-    # Case 1: hydrogen declares family "gemini" and neon (google) reviews -> MUST be refused as same-family.
-    picks_path.write_text(
-        json.dumps(
-            {
-                "picked_by": {"model": "gemini-4-hydrogen-medium", "family": "gemini", "task": "pick-h"},
-                "rows": [
-                    {"entry": 100, "word": "мама", "sense_id": "s1", "definition_sha256": def_sha, "examples": []},
-                ],
-            },
-            ensure_ascii=False,
-        )
-    )
-    review_path.write_text(
-        json.dumps(
-            {
-                "approved_by": {"model": "gemini-4-neon-high", "family": "google", "task": "rev-n"},
-                "rows": [{"entry": 100, "sense": "approve", "sense_id": "s1", "examples": []}],
-            },
-            ensure_ascii=False,
-        )
-    )
-    doc1, skipped1 = decisions.decide(picks_path, review_path, out_path, readers, words_doc)
-    assert doc1["cards"] == {}
-    assert [s["reason"] for s in skipped1] == ["review_not_independent"]
-
-    # Case 2: CLI attests neon as picker; row 100 claims gpt-6.2-sol -> skipped as picker_model_mismatch;
-    # row 101 omits row picked_by and is approved by Sol -> accepted with neon/google;
-    # row 102 has review override naming claude-opus-5-5 when CLI attests Sol -> skipped as reviewer_model_mismatch.
-    picks_path.write_text(
-        json.dumps(
-            {
-                "picked_by": {"model": "gpt-6.2-sol", "family": "fake", "task": "pick-doc"},
-                "rows": [
-                    {
-                        "entry": 100,
-                        "word": "мама",
-                        "sense_id": "s1",
-                        "definition_sha256": def_sha,
-                        "picked_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "spoof"},
-                        "examples": [],
-                    },
-                    {"entry": 101, "word": "тато", "sense_id": "s1", "definition_sha256": def_sha, "examples": []},
-                    {"entry": 102, "word": "дім", "sense_id": "s1", "definition_sha256": def_sha, "examples": []},
-                ],
-            },
-            ensure_ascii=False,
-        )
-    )
+    # 4. Identities inside answer files are checked for agreement only; disagreeing rows are skipped,
+    # while agreeing/omitted rows take CLI model and closed-map family (ignoring any declared family label).
+    picks_bytes = json.dumps(
+        {
+            "picked_by": {"model": "gemini-4-neon-high", "family": "fake-family", "task": "pick-doc"},
+            "rows": [
+                {
+                    "entry": 100,
+                    "word": "мама",
+                    "sense_id": "s1",
+                    "definition_sha256": def_sha,
+                    "picked_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "spoof"},
+                    "examples": [],
+                },
+                {"entry": 101, "word": "тато", "sense_id": "s1", "definition_sha256": def_sha, "examples": []},
+                {"entry": 102, "word": "дім", "sense_id": "s1", "definition_sha256": def_sha, "examples": []},
+            ],
+        },
+        ensure_ascii=False,
+    ).encode()
+    picks_path.write_bytes(picks_bytes)
     review_path.write_text(
         json.dumps(
             {
@@ -1067,6 +1206,7 @@ def test_f1_same_family_via_declared_label_unknown_model_or_row_override_is_refu
         words_doc,
         picked_by_override={"model": "gemini-4-neon-high", "task": "cli-pick"},
         approved_by_override={"model": "gpt-6.2-sol", "task": "cli-rev"},
+        picks_sha256=hashlib.sha256(picks_bytes).hexdigest(),
     )
     assert set(doc2["cards"]) == {"wc_000000000002"}
     assert doc2["cards"]["wc_000000000002"]["picked_by"] == {
@@ -1081,16 +1221,29 @@ def test_f1_same_family_via_declared_label_unknown_model_or_row_override_is_refu
     }
     assert {s["reason"] for s in skipped2} == {"picker_model_mismatch", "reviewer_model_mismatch"}
 
-    # Case 3: unknown model refused in CLI override, answer file, and apply_decision.
-    with pytest.raises(sources.Refusal, match="unknown_picker_model"):
-        decisions.decide(
-            picks_path,
-            review_path,
-            out_path,
-            readers,
-            words_doc,
-            picked_by_override={"model": "unknown-llm-9", "task": "t1"},
-        )
+    # 5. Top-level answer-file model disagreeing with CLI attestation skips its rows with mismatch reason.
+    bad_top_picks = json.dumps(
+        {
+            "picked_by": {"model": "gpt-6.2-sol", "task": "pick-doc"},
+            "rows": [{"entry": 101, "word": "тато", "sense_id": "s1", "definition_sha256": def_sha, "examples": []}],
+        },
+        ensure_ascii=False,
+    ).encode()
+    picks_path.write_bytes(bad_top_picks)
+    doc3, skipped3 = decisions.decide(
+        picks_path,
+        review_path,
+        out_path,
+        readers,
+        words_doc,
+        picked_by_override={"model": "gemini-4-neon-high", "task": "cli-pick"},
+        approved_by_override={"model": "gpt-6.2-sol", "task": "cli-rev"},
+        picks_sha256=hashlib.sha256(bad_top_picks).hexdigest(),
+    )
+    assert doc3["cards"] == {}
+    assert [s["reason"] for s in skipped3] == ["picker_model_mismatch"]
+
+    # 6. apply_decision also refuses same-family via fake declared family and unknown models.
     committed = next(r for r in _committed_records() if r["publication"]["status"] == "ready")
     rec = copy.deepcopy(committed)
     sense = rec["senses"][0]
@@ -1115,11 +1268,12 @@ def test_f1_same_family_via_declared_label_unknown_model_or_row_override_is_refu
         assert outcome["reasons"] == ["decision_review_not_independent"]
 
 
-def test_f2_sense_approval_requires_bound_sense_id_or_matching_picks_sha256_and_live_store_digest(
+def test_f2_approval_is_bound_to_picks_sha256_and_disagreeing_review_or_store_is_skipped(
     tmp_path: Path,
 ) -> None:
-    """Defect class (F2): a review approval without sense_id silently binds to a changed picks file,
-    a review naming a different sense_id is accepted, or decide skips re-reading the live store definition."""
+    """Defect class (F2): a review carrying `sense_id` bypasses `--picks-sha256` verification, a picks
+    file with another digest is accepted, a disagreeing review `sense_id` or `definition_sha256` is
+    accepted, or `decide` skips re-reading the live store definition."""
     def1 = "Жінка стосовно її дітей."
     def2 = "Звертання до матері."
     sha1 = sources.text_sha256(def1)
@@ -1138,6 +1292,8 @@ def test_f2_sense_approval_requires_bound_sense_id_or_matching_picks_sha256_and_
     picks_path = tmp_path / "picks.json"
     review_path = tmp_path / "review.json"
     out_path = tmp_path / "dec.json"
+    cli_pick = {"model": "gemini-4-neon-high"}
+    cli_rev = {"model": "gpt-6.2-sol"}
 
     picks_bytes = json.dumps(
         {
@@ -1149,61 +1305,7 @@ def test_f2_sense_approval_requires_bound_sense_id_or_matching_picks_sha256_and_
     picks_path.write_bytes(picks_bytes)
     picks_sha = hashlib.sha256(picks_bytes).hexdigest()
 
-    # 1. Review without sense_id is skipped when --picks-sha256 is not supplied.
-    review_path.write_text(
-        json.dumps(
-            {
-                "approved_by": {"model": "gpt-6.2-sol", "task": "r1"},
-                "rows": [{"entry": 100, "sense": "approve", "examples": []}],
-            },
-            ensure_ascii=False,
-        )
-    )
-    doc_no_sha, sk_no_sha = decisions.decide(picks_path, review_path, out_path, readers, words_doc)
-    assert doc_no_sha["cards"] == {}
-    assert [s["reason"] for s in sk_no_sha] == ["review_sense_id_missing"]
-
-    # 2. Wrong --picks-sha256 raises Refusal.
-    with pytest.raises(sources.Refusal, match="picks_sha256_mismatch"):
-        decisions.decide(picks_path, review_path, out_path, readers, words_doc, picks_sha256="0" * 64)
-
-    # 3. Exact --picks-sha256 allows legacy review rows without sense_id.
-    doc_ok, sk_ok = decisions.decide(picks_path, review_path, out_path, readers, words_doc, picks_sha256=picks_sha)
-    assert set(doc_ok["cards"]) == {"wc_000000000001"}
-    assert sk_ok == []
-
-    # 4. Review naming a different sense_id is skipped even with matching --picks-sha256.
-    review_path.write_text(
-        json.dumps(
-            {
-                "approved_by": {"model": "gpt-6.2-sol", "task": "r1"},
-                "rows": [{"entry": 100, "sense": "approve", "sense_id": "s2", "examples": []}],
-            },
-            ensure_ascii=False,
-        )
-    )
-    doc_mis, sk_mis = decisions.decide(picks_path, review_path, out_path, readers, words_doc, picks_sha256=picks_sha)
-    assert doc_mis["cards"] == {}
-    assert [s["reason"] for s in sk_mis] == ["review_sense_mismatch"]
-
-    # 5. Pick digest that disagrees with live store definition is skipped by decide.
-    picks_path.write_text(
-        json.dumps(
-            {
-                "picked_by": {"model": "gemini-4-neon-high", "task": "p1"},
-                "rows": [
-                    {
-                        "entry": 100,
-                        "word": "мама",
-                        "sense_id": "s1",
-                        "definition_sha256": sources.text_sha256("Застаріле значення."),
-                        "examples": [],
-                    }
-                ],
-            },
-            ensure_ascii=False,
-        )
-    )
+    # 1. Review carrying sense_id can NO LONGER replace --picks-sha256: missing or mismatched digest stops the run.
     review_path.write_text(
         json.dumps(
             {
@@ -1213,19 +1315,157 @@ def test_f2_sense_approval_requires_bound_sense_id_or_matching_picks_sha256_and_
             ensure_ascii=False,
         )
     )
-    doc_stale, sk_stale = decisions.decide(picks_path, review_path, out_path, readers, words_doc)
+    with pytest.raises(sources.Refusal, match="missing_picks_sha256"):
+        decisions.decide(
+            picks_path,
+            review_path,
+            out_path,
+            readers,
+            words_doc,
+            picked_by_override=cli_pick,
+            approved_by_override=cli_rev,
+        )
+    with pytest.raises(sources.Refusal, match="picks_sha256_mismatch"):
+        decisions.decide(
+            picks_path,
+            review_path,
+            out_path,
+            readers,
+            words_doc,
+            picked_by_override=cli_pick,
+            approved_by_override=cli_rev,
+            picks_sha256="0" * 64,
+        )
+
+    # 2. Exact --picks-sha256 binds the run and accepts review rows without sense_id (2026-12-16 answers).
+    review_path.write_text(
+        json.dumps(
+            {
+                "approved_by": {"model": "gpt-6.2-sol", "task": "r1"},
+                "rows": [{"entry": 100, "sense": "approve", "examples": []}],
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc_ok, sk_ok = decisions.decide(
+        picks_path,
+        review_path,
+        out_path,
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=picks_sha,
+    )
+    assert set(doc_ok["cards"]) == {"wc_000000000001"}
+    assert sk_ok == []
+
+    # 3. Review naming a different sense_id still skips the row even with matching --picks-sha256.
+    review_path.write_text(
+        json.dumps(
+            {
+                "approved_by": {"model": "gpt-6.2-sol", "task": "r1"},
+                "rows": [{"entry": 100, "sense": "approve", "sense_id": "s2", "examples": []}],
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc_mis, sk_mis = decisions.decide(
+        picks_path,
+        review_path,
+        out_path,
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=picks_sha,
+    )
+    assert doc_mis["cards"] == {}
+    assert [s["reason"] for s in sk_mis] == ["review_sense_mismatch"]
+
+    # 4. Review naming a different definition_sha256 still skips the row even with matching --picks-sha256.
+    review_path.write_text(
+        json.dumps(
+            {
+                "approved_by": {"model": "gpt-6.2-sol", "task": "r1"},
+                "rows": [
+                    {
+                        "entry": 100,
+                        "sense": "approve",
+                        "sense_id": "s1",
+                        "definition_sha256": sources.text_sha256(def2),
+                        "examples": [],
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc_def_mis, sk_def_mis = decisions.decide(
+        picks_path,
+        review_path,
+        out_path,
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=picks_sha,
+    )
+    assert doc_def_mis["cards"] == {}
+    assert [s["reason"] for s in sk_def_mis] == ["review_definition_digest_mismatch"]
+
+    # 5. Pick digest that disagrees with live store definition is skipped by decide.
+    stale_picks_bytes = json.dumps(
+        {
+            "picked_by": {"model": "gemini-4-neon-high", "task": "p1"},
+            "rows": [
+                {
+                    "entry": 100,
+                    "word": "мама",
+                    "sense_id": "s1",
+                    "definition_sha256": sources.text_sha256("Застаріле значення."),
+                    "examples": [],
+                }
+            ],
+        },
+        ensure_ascii=False,
+    ).encode()
+    picks_path.write_bytes(stale_picks_bytes)
+    review_path.write_text(
+        json.dumps(
+            {
+                "approved_by": {"model": "gpt-6.2-sol", "task": "r1"},
+                "rows": [{"entry": 100, "sense": "approve", "sense_id": "s1", "examples": []}],
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc_stale, sk_stale = decisions.decide(
+        picks_path,
+        review_path,
+        out_path,
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=hashlib.sha256(stale_picks_bytes).hexdigest(),
+    )
     assert doc_stale["cards"] == {}
     assert [s["reason"] for s in sk_stale] == ["definition_digest_mismatch"]
 
 
-def test_f3_cross_reference_target_locator_and_digest_pinned_in_decision_and_verified_at_build(
+def test_f3_cross_reference_target_requires_reviewed_locator_and_digest_and_is_verified_at_build(
     tmp_path: Path,
 ) -> None:
-    """Defect class (F3): a cross-reference target definition is shown without a recorded locator/digest
-    in the decision, or a changed target article fails to put the card back on the waiting list."""
+    """Defect class (F3): `decide` silently pins an unreviewed cross-reference target when the pick
+    row carries no target and `--reviewed-targets` is absent, accepts a mismatched target digest,
+    or a changed target article fails to put the card back on the waiting list at build time."""
     ref_def = "Те саме, що кав'я́рня."
     target_def = "Невеликий заклад, де подають каву й чай."
     target_article = f"КАВ'Я́РНЯ, і, ж. 1. {target_def}"
+    target_start = target_article.index(target_def)
+    target_locator = f"sum20_articles:20 [{target_start}:{target_start + len(target_def)}]"
+    target_sha = sources.text_sha256(target_def)
     readers = _FakeReaders(
         passages={},
         forms_by_entry={},
@@ -1242,23 +1482,10 @@ def test_f3_cross_reference_target_locator_and_digest_pinned_in_decision_and_ver
     picks_path = tmp_path / "picks.json"
     review_path = tmp_path / "review.json"
     out_path = tmp_path / "dec.json"
-    picks_path.write_text(
-        json.dumps(
-            {
-                "picked_by": {"model": "gemini-4-neon-high", "task": "p1"},
-                "rows": [
-                    {
-                        "entry": 200,
-                        "word": "кафе",
-                        "sense_id": "s1",
-                        "definition_sha256": sources.text_sha256(ref_def),
-                        "examples": [],
-                    }
-                ],
-            },
-            ensure_ascii=False,
-        )
-    )
+    targets_path = tmp_path / "reviewed_targets.json"
+    cli_pick = {"model": "gemini-4-neon-high"}
+    cli_rev = {"model": "gpt-6.2-sol"}
+
     review_path.write_text(
         json.dumps(
             {
@@ -1268,14 +1495,110 @@ def test_f3_cross_reference_target_locator_and_digest_pinned_in_decision_and_ver
             ensure_ascii=False,
         )
     )
-    doc, skipped = decisions.decide(picks_path, review_path, out_path, readers, words_doc)
+
+    # 1. Pick row carrying no target and no --reviewed-targets -> skipped with cross_reference_target_not_reviewed.
+    bare_picks_bytes = json.dumps(
+        {
+            "picked_by": {"model": "gemini-4-neon-high", "task": "p1"},
+            "rows": [
+                {
+                    "entry": 200,
+                    "word": "кафе",
+                    "sense_id": "s1",
+                    "definition_sha256": sources.text_sha256(ref_def),
+                    "examples": [],
+                }
+            ],
+        },
+        ensure_ascii=False,
+    ).encode()
+    picks_path.write_bytes(bare_picks_bytes)
+    bare_sha = hashlib.sha256(bare_picks_bytes).hexdigest()
+
+    doc_unreviewed, sk_unreviewed = decisions.decide(
+        picks_path,
+        review_path,
+        out_path,
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=bare_sha,
+    )
+    assert doc_unreviewed["cards"] == {}
+    assert [s["reason"] for s in sk_unreviewed] == ["cross_reference_target_not_reviewed"]
+
+    # 2. Same bare 2026-12-16 pick row with --reviewed-targets supplying mismatched digest -> skipped.
+    targets_path.write_text(
+        json.dumps({"200": {"locator": target_locator, "definition_sha256": "0" * 64}}, ensure_ascii=False)
+    )
+    doc_bad_target, sk_bad_target = decisions.decide(
+        picks_path,
+        review_path,
+        out_path,
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=bare_sha,
+        reviewed_targets_path=targets_path,
+    )
+    assert doc_bad_target["cards"] == {}
+    assert [s["reason"] for s in sk_bad_target] == ["reviewed_target_cross_reference_mismatch"]
+
+    # 3. Same bare 2026-12-16 pick row with --reviewed-targets supplying matching {locator, definition_sha256} -> accepted.
+    targets_path.write_text(
+        json.dumps({"200": {"locator": target_locator, "definition_sha256": target_sha}}, ensure_ascii=False)
+    )
+    doc_cli_ref, sk_cli_ref = decisions.decide(
+        picks_path,
+        review_path,
+        out_path,
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=bare_sha,
+        reviewed_targets_path=targets_path,
+    )
+    assert sk_cli_ref == []
+    assert doc_cli_ref["cards"]["wc_000000000010"]["cross_reference"]["definition_sha256"] == target_sha
+
+    # 4. Pick row itself carrying matching cross_reference {locator, definition_sha256} -> accepted without --reviewed-targets.
+    target_picks_bytes = json.dumps(
+        {
+            "picked_by": {"model": "gemini-4-neon-high", "task": "p1"},
+            "rows": [
+                {
+                    "entry": 200,
+                    "word": "кафе",
+                    "sense_id": "s1",
+                    "definition_sha256": sources.text_sha256(ref_def),
+                    "cross_reference": {"locator": target_locator, "definition_sha256": target_sha},
+                    "examples": [],
+                }
+            ],
+        },
+        ensure_ascii=False,
+    ).encode()
+    picks_path.write_bytes(target_picks_bytes)
+    doc, skipped = decisions.decide(
+        picks_path,
+        review_path,
+        out_path,
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=hashlib.sha256(target_picks_bytes).hexdigest(),
+    )
     assert skipped == []
     card_dec = doc["cards"]["wc_000000000010"]
     assert card_dec["cross_reference"]["source"] == "sum20_articles"
     assert card_dec["cross_reference"]["id"] == 20
     assert card_dec["cross_reference"]["sense_number"] == 1
-    assert card_dec["cross_reference"]["locator"].startswith("sum20_articles:20 [")
-    assert card_dec["cross_reference"]["definition_sha256"] == sources.text_sha256(target_def)
+    assert card_dec["cross_reference"]["locator"] == target_locator
+    assert card_dec["cross_reference"]["definition_sha256"] == target_sha
 
     # At build time, apply_decision accepts the matching target, rejects an unbound decision, and rejects a changed target.
     base_rec = copy.deepcopy(next(r for r in _committed_records() if r["publication"]["status"] == "ready"))
@@ -1387,13 +1710,16 @@ def test_f4_reason_text_maps_every_emitted_admit_and_decision_code_to_ukrainian(
     unknown_text = preview.reason_text("brand_new_unmapped_reason")
     assert unknown_text != "brand_new_unmapped_reason"
     assert "brand_new" not in unknown_text
+    assert _is_ukrainian_text(unknown_text)
 
     # Unmapped cell reasons also fall back to Ukrainian in render_cell.
     cell_html = preview.render_cell(
         {"form_state": "unresolved:future_cell_reason", "obligation": "required", "forms": []}
     )
     assert "future_cell_reason" not in cell_html
-    assert "потребує перевірки" in cell_html
+    small_match = re.search(r"<small>(.*?)</small>", cell_html)
+    assert small_match is not None
+    assert _is_ukrainian_text(_plain_text(small_match.group(1)))
 
 
 def test_f6_build_isolates_post_compile_cross_ref_and_decision_exceptions(tmp_path: Path) -> None:

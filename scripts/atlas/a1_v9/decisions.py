@@ -99,40 +99,86 @@ def _normalize_actor(actor: dict[str, Any] | None) -> dict[str, str]:
     return {"model": model, "family": family, "task": task}
 
 
-def _actor_from_doc(doc: Any, field: str, override: dict[str, Any] | None = None) -> dict[str, str]:
+def _actor_from_doc(doc: Any, field: str) -> dict[str, str]:
     base: dict[str, Any] = {}
     if isinstance(doc, dict):
         raw = doc.get(field) or doc.get("by") or doc.get("actor")
         if isinstance(raw, dict):
             base.update({k: raw[k] for k in ("model", "task", "id") if k in raw})
+        elif isinstance(raw, str) and raw.strip():
+            base["model"] = raw.strip()
         for key in ("model", "task"):
             if not base.get(key) and doc.get(key):
                 base[key] = doc[key]
-    if override:
-        for key in ("model", "task"):
-            if override.get(key):
-                base[key] = override[key]
     return _normalize_actor(base)
 
 
 def _resolve_row_actor(
     row_raw: Any,
-    doc_actor: dict[str, str],
+    doc_declared: dict[str, str],
     cli_model: str,
     cli_task: str,
     mismatch_reason: str,
 ) -> tuple[dict[str, str] | None, str | None]:
-    """Resolve one row's actor; CLI attestation wins and any disagreeing row model is skipped."""
-    if row_raw is None:
-        return doc_actor, None
-    if not isinstance(row_raw, dict):
+    """Check declared doc/row identity against CLI attestation; disagreeing rows are skipped."""
+    if doc_declared["model"] and doc_declared["model"] != cli_model:
         return None, mismatch_reason
-    row_actor = _normalize_actor(row_raw)
-    if cli_model and row_actor["model"] and row_actor["model"] != cli_model:
-        return None, mismatch_reason
-    model = cli_model or row_actor["model"] or doc_actor["model"]
-    task = cli_task or row_actor["task"] or doc_actor["task"]
-    return {"model": model, "family": MODEL_FAMILIES.get(model, ""), "task": task}, None
+    row_task = ""
+    if row_raw is not None:
+        if not isinstance(row_raw, dict):
+            return None, mismatch_reason
+        row_actor = _normalize_actor(row_raw)
+        if row_actor["model"] and row_actor["model"] != cli_model:
+            return None, mismatch_reason
+        row_task = row_actor["task"]
+    task = cli_task or row_task or doc_declared["task"]
+    return {"model": cli_model, "family": MODEL_FAMILIES[cli_model], "task": task}, None
+
+
+def validate_attestation(
+    picked_by_override: dict[str, str] | None,
+    approved_by_override: dict[str, str] | None,
+    picks_sha256: str | None,
+) -> tuple[str, str, str, str, str]:
+    """Validate required CLI attestation before reading any answer file."""
+    cli_picked_model = str((picked_by_override or {}).get("model") or "").strip()
+    cli_picked_task = str((picked_by_override or {}).get("task") or "").strip()
+    cli_approved_model = str((approved_by_override or {}).get("model") or "").strip()
+    cli_approved_task = str((approved_by_override or {}).get("task") or "").strip()
+    expected_picks_sha = str(picks_sha256 or "").strip().lower()
+
+    if not cli_picked_model:
+        raise Refusal("missing_picked_by_model")
+    if not cli_approved_model:
+        raise Refusal("missing_approved_by_model")
+    if not expected_picks_sha:
+        raise Refusal("missing_picks_sha256")
+    if not SHA256_RE.fullmatch(expected_picks_sha):
+        raise Refusal("picks_sha256_mismatch")
+    if cli_picked_model not in MODEL_FAMILIES:
+        raise Refusal(f"unknown_picker_model:{cli_picked_model}")
+    if cli_approved_model not in UKRAINIAN_REVIEWERS:
+        raise Refusal(f"unknown_reviewer_model:{cli_approved_model}")
+    if MODEL_FAMILIES[cli_picked_model] == UKRAINIAN_REVIEWERS[cli_approved_model]:
+        raise Refusal(f"same_family_review:{MODEL_FAMILIES[cli_picked_model]}")
+    return cli_picked_model, cli_picked_task, cli_approved_model, cli_approved_task, expected_picks_sha
+
+
+def _load_reviewed_targets(path: Path | None) -> dict[str, dict[str, Any]]:
+    if path is None:
+        return {}
+    try:
+        raw = json.loads(path.read_bytes())
+    except (OSError, json.JSONDecodeError) as exc:
+        raise Refusal(f"reviewed_targets_malformed:{exc}") from exc
+    if not isinstance(raw, dict):
+        raise Refusal("reviewed_targets_malformed")
+    out: dict[str, dict[str, Any]] = {}
+    for key, val in raw.items():
+        if not isinstance(val, dict):
+            raise Refusal(f"reviewed_targets_malformed:{key}")
+        out[str(key).strip()] = val
+    return out
 
 
 def _is_independent(picked_by: dict[str, str], approved_by: dict[str, str]) -> bool:
@@ -309,41 +355,37 @@ def decide(
     picked_by_override: dict[str, str] | None = None,
     approved_by_override: dict[str, str] | None = None,
     picks_sha256: str | None = None,
+    reviewed_targets_path: Path | None = None,
     root: Path | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Turn a picks file and a review file into a verified `a1-v9-decisions.v1` file.
 
-    Returns `(decision_doc, skipped_reports)`. Any row or example failing a check is
-    recorded in `skipped_reports` and omitted; it never stops processing the rest.
+    Requires CLI attestation (`picked_by_override['model']`, `approved_by_override['model']`,
+    and `picks_sha256`) before reading any answer file. Returns `(decision_doc, skipped_reports)`.
+    Any row or example failing a check is recorded in `skipped_reports` and omitted; it never
+    stops processing the rest.
     """
     from . import build as build_mod
 
-    picks_bytes = picks_path.read_bytes()
-    review_bytes = review_path.read_bytes()
-    actual_picks_sha = hashlib.sha256(picks_bytes).hexdigest()
-    picks_sha_matched = False
-    if picks_sha256 is not None:
-        expected_picks_sha = picks_sha256.strip().lower()
-        if not SHA256_RE.fullmatch(expected_picks_sha) or expected_picks_sha != actual_picks_sha:
-            raise Refusal("picks_sha256_mismatch")
-        picks_sha_matched = True
+    cli_picked_model, cli_picked_task, cli_approved_model, cli_approved_task, expected_picks_sha = validate_attestation(
+        picked_by_override, approved_by_override, picks_sha256
+    )
 
-    cli_picked_model = str((picked_by_override or {}).get("model") or "").strip()
-    cli_picked_task = str((picked_by_override or {}).get("task") or "").strip()
-    cli_approved_model = str((approved_by_override or {}).get("model") or "").strip()
-    cli_approved_task = str((approved_by_override or {}).get("task") or "").strip()
-    if cli_picked_model and cli_picked_model not in MODEL_FAMILIES:
-        raise Refusal(f"unknown_picker_model:{cli_picked_model}")
-    if cli_approved_model and cli_approved_model not in UKRAINIAN_REVIEWERS:
-        raise Refusal(f"unknown_reviewer_model:{cli_approved_model}")
+    picks_bytes = picks_path.read_bytes()
+    actual_picks_sha = hashlib.sha256(picks_bytes).hexdigest()
+    if actual_picks_sha != expected_picks_sha:
+        raise Refusal("picks_sha256_mismatch")
+
+    review_bytes = review_path.read_bytes()
+    reviewed_targets = _load_reviewed_targets(reviewed_targets_path)
 
     picks_doc = json.loads(picks_bytes)
     review_doc = json.loads(review_bytes)
 
     picks_rows = _extract_rows(picks_doc, ("rows", "picks", "items"))
     review_rows = _extract_rows(review_doc, ("rows", "reviews", "items"))
-    doc_picked_by = _actor_from_doc(picks_doc, "picked_by", picked_by_override)
-    doc_approved_by = _actor_from_doc(review_doc, "approved_by", approved_by_override)
+    doc_picked_declared = _actor_from_doc(picks_doc, "picked_by")
+    doc_approved_declared = _actor_from_doc(review_doc, "approved_by")
     homonym_decisions, a1_homonyms = _load_pilot_homonyms(root)
 
     reviews_by_entry: dict[int, dict[str, Any]] = {}
@@ -380,22 +422,20 @@ def decide(
             continue
 
         picked_by, p_err = _resolve_row_actor(
-            pick.get("picked_by"), doc_picked_by, cli_picked_model, cli_picked_task, "picker_model_mismatch"
+            pick.get("picked_by"), doc_picked_declared, cli_picked_model, cli_picked_task, "picker_model_mismatch"
         )
         if p_err or picked_by is None:
             skipped.append({"entry": entry, "word": word, "reason": p_err or "picker_model_mismatch"})
             continue
         approved_by, a_err = _resolve_row_actor(
-            review.get("approved_by"), doc_approved_by, cli_approved_model, cli_approved_task, "reviewer_model_mismatch"
+            review.get("approved_by"),
+            doc_approved_declared,
+            cli_approved_model,
+            cli_approved_task,
+            "reviewer_model_mismatch",
         )
         if a_err or approved_by is None:
             skipped.append({"entry": entry, "word": word, "reason": a_err or "reviewer_model_mismatch"})
-            continue
-        if picked_by["model"] not in MODEL_FAMILIES:
-            skipped.append({"entry": entry, "word": word, "reason": "unknown_picker_model"})
-            continue
-        if approved_by["model"] not in UKRAINIAN_REVIEWERS:
-            skipped.append({"entry": entry, "word": word, "reason": "unknown_reviewer_model"})
             continue
         if not _is_independent(picked_by, approved_by):
             skipped.append({"entry": entry, "word": word, "reason": "review_not_independent"})
@@ -408,12 +448,8 @@ def decide(
             continue
 
         review_sense_id = str(review.get("sense_id") or "").strip()
-        if review_sense_id:
-            if review_sense_id != sense_id:
-                skipped.append({"entry": entry, "word": word, "reason": "review_sense_mismatch"})
-                continue
-        elif not picks_sha_matched:
-            skipped.append({"entry": entry, "word": word, "reason": "review_sense_id_missing"})
+        if review_sense_id and review_sense_id != sense_id:
+            skipped.append({"entry": entry, "word": word, "reason": "review_sense_mismatch"})
             continue
         review_def_sha = str(review.get("definition_sha256") or "").strip()
         if review_def_sha and review_def_sha != def_sha:
@@ -455,19 +491,37 @@ def decide(
                 "locator": str(resolved.get("definition_locator") or ""),
                 "definition_sha256": text_sha256(resolved["definition"]),
             }
+            cli_ref = reviewed_targets.get(str(entry)) or reviewed_targets.get(card_id)
             ref_mismatch_reason: str | None = None
-            for side_name, side_obj in (("pick", pick), ("review", review)):
-                declared_ref = side_obj.get("cross_reference")
-                if isinstance(declared_ref, dict):
-                    decl_sha = str(declared_ref.get("definition_sha256") or "").strip()
-                    decl_loc = str(declared_ref.get("locator") or "").strip()
-                    if (decl_sha and decl_sha != cross_reference["definition_sha256"]) or (
-                        decl_loc and decl_loc != cross_reference["locator"]
-                    ):
-                        ref_mismatch_reason = f"{side_name}_cross_reference_mismatch"
-                        break
+            target_reviewed = False
+            for side_name, declared_ref, satisfies_review in (
+                ("pick", pick.get("cross_reference"), True),
+                ("reviewed_target", cli_ref, True),
+                ("review", review.get("cross_reference"), False),
+            ):
+                if declared_ref is None:
+                    continue
+                if not isinstance(declared_ref, dict):
+                    ref_mismatch_reason = f"{side_name}_cross_reference_mismatch"
+                    break
+                decl_sha = str(declared_ref.get("definition_sha256") or "").strip()
+                decl_loc = str(declared_ref.get("locator") or "").strip()
+                if (decl_sha and decl_sha != cross_reference["definition_sha256"]) or (
+                    decl_loc and decl_loc != cross_reference["locator"]
+                ):
+                    ref_mismatch_reason = f"{side_name}_cross_reference_mismatch"
+                    break
+                if (
+                    satisfies_review
+                    and decl_sha == cross_reference["definition_sha256"]
+                    and (not cross_reference["locator"] or decl_loc == cross_reference["locator"])
+                ):
+                    target_reviewed = True
             if ref_mismatch_reason is not None:
                 skipped.append({"entry": entry, "word": word, "reason": ref_mismatch_reason})
+                continue
+            if not target_reviewed:
+                skipped.append({"entry": entry, "word": word, "reason": "cross_reference_target_not_reviewed"})
                 continue
 
         review_ex_by_at = {
