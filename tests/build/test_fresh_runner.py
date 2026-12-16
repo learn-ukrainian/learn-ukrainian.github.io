@@ -49,7 +49,7 @@ pytestmark = pytest.mark.reads_content
 ROOT = Path(__file__).resolve().parents[2]
 
 
-@pytest.mark.parametrize("saved", ["valid", "stale", "malformed", "symlink", "dangling", "replaced", "generated"])
+@pytest.mark.parametrize("saved", ["valid", "stale", "malformed", "symlink", "dangling", "replaced", "generated", "retry"])
 def test_module_build_checks_saved_steps_when_writer_omits_structure(tmp_path, monkeypatch, saved):
     """A prewritten structure must reach the writer and survive a reply that omits writer_structure."""
     slug = "sounds-letters-and-hello"
@@ -91,6 +91,7 @@ def test_module_build_checks_saved_steps_when_writer_omits_structure(tmp_path, m
 
     monkeypatch.setattr(runner, "check_4_activities", stop_after_structure)
     ledger_path = state / "lesson-1.regeneration.yaml"
+    seat_attempts = []
 
     def finish_after_structure(*args, **kwargs):
         # Exercise the real structure gate, then provide the successful ledger
@@ -103,6 +104,8 @@ def test_module_build_checks_saved_steps_when_writer_omits_structure(tmp_path, m
             snapshot["draft_sha256"] = hashlib.sha256((state / "lesson-1.draft.yaml").read_bytes()).hexdigest()
             record_success(ledger_path, slug, 1, snapshot)
             return {"passed": True, "manifest_sha256": "a" * 64}
+        if saved == "retry" and report["checks"][2]["reason"] == "evidence_not_in_plan: ['T-999']":
+            return report
         pytest.fail(f"Expected to reach Check 4: {report}")
 
     def dispatch(**kwargs):
@@ -131,22 +134,27 @@ def test_module_build_checks_saved_steps_when_writer_omits_structure(tmp_path, m
         )
         if saved in {"replaced", "generated"}:
             reply["writer_structure"] = structure
+        if saved == "retry" and kwargs["attempt"] == 1:
+            reply["steps"][0]["blocks"].append({"kind": "quote", "ref": "T-999"})
 
         def fake_seat(task_id, prompt_file, result_file):
+            seat_attempts.append(kwargs["attempt"])
             prompt = prompt_file.read_text(encoding="utf-8")
-            if saved == "valid":
+            if saved in {"valid", "retry"}:
                 assert "#### Step `s3`" in prompt
                 assert "#### Step `s1`" not in prompt
                 assert "- `a1`: type: `order`" in prompt
                 assert "### Record `T-2`" in prompt
                 assert "- teach: Use the {{gloss:W-...}} marker." in prompt
+            if saved == "retry" and kwargs["attempt"] == 2:
+                assert "evidence_not_in_plan: ['T-999']" in prompt
             echoed = dict(re.findall(r'^  (\w+): "([0-9a-f]{64})"$', prompt, re.MULTILINE))
             reply["inputs"] = {key: echoed[key] for key in reply["inputs"]}
             result_file.write_bytes(lock.yaml_bytes(reply))
 
         written = writer.dispatch_writer(**kwargs, fake_seat=fake_seat)
-        if saved == "valid":
-            actual_prompt = state / "lesson-1.attempt-1.prompt.md"
+        if saved in {"valid", "retry"}:
+            actual_prompt = state / f"lesson-1.attempt-{kwargs['attempt']}.prompt.md"
             assert written["prompt_sha256"] == hashlib.sha256(actual_prompt.read_bytes()).hexdigest()
             assert written["prompt_sha256"] != kwargs["prompt_sha256"]
         return written
@@ -160,12 +168,15 @@ def test_module_build_checks_saved_steps_when_writer_omits_structure(tmp_path, m
         writer_dispatch=dispatch,
         runner=finish_after_structure,
     )["lessons"][0]
-    if saved in {"valid", "replaced", "generated"}:
-        assert result["passed"], result
-        if saved == "valid":
+    if saved in {"valid", "replaced", "generated", "retry"}:
+        assert result["passed"], result["reason"]
+        if saved in {"valid", "retry"}:
             assert steps.read_bytes() == original
         else:
             assert yaml.safe_load(steps.read_bytes()) == structure
+        if saved == "retry":
+            assert seat_attempts == [1, 2]
+            assert result["regenerations"] == 1
         if saved == "generated":
             ledger_before = ledger_path.read_bytes()
 

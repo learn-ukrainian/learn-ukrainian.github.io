@@ -411,7 +411,12 @@ def dispatch_writer(
     prompt_bytes = None
     prompt_variant = "steps"
     if saved_plan is not None and render_saved_prompt is not None:
-        rendered, validate_prompt = render_saved_prompt(saved_plan)
+        rendered, check_saved_prompt = render_saved_prompt(saved_plan)
+        checked = check_saved_prompt(rendered)
+        if not checked.passed:
+            raise WriterCallError(f"rendered_prompt_invalid: {checked.errors}")
+        if validate_prompt is not None:
+            validate_prompt = check_saved_prompt
         prompt_bytes = rendered.encode("utf-8")
     if attempt > 1 and task_namespace is None:
         ledger = load_ledger(output_dir / f"lesson-{lesson_n}.regeneration.yaml", slug, lesson_n, dict(inputs))
@@ -424,12 +429,12 @@ def dispatch_writer(
                 + "\n"
             ).encode("utf-8")
             prompt_variant = "feedback"
+            if validate_prompt is not None:
+                checked = validate_prompt(prompt_bytes.decode("utf-8"))
+                if not checked.passed:
+                    raise WriterCallError(f"rendered_prompt_invalid: {checked.errors}")
     if prompt_bytes is not None:
         prompt_sha256 = hashlib.sha256(prompt_bytes).hexdigest()
-        if validate_prompt is not None:
-            checked = validate_prompt(prompt_bytes.decode("utf-8"))
-            if not checked.passed:
-                raise WriterCallError(f"rendered_prompt_invalid: {checked.errors}")
         prompt_file = output_dir / f"lesson-{lesson_n}.attempt-{attempt}.prompt.md"
         lock.atomic_write(prompt_file, prompt_bytes)
         task_id += f"-{prompt_variant}-{prompt_sha256[:16]}"
