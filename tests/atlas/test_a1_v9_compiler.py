@@ -1556,6 +1556,7 @@ def test_decided_ulif_binding_empty_gloss_requires_exact_stressed_headword():
         readers, "мова", "noun", [{"ulif_entry_id": 10, "sense_gloss": "", "headword": "мо́ва"}], "review"
     )
     assert bound["state"] == "bound" and bound["ulif_entry_id"] == 10
+    assert "headword мо́ва" in bound["decided_by"]
     for bad_pick in (
         {"ulif_entry_id": 10, "sense_gloss": ""},
         {"ulif_entry_id": 10, "sense_gloss": "", "headword": "мова́"},
@@ -1566,6 +1567,49 @@ def test_decided_ulif_binding_empty_gloss_requires_exact_stressed_headword():
             assert "homonym_decision_gloss_mismatch" in str(exc)
         else:
             raise AssertionError(f"expected refusal for {bad_pick}")
+
+    # gloss_homonym accepts empty store gloss only with exact stressed headword, and rejects empty
+    # pick gloss when the store prints a non-empty gloss.
+    gloss_entries = [
+        {
+            "id": 244000,
+            "headword": "хоті́ти",
+            "label": "дієслово недоконаного виду",
+            "status": "ok",
+            "sha256": "a" * 64,
+            "gloss": "",
+        },
+        {
+            "id": 999999,
+            "headword": "коса́",
+            "label": "іменник жіночого роду",
+            "status": "ok",
+            "sha256": "b" * 64,
+            "gloss": "(волосся)",
+        },
+    ]
+    chosen, ev = compiler.gloss_homonym(
+        gloss_entries,
+        {
+            "ulif_entry_id": 244000,
+            "sense_gloss": "",
+            "headword": "хоті́ти",
+            "decided_by": "gemini-4-neon-high t1, gpt-6.2-sol t2",
+        },
+    )
+    assert chosen is not None and chosen["id"] == 244000
+    assert ev is not None and "headword хоті́ти" in ev
+    for bad_gloss_pick in (
+        {"ulif_entry_id": 244000, "sense_gloss": "", "decided_by": "g t1, s t2"},
+        {"ulif_entry_id": 244000, "sense_gloss": "", "headword": "хо́тіти", "decided_by": "g t1, s t2"},
+        {"ulif_entry_id": 999999, "sense_gloss": "", "headword": "коса́", "decided_by": "g t1, s t2"},
+    ):
+        try:
+            compiler.gloss_homonym(gloss_entries, bad_gloss_pick)
+        except compiler.Refusal as exc:
+            assert f"homonym_decision_gloss_mismatch:{bad_gloss_pick['ulif_entry_id']}" in str(exc)
+        else:
+            raise AssertionError(f"expected refusal for {bad_gloss_pick}")
 
 
 def test_qualifier_only_empty_sense_omitted_with_locator_and_held_only_when_none_left():
@@ -1892,3 +1936,115 @@ def test_other_verb_imperative_sense_omitted_while_own_and_unknown_stay():
         assert isinstance(omitted[0].get("reason"), str) and omitted[0]["reason"]
         a, b = [int(n) for n in omitted[0]["locator"].split("[")[1].rstrip("]").split(":")]
         assert shared_vts["article_text"][a:b] == omitted[0]["qualifier"]
+
+
+def test_meaning_form_link_unreviewed_cleared_only_by_two_family_binding():
+    """Defect class: `compile_card` raises `held:meaning_form_link_unreviewed` despite a verified
+    two-family binding on a multi-entry VESUM lemma, or clears that hold for a same-family decision."""
+
+    class _MultiEntryReaders:
+        def entry_forms(self, entry_id):
+            if entry_id == 1001:
+                return [
+                    {
+                        "id": 1,
+                        "entry_id": 1001,
+                        "form": "диван",
+                        "lemma": "диван",
+                        "pos": "noun",
+                        "tags": "noun:inanim:m:v_naz:xp1",
+                    }
+                ]
+            if entry_id == 1002:
+                return [
+                    {
+                        "id": 2,
+                        "entry_id": 1002,
+                        "form": "диван",
+                        "lemma": "диван",
+                        "pos": "noun",
+                        "tags": "noun:inanim:m:v_naz:xp2",
+                    }
+                ]
+            return []
+
+        def lemma_entries(self, lemma, pos):
+            return [1001, 1002] if (lemma, pos) == ("диван", "noun") else []
+
+        def ulif_entries(self, lemma):
+            return [
+                {
+                    "id": 500,
+                    "headword": "дива́н",
+                    "label": "іменник чоловічого роду",
+                    "status": "ok",
+                    "sha256": "d" * 64,
+                    "gloss": "",
+                }
+            ]
+
+        def ulif_forms(self, entry_id):
+            return [{"id": 10, "form": "диван", "stressed": "дива́н", "tags": ["s", "v_naz"], "variant": 1}]
+
+        def sum20_official(self, lemma):
+            return []
+
+        def sum20_mirror(self, lemma):
+            return []
+
+        def vts(self, lemma):
+            return []
+
+        def stress(self, form, tags, lemma):
+            return {
+                "state": "marked",
+                "reason": None,
+                "readings": [{"reading": "дива́н", "evidence": ["ulif_forms:10"]}],
+            }
+
+    readers = _MultiEntryReaders()
+
+    # Without binding -> held:meaning_form_link_unreviewed.
+    rec_unreviewed = compiler.compile_card(
+        {
+            "word_id": "W-1",
+            "card_id": "wc_000000000001",
+            "text": "диван",
+            "pos": "noun",
+            "entry": {"entry_id": 1001, "source": "vesum"},
+        },
+        readers,
+        None,
+        {},
+    )
+    assert "held:meaning_form_link_unreviewed" in rec_unreviewed["publication"]["holds"]
+
+    # Same-family deciders -> STILL held:meaning_form_link_unreviewed.
+    rec_same = compiler.compile_card(
+        {
+            "word_id": "W-1",
+            "card_id": "wc_000000000001",
+            "text": "диван",
+            "pos": "noun",
+            "entry": {"entry_id": 1001, "source": "vesum", "decided_by": ["gpt-6.2-sol t1", "gpt-6.3-astra t2"]},
+        },
+        readers,
+        None,
+        {},
+    )
+    assert "held:meaning_form_link_unreviewed" in rec_same["publication"]["holds"]
+
+    # Verified two-family deciders -> hold cleared.
+    rec_two_fam = compiler.compile_card(
+        {
+            "word_id": "W-1",
+            "card_id": "wc_000000000001",
+            "text": "диван",
+            "pos": "noun",
+            "entry": {"entry_id": 1001, "source": "vesum", "decided_by": ["gemini-4-neon-high t1", "gpt-6.2-sol t2"]},
+        },
+        readers,
+        None,
+        {},
+    )
+    assert "held:meaning_form_link_unreviewed" not in rec_two_fam["publication"]["holds"]
