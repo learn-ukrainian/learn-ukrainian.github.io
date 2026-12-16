@@ -29,8 +29,6 @@
 # Reasons record the 2026-09-27 verify_stresses + cached ULIF/СУМ-20 checks.
 # A pending form must bypass both the trie and the site annotator's stressifier.
 stress_pending:
-  його: "trie йо́го; ULIF він/воно has no paradigm; СУМ-20 has no ingested entry"
-  Його: "trie Йо́го; ULIF він/воно has no paradigm; СУМ-20 has no ingested entry"
   йому: "trie not_found; ULIF він/воно has no paradigm; СУМ-20 has no ingested entry"
   Йому: "trie not_found; ULIF він/воно has no paradigm; СУМ-20 has no ingested entry"
   нього: "trie not_found; ULIF він/воно has no paradigm; СУМ-20 has no ingested entry"
@@ -81,3 +79,40 @@ scoped_overrides:
     required_tags: [upos=PRON, Case=Acc]
     stressed_form: кого́
     sources: *khto_sources
+  # Source readings for pronoun його / Його (W-003 він, W-005 воно, W-232 possessive його;
+  # A1 Lesson 12, #13982; grant C-11403). Scoped to pronoun lemmas only so noun йога vocative
+  # singular (W-358) keeps ULIF first-syllable йо́го, and нього / йому / post-preposition forms
+  # remain untouched in stress_pending.
+  - form: його
+    lemma: він
+    required_tags: [upos=PRON, Case=Gen]
+    stressed_form: його́
+    sources: &yoho_sources
+      - dictionary: ULP 1-07 author-printed lesson notes (ulp-1-00-lesson-notes_l0007_w005, l0007_w009)
+        url: https://www.ukrainianlessons.com/episode7/
+      - dictionary: Правописний словник Голоскевича (1929)
+        url: https://slovnyk.me/dict/holoskevych/він
+      - dictionary: СУМ-20 (slovnyk.me mirror)
+        url: https://slovnyk.me/dict/newsum/він
+      - dictionary: Anna Ohoiko standalone audio clip V-328 (59_yoho.mp3, direct listening)
+        url: https://www.ukrainianlessons.com/ph-essential/
+  - form: його
+    lemma: він
+    required_tags: [upos=PRON, Case=Acc]
+    stressed_form: його́
+    sources: *yoho_sources
+  - form: його
+    lemma: воно
+    required_tags: [upos=PRON, Case=Gen]
+    stressed_form: його́
+    sources: *yoho_sources
+  - form: його
+    lemma: воно
+    required_tags: [upos=PRON, Case=Acc]
+    stressed_form: його́
+    sources: *yoho_sources
+  - form: його
+    lemma: його
+    required_tags: [upos=PRON, Poss=Yes]
+    stressed_form: його́
+    sources: *yoho_sources

@@ -57,6 +57,14 @@ texts:
     first_words: "Вимову одного зі складів з більшою силою голосу"
     last_words: "наголосом."
   supports: 'Defines Ukrainian word stress (S-101) for the one-line note explaining what the accent mark shows on screen one.'
+- id: T-118
+  source:
+    table: textbooks
+    chunk_id: 8-klas-ukrmova-zabolotnyi-2025_s0047
+  span:
+    first_words: "В усному мовленні в кінці розповідного речення тон понижуємо."
+    last_words: "у якому міститься суть запитання."
+  supports: 'Grounds statement vs question intonation (S-102): tone falls at the end of a statement, rises at the end of a question, and the word carrying the question (here «Як») is made prominent.'
 - id: T-110
   source:
     table: textbooks

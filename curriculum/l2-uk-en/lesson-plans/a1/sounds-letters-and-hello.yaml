@@ -12,9 +12,12 @@ focus: First greeting and introduction phrases (Привіт, Добрий де�
   example words and sound, and unaided sound-to-letter blending on twelve letters (А, О, У, Е, І, М, Н, Т,
   К, Л, С, Р).
 overview_en: >-
-  Learn how to say hello, ask how someone is, answer, share your name, and say goodbye using short Ukrainian
-  recordings with stress marks and English meanings. Follow a guided tour of all 33 Ukrainian letters with
-  example words and sound, then practise blending twelve letters into your first syllables and words.
+  Practise everyday greeting, check-in, and name phrases with Anna Ohoiko recordings, stress marks, and English
+  meanings: casual «Привіт» (hi), plus «Як справи?» (how are you?), «Все добре» (all good), «Дуже добре» (very
+  good), «Непогано» (not bad), and «Мене звати…» (my name is…). Recognise polite formal ви greetings («Добрий
+  день», hello) and the formal goodbye «До побачення» (goodbye) when you hear them. See and hear all 33
+  Ukrainian letters (including soft sign ь in «день») with example words, then blend twelve letters (А, О, У,
+  Е, І, М, Н, Т, К, Л, С, Р) into short syllables and words.
 objectives:
 - Greet a new friend, ask how they are, answer, ask back, and share names in two short casual conversations.
 - Recognise polite formal greetings and goodbyes when you hear them.
@@ -33,7 +36,7 @@ arc_ref:
   position: 1
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml
-  sha256: 49d73b9e6397f8e591b34a2b93ffc16eb1c7d42cf700974119c8a7c07231136e
+  sha256: a428211f2dc00adfbf5a85879c11a916ca4b7d91eb83e2564bccbea44b074fc6
 lessons:
 - n: 1
   slug: first-letters-first-words
@@ -52,7 +55,9 @@ lessons:
     and dialogue support words/formulas stay recognise and are glossed where they appear. Under Change 3, step
     sequence and workbook activity selection remain open to the writer in lesson-1.steps.yaml (judged under
     Change 4), with strictly more than half of workbook activities scored and testing only taught or modelled
-    words.
+    words. Pacing trim order if lesson time runs tight: shorten first the formal items not in the opening
+    dialogue («Як ви?», «До побачення») and the intonation check; never shorten the informal exchange rehearsal
+    (both shapes) or the twelve-letter blending practice.
 
     Closing-check evaluator and writer protocol (not printed on the learner page): score the two parts
     separately with teaching models, notes, stress marks, and English glosses hidden throughout the first
@@ -316,8 +321,9 @@ lessons:
       Follow with V-117 (ULP 1-03 scene 9-A, 183.19 to 200.51 s) for continuous listening exposure (keep its
       third line, 189.02 to 189.58 s, unprinted: heard short; author's print «А у вас?», taught with V-113
       only). Secure the conversation before moving to letters: require replay, a brief breakdown of what each
-      turn does, one brief listen-and-repeat check on rising question intonation («Як справи?» [V-118], «Як вас
-      звати?» [V-104]) versus statement intonation («Все добре.» [V-109], «Мене звати…» [V-103]) per S-102,
+      turn does, one brief listen-and-repeat check per T-118 (S-102) on falling statement intonation («Все
+      добре.» [V-109], «Мене звати…» [V-103]) versus rising question intonation with prominence on the question
+      word «Як» («Як справи?» [V-118], «Як вас звати?» [V-104]),
       and a register note keeping only true ти/ви contrasts on opposite sides — informal peer ти («Привіт»
       [V-101], «Як ти?» [V-107], «Як тебе звати?» [V-105], «А тебе?» [V-111]) versus formal adult ви («Добрий
       день» [V-102], «Як ви?» [V-108], «А у вас?» [V-113], «Як вас звати?» [V-104], «А вас?» [V-112]) — while
@@ -327,9 +333,11 @@ lessons:
       T-106, X-101), also possible with ти, while friends usually say something shorter. State in one line that
       «А тебе?» asks only for a name, and present «Як ти?» as one way to ask back informally in this lesson
       (Lesson 3 adds other informal returns such as «А в тебе?»). Focus active spoken rehearsal on the informal
-      peer set plus the register-neutral phrases needed for the closing check, and include one supported run of
-      a complete informal peer exchange assembled from the recorded phrases (marked as written by us, on a
-      different cue from the closing check); keep the formal ви contrast set and «До побачення» as
+      peer set plus the register-neutral phrases needed for the closing check, and require supported rehearsal
+      of both informal peer-exchange shapes assembled from the recorded phrases (marked as written by us, on
+      cues different from the closing check) — one run where the learner starts with «Привіт» and «Як справи?»
+      or «Як ти?», and one run where the partner starts so the learner answers and asks back with «Як ти?»
+      before exchanging names; keep the formal ви contrast set and «До побачення» as
       listen-and-recognise only (not scored here). Next, run a supported pass through all 33 Ukrainian letters:
       the learner hears and matches the 32 sounded letters with example words with English glosses and sound
       using Anna Ohoiko alphabet recordings (V-121 to V-132 for the twelve blending letters; V-141 to V-160 for
@@ -397,6 +405,7 @@ lessons:
     - T-115
     - T-116
     - T-117
+    - T-118
     - X-101
     - S-101
     - S-102
@@ -516,7 +525,8 @@ lessons:
         syllables and words below on your own before checking how they sound.
       response_mode: spoken
       success_criteria_en:
-      - You greeted your partner, asked how they were, answered, asked back, and exchanged names comfortably.
+      - You greeted your partner, asked how they were, answered, asked back, and exchanged names without looking
+        back at the phrases.
       - You caught your partner's name when they said it.
       - You sounded out the syllables and words below on your own, then checked how they sound and tried any
         tricky ones again.

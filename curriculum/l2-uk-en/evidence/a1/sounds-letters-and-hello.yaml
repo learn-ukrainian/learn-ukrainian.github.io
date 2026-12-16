@@ -1,11 +1,11 @@
 built_with:
-  mcp_commit: 0f0fb628c5fe341989906983c72bed07ace9ca25
-  overrides_sha256: 5dbeb854c2f92778a531e3172f8db6a3ad899daf782060f45fdd973116c03df7
+  mcp_commit: 499ce781581cef77c35a124807870b533ae37cde
+  overrides_sha256: 2d777b2f4f6b948e46aa1654f5c7b8febe87b865a34a25a23198ab092647bcba
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 3c13f36b0d9f36cc07fb88f6157db5b317f7571710b0d351711d87e8f02764df
+  sources_db: 78f97febaf858dae1e203670839a44db97a1ae376eb47d0d398c819d6eeb9fd5
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
-  trie: 61d8ac2ce2f495b7f6bd7acd7c9b2adce44ee4430838da6f234dca7c8928c7e3
+  trie: 5b34d76f0ba543e64bbccd9a2d12842646a9b4620655d39ce85d2e7063358500
   ulif_forms: pending
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
 evidence_schema: 1
@@ -281,6 +281,24 @@ texts:
     row_sha256: 5557d7503bbea31ceeed9be516362f9a35ea1792ffd2201fa70149dbc598665e
     section_id: 38999
   supports: Defines Ukrainian word stress (S-101) for the one-line note explaining what the accent mark shows on screen one.
+- id: T-118
+  quote: 'В усному мовленні в кінці розповідного речення тон понижуємо.
+
+    У питальному – у кінці речення тон підвищуємо, а також інтонаційно
+
+    виокремлюємо слово, у якому міститься суть запитання.'
+  sha256: 04ec0fbf332c7c276e766baf7d8dab87ce4a338ff1b65aa4110a30f5582b9087
+  source:
+    author: zabolotnyi
+    chunk_id: 8-klas-ukrmova-zabolotnyi-2025_s0047
+    file: 8-klas-ukrmova-zabolotnyi-2025
+    grade: '8'
+    kind: textbook
+    page: 51
+    row_sha256: bfb641c2c416fc52aee37885580413b82f68755a03c9f35e6969b0c1bd489a94
+    section_id: 51411
+  supports: 'Grounds statement vs question intonation (S-102): tone falls at the end of a statement, rises at the end of a
+    question, and the word carrying the question (here «Як») is made prominent.'
 - id: T-110
   quote: 'Прочитай літери в пазлах, склади слова.
 

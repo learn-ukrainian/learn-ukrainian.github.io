@@ -181,8 +181,15 @@ def test_ulp_lesson_10_replay(real, store):
     outside = next(t for t in cyrillic if t["class"] == codes.LEMMA_OUTSIDE_STATE)
     assert outside["surface"] == codes.PROPER_NOUN
     # Uncovered analyses now use compatible trie evidence instead of a foreign
-    # ULIF lemma. Existing pending overrides and unresolved names remain bare.
-    assert by_class[codes.PENDING_STRESS] == ["Його", "Його", "Галина"]
+    # ULIF lemma. Remaining pending overrides and unresolved names stay bare;
+    # Його/його stress is now settled in stress_overrides.yaml (C-11403).
+    assert by_class[codes.PENDING_STRESS] == ["Галина"]
+    yoho_tokens = [t for t in cyrillic if t["token"] == "Його"]
+    assert len(yoho_tokens) == 2
+    assert all(t["class"] == codes.STRESS_OPEN and t["selected"] is None for t in yoho_tokens)
+    for token in yoho_tokens:
+        stressed_by_source = {(r["stressed"], r["stress_source"]) for r in token["readings"]}
+        assert stressed_by_source == {("його́", "trie"), ("йо́го", "ulif")}
     newly_resolved = {
         "Моя": "моя́",
         "Вона": "вона́",
@@ -205,10 +212,6 @@ def test_ulp_lesson_10_replay(real, store):
             r["stressed"] is None and r["stress_source"] == "pending" for r in token["readings"]
         )
         assert all((r["stressed"] is None) == (r["stress_source"] == "pending") for r in token["readings"])
-        # Preserve the original complete-withholding check for the two Його
-        # tokens; newly pending tokens can also have an attested syncretic form.
-        if token["token"] == "Його":
-            assert all(r["stressed"] is None and r["stress_source"] == "pending" for r in token["readings"])
         assert "pending" in token["message"]
     # Zero-vowel prepositions remain resolved as stress-free by the word builder.
     assert sorted(t["token"] for t in cyrillic if t["token"] in {"в", "з"} and t["class"] == codes.RESOLVED) == [

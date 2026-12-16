@@ -10,9 +10,11 @@ focus: Naming close family members with matching мій, моя, or мої pairs
   giving a relative's name with Його звати or Її звати, and holding a short exchange about your own close
   family using Anna Ohoiko's ULP 1-07 recordings.
 overview_en: >-
-  Talk about the people in your close family and share their names in a friendly Ukrainian conversation.
-  Listen to a real family-photo chat, practise matching the right form of "my" to each relative, and get
-  ready to introduce your own family.
+  Practise naming close family members with matching forms of "my" — «мій тато» (my dad), «мій брат» (my
+  brother), «мій дідусь» (my grandfather), «моя мама» (my mum), «моя сестра» (my sister), «моя бабуся» (my
+  grandmother), «моя сім'я» (my family), «мої батьки» (my parents), and «мої брати» (my brothers) — and
+  sharing a relative's name with «Його звати…» (His name is…) and «Її звати…» (Her name is…), using Anna
+  Ohoiko's family-photo conversation recordings.
 objectives:
 - Name close family members with the right matching form of "my".
 - Share a relative's name when introducing a man or a woman.
@@ -33,7 +35,7 @@ arc_ref:
   position: 12
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/my-family.yaml
-  sha256: 71123c1750e100c7ab0a2ec92f24843e68f9366877cdf4a5fb20980b10773d6a
+  sha256: e81a121a1b82632604a77c092a5453012710d5db2a3086e407db00e730a13259
 lessons:
 - n: 1
   slug: my-family
@@ -227,7 +229,7 @@ lessons:
       Set the informal scene of two friends, Ivanka and Anna (ти), looking at Ivanka's family photo. Present
       the whole uninterrupted Ukrainian family-photo conversation first — printing the complete ULP 1-07 text
       from T-313 and T-314 with verified stress while playing V-301 twice (clip 12-A, trimmed clean to 133.65
-      to 153.45 s before English commentary; V-308, 137.05 to 140.05 s, isolates the opening exchange «Хто це?
+      to 153.45 s before English commentary; V-308, 137.05 to 140.20 s, isolates the opening exchange «Хто це?
       — Це моя мама Марина.») — and place English glosses in the phrase-by-phrase breakdown right after the
       uninterrupted exchange. Direct listening settled all eight utterances of V-301 — including first-syllable
       stress on «Катя», agreeing with T-314 — and settled V-304 (clip 12-B3, 266.55 to 267.85 s) as clean «Мої
@@ -237,7 +239,8 @@ lessons:
       combinations where мій, моя, and мої match the family noun rather than the speaker (мій тато, мій брат,
       мій дідусь; моя мама, моя сестра, моя бабуся, моя сім'я; мої батьки, мої брати), grounded in settled
       recordings V-302 (мій тато), V-303 (моя мама), V-304 (мої брати), V-313 (standalone singular «брат» for
-      rehearsal, because V-301 models plural «брати»), V-305 (Його звати Микола.), V-306 (Її звати Тетяна.),
+      rehearsal, because V-301 models plural «брати»), V-305 (Його звати Микола.), V-306 (Її звати Тетяна.,
+      both stressed naming frames grounded in T-315),
       V-307 (Мої батьки живуть у місті Полонне. with gloss), and single word cues V-324 (мій), V-328 (його),
       V-329 (її), and V-330 (класно). Before the closing check, give learners one clear worked plural
       identification in the full frame («Це мої батьки.», marked as our own written example) and a supported
@@ -303,6 +306,7 @@ lessons:
     - T-312
     - T-313
     - T-314
+    - T-315
     - V-301
     - V-302
     - V-303
@@ -375,9 +379,9 @@ lessons:
         their first names shown. Afterwards, a friend asks you about two or three people in your own close
         family.
       instruction_en: >-
-        Look at each picture and say in Ukrainian who the person or pair is, adding the name for the two named
-        relatives. Then chat briefly with your partner about two or three people in your own close family and
-        tell your partner their names when asked.
+        Each picture shows your own relative or pair of relatives: look at each picture and say in Ukrainian who
+        they are, adding the name for the two named relatives. Then chat briefly with your partner about two or
+        three people in your own close family and tell your partner their names when asked.
       response_mode: spoken
       success_criteria_en:
       - You named each relative in the pictures with the matching form of "my".
@@ -409,7 +413,7 @@ lessons:
       the plural pair «мої батьки».
   - evidence: V-308
     use: Recorded two-turn question and answer «Хто це? — Це моя мама Марина.» from ULP 1-07 (137.05 to
-      140.05 s) for the opening printed dialogue model.
+      140.20 s) for the opening printed dialogue model.
   - evidence: V-309
     use: Standalone Anna Ohoiko recording of «сім'я» (0.0 to 1.16 s), held out for fresh scored listening
       recognition.
@@ -471,7 +475,7 @@ lessons:
       uninterrupted Ukrainian conversation first — printing the confirmed ULP 1-07 text from T-313 and T-314
       with stress while playing V-301 (clip 12-A, trimmed clean to 133.65 to 153.45 s before English commentary;
       direct listening confirmed all eight utterances including first-syllable stress on «Катя») — and place
-      English glosses in the breakdown after it; V-308 (clip 11-C, 137.05 to 140.05 s) also isolates the
+      English glosses in the breakdown after it; V-308 (clip 11-C, 137.05 to 140.20 s) also isolates the
       opening two-turn exchange «Хто це? — Це моя мама Марина.».
     setting: Looking at Ivanka's family photo together in an informal conversation between two friends.
     speakers:
@@ -492,6 +496,7 @@ lessons:
     evidence:
     - T-313
     - T-314
+    - T-315
     - V-301
     - V-302
     - V-303
@@ -511,5 +516,6 @@ lessons:
     - W-235
     - W-335
     - W-010
+    - W-003
     - W-004
     patterns: []
