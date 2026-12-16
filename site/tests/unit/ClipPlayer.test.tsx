@@ -188,6 +188,7 @@ describe('ClipPlayer component', () => {
       preload: 'none',
       currentTime: 0,
       paused: true,
+      ended: false,
       seeking: false,
       readyState: 4,
       playbackRate: 1,

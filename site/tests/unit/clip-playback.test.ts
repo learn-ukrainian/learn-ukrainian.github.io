@@ -16,6 +16,7 @@ class FakeMediaElement implements ClipMediaElement {
   preload = 'none';
   currentTime = 0;
   paused = true;
+  ended = false;
   seeking = false;
   readyState = 0;
   playbackRate = 1;
@@ -50,6 +51,7 @@ class FakeMediaElement implements ClipMediaElement {
       return Promise.reject(err);
     }
     this.paused = false;
+    this.ended = false;
     return Promise.resolve();
   }
 
@@ -463,6 +465,10 @@ describe('createClipPlaybackController', () => {
     expect(fakeAudio.paused).toBe(false);
     expect(endedCount).toBe(0);
 
+    // HTML Standard end-of-media order: paused=true, ended=true, fire 'pause', then fire 'ended'.
+    fakeAudio.paused = true;
+    fakeAudio.ended = true;
+    fakeAudio.emit('pause');
     fakeAudio.emit('ended');
     expect(fakeAudio.paused).toBe(true);
     expect(endedCount).toBe(1);

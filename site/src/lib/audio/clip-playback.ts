@@ -69,6 +69,7 @@ export interface ClipMediaElement {
   preload: string;
   currentTime: number;
   readonly paused: boolean;
+  readonly ended: boolean;
   readonly seeking: boolean;
   readonly readyState: number;
   playbackRate: number;
@@ -422,8 +423,9 @@ export function createClipPlaybackController(
 
   const handlePause = () => {
     // Ignore stale queued 'pause' events from a previous stop() when a newer
-    // play() has already resumed the shared media element (`!audio.paused`).
-    if (internalPause || !active || !audio || !audio.paused) return;
+    // play() has already resumed the shared media element (`!audio.paused`),
+    // and leave natural end-of-media (`audio.ended`) to handleEnded.
+    if (internalPause || !active || !audio || !audio.paused || audio.ended) return;
     clearMonitors();
     const session = active;
     if (

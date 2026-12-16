@@ -292,6 +292,7 @@ describe('DialogueBox line and sequential audio playback', () => {
       preload: 'none',
       currentTime: 0,
       paused: true,
+      ended: false,
       seeking: false,
       readyState: 4,
       playbackRate: 1,
@@ -361,5 +362,77 @@ describe('DialogueBox line and sequential audio playback', () => {
     expect(fakeMedia.paused).toBe(true);
     expect(playAllBtn).toHaveAttribute('aria-pressed', 'false');
     expect(playCount).toBe(playsBeforeDialogueStop);
+  });
+
+  test('defect class: dialogue_whole_file_natural_end_pause_drops_onEnded advances Play dialogue when browser emits pause before ended (AC-01)', async () => {
+    const user = userEvent.setup();
+    const listeners = new Map<string, Set<EventListener>>();
+    const emit = (type: string) => {
+      for (const fn of [...(listeners.get(type) ?? [])]) fn(new Event(type));
+    };
+    const fakeMedia: ClipMediaElement & { paused: boolean; ended: boolean } = {
+      src: '',
+      preload: 'none',
+      currentTime: 0,
+      paused: true,
+      ended: false,
+      seeking: false,
+      readyState: 4,
+      playbackRate: 1,
+      getAttribute(name: string) {
+        return name === 'src' ? this.src || null : null;
+      },
+      play() {
+        this.paused = false;
+        this.ended = false;
+        return Promise.resolve();
+      },
+      pause() {
+        this.paused = true;
+      },
+      addEventListener(type, fn) {
+        if (!listeners.has(type)) listeners.set(type, new Set());
+        listeners.get(type)!.add(fn);
+      },
+      removeEventListener(type, fn) {
+        listeners.get(type)?.delete(fn);
+      },
+    };
+    resetPageClipPlayerForTest(
+      createClipPlaybackController({ createMediaElement: () => fakeMedia }),
+    );
+
+    render(<DialogueBox exchanges={recordedExchanges} isUkrainian={false} />);
+
+    const playAllBtn = screen.getByRole('button', { name: 'Play dialogue' });
+    await user.click(playAllBtn);
+    expect(fakeMedia.src).toBe('/audio/a1/line-1.mp3');
+    expect(playAllBtn).toHaveAttribute('aria-pressed', 'true');
+
+    // HTML Standard end-of-media steps: set paused=true, ended=true, fire 'pause', then fire 'ended'.
+    act(() => {
+      fakeMedia.paused = true;
+      fakeMedia.ended = true;
+      emit('pause');
+      emit('ended');
+    });
+
+    // Play dialogue must advance to line 2 rather than stopping after line 1.
+    expect(fakeMedia.src).toBe('/audio/a1/line-2.mp3');
+    expect(playAllBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Stop line 2: Тарас — Добрий день!' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    // Natural end of line 2 finishes Play dialogue cleanly.
+    act(() => {
+      fakeMedia.paused = true;
+      fakeMedia.ended = true;
+      emit('pause');
+      emit('ended');
+    });
+    expect(playAllBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(playAllBtn).toHaveAccessibleName('Play dialogue');
   });
 });
