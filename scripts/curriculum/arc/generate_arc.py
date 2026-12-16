@@ -582,7 +582,7 @@ def _normalize_uk_token(token: str) -> str:
 
 def _extract_uk_words(text: str) -> list[str]:
     """Extract normalized Ukrainian word forms in order of appearance, skipping lone soft sign."""
-    cleaned = re.sub(r"<!--.*?-->", "", text)
+    cleaned = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
     cleaned = _STRESS_MARKS_RE.sub("", cleaned).translate(_APOSTROPHE_TRANS)
     words: list[str] = []
     for raw in _UK_WORD_RE.findall(cleaned):
