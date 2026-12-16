@@ -7474,6 +7474,7 @@ def test_preview_renders_singular_only_and_literary_verse_line_break_notices(tmp
         for cid, code, expected_label, other_card_label in expected_by_card:
             article = doc.find(tag="article", elem_id=cid)
             assert article is not None
+            assert article.attrs.get("data-state") == "waiting"
             card_text = article.visible_text().casefold()
             assert expected_label.casefold() in card_text
             assert other_card_label.casefold() not in card_text
