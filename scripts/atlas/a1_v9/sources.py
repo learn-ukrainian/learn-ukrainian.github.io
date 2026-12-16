@@ -163,8 +163,10 @@ class SourceReaders:
 
     def ulif_entries(self, lemma: str) -> list[dict[str, Any]]:
         rows = self.sources.execute(
-            "SELECT id, canonical_headword, grammatical_label, content_sha256, status, sense_gloss FROM ulif_dictua_entries "
-            "WHERE normalized_query=? ORDER BY id",
+            "SELECT id, canonical_headword, grammatical_label, content_sha256, status, sense_gloss "
+            "FROM ulif_dictua_entries "
+            "WHERE status IN ('ok', 'not_found', 'transient_error', 'parse_error') AND normalized_query=? "
+            "ORDER BY id",
             (lemma,),
         )
         return [
@@ -256,12 +258,50 @@ class SourceReaders:
         """ВТС rows admitted by v9 §2.B: reference role, zero sovietization risk."""
         rows = self.sources.execute(
             "SELECT id, text FROM slovnyk_me_entries WHERE dictionary_slug='vts' AND use_role='reference' "
-            "AND sovietization_risk=0 AND normalized_word=? ORDER BY id",
-            (key,),
+            "AND sovietization_risk=0 AND normalized_word=? COLLATE NOCASE AND normalized_word=? ORDER BY id",
+            (key, key),
         )
         return [
             {"table": "slovnyk_me_entries", "id": r[0], "article_text": r[1], "sha256": text_sha256(r[1])} for r in rows
         ]
+
+    # ------------------------------------------------------------------ passages
+
+    def read_passage(self, table: str, row_id: int) -> dict[str, Any] | None:
+        """Read one passage row from an allowlisted corpus table in `sources.db`."""
+        if table == "textbooks":
+            row = self.sources.execute(
+                "SELECT id, chunk_id, source_file, text FROM textbooks WHERE id=?",
+                (row_id,),
+            ).fetchone()
+            if row is None:
+                return None
+            return {"table": table, "id": row[0], "chunk_id": row[1], "source_file": row[2], "text": row[3]}
+        if table == "literary_texts":
+            row = self.sources.execute(
+                "SELECT id, chunk_id, source_file, text FROM literary_texts WHERE id=?",
+                (row_id,),
+            ).fetchone()
+            if row is None:
+                return None
+            return {"table": table, "id": row[0], "chunk_id": row[1], "source_file": row[2], "text": row[3]}
+        if table == "external_articles":
+            row = self.sources.execute(
+                "SELECT id, chunk_id, source_file, text FROM external_articles WHERE id=?",
+                (row_id,),
+            ).fetchone()
+            if row is None:
+                return None
+            return {"table": table, "id": row[0], "chunk_id": row[1], "source_file": row[2], "text": row[3]}
+        if table == "textbook_sections":
+            row = self.sources.execute(
+                "SELECT id, source_file, full_text FROM textbook_sections WHERE id=?",
+                (row_id,),
+            ).fetchone()
+            if row is None:
+                return None
+            return {"table": table, "id": row[0], "chunk_id": None, "source_file": row[1], "text": row[2]}
+        return None
 
     # ------------------------------------------------------------------ Anna-500 (cross-check only)
 

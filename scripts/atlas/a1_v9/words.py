@@ -1,0 +1,463 @@
+"""Build the merged A1 plan 4.1 word list (`registry/atlas/a1-v9/words.json`) from Git files only.
+
+Merges the 2,144 rows of `registry/atlas/a1-v1-inventory.json` and the 321 entries of
+`curriculum/l2-uk-en/evidence/a1/_words.yaml`, assigns each entry its first lesson in
+`plans/a1-plan-v4.md`, leaves out entries used only in old module 45, keeps every existing
+`wc_` card ID from `selection.json`, `pilot.json`, the identity registry, and any prior
+`words.json`, and mints new opaque `wc_` IDs once for the remainder.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import secrets
+import unicodedata
+from collections import defaultdict
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from .sources import ACUTE, Refusal, require
+
+ROOT = Path(__file__).resolve().parents[3]
+WORDS_FILE = "registry/atlas/a1-v9/words.json"
+INVENTORY = "registry/atlas/a1-v1-inventory.json"
+WORD_STORE = "curriculum/l2-uk-en/evidence/a1/_words.yaml"
+PLAN = "plans/a1-plan-v4.md"
+CURRICULUM = "curriculum/l2-uk-en/curriculum.yaml"
+SELECTION = "registry/atlas/a1/selection.json"
+PILOT = "registry/atlas/a1-v9/pilot.json"
+IDENTITY_DIR = "registry/atlas/identity"
+SCHEMA = "a1-v9-words.v1"
+
+ALPHABET = "0123456789abcdefghjkmnpqrstvwxyz"
+CARD_ID_RE = re.compile(r"wc_[0-9a-hjkmnp-tv-z]{12}")
+MOD_SLUG_RE = re.compile(r"a1-v1/([^/]+)/vocabulary\.yaml")
+TRAILING_PUNCT_RE = re.compile(r"[!?.…]+$")
+
+
+def normalize_key(text: str) -> str:
+    """Comparison key: NFC, no stress marks, ASCII apostrophe, lowercase, no trailing `! ? . …`."""
+    cleaned = unicodedata.normalize("NFC", text).replace(ACUTE, "")
+    cleaned = cleaned.replace("’", "'").replace("ʼ", "'").replace("`", "'")
+    cleaned = " ".join(cleaned.strip().lower().split())
+    return TRAILING_PUNCT_RE.sub("", cleaned).strip()
+
+
+def _clean_display(text: str) -> str:
+    cleaned = unicodedata.normalize("NFC", text).replace(ACUTE, "")
+    cleaned = cleaned.replace("’", "'").replace("ʼ", "'").replace("`", "'")
+    return " ".join(cleaned.strip().split())
+
+
+def _file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def parse_plan_lessons(plan_text: str) -> tuple[dict[int, list[int]], dict[str, int]]:
+    """Return `(old_module_to_lessons, section1_word_to_first_lesson)` from `plans/a1-plan-v4.md`."""
+    old_to_lessons: dict[int, list[int]] = defaultdict(list)
+    for line in plan_text.splitlines():
+        if not re.match(r"^\|\s*\d+\s*\|", line):
+            continue
+        cols = [col.strip() for col in line.strip().strip("|").split("|")]
+        if len(cols) < 5:
+            continue
+        lesson = int(cols[0])
+        old_col = cols[-2]
+        for token in re.findall(r"\d+", old_col):
+            old_to_lessons[int(token)].append(lesson)
+    sec1_first: dict[str, int] = {}
+    if "## Section 1 in detail" in plan_text:
+        sec1 = plan_text.split("## Section 1 in detail", 1)[1]
+        if "## Open items" in sec1:
+            sec1 = sec1.split("## Open items", 1)[0]
+        current_lesson: int | None = None
+        for line in sec1.splitlines():
+            heading = re.match(r"^### Lesson (\d+)\.", line)
+            if heading:
+                current_lesson = int(heading.group(1))
+                continue
+            words_line = re.match(r"^- \*\*Words to (?:read|use|recognise):\*\*\s*(.+)$", line)
+            if words_line and current_lesson is not None:
+                raw = words_line.group(1).strip().rstrip(".")
+                for item in raw.split(","):
+                    key = normalize_key(item)
+                    if key:
+                        sec1_first.setdefault(key, current_lesson)
+    return dict(old_to_lessons), sec1_first
+
+
+def _load_existing_ids(
+    root: Path,
+    inventory: dict[str, Any],
+    existing_words: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Collect existing `wc_` IDs read-only from selection, pilot, identity registry, and prior words.json."""
+    sel_by_word_id: dict[str, str] = {}
+    by_sp_entry: dict[tuple[str, int], str] = {}
+    by_sp_pos_candidates: dict[tuple[str, str], set[str]] = defaultdict(set)
+    reserved: set[str] = set()
+
+    sel_path = root / SELECTION
+    if sel_path.exists():
+        selection = json.loads(sel_path.read_text())
+        for rec in selection.get("records") or []:
+            card_id = rec.get("card_id")
+            if not card_id:
+                continue
+            reserved.add(card_id)
+            sel_by_word_id[rec["word_id"]] = card_id
+            sp = normalize_key(rec["text"])
+            eid = (rec.get("entry") or {}).get("entry_id")
+            if eid is not None:
+                by_sp_entry[(sp, int(eid))] = card_id
+            if rec.get("pos"):
+                by_sp_pos_candidates[(sp, rec["pos"])].add(card_id)
+
+    pilot_path = root / PILOT
+    if pilot_path.exists():
+        pilot = json.loads(pilot_path.read_text())
+        for group in (pilot.get("homonym_cards") or {}).values():
+            for card in group.get("cards") or []:
+                if card.get("card_id"):
+                    reserved.add(card["card_id"])
+
+    identity_dir = root / IDENTITY_DIR
+    if identity_dir.is_dir():
+        for path in sorted(identity_dir.glob("*.json")):
+            doc = json.loads(path.read_text())
+            for entry in doc.get("entries") or []:
+                card_id = entry.get("card_id")
+                if not card_id:
+                    continue
+                reserved.add(card_id)
+                if entry.get("state") != "active":
+                    continue
+                kac = entry.get("key_at_creation") or {}
+                sp = normalize_key(kac.get("spelling") or "")
+                pos = kac.get("pos")
+                if sp and pos:
+                    by_sp_pos_candidates[(sp, pos)].add(card_id)
+                for sk in kac.get("source_keys") or []:
+                    key_val = str(sk.get("key") or "")
+                    if sk.get("source_id") == "vesum" and key_val.startswith("vesum:entry:"):
+                        eid = int(key_val.rsplit(":", 1)[1])
+                        by_sp_entry.setdefault((sp, eid), card_id)
+
+    for row in inventory.get("rows") or []:
+        mapping = row.get("mapping") or {}
+        pm = mapping.get("pilot") or {}
+        if pm.get("reason") == "authenticated_pilot_match" and pm.get("card_id") and mapping.get("entry_id"):
+            sp = normalize_key(mapping.get("lemma") or row["key"])
+            by_sp_entry.setdefault((sp, int(mapping["entry_id"])), pm["card_id"])
+            reserved.add(pm["card_id"])
+
+    by_sp_pos = {key: next(iter(ids)) for key, ids in by_sp_pos_candidates.items() if len(ids) == 1}
+
+    prior_by_sig: dict[tuple[str, str, int | None], str] = {}
+    prior_by_key_unique: dict[str, set[str]] = defaultdict(set)
+    if existing_words:
+        for row in existing_words.get("rows") or []:
+            card_id = row.get("card_id")
+            if not card_id or not CARD_ID_RE.fullmatch(card_id):
+                continue
+            reserved.add(card_id)
+            k = normalize_key(row["word"])
+            prior_by_sig[(k, row.get("pos") or "", row.get("entry"))] = card_id
+            prior_by_key_unique[k].add(card_id)
+    prior_by_key = {key: next(iter(ids)) for key, ids in prior_by_key_unique.items() if len(ids) == 1}
+
+    return {
+        "sel_by_word_id": sel_by_word_id,
+        "by_sp_entry": by_sp_entry,
+        "by_sp_pos": by_sp_pos,
+        "prior_by_sig": prior_by_sig,
+        "prior_by_key": prior_by_key,
+        "reserved": reserved,
+    }
+
+
+def _mint_card_id(used: set[str]) -> str:
+    while True:
+        candidate = "wc_" + "".join(secrets.choice(ALPHABET) for _ in range(12))
+        if candidate not in used:
+            used.add(candidate)
+            return candidate
+
+
+def _inventory_pos(rows: list[dict[str, Any]], context_pos: dict[str, str]) -> str | None:
+    mapped = {str(r["mapping"]["pos"]) for r in rows if r["mapping"].get("pos")}
+    if len(mapped) == 1:
+        return next(iter(mapped))
+    inferred = set()
+    for r in rows:
+        raw = (r.get("source") or {}).get("pos")
+        if raw and raw in context_pos:
+            inferred.add(context_pos[raw])
+    return next(iter(inferred)) if len(inferred) == 1 else None
+
+
+def _inventory_display(norm_key: str, rows: list[dict[str, Any]], kind: str) -> str:
+    if kind == "name":
+        for r in rows:
+            lemma = (r.get("mapping") or {}).get("lemma")
+            if lemma and normalize_key(lemma) == norm_key:
+                return _clean_display(lemma)
+        for r in rows:
+            src_word = (r.get("source") or {}).get("word")
+            if src_word:
+                return _clean_display(src_word)
+    return norm_key
+
+
+def _row_lesson(
+    norm_key: str,
+    inv_rows: list[dict[str, Any]],
+    mod_num: dict[str, int],
+    old_to_lessons: dict[int, list[int]],
+    sec1_first: dict[str, int],
+) -> tuple[int | None, set[int]]:
+    old_mods: set[int] = set()
+    lessons: list[int] = []
+    for r in inv_rows:
+        match = MOD_SLUG_RE.search(r["id"])
+        if match and match.group(1) in mod_num:
+            num = mod_num[match.group(1)]
+            old_mods.add(num)
+            lessons.extend(old_to_lessons.get(num, []))
+    if norm_key in sec1_first:
+        lessons.append(sec1_first[norm_key])
+    return (min(lessons) if lessons else None), old_mods
+
+
+def build_word_list(
+    root: Path = ROOT,
+    *,
+    existing_words: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Build the canonical A1 plan 4.1 word list document from files in Git."""
+    inv_path = root / INVENTORY
+    store_path = root / WORD_STORE
+    plan_path = root / PLAN
+    cur_path = root / CURRICULUM
+
+    inventory = json.loads(inv_path.read_text())
+    word_store = yaml.safe_load(store_path.read_text())
+    plan_text = plan_path.read_text()
+    curriculum = yaml.safe_load(cur_path.read_text())
+
+    a1_v1_modules = curriculum["levels"]["a1-v1"]["modules"]
+    mod_num = {slug: idx + 1 for idx, slug in enumerate(a1_v1_modules)}
+    old_to_lessons, sec1_first = parse_plan_lessons(plan_text)
+    context_pos: dict[str, str] = (inventory.get("normalization") or {}).get("context_pos") or {}
+
+    if existing_words is None and (root / WORDS_FILE).exists():
+        existing_words = json.loads((root / WORDS_FILE).read_text())
+    id_tables = _load_existing_ids(root, inventory, existing_words)
+
+    inv_by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in inventory["rows"]:
+        inv_by_key[normalize_key(row["key"])].append(row)
+
+    store_by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for item in word_store["words"]:
+        text = item.get("lemma") or item.get("text")
+        require(text, f"word_store_missing_text:{item.get('id')}")
+        store_by_key[normalize_key(text)].append(item)
+
+    all_keys = sorted(set(inv_by_key) | set(store_by_key))
+    left_out_45: list[str] = []
+    draft_rows: list[dict[str, Any]] = []
+
+    for key in all_keys:
+        inv_rows = inv_by_key.get(key, [])
+        store_rows = store_by_key.get(key, [])
+        lesson, old_mods = _row_lesson(key, inv_rows, mod_num, old_to_lessons, sec1_first)
+
+        # Old module 45 has no A1 lesson: words used only there (not in _words.yaml or Section 1) are left out.
+        if not store_rows and old_mods == {45} and key not in sec1_first:
+            left_out_45.append(key)
+            continue
+
+        # Curated VESUM-backed entries from `_words.yaml` keep their exact POS, VESUM entry, and word_id.
+        vesum_store = [
+            item
+            for item in store_rows
+            if isinstance(item.get("entry"), dict) and item["entry"].get("source") == "vesum"
+        ]
+        if vesum_store:
+            for item in vesum_store:
+                proper = any("prop" in f["tags"].split(":") for f in item.get("forms") or [])
+                inv_name = any(r["mapping"]["kind"] == "name" for r in inv_rows)
+                kind = "name" if (proper or inv_name) else "word"
+                word = _clean_display(item["lemma"])
+                draft_rows.append(
+                    {
+                        "word": word,
+                        "pos": item.get("pos"),
+                        "entry": int(item["entry"]["entry_id"]),
+                        "kind": kind,
+                        "lesson": lesson,
+                        "word_id": item["id"],
+                        "reason": None,
+                    }
+                )
+            continue
+
+        # Formula entries from `_words.yaml` (no VESUM entry) or inventory-only entries.
+        if store_rows and not inv_rows:
+            item = store_rows[0]
+            text = _clean_display(item.get("text") or item.get("lemma") or key)
+            draft_rows.append(
+                {
+                    "word": text,
+                    "pos": item.get("pos"),
+                    "entry": None,
+                    "kind": "phrase" if item.get("kind") == "formula" or " " in key else "word",
+                    "lesson": lesson,
+                    "word_id": item["id"],
+                    "reason": None,
+                }
+            )
+            continue
+
+        inv_kinds = {r["mapping"]["kind"] for r in inv_rows}
+        resolved_eids = sorted({int(r["mapping"]["entry_id"]) for r in inv_rows if r["mapping"].get("entry_id")})
+        ambig_rows = [r for r in inv_rows if r["mapping"]["resolution"] == "ambiguous"]
+        all_candidates = sorted({int(c) for r in inv_rows for c in (r["mapping"].get("candidates") or [])})
+
+        # Determine kind: name > phrase > word.
+        if "name" in inv_kinds:
+            kind = "name"
+        elif (
+            " " in key
+            or inv_kinds <= {"phrase", "slash_alternatives"}
+            or any(item.get("kind") == "formula" for item in store_rows)
+        ):
+            kind = "phrase"
+        else:
+            kind = "word"
+
+        entry_id: int | None = None
+        reason: str | None = None
+        if len(resolved_eids) > 1:
+            reason = "several_dictionary_entries"
+        elif len(resolved_eids) == 1:
+            # If another row for the same key was ambiguous with candidates disjoint from this entry
+            # (e.g. `чи` conj vs part), treat the key as having several VESUM entries.
+            eid = resolved_eids[0]
+            disjoint = any(r["mapping"].get("candidates") and eid not in r["mapping"]["candidates"] for r in ambig_rows)
+            if disjoint:
+                reason = "several_dictionary_entries"
+            else:
+                entry_id = eid
+        elif ambig_rows or len(all_candidates) > 1:
+            reason = "several_dictionary_entries"
+
+        pos = _inventory_pos(inv_rows, context_pos) if reason != "several_dictionary_entries" else None
+        word = _inventory_display(key, inv_rows, kind)
+        word_id = store_rows[0]["id"] if store_rows else None
+
+        draft_rows.append(
+            {
+                "word": word,
+                "pos": pos,
+                "entry": entry_id,
+                "kind": kind,
+                "lesson": lesson,
+                "word_id": word_id,
+                "reason": reason,
+            }
+        )
+
+    # Assign card IDs: keep every existing ID, reuse prior minted IDs, mint fresh opaque IDs for the rest.
+    used_ids: set[str] = set()
+    reserved_ids: set[str] = set(id_tables["reserved"])
+    existing_count = 0
+    minted_count = 0
+
+    def claim(candidate: str | None) -> str | None:
+        if candidate and candidate not in used_ids:
+            used_ids.add(candidate)
+            reserved_ids.add(candidate)
+            return candidate
+        return None
+
+    for row in draft_rows:
+        key = normalize_key(row["word"])
+        cid: str | None = None
+        if row["word_id"]:
+            cid = claim(id_tables["sel_by_word_id"].get(row["word_id"]))
+        if cid is None and row["entry"] is not None:
+            cid = claim(id_tables["by_sp_entry"].get((key, row["entry"])))
+        if cid is None and row["pos"]:
+            cid = claim(id_tables["by_sp_pos"].get((key, row["pos"])))
+        if cid is not None:
+            existing_count += 1
+        else:
+            cid = claim(id_tables["prior_by_sig"].get((key, row["pos"] or "", row["entry"])))
+            if cid is None:
+                cid = claim(id_tables["prior_by_key"].get(key))
+            if cid is None:
+                cid = _mint_card_id(reserved_ids)
+                used_ids.add(cid)
+            minted_count += 1
+        row["card_id"] = cid
+
+    draft_rows.sort(
+        key=lambda r: (
+            r["lesson"] is None,
+            r["lesson"] if r["lesson"] is not None else 0,
+            normalize_key(r["word"]),
+            r["pos"] or "",
+            r["card_id"],
+        )
+    )
+
+    counts = {
+        "total": len(draft_rows),
+        "words": sum(1 for r in draft_rows if r["kind"] == "word"),
+        "phrases": sum(1 for r in draft_rows if r["kind"] == "phrase"),
+        "names": sum(1 for r in draft_rows if r["kind"] == "name"),
+        "multiword": sum(1 for r in draft_rows if " " in normalize_key(r["word"])),
+        "without_entry": sum(1 for r in draft_rows if r["entry"] is None),
+        "several_dictionary_entries": sum(1 for r in draft_rows if r["reason"] == "several_dictionary_entries"),
+        "left_out_old_module_45": len(left_out_45),
+        "existing_card_ids": existing_count,
+        "minted_card_ids": minted_count,
+    }
+    return {
+        "schema": SCHEMA,
+        "sources": {
+            "inventory": INVENTORY,
+            "inventory_sha256": _file_sha256(inv_path),
+            "word_store": WORD_STORE,
+            "word_store_sha256": _file_sha256(store_path),
+            "plan": PLAN,
+            "plan_sha256": _file_sha256(plan_path),
+            "curriculum": CURRICULUM,
+            "curriculum_sha256": _file_sha256(cur_path),
+        },
+        "counts": counts,
+        "left_out_old_module_45": sorted(left_out_45),
+        "rows": draft_rows,
+    }
+
+
+def write_word_list(root: Path = ROOT, out: Path | None = None, *, check: bool = False) -> dict[str, Any]:
+    """Generate and write `registry/atlas/a1-v9/words.json`, or check it is up to date."""
+    target = out or (root / WORDS_FILE)
+    existing = json.loads(target.read_text()) if target.exists() else None
+    doc = build_word_list(root, existing_words=existing)
+    payload = json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
+    if check:
+        if not target.exists() or target.read_text() != payload:
+            raise Refusal("words_list_drift")
+        return doc
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(payload)
+    return doc

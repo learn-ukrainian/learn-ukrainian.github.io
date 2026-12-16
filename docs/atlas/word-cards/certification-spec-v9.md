@@ -8,9 +8,13 @@ records how `scripts/atlas/a1_v9/` implements the design, and how it fixes those
 ## Commands
 
 ```bash
-.venv/bin/python -m scripts.atlas.a1_v9 certify            # replay twice and compare with the committed records
-.venv/bin/python -m scripts.atlas.a1_v9 certify --write    # rewrite records.jsonl and receipt.json
-.venv/bin/python -m scripts.atlas.a1_v9 preview --out PATH  # owner preview, rendered from the committed records only
+.venv/bin/python -m scripts.atlas.a1_v9 words               # build registry/atlas/a1-v9/words.json from Git inputs
+.venv/bin/python -m scripts.atlas.a1_v9 words --check       # verify words.json matches Git inputs without rewriting
+.venv/bin/python -m scripts.atlas.a1_v9 build --out DIR     # compile every A1 word independently + browse index.html
+.venv/bin/python -m scripts.atlas.a1_v9 decide --picks P --review R --out registry/atlas/a1-v9/decisions/NAME.json
+.venv/bin/python -m scripts.atlas.a1_v9 certify             # replay twice and compare with the committed pilot records
+.venv/bin/python -m scripts.atlas.a1_v9 certify --write     # rewrite pilot records.jsonl and receipt.json
+.venv/bin/python -m scripts.atlas.a1_v9 preview --out PATH  # Ukrainian browse HTML from the committed pilot records
 .venv/bin/python -m scripts.atlas.a1_v9 examples --card ID  # admissible textbook sentences, input to the example pick
 ```
 
@@ -158,11 +162,45 @@ exclusion marks are case-insensitive, because textbooks also print them in capit
    13 Anna-500 verbs in §5.B). It is `unresolved:vesum_impr_absent` only when neither store has
    one. Both block with `impr_absence_unreviewed`, and neither prints `—`.
 
+## Full-course A1 build, decisions and browse page (#11943)
+
+- **Word list (`registry/atlas/a1-v9/words.json`):** built solely from files in Git by
+  `python -m scripts.atlas.a1_v9 words`. It merges the 2,144 rows of `registry/atlas/a1-v1-inventory.json`
+  and the 321 entries of `curriculum/l2-uk-en/evidence/a1/_words.yaml` by normalized key (NFC, no stress
+  marks, ASCII apostrophe, lowercase, trailing `! ? . …` stripped). Each row records `card_id`, `word`,
+  `pos`, VESUM `entry` (or `null`), `kind` (`word`, `phrase`, `name`), first `plans/a1-plan-v4.md` `lesson`
+  (mapped via `old` module numbers in `curriculum/l2-uk-en/curriculum.yaml` `a1-v1` and Section 1 word
+  lists; `null` for store-only entries not named in Section 1), `word_id` and `reason`. Twelve entries
+  used solely in old module 45 (`when-and-where`) are left out and counted; `саме` (`W-073`) stays via
+  `_words.yaml` with `lesson: null`, and `так` keeps both `_words.yaml`/`selection.json` POS entries
+  (`part` and `adv`), giving 1,445 entries (184 multiword). Inventory keys with several VESUM entries keep
+  one row with `entry: null` and `reason: "several_dictionary_entries"`. Existing `wc_` IDs from
+  `selection.json`, `pilot.json` and `registry/atlas/identity/` are kept read-only; new opaque `wc_` IDs
+  are minted once and preserved on rerun.
+- **Decisions (`registry/atlas/a1-v9/decisions/*.json`, schema `a1-v9-decisions.v1`):**
+  `python -m scripts.atlas.a1_v9 decide --picks P --review R --out registry/atlas/a1-v9/decisions/NAME.json`
+  keeps only cross-family approved rows and examples, re-reads every approved example substring from the
+  store and records `picks_sha256`, `review_sha256`, `chunk_sha256` and `value_sha256`. Failing rows or
+  examples are printed with their reason and omitted without stopping the batch.
+- **Isolated build (`python -m scripts.atlas.a1_v9 build --out DIR`):** compiles each row of `words.json`
+  on its own (`--lessons 1-8` and `--word X` filter the run). A `Refusal`, hold, blocker or exception
+  affects that word alone. Approved decisions fill `views.a1.sense_id` and pass examples through
+  `examples.admit`; stale digests are ignored and recorded as waiting reasons. A card is **finished** only
+  when `publication.status == "ready"`, a cross-family approved sense is verified, and at least one
+  example is admitted. Outputs (not committed to Git): `cards.jsonl`, `waiting.jsonl`, `summary.json` and
+  the self-contained offline Ukrainian browse page `index.html` (finished cards first in lesson order,
+  lesson meaning before other dictionary senses, source attribution on facts, plain-Ukrainian waiting
+  reasons, search, finished/waiting and lesson filters, and click-to-open paradigm tables).
+- **Store index use (`sources.py`):** `vts` filters `normalized_word=? COLLATE NOCASE AND normalized_word=?`
+  to use the `COLLATE NOCASE` index while keeping exact-case filtering; `ulif_entries` filters
+  `status IN ('ok', 'not_found', 'transient_error', 'parse_error') AND normalized_query=? ORDER BY id`
+  to use the `(status, normalized_query)` index.
+
 ## Limits
 
 - Comparison strips are omitted (`comparison_forms_not_linked`). VESUM and ULIF do not link `:compb`
   lemmas to their comparative entries, and the design treats suppletive degrees as reviewed.
-- `views.a1.sense_id` stays `null` until a reviewed sense choice exists.
+- `views.a1.sense_id` stays `null` on a card until a verified `a1-v9-decisions.v1` decision binds a sense.
 - Dictionary illustrations are not admitted as passages; they stay candidates in the audit details.
 - Strict whole-chunk exclusion leaves many words without an admissible sentence in the textbook corpus;
   those cards show no example (`example_unavailable`).

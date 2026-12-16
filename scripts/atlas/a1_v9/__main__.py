@@ -1,4 +1,4 @@
-"""Compile, certify and preview the A1 word cards of design v9 (word-card.v3)."""
+"""Compile, certify, decide, build and preview the A1 word cards of design v9 (word-card.v3)."""
 
 from __future__ import annotations
 
@@ -8,38 +8,93 @@ import sys
 from contextlib import ExitStack
 from pathlib import Path
 
-from .certify import certify
-from .compiler import RECEIPT, RECORDS, ROOT, compile_pilot
-from .examples import candidates
+from .build import build_course, parse_lesson_spec
+from .decisions import DECISIONS_DIR, decide
 from .paradigm import is_clean
 from .preview import render_page
 from .sources import Refusal, SourceReaders
+from .words import ROOT, WORDS_FILE, write_word_list
+
+REGISTRY = "registry/atlas/a1-v9"
+RECORDS = f"{REGISTRY}/records.jsonl"
+RECEIPT = f"{REGISTRY}/receipt.json"
+
+
+def _load_lessons_map(root: Path) -> dict[str, int | None]:
+    path = root / WORDS_FILE
+    if not path.exists():
+        return {}
+    doc = json.loads(path.read_text())
+    return {row["card_id"]: row.get("lesson") for row in doc.get("rows") or [] if row.get("card_id")}
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m scripts.atlas.a1_v9",
         description=(
-            "Compile the frozen A1 v9 pilot into word-card.v3 records, certify them by byte-identical replay, "
-            "and render the owner preview.\n"
+            "Build, decide, certify and preview A1 v9 word cards (word-card.v3).\n"
             "Use it for the v9 cards only; the v4 slice pipeline stays scripts/atlas/a1_word_cards.py."
         ),
         epilog=(
             "Examples:\n"
+            "  .venv/bin/python -m scripts.atlas.a1_v9 words\n"
+            "  .venv/bin/python -m scripts.atlas.a1_v9 words --check\n"
+            "  .venv/bin/python -m scripts.atlas.a1_v9 build --out /tmp/a1-v9-build\n"
+            "  .venv/bin/python -m scripts.atlas.a1_v9 build --out /tmp/a1-v9-l1-8 --lessons 1-8\n"
+            "  .venv/bin/python -m scripts.atlas.a1_v9 decide --picks picks.json --review review.json "
+            "--out registry/atlas/a1-v9/decisions/batch.json\n"
             "  .venv/bin/python -m scripts.atlas.a1_v9 certify\n"
-            "  .venv/bin/python -m scripts.atlas.a1_v9 certify --write\n"
-            "  .venv/bin/python -m scripts.atlas.a1_v9 preview --out /tmp/word-cards-v9.html\n"
-            "  .venv/bin/python -m scripts.atlas.a1_v9 examples --card wc_43c2p3mmv5jh\n\n"
-            "Outputs: certify --write rewrites registry/atlas/a1-v9/records.jsonl and receipt.json; certify alone "
-            "writes nothing and compares; preview writes one HTML file; examples prints JSON candidates for the editorial "
-            "pick (admission itself happens in certify). Stores are opened read-only.\n"
-            "Exit codes: 0 success; 2 typed refusal (stderr `refused: <reason>`, e.g. committed_records_drift); "
-            "argparse usage errors exit 2 too.\n"
-            "Related: docs/atlas/word-cards/certification-spec-v9.md, docs/atlas/word-cards/design-v9.md, #13651."
+            "  .venv/bin/python -m scripts.atlas.a1_v9 preview --out /tmp/word-cards-v9.html\n\n"
+            "Outputs: words writes registry/atlas/a1-v9/words.json; build writes cards.jsonl, waiting.jsonl, "
+            "summary.json and index.html; decide writes one a1-v9-decisions.v1 file; certify compares (or with "
+            "--write rewrites) the 38 pilot records; preview writes one HTML file from the committed records. "
+            "Stores are opened read-only.\n"
+            "Exit codes: 0 success; 2 typed refusal (stderr `refused: <reason>`); argparse usage errors exit 2.\n"
+            "Related: docs/atlas/word-cards/certification-spec-v9.md, docs/atlas/word-cards/design-v9.md, #11943."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     sub = parser.add_subparsers(dest="command", required=True)
+
+    w_cmd = sub.add_parser(
+        "words",
+        help="build or check the merged A1 plan 4.1 word list (registry/atlas/a1-v9/words.json) from Git files",
+    )
+    w_cmd.add_argument("--check", action="store_true", help="verify words.json matches Git inputs without writing")
+    w_cmd.add_argument(
+        "--out", type=Path, default=None, help="output JSON path (default: registry/atlas/a1-v9/words.json)"
+    )
+
+    b_cmd = sub.add_parser(
+        "build",
+        help="compile every A1 word independently and write cards.jsonl, waiting.jsonl, summary.json and index.html",
+    )
+    b_cmd.add_argument("--out", required=True, type=Path, help="output directory for build artifacts")
+    b_cmd.add_argument("--lessons", default=None, help="limit to plan 4.1 lessons, e.g. 1-8 or 1-3,12")
+    b_cmd.add_argument("--word", action="append", default=[], help="limit to a word or card ID (repeatable)")
+    b_cmd.add_argument("--words", type=Path, default=None, help="override words.json path")
+    b_cmd.add_argument(
+        "--decisions-dir",
+        type=Path,
+        default=None,
+        help=f"override decisions directory (default: {DECISIONS_DIR})",
+    )
+
+    d_cmd = sub.add_parser(
+        "decide",
+        help="merge approved sense and example picks + review into a verified a1-v9-decisions.v1 file",
+    )
+    d_cmd.add_argument("--picks", required=True, type=Path, help="picks JSON path")
+    d_cmd.add_argument("--review", required=True, type=Path, help="review JSON path")
+    d_cmd.add_argument("--out", required=True, type=Path, help="output decision JSON path")
+    d_cmd.add_argument("--words", type=Path, default=None, help="override words.json path")
+    d_cmd.add_argument("--picked-by-model", default=None, help="override picker model name")
+    d_cmd.add_argument("--picked-by-family", default=None, help="override picker model family")
+    d_cmd.add_argument("--picked-by-task", default=None, help="override picker task id")
+    d_cmd.add_argument("--approved-by-model", default=None, help="override reviewer model name")
+    d_cmd.add_argument("--approved-by-family", default=None, help="override reviewer model family")
+    d_cmd.add_argument("--approved-by-task", default=None, help="override reviewer task id")
+
     cert = sub.add_parser(
         "certify",
         help="compile twice from the stores, check the v9 invariants and compare with the committed records",
@@ -49,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="write records.jsonl and receipt.json instead of comparing (default: compare only)",
     )
-    prev = sub.add_parser("preview", help="render the owner preview HTML from the committed records only")
+    prev = sub.add_parser("preview", help="render the Ukrainian browse HTML from the committed records only")
     prev.add_argument("--out", required=True, type=Path, help="output HTML path, e.g. /tmp/word-cards-v9.html")
     ex = sub.add_parser(
         "examples",
@@ -57,9 +112,88 @@ def main(argv: list[str] | None = None) -> int:
     )
     ex.add_argument("--card", action="append", default=[], help="card ID to list (repeatable; default: every card)")
     ex.add_argument("--limit", type=int, default=12, help="candidates per card, shortest first (default: 12)")
+
     args = parser.parse_args(argv)
     try:
+        if args.command == "words":
+            doc = write_word_list(ROOT, out=args.out, check=args.check)
+            print(json.dumps(doc["counts"], ensure_ascii=False))
+            return 0
+        if args.command == "build":
+            lesson_set = parse_lesson_spec(args.lessons) if args.lessons else None
+            with ExitStack() as stack:
+                readers = SourceReaders(ROOT, stack)
+                summary = build_course(
+                    ROOT,
+                    readers,
+                    args.out,
+                    lessons=lesson_set,
+                    words=args.word,
+                    words_path=args.words,
+                    decisions_dir=args.decisions_dir,
+                )
+            print(
+                json.dumps(
+                    {
+                        "total": summary["total"],
+                        "compiled": summary["compiled"],
+                        "finished": summary["finished"],
+                        "waiting": summary["waiting"],
+                        "out": str(args.out),
+                    },
+                    ensure_ascii=False,
+                )
+            )
+            return 0
+        if args.command == "decide":
+            w_path = args.words or (ROOT / WORDS_FILE)
+            words_doc = json.loads(w_path.read_text())
+            picked_override = {
+                k: v
+                for k, v in (
+                    ("model", args.picked_by_model),
+                    ("family", args.picked_by_family),
+                    ("task", args.picked_by_task),
+                )
+                if v
+            }
+            approved_override = {
+                k: v
+                for k, v in (
+                    ("model", args.approved_by_model),
+                    ("family", args.approved_by_family),
+                    ("task", args.approved_by_task),
+                )
+                if v
+            }
+            with ExitStack() as stack:
+                readers = SourceReaders(ROOT, stack)
+                doc, skipped = decide(
+                    args.picks,
+                    args.review,
+                    args.out,
+                    readers,
+                    words_doc,
+                    picked_by_override=picked_override or None,
+                    approved_by_override=approved_override or None,
+                )
+            for item in skipped:
+                loc = f" {item['at']}" if item.get("at") else ""
+                print(
+                    f"skipped entry={item.get('entry')} word={item.get('word')!r}{loc}: {item['reason']}",
+                    file=sys.stderr,
+                )
+            print(
+                json.dumps(
+                    {"cards": len(doc["cards"]), "skipped": len(skipped), "out": str(args.out)},
+                    ensure_ascii=False,
+                )
+            )
+            return 0
         if args.command == "certify":
+            from .certify import certify
+            from .compiler import compile_pilot
+
             with ExitStack() as stack:
                 readers = SourceReaders(ROOT, stack)
                 receipt = certify(ROOT, readers, compile_pilot, write=args.write)
@@ -77,6 +211,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         records = [json.loads(line) for line in (ROOT / RECORDS).read_text().split("\n") if line]
         if args.command == "examples":
+            from .examples import candidates
+
             wanted = set(args.card)
             with ExitStack() as stack:
                 readers = SourceReaders(ROOT, stack)
@@ -95,7 +231,9 @@ def main(argv: list[str] | None = None) -> int:
                     )
             return 0
         receipt = json.loads((ROOT / RECEIPT).read_text())
-        args.out.write_text(render_page(records, receipt))
+        lessons_map = _load_lessons_map(ROOT)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(render_page(records, receipt, lessons=lessons_map))
         print(args.out)
         return 0
     except Refusal as refusal:
