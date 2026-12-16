@@ -365,6 +365,8 @@ class StressContext:
         if binding_state in ("unresolved:aspect_label_conflict", "unresolved:pos_label_conflict"):
             # ULIF prints this spelling under another aspect or POS: never read ULIF, but a
             # POS-/aspect-matched СУМ-20 or ВТС header may supply the stress for this slot.
+            if binding_state == "unresolved:aspect_label_conflict" and _aspect_from_tags(tags) is None:
+                return {"state": binding_state, "readings": []}
             fallback = self._dict_stress(form, target_lemma, tags)
             if fallback is not None:
                 return fallback

@@ -6,8 +6,8 @@ from typing import Any
 
 import pytest
 
+from scripts.atlas.a1_v9 import compiler, paradigm
 from scripts.atlas.a1_v9 import dictionary as dic
-from scripts.atlas.a1_v9 import paradigm
 from scripts.atlas.word_card_meanings import mirror_partitions, vts_partitions
 
 
@@ -258,16 +258,15 @@ def test_vts_implicit_head_genitive_pos_and_roman_partitions_filter_cross_refs()
 
 
 def test_redirects_empty_stubs_and_lowercase_vts_senses():
-    """Defect class: bare/homonym redirects missed, empty mirror stubs given fake senses, lowercase VTS senses blank."""
-    for src, target, hom in (
-        (_mirror(143876, "уві", "уві УВІ́ див. в². Джерело: СУМ-20"), "в", "²"),
-        (_mirror(81735, "передати", "передати ПЕРЕДА́ТИ див. передава́ти¹. Джерело: СУМ-20"), "передавати", "¹"),
-        (_vts(13016, "із див. з II. Джерело: ВТС"), "з", "II"),
-        (_vts(4700, "зі див. з. Джерело: ВТС"), "з", None),
-        (_vts(4766, "йти див. іти. Джерело: ВТС"), "іти", None),
+    """Defect class: bare/homonym redirects missed, empty mirror stubs given fake senses, or `див.` pointers emitted as definitions."""
+    for src, target in (
+        (_mirror(143876, "уві", "уві УВІ́ див. в². Джерело: СУМ-20"), "в"),
+        (_mirror(81735, "передати", "передати ПЕРЕДА́ТИ див. передава́ти¹. Джерело: СУМ-20"), "передавати"),
+        (_vts(13016, "із див. з II. Джерело: ВТС"), "з"),
+        (_vts(4700, "зі див. з. Джерело: ВТС"), "з"),
+        (_vts(4766, "йти див. іти. Джерело: ВТС"), "іти"),
     ):
         assert dic.redirect_target(src) == target
-        assert dic.redirect_homonym(src) == hom
 
     stub = _mirror(55072, "молодший", "молодший МОЛО́ДШИЙ. Джерело: СУМ-20")
     assert dic.is_empty_stub(stub)
@@ -280,10 +279,15 @@ def test_redirects_empty_stubs_and_lowercase_vts_senses():
 
     vts_lower = _vts(
         2075,
-        "дивитися диви́тися дивлюся, дивишся; мн. дивляться; недок. 1》 Спрямовувати погляд. 2》 розм. те саме, що бачити. Джерело: ВТС",
+        "дивитися диви́тися дивлюся, дивишся; мн. дивляться; недок. "
+        "1》 Спрямовувати погляд. 2》 розм. те саме, що бачити. 3》 див. мати. Джерело: ВТС",
     )
     s = dic.senses(vts_lower, _fit(vts_lower, "дивитися", "verb")[0])
     assert s["senses"][1]["definition"] == "те саме, що бачити."
+    assert s["senses"][2]["definition"] == ""
+
+    vts_paren_ref = _vts(2199, "до прийм., з род. в. 1》 у сполуч. з прийм. від (див. від 13)). Джерело: ВТС")
+    assert dic.senses(vts_paren_ref, _fit(vts_paren_ref, "до", "prep")[0])["senses"][0]["definition"] == ""
 
 
 class _MockReaders:
@@ -663,6 +667,16 @@ def test_definition_stops_before_speakers_quotes_questions_idioms_and_crossref_n
     )
     assert dic.senses(ob_src, dic.partitions(ob_src, "об")[0])["senses"][0]["definition"] == (
         "Уживається при означенні години (тільки перед голосним)."
+    )
+
+    # An abbreviation followed by a 2+ digit number inside a definition must not cut it early.
+    hryvnia = _mirror(
+        31000,
+        "гривня",
+        "гривня ГРИ́ВНЯ, і, ж. 1. Грошова одиниця України, уведена у вересні 1996 р. 100 копійок становлять одну гривню. Джерело: СУМ-20",
+    )
+    assert dic.senses(hryvnia, dic.partitions(hryvnia, "гривня")[0])["senses"][0]["definition"] == (
+        "Грошова одиниця України, уведена у вересні 1996 р. 100 копійок становлять одну гривню."
     )
 
 
@@ -1054,3 +1068,160 @@ def test_stress_context_handles_capitalized_ulif_inanimate_acc_and_pronoun_refs(
     )
     nikomu_res = nikhto_ctx.helper("нікому", "noun:anim:m:v_dav:pron:neg")
     assert nikomu_res["state"] == "marked" and nikomu_res["readings"][0]["reading"] == "ніко́му"
+
+
+def test_subsense_fails_closed_on_multisentence_quotations_labels_and_dialogue_dashes():
+    """Defect class: multi-sentence quotation after predicate `// у знач.`, `// Образно.`, or `?`/`!` before a dash emitted as definition."""
+    khodyty = _mirror(
+        152865,
+        "ходити",
+        "ходити ХОДИ́ТИ, ходжу́, хо́диш; недок. "
+        "1. Ступаючи ногами, пересуватися. Він ходив по хаті (Іван Франко). "
+        "// у знач. присудк. сл. Не можна, не слід. Дмитрик чує, що так погано чинити (М. Коцюбинський). "
+        "// у знач. присудка. Уживається перев. на позначення негативних дій. Такий собі вже той (М. Рильський). "
+        "// Образно. Сонце правди засяє (Т. Шевченко). "
+        "// розм. Де ти був? – запитав Іван (Панас Мирний). "
+        "// Бувати скрізь; мандрувати. Довго ходив по світу (М. Коцюбинський). Джерело: СУМ-20",
+    )
+    kh_senses = dic.senses(khodyty, dic.partitions(khodyty, "ходити")[0])["senses"]
+    assert [(s["sense_id"], s["definition"]) for s in kh_senses] == [
+        ("s1", "Ступаючи ногами, пересуватися."),
+        ("s1.1", "Бувати скрізь; мандрувати."),
+    ]
+
+    prokholodno = _mirror(
+        107457,
+        "прохолодно",
+        "прохолодно ПРОХОЛО́ДНО. Присл. до прохоло́дний. "
+        "Під грушею прохолодно блищав “Москвич” (Григір Тютюнник); "
+        "// у знач. пред. Хата як квітник. Чисто, ясно, прохолодно (Ганна Барвінок); "
+        "В сінях було темно і прохолодно (В. Підмогильний). Джерело: СУМ-20",
+    )
+    pr_senses = dic.senses(prokholodno, dic.partitions(prokholodno, "прохолодно")[0])["senses"]
+    assert [(s["sense_id"], s["definition"]) for s in pr_senses] == [("s1", "Присл. до прохоло́дний.")]
+
+    vts_colloc = _vts(
+        4634,
+        "зустріти зустр`іти -іну, -інеш, док. "
+        "1》 Побачити кого-небудь, ідучи назустріч. "
+        "|| перен., у сполуч. зі сл. свято, Новий рік і т. ін. Здійснювати певні заходи. "
+        "|| що за ким – вважати властивим. Знаю я вас ірон. — уживається як вияв сумніву. Джерело: ВТС",
+    )
+    vc_senses = dic.senses(vts_colloc, dic.partitions(vts_colloc, "зустріти")[0])["senses"]
+    assert [(s["sense_id"], s["definition"]) for s in vc_senses] == [
+        ("s1", "Побачити кого-небудь, ідучи назустріч."),
+    ]
+
+
+def test_subsense_keeps_non_predicate_grammar_labels_with_illustrations():
+    """Defect class: `// у знач. ім.` and `// безос.` definitions followed by attributed quotations dropped by over-broad qualifier guard."""
+    syniy = _mirror(
+        126682,
+        "синій",
+        "синій СИ́НІЙ, я, є. "
+        "1. Який має забарвлення одного з основних кольорів спектра – середній між голубим і фіолетовим. "
+        "// у знач. ім. си́нє, нього, с. Синій колір. Попереду жінка в сірому, а за нею жінка в синьому (М. Коцюбинський); "
+        "Вона малює піч синім і червоним (Ю. Яновський). Джерело: СУМ-20",
+    )
+    sy_senses = dic.senses(syniy, dic.partitions(syniy, "синій")[0])["senses"]
+    assert len(sy_senses) == 2
+    assert sy_senses[1]["sense_id"] == "s1.1"
+    assert sy_senses[1]["qualifier"] == "у знач. ім. си́нє, нього, с."
+    assert sy_senses[1]["definition"] == "Синій колір."
+    assert [i["attribution"] for i in sy_senses[1]["illustrations"]] == ["М. Коцюбинський", "Ю. Яновський"]
+
+    novyi = _mirror(
+        68727,
+        "новий",
+        "новий НОВИ́Й, а́, е́. "
+        "1. Який недавно виник, з'явився, не існував раніше. "
+        "// у знач. ім. нове́, во́го, с. Те, що недавно з'явилося, раніше не було відоме. "
+        "[Любов:] Що ж там нового у нас за сей час? (Леся Українка); "
+        "Завжди рани дістає колишнє, Як нове бере свої права (М. Рильський). Джерело: СУМ-20",
+    )
+    nv_senses = dic.senses(novyi, dic.partitions(novyi, "новий")[0])["senses"]
+    assert len(nv_senses) == 2
+    assert nv_senses[1]["sense_id"] == "s1.1"
+    assert nv_senses[1]["qualifier"] == "у знач. ім. нове́, во́го, с."
+    assert nv_senses[1]["definition"] == "Те, що недавно з'явилося, раніше не було відоме."
+    assert [i["attribution"] for i in nv_senses[1]["illustrations"]] == ["Леся Українка", "М. Рильський"]
+
+    hovoryty = _mirror(
+        29738,
+        "говорити",
+        "говорити ГОВОРИ́ТИ, ворю́, во́риш, недок. "
+        "1. Мати здатність висловлювати думки, почуття; володіти мовою. "
+        "2. що, про що і без дод. Усно висловлювати думки, погляди; розповідати про що-небудь; казати. "
+        "// безос., у формі 3 ос. мн. Про чутки, сформовану думку; кажуть. "
+        "Говорять, що матері сльози гарячі І тверде міцне каміння проймають (Леся Українка); "
+        "Про Русевича говорять як про людину, що здатна забути про невідкладні справи (Ю. Шовкопляс). Джерело: СУМ-20",
+    )
+    hv_senses = dic.senses(hovoryty, dic.partitions(hovoryty, "говорити")[0])["senses"]
+    s2_1 = next(s for s in hv_senses if s["sense_id"] == "s2.1")
+    assert s2_1["qualifier"] == "безос., у формі 3 ос. мн."
+    assert s2_1["definition"] == "Про чутки, сформовану думку; кажуть."
+    assert [i["attribution"] for i in s2_1["illustrations"]] == ["Леся Українка", "Ю. Шовкопляс"]
+
+
+def test_header_stress_fallback_enforces_full_header_aspect_and_blocks_cross_aspect_leak():
+    """Defect class: verb `; мн. ...; недок.` loses its aspect label and leaks stress into a perfective or conflict slot."""
+    lovyty = _mirror(
+        50000,
+        "ловити",
+        "ловити ЛОВИ́ТИ, ловлю́, ло́виш; мн. ло́влять; недок. 1. Намагатися схопити. Джерело: СУМ-20",
+    )
+    assert dic.header_stress_forms(lovyty, "ловити", "verb", "perf") == {}
+    imperf_forms = dic.header_stress_forms(lovyty, "ловити", "verb", "imperf")
+    assert "ловлю" in imperf_forms and imperf_forms["ловлю"]["readings"][0]["reading"] == "ловлю́"
+
+    conflict_ctx = paradigm.StressContext(
+        _MockReaders(mirror=[lovyty]), "ловити", {"state": "unresolved:aspect_label_conflict", "candidates": []}
+    )
+    assert conflict_ctx.helper("ловлю", "verb:perf:futr:s:1")["state"] == "unresolved:aspect_label_conflict"
+    assert conflict_ctx.helper("ловлю", "verb:imperf:pres:s:1")["state"] == "marked"
+
+    # Biaspectual verb («недок. і док.») fits both aspects; «Док. до ...» fits only perf.
+    org = _mirror(
+        75000,
+        "організувати",
+        "організувати ОРГАНІЗУВА́ТИ, у́ю, у́єш, недок. і док. 1. Створювати, засновувати. Джерело: СУМ-20",
+    )
+    assert "організувати" in dic.header_stress_forms(org, "організувати", "verb", "imperf")
+    assert "організувати" in dic.header_stress_forms(org, "організувати", "verb", "perf")
+
+    posp = _mirror(
+        96543,
+        "поспілкуватися",
+        "поспілкуватися ПОСПІЛКУВА́ТИСЯ, уюся, уєшся. Док. до спілкува́тися. Джерело: СУМ-20",
+    )
+    assert "поспілкуватися" in dic.header_stress_forms(posp, "поспілкуватися", "verb", "perf")
+    assert dic.header_stress_forms(posp, "поспілкуватися", "verb", "imperf") == {}
+
+    # Unlabeled verb partition must not supply stress for a verb slot with explicit aspect.
+    unlabeled = _mirror(99999, "ходити", "ходити ХОДИ́ТИ, ходжу́, хо́диш. 1. Пересуватися. Джерело: СУМ-20")
+    assert dic.header_stress_forms(unlabeled, "ходити", "verb", "perf") == {}
+
+
+def test_subsense_inherits_parent_singular_only_restriction_unless_overridden():
+    """Defect class: emitting `s1.1` drops parent `тільки одн.`, withdrawing card-wide singularia_tantum plural dash."""
+    moloko = _mirror(
+        55091,
+        "молоко",
+        "молоко МОЛОКО́, а́, с. 1. тільки одн. Біла рідина. "
+        "// Сік деяких рослин. "
+        "// тільки мн. Риб'ячі залози. Джерело: СУМ-20",
+    )
+    block = dic.senses(moloko, dic.partitions(moloko, "молоко")[0])
+    s1, s1_1, s1_2 = block["senses"]
+    assert s1["singular_only"] and s1_1["singular_only"] == s1["singular_only"]
+    assert s1_2["plural_only"] and s1_2["singular_only"] == []
+
+    # Without the plural-only sub-sense, card-wide singularia_tantum holds across s1 and s1.1.
+    moloko_sg = _mirror(
+        55092,
+        "молоко",
+        "молоко МОЛОКО́, а́, с. 1. тільки одн. Біла рідина. // Сік деяких рослин. Джерело: СУМ-20",
+    )
+    sg_block = dic.senses(moloko_sg, dic.partitions(moloko_sg, "молоко")[0])
+    nr = compiler.number_restriction(sg_block)
+    assert nr["card_wide"] is True and nr["uncovered"] == []

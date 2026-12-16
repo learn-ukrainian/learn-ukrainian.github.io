@@ -114,7 +114,6 @@ _HEADER_LABEL_TAIL_OK = re.compile(
 )
 ATTRIBUTION = re.compile(r"\(([А-ЯІЇЄҐ][^()]{0,70})\)(?=\s*(?:;|\.|//|$))")
 WORD = re.compile(r"[А-Яа-яЄєІіЇїҐґ'ʼ’]+")
-VOWEL_CHARS = "аеєиіїоуюяАЕЄИІЇОУЮЯ"
 # Usage notes inside a header/sense that mention another POS («у сполуч. із займ. “я”», «з підсил. част. ж»).
 COMBINED_POS_NOTE = re.compile(
     r"(?:(?:також\s+)?(?:у\s+сполуч\.\s+)?)?(?:з|із|зі)\s+(?:підсил\.\s+)?(?:займ|спол|числ|прийм|част|присл|ім|прикм)\."
@@ -176,7 +175,7 @@ MIRROR_PART_REDIRECT = re.compile(
 EMPTY_MIRROR_STUB = re.compile(
     r"^\s*\S+\s+(" + MIRROR_HEAD_CAPS + r")(?:\s*,\s*а\s*,\s*е)?\.\s*$",
 )
-LOWERCASE_DEF_OPEN = re.compile(r"(?<![\w'’-])(?:те\s+саме,\s*що|те\s+ж,\s*що|див\.|а\))\s+")
+LOWERCASE_DEF_OPEN = re.compile(r"(?<![\w'’-])(?:те\s+саме,\s*що|те\s+ж,\s*що|а\))\s+")
 INSERT_DEF_OPEN = re.compile(r"(?<![\w-])у\s+знач\.\s+вставн\.\s*сл\.\s+(?=[а-яіїєґ])")
 STRESSED_TOKEN = re.compile(r"(?<![\w'’`-])([А-Яа-яЄєІіЇїҐґ'’ʼ`́-]+)")
 
@@ -729,7 +728,9 @@ def partitions(source: dict[str, Any], spelling: str) -> list[dict[str, Any]]:
         aspect: str | None = None
         if not re.search(r"(?<![\w-])(?:недок\.\s+і\s+док\.|док\.\s+і\s+недок\.)", hdr_text.casefold()):
             heads = aspect_heads(source, (h_start, h_end))
-            own_aspects = {ah["aspect"] for ah in heads if ah["head"] == spelling}
+            own_aspects: set[str] = {
+                ah["aspect"] for ah in heads if ah["head"] == spelling and isinstance(ah.get("aspect"), str)
+            }
             if len(own_aspects) == 1:
                 aspect = next(iter(own_aspects))
             elif not heads:
@@ -877,6 +878,37 @@ def partition_pos(source: dict[str, Any], part: dict[str, Any]) -> set[str | Non
     return {part.get("pos"), inferred}
 
 
+def partition_aspect(source: dict[str, Any], part: dict[str, Any], spelling: str) -> str | None:
+    """Explicit verb aspect of a partition from its whole header (`imperf`, `perf`, `both`, or None)."""
+    (h_start, h_end), raw = split_senses(source, part["span"])
+    header_text = source["article_text"][h_start:h_end]
+    lowered = header_text.casefold()
+    if re.search(r"(?<![\w-])(?:недок\.\s+і\s+док\.|док\.\s+і\s+недок\.)", lowered):
+        return "both"
+    heads = aspect_heads(source, (h_start, h_end))
+    own_aspects: set[str] = {
+        ah["aspect"] for ah in heads if ah["head"] == spelling and isinstance(ah.get("aspect"), str)
+    }
+    if len(own_aspects) == 1:
+        return next(iter(own_aspects))
+    if len(own_aspects) > 1:
+        return "both"
+    has_imperf = bool(re.search(r"(?<![\w-])недок\.", lowered))
+    has_perf = bool(re.search(r"(?<![\w-])док\.", lowered))
+    if not heads:
+        if has_imperf and has_perf:
+            return "both"
+        if has_imperf != has_perf:
+            return "imperf" if has_imperf else "perf"
+    if raw:
+        body_open = source["article_text"][raw[0]["body"][0] : raw[0]["body"][1]]
+        derived = DERIVED_POS_OPEN.match(body_open)
+        if derived and derived.group(1).casefold() in ("док", "недок"):
+            return "perf" if derived.group(1).casefold() == "док" else "imperf"
+    raw_aspect = part.get("aspect")
+    return raw_aspect if isinstance(raw_aspect, str) else None
+
+
 SENSE_CROSS_REF_BEFORE = re.compile(
     r"(?:(?<![\w-])(?:[Тт]е\s+саме,\s*що|[Тт]е\s+ж,\s*що|див\."
     r"|(?:[Пп]рисл|[Пп]рикм|[Дд]ок|[Нн]едок|[Пп]естл|[Зз]менш|[Зз]груб|[Жж]ін|[Чч]ол|[Вв]іддієсл)\.\s+до)"
@@ -891,12 +923,21 @@ SUBSENSE_QUOTATION = re.compile(
     r":\]|\s\.\.(?:\s|$)"
     r"|\([А-ЯІЇЄҐ](?:\.|[^()]{0,70}\))"
     r"|\((?:з\s+(?:нар|газ|журн|наук|навч|казки|пісні|фольк|літ)|із\s+(?:газ|журн|нар|пісні|літ)|прислів'я|приказка|Біблія|УНТ|Сл\.)"
+    r"|^(?:Образно|У\s+порівн)\.(?:\s|$)"
     r"|^(?:(?:А|І|Та|Ой|Ох|Ну)\s+)?(?:[Яя]|[Тт]и|[Вв]ін|[Вв]она|[Вв]они|[Мм]и|[Вв]и)\s+"
 )
+SUBSENSE_ATTR = re.compile(
+    r"\([А-ЯІЇЄҐ][^()]{0,70}\)(?=\s*(?:;|\.|//|$))"
+    r"|\((?:з\s+(?:нар|газ|журн|наук|навч|казки|пісні|фольк|літ)|із\s+(?:газ|журн|нар|пісні|літ)|прислів'я|приказка|Біблія|УНТ|Сл\.)"
+)
+SUBSENSE_PREDICATE_QUAL = re.compile(r"\bу\s+знач\.\s+(?:пред\.|присудк\.\s*сл\.|присудка\b)", re.IGNORECASE)
+SUBSENSE_COLLOC_QUAL_TAIL = re.compile(r"\bу\s+сполуч\.\s+зі?\s+сл\.[^.]*,$", re.IGNORECASE)
+SUBSENSE_DIALOGUE_TAIL = re.compile(r"\s+[–—]\s+[а-яіїєґ]")
 DEF_START = re.compile(r"(?<![\w'’ʼ`́-])([А-ЯІЇЄҐ](?:['’]?[а-яіїєґ`́]|(?=\s+[А-Яа-яЄєІіЇїҐґ0-9«“„(])))")
 DEF_END = re.compile(
     r"[.;]?\s*(?://|\|\||◇|△|○)"
-    r"|[.!?](?=\s+(?:[–—*\[\◇△○А-ЯІЇЄҐ]|[«“„\"][А-ЯІЇЄҐ–—.]|\(\d+\)|\d{2,}\s+[а-яіїєґА-ЯІЇЄҐ]))"
+    r"|[.!?](?=\s+(?:[–—*\[\◇△○А-ЯІЇЄҐ]|[«“„\"][А-ЯІЇЄҐ–—.]|\(\d+\)))"
+    r"|(?<=\))[.!?](?=\s+\d{2,}\s+[а-яіїєґА-ЯІЇЄҐ])"
     r"|[.!?](?=[;\s]*$)"
 )
 
@@ -1098,6 +1139,8 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
         prefix = text[b_start:definition_at]
         qualifier_start = b_start + len(prefix) - len(prefix.lstrip())
         qualifier_end = b_start + len(prefix.rstrip())
+        parent_sg = [locator_of(b_start + m.start(), b_start + m.end()) for m in SG_ONLY.finditer(prefix)]
+        parent_pl = [locator_of(b_start + m.start(), b_start + m.end()) for m in PL_ONLY.finditer(prefix)]
         out.append(
             {
                 "sense_id": f"s{sense['number']}",
@@ -1109,8 +1152,8 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
                 "qualifier": text[qualifier_start:qualifier_end],
                 "qualifier_locator": locator_of(qualifier_start, qualifier_end),
                 "government": government(text, b_start, definition_at, locator_of),
-                "singular_only": [locator_of(b_start + m.start(), b_start + m.end()) for m in SG_ONLY.finditer(prefix)],
-                "plural_only": [locator_of(b_start + m.start(), b_start + m.end()) for m in PL_ONLY.finditer(prefix)],
+                "singular_only": parent_sg,
+                "plural_only": parent_pl,
                 "illustrations": illustrations(text, definition_end, main_end, locator_of),
             }
         )
@@ -1125,10 +1168,27 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
             s_qual_end = c_start + len(s_prefix.rstrip())
             s_qual = text[s_qual_start:s_qual_end]
             s_def = text[s_def_at:s_def_end].strip()
-            if not s_def or QUOTE_OPENER_END.search(s_qual) or SUBSENSE_QUOTATION.search(s_def):
+            s_tail = text[s_def_end:c_end]
+            if (
+                not s_def
+                or QUOTE_OPENER_END.search(s_qual)
+                or SUBSENSE_QUOTATION.search(s_def)
+                or SUBSENSE_DIALOGUE_TAIL.match(s_tail)
+                or SUBSENSE_COLLOC_QUAL_TAIL.search(s_qual)
+                or (
+                    s_def.endswith(("?", "!"))
+                    and (re.match(r"\s+[–—]", s_tail) or SUBSENSE_ATTR.search(text, s_def_at, c_end))
+                )
+                or (SUBSENSE_PREDICATE_QUAL.search(s_qual) and SUBSENSE_ATTR.search(text, s_def_at, c_end))
+            ):
                 continue
             sub_idx += 1
             sub_num = f"{sense['number']}.{sub_idx}"
+            sub_sg = [locator_of(c_start + m.start(), c_start + m.end()) for m in SG_ONLY.finditer(s_prefix)]
+            sub_pl = [locator_of(c_start + m.start(), c_start + m.end()) for m in PL_ONLY.finditer(s_prefix)]
+            if not sub_sg and not sub_pl:
+                sub_sg = list(parent_sg)
+                sub_pl = list(parent_pl)
             out.append(
                 {
                     "sense_id": f"s{sub_num}",
@@ -1138,12 +1198,8 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
                     "qualifier": s_qual,
                     "qualifier_locator": locator_of(s_qual_start, s_qual_end),
                     "government": government(text, c_start, s_def_at, locator_of),
-                    "singular_only": [
-                        locator_of(c_start + m.start(), c_start + m.end()) for m in SG_ONLY.finditer(s_prefix)
-                    ],
-                    "plural_only": [
-                        locator_of(c_start + m.start(), c_start + m.end()) for m in PL_ONLY.finditer(s_prefix)
-                    ],
+                    "singular_only": sub_sg,
+                    "plural_only": sub_pl,
                     "illustrations": illustrations(text, s_def_end, c_end, locator_of),
                 }
             )
@@ -1264,7 +1320,7 @@ def header_stress_forms(
     parts = partitions(source, spelling)
     fitting = [p for p in parts if _pos_fits(teaching, partition_pos(source, p))]
     if aspect:
-        fitting = [p for p in fitting if not p.get("aspect") or p["aspect"] == aspect]
+        fitting = [p for p in fitting if partition_aspect(source, p, spelling) in (aspect, "both")]
     if not fitting:
         return {}
     per_part: list[dict[str, list[dict[str, Any]]]] = []
@@ -1301,15 +1357,6 @@ def header_stress_forms(
             bucket = part_map.setdefault(key, [])
             if all(item["reading"] != reading for item in bucket):
                 bucket.append({"reading": reading, "source": src_name, "locator": loc})
-        if table == "sum20_articles" and ACUTE in (source.get("headword") or ""):
-            norm_hw = source["headword"].replace("’", "'").lower()
-            hw_key = plain(norm_hw)
-            if hw_key == spelling and hw_key not in part_map:
-                hw_loc = _locator(source, h_start, h_end)
-                part_map[hw_key] = [
-                    {"reading": reading, "source": src_name, "locator": hw_loc}
-                    for reading in split_stress_readings(norm_hw)
-                ]
         if part_map:
             per_part.append(part_map)
     if not per_part:
