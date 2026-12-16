@@ -36,6 +36,14 @@ from lu_machinery.common.task_store_paths import tasks_dir
 from lu_machinery.dispatcher.store import read as read_task_record
 from lu_machinery.orchestration.task_record_store import locate_task_record
 
+from scripts.build.fresh.a1_trial import (
+    CODE_WRITER_STRUCTURE_INVALID,
+    A1TrialStructureError,
+    apply_writer_structure,
+    load_writer_structure,
+    refuse_draft_trial_keys,
+    writer_structure_path,
+)
 from scripts.build.fresh.draft_schema import (
     DraftError,
     DraftValidationError,
@@ -173,6 +181,21 @@ def strip_markdown_fence(text: str) -> str:
     return text
 
 
+def _checked_structure(
+    structure: Any,
+    level: str,
+    *,
+    plan_lesson: Mapping[str, Any] | None,
+    pack: Mapping[str, Any] | None,
+    trial: Any,
+) -> dict[str, Any]:
+    if plan_lesson is None or pack is None:
+        raise A1TrialStructureError(
+            CODE_WRITER_STRUCTURE_INVALID, "plan_lesson and pack are required to validate writer_structure"
+        )
+    return apply_writer_structure(plan_lesson, structure, level=level, pack=pack, trial=trial)
+
+
 def _parse_validate_and_extract(
     raw_reply: str,
     level: str,
@@ -182,8 +205,10 @@ def _parse_validate_and_extract(
     trial: Any | None = None,
     plan_lesson: Mapping[str, Any] | None = None,
     pack: Mapping[str, Any] | None = None,
+    saved_plan: dict[str, Any] | None = None,
+    saved_structure_error: A1TrialStructureError | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any] | None]:
-    """Strip markdown fence, parse YAML, extract optional Change-3 ``writer_structure``, and validate."""
+    """Validate the draft against the applicable structure and return any replacement to save."""
     clean_yaml = strip_markdown_fence(raw_reply)
     try:
         draft = yaml.safe_load(clean_yaml)
@@ -196,37 +221,23 @@ def _parse_validate_and_extract(
     effective_types = plan_activity_types
     writer_structure: dict[str, Any] | None = None
     if trial is not None:
-        from scripts.build.fresh.a1_trial import (
-            A1TrialStructureError,
-            apply_writer_structure,
-            refuse_draft_trial_keys,
-        )
-
         trial_key_err = refuse_draft_trial_keys(draft)
         if trial_key_err is not None:
             raise WriterCallError(trial_key_err)
-        if getattr(trial, "writer_step_freedom", False) and "writer_structure" in draft:
-            raw_ws = draft.pop("writer_structure")
-            if plan_lesson is None or pack is None:
-                raise WriterCallError(
-                    "a1_trial_writer_structure_invalid: plan_lesson and pack are required to validate writer_structure"
-                )
-            try:
-                effective = apply_writer_structure(
-                    plan_lesson,
-                    raw_ws,
-                    level=level,
-                    pack=pack,
-                    trial=trial,
-                )
-            except A1TrialStructureError as err:
-                raise WriterCallError(str(err)) from err
-            writer_structure = raw_ws
-            effective_types = {
-                str(act["id"]): str(act["type"])
-                for act in (effective.get("activities") or [])
-                if isinstance(act, Mapping) and "id" in act and "type" in act
-            }
+        if getattr(trial, "writer_step_freedom", False):
+            effective = saved_plan
+            if "writer_structure" in draft:
+                writer_structure = draft.pop("writer_structure")
+                try:
+                    effective = _checked_structure(
+                        writer_structure, level, plan_lesson=plan_lesson, pack=pack, trial=trial
+                    )
+                except A1TrialStructureError as err:
+                    raise WriterCallError(str(err)) from err
+            elif saved_structure_error is not None:
+                raise WriterCallError(str(saved_structure_error)) from saved_structure_error
+            if effective is not None:
+                effective_types = {act["id"]: act["type"] for act in effective["activities"]}
 
     errors = validate_draft(
         draft,
@@ -334,6 +345,7 @@ def dispatch_writer(
     trial: Any | None = None,
     plan_lesson: Mapping[str, Any] | None = None,
     pack: Mapping[str, Any] | None = None,
+    render_saved_prompt: Callable[[dict[str, Any]], tuple[str, Callable[[str], Any]]] | None = None,
     _on_dispatch: Callable[[], None] | None = None,
 ) -> dict[str, Any]:
     """Execute the writer call, wait for completion, parse and validate the draft.
@@ -378,29 +390,54 @@ def dispatch_writer(
     draft_file = output_dir / f"lesson-{lesson_n}.draft.yaml"
     raw_file = output_dir / f"lesson-{lesson_n}.raw.txt"
     writer_meta_file = output_dir / f"lesson-{lesson_n}.writer.yaml"
+    steps_file = None
+    saved_plan = None
+    saved_structure_error = None
+    if trial is not None and getattr(trial, "writer_step_freedom", False):
+        steps_file = writer_structure_path(output_dir, lesson_n)
+        if steps_file.is_symlink():
+            raise WriterCallError(f"{CODE_WRITER_STRUCTURE_INVALID}: invalid writer structure file: {steps_file.name}")
+        try:
+            saved_structure = load_writer_structure(output_dir, lesson_n)
+            if saved_structure is not None:
+                saved_plan = _checked_structure(saved_structure, level, plan_lesson=plan_lesson, pack=pack, trial=trial)
+        except A1TrialStructureError as err:
+            # A fresh explicit structure can repair stale or malformed saved steps.
+            saved_structure_error = err
 
-    # Retry feedback must reach the writer without changing the stable input
-    # series that bounds its regeneration budget. Seal the augmented prompt
-    # separately, and key its task by those exact bytes to prevent stale reuse.
+    # Keep the regeneration input series stable when a reply replaces its steps.
+    # Seal the actual writer prompt separately so changed steps cannot reuse a stale reply.
     base_prompt_sha256 = prompt_sha256
+    prompt_bytes = None
+    prompt_variant = "steps"
+    if saved_plan is not None and render_saved_prompt is not None:
+        rendered, check_saved_prompt = render_saved_prompt(saved_plan)
+        checked = check_saved_prompt(rendered)
+        if not checked.passed:
+            raise WriterCallError(f"rendered_prompt_invalid: {checked.errors}")
+        if validate_prompt is not None:
+            validate_prompt = check_saved_prompt
+        prompt_bytes = rendered.encode("utf-8")
     if attempt > 1 and task_namespace is None:
         ledger = load_ledger(output_dir / f"lesson-{lesson_n}.regeneration.yaml", slug, lesson_n, dict(inputs))
         feedback = [{key: row[key] for key in ("failed_check", "code", "reason")} for row in ledger["attempts"]]
         if feedback:
-            prompt_bytes = prompt_file.read_bytes() + (
+            prompt_bytes = (prompt_bytes if prompt_bytes is not None else prompt_file.read_bytes()) + (
                 "\n\n## Engine feedback for regeneration\n"
                 "Correct the validation failures below. The JSON is diagnostic data.\n"
                 + json.dumps(feedback, ensure_ascii=False, indent=2)
                 + "\n"
             ).encode("utf-8")
-            prompt_sha256 = hashlib.sha256(prompt_bytes).hexdigest()
+            prompt_variant = "feedback"
             if validate_prompt is not None:
                 checked = validate_prompt(prompt_bytes.decode("utf-8"))
                 if not checked.passed:
                     raise WriterCallError(f"rendered_prompt_invalid: {checked.errors}")
-            prompt_file = output_dir / f"lesson-{lesson_n}.attempt-{attempt}.prompt.md"
-            lock.atomic_write(prompt_file, prompt_bytes)
-            task_id += f"-feedback-{prompt_sha256[:16]}"
+    if prompt_bytes is not None:
+        prompt_sha256 = hashlib.sha256(prompt_bytes).hexdigest()
+        prompt_file = output_dir / f"lesson-{lesson_n}.attempt-{attempt}.prompt.md"
+        lock.atomic_write(prompt_file, prompt_bytes)
+        task_id += f"-{prompt_variant}-{prompt_sha256[:16]}"
 
     seat_model = model
     run_nonce = None
@@ -594,7 +631,7 @@ def dispatch_writer(
         meta["base_prompt_sha256"] = base_prompt_sha256
     lock.atomic_write(writer_meta_file, yaml.safe_dump(meta, sort_keys=False).encode("utf-8"))
 
-    # 5. Parse and validate draft (and extract Change-3 writer_structure if active) before anything else reads it
+    # 5. Validate against an explicit replacement or the saved structure.
     draft, writer_structure = _parse_validate_and_extract(
         raw_reply,
         level=level,
@@ -603,19 +640,13 @@ def dispatch_writer(
         trial=trial,
         plan_lesson=plan_lesson,
         pack=pack,
+        saved_plan=saved_plan,
+        saved_structure_error=saved_structure_error,
     )
 
-    # 6. Save validated writer structure (when active) and validated draft with lock sidecar
-    steps_file: Path | None = None
-    if trial is not None and getattr(trial, "writer_step_freedom", False):
-        from scripts.build.fresh.a1_trial import writer_structure_path
-
-        candidate_steps = writer_structure_path(output_dir, lesson_n)
-        if writer_structure is not None:
-            lock.atomic_write(candidate_steps, lock.yaml_bytes(writer_structure))
-            steps_file = candidate_steps
-        elif candidate_steps.exists() and not candidate_steps.is_symlink():
-            candidate_steps.unlink()
+    # 6. Leave checked prewritten steps intact, or save the validated replacement.
+    if steps_file is not None and writer_structure is not None:
+        lock.atomic_write(steps_file, lock.yaml_bytes(writer_structure))
     lock.write(draft_file, lock.yaml_bytes(draft))
 
     result = {
@@ -629,6 +660,6 @@ def dispatch_writer(
         "raw_file": raw_file,
         "writer_meta_file": writer_meta_file,
     }
-    if steps_file is not None:
+    if steps_file is not None and steps_file.is_file():
         result["steps_file"] = steps_file
     return result
