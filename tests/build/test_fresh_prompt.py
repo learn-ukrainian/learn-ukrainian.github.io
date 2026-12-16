@@ -1125,6 +1125,9 @@ def test_lesson_without_consolidation_renders(sample_plan_entry, sample_learner_
     assert "### Approved practical recap task" not in prompt_l1
     assert _check(prompt_l1, about_l1, sample_learner_state).errors == []
 
+    from scripts.curriculum.arc.loader import load_arc
+
+    orientation_pos = dataclasses.replace(load_arc("a1")[0], band_key="a1-orientation")
     about_l2 = {**about_l1, "lesson": {**about_l1["lesson"], "n": 2}, "closes_with_recap": True}
     state_l2 = dataclasses.replace(sample_learner_state, lesson_n=2)
     prompt_l2 = render_lesson_prompt(
@@ -1132,7 +1135,14 @@ def test_lesson_without_consolidation_renders(sample_plan_entry, sample_learner_
         cited_records=ALL_KINDS,
         learner_state=state_l2,
         word_store=SAMPLE_WORD_STORE,
-        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=2, cumulative_core_count=0, lesson_kind="about"),
+        immersion=compute_immersion_payload(
+            "a1",
+            arc_position=1,
+            lesson_n=2,
+            cumulative_core_count=0,
+            lesson_kind="about",
+            arc_loader=lambda _: [orientation_pos],
+        ),
         level="a1",
         slug="sounds-intro",
         lesson_n=2,

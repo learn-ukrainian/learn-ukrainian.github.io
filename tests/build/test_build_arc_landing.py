@@ -12,7 +12,7 @@ import yaml
 
 from scripts.build import build_arc_landing as gen
 from scripts.build import build_landing_pages
-from scripts.curriculum.arc.loader import ArcPosition, load_arc
+from scripts.curriculum.arc.loader import ArcPosition, load_published_arc
 from scripts.curriculum.validate import loader as plan_loader
 
 pytestmark = pytest.mark.reads_content
@@ -110,7 +110,7 @@ def root(tmp_path: Path) -> gen.Roots:
 
 def test_real_arc_generates_55_positions_and_is_current() -> None:
     roots = gen.Roots(REPO_ROOT, LEVEL)
-    arc = load_arc(LEVEL)
+    arc = load_published_arc(LEVEL)
     files = gen.generated_files(roots, arc)
 
     assert len(arc) == 55
