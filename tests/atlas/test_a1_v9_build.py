@@ -16,7 +16,7 @@ import pytest
 import yaml
 
 from scripts.atlas.a1_v9 import __main__ as cli
-from scripts.atlas.a1_v9 import build, compiler, decisions, examples, paradigm, preview, sources, words
+from scripts.atlas.a1_v9 import build, decisions, examples, preview, sources, words
 
 _CYRILLIC_RE = re.compile(r"[А-ЯІЇЄҐа-яіїєґ]")
 _VOID_TAGS = frozenset(
@@ -7230,194 +7230,246 @@ def test_binding_takeover_preserves_valid_entry_decision_and_rejects_stale_or_un
     assert "decision_definition_digest_mismatch" in wait_direct["reasons"]
 
 
-def test_preview_renders_singular_only_and_literary_verse_line_break_notices() -> None:
+def test_preview_renders_singular_only_and_literary_verse_line_break_notices(tmp_path: Path) -> None:
     """Defect class: zero-marked or partially marked singular-only nouns lose the stable
-    `noun_number_restriction_unreviewed` waiting state or its mapped preview notice, or a
+    `noun_number_restriction_unreviewed` waiting state or its visible mapped preview notice, or a
     literary passage rejected for `dictionary_verse_line_break` loses its waiting/unresolved
     example notice state or leaks raw reason codes."""
-    base_rec = next(r for r in _committed_records() if r["publication"]["status"] == "ready" and len(r["senses"]) >= 2)
-    unknown_fallback = preview.reason_text("brand_new_unmapped_reason")
+
+    def _norm(text: str) -> str:
+        return " ".join(text.split())
+
+    unknown_fallback = _norm(preview.reason_text("brand_new_unmapped_reason"))
 
     def _assert_mapped_reason(code: str) -> str:
-        mapped = preview.reason_text(code)
-        assert mapped != code
-        assert code not in mapped
-        assert mapped != unknown_fallback
-        assert _is_ukrainian_text(mapped)
+        mapped = _norm(preview.reason_text(code))
+        assert mapped != code and code not in mapped and mapped != unknown_fallback and _is_ukrainian_text(mapped)
         return mapped
 
     sg_notice = _assert_mapped_reason("noun_number_restriction_unreviewed")
     lit_notice = _assert_mapped_reason("example_dictionary_verse_line_break")
     assert sg_notice != lit_notice
 
-    def _assert_waiting_notice_state(
-        html: str,
-        *,
-        code: str,
-        expected_notice: str,
-        banner_cls: str,
-        card_id: str | None = None,
-    ) -> str:
-        doc = _parse_html(html)
-        article = (
-            doc.find(tag="article", elem_id=card_id) if card_id is not None else doc.find(tag="article", cls="wc-entry")
+    cases = ("v_naz", "v_rod", "v_dav", "v_zna", "v_oru", "v_mis", "v_kly")
+    stress_by_form: dict[tuple[str, bool], str] = {}
+
+    def _noun_forms(
+        eid: int, lemma: str, gender: str, sg: list[str], pl: tuple[str, ...] | list[str] = ()
+    ) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        for is_pl, group in ((False, sg), (True, pl)):
+            for idx, marked in enumerate(group, start=1):
+                form = marked.replace(sources.ACUTE, "")
+                tags = f"noun:inanim:{'p' if is_pl else gender}:{cases[idx - 1]}"
+                rows.append(
+                    {
+                        "id": eid * 100 + 20 * is_pl + idx,
+                        "entry_id": eid,
+                        "form": form,
+                        "lemma": lemma,
+                        "pos": "noun",
+                        "tags": tags,
+                    }
+                )
+                stress_by_form[(form, is_pl)] = marked
+        return rows
+
+    def _ulif(uid: int, head: str, gender_uk: str) -> dict[str, Any]:
+        return {
+            "id": uid,
+            "headword": head,
+            "label": f"іменник {gender_uk} роду",
+            "status": "ok",
+            "sha256": f"u{uid}",
+            "gloss": "",
+        }
+
+    # Case 1a (zero senses marked singular-only), Case 1b (partial singular-only mark),
+    # and Case 2 (ready noun with literary fable verse line break).
+    forms_by_entry = {
+        101: _noun_forms(101, "жито", "n", ["жи́то", "жи́та", "жи́ту", "жи́то", "жи́том", "жи́ті", "жи́то"]),
+        102: _noun_forms(102, "пшоно", "n", ["пшоно́", "пшона́", "пшону́", "пшоно́", "пшоно́м", "пшоні́", "пшоно́"]),
+        103: _noun_forms(
+            103,
+            "казка",
+            "f",
+            ["ка́зка", "ка́зки", "ка́зці", "ка́зку", "ка́зкою", "ка́зці", "ка́зко"],
+            ["казки́", "казо́к", "казка́м", "казки́", "казка́ми", "казка́х", "казки́"],
+        ),
+    }
+    kazka_art = _sum20_article(103, "КАЗКА", "КА́ЗКА, и, ж. 1. Розповідний народно-поетичний твір про вигадані події.")
+    dict_articles = {
+        "жито": [
+            _sum20_article(
+                101,
+                "ЖИТО",
+                "ЖИ́ТО, а, с. 1. Зернова культура. 2. Зерно цієї рослини. 3. тільки мн. Посіви цієї рослини.",
+            )
+        ],
+        "пшоно": [
+            _sum20_article(
+                102,
+                "ПШОНО",
+                "ПШОНО́, а́, с. 1. тільки одн. Очищені зерна проса. 2. Крупа із цих зерен. 3. тільки мн. Посіви проса.",
+            )
+        ],
+        "казка": [kazka_art],
+    }
+    kazka_ulif = _ulif(103, "ка́зка", "жіночого")
+    ulif_by_lemma = {
+        "жито": [_ulif(101, "жи́то", "середнього")],
+        "пшоно": [_ulif(102, "пшоно́", "середнього")],
+        "казка": [kazka_ulif],
+    }
+    lit_text = "В торбині у казки літо, Зима в тій торбині та осінь."
+    lit_base = {"table": "literary_texts", "id": 40917, "chunk_id": "lit_40917", "source_file": "fable"}
+    lit_ref = {**lit_base, "span": [0, len(lit_text)], "chunk_sha256": sources.text_sha256(lit_text)}
+    lit_cols = ("id", "chunk_id", "source_file", "author", "work", "genre", "language_period", "text")
+    lit_row = (40917, "lit_40917", "fable", "Олена Пчілка", "Байка", "fable", "modern", lit_text)
+    lit_passage = {"table": "literary_texts", **dict(zip(lit_cols, lit_row, strict=True))}
+
+    class _NoticeBuildReaders(_FakeReaders):
+        def __init__(self, sources_conn: sqlite3.Connection, **kwargs: Any) -> None:
+            super().__init__(**kwargs)
+            self.sources = sources_conn
+
+        def lemma_entries(self, lemma: str, pos: str) -> list[int]:
+            return sorted(
+                eid for eid, rows in self._forms.items() if any(r["lemma"] == lemma and r["pos"] == pos for r in rows)
+            )
+
+        def ulif_forms(self, entry_id: int) -> list[dict[str, Any]]:
+            return []
+
+        def ulif_paradigm_page(self, entry_id: int) -> tuple[None, None]:
+            return None, None
+
+        def stress(self, form: str, tags: str | None, lemma: str | None) -> dict[str, Any]:
+            reading = stress_by_form.get((form, ":p:" in (tags or "")))
+            if reading is not None:
+                return {"state": "marked", "reason": None, "readings": [{"reading": reading, "evidence": ["ulif:1"]}]}
+            return {"state": "unresolved", "reason": "no_dictionary_reading", "readings": []}
+
+    words_path = tmp_path / "words.json"
+    word_rows = [
+        {"card_id": cid, "word": word, "entry": eid, "pos": "noun", "kind": "word", "lesson": 1}
+        for cid, word, eid in (
+            ("wc_zhytozero001", "жито", 101),
+            ("wc_zhytopart001", "пшоно", 102),
+            ("wc_litverse0001", "казка", 103),
         )
+    ]
+    words_path.write_text(json.dumps({"schema": "a1-v9-words.v1", "rows": word_rows}, ensure_ascii=False))
+    lit_bound = {
+        "decided_by": None,
+        "state": "bound",
+        "ulif_entry_id": 103,
+        **{k: kazka_ulif[k] for k in ("headword", "label", "sha256")},
+    }
+    lit_link = _fake_link(103, kazka_art, ulif=lit_bound)
+    lit_def_sha = sources.text_sha256("Розповідний народно-поетичний твір про вигадані події.")
+    dec_dir = tmp_path / "decisions"
+    dec_dir.mkdir()
+    lit_dec = {
+        "word": "казка",
+        "entry": 103,
+        "sense_id": "s1",
+        "definition_sha256": lit_def_sha,
+        "meaning_form_link_sha256": lit_link,
+        "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "pick-lit"},
+        "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-lit"},
+        "examples": [
+            {
+                "text": lit_text,
+                "passage": lit_ref,
+                "value_sha256": decisions.decision_example_digest(
+                    "wc_litverse0001", 103, "s1", lit_def_sha, lit_text, lit_ref, lit_link
+                ),
+            }
+        ],
+    }
+    (dec_dir / "batch.json").write_text(
+        json.dumps({"schema": "a1-v9-decisions.v1", "cards": {"wc_litverse0001": lit_dec}}, ensure_ascii=False)
+    )
+
+    lit_conn = sqlite3.connect(":memory:")
+    try:
+        lit_conn.execute(
+            "CREATE TABLE literary_texts (id INTEGER PRIMARY KEY, chunk_id TEXT, source_file TEXT, "
+            "author TEXT, work TEXT, genre TEXT, language_period TEXT, text TEXT)"
+        )
+        lit_conn.execute("INSERT INTO literary_texts VALUES (?, ?, ?, ?, ?, ?, ?, ?)", lit_row)
+        readers = _NoticeBuildReaders(
+            lit_conn,
+            passages={("literary_texts", 40917): lit_passage},
+            forms_by_entry=forms_by_entry,
+            dict_articles=dict_articles,
+            ulif_by_lemma=ulif_by_lemma,
+            analyses_by_form={"зима": [{"lemma": "зима", "pos": "noun", "tags": "noun:inanim:f:v_naz"}]},
+        )
+        out_dir = tmp_path / "out"
+        summary = build.build_course(tmp_path, readers, out_dir, words_path=words_path, decisions_dir=dec_dir)
+    finally:
+        lit_conn.close()
+
+    assert summary["compiled"] == 3 and summary["finished"] == 0 and summary["waiting"] == 3
+    compiled_cards = [json.loads(line) for line in (out_dir / "cards.jsonl").read_text().splitlines() if line]
+    cards_by_id = {c["card_id"]: c for c in compiled_cards}
+    waiting_by_id = {
+        w["card_id"]: w
+        for w in (json.loads(line) for line in (out_dir / "waiting.jsonl").read_text().splitlines() if line)
+    }
+
+    # Zero-marked and partially marked singular-only states remain distinct yet both block with the stable reason.
+    zero_card, partial_card, lit_card = (
+        cards_by_id["wc_zhytozero001"],
+        cards_by_id["wc_zhytopart001"],
+        cards_by_id["wc_litverse0001"],
+    )
+    assert len(zero_card["senses"]) == 3 and all(not s["singular_only"] for s in zero_card["senses"])
+    assert zero_card["restrictions"] == []
+    assert [s["sense_id"] for s in partial_card["senses"] if s["singular_only"]] == ["s1"]
+    assert [r["sense_id"] for r in partial_card["restrictions"]] == ["s1"]
+    for cid in ("wc_zhytozero001", "wc_zhytopart001"):
+        assert cards_by_id[cid]["publication"]["status"] == "blocked"
+        assert cards_by_id[cid]["publication"]["blockers"] == ["noun_number_restriction_unreviewed"]
+        assert "noun_number_restriction_unreviewed" in waiting_by_id[cid]["reasons"]
+    assert lit_card["publication"]["status"] == "ready"
+    assert "example_dictionary_verse_line_break" in lit_card["publication"]["notices"]
+    assert waiting_by_id["wc_litverse0001"]["reasons"] == ["example_dictionary_verse_line_break"]
+
+    def _assert_waiting_notice_state(
+        doc: _HtmlNode, html: str, card_id: str, code: str, expected_notice: str, banner_cls: str
+    ) -> str:
+        article = doc.find(tag="article", elem_id=card_id)
         assert article is not None
-        assert article.attrs.get("data-state") == "waiting"
-        assert "wc-state-waiting" in article.classes
+        assert article.attrs.get("data-state") == "waiting" and "wc-state-waiting" in article.classes
         banner = article.find(cls="wc-banner")
-        assert banner is not None
-        assert banner_cls in banner.classes
+        assert banner is not None and banner_cls in banner.classes
         banner_text = banner.visible_text()
-        assert expected_notice in banner_text
-        assert unknown_fallback not in banner_text
+        assert expected_notice in banner_text and unknown_fallback not in banner_text
         audit = article.find(tag="details", cls="wc-audit")
-        assert audit is not None
-        assert expected_notice in audit.visible_text()
-        assert code not in article.visible_text()
-        assert code not in html
+        assert audit is not None and expected_notice in audit.visible_text()
+        assert code not in article.visible_text() and code not in html
         return banner_text
 
-    sg_forms = [
-        {"id": 1, "form": "жито", "tags": "noun:inanim:n:v_naz"},
-        {"id": 2, "form": "жита", "tags": "noun:inanim:n:v_rod"},
-    ]
-
-    def _sg_table() -> dict[str, Any]:
-        return {
-            "columns": [{"key": "s", "label": "однина"}],
-            "cells": {
-                "s": [
-                    paradigm.make_cell("s:v_naz", "називний", "required", []),
-                    paradigm.make_cell("s:v_rod", "родовий", "required", []),
-                ]
-            },
-        }
-
-    # Case 1a: every sense lacks the singular-only mark (like жито).
-    zero_sg = copy.deepcopy(base_rec)
-    zero_sg["card_id"] = "wc_zhytozero001"
-    zero_sg["headword"] = "жито"
-    zero_sg["senses"] = [
-        {**zero_sg["senses"][0], "sense_id": "s1", "number": 1, "singular_only": [], "plural_only": []},
-        {**zero_sg["senses"][1], "sense_id": "s2", "number": 2, "singular_only": [], "plural_only": []},
-        {
-            **zero_sg["senses"][0],
-            "sense_id": "s3",
-            "number": 3,
-            "singular_only": [],
-            "plural_only": ["slovnyk_me_entries:3159 [116:126]"],
-            "qualifier": "тільки мн.",
-        },
-    ]
-    zero_block = {"header": {"singular_only": []}, "senses": zero_sg["senses"]}
-    zero_rule = compiler.number_restriction(zero_block)
-    assert zero_rule["card_wide"] is False
-    assert zero_rule["restrictions"] == []
-    assert zero_rule["uncovered"] == ["s1", "s2", "s3"]
-    zero_table = _sg_table()
-    zero_number, zero_restrictions = compiler.noun_number(zero_table, sg_forms, {}, zero_block)
-    assert zero_number == "plural_unverified"
-    assert zero_restrictions == []
-    zero_blockers = sorted({c for cell in zero_table["cells"]["p"] for c in paradigm.blockers(cell)})
-    assert zero_blockers == ["noun_number_restriction_unreviewed"]
-    zero_sg["restrictions"] = zero_restrictions
-    zero_sg["publication"]["status"] = "blocked"
-    zero_sg["publication"]["blockers"] = zero_blockers
-    zero_finished, zero_reasons = build.evaluate_card(zero_sg, {})
-    assert zero_finished is False
-    assert "noun_number_restriction_unreviewed" in zero_reasons
-    zero_html = preview.render_card(zero_sg)
-    zero_banner = _assert_waiting_notice_state(
-        zero_html,
-        code="noun_number_restriction_unreviewed",
-        expected_notice=sg_notice,
-        banner_cls="wc-blocked",
-    )
-
-    # Case 1b: only some senses carry the singular-only mark; others remain unmarked.
-    partial_sg = copy.deepcopy(zero_sg)
-    partial_sg["card_id"] = "wc_zhytopart001"
-    partial_sg["senses"][0]["singular_only"] = ["slovnyk_me_entries:3159 [21:33]"]
-    partial_block = {"header": {"singular_only": []}, "senses": partial_sg["senses"]}
-    partial_rule = compiler.number_restriction(partial_block)
-    assert partial_rule["card_wide"] is False
-    assert [r["sense_id"] for r in partial_rule["restrictions"]] == ["s1"]
-    assert partial_rule["uncovered"] == ["s2", "s3"]
-    partial_table = _sg_table()
-    partial_number, partial_restrictions = compiler.noun_number(partial_table, sg_forms, {}, partial_block)
-    assert partial_number == "plural_unverified"
-    assert [r["sense_id"] for r in partial_restrictions] == ["s1"]
-    partial_blockers = sorted({c for cell in partial_table["cells"]["p"] for c in paradigm.blockers(cell)})
-    assert partial_blockers == ["noun_number_restriction_unreviewed"]
-    partial_sg["restrictions"] = partial_restrictions
-    partial_sg["publication"]["status"] = "blocked"
-    partial_sg["publication"]["blockers"] = partial_blockers
-    partial_finished, partial_reasons = build.evaluate_card(partial_sg, {})
-    assert partial_finished is False
-    assert "noun_number_restriction_unreviewed" in partial_reasons
-    partial_html = preview.render_card(partial_sg)
-    partial_banner = _assert_waiting_notice_state(
-        partial_html,
-        code="noun_number_restriction_unreviewed",
-        expected_notice=sg_notice,
-        banner_cls="wc-blocked",
-    )
-    assert zero_banner == partial_banner
-
-    # Case 2: literary fable passage rejected for verse line break keeps its waiting/unresolved notice state.
-    lit_card = copy.deepcopy(base_rec)
-    lit_card["card_id"] = "wc_litverse0001"
-    lit_card["views"] = {"a1": {"sense_id": lit_card["senses"][0]["sense_id"]}}
-    lit_card["examples"] = [
-        {
-            "text": "В торбині у казки літо, Зима в тій торбині та осінь,",
-            "passage": {"table": "literary_texts", "id": 40917, "span": [0, 52], "chunk_sha256": "a" * 64},
-            "state": "pending_admission",
-            "reason": "dictionary_verse_line_break",
-        }
-    ]
-    lit_card["publication"]["notices"] = ["example_dictionary_verse_line_break"]
-    lit_finished, lit_reasons = build.evaluate_card(lit_card, {"sense_approved": True})
-    assert lit_finished is False
-    assert lit_reasons == ["example_dictionary_verse_line_break"]
-    lit_html = preview.render_card(
-        lit_card,
-        finished=lit_finished,
-        waiting_reasons=lit_reasons,
-    )
-    _assert_waiting_notice_state(
-        lit_html,
-        code="example_dictionary_verse_line_break",
-        expected_notice=lit_notice,
-        banner_cls="wc-held",
-    )
-    lit_doc = _parse_html(lit_html)
-    assert "dictionary_verse_line_break" not in lit_html
-    unresolved = lit_doc.find(tag="p", cls="wc-unresolved")
-    assert unresolved is not None
-    assert lit_notice.casefold() in unresolved.visible_text().casefold()
-
-    # Actual page entry point shows the waiting notice state for all three fixtures.
-    page_html = preview.render_page([zero_sg, partial_sg, lit_card], {})
-    _assert_waiting_notice_state(
-        page_html,
-        code="noun_number_restriction_unreviewed",
-        expected_notice=sg_notice,
-        banner_cls="wc-blocked",
-        card_id=zero_sg["card_id"],
-    )
-    _assert_waiting_notice_state(
-        page_html,
-        code="noun_number_restriction_unreviewed",
-        expected_notice=sg_notice,
-        banner_cls="wc-blocked",
-        card_id=partial_sg["card_id"],
-    )
-    _assert_waiting_notice_state(
-        page_html,
-        code="example_dictionary_verse_line_break",
-        expected_notice=lit_notice,
-        banner_cls="wc-held",
-        card_id=lit_card["card_id"],
-    )
+    # Verify rendered waiting notices on both the build output page and preview.render_page.
+    for html in ((out_dir / "index.html").read_text(), preview.render_page(compiled_cards, {})):
+        doc = _parse_html(html)
+        zero_banner = _assert_waiting_notice_state(
+            doc, html, "wc_zhytozero001", "noun_number_restriction_unreviewed", sg_notice, "wc-blocked"
+        )
+        partial_banner = _assert_waiting_notice_state(
+            doc, html, "wc_zhytopart001", "noun_number_restriction_unreviewed", sg_notice, "wc-blocked"
+        )
+        assert zero_banner == partial_banner
+        _assert_waiting_notice_state(
+            doc, html, "wc_litverse0001", "example_dictionary_verse_line_break", lit_notice, "wc-held"
+        )
+        assert "dictionary_verse_line_break" not in html
+        lit_article = doc.find(tag="article", elem_id="wc_litverse0001")
+        assert lit_article is not None
+        unresolved = lit_article.find(tag="p", cls="wc-unresolved")
+        assert unresolved is not None
+        assert lit_notice.casefold() in unresolved.visible_text().casefold()
+        assert unknown_fallback.casefold() not in unresolved.visible_text().casefold()
