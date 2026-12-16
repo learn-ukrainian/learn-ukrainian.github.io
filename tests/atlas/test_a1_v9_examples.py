@@ -1144,3 +1144,126 @@ def test_fault3_fault4_fault5_and_truncated_dictionary_quote() -> None:
     res_cut = examples.admit(readers_dict, _approved_pick(cut_quote, passage_dict), CARD_ID, [SENSE], {"тепер"}, LINK)
     assert res_cut["state"] == "pending_admission", res_cut
     assert res_cut["reason"] == "sentence_fragment"
+
+
+def test_learner_book_line_filling_sentence_after_headword_or_english_admitted_and_fragments_refused() -> None:
+    """Defect class: line-filling A1 examples in closed-list learner books after a headword or English
+    line without end punctuation are falsely refused as `sentence_fragment`, OR wrapped prose fragments,
+    non-learner-book pages, or non-A1 words slip past the boundary/level gates."""
+    learner_cases = [
+        (
+            56072,
+            "anna-ohoiko-1000-words-2nd-ed",
+            "362. комп’ю́тер  computer\nУ ме́не тепе́р нови́й комп’ю́тер.              I have a new computer now.\n",
+            "У ме́не тепе́р нови́й комп’ю́тер.",
+            {"комп'ютер"},
+        ),
+        (
+            56619,
+            "anna-ohoiko-1000-words-2nd-ed",
+            "909. фіоле́товий  purple, violet\nУ не́ї фіоле́тове воло́сся.                     She has purple hair.\n",
+            "У не́ї фіоле́тове воло́сся.",
+            {"фіолетове"},
+        ),
+        (
+            55909,
+            "anna-ohoiko-1000-words-2nd-ed",
+            "199. дві́сті  two hundred\nМені́ тре́ба дві́сті гри́вень.                  I need two hundred hryvnias.\n",
+            "Мені́ тре́ба дві́сті гри́вень.",
+            {"двісті"},
+        ),
+        (
+            56667,
+            "anna-ohoiko-1000-words-2nd-ed",
+            "957. чи́стий  clean (adjective)\nКімна́та була́ ду́же чи́ста.                    The room was very clean.\n",
+            "Кімна́та була́ ду́же чи́ста.",
+            {"чиста"},
+        ),
+        (
+            55711,
+            "anna-ohoiko-1000-words-2nd-ed",
+            "1. а  and, but\n(contrast between sentences)\nЯ люблю́ готува́ти, а він чита́є.                 I like to cook, and he reads.\n",
+            "Я люблю́ готува́ти, а він чита́є.",
+            {"люблю"},
+        ),
+        (
+            51428,
+            "ulp-1-00-lesson-notes",
+            "In the dialogues, we used теж, but we could have\n  Я люблю́ чай, а він лю́бить ка́ву.\n",
+            "Я люблю́ чай, а він лю́бить ка́ву.",
+            {"люблю"},
+        ),
+        (
+            56073,
+            "anna-ohoiko-1000-words-2nd-ed",
+            "363. кни́жка  book\nМоя́ сестра́ чита́є\nціка́ву нову́ кни́жку.\n",
+            "Моя́ сестра́ чита́є\nціка́ву нову́ кни́жку.",
+            {"книжку"},
+        ),
+    ]
+    for row_id, sf, chunk, sentence, forms in learner_cases:
+        readers = _FakeReaders(rows={("textbooks", row_id): _textbook_row(row_id, chunk, grade="", source_file=sf)})
+        res = examples.admit(
+            readers,
+            _approved_pick(sentence, _learner_passage(row_id, sf, chunk, sentence)),
+            CARD_ID,
+            [SENSE],
+            forms,
+            LINK,
+        )
+        assert res["state"] == "admitted", (row_id, sf, res)
+
+    # 1. Outside the closed list (school textbook), a sentence after an unpunctuated line stays refused.
+    school_chunk = "362. комп’ю́тер  computer\nУ ме́не тепе́р нови́й комп’ю́тер.\n"
+    school_sent = "У ме́не тепе́р нови́й комп’ю́тер."
+    readers_school = _FakeReaders(
+        rows={("textbooks", 801): _textbook_row(801, school_chunk, grade="3", source_file="3-klas-test")}
+    )
+    res_school = examples.admit(
+        readers_school,
+        _approved_pick(school_sent, _textbook_passage(801, school_chunk, school_sent)),
+        CARD_ID,
+        [SENSE],
+        {"комп'ютер"},
+        LINK,
+    )
+    assert res_school["state"] == "pending_admission"
+    assert res_school["reason"] == "sentence_fragment"
+
+    # 2. A wrapped Ukrainian prose fragment inside a learner book STILL fails as sentence_fragment.
+    frag_chunk = "У суботу підемо в театр і будемо гуляти на\nХрещатику ввечері з друзями.\n"
+    frag_sent = "Хрещатику ввечері з друзями."
+    readers_frag = _FakeReaders(
+        rows={("textbooks", 51937): _textbook_row(51937, frag_chunk, grade="", source_file="ulp-2-00-lesson-notes")}
+    )
+    res_frag = examples.admit(
+        readers_frag,
+        _approved_pick(frag_sent, _learner_passage(51937, "ulp-2-00-lesson-notes", frag_chunk, frag_sent)),
+        CARD_ID,
+        [SENSE],
+        {"друзями"},
+        LINK,
+    )
+    assert res_frag["state"] == "pending_admission"
+    assert res_frag["reason"] == "sentence_fragment"
+
+    # 3. Level check stays unchanged: a B2 word in a learner book line-filling sentence stays refused.
+    b2_chunk = "909. фіоле́товий  purple\nУ не́ї надзвича́йне фіоле́тове воло́сся.\n"
+    b2_sent = "У не́ї надзвича́йне фіоле́тове воло́сся."
+    readers_b2 = _FakeReaders(
+        rows={
+            ("textbooks", 56620): _textbook_row(56620, b2_chunk, grade="", source_file="anna-ohoiko-1000-words-2nd-ed")
+        },
+        vesum={"надзвичайне": [{"lemma": "надзвичайний", "tags": "adj:n:v_naz"}]},
+        puls={"надзвичайний": "B2"},
+    )
+    res_b2 = examples.admit(
+        readers_b2,
+        _approved_pick(b2_sent, _learner_passage(56620, "anna-ohoiko-1000-words-2nd-ed", b2_chunk, b2_sent)),
+        CARD_ID,
+        [SENSE],
+        {"фіолетове"},
+        LINK,
+    )
+    assert res_b2["state"] == "pending_admission"
+    assert res_b2["reason"] == "sentence_not_a1_readable"

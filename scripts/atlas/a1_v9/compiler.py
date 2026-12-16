@@ -143,23 +143,40 @@ def sum20_homonym(
     return matched[0], heads[matched[0]["headword"].lower()]
 
 
+def _ulif_pick_matches(entry: dict[str, Any], pick: dict[str, Any]) -> bool:
+    """Match a recorded ULIF pick against the store entry.
+
+    Requires exact `sense_gloss` when ULIF prints one; accepts an empty ULIF `sense_gloss` only when
+    the recorded pick also has an empty gloss and matches the entry's exact stressed `headword`.
+    """
+    if pick.get("sha256") and entry.get("sha256") != pick["sha256"]:
+        return False
+    if pick.get("headword") and entry["headword"] != pick["headword"]:
+        return False
+    if entry["gloss"]:
+        return bool(entry["gloss"] == pick.get("sense_gloss"))
+    return (
+        (pick.get("sense_gloss") or "") == "" and bool(pick.get("headword")) and entry["headword"] == pick["headword"]
+    )
+
+
 def gloss_homonym(
     candidates: list[dict[str, Any]], decision: dict[str, Any] | None
 ) -> tuple[dict[str, Any] | None, str | None]:
-    """The ULIF homonym named by a recorded sense decision, checked against ULIF's own gloss.
+    """The ULIF homonym named by a recorded sense decision, checked against ULIF's own gloss or headword.
 
-    The decision names the entry and quotes its `sense_gloss`; a decision whose entry is not a
-    candidate or whose gloss does not match the store exactly is refused, never trusted.
+    The decision names the entry and quotes its `sense_gloss` (or, when ULIF has an empty gloss, its
+    exact stressed `headword`); a decision whose entry is not a candidate or does not match the store
+    is refused, never trusted.
     """
     if decision is None:
         return None, None
     entry = next((e for e in candidates if e["id"] == decision["ulif_entry_id"]), None)
     require(entry is not None, f"homonym_decision_entry_not_candidate:{decision['ulif_entry_id']}")
     assert entry is not None
-    require(
-        entry["gloss"] and entry["gloss"] == decision["sense_gloss"], f"homonym_decision_gloss_mismatch:{entry['id']}"
-    )
-    return entry, f"ulif_dictua_entries:{entry['id']} sense_gloss {entry['gloss']} ({decision['decided_by']})"
+    require(_ulif_pick_matches(entry, decision), f"homonym_decision_gloss_mismatch:{entry['id']}")
+    evidence = f"sense_gloss {entry['gloss']}" if entry["gloss"] else f"headword {entry['headword']}"
+    return entry, f"ulif_dictua_entries:{entry['id']} {evidence} ({decision['decided_by']})"
 
 
 def label_facts(label: str) -> dict[str, Any]:
@@ -283,13 +300,15 @@ def decided_ulif_binding(
         require(entry is not None, f"homonym_decision_entry_not_candidate:{pick['ulif_entry_id']}")
         assert entry is not None
         require(entry["label"].startswith(ULIF_POS[teaching]), f"homonym_decision_pos_mismatch:{entry['id']}")
-        require(
-            entry["gloss"] and entry["gloss"] == pick["sense_gloss"], f"homonym_decision_gloss_mismatch:{entry['id']}"
-        )
+        require(_ulif_pick_matches(entry, pick), f"homonym_decision_gloss_mismatch:{entry['id']}")
         chosen.append(entry)
     require(chosen and len({e["headword"] for e in chosen}) == 1, f"homonym_decision_stress_differs:{lemma}")
     return {
-        "decided_by": "; ".join(f"ulif_dictua_entries:{e['id']} sense_gloss {e['gloss']}" for e in chosen)
+        "decided_by": "; ".join(
+            f"ulif_dictua_entries:{e['id']} "
+            + (f"sense_gloss {e['gloss']}" if e["gloss"] else f"headword {e['headword']}")
+            for e in chosen
+        )
         + f" ({decided_by})",
         "state": "bound",
         "ulif_entry_id": chosen[0]["id"],
@@ -752,6 +771,9 @@ def compile_card(
     grammar: dict[str, Any] = {"pos": teaching, "pos_label": POS_LABELS[teaching], "stored_pos": stored}
     entries = clean_entries(readers, lemma, stored)
     aspect = verb_aspect(cite["tags"]) if teaching == "verb" else None
+    from .decisions import two_family_decided
+
+    link_decided = two_family_decided(selection["entry"].get("decided_by"))
     if teaching == "verb":
         aspects = {verb_aspect(citation(readers.entry_forms(e), lemma)["tags"]): e for e in entries}
         biaspectual_ulif = [
@@ -766,12 +788,12 @@ def compile_card(
             grammar["aspect_label"] = "двовидове дієслово"
             own_entries = sorted(entries)
         else:
-            if len(entries) > 1:
+            if len(entries) > 1 and not link_decided:
                 holds.append("held:meaning_form_link_unreviewed")
             grammar["aspect"] = aspect
             grammar["aspect_label"] = "недоконаний вид" if aspect == "imperf" else "доконаний вид"
             own_entries = [entry_id]
-    elif len(entries) > 1:
+    elif len(entries) > 1 and not link_decided:
         holds.append("held:meaning_form_link_unreviewed")
     decision = (homonym_decisions or {}).get(selection["word_id"])
     conflict = None

@@ -23,6 +23,52 @@ DECISIONS_DIR = "registry/atlas/a1-v9/decisions"
 AT_RE = re.compile(r"^([a-zA-Z0-9_]+):(\d+)\s+\[(\d+):(\d+)\]$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 UKRAINIAN_REVIEWERS = {"gpt-6.2-sol": "openai", "gemini-4-neon-high": "google", "claude-opus-5-5": "anthropic"}
+MODEL_FAMILY_PREFIXES = (
+    ("gpt-", "openai"),
+    ("o1-", "openai"),
+    ("o3-", "openai"),
+    ("o4-", "openai"),
+    ("codex", "openai"),
+    ("gemini-", "google"),
+    ("claude-", "anthropic"),
+    ("deepseek-", "deepseek"),
+)
+
+
+def model_family(model: str) -> str:
+    """Resolve model family from a catalog model ID, or '' if unknown."""
+    m = (model or "").strip()
+    if m in UKRAINIAN_REVIEWERS:
+        return UKRAINIAN_REVIEWERS[m]
+    low = m.lower()
+    for prefix, family in MODEL_FAMILY_PREFIXES:
+        if low.startswith(prefix):
+            return family
+    return ""
+
+
+def two_family_decided(raw_deciders: Any) -> bool:
+    """True when `raw_deciders` lists at least two valid actors from two distinct model families."""
+    if not isinstance(raw_deciders, list) or len(raw_deciders) < 2:
+        return False
+    families: set[str] = set()
+    for item in raw_deciders:
+        if isinstance(item, str):
+            parts = item.strip().split(None, 1)
+            if len(parts) < 2 or not parts[0] or not parts[1]:
+                return False
+            fam = model_family(parts[0])
+        elif isinstance(item, dict):
+            actor = _normalize_actor(item)
+            if not (actor["model"] and actor["task"]):
+                return False
+            fam = model_family(actor["model"]) or actor["family"]
+        else:
+            return False
+        if not fam:
+            return False
+        families.add(fam)
+    return len(families) >= 2
 
 
 def parse_at(locator: str) -> tuple[str, int, list[int]] | None:
@@ -363,15 +409,54 @@ def load_decisions(decisions_dir: Path) -> tuple[dict[str, dict[str, Any]], list
         raw = path.read_bytes()
         file_sha = hashlib.sha256(raw).hexdigest()
         doc = json.loads(raw)
-        if doc.get("schema") != SCHEMA or not isinstance(doc.get("cards"), dict):
+        cards = doc.get("cards")
+        bindings = doc.get("bindings")
+        if doc.get("schema") != SCHEMA or (cards is not None and not isinstance(cards, dict)):
+            raise Refusal(f"decision_file_malformed:{path.name}")
+        if cards is None and not isinstance(bindings, dict):
             raise Refusal(f"decision_file_malformed:{path.name}")
         files.append(path.name)
-        for card_id, card_dec in doc["cards"].items():
+        for card_id, card_dec in (cards or {}).items():
             if card_id in loaded:
                 loaded[card_id] = {**loaded[card_id], "_conflict": True}
                 continue
             loaded[card_id] = {**card_dec, "_file_sha256": file_sha, "_source_file": path.name}
     return loaded, files
+
+
+def load_bindings(decisions_dir: Path) -> dict[str, dict[str, Any]]:
+    """Read optional top-level `bindings` maps from `decisions_dir/*.json`."""
+    if not decisions_dir.is_dir():
+        return {}
+    loaded: dict[str, dict[str, Any]] = {}
+    for path in sorted(decisions_dir.glob("*.json")):
+        raw = path.read_bytes()
+        file_sha = hashlib.sha256(raw).hexdigest()
+        doc = json.loads(raw)
+        if doc.get("schema") != SCHEMA:
+            raise Refusal(f"decision_file_malformed:{path.name}")
+        bindings = doc.get("bindings")
+        if bindings is None:
+            continue
+        if not isinstance(bindings, dict):
+            raise Refusal(f"decision_file_malformed:{path.name}")
+        for card_id, item in bindings.items():
+            if not isinstance(item, dict):
+                raise Refusal(f"decision_file_malformed:{path.name}")
+            if card_id in loaded:
+                loaded[card_id] = {**loaded[card_id], "_conflict": True}
+                continue
+            loaded[card_id] = {**item, "_file_sha256": file_sha, "_source_file": path.name}
+    return loaded
+
+
+def validate_binding(binding: dict[str, Any]) -> tuple[bool, str | None]:
+    """Require no duplicate file conflict and two distinct model families in `binding['decided_by']`."""
+    if binding.get("_conflict"):
+        return False, "binding_duplicate_card"
+    if not two_family_decided(binding.get("decided_by")):
+        return False, "binding_review_not_independent"
+    return True, None
 
 
 def _meaning_form_link(identity: dict[str, Any]) -> str:

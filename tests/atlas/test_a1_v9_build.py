@@ -17,10 +17,21 @@ class _FakeReaders:
     """Minimal in-memory reader stand-in for `decide` and `build_course` tests (no store access)."""
 
     def __init__(
-        self, passages: dict[tuple[str, int], dict[str, Any]], forms_by_entry: dict[int, list[dict[str, Any]]]
+        self,
+        passages: dict[tuple[str, int], dict[str, Any]],
+        forms_by_entry: dict[int, list[dict[str, Any]]],
+        *,
+        ulif_by_lemma: dict[str, list[dict[str, Any]]] | None = None,
+        sum20_mirror_by_lemma: dict[str, list[dict[str, Any]]] | None = None,
+        vts_by_lemma: dict[str, list[dict[str, Any]]] | None = None,
+        analyses_by_form: dict[str, list[dict[str, Any]]] | None = None,
     ) -> None:
         self._passages = passages
         self._forms = forms_by_entry
+        self._ulif = ulif_by_lemma or {}
+        self._sum20_mirror = sum20_mirror_by_lemma or {}
+        self._vts = vts_by_lemma or {}
+        self._analyses = analyses_by_form or {}
 
     def pins(self) -> dict[str, str]:
         return {
@@ -35,11 +46,23 @@ class _FakeReaders:
     def entry_forms(self, entry_id: int) -> list[dict[str, Any]]:
         return self._forms.get(entry_id, [])
 
+    def analyses(self, form: str) -> list[dict[str, Any]]:
+        return self._analyses.get(form, [])
+
     def lemma_entries(self, lemma: str, pos: str) -> list[int]:
         return []
 
     def ulif_entries(self, lemma: str) -> list[dict[str, Any]]:
+        return self._ulif.get(lemma, [])
+
+    def sum20_official(self, lemma: str) -> list[dict[str, Any]]:
         return []
+
+    def sum20_mirror(self, lemma: str) -> list[dict[str, Any]]:
+        return self._sum20_mirror.get(lemma, [])
+
+    def vts(self, lemma: str) -> list[dict[str, Any]]:
+        return self._vts.get(lemma, [])
 
 
 def _committed_records() -> list[dict[str, Any]]:
@@ -920,3 +943,628 @@ def test_page_hides_technical_internals_resolves_cross_ref_filters_gov_and_order
     gov_section = html.split("<h3>Керування</h3>", 1)[1].split("</ul>", 1)[0]
     assert "1: чого" in gov_section
     assert "перен" not in gov_section
+
+
+def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignores_stale_store(tmp_path: Path) -> None:
+    """Defect class: `bindings` in decisions/*.json fails to bind `several_dictionary_entries` words,
+    accepts same-family or spoofed-family `decided_by`, omits `homonym_key`, or applies a binding whose
+    store entry or digest no longer matches instead of ignoring it with a waiting reason."""
+    committed = _committed_records()
+    sample = copy.deepcopy(next(r for r in committed if r["publication"]["status"] == "ready"))
+
+    words_path = tmp_path / "words.json"
+    words_doc = {
+        "schema": "a1-v9-words.v1",
+        "rows": [
+            {
+                "card_id": "wc_bindgood0001",
+                "word": "хочеш",
+                "pos": None,
+                "entry": None,
+                "kind": "word",
+                "lesson": 26,
+                "word_id": None,
+                "reason": "several_dictionary_entries",
+            },
+            {
+                "card_id": "wc_bindpart0002",
+                "word": "замок",
+                "pos": None,
+                "entry": None,
+                "kind": "word",
+                "lesson": 3,
+                "word_id": None,
+                "reason": "several_dictionary_entries",
+            },
+            {
+                "card_id": "wc_bindsame0003",
+                "word": "кіно",
+                "pos": None,
+                "entry": None,
+                "kind": "word",
+                "lesson": 36,
+                "word_id": None,
+                "reason": "several_dictionary_entries",
+            },
+            {
+                "card_id": "wc_bindbadp0004",
+                "word": "коса",
+                "pos": None,
+                "entry": None,
+                "kind": "word",
+                "lesson": 4,
+                "word_id": None,
+                "reason": "several_dictionary_entries",
+            },
+            {
+                "card_id": "wc_bindnove0005",
+                "word": "лис",
+                "pos": None,
+                "entry": None,
+                "kind": "word",
+                "lesson": 5,
+                "word_id": None,
+                "reason": "several_dictionary_entries",
+            },
+            {
+                "card_id": "wc_bindstul0006",
+                "word": "тінь",
+                "pos": "noun",
+                "entry": 555001,
+                "kind": "word",
+                "lesson": 6,
+                "word_id": None,
+                "reason": None,
+            },
+            {
+                "card_id": "wc_bindstdi0007",
+                "word": "стіл",
+                "pos": None,
+                "entry": None,
+                "kind": "word",
+                "lesson": 7,
+                "word_id": None,
+                "reason": "several_dictionary_entries",
+            },
+        ],
+    }
+    words_path.write_text(json.dumps(words_doc, ensure_ascii=False))
+
+    zamok_article = "ЗА́МОК¹, мку, ч. 1. Укріплена будівля. ЗАМО́К², мка́, ч. 1. Пристрій для замикання."
+    zamok_sha = sources.text_sha256(zamok_article)
+    stil_article = "СТІЛ¹, стола́, ч. 1. Меблі. СТІЛ², сто́лу, ч. 1. Престол."
+
+    decisions_dir = tmp_path / "decisions"
+    decisions_dir.mkdir()
+    (decisions_dir / "bindings.json").write_text(
+        json.dumps(
+            {
+                "schema": "a1-v9-decisions.v1",
+                "bindings": {
+                    "wc_bindgood0001": {
+                        "entry": 414329,
+                        "ulif": [{"ulif_entry_id": 244000, "sense_gloss": "", "headword": "хоті́ти"}],
+                        "partition": None,
+                        "decided_by": ["gemini-4-neon-high task-1", "gpt-6.2-sol task-2"],
+                    },
+                    "wc_bindpart0002": {
+                        "entry": 128972,
+                        "ulif": [{"ulif_entry_id": 76792, "sense_gloss": "", "headword": "за́мок", "sha256": "u" * 64}],
+                        "partition": "ЗА́МОК¹",
+                        "dictionary_sha256": zamok_sha,
+                        "decided_by": ["claude-opus-5-5 task-1", "gpt-6.2-sol task-2"],
+                    },
+                    "wc_bindsame0003": {
+                        "entry": 165000,
+                        "ulif": [],
+                        "partition": None,
+                        "decided_by": [
+                            {"model": "gpt-6.2-sol", "family": "google", "task": "spoof-1"},
+                            {"model": "gpt-6.3-astra", "family": "openai", "task": "task-2"},
+                        ],
+                    },
+                    "wc_bindbadp0004": {
+                        "entry": 176043,
+                        "ulif": [],
+                        "partition": "IX",
+                        "decided_by": ["claude-opus-5-5 task-1", "gpt-6.2-sol task-2"],
+                    },
+                    "wc_bindnove0005": {
+                        "entry": 999999,
+                        "ulif": [],
+                        "partition": None,
+                        "decided_by": ["claude-opus-5-5 task-1", "gpt-6.2-sol task-2"],
+                    },
+                    "wc_bindstul0006": {
+                        "entry": 555001,
+                        "ulif": [{"ulif_entry_id": 88801, "sense_gloss": "", "headword": "тінь", "sha256": "0" * 64}],
+                        "partition": None,
+                        "decided_by": ["claude-opus-5-5 task-1", "gpt-6.2-sol task-2"],
+                    },
+                    "wc_bindstdi0007": {
+                        "entry": 179748,
+                        "ulif": [],
+                        "partition": "СТІЛ¹",
+                        "dictionary_sha256": "f" * 64,
+                        "decided_by": ["claude-opus-5-5 task-1", "gpt-6.2-sol task-2"],
+                    },
+                },
+            },
+            ensure_ascii=False,
+        )
+    )
+
+    seen_calls: dict[str, tuple[dict[str, Any], Any, Any]] = {}
+
+    def fake_compile(
+        selection: dict[str, Any], _r: Any, _a: Any, _ids: Any, h_dec: Any, hom: Any, _adm: Any
+    ) -> dict[str, Any]:
+        seen_calls[selection["card_id"]] = (selection, h_dec, hom)
+        rec = copy.deepcopy(sample)
+        rec["card_id"] = selection["card_id"]
+        rec["headword"] = selection["text"]
+        rec["identity"]["vesum_entry_ids"] = [selection["entry"]["entry_id"]]
+        return rec
+
+    readers = _FakeReaders(
+        passages={},
+        forms_by_entry={
+            414329: [
+                {"form": "хотіти", "lemma": "хотіти", "tags": "verb:imperf:inf"},
+                {"form": "хочеш", "lemma": "хотіти", "tags": "verb:imperf:pres:s:2"},
+            ],
+            128972: [{"form": "замок", "lemma": "замок", "tags": "noun:inanim:m:v_naz"}],
+            176043: [{"form": "коса", "lemma": "коса", "tags": "noun:inanim:f:v_naz"}],
+            555001: [{"form": "тінь", "lemma": "тінь", "tags": "noun:inanim:f:v_naz"}],
+            179748: [{"form": "стіл", "lemma": "стіл", "tags": "noun:inanim:m:v_naz"}],
+        },
+        ulif_by_lemma={
+            "хотіти": [
+                {
+                    "id": 244000,
+                    "headword": "хоті́ти",
+                    "label": "дієслово недоконаного виду",
+                    "status": "ok",
+                    "sha256": "x" * 64,
+                    "gloss": "",
+                }
+            ],
+            "замок": [
+                {
+                    "id": 76792,
+                    "headword": "за́мок",
+                    "label": "іменник чоловічого роду",
+                    "status": "ok",
+                    "sha256": "u" * 64,
+                    "gloss": "",
+                }
+            ],
+            "тінь": [
+                {
+                    "id": 88801,
+                    "headword": "тінь",
+                    "label": "іменник жіночого роду",
+                    "status": "ok",
+                    "sha256": "1" * 64,
+                    "gloss": "",
+                }
+            ],
+        },
+        sum20_mirror_by_lemma={
+            "замок": [
+                {
+                    "table": "sum20_mirror_articles",
+                    "id": 10,
+                    "headword": "ЗАМОК",
+                    "article_text": zamok_article,
+                    "sha256": zamok_sha,
+                }
+            ],
+            "стіл": [
+                {
+                    "table": "sum20_mirror_articles",
+                    "id": 11,
+                    "headword": "СТІЛ",
+                    "article_text": stil_article,
+                    "sha256": sources.text_sha256(stil_article),
+                }
+            ],
+        },
+    )
+    out_dir = tmp_path / "out_bindings"
+    summary = build.build_course(
+        tmp_path,
+        readers,
+        out_dir,
+        words_path=words_path,
+        decisions_dir=decisions_dir,
+        compile_fn=fake_compile,
+    )
+    assert summary["decisions"]["bindings"] == 7
+    assert set(seen_calls) == {"wc_bindgood0001", "wc_bindpart0002", "wc_bindstul0006"}
+
+    sel1, h_dec1, hom1 = seen_calls["wc_bindgood0001"]
+    assert sel1["text"] == "хотіти"
+    assert sel1["entry"]["entry_id"] == 414329
+    assert isinstance(sel1["entry"]["decided_by"], list)
+    assert h_dec1["wc_bindgood0001"]["ulif_entry_id"] == 244000
+    assert hom1 is None
+
+    sel2, h_dec2, hom2 = seen_calls["wc_bindpart0002"]
+    assert sel2["entry"]["entry_id"] == 128972
+    assert h_dec2 is None
+    assert hom2 is not None
+    assert hom2["homonym_key"] == "1"
+    assert hom2["dictionary"]["partition"] == "ЗА́МОК¹"
+
+    # Stale ULIF digest on a row that already had a VESUM entry: binding ignored, card waits with reason.
+    sel6, h_dec6, hom6 = seen_calls["wc_bindstul0006"]
+    assert "decided_by" not in sel6["entry"]
+    assert h_dec6 is None and hom6 is None
+
+    waiting_out = {
+        row["card_id"]: row
+        for row in (json.loads(line) for line in (out_dir / "waiting.jsonl").read_text().split("\n") if line)
+    }
+    assert "binding_review_not_independent" in waiting_out["wc_bindsame0003"]["reasons"]
+    assert any("binding_partition_missing:IX" in r for r in waiting_out["wc_bindbadp0004"]["reasons"])
+    assert "binding_vesum_entry_missing" in waiting_out["wc_bindnove0005"]["reasons"]
+    assert "binding_ulif_digest_mismatch" in waiting_out["wc_bindstul0006"]["reasons"]
+    assert "binding_dictionary_digest_mismatch" in waiting_out["wc_bindstdi0007"]["reasons"]
+
+
+def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_vesum_entries(tmp_path: Path) -> None:
+    """Defect class: inflected forms stay separate cards instead of `form_of`, missing headwords are not
+    added with the earliest form's lesson, multi-headword forms or own-entry words are wrongly linked,
+    or entryless words with one clean VESUM entry (with or without POS correction) stay unresolved."""
+    (tmp_path / "registry/atlas/a1").mkdir(parents=True)
+    (tmp_path / "registry/atlas/a1-v9").mkdir(parents=True)
+    (tmp_path / "registry/atlas/identity").mkdir(parents=True)
+    (tmp_path / "curriculum/l2-uk-en/evidence/a1").mkdir(parents=True)
+    (tmp_path / "plans").mkdir(parents=True)
+
+    curriculum = {"levels": {"a1-v1": {"modules": [f"mod-{i}" for i in range(1, 56)]}}}
+    (tmp_path / "curriculum/l2-uk-en/curriculum.yaml").write_text(yaml.safe_dump(curriculum))
+    plan = (
+        "## Sections and lessons\n"
+        "| # | Lesson | Goal | Exchange | old | OHO |\n"
+        "|---|---|---|---|---|---|\n"
+        "| 1 | L1 | g | e | 1 | 01 |\n"
+        "| 4 | L4 | g | e | 4 | 04 |\n"
+        "| 7 | L7 | g | e | 7 | 07 |\n"
+        "| 9 | L9 | g | e | 9 | 09 |\n"
+        "## Open items\n"
+    )
+    (tmp_path / "plans/a1-plan-v4.md").write_text(plan)
+    (tmp_path / "curriculum/l2-uk-en/evidence/a1/_words.yaml").write_text(yaml.safe_dump({"level": "a1", "words": []}))
+    (tmp_path / "registry/atlas/a1/selection.json").write_text(json.dumps({"records": []}))
+
+    inventory = {
+        "normalization": {"context_pos": {"noun": "noun", "adj": "adj", "numr": "numr", "verb": "verb"}},
+        "rows": [
+            # Existing headword `мій` + inflected form `моя`
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/mod-1/vocabulary.yaml#/0",
+                "key": "мій",
+                "mapping": {
+                    "kind": "lemma",
+                    "resolution": "resolved",
+                    "entry_id": 202885,
+                    "pos": "adj",
+                    "lemma": "мій",
+                    "candidates": [202885],
+                },
+                "source": {"word": "мій", "pos": "adj"},
+            },
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/mod-4/vocabulary.yaml#/0",
+                "key": "моя",
+                "mapping": {
+                    "kind": "lemma",
+                    "resolution": "resolved",
+                    "entry_id": 202885,
+                    "pos": "adj",
+                    "lemma": "мій",
+                    "candidates": [202885],
+                },
+                "source": {"word": "моя", "pos": "adj"},
+            },
+            # Inflected forms `пальці` (lesson 4) and `пальця` (lesson 7) whose headword `палець` is NOT in inventory -> must add `палець` at lesson 4!
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/mod-4/vocabulary.yaml#/1",
+                "key": "пальці",
+                "mapping": {
+                    "kind": "lemma",
+                    "resolution": "resolved",
+                    "entry_id": 260373,
+                    "pos": "noun",
+                    "lemma": "палець",
+                    "candidates": [260373],
+                },
+                "source": {"word": "пальці", "pos": "noun"},
+            },
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/mod-7/vocabulary.yaml#/1",
+                "key": "пальця",
+                "mapping": {
+                    "kind": "lemma",
+                    "resolution": "resolved",
+                    "entry_id": 260373,
+                    "pos": "noun",
+                    "lemma": "палець",
+                    "candidates": [260373],
+                },
+                "source": {"word": "пальця", "pos": "noun"},
+            },
+            # Plural treated as own headword in VESUM (`батьки` own entry 18171 + `батько` 18184) -> must NOT link to `батько`
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/mod-4/vocabulary.yaml#/2",
+                "key": "батьки",
+                "mapping": {
+                    "kind": "ambiguous",
+                    "resolution": "ambiguous",
+                    "entry_id": None,
+                    "pos": None,
+                    "lemma": None,
+                    "candidates": [18171, 18184],
+                },
+                "source": {"word": "батьки", "pos": "noun"},
+            },
+            # Form with several headwords in VESUM (`друзі`: `друг` vs `друза`) -> stays unlinked with `form_several_headwords`
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/mod-7/vocabulary.yaml#/2",
+                "key": "друзі",
+                "mapping": {
+                    "kind": "ambiguous",
+                    "resolution": "ambiguous",
+                    "entry_id": None,
+                    "pos": None,
+                    "lemma": None,
+                    "candidates": [105869, 105967],
+                },
+                "source": {"word": "друзі", "pos": "noun"},
+            },
+            # Item 3 cases: `наголос` (1 clean noun + 1 arch adv), `нуль` (wrong pos numr -> noun), `канадієць` (:alt only), `омонім` (2 clean own entries)
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/mod-1/vocabulary.yaml#/3",
+                "key": "наголос",
+                "mapping": {
+                    "kind": "unresolved",
+                    "resolution": "unresolved",
+                    "entry_id": None,
+                    "pos": None,
+                    "lemma": None,
+                    "candidates": [211829],
+                },
+                "source": {"word": "наголос", "pos": "noun"},
+            },
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/mod-7/vocabulary.yaml#/3",
+                "key": "нуль",
+                "mapping": {
+                    "kind": "unresolved",
+                    "resolution": "unresolved",
+                    "entry_id": None,
+                    "pos": None,
+                    "lemma": None,
+                    "candidates": [],
+                },
+                "source": {"word": "нуль", "pos": "numr"},
+            },
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/mod-9/vocabulary.yaml#/3",
+                "key": "канадієць",
+                "mapping": {
+                    "kind": "unresolved",
+                    "resolution": "unresolved",
+                    "entry_id": None,
+                    "pos": None,
+                    "lemma": None,
+                    "candidates": [159692],
+                },
+                "source": {"word": "канадієць", "pos": "noun"},
+            },
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/mod-9/vocabulary.yaml#/4",
+                "key": "омонім",
+                "mapping": {
+                    "kind": "unresolved",
+                    "resolution": "unresolved",
+                    "entry_id": None,
+                    "pos": None,
+                    "lemma": None,
+                    "candidates": [],
+                },
+                "source": {"word": "омонім", "pos": "noun"},
+            },
+        ],
+    }
+    (tmp_path / "registry/atlas/a1-v1-inventory.json").write_text(json.dumps(inventory, ensure_ascii=False))
+
+    readers = _FakeReaders(
+        passages={},
+        forms_by_entry={
+            202885: [{"form": "мій", "lemma": "мій", "pos": "adj", "tags": "adj:m:v_naz:pron:pos"}],
+            260373: [{"form": "палець", "lemma": "палець", "pos": "noun", "tags": "noun:inanim:m:v_naz"}],
+            211829: [{"form": "наголос", "lemma": "наголос", "pos": "noun", "tags": "noun:inanim:m:v_naz"}],
+            241640: [{"form": "нуль", "lemma": "нуль", "pos": "noun", "tags": "noun:inanim:m:v_naz"}],
+        },
+        analyses_by_form={
+            "моя": [{"entry_id": 202885, "form": "моя", "lemma": "мій", "pos": "adj", "tags": "adj:f:v_naz:pron:pos"}],
+            "пальці": [
+                {"entry_id": 260373, "form": "пальці", "lemma": "палець", "pos": "noun", "tags": "noun:inanim:p:v_naz"}
+            ],
+            "пальця": [
+                {"entry_id": 260373, "form": "пальця", "lemma": "палець", "pos": "noun", "tags": "noun:inanim:m:v_rod"}
+            ],
+            "батьки": [
+                {"entry_id": 18171, "form": "батьки", "lemma": "батьки", "pos": "noun", "tags": "noun:anim:p:v_naz:ns"},
+                {"entry_id": 18184, "form": "батьки", "lemma": "батько", "pos": "noun", "tags": "noun:anim:p:v_naz"},
+            ],
+            "друзі": [
+                {"entry_id": 105869, "form": "друзі", "lemma": "друг", "pos": "noun", "tags": "noun:anim:p:v_naz"},
+                {"entry_id": 105967, "form": "друзі", "lemma": "друза", "pos": "noun", "tags": "noun:inanim:f:v_dav"},
+            ],
+            "наголос": [
+                {"entry_id": 211828, "form": "наголос", "lemma": "наголос", "pos": "adv", "tags": "adv:arch"},
+                {
+                    "entry_id": 211829,
+                    "form": "наголос",
+                    "lemma": "наголос",
+                    "pos": "noun",
+                    "tags": "noun:inanim:m:v_naz",
+                },
+            ],
+            "нуль": [
+                {"entry_id": 241640, "form": "нуль", "lemma": "нуль", "pos": "noun", "tags": "noun:inanim:m:v_naz"}
+            ],
+            "канадієць": [
+                {
+                    "entry_id": 159692,
+                    "form": "канадієць",
+                    "lemma": "канадієць",
+                    "pos": "noun",
+                    "tags": "noun:anim:m:v_naz:alt",
+                }
+            ],
+            "омонім": [
+                {
+                    "entry_id": 700001,
+                    "form": "омонім",
+                    "lemma": "омонім",
+                    "pos": "noun",
+                    "tags": "noun:inanim:m:v_naz:xp1",
+                },
+                {
+                    "entry_id": 700002,
+                    "form": "омонім",
+                    "lemma": "омонім",
+                    "pos": "noun",
+                    "tags": "noun:inanim:m:v_naz:xp2",
+                },
+            ],
+        },
+    )
+
+    doc = words.write_word_list(tmp_path, readers=readers)
+    by_word = {row["word"]: row for row in doc["rows"]}
+
+    assert by_word["моя"]["form_of"] == by_word["мій"]["card_id"]
+    assert "палець" in by_word
+    assert by_word["палець"]["lesson"] == 4
+    assert by_word["палець"]["entry"] == 260373
+    assert "form_of" not in by_word["палець"]
+    assert by_word["пальці"]["form_of"] == by_word["палець"]["card_id"]
+    assert by_word["пальця"]["form_of"] == by_word["палець"]["card_id"]
+
+    assert "form_of" not in by_word["батьки"]
+    assert by_word["батьки"]["reason"] == "several_dictionary_entries"
+    assert "form_of" not in by_word["друзі"]
+    assert by_word["друзі"]["reason"] == "form_several_headwords"
+
+    assert by_word["наголос"]["entry"] == 211829 and by_word["наголос"]["pos"] == "noun"
+    assert by_word["нуль"]["entry"] == 241640 and by_word["нуль"]["pos"] == "noun"
+    assert by_word["канадієць"]["entry"] is None and by_word["канадієць"]["reason"] == "vesum_nonstandard_only"
+    assert by_word["омонім"]["entry"] is None and by_word["омонім"]["reason"] == "several_dictionary_entries"
+    assert doc["counts"]["linked_forms"] == 3
+    assert doc["counts"]["headwords"] == doc["counts"]["total"] - 3
+
+    # Offline check without readers stays byte-identical.
+    doc_check = words.write_word_list(tmp_path, check=True)
+    assert doc_check == doc
+
+
+def test_build_and_page_route_linked_forms_to_headword_and_count_them_separately(tmp_path: Path) -> None:
+    """Defect class: `build_course` compiles `form_of` rows as separate cards, top summary mixes linked
+    forms into headword counts, or searching/linking a form (`моя`) fails to land on its headword (`мій`)."""
+    committed = _committed_records()
+    sample = copy.deepcopy(next(r for r in committed if r["publication"]["status"] == "ready"))
+
+    words_path = tmp_path / "words.json"
+    words_doc = {
+        "schema": "a1-v9-words.v1",
+        "rows": [
+            {
+                "card_id": "wc_c2wqq0y4tdf3",
+                "word": "мій",
+                "pos": "adj",
+                "entry": 202885,
+                "kind": "word",
+                "lesson": 2,
+                "word_id": "W-001",
+                "reason": None,
+            },
+            {
+                "card_id": "wc_formmoya0001",
+                "word": "моя",
+                "pos": "adj",
+                "entry": 202885,
+                "kind": "word",
+                "lesson": 3,
+                "word_id": None,
+                "reason": None,
+                "form_of": "wc_c2wqq0y4tdf3",
+            },
+            {
+                "card_id": "wc_formmoye0002",
+                "word": "моє",
+                "pos": "adj",
+                "entry": 202885,
+                "kind": "word",
+                "lesson": 3,
+                "word_id": None,
+                "reason": None,
+                "form_of": "wc_c2wqq0y4tdf3",
+            },
+        ],
+    }
+    words_path.write_text(json.dumps(words_doc, ensure_ascii=False))
+
+    compiled_ids: list[str] = []
+
+    def fake_compile(selection: dict[str, Any], *_args: Any) -> dict[str, Any]:
+        compiled_ids.append(selection["card_id"])
+        rec = copy.deepcopy(sample)
+        rec["card_id"] = selection["card_id"]
+        rec["headword"] = selection["text"]
+        rec["identity"]["vesum_entry_ids"] = [selection["entry"]["entry_id"]]
+        return rec
+
+    readers = _FakeReaders(
+        passages={},
+        forms_by_entry={202885: [{"form": "мій", "lemma": "мій", "tags": "adj:m:v_naz:pron:pos"}]},
+    )
+    out_dir = tmp_path / "out_forms"
+    summary = build.build_course(
+        tmp_path,
+        readers,
+        out_dir,
+        words_path=words_path,
+        compile_fn=fake_compile,
+    )
+    assert compiled_ids == ["wc_c2wqq0y4tdf3"]
+    assert summary["total"] == 1
+    assert summary["compiled"] == 1
+    assert summary["linked_forms"] == 2
+
+    html = (out_dir / "index.html").read_text()
+    assert "Готових карток: 0 із 1 · очікують: 1 · пов&#x27;язаних форм: 2." in html
+    assert html.count("<article class='wc-entry") == 1
+    assert "id='wc_formmoya0001'" in html
+    assert "id='wc_formmoye0002'" in html
+    assert "data-forms='мій|моя|моє'" in html
+    assert "моя, моє" in html
+    assert "followHash" in html
+
+    # Filtering by `--word моя` pulls in headword `мій` and keeps the linked forms attached.
+    out_by_form = tmp_path / "out_by_form"
+    sub = build.build_course(
+        tmp_path,
+        readers,
+        out_by_form,
+        words=["моя"],
+        words_path=words_path,
+        compile_fn=fake_compile,
+    )
+    assert sub["total"] == 1
+    assert sub["linked_forms"] == 2

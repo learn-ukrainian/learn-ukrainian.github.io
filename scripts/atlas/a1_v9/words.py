@@ -13,14 +13,17 @@ import hashlib
 import json
 import re
 import secrets
+import subprocess
 import unicodedata
 from collections import defaultdict
+from contextlib import ExitStack
 from pathlib import Path
 from typing import Any
 
 import yaml
 
-from .sources import ACUTE, Refusal, require
+from .paradigm import is_clean
+from .sources import ACUTE, Refusal, SourceReaders, require
 
 ROOT = Path(__file__).resolve().parents[3]
 WORDS_FILE = "registry/atlas/a1-v9/words.json"
@@ -53,8 +56,16 @@ def _clean_display(text: str) -> str:
     return " ".join(cleaned.strip().split())
 
 
-def _file_sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def _read_repo_bytes(root: Path, rel: str) -> bytes:
+    path = root / rel
+    if path.exists():
+        return path.read_bytes()
+    if (root / ".git").exists():
+        try:
+            return subprocess.check_output(["git", "-C", str(root), "show", f"HEAD:{rel}"], stderr=subprocess.DEVNULL)
+        except subprocess.CalledProcessError as exc:
+            raise FileNotFoundError(str(path)) from exc
+    raise FileNotFoundError(str(path))
 
 
 def parse_plan_lessons(plan_text: str) -> tuple[dict[int, list[int]], dict[str, int]]:
@@ -295,21 +306,178 @@ def _row_lesson(
     return (min(lessons) if lessons else None), old_mods
 
 
+def _resolve_vesum_unresolved(row: dict[str, Any], readers: Any) -> None:
+    """Resolve an entryless `word` row using VESUM clean entries, correcting POS when needed."""
+    key = normalize_key(row["word"])
+    analyses = readers.analyses(key)
+    own = sorted(
+        {
+            (int(a["entry_id"]), str(a["pos"]))
+            for a in analyses
+            if normalize_key(a["lemma"]) == key and is_clean(a["tags"])
+        }
+    )
+    if own:
+        if row.get("pos"):
+            same_pos = [item for item in own if item[1] == row["pos"]]
+            if len(same_pos) == 1:
+                row["entry"], row["pos"] = same_pos[0]
+                return
+            if len(same_pos) > 1:
+                row["pos"] = None
+                row["reason"] = "several_dictionary_entries"
+                return
+        if len(own) == 1:
+            row["entry"], row["pos"] = own[0]
+            return
+        row["pos"] = None
+        row["reason"] = "several_dictionary_entries"
+        return
+
+    clean_forms = sorted(
+        {(int(a["entry_id"]), str(a["lemma"]), str(a["pos"])) for a in analyses if is_clean(a["tags"])}
+    )
+    if len(clean_forms) == 1:
+        eid, lemma, pos = clean_forms[0]
+        row["entry"] = eid
+        row["pos"] = pos
+        row["_lemma"] = lemma
+        return
+    distinct_lemmas = {normalize_key(lem) for _, lem, _ in clean_forms}
+    if len(distinct_lemmas) > 1:
+        row["pos"] = None
+        row["reason"] = "form_several_headwords"
+        return
+    if len(clean_forms) > 1:
+        row["pos"] = None
+        row["reason"] = "several_dictionary_entries"
+        return
+    if analyses:
+        row["reason"] = "vesum_nonstandard_only"
+
+
+def _apply_form_and_vesum_rules(
+    draft_rows: list[dict[str, Any]],
+    *,
+    readers: Any = None,
+    existing_words: dict[str, Any] | None = None,
+) -> dict[int, tuple[str, str, int, str | None, str]]:
+    """Apply VESUM entry resolution (item 3) and identify inflected form rows (item 2).
+
+    Returns a mapping `row_index -> (lemma_key, lemma_display, entry_id, pos, kind)` for rows
+    that must receive `form_of` pointing to their headword's card ID.
+    """
+    prior_by_key: dict[str, dict[str, Any]] = {}
+    prior_by_cid: dict[str, dict[str, Any]] = {}
+    if existing_words:
+        for prow in existing_words.get("rows") or []:
+            if prow.get("card_id"):
+                prior_by_cid[str(prow["card_id"])] = prow
+            prior_by_key.setdefault(normalize_key(prow["word"]), prow)
+
+    # Step 1: Resolve entryless words via VESUM (or preserve prior VESUM resolutions when offline).
+    for row in draft_rows:
+        if row["kind"] != "word" or row["entry"] is not None:
+            continue
+        key = normalize_key(row["word"])
+        if readers is not None:
+            if row["reason"] is None:
+                _resolve_vesum_unresolved(row, readers)
+            elif row["reason"] == "several_dictionary_entries":
+                analyses = readers.analyses(key)
+                has_own = any(normalize_key(a["lemma"]) == key and is_clean(a["tags"]) for a in analyses)
+                clean_lemmas = {normalize_key(a["lemma"]) for a in analyses if is_clean(a["tags"])}
+                if not has_own and len(clean_lemmas) >= 2:
+                    row["reason"] = "form_several_headwords"
+        elif existing_words:
+            prow = prior_by_key.get(key)
+            if prow is None:
+                continue
+            if row["reason"] is None:
+                if prow.get("entry") is not None:
+                    row["entry"] = int(prow["entry"])
+                    row["pos"] = prow.get("pos")
+                    row["reason"] = prow.get("reason")
+                    if prow.get("form_of") and str(prow["form_of"]) in prior_by_cid:
+                        row["_lemma"] = prior_by_cid[str(prow["form_of"])]["word"]
+                elif prow.get("reason"):
+                    row["reason"] = prow.get("reason")
+                    if prow.get("pos") is None:
+                        row["pos"] = None
+            elif row["reason"] == "several_dictionary_entries" and prow.get("reason") == "form_several_headwords":
+                row["reason"] = "form_several_headwords"
+
+    # Step 2: Identify inflected form rows (`word` != lemma of its VESUM entry).
+    form_targets: dict[int, tuple[str, str, int, str | None, str]] = {}
+    for idx, row in enumerate(draft_rows):
+        if row["entry"] is None or row["word_id"] is not None:
+            continue
+        key = normalize_key(row["word"])
+        entry_id = int(row["entry"])
+        lemma_raw: str | None = row.get("_lemma")
+        if readers is not None:
+            e_forms = readers.entry_forms(entry_id)
+            if e_forms and e_forms[0].get("lemma"):
+                lemma_raw = str(e_forms[0]["lemma"])
+        if not lemma_raw:
+            continue
+        lemma_key = normalize_key(lemma_raw)
+        if lemma_key == key:
+            continue
+
+        if readers is not None and row["kind"] != "name":
+            analyses = readers.analyses(key)
+            pos_filter = row.get("pos")
+            own_clean = sorted(
+                {
+                    (int(a["entry_id"]), str(a["pos"]))
+                    for a in analyses
+                    if normalize_key(a["lemma"]) == key
+                    and is_clean(a["tags"])
+                    and (not pos_filter or a["pos"] == pos_filter)
+                }
+            )
+            if own_clean:
+                if len(own_clean) == 1:
+                    row["entry"], row["pos"] = own_clean[0]
+                else:
+                    row["entry"] = None
+                    row["pos"] = None
+                    row["reason"] = "several_dictionary_entries"
+                continue
+            matching_lemmas = {
+                normalize_key(a["lemma"])
+                for a in analyses
+                if is_clean(a["tags"]) and (not pos_filter or a["pos"] == pos_filter)
+            }
+            if len(matching_lemmas) > 1:
+                row["entry"] = None
+                row["pos"] = None
+                row["reason"] = "form_several_headwords"
+                continue
+
+        lemma_display = _clean_display(lemma_raw) if row["kind"] == "name" else lemma_key
+        form_targets[idx] = (lemma_key, lemma_display, entry_id, row.get("pos"), row["kind"])
+
+    return form_targets
+
+
 def build_word_list(
     root: Path = ROOT,
     *,
     existing_words: dict[str, Any] | None = None,
+    readers: Any = None,
 ) -> dict[str, Any]:
-    """Build the canonical A1 plan 4.1 word list document from files in Git."""
-    inv_path = root / INVENTORY
-    store_path = root / WORD_STORE
-    plan_path = root / PLAN
-    cur_path = root / CURRICULUM
+    """Build the canonical A1 plan 4.1 word list document from Git inputs and (when available) VESUM."""
+    inv_bytes = _read_repo_bytes(root, INVENTORY)
+    store_bytes = _read_repo_bytes(root, WORD_STORE)
+    plan_bytes = _read_repo_bytes(root, PLAN)
+    cur_bytes = _read_repo_bytes(root, CURRICULUM)
 
-    inventory = json.loads(inv_path.read_text())
-    word_store = yaml.safe_load(store_path.read_text())
-    plan_text = plan_path.read_text()
-    curriculum = yaml.safe_load(cur_path.read_text())
+    inventory = json.loads(inv_bytes.decode("utf-8"))
+    word_store = yaml.safe_load(store_bytes.decode("utf-8"))
+    plan_text = plan_bytes.decode("utf-8")
+    curriculum = yaml.safe_load(cur_bytes.decode("utf-8"))
 
     a1_v1_modules = curriculum["levels"]["a1-v1"]["modules"]
     mod_num = {slug: idx + 1 for idx, slug in enumerate(a1_v1_modules)}
@@ -422,6 +590,14 @@ def build_word_list(
         pos = _inventory_pos(inv_rows, context_pos) if reason != "several_dictionary_entries" else None
         word = _inventory_display(key, inv_rows, kind)
         word_id = store_rows[0]["id"] if store_rows else None
+        resolved_lemmas = sorted(
+            {
+                _clean_display(str(r["mapping"]["lemma"]))
+                for r in inv_rows
+                if r["mapping"].get("lemma") and r["mapping"].get("entry_id") == entry_id
+            }
+        )
+        inv_lemma = resolved_lemmas[0] if len(resolved_lemmas) == 1 else None
 
         draft_rows.append(
             {
@@ -432,10 +608,56 @@ def build_word_list(
                 "lesson": lesson,
                 "word_id": word_id,
                 "reason": reason,
+                "_lemma": inv_lemma,
             }
         )
 
-    # Assign card IDs: keep every existing ID, reuse prior minted IDs, mint fresh opaque IDs for the rest.
+    form_targets = _apply_form_and_vesum_rules(draft_rows, readers=readers, existing_words=existing_words)
+
+    # Index existing non-form headword rows and add missing headword rows for linked forms.
+    form_indices = set(form_targets)
+    head_by_key_entry: dict[tuple[str, int], dict[str, Any]] = {}
+    head_by_key_kind_unassigned: dict[tuple[str, str], dict[str, Any]] = {}
+    for idx, row in enumerate(draft_rows):
+        if idx in form_indices:
+            continue
+        k = normalize_key(row["word"])
+        if row["entry"] is not None:
+            head_by_key_entry.setdefault((k, int(row["entry"])), row)
+        else:
+            head_by_key_kind_unassigned.setdefault((k, row["kind"]), row)
+
+    missing_heads: dict[tuple[str, int], dict[str, Any]] = {}
+    form_row_to_head: dict[int, dict[str, Any]] = {}
+    for idx, (lemma_key, lemma_display, entry_id, pos, kind) in form_targets.items():
+        form_row = draft_rows[idx]
+        target = head_by_key_entry.get((lemma_key, entry_id))
+        if target is None:
+            target = head_by_key_kind_unassigned.get((lemma_key, kind))
+        if target is None:
+            target = missing_heads.get((lemma_key, entry_id))
+            if target is None:
+                target = {
+                    "word": lemma_display,
+                    "pos": pos,
+                    "entry": entry_id,
+                    "kind": kind,
+                    "lesson": form_row.get("lesson"),
+                    "word_id": None,
+                    "reason": None,
+                }
+                missing_heads[(lemma_key, entry_id)] = target
+            else:
+                cur_l = target.get("lesson")
+                new_l = form_row.get("lesson")
+                if new_l is not None and (cur_l is None or new_l < cur_l):
+                    target["lesson"] = new_l
+        form_row_to_head[idx] = target
+
+    for added in missing_heads.values():
+        draft_rows.append(added)
+
+    # Assign card IDs: headword rows first so they always claim existing IDs before form rows.
     used_ids: set[str] = set()
     reserved_ids: set[str] = set(id_tables["reserved"])
     existing_count = 0
@@ -448,7 +670,10 @@ def build_word_list(
             return candidate
         return None
 
-    for row in draft_rows:
+    ordered_for_ids = [r for i, r in enumerate(draft_rows) if i not in form_indices] + [
+        draft_rows[i] for i in sorted(form_indices)
+    ]
+    for row in ordered_for_ids:
         key = normalize_key(row["word"])
         cid: str | None = None
         if row["word_id"]:
@@ -469,6 +694,12 @@ def build_word_list(
             minted_count += 1
         row["card_id"] = cid
 
+    for idx, target in form_row_to_head.items():
+        draft_rows[idx]["form_of"] = target["card_id"]
+
+    for row in draft_rows:
+        row.pop("_lemma", None)
+
     draft_rows.sort(
         key=lambda r: (
             r["lesson"] is None,
@@ -481,6 +712,8 @@ def build_word_list(
 
     counts = {
         "total": len(draft_rows),
+        "headwords": sum(1 for r in draft_rows if not r.get("form_of")),
+        "linked_forms": sum(1 for r in draft_rows if r.get("form_of")),
         "words": sum(1 for r in draft_rows if r["kind"] == "word"),
         "phrases": sum(1 for r in draft_rows if r["kind"] == "phrase"),
         "names": sum(1 for r in draft_rows if r["kind"] == "name"),
@@ -495,13 +728,13 @@ def build_word_list(
         "schema": SCHEMA,
         "sources": {
             "inventory": INVENTORY,
-            "inventory_sha256": _file_sha256(inv_path),
+            "inventory_sha256": hashlib.sha256(inv_bytes).hexdigest(),
             "word_store": WORD_STORE,
-            "word_store_sha256": _file_sha256(store_path),
+            "word_store_sha256": hashlib.sha256(store_bytes).hexdigest(),
             "plan": PLAN,
-            "plan_sha256": _file_sha256(plan_path),
+            "plan_sha256": hashlib.sha256(plan_bytes).hexdigest(),
             "curriculum": CURRICULUM,
-            "curriculum_sha256": _file_sha256(cur_path),
+            "curriculum_sha256": hashlib.sha256(cur_bytes).hexdigest(),
         },
         "counts": counts,
         "left_out_old_module_45": sorted(left_out_45),
@@ -509,11 +742,28 @@ def build_word_list(
     }
 
 
-def write_word_list(root: Path = ROOT, out: Path | None = None, *, check: bool = False) -> dict[str, Any]:
+def write_word_list(
+    root: Path = ROOT,
+    out: Path | None = None,
+    *,
+    check: bool = False,
+    readers: Any = None,
+) -> dict[str, Any]:
     """Generate and write `registry/atlas/a1-v9/words.json`, or check it is up to date."""
     target = out or (root / WORDS_FILE)
     existing = json.loads(target.read_text()) if target.exists() else None
-    doc = build_word_list(root, existing_words=existing)
+    if readers is not None:
+        doc = build_word_list(root, existing_words=existing, readers=readers)
+    elif not check and root.resolve() == ROOT.resolve():
+        with ExitStack() as stack:
+            live_readers: Any = None
+            try:
+                live_readers = SourceReaders(root, stack)
+            except Refusal:
+                live_readers = None
+            doc = build_word_list(root, existing_words=existing, readers=live_readers)
+    else:
+        doc = build_word_list(root, existing_words=existing, readers=None)
     payload = json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
     if check:
         if not target.exists() or target.read_text() != payload:

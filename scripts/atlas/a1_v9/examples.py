@@ -303,6 +303,8 @@ ENGLISH_TASK = re.compile(
 LEADING_TASK_TAB = re.compile(r"^\s*\d+\*?[.)]?\t")
 WIDE_COLUMN_SPLIT = re.compile(r" {5,}")
 LATIN_LETTER = re.compile(r"[A-Za-z]")
+# Lowercase or numbered vocabulary headword line in a learner book (e.g. `685. проєкт`, `норма́льно`).
+LEARNER_HEADWORD_LINE = re.compile(r"^(?:\d+\.\s+)?[а-яіїєґ'`’ʼ\u0301-]+(?:[,;/=\s]+[а-яіїєґ'`’ʼ\u0301-]+){0,5}$")
 DIALOGUE_LINE = re.compile(r"[ \t]*[—–―-]")
 BLOCK_BREAK_LINE = re.compile(r"^\s*(?:\d+\*?[.)]?\s+|•|[—–―-]\s+)")
 
@@ -695,8 +697,18 @@ def _left_column_tail(line: str) -> str:
     return line.rstrip()
 
 
-def at_sentence_boundaries(chunk: str, start: int, end: int) -> bool:
-    """The span is a whole sentence: a boundary before it and after it, never a wrapped fragment."""
+def at_sentence_boundaries(chunk: str, start: int, end: int, *, learner_book: bool = False) -> bool:
+    """The span is a whole sentence: a boundary before it and after it, never a wrapped fragment.
+
+    In the closed list of learner books (`learner_book=True`), a sentence that fills its own line(s)
+    (ending at the line break or before a parallel English translation column) may follow an English
+    translation line or a headword line without end punctuation.
+    """
+    raw_after = chunk[end:]
+    after_line = raw_after.split("\n", 1)[0]
+    two_col_english_after = raw_after.startswith("     ") and bool(LATIN_LETTER.search(after_line))
+    fills_line_end = not after_line.strip() or two_col_english_after
+
     i = start - 1
     while i >= 0 and chunk[i] in " \t":
         i -= 1
@@ -717,14 +729,19 @@ def at_sentence_boundaries(chunk: str, start: int, end: int) -> bool:
             prev_line_start = chunk.rfind("\n", 0, prev_nl) + 1
             prev_tail = _left_column_tail(chunk[prev_line_start : prev_nl + 1])
             if prev_tail and prev_tail[-1] not in ".!?:":
-                return False
+                learner_header_or_english = (
+                    learner_book
+                    and fills_line_end
+                    and (
+                        bool(LATIN_LETTER.search(prev_tail)) or bool(LEARNER_HEADWORD_LINE.fullmatch(prev_tail.strip()))
+                    )
+                )
+                if not learner_header_or_english:
+                    return False
     elif i >= 0 and chunk[i] not in ".!?:":
         return False
-    raw_after = chunk[end:]
-    if raw_after.startswith("     "):
-        after_gap = raw_after.lstrip(" \t")
-        if after_gap and LATIN_LETTER.search(after_gap.split("\n", 1)[0]):
-            return True
+    if two_col_english_after:
+        return True
     after = raw_after.lstrip(" \t")
     return not after or after[0] == "\n" or after[0] in '—–―-«"' or after[0].isupper()
 
@@ -767,6 +784,7 @@ def sentence_problem(
     require_a1: bool = True,
     require_vesum_all: bool = False,
     allow_non_dialogue_question: bool = False,
+    learner_book: bool = False,
 ) -> str | None:
     """Why a sentence cannot be an example, or None. `chunk`/`start` locate its position."""
     wrap_err = _wrap_problem(readers, text)
@@ -795,7 +813,7 @@ def sentence_problem(
     elif not _standard_spelling(readers, words, forms):
         return "sentence_not_standard_ukrainian"
     if chunk is not None and start is not None:
-        if not at_sentence_boundaries(chunk, start, start + len(text)):
+        if not at_sentence_boundaries(chunk, start, start + len(text), learner_book=learner_book):
             return "sentence_fragment"
         if normalized.endswith("?") and not allow_non_dialogue_question:
             speech = _speech_spans(chunk)
@@ -915,10 +933,22 @@ def candidates(readers: Any, forms: set[str], limit: int = 40) -> list[dict[str,
         if defective_page_marks(row["text"]):
             continue
         scopes = excluded_scopes(readers, row["text"])
+        is_learner_book = (row.get("source_file") or "") in LEARNER_BOOKS
         for match in SENTENCE.finditer(row["text"]):
             if any(sc["start"] < match.end() and match.start() < sc["end"] for sc in scopes):
                 continue
-            if sentence_problem(readers, match.group(0), forms, chunk=row["text"], start=match.start()) is None:
+            if (
+                sentence_problem(
+                    readers,
+                    match.group(0),
+                    forms,
+                    chunk=row["text"],
+                    start=match.start(),
+                    require_vesum_all=is_learner_book,
+                    learner_book=is_learner_book,
+                )
+                is None
+            ):
                 out.append(
                     {
                         "text": match.group(0),
@@ -1035,7 +1065,13 @@ def admit(
             return pending("example_in_excluded_scope:" + ",".join(hits), hits)
         is_learner_book = (row.get("source_file") or "") in LEARNER_BOOKS
         problem = sentence_problem(
-            readers, text, forms, chunk=row["text"], start=start, require_vesum_all=is_learner_book
+            readers,
+            text,
+            forms,
+            chunk=row["text"],
+            start=start,
+            require_vesum_all=is_learner_book,
+            learner_book=is_learner_book,
         )
         if problem:
             return pending(problem)

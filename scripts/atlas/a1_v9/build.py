@@ -14,10 +14,10 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from .decisions import DECISIONS_DIR, apply_decision, load_decisions
+from .decisions import DECISIONS_DIR, apply_decision, load_bindings, load_decisions, validate_binding
 from .paradigm import AuxForms, is_clean
 from .preview import render_browse_page
-from .sources import ACUTE, Refusal, canonical
+from .sources import ACUTE, Refusal, canonical, digest
 from .words import PILOT, WORDS_FILE, normalize_key, parse_plan_word_order
 
 SUMMARY_SCHEMA = "a1-v9-build-summary.v1"
@@ -220,6 +220,195 @@ def _uncompiled_reasons(row: dict[str, Any]) -> list[str]:
     return ["no_vesum_entry"]
 
 
+SUPERSCRIPT_TO_ASCII = str.maketrans("¹²³⁴⁵⁶⁷⁸⁹", "123456789")
+
+
+def _homonym_key_for_partition(partition: str, explicit_key: Any = None) -> str:
+    if explicit_key is not None and str(explicit_key).strip():
+        return str(explicit_key).strip()
+    trailing = re.search(r"([¹²³⁴⁵⁶⁷⁸⁹]+)$", partition)
+    if trailing:
+        return trailing.group(1).translate(SUPERSCRIPT_TO_ASCII)
+    return partition
+
+
+def _binding_decided_by_text(binding: dict[str, Any]) -> str:
+    parts: list[str] = []
+    for item in binding.get("decided_by") or []:
+        if isinstance(item, str):
+            parts.append(item.strip())
+        elif isinstance(item, dict):
+            model = str(item.get("model") or "").strip()
+            task = str(item.get("task") or item.get("id") or "").strip()
+            parts.append(f"{model} {task}".strip())
+    return ", ".join(p for p in parts if p)
+
+
+def _binding_lemma(row_word: str, entry_id: int, readers: Any) -> str:
+    """Resolve the VESUM lemma for a bound entry when `words.json` recorded an inflected form (e.g. `хочеш`, `друзі`)."""
+    if not hasattr(readers, "entry_forms"):
+        return row_word
+    forms = readers.entry_forms(entry_id)
+    if not forms:
+        return row_word
+    key = normalize_key(row_word)
+    if any(normalize_key(f.get("form") or "") == key and normalize_key(f.get("lemma") or "") == key for f in forms):
+        return row_word
+    if any(normalize_key(f.get("form") or "") == key for f in forms):
+        lemma = str(forms[0].get("lemma") or "").strip()
+        if lemma:
+            return lemma
+    return row_word
+
+
+def _binding_dictionary_source(
+    readers: Any, lemma: str, binding: dict[str, Any]
+) -> tuple[dict[str, Any] | None, str | None, str | None]:
+    """Verify and resolve a binding's dictionary article + partition against allowlisted stores.
+
+    Returns `(source, partition_label, error_reason)`.
+    """
+    dict_spec = binding.get("dictionary")
+    partition = binding.get("partition")
+    if dict_spec is None and not partition:
+        return None, None, None
+    if not all(hasattr(readers, attr) for attr in ("sum20_official", "sum20_mirror", "vts")):
+        part_label = str((dict_spec or {}).get("partition") if isinstance(dict_spec, dict) else partition or "")
+        return (
+            None,
+            None,
+            f"binding_partition_missing:{part_label}" if part_label else "binding_dictionary_entry_missing",
+        )
+
+    from . import dictionary as dic
+
+    pool = readers.sum20_official(lemma) + readers.sum20_mirror(lemma) + readers.vts(lemma)
+    if isinstance(dict_spec, dict):
+        table = dict_spec.get("table")
+        source_id = dict_spec.get("id")
+        part_label = str(dict_spec.get("partition") or partition or "")
+        expected_sha = dict_spec.get("sha256") or binding.get("dictionary_sha256")
+        src = next((s for s in pool if s["table"] == table and s["id"] == source_id), None)
+        if src is None:
+            return None, None, "binding_dictionary_entry_missing"
+        if expected_sha and src["sha256"] != expected_sha:
+            return None, None, "binding_dictionary_digest_mismatch"
+        if part_label and dic.explicit_partition(src, lemma, part_label) is None:
+            return None, None, f"binding_partition_missing:{part_label}"
+        return src, part_label, None
+
+    part_label = str(partition)
+    expected_sha = binding.get("dictionary_sha256")
+    for src in pool:
+        if dic.explicit_partition(src, lemma, part_label) is not None:
+            if expected_sha and src["sha256"] != expected_sha:
+                return None, None, "binding_dictionary_digest_mismatch"
+            return src, part_label, None
+    return None, None, f"binding_partition_missing:{part_label}"
+
+
+def _resolve_verified_binding(
+    binding: dict[str, Any],
+    card_id: str,
+    word_key: str,
+    row_word: str,
+    row_entry: int | None,
+    readers: Any,
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Validate a two-family binding against independence and live store entries/digests.
+
+    Returns `(resolved_bundle, None)` when valid, or `(None, reason)` when the binding must be ignored.
+    """
+    ok_bind, err_bind = validate_binding(binding)
+    if not ok_bind:
+        return None, err_bind
+
+    expected_vesum_build = binding.get("vesum_build_sha256")
+    if (
+        expected_vesum_build
+        and hasattr(readers, "pins")
+        and (readers.pins() or {}).get("vesum_build_sha256") != expected_vesum_build
+    ):
+        return None, "binding_store_digest_mismatch"
+
+    bound_entry = int(binding["entry"]) if binding.get("entry") is not None else None
+    effective_entry = bound_entry if bound_entry is not None else row_entry
+    if bound_entry is not None and hasattr(readers, "entry_forms"):
+        forms = readers.entry_forms(bound_entry)
+        if not forms:
+            return None, "binding_vesum_entry_missing"
+        expected_entry_sha = binding.get("vesum_entry_sha256") or binding.get("entry_sha256")
+        if expected_entry_sha and digest(forms) != expected_entry_sha:
+            return None, "binding_store_digest_mismatch"
+
+    lemma_text = (
+        _binding_lemma(row_word, effective_entry, readers)
+        if (bound_entry is not None and effective_entry is not None)
+        else row_word
+    )
+
+    ulif_picks: list[dict[str, Any]] = []
+    for raw_u in binding.get("ulif") or []:
+        if not isinstance(raw_u, dict) or raw_u.get("ulif_entry_id") is None:
+            return None, "binding_ulif_entry_missing"
+        pick: dict[str, Any] = {
+            "ulif_entry_id": int(raw_u["ulif_entry_id"]),
+            "sense_gloss": str(raw_u.get("sense_gloss") or ""),
+        }
+        if raw_u.get("headword"):
+            pick["headword"] = str(raw_u["headword"])
+        if raw_u.get("sha256"):
+            pick["sha256"] = str(raw_u["sha256"])
+        ulif_picks.append(pick)
+
+    if ulif_picks and hasattr(readers, "ulif_entries"):
+        ok_by_id = {e["id"]: e for e in readers.ulif_entries(lemma_text) if e.get("status") == "ok"}
+        for pick in ulif_picks:
+            live = ok_by_id.get(pick["ulif_entry_id"])
+            if live is None:
+                return None, "binding_ulif_entry_missing"
+            if pick.get("sha256") and live.get("sha256") != pick["sha256"]:
+                return None, "binding_ulif_digest_mismatch"
+
+    src, part_label, dict_err = _binding_dictionary_source(readers, lemma_text, binding)
+    if dict_err is not None:
+        return None, dict_err
+
+    decided_by_str = _binding_decided_by_text(binding)
+    homonym: dict[str, Any] | None = None
+    h_decisions: dict[str, dict[str, Any]] | None = None
+    if src is not None and part_label:
+        homonym = {
+            "card_id": card_id,
+            "homonym_key": _homonym_key_for_partition(part_label, binding.get("homonym_key")),
+            "a1_view": True,
+            "ulif": ulif_picks,
+            "dictionary": {
+                "table": src["table"],
+                "id": src["id"],
+                "sha256": src["sha256"],
+                "partition": part_label,
+            },
+            "decided_by": decided_by_str,
+        }
+    elif ulif_picks:
+        h_decisions = {
+            word_key: {
+                **ulif_picks[0],
+                "decided_by": decided_by_str,
+            }
+        }
+
+    return {
+        "effective_entry": effective_entry,
+        "bound_entry": bound_entry,
+        "lemma_text": lemma_text,
+        "decided_by": list(binding["decided_by"]),
+        "homonym": homonym,
+        "h_decisions": h_decisions,
+    }, None
+
+
 def _pilot_homonym_maps(root: Path) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
     pilot_path = root / PILOT
     if not pilot_path.exists():
@@ -259,10 +448,47 @@ def build_course(
         raise Refusal(f"words_list_missing:{w_path}")
     words_doc = json.loads(w_path.read_text())
     all_rows: list[dict[str, Any]] = words_doc["rows"]
-    selected_rows = filter_words(all_rows, lessons=lessons, words=words)
+    all_by_id = {row["card_id"]: row for row in all_rows}
+    selected_raw = filter_words(all_rows, lessons=lessons, words=words)
+
+    # Separate headword rows from inflected `form_of` rows (forms get no card of their own).
+    # When filtering by `--word` hits a linked form (e.g. `моя`), pull in its headword row too.
+    headword_rows: list[dict[str, Any]] = []
+    seen_head_ids: set[str] = set()
+    broken_form_rows: list[dict[str, Any]] = []
+    for row in selected_raw:
+        target_cid = row.get("form_of")
+        if target_cid:
+            target = all_by_id.get(str(target_cid))
+            if target is None or target.get("form_of"):
+                broken_form_rows.append(row)
+            elif words and target["card_id"] not in seen_head_ids:
+                headword_rows.append(target)
+                seen_head_ids.add(target["card_id"])
+            continue
+        if row["card_id"] not in seen_head_ids:
+            headword_rows.append(row)
+            seen_head_ids.add(row["card_id"])
+
+    linked_forms_by_head: dict[str, list[dict[str, Any]]] = {}
+    for row in all_rows:
+        target_cid = row.get("form_of")
+        if not target_cid:
+            continue
+        target_id = str(target_cid)
+        if target_id in seen_head_ids:
+            linked_forms_by_head.setdefault(target_id, []).append(
+                {
+                    "word": row["word"],
+                    "card_id": row["card_id"],
+                    "lesson": row.get("lesson"),
+                }
+            )
+    selected_rows = headword_rows
 
     d_dir = decisions_dir or (root / DECISIONS_DIR)
     decisions_by_card, decision_files = load_decisions(d_dir)
+    bindings_by_card = load_bindings(d_dir)
     homonym_decisions, a1_homonyms = _pilot_homonym_maps(root)
 
     # Expand `several_dictionary_entries` rows when verified decisions name explicit VESUM entries
@@ -297,13 +523,13 @@ def build_course(
             expanded_rows.append(row)
     selected_rows = expanded_rows
 
-    # Map lemma spelling -> card_id across the word list so aspect partners can cross-link.
+    # Map lemma spelling -> card_id across headword rows so aspect partners can cross-link.
     selection_ids: dict[str, str] = {}
     for row in all_rows:
-        if row.get("entry") is not None and row.get("word_id"):
+        if not row.get("form_of") and row.get("entry") is not None and row.get("word_id"):
             selection_ids.setdefault(row["word"], row["card_id"])
     for row in all_rows:
-        if row.get("entry") is not None:
+        if not row.get("form_of") and row.get("entry") is not None:
             selection_ids.setdefault(row["word"], row["card_id"])
     for row in selected_rows:
         if row.get("entry") is not None:
@@ -330,12 +556,41 @@ def build_course(
     lessons_by_card: dict[str, int | None] = {}
     finished_ids: set[str] = set()
 
+    for broken in broken_form_rows:
+        lessons_by_card[broken["card_id"]] = broken.get("lesson")
+        waiting_rows.append(
+            {
+                "card_id": broken["card_id"],
+                "word": broken["word"],
+                "pos": broken.get("pos"),
+                "kind": broken.get("kind", "word"),
+                "lesson": broken.get("lesson"),
+                "entry": broken.get("entry"),
+                "status": "uncompiled",
+                "reasons": ["form_target_missing"],
+            }
+        )
+
     for row in selected_rows:
         card_id = row["card_id"]
         lesson = row.get("lesson")
         lessons_by_card[card_id] = lesson
+        word_key = row.get("word_id") or card_id
 
-        if row.get("entry") is None:
+        binding = bindings_by_card.get(card_id)
+        binding_ignore_reason: str | None = None
+        resolved_binding: dict[str, Any] | None = None
+        if binding is not None:
+            resolved_binding, binding_ignore_reason = _resolve_verified_binding(
+                binding, card_id, word_key, row["word"], row.get("entry"), readers
+            )
+
+        effective_entry = resolved_binding["effective_entry"] if resolved_binding is not None else row.get("entry")
+
+        if effective_entry is None:
+            reasons_uncomp = _uncompiled_reasons(row)
+            if binding_ignore_reason and binding_ignore_reason not in reasons_uncomp:
+                reasons_uncomp.append(binding_ignore_reason)
             waiting_rows.append(
                 {
                     "card_id": card_id,
@@ -345,21 +600,31 @@ def build_course(
                     "lesson": lesson,
                     "entry": None,
                     "status": "uncompiled",
-                    "reasons": _uncompiled_reasons(row),
+                    "reasons": reasons_uncomp,
                 }
             )
             continue
 
+        lemma_text = resolved_binding["lemma_text"] if resolved_binding is not None else row["word"]
+        entry_payload: dict[str, Any] = {"entry_id": int(effective_entry), "source": "vesum"}
+        if resolved_binding is not None and resolved_binding["bound_entry"] is not None:
+            entry_payload["decided_by"] = resolved_binding["decided_by"]
         selection = {
-            "word_id": row.get("word_id") or card_id,
+            "word_id": word_key,
             "card_id": card_id,
-            "text": row["word"],
+            "text": lemma_text,
             "pos": row.get("pos"),
-            "entry": {"entry_id": int(row["entry"]), "source": "vesum"},
+            "entry": entry_payload,
         }
         word_id = row.get("word_id")
         homonym = a1_homonyms.get(word_id) if word_id else None
         h_decisions = homonym_decisions if (homonym is None and word_id in homonym_decisions) else None
+        if resolved_binding is not None:
+            if resolved_binding["homonym"] is not None:
+                homonym = resolved_binding["homonym"]
+                h_decisions = None
+            elif resolved_binding["h_decisions"] is not None:
+                h_decisions = resolved_binding["h_decisions"]
 
         try:
             card_aux = get_aux() if (using_default_compiler and row.get("pos") in (None, "verb")) else None
@@ -378,6 +643,9 @@ def build_course(
                 if row.get("kind") == "name" and "vesum_citation_form_missing" in str(refusal)
                 else f"refusal:{refusal}"
             )
+            ref_reasons = [reason]
+            if binding_ignore_reason and binding_ignore_reason not in ref_reasons:
+                ref_reasons.append(binding_ignore_reason)
             waiting_rows.append(
                 {
                     "card_id": card_id,
@@ -385,9 +653,9 @@ def build_course(
                     "pos": row.get("pos"),
                     "kind": row.get("kind", "word"),
                     "lesson": lesson,
-                    "entry": int(row["entry"]),
+                    "entry": int(effective_entry),
                     "status": "refused",
-                    "reasons": [reason],
+                    "reasons": ref_reasons,
                 }
             )
             continue
@@ -399,7 +667,7 @@ def build_course(
                     "pos": row.get("pos"),
                     "kind": row.get("kind", "word"),
                     "lesson": lesson,
-                    "entry": int(row["entry"]),
+                    "entry": int(effective_entry),
                     "status": "error",
                     "reasons": [f"error:{type(exc).__name__}:{exc}"],
                 }
@@ -416,6 +684,9 @@ def build_course(
         }
         decision_outcome = apply_decision(record, decisions_by_card.get(card_id), readers, own_forms, admit_fn=admit_fn)
         is_finished, reasons = evaluate_card(record, decision_outcome)
+        if binding_ignore_reason and binding_ignore_reason not in reasons:
+            is_finished = False
+            reasons.append(binding_ignore_reason)
         compiled_cards.append(record)
         if is_finished:
             finished_ids.add(card_id)
@@ -427,7 +698,7 @@ def build_course(
                     "pos": record["grammar"]["pos"],
                     "kind": row.get("kind", "word"),
                     "lesson": lesson,
-                    "entry": int(row["entry"]),
+                    "entry": int(effective_entry),
                     "status": record["publication"]["status"],
                     "reasons": reasons,
                 }
@@ -438,17 +709,20 @@ def build_course(
         for reason in item["reasons"]:
             reason_counts[reason] += 1
 
+    linked_forms_count = sum(len(items) for items in linked_forms_by_head.values())
     summary: dict[str, Any] = {
         "schema": SUMMARY_SCHEMA,
-        "total": len(selected_rows),
+        "total": len(selected_rows) + len(broken_form_rows),
         "compiled": len(compiled_cards),
         "finished": len(finished_ids),
         "waiting": len(waiting_rows),
+        "linked_forms": linked_forms_count,
         "reasons": dict(sorted(reason_counts.items(), key=lambda kv: (-kv[1], kv[0]))),
         "pins": readers.pins(),
         "decisions": {
             "files": decision_files,
             "cards": len(decisions_by_card),
+            "bindings": len(bindings_by_card),
         },
         "filters": {
             "lessons": sorted(lessons) if lessons is not None else None,
@@ -467,6 +741,7 @@ def build_course(
         lessons=lessons_by_card,
         finished_ids=finished_ids,
         plan_order=parse_plan_word_order(root),
+        linked_forms=linked_forms_by_head,
     )
     (out_dir / "index.html").write_text(html)
     return summary

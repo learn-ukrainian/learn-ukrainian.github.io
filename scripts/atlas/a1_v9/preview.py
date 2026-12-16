@@ -66,6 +66,18 @@ REASONS = {
     "decision_example_digest_mismatch": "контрольна сума прикладу не збігається з рішенням",
     "decision_entry_mismatch": "номер статті ВЕСУМ у рішенні не збігається з карткою",
     "decision_duplicate_card": "для цієї картки знайдено кілька суперечливих файлів рішень",
+    "binding_review_not_independent": "прив'язку словникової статті мають схвалити два читачі різних родин моделей",
+    "binding_duplicate_card": "для цієї картки знайдено кілька суперечливих прив'язок",
+    "binding_partition_missing": "у дозволених словниках не знайдено вказаного омоніма",
+    "binding_vesum_entry_missing": "вказаної статті ВЕСУМ із прив'язки більше немає у сховищі",
+    "binding_ulif_entry_missing": "вказаної статті УМІФ із прив'язки більше немає у сховищі",
+    "binding_ulif_digest_mismatch": "контрольна сума статті УМІФ змінилася після схвалення прив'язки",
+    "binding_dictionary_entry_missing": "вказаної словникової статті із прив'язки більше немає у сховищі",
+    "binding_dictionary_digest_mismatch": "текст словникової статті змінився після схвалення прив'язки",
+    "binding_store_digest_mismatch": "контрольна сума сховища ВЕСУМ змінилася після схвалення прив'язки",
+    "form_several_headwords": "у ВЕСУМ ця форма належить до кількох різних слів, потрібне уточнення",
+    "vesum_nonstandard_only": "у ВЕСУМ це слово позначено лише як варіантне або ненормативне",
+    "form_target_missing": "посилання на головне слово для цієї форми не знайдено",
     "decision_passage_missing": "уривка з прикладом немає в корпусі підручників",
     "decision_passage_changed": "текст уривка підручника змінився після затвердження прикладу",
     "decision_passage_malformed": "некоректне посилання на уривок підручника в рішенні",
@@ -490,6 +502,37 @@ def _sense_item_html(sense: dict[str, Any]) -> str:
     return f"<li{val_attr}>{qualifier}{escape(sense['definition'])}{ref_html}</li>"
 
 
+def _linked_forms_meta(
+    headword: str,
+    lesson: int | None,
+    linked_forms: list[dict[str, Any]] | None,
+) -> tuple[str, str, str, str, list[str], str]:
+    """Return `(anchors_html, forms_display, data_forms, data_form_ids, extra_search_terms, data_lessons)`."""
+    items = linked_forms or []
+    seen_words: list[str] = []
+    form_ids: list[str] = []
+    anchors: list[str] = []
+    lesson_vals: list[str] = [str(lesson) if lesson is not None else "none"]
+    for item in items:
+        word = str(item.get("word") or "").strip()
+        cid = str(item.get("card_id") or "").strip()
+        if word and word not in seen_words:
+            seen_words.append(word)
+        if cid and cid not in form_ids:
+            form_ids.append(cid)
+            anchors.append(f"<span id='{escape(cid)}' class='wc-form-anchor' aria-hidden='true'></span>")
+        fl = item.get("lesson")
+        fl_str = str(fl) if fl is not None else "none"
+        if fl_str not in lesson_vals:
+            lesson_vals.append(fl_str)
+    forms_display = ", ".join(seen_words)
+    folded_forms = list(dict.fromkeys([normalize_key(headword), *(normalize_key(w) for w in seen_words)]))
+    data_forms = "|".join(f for f in folded_forms if f)
+    data_form_ids = " ".join(form_ids)
+    extra_search = [w.lower() for w in seen_words]
+    return "".join(anchors), forms_display, data_forms, data_form_ids, extra_search, ",".join(lesson_vals)
+
+
 def render_card(
     card: dict[str, Any],
     *,
@@ -497,6 +540,7 @@ def render_card(
     finished: bool | None = None,
     waiting_reasons: list[str] | None = None,
     collapsible_forms: bool = True,
+    linked_forms: list[dict[str, Any]] | None = None,
 ) -> str:
     grammar = card["grammar"]
     publication = card["publication"]
@@ -527,6 +571,12 @@ def render_card(
         facts.append(("Видова пара", ", ".join(p["lemma"] for p in bound_partners)))
     if grammar.get("reflexive"):
         facts.append(("Зворотна форма", grammar["reflexive"]["lemma"]))
+
+    anchors_html, forms_display, data_forms, data_form_ids, extra_search, data_lessons = _linked_forms_meta(
+        card["headword"], lesson, linked_forms
+    )
+    if forms_display:
+        facts.append(("Форми зі списку", forms_display))
 
     stress = " / ".join(r["reading"] for r in card["stress"]["readings"]) or card["headword"]
     if bound_partners and profile == "verb_paired":
@@ -677,13 +727,20 @@ def render_card(
 
     state_key = "finished" if finished else "waiting"
     lesson_attr = str(lesson) if lesson is not None else "none"
-    search_blob = f"{card['headword'].lower()} {grammar['pos_label']} {_lesson_label(lesson).lower()}"
+    # Recompute lesson list if lesson was populated from views.a1 after facts construction.
+    if lesson_attr not in data_lessons.split(","):
+        data_lessons = ",".join([lesson_attr, *[x for x in data_lessons.split(",") if x and x != "none"]])
+    search_parts = [card["headword"].lower(), grammar["pos_label"], _lesson_label(lesson).lower(), *extra_search]
+    search_blob = " ".join(p for p in search_parts if p)
     state_badge = "Готова" if finished else "Очікує"
     badge_cls = "wc-pill-ready" if finished else "wc-pill-waiting"
 
     return (
         f"<article class='wc-entry wc-state-{state_key}' id='{escape(card['card_id'])}' lang='uk' "
-        f"data-state='{state_key}' data-lesson='{lesson_attr}' data-search='{escape(search_blob)}'>"
+        f"data-state='{state_key}' data-lesson='{lesson_attr}' data-lessons='{escape(data_lessons)}' "
+        f"data-forms='{escape(data_forms)}' data-form-ids='{escape(data_form_ids)}' "
+        f"data-search='{escape(search_blob)}'>"
+        f"{anchors_html}"
         f"<div class='wc-head'><h2>{escape(card['headword'])}{homonym_mark(card)}</h2>"
         f"<span class='wc-pills'><span class='wc-pill'>{escape(_lesson_label(lesson))}</span>"
         f"<span class='wc-pill {badge_cls}'>{state_badge}</span></span></div>"
@@ -693,7 +750,11 @@ def render_card(
     )
 
 
-def render_waiting_entry(item: dict[str, Any]) -> str:
+def render_waiting_entry(
+    item: dict[str, Any],
+    *,
+    linked_forms: list[dict[str, Any]] | None = None,
+) -> str:
     """Render an uncompiled waiting entry (phrase, proper name, ambiguous entry, or refusal)."""
     word = str(item["word"])
     lesson = item.get("lesson")
@@ -705,6 +766,11 @@ def render_waiting_entry(item: dict[str, Any]) -> str:
     facts: list[tuple[str, str]] = [("Тип запису", kind_uk)]
     if pos_uk:
         facts.append(("Частина мови", pos_uk))
+    anchors_html, forms_display, data_forms, data_form_ids, extra_search, data_lessons = _linked_forms_meta(
+        word, lesson, linked_forms
+    )
+    if forms_display:
+        facts.append(("Форми зі списку", forms_display))
     fact_html = "".join(f"<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>" for k, v in facts)
     audit = (
         f"<details class='wc-audit'><summary>Перевірка</summary><ul>"
@@ -712,10 +778,14 @@ def render_waiting_entry(item: dict[str, Any]) -> str:
         f"<li>Причина очікування: {missing_text}.</li>"
         f"</ul></details>"
     )
-    search_blob = f"{word.lower()} {kind_uk} {pos_uk} {_lesson_label(lesson).lower()}".strip()
+    search_parts = [word.lower(), kind_uk, pos_uk, _lesson_label(lesson).lower(), *extra_search]
+    search_blob = " ".join(p for p in search_parts if p).strip()
     return (
         f"<article class='wc-entry wc-state-waiting' id='{escape(item['card_id'])}' lang='uk' "
-        f"data-state='waiting' data-lesson='{lesson_attr}' data-search='{escape(search_blob)}'>"
+        f"data-state='waiting' data-lesson='{lesson_attr}' data-lessons='{escape(data_lessons)}' "
+        f"data-forms='{escape(data_forms)}' data-form-ids='{escape(data_form_ids)}' "
+        f"data-search='{escape(search_blob)}'>"
+        f"{anchors_html}"
         f"<div class='wc-head'><h2>{escape(word)}</h2>"
         f"<span class='wc-pills'><span class='wc-pill'>{escape(_lesson_label(lesson))}</span>"
         f"<span class='wc-pill wc-pill-waiting'>Очікує</span></span></div>"
@@ -755,6 +825,7 @@ thead th { background: #f2f2f2; } .wc-absent { text-align: center; }
 .wc-filters button[aria-pressed='true'] { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
 .wc-shown { font-size: .9rem; color: #333; margin-left: auto; }
 .wc-empty { padding: 1.5rem 0; font-style: italic; color: #555; }
+.wc-form-anchor { display: inline; }
 """
 
 BROWSE_JS = """
@@ -772,13 +843,27 @@ BROWSE_JS = """
     return (s || '').replace(/\\u0301/g, '').replace(/[’ʼ`]/g, "'").trim().toLowerCase();
   }
 
+  var byTarget = {};
   var index = cards.map(function (el) {
-    return {
+    var lessonList = (el.getAttribute('data-lessons') || el.getAttribute('data-lesson') || 'none').split(',');
+    var item = {
       el: el,
+      id: el.id || '',
       state: el.getAttribute('data-state') || 'waiting',
-      lesson: el.getAttribute('data-lesson') || 'none',
+      lessons: lessonList,
       text: fold(el.getAttribute('data-search') || '')
     };
+    if (item.id) byTarget[item.id] = item;
+    var fids = (el.getAttribute('data-form-ids') || '').split(' ');
+    for (var i = 0; i < fids.length; i++) {
+      if (fids[i] && !byTarget[fids[i]]) byTarget[fids[i]] = item;
+    }
+    var forms = (el.getAttribute('data-forms') || '').split('|');
+    for (var j = 0; j < forms.length; j++) {
+      var fk = fold(forms[j]);
+      if (fk && !byTarget[fk]) byTarget[fk] = item;
+    }
+    return item;
   });
 
   function apply() {
@@ -788,7 +873,7 @@ BROWSE_JS = """
     for (var i = 0; i < index.length; i++) {
       var item = index[i];
       var okState = activeFilter === 'all' || item.state === activeFilter;
-      var okLesson = lv === 'all' || item.lesson === lv;
+      var okLesson = lv === 'all' || item.lessons.indexOf(lv) !== -1;
       var okQuery = !q || item.text.indexOf(q) !== -1;
       var show = okState && okLesson && okQuery;
       item.el.hidden = !show;
@@ -796,6 +881,23 @@ BROWSE_JS = """
     }
     if (shown) shown.textContent = 'Показано ' + visible + ' із ' + total;
     if (empty) empty.hidden = visible > 0;
+  }
+
+  function followHash() {
+    var raw = (window.location && window.location.hash) ? window.location.hash.slice(1) : '';
+    if (!raw) return;
+    var decoded = raw;
+    try { decoded = decodeURIComponent(raw); } catch (e) {}
+    var target = byTarget[decoded] || byTarget[fold(decoded)];
+    if (!target) return;
+    if (target.el.hidden) {
+      activeFilter = 'all';
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === 'all' ? 'true' : 'false'); });
+      if (lesson) lesson.value = 'all';
+      if (search) search.value = '';
+      apply();
+    }
+    if (target.el.scrollIntoView) target.el.scrollIntoView();
   }
 
   buttons.forEach(function (btn) {
@@ -807,7 +909,9 @@ BROWSE_JS = """
   });
   if (search) search.addEventListener('input', apply);
   if (lesson) lesson.addEventListener('change', apply);
+  if (window.addEventListener) window.addEventListener('hashchange', followHash);
   apply();
+  followHash();
 })();
 """
 
@@ -853,10 +957,12 @@ def render_browse_page(
     lessons: dict[str, int | None] | None = None,
     finished_ids: set[str] | None = None,
     plan_order: dict[int, dict[str, int]] | None = None,
+    linked_forms: dict[str, list[dict[str, Any]]] | None = None,
 ) -> str:
     """Render one self-contained Ukrainian browse page with finished cards first and lesson order."""
     css = (ROOT / SITE_CSS).read_text() if (ROOT / SITE_CSS).exists() else ""
     lesson_map = lessons or {}
+    forms_map = linked_forms or {}
     waiting_by_id = {row["card_id"]: row for row in waiting_rows}
     compiled_by_id = {card["card_id"]: card for card in compiled_cards}
 
@@ -870,7 +976,14 @@ def render_browse_page(
         lesson = lesson_map.get(cid, (card.get("views") or {}).get("a1", {}).get("lesson"))
         w_row = waiting_by_id.get(cid)
         w_reasons = w_row["reasons"] if w_row else None
-        html = render_card(card, lesson=lesson, finished=is_fin, waiting_reasons=w_reasons, collapsible_forms=True)
+        html = render_card(
+            card,
+            lesson=lesson,
+            finished=is_fin,
+            waiting_reasons=w_reasons,
+            collapsible_forms=True,
+            linked_forms=forms_map.get(cid),
+        )
         entries.append((_sort_key(is_fin, lesson, card["headword"], cid, plan_order), html, lesson))
 
     for row in waiting_rows:
@@ -878,15 +991,21 @@ def render_browse_page(
         if cid in compiled_by_id:
             continue
         lesson = row.get("lesson", lesson_map.get(cid))
-        html = render_waiting_entry({**row, "lesson": lesson})
+        html = render_waiting_entry({**row, "lesson": lesson}, linked_forms=forms_map.get(cid))
         entries.append((_sort_key(False, lesson, row["word"], cid, plan_order), html, lesson))
 
     entries.sort(key=lambda item: item[0])
     total = len(entries)
     finished_count = sum(1 for item in entries if item[0][0] == 0)
     waiting_count = total - finished_count
+    linked_forms_count = sum(len(items) for items in forms_map.values())
 
-    present_lessons = sorted({item[2] for item in entries if item[2] is not None})
+    present_lessons = sorted(
+        {
+            *(item[2] for item in entries if item[2] is not None),
+            *(f["lesson"] for items in forms_map.values() for f in items if f.get("lesson") is not None),
+        }
+    )
     has_unassigned = any(item[2] is None for item in entries)
     lesson_options = ["<option value='all'>Усі уроки</option>"]
     for num in present_lessons:
@@ -894,7 +1013,13 @@ def render_browse_page(
     if has_unassigned:
         lesson_options.append("<option value='none'>Без уроку</option>")
 
-    summary_line = f"Готових карток: {finished_count} із {total} · очікують: {waiting_count}."
+    if linked_forms_count > 0:
+        summary_line = (
+            f"Готових карток: {finished_count} із {total} · очікують: {waiting_count} "
+            f"· пов'язаних форм: {linked_forms_count}."
+        )
+    else:
+        summary_line = f"Готових карток: {finished_count} із {total} · очікують: {waiting_count}."
     top_reasons = _top_waiting_reasons(waiting_rows, limit=3)
     top_reasons_html = ""
     if top_reasons:
