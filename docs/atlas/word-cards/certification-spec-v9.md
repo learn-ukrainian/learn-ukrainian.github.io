@@ -210,12 +210,19 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
   requires `--picked-by-model`, `--approved-by-model` and `--picks-sha256` before reading any answer file
   (deriving family solely from the closed model-to-family map, refusing unknown models or same-family runs,
   and skipping any row whose answer-file model disagrees), verifies that the picks file matches `--picks-sha256`,
-  resolves each word row by `card_id` when given or else by VESUM `entry`, verifies any agreed `binding`
-  (same `entry`, same ULIF id set, same dictionary partition) against the stores and writes it into top-level
-  `bindings` with `decided_by` taken strictly from the CLI-attested models and tasks (binding-only rows without
-  a sense are accepted so article choice can be approved before meaning), re-reads each chosen sense definition
-  through that binding (or an existing binding in the decisions directory) using the same resolution path as
-  `build` and re-reads each approved example substring from the store, skips any review row
+  requires every row with a `binding` to carry a `card_id` from `words.json` in both the pick and the review
+  (skipped with `binding_card_id_missing` or `unknown_word_entry` otherwise; entry-based resolution stays only
+  for rows without a `binding`), counts a review row carrying `card_id` only for that card and an entry-only
+  review only when unambiguous (`review_ambiguous` otherwise), skips duplicate picks or reviews for the same
+  card with `duplicate_row`, parses every integer id strictly as an `int` (not `bool`) or ASCII digits `0-9`,
+  verifies any agreed `binding` (same `entry`, same ULIF id set, same dictionary partition) and every
+  dictionary or ULIF digest supplied by either side against the live stores (`binding_store_changed` on any
+  stale digest), writes the store's digests into top-level `bindings` with `decided_by` taken strictly from
+  the CLI-attested models and tasks (binding-only rows without a sense are accepted so article choice can be
+  approved before meaning), reads existing bindings only from `--decisions-dir` or the declared default
+  `registry/atlas/a1-v9/decisions` (excluding `--out` itself when it lies there, never scanning `--out`'s
+  parent directory), re-reads each chosen sense definition through that binding using the same resolution path
+  as `build` and re-reads each approved example substring from the store, skips any review row
   whose `sense_id` or `definition_sha256` disagrees with the pick, requires a reviewed target locator and
   digest (`cross_reference: {locator, definition_sha256}` in the pick row,
   else skipped with `cross_reference_target_not_reviewed`) before pinning a cross-reference target, and

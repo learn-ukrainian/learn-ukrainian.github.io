@@ -190,9 +190,10 @@ def main(argv: list[str] | None = None) -> int:
                     root=ROOT,
                 )
             for item in skipped:
+                cid = f"card_id={item['card_id']} " if item.get("card_id") else ""
                 loc = f" {item['at']}" if item.get("at") else ""
                 print(
-                    f"skipped entry={item.get('entry')} word={item.get('word')!r}{loc}: {item['reason']}",
+                    f"skipped {cid}entry={item.get('entry')} word={item.get('word')!r}{loc}: {item['reason']}",
                     file=sys.stderr,
                 )
             print(

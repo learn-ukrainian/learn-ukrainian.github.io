@@ -3413,6 +3413,7 @@ def test_decide_writes_verified_bindings_and_build_compiles_bound_second_homonym
         picked_by_override=cli_pick,
         approved_by_override=cli_rev,
         picks_sha256=hashlib.sha256(no_bind_picks).hexdigest(),
+        decisions_dir=stage_dir,
     )
     assert sk_s2 == []
     assert set(doc_s2["cards"]) == {"wc_zamok0000002"}
@@ -3469,3 +3470,836 @@ def test_decide_writes_verified_bindings_and_build_compiles_bound_second_homonym
     )
     assert doc_notask["bindings"] == {}
     assert [s["reason"] for s in sk_notask] == ["binding_review_not_independent"]
+
+
+def _make_zamok_binding_fixture() -> tuple[_FakeReaders, dict[str, Any], str, str, str]:
+    """Synthetic homonym fixture (`замок`: `ЗА́МОК¹` / `ЗАМО́К²`) with ULIF and mirror digests."""
+    zamok_article = "ЗА́МОК¹, мку, ч. 1. Укріплена будівля. ЗАМО́К², мка́, ч. 1. Пристрій для замикання дверей ключем."
+    zamok2_def = "Пристрій для замикання дверей ключем."
+    zamok2_sha = sources.text_sha256(zamok2_def)
+    zamok_sha = sources.text_sha256(zamok_article)
+    readers = _FakeReaders(
+        passages={},
+        forms_by_entry={
+            128973: [
+                {
+                    "id": 10,
+                    "entry_id": 128973,
+                    "form": "замок",
+                    "lemma": "замок",
+                    "pos": "noun",
+                    "tags": "noun:inanim:m:v_naz",
+                },
+                {
+                    "id": 11,
+                    "entry_id": 128973,
+                    "form": "замка",
+                    "lemma": "замок",
+                    "pos": "noun",
+                    "tags": "noun:inanim:m:v_rod",
+                },
+            ],
+        },
+        ulif_by_lemma={
+            "замок": [
+                {
+                    "id": 76792,
+                    "headword": "за́мок",
+                    "label": "іменник чоловічого роду",
+                    "status": "ok",
+                    "sha256": "a" * 64,
+                    "gloss": "",
+                },
+                {
+                    "id": 76793,
+                    "headword": "замо́к",
+                    "label": "іменник чоловічого роду",
+                    "status": "ok",
+                    "sha256": "b" * 64,
+                    "gloss": "",
+                },
+            ]
+        },
+        sum20_mirror_by_lemma={
+            "замок": [
+                {
+                    "table": "sum20_mirror_articles",
+                    "id": 44,
+                    "headword": "ЗАМОК",
+                    "article_text": zamok_article,
+                    "sha256": zamok_sha,
+                }
+            ]
+        },
+    )
+    words_doc = {
+        "schema": "a1-v9-words.v1",
+        "rows": [
+            {
+                "card_id": "wc_zamok0000002",
+                "word": "замок",
+                "pos": "noun",
+                "entry": 128973,
+                "kind": "word",
+                "lesson": 3,
+                "word_id": None,
+                "reason": None,
+            }
+        ],
+    }
+    return readers, words_doc, zamok_sha, zamok2_sha, "b" * 64
+
+
+def test_decide_review_with_card_id_never_approves_another_card_sharing_entry(tmp_path: Path) -> None:
+    """Defect class (Finding 1): a review row naming card A also approves card B when both use or bind
+    the same VESUM entry."""
+    def_text = "Мати бажання."
+    def_sha = sources.text_sha256(def_text)
+    readers = _FakeReaders(
+        passages={},
+        forms_by_entry={
+            414329: [
+                {"form": "хотіти", "lemma": "хотіти", "pos": "verb", "tags": "verb:imperf:inf"},
+                {"form": "хочеш", "lemma": "хотіти", "pos": "verb", "tags": "verb:imperf:pres:s:2"},
+                {"form": "хочу", "lemma": "хотіти", "pos": "verb", "tags": "verb:imperf:pres:s:1"},
+            ],
+        },
+        dict_articles={
+            "хотіти": [_sum20_article(1, "ХОТІТИ", f"ХОТІ́ТИ, хо́чу, недок. 1. {def_text}")],
+        },
+    )
+    words_doc = {
+        "schema": "a1-v9-words.v1",
+        "rows": [
+            {
+                "card_id": "wc_hotity000001",
+                "word": "хотіти",
+                "pos": "verb",
+                "entry": 414329,
+                "kind": "word",
+                "lesson": 26,
+            },
+            {"card_id": "wc_hochesh00002", "word": "хочеш", "pos": None, "entry": None, "kind": "word", "lesson": 26},
+            {"card_id": "wc_hochu0000003", "word": "хочу", "pos": None, "entry": None, "kind": "word", "lesson": 27},
+        ],
+    }
+    cli_pick = {"model": "gemini-4-neon-high", "task": "pick-f1"}
+    cli_rev = {"model": "gpt-6.2-sol", "task": "rev-f1"}
+    picks_path = tmp_path / "picks.json"
+    review_path = tmp_path / "review.json"
+
+    # Two form rows bind entry 414329, plus the headword row picks a sense for entry 414329;
+    # the review file approves ONLY `wc_hochesh00002` by `card_id`.
+    picks_bytes = json.dumps(
+        {
+            "rows": [
+                {"card_id": "wc_hochesh00002", "binding": {"entry": 414329, "ulif": [], "partition": None}},
+                {"card_id": "wc_hochu0000003", "binding": {"entry": 414329, "ulif": [], "partition": None}},
+                {
+                    "card_id": "wc_hotity000001",
+                    "entry": 414329,
+                    "word": "хотіти",
+                    "sense_id": "s1",
+                    "definition_sha256": def_sha,
+                    "examples": [],
+                },
+            ]
+        },
+        ensure_ascii=False,
+    ).encode()
+    picks_path.write_bytes(picks_bytes)
+    review_path.write_text(
+        json.dumps(
+            {
+                "rows": [
+                    {
+                        "card_id": "wc_hochesh00002",
+                        "entry": 414329,
+                        "binding": {"entry": 414329, "ulif": [], "partition": None},
+                        "sense": "approve",
+                        "sense_id": "s1",
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc, skipped = decisions.decide(
+        picks_path,
+        review_path,
+        tmp_path / "out.json",
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=hashlib.sha256(picks_bytes).hexdigest(),
+        root=tmp_path,
+    )
+    assert set(doc["bindings"]) == {"wc_hochesh00002"}
+    assert doc["cards"] == {}
+    reasons_by_cid = {item["card_id"]: item["reason"] for item in skipped}
+    assert reasons_by_cid == {
+        "wc_hochu0000003": "review_missing",
+        "wc_hotity000001": "review_missing",
+    }
+
+
+def test_decide_checks_both_sides_binding_digests_and_writes_store_digests(tmp_path: Path) -> None:
+    """Defect class (Finding 3): the picker's binding locator overwrites or discards a stale dictionary
+    or ULIF digest supplied by the reviewer, or the output omits live store digests."""
+    readers, words_doc, zamok_sha, _zamok2_sha, ulif_sha = _make_zamok_binding_fixture()
+    cli_pick = {"model": "gemini-4-neon-high", "task": "pick-f3"}
+    cli_rev = {"model": "gpt-6.2-sol", "task": "rev-f3"}
+    picks_path = tmp_path / "picks.json"
+    review_path = tmp_path / "review.json"
+    stale_sha = "0" * 64
+
+    base_dict = {"table": "sum20_mirror_articles", "id": 44, "partition": "ЗАМО́К²"}
+    base_ulif = {"ulif_entry_id": 76793, "sense_gloss": "", "headword": "замо́к"}
+
+    stale_cases = [
+        (
+            "reviewer_stale_dict_digest",
+            {
+                "entry": 128973,
+                "ulif": [{**base_ulif, "sha256": ulif_sha}],
+                "dictionary": {**base_dict, "sha256": zamok_sha},
+            },
+            {
+                "entry": 128973,
+                "ulif": [{**base_ulif, "sha256": ulif_sha}],
+                "dictionary": {**base_dict, "sha256": stale_sha},
+            },
+        ),
+        (
+            "reviewer_stale_ulif_digest",
+            {
+                "entry": 128973,
+                "ulif": [{**base_ulif, "sha256": ulif_sha}],
+                "dictionary": {**base_dict, "sha256": zamok_sha},
+            },
+            {
+                "entry": 128973,
+                "ulif": [{**base_ulif, "sha256": stale_sha}],
+                "dictionary": {**base_dict, "sha256": zamok_sha},
+            },
+        ),
+        (
+            "picker_stale_dict_digest",
+            {"entry": 128973, "ulif": [base_ulif], "dictionary": {**base_dict, "sha256": stale_sha}},
+            {"entry": 128973, "ulif": [base_ulif], "dictionary": base_dict},
+        ),
+        (
+            "picker_stale_ulif_digest",
+            {"entry": 128973, "ulif": [{**base_ulif, "sha256": stale_sha}], "partition": "ЗАМО́К²"},
+            {
+                "entry": 128973,
+                "ulif": [{**base_ulif, "sha256": ulif_sha}],
+                "dictionary": {**base_dict, "sha256": zamok_sha},
+            },
+        ),
+    ]
+    for label, pick_binding, rev_binding in stale_cases:
+        picks_bytes = json.dumps(
+            {"rows": [{"card_id": "wc_zamok0000002", "binding": pick_binding}]},
+            ensure_ascii=False,
+        ).encode()
+        picks_path.write_bytes(picks_bytes)
+        review_path.write_text(
+            json.dumps({"rows": [{"card_id": "wc_zamok0000002", "binding": rev_binding}]}, ensure_ascii=False)
+        )
+        doc, skipped = decisions.decide(
+            picks_path,
+            review_path,
+            tmp_path / f"{label}.json",
+            readers,
+            words_doc,
+            picked_by_override=cli_pick,
+            approved_by_override=cli_rev,
+            picks_sha256=hashlib.sha256(picks_bytes).hexdigest(),
+            root=tmp_path,
+        )
+        assert doc["bindings"] == {}, label
+        assert [s["reason"] for s in skipped] == ["binding_store_changed"], label
+
+    # Matching (or omitted) digests succeed and write the live store digests into output.
+    ok_picks = json.dumps(
+        {
+            "rows": [
+                {"card_id": "wc_zamok0000002", "binding": {"entry": 128973, "ulif": [base_ulif], "partition": "ЗАМО́К²"}}
+            ]
+        },
+        ensure_ascii=False,
+    ).encode()
+    picks_path.write_bytes(ok_picks)
+    review_path.write_text(
+        json.dumps(
+            {
+                "rows": [
+                    {
+                        "card_id": "wc_zamok0000002",
+                        "binding": {"entry": 128973, "ulif": [base_ulif], "dictionary": base_dict},
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc_ok, sk_ok = decisions.decide(
+        picks_path,
+        review_path,
+        tmp_path / "ok.json",
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=hashlib.sha256(ok_picks).hexdigest(),
+        root=tmp_path,
+    )
+    assert sk_ok == []
+    written = doc_ok["bindings"]["wc_zamok0000002"]
+    assert written["dictionary"]["sha256"] == zamok_sha
+    assert written["ulif"][0]["sha256"] == ulif_sha
+
+
+def test_decide_reads_default_decisions_dir_never_output_dir_and_excludes_out_file(tmp_path: Path) -> None:
+    """Defect class (Finding 5): `decide` scans the `--out` parent directory as a decisions directory,
+    crashing on unrelated JSON or loading stray bindings from it, or fails to exclude `--out` itself
+    when `--out` lies inside the default decisions directory."""
+    readers, words_doc, zamok_sha, zamok2_sha, ulif_sha = _make_zamok_binding_fixture()
+    cli_pick = {"model": "gemini-4-neon-high", "task": "pick-f5"}
+    cli_rev = {"model": "gpt-6.2-sol", "task": "rev-f5"}
+
+    fake_root = tmp_path / "repo"
+    default_dir = fake_root / "registry/atlas/a1-v9/decisions"
+    default_dir.mkdir(parents=True)
+    binding_doc = {
+        "schema": "a1-v9-decisions.v1",
+        "picks_sha256": "1" * 64,
+        "review_sha256": "2" * 64,
+        "cards": {},
+        "bindings": {
+            "wc_zamok0000002": {
+                "entry": 128973,
+                "ulif": [{"ulif_entry_id": 76793, "sense_gloss": "", "headword": "замо́к", "sha256": ulif_sha}],
+                "partition": "ЗАМО́К²",
+                "dictionary": {
+                    "table": "sum20_mirror_articles",
+                    "id": 44,
+                    "sha256": zamok_sha,
+                    "partition": "ЗАМО́К²",
+                },
+                "decided_by": [
+                    {"model": "gemini-4-neon-high", "family": "google", "task": "p0"},
+                    {"model": "gpt-6.2-sol", "family": "openai", "task": "r0"},
+                ],
+            }
+        },
+    }
+
+    answers_dir = tmp_path / "answers"
+    answers_dir.mkdir()
+    picks_path = answers_dir / "picks.json"
+    review_path = answers_dir / "review.json"
+    sense_picks = json.dumps(
+        {
+            "rows": [
+                {
+                    "card_id": "wc_zamok0000002",
+                    "entry": 128973,
+                    "word": "замок",
+                    "sense_id": "s1",
+                    "definition_sha256": zamok2_sha,
+                    "examples": [],
+                }
+            ]
+        },
+        ensure_ascii=False,
+    ).encode()
+    picks_path.write_bytes(sense_picks)
+    picks_sha = hashlib.sha256(sense_picks).hexdigest()
+    review_path.write_text(
+        json.dumps({"rows": [{"card_id": "wc_zamok0000002", "sense": "approve", "sense_id": "s1"}]}, ensure_ascii=False)
+    )
+
+    # 1. With no `--decisions-dir`, unrelated JSON in `--out`'s parent directory is NOT scanned,
+    # while the binding in the declared default directory IS loaded.
+    out_dir = tmp_path / "scratch_out"
+    out_dir.mkdir()
+    (out_dir / "unrelated.json").write_text(json.dumps({"not_decisions": True}))
+    binding_file = default_dir / "01-bindings.json"
+    binding_file.write_text(json.dumps(binding_doc, ensure_ascii=False))
+
+    doc1, sk1 = decisions.decide(
+        picks_path,
+        review_path,
+        out_dir / "senses.json",
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=picks_sha,
+        root=fake_root,
+    )
+    assert sk1 == []
+    assert set(doc1["cards"]) == {"wc_zamok0000002"}
+
+    # 2. A stray binding placed ONLY in `--out`'s parent directory is NOT loaded when default dir has none.
+    binding_file.unlink()
+    (out_dir / "stray-binding.json").write_text(json.dumps(binding_doc, ensure_ascii=False))
+    doc2, sk2 = decisions.decide(
+        picks_path,
+        review_path,
+        out_dir / "senses2.json",
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=picks_sha,
+        root=fake_root,
+    )
+    assert doc2["cards"] == {}
+    assert [s["reason"] for s in sk2] == ["store_sense_missing"]
+
+    # 3. When `--out` itself lies in the default decisions directory, `--out` is excluded from existing bindings.
+    self_out = default_dir / "batch.json"
+    self_out.write_text(json.dumps(binding_doc, ensure_ascii=False))
+    doc3, sk3 = decisions.decide(
+        picks_path,
+        review_path,
+        self_out,
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=picks_sha,
+        root=fake_root,
+    )
+    assert doc3["cards"] == {}
+    assert [s["reason"] for s in sk3] == ["store_sense_missing"]
+
+
+@pytest.mark.parametrize(
+    ("case_name", "bad_picks", "bad_reviews", "expected_reason", "expect_bad_card_absent"),
+    [
+        (
+            "binding_pick_missing_card_id",
+            [{"entry": 128973, "word": "замок", "binding": {"entry": 128973, "ulif": [], "partition": None}}],
+            [{"card_id": "wc_bad000000001", "binding": {"entry": 128973, "ulif": [], "partition": None}}],
+            "binding_card_id_missing",
+            True,
+        ),
+        (
+            "binding_unknown_card_id",
+            [{"card_id": "wc_unknown00001", "binding": {"entry": 128973, "ulif": [], "partition": None}}],
+            [{"card_id": "wc_unknown00001", "binding": {"entry": 128973, "ulif": [], "partition": None}}],
+            "unknown_word_entry",
+            True,
+        ),
+        (
+            "binding_review_missing_card_id",
+            [{"card_id": "wc_bad000000001", "binding": {"entry": 128973, "ulif": [], "partition": None}}],
+            [{"entry": 128973, "binding": {"entry": 128973, "ulif": [], "partition": None}}],
+            "binding_card_id_missing",
+            True,
+        ),
+        (
+            "entry_review_ambiguous_two_picks",
+            [
+                {
+                    "card_id": "wc_amb100000001",
+                    "entry": 200,
+                    "word": "мій",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                },
+                {
+                    "card_id": "wc_amb200000002",
+                    "entry": 200,
+                    "word": "моя",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                },
+            ],
+            [{"entry": 200, "sense": "approve", "sense_id": "s1"}],
+            "review_ambiguous",
+            True,
+        ),
+        (
+            "card_id_wrong_type",
+            [
+                {
+                    "card_id": 123,
+                    "entry": 101,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve"}],
+            "card_id_malformed",
+            True,
+        ),
+        (
+            "entry_odd_digit",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": "128973²",
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve"}],
+            "entry_malformed",
+            True,
+        ),
+        (
+            "entry_bool_type",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": True,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve"}],
+            "entry_malformed",
+            True,
+        ),
+        (
+            "word_wrong_type",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": 101,
+                    "word": ["тато"],
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve"}],
+            "word_malformed",
+            True,
+        ),
+        (
+            "sense_id_wrong_type_in_review",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": 101,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve", "sense_id": []}],
+            "sense_id_malformed",
+            True,
+        ),
+        (
+            "definition_sha256_wrong_type_in_review",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": 101,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve", "definition_sha256": 0}],
+            "definition_sha256_malformed",
+            True,
+        ),
+        (
+            "cross_reference_wrong_type_on_plain_sense",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": 101,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "cross_reference": 123,
+                    "examples": [],
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve"}],
+            "pick_cross_reference_mismatch",
+            True,
+        ),
+        (
+            "examples_wrong_type_not_list",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": 101,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": 123,
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve"}],
+            "examples_malformed",
+            True,
+        ),
+        (
+            "example_at_odd_digit",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": 101,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [{"at": "textbooks:123² [0:5]", "text": "Тато."}],
+                }
+            ],
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "sense": "approve",
+                    "examples": [{"at": "textbooks:123² [0:5]", "verdict": "approve"}],
+                }
+            ],
+            "invalid_locator",
+            False,
+        ),
+        (
+            "example_text_wrong_type",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": 101,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [{"at": "textbooks:123 [0:5]", "text": 123}],
+                }
+            ],
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "sense": "approve",
+                    "examples": [{"at": "textbooks:123 [0:5]", "verdict": "approve"}],
+                }
+            ],
+            "example_malformed",
+            False,
+        ),
+        (
+            "binding_entry_odd_digit",
+            [{"card_id": "wc_bad000000001", "binding": {"entry": "128973²", "ulif": [], "partition": None}}],
+            [{"card_id": "wc_bad000000001", "binding": {"entry": "128973²", "ulif": [], "partition": None}}],
+            "binding_malformed",
+            True,
+        ),
+        (
+            "binding_ulif_id_odd_digit",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "binding": {"entry": 101, "ulif": [{"ulif_entry_id": "76793²", "sense_gloss": ""}]},
+                }
+            ],
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "binding": {"entry": 101, "ulif": [{"ulif_entry_id": "76793²", "sense_gloss": ""}]},
+                }
+            ],
+            "binding_malformed",
+            True,
+        ),
+        (
+            "binding_wrong_type_list",
+            [{"card_id": "wc_bad000000001", "binding": ["not-an-object"]}],
+            [{"card_id": "wc_bad000000001", "binding": ["not-an-object"]}],
+            "binding_malformed",
+            True,
+        ),
+        (
+            "picked_by_wrong_type",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": 101,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "picked_by": {"model": "gemini-4-neon-high", "task": 42},
+                    "examples": [],
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve"}],
+            "picker_model_mismatch",
+            True,
+        ),
+        (
+            "approved_by_wrong_type",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": 101,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve", "approved_by": ["gpt-6.2-sol"]}],
+            "reviewer_model_mismatch",
+            True,
+        ),
+        (
+            "duplicate_pick_same_card",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": 101,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                },
+                {"entry": 101, "word": "тато", "sense_id": "s1", "definition_sha256": "__BAD_SHA__", "examples": []},
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve"}],
+            "duplicate_row",
+            True,
+        ),
+        (
+            "duplicate_review_same_card",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": 101,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                }
+            ],
+            [
+                {"card_id": "wc_bad000000001", "sense": "approve"},
+                {"card_id": "wc_bad000000001", "sense": "approve"},
+            ],
+            "duplicate_row",
+            True,
+        ),
+    ],
+)
+def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
+    tmp_path: Path,
+    case_name: str,
+    bad_picks: list[dict[str, Any]],
+    bad_reviews: list[dict[str, Any]],
+    expected_reason: str,
+    expect_bad_card_absent: bool,
+) -> None:
+    """Defect class (Findings 2, 4, and semi-trusted answer hardening): malformed types, odd Unicode
+    digits, missing binding `card_id`, ambiguous entry reviews, or duplicate rows crash `decide` or
+    leak approvals instead of skipping with a reason while deciding a valid row behind them."""
+    good_def = "Жінка стосовно її дітей."
+    bad_def = "Чоловік стосовно його дітей."
+    good_sha = sources.text_sha256(good_def)
+    bad_sha = sources.text_sha256(bad_def)
+    chunk = "Ранок.\n\nМама готує сніданок.\n"
+    sentence = "Мама готує сніданок."
+    start = chunk.index(sentence)
+    end = start + len(sentence)
+    good_at = f"textbooks:123 [{start}:{end}]"
+
+    readers = _FakeReaders(
+        passages={
+            ("textbooks", 123): {
+                "table": "textbooks",
+                "id": 123,
+                "chunk_id": "tb_123",
+                "source_file": "1-klas-test",
+                "text": chunk,
+            }
+        },
+        forms_by_entry={
+            101: [{"form": "тато", "lemma": "тато", "pos": "noun", "tags": "noun:anim:m:v_naz"}],
+            128973: [{"form": "замок", "lemma": "замок", "pos": "noun", "tags": "noun:inanim:m:v_naz"}],
+        },
+        dict_articles={
+            "мама": [_sum20_article(1, "МАМА", f"МА́МА, и, ж. 1. {good_def}")],
+            "тато": [_sum20_article(2, "ТАТО", f"ТА́ТО, а, ч. 1. {bad_def}")],
+            "мій": [_sum20_article(3, "МІЙ", f"МІЙ, мого́, займ. 1. {bad_def}")],
+            "моя": [_sum20_article(4, "МОЯ", f"МОЯ́, моє́ї, займ. 1. {bad_def}")],
+        },
+    )
+    words_doc = {
+        "schema": "a1-v9-words.v1",
+        "rows": [
+            {"card_id": "wc_bad000000001", "word": "тато", "entry": 101, "pos": "noun", "kind": "word", "lesson": 1},
+            {"card_id": "wc_amb100000001", "word": "мій", "entry": 200, "pos": "adj", "kind": "word", "lesson": 2},
+            {"card_id": "wc_amb200000002", "word": "моя", "entry": 200, "pos": "adj", "kind": "word", "lesson": 2},
+            {"card_id": "wc_good00000009", "word": "мама", "entry": 100, "pos": "noun", "kind": "word", "lesson": 1},
+        ],
+    }
+
+    def _subst(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        out = copy.deepcopy(rows)
+        for row in out:
+            if row.get("definition_sha256") == "__BAD_SHA__":
+                row["definition_sha256"] = bad_sha
+        return out
+
+    good_pick = {
+        "card_id": "wc_good00000009",
+        "entry": 100,
+        "word": "мама",
+        "sense_id": "s1",
+        "definition_sha256": good_sha,
+        "examples": [{"at": good_at, "text": sentence}],
+    }
+    good_review = {
+        "card_id": "wc_good00000009",
+        "sense": "approve",
+        "sense_id": "s1",
+        "examples": [{"at": good_at, "verdict": "approve"}],
+    }
+
+    picks_path = tmp_path / f"{case_name}_picks.json"
+    review_path = tmp_path / f"{case_name}_review.json"
+    out_path = tmp_path / f"{case_name}_out.json"
+    picks_bytes = json.dumps({"rows": [*_subst(bad_picks), good_pick]}, ensure_ascii=False).encode()
+    picks_path.write_bytes(picks_bytes)
+    review_path.write_text(json.dumps({"rows": [*bad_reviews, good_review]}, ensure_ascii=False))
+
+    doc, skipped = decisions.decide(
+        picks_path,
+        review_path,
+        out_path,
+        readers,
+        words_doc,
+        picked_by_override={"model": "gemini-4-neon-high", "task": "pick-tbl"},
+        approved_by_override={"model": "gpt-6.2-sol", "task": "rev-tbl"},
+        picks_sha256=hashlib.sha256(picks_bytes).hexdigest(),
+        root=tmp_path,
+    )
+    reasons = [item["reason"] for item in skipped]
+    assert expected_reason in reasons, (case_name, skipped)
+    assert "wc_good00000009" in doc["cards"], case_name
+    assert len(doc["cards"]["wc_good00000009"]["examples"]) == 1, case_name
+    assert doc["bindings"] == {}, case_name
+    if expect_bad_card_absent:
+        assert set(doc["cards"]) == {"wc_good00000009"}, case_name
+    else:
+        assert doc["cards"]["wc_bad000000001"]["examples"] == [], case_name
