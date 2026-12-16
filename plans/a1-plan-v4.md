@@ -246,6 +246,12 @@ In L1–7 start with the short exchange, then connect it to print and sound work
 - Use a new desk cue with this exchange as a teaching reference: — Як вас звати? / — Ярина Бойко. / — Повторіть, будь ласка. / — Я-ри-на Бой-ко. <!-- VERIFY -->
 - The exchange models asking for a repeat. Teach letter-by-letter spelling with a different name made of known letters before the assessment. The desk check asks the learner to give a name and spell a supplied name letter by letter using known letters. Score the name turn and the complete ordered sequence of letters separately. Show the supplied name as the prompt. Score recall and ordering of the letter names with the letter-name guide and pronunciation audio unavailable during the first attempt. Offer pronunciation audio, a translation, feedback and a retry after the first attempts. Keep the short “I can” list.
 
+## Sections 2 and 3 in detail
+
+- Lessons 9–14: [a1-plan-v4-section-2.md](a1-plan-v4-section-2.md). Lessons 15–22: [a1-plan-v4-section-3.md](a1-plan-v4-section-3.md).
+- Every recording used in these lessons, with link, start and end: [a1-plan-v4-clips.json](a1-plan-v4-clips.json).
+- Sound files on ukrainianlessons.com, by page and word: [a1-sound-index.json](a1-sound-index.json). A recording counts as missing only after a search there.
+
 ## Open items
 
 - **P1. Opening and family materials and trial setup.** The pilot lead will check exact Anna recordings line by line before script selection, bring proposed substitutions to the owner and verify the 33 familiar alphabet examples and rendered lesson and workbook assets before trial. Before assignment, set participant counts and assignments, the common screening and exclusion rules, the reserved cues and family actions, and the L1 blending items and rubric from the actual taught patterns. Use recruitment and the prepared candidate materials to settle those details. Capture first attempts, time and help for each candidate and the held-out family check.
