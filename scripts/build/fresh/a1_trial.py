@@ -627,7 +627,7 @@ def apply_writer_structure(
                 CODE_WRITER_STRUCTURE_INVALID, f"activity {aid!r} has unknown type {act_type!r}"
             )
         placement = act.get("placement")
-        if placement not in {"inline", "workbook"}:
+        if not isinstance(placement, str) or placement not in {"inline", "workbook"}:
             raise A1TrialStructureError(
                 CODE_WRITER_STRUCTURE_INVALID, f"activity {aid!r} placement must be 'inline' or 'workbook'"
             )

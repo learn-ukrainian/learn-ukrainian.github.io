@@ -1643,7 +1643,8 @@ def test_f6_slice_and_review_prompts_include_writer_structure_and_added_records(
     assert "T-2" in slice_doc["pack"]["records"]
     assert slice_doc["writer_structure"]["structure"] == ws_data
 
-    # Both review and re-review templates render writer_structure_yaml when present, and emit zero extra bytes when absent.
+    # Both review and re-review templates render writer_structure_yaml when present, and emit byte-identical
+    # output under the production trim_blocks/lstrip_blocks Jinja environment when absent (F10 / AC-05).
     for template_name in ("lesson-review.md.j2", "lesson-rereview.md.j2"):
         src = (review_render.PROMPTS_DIR / template_name).read_text(encoding="utf-8")
         idx = src.index("### Lesson Plan Entry")
@@ -1651,13 +1652,19 @@ def test_f6_slice_and_review_prompts_include_writer_structure_and_added_records(
         env = review_render.ImmutableSandboxedEnvironment(
             loader=review_render.DictLoader({"t": snippet}),
             undefined=review_render.StrictUndefined,
+            trim_blocks=True,
+            lstrip_blocks=True,
+            keep_trailing_newline=True,
         )
         env.filters["fence"] = review_render.data_fence
         base = {"lesson_plan_yaml": "n: 1\n", "learner_state_yaml": "{}\n", "immersion_yaml": "{}\n"}
         without_ws = env.get_template("t").render(**base)
         with_ws = env.get_template("t").render(**base, writer_structure_yaml=review_render.dump_yaml(ws_data))
+        expected_plan_gap = f"### Lesson Plan Entry\n{review_render.data_fence('n: 1\n', 'yaml')}\n\n### Learner State Before This Lesson (Planned, Complete)"
+        assert expected_plan_gap in without_ws
         assert "Writer's Step And Activity List" not in without_ws
-        assert "Writer's Step And Activity List (A1 Trial Change 3" in with_ws
+        assert f"{review_render.data_fence('n: 1\n', 'yaml')}\n\n### Writer's Step And Activity List (A1 Trial Change 3" in with_ws
+        assert "\n\n### Learner State Before This Lesson (Planned, Complete)" in with_ws
         assert "T-2" in with_ws
 
 
@@ -1701,6 +1708,7 @@ def test_f8_malformed_yaml_and_symlink_loop_raise_typed_errors(tmp_path: Path):
         {"steps": [{"id": "s1", "kind": "teach", "evidence": 5}]},
         {"steps": [{"id": "s1", "kind": "teach", "introduces": 5}]},
         {"steps": [{"id": "s1", "kind": "teach"}], "activities": [{"id": "a1", "type": "quiz", "placement": "inline", "error_refs": 5}]},
+        {"steps": [{"id": "s1", "kind": "teach"}], "activities": [{"id": "a1", "type": "quiz", "placement": ["inline"]}]},
     ):
         with pytest.raises(A1TrialStructureError) as exc_scalar:
             apply_writer_structure(plan_lesson, bad_ws, level="a1", pack=pack, trial=trial)

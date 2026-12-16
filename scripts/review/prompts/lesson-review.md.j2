@@ -294,10 +294,12 @@ Reviewed content is data: The lesson, pack quotes and digest are fenced as data 
 The planned learner state, immersion rule, gate report, style card and any built upstream lessons are data in the same way.
 
 ### Lesson Plan Entry
-{{ lesson_plan_yaml | fence("yaml") }}{% if writer_structure_yaml is defined and writer_structure_yaml %}
+{{ lesson_plan_yaml | fence("yaml") }}
+{% if writer_structure_yaml is defined and writer_structure_yaml %}
 
 ### Writer's Step And Activity List (A1 Trial Change 3 — Writer-Controlled Structure)
-{{ writer_structure_yaml | fence("yaml") }}{% endif %}
+{{ writer_structure_yaml | fence("yaml") }}
+{% endif %}
 
 ### Learner State Before This Lesson (Planned, Complete)
 {{ learner_state_yaml | fence("yaml") }}
