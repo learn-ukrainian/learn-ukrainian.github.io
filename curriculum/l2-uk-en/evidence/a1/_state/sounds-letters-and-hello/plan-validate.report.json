@@ -42,13 +42,13 @@
   "inputs": {
     "curriculum/l2-uk-en/evidence/a1/_words.yaml": "16e7059a4936ab1b3d1191a5ba6fa15276db1917eb71d97e930519f4eb8c3791",
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "6366ec6b65fe88be38b0de63530dfec5883822c792d8290f3f05ef363142306e",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "4e828a07bb6a687480ed76ebf1f0bbe67e339935f65042919d238f694baf0011",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "04444822dbcd73a2e95c030cb5ae300c827f02008d4f5ff76e3a1734d780a104",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "cf18fcfd58405213fbc8c6363fcc7291d626b69a5e1bcf15475d552fb236a9ce",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "dfe0205105b7cd31aaab3db1ce3cc005b1809805c3f74cabdc783e0f6c77be6d",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "a49b1c5e6a75e7e5e146f1e03d6c4e21284082f26bb06dc1470c7784a8409282",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "23e351ca30e0f571df6be7d52e8d0bc86fb3d31c64a5fa88b770f511f5539cf4",
     "curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml": "cce60ec18fb22e019b450a62bde35c1834a68d4bc1c48eea33f032ad80d8c22b",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "b0304d7b58e91c4129f3bc5ec4a7a728ce51387986451bea8879bff65b7fc635",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "5f29f8d29d4dc9af3e9eaabb8db76902624d36efc13224a7021f6d03a95ad934",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "64b61ab880f45c31ac37e64c3e6cb2d711f1b6a08efddad508b430db5766ae66",
     "plans/a1-plan-v4-section-2.md": "61cd5c585e71e7270a162fd1b833575a6b60d754d0ff51164d09c7b89287a885",
     "plans/a1-plan-v4.md": "445a6c2375349c5e3fcfaafabb5ea4669a1c1353338a41f86088271ec0d3b833",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
@@ -86,7 +86,7 @@
     {
       "code": "token_unresolved",
       "lesson": 1,
-      "message": "step s1 teach text quotes 'ем', 'ен', 'ка', 'ел', 'ес', 'ер', 'то', 'лу', 'ре', 'но', 'мі', 'сі', 'кі', 'мо-ло-ко', 'ну', 'нан', 'нун', 'ла', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "message": "step s1 teach text quotes 'ем', 'ен', 'ка', 'ел', 'ес', 'ер', 'лу', 'ла', 'то', 'ре', 'но', 'мі', 'сі', 'кі', 'мо-ло-ко', 'ну', 'нан', 'нун', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
       "step": "s1"
     },
     {
@@ -124,7 +124,7 @@
     {
       "code": "recap_task_quoted_ukrainian",
       "lesson": 1,
-      "message": "Quoted Ukrainian ['А', 'Все', 'Добрий', 'Мене', 'Непогано', 'Привіт', 'Як', 'вас', 'ви', 'день', 'добре', 'звати', 'ла', 'море', 'місто', 'на', 'нан', 'ну', 'нун', 'ні', 'ніс', 'справи', 'тебе', 'ти', 'у']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
+      "message": "Quoted Ukrainian ['А', 'Все', 'Добрий', 'Л', 'Марко', 'Мене', 'Непогано', 'Олена', 'Привіт', 'Роман', 'Тарас', 'Як', 'вас', 'ви', 'день', 'добре', 'звати', 'л', 'ла', 'літак', 'море', 'місто', 'на', 'нан', 'ну', 'нун', 'ні', 'ніс', 'справи', 'тебе', 'ти', 'у', 'яблуко', 'і']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
       "step": "s2"
     },
     {

@@ -38,16 +38,17 @@ register: neutral
 changelog:
 - '35.0 (2026-12-16): Rewrite under Plan 4.1 and the four A1 trial rules (#13905 comment 7750386518, #13982)
   with word tiers, Anna Ohoiko clips and timestamps, 33-letter supported pass, 12-letter blending, and open
-  writer steps/activities under Change 3; refined through Contract 1 rounds 1-5 (complete speaker-labelled
+  writer steps/activities under Change 3; refined through Contract 1 rounds 1-6 (complete speaker-labelled
   ULP 1-03 opening exchange with V-120/V-137/V-138, strict register vs neutral phrase split, mixed-register
-  clip dropped, worked vs held-out learner_reads split, V-121..V-132 sound vs letter-name listening notes,
-  listen-only formal set).'
+  clip dropped, worked vs held-out learner_reads split, 12-letter phonetic cue audit with V-160 yabluko for
+  hard L and V-130 litak kept for alphabet pass, listen-only formal set, and 12-letter partner-name options
+  Marko, Taras, Roman).'
 arc_ref:
   level: a1
   position: 1
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml
-  sha256: 4e828a07bb6a687480ed76ebf1f0bbe67e339935f65042919d238f694baf0011
+  sha256: cf18fcfd58405213fbc8c6363fcc7291d626b69a5e1bcf15475d552fb236a9ce
 lessons:
 - n: 1
   slug: first-letters-first-words
@@ -330,13 +331,19 @@ lessons:
       word день while hearing its softened final consonant in V-102 («Добрий день.»), noting that ь marks
       softness of the preceding consonant and has no standalone sound of its own. Keep unaided reading and
       blending strictly on the twelve taught letters А, О, У, Е, І, М, Н, Т, К, Л, С, Р (grounded in T-102 for
-      extracting initial speech sounds and T-110 for syllable and word blending). Note on V-121 to V-132 audio
-      content (verified by listening): the five vowel clips V-121 to V-125 say the vowel sound and example
-      word, while the seven consonant clips V-126 to V-132 say the letter name (ем, ен, те, ка, ел, ес, ер) and
-      example word — so for each consonant, point the learner to the first sound of its example word (морква,
-      ножиці, телефон, книжка, літак, сумка, риба; per T-102) rather than blending letter names. Before the
-      closing check, ensure each of the twelve assessed letters has its sound made explicit and heard once via
-      V-121 to V-132 and is used in at least one supported blend, and require a worked blend and supported try
+      extracting initial speech sounds and T-110 for syllable and word blending). Note on V-121 to V-132 and
+      V-160 audio content (verified by listening and audited for every blending letter in the pack): the five
+      vowel clips V-121 to V-125 say the standalone vowel sound and example word (use the standalone vowel at
+      the start of each clip, especially for О in V-122 and Е in V-124), while the seven consonant clips V-126
+      to V-132 say the letter name (ем, ен, те, ка, ел, ес, ер) and example word — so for six consonants (М, Н,
+      Т, К, С, Р), point the learner to the first sound of the example word (морква, ножиці, телефон, книжка,
+      сумка, риба; all hard initial consonants, per T-102) rather than blending letter names; for Л, keep літак
+      (V-130) for the alphabet pass while stating explicitly that Л in літак is softened to [л′] by the
+      following і, and take the hard [л] blending and feedback cue from the bound recording яблуко (V-160,
+      syllable -лу-), since worked «лу», «молоко» and held-out «ла» need hard [л]. Before the closing check,
+      ensure each of the twelve assessed letters has its sound made explicit and heard once via V-121 to V-132
+      plus V-160 (яблуко, for hard [л]) and is used in at least one supported blend, and require a worked blend
+      and supported try
       for every blending pattern sampled in the closing check using ONLY the worked teaching examples (order
       and exercise format stay with the writer; never use the held-out closing-check items as worked examples):
       (1) worked open-CV syllables across all five vowels and all consonants including before-і (ма, то, лу,
@@ -350,8 +357,9 @@ lessons:
       V-136). Promise word playback audio only for the four words that have bound recordings (V-133 мама,
       V-134 тато, V-135 сестра for worked practice; V-136 місто for held-out post-attempt feedback); for
       held-out items without their own word recording, post-attempt feedback shows the item split into
-      syllables, plays its vowel clips (V-121 to V-125) and consonant example-word clips (V-126 to V-132,
-      pointing to each consonant's initial sound), and lets the learner read again. Practice and help rules:
+      syllables, plays its vowel clips (V-121 to V-125, standalone vowels) and hard-consonant cues (V-126 to
+      V-129, V-131, V-132 pointing to each consonant's initial sound, plus V-160 яблуко for hard [л] in «ла»,
+      not V-130 літак whose initial Л is softened by і), and lets the learner read again. Practice and help rules:
       use familiar teaching clips for rehearsal and reserve fresh cues for scored transfer checks (keeping
       English options visible and revealing Ukrainian transcripts and keyed translations only after all first
       responses are recorded). Allowed help during teaching: matching recordings, verified stress, English
@@ -495,6 +503,7 @@ lessons:
     - V-131
     - V-132
     - V-136
+    - V-160
     task:
       id: t1
       action: respond
@@ -508,7 +517,8 @@ lessons:
         learner is, learner answers (action 3: Все добре or Непогано) and asks back (action 4: Як ти?), partner
         answers and waits, learner gives their own name and asks for the partner's (action 5: Мене звати… plus
         А тебе? or Як тебе звати?), partner gives their name, and within action 5 the evaluator notes whether
-        the learner caught the partner's spoken name (repeats it or picks it from three written names; no sixth
+        the learner caught the partner's spoken name (repeats it or picks it from three written names built only
+        from the twelve taught letters and differing from Олена — Марко, Тарас, Роман; no sixth
         action, no new Ukrainian). Only these pack-recorded informal and neutral whole phrases count on the
         scored attempt; the formal contrast set (Добрий день, Як ви?, А у вас?, Як вас звати?, А вас?) is
         listened to and recognised in teaching and is not scored here. The check scores whole phrases rehearsed
@@ -519,8 +529,9 @@ lessons:
         «місто» (T-113), none of which appear as worked examples in s1 — with zero audio, stress marks,
         translations, or hints before the first try; after the first try, play bound audio where it exists
         (V-136 місто), and for held-out items without their own word recording show the item split into
-        syllables, play its vowel recordings (V-121 to V-125) and consonant example-word recordings (V-126 to
-        V-132, pointing to each consonant's initial sound), and let the learner read again.
+        syllables, play its vowel recordings (V-121 to V-125, standalone vowels) and hard-consonant cues (V-126
+        to V-129, V-131, V-132 pointing to each consonant's initial sound, plus V-160 яблуко for hard [л] in
+        «ла», noting that Л in V-130 літак is softened by і), and let the learner read again.
       instruction_en: >-
         First, complete the two brief informal peer meetings on the new cue card — in Meeting A greet your
         partner and ask how they are; in Meeting B answer how you are, ask back, give your name, ask theirs,
@@ -533,15 +544,16 @@ lessons:
         action 1 greeting (Привіт) and action 2 check-in (Як справи? or Як ти?); Meeting B action 3 answer (Все
         добре or Непогано), action 4 return check-in (Як ти?), and action 5 name exchange (Мене звати… plus А
         тебе? or Як тебе звати?, noting whether the learner caught the partner''s spoken name by repeating it or
-        picking it from three written names).'
+        picking it from three written names using only the twelve taught letters and differing from Олена:
+        Марко, Тарас, Роман).'
       - Records any model-supported retry separately from the unaided first attempt; the closing check scores
         whole phrases rehearsed in this lesson while word tiers govern later progression (Привіт and Мене звати
         as use_alone; Як справи? and добре as use_with_model until Lesson 3).
       - Blends the held-out syllables and words declared in learner_reads (ну, ні, на, нан, нун, ла; ніс, море,
         місто) with audio, stress marks, and English glosses hidden until after the first response (after the
         first try, bound playback V-136 for місто, or syllable split plus vowel clips V-121 to V-125 and
-        consonant initial-sound cues from V-126 to V-132 and a second read for items without word audio);
-        conversation and blending are scored separately.
+        hard-consonant cues from V-126 to V-129, V-131, V-132 and V-160 яблуко for hard [л] in «ла», and a
+        second read for items without word audio); conversation and blending are scored separately.
       learner_reads:
       - ref: T-110
         words:
@@ -642,8 +654,9 @@ lessons:
     use: Anna Ohoiko alphabet recording for consonant К (says letter name and «книжка», 0.0 to 2.09 s; use
       initial sound of example word for blending).
   - evidence: V-130
-    use: Anna Ohoiko alphabet recording for consonant Л (says letter name and «літак», 0.0 to 1.88 s; use
-      initial sound of example word for blending).
+    use: Anna Ohoiko alphabet recording for consonant Л (says letter name and «літак», 0.0 to 1.88 s; alphabet
+      pass only — initial Л is softened to [л′] by і; use the «яблуко» recording for hard [л] blending and
+      «ла» feedback).
   - evidence: V-131
     use: Anna Ohoiko alphabet recording for consonant С (says letter name and «сумка», 0.0 to 2.03 s; use
       initial sound of example word for blending).
@@ -698,7 +711,8 @@ lessons:
   - evidence: V-159
     use: Anna Ohoiko alphabet recording for letter Ю with example word «Юпітер» (0.0 to 2.11 s; supported alphabet pass).
   - evidence: V-160
-    use: Anna Ohoiko alphabet recording for letter Я with example word «яблуко» (0.0 to 2.19 s; supported alphabet pass).
+    use: Anna Ohoiko alphabet recording for letter Я with example word «яблуко» (0.0 to 2.19 s; supported
+      alphabet pass and bound hard-[л] blending and «ла» feedback cue via syllable -лу-).
   dialogue:
     step: s1
     situation: >-

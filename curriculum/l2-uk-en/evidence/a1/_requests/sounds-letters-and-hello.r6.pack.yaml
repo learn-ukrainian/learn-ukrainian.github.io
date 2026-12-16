@@ -17,7 +17,21 @@ texts:
   span:
     first_words: 'Мовні звуки: голосні та приголосні'
     last_words: Який у тебе сьогодні настрій? Вибери.
-  supports: Grounds hearing, identifying, and saying initial speech sounds in spoken words («Вимов перший звук у словах — назвах предметів»).
+  supports: >-
+    Grounds hearing, identifying, and saying initial speech sounds in spoken words («Вимов перший звук у словах — назвах предметів»).
+    12-letter blending-cue phonetic audit (clip | spoken content | target blend sound | match/cue rule):
+    А (V-121, [а] + анана́с | [а] | MATCH via standalone [а] and initial а);
+    О (V-122, [о] + огіро́к | [о] | MATCH via standalone [о] at clip start; unstressed initial о in огіро́к precedes і);
+    У (V-123, [у] + Украї́на | [у] | MATCH via standalone [у] and initial у);
+    Е (V-124, [е] + ене́ргія | [е] | MATCH via standalone [е] at clip start; stressed -не́- also [е]);
+    І (V-125, [і] + і́грашка | [і] | MATCH via standalone [і] and stressed initial і́);
+    М (V-126, letter name «ем» + мо́рква | hard [м] | MATCH — initial м before о is hard [м]; before і in мі/місто softened per before-і note);
+    Н (V-127, letter name «ен» + но́жиці | hard [н] | MATCH — initial н before о is hard [н]; before і in ні/ніс softened per before-і note);
+    Т (V-128, letter name «те» + телефо́н | hard [т] | MATCH — initial т before е stays hard [т] in Ukrainian);
+    К (V-129, letter name «ка» + кни́жка | hard [к] | MATCH — initial к before hard н is hard [к]; before і in кі/кіт semi-softened per before-і note);
+    Л (V-130, letter name «ел» + літа́к | hard [л] needed for лу/молоко/ла | MISMATCH in V-130 — initial л before і is soft [л′]; keep V-130 for alphabet pass only and take hard [л] blending and «ла» feedback cue from V-160 я́блуко [-лу-], verified by listening; no standalone молоко clip in sound index);
+    С (V-131, letter name «ес» + су́мка | hard [с] | MATCH — initial с before у is hard [с]; before і in сі/сік softened per before-і note);
+    Р (V-132, letter name «ер» + ри́ба | hard [р] | MATCH — initial р before и is hard [р]).
 - id: T-110
   source:
     table: textbooks
@@ -335,7 +349,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for vowel А by Anna Ohoiko (0.0 to 2.46 s); listening confirmed she says vowel sound «а» then example word «ананас» (pineapple).
+  use: Public alphabet recording for vowel А by Anna Ohoiko (0.0 to 2.46 s); listening confirmed she says standalone vowel [а] then example word «анана́с» (pineapple) — target sound [а] matches all А blends.
   models:
     letters: [А]
     words: [W-349]
@@ -347,7 +361,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for vowel О by Anna Ohoiko (0.0 to 1.95 s); listening confirmed she says vowel sound «о» then example word «огірок» (cucumber).
+  use: Public alphabet recording for vowel О by Anna Ohoiko (0.0 to 1.95 s); listening confirmed she says standalone vowel [о] then example word «огіро́к» (cucumber) — use standalone [о] at clip start as the blending cue (unstressed initial о in огіро́к precedes і).
   models:
     letters: [О]
     words: [W-362]
@@ -359,7 +373,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for vowel У by Anna Ohoiko (0.0 to 2.01 s); listening confirmed she says vowel sound «у» then example word «Україна» (Ukraine).
+  use: Public alphabet recording for vowel У by Anna Ohoiko (0.0 to 2.01 s); listening confirmed she says standalone vowel [у] then example word «Украї́на» (Ukraine) — target sound [у] matches all У blends.
   models:
     letters: [У]
     words: [W-183]
@@ -371,7 +385,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for vowel Е by Anna Ohoiko (0.0 to 2.05 s); listening confirmed she says vowel sound «е» then example word «енергія» (energy).
+  use: Public alphabet recording for vowel Е by Anna Ohoiko (0.0 to 2.05 s); listening confirmed she says standalone vowel [е] then example word «ене́ргія» (energy) — use standalone [е] at clip start as the blending cue (stressed -не́- also models [е]).
   models:
     letters: [Е]
     words: [W-354]
@@ -383,7 +397,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for vowel І by Anna Ohoiko (0.0 to 2.17 s); listening confirmed she says vowel sound «і» then example word «іграшка» (toy).
+  use: Public alphabet recording for vowel І by Anna Ohoiko (0.0 to 2.17 s); listening confirmed she says standalone vowel [і] then example word «і́грашка» (toy) — standalone [і] and stressed initial і́ match all І blends.
   models:
     letters: [І]
     words: [W-356]
@@ -395,7 +409,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for consonant М by Anna Ohoiko (0.0 to 2.07 s); listening confirmed she says letter name «ем» then example word «морква» (carrot) — point learners to the first sound of «морква» for blending.
+  use: Public alphabet recording for consonant М by Anna Ohoiko (0.0 to 2.07 s); listening confirmed she says letter name «ем» then example word «мо́рква» (carrot) — initial м before о is hard [м], matching worked/held-out М blends (before і softened per before-і note).
   models:
     letters: [М]
     words: [W-360]
@@ -407,7 +421,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for consonant Н by Anna Ohoiko (0.0 to 2.15 s); listening confirmed she says letter name «ен» then example word «ножиці» (scissors) — point learners to the first sound of «ножиці» for blending.
+  use: Public alphabet recording for consonant Н by Anna Ohoiko (0.0 to 2.15 s); listening confirmed she says letter name «ен» then example word «но́жиці» (scissors) — initial н before о is hard [н], matching worked/held-out Н blends (before і softened per before-і note).
   models:
     letters: [Н]
     words: [W-361]
@@ -419,7 +433,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for consonant Т by Anna Ohoiko (0.0 to 1.95 s); listening confirmed she says letter name «те» then example word «телефон» (telephone) — point learners to the first sound of «телефон» for blending.
+  use: Public alphabet recording for consonant Т by Anna Ohoiko (0.0 to 1.95 s); listening confirmed she says letter name «те» then example word «телефо́н» (telephone) — initial т before е stays hard [т] in Ukrainian, matching all Т blends.
   models:
     letters: [Т]
     words: [W-207]
@@ -431,7 +445,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for consonant К by Anna Ohoiko (0.0 to 2.09 s); listening confirmed she says letter name «ка» then example word «книжка» (book) — point learners to the first sound of «книжка» for blending.
+  use: Public alphabet recording for consonant К by Anna Ohoiko (0.0 to 2.09 s); listening confirmed she says letter name «ка» then example word «кни́жка» (book) — initial к before hard н is hard [к], matching К blends (before і semi-softened per before-і note).
   models:
     letters: [К]
     words: [W-204]
@@ -443,7 +457,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for consonant Л by Anna Ohoiko (0.0 to 1.88 s); listening confirmed she says letter name «ел» then example word «літак» (airplane) — point learners to the first sound of «літак» for blending.
+  use: Public alphabet recording for consonant Л by Anna Ohoiko (0.0 to 1.88 s); listening confirmed she says letter name «ел» then example word «літа́к» (airplane) — alphabet pass only because initial л before і is soft [л′]; take hard [л] blending and «ла» feedback cue from V-160 «яблуко» (-лу-).
   models:
     letters: [Л]
     words: [W-359]
@@ -455,7 +469,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for consonant С by Anna Ohoiko (0.0 to 2.03 s); listening confirmed she says letter name «ес» then example word «сумка» (bag) — point learners to the first sound of «сумка» for blending.
+  use: Public alphabet recording for consonant С by Anna Ohoiko (0.0 to 2.03 s); listening confirmed she says letter name «ес» then example word «су́мка» (bag) — initial с before у is hard [с], matching С blends (before і softened per before-і note).
   models:
     letters: [С]
     words: [W-364]
@@ -467,7 +481,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for consonant Р by Anna Ohoiko (0.0 to 1.84 s); listening confirmed she says letter name «ер» then example word «риба» (fish) — point learners to the first sound of «риба» for blending.
+  use: Public alphabet recording for consonant Р by Anna Ohoiko (0.0 to 1.84 s); listening confirmed she says letter name «ер» then example word «ри́ба» (fish) — initial р before и is hard [р], matching all Р blends.
   models:
     letters: [Р]
     words: [W-363]
@@ -781,9 +795,9 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Supported alphabet pass recording for letter Я with example word «яблуко» (apple) by Anna Ohoiko.
+  use: Supported alphabet pass recording for letter Я with example word «я́блуко» (apple) by Anna Ohoiko (0.0 to 2.19 s; listening confirmed «я» then «я́блуко») — also serves as the bound hard-[л] blending and «ла» feedback cue via syllable -лу- (л before у is hard [л], unlike V-130 літа́к where л is softened by і).
   models:
-    letters: [Я]
+    letters: [Я, Л]
     words: [W-370]
     segment: 0.0–2.19
 standard:
