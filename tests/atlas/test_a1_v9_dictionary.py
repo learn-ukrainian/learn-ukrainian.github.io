@@ -1104,3 +1104,63 @@ def test_subsense_inherits_parent_singular_only_restriction_unless_overridden():
     sg_block = dic.senses(moloko_sg, dic.partitions(moloko_sg, "молоко")[0])
     nr = compiler.number_restriction(sg_block)
     assert nr["card_wide"] is True and nr["uncovered"] == []
+
+
+def test_mirror_quotations_stop_before_unmarked_set_phrases_without_dropping_real_quotes():
+    """Defect class: СУМ-20 mirror set phrases without ◇ leak into sense illustrations, or lookalike quotations cut early."""
+    cases = (
+        (
+            "пити",
+            _mirror(
+                85926,
+                "пити",
+                "пити ПИ́ТИ, п'ю, п'єш, недок. 1. Убирати вологу. "
+                "Пили поля жагучі вологу свіжу (М. Рильський). "
+                "(1) Пи́ти (випива́ти) / ви́пити хильце́м – ковтати. Він став пити хильцем (І. Микитенко). Джерело: СУМ-20",
+            ),
+            "s1",
+            ["М. Рильський"],
+        ),
+        (
+            "один",
+            _mirror(
+                73393,
+                "один",
+                "один ОДИ́Н, одного́, числ. 1. Назва числа 1. "
+                "// Весь час; постійно. Півник одно роззявляє дзьоба (І. Вирган). "
+                "Бода́й тобі́ ру́ки і но́ги полама́ло! див. полама́ти; В одні́й осо́бі див. осо́ба; "
+                "(1) Ні оди́н – ніхто. Він мовчав (І. Нечуй-Левицький). Джерело: СУМ-20",
+            ),
+            "s1.1",
+            ["І. Вирган"],
+        ),
+        (
+            "прилітати",
+            _mirror(
+                101340,
+                "прилітати",
+                "прилітати ПРИЛІТА́ТИ, а́ю, а́єш, недок. 1. З'являтися. "
+                "(1) У пункті (1) закону йдеться про право (І. Франко). "
+                "Про цей випадок див. примітку автора (Т. Шевченко). "
+                "До мене часто гість непевний приліта́ (Леся Українка). Джерело: СУМ-20",
+            ),
+            "s1",
+            ["І. Франко", "Т. Шевченко", "Леся Українка"],
+        ),
+        (
+            "пити",
+            _sum20(
+                85926,
+                "ПИТИ",
+                "ПИ́ТИ , п'ю, п'єш, недок. 1 . Убирати вологу . "
+                "Пили поля жагучі вологу свіжу (М. Рильський) . "
+                "(1) Пи́ти хильце́м – ковтати . Він став пити хильцем (І. Микитенко) .",
+            ),
+            "s1",
+            ["М. Рильський", "І. Микитенко"],
+        ),
+    )
+    for lemma, src, sense_id, expected_attrs in cases:
+        block = dic.senses(src, dic.partitions(src, lemma)[0])
+        sense = next(s for s in block["senses"] if s["sense_id"] == sense_id)
+        assert [q["attribution"] for q in sense["illustrations"]] == expected_attrs, (lemma, src["table"])

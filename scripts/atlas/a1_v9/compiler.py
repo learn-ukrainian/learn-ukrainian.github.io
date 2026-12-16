@@ -1406,6 +1406,23 @@ def omit_unverified_variants(
     return omitted
 
 
+def _other_entry_imperative(readers: SourceReaders, qualifier: str, own_entries: set[int]) -> bool:
+    """True when a sense's «наказ. сп.» names form(s) VESUM knows only as another verb entry."""
+    analyses_fn = getattr(readers, "analyses", None)
+    if analyses_fn is None:
+        return False
+    known: list[set[int]] = []
+    for word in dic.imperative_qualifier_forms(qualifier):
+        entries = {
+            row["entry_id"]
+            for row in analyses_fn(word)
+            if row.get("pos") == "verb" and "impr" in tag_parts(row.get("tags") or "")
+        }
+        if entries:
+            known.append(entries)
+    return bool(known) and all(not (entries & own_entries) for entries in known)
+
+
 def compile_card(
     selection: dict[str, Any],
     readers: SourceReaders,
@@ -1585,7 +1602,20 @@ def compile_card(
         has_blank_sense = False
         for sense in block.get("senses") or []:
             if sense["definition"]:
-                kept_senses.append(sense)
+                if teaching == "verb" and _other_entry_imperative(
+                    readers, sense.get("qualifier") or "", set(own_entries)
+                ):
+                    omitted_senses.append(
+                        {
+                            "sense_id": sense["sense_id"],
+                            "number": sense["number"],
+                            "qualifier": sense["qualifier"],
+                            "locator": sense["qualifier_locator"],
+                            "reason": "other_entry_imperative",
+                        }
+                    )
+                else:
+                    kept_senses.append(sense)
             elif sense.get("qualifier"):
                 omitted_senses.append(
                     {

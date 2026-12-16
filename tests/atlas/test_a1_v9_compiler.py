@@ -1711,3 +1711,184 @@ def test_qualifier_only_empty_sense_omitted_with_locator_and_held_only_when_none
     assert held_card["publication"]["status"] == "held"
     assert "held:dictionary_sense_unparsed" in held_card["publication"]["holds"]
     assert len(held_card["omitted_senses"]) == 1 and held_card["omitted_senses"][0]["sense_id"] == "s1"
+
+
+def test_other_verb_imperative_sense_omitted_while_own_and_unknown_stay():
+    """Defect class: shared verb article leaks another verb's «наказ. сп.» sense onto the wrong card, or drops unknown forms."""
+    shared_vts = _vts(
+        1796,
+        "давати дава́ти даю, даєш; недок., дати, дам, даси; док. "
+        "1》 перех. Передавати від однієї особи до іншої. "
+        "2》 неперех., наказ. сп. дава́й, дава́йте з інфін., недок., розм. Виражає заклик до спільної дії. "
+        "3》 неперех., наказ. сп. дай з дієсл., розм. Виражає власну готовність. "
+        "4》 наказ. сп. вигадка, часто. Уживається як спонукання. Джерело: ВТС",
+    )
+
+    def _rows(eid: int, lemma: str, aspect: str, stems: dict[str, str]) -> list[dict]:
+        out = [
+            {
+                "id": eid * 100,
+                "entry_id": eid,
+                "form": lemma,
+                "lemma": lemma,
+                "pos": "verb",
+                "tags": f"verb:{aspect}:inf",
+            }
+        ]
+        for idx, (tags, form) in enumerate(stems.items(), start=1):
+            out.append(
+                {
+                    "id": eid * 100 + idx,
+                    "entry_id": eid,
+                    "form": form,
+                    "lemma": lemma,
+                    "pos": "verb",
+                    "tags": f"verb:{aspect}:{tags}",
+                }
+            )
+        return out
+
+    davaty_rows = _rows(
+        10,
+        "давати",
+        "imperf",
+        {
+            "pres:s:1": "даю",
+            "pres:s:2": "даєш",
+            "pres:s:3": "дає",
+            "pres:p:1": "даємо",
+            "pres:p:2": "даєте",
+            "pres:p:3": "дають",
+            "past:m": "давав",
+            "past:f": "давала",
+            "past:n": "давало",
+            "past:p": "давали",
+            "impr:s:2": "давай",
+            "impr:p:1": "даваймо",
+            "impr:p:2": "давайте",
+        },
+    )
+    daty_rows = _rows(
+        20,
+        "дати",
+        "perf",
+        {
+            "futr:s:1": "дам",
+            "futr:s:2": "даси",
+            "futr:s:3": "дасть",
+            "futr:p:1": "дамо",
+            "futr:p:2": "дасте",
+            "futr:p:3": "дадуть",
+            "past:m": "дав",
+            "past:f": "дала",
+            "past:n": "дало",
+            "past:p": "дали",
+            "impr:s:2": "дай",
+            "impr:p:1": "даймо",
+            "impr:p:2": "дайте",
+        },
+    )
+
+    class _VerbReaders(_FullReaders):
+        def __init__(self, *, vesum_analyses: dict[str, list[dict]], **kwargs) -> None:
+            super().__init__(**kwargs)
+            self._analyses = vesum_analyses
+
+        def analyses(self, word: str) -> list[dict]:
+            return self._analyses.get(word, [])
+
+    def _ulif(rows: list[dict]) -> list[dict]:
+        stressed = {
+            "давати": "дава́ти",
+            "даю": "даю́",
+            "даєш": "дає́ш",
+            "дає": "дає́",
+            "даємо": "даємо́",
+            "даєте": "даєте́",
+            "дають": "даю́ть",
+            "давав": "дава́в",
+            "давала": "дава́ла",
+            "давало": "дава́ло",
+            "давали": "дава́ли",
+            "давай": "дава́й",
+            "даваймо": "дава́ймо",
+            "давайте": "дава́йте",
+            "дати": "да́ти",
+            "дам": "дам",
+            "даси": "даси́",
+            "дасть": "дасть",
+            "дамо": "дамо́",
+            "дасте": "дасте́",
+            "дадуть": "даду́ть",
+            "дав": "дав",
+            "дала": "дала́",
+            "дало": "дало́",
+            "дали": "дали́",
+            "дай": "дай",
+            "даймо": "да́ймо",
+            "дайте": "да́йте",
+        }
+        return [
+            {
+                "id": r["id"],
+                "form": r["form"],
+                "stressed": stressed[r["form"]],
+                "tags": r["tags"].split(":")[2:],
+                "variant": 1,
+            }
+            for r in rows
+        ]
+
+    readers = _VerbReaders(
+        entry_forms_map={10: davaty_rows, 20: daty_rows},
+        vesum_analyses={
+            "давай": [r for r in davaty_rows if r["form"] == "давай"],
+            "давайте": [r for r in davaty_rows if r["form"] == "давайте"],
+            "дай": [r for r in daty_rows if r["form"] == "дай"],
+            "часто": [
+                {"id": 999, "entry_id": 99, "form": "часто", "lemma": "часто", "pos": "adv", "tags": "adv:compb"}
+            ],
+        },
+        ulif_entries={
+            "давати": [
+                {
+                    "id": 100,
+                    "headword": "дава́ти",
+                    "label": "дієслово недоконаного виду",
+                    "status": "ok",
+                    "sha256": "a",
+                    "gloss": "",
+                }
+            ],
+            "дати": [
+                {
+                    "id": 200,
+                    "headword": "да́ти",
+                    "label": "дієслово доконаного виду",
+                    "status": "ok",
+                    "sha256": "b",
+                    "gloss": "",
+                }
+            ],
+        },
+        ulif_forms={100: _ulif(davaty_rows), 200: _ulif(daty_rows)},
+        vts={"давати": [shared_vts], "дати": [_vts(1843, "дати да́ти див. давати. Джерело: ВТС")]},
+    )
+
+    for lemma, eid, expected_kept, expected_omitted in (
+        ("давати", 10, ["s1", "s2", "s4"], "s3"),
+        ("дати", 20, ["s1", "s3", "s4"], "s2"),
+    ):
+        card = compiler.compile_card(
+            {"word_id": f"W-{eid}", "card_id": f"wc_verb000000{eid}", "text": lemma, "entry": {"entry_id": eid}},
+            readers,
+            _Aux(),
+            {},
+        )
+        assert card["publication"]["status"] == "ready", (lemma, card["publication"])
+        assert [s["sense_id"] for s in card["senses"]] == expected_kept
+        omitted = card.get("omitted_senses") or []
+        assert len(omitted) == 1 and omitted[0]["sense_id"] == expected_omitted
+        assert isinstance(omitted[0].get("reason"), str) and omitted[0]["reason"]
+        a, b = [int(n) for n in omitted[0]["locator"].split("[")[1].rstrip("]").split(":")]
+        assert shared_vts["article_text"][a:b] == omitted[0]["qualifier"]

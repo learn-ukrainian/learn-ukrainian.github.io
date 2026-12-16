@@ -919,6 +919,12 @@ SUB_SENSE_BREAK = re.compile(r"\s(?://|\|\||◇|△|○)(?:\s|$)")
 IDIOM_BREAK = re.compile(r"\s(?:◇|△|○)(?:\s|$)")
 SUB_SENSE_SEP_SUM20 = re.compile(r"\s//\s+")
 SUB_SENSE_SEP_VTS = re.compile(r"\s\|\|\s+")
+MIRROR_SENT_START = re.compile(r"(?:^\s*|(?<=[.!?])\s+)")
+MIRROR_CLAUSE = re.compile(r"(?:[^;.!?]|[.!?](?!\s+(?:[А-ЯІЇЄҐ(\[]|$)))+")
+MIRROR_NUMBERED_PHRASE = re.compile(r"^\(\d+\)\s+\[?[А-ЯІЇЄҐ]")
+MIRROR_XREF_PHRASE = re.compile(r"^\[?[А-ЯІЇЄҐ].*(?<![\w-])див\.\s+[а-яіїєґ'’ʼ́-]+[¹²³⁴⁵⁶⁷⁸⁹]?\.?\s*$")
+IMPERATIVE_QUALIFIER = re.compile(r"(?<![\w-])(?<!з\s)(?<!із\s)(?<!зі\s)наказ\.\s*сп\.\s+")
+IMPERATIVE_LIST = re.compile(r"([а-яіїєґ'’ʼ́`-]+)!?(?:\s*(?:,\s*[а-яіїєґ'’ʼ́`-]+!?|\(\s*[а-яіїєґ'’ʼ́`-]+!?\s*\)))*")
 QUOTE_OPENER_END = re.compile(r'(?:^|[\s.])(?:[–—*\[«“„"])$')
 SUBSENSE_QUOTATION = re.compile(
     r":\]|\s\.\.(?:\s|$)"
@@ -1224,6 +1230,31 @@ def government(text: str, start: int, end: int, locator_of) -> list[dict[str, An
     return out
 
 
+def _mirror_quotation_end(source: dict[str, Any], start: int, end: int) -> int:
+    """Stop СУМ-20 mirror quotations where unmarked trailing set phrases begin."""
+    if source["table"] != "sum20_mirror_articles":
+        return end
+    segment = source["article_text"][start:end]
+    for match in MIRROR_SENT_START.finditer(segment):
+        pos = match.end()
+        clause_m = MIRROR_CLAUSE.match(segment, pos)
+        if clause_m and ACUTE in clause_m.group(0):
+            clause = clause_m.group(0)
+            if MIRROR_NUMBERED_PHRASE.match(clause) or MIRROR_XREF_PHRASE.match(clause):
+                return start + pos
+    return end
+
+
+def imperative_qualifier_forms(qualifier: str) -> list[str]:
+    """Lowercase forms explicitly named right after «наказ. сп.» in a sense qualifier."""
+    cleaned = plain(qualifier).replace("`", "").replace("’", "'").replace("ʼ", "'")
+    match = IMPERATIVE_QUALIFIER.search(cleaned)
+    span = IMPERATIVE_LIST.match(cleaned, match.end()) if match else None
+    if not span:
+        return []
+    return re.findall(r"[а-яіїєґ'-]+", span.group(0))
+
+
 def illustrations(text: str, start: int, end: int, locator_of) -> list[dict[str, Any]]:
     """Attributed quotations inside one sense, each with exact offsets."""
     out = []
@@ -1337,7 +1368,9 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
                 "government": government(text, b_start, definition_at, locator_of),
                 "singular_only": parent_sg,
                 "plural_only": parent_pl,
-                "illustrations": illustrations(text, raw_def_end, main_end, locator_of),
+                "illustrations": illustrations(
+                    text, raw_def_end, _mirror_quotation_end(source, raw_def_end, main_end), locator_of
+                ),
             }
         )
         sub_idx = 0
@@ -1384,7 +1417,9 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
                     "government": government(text, c_start, s_def_at, locator_of),
                     "singular_only": sub_sg,
                     "plural_only": sub_pl,
-                    "illustrations": illustrations(text, s_raw_def_end, c_end, locator_of),
+                    "illustrations": illustrations(
+                        text, s_raw_def_end, _mirror_quotation_end(source, s_raw_def_end, c_end), locator_of
+                    ),
                 }
             )
     return {
