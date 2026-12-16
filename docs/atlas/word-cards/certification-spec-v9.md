@@ -214,9 +214,13 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
   second uses (`та` → `той`, `друга` → `друг`, `його` → `він`, `її` → `вона`, `це` → `цей`, conjunction
   `що` 429016, and neuter `сім'я` 359285). Inventory keys with several VESUM entries keep
   one row with `entry: null` and `reason: "several_dictionary_entries"`. Existing `wc_` IDs from
-  `selection.json`, `pilot.json` and `registry/atlas/identity/` are kept read-only; new opaque `wc_` IDs
-  are minted once and preserved on rerun. `sources` records the SHA-256 digest of every input file
-  (including all `plans/a1-plan-v4*.md` files and `selection.json`): the committed-list test runs the
+  `selection.json`, `pilot.json` and `registry/atlas/identity/` are kept read-only; card IDs are assigned
+  in passes over all rows (headwords before forms inside each pass: exact authoritative matches first, then
+  exact prior signatures including renamed `_prior_key`, then spelling fallback only when that prior row was
+  not matched by another row, then newly minted opaque IDs last). `sources` records the SHA-256 digest of
+  every input file read by `build_word_list` and `_load_existing_ids` (including all `plans/a1-plan-v4*.md`
+  files, `selection.json`, `pilot.json`, and `registry/atlas/identity/*.json`) through one shared
+  `input_digests` function used for both writing and checking: the committed-list test runs the
   byte comparison and `_words.yaml`/`selection.json` checks only when those recorded digests match the
   present inputs (while always checking committed card IDs and row-count consistency), whereas
   `words --check` keeps refusing any drift.
@@ -229,15 +233,19 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
   (skipped with `binding_card_id_missing` or `unknown_word_entry` otherwise; entry-based resolution stays only
   for rows without a `binding`), counts a review row carrying `card_id` only for that card and an entry-only
   review only when unambiguous (`review_ambiguous` otherwise), skips duplicate picks or reviews for the same
-  card with `duplicate_row`, parses every integer id strictly as an `int` (not `bool`) or ASCII digits `0-9`,
+  card with `duplicate_row`, parses every answer and decision JSON file through one safe helper whose
+  `parse_int`/`parse_float`/`parse_constant` turn >19-digit integers, `NaN`/`Infinity`, and non-finite floats
+  into values `parse_id` refuses (so one malformed number never aborts the file), parses every integer id
+  strictly as an `int` (not `bool`) or <=19 ASCII digits `0-9`,
   verifies any agreed `binding` (same `entry`, same ULIF id set, same dictionary partition) and every
   dictionary or ULIF digest supplied by either side against the live stores (`binding_store_changed` on any
   stale digest), writes the store's digests into top-level `bindings` with `decided_by` taken strictly from
   the CLI-attested models and tasks (binding-only rows without a sense are accepted so article choice can be
   approved before meaning), reads existing bindings only from `--decisions-dir` or the declared default
   `registry/atlas/a1-v9/decisions` (excluding `--out` itself when it lies there, never scanning `--out`'s
-  parent directory), re-reads each chosen sense definition through that binding using the same resolution path
-  as `build` and re-reads each approved example substring from the store, skips any review row
+  parent directory), compiles each card through the same shared path as `build` to re-read the chosen sense
+  definition and record its `meaning_form_link_sha256` (also bound into each example's `value_sha256`),
+  re-reads each approved example substring from the store, skips any review row
   whose `sense_id` or `definition_sha256` disagrees with the pick, requires a reviewed target locator and
   digest (`cross_reference: {locator, definition_sha256}` in the pick row,
   else skipped with `cross_reference_target_not_reviewed`) before pinning a cross-reference target, and
@@ -248,8 +256,9 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
   form — both `form_of` and binding-linked — counting each selected form once, and enforcing
   `selected_rows == finished + linked_forms + waiting`). A `Refusal`, hold, blocker or exception
   during compile, cross-reference resolution or decision application affects that word alone. Approved
-  decisions fill `views.a1.sense_id` and pass examples through `examples.admit`; stale definition,
-  cross-reference target, or passage digests are ignored and recorded as waiting reasons. Verified decisions naming
+  decisions fill `views.a1.sense_id` and pass examples through `examples.admit`; a missing or changed
+  `meaning_form_link_sha256` (`decision_meaning_form_link_changed`), or a stale definition,
+  cross-reference target, or passage digest, is ignored and recorded as waiting reasons. Verified decisions naming
   explicit VESUM entries for `several_dictionary_entries` words (e.g. `коли` 170386 `adv` and 170387
   `conj`) expand into separate deterministic cards at build time. Cross-reference senses («Те саме, що …»,
   «Присл. до …») resolve their target article definition once and show it underneath with its source; a

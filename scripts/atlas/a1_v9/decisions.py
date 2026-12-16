@@ -11,11 +11,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
 
-from .examples import MODEL_FAMILIES, UKRAINIAN_REVIEWERS
+from .examples import MODEL_FAMILIES, UKRAINIAN_REVIEWERS, meaning_form_link
 from .sources import Refusal, digest, text_sha256
 from .words import ALPHABET, PILOT, ROOT, normalize_key
 
@@ -26,6 +27,43 @@ AT_RE = re.compile(r"^([a-zA-Z0-9_]+):([^\s]+)\s+\[([^\s:]+):([^\s\]]+)\]$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 MAX_ID = (1 << 63) - 1
 MAX_ID_DIGITS = 19
+
+
+class _BadJsonNumber:
+    """Placeholder for a JSON integer beyond 64-bit id range or a non-standard/non-finite numeric token."""
+
+    __slots__ = ("raw",)
+
+    def __init__(self, raw: str) -> None:
+        self.raw = raw
+
+    def __repr__(self) -> str:
+        preview = self.raw if len(self.raw) <= 32 else f"{self.raw[:16]}...({len(self.raw)} chars)"
+        return f"_BadJsonNumber({preview!r})"
+
+
+def _parse_safe_int(text: str) -> int | _BadJsonNumber:
+    digits = text[1:] if text.startswith("-") else text
+    if len(digits) > MAX_ID_DIGITS:
+        return _BadJsonNumber(text)
+    return int(text)
+
+
+def _parse_safe_float(text: str) -> float | _BadJsonNumber:
+    if len(text) > 64:
+        return _BadJsonNumber(text)
+    val = float(text)
+    return val if math.isfinite(val) else _BadJsonNumber(text)
+
+
+def load_json_safe(raw: bytes | str) -> Any:
+    """Parse JSON while turning >19-digit integers, NaN/Infinity, and non-finite floats into values `parse_id` refuses."""
+    return json.loads(
+        raw,
+        parse_int=_parse_safe_int,
+        parse_float=_parse_safe_float,
+        parse_constant=_BadJsonNumber,
+    )
 
 
 def parse_id(value: Any) -> int | None:
@@ -121,14 +159,16 @@ def decision_example_digest(
     definition_sha256: str,
     text: str,
     passage: dict[str, Any],
+    meaning_form_link_sha256: str,
 ) -> str:
-    """Digest binding one approved decision example to its card, sense, text, and passage."""
+    """Digest binding one approved decision example to its card, sense, link, text, and passage."""
     return digest(
         {
             "card_id": card_id,
             "entry": int(entry),
             "sense_id": sense_id,
             "definition_sha256": definition_sha256,
+            "meaning_form_link_sha256": meaning_form_link_sha256,
             "text": text,
             "passage": canonical_passage(passage),
         }
@@ -286,7 +326,7 @@ def load_pilot_homonyms(root: Path | None) -> tuple[dict[str, dict[str, Any]], d
     pilot_path = base / PILOT
     if not pilot_path.exists():
         return {}, {}
-    pilot = json.loads(pilot_path.read_text())
+    pilot = load_json_safe(pilot_path.read_bytes())
     homonym_decisions = pilot.get("homonym_decisions") or {}
     a1_homonyms: dict[str, dict[str, Any]] = {}
     for word_id, group in (pilot.get("homonym_cards") or {}).items():
@@ -469,8 +509,9 @@ def _read_store_sense(
     resolved_binding: dict[str, Any] | None = None,
     a1_homonyms: dict[str, dict[str, Any]] | None = None,
     homonym_decisions: dict[str, dict[str, Any]] | None = None,
-) -> tuple[dict[str, Any] | None, str | None]:
-    """Re-read one sense directly from the dictionary store using the same resolution path as `build`."""
+    get_aux: Any = None,
+) -> tuple[dict[str, Any] | None, str | None, str | None]:
+    """Re-read one sense and its meaning-form link directly through the same compile path as `build`."""
     from . import build as build_mod
 
     block, teaching = build_mod.resolve_bound_sense_block(
@@ -480,11 +521,15 @@ def _read_store_sense(
         resolved_binding=resolved_binding,
         a1_homonyms=a1_homonyms,
         homonym_decisions=homonym_decisions,
+        get_aux=get_aux,
     )
     if block is None or block.get("state") != "bound":
-        return None, teaching
+        return None, teaching, None
+    link_sha = block.get("meaning_form_link_sha256")
+    if not isinstance(link_sha, str) or not link_sha:
+        return None, teaching, None
     sense = next((s for s in block.get("senses") or [] if s.get("sense_id") == sense_id), None)
-    return sense, teaching
+    return sense, teaching, link_sha
 
 
 def _word_index(
@@ -544,6 +589,7 @@ def _resolve_word_row(
     reserved: set[str],
     minted: dict[tuple[int, str], str],
     readers: Any = None,
+    bound_by_entry_word: dict[tuple[int, str], dict[str, Any]] | None = None,
 ) -> dict[str, Any] | None:
     norm = normalize_key(word)
     direct = by_entry_word.get((entry, norm))
@@ -552,6 +598,10 @@ def _resolve_word_row(
     matches = by_entry.get(entry, [])
     if len(matches) == 1:
         return matches[0]
+    if bound_by_entry_word is not None:
+        bound = bound_by_entry_word.get((entry, norm))
+        if bound is not None:
+            return bound
     word_rows = by_word.get(norm, [])
     # A pick naming an explicit VESUM entry for a word marked `several_dictionary_entries`
     # (e.g. `коли` 170386 adv and 170387 conj) gets its own deterministic card for that entry.
@@ -605,8 +655,8 @@ def decide(
 
     review_bytes = review_path.read_bytes()
 
-    picks_doc = json.loads(picks_bytes)
-    review_doc = json.loads(review_bytes)
+    picks_doc = load_json_safe(picks_bytes)
+    review_doc = load_json_safe(review_bytes)
 
     picks_rows = _extract_rows(picks_doc, ("rows", "picks", "items"))
     review_rows = _extract_rows(review_doc, ("rows", "reviews", "items"))
@@ -617,7 +667,30 @@ def decide(
     existing_bindings = load_bindings(d_dir, exclude=out_path)
 
     by_card_id, by_entry_word, by_entry, by_word, reserved_ids = _word_index(words_doc)
+    bound_by_entry_word: dict[tuple[int, str], dict[str, Any]] = {}
+    bound_key_counts: dict[tuple[int, str], int] = {}
+    for b_cid, b_item in existing_bindings.items():
+        b_row = by_card_id.get(b_cid)
+        b_eid = parse_id(b_item.get("entry")) if not b_item.get("_conflict") else None
+        if b_row is None or parse_id(b_row.get("entry")) is not None or b_eid is None:
+            continue
+        b_key = (b_eid, normalize_key(b_row["word"]))
+        bound_key_counts[b_key] = bound_key_counts.get(b_key, 0) + 1
+        if bound_key_counts[b_key] == 1:
+            bound_by_entry_word[b_key] = b_row
+        else:
+            bound_by_entry_word.pop(b_key, None)
     minted_ids: dict[tuple[int, str], str] = {}
+    aux_cache: Any = None
+    aux_loaded = False
+
+    def _get_aux() -> Any:
+        nonlocal aux_cache, aux_loaded
+        if not aux_loaded:
+            aux_loaded = True
+            aux_cache = build_mod.AuxForms(readers)
+        return aux_cache
+
     cli_binding_deciders = [
         {"model": cli_picked_model, "family": MODEL_FAMILIES[cli_picked_model], "task": cli_picked_task},
         {"model": cli_approved_model, "family": MODEL_FAMILIES[cli_approved_model], "task": cli_approved_task},
@@ -769,6 +842,7 @@ def decide(
                 reserved_ids,
                 minted_ids,
                 readers,
+                bound_by_entry_word,
             )
             if word_row is None:
                 pre_picks.append({"err": "unknown_word_entry", "card_id": None, "entry": parsed_entry, "word": word})
@@ -1061,7 +1135,7 @@ def decide(
             )
             continue
 
-        store_sense, store_pos = _read_store_sense(
+        store_sense, store_pos, link_sha = _read_store_sense(
             readers,
             word_row,
             entry,
@@ -1069,8 +1143,9 @@ def decide(
             resolved_binding=resolved_binding,
             a1_homonyms=a1_homonyms,
             homonym_decisions=homonym_decisions,
+            get_aux=_get_aux,
         )
-        if store_sense is None or not store_sense.get("definition"):
+        if store_sense is None or not store_sense.get("definition") or not link_sha:
             skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "store_sense_missing"})
             continue
         if text_sha256(store_sense["definition"]) != def_sha:
@@ -1221,7 +1296,7 @@ def decide(
                 "span": span,
                 "chunk_sha256": text_sha256(chunk_text),
             }
-            val_sha = decision_example_digest(card_id, entry, sense_id, def_sha, text, passage)
+            val_sha = decision_example_digest(card_id, entry, sense_id, def_sha, text, passage, link_sha)
             verified_examples.append({"text": text, "passage": passage, "value_sha256": val_sha})
 
         card_entry: dict[str, Any] = {
@@ -1229,6 +1304,7 @@ def decide(
             "entry": entry,
             "sense_id": sense_id,
             "definition_sha256": def_sha,
+            "meaning_form_link_sha256": link_sha,
             "picked_by": picked_by,
             "approved_by": approved_by,
             "examples": verified_examples,
@@ -1260,7 +1336,9 @@ def load_decisions(decisions_dir: Path) -> tuple[dict[str, dict[str, Any]], list
     for path in sorted(decisions_dir.glob("*.json")):
         raw = path.read_bytes()
         file_sha = hashlib.sha256(raw).hexdigest()
-        doc = json.loads(raw)
+        doc = load_json_safe(raw)
+        if not isinstance(doc, dict):
+            raise Refusal(f"decision_file_malformed:{path.name}")
         cards = doc.get("cards")
         bindings = doc.get("bindings")
         if doc.get("schema") != SCHEMA or (cards is not None and not isinstance(cards, dict)):
@@ -1269,6 +1347,8 @@ def load_decisions(decisions_dir: Path) -> tuple[dict[str, dict[str, Any]], list
             raise Refusal(f"decision_file_malformed:{path.name}")
         files.append(path.name)
         for card_id, card_dec in (cards or {}).items():
+            if not isinstance(card_dec, dict):
+                raise Refusal(f"decision_file_malformed:{path.name}")
             if card_id in loaded:
                 loaded[card_id] = {**loaded[card_id], "_conflict": True}
                 continue
@@ -1287,8 +1367,8 @@ def load_bindings(decisions_dir: Path, *, exclude: Path | None = None) -> dict[s
             continue
         raw = path.read_bytes()
         file_sha = hashlib.sha256(raw).hexdigest()
-        doc = json.loads(raw)
-        if doc.get("schema") != SCHEMA:
+        doc = load_json_safe(raw)
+        if not isinstance(doc, dict) or doc.get("schema") != SCHEMA:
             raise Refusal(f"decision_file_malformed:{path.name}")
         bindings = doc.get("bindings")
         if bindings is None:
@@ -1312,17 +1392,6 @@ def validate_binding(binding: dict[str, Any]) -> tuple[bool, str | None]:
     if not two_family_decided(binding.get("decided_by")):
         return False, "binding_review_not_independent"
     return True, None
-
-
-def _meaning_form_link(identity: dict[str, Any]) -> str:
-    dictionary = identity["dictionary"]
-    return digest(
-        {
-            "vesum_entry_ids": identity["vesum_entry_ids"],
-            "ulif": identity["ulif"],
-            "dictionary": {k: dictionary.get(k) for k in ("source", "id", "sha256", "partition")},
-        }
-    )
 
 
 def _review_value(card_id: str, text: str, passage: dict[str, Any], sense: dict[str, Any], link: str) -> str:
@@ -1366,6 +1435,11 @@ def apply_decision(
     if entry is None or entry not in vesum_ids:
         return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_entry_mismatch"]}
 
+    live_link = meaning_form_link(record["identity"])
+    dec_link = decision.get("meaning_form_link_sha256")
+    if not isinstance(dec_link, str) or dec_link != live_link:
+        return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_meaning_form_link_changed"]}
+
     sense_id = str(decision.get("sense_id") or "")
     def_sha = str(decision.get("definition_sha256") or "")
     sense = next((s for s in record.get("senses") or [] if s.get("sense_id") == sense_id), None)
@@ -1395,7 +1469,7 @@ def apply_decision(
     elif dec_ref is not None:
         return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_cross_reference_changed"]}
 
-    # Approved cross-family sense matches the live store definition.
+    # Approved cross-family sense matches the live store definition and meaning-form link.
     record.setdefault("views", {}).setdefault("a1", {})["sense_id"] = sense_id
     record["views"]["a1"]["decision"] = {
         "picked_by": picked_by,
@@ -1410,7 +1484,6 @@ def apply_decision(
     deferred_literature: list[dict[str, Any]] = []
     card_id = record["card_id"]
     card_ready = record["publication"]["status"] == "ready"
-    link = _meaning_form_link(record["identity"])
     file_sha = decision.get("_file_sha256") or ""
 
     def _call_admit(payload: dict[str, Any], *, has_readable_first: bool) -> dict[str, Any]:
@@ -1421,19 +1494,27 @@ def apply_decision(
             fn = examples.admit
         if has_readable_first:
             res: dict[str, Any] = fn(
-                readers, payload, card_id, record["senses"], own_forms, link, has_readable_first=True
+                readers, payload, card_id, record["senses"], own_forms, live_link, has_readable_first=True
             )
             return res
-        res_plain: dict[str, Any] = fn(readers, payload, card_id, record["senses"], own_forms, link)
+        res_plain: dict[str, Any] = fn(readers, payload, card_id, record["senses"], own_forms, live_link)
         return res_plain
 
     for ex in decision.get("examples") or []:
         if not isinstance(ex, dict):
             reasons.append("decision_passage_malformed")
             continue
-        text = ex.get("text") or ""
-        passage = ex.get("passage") or {}
-        if not isinstance(passage, dict) or not all(k in passage for k in ("table", "id", "span", "chunk_sha256")):
+        text = ex.get("text")
+        passage = ex.get("passage")
+        if (
+            not isinstance(text, str)
+            or not text
+            or not isinstance(passage, dict)
+            or not isinstance(passage.get("table"), str)
+            or not isinstance(passage.get("chunk_sha256"), str)
+            or "id" not in passage
+            or "span" not in passage
+        ):
             reasons.append("decision_passage_malformed")
             continue
         pid = parse_id(passage.get("id"))
@@ -1447,7 +1528,7 @@ def apply_decision(
         ):
             reasons.append("decision_passage_malformed")
             continue
-        expected_val = decision_example_digest(card_id, entry, sense_id, def_sha, text, passage)
+        expected_val = decision_example_digest(card_id, entry, sense_id, def_sha, text, passage, dec_link)
         if ex.get("value_sha256") != expected_val:
             reasons.append("decision_example_digest_mismatch")
             continue
@@ -1477,7 +1558,7 @@ def apply_decision(
                 "id": approved_by["task"],
                 "reviewer_model": approved_by["model"],
                 "verdict": "APPROVE",
-                "value_sha256": _review_value(card_id, text, passage_for_admit, sense, link),
+                "value_sha256": _review_value(card_id, text, passage_for_admit, sense, dec_link),
                 "pinned_head": file_sha,
                 "recorded_at": "",
             },

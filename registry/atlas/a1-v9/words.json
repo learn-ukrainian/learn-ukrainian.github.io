@@ -17,8 +17,20 @@
     },
     "curriculum": "curriculum/l2-uk-en/curriculum.yaml",
     "curriculum_sha256": "60b2c946b6f9c924187a50fb6f4d1c45b654921e273a14f8554b9778d81ef136",
+    "identity_files": {
+      "registry/atlas/identity/a1-selection-senses.json": "93a45cf11ade73e66a8514b7b2aa8eb1de10424594b1bbe147b5f289cc34778f",
+      "registry/atlas/identity/a1-selection.json": "f310938d1662a6c0b94683fb0cf951a780cdc2728e52385324dd4bc622cab9da",
+      "registry/atlas/identity/a1-v1-slice2.json": "97b458bee6bbd35b1f45118754c9694bffb51bd374b5dd040aee04f39d0d8202",
+      "registry/atlas/identity/a1-v1-slice3.json": "7c0a03eb3ec793e99475259760849b743e6354905cba4d74c7801326ea4e58c9",
+      "registry/atlas/identity/a1-v1-slice4.json": "7b60dccb3c8b5f9220aaaa5ec9a191a1bcfbbbaa426ea6aa4ddf2865fd7f6158",
+      "registry/atlas/identity/a1-v1-slice5.json": "5676be50107b9136b953cdf669eefb1f04a7cf034fa35a6023db5065805cd5e7",
+      "registry/atlas/identity/a1-v1-slice6.json": "d5e44d16363b73336c809774857543f67d261c2f4a3e03212f3ca90dd4bc6cbc",
+      "registry/atlas/identity/registry.json": "681be77e60edbe621ca68e680db2bffbbd9e99267b011fb0515e090fe8d8a06d"
+    },
     "selection": "registry/atlas/a1/selection.json",
-    "selection_sha256": "36792abc3396ffd02ef484a898b293454f52c9fcb74f3c376815da7a77c4ceac"
+    "selection_sha256": "36792abc3396ffd02ef484a898b293454f52c9fcb74f3c376815da7a77c4ceac",
+    "pilot": "registry/atlas/a1-v9/pilot.json",
+    "pilot_sha256": "7acdeb61d7f51aa9b509e2763bec38b6c2353dd10206d085c0ec30edfbc1909a"
   },
   "counts": {
     "total": 1514,
@@ -6863,7 +6875,7 @@
       "lesson": 31,
       "word_id": null,
       "reason": null,
-      "card_id": "wc_026n2mjexcaz",
+      "card_id": "wc_h4mpys8mqrk7",
       "form_of": "wc_an861bqca1g6"
     },
     {
@@ -10782,7 +10794,7 @@
       "lesson": 50,
       "word_id": null,
       "reason": null,
-      "card_id": "wc_3jrqgdp3s6p0",
+      "card_id": "wc_026n2mjexcaz",
       "form_of": "wc_qp5msqsb9fzq"
     },
     {

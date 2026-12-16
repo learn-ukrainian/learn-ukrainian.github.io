@@ -23,6 +23,7 @@ from .decisions import (
     parse_id,
     validate_binding,
 )
+from .examples import meaning_form_link
 from .paradigm import AuxForms, is_clean
 from .preview import render_browse_page
 from .sources import ACUTE, Refusal, canonical, digest, require, text_sha256
@@ -512,6 +513,97 @@ def resolve_word_binding_context(
     }
 
 
+_COMPILE_CARD_ATTRS = (
+    "entry_forms",
+    "lemma_entries",
+    "ulif_entries",
+    "ulif_forms",
+    "stress",
+    "sum20_official",
+    "sum20_mirror",
+    "vts",
+)
+_VERB_COMPILE_ATTRS = ("anna_pairs",)
+
+
+def _word_compile_inputs(
+    row: dict[str, Any],
+    resolved_binding: dict[str, Any] | None,
+    a1_homonyms: dict[str, dict[str, Any]],
+    homonym_decisions: dict[str, dict[str, Any]],
+    readers: Any = None,
+    *,
+    entry_override: int | None = None,
+) -> tuple[dict[str, Any] | None, str | None, dict[str, Any] | None, dict[str, dict[str, Any]] | None]:
+    """Build `(selection, display_word, homonym, h_decisions)` identically for `build_course` and `decide`."""
+    ctx = resolve_word_binding_context(row, resolved_binding, a1_homonyms, homonym_decisions)
+    effective_entry = ctx["effective_entry"] if ctx["effective_entry"] is not None else entry_override
+    if effective_entry is None:
+        return None, None, ctx["homonym"], ctx["h_decisions"]
+    display_word = str(ctx["lemma_text"])
+    lemma_text = _vesum_entry_lemma(display_word, int(effective_entry), readers)
+    entry_payload: dict[str, Any] = {"entry_id": int(effective_entry), "source": "vesum"}
+    if resolved_binding is not None and resolved_binding["bound_entry"] is not None:
+        entry_payload["decided_by"] = resolved_binding["decided_by"]
+    selection = {
+        "word_id": ctx["word_key"],
+        "card_id": ctx["card_id"],
+        "text": lemma_text,
+        "pos": row.get("pos"),
+        "entry": entry_payload,
+    }
+    return selection, display_word, ctx["homonym"], ctx["h_decisions"]
+
+
+def compile_word_card(
+    readers: Any,
+    row: dict[str, Any],
+    resolved_binding: dict[str, Any] | None,
+    a1_homonyms: dict[str, dict[str, Any]],
+    homonym_decisions: dict[str, dict[str, Any]],
+    *,
+    entry_override: int | None = None,
+    selection_ids: dict[str, str] | None = None,
+    get_aux: Any = None,
+    compile_fn: Any = None,
+    needs_aux: bool | None = None,
+) -> dict[str, Any] | None:
+    """Compile one word card through the single shared path used by both `build_course` and `decide`."""
+    selection, display_word, homonym, h_decisions = _word_compile_inputs(
+        row,
+        resolved_binding,
+        a1_homonyms,
+        homonym_decisions,
+        readers,
+        entry_override=entry_override,
+    )
+    if selection is None:
+        return None
+    using_default = compile_fn is None
+    if compile_fn is None:
+        from .compiler import compile_card
+
+        compile_fn = compile_card
+    want_aux = (row.get("pos") in (None, "verb")) if needs_aux is None else needs_aux
+    card_aux = get_aux() if (using_default and want_aux and get_aux is not None) else None
+    record: dict[str, Any] = compile_fn(
+        selection,
+        readers,
+        card_aux,
+        selection_ids or {},
+        h_decisions,
+        homonym,
+        None,
+    )
+    if (
+        display_word is not None
+        and display_word != record.get("headword")
+        and normalize_key(display_word) == normalize_key(str(record.get("headword") or ""))
+    ):
+        record["headword"] = display_word
+    return record
+
+
 def resolve_bound_sense_block(
     readers: Any,
     word_row: dict[str, Any],
@@ -520,17 +612,27 @@ def resolve_bound_sense_block(
     resolved_binding: dict[str, Any] | None = None,
     a1_homonyms: dict[str, dict[str, Any]] | None = None,
     homonym_decisions: dict[str, dict[str, Any]] | None = None,
+    get_aux: Any = None,
 ) -> tuple[dict[str, Any] | None, str | None]:
-    """Resolve one word's dictionary block and teaching POS through `resolve_word_binding_context`."""
+    """Resolve one word's dictionary senses, meaning-form link, and teaching POS through the `build_course` path."""
     if not all(hasattr(readers, attr) for attr in ("sum20_official", "sum20_mirror", "vts")):
         return None, None
     from . import compiler
     from .decisions import two_family_decided
     from .paradigm import StressContext, tag_parts, verb_aspect
 
-    ctx = resolve_word_binding_context(word_row, resolved_binding, a1_homonyms or {}, homonym_decisions or {})
-    effective_entry = int(ctx["effective_entry"] if ctx["effective_entry"] is not None else entry)
-    lemma = _vesum_entry_lemma(str(ctx["lemma_text"]), effective_entry, readers)
+    selection, _display_word, homonym, h_decisions = _word_compile_inputs(
+        word_row,
+        resolved_binding,
+        a1_homonyms or {},
+        homonym_decisions or {},
+        readers,
+        entry_override=entry,
+    )
+    if selection is None:
+        return None, None
+    effective_entry = int(selection["entry"]["entry_id"])
+    lemma = str(selection["text"])
     forms = readers.entry_forms(effective_entry) if hasattr(readers, "entry_forms") else []
     cite: dict[str, Any] | None = None
     if forms:
@@ -540,6 +642,33 @@ def resolve_bound_sense_block(
             cite = None
     cite_parts = tag_parts(cite["tags"]) if cite is not None else []
     teaching = compiler.teaching_pos(cite["tags"]) if cite is not None else str(word_row.get("pos") or "noun")
+    if (
+        cite is not None
+        and all(hasattr(readers, attr) for attr in _COMPILE_CARD_ATTRS)
+        and (teaching != "verb" or all(hasattr(readers, attr) for attr in _VERB_COMPILE_ATTRS))
+    ):
+        aux_loader = get_aux if get_aux is not None else (lambda: AuxForms(readers))
+        try:
+            record = compile_word_card(
+                readers,
+                word_row,
+                resolved_binding,
+                a1_homonyms or {},
+                homonym_decisions or {},
+                entry_override=entry,
+                get_aux=aux_loader,
+                needs_aux=(teaching == "verb"),
+            )
+        except Refusal:
+            return None, teaching
+        if record is None:
+            return None, teaching
+        senses = record.get("senses") or []
+        if not senses:
+            return None, teaching
+        link = meaning_form_link(record["identity"])
+        return {"state": "bound", "senses": senses, "meaning_form_link_sha256": link}, teaching
+
     hold_identity = False
     is_biaspectual = False
     if cite is not None and hasattr(readers, "lemma_entries") and hasattr(readers, "entry_forms"):
@@ -568,15 +697,13 @@ def resolve_bound_sense_block(
         else:
             hold_identity = len(entries) > 1 and not link_decided
 
-    homonym = ctx["homonym"]
-    h_decisions = ctx["h_decisions"]
     aspect = verb_aspect(cite["tags"]) if (teaching == "verb" and cite is not None) else None
-    decision = (h_decisions or {}).get(ctx["word_key"])
+    decision = (h_decisions or {}).get(selection["word_id"])
     binding: dict[str, Any] = {"state": "unresolved:ulif_entry_missing", "decided_by": None, "candidates": []}
     head_readings: list[str] = []
     try:
         if homonym is not None:
-            require(decision is None, f"homonym_card_unsupported:{ctx['word_key']}")
+            require(decision is None, f"homonym_card_unsupported:{selection['word_id']}")
             if hasattr(readers, "ulif_entries"):
                 if homonym["ulif"]:
                     binding = compiler.decided_ulif_binding(
@@ -622,6 +749,18 @@ def resolve_bound_sense_block(
             )
     except Refusal:
         return None, teaching
+    if block.get("state") == "bound":
+        dict_identity = {k: block.get(k) for k in ("source", "id", "sha256", "partition")}
+        block = {
+            **block,
+            "meaning_form_link_sha256": meaning_form_link(
+                {
+                    "vesum_entry_ids": [effective_entry],
+                    "ulif": binding,
+                    "dictionary": dict_identity,
+                }
+            ),
+        }
     return block, teaching
 
 
@@ -770,9 +909,10 @@ def build_course(
     extra_dec_by_word: dict[str, list[tuple[str, int, dict[str, Any]]]] = {}
     for cid, dec in decisions_by_card.items():
         dec_entry = parse_id(dec.get("entry"))
-        if cid in known_card_ids or dec_entry is None or not dec.get("word"):
+        dec_word = dec.get("word")
+        if cid in known_card_ids or dec_entry is None or not isinstance(dec_word, str) or not dec_word:
             continue
-        extra_dec_by_word.setdefault(normalize_key(dec["word"]), []).append((cid, dec_entry, dec))
+        extra_dec_by_word.setdefault(normalize_key(dec_word), []).append((cid, dec_entry, dec))
     for items in extra_dec_by_word.values():
         items.sort(key=lambda item: (item[1], item[0]))
 
@@ -903,36 +1043,19 @@ def build_course(
             )
             continue
 
-        display_word = word_ctx["lemma_text"]
-        entry_payload: dict[str, Any] = {"entry_id": int(effective_entry), "source": "vesum"}
-        if resolved_binding is not None and resolved_binding["bound_entry"] is not None:
-            entry_payload["decided_by"] = resolved_binding["decided_by"]
-        homonym = word_ctx["homonym"]
-        h_decisions = word_ctx["h_decisions"]
-
         try:
-            lemma_text = _vesum_entry_lemma(display_word, int(effective_entry), readers)
-            selection = {
-                "word_id": word_ctx["word_key"],
-                "card_id": card_id,
-                "text": lemma_text,
-                "pos": row.get("pos"),
-                "entry": entry_payload,
-            }
-            card_aux = get_aux() if (using_default_compiler and row.get("pos") in (None, "verb")) else None
-            record = compile_fn(
-                selection,
+            record = compile_word_card(
                 readers,
-                card_aux,
-                selection_ids,
-                h_decisions,
-                homonym,
-                None,
+                row,
+                resolved_binding,
+                a1_homonyms,
+                homonym_decisions,
+                selection_ids=selection_ids,
+                get_aux=get_aux if using_default_compiler else None,
+                compile_fn=None if using_default_compiler else compile_fn,
             )
-            if display_word != record.get("headword") and normalize_key(display_word) == normalize_key(
-                str(record.get("headword") or "")
-            ):
-                record["headword"] = display_word
+            require(record is not None, "compile_word_card_missing_entry")
+            assert record is not None
             record.setdefault("views", {}).setdefault("a1", {"sense_id": None})["lesson"] = lesson
             resolve_cross_references(record, readers)
             own_forms = {

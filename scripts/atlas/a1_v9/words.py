@@ -425,6 +425,30 @@ def _list_plan_files(root: Path) -> list[str]:
     return sorted(rels)
 
 
+def _list_identity_files(root: Path) -> list[str]:
+    """Return sorted repo-relative paths matching `registry/atlas/identity/*.json` on disk or in `HEAD`."""
+    rels: set[str] = set()
+    identity_dir = root / IDENTITY_DIR
+    if identity_dir.is_dir():
+        for path in identity_dir.glob("*.json"):
+            if path.is_file():
+                rels.add(f"{IDENTITY_DIR}/{path.name}")
+    if (root / ".git").exists():
+        try:
+            listing = subprocess.check_output(
+                ["git", "-C", str(root), "ls-tree", "--name-only", "HEAD", f"{IDENTITY_DIR}/"],
+                stderr=subprocess.DEVNULL,
+                timeout=30,
+            ).decode("utf-8")
+        except subprocess.CalledProcessError, subprocess.TimeoutExpired:
+            listing = ""
+        for line in listing.splitlines():
+            rel = line.strip()
+            if rel.startswith(f"{IDENTITY_DIR}/") and fnmatch.fnmatch(rel.removeprefix(f"{IDENTITY_DIR}/"), "*.json"):
+                rels.add(rel)
+    return sorted(rels)
+
+
 def parse_plan_lessons(plan_text: str) -> tuple[dict[int, list[int]], dict[str, int]]:
     """Return `(old_module_to_lessons, section1_word_to_first_lesson)` from `plans/a1-plan-v4.md`."""
     old_to_lessons: dict[int, list[int]] = defaultdict(list)
@@ -545,35 +569,40 @@ def _load_existing_ids(
             if rec.get("pos"):
                 by_sp_pos_candidates[(sp, rec["pos"])].add(card_id)
 
-    pilot_path = root / PILOT
-    if pilot_path.exists():
-        pilot = json.loads(pilot_path.read_text())
+    try:
+        pilot_raw = read_repo_bytes(root, PILOT)
+    except FileNotFoundError:
+        pilot_raw = None
+    if pilot_raw is not None:
+        pilot = json.loads(pilot_raw.decode("utf-8"))
         for group in (pilot.get("homonym_cards") or {}).values():
             for card in group.get("cards") or []:
                 if card.get("card_id"):
                     reserved.add(card["card_id"])
 
-    identity_dir = root / IDENTITY_DIR
-    if identity_dir.is_dir():
-        for path in sorted(identity_dir.glob("*.json")):
-            doc = json.loads(path.read_text())
-            for entry in doc.get("entries") or []:
-                card_id = entry.get("card_id")
-                if not card_id:
-                    continue
-                reserved.add(card_id)
-                if entry.get("state") != "active":
-                    continue
-                kac = entry.get("key_at_creation") or {}
-                sp = normalize_key(kac.get("spelling") or "")
-                pos = kac.get("pos")
-                if sp and pos:
-                    by_sp_pos_candidates[(sp, pos)].add(card_id)
-                for sk in kac.get("source_keys") or []:
-                    key_val = str(sk.get("key") or "")
-                    if sk.get("source_id") == "vesum" and key_val.startswith("vesum:entry:"):
-                        eid = int(key_val.rsplit(":", 1)[1])
-                        by_sp_entry.setdefault((sp, eid), card_id)
+    for rel in _list_identity_files(root):
+        try:
+            id_raw = read_repo_bytes(root, rel)
+        except FileNotFoundError:
+            continue
+        doc = json.loads(id_raw.decode("utf-8"))
+        for entry in doc.get("entries") or []:
+            card_id = entry.get("card_id")
+            if not card_id:
+                continue
+            reserved.add(card_id)
+            if entry.get("state") != "active":
+                continue
+            kac = entry.get("key_at_creation") or {}
+            sp = normalize_key(kac.get("spelling") or "")
+            pos = kac.get("pos")
+            if sp and pos:
+                by_sp_pos_candidates[(sp, pos)].add(card_id)
+            for sk in kac.get("source_keys") or []:
+                key_val = str(sk.get("key") or "")
+                if sk.get("source_id") == "vesum" and key_val.startswith("vesum:entry:"):
+                    eid = int(key_val.rsplit(":", 1)[1])
+                    by_sp_entry.setdefault((sp, eid), card_id)
 
     for row in inventory.get("rows") or []:
         mapping = row.get("mapping") or {}
@@ -1287,8 +1316,13 @@ def build_word_list(
     for added in missing_key_heads.values():
         draft_rows.append(added)
 
-    # Assign card IDs: headword rows first so they always claim existing IDs before form rows.
+    # Assign card IDs in passes over all rows (headwords before forms inside each pass):
+    # 1. Authoritative exact matches (word_id, spelling+entry, spelling+pos)
+    # 2. Prior exact signature matches (current key and renamed _prior_key)
+    # 3. Prior fallback by spelling alone, only when that prior row was not matched by another row
+    # 4. Newly minted IDs last
     used_ids: set[str] = set()
+    matched_prior_ids: set[str] = set()
     reserved_ids: set[str] = set(id_tables["reserved"])
     existing_count = 0
     minted_count = 0
@@ -1300,34 +1334,84 @@ def build_word_list(
             return candidate
         return None
 
+    def mark_prior_matched(row: dict[str, Any]) -> None:
+        key = normalize_key(row["word"])
+        pos = row["pos"] or ""
+        entry = row["entry"]
+        for lookup_key in (key, row.get("_prior_key")):
+            if not lookup_key:
+                continue
+            prior_cid = id_tables["prior_by_sig"].get((lookup_key, pos, entry))
+            if prior_cid:
+                matched_prior_ids.add(prior_cid)
+
     ordered_for_ids = [r for i, r in enumerate(draft_rows) if i not in form_indices] + [
         draft_rows[i] for i in sorted(form_indices)
     ]
+
     for row in ordered_for_ids:
-        key = normalize_key(row["word"])
-        cid: str | None = None
         if row["word_id"]:
             cid = claim(id_tables["sel_by_word_id"].get(row["word_id"]))
-        if cid is None and row["entry"] is not None:
-            cid = claim(id_tables["by_sp_entry"].get((key, row["entry"])))
-        if cid is None and row["pos"]:
-            cid = claim(id_tables["by_sp_pos"].get((key, row["pos"])))
+            if cid is not None:
+                row["card_id"] = cid
+                existing_count += 1
+                mark_prior_matched(row)
+
+    for row in ordered_for_ids:
+        if "card_id" in row or row["entry"] is None:
+            continue
+        key = normalize_key(row["word"])
+        cid = claim(id_tables["by_sp_entry"].get((key, row["entry"])))
         if cid is not None:
+            row["card_id"] = cid
             existing_count += 1
-        else:
-            cid = claim(id_tables["prior_by_sig"].get((key, row["pos"] or "", row["entry"])))
-            if cid is None:
-                cid = claim(id_tables["prior_by_key"].get(key))
-            prior_key = row.get("_prior_key")
-            if cid is None and prior_key:
-                cid = claim(id_tables["prior_by_sig"].get((prior_key, row["pos"] or "", row["entry"])))
-                if cid is None:
-                    cid = claim(id_tables["prior_by_key"].get(prior_key))
-            if cid is None:
-                cid = _mint_card_id(reserved_ids)
-                used_ids.add(cid)
+            mark_prior_matched(row)
+
+    for row in ordered_for_ids:
+        if "card_id" in row or not row["pos"]:
+            continue
+        key = normalize_key(row["word"])
+        cid = claim(id_tables["by_sp_pos"].get((key, row["pos"])))
+        if cid is not None:
+            row["card_id"] = cid
+            existing_count += 1
+            mark_prior_matched(row)
+
+    for row in ordered_for_ids:
+        if "card_id" in row:
+            continue
+        key = normalize_key(row["word"])
+        pos = row["pos"] or ""
+        entry = row["entry"]
+        cid = claim(id_tables["prior_by_sig"].get((key, pos, entry)))
+        prior_key = row.get("_prior_key")
+        if cid is None and prior_key:
+            cid = claim(id_tables["prior_by_sig"].get((prior_key, pos, entry)))
+        if cid is not None:
+            row["card_id"] = cid
             minted_count += 1
+
+    for row in ordered_for_ids:
+        if "card_id" in row:
+            continue
+        key = normalize_key(row["word"])
+        cand = id_tables["prior_by_key"].get(key)
+        cid = claim(cand) if cand not in matched_prior_ids else None
+        prior_key = row.get("_prior_key")
+        if cid is None and prior_key:
+            cand = id_tables["prior_by_key"].get(prior_key)
+            cid = claim(cand) if cand not in matched_prior_ids else None
+        if cid is not None:
+            row["card_id"] = cid
+            minted_count += 1
+
+    for row in ordered_for_ids:
+        if "card_id" in row:
+            continue
+        cid = _mint_card_id(reserved_ids)
+        used_ids.add(cid)
         row["card_id"] = cid
+        minted_count += 1
 
     for idx, target in form_row_to_head.items():
         draft_rows[idx]["form_of"] = target["card_id"]
@@ -1362,28 +1446,15 @@ def build_word_list(
         "existing_card_ids": existing_count,
         "minted_card_ids": minted_count,
     }
-    plan_file_digests: dict[str, str] = {}
-    for rel in _list_plan_files(root):
-        data = plan_bytes if rel == PLAN else read_repo_bytes(root, rel)
-        plan_file_digests[rel] = hashlib.sha256(data).hexdigest()
-    sources_meta: dict[str, Any] = {
-        "inventory": INVENTORY,
-        "inventory_sha256": hashlib.sha256(inv_bytes).hexdigest(),
-        "word_store": WORD_STORE,
-        "word_store_sha256": hashlib.sha256(store_bytes).hexdigest(),
-        "plan": PLAN,
-        "plan_sha256": hashlib.sha256(plan_bytes).hexdigest(),
-        "plan_files": plan_file_digests,
-        "curriculum": CURRICULUM,
-        "curriculum_sha256": hashlib.sha256(cur_bytes).hexdigest(),
-    }
-    try:
-        sel_bytes = read_repo_bytes(root, SELECTION)
-    except FileNotFoundError:
-        pass
-    else:
-        sources_meta["selection"] = SELECTION
-        sources_meta["selection_sha256"] = hashlib.sha256(sel_bytes).hexdigest()
+    sources_meta = input_digests(
+        root,
+        preloaded={
+            INVENTORY: inv_bytes,
+            WORD_STORE: store_bytes,
+            PLAN: plan_bytes,
+            CURRICULUM: cur_bytes,
+        },
+    )
     return {
         "schema": SCHEMA,
         "sources": sources_meta,
@@ -1393,31 +1464,35 @@ def build_word_list(
     }
 
 
-def input_digests(root: Path = ROOT) -> dict[str, Any]:
-    """Return SHA-256 digests of the present Git inputs read by `words.json`."""
-    plan_bytes = read_repo_bytes(root, PLAN)
-    plan_files: dict[str, str] = {}
-    for rel in _list_plan_files(root):
-        data = plan_bytes if rel == PLAN else read_repo_bytes(root, rel)
-        plan_files[rel] = hashlib.sha256(data).hexdigest()
+def input_digests(root: Path = ROOT, *, preloaded: dict[str, bytes] | None = None) -> dict[str, Any]:
+    """Return SHA-256 digests of every Git input read by `words.json` (used for both writing and checking)."""
+    cache = preloaded or {}
+
+    def _bytes(rel: str) -> bytes:
+        return cache[rel] if rel in cache else read_repo_bytes(root, rel)
+
+    plan_files = {rel: hashlib.sha256(_bytes(rel)).hexdigest() for rel in _list_plan_files(root)}
+    identity_files = {rel: hashlib.sha256(_bytes(rel)).hexdigest() for rel in _list_identity_files(root)}
     out: dict[str, Any] = {
         "inventory": INVENTORY,
-        "inventory_sha256": hashlib.sha256(read_repo_bytes(root, INVENTORY)).hexdigest(),
+        "inventory_sha256": hashlib.sha256(_bytes(INVENTORY)).hexdigest(),
         "word_store": WORD_STORE,
-        "word_store_sha256": hashlib.sha256(read_repo_bytes(root, WORD_STORE)).hexdigest(),
+        "word_store_sha256": hashlib.sha256(_bytes(WORD_STORE)).hexdigest(),
         "plan": PLAN,
-        "plan_sha256": hashlib.sha256(plan_bytes).hexdigest(),
+        "plan_sha256": hashlib.sha256(_bytes(PLAN)).hexdigest(),
         "plan_files": plan_files,
         "curriculum": CURRICULUM,
-        "curriculum_sha256": hashlib.sha256(read_repo_bytes(root, CURRICULUM)).hexdigest(),
+        "curriculum_sha256": hashlib.sha256(_bytes(CURRICULUM)).hexdigest(),
+        "identity_files": identity_files,
     }
-    try:
-        sel_bytes = read_repo_bytes(root, SELECTION)
-    except FileNotFoundError:
-        pass
-    else:
-        out["selection"] = SELECTION
-        out["selection_sha256"] = hashlib.sha256(sel_bytes).hexdigest()
+    for key, rel in (("selection", SELECTION), ("pilot", PILOT)):
+        try:
+            data = _bytes(rel)
+        except FileNotFoundError:
+            pass
+        else:
+            out[key] = rel
+            out[f"{key}_sha256"] = hashlib.sha256(data).hexdigest()
     return out
 
 
@@ -1464,14 +1539,7 @@ def check_committed_word_list(root: Path = ROOT, out: Path | None = None) -> dic
     selection_matches = (
         "selection_sha256" in current and recorded.get("selection_sha256") == current["selection_sha256"]
     )
-    all_inputs_match = (
-        recorded.get("inventory_sha256") == current["inventory_sha256"]
-        and word_store_matches
-        and recorded.get("plan_sha256") == current["plan_sha256"]
-        and recorded.get("plan_files") == current["plan_files"]
-        and recorded.get("curriculum_sha256") == current["curriculum_sha256"]
-        and ("selection_sha256" not in current or selection_matches)
-    )
+    all_inputs_match = recorded == current
     if all_inputs_match:
         write_word_list(root, out=target, check=True)
     return {
