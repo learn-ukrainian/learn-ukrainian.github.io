@@ -63,7 +63,7 @@
     "scripts/curriculum/validate/placement_table.yaml": "4dfd90f1b97ebe8bd08940c1402a2ddea1695cf99bc74218596ceb9f21672908"
   },
   "level": "a1",
-  "mode": "final",
+  "mode": "provisional",
   "not_checked": [
     {
       "code": "minutes_constants_undefined",

@@ -72,6 +72,7 @@ learner_state:
     - form: яблуко
       line: 213
       source: plans/a1-plan-v4.md
+      word_id: W-370
     - form: Україна
       line: 213
       source: plans/a1-plan-v4.md
@@ -271,6 +272,7 @@ learner_state:
     - form: сумка
       line: 94
       source: plans/a1-plan-v4-section-2.md
+      word_id: W-364
     - form: олівець
       line: 94
       source: plans/a1-plan-v4-section-2.md
