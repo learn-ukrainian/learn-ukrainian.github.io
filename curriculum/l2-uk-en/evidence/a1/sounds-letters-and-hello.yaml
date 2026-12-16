@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: 33cdfed6a1a5ba1e483d95209023c4718e594661
+  mcp_commit: d658a11b5d7798c1e919c8db02a7d6e4d19c5b5d
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 158791b08a4b422caac2ab198f70a701a6550d87a8c4d33b6dbee2a162e006f2
+  sources_db: 5d2731f15d916166b2bdd833c96ede05be27c26815a3f9de280e1f2ed61ff0f2
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -112,8 +112,53 @@ texts:
     page: 15
     row_sha256: 08b94515e5a3c8c8eb7f716c0e4c7002803687a510c51e45e516145108792741
     section_id: 12963
-  supports: Begin with hearing and saying a sound, then connect it with its visible letter and blend sounds into syllables
-    and first words.
+  supports: Grounds hearing, identifying, and saying initial speech sounds in spoken words («Вимов перший звук у словах —
+    назвах предметів»).
+- id: T-110
+  quote: 'Прочитай літери в пазлах, склади слова.
+
+    а м
+
+    м и
+
+    а
+
+    у
+
+    н н
+
+    а
+
+    о
+
+    м
+
+    а
+
+    у
+
+    м
+
+    м
+
+    Що написано на парасольках клоуна? Про-
+
+    читай.
+
+    ну ні на
+
+    нан нун'
+  sha256: 21aeee9513748a9269adc2b990694986b4405f38bdb6ddb3b803d3182127fab7
+  source:
+    author: zaharijchuk
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0054
+    file: 1-klas-bukvar-zaharijchuk-2025-1
+    grade: '1'
+    kind: textbook
+    page: 58
+    row_sha256: 81b20cce10a59269a784079d36a5a4057aeda4f458497726fc32d18995095c14
+    section_id: 13005
+  supports: Grounds reading blended open and closed syllables (including before-і «ні») and assembling words from taught letters.
 - id: T-106
   quote: 'Успішному діалогові сприяє використання етикетних формул, а саме: вітання, дяки, прощання: Добрий день! Щиро дякую!
     До побачення!'
@@ -557,6 +602,27 @@ videos:
     (V-101 to V-116) for printed dialogue lines.'
 - audio_source:
     author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode3/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
+    http_status: 200
+  id: V-118
+  models:
+    letters: []
+    segment: 185.50–187.50
+    words:
+    - W-279
+    - W-322
+  title: Як справи? (How are you?)
+  url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=185.50,187.50
+  use: 'Excerpted check-in model line «Як справи?» from ULP 1-03 scene 9-A (provisional cut 185.50 to 187.50 s, inside 183.19
+    to 187.71 s before clip 9-H4 «Непогано.»). Open check note for listener verification — Listen: confirm exact start and
+    end timestamps of «Як справи?» before locking playback; use strictly as a teaching model line, never as a scored item.'
+- audio_source:
+    author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
   channel: Ukrainian Lessons
   checked:
@@ -569,11 +635,11 @@ videos:
     letters:
     - А
     segment: 0.0–2.46
-    words: []
-  title: Letter А sound model (Anna Ohoiko)
+    words:
+    - W-349
+  title: Letter А — ананас (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_a_ananas.mp3
-  use: Public alphabet recording for letter А by Anna Ohoiko (0.0 to 2.46 s). Use the isolated vowel sound for blending; the
-    example word is listening exposure.
+  use: Public alphabet recording for letter А with example word «ананас» (pineapple) by Anna Ohoiko (0.0 to 2.46 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -588,11 +654,11 @@ videos:
     letters:
     - О
     segment: 0.0–1.95
-    words: []
-  title: Letter О sound model (Anna Ohoiko)
+    words:
+    - W-362
+  title: Letter О — огірок (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3
-  use: Public alphabet recording for letter О by Anna Ohoiko (0.0 to 1.95 s). Use the isolated vowel sound for blending; the
-    example word is listening exposure.
+  use: Public alphabet recording for letter О with example word «огірок» (cucumber) by Anna Ohoiko (0.0 to 1.95 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -607,11 +673,11 @@ videos:
     letters:
     - У
     segment: 0.0–2.01
-    words: []
-  title: Letter У sound model (Anna Ohoiko)
+    words:
+    - W-183
+  title: Letter У — Україна (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3
-  use: Public alphabet recording for letter У by Anna Ohoiko (0.0 to 2.01 s). Use the isolated vowel sound for blending; the
-    example word is listening exposure.
+  use: Public alphabet recording for letter У with example word «Україна» (Ukraine) by Anna Ohoiko (0.0 to 2.01 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -626,11 +692,11 @@ videos:
     letters:
     - Е
     segment: 0.0–2.05
-    words: []
-  title: Letter Е sound model (Anna Ohoiko)
+    words:
+    - W-354
+  title: Letter Е — енергія (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3
-  use: Public alphabet recording for letter Е by Anna Ohoiko (0.0 to 2.05 s). Use the isolated vowel sound for blending; the
-    example word is listening exposure.
+  use: Public alphabet recording for letter Е with example word «енергія» (energy) by Anna Ohoiko (0.0 to 2.05 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -645,11 +711,11 @@ videos:
     letters:
     - І
     segment: 0.0–2.17
-    words: []
-  title: Letter І sound model (Anna Ohoiko)
+    words:
+    - W-356
+  title: Letter І — іграшка (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_i_ihrashka.mp3
-  use: Public alphabet recording for letter І by Anna Ohoiko (0.0 to 2.17 s). Use the isolated vowel sound for blending; the
-    example word is listening exposure.
+  use: Public alphabet recording for letter І with example word «іграшка» (toy) by Anna Ohoiko (0.0 to 2.17 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -664,11 +730,11 @@ videos:
     letters:
     - М
     segment: 0.0–2.07
-    words: []
-  title: Letter М sound model (Anna Ohoiko)
+    words:
+    - W-360
+  title: Letter М — морква (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/17_m_morkva.mp3
-  use: Public alphabet recording for letter М by Anna Ohoiko (0.0 to 2.07 s). Listen to the initial consonant sound for blending;
-    the example word is listening exposure.
+  use: Public alphabet recording for letter М with example word «морква» (carrot) by Anna Ohoiko (0.0 to 2.07 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -683,11 +749,11 @@ videos:
     letters:
     - Н
     segment: 0.0–2.15
-    words: []
-  title: Letter Н sound model (Anna Ohoiko)
+    words:
+    - W-361
+  title: Letter Н — ножиці (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
-  use: Public alphabet recording for letter Н by Anna Ohoiko (0.0 to 2.15 s). Listen to the initial consonant sound for blending;
-    the example word is listening exposure.
+  use: Public alphabet recording for letter Н with example word «ножиці» (scissors) by Anna Ohoiko (0.0 to 2.15 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -702,11 +768,11 @@ videos:
     letters:
     - Т
     segment: 0.0–1.95
-    words: []
-  title: Letter Т sound model (Anna Ohoiko)
+    words:
+    - W-207
+  title: Letter Т — телефон (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_t_telefon.mp3
-  use: Public alphabet recording for letter Т by Anna Ohoiko (0.0 to 1.95 s). Listen to the initial consonant sound for blending;
-    the example word is listening exposure.
+  use: Public alphabet recording for letter Т with example word «телефон» (telephone) by Anna Ohoiko (0.0 to 1.95 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -721,11 +787,11 @@ videos:
     letters:
     - К
     segment: 0.0–2.09
-    words: []
-  title: Letter К sound model (Anna Ohoiko)
+    words:
+    - W-204
+  title: Letter К — книжка (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_k_knyzhka.mp3
-  use: Public alphabet recording for letter К by Anna Ohoiko (0.0 to 2.09 s). Listen to the initial consonant sound for blending;
-    the example word is listening exposure.
+  use: Public alphabet recording for letter К with example word «книжка» (book) by Anna Ohoiko (0.0 to 2.09 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -740,11 +806,11 @@ videos:
     letters:
     - Л
     segment: 0.0–1.88
-    words: []
-  title: Letter Л sound model (Anna Ohoiko)
+    words:
+    - W-359
+  title: Letter Л — літак (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3
-  use: Public alphabet recording for letter Л by Anna Ohoiko (0.0 to 1.88 s). Listen to the initial consonant sound for blending;
-    the example word is listening exposure.
+  use: Public alphabet recording for letter Л with example word «літак» (airplane) by Anna Ohoiko (0.0 to 1.88 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -759,11 +825,11 @@ videos:
     letters:
     - С
     segment: 0.0–2.03
-    words: []
-  title: Letter С sound model (Anna Ohoiko)
+    words:
+    - W-364
+  title: Letter С — сумка (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/22_s_sumka.mp3
-  use: Public alphabet recording for letter С by Anna Ohoiko (0.0 to 2.03 s). Listen to the initial consonant sound for blending;
-    the example word is listening exposure.
+  use: Public alphabet recording for letter С with example word «сумка» (bag) by Anna Ohoiko (0.0 to 2.03 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -778,11 +844,11 @@ videos:
     letters:
     - Р
     segment: 0.0–1.84
-    words: []
-  title: Letter Р sound model (Anna Ohoiko)
+    words:
+    - W-363
+  title: Letter Р — риба (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/21_r_ryba.mp3
-  use: Public alphabet recording for letter Р by Anna Ohoiko (0.0 to 1.84 s). Listen to the initial consonant sound for blending;
-    the example word is listening exposure.
+  use: Public alphabet recording for letter Р with example word «риба» (fish) by Anna Ohoiko (0.0 to 1.84 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/episode6/
@@ -857,3 +923,384 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/21_misto.mp3
   use: Standalone recording of reading word «місто» from the Ukrainian Lessons places phrases page (clip 9-w15, 0.0 to 0.65
     s) for post-attempt audio feedback.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_b_baraban.mp3
+    http_status: 200
+  id: V-141
+  models:
+    letters:
+    - Б
+    segment: 0.0–2.23
+    words:
+    - W-350
+  title: Letter Б — барабан (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_b_baraban.mp3
+  use: Supported alphabet pass recording for letter Б with example word «барабан» (drum) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_v_valiza.mp3
+    http_status: 200
+  id: V-142
+  models:
+    letters:
+    - В
+    segment: 0.0–2.13
+    words:
+    - W-351
+  title: Letter В — валіза (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_v_valiza.mp3
+  use: Supported alphabet pass recording for letter В with example word «валіза» (suitcase) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_h_horikh.mp3
+    http_status: 200
+  id: V-143
+  models:
+    letters:
+    - Г
+    segment: 0.0–1.93
+    words:
+    - W-352
+  title: Letter Г — горіх (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_h_horikh.mp3
+  use: Supported alphabet pass recording for letter Г with example word «горіх» (nut) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_g_gudzyk.mp3
+    http_status: 200
+  id: V-144
+  models:
+    letters:
+    - Ґ
+    segment: 0.0–2.25
+    words:
+    - W-216
+  title: Letter Ґ — ґудзик (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_g_gudzyk.mp3
+  use: Supported alphabet pass recording for letter Ґ with example word «ґудзик» (button) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_d_derevo.mp3
+    http_status: 200
+  id: V-145
+  models:
+    letters:
+    - Д
+    segment: 0.0–1.93
+    words:
+    - W-353
+  title: Letter Д — дерево (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_d_derevo.mp3
+  use: Supported alphabet pass recording for letter Д with example word «дерево» (tree) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_ye_yenot.mp3
+    http_status: 200
+  id: V-146
+  models:
+    letters:
+    - Є
+    segment: 0.0–2.01
+    words:
+    - W-127
+  title: Letter Є — єнот (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_ye_yenot.mp3
+  use: Supported alphabet pass recording for letter Є with example word «єнот» (raccoon) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_zh_zhaba.mp3
+    http_status: 200
+  id: V-147
+  models:
+    letters:
+    - Ж
+    segment: 0.0–2.03
+    words:
+    - W-355
+  title: Letter Ж — жаба (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_zh_zhaba.mp3
+  use: Supported alphabet pass recording for letter Ж with example word «жаба» (frog) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/10_z_zub.mp3
+    http_status: 200
+  id: V-148
+  models:
+    letters:
+    - З
+    segment: 0.0–1.97
+    words:
+    - W-118
+  title: Letter З — зуб (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/10_z_zub.mp3
+  use: Supported alphabet pass recording for letter З with example word «зуб» (tooth) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/11_y_dytyna.mp3
+    http_status: 200
+  id: V-149
+  models:
+    letters:
+    - И
+    segment: 0.0–1.93
+    words:
+    - W-202
+  title: Letter И — дитина (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/11_y_dytyna.mp3
+  use: Supported alphabet pass recording for letter И with example word «дитина» (child; stressed И in second syllable) by
+    Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yi_yizhak.mp3
+    http_status: 200
+  id: V-150
+  models:
+    letters:
+    - Ї
+    segment: 0.0–2.07
+    words:
+    - W-357
+  title: Letter Ї — їжак (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yi_yizhak.mp3
+  use: Supported alphabet pass recording for letter Ї with example word «їжак» (hedgehog) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/14_y_yoha.mp3
+    http_status: 200
+  id: V-151
+  models:
+    letters:
+    - Й
+    segment: 0.0–2.11
+    words:
+    - W-358
+  title: Letter Й — йога (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/14_y_yoha.mp3
+  use: Supported alphabet pass recording for letter Й with example word «йога» (yoga) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/20_p_prapor.mp3
+    http_status: 200
+  id: V-152
+  models:
+    letters:
+    - П
+    segment: 0.0–1.93
+    words:
+    - W-194
+  title: Letter П — прапор (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/20_p_prapor.mp3
+  use: Supported alphabet pass recording for letter П with example word «прапор» (flag) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/25_f_fotoaparat.mp3
+    http_status: 200
+  id: V-153
+  models:
+    letters:
+    - Ф
+    segment: 0.0–2.42
+    words:
+    - W-365
+  title: Letter Ф — фотоапарат (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/25_f_fotoaparat.mp3
+  use: Supported alphabet pass recording for letter Ф with example word «фотоапарат» (camera) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/26_h_hlib.mp3
+    http_status: 200
+  id: V-154
+  models:
+    letters:
+    - Х
+    segment: 0.0–1.91
+    words:
+    - W-110
+  title: Letter Х — хліб (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/26_h_hlib.mp3
+  use: Supported alphabet pass recording for letter Х with example word «хліб» (bread) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/27_ts_tsukerka.mp3
+    http_status: 200
+  id: V-155
+  models:
+    letters:
+    - Ц
+    segment: 0.0–2.07
+    words:
+    - W-366
+  title: Letter Ц — цукерка (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/27_ts_tsukerka.mp3
+  use: Supported alphabet pass recording for letter Ц with example word «цукерка» (sweet/candy) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/28_ch_chai.mp3
+    http_status: 200
+  id: V-156
+  models:
+    letters:
+    - Ч
+    segment: 0.0–1.91
+    words:
+    - W-109
+  title: Letter Ч — чай (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/28_ch_chai.mp3
+  use: Supported alphabet pass recording for letter Ч with example word «чай» (tea) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/29_sh_shapka.mp3
+    http_status: 200
+  id: V-157
+  models:
+    letters:
+    - Ш
+    segment: 0.0–1.93
+    words:
+    - W-367
+  title: Letter Ш — шапка (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/29_sh_shapka.mp3
+  use: Supported alphabet pass recording for letter Ш with example word «шапка» (hat) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/30_sch_schitka.mp3
+    http_status: 200
+  id: V-158
+  models:
+    letters:
+    - Щ
+    segment: 0.0–2.29
+    words:
+    - W-368
+  title: Letter Щ — щітка (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/30_sch_schitka.mp3
+  use: Supported alphabet pass recording for letter Щ with example word «щітка» (brush) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/31_yu_yupiter.mp3
+    http_status: 200
+  id: V-159
+  models:
+    letters:
+    - Ю
+    segment: 0.0–2.11
+    words:
+    - W-369
+  title: Letter Ю — Юпітер (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/31_yu_yupiter.mp3
+  use: Supported alphabet pass recording for letter Ю with example word «Юпітер» (Jupiter) by Anna Ohoiko.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3
+    http_status: 200
+  id: V-160
+  models:
+    letters:
+    - Я
+    segment: 0.0–2.19
+    words:
+    - W-370
+  title: Letter Я — яблуко (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3
+  use: Supported alphabet pass recording for letter Я with example word «яблуко» (apple) by Anna Ohoiko.

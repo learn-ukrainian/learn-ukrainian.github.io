@@ -1,8 +1,8 @@
 access: full
-attempt_id: cto-c5ce-trialplans2-l1-a1
+attempt_id: cto-c5ce-trialplans2-l1-a2
 harness: codex
-manifest_sha256: ac0043b45193f7fedbeb129126742073fa8f120a54d4f2e558724edf8542d319
+manifest_sha256: 255e72f7804b6434f82842b00c35d19fb7a4cfa9c7be3448d300db88107dc769
 reviewer_family: openai
 reviewer_model: gpt-6.2-sol
-validated_at: '2026-12-16T05:30:55+00:00'
+validated_at: '2026-12-16T05:56:59+00:00'
 verdict: REVISE

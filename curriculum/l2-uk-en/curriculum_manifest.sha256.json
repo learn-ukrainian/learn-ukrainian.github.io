@@ -5710,7 +5710,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml",
-      "sha256": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a"
+      "sha256": "23e351ca30e0f571df6be7d52e8d0bc86fb3d31c64a5fa88b770f511f5539cf4"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml",
@@ -5730,7 +5730,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/my-family.yaml",
-      "sha256": "f58dc19aaed2172999fea956c458f777576d437ac1e953438a3abca5ceb2a23b"
+      "sha256": "c53fdb802e397673800e22eb4446070d5d3cb0373058ec77fce70a7bf6471b29"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml",
@@ -5738,7 +5738,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml",
-      "sha256": "f5ca4e8e8fc3e8555a4d7f8f0cc9ecee9b8b555f39ef65269beed5ca9f67b6c4"
+      "sha256": "b0304d7b58e91c4129f3bc5ec4a7a728ce51387986451bea8879bff65b7fc635"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml",
@@ -5770,7 +5770,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml",
-      "sha256": "b009b72f7a7ccd1a26efa2daee7f8b2dfab941254ab3e52f08cb7f05cad14335"
+      "sha256": "750af2b373ad183b96ac403f12c388eda603b605415424f69555a632bb40b9c0"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml",
@@ -5778,7 +5778,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml",
-      "sha256": "f290cd80d3e2f273840db2fcc50cc468c093c66cc95d1462111cec4a0bc63655"
+      "sha256": "e85b681807145ea970894d9ddffc8573e87b10b5d0e4bcc73c24f33099a5536a"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml",

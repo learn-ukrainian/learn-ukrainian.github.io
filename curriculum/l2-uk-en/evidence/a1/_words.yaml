@@ -1,10 +1,10 @@
 built_with:
   kaikki_attribution: Wiktionary via Kaikki.org, CC BY-SA 3.0
   kaikki_content_sha256: f46d122c51fda2c6972674a544583c9137efb3ace435256dbe37abf6f8a3e5d3
-  mcp_commit: 33cdfed6a1a5ba1e483d95209023c4718e594661
+  mcp_commit: d658a11b5d7798c1e919c8db02a7d6e4d19c5b5d
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 0dcc08a35ef51e0c90f0af32d30908d13d2d1dc0282c8bdfb73749a67d6e7aa6
+  sources_db: 4a4ab7c4e9042a493a1edacaa158da118086ce0e072175c778e9eeaf633f6add
   sources_db_scheme: rows-v2
   trie: c84b7add428b9fc1698b3abdac5a13f53361114d687eaa9b5e6116f1ca4fbbec
   ulif_forms: 7487d5ea22eb68949087667f5a84edd7c9f897ddf78be61a8cef5fe1e0a28493
@@ -38598,3 +38598,2649 @@ words:
     russian_shadow: false
     score: 0.0
   ulif: pending
+- cefr:
+    level: A2
+    row_id: 5861
+    row_sha256: 5ca6814c0828cbd0f330f2f5c77dd8d89ff324cd8f6258924db8e7e06d59277a
+    source: puls
+  entry:
+    entry_id: 7446
+    source: vesum
+  forms:
+  - form: ананасові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: анана́сові
+    tags: noun:inanim:m:v_dav
+  - form: ананасу
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: анана́су
+    tags: noun:inanim:m:v_dav
+  - form: ананасе
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: анана́се
+    tags: noun:inanim:m:v_kly
+  - form: ананасові
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: анана́сові
+    tags: noun:inanim:m:v_mis
+  - form: ананасу
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: анана́су
+    tags: noun:inanim:m:v_mis
+  - form: ананасі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: анана́сі
+    tags: noun:inanim:m:v_mis
+  - form: ананас
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: анана́с
+    tags: noun:inanim:m:v_naz
+  - form: ананасом
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: анана́сом
+    tags: noun:inanim:m:v_oru
+  - form: ананаса
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: анана́са
+    tags: noun:inanim:m:v_rod
+  - form: ананас
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: анана́с
+    tags: noun:inanim:m:v_zna
+  - form: ананасам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: анана́сам
+    tags: noun:inanim:p:v_dav
+  - form: ананаси
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: анана́си
+    tags: noun:inanim:p:v_kly
+  - form: ананасах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: анана́сах
+    tags: noun:inanim:p:v_mis
+  - form: ананаси
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: анана́си
+    tags: noun:inanim:p:v_naz
+  - form: ананасами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: анана́сами
+    tags: noun:inanim:p:v_oru
+  - form: ананасів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: анана́сів
+    tags: noun:inanim:p:v_rod
+  - form: ананаси
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: анана́си
+    tags: noun:inanim:p:v_zna
+  gloss_en: pineapple
+  gloss_ref:
+    id: 14968
+    row_sha256: 39ea05e8d94fc5eb1353363dd06e9414dbb8c900a8e90e6aa0e28d6d941b6870
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-349
+  lemma: ананас
+  note: Alphabet pass example word for letter А (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - анана́с
+    - 1
+    row_sha256: 30ff50617d8d50bc5455239ede061cc4e554212b32c8451edce214c470859d34
+    source: ulif
+- entry:
+    entry_id: 17194
+    source: vesum
+  forms:
+  - form: барабанові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: бараба́нові
+    tags: noun:inanim:m:v_dav
+  - form: барабану
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: бараба́ну
+    tags: noun:inanim:m:v_dav
+  - form: барабане
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: бараба́не
+    tags: noun:inanim:m:v_kly
+  - form: барабанові
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: бараба́нові
+    tags: noun:inanim:m:v_mis
+  - form: барабану
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: бараба́ну
+    tags: noun:inanim:m:v_mis
+  - form: барабані
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: бараба́ні
+    tags: noun:inanim:m:v_mis
+  - form: барабан
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: бараба́н
+    tags: noun:inanim:m:v_naz
+  - form: барабаном
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: бараба́ном
+    tags: noun:inanim:m:v_oru
+  - form: барабана
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: бараба́на
+    tags: noun:inanim:m:v_rod
+  - form: барабан
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: бараба́н
+    tags: noun:inanim:m:v_zna
+  - form: барабанам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: бараба́нам
+    tags: noun:inanim:p:v_dav
+  - form: барабани
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: бараба́ни
+    tags: noun:inanim:p:v_kly
+  - form: барабанах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: бараба́нах
+    tags: noun:inanim:p:v_mis
+  - form: барабани
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: бараба́ни
+    tags: noun:inanim:p:v_naz
+  - form: барабанами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: бараба́нами
+    tags: noun:inanim:p:v_oru
+  - form: барабанів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: бараба́нів
+    tags: noun:inanim:p:v_rod
+  - form: барабани
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: бараба́ни
+    tags: noun:inanim:p:v_zna
+  gloss_en: drum
+  gloss_ref:
+    id: 8737
+    row_sha256: dc62f06309f92ff5be428d6bc2903c96ec71d0e59a494d3ae1fb8d3754b857ea
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-350
+  lemma: барабан
+  note: Alphabet pass example word for letter Б (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - бараба́н
+    - 1
+    row_sha256: 6aa1bb38dff26b5794a32ec1a32e2731f666ebbd87711c6fbdc79fed82d06ccc
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 5599
+    row_sha256: f1bafaa78b3c6c148ed3f8ae7913de0e3a4e1e766048fbbb51647a1c2ac4cc04
+    source: puls
+  entry:
+    entry_id: 34394
+    source: vesum
+  forms:
+  - form: валізі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: валі́зі
+    tags: noun:inanim:f:v_dav
+  - form: валізо
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: валі́зо
+    tags: noun:inanim:f:v_kly
+  - form: валізі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: валі́зі
+    tags: noun:inanim:f:v_mis
+  - form: валіза
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: валі́за
+    tags: noun:inanim:f:v_naz
+  - form: валізою
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: валі́зою
+    tags: noun:inanim:f:v_oru
+  - form: валізи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: валі́зи
+    tags: noun:inanim:f:v_rod
+  - form: валізу
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: валі́зу
+    tags: noun:inanim:f:v_zna
+  - form: валізам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: валі́зам
+    tags: noun:inanim:p:v_dav
+  - form: валізи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: валі́зи
+    tags: noun:inanim:p:v_kly
+  - form: валізах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: валі́зах
+    tags: noun:inanim:p:v_mis
+  - form: валізи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: валі́зи
+    tags: noun:inanim:p:v_naz
+  - form: валізами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: валі́зами
+    tags: noun:inanim:p:v_oru
+  - form: валіз
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: валі́з
+    tags: noun:inanim:p:v_rod
+  - form: валізи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: валі́зи
+    tags: noun:inanim:p:v_zna
+  gloss_en: suitcase
+  gloss_ref:
+    id: 8143
+    row_sha256: 4411b7d1bf98bdc31e1404d0b0f74d54b07e2f982ac01effedd5cf5f10befe50
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-351
+  lemma: валіза
+  note: Alphabet pass example word for letter В (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - валі́за
+    - 1
+    row_sha256: ba8e339cb2aa5a796f90c25d3bb65b34ef85a70978e724d2d387f72cd165a99d
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 4935
+    row_sha256: f729e981753162c8e211430df536925ee9844b0088784b9b0762d76271df05d0
+    source: puls
+  entry:
+    entry_id: 81578
+    source: vesum
+  forms:
+  - form: горіхові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: горі́хові
+    tags: noun:inanim:m:v_dav
+  - form: горіху
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: горі́ху
+    tags: noun:inanim:m:v_dav
+  - form: горіше
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:inanim:m:v_kly
+  - form: горісі
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: горі́сі
+    tags: noun:inanim:m:v_mis
+  - form: горіхові
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: горі́хові
+    tags: noun:inanim:m:v_mis
+  - form: горіху
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: горі́ху
+    tags: noun:inanim:m:v_mis
+  - form: горіх
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: горі́х
+    tags: noun:inanim:m:v_naz
+  - form: горіхом
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: горі́хом
+    tags: noun:inanim:m:v_oru
+  - form: горіха
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: горі́ха
+    tags: noun:inanim:m:v_rod
+  - form: горіх
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: горі́х
+    tags: noun:inanim:m:v_zna
+  - form: горіха
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: горі́ха
+    tags: noun:inanim:m:v_zna:var
+  - form: горіхам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: горі́хам
+    tags: noun:inanim:p:v_dav
+  - form: горіхи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: горі́хи
+    tags: noun:inanim:p:v_kly
+  - form: горіхах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: горі́хах
+    tags: noun:inanim:p:v_mis
+  - form: горіхи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: горі́хи
+    tags: noun:inanim:p:v_naz
+  - form: горіхами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: горі́хами
+    tags: noun:inanim:p:v_oru
+  - form: горіхів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: горі́хів
+    tags: noun:inanim:p:v_rod
+  - form: горіхи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: горі́хи
+    tags: noun:inanim:p:v_zna
+  gloss_en: nut
+  gloss_ref:
+    id: 9525
+    row_sha256: 20b18526a823a35a56b73a18d7e9ba483cca475421ef37c52b59caa469dddb85
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-352
+  lemma: горіх
+  note: Alphabet pass example word for letter Г (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - горі́х
+    - 1
+    row_sha256: 92b85b43e295bea03796827492a03e6bea120748647347657633dcb1d4284ec1
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 4793
+    row_sha256: 84d9f272925e361b3775946315772742b9801f6a6a9cb5bea29907bcf6d9c1ff
+    source: puls
+  entry:
+    entry_id: 92383
+    source: vesum
+  forms:
+  - form: дереву
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: де́реву
+    tags: noun:inanim:n:v_dav
+  - form: дерево
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: де́рево
+    tags: noun:inanim:n:v_kly
+  - form: дереву
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: де́реву
+    tags: noun:inanim:n:v_mis
+  - form: дереві
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: де́реві
+    tags: noun:inanim:n:v_mis
+  - form: дерево
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: де́рево
+    tags: noun:inanim:n:v_naz
+  - form: деревом
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: де́ревом
+    tags: noun:inanim:n:v_oru
+  - form: дерева
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: де́рева
+    tags: noun:inanim:n:v_rod
+  - form: дерево
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: де́рево
+    tags: noun:inanim:n:v_zna
+  - form: деревам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дере́вам
+    tags: noun:inanim:p:v_dav
+  - form: дерева
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дере́ва
+    tags: noun:inanim:p:v_kly
+  - form: деревах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дере́вах
+    tags: noun:inanim:p:v_mis
+  - form: дерева
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дере́ва
+    tags: noun:inanim:p:v_naz
+  - form: деревами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дере́вами
+    tags: noun:inanim:p:v_oru
+  - form: дерев
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дере́в
+    tags: noun:inanim:p:v_rod
+  - form: дерева
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дере́ва
+    tags: noun:inanim:p:v_zna
+  gloss_en: tree
+  gloss_ref:
+    id: 1794
+    row_sha256: 60589a95be0e25a478fdd8d98dfa0802053f41710dabe2be25ca5b590aaf2c76
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-353
+  lemma: дерево
+  note: Alphabet pass example word for letter Д (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - де́рево
+    - 1
+    row_sha256: 73f2e1a0e789752903765da4fdae609bfaeb00b620a5ed2b83f12e3d2b418343
+    source: ulif
+- cefr:
+    level: A2
+    row_id: 4521
+    row_sha256: b2810a96921bd50552b92476043432d2db7d171bc90998a63c305d3d7b38ff83
+    source: puls
+  entry:
+    entry_id: 111440
+    source: vesum
+  forms:
+  - form: енергії
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ене́ргії
+    tags: noun:inanim:f:v_dav
+  - form: енергіє
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ене́ргіє
+    tags: noun:inanim:f:v_kly
+  - form: енергії
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ене́ргії
+    tags: noun:inanim:f:v_mis
+  - form: енергія
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ене́ргія
+    tags: noun:inanim:f:v_naz
+  - form: енергією
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ене́ргією
+    tags: noun:inanim:f:v_oru
+  - form: енергії
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ене́ргії
+    tags: noun:inanim:f:v_rod
+  - form: енергію
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ене́ргію
+    tags: noun:inanim:f:v_zna
+  - form: енергіям
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ене́ргіям
+    tags: noun:inanim:p:v_dav
+  - form: енергії
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ене́ргії
+    tags: noun:inanim:p:v_kly
+  - form: енергіях
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ене́ргіях
+    tags: noun:inanim:p:v_mis
+  - form: енергії
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ене́ргії
+    tags: noun:inanim:p:v_naz
+  - form: енергіями
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ене́ргіями
+    tags: noun:inanim:p:v_oru
+  - form: енергій
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ене́ргій
+    tags: noun:inanim:p:v_rod
+  - form: енергії
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ене́ргії
+    tags: noun:inanim:p:v_zna
+  gloss_en: energy
+  gloss_ref:
+    id: 1073
+    row_sha256: dfcd385249af4d4a1e555230591685b91465526d96f4de76dc827a1ca3006503
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-354
+  lemma: енергія
+  note: Alphabet pass example word for letter Е (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - ене́ргія
+    - 1
+    row_sha256: abec01813ad00cccd118f9fe0f4e39a2bee533479d731d323e9bb4faa1a8dccb
+    source: ulif
+- cefr:
+    level: A2
+    row_id: 4505
+    row_sha256: 4efaa85f97174db2bdcd54eb2b684494bd8e7b513137edb38825156832c20937
+    source: puls
+  entry:
+    entry_id: 114827
+    source: vesum
+  forms:
+  - form: жабі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жа́бі
+    tags: noun:anim:f:v_dav
+  - form: жабо
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жа́бо
+    tags: noun:anim:f:v_kly
+  - form: жабі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жа́бі
+    tags: noun:anim:f:v_mis
+  - form: жаба
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жа́ба
+    tags: noun:anim:f:v_naz
+  - form: жабою
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жа́бою
+    tags: noun:anim:f:v_oru
+  - form: жаби
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жа́би
+    tags: noun:anim:f:v_rod
+  - form: жабу
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жа́бу
+    tags: noun:anim:f:v_zna
+  - form: жабам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жа́бам
+    tags: noun:anim:p:v_dav
+  - form: жаби
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жа́би
+    tags: noun:anim:p:v_kly
+  - form: жабах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жа́бах
+    tags: noun:anim:p:v_mis
+  - form: жаби
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жа́би
+    tags: noun:anim:p:v_naz
+  - form: жабами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жа́бами
+    tags: noun:anim:p:v_oru
+  - form: жаб
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: жаб
+    tags: noun:anim:p:v_rod
+  - form: жаб
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: жаб
+    tags: noun:anim:p:v_zna
+  - form: жаби
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жа́би
+    tags: noun:anim:p:v_zna
+  gloss_en: frog
+  gloss_ref:
+    id: 10298
+    row_sha256: 26fca915c403605cb5bc55e967cb8442de2adb22b0388d27caeee16f41a58f21
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-355
+  lemma: жаба
+  note: Alphabet pass example word for letter Ж (ph-alphabet, animal).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif: pending
+- cefr:
+    level: A1
+    row_id: 4018
+    row_sha256: 6e7b6470d19d914f8770459a685bfbaf7c6cc11541c3c890926a469405aad687
+    source: puls
+  entry:
+    entry_id: 151967
+    source: vesum
+  forms:
+  - form: іграшці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: і́грашці
+    tags: noun:inanim:f:v_dav
+  - form: іграшко
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: і́грашко
+    tags: noun:inanim:f:v_kly
+  - form: іграшці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: і́грашці
+    tags: noun:inanim:f:v_mis
+  - form: іграшка
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: і́грашка
+    tags: noun:inanim:f:v_naz
+  - form: іграшкою
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: і́грашкою
+    tags: noun:inanim:f:v_oru
+  - form: іграшки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: і́грашки
+    tags: noun:inanim:f:v_rod
+  - form: іграшку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: і́грашку
+    tags: noun:inanim:f:v_zna
+  - form: іграшкам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: і́грашкам
+    tags: noun:inanim:p:v_dav
+  - form: іграшки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: і́грашки
+    tags: noun:inanim:p:v_kly
+  - form: іграшках
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: і́грашках
+    tags: noun:inanim:p:v_mis
+  - form: іграшки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: і́грашки
+    tags: noun:inanim:p:v_naz
+  - form: іграшками
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: і́грашками
+    tags: noun:inanim:p:v_oru
+  - form: іграшок
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: і́грашок
+    tags: noun:inanim:p:v_rod
+  - form: іграшки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: і́грашки
+    tags: noun:inanim:p:v_zna
+  gloss_en: toy
+  gloss_ref:
+    id: 4995
+    row_sha256: 88a80fccc5425860e1289ffd8686c3cab8a9718bfe85ccf57f6e3d5916b58ce9
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-356
+  lemma: іграшка
+  note: Alphabet pass example word for letter І (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - і́грашка
+    - 1
+    row_sha256: 8a5abf4a8e7c10f9ac41976e2cb6c36693a6d64a5a18d7c9a9097e09d71619c0
+    source: ulif
+- cefr:
+    level: B2
+    row_id: 4010
+    row_sha256: 385448458beecf94e6f27a926bdb3a809e737e0c0a40f812e9d92640b60723c3
+    source: puls
+  entry:
+    entry_id: 157276
+    source: vesum
+  forms:
+  - form: їжакові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжако́ві
+    tags: noun:anim:m:v_dav
+  - form: їжаку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжаку́
+    tags: noun:anim:m:v_dav
+  - form: їжаче
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжа́че
+    tags: noun:anim:m:v_kly
+  - form: їжакові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжако́ві
+    tags: noun:anim:m:v_mis
+  - form: їжаку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжаку́
+    tags: noun:anim:m:v_mis
+  - form: їжак
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжа́к
+    tags: noun:anim:m:v_naz
+  - form: їжаком
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжако́м
+    tags: noun:anim:m:v_oru
+  - form: їжака
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжака́
+    tags: noun:anim:m:v_rod
+  - form: їжака
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжака́
+    tags: noun:anim:m:v_zna
+  - form: їжакам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжака́м
+    tags: noun:anim:p:v_dav
+  - form: їжаки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжаки́
+    tags: noun:anim:p:v_kly
+  - form: їжаках
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжака́х
+    tags: noun:anim:p:v_mis
+  - form: їжаки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжаки́
+    tags: noun:anim:p:v_naz
+  - form: їжаками
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжака́ми
+    tags: noun:anim:p:v_oru
+  - form: їжаків
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжакі́в
+    tags: noun:anim:p:v_rod
+  - form: їжаки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжаки́
+    tags: noun:anim:p:v_zna
+  - form: їжаків
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: їжакі́в
+    tags: noun:anim:p:v_zna
+  gloss_en: hedgehog
+  gloss_ref:
+    id: 11292
+    row_sha256: 90073cd6c7208de31434c46b023ec1a30b22a319d863267555d3e178bcd63cda
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-357
+  lemma: їжак
+  note: Alphabet pass example word for letter Ї (ph-alphabet, animal).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - їжа́к
+    - 1
+    row_sha256: 59eea94001ef080fff5321346515546c30ef8d428975bc8a269f2fc7e2558c45
+    source: ulif
+- cefr:
+    level: A2
+    row_id: 3939
+    row_sha256: 4dcd27a2e82809a03d17e9655d3d71ab36addd5dcb8664a748c196428490acff
+    source: puls
+  entry:
+    entry_id: 157451
+    source: vesum
+  forms:
+  - form: йозі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: йо́зі
+    tags: noun:inanim:f:v_dav
+  - form: його
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:inanim:f:v_kly
+  - form: йозі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: йо́зі
+    tags: noun:inanim:f:v_mis
+  - form: йога
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: йо́га
+    tags: noun:inanim:f:v_naz
+  - form: йогою
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: йо́гою
+    tags: noun:inanim:f:v_oru
+  - form: йоги
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: йо́ги
+    tags: noun:inanim:f:v_rod
+  - form: йогу
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: йо́гу
+    tags: noun:inanim:f:v_zna
+  - form: йогам
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: йо́гам
+    tags: noun:inanim:p:v_dav
+  - form: йоги
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: йо́ги
+    tags: noun:inanim:p:v_kly
+  - form: йогах
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: йо́гах
+    tags: noun:inanim:p:v_mis
+  - form: йоги
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: йо́ги
+    tags: noun:inanim:p:v_naz
+  - form: йогами
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: йо́гами
+    tags: noun:inanim:p:v_oru
+  - form: йог
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: йог
+    tags: noun:inanim:p:v_rod
+  - form: йоги
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: йо́ги
+    tags: noun:inanim:p:v_zna
+  gloss_en: yoga
+  gloss_ref:
+    id: 199
+    row_sha256: 08ea44cb47d5836c8dd6edc46e5f394a54dfd3b74af6535b0e6532091cba7709
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-358
+  lemma: йога
+  note: Alphabet pass example word for letter Й (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - йо́га
+    - 1
+    row_sha256: dee8fa68f1b7e788ab8cc43c1048c59be86f7c55ef175683ba7252f155e5f4bf
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 3422
+    row_sha256: 105983f0910abe9e5fd6f739f368f3d05ee38eaa04f6f9963b4077f8a1e44233
+    source: puls
+  entry:
+    entry_id: 188792
+    source: vesum
+  forms:
+  - form: літакові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: літако́ві
+    tags: noun:inanim:m:v_dav
+  - form: літаку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: літаку́
+    tags: noun:inanim:m:v_dav
+  - form: літаку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: літаку́
+    tags: noun:inanim:m:v_kly
+  - form: літакові
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: літако́ві
+    tags: noun:inanim:m:v_mis
+  - form: літаку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: літаку́
+    tags: noun:inanim:m:v_mis
+  - form: літак
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: літа́к
+    tags: noun:inanim:m:v_naz
+  - form: літаком
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: літако́м
+    tags: noun:inanim:m:v_oru
+  - form: літака
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: літака́
+    tags: noun:inanim:m:v_rod
+  - form: літак
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: літа́к
+    tags: noun:inanim:m:v_zna
+  - form: літака
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: літака́
+    tags: noun:inanim:m:v_zna:var
+  - form: літакам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: літака́м
+    tags: noun:inanim:p:v_dav
+  - form: літаки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: літаки́
+    tags: noun:inanim:p:v_kly
+  - form: літаках
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: літака́х
+    tags: noun:inanim:p:v_mis
+  - form: літаки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: літаки́
+    tags: noun:inanim:p:v_naz
+  - form: літаками
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: літака́ми
+    tags: noun:inanim:p:v_oru
+  - form: літаків
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: літакі́в
+    tags: noun:inanim:p:v_rod
+  - form: літаки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: літаки́
+    tags: noun:inanim:p:v_zna
+  gloss_en: airplane
+  gloss_ref:
+    id: 1685
+    row_sha256: c01088591e5a6a58331f9b524c9702229fcc8bad130ab5525a51599c467d0d64
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-359
+  lemma: літак
+  note: Alphabet pass example word for letter Л (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - літа́к
+    - 1
+    row_sha256: eb09ab3f891b81a034da1925e12fbf07d3dbe1480b96c4632e480a3fee20d6ab
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 3137
+    row_sha256: 765423e55c5d343c527b1904e87819912035fd09a4aaa95e0cd841b6413a2a7b
+    source: puls
+  entry:
+    entry_id: 207634
+    source: vesum
+  forms:
+  - form: моркві
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мо́ркві
+    tags: noun:inanim:f:v_dav
+  - form: моркво
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мо́ркво
+    tags: noun:inanim:f:v_kly
+  - form: моркві
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мо́ркві
+    tags: noun:inanim:f:v_mis
+  - form: морква
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мо́рква
+    tags: noun:inanim:f:v_naz
+  - form: морквою
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мо́рквою
+    tags: noun:inanim:f:v_oru
+  - form: моркви
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мо́ркви
+    tags: noun:inanim:f:v_rod
+  - form: моркву
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мо́ркву
+    tags: noun:inanim:f:v_zna
+  - form: морквам
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:inanim:p:v_dav
+  - form: моркви
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: мо́ркви
+    tags: noun:inanim:p:v_kly
+  - form: морквах
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:inanim:p:v_mis
+  - form: моркви
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: мо́ркви
+    tags: noun:inanim:p:v_naz
+  - form: морквами
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:inanim:p:v_oru
+  - form: моркв
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: моркв
+    tags: noun:inanim:p:v_rod
+  - form: моркви
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: мо́ркви
+    tags: noun:inanim:p:v_zna
+  gloss_en: carrot
+  gloss_ref:
+    id: 13226
+    row_sha256: 8999ab74ffb5088348665f2ef16c9cc8183915afaa71f3943c6915ab75b0ad64
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-360
+  lemma: морква
+  note: Alphabet pass example word for letter М (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - мо́рква
+    - 1
+    row_sha256: ba337b2772d9e002279ddc7ad5916a93513303a3527105ce7eb5dd5fd6a03835
+    source: ulif
+- cefr:
+    level: A2
+    row_id: 2760
+    row_sha256: 1280ae1657f2a994e955aee3cafbab5ac46e4e9146b80d088b58d9493d38c967
+    source: puls
+  entry:
+    entry_id: 240880
+    source: vesum
+  forms:
+  - form: ножицям
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: но́жицям
+    tags: noun:inanim:p:v_dav:ns
+  - form: ножиці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: но́жиці
+    tags: noun:inanim:p:v_kly:ns
+  - form: ножицях
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: но́жицях
+    tags: noun:inanim:p:v_mis:ns
+  - form: ножиці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: но́жиці
+    tags: noun:inanim:p:v_naz:ns
+  - form: ножицями
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: но́жицями
+    tags: noun:inanim:p:v_oru:ns
+  - form: ножиць
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: но́жиць
+    tags: noun:inanim:p:v_rod:ns
+  - form: ножиці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: но́жиці
+    tags: noun:inanim:p:v_zna:ns
+  gloss_en: scissors
+  gloss_ref:
+    id: 11371
+    row_sha256: 067145597b7e52d93a25be6e57c97fc0664df7209e5a9d3b2913db73c0c95731
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-361
+  lemma: ножиці
+  note: Alphabet pass example word for letter Н (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - но́жиці
+    - 1
+    row_sha256: 04fd848c2383b1eb956e5cf3a4ac76ee0bfa99cb7d29235f933dc609366407f2
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 2689
+    row_sha256: 5809bfdf6849c0e4fae8b98e2f264543e2e3ec31ef764ea443ca0effab1570a5
+    source: puls
+  entry:
+    entry_id: 247639
+    source: vesum
+  forms:
+  - form: огіркові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: огірко́ві
+    tags: noun:inanim:m:v_dav
+  - form: огірку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: огірку́
+    tags: noun:inanim:m:v_dav
+  - form: огірку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: огірку́
+    tags: noun:inanim:m:v_kly
+  - form: огіркові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: огірко́ві
+    tags: noun:inanim:m:v_mis
+  - form: огірку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: огірку́
+    tags: noun:inanim:m:v_mis
+  - form: огірок
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: огіро́к
+    tags: noun:inanim:m:v_naz
+  - form: огірком
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: огірко́м
+    tags: noun:inanim:m:v_oru
+  - form: огірка
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: огірка́
+    tags: noun:inanim:m:v_rod
+  - form: огірок
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: огіро́к
+    tags: noun:inanim:m:v_zna
+  - form: огірка
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: огірка́
+    tags: noun:inanim:m:v_zna:var
+  - form: огіркам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: огірка́м
+    tags: noun:inanim:p:v_dav
+  - form: огірки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: огірки́
+    tags: noun:inanim:p:v_kly
+  - form: огірках
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: огірка́х
+    tags: noun:inanim:p:v_mis
+  - form: огірки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: огірки́
+    tags: noun:inanim:p:v_naz
+  - form: огірками
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: огірка́ми
+    tags: noun:inanim:p:v_oru
+  - form: огірків
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: огіркі́в
+    tags: noun:inanim:p:v_rod
+  - form: огірки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: огірки́
+    tags: noun:inanim:p:v_zna
+  gloss_en: cucumber
+  gloss_ref:
+    id: 6853
+    row_sha256: 412b3e0535f818de6fbbad2de416faac6647265075b9b294b65eb9ff38022d86
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-362
+  lemma: огірок
+  note: Alphabet pass example word for letter О (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - огіро́к
+    - 1
+    row_sha256: a6a1ad2a8734890e6ca9966a4b66b2d16014a4c71a94619da91f5080ef9a27f4
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 1490
+    row_sha256: 276c9017a034d2769fd174322eed7f01233b637de5533b417063ba638a8dc3a9
+    source: puls
+  entry:
+    entry_id: 334929
+    source: vesum
+  forms:
+  - form: рибі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ри́бі
+    tags: noun:anim:f:v_dav
+  - form: рибо
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ри́бо
+    tags: noun:anim:f:v_kly
+  - form: рибі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ри́бі
+    tags: noun:anim:f:v_mis
+  - form: риба
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ри́ба
+    tags: noun:anim:f:v_naz
+  - form: рибою
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ри́бою
+    tags: noun:anim:f:v_oru
+  - form: риби
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ри́би
+    tags: noun:anim:f:v_rod
+  - form: рибу
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ри́бу
+    tags: noun:anim:f:v_zna
+  - form: рибам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ри́бам
+    tags: noun:anim:p:v_dav
+  - form: риби
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ри́би
+    tags: noun:anim:p:v_kly
+  - form: рибах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ри́бах
+    tags: noun:anim:p:v_mis
+  - form: риби
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ри́би
+    tags: noun:anim:p:v_naz
+  - form: рибами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ри́бами
+    tags: noun:anim:p:v_oru
+  - form: риб
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: риб
+    tags: noun:anim:p:v_rod
+  - form: риб
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: риб
+    tags: noun:anim:p:v_zna
+  - form: риби
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ри́би
+    tags: noun:anim:p:v_zna
+  gloss_en: fish
+  gloss_ref:
+    id: 18661
+    row_sha256: 07fbb67e5e9e7c8a7ccdba7e2cefe4cb56491460e5ad761acc4446051d22b8fb
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-363
+  lemma: риба
+  note: Alphabet pass example word for letter Р (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - ри́ба
+    - 1
+    row_sha256: c55d9e9e4e1bbd96067042171898430c9f4c40715d06db7e56807c2f310279fa
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 843
+    row_sha256: 189b1dc6f733104e1c80e00c23db2c8dcf59c65606fe2e5a675ee7134b5c759d
+    source: puls
+  entry:
+    entry_id: 377643
+    source: vesum
+  forms:
+  - form: сумці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: су́мці
+    tags: noun:inanim:f:v_dav
+  - form: сумко
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: су́мко
+    tags: noun:inanim:f:v_kly
+  - form: сумці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: су́мці
+    tags: noun:inanim:f:v_mis
+  - form: сумка
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: су́мка
+    tags: noun:inanim:f:v_naz
+  - form: сумкою
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: су́мкою
+    tags: noun:inanim:f:v_oru
+  - form: сумки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: су́мки
+    tags: noun:inanim:f:v_rod
+  - form: сумку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: су́мку
+    tags: noun:inanim:f:v_zna
+  - form: сумкам
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Case=Dat
+      - Gender=Fem
+      - Number=Plur
+      - upos=NOUN
+      stressed_form: су́мка́м
+      unstressed_form: сумкам
+      vesum:
+        lemma: сумка
+        pos: noun
+        tags: noun:inanim:p:v_dav
+      vowel_index: 1
+      vowel_indices:
+      - 1
+      - 4
+    stress_source: pending
+    tags: noun:inanim:p:v_dav
+  - form: сумки
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Case=Voc
+      - Gender=Fem
+      - Number=Plur
+      - upos=NOUN
+      stressed_form: су́мки́
+      unstressed_form: сумки
+      vesum:
+        lemma: сумка
+        pos: noun
+        tags: noun:inanim:p:v_kly
+      vowel_index: 1
+      vowel_indices:
+      - 1
+      - 4
+    stress_source: pending
+    tags: noun:inanim:p:v_kly
+  - form: сумках
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Case=Loc
+      - Gender=Fem
+      - Number=Plur
+      - upos=NOUN
+      stressed_form: су́мка́х
+      unstressed_form: сумках
+      vesum:
+        lemma: сумка
+        pos: noun
+        tags: noun:inanim:p:v_mis
+      vowel_index: 1
+      vowel_indices:
+      - 1
+      - 4
+    stress_source: pending
+    tags: noun:inanim:p:v_mis
+  - form: сумки
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Case=Nom
+      - Gender=Fem
+      - Number=Plur
+      - upos=NOUN
+      stressed_form: су́мки́
+      unstressed_form: сумки
+      vesum:
+        lemma: сумка
+        pos: noun
+        tags: noun:inanim:p:v_naz
+      vowel_index: 1
+      vowel_indices:
+      - 1
+      - 4
+    stress_source: pending
+    tags: noun:inanim:p:v_naz
+  - form: сумками
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Case=Ins
+      - Gender=Fem
+      - Number=Plur
+      - upos=NOUN
+      stressed_form: су́мка́ми
+      unstressed_form: сумками
+      vesum:
+        lemma: сумка
+        pos: noun
+        tags: noun:inanim:p:v_oru
+      vowel_index: 1
+      vowel_indices:
+      - 1
+      - 4
+    stress_source: pending
+    tags: noun:inanim:p:v_oru
+  - form: сумок
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Case=Gen
+      - Gender=Fem
+      - Number=Plur
+      - upos=NOUN
+      stressed_form: су́мо́к
+      unstressed_form: сумок
+      vesum:
+        lemma: сумка
+        pos: noun
+        tags: noun:inanim:p:v_rod
+      vowel_index: 1
+      vowel_indices:
+      - 1
+      - 3
+    stress_source: pending
+    tags: noun:inanim:p:v_rod
+  - form: сумки
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Case=Acc
+      - Gender=Fem
+      - Number=Plur
+      - upos=NOUN
+      stressed_form: су́мки́
+      unstressed_form: сумки
+      vesum:
+        lemma: сумка
+        pos: noun
+        tags: noun:inanim:p:v_zna
+      vowel_index: 1
+      vowel_indices:
+      - 1
+      - 4
+    stress_source: pending
+    tags: noun:inanim:p:v_zna
+  gloss_en: bag
+  gloss_ref:
+    id: 8395
+    row_sha256: 55431bc094fa779f4f44049c437598892eed42963f24adab00dbce67ba085a17
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-364
+  lemma: сумка
+  note: Alphabet pass example word for letter С (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - су́мка
+    - 2
+    row_sha256: 59772f9ec490114c53f1ba07935c206f7f7f7510180d04778d62068afe582ade
+    source: ulif
+- cefr:
+    level: A2
+    row_id: 414
+    row_sha256: a342c9c07d7fb395b58f061c59f77331ca8348669da87db4ea080781d70d725b
+    source: puls
+  entry:
+    entry_id: 408412
+    source: vesum
+  forms:
+  - form: фотоапаратові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотоапара́тові
+    tags: noun:inanim:m:v_dav
+  - form: фотоапарату
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотоапара́ту
+    tags: noun:inanim:m:v_dav
+  - form: фотоапарате
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотоапара́те
+    tags: noun:inanim:m:v_kly
+  - form: фотоапаратові
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: фотоапара́тові
+    tags: noun:inanim:m:v_mis
+  - form: фотоапарату
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: фотоапара́ту
+    tags: noun:inanim:m:v_mis
+  - form: фотоапараті
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотоапара́ті
+    tags: noun:inanim:m:v_mis
+  - form: фотоапарат
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотоапара́т
+    tags: noun:inanim:m:v_naz
+  - form: фотоапаратом
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотоапара́том
+    tags: noun:inanim:m:v_oru
+  - form: фотоапарата
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотоапара́та
+    tags: noun:inanim:m:v_rod
+  - form: фотоапарат
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотоапара́т
+    tags: noun:inanim:m:v_zna
+  - form: фотоапаратам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотоапара́там
+    tags: noun:inanim:p:v_dav
+  - form: фотоапарати
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотоапара́ти
+    tags: noun:inanim:p:v_kly
+  - form: фотоапаратах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотоапара́тах
+    tags: noun:inanim:p:v_mis
+  - form: фотоапарати
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотоапара́ти
+    tags: noun:inanim:p:v_naz
+  - form: фотоапаратами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотоапара́тами
+    tags: noun:inanim:p:v_oru
+  - form: фотоапаратів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотоапара́тів
+    tags: noun:inanim:p:v_rod
+  - form: фотоапарати
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотоапара́ти
+    tags: noun:inanim:p:v_zna
+  gloss_en: still camera
+  gloss_ref:
+    id: 8881
+    row_sha256: f85e3645772a523381801766cf27596d45637e732808dff93bd245dbcf2695b4
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-365
+  lemma: фотоапарат
+  note: Alphabet pass example word for letter Ф (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - фотоапара́т
+    - 1
+    row_sha256: 8cfcd9b1ad02a55e5d85d0e4540a76350c677957404d97903b20d91ff7709aab
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 264
+    row_sha256: c7e82538f9141dfd820f5721b0f047586e269d82504e964fc7e475bb82462c34
+    source: puls
+  entry:
+    entry_id: 417733
+    source: vesum
+  forms:
+  - form: цукерці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: цуке́рці
+    tags: noun:inanim:f:v_dav
+  - form: цукерко
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: цуке́рко
+    tags: noun:inanim:f:v_kly
+  - form: цукерці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: цуке́рці
+    tags: noun:inanim:f:v_mis
+  - form: цукерка
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: цуке́рка
+    tags: noun:inanim:f:v_naz
+  - form: цукеркою
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: цуке́ркою
+    tags: noun:inanim:f:v_oru
+  - form: цукерки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: цуке́рки
+    tags: noun:inanim:f:v_rod
+  - form: цукерку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: цуке́рку
+    tags: noun:inanim:f:v_zna
+  - form: цукеркам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: цуке́ркам
+    tags: noun:inanim:p:v_dav
+  - form: цукерки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: цуке́рки
+    tags: noun:inanim:p:v_kly
+  - form: цукерках
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: цуке́рках
+    tags: noun:inanim:p:v_mis
+  - form: цукерки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: цуке́рки
+    tags: noun:inanim:p:v_naz
+  - form: цукерками
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: цуке́рками
+    tags: noun:inanim:p:v_oru
+  - form: цукерок
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: цуке́рок
+    tags: noun:inanim:p:v_rod
+  - form: цукерки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: цуке́рки
+    tags: noun:inanim:p:v_zna
+  gloss_en: sweet
+  gloss_ref:
+    id: 8886
+    row_sha256: 2de6aef945301e7b9e4e25e3db1933c26f8988f34bf6211494bcd75d8e9b926a
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-366
+  lemma: цукерка
+  note: Alphabet pass example word for letter Ц (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - цуке́рка
+    - 1
+    row_sha256: ad956ac02a92b4799c67082f0a52a91a99f847a09d531b10d557a278251b0f45
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 164
+    row_sha256: 35067beb88f374ce2f5f8a2cae70a93a5b7f4e6c5d4bfb8ccd409904e2c85b9f
+    source: puls
+  entry:
+    entry_id: 423084
+    source: vesum
+  forms:
+  - form: шапці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ша́пці
+    tags: noun:inanim:f:v_dav
+  - form: шапко
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ша́пко
+    tags: noun:inanim:f:v_kly
+  - form: шапці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ша́пці
+    tags: noun:inanim:f:v_mis
+  - form: шапка
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ша́пка
+    tags: noun:inanim:f:v_naz
+  - form: шапкою
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ша́пкою
+    tags: noun:inanim:f:v_oru
+  - form: шапки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ша́пки
+    tags: noun:inanim:f:v_rod
+  - form: шапку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: ша́пку
+    tags: noun:inanim:f:v_zna
+  - form: шапкам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: шапка́м
+    tags: noun:inanim:p:v_dav
+  - form: шапки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: шапки́
+    tags: noun:inanim:p:v_kly
+  - form: шапках
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: шапка́х
+    tags: noun:inanim:p:v_mis
+  - form: шапки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: шапки́
+    tags: noun:inanim:p:v_naz
+  - form: шапками
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: шапка́ми
+    tags: noun:inanim:p:v_oru
+  - form: шапок
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: шапо́к
+    tags: noun:inanim:p:v_rod
+  - form: шапки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: шапки́
+    tags: noun:inanim:p:v_zna
+  gloss_en: hat
+  gloss_ref:
+    id: 7269
+    row_sha256: 926a299176f89c986f95b08cfd4f7f6ee82c62b2b300ea2f0f75315f42852268
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-367
+  lemma: шапка
+  note: Alphabet pass example word for letter Ш (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - ша́пка
+    - 1
+    row_sha256: f5ace204d4be77136018c998049e6f6a5fbc1ac145b64f70bf4cf33ee55a25da
+    source: ulif
+- cefr:
+    level: A2
+    row_id: 80
+    row_sha256: 395862553abd5d12f84866f416e66dcdd1ed12f3e0358618d5c3611c1bacbd2b
+    source: puls
+  entry:
+    entry_id: 429002
+    source: vesum
+  forms:
+  - form: щітці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: щі́тці
+    tags: noun:inanim:f:v_dav
+  - form: щітко
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: щі́тко
+    tags: noun:inanim:f:v_kly
+  - form: щітці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: щі́тці
+    tags: noun:inanim:f:v_mis
+  - form: щітка
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: щі́тка
+    tags: noun:inanim:f:v_naz
+  - form: щіткою
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: щі́ткою
+    tags: noun:inanim:f:v_oru
+  - form: щітки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: щі́тки
+    tags: noun:inanim:f:v_rod
+  - form: щітку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: щі́тку
+    tags: noun:inanim:f:v_zna
+  - form: щіткам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: щітка́м
+    tags: noun:inanim:p:v_dav
+  - form: щітки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: щітки́
+    tags: noun:inanim:p:v_kly
+  - form: щітках
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: щітка́х
+    tags: noun:inanim:p:v_mis
+  - form: щітки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: щітки́
+    tags: noun:inanim:p:v_naz
+  - form: щітками
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: щітка́ми
+    tags: noun:inanim:p:v_oru
+  - form: щіток
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: щіто́к
+    tags: noun:inanim:p:v_rod
+  - form: щітки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: щітки́
+    tags: noun:inanim:p:v_zna
+  gloss_en: brush
+  gloss_ref:
+    id: 10821
+    row_sha256: 7781ef7016b031e55e28884de07c23b148ba98baffa8ea9b530c90679d535d82
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-368
+  lemma: щітка
+  note: Alphabet pass example word for letter Щ (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - щі́тка
+    - 1
+    row_sha256: f2b0238e8b3f2e7e8dd49cdde6764f4260cd5f295a5044ecaf6dac4598c42cf5
+    source: ulif
+- cefr:
+    level: B2
+    row_id: 42
+    row_sha256: 451f388a42d81c85998c7674472d6620370dd80d13a9a5a80c468201d5d3ee40
+    source: puls
+  entry:
+    entry_id: 436215
+    source: vesum
+  forms:
+  - form: Юпітерові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Юпі́терові
+    tags: noun:inanim:m:v_dav:prop
+  - form: Юпітеру
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Юпі́теру
+    tags: noun:inanim:m:v_dav:prop
+  - form: Юпітере
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Юпі́тере
+    tags: noun:inanim:m:v_kly:prop
+  - form: Юпітерові
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Юпі́терові
+    tags: noun:inanim:m:v_mis:prop
+  - form: Юпітеру
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Юпі́теру
+    tags: noun:inanim:m:v_mis:prop
+  - form: Юпітері
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Юпі́тері
+    tags: noun:inanim:m:v_mis:prop
+  - form: Юпітер
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Юпі́тер
+    tags: noun:inanim:m:v_naz:prop
+  - form: Юпітером
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Юпі́тером
+    tags: noun:inanim:m:v_oru:prop
+  - form: Юпітера
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Юпі́тера
+    tags: noun:inanim:m:v_rod:prop
+  - form: Юпітер
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Юпі́тер
+    tags: noun:inanim:m:v_zna:prop
+  gloss_en: Jupiter
+  gloss_ref:
+    id: 20905
+    row_sha256: a438e4292b69d89f54adb06321b0a6e2a97c0132fdc7229e937bcc223c37b755
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-369
+  lemma: Юпітер
+  meaning: Jupiter
+  note: Alphabet pass example word for letter Ю (ph-alphabet, planet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif: pending
+- cefr:
+    level: A1
+    row_id: 36
+    row_sha256: 7a0279413caf3ab08e12e5c35d070e7398a160c468287f4f689519967147be03
+    source: puls
+  entry:
+    entry_id: 436589
+    source: vesum
+  forms:
+  - form: яблуку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: я́блуку
+    tags: noun:inanim:n:v_dav
+  - form: яблуко
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: я́блуко
+    tags: noun:inanim:n:v_kly
+  - form: яблуку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: я́блуку
+    tags: noun:inanim:n:v_mis
+  - form: яблуці
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:inanim:n:v_mis
+  - form: яблуко
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: я́блуко
+    tags: noun:inanim:n:v_naz
+  - form: яблуком
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: я́блуком
+    tags: noun:inanim:n:v_oru
+  - form: яблука
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: я́блука
+    tags: noun:inanim:n:v_rod
+  - form: яблуко
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: я́блуко
+    tags: noun:inanim:n:v_zna
+  - form: яблукам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: я́блукам
+    tags: noun:inanim:p:v_dav
+  - form: яблука
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: я́блука
+    tags: noun:inanim:p:v_kly
+  - form: яблуках
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: я́блуках
+    tags: noun:inanim:p:v_mis
+  - form: яблука
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: я́блука
+    tags: noun:inanim:p:v_naz
+  - form: яблуками
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: я́блуками
+    tags: noun:inanim:p:v_oru
+  - form: яблук
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: я́блук
+    tags: noun:inanim:p:v_rod
+  - form: яблука
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: я́блука
+    tags: noun:inanim:p:v_zna
+  gloss_en: apple
+  gloss_ref:
+    id: 5759
+    row_sha256: 5521bbfea7e21aac70a7bff89bc2bf0bd1b9d1c3b9b72aa58055959040c79278
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-370
+  lemma: яблуко
+  note: Alphabet pass example word for letter Я (ph-alphabet).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - я́блуко
+    - 1
+    row_sha256: 1f4ccb85c2c8f608b0ec9dea18b6711ca481fe44cd49be97a4f453b676faf8c3
+    source: ulif

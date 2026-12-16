@@ -1,0 +1,154 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: rev-13982-l1-r1
+  attempt_id: cto-c5ce-trialplans2-l1-a2
+  manifest_sha256: 255e72f7804b6434f82842b00c35d19fb7a4cfa9c7be3448d300db88107dc769
+  previous_attempt_id: null
+reviewer:
+  resolved_model: gpt-6
+  harness: codex
+  family: openai
+  prompt_sha256: "f4fbde503ac1ba8dd028a2fa3efcb69c58145557eedbad1cbdff1064f2742936"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-02
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit:
+  - F-04
+  - F-05
+  standard_and_ulp:
+  - F-03
+  about_lesson_no_activities: clean
+  activities_taught_only:
+  - F-01
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose:
+  - F-06
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    field: task.context_en
+    quote: А ти?, А ви?, А у вас?, or А вас?
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: А у вас? / А вас?
+  dimension: activities_taught_only
+  severity: MAJOR
+  claim: The closing key gives one undifferentiated list of taught return questions.
+    The settled FMU models V-111 and V-112 ask for the other person’s name, as Sources
+    search_text corroborates at owned-fmu-1-premium_f1.182_p0001_c0001. V-113 supplies
+    the formal check-in return. The teaching step specifies no rehearsal of the exact
+    recap forms «А ти?» and «А ви?». Bind each accepted response to the preceding
+    turn and register actually modelled and rehearsed. Keep all five trial actions
+    and record any supported retry separately.
+  evidence:
+    receipt: rr-607c8afb0399c7275caa
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: simple two-syllable or taught-cluster words (мама, тато, море, місто, молоко,
+      метро, сестра;
+  dimension: fact
+  severity: BLOCKER
+  claim: The worked-pattern list puts «молоко» among two-syllable or cluster words.
+    Sources search_text at 1-klas-bukvar-zaharijchuk-2025-1_s0074 prints «мо-ло-ко»,
+    three syllables with one consonant before each vowel. Give the word its correct
+    blending pattern. If the closing check samples that pattern, demonstrate and rehearse
+    it first.
+  evidence:
+    receipt: rr-c95cd42a7c69eb2df83d
+  expected: мо-ло-ко
+- id: F-03
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: show a visual overview of all 33 letters without promising sound or example
+      words for the 21 unrecorded letters
+  dimension: plan_defect
+  severity: MAJOR
+  claim: Plan 4.1’s Lesson 1 supported alphabet pass requires the learner to hear
+    and point through the full alphabet with familiar examples. The visual overview
+    drops the listening and matching task for the letters outside the blending set.
+    Restore the supported pass and keep unaided blending on the twelve-letter inventory.
+    Sources search_resources locates Anna Ohoiko’s public alphabet phrasebook at catalogue
+    record 517. The pack builder owns verification of the missing letter-to-recording,
+    print and example matches before use.
+  evidence:
+    receipt: rr-79fae2d060e3d864ac5b
+- id: F-04
+  status: active
+  locations:
+  - field: objectives
+    quote: handle Як справи? and добре with model support during teaching
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: each carrying its own recording with start and end times
+  dimension: evidence_gap
+  severity: MINOR
+  claim: V-117 provides full-scene exposure for «Як справи?». The exact planned check-in
+    model still lacks a settled line interval. Sources search_resources locates ULP
+    1-01 and 1-03 at catalogue records 206 and 342. Sources search_text at ulp-1-00-lesson-notes_l0003_w002
+    corroborates the phrase in the scene. The pack builder still needs a listener-checked
+    interval to bind matching print and playback.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-8bfff7c3b4f0a59cf281
+      outcome: hits_but_no_support
+    - receipt: rr-4f09807201a06f6c53b3
+      outcome: hits_but_no_support
+- id: F-05
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    field: evidence
+    quote: T-102
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: teach sound-to-letter blending on the twelve recorded letters
+  dimension: evidence_use
+  severity: MAJOR
+  claim: T-102’s cited primer passage (Sources search_text, 1-klas-bukvar-zaharijchuk-2025-1_s0012)
+    asks pupils to identify and say sounds in spoken words. Its support statement
+    also credits it with the move from written letters to blended syllables and words,
+    the lesson’s new literacy operation. Limit T-102 to sound identification and bind
+    a separate worked blending precedent. Sources search_text locates a candidate
+    at 1-klas-bukvar-zaharijchuk-2025-1_s0054 (rr-0d7171a974a2b267d960), where the
+    primer has learners read syllables and assemble words from letters.
+  evidence:
+    receipt: rr-93589fb339ba63d02c51
+- id: F-06
+  status: active
+  locations:
+  - lesson: 1
+    field: videos.0.use
+    quote: the recogniser leaned to «А вас?» here and heard «А у вас?» clearly in
+      clip 9-H3.
+  dimension: no_filler_prose
+  severity: MINOR
+  claim: The V-117 use field feeds the learner’s resource description. Keep the listener
+    verification note in the evidence record and use this field for a concrete task
+    such as hearing where the speakers exchange names. Sources search_resources identifies
+    the recording’s introduction context at catalogue record 342.
+  evidence:
+    receipt: rr-618033480d1052c4ed79

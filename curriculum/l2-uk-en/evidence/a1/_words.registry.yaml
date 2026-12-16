@@ -2530,3 +2530,157 @@
   id: W-348
   lemma: Іванка
   pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 7446
+    source: vesum
+  id: W-349
+  lemma: ананас
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 17194
+    source: vesum
+  id: W-350
+  lemma: барабан
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 34394
+    source: vesum
+  id: W-351
+  lemma: валіза
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 81578
+    source: vesum
+  id: W-352
+  lemma: горіх
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 92383
+    source: vesum
+  id: W-353
+  lemma: дерево
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 111440
+    source: vesum
+  id: W-354
+  lemma: енергія
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 114827
+    source: vesum
+  id: W-355
+  lemma: жаба
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 151967
+    source: vesum
+  id: W-356
+  lemma: іграшка
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 157276
+    source: vesum
+  id: W-357
+  lemma: їжак
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 157451
+    source: vesum
+  id: W-358
+  lemma: йога
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 188792
+    source: vesum
+  id: W-359
+  lemma: літак
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 207634
+    source: vesum
+  id: W-360
+  lemma: морква
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 240880
+    source: vesum
+  id: W-361
+  lemma: ножиці
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 247639
+    source: vesum
+  id: W-362
+  lemma: огірок
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 334929
+    source: vesum
+  id: W-363
+  lemma: риба
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 377643
+    source: vesum
+  id: W-364
+  lemma: сумка
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 408412
+    source: vesum
+  id: W-365
+  lemma: фотоапарат
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 417733
+    source: vesum
+  id: W-366
+  lemma: цукерка
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 423084
+    source: vesum
+  id: W-367
+  lemma: шапка
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 429002
+    source: vesum
+  id: W-368
+  lemma: щітка
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 436215
+    source: vesum
+  id: W-369
+  lemma: Юпітер
+  pos: noun
+- allocated_at_build: 149232a260fd93c037e8195bab8bed64d9c83c3422798b36cdf1574d17a5ae31
+  entry:
+    entry_id: 436589
+    source: vesum
+  id: W-370
+  lemma: яблуко
+  pos: noun

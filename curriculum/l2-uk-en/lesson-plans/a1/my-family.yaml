@@ -10,17 +10,17 @@ focus: Naming close family members with matching мій, моя, or мої pairs
   giving a relative's name with Його звати or Її звати, and holding a short exchange about your own close
   family using Anna Ohoiko's ULP 1-07 recordings.
 overview_en: >-
-  Learn to name close family members — мама, тато, брат, сестра, бабуся, дідусь, батьки, брати, and сім'я —
-  pair each word with the matching form of my (мій, моя, or мої), and give a relative's name with Його звати
-  or Її звати using Anna Ohoiko's ULP 1-07 family-photo conversation and recordings.
+  Name close family members with matching forms of my — мій тато, мій брат, мій дідусь; моя мама, моя сестра,
+  моя бабуся, моя сім'я; мої батьки, мої брати — and give a relative's name with Його звати… (His name is…)
+  or Її звати… (Her name is…) using Anna Ohoiko's ULP 1-07 family-photo conversation and recordings.
 objectives:
 - Name close family members using learned whole pairs with мій, моя, or мої (matching the family noun rather
   than the speaker).
 - Give a relative's name with Його звати or Її звати and understand family words including твій / твоя / твої
   (plus a glossed recognition encounter with plural сестри) and optional immediate-family labels.
-- Hold a short spoken exchange answering Хто це? about two or three members of your own close family and
-  identify independent family picture cues (one person for singular words, a matching pair for plural words)
-  without a Ukrainian word list or possessive chart.
+- Hold a short spoken exchange answering Хто це? (and naming at least one relative) about two or three
+  members of your own close family, and identify eight independent relative picture cues (six singular
+  persons, two plural pairs) without a Ukrainian word list or possessive chart.
 connects_to:
 - i-have
 prerequisites:
@@ -32,18 +32,19 @@ changelog:
   per the 2026-12-16 ruling and extended family words as recognise, bind ULP 1-07 / ULP 1-06 / ULP 1-10 / FMU
   1-33 / phrase-page Anna Ohoiko recordings with listener open points (12-A, 12-B3), and leave step and
   workbook activity choices to the trial writer under Change 3 while keeping the post-L13 held-out family
-  trial completely out of this lesson. Revised after round-1 Contract 1 review (F-01 to F-08): aligned
-  dialogue speakers to ULP 1-07 Ivanka and Anna (W-348, W-347), stated both stress readings for Katia and used
-  settled recordings (V-308 and drills) for authoritative printed models, separated teaching clips from
-  reference-only V-325/V-327 and held-out scored listening clips, fixed picture cues to match singular vs
-  plural targets, added supported spoken rehearsal for his/her name frames and a glossed recognition encounter
-  with plural sisters, moved all trial bookkeeping into rationale, and narrowed T-306 to workbook precedent.'
+  trial completely out of this lesson. Revised after round-1 (F-01 to F-08) and round-2 (F-01 to F-06)
+  Contract 1 reviews: fixed 8-picture recap set to exactly 6 singular-person cues plus 2 plural-pair cues
+  while teaching collective family label in photo scene, specified one male and one female named cue plus
+  explicit naming turn in personal exchange, added glossed recognition encounter with plural your-parents and
+  worked plural identification rehearsal before scoring, rewrote overview opening to lead with concrete
+  Ukrainian pairs, and kept learner-facing resource descriptions clean while keeping listener verification
+  notes in teach and evidence records.'
 arc_ref:
   level: a1
   position: 12
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/my-family.yaml
-  sha256: cc348cf8497d6028b97d143aaf7c909301daf84c68524a2af682473cf6f94515
+  sha256: b7bb4f80a6500fa93ed30997c6e969f457945869e3b1c81636cec2fc80d7a079
 lessons:
 - n: 1
   slug: my-family
@@ -226,29 +227,33 @@ lessons:
       dictionary trie fallback returns final-syllable stress, so keep that sentence out of authoritative
       stress-marked print until a listener checks the audio); clip 12-B3 (V-304, 266.55 to 267.85 s): Listen:
       the recogniser heard an extra syllable between the two words (do not rely on V-304 as the sole settled
-      pronunciation model until a listener checks it). Teach the possessive pairs as whole learned combinations
-      where мій, моя, and мої match the family noun rather than the speaker (мій тато, мій брат, мій дідусь;
-      моя мама, моя сестра, моя бабуся, моя сім'я — noting that сім'я is singular so it takes моя; мої батьки,
-      мої брати), grounded in settled teaching recordings V-302 (мій тато), V-303 (моя мама), V-305 (Його звати
-      Микола.), V-306 (Її звати Тетяна.), V-307 (Мої батьки живуть у місті Полонне. with gloss), and single
-      word cues V-324 (мій), V-328 (його), V-329 (її), and V-330 (класно). Include one glossed recognition
-      encounter with plural сестри (for example «мої сестри» alongside «мої брати», marked as our own written
-      example) while keeping plural сестри out of Lesson 12 scored production. Require a brief supported spoken
-      rehearsal choosing between and saying both whole naming frames (Його звати… for a male relative and Її
-      звати… for a female relative) with a model available before scoring them unaided in the closing check.
-      Allow adults who need чоловік, дружина, син, or донька / дочка for their own family to use them from the
-      recognise set (optional clips V-310, V-318 to V-323, V-326). Keep V-325 (мій, моя, моє, мої) and V-327
-      (твій, твоя, твоє, твої) strictly as reference-only audio, never active teaching drills, because neuter
-      моє / твоє and systematic gender agreement wait for Lessons 15 to 17, and У мене є waits for Lesson 13.
-      Practice and help rules: use the conversation and phrase recordings (V-301 to V-308) for rehearsal and
-      reserve held-out standalone single-word clips (V-309, V-311 to V-317) for fresh scored listening checks
-      (keeping English options visible and revealing Ukrainian transcripts only after all first responses are
-      recorded). Use one independent image per picture cue (never a whole-family group portrait), showing one
-      person for singular family words, a matching pair for plural targets (a pair of parents for мої батьки,
-      two brothers for мої брати), and a family icon or scene for моя сім'я. Never mention, describe, or
-      imitate the post-L13 held-out family trial. Before any scored first attempt, hide Ukrainian word lists,
-      possessive charts, models, and answer audio until every first response is recorded; mark any
-      writer-authored example as written by us, never as a quotation.
+      pronunciation model until a listener checks it). Teach the collective label «Це моя сім'я» in the photo
+      scene (noting that сім'я is singular so it takes моя), and teach the possessive pairs as whole learned
+      combinations where мій, моя, and мої match the family noun rather than the speaker (мій тато, мій брат,
+      мій дідусь; моя мама, моя сестра, моя бабуся, моя сім'я; мої батьки, мої брати), grounded in settled
+      teaching recordings V-302 (мій тато), V-303 (моя мама), V-305 (Його звати Микола.), V-306 (Її звати
+      Тетяна.), V-307 (Мої батьки живуть у місті Полонне. with gloss), and single word cues V-324 (мій), V-328
+      (його), V-329 (її), and V-330 (класно). Before the closing check, give learners one clear worked plural
+      identification in the full frame («Це мої батьки.», marked as our own written example) and a supported
+      spoken rehearsal saying a plural identification on a different cue (for example «Це мої брати.»). Also
+      require a brief supported spoken rehearsal choosing between and saying both whole naming frames (Його
+      звати… for a male relative and Її звати… for a female relative) with a model available before scoring
+      them unaided. Include two glossed recognition encounters kept strictly out of Lesson 12 scored production:
+      (1) plural сестри (for example «мої сестри» alongside «мої брати», marked as our own written example),
+      and (2) plural твої paired with a taught family word (for example «твої батьки», "your parents", marked
+      as our own written example, completing exposure to твій / твоя / твої). Allow adults who need чоловік,
+      дружина, син, or донька / дочка for their own family to use them from the recognise set (optional clips
+      V-310, V-318 to V-323, V-326). Keep V-325 (мій, моя, моє, мої) and V-327 (твій, твоя, твоє, твої)
+      strictly as reference-only audio, never active teaching drills, because neuter моє / твоє and systematic
+      gender agreement wait for Lessons 15 to 17, and У мене є waits for Lesson 13. Practice and help rules:
+      use the conversation and phrase recordings (V-301 to V-308) for rehearsal and reserve held-out standalone
+      single-word clips (V-309, V-311 to V-317) for fresh scored listening checks (keeping English options
+      visible and revealing Ukrainian transcripts only after all first responses are recorded). Use one
+      independent image per picture cue (never a whole-family group portrait), showing one person for singular
+      family words and a matching pair for plural targets (a pair of parents for мої батьки, two brothers for
+      мої брати). Never mention, describe, or imitate the post-L13 held-out family trial. Before any scored
+      first attempt, hide Ukrainian word lists, possessive charts, models, and answer audio until every first
+      response is recorded; mark any writer-authored example as written by us, never as a quotation.
     introduces:
       letters: []
       grammar:
@@ -349,27 +354,33 @@ lessons:
       action: personalize
       context_en: >-
         Closing family check with two parts: (1) eight independent pictures in random order (never a whole
-        family group portrait to introduce), showing one person for each singular target (мама, тато, брат,
-        сестра, бабуся, дідусь), a matching pair for plural targets (a pair of parents for батьки, two brothers
-        for брати), and a family icon or scene for сім'я — each marked "my" with an English family label and
-        two singular relative cues carrying a first name; (2) a short spoken exchange answering Хто це? about
-        two or three members of the learner's own close family (adults who need чоловік, дружина, син, or
-        донька / дочка from the modelled recognise list may use them). Allowed help: the independent picture
-        cues with their English family labels and first names; no Ukrainian word bank, no мій / моя / мої chart,
-        and no answer-revealing audio or written model before all first responses are recorded (record any
-        supplied Ukrainian phrase model during the personal exchange separately as help).
+        family group portrait to introduce) covering the eight relative cues — six singular-person pictures
+        (мама, тато, брат, сестра, бабуся, дідусь) and two plural-pair pictures (a pair of parents for батьки,
+        two brothers for брати) — each marked "my" with an English family label, and exactly two singular
+        relative cues carrying a first name: one male relative (requiring Його звати…) and one female relative
+        (requiring Її звати…); (2) a short spoken exchange answering Хто це? about two or three members of the
+        learner's own close family (adults who need чоловік, дружина, син, or донька / дочка from the modelled
+        recognise list may use them), in which the partner also asks for at least one relative's name so the
+        learner gives a Його звати… or Її звати… line. Allowed help: the eight independent picture cues with
+        their English family labels and first names; no Ukrainian word bank, no мій / моя / мої chart, and no
+        answer-revealing audio or written model before all first responses are recorded (record any supplied
+        Ukrainian phrase model during the personal exchange separately as help).
       instruction_en: >-
-        Identify each independent picture cue using Це plus the matching мій, моя, or мої family pair (adding
-        Його звати or Її звати when a first name appears), then complete a short spoken exchange answering
-        Хто це? about two or three members of your own close family.
+        Identify each of the eight independent picture cues using Це plus the matching мій, моя, or мої family
+        pair (adding Його звати for the named male relative and Її звати for the named female relative), then
+        complete a short spoken exchange answering Хто це? about two or three members of your own close family
+        and giving the name of at least one relative when asked.
       response_mode: spoken
       success_criteria_en:
-      - Produces the right Ukrainian family word and matching мій, моя, or мої pair for each independent
-        picture cue (singular person cues and plural pair cues) without a visible Ukrainian word bank or chart.
-      - Adds Його звати or Її звати accurately for pictured relatives who carry a first name.
+      - Produces the right Ukrainian family word and matching мій, моя, or мої pair for all eight independent
+        relative picture cues (six singular persons and two plural pairs) without a visible Ukrainian word bank
+        or chart.
+      - Adds Його звати accurately for the named male relative cue and Її звати accurately for the named female
+        relative cue, and supplies a matching name line whenever a relative's name is requested in the personal
+        exchange.
       - Holds a short spoken exchange answering Хто це? about two or three members of the learner's own close
-        family; family word, possessive form, and name line are scored separately, with feedback and audio
-        shown only after all first answers are recorded.
+        family; family word, possessive form, and name line (on the named cues and requested name turns) are
+        scored separately, with feedback and audio shown only after all first answers are recorded.
       learner_reads: []
     needs: []
   consolidation: []
@@ -377,87 +388,78 @@ lessons:
   videos:
   - evidence: V-301
     use: >-
-      Full recorded family-photo conversation between Ivanka and Anna from ULP 1-07 (clip 12-A, 133.1 to
-      155.25 s) for continuous listening exposure. Listener open point — Listen: the stress in «Катя» (ULP 1-07
-      transcript prints first-syllable stress while the trie fallback returns final-syllable stress; keep that
-      sentence out of authoritative stress-marked print until a listener checks the audio).
+      Full recorded family-photo conversation between Ivanka and Anna from ULP 1-07 (133.1 to 155.25 s); listen
+      for how Ivanka introduces each family member in her photo.
   - evidence: V-302
-    use: Recorded drill phrase «мій тато» from ULP 1-07 (clip 12-B1, 248.66 to 249.73 s).
+    use: Recorded drill phrase «мій тато» from ULP 1-07 (248.66 to 249.73 s).
   - evidence: V-303
-    use: Recorded drill phrase «моя мама» from ULP 1-07 (clip 12-B2, 250.74 to 251.89 s).
+    use: Recorded drill phrase «моя мама» from ULP 1-07 (250.74 to 251.89 s).
   - evidence: V-304
-    use: >-
-      Recorded drill phrase «мої брати» from ULP 1-07 (clip 12-B3, 266.55 to 267.85 s). Listener open point —
-      Listen: the recogniser heard an extra syllable between the two words; do not rely on it as the sole
-      settled pronunciation model until a listener checks the audio.
+    use: Recorded drill phrase «мої брати» from ULP 1-07 (266.55 to 267.85 s) for hearing the plural pair.
   - evidence: V-305
-    use: Recorded drill sentence «Його звати Микола.» from ULP 1-10 (clip 12-B4, 205.48 to 207.35 s).
+    use: Recorded drill sentence «Його звати Микола.» from ULP 1-10 (205.48 to 207.35 s).
   - evidence: V-306
-    use: Recorded drill sentence «Її звати Тетяна.» from ULP 1-07 (clip 12-B5, 467.27 to 469.35 s).
+    use: Recorded drill sentence «Її звати Тетяна.» from ULP 1-07 (467.27 to 469.35 s).
   - evidence: V-307
-    use: Recorded sentence «Мої батьки живуть у місті Полонне.» from ULP 1-10 (clip 12-C, 180.75 to 184.93 s)
-      modelling the plural pair «мої батьки».
+    use: Recorded sentence «Мої батьки живуть у місті Полонне.» from ULP 1-10 (180.75 to 184.93 s) modelling
+      the plural pair «мої батьки».
   - evidence: V-308
-    use: Recorded settled two-turn question and answer «Хто це? — Це моя мама Марина.» from ULP 1-07 (clip
-      11-C, 137.05 to 140.05 s) for opening printed dialogue model.
+    use: Recorded two-turn question and answer «Хто це? — Це моя мама Марина.» from ULP 1-07 (137.05 to
+      140.05 s) for the opening printed dialogue model.
   - evidence: V-309
-    use: Standalone Anna Ohoiko recording of «сім'я» (clip 12-w01, 0.0 to 1.16 s), held out for fresh scored
-      listening recognition.
+    use: Standalone Anna Ohoiko recording of «сім'я» (0.0 to 1.16 s), held out for fresh scored listening
+      recognition.
   - evidence: V-310
-    use: Recorded optional exposure phrase «родина або сім'я» from FMU 1-33 (clip 12-w02, 31.74 to 35.75 s).
+    use: Recorded optional exposure phrase «родина або сім'я» from FMU 1-33 (31.74 to 35.75 s).
   - evidence: V-311
-    use: Anna Ohoiko recording of «мама» from ULP 1-06 (clip 12-w03, 292.75 to 293.43 s), held out for fresh
-      scored listening recognition.
+    use: Anna Ohoiko recording of «мама» from ULP 1-06 (292.75 to 293.43 s), held out for fresh scored
+      listening recognition.
   - evidence: V-312
-    use: Anna Ohoiko recording of «тато» from ULP 1-06 (clip 12-w04, 303.5 to 304.08 s), held out for fresh
-      scored listening recognition.
+    use: Anna Ohoiko recording of «тато» from ULP 1-06 (303.5 to 304.08 s), held out for fresh scored
+      listening recognition.
   - evidence: V-313
-    use: Standalone Anna Ohoiko recording of «брат» (clip 12-w05, 0.0 to 0.9 s), held out for fresh scored
-      listening recognition.
+    use: Standalone Anna Ohoiko recording of «брат» (0.0 to 0.9 s), held out for fresh scored listening
+      recognition.
   - evidence: V-314
-    use: Standalone Anna Ohoiko recording of «сестра» (clip 12-w06, 0.0 to 1.02 s), held out for fresh scored
-      listening recognition.
+    use: Standalone Anna Ohoiko recording of «сестра» (0.0 to 1.02 s), held out for fresh scored listening
+      recognition.
   - evidence: V-315
-    use: Standalone Anna Ohoiko recording of «бабуся» (clip 12-w07, 0.0 to 1.25 s), held out for fresh scored
-      listening recognition.
+    use: Standalone Anna Ohoiko recording of «бабуся» (0.0 to 1.25 s), held out for fresh scored listening
+      recognition.
   - evidence: V-316
-    use: Standalone Anna Ohoiko recording of «дідусь» (clip 12-w08, 0.0 to 1.1 s), held out for fresh scored
-      listening recognition.
+    use: Standalone Anna Ohoiko recording of «дідусь» (0.0 to 1.1 s), held out for fresh scored listening
+      recognition.
   - evidence: V-317
-    use: Standalone Anna Ohoiko recording of «батьки» (clip 12-w09, 0.0 to 0.82 s), held out for fresh scored
-      listening recognition.
+    use: Standalone Anna Ohoiko recording of «батьки» (0.0 to 0.82 s), held out for fresh scored listening
+      recognition.
   - evidence: V-318
-    use: Standalone Anna Ohoiko recording of «син» (clip 12-w10, 0.0 to 0.84 s) for optional recognise exposure.
+    use: Standalone Anna Ohoiko recording of «син» (0.0 to 0.84 s) for optional recognise exposure.
   - evidence: V-319
-    use: Standalone Anna Ohoiko recording of «дочка» (clip 12-w11, 0.0 to 1.16 s) for optional recognise exposure.
+    use: Standalone Anna Ohoiko recording of «дочка» (0.0 to 1.16 s) for optional recognise exposure.
   - evidence: V-320
-    use: Anna Ohoiko recording of «донька» from ULP 1-06 (clip 12-w12, 326.45 to 327.15 s) for optional
-      recognise exposure.
+    use: Anna Ohoiko recording of «донька» from ULP 1-06 (326.45 to 327.15 s) for optional recognise exposure.
   - evidence: V-321
-    use: Standalone Anna Ohoiko recording of «чоловік» (clip 12-w13, 0.0 to 1.07 s) for optional recognise
-      exposure.
+    use: Standalone Anna Ohoiko recording of «чоловік» (0.0 to 1.07 s) for optional recognise exposure.
   - evidence: V-322
-    use: Standalone Anna Ohoiko recording of «дружина» (clip 12-w14, 0.0 to 1.28 s) for optional recognise
-      exposure.
+    use: Standalone Anna Ohoiko recording of «дружина» (0.0 to 1.28 s) for optional recognise exposure.
   - evidence: V-323
-    use: Standalone Anna Ohoiko recording of «діти» (clip 12-w15, 0.0 to 1.1 s) for optional recognise exposure.
+    use: Standalone Anna Ohoiko recording of «діти» (0.0 to 1.1 s) for optional recognise exposure.
   - evidence: V-324
-    use: Standalone Anna Ohoiko recording of «мій» (clip 12-w16, 0.0 to 0.87 s) for teaching model.
+    use: Standalone Anna Ohoiko recording of «мій» (0.0 to 0.87 s) for teaching model.
   - evidence: V-325
-    use: Reference-only Anna Ohoiko recording of «мій, моя, моє, мої» from ULP 1-07 (clip 12-w17, 383.78 to
-      386.09 s); do not drill neuter моє in Lesson 12 (deferred to Lessons 15 to 17).
+    use: Reference-only Anna Ohoiko recording of «мій, моя, моє, мої» from ULP 1-07 (383.78 to 386.09 s);
+      neuter моє is deferred to later lessons.
   - evidence: V-326
-    use: Standalone Anna Ohoiko recording of «твій» (clip 12-w18, 0.0 to 1.02 s) for recognise exposure.
+    use: Standalone Anna Ohoiko recording of «твій» (0.0 to 1.02 s) for recognise exposure.
   - evidence: V-327
-    use: Reference-only Anna Ohoiko recording of «твій, твоя, твоє, твої» from ULP 1-07 (clip 12-w19, 388.81
-      to 391.53 s); do not drill neuter твоє in Lesson 12 (deferred to Lessons 15 to 17).
+    use: Reference-only Anna Ohoiko recording of «твій, твоя, твоє, твої» from ULP 1-07 (388.81 to 391.53 s);
+      neuter твоє is deferred to later lessons.
   - evidence: V-328
-    use: Standalone Anna Ohoiko recording of «його» (clip 12-w20, 0.0 to 0.9 s) for naming-frame model.
+    use: Standalone Anna Ohoiko recording of «його» (0.0 to 0.9 s) for naming-frame model.
   - evidence: V-329
-    use: Standalone Anna Ohoiko recording of «її» (clip 12-w21, 0.0 to 1.05 s) for naming-frame model.
+    use: Standalone Anna Ohoiko recording of «її» (0.0 to 1.05 s) for naming-frame model.
   - evidence: V-330
-    use: Anna Ohoiko recording of «класно» from ULP 1-07 (clip 12-w22, 499.44 to 500.27 s) for dialogue
-      reaction exposure.
+    use: Anna Ohoiko recording of «класно» from ULP 1-07 (499.44 to 500.27 s) for dialogue reaction exposure.
   dialogue:
     step: s1
     situation: >-
