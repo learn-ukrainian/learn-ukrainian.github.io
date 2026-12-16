@@ -28,8 +28,8 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
   — А моя́ кни́жка?
   — Вона́ там.
 - **Other clips:** 15-B, people and drinks sorted by gender. 15-C, the possessives with `та́то`, `ма́ма`, `мі́сто`, `брати́`. 15-D, the pronouns.
-- **Words to use:** він, вона́, воно́; мій, моя́, моє́; твій, твоя́, твоє́; вікно́, мі́сце ("place, seat").
-- **Words to recognise:** улю́блений / улю́блена / улю́блене (active in L18), село́, хло́пець, чолові́к, ді́вчина, жі́нка, ба́тько, кака́о, капучи́но, пи́во, вино́; наш, ваш, ї́хній and their forms (active from L16 and L20); його́, її́, which never change.
+- **Words to use:** він, вона́, воно́ ("he, she, it"); мій, моя́, моє́ ("my"); твій, твоя́, твоє́ ("your"); вікно́ ("window"), мі́сце ("place, seat").
+- **Words to recognise:** улю́блений / улю́блена / улю́блене ("favourite"; active in L18), село́ ("village"), хло́пець ("boy, young man"), чолові́к ("man"), ді́вчина ("girl, young woman"), жі́нка ("woman"), ба́тько ("father"), кака́о ("cocoa"), капучи́но ("cappuccino"), пи́во ("beer"), вино́ ("wine"); наш, ваш, ї́хній ("our, your, their") and their forms (active from L16 and L20); його́, її́ ("his, her"), which never change.
 - **Pattern:** A Ukrainian noun in the singular is `він`, `вона́` or `воно́`, and the last letter usually tells you which. (A few nouns, such as `две́рі` in L20, have only a plural.)
 
   | Ending | Say | Examples |
@@ -75,8 +75,8 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
   — А Іва́н?
   — Він ще студе́нт. *("He's still a student.")*
 - **Other clips:** 16-C, the question to a friend and to an adult you don't know well. 16-D, five job pairs. 16-E, `Це моя́ сусі́дка Христи́на. Вона́ америка́нка.` 16-F, `сусі́д або́ сусі́дка` *("a flatmate, a man or a woman")*. 16-G, `ваш коле́га`.
-- **Words to use:** профе́сія; `Ким ти працю́єш?`, `Ким ви працю́єте?`, `Ким працю́є…?` as whole questions; вчи́тель / вчи́телька, лі́кар / лі́карка, інжене́р / інжене́рка, програмі́ст / програмі́стка, студе́нт / студе́нтка, журналі́ст / журналі́стка; коле́га; сусі́д / сусі́дка ("neighbour"; in a talk about a shared flat, as in 16-F, "flatmate"); наш / на́ша, ваш / ва́ша with people. Each learner also looks up their own job.
-- **Words to recognise:** виклада́ч / виклада́чка, диза́йнер / диза́йнерка, худо́жник / худо́жниця, фото́граф / фотографи́ня, продаве́ць / продавчи́ня, пенсіоне́р / пенсіоне́рка, ще, і те, і те.
+- **Words to use:** профе́сія ("job, profession"); `Ким ти працю́єш?`, `Ким ви працю́єте?` ("What do you do?"), `Ким працю́є…?` ("What does … do?") as whole questions; вчи́тель / вчи́телька ("teacher"), лі́кар / лі́карка ("doctor"), інжене́р / інжене́рка ("engineer"), програмі́ст / програмі́стка ("programmer"), студе́нт / студе́нтка ("student"), журналі́ст / журналі́стка ("journalist"); коле́га ("colleague"); сусі́д / сусі́дка ("neighbour"; in a talk about a shared flat, as in 16-F, "flatmate"); наш / на́ша ("our"), ваш / ва́ша ("your") with people. Each learner also looks up their own job.
+- **Words to recognise:** виклада́ч / виклада́чка ("lecturer"), диза́йнер / диза́йнерка ("designer"), худо́жник / худо́жниця ("artist"), фото́граф / фотографи́ня ("photographer"), продаве́ць / продавчи́ня ("shop assistant"), пенсіоне́р / пенсіоне́рка ("retired person"), ще ("still"), і те, і те ("both").
 - **Pattern:** Put the job straight after the person. There is no word for "am" or "is": `Я вчи́телька. Він інжене́р. Це Окса́на. Вона́ лі́карка.` Many female forms add `-ка`: `лі́кар → лі́карка`. Some jobs have another ending. Learn these as pairs: `худо́жник – худо́жниця`, `продаве́ць – продавчи́ня`, `фото́граф – фотографи́ня`. `Коле́га` is one word for men and women, so `мій` or `моя́` shows which: `мій коле́га Оста́п`, `моя́ коле́га Окса́на`.
 - **Usage notes:** `Учи́тель` and `вчи́тель` are both correct. You will hear some people use the male form for a woman, as in 16-B (`Моя́ ма́ма — лі́кар`). Use the female form yourself. The answer to `Ким ти працю́єш?` is just the job: `Я інжене́р.`
 - **Practice (with a model):**
@@ -104,8 +104,8 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
   — Клас! А ку́хня яка́? *("Great! And what's the kitchen like?")*
   — Невели́чка, але́ суча́сна. *("Small but modern.")*
 - **Other clips:** 17-B, `А у те́бе, я ба́чу, нови́й рюкза́к!` *("And I see you've got a new backpack!")*. 17-C, `Це га́рне, комфо́ртне і деше́ве мі́сто.` *("This is a beautiful, comfortable and cheap city.")* 17-D, `Яки́й твій улю́блений ко́лір? Яка́ твоя́ улю́блена кни́га? Яке́ твоє́ улю́блене кіно́?` *("What is your favourite colour? Book? Film?")* 17-E, `Борщ смачни́й, ка́ша смачна́, рагу́ ду́же смачне́.` *("The borshch is tasty, the porridge is tasty, the stew is very tasty.")* 17-F, `Це ціка́вий факт.` *("That's an interesting fact.")*
-- **Words to use:** яки́й / яка́ / яке́; вели́кий, мале́нький, нови́й, стари́й, га́рний, ціка́вий, сві́тлий, смачни́й, each with -а and -е; але́.
-- **Words to recognise:** до́брий, пога́ний, дороги́й, деше́вий, суча́сний, те́мний, чи́стий; кімна́та ("room"), кварти́ра, спа́льня, ку́хня, рюкза́к; просто́ра, невели́чка, непога́на. `Клас!` is informal: say it to friends.
+- **Words to use:** яки́й / яка́ / яке́ ("which, what … like"); вели́кий ("big"), мале́нький ("small"), нови́й ("new"), стари́й ("old"), га́рний ("beautiful, nice"), ціка́вий ("interesting"), сві́тлий ("bright, light"), смачни́й ("tasty"), each with -а and -е; але́ ("but").
+- **Words to recognise:** до́брий ("good, kind"), пога́ний ("bad"), дороги́й ("expensive"), деше́вий ("cheap"), суча́сний ("modern"), те́мний ("dark"), чи́стий ("clean"); кімна́та ("room"), кварти́ра ("flat"), спа́льня ("bedroom"), ку́хня ("kitchen"), рюкза́к ("backpack"); просто́ра ("spacious"), невели́чка ("small"), непога́на ("not bad"). `Клас!` ("Great!") is informal: say it to friends.
 - **Pattern:** The noun decides the ending of the adjective, as it decided `мій / моя́ / моє́`.
 
   | | Question | Adjective | Example |
@@ -143,8 +143,8 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
   — Чо́рні чи кори́чневі? *("Black or brown?")*
   — М-м, чо́рні. Ні, кори́чневі.
 - **Other clips:** 18-C, the colours one by one. 18-D, colours with nouns. 18-E, `Яки́й ваш улю́блений ко́лір? — Мій улю́блений ко́лір — си́ній.` 18-I, the same question with `твій`. 18-E1, only the question with `ваш`: it is the cue of scored task 2, so play neither 18-E nor 18-E1 before that task. 18-F, `воло́сся`, `о́чі`, `блаки́тні о́чі`. 18-G, `зеле́ні о́чі`. 18-H, `сві́тле воло́сся`.
-- **Words to use:** ко́лір; улю́блений; бі́лий, чо́рний, черво́ний, зеле́ний, жо́втий, блаки́тний, сі́рий, кори́чневий; си́ній / си́ня / си́нє; воло́сся, о́чі; висо́кий / висо́ка; те́мний. Learn one pair whole: `ка́рі о́чі` ("brown eyes").
-- **Words to recognise:** друг ("friend"); роже́вий, помара́нчевий, фіоле́товий; голуби́й (another word for `блаки́тний`), ора́нжевий (another word for `помара́нчевий`); лі́нія ("line"), буди́нок ("building, house"), авто́буси ("buses"); о́ко, низьки́й; джи́нси; не́бо, сніг, ву́лиця, пого́да; пра́пор.
+- **Words to use:** ко́лір ("colour"); улю́блений ("favourite"); бі́лий ("white"), чо́рний ("black"), черво́ний ("red"), зеле́ний ("green"), жо́втий ("yellow"), блаки́тний ("light blue"), сі́рий ("grey"), кори́чневий ("brown"); си́ній / си́ня / си́нє ("blue"); воло́сся ("hair"), о́чі ("eyes"); висо́кий / висо́ка ("tall"); те́мний ("dark"). Learn one pair whole: `ка́рі о́чі` ("brown eyes").
+- **Words to recognise:** друг ("friend"); роже́вий ("pink"), помара́нчевий and ора́нжевий (both "orange"), фіоле́товий ("purple"); голуби́й ("light blue", another word for `блаки́тний`); лі́нія ("line"), буди́нок ("building, house"), авто́буси ("buses"); о́ко ("eye"), низьки́й ("short", of a person); джи́нси ("jeans"); не́бо ("sky"), сніг ("snow"), ву́лиця ("street"), пого́да ("weather"); пра́пор ("flag").
 - **Pattern:** Colours are adjectives: `бі́лий стіл, бі́ла кни́жка, бі́ле вікно́`. `Си́ній` has soft endings: `си́ній, си́ня, си́нє`. This lesson teaches two words for blue: `си́ній` for blue, including dark blue, and `блаки́тний` for light blue. `Воло́сся` ("hair") is `воно́`: `чо́рне воло́сся`. `О́чі` ("eyes") is plural, and plural adjectives end in `-і`: `зеле́ні о́чі, си́ні о́чі`. Brown eyes are `ка́рі`, not `кори́чневі`.
 - **Describing a person, the model ✎:**
   `Це мій друг Оста́п. Він студе́нт. Він висо́кий. Його́ воло́сся чо́рне. Його́ о́чі ка́рі.`
@@ -181,8 +181,8 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
   — Запи́суй. *("Write it down.")*
   Stop the clip before the number. It is a full mobile number, so do not print it or score it. The course gives an invented number instead. A second short clip has the reply `Так, пра́вильно.` *("Yes, that's right.")*
 - **Other clips:** 19-C, 1 to 19. 19-D1, the tens. 19-D2, the number 45. 19-D3, four more numbers: it is the cue of scored task 2, so do not play it or print its numbers before that task. 19-E, `одна́ гри́вня, дві гри́вні, сім гри́вень`. 19-F, `З вас со́рок п'ять гри́вень.` *("That's 45 hryvnias, please.")* 19-G, `Скі́льки тобі́ ро́ків?` *("How old are you?")* 19-H, `Скі́льки їм ро́ків? — Макси́му двана́дцять, а Марі́йці де́сять.` *("How old are they? — Maksym is twelve and Mariika is ten.")*
-- **Words to use:** numbers 11–100; `Скі́льки ко́штує…?`; гри́вня / гри́вні / гри́вень; `Скі́льки тобі́ ро́ків?`, `Скі́льки вам ро́ків?`, `Мені́…`; рік / ро́ки / ро́ків; пра́вильно.
-- **Words to recognise:** мо́рква, карто́пля, кілогра́м, дава́йте, отака́, запи́суй, свій, `з вас`.
+- **Words to use:** numbers 11–100; `Скі́льки ко́штує…?` ("How much is…?"); гри́вня / гри́вні / гри́вень ("hryvnia, hryvnias"); `Скі́льки тобі́ ро́ків?`, `Скі́льки вам ро́ків?` ("How old are you?"), `Мені́…` ("I am…", of age); рік / ро́ки / ро́ків ("year, years"); пра́вильно ("right, correct").
+- **Words to recognise:** мо́рква ("carrots"), карто́пля ("potatoes"), кілогра́м ("kilo"), дава́йте ("give me", at a market), отака́ ("this kind"), запи́суй ("write it down"), свій ("your", your own), `з вас` ("that's … please", of a price to pay).
 - **Pattern:** Learn 11–19 from the list in 19-C2. Each ends in `-на́дцять`, but the first part can change: `чоти́ри – чотирна́дцять`, `шість – шістна́дцять`. The tens and `сто` are single words. Between them, from 21 to 99, say the ten and then the unit: `со́рок п'ять`, `сімдеся́т ві́сім`. Two tens are irregular: `со́рок` (40) and `дев'яно́сто` (90). The last word of the number decides the next word:
 
   | Last word | Money | Years |
@@ -224,8 +224,8 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
   — Це твій стіле́ць?
   — Ні, мій — он той.
 - **Other clips:** 20-B, the things in a room. 20-C, `он той хло́пець` *("that boy over there")*.
-- **Words to use:** цей, ця, це, ці; той, та, те, ті; тут, ось, он; стіл, стіле́ць, лі́жко, вікно́, ла́мпа, две́рі; на́ше, ва́ше; ї́хній / ї́хня / ї́хнє ("their", with the model).
-- **Words to recognise:** ме́блі, ша́фа, поли́ця, карти́на, фотогра́фія, вазо́н ("potted plant"), комп'ю́тер, крі́сло, дзе́ркало; капелю́х, дасте́, забира́йте.
+- **Words to use:** цей, ця, це ("this"), ці ("these"); той, та, те ("that"), ті ("those"); тут ("here"), ось ("here is"), он ("over there"); стіл ("table"), стіле́ць ("chair"), лі́жко ("bed"), вікно́ ("window"), ла́мпа ("lamp"), две́рі ("door"); на́ше ("our"), ва́ше ("your"); ї́хній / ї́хня / ї́хнє ("their", with the model).
+- **Words to recognise:** ме́блі ("furniture"), ша́фа ("wardrobe"), поли́ця ("shelf"), карти́на ("picture, painting"), фотогра́фія ("photo"), вазо́н ("potted plant"), комп'ю́тер ("computer"), крі́сло ("armchair"), дзе́ркало ("mirror"); капелю́х ("hat"), дасте́ ("you will give"), забира́йте ("take it").
 - **Pattern:**
 
   | | Near: тут, ось | Far: там, он |
@@ -261,8 +261,8 @@ Lesson-by-lesson detail for Section 3 of `plans/a1-plan-v4.md`. State Standard 2
   — Невели́чка, але́ у нас все є: три лі́жка, два столи́, дві ла́мпи, чоти́ри стільці́. На стіні́ є три поли́ці, дві карти́ни і бага́то фотогра́фій. *("Small, but we have everything: … On the wall there are three shelves, two pictures and a lot of photos.")* Та́кож є дві ша́фи, і ще є вазо́ни — ду́же га́рні кві́ти. *("There are also two wardrobes, and there are potted plants too, very nice flowers.")* <!-- VERIFY by ear, 21-A: та́кож and тако́ж are both correct; print the stress she uses -->
   — Кла́сно! *("Great!")*
 - **Other clips:** 21-B, pairs from the same episode: `стіл – столи́`, `ша́фа – ша́фи`, `лі́жко – лі́жка`, `вікно́ – ві́кна`, `стіле́ць – стільці́`, `кіт – коти́`, `річ – ре́чі`, `буди́нок – буди́нки`. 21-C, more pairs: `лі́кар – лікарі́`, `чай – чаї́`, `сім'я́ – сі́м'ї`, `я́блуко – я́блука`, `мо́ре – моря́`. 21-D, `Оди́н хло́пець і одна́ ді́вчина. Вони́ америка́нці.` *("One boy and one girl. They are Americans.")* 21-E, `нові́ буди́нки`, `мої́ дру́зі`. 15-C again, for `мої́, твої́, на́ші, ва́ші, ї́хні`.
-- **Words to use:** the plurals of known nouns; `стіл – столи́`, `стіле́ць – стільці́`, `буди́нок – буди́нки` ("building, house"), `кіт – коти́`, `рік – ро́ки`, `річ – ре́чі` ("thing"); adjectives with -і; мої́, твої́, на́ші, ва́ші, ї́хні; ці, ті; які́.
-- **Words to recognise:** бага́то ("many"); ніж – ножі́, па́лець – па́льці, інститу́т – інститу́ти; друг – дру́зі, лю́ди, ді́ти; хло́пець – хло́пці, ді́вчина – дівча́та; кві́ти; на стіні́.
+- **Words to use:** the plurals of known nouns; `стіл – столи́` ("table"), `стіле́ць – стільці́` ("chair"), `буди́нок – буди́нки` ("building, house"), `кіт – коти́` ("cat"), `рік – ро́ки` ("year"), `річ – ре́чі` ("thing"); adjectives with -і; мої́, твої́, на́ші, ва́ші, ї́хні ("my, your, our, your, their"); ці, ті ("these, those"); які́ ("which, what … like").
+- **Words to recognise:** бага́то ("many"); ніж – ножі́ ("knife"), па́лець – па́льці ("finger"), інститу́т – інститу́ти ("institute"); друг – дру́зі ("friend"), лю́ди ("people"), ді́ти ("children"); хло́пець – хло́пці ("boy"), ді́вчина – дівча́та ("girl"); кві́ти ("flowers"); на стіні́ ("on the wall").
 - **Pattern:** These are common patterns, shown with words of this course. They are not rules for every noun, so use them with the words printed here and look up the plural of a new noun.
 
   | Singular | Plural | Examples |
