@@ -78,7 +78,6 @@
   "overrides": {
     "yaml-language-server": "1.23.0",
     "esbuild": "0.28.2",
-    "vite": ">=8.0.13",
     "js-yaml": "^4.3.2",
     "nanoid": "^3.3.17",
     "markdown-it": ">=14.2.0",
