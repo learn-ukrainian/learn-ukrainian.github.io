@@ -37,7 +37,7 @@ arc_ref:
   position: 12
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/my-family.yaml
-  sha256: e81a121a1b82632604a77c092a5453012710d5db2a3086e407db00e730a13259
+  sha256: 7eb863c655d9d6bb9e761b1bef443a4e20a1aa6865b51be9ff2eae1ef4c09426
 lessons:
 - n: 1
   slug: my-family
