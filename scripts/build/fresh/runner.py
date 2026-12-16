@@ -285,11 +285,11 @@ def check_3_structure(draft: dict[str, Any], lesson: dict[str, Any]) -> dict[str
         # With no planned print, an unaided picture task admits only the cues and English framing.
         task = planned.get("task")
         if expected_pictures and task and not task.get("learner_reads"):
-            for block in blocks:
-                if block["kind"] != "image" and (
-                    block["kind"] != "prose" or re.search(r"[\u0400-\u052F{]", block.get("text", ""))
-                ):
-                    return failure(3, "image_task_answer_support", "writer", step=sid)
+            framing = [actual.get("lead_in", ""), *(b.get("text", "") for b in blocks)]
+            if any(b["kind"] not in {"image", "prose"} for b in blocks) or any(
+                re.search(r"[\u0400-\u052F{]", text) for text in framing
+            ):
+                return failure(3, "image_task_answer_support", "writer", step=sid)
         # Pictures have already been checked exactly above. Other evidence can be explained in prose.
         expected -= expected_pictures
         cited = set()

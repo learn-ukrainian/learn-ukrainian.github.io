@@ -39,7 +39,7 @@ from scripts.curriculum.resolver.inputs import Allowlist
 from scripts.curriculum.resolver.narrow import FormIndex, learner_usable
 from scripts.curriculum.resolver.tokenize import lookup_form
 from scripts.curriculum.validate import quote_bytes
-from scripts.curriculum.validate.loader import read_plan_text
+from scripts.curriculum.validate.loader import PlanError, read_plan_text
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -230,7 +230,22 @@ def preflight_lesson(
         elif not lock.check(words_path):
             gaps.append(Gap(step=first_step_id, need="words_lock", detail=f"words lock mismatch for {words_path}"))
 
-    if level is not None and slug is not None:
+    # Validate the module union before the writer call. Isolated callers supply one lesson.
+    if pack and pack.get("images"):
+        tree = repo_root or REPO_ROOT
+        try:
+            plan = {"lessons": [plan_entry]}
+            if level and slug:
+                base = plans_dir or tree / "curriculum/l2-uk-en/lesson-plans" / level
+                plan = yaml.safe_load(read_plan_text(base / f"{slug}.yaml"))
+            pack_module.check_planned_images(
+                pack["images"], plan, evidence_dir or tree, tree, words=word_store or {"words": []}
+            )
+        except (PlanError, ValueError, OSError, yaml.YAMLError) as exc:
+            gaps.append(Gap(step=first_step_id, need="image", detail=str(exc)))
+
+    # Recomputing a lesson lock also parses the plan. A rejected picture input is already a hard gap.
+    if level is not None and slug is not None and not any(g.need == "image" for g in gaps):
         resolved_repo_root = repo_root or REPO_ROOT
         resolved_plans_dir = plans_dir
         resolved_evidence_dir = evidence_dir or (pack_path.parent if pack_path is not None else None)
@@ -273,20 +288,6 @@ def preflight_lesson(
         for rec in word_store.get("words") or []:
             if isinstance(rec, dict) and "id" in rec:
                 store_records[rec["id"]] = rec
-
-    # Validate the module union before the writer call. Isolated callers supply one lesson.
-    if pack and pack.get("images"):
-        tree = repo_root or REPO_ROOT
-        try:
-            plan = {"lessons": [plan_entry]}
-            if level and slug:
-                base = plans_dir or tree / "curriculum/l2-uk-en/lesson-plans" / level
-                plan = yaml.safe_load(read_plan_text(base / f"{slug}.yaml"))
-            pack_module.check_planned_images(
-                pack["images"], plan, evidence_dir or tree, tree, words=word_store or {"words": []}
-            )
-        except (ValueError, OSError, yaml.YAMLError) as exc:
-            gaps.append(Gap(step=first_step_id, need="image", detail=str(exc)))
 
     # 4. Check step needs by record kind (containing pack list) and existence
     quote_records: dict[str, str] = {}  # quote record id -> first step that needs it

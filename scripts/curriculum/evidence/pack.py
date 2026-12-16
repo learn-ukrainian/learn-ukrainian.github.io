@@ -262,11 +262,17 @@ def check_planned_images(
     images: list[dict], plan: dict, evidence_dir: Path, repo_root: Path, *, words: dict | None = None
 ) -> None:
     """The module pack holds exactly the union of the steps' locked picture cues."""
+    def entries(node: dict, key: str, kind: type) -> list:
+        items = node.get(key, []) if isinstance(node, dict) else None
+        if not isinstance(items, list) or not all(isinstance(item, kind) for item in items):
+            raise ValueError(f"{codes.INVALID_REQUEST}: malformed picture plan {key}")
+        return items
+
     planned = set()
-    for lesson in plan.get("lessons") or []:
-        for step in lesson.get("steps") or []:
-            refs = [ref for ref in step.get("evidence") or [] if ref.startswith("I-")]
-            if "image" in (step.get("needs") or []) and not refs:
+    for lesson in entries(plan, "lessons", dict):
+        for step in entries(lesson, "steps", dict):
+            refs = [ref for ref in entries(step, "evidence", str) if ref.startswith("I-")]
+            if "image" in entries(step, "needs", str) and not refs:
                 raise ValueError(f"{codes.UNRESOLVED_CITED}: image need has no planned I- record")
             planned.update(refs)
     if not isinstance(images, list) or any(
@@ -326,7 +332,10 @@ def build_pack(
     )
     retirement_record(plans_base)
     plan_path = plans_base / f"{slug}.yaml"
-    plan_text = read_plan_text(plan_path) if plan_path.is_file() else ""
+    try:
+        plan = yaml.safe_load(read_plan_text(plan_path)) if plan_path.is_file() else {}
+    except yaml.YAMLError as exc:
+        raise ValueError(f"{codes.INVALID_REQUEST}: malformed picture plan YAML") from exc
     request_path = Path(request_path)
     if not request_path.is_file():
         raise FileNotFoundError(f"{codes.SOURCE_UNAVAILABLE}: request file not found at {request_path}")
@@ -360,7 +369,7 @@ def build_pack(
     pack_path = evidence_base / f"{slug}.yaml"
 
     images = request_raw.get("images", [])
-    check_planned_images(images, yaml.safe_load(plan_text) or {}, evidence_base, tree)
+    check_planned_images(images, plan, evidence_base, tree)
 
     # Rule 7: Check previous build for dropped unsupported records
     if pack_path.is_file():

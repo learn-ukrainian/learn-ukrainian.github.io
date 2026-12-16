@@ -719,3 +719,14 @@ def test_picture_choice_uses_declared_order_and_never_invents_a_drawing_licence(
     assert drawn["src"] == drawn["credit_url"] == "/card-2.png"
     assert drawn["credit"] == "Drawn by Learn Ukrainian with Pillow · Flat colour"
     assert sourced["src"] == "/card-1.png" and sourced["credit_url"] == pack["images"][0]["license_url"]
+
+
+def test_provisional_image_choice_reports_missing_adaptation_instead_of_crashing(tmp_path):
+    from scripts.build.fresh.record_choices import ChoiceError, ChoiceRecords
+    from tests.curriculum.evidence.test_pack import picture_pair
+
+    lesson, pack, words = _record_choice_world(tmp_path)
+    pack["images"] = picture_pair(tmp_path, 1)
+    pack["images"][0]["adapted"] = True
+    with pytest.raises(ChoiceError, match="choice_image_unavailable"):
+        ChoiceRecords(lesson, pack, words).image("I-1")

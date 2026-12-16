@@ -11,6 +11,7 @@ import json
 import subprocess
 import unicodedata
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -48,6 +49,8 @@ def maximal_draft(level):
                 block[key] = ["Translation first", "Translation second"]
             elif key == "lead_in":
                 block[key] = "Video lead in."
+            elif key == "refs":
+                block[key] = ["I-1"]
             elif key == "ref":
                 block[key] = {
                     "example": "EX-1",
@@ -153,6 +156,9 @@ def maximal_draft(level):
             for typ, act in activities.items()
         ],
     }
+    if level == "a1":
+        lesson["steps"][0]["evidence"].append("I-1")
+        lesson["steps"][0]["needs"] = ["image"]
     plan = {"arc_ref": {"position": 1}, "lessons": [lesson]}
     return draft, plan, pack, words
 
@@ -171,9 +177,21 @@ def render_environment(monkeypatch):
 def check_render(inputs, level):
     draft, plan, pack, words = inputs
     expanded, provenance = assemble.assemble_expanded_document(draft, plan, pack, words, level, "render-coverage", 1)
-    result = assemble.check_9_stress_and_render(
-        expanded, draft, plan, pack, words, {"tokens": []}, level, "render-coverage", 1, provenance_doc=provenance
-    )
+    # The schema walk includes a real picture block. Bind its local bytes in the isolated render tree.
+    with TemporaryDirectory() as directory:
+        root = ROOT
+        if any(b["kind"] == "image" for step in draft["steps"] for b in step["blocks"]):
+            from tests.build.test_fresh_assemble import seed_publication_registry
+            from tests.curriculum.evidence.test_pack import picture_pair
+
+            root = Path(directory)
+            seed_publication_registry(root)
+            image = picture_pair(root, 1)[0]
+            pack = {**pack, "images": [dict(image, depicts=["W-1"])]}
+        result = assemble.check_9_stress_and_render(
+            expanded, draft, plan, pack, words, {"tokens": []}, level, "render-coverage", 1,
+            provenance_doc=provenance, repo_root=root,
+        )
     return result, expanded
 
 
@@ -184,6 +202,8 @@ def test_fresh_maximal_draft_reaches_check_9(level, render_environment):
     result, expanded = check_render(inputs, level)
     assert {u["tab"] for u in expanded["units"]} == {"urok", "vpravy", "slovnyk", "resursy"}
     assert result.passed, result.to_dict()
+    if level == "a1":
+        assert "/card-1.png" in result.artifacts["mdx"] and "Fixture artist" in result.artifacts["mdx"]
     assert len(result.artifacts["provenance"]["spans"]) == len(expanded["units"])
     assert set(result.artifacts["external_resources"]) == {"books", "youtube"}
     assert {u["block"] for u in expanded["units"] if u["tab"] == "slovnyk"} == {"core_W-1", "inc_W-2"}
@@ -445,6 +465,7 @@ def test_fresh_every_plan_and_draft_text_field_is_mdx_safe(level, render_environ
         "type",
         "kind",
         "ref",
+        "refs",
         "explains",
         "evidence",
         "video",

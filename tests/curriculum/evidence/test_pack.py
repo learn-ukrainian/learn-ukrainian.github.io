@@ -1488,3 +1488,13 @@ def test_picture_pack_binds_plan_credit_and_bytes_at_build_and_strict_verify(
             build(images)
         path.symlink_to(outside)
         assert any(codes.SOURCE_UNAVAILABLE in err for err in verify_images()["errors"])
+
+
+@pytest.mark.parametrize("plan_text", ["", "false", "lessons: [42]", "lessons: [{steps: [{evidence: [null]}]}]", "["])
+def test_bad_plan_shape_fails_pack_build_with_an_input_error(tmp_path, plan_text):
+    plans = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    (plans / "test-mod.yaml").write_text(plan_text)
+    request = tmp_path / "request.yaml"
+    request.write_text(yaml.safe_dump({"request_schema": 1, "module": "a1/test-mod", "images": picture_pair(tmp_path)}))
+    with pytest.raises(ValueError, match="invalid_request: malformed picture plan"):
+        pack.build_pack("a1", "test-mod", request, repo_root=tmp_path)

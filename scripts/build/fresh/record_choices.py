@@ -165,6 +165,8 @@ def _image_media(record: dict) -> dict:
     file = record.get("file") or ""
     drawn = record.get("origin") == "drawn"
     fields = ("maker", "tool", "style") if drawn else ("author", "owner", "license", "license_url")
+    if not drawn and record.get("adapted"):
+        fields = (*fields, "adaptation")
     if (
         not isinstance(file, str)
         or not _IMAGE_FILE.fullmatch(file)

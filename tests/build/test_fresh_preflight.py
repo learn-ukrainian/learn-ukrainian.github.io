@@ -821,3 +821,21 @@ def test_one_available_picture_never_hides_a_missing_or_changed_cue(tmp_path, cl
     step.update(evidence=["I-1", "I-2"], needs=[])
     (tmp_path / images[1]["file"]).write_bytes(b"changed")
     assert any(g.need == "image" and "lock_mismatch" in g.detail for g in preflight().gaps)
+
+
+@pytest.mark.parametrize("plan_text", [None, "", "[]", "lessons: [1]", "lessons: [{steps: [null]}]", "lessons: ["])
+def test_unreadable_picture_plan_reports_a_gap_instead_of_crashing(tmp_path, clean_word_store, plan_text):
+    from tests.build.test_fresh_assemble import seed_publication_registry
+    from tests.curriculum.evidence.test_pack import picture_pair
+
+    seed_publication_registry(tmp_path)
+    if plan_text is not None:
+        (tmp_path / "sample.yaml").write_text(plan_text)
+    gap_report = tmp_path / "gaps.yaml"
+    result = preflight_lesson(
+        {"steps": [{"id": "s1", "needs": ["image"], "evidence": ["I-1"]}]},
+        level="a1", slug="sample", plans_dir=tmp_path, repo_root=tmp_path, gap_report_path=gap_report,
+        pack={"images": picture_pair(tmp_path, 1)}, word_store=clean_word_store,
+    )
+    assert not result.passed
+    assert any(gap["need"] == "image" for gap in yaml.safe_load(gap_report.read_text())["gaps"])

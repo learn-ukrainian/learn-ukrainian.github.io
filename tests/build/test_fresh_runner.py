@@ -1596,6 +1596,12 @@ def _picture_assessment(root):
 def test_eight_picture_assessment_keeps_order_without_printing_or_playing_the_answer(tmp_path, monkeypatch):
     draft, plan, pack, words = _picture_assessment(tmp_path)
     lesson = plan["lessons"][0]
+    for lead_in in (words["words"][0]["lemma"], "{{gloss:W-1}}"):
+        draft["steps"][1]["lead_in"] = lead_in
+        assert runner.check_3_structure(draft, lesson)["reason"] == "image_task_answer_support"
+    draft["steps"][1]["lead_in"] = "Look at each card."
+    assert runner.check_3_structure(draft, lesson)["status"] == "passed"
+    draft["steps"][1].pop("lead_in")
     for leak in ({"kind": "prose", "text": words["words"][0]["lemma"]}, {"kind": "video", "ref": "V-1"}):
         draft["steps"][1]["blocks"].append(leak)
         assert runner.check_3_structure(draft, lesson)["reason"] == "image_task_answer_support"
