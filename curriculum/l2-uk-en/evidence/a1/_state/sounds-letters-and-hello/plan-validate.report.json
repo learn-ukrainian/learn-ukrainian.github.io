@@ -42,13 +42,13 @@
   "inputs": {
     "curriculum/l2-uk-en/evidence/a1/_words.yaml": "16e7059a4936ab1b3d1191a5ba6fa15276db1917eb71d97e930519f4eb8c3791",
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "6366ec6b65fe88be38b0de63530dfec5883822c792d8290f3f05ef363142306e",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "cf18fcfd58405213fbc8c6363fcc7291d626b69a5e1bcf15475d552fb236a9ce",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "dfe0205105b7cd31aaab3db1ce3cc005b1809805c3f74cabdc783e0f6c77be6d",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "5339af38c72c867a14cf7487cc4166d5ec658ee4736d057ec6b098bcc6c323a6",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "28a2be9212af0bac50a96939960365bb6dfc4659874029fcdeedf3e6b9159d41",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "a49b1c5e6a75e7e5e146f1e03d6c4e21284082f26bb06dc1470c7784a8409282",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "23e351ca30e0f571df6be7d52e8d0bc86fb3d31c64a5fa88b770f511f5539cf4",
     "curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml": "cce60ec18fb22e019b450a62bde35c1834a68d4bc1c48eea33f032ad80d8c22b",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "b0304d7b58e91c4129f3bc5ec4a7a728ce51387986451bea8879bff65b7fc635",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "64b61ab880f45c31ac37e64c3e6cb2d711f1b6a08efddad508b430db5766ae66",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "5110cb2984fd54b046a655d99fc3ef2100b1f81cbc93b89b672064d228ed1f39",
     "plans/a1-plan-v4-section-2.md": "61cd5c585e71e7270a162fd1b833575a6b60d754d0ff51164d09c7b89287a885",
     "plans/a1-plan-v4.md": "445a6c2375349c5e3fcfaafabb5ea4669a1c1353338a41f86088271ec0d3b833",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
@@ -86,7 +86,7 @@
     {
       "code": "token_unresolved",
       "lesson": 1,
-      "message": "step s1 teach text quotes 'ем', 'ен', 'ка', 'ел', 'ес', 'ер', 'лу', 'ла', 'то', 'ре', 'но', 'мі', 'сі', 'кі', 'мо-ло-ко', 'ну', 'нан', 'нун', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "message": "step s1 teach text quotes 'ну', 'нан', 'нун', 'ла', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
       "step": "s1"
     },
     {
@@ -110,6 +110,18 @@
       "step": "s1"
     },
     {
+      "code": "token_not_allowed",
+      "lesson": 1,
+      "message": "step s1 teach text quotes 'приємно', which resolves to W-272 — no record of lesson 1's allowed set (gate M3)",
+      "step": "s1"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 1,
+      "message": "step s1 teach text quotes 'побачення', which resolves to W-269 — no record of lesson 1's allowed set (gate M3)",
+      "step": "s1"
+    },
+    {
       "code": "core_cefr_above_module",
       "lesson": 1,
       "message": "core lemma 'як' (W-279) is B1 in the word store, 2 bands above the module's level A1 (gate M5)",
@@ -124,7 +136,7 @@
     {
       "code": "recap_task_quoted_ukrainian",
       "lesson": 1,
-      "message": "Quoted Ukrainian ['А', 'Все', 'Добрий', 'Л', 'Марко', 'Мене', 'Непогано', 'Олена', 'Привіт', 'Роман', 'Тарас', 'Як', 'вас', 'ви', 'день', 'добре', 'звати', 'л', 'ла', 'літак', 'море', 'місто', 'на', 'нан', 'ну', 'нун', 'ні', 'ніс', 'справи', 'тебе', 'ти', 'у', 'яблуко', 'і']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
+      "message": "Quoted Ukrainian ['А', 'Все', 'До', 'Добрий', 'Дуже', 'Марко', 'Мене', 'Непогано', 'Олена', 'Привіт', 'Роман', 'Тарас', 'Як', 'вас', 'ви', 'день', 'добре', 'звати', 'л', 'ла', 'лу', 'море', 'місто', 'н', 'на', 'нан', 'ну', 'нун', 'ні', 'ніс', 'побачення', 'справи', 'тебе', 'ти', 'у', 'яблуко', 'і']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
       "step": "s2"
     },
     {
@@ -172,12 +184,6 @@
     {
       "code": "closed_class_a1",
       "lesson": 1,
-      "message": "C29: W-018 у: closed_class_a1 source attestation",
-      "step": null
-    },
-    {
-      "code": "closed_class_a1",
-      "lesson": 1,
       "message": "C29: W-007 ви: closed_class_a1 source attestation",
       "step": null
     },
@@ -185,18 +191,6 @@
       "code": "closed_class_a1",
       "lesson": 1,
       "message": "C29: W-002 ти: closed_class_a1 source attestation",
-      "step": null
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 1,
-      "message": "C29: W-272 приємно: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
-      "step": null
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 1,
-      "message": "C29: W-269 побачення: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
       "step": null
     },
     {
