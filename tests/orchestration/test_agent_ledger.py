@@ -5,9 +5,11 @@ import json
 import threading
 from pathlib import Path
 
+import httpx
 import pytest
-from fastapi import HTTPException
+from fastapi import FastAPI
 from lu_machinery.api import coordination_router
+from lu_machinery.api.monitor_context import fixture_context
 from lu_machinery.orchestration import agent_ledger
 
 pytestmark = pytest.mark.reads_content
@@ -196,11 +198,19 @@ def test_absolute_owned_path_is_rejected(tmp_path: Path):
         )
 
 
-def test_coordination_task_rejects_invalid_task_id():
-    with pytest.raises(HTTPException) as exc_info:
-        asyncio.run(coordination_router.coordination_task("bad id"))
+def test_coordination_task_rejects_invalid_task_id(tmp_path: Path):
+    app = FastAPI()
+    app.state.ctx = fixture_context(tmp_path)
+    app.include_router(coordination_router.router, prefix="/api/coordination")
 
-    assert exc_info.value.status_code == 400
+    async def request_task() -> httpx.Response:
+        transport = httpx.ASGITransport(app=app, client=("127.0.0.1", 50000))
+        async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:8765") as client:
+            return await client.get("/api/coordination/tasks/bad%20id")
+
+    response = asyncio.run(request_task())
+    assert response.status_code == 400
+    assert response.json()["detail"].startswith("task ids must match ")
 
 
 def test_cli_reports_bad_json(tmp_path: Path, capsys):

@@ -56,6 +56,14 @@ def _mount(tmp_path: Path, router, prefix: str) -> FastAPI:
     return app
 
 
+def _loopback_client(app: FastAPI) -> httpx.AsyncClient:
+    # Delegate caches are shared only by direct local callers.
+    return httpx.AsyncClient(
+        transport=ASGITransport(app=app, client=("127.0.0.1", 50000)),
+        base_url="http://127.0.0.1:8765",
+    )
+
+
 async def _until(ready, failure: str) -> None:
     """Poll until ``ready`` or the wall-clock hang guard expires."""
     deadline = time.monotonic() + _POLL_DEADLINE_S
@@ -141,9 +149,12 @@ async def _overlapping_burst(
     # A missing single-flight starts one blocked compute per request. The pool
     # has to fit all of them, or that failure would stall instead of counting.
     loop.set_default_executor(concurrent.futures.ThreadPoolExecutor(max_workers=_BURST + 1))
-    transport = ASGITransport(app=app)
+    if path.startswith("/api/delegate/"):
+        burst_client = _loopback_client(app)
+    else:
+        burst_client = httpx.AsyncClient(transport=ASGITransport(app=app), base_url="http://test")
     try:
-        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        async with burst_client as client:
             requests = [asyncio.create_task(client.get(path)) for _ in range(_BURST)]
             if intruder is not None:
                 await _until(
@@ -292,7 +303,7 @@ def _assert_active_snapshot_burst(tmp_path, monkeypatch, *, intruder=None):
     async def scenario():
         # Machinery #353: one lifespan writer; HTTP readers never scan or join a flight.
         async with delegate_router.active_snapshot(app.state.ctx).lifespan():
-            async with httpx.AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+            async with _loopback_client(app) as client:
                 if intruder is not None:
                     intruder()
                 responses = await asyncio.gather(*[client.get("/api/delegate/active") for _ in range(_BURST)])
@@ -611,8 +622,7 @@ def test_delegate_list_reuses_snapshot_across_task_generations(
     tasks_dir.mkdir(parents=True)
 
     async def scenario() -> None:
-        transport = ASGITransport(app=app)
-        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        async with _loopback_client(app) as client:
             first = await client.get("/api/delegate/tasks")
             assert first.json()["total"] == 1
             (tasks_dir / "one.json").write_text("{}", encoding="utf-8")
