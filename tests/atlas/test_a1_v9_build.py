@@ -1547,12 +1547,48 @@ def test_build_and_page_route_linked_forms_to_headword_and_count_them_separately
     assert summary["compiled"] == 1
     assert summary["linked_forms"] == 2
 
+    from html.parser import HTMLParser
+
+    class _BrowseParser(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__(convert_charrefs=True)
+            self.articles: list[dict[str, str]] = []
+            self.anchor_ids: set[str] = set()
+            self.meta_text = ""
+            self._in_meta = False
+            self._in_article = False
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            attr_map = {k: (v or "") for k, v in attrs}
+            if tag == "article" and "wc-entry" in attr_map.get("class", "").split():
+                self.articles.append(attr_map)
+                self._in_article = True
+            elif tag == "span" and self._in_article and attr_map.get("id"):
+                self.anchor_ids.add(attr_map["id"])
+            elif tag == "p" and "wc-page-meta" in attr_map.get("class", "").split():
+                self._in_meta = True
+
+        def handle_endtag(self, tag: str) -> None:
+            if tag == "p":
+                self._in_meta = False
+            elif tag == "article":
+                self._in_article = False
+
+        def handle_data(self, data: str) -> None:
+            if self._in_meta:
+                self.meta_text += data
+
     html = (out_dir / "index.html").read_text()
-    assert "Готових карток: 0 із 1 · очікують: 1 · пов&#x27;язаних форм: 2." in html
-    assert html.count("<article class='wc-entry") == 1
-    assert "id='wc_formmoya0001'" in html
-    assert "id='wc_formmoye0002'" in html
-    assert "data-forms='мій|моя|моє'" in html
+    parsed = _BrowseParser()
+    parsed.feed(html)
+    assert len(parsed.articles) == 1
+    art = parsed.articles[0]
+    assert art["id"] == "wc_c2wqq0y4tdf3"
+    assert {"мій", "моя", "моє"} <= set(art["data-forms"].split("|"))
+    assert "моя" in art["data-search"] and "моє" in art["data-search"]
+    assert {"wc_formmoya0001", "wc_formmoye0002"} <= parsed.anchor_ids
+    assert "0 із 1" in parsed.meta_text
+    assert "пов'язаних форм: 2" in parsed.meta_text
     assert "моя, моє" in html
     assert "followHash" in html
 

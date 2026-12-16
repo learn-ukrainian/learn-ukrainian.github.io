@@ -62,8 +62,12 @@ def _read_repo_bytes(root: Path, rel: str) -> bytes:
         return path.read_bytes()
     if (root / ".git").exists():
         try:
-            return subprocess.check_output(["git", "-C", str(root), "show", f"HEAD:{rel}"], stderr=subprocess.DEVNULL)
-        except subprocess.CalledProcessError as exc:
+            return subprocess.check_output(
+                ["git", "-C", str(root), "show", f"HEAD:{rel}"],
+                stderr=subprocess.DEVNULL,
+                timeout=30,
+            )
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
             raise FileNotFoundError(str(path)) from exc
     raise FileNotFoundError(str(path))
 
