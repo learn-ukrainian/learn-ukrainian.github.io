@@ -1,0 +1,209 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: rev-13982-l12-r1
+  attempt_id: cto-c5ce-trialplans2-l12-a1
+  manifest_sha256: a89d55279829cd9f063fa23b2482094d383f5f587d418d9bbee8801985bc5256
+  previous_attempt_id: null
+reviewer:
+  resolved_model: gpt-6
+  harness: codex
+  family: openai
+  prompt_sha256: "fc211f2e50114a13a5b8108dcbbf78f1e98f85d95f2bae12f8ef5643e5bf8256"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms:
+  - F-02
+  sequencing:
+  - F-03
+  - F-05
+  sizing: clean
+  inventory:
+  - F-06
+  activities:
+  - F-04
+  evidence_fit:
+  - F-01
+  - F-08
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose:
+  - F-07
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    field: dialogue.speakers.0.name
+    quote: Олена
+  - lesson: 1
+    field: dialogue.speakers.1.name
+    quote: Андрій
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: Print conversation lines verbatim as recorded
+  dimension: fact
+  severity: BLOCKER
+  claim: 'The plan assigns the opening recording V-301 to the wrong speakers. Sources
+    search_text locates the ULP 1-07 photo exchange in ulp-1-00-lesson-notes_l0007_w001,
+    with “Іванка:” introducing her family and “Анна: Кла́сно! Хто це?” asking the
+    question. Use those source labels or neutral turn labels on the recorded dialogue.'
+  expected: 'Анна: Кла́сно! Хто це?'
+  evidence:
+    receipt: rr-bdfe084c0419d660e089
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: with verified stress and English glosses beside new items
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: 'Listen: the stress in «Катя»'
+  dimension: language
+  sub_dimension: stress
+  severity: MAJOR
+  claim: 'W-343 would supply Катя́ to the stressed opening dialogue. Sources verify_stress
+    on the personal-name lemma returns “Катя — ok: Катя́” from its trie fallback,
+    while search_text in the companion ULP 1-07 transcript, ulp-1-00-lesson-notes_l0007_w002,
+    prints “Ка́тя і мої́ брати́”. The pack owner needs to resolve the named listening
+    check against V-301 and bind the stress for this recorded quotation before it
+    is rendered.'
+  expected: Ка́тя і мої́ брати́
+  source_conflict:
+    a:
+      receipt: rr-fdb13321fad1e4e6caf1
+    b:
+      receipt: rr-98b296ac63a9436c722a
+- id: F-03
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: and single-word clips V-309 to V-330.
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: systematic gender agreement / моє for Lessons 15 to 17.
+  dimension: plan_defect
+  severity: MAJOR
+  claim: The blanket direction to use these clips puts a full possessive paradigm
+    into the teaching sequence. V-325 and V-327 explicitly include моє and твоє, while
+    s1 defers the neuter and the objective limits recognition to three forms of “your”.
+    Sources search_text on ULP 1-07, ulp-1-00-lesson-notes_l0007_w004, identifies
+    them in the “Neuter” column. Specify which parts are teaching models and which
+    full-set recordings are reference material so the learner rehearses the agreed
+    family pairs.
+  evidence:
+    receipt: rr-2d2f24c75b499545bdb9
+- id: F-04
+  status: active
+  locations:
+  - lesson: 1
+    activity: a2
+    field: focus
+    quote: separate single-person cues
+  - lesson: 1
+    step: s2
+    field: task.context_en
+    quote: eight separate single pictures in random order
+  dimension: activity
+  severity: MAJOR
+  claim: A2 requires a single person per picture, yet its targets include W-335 and
+    its teaching model includes the plural of W-239. A one-person picture contradicts
+    the “parents” or “brothers” label, so the learner would have to disregard the
+    picture when choosing the taught plural pair. Sources search_text attests “Мої́
+    батьки́” in ULP 1-10, ulp-1-00-lesson-notes_l0010_w001. Use one independent image
+    per cue, with a pair of parents or brothers where the target is plural. Apply
+    the same cue interpretation in s2.
+  expected: Мої́ батьки́ живу́ть
+  evidence:
+    receipt: rr-b1e870d83f98a036d0ba
+- id: F-05
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: Use drills V-302 to V-307
+  - lesson: 1
+    step: s2
+    field: task.success_criteria_en.1
+    quote: Adds Його звати or Її звати accurately for pictured relatives who carry
+      a first name.
+  dimension: learner_fit
+  severity: MAJOR
+  claim: The naming recordings demonstrate the fixed phrases, and both workbook focuses
+    can be completed without choosing and saying a naming phrase. The recap then scores
+    that choice from a fresh cue with the models hidden. Sources search_text, ULP
+    1-07 ulp-1-00-lesson-notes_l0007_w009, gives the contrasting meanings “Her name
+    is…” and “His name is…”. Require a brief spoken rehearsal that uses both whole
+    naming frames with a model available before scoring. The writer can choose where
+    to place it under Change 3.
+  expected: Her name is…
+  evidence:
+    receipt: rr-16fc9c10048d049d8378
+- id: F-06
+  status: active
+  locations: []
+  scope:
+    lesson: 1
+    step: s1
+  dimension: learner_fit
+  severity: MINOR
+  claim: The pinned L12 arc assigns recognition of се́стри, but the lesson gives W-206
+    only a singular teaching pair and no encounter with the plural. That removes a
+    recognition opportunity before the L13 sibling exchange. Sources search_text gives
+    the next family exchange in ULP 1-06, ulp-1-00-lesson-notes_l0006_w001, with “чи
+    се́стри?”. Give the learner one glossed recognition encounter with the plural
+    while keeping it out of the L12 scored production.
+  expected: чи се́стри?
+  evidence:
+    receipt: rr-4849e02dec4505a7658f
+- id: F-07
+  status: active
+  locations:
+  - field: focus
+    quote: A1 trial family lesson (position 12 of Plan 4.1).
+  - lesson: 1
+    activity: a2
+    field: focus
+    quote: the writer may expand practice under Change 3.
+  dimension: no_filler_prose
+  severity: MAJOR
+  claim: The module and workbook focus fields contain trial bookkeeping where check
+    15 requires a concrete Ukrainian teaching point or exercise instruction. Keep
+    the trial permissions in the authoring rationale. For the module focus, Sources
+    search_text supplies a concrete model in ULP 1-07, ulp-1-00-lesson-notes_l0007_w002,
+    “Мій брат — моя сестра”.
+  expected: Мій брат — моя сестра
+  evidence:
+    receipt: rr-98b296ac63a9436c722a
+- id: F-08
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    field: evidence
+    quote: T-306
+  dimension: evidence_use
+  severity: MINOR
+  claim: T-306 is useful as a workbook precedent for choosing possessive forms. Its
+    pack note also assigns it support for the photo-introduction context, but the
+    cited lines in Sources search_text, ulp-1-00-lesson-notes_l0007_w008, are worksheet
+    prompts such as “Це (наш, наше, наші) дідусь Олег.”. Credit the workbook precedent
+    to T-306 and the recorded interaction to V-301, whose companion transcript is
+    in l0007_w001–w002.
+  expected: Це (наш, наше, наші) дідусь Олег.
+  evidence:
+    receipt: rr-5548e661b96a6e0603a0

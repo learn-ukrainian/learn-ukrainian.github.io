@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: 08db4ff055620bc6f7cac01befbd51abcfb00d6e
+  mcp_commit: 33cdfed6a1a5ba1e483d95209023c4718e594661
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: 158791b08a4b422caac2ab198f70a701a6550d87a8c4d33b6dbee2a162e006f2
@@ -127,7 +127,8 @@ texts:
     page: 81
     row_sha256: 7a48b7e65003358760f05ee6d1307bbf7f4b5c091fe42efb244a59b70b85a44a
     section_id: 33812
-  supports: A useful opening exchange covers greeting, check-in, name exchange and polite farewell appropriate to the relationship.
+  supports: Supports greeting and polite farewell etiquette formulas appropriate to the relationship («вітання, дяки, прощання»);
+    check-in and name-exchange models come from the ULP 1-03 recordings.
 - id: T-107
   quote: 'В українській мові шість голосних
 
@@ -552,7 +553,8 @@ videos:
   use: 'Full recorded meeting dialogue between Olena and John from ULP 1-03 (clip 9-A, 183.19 to 200.51 s), covering greeting,
     asking how someone is, answering, asking back and exchanging names. Open check note for listener verification — Listen:
     «А у вас?» or «А вас?» in the third line. In a test of both texts the recogniser leaned to «А вас?» here; in 9-H3 it heard
-    «А у вас?» clearly.'
+    «А у вас?» clearly. Keep line 3 out of authoritative print until settled by a listener; use the settled individual clips
+    (V-101 to V-116) for printed dialogue lines.'
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/

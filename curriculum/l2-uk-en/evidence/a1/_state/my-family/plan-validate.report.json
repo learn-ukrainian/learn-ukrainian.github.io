@@ -9,41 +9,29 @@
             "total": 0
           },
           "workbook": {
-            "by_type": {
-              "match-up": 1,
-              "quiz": 1
-            },
-            "total": 2
+            "by_type": {},
+            "total": 0
           }
         },
-        "distinct_types": [
-          "match-up",
-          "quiz"
-        ],
-        "has_workbook": true,
+        "distinct_types": [],
+        "has_workbook": false,
         "is_recap": false,
         "kind": "teach",
         "n": 1
       }
     ],
     "module": {
-      "all_distinct_types": [
-        "match-up",
-        "quiz"
-      ],
+      "all_distinct_types": [],
       "inline_activities": 0,
-      "largest_workbook_type": "quiz",
-      "largest_workbook_type_share": 0.5,
-      "longest_same_type_workbook_run": 1,
-      "longest_same_type_workbook_run_type": "quiz",
+      "largest_workbook_type": null,
+      "largest_workbook_type_share": 0.0,
+      "longest_same_type_workbook_run": 0,
+      "longest_same_type_workbook_run_type": null,
       "non_recap_lessons": 1,
-      "non_recap_lessons_with_workbook": 1,
-      "workbook_activities": 2,
-      "workbook_distinct_types": [
-        "match-up",
-        "quiz"
-      ],
-      "workbook_presence_complete": true
+      "non_recap_lessons_with_workbook": 0,
+      "workbook_activities": 0,
+      "workbook_distinct_types": [],
+      "workbook_presence_complete": false
     },
     "module_slug": "my-family",
     "rendered": "not_available_at_this_stage",
@@ -52,16 +40,16 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "777b3a3d876e29cf994ecf4286e7243d91dcda535153832c6947669de29470b8",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "1fe5bfa0044ac7f368192602f1dd690f8c209e95b7cc235ee8d50899ad7e4233",
-    "curriculum/l2-uk-en/evidence/a1/my-family.yaml": "230762c0cf137e67a9d276fecdd985623b5187c6f5071bd0d41de5e2b25ca3e9",
-    "curriculum/l2-uk-en/evidence/a1/my-family.yaml.lock": "00a7833c9df0d98d732e8acf49d2a2a1073dfb57f71683ecea93708ad6149b6c",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "b62a8d060c1795c94a07f7908e618130df3e28d3fa348ea6b981d77432d7a8f4",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "bafd4ef3046e35c873f879541572005a61dc8c4f1284f6bb200c6d8734308218",
+    "curriculum/l2-uk-en/evidence/a1/my-family.yaml": "b7bb4f80a6500fa93ed30997c6e969f457945869e3b1c81636cec2fc80d7a079",
+    "curriculum/l2-uk-en/evidence/a1/my-family.yaml.lock": "2f67691575d50c3e1f4260f53234e828079a09a730f790ed381be14889f76027",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "a49b1c5e6a75e7e5e146f1e03d6c4e21284082f26bb06dc1470c7784a8409282",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "23e351ca30e0f571df6be7d52e8d0bc86fb3d31c64a5fa88b770f511f5539cf4",
     "curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml": "cce60ec18fb22e019b450a62bde35c1834a68d4bc1c48eea33f032ad80d8c22b",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/my-family.yaml": "c53fdb802e397673800e22eb4446070d5d3cb0373058ec77fce70a7bf6471b29",
-    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "944cb3f57ec4ef4bc34c541e6844a22a3f98b68ea8973d6d112018556c6fb99d",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "27769d9518a1ee68ad7fdccb8ea954a0b37993063630f04334090dd6ac6ff155",
+    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "1e9bcc8f664281c18e19bc5e342eb2c637fe1b23485091c58cafcc8588770e3a",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "f0197a1cc7f642e1b2208d29ef227ce74729eecb2afd5036da8d102814175658",
     "plans/a1-plan-v4-section-2.md": "61cd5c585e71e7270a162fd1b833575a6b60d754d0ff51164d09c7b89287a885",
     "plans/a1-plan-v4.md": "445a6c2375349c5e3fcfaafabb5ea4669a1c1353338a41f86088271ec0d3b833",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
@@ -99,7 +87,7 @@
     {
       "code": "pending_promotion",
       "lesson": null,
-      "message": "evidence_ref.sha256 is cc348cf8497d6028b97d143aaf7c909301daf84c68524a2af682473cf6f94515 and the provisional pack's sha256 is 230762c0cf137e67a9d276fecdd985623b5187c6f5071bd0d41de5e2b25ca3e9; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
+      "message": "evidence_ref.sha256 is cc348cf8497d6028b97d143aaf7c909301daf84c68524a2af682473cf6f94515 and the provisional pack's sha256 is b7bb4f80a6500fa93ed30997c6e969f457945869e3b1c81636cec2fc80d7a079; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
       "step": null
     },
     {
@@ -123,30 +111,6 @@
       "step": "s1"
     },
     {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a1 (quiz) item 1: listening/glosses can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a1 (quiz) item 2: listening/glosses can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a1 (quiz) item 3: listening/glosses can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a1 (quiz) item 4: listening/glosses can be built from the planned records",
-      "step": "s2"
-    },
-    {
       "code": "core_cefr_above_module",
       "lesson": 1,
       "message": "core lemma 'бабуся' (W-234) is A2 in the word store, 1 band above the module's level A1 (gate M5)",
@@ -167,7 +131,7 @@
     {
       "code": "recap_task_quoted_ukrainian",
       "lesson": 1,
-      "message": "Quoted Ukrainian ['Її', 'Його', 'Хто', 'Це', 'донька', 'дочка', 'дружина', 'звати', 'моя', 'мої', 'мій', 'син', 'це', 'чоловік']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
+      "message": "Quoted Ukrainian ['Її', 'Його', 'Хто', 'Це', 'бабуся', 'батьки', 'брат', 'брати', 'донька', 'дочка', 'дружина', 'дідусь', 'звати', 'мама', 'моя', 'мої', 'мій', 'сестра', 'син', \"сім'я\", 'тато', 'це', 'чоловік']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
       "step": "s2"
     },
     {

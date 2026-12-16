@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: 08db4ff055620bc6f7cac01befbd51abcfb00d6e
+  mcp_commit: 33cdfed6a1a5ba1e483d95209023c4718e594661
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: fba07ea42bea578d6e44ea13723cd801bfd1e6db0cf0f132ac2973875c9a4bf9
+  sources_db: 4aa98720074c7b708916f3cda2d8735967e3b8aab911c222cd4a3e49a5ebb06e
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -176,7 +176,8 @@ texts:
     page: null
     row_sha256: 193e31ac6bc8b132220e0dc53bf6ff30b08404fa5debf9dfdfff7185504af6c7
     section_id: null
-  supports: Grounds the photo-introduction context and family-member naming pattern from ULP 1-07.
+  supports: Provides the ULP 1-07 workbook precedent for choosing a matching possessive pronoun before a family noun; the
+    recorded family-photo conversation is grounded in V-301 and V-308.
 - id: T-307
   quote: 'Апостроф позначає роздільну вимову твердих приголосних із такими
 
@@ -231,6 +232,59 @@ texts:
     row_sha256: c653fb04229d2fd59ea794f4c08ce56b289aac316750276512d7c845d6bcb621
     section_id: 47460
   supports: Supplies the reference possessive forms for мій, моя, мої and твій, твоя, твої.
+- id: T-309
+  quote: 'У мене є брошка, нічого особливого, можна сказати, непри-
+
+    мітна.'
+  sha256: a10a0593d380d13c7d6f511a8e5a6fcd3c3cbc36c7749260b8476957bd53c066
+  source:
+    author: golub
+    chunk_id: 5-klas-ukrmova-golub-2022_s0136
+    file: 5-klas-ukrmova-golub-2022
+    grade: '5'
+    kind: textbook
+    page: 137
+    row_sha256: 75383f1e3c6ae1ab7f31565744477a7326a729b3ffbe00448f6d8ae5c40381ab
+    section_id: 26522
+  supports: Preserved shared A1 formula attestation for W-301 (У мене є, taught in Lesson 13; not cited in Lesson 12).
+- id: T-310
+  quote: '3. Особа, у якої залишена бездоглядна домашня тварина, відповідає за її заги-
+
+    бель або пошкодження в межах її вартості лише в разі свого умислу або грубої
+
+    необережності.'
+  sha256: dacb9965707d5f6927788ce5e2354302fc20b09c055c6058799413dbcdc77b65
+  source:
+    author: narovlianskyi
+    chunk_id: 11-klas-pravoznavstvo-narovlianskyi-2019_s0193
+    file: 11-klas-pravoznavstvo-narovlianskyi-2019
+    grade: '11'
+    kind: textbook
+    page: 125
+    row_sha256: 5faae5c51b445275ec23276241414214c5241d4d560f10094aee493a700d4eb5
+    section_id: 42549
+  supports: Preserved shared A1 formula attestation for W-318 (домашня тварина; not cited in Lesson 12).
+- id: T-311
+  quote: 'анкета «мій домашній улюбленець»
+
+    запитання відповіді
+
+    1. Яка тварина живе
+
+    Собака
+
+    в тебе або у твоїх рідних?'
+  sha256: b949683804cc64cfff2454bc930ab0d8d1314f2b45e2d4735cc4de0703a505fa
+  source:
+    author: bolshakova
+    chunk_id: 2-klas-ukrmova-bolshakova-2019-2_s0031
+    file: 2-klas-ukrmova-bolshakova-2019-2
+    grade: '2'
+    kind: textbook
+    page: 31
+    row_sha256: 1ab3e88579b6a620d34fecd84fa89147412b1445673c4ecd4470cf728666c546
+    section_id: 46867
+  supports: Preserved shared A1 formula attestation for W-319 (домашній улюбленець; not cited in Lesson 12).
 - id: T-312
   quote: Мій тато завжди
   sha256: 4ab579a79e567f543a894cbd6d19aeca10e15a2654b2a1fa7e46ea5822793ea3
@@ -287,8 +341,10 @@ videos:
     - W-346
   title: Family photo conversation (ULP 1-07)
   url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=133.1,155.25
-  use: 'Full recorded family-photo conversation from ULP 1-07 (clip 12-A, 133.1 to 155.25 s). Open check note for listener
-    verification — Listen: the stress in «Ка́тя».'
+  use: 'Full recorded family-photo conversation between Ivanka and Anna from ULP 1-07 (clip 12-A, 133.1 to 155.25 s). Open
+    check note for listener verification — Listen: the stress in «Ка́тя» (ULP 1-07 transcript prints first-syllable stress
+    «Ка́тя» while the trie fallback returns final-syllable stress «Катя́»; keep that line out of authoritative stress-marked
+    print until a listener checks the audio).'
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/episode7/
@@ -740,7 +796,8 @@ videos:
     - W-010
   title: мій, моя, моє, мої (my forms)
   url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=383.78,386.09
-  use: Recorded possessive set «мій, моя, моє, мої» from ULP 1-07 (clip 12-w17, 383.78 to 386.09 s).
+  use: Reference-only recorded possessive set «мій, моя, моє, мої» from ULP 1-07 (clip 12-w17, 383.78 to 386.09 s); keep neuter
+    «моє» out of Lesson 12 active drills (deferred to Lessons 15–17).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-essential/
@@ -776,7 +833,8 @@ videos:
     - W-011
   title: твій, твоя, твоє, твої (your forms)
   url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=388.81,391.53
-  use: Recorded possessive set «твій, твоя, твоє, твої» from ULP 1-07 (clip 12-w19, 388.81 to 391.53 s).
+  use: Reference-only recorded possessive set «твій, твоя, твоє, твої» from ULP 1-07 (clip 12-w19, 388.81 to 391.53 s); keep
+    neuter «твоє» out of Lesson 12 active drills (deferred to Lessons 15–17).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-essential/

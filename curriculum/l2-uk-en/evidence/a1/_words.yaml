@@ -1,10 +1,10 @@
 built_with:
   kaikki_attribution: Wiktionary via Kaikki.org, CC BY-SA 3.0
   kaikki_content_sha256: f46d122c51fda2c6972674a544583c9137efb3ace435256dbe37abf6f8a3e5d3
-  mcp_commit: c1e6c9261447683edfbe568f9b6b5ea302f2adc8
+  mcp_commit: 33cdfed6a1a5ba1e483d95209023c4718e594661
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 6e6d375f3cb4ce5c6bfab6e6e68ad560111f4735db85e68c604a3d9026783bc0
+  sources_db: 0dcc08a35ef51e0c90f0af32d30908d13d2d1dc0282c8bdfb73749a67d6e7aa6
   sources_db_scheme: rows-v2
   trie: c84b7add428b9fc1698b3abdac5a13f53361114d687eaa9b5e6116f1ca4fbbec
   ulif_forms: 7487d5ea22eb68949087667f5a84edd7c9f897ddf78be61a8cef5fe1e0a28493
@@ -38400,3 +38400,201 @@ words:
     - 1
     row_sha256: e9fec236e5f7a939492eadeddb9a1e5180785be21ef0cc665f205f4e291409e0
     source: ulif
+- entry:
+    entry_id: 8449
+    source: vesum
+  forms:
+  - form: Анні
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: А́нні
+    tags: noun:anim:f:v_dav:prop:fname
+  - form: Анно
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: А́нно
+    tags: noun:anim:f:v_kly:prop:fname
+  - form: Анні
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: А́нні
+    tags: noun:anim:f:v_mis:prop:fname
+  - form: Анна
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: А́нна
+    tags: noun:anim:f:v_naz:prop:fname
+  - form: Анною
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: А́нною
+    tags: noun:anim:f:v_oru:prop:fname
+  - form: Анни
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: А́нни
+    tags: noun:anim:f:v_rod:prop:fname
+  - form: Анну
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: А́нну
+    tags: noun:anim:f:v_zna:prop:fname
+  - form: Аннам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: А́ннам
+    tags: noun:anim:p:v_dav:prop:fname
+  - form: Анни
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: А́нни
+    tags: noun:anim:p:v_kly:prop:fname
+  - form: Аннах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: А́ннах
+    tags: noun:anim:p:v_mis:prop:fname
+  - form: Анни
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: А́нни
+    tags: noun:anim:p:v_naz:prop:fname
+  - form: Аннами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: А́ннами
+    tags: noun:anim:p:v_oru:prop:fname
+  - form: Анн
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: Анн
+    tags: noun:anim:p:v_rod:prop:fname
+  - form: Анн
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: Анн
+    tags: noun:anim:p:v_zna:prop:fname
+  gloss_en: Anna
+  gloss_source: request_meaning
+  id: W-347
+  lemma: Анна
+  meaning: Anna
+  note: Speaker name in ULP 1-07 family-photo conversation (clip 12-A, l0007_w001-w002).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - А́нна
+    - 1
+    row_sha256: f1d7c0065b6324b366fe8418017f853dcf3deb8715089bfdf8bc72173e2fe807
+    source: ulif
+- entry:
+    entry_id: 151618
+    source: vesum
+  forms:
+  - form: Іванці
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:f:v_dav:prop:fname
+  - form: Іванко
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Іва́нко
+    tags: noun:anim:f:v_kly:prop:fname
+  - form: Іванці
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:f:v_mis:prop:fname
+  - form: Іванка
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Іва́нка
+    tags: noun:anim:f:v_naz:prop:fname
+  - form: Іванкою
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:f:v_oru:prop:fname
+  - form: Іванки
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Іва́нки
+    tags: noun:anim:f:v_rod:prop:fname
+  - form: Іванку
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Іва́нку
+    tags: noun:anim:f:v_zna:prop:fname
+  - form: Іванкам
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Іва́нкам
+    tags: noun:anim:p:v_dav:prop:fname
+  - form: Іванки
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Іва́нки
+    tags: noun:anim:p:v_kly:prop:fname
+  - form: Іванках
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Іва́нках
+    tags: noun:anim:p:v_mis:prop:fname
+  - form: Іванки
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Іва́нки
+    tags: noun:anim:p:v_naz:prop:fname
+  - form: Іванками
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Іва́нками
+    tags: noun:anim:p:v_oru:prop:fname
+  - form: Іванок
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:p:v_rod:prop:fname
+  - form: Іванок
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:p:v_zna:prop:fname
+  gloss_en: Ivanka
+  gloss_source: request_meaning
+  id: W-348
+  lemma: Іванка
+  meaning: Ivanka
+  note: Speaker name in ULP 1-07 family-photo conversation (clip 12-A, l0007_w001-w002).
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif: pending

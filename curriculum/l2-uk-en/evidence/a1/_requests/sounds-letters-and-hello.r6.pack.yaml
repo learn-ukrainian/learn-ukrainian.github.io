@@ -26,8 +26,8 @@ texts:
   span:
     first_words: Успішному діалогові
     last_words: 'прощання: Добрий день! Щиро дякую! До побачення!'
-  supports: A useful opening exchange covers greeting, check-in, name exchange and polite farewell appropriate
-    to the relationship.
+  supports: Supports greeting and polite farewell etiquette formulas appropriate to the relationship («вітання,
+    дяки, прощання»); check-in and name-exchange models come from the ULP 1-03 recordings.
 - id: T-107
   source:
     table: textbooks
@@ -257,7 +257,8 @@ videos:
     Full recorded meeting dialogue between Olena and John from ULP 1-03 (clip 9-A, 183.19 to 200.51 s), covering
     greeting, asking how someone is, answering, asking back and exchanging names. Open check note for listener
     verification — Listen: «А у вас?» or «А вас?» in the third line. In a test of both texts the recogniser leaned
-    to «А вас?» here; in 9-H3 it heard «А у вас?» clearly.
+    to «А вас?» here; in 9-H3 it heard «А у вас?» clearly. Keep line 3 out of authoritative print until settled
+    by a listener; use the settled individual clips (V-101 to V-116) for printed dialogue lines.
   models:
     letters: []
     words: [W-075, W-076, W-279, W-322, W-329, W-053, W-018, W-007, W-276, W-236, W-270, W-333, W-001, W-334, W-272, W-330]

@@ -9,6 +9,7 @@ from zipfile import ZipFile
 import pytest
 import yaml
 
+from scripts.build.fresh.a1_trial import load_a1_trial
 from scripts.curriculum.validate import codes, cross, validate
 from scripts.curriculum.validate.loader import (
     PlanError,
@@ -128,11 +129,21 @@ def test_real_exact_plan_hashes_are_retired(tmp_path):
         ("things-have-gender", 8),
     ]
     arc = json.loads((root / "site/src/data/arc-a1.json").read_text())
-    assert active_plan_paths(directory) == sorted(
+    arc_with_lessons = {
         directory / f"{position['slug']}.yaml"
         for position in arc["positions"]
         if position["lessons"] is not None
-    )
+    }
+    trial = load_a1_trial(root)
+    trial_plan_paths = {
+        directory / f"{slug}.yaml"
+        for slug, _lesson_n, _role in (trial.lessons if trial is not None and not trial.expired else ())
+    }
+    active = set(active_plan_paths(directory))
+    # Active plans whose landing page omits lessons until a lesson passes gates (#13984)
+    # must come strictly from scripts/build/fresh/a1_trial.yaml; any other mismatch fails.
+    assert arc_with_lessons <= active
+    assert (active - arc_with_lessons) <= trial_plan_paths
     # Historical bytes stay reproducible in shallow CI checkouts, alongside live replacements:
     # each retired entry reads the fixture whose bytes match its sha256, never a live plan that a
     # replacement (for example the A1 cut phases, #13782) may have rewritten.

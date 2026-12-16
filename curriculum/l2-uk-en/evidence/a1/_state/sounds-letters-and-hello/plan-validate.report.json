@@ -9,37 +9,29 @@
             "total": 0
           },
           "workbook": {
-            "by_type": {
-              "quiz": 2
-            },
-            "total": 2
+            "by_type": {},
+            "total": 0
           }
         },
-        "distinct_types": [
-          "quiz"
-        ],
-        "has_workbook": true,
+        "distinct_types": [],
+        "has_workbook": false,
         "is_recap": false,
         "kind": "teach",
         "n": 1
       }
     ],
     "module": {
-      "all_distinct_types": [
-        "quiz"
-      ],
+      "all_distinct_types": [],
       "inline_activities": 0,
-      "largest_workbook_type": "quiz",
-      "largest_workbook_type_share": 1.0,
-      "longest_same_type_workbook_run": 2,
-      "longest_same_type_workbook_run_type": "quiz",
+      "largest_workbook_type": null,
+      "largest_workbook_type_share": 0.0,
+      "longest_same_type_workbook_run": 0,
+      "longest_same_type_workbook_run_type": null,
       "non_recap_lessons": 1,
-      "non_recap_lessons_with_workbook": 1,
-      "workbook_activities": 2,
-      "workbook_distinct_types": [
-        "quiz"
-      ],
-      "workbook_presence_complete": true
+      "non_recap_lessons_with_workbook": 0,
+      "workbook_activities": 0,
+      "workbook_distinct_types": [],
+      "workbook_presence_complete": false
     },
     "module_slug": "sounds-letters-and-hello",
     "rendered": "not_available_at_this_stage",
@@ -48,15 +40,15 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "777b3a3d876e29cf994ecf4286e7243d91dcda535153832c6947669de29470b8",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "1fe5bfa0044ac7f368192602f1dd690f8c209e95b7cc235ee8d50899ad7e4233",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "2c2ea4c82a1541102f38a2df6df7b384a82a355b4febbeb66ade7ee3d9dc9866",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "da6949a93a417d6db282e271d6b0e72324926610758cb3dfecdd1247ea2c4565",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "b62a8d060c1795c94a07f7908e618130df3e28d3fa348ea6b981d77432d7a8f4",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "bafd4ef3046e35c873f879541572005a61dc8c4f1284f6bb200c6d8734308218",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "51aa0e1de72909dc9a28bfb5779c7e402104994664f1397cb7da81a5975bc689",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "66d0f3f85af4fbfdb687ee53fd5dea05dabf95226c722ba0597285540912df9f",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "a49b1c5e6a75e7e5e146f1e03d6c4e21284082f26bb06dc1470c7784a8409282",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "23e351ca30e0f571df6be7d52e8d0bc86fb3d31c64a5fa88b770f511f5539cf4",
     "curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml": "cce60ec18fb22e019b450a62bde35c1834a68d4bc1c48eea33f032ad80d8c22b",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "b0304d7b58e91c4129f3bc5ec4a7a728ce51387986451bea8879bff65b7fc635",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "27769d9518a1ee68ad7fdccb8ea954a0b37993063630f04334090dd6ac6ff155",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "f0197a1cc7f642e1b2208d29ef227ce74729eecb2afd5036da8d102814175658",
     "plans/a1-plan-v4-section-2.md": "61cd5c585e71e7270a162fd1b833575a6b60d754d0ff51164d09c7b89287a885",
     "plans/a1-plan-v4.md": "445a6c2375349c5e3fcfaafabb5ea4669a1c1353338a41f86088271ec0d3b833",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
@@ -88,14 +80,20 @@
     {
       "code": "title_quantities_not_parsed",
       "lesson": null,
-      "message": "no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
+      "message": "subtitle digits: 3; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
       "step": null
     },
     {
       "code": "pending_promotion",
       "lesson": null,
-      "message": "evidence_ref.sha256 is db16cd845aa217cce4fc549d56baa417d823d5f3789cd7090f82650d7d0bc394 and the provisional pack's sha256 is 2c2ea4c82a1541102f38a2df6df7b384a82a355b4febbeb66ade7ee3d9dc9866; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
+      "message": "evidence_ref.sha256 is db16cd845aa217cce4fc549d56baa417d823d5f3789cd7090f82650d7d0bc394 and the provisional pack's sha256 is 51aa0e1de72909dc9a28bfb5779c7e402104994664f1397cb7da81a5975bc689; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
       "step": null
+    },
+    {
+      "code": "token_unresolved",
+      "lesson": 1,
+      "message": "step s1 teach text quotes 'мі', 'сі', 'кі', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "step": "s1"
     },
     {
       "code": "mechanical_rule_not_checked",
@@ -118,60 +116,6 @@
       "step": "s1"
     },
     {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a1 (quiz) item 1: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a1 (quiz) item 2: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a1 (quiz) item 3: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a1 (quiz) item 4: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a1 (quiz) item 5: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a1 (quiz) item 6: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a2 (quiz) item 1: listening/glosses can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a2 (quiz) item 2: listening/glosses can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a2 (quiz) item 3: listening/glosses can be built from the planned records",
-      "step": "s2"
-    },
-    {
       "code": "core_cefr_above_module",
       "lesson": 1,
       "message": "core lemma 'як' (W-279) is B1 in the word store, 2 bands above the module's level A1 (gate M5)",
@@ -186,7 +130,7 @@
     {
       "code": "recap_task_quoted_ukrainian",
       "lesson": 1,
-      "message": "Quoted Ukrainian ['І', 'А', 'Е', 'К', 'Л', 'М', 'Мене', 'Н', 'О', 'Привіт', 'Р', 'С', 'Т', 'У', 'Як', 'добре', 'звати', 'справи']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
+      "message": "Quoted Ukrainian ['І', 'А', 'Все', 'Добрий', 'Е', 'К', 'Л', 'М', 'Мене', 'Н', 'Непогано', 'О', 'Привіт', 'Р', 'С', 'Т', 'У', 'Як', 'вас', 'ви', 'день', 'добре', 'звати', 'справи', 'ти', 'у']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
       "step": "s2"
     },
     {

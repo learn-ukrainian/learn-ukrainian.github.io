@@ -2516,3 +2516,17 @@
   id: W-346
   lemma: Микола
   pos: noun
+- allocated_at_build: bcfa171646cc0373bbe9dd559aca38f6f400644f7b3941bace85d9235e7db98d
+  entry:
+    entry_id: 8449
+    source: vesum
+  id: W-347
+  lemma: Анна
+  pos: noun
+- allocated_at_build: bcfa171646cc0373bbe9dd559aca38f6f400644f7b3941bace85d9235e7db98d
+  entry:
+    entry_id: 151618
+    source: vesum
+  id: W-348
+  lemma: Іванка
+  pos: noun
