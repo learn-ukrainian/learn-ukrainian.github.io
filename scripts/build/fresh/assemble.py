@@ -197,8 +197,11 @@ from scripts.build.fresh.learner_record_ids import (
 )
 from scripts.build.fresh.listening import (
     LISTENING_TARGET_PRINTED,
+    READING_ANSWER_EXPOSED,
     SCORED_LISTENING_RESOURCE_TITLE,
+    closing_reading,
     is_adapt_audio,
+    printed_closing_reading_answer,
     printed_listening_target,
     scored_listening_urls,
 )
@@ -507,6 +510,10 @@ def recap_learner_print(
             raise AssemblerError("recap_task_print", "recap words must occur in the exact source print")
         text = " / ".join(selection["words"])
     return text, attribution
+
+
+def _trial_recap_print(trial: A1TrialLesson | None, units: list[dict]) -> list[dict]:
+    return [unit for unit in units if str(unit.get("block")).startswith("recap_print_")] if trial else []
 
 
 def body_english_support_allowed(level: str, module_num: int = 1) -> bool:
@@ -1414,7 +1421,10 @@ def assemble_expanded_document(
                 ref = selection if isinstance(selection, str) else selection["ref"]
                 evidence = next(st for st in lesson_entry["steps"] if st["id"] == step_id).get("evidence", [])
                 selected, attribution = recap_learner_print(selection, evidence, pack, repo_root=repo_root)
-                add_unit("urok", step_id, None, None, f"recap_print_{i}", "record_print", page_text(selected), source="record", ref=ref)
+                # The trial tests decoding this exact print. Resolve it as letters/syllables,
+                # so the store supplies neither stress nor a gloss for the closing selection.
+                role = "phonetics" if trial is not None else "record_print"
+                add_unit("urok", step_id, None, None, f"recap_print_{i}", role, page_text(selected), source="record", ref=ref)
                 if attribution:
                     add_unit("urok", step_id, None, None, f"recap_attribution_{i}", "vesum_exempt",
                              attribution, source="record", ref=ref)
@@ -1899,7 +1909,8 @@ def assemble_expanded_document(
     core_items = vocab_inv.get("core", [])
     incidental_items = vocab_inv.get("incidental", [])
 
-    seen_vocab = set(ear_only_words)
+    reading = closing_reading(lesson_entry, pack, words_store, [u["text"] for u in _trial_recap_print(trial, units)])
+    seen_vocab = set(ear_only_words | reading.word_ids)
     for c in core_items:
         if isinstance(c, dict):
             wid = c.get("evidence")
@@ -1927,6 +1938,7 @@ def assemble_expanded_document(
         lesson_entry, pack, repo_root=repo_root,
         adapt_letters=resursy_adapt_letters, adapt_word_ids=adapt_word_ids, words_store=words_store,
         scored_urls=scored_listening_urls(lesson_entry, pack, draft, words_store),
+        held_out_urls=reading.urls,
     )
     for cid, clip in ear_vocabulary_entries(
         draft, pack, resources, ear_only_words,
@@ -2519,10 +2531,12 @@ def build_resursy_entries(
     adapt_word_ids: Set[str] = frozenset(),
     words_store: dict[str, Any] | None = None,
     scored_urls: Set[str] | None = None,
+    held_out_urls: Set[str] = frozenset(),
 ) -> list[tuple[str, str, dict[str, Any]]]:
     """Build Resursy entries from cited pack records only, as (record id, section, entry).
 
-    Scored recordings use numbered titles. In adapt mode, other untitled audio clips use model letters and words.
+    Scored recordings use numbered titles. A reading answer keeps its number without a playable link.
+    In adapt mode, other untitled audio clips use model letters and words.
     The word store supplies headwords and glosses. The lesson scope controls which headwords print.
     """
     entries: list[tuple[str, str, dict[str, Any]]] = []
@@ -2587,6 +2601,9 @@ def build_resursy_entries(
         vid = videos_by_id.get(vid_id)
         if vid is None:
             raise AssemblerError(VIDEO_NOT_FOUND, f"cited video record {vid_id} not found in pack")
+        if vid.get("url") in held_out_urls:
+            entries.append((vid_id, "youtube", {"title": f"№ {number}"}))
+            continue
         title = f"№ {number}" if vid.get("url") in scored_urls else ""
         if adapt_letters is not None and is_adapt_audio(vid):
             url = _adapt_audio_url(vid)
@@ -3546,12 +3563,14 @@ def check_9_stress_and_render(
     if not lesson_entry:
         return CheckResult(check=9, passed=False, reason=f"lesson {lesson_n} not found in plan", layer="plan")
     adapt = INPUT_HASH in draft.get("inputs", {})
+    recap_print = _trial_recap_print(trial, expanded_doc.get("units", []))
+    reading = closing_reading(lesson_entry, pack, words_store, [unit["text"] for unit in recap_print])
 
     slovnyk_entries = build_slovnyk_entries(
         lesson_entry,
         words_store,
         stream,
-        ear_only_words=ear_only_words,
+        ear_only_words=ear_only_words | reading.word_ids,
         formula_prints=stressed_formula_prints(stressed_doc),
     )
     vocab_items = [item for _wid, item in slovnyk_entries]
@@ -3638,7 +3657,7 @@ def check_9_stress_and_render(
         return CheckResult(check=9, passed=False, reason=f"planned state computation failed: {exc}", layer="plan")
 
     trial_print = trial is not None and trial.print_with_support
-    if trial_print:
+    if trial_print or recap_print:
         try:
             prior, cumulative, by_step = taught_letters(p_state, lesson_entry)
         except ValueError as exc:
@@ -3653,11 +3672,19 @@ def check_9_stress_and_render(
         prior, cumulative, by_step = taught_letters(p_state, lesson_entry)
     else:
         prior, cumulative, by_step = (set(), set(), {})
+    for unit in recap_print:
+        if found := untaught_print(unit["text"], by_step[unit["step"]]):
+            token, letter = found
+            return CheckResult(
+                check=9, passed=False, layer="plan", code=CODE_UNAIDED_READING_UNTAUGHT_LETTER,
+                token=token, step=unit["step"], reason=f"Closing task {token!r} uses untaught letter {letter!r}",
+            )
     scored_urls = scored_listening_urls(lesson_entry, pack, draft, words_store)
     resursy_entries = build_resursy_entries(
         lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root,
         adapt_letters=cumulative if (adapt and not trial_print) else None, adapt_word_ids=adapt_word_ids, words_store=words_store,
         scored_urls=scored_urls,
+        held_out_urls=reading.urls,
     )
     external_resources: dict[str, list[dict[str, Any]]] = {}
     for rid, section, entry in resursy_entries:
@@ -3938,13 +3965,28 @@ def check_9_stress_and_render(
     for key, text in page_units.items():
         if isinstance(key, tuple) and key[0] == "activity":
             page_jsx.setdefault(str(key[1]), []).append(text)
+    if reading.words or reading.urls:
+        # Mask only the mapped learner print and its source credit. An identical
+        # word printed anywhere else remains visible to the answer check.
+        reading_check_mdx = mdx_content
+        ranges = sorted((unit.start, unit.end) for key, unit in unit_map.units.items()
+                        if isinstance(key, int) and unit.start is not None and unit.end is not None
+                        and str(stressed_doc["units"][key].get("block")).startswith(("recap_print_", "recap_attribution_")))
+        for start, end in reversed(ranges):
+            replacement = re.sub(r"[^\n]", " ", reading_check_mdx[start:end])
+            reading_check_mdx = reading_check_mdx[:start] + replacement + reading_check_mdx[end:]
+        if reading_leak := printed_closing_reading_answer(reading_check_mdx, reading):
+            return CheckResult(
+                check=9, passed=False, reason=reading_leak.reason(f"{level}/{slug} lesson {lesson_n}"),
+                layer=reading_leak.layer, code=READING_ANSWER_EXPOSED, token=reading_leak.target,
+            )
     # A scored listening or dictation answer printed in view lets the learner answer without the sound.
     try:
         listening_leak = printed_listening_target(
             mdx_content,
             lesson_entry,
             page_jsx,
-            scored_urls=scored_urls,
+            scored_urls=scored_urls | reading.urls,
             all_tabs=(trial is not None),
             include_unlisted=(trial is not None),
             draft=draft if trial is not None else None,
