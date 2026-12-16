@@ -34,6 +34,16 @@ export interface ClipPlayerProps {
    */
   text?: string;
   /**
+   * @schemaDescription Optional read-only reference excerpt (for example, the base clip text shown under a slow-version label).
+   * @ukrainianText true
+   */
+  referenceText?: string;
+  /**
+   * @schemaDescription Optional label introducing referenceText (for example, Reference text from 16-A).
+   * @ukrainianText false
+   */
+  referenceLabel?: string;
+  /**
    * @schemaDescription Optional short clip identifier shown on review cards (for example, 15-A).
    * @ukrainianText false
    */
@@ -215,6 +225,8 @@ export default function ClipPlayer({
   audioStart,
   audioEnd,
   text,
+  referenceText,
+  referenceLabel,
   clipId,
   lesson,
   sourceProgramme,
@@ -348,6 +360,22 @@ export default function ClipPlayer({
               {text}
             </div>
           )}
+          {referenceText && (
+            <div className={directStyles.clipReference}>
+              {referenceLabel && (
+                <span className={directStyles.clipReferenceLabel}>
+                  {referenceLabel}
+                  {': '}
+                </span>
+              )}
+              <span
+                className={directStyles.clipReferenceText}
+                lang={/[\u0400-\u04FF]/.test(referenceText) ? 'uk' : undefined}
+              >
+                {referenceText}
+              </span>
+            </div>
+          )}
           <ClipCredit
             programme={sourceProgramme}
             episode={sourceEpisode}
@@ -396,6 +424,14 @@ export function ClipPreviewList({
 }) {
   const copy = isUkrainian ? COPY.uk : COPY.en;
 
+  const baseClipByKey = useMemo(() => {
+    const map = new Map<string, PreviewClipRecord>();
+    for (const clip of clips) {
+      map.set(`${clip.lesson}:${clip.clip}`, clip);
+    }
+    return map;
+  }, [clips]);
+
   const groupedByLesson = useMemo(() => {
     const map = new Map<number, PreviewClipRecord[]>();
     for (const clip of clips) {
@@ -439,24 +475,39 @@ export function ClipPreviewList({
             </span>
           </div>
           <ol className={directStyles.clipList}>
-            {items.map((item) => (
-              <li key={item.clip} className={directStyles.clipListItem}>
-                <ClipPlayer
-                  audioUrl={item.url}
-                  audioStart={item.start}
-                  audioEnd={item.end}
-                  text={item.line}
-                  clipId={item.clip}
-                  lesson={item.lesson}
-                  sourceProgramme={item.programme ?? deriveProgrammeName(item.episode)}
-                  sourceEpisode={item.episode}
-                  sourceUrl={item.url}
-                  variant="card"
-                  showRange
-                  isUkrainian={isUkrainian}
-                />
-              </li>
-            ))}
+            {items.map((item) => {
+              const slowSuffix = ' slow';
+              const baseClipId = item.clip.endsWith(slowSuffix)
+                ? item.clip.slice(0, -slowSuffix.length)
+                : null;
+              const baseClip = baseClipId
+                ? baseClipByKey.get(`${item.lesson}:${baseClipId}`)
+                : undefined;
+              return (
+                <li key={item.clip} className={directStyles.clipListItem}>
+                  <ClipPlayer
+                    audioUrl={item.url}
+                    audioStart={item.start}
+                    audioEnd={item.end}
+                    text={item.line}
+                    referenceText={baseClip?.line}
+                    referenceLabel={
+                      baseClip
+                        ? `Reference text from ${baseClip.clip} (unconfirmed)`
+                        : undefined
+                    }
+                    clipId={item.clip}
+                    lesson={item.lesson}
+                    sourceProgramme={item.programme ?? deriveProgrammeName(item.episode)}
+                    sourceEpisode={item.episode}
+                    sourceUrl={item.url}
+                    variant="card"
+                    showRange
+                    isUkrainian={isUkrainian}
+                  />
+                </li>
+              );
+            })}
           </ol>
         </section>
       ))}

@@ -889,6 +889,24 @@
   overflow-wrap: break-word;
 }
 
+.clipReference {
+  margin-top: 0.35rem;
+  padding-left: 0.65rem;
+  border-left: 2px solid var(--lu-border, var(--ifm-color-emphasis-300));
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--lu-text-muted, var(--ifm-color-emphasis-700));
+  overflow-wrap: break-word;
+}
+
+.clipReferenceLabel {
+  font-weight: 600;
+}
+
+.clipReferenceText {
+  color: var(--lu-text, var(--ifm-heading-color));
+}
+
 .clipCredit {
   margin-top: 0.35rem;
   font-size: 0.8rem;

@@ -283,6 +283,24 @@ describe('A1 clips preview data and page hygiene (AC-05)', () => {
     expect(screen.getByRole('heading', { name: 'Lesson 22' })).toBeInTheDocument();
   });
 
+  test('defect class: clip_preview_slow_version_missing_base_reference_text keeps slow labels verbatim and shows base clip reference text (AC-05)', () => {
+    const clips = previewClips as PreviewClipRecord[];
+    const { container } = render(<ClipPreviewList clips={clips} />);
+
+    for (const [slowId, baseId] of [
+      ['16-A slow', '16-A'],
+      ['17-A slow', '17-A'],
+    ] as const) {
+      const slowCard = container.querySelector(`[data-clip-id="${slowId}"]`);
+      const baseRecord = clips.find((c) => c.clip === baseId)!;
+      const slowRecord = clips.find((c) => c.clip === slowId)!;
+      expect(slowCard, slowId).not.toBeNull();
+      expect(slowCard!.textContent).toContain(slowRecord.line);
+      expect(slowCard!.textContent).toContain(`Reference text from ${baseId} (unconfirmed):`);
+      expect(slowCard!.textContent).toContain(baseRecord.line);
+    }
+  });
+
   test('defect class: clip_preview_unlisted_and_noindex_drift keeps preview page noindex, unlinked, and honest', () => {
     const previewPageSource = readFileSync(
       resolve(__dirname, '../../src/pages/preview/a1-clips.astro'),
