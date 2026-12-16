@@ -853,11 +853,6 @@ def _article_identity(html: str) -> dict[str, Any]:
     soup = BeautifulSoup(html, "html.parser")
     article = soup.find(id="ContentPlaceHolder1_article")
     if article is None:
-        body = soup.body if soup.body is not None else soup
-        for tag in body.find_all(["style", "script", "noscript"]):
-            tag.decompose()
-        visible_text = body.get_text(" ", strip=True)
-        is_empty_visible = not bool(visible_text)
         return {
             "canonical_headword": "",
             "grammatical_label": "",
@@ -867,7 +862,7 @@ def _article_identity(html: str) -> dict[str, Any]:
             "has_article": False,
             "content_sha256": hashlib.sha256(html.encode("utf-8")).hexdigest(),
             "printed_homonym_number": None,
-            "is_empty_visible_article": is_empty_visible,
+            "is_empty_visible_article": False,
         }
     word_node = article.select_one(".word_style")
     gram_node = article.select_one(".gram_style")

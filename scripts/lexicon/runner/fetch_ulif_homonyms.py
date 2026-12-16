@@ -1799,7 +1799,7 @@ def _parse_cached_entry(
 def _parsed_entry_status(parsed: Mapping[str, Any]) -> str:
     if parsed["canonical_headword"]:
         return "ok"
-    if parsed.get("has_article") and parsed.get("is_empty_visible_article"):
+    if parsed.get("is_empty_visible_article"):
         return "site_has_no_table"
     return "parse_error"
 

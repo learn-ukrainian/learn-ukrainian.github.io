@@ -41,6 +41,16 @@ def _fixture(name: str) -> str:
     return (FIXTURES / name).read_text(encoding="utf-8")
 
 
+@pytest.fixture
+def sources_server(monkeypatch):
+    spec = importlib.util.spec_from_file_location("sources_server_dictua_test", ROOT / ".mcp/servers/sources/server.py")
+    assert spec and spec.loader
+    server = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, spec.name, server)
+    spec.loader.exec_module(server)
+    return server
+
+
 @pytest.mark.parametrize("name", ["privit-paradigm.html", "hovoryty-paradigm.html"])
 def test_parses_noun_and_verb_paradigms(name: str):
     paradigm = ulif_parse.parse_ulif_paradigm(_fixture(name))
@@ -235,9 +245,7 @@ def test_relation_term_explicit_br_is_a_boundary_but_inline_tags_are_not():
         assert [term["raw_html"] for term in terms] == expected_raw
 
 
-def test_explicit_br_stale_cache_and_actual_mcp_views_are_corrected_without_io(
-    tmp_path, monkeypatch
-):
+def test_explicit_br_stale_cache_and_actual_mcp_views_are_corrected_without_io(tmp_path, monkeypatch, sources_server):
     scripts_sources_db = importlib.import_module("scripts.wiki.sources_db")
     sources = {
         "synonyms": '<div class="p_cl"><p><b><a>ні</a><br/><a>так</a></b></p></div>',
@@ -342,30 +350,23 @@ def test_explicit_br_stale_cache_and_actual_mcp_views_are_corrected_without_io(
             result = reader.query_ulif_local("boundary", [kind])
             assert [term["text"] for term in terms_in(result["sections"][kind], kind)] == expected[kind]
 
-    server_spec = importlib.util.spec_from_file_location(
-        "sources_server_br_boundary_test", ROOT / ".mcp/servers/sources/server.py"
+    query = json.loads(
+        asyncio.run(sources_server.handle_query_ulif({"word": "boundary", "sections": list(sources)}))[0].text
     )
-    assert server_spec and server_spec.loader
-    server = importlib.util.module_from_spec(server_spec)
-    sys.modules[server_spec.name] = server
-    server_spec.loader.exec_module(server)
-    query = json.loads(asyncio.run(server.handle_query_ulif(
-        {"word": "boundary", "sections": list(sources)}
-    ))[0].text)
     for kind in sources:
         query_terms = terms_in(query["sections"][kind], kind)
         assert [term["text"] for term in query_terms] == expected[kind]
         assert [term["raw_html"] for term in query_terms] == expected_raw[kind]
-        relation = json.loads(asyncio.run(getattr(server, f"handle_query_ulif_{kind}")(
-            {"word": "boundary"}
-        ))[0].text)
+        relation = json.loads(
+            asyncio.run(getattr(sources_server, f"handle_query_ulif_{kind}")({"word": "boundary"}))[0].text
+        )
         assert [term["text"] for term in terms_in(relation["sections"][kind], kind)] == expected[kind]
-    full = json.loads(asyncio.run(server.handle_query_ulif_records(
-        {"words": ["boundary"], "detail": "full"}
-    ))[0].text)
-    compact = json.loads(asyncio.run(server.handle_query_ulif_records(
-        {"words": ["boundary"], "detail": "compact"}
-    ))[0].text)
+    full = json.loads(
+        asyncio.run(sources_server.handle_query_ulif_records({"words": ["boundary"], "detail": "full"}))[0].text
+    )
+    compact = json.loads(
+        asyncio.run(sources_server.handle_query_ulif_records({"words": ["boundary"], "detail": "compact"}))[0].text
+    )
     for kind in sources:
         full_terms = terms_in(full["records"][0]["entries"][0]["sections"][kind], kind)
         compact_terms = terms_in(compact["records"][0]["entries"][0]["sections"][kind], kind)
@@ -464,14 +465,28 @@ def test_cached_entry_reader_keeps_empty_single_homonym_and_ambiguous_states(tmp
 
 
 @pytest.mark.parametrize(
-    ("stored_status", "checked", "answer"),
+    ("stored_status", "checked", "answer", "text_fragments"),
     [
-        pytest.param("not_found", 0, "not_found", id="absent-from-register"),
-        pytest.param("site_has_no_table", 1, "site_has_no_table", id="confirmed-empty-article"),
-        pytest.param("parse_error", 0, "not_read", id="unchecked-archive-page"),
+        pytest.param("not_found", 0, "not_found", ("Authoritative miss",), id="absent-from-register"),
+        pytest.param(
+            "site_has_no_table",
+            1,
+            "site_has_no_table",
+            ("dictionary site", "no paradigm table"),
+            id="confirmed-empty-article",
+        ),
+        pytest.param(
+            "parse_error",
+            0,
+            "not_read",
+            ("stored ULIF page", "not read", "Nothing is known"),
+            id="unchecked-archive-page",
+        ),
     ],
 )
-def test_local_lookup_distinguishes_absence_empty_article_and_unread_page(tmp_path, stored_status, checked, answer):
+def test_local_lookup_distinguishes_absence_empty_article_and_unread_page(
+    tmp_path, monkeypatch, sources_server, stored_status, checked, answer, text_fragments
+):
     db_path = tmp_path / "dispositions.db"
     sources_db.store_ulif_dictua_entry(
         word="хто",
@@ -494,6 +509,12 @@ def test_local_lookup_distinguishes_absence_empty_article_and_unread_page(tmp_pa
     assert result["status"] == answer
     assert result["sections"] == {}
     assert result.get("authoritative", False) is (answer == "not_found")
+    monkeypatch.setattr(sources_db, "SOURCES_DB_PATH", db_path)
+    text = asyncio.run(sources_server.handle_query_ulif({"word": "хто"}))[0].text
+    assert all(fragment in text for fragment in text_fragments)
+    if answer == "not_read":
+        assert "headword" not in text
+        assert "paradigm table" not in text
 
 
 def test_cached_materializer_preserves_non_dict_payload_view(tmp_path):
@@ -1622,7 +1643,7 @@ def test_captured_unstressed_gender_rows_preserve_all_source_forms():
 
 
 def test_article_identity_without_article_container():
-    """R2-N3: absent article container classifies actual visible body after excluding scripts/styles."""
+    """Without an article container, page body contents cannot establish an empty article."""
     nonempty_html = '<html><body><div id="other"><span class="word_style">Синтети́чне</span> нерозпізнаний вміст</div></body></html>'
     res_nonempty = ulif_parse.parse_ulif_entry(nonempty_html, homonym_index=1)
     assert res_nonempty["is_empty_visible_article"] is False
@@ -1630,4 +1651,4 @@ def test_article_identity_without_article_container():
 
     empty_html = '<html><head><style>.foo { color: red; }</style></head><body><script>var x = 1;</script></body></html>'
     res_empty = ulif_parse.parse_ulif_entry(empty_html, homonym_index=1)
-    assert res_empty["is_empty_visible_article"] is True
+    assert res_empty["is_empty_visible_article"] is False
