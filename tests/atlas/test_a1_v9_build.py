@@ -2068,11 +2068,16 @@ def test_f4_reason_text_maps_every_emitted_admit_and_decision_code_to_ukrainian(
         "example_card_not_ready",
         "example_unavailable",
         "held:aspect_pair_unreviewed",
+        "held:dictionary_definition_damaged",
+        "held:dictionary_head_stress_mismatch",
         "held:redirect_chain",
+        "held:redirect_dictionary_definition_damaged",
         "held:redirect_dictionary_entry_missing",
+        "held:redirect_dictionary_head_stress_mismatch",
         "held:redirect_dictionary_homonym_unbound",
         "held:redirect_dictionary_partition_unresolved",
         "held:redirect_dictionary_pos_mismatch",
+        "held:redirect_plural_headword_definition",
         "sense_not_chosen",
         "sense_reference_missing",
         "refusal:synthetic_refusal",
@@ -2082,11 +2087,18 @@ def test_f4_reason_text_maps_every_emitted_admit_and_decision_code_to_ukrainian(
         *(c if c.startswith("example_") else f"example_{c}" for c in admit_codes),
         *decision_and_build_codes,
     ]
+    unknown_fallback = preview.reason_text("brand_new_unmapped_reason")
     for code in all_codes:
         text = preview.reason_text(code)
         assert text != code, f"Code fell through unmapped: {code}"
+        assert text != unknown_fallback, f"Code fell back to generic text: {code}"
         assert code.split(":")[0] not in text, f"Raw code leaked: {code} -> {text}"
         assert any("а" <= ch.lower() <= "я" or ch.lower() in "іїєґ" for ch in text), (code, text)
+
+    # Every merged compiler/paradigm cell reason and noninfl POS label has explicit Ukrainian text.
+    for cell_code in ("dictionary_stress_conflict", "cross_lemma_ulif_form"):
+        assert cell_code in preview.CELL_REASONS and _is_ukrainian_text(preview.CELL_REASONS[cell_code])
+    assert "noninfl" in preview.POS_LABELS_UK and _is_ukrainian_text(preview.POS_LABELS_UK["noninfl"])
 
     # Even an unknown future code falls back to plain Ukrainian, never the raw English code.
     unknown_text = preview.reason_text("brand_new_unmapped_reason")

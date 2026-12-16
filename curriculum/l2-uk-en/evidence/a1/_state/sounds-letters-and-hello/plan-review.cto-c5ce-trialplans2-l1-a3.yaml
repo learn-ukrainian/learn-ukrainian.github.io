@@ -1,0 +1,168 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: rev-13982-l1-r1
+  attempt_id: cto-c5ce-trialplans2-l1-a3
+  manifest_sha256: 55eebecd659b54fd9896337147e7161daf684371345b922e9942eaec881a5f37
+  previous_attempt_id: null
+reviewer:
+  resolved_model: gpt-6
+  harness: codex
+  family: openai
+  prompt_sha256: "a3fbcaa252b4ab6440d1f59461d3c61659ca9ab34781c02e25ebfcb37511242b"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-03
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-02
+  activities:
+  - F-01
+  evidence_fit:
+  - F-04
+  - F-05
+  - F-06
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose:
+  - F-07
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: receives only the fresh cue
+  - lesson: 1
+    step: s2
+    quote: asking back on the check-in, and exchanging names
+  dimension: recap
+  severity: MAJOR
+  claim: The five-action score has no partner-turn sequence that makes the initial
+    check-in and the return question separately observable. ULP 1-01, search_text
+    chunk ulp-1-00-lesson-notes_l0001_w002, models an initiating question, an answer
+    and a reciprocal question. If the partner initiates the plan task, the learner's
+    return question could be credited twice. If the learner initiates, the task could
+    require them to repeat an answered question. Specify partner cues and scoring
+    so the evaluator can distinguish all five actions on the same first attempt.
+  evidence:
+    receipt: rr-ec926ca11d8f9f94f92d
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    field: rationale
+    quote: Only use_alone words
+  - lesson: 1
+    step: s2
+    quote: greeting (Привіт informal / Добрий день formal)
+  dimension: learner_fit
+  severity: MAJOR
+  claim: The formal cue makes the recognition-tier greeting in W-075 and W-076 mandatory
+    with the model hidden. Each accepted check-in reply also contains a recognition-tier
+    word. search_text attests the greeting as an etiquette formula at 8-klas-ukrmova-avramenko-2025_s0104.
+    Specify which rehearsed whole phrases the unaided pilot scores in each register
+    and how that result relates to the locked word tiers. Keep model-supported retries
+    separately recorded.
+  expected: 'Вітання: Привіт! Доброго ранку! Вітаннячко! Добрий день!'
+  evidence:
+    receipt: rr-41ad754bf550d4e7acd0
+- id: F-03
+  status: active
+  locations:
+  - field: overview_en
+    quote: Hear and match all 33 Ukrainian letters
+  - lesson: 1
+    step: s1
+    quote: ь has no recording and no sound of its own
+  dimension: plan_defect
+  severity: MAJOR
+  claim: The overview promises supported audio matching throughout the alphabet pass.
+    The teaching step specifies visual support only for the soft sign. Pravopys 2019
+    § 26, via query_pravopys, explains that ь marks consonant softness. Pair the printed
+    example день with its audible occurrence in the existing V-102 greeting so the
+    learner can hear the marked consonant while seeing the letter.
+  expected: Буквою ь позначаємо на письмі м’якість
+  evidence:
+    receipt: rr-bdba090bbf0082f4f119
+- id: F-04
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: keeping its unresolved third line out of authoritative print
+  - lesson: 1
+    step: s1
+    quote: confirm exact start and end timestamps
+  dimension: evidence_gap
+  severity: MINOR
+  claim: search_text attests the check-in context in ULP 1-03, chunk ulp-1-00-lesson-notes_l0003_w002,
+    and search_resources identifies the episode as catalogue record 342. The searches
+    leave V-117's disputed return turn and V-118's exact boundaries unverified. The
+    pack builder still owes a listener receipt that settles the audio-to-print model
+    for the opening exchange.
+  expected: ULP 1-03 How to Introduce Yourself in Ukrainian
+  unsupported_by_source:
+    searches:
+    - receipt: rr-413c91b5332094d71e0a
+      outcome: hits_but_no_support
+    - receipt: rr-54ba98a229b0f017c301
+      outcome: hits_but_no_support
+- id: F-05
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: on unseen syllables and short words
+  dimension: evidence_gap
+  severity: MINOR
+  claim: V-133 to V-136 provide feedback audio for words listed in the teaching step.
+    The pack leaves matching answer audio for the unseen recap items unbound. search_resources
+    returned no A1 syllable resources, and search_text at 1-klas-bukvar-zaharijchuk-2025-1_s0054
+    supports blending from print. The pack builder still owes matching feedback audio
+    for the selected trial cues.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-09deaddfab81ebff565b
+      outcome: no_hits
+    - receipt: rr-0fc40bed3308c91f8666
+      outcome: hits_but_no_support
+- id: F-06
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: a real choice of taught check-in replies
+  dimension: evidence_use
+  severity: MINOR
+  claim: X-101 labels choosing a check-in response as part of its model. search_text
+    at 8-klas-ukrmova-avramenko-2025_s0104 shows an exercise identifying greetings,
+    thanks and farewells. Narrow the stated precedent for X-101 and use the pack's
+    ULP check-in models for reply choice.
+  expected: Визначте етикетні формули ділового спілкування (усно).
+  evidence:
+    receipt: rr-41ad754bf550d4e7acd0
+- id: F-07
+  status: active
+  locations:
+  - lesson: 1
+    field: rationale
+    quote: the validator's advisory core_cefr_above_module note is a word-store lookup
+      artifact
+  dimension: no_filler_prose
+  severity: MINOR
+  claim: The rationale spends a sentence on builder functions and validator behavior.
+    query_cefr_level confirms the instructional point in PULS row 26. The interrogative
+    adverb is A1. Keep that sense distinction and how the phrase is practised with
+    a model in the rationale. Move the implementation diagnosis to evidence metadata.
+  expected: як (A1, прислівник)
+  evidence:
+    receipt: rr-9506593d1a1b0dcbf016

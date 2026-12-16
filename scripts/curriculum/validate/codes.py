@@ -250,6 +250,9 @@ RECAP_TASK_QUOTED_UKRAINIAN = "recap_task_quoted_ukrainian"
 RECAP_TASK_INVENTORY = "recap_task_inventory"
 RECAP_TASK_ORDER = "recap_task_order"
 RECAP_TASK_PRINT = "recap_task_print"
+A1_TRIAL_RECAP_CONTEXT_EN = "a1_trial_recap_context_en"
+A1_TRIAL_RECAP_INSTRUCTION_EN = "a1_trial_recap_instruction_en"
+A1_TRIAL_RECAP_SUCCESS_CRITERIA_EN = "a1_trial_recap_success_criteria_en"
 ORIENTATION_CORE_WORDS = "orientation_core_words"
 
 DESCRIPTIONS = {
@@ -259,6 +262,9 @@ DESCRIPTIONS = {
     RECAP_TASK_INVENTORY: "recap uses unknown or unavailable inventory",
     RECAP_TASK_ORDER: "recap task is duplicated or placed outside its closing step",
     RECAP_TASK_PRINT: "recap print is undeclared, unprintable or undecodable",
+    A1_TRIAL_RECAP_CONTEXT_EN: "trial recap context prints Cyrillic or internal notation",
+    A1_TRIAL_RECAP_INSTRUCTION_EN: "trial recap instruction prints Cyrillic or internal notation",
+    A1_TRIAL_RECAP_SUCCESS_CRITERIA_EN: "trial recap success criteria print Cyrillic or internal notation",
     ORIENTATION_CORE_WORDS: "about lesson at an orientation position introduces core vocabulary",
     A1_REFERENCE_WORD_MISSING: "C29 (#9582): A1 introduced vocabulary missing from the reference; advisory until #9541 PR2",
     A1_REFERENCE_EXCEPTION_INVALID: "C29 (#9582): invalid typed reference exception; never exempts other gates",

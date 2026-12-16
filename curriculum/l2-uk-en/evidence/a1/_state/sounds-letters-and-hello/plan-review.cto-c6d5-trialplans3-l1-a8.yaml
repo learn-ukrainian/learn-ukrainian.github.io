@@ -1,0 +1,188 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: rev-13982-l1-r1
+  attempt_id: cto-c6d5-trialplans3-l1-a8
+  manifest_sha256: 116c66a87c2a063c4cd9c318bcd75fd880c3bc29609af32daef18cfc972b0db6
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "e90bb3a48d6c5ccadbe427441695fb32f44bb8f8db77a77f5eb7e0e526721471"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-02
+  sizing: clean
+  inventory:
+  - F-03
+  activities:
+  - F-01
+  evidence_fit:
+  - F-04
+  standard_and_ulp:
+  - F-05
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark:
+  - F-06
+  no_filler_prose:
+  - F-07
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: 'learner greets (action 1: Привіт)'
+  - lesson: 1
+    step: s2
+    quote: remind the learner that н softens before і
+  - lesson: 1
+    step: s2
+    quote: Completes all five informal spoken actions once each on the first attempt
+      with models hidden
+  dimension: plan_defect
+  severity: MAJOR
+  claim: 'The closing task exposes its own answers. context_en and success_criteria_en
+    are learner-page fields: scripts/build/fresh/assemble.py:1407-1412 prints both
+    verbatim in the lesson tab. They contain the full evaluator script: the expected
+    phrase for every action (the same phrases ULP teaches, search_text ulp-1-00-lesson-notes),
+    the three possible partner names, and the pronunciation hints for the held-out
+    reading items. A learner therefore reads the models before the first attempt,
+    although the task requires models, notes and hints to be hidden. The five-action
+    and blending results would not be evidence of unaided performance. Fix: reduce
+    context_en to the situation and cue, state the criteria as observable actions
+    without the Ukrainian answers, and move the partner script, name list and feedback
+    cues to evaluator material that is not rendered.'
+  evidence:
+    receipt: rr-90a92b34310f112275db
+  could_be_a_gate: yes — flag a recap task whose rendered context or criteria quote
+    the expected responses or hints for learner_reads items
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: Focus active spoken rehearsal on the informal peer set plus the register-neutral
+      phrases needed for the closing check
+  dimension: job
+  severity: MINOR
+  claim: 'The only complete exchange the plan requires is the formal ULP 1-03 dialogue,
+    while the scored check is a complete informal exchange. The informal lines appear
+    only as separate phrases in a register note, so the learner may first assemble
+    greeting, check-in, return question and name exchange in the informal register
+    during the scored attempt. ULP ties the two registers to different situations
+    (search_text, ulp-1-00-lesson-notes_l0003_w002). Fix: require one supported run
+    of a complete informal exchange before the check, built from the recorded phrases,
+    marked as written by us, and with a different cue.'
+  evidence:
+    receipt: rr-90a92b34310f112275db
+  expected: whereas ти, in the informal one, is used when you
+  could_be_a_gate: 'no'
+- id: F-03
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: with zero audio, stress marks, translations, or hints before the first
+      try
+  dimension: engine_or_gate
+  severity: MINOR
+  claim: 'The held-out words ніс, море and місто are also in the lesson''s incidental
+    vocabulary. The vocabulary tab is generated from that inventory with a stressed
+    headword and an English gloss for every incidental word (scripts/build/fresh/assemble.py,
+    build_slovnyk_entries), so it shows, for example, the stressed form confirmed
+    by verify_stress for місто before the first try. The writer cannot prevent this.
+    Fix: state that vocabulary and resource entries for held-out items stay hidden
+    until the first attempt is recorded, and have the engine enforce it.'
+  evidence:
+    receipt: rr-0cdfb6a745be7c2f826c
+  could_be_a_gate: yes — fail when a word in learner_reads is printed in a vocabulary
+    or resource entry that is visible before the first attempt
+- id: F-04
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: take hard [л] from syllable -лу- of V-160 (яблуко)
+  dimension: fact
+  severity: MINOR
+  claim: 'The plan calls -лу- a syllable of яблуко. The university phonetics source
+    keeps the same consonant group б+л together at the start of the next syllable,
+    as in лю-блю (search_text, uni-ukrmova-phonetics-komarova-2015_s0062), so by that
+    pattern the spoken syllable is блу. This wording could reach a lesson that teaches
+    how sounds join into syllables. The recording still supplies a hard [л]. Fix:
+    call it the hard [л] heard before у in яблуко, not the syllable -лу-, here and
+    in the V-160 use line.'
+  evidence:
+    receipt: rr-90b9ac0d90068ca507e3
+  expected: лю-блю, во-ско-вий
+  could_be_a_gate: 'no'
+- id: F-05
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: S-101
+  - lesson: 1
+    step: s1
+    quote: S-102
+  dimension: evidence_use
+  severity: MINOR
+  claim: 'S-101 (stress) and S-102 (intonation) are cited, but s1 has no teaching
+    point for either. The learner sees stress marks from screen one without being
+    told what the mark means, and nothing addresses how a question such as Як справи?
+    sounds. The textbook definition needed for a one-line explanation is available
+    (search_text, 5-klas-ukrmova-zabolotnyi-2023_s0069). Fix: add one line saying
+    the mark shows the syllable said with more force, and either add a listen-and-repeat
+    point on question intonation or drop S-102.'
+  evidence:
+    receipt: rr-45caad8a8f5bddc3ef06
+  expected: Вимову одного зі складів з більшою силою голосу
+  could_be_a_gate: 'no'
+- id: F-06
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: (informal check-in return uses «Як ти?»)
+  dimension: ulp_style_benchmark
+  severity: MINOR
+  claim: 'The plan has the lesson state that the informal check-in return is Як ти?,
+    as if it were the only form. ULP 1-01 teaches the informal counterpart of А у
+    вас? as the return for Як справи?, and А ти як? as the return for Як ти? (search_text,
+    ulp-1-00-lesson-notes_l0001_w003). Lesson 3 of plans/a1-plan-v4.md also uses А
+    в тебе?. Як ти? can remain the rehearsed phrase because it has a recording. Fix:
+    word the line as one way to ask back, so Lesson 3 does not contradict it, and
+    accept the ULP returns if a learner produces them.'
+  evidence:
+    receipt: rr-90a92b34310f112275db
+  expected: And that is how we ask back for Як ти?
+  could_be_a_gate: 'no'
+- id: F-07
+  status: active
+  locations:
+  - field: objectives
+    quote: each word's tier states what later lessons may assume
+  - lesson: 1
+    step: s2
+    quote: word tiers govern later progression
+  dimension: no_filler_prose
+  severity: MINOR
+  claim: 'An objective and a success criterion describe course bookkeeping (word tiers,
+    use_alone, use_with_model until Lesson 3) instead of something the learner does.
+    The criterion is printed on the lesson page, where these labels mean nothing to
+    a beginner. The words themselves are ordinary beginner items, for example добре
+    is A1 (query_cefr_level). Fix: keep tier rules in the inventory and rationale,
+    and limit objectives and criteria to observable actions.'
+  evidence:
+    receipt: rr-9cfc0f910c13309898ef
+  could_be_a_gate: yes — reject tier identifiers such as use_alone and use_with_model
+    in objectives and rendered task fields

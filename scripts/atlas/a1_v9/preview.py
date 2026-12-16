@@ -38,6 +38,7 @@ POS_LABELS_UK = {
     "conj": "сполучник",
     "part": "частка",
     "intj": "вигук",
+    "noninfl": "незмінюване слово",
 }
 REASONS = {
     "required_form_unresolved": "обов'язкову форму не підтверджено джерелами",
@@ -56,6 +57,8 @@ REASONS = {
     "held:dictionary_entry_missing": "немає статті в дозволених словниках",
     "held:dictionary_pos_mismatch": "частина мови у словнику не збігається з частиною мови у ВЕСУМ",
     "held:dictionary_sense_unparsed": "не вдалося розібрати одне зі значень словникової статті",
+    "held:dictionary_definition_damaged": "у тлумаченні словникової статті виявлено пошкоджений текст",
+    "held:dictionary_head_stress_mismatch": "наголос заголовного слова у словнику не збігається з наголосом прив'язаної статті",
     "optional_stress_unresolved": "наголос необов'язкової форми не підтверджено",
     "sense_not_chosen": "не вибрано значення для уроку",
     "sense_reference_missing": "словникове значення посилається на інше слово, але його статті не знайдено",
@@ -136,6 +139,9 @@ REASONS = {
     "held:redirect_dictionary_homonym_unbound": "словникова стаття посилається на омонім без прив'язки",
     "held:redirect_dictionary_pos_mismatch": "частина мови статті, на яку веде посилання, не збігається із частиною мови цього слова",
     "held:redirect_dictionary_partition_unresolved": "не вдалося визначити омонім у статті, на яку веде посилання",
+    "held:redirect_dictionary_definition_damaged": "у тлумаченні статті, на яку веде посилання, виявлено пошкоджений текст",
+    "held:redirect_dictionary_head_stress_mismatch": "наголос заголовного слова у статті, на яку веде посилання, не збігається з очікуваним",
+    "held:redirect_plural_headword_definition": "словникова стаття веде на статтю про множину без підтвердженої форми однини",
     "held:redirect_chain": "словникове посилання веде на інше посилання без тлумачення",
 }
 WITHHELD_LABELS = {
@@ -199,6 +205,8 @@ CELL_REASONS = {
     "no_dictionary_reading": "немає запису з наголосом у словнику",
     "homonym_ulif_entry_missing": "у словнику УМІФ немає статті для цього омоніма",
     "same_label_homonyms": "кілька омонімів в УМІФ з однаковою позначкою",
+    "dictionary_stress_conflict": "словники подають різні наголоси для цієї форми",
+    "cross_lemma_ulif_form": "УМІФ подає форму іншого дієслова",
 }
 SOURCE_NAMES = {
     "sum20_articles": "СУМ-20",
@@ -458,7 +466,11 @@ def render_nominal(paradigm: dict[str, Any]) -> str:
     rows = [
         (label, [next((c for c in table["cells"][k] if c["label"] == label), None) for k in keys]) for label in labels
     ]
-    return _table("Відмінювання", head, rows)
+    html = _table("Відмінювання", head, rows)
+    note = paradigm.get("plural_note")
+    if isinstance(note, str) and note:
+        html += f"<p class='wc-note'>{escape(note)}</p>"
+    return html
 
 
 def governs(sense: dict[str, Any]) -> bool:

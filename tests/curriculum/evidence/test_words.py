@@ -10,7 +10,7 @@ import yaml
 from scripts.curriculum.evidence import codes, lock, registry, sources, words
 from scripts.verification import stress
 
-PENDING_FORMS = ("його", "Його", "йому", "Йому", "нього", "переді", "піді")
+PENDING_FORMS = ("йому", "Йому", "нього", "переді", "піді")
 
 
 @pytest.mark.parametrize("form", PENDING_FORMS)

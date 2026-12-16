@@ -1,0 +1,135 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: rev-13982-l12-r1
+  attempt_id: cto-c5ce-trialplans2-l12-a4
+  manifest_sha256: a0365c5a8b2f978138167e946d9a39400724b76e52a40344059142def59facd0
+  previous_attempt_id: null
+reviewer:
+  resolved_model: gpt-6.2-sol
+  harness: codex
+  family: openai
+  prompt_sha256: "84787e5cb74e76e167c28452220589f97046f0adc5ac1d21e22bfa242d42f886"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit:
+  - F-01
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only:
+  - F-02
+  - F-03
+  activities_practise_language: clean
+  ulp_style_benchmark:
+  - F-04
+  no_filler_prose:
+  - F-05
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: stress from the author's ULP 1-07 notes (T-304)
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: first-syllable stress on «Катя»
+  dimension: evidence_use
+  severity: MAJOR
+  claim: The required stressed transcript names T-304 as the episode notes. The pack
+    identifies T-304 as Litvinova's possessive table, 6-klas-ukrmova-litvinova-2023_s0264.
+    Sources search_text locates the speaker's first-syllable stress in ulp-1-00-lesson-notes_l0007_w002,
+    while verify_stress for the nominative name agrees with W-343's last-syllable
+    trie fallback. Bind the transcript to the actual episode-notes chunks and carry
+    the speaker-specific stress into annotation so the printed name agrees with the
+    V-301 transcription.
+  expected: Ка́тя
+  source_conflict:
+    a:
+      receipt: rr-8a3eddc3c6821d7666c5
+    b:
+      receipt: rr-29602010c9ee0371ff5a
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: reserve held-out standalone single-word clips (V-309, V-311 to V-317) for
+      fresh scored listening checks
+  - lesson: 1
+    field: videos.12.use
+    quote: recording of «брат»
+  dimension: activities_taught_only
+  severity: MAJOR
+  claim: The plan teaches the written pair мій брат, but the specified rehearsal audio
+    uses the plural. Sources search_text at ulp-1-00-lesson-notes_l0007_w002 distinguishes
+    the written singular model from the dialogue line with брати. No bound rehearsal
+    clip models the singular before V-313 tests it. If the pack supplies only this
+    singular recording, use it for rehearsal and keep it out of the first-attempt
+    listening score.
+  expected: Мій брат (masculine)
+  evidence:
+    receipt: rr-8a3eddc3c6821d7666c5
+- id: F-03
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: Allow adults who need чоловік, дружина, син, or донька / дочка
+  - lesson: 1
+    step: s2
+    field: task.context_en
+    quote: from the modelled recognise list may use them
+  dimension: activities_taught_only
+  severity: MINOR
+  claim: The personal exchange permits adults to use an optional family label. Step
+    s1 specifies isolated recordings for these labels, while the lesson teaches possessives
+    as whole pairs. Sources search_text at owned-oho-a1-workbook_f1_p0067_c0001 shows
+    a complete reply for a son. When a learner chooses an optional label, model the
+    corresponding full reply before the recap and record any phrase help.
+  expected: Так, це мій син.
+  evidence:
+    receipt: rr-0ffb3dedf2ddc7881230
+- id: F-04
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: English glosses beside new items
+  dimension: ulp_style_benchmark
+  severity: MINOR
+  claim: The opening instruction places English glosses beside new items without specifying
+    that the learner first encounters the whole Ukrainian exchange. Keep the glosses
+    close in a separate breakdown after the uninterrupted Ukrainian model, following
+    Practice 4 of the ULP presentation guide. Sources search_text at ulp-1-00-lesson-notes_l0007_w001
+    identifies the family-photo dialogue as a distinct model.
+  evidence:
+    receipt: rr-3b3bc105b92a6723406a
+- id: F-05
+  status: active
+  locations:
+  - lesson: 1
+    field: rationale
+    quote: 'A1 trial family confirmation lesson (position 12 of Plan 4.1, section
+      2) under council decision #13905'
+  dimension: no_filler_prose
+  severity: MINOR
+  claim: The opening rationale sentence gives the approval history without explaining
+    a teaching choice. Keep that history in the changelog and lead with why the photo
+    exchange supports the lesson job. Sources search_text at ulp-1-00-lesson-notes_l0007_w001
+    supplies the concrete photo context for that rationale.
+  evidence:
+    receipt: rr-3b3bc105b92a6723406a

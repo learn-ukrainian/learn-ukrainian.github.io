@@ -1,0 +1,133 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: rev-13982-l12-r1
+  attempt_id: cto-c5ce-trialplans2-l12-a3
+  manifest_sha256: 578bc5ab079c4bd0ff7f2eba58612e8afd781124f21b4c28ac3799ba419ac1cb
+  previous_attempt_id: null
+reviewer:
+  resolved_model: gpt-6
+  harness: codex
+  family: openai
+  prompt_sha256: "d6136d50c7f6a949d8e7b3ead9c6b22b7bab936da741e814701b499c67f82a94"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-03
+  activities: clean
+  evidence_fit:
+  - F-04
+  - F-05
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only:
+  - F-02
+  activities_practise_language: clean
+  ulp_style_benchmark:
+  - F-01
+  no_filler_prose: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: play the full ULP 1-07 family-photo conversation V-301
+  - lesson: 1
+    quote: Print the settled opening exchange V-308
+  dimension: ulp_style_benchmark
+  severity: MAJOR
+  claim: 'The plan gives learners a two-turn printed excerpt and a longer opening
+    recording. The Section 2 teaching loop calls for the full teaching exchange in
+    stressed print with matching audio. Resolve the listener check and specify the
+    complete matching print for V-301. For W-343, search_text locates “Ка́тя і мої́
+    брати́” in ulp-1-00-lesson-notes_l0007_w002, while verify_stress returns “Катя
+    — ok: Катя́” from a trie fallback. The discrepancy leaves the recorded name''s
+    stress open for the evidence pack listener.'
+  source_conflict:
+    a:
+      receipt: rr-7beacd346fc8e8e4f512
+    b:
+      receipt: rr-79e583354a6e6102adbd
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: the partner also asks for at least one relative's name
+  - lesson: 1
+    step: s2
+    quote: supplies a matching name line whenever a relative's name is requested in
+      the personal exchange
+  dimension: activities_taught_only
+  severity: MAJOR
+  claim: The personal exchange scores the naming frame while leaving the partner's
+    name question unspecified. The teaching step rehearses the two answers and the
+    pinned prior state supplies direct-address name questions. The third-person prompts
+    in search_text, ulp-1-00-lesson-notes_l0006_w004 and w006, include “Як його́ зва́ти?”
+    and “Як її́ зва́ти?” Each gives the learner the frame being scored. Specify the
+    partner cue and rehearse the complete personal exchange. Use the two named picture
+    cues to measure independent selection of the naming frame and record any phrase
+    help during the personal exchange with that result.
+  evidence:
+    receipt: rr-8dd0ecef08e028b98eda
+- id: F-03
+  status: active
+  locations:
+  - field: objectives
+    quote: understand family words including твій / твоя / твої
+  - lesson: 1
+    step: s1
+    quote: optional clips V-310, V-318 to V-323, V-326
+  dimension: learner_fit
+  severity: MINOR
+  claim: The masculine recognition target can be missed. The dialogue gives “А це
+    твоя́ бабу́ся?” (search_text, ulp-1-00-lesson-notes_l0007_w002), and the plan
+    requires a glossed plural example. It groups the standalone masculine recording
+    V-326 with optional adult vocabulary and keeps the full paradigm clip for reference.
+    Give every learner a glossed encounter with твій using the existing V-326 recording
+    or the T-308 form. ULP lists “твій, твоя́, твоє́, твої́” in ulp-1-00-lesson-notes_l0007_w008.
+  evidence:
+    receipt: rr-7beacd346fc8e8e4f512
+- id: F-04
+  status: active
+  locations:
+  - lesson: 1
+    quote: Recorded drill phrase «мої брати» from ULP 1-07 (266.55 to 267.85 s) for
+      hearing the plural pair.
+  dimension: evidence_gap
+  severity: MINOR
+  claim: The Resources description presents V-304 as a pronunciation example while
+    the pack flags an unresolved extra syllable. Search_text attests “мої́ брати́”
+    in the photo dialogue at ulp-1-00-lesson-notes_l0007_w002. The phrase attestation
+    and the catalogue search leave the exact drill cut unverified. The pack builder
+    needs a listener to confirm the words at the stated timestamps before this cut
+    is used as a model.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-7beacd346fc8e8e4f512
+      outcome: hits_but_no_support
+    - receipt: rr-1a8565d0aa5bb5a8b8fd
+      outcome: no_hits
+- id: F-05
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: noting that сім'я is singular so it takes моя
+  dimension: language
+  sub_dimension: agreement
+  severity: MINOR
+  claim: The pair is correct. The explanation attributes the choice of моя to singularity
+    alone. Search_text, ulp-1-00-lesson-notes_l0007_w002, contrasts “Мій брат (masculine)”
+    with “Моя́ сестра́ (feminine)”. Present моя сім'я as a whole pair and use the
+    singular cue to explain the contrast with the plural pairs. This preserves the
+    later placement of systematic agreement.
+  evidence:
+    receipt: rr-7beacd346fc8e8e4f512

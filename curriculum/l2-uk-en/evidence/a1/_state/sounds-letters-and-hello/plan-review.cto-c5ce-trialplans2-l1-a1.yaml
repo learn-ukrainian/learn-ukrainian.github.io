@@ -1,0 +1,234 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: rev-13982-l1-r1
+  attempt_id: cto-c5ce-trialplans2-l1-a1
+  manifest_sha256: ac0043b45193f7fedbeb129126742073fa8f120a54d4f2e558724edf8542d319
+  previous_attempt_id: null
+reviewer:
+  resolved_model: gpt-6.2-sol
+  harness: codex
+  family: openai
+  prompt_sha256: "c8ddd9154660ac85345150c284d83cefd70df899f263221922d71a1c04874bd4"
+checks:
+  closing_shape:
+  - F-01
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-02
+  sizing: clean
+  inventory:
+  - F-04
+  activities:
+  - F-03
+  evidence_fit:
+  - F-05
+  - F-06
+  - F-07
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark:
+  - F-08
+  no_filler_prose:
+  - F-09
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: using Привіт and Мене звати without help and check-in / return phrases
+      from the taught models
+  - lesson: 1
+    step: s2
+    quote: Completes all five spoken actions on the first attempt without hints
+  dimension: recap
+  severity: MAJOR
+  claim: The embedded spoken and reading tasks fit the short teaching lesson. The
+    spoken task gives conflicting rules for the same first attempt. Its instruction
+    names only two phrases when withholding notes, while its pass criterion requires
+    five unaided actions. Plan 4.1 Pilot item 5 requires a fresh cue and an unaided
+    first response on every action. Preserve the accepted model-supported vocabulary
+    tiers in teaching and allow natural taught variants in the exchange. State that
+    the learner gets the fresh situation and the partner's turns, with teaching models
+    withheld throughout the scored attempt. Record any supported retry separately.
+    The early name-exchange model is search_resources catalogue 342, “ULP 1-03 How
+    to Introduce Yourself in Ukrainian.”
+  evidence:
+    receipt: rr-9870797182f886bdfb51
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: into syllables (ма, мо, му)
+  - lesson: 1
+    step: s1
+    quote: кіт, ніс, сік
+  - lesson: 1
+    step: s2
+    quote: unseen syllables and short words made strictly from the twelve taught letters
+  dimension: learner_fit
+  severity: MAJOR
+  claim: The only worked syllables specified pair the same consonant with three vowels.
+    The recap admits any word built from the twelve letters, which can introduce an
+    unmodelled sound pattern. For example, the word list includes ніс and сік, where
+    і cues the preceding consonant's softness. The cited Н and С models, V-127 and
+    V-131, offer different vowel contexts. Zabolotnyi's search_text chunk 5-klas-ukrmova-zabolotnyi-2023_s0105
+    explicitly includes “буквою і” among the ways print marks softness. Require a
+    worked blend and a supported try for each pattern sampled in the recap, then score
+    fresh combinations of those patterns. Keep the wider hard and soft consonant explanation
+    in its later lesson.
+  expected: буквою і
+  evidence:
+    receipt: rr-c0403ed5d5679a6b889a
+- id: F-03
+  status: active
+  locations:
+  - lesson: 1
+    activity: a1
+    quote: Scored sound-to-letter workbook check
+  - lesson: 1
+    activity: a2
+    quote: each matched directly to its English meaning
+  - lesson: 1
+    activity: a2
+    quote: Keep Ukrainian transcripts and translations hidden until all first responses
+      are recorded
+  dimension: activity
+  severity: MAJOR
+  claim: The two workbook quizzes serve distinct recognition jobs. One matches a sound
+    to a letter and the other matches a spoken expression to its meaning. Both lock
+    scored prompts to recordings already used as teaching models. In the alphabet
+    quiz, a learner could match the familiar clip or example word without isolating
+    the target sound. Plan 4.1's first-attempt rule requires a fresh item on taught
+    material. Use familiar recordings for rehearsal and reserve transfer scoring for
+    separately verified cues. Specify whether the learner hears an isolated sound
+    or identifies a word's initial sound. Zahariichuk's search_text chunk 1-klas-bukvar-zaharijchuk-2025-1_s0012
+    models the latter with “Вимов перший звук у словах — назвах предметів.” In the
+    meaning quiz, keep the English response options visible and reveal the transcript
+    and keyed translation after the responses.
+  evidence:
+    receipt: rr-9e77a29794e10d7d2cc4
+- id: F-04
+  status: active
+  locations:
+  - lesson: 1
+    field: inventory.vocabulary.core.3.lemma
+    quote: як
+  dimension: evidence_use
+  severity: MAJOR
+  claim: W-279 uses the interrogative adverb analysis in the modelled check-in and
+    name questions. Its PULS level points to row 25, which labels the particle B1
+    and produces the plan report's above-level diagnostic. The source query returns
+    adverb row 26, “як (A1, прислівник).” Bind the level evidence to the intended
+    sense and retain the accepted model-supported tier for the whole check-in.
+  expected: як (A1, прислівник)
+  evidence:
+    receipt: rr-69303b6f1fc24cf46404
+- id: F-05
+  status: active
+  locations:
+  - lesson: 1
+    field: inventory.grammar.0.point
+    quote: greetings, check-ins and name exchanges are learned as whole spoken phrases
+  dimension: evidence_use
+  severity: MINOR
+  claim: T-106 attributes the complete first-contact sequence to a textbook passage
+    about etiquette formulas in a school-business dialogue. Search_text chunk 8-klas-ukrmova-avramenko-2025_s0104
+    gives “вітання, дяки, прощання,” supporting the greeting and farewell portion.
+    Narrow T-106's support statement and use the ULP first-contact model for the check-in
+    and name exchange.
+  expected: вітання, дяки, прощання
+  evidence:
+    receipt: rr-b9e7ba9acae909152fc2
+- id: F-06
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: the recogniser leaned to «А вас?» here
+  dimension: evidence_gap
+  severity: MINOR
+  claim: V-117 is assigned as the opening dialogue even though the plan records two
+    candidates for the audio in its return turn. Search_resources catalogue 342 identifies
+    the episode. Grounding in search_text chunk ulp-1-00-lesson-notes_l0003_w002 establishes
+    the printed script only. The words heard at the pinned time remain unresolved.
+    The pack builder needs to settle the exact audio-to-print match for V-117 before
+    the writer uses it as a transcribed model.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-9870797182f886bdfb51
+      outcome: hits_but_no_support
+    - receipt: rr-6fb6191e0131344e676b
+      outcome: hits_but_no_support
+- id: F-07
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: Present a supported pass over all 33 letters with a familiar example and
+      sound
+  dimension: evidence_gap
+  severity: MINOR
+  claim: The plan promises a sound and an accessible example for every letter in the
+    supported pass. Its named alphabet clips cover the twelve blending letters. Search_resources
+    catalogue 517, “Alphabet — Ukrainian Phrasebook for Helping Refugees,” identifies
+    the public publisher resource. The other 21 letter-to-recording and example pairings
+    remain unverified in the pinned pack. The pack builder owns those pairings and
+    their familiar-example support for the modeled pass. Keep the unaided print scope
+    at twelve.
+  evidence:
+    receipt: rr-eeb2f4bc52e511ad1785
+- id: F-08
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: English glosses beside each line
+  - lesson: 1
+    field: dialogue.register
+    quote: formal
+  - lesson: 1
+    field: dialogue.target_grammar
+    quote: with Привіт and Мене звати for independent use
+  dimension: ulp_style_benchmark
+  severity: MAJOR
+  claim: The audible first meeting and nearby English give the beginner a useful start.
+    The teaching brief then moves to the alphabet without securing the conversation
+    work that Plan 4.1 Lesson 1 calls for. Require replay, a brief breakdown of what
+    each turn does, a choice of taught check-in replies, and a chance to answer, ask
+    back and give one's own name before the closing task. The formal scene and the
+    independent greeting need a clear cue about who is speaking to whom. Search_resources
+    distinguishes the contexts in catalogue 206, “ULP 1-01 Informal Greetings in Ukrainian,”
+    and 317, “ULP 1-02 Formal Greetings and Saying Goodbye in Ukrainian + Pronouns.”
+    The writer retains control of the step sequence.
+  evidence:
+    receipt: rr-956d5fa8a38ad922f22f
+- id: F-09
+  status: active
+  locations:
+  - field: overview_en
+    quote: Start Ukrainian from zero
+  - lesson: 1
+    step: s1
+    quote: Trial contract envelope
+  - lesson: 1
+    activity: a1
+    quote: the writer may add or reorder practice activities under Change 3
+  dimension: no_filler_prose
+  severity: MAJOR
+  claim: 'The overview opens with course positioning and names the speaking jobs without
+    giving an actual expression. The teach and activity fields also mix delivery instructions
+    with trial governance. Describe the concrete speech and print outcomes in the
+    overview, including the greeting and name frame the plan already teaches. Search_resources
+    catalogue 119 indexes the name frame in “Talk Ukrainian: Introducing yourself
+    in Ukrainian – Мене звати.” Keep the learner operation and timing of feedback
+    in the activity focus and put writer authority in the trial instructions.'
+  evidence:
+    receipt: rr-d995c9d5efa5bba91d74

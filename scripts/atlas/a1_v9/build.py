@@ -529,8 +529,8 @@ def resolve_bound_sense_block(
     from .paradigm import StressContext, tag_parts, verb_aspect
 
     ctx = resolve_word_binding_context(word_row, resolved_binding, a1_homonyms or {}, homonym_decisions or {})
-    lemma = str(ctx["lemma_text"])
     effective_entry = int(ctx["effective_entry"] if ctx["effective_entry"] is not None else entry)
+    lemma = _vesum_entry_lemma(str(ctx["lemma_text"]), effective_entry, readers)
     forms = readers.entry_forms(effective_entry) if hasattr(readers, "entry_forms") else []
     cite: dict[str, Any] | None = None
     if forms:
@@ -538,10 +538,12 @@ def resolve_bound_sense_block(
             cite = compiler.citation(forms, lemma)
         except Refusal:
             cite = None
+    cite_parts = tag_parts(cite["tags"]) if cite is not None else []
     teaching = compiler.teaching_pos(cite["tags"]) if cite is not None else str(word_row.get("pos") or "noun")
     hold_identity = False
+    is_biaspectual = False
     if cite is not None and hasattr(readers, "lemma_entries") and hasattr(readers, "entry_forms"):
-        stored = tag_parts(cite["tags"])[0]
+        stored = cite_parts[0]
         entries = compiler.clean_entries(readers, lemma, stored)
         link_decided = bool(
             resolved_binding is not None
@@ -559,7 +561,9 @@ def resolve_bound_sense_block(
                 if hasattr(readers, "ulif_entries")
                 else []
             )
-            if not (len(entries) == 2 and set(aspects) == {"imperf", "perf"} and len(biaspectual_ulif) == 1):
+            if len(entries) == 2 and set(aspects) == {"imperf", "perf"} and len(biaspectual_ulif) == 1:
+                is_biaspectual = True
+            else:
                 hold_identity = len(entries) > 1 and not link_decided
         else:
             hold_identity = len(entries) > 1 and not link_decided
@@ -572,11 +576,21 @@ def resolve_bound_sense_block(
     head_readings: list[str] = []
     try:
         if homonym is not None:
-            require(teaching != "verb" and decision is None, f"homonym_card_unsupported:{ctx['word_key']}")
+            require(decision is None, f"homonym_card_unsupported:{ctx['word_key']}")
             if hasattr(readers, "ulif_entries"):
-                binding = compiler.decided_ulif_binding(
-                    readers, lemma, teaching, homonym["ulif"], homonym["decided_by"]
-                )
+                if homonym["ulif"]:
+                    binding = compiler.decided_ulif_binding(
+                        readers, lemma, teaching, homonym["ulif"], homonym["decided_by"]
+                    )
+                elif homonym.get("a1_view") and cite is not None:
+                    auto = compiler.ulif_binding(readers, lemma, teaching, aspect, None, cite["tags"])
+                    binding = (
+                        auto
+                        if auto["state"] == "bound"
+                        else compiler.decided_ulif_binding(readers, lemma, teaching, [], homonym["decided_by"])
+                    )
+                else:
+                    binding = compiler.decided_ulif_binding(readers, lemma, teaching, [], homonym["decided_by"])
         elif cite is not None and hasattr(readers, "ulif_entries"):
             binding = compiler.ulif_binding(readers, lemma, teaching, aspect, decision, cite["tags"])
         if cite is not None and hasattr(readers, "stress"):
@@ -587,10 +601,25 @@ def resolve_bound_sense_block(
             block: dict[str, Any] = {"state": "held_identity", "senses": []}
         elif homonym is not None:
             block, _ = compiler.decided_dictionary_block(
-                readers, lemma, {**homonym["dictionary"], "vesum_entry_id": effective_entry}, binding
+                readers,
+                lemma,
+                {**homonym["dictionary"], "vesum_entry_id": effective_entry},
+                binding,
+                teaching=teaching,
+                head_readings=head_readings,
+                is_plural_only=("ns" in cite_parts),
             )
         else:
-            block = compiler.dictionary_block(readers, lemma, teaching, head_readings)
+            block = compiler.dictionary_block(
+                readers,
+                lemma,
+                teaching,
+                head_readings,
+                aspect=aspect if not is_biaspectual else None,
+                allow_pron=("pron" in cite_parts),
+                is_plural_only=("ns" in cite_parts),
+                is_feminine=("f" in cite_parts),
+            )
     except Refusal:
         return None, teaching
     return block, teaching

@@ -24,9 +24,9 @@ from .examples import (
 from .paradigm import blockers
 from .sources import Refusal, canonical, require, text_sha256
 
-# Design §6.A.2 regression fixtures: an error-correction exercise with deliberate mistakes
-# (ULP lesson 184, «Виправте помилки в реченнях») and a grade-10 rule page.
-EXCLUSION_FIXTURES = {54195: "error_correction", 72422: "task"}
+# Design §6.A.1 regression fixtures: error-correction / defective-text pages
+# (ULP lesson 184, «Виправте помилки в реченнях», and grade-10 ex. 417).
+EXCLUSION_FIXTURES = {54195: "error_correction", 72422: "error_correction"}
 
 PROVEN_ABSENCES = frozenset(
     {"aspect_ineligible", "pluralia_tantum", "singularia_tantum", "pronoun_no_nominative", "vesum_nv", "invariable_pos"}

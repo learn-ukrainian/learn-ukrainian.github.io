@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import html
 import re
-from collections.abc import Mapping, Sequence, Set
+from collections.abc import Iterator, Mapping, Sequence, Set
 from dataclasses import dataclass
 from typing import Any
 
 from scripts.curriculum.evidence.pack import is_local_audio_url, load_schema
 from scripts.curriculum.evidence.word_records import is_formula, printed
-from scripts.curriculum.resolver.tokenize import lookup_form
+from scripts.curriculum.resolver.tokenize import lookup_form, tokenize
 from scripts.curriculum.validate.scope import CYRILLIC_LETTER_CLASS
 
 _CYRILLIC_CHAR_RE = re.compile(f"[{CYRILLIC_LETTER_CLASS}]")
@@ -474,6 +474,7 @@ _FEEDBACK_AFTER_ANSWER = frozenset(
     }
 )
 _PRACTICE_MODEL = re.compile(r"^examples\[\d+\]$")
+_REFERENCE_TABS = ("Словник", "Ресурси", "Vocabulary", "Resources")
 _PRINT_TOKEN = re.compile(r"[^\W_]+(?:['’ʼ][^\W_]+)*")
 _STRESS_MARK = re.compile("[̀́]")
 
@@ -496,6 +497,66 @@ def _prints(text: str, target: list[str]) -> bool:
 
 
 READING_ANSWER_EXPOSED = "a1_trial_reading_answer_exposed"
+
+
+@dataclass(frozen=True)
+class ClosingReading:
+    words: frozenset[str] = frozenset()
+    word_ids: frozenset[str] = frozenset()
+    glosses: frozenset[str] = frozenset()
+    urls: frozenset[str] = frozenset()
+
+
+def _reading_tokens(text: str) -> list[str]:
+    plain = _STRESS_MARK.sub("", html.unescape(text))
+    return [token.lookup.casefold() for token in tokenize(plain)]
+
+
+def closing_reading(lesson: dict, pack: dict, words: dict, text: Sequence[str]) -> ClosingReading:
+    """Find spellings and recording URLs reserved for the trial's own closing read."""
+    groups = [_reading_tokens(part) for line in text for part in re.split(r" / |[.!?…]", line)]
+    read = {token for group in groups for token in group if _CYRILLIC_CHAR_RE.search(token)}
+    if not read:
+        return ClosingReading()
+    phrases = [f" {' '.join(group)} " for group in groups]
+    vocabulary = (lesson.get("inventory") or {}).get("vocabulary") or {}
+    core = {item["evidence"] for item in vocabulary.get("core") or []}
+    listed = {item["evidence"] if isinstance(item, dict) else item
+              for group in ("incidental", "recycled") for item in vocabulary.get(group) or []}
+    word_ids: set[str] = set()
+    glosses: set[str] = set()
+    taught_glosses: set[str] = set()
+    headwords: set[str] = set()
+    taught: set[str] = set()
+    for record in words.get("words") or []:
+        head = _reading_tokens(printed(record) or "")
+        spellings = {head[0]} if len(head) == 1 else set()
+        if len(head) > 1 and is_formula(record):
+            phrase = f" {' '.join(head)} "
+            if any(phrase in line for line in phrases):
+                spellings.update(head)
+        for form in record.get("forms") or []:
+            tokens = _reading_tokens(form.get("form") or "")
+            if len(tokens) == 1:
+                spellings.add(tokens[0])
+        wid = record["id"]
+        if wid in core:
+            taught.update(spellings)
+            if gloss := record.get("gloss_en"):
+                taught_glosses.add(" ".join(_reading_tokens(gloss)))
+        elif read & spellings:
+            word_ids.add(wid)
+            if wid in listed:
+                headwords.update(head)
+                if gloss := record.get("gloss_en"):
+                    glosses.add(" ".join(_reading_tokens(gloss)))
+    urls = {
+        video["url"] for video in pack.get("videos") or []
+        if word_ids.intersection((video.get("models") or {}).get("words") or [])
+    }
+    return ClosingReading(
+        frozenset((read | headwords) - taught), frozenset(word_ids), frozenset(glosses - taught_glosses), frozenset(urls),
+    )
 
 
 @dataclass(frozen=True)
@@ -522,7 +583,7 @@ class ListeningTargetLeak:
             return (
                 f"{self.code}: {lesson}, activity {self.activity} {self.item}: "
                 f"answer support at {self.location} ({shown!r}) is visible or playable before the first try. "
-                "Unaided reading tasks must not expose a recording or translation before Check."
+                "Keep answer support out of unaided reading."
             )
         if self.code == DIALOGUE_AUDIO_LEAK:
             return (
@@ -682,6 +743,64 @@ def _dialogue_audio_lines(mdx: str) -> list[tuple[str, int, int, str, str]]:
         line += match[0].count("\n")
         start = match.end()
     return found
+
+
+def _media_urls(value: Any) -> Iterator[str]:
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if key in {"src", "href", "url", "audioUrl"} and isinstance(child, str):
+                yield child
+            else:
+                yield from _media_urls(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from _media_urls(child)
+
+
+def printed_closing_reading_answer(mdx: str, reading: ClosingReading) -> ListeningTargetLeak | None:
+    """Check the emitted page with the mapped recap print and credit already masked."""
+    from scripts.build.fresh.learner_record_ids import _TAG, component_props_from_jsx, page_fields
+
+    for location, text in page_fields(mdx, lesson_content_only=True):
+        field = _PAGE_LOCATION.fullmatch(location)
+        path = field["path"] if field else None
+        tag = field["tag"] if field else None
+        if path and (
+            (tag in _FEEDBACK_AFTER_ANSWER and _ANSWER_FEEDBACK.search(path))
+            or (tag == "Translate" and _WRITTEN_TRANSLATION_KEY.fullmatch(path))
+        ):
+            continue
+        tokens = _reading_tokens(text)
+        target = next((token for token in tokens if token in reading.words), None)
+        if not target and location.startswith(_REFERENCE_TABS):
+            meaning = " ".join(tokens)
+            if meaning in reading.glosses:
+                target = text
+        if target:
+            return ListeningTargetLeak("recap", "closing read", target, location, text, "writer", READING_ANSWER_EXPOSED)
+
+    if not reading.urls:
+        return None
+    tab = "page"
+    start = 0
+    targets = re.compile("(?:" + "|".join(re.escape(url) for url in sorted(reading.urls)) + r")(?=$|[\s\"')#<>])")
+    for match in _TAG.finditer(mdx):
+        if audio := targets.search(html.unescape(mdx[start:match.start()])):
+            return ListeningTargetLeak("recap", "closing read", audio[0], tab, "visible audio link",
+                                       "writer", READING_ANSWER_EXPOSED)
+        if match["tag"] == "TabItem":
+            tab = "page" if match["closing"] else str(component_props_from_jsx(match[0]).get("label", "tab"))
+        elif match["tag"] and not match["closing"]:
+            props = component_props_from_jsx(match[0])
+            if match["tag"] == "Observe" and isinstance(props.get("practice"), list):
+                # Observe renders these rows' comparison players only after Check.
+                props["practice"] = [row for row in props["practice"]
+                                     if not isinstance(row, dict) or row.get("afterCheck") is not True]
+            if url := next((url for url in _media_urls(props) if targets.match(url)), None):
+                return ListeningTargetLeak("recap", "closing read", url, tab, "playable link or audio",
+                                           "writer", READING_ANSWER_EXPOSED)
+        start = match.end()
+    return None
 
 
 def printed_listening_target(
