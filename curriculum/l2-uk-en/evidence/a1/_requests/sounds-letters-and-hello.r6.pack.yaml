@@ -37,7 +37,7 @@ texts:
     States that consonants before [і] are soft or semi-softened and that hard and soft consonants are distinct sounds.
     12-letter and held-out blending cue rules:
     vowels А (V-121), О (V-122 standalone [о]), У (V-123), Е (V-124 standalone [е]), І (V-125);
-    hard consonants М (V-126 мо́рква), Н (V-127 но́жиці), Т (V-128 телефо́н), К (V-129 кни́жка), Л (V-160 я́блуко -лу-), С (V-131 су́мка), Р (V-132 ри́ба);
+    hard consonants М (V-126 мо́рква), Н (V-127 но́жиці), Т (V-128 телефо́н), К (V-129 кни́жка), Л (V-160 я́блуко, hard [л] heard before у), С (V-131 су́мка), Р (V-132 ри́ба);
     soft/before-і cues — V-130 літа́к is alphabet pass only because initial л before і is soft [л′];
     for held-out «ні» and «ніс», н softens to [н′] before і, using final soft [н′] of день in V-102 (not V-127);
     for held-out «місто», use bound whole-word playback V-136.
@@ -49,6 +49,14 @@ texts:
     first_words: "До побачення! — Goodbye!"
     last_words: "a formal situation (to your colleague, teacher, or in"
   supports: 'Establishes «До побачення!» as the most common goodbye in a formal situation (also possible with ти, while friends usually say something shorter).'
+- id: T-117
+  source:
+    table: textbooks
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0069
+  span:
+    first_words: "Вимову одного зі складів з більшою силою голосу"
+    last_words: "наголосом."
+  supports: 'Defines Ukrainian word stress (S-101) for the one-line note explaining what the accent mark shows on screen one.'
 - id: T-110
   source:
     table: textbooks
@@ -802,7 +810,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Supported alphabet pass recording for letter Я with example word «я́блуко» (apple) by Anna Ohoiko (0.0 to 2.19 s; listening confirmed «я» then «я́блуко») — also serves as the bound hard-[л] blending and «ла» feedback cue via syllable -лу- (л before у is hard [л], unlike V-130 літа́к where л is softened by і).
+  use: Supported alphabet pass recording for letter Я with example word «я́блуко» (apple) by Anna Ohoiko (0.0 to 2.19 s) — also supplies the hard [л] heard before у for blending and «ла» feedback.
   models:
     letters: [Я, Л]
     words: [W-370]

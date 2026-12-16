@@ -48,8 +48,8 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "23e351ca30e0f571df6be7d52e8d0bc86fb3d31c64a5fa88b770f511f5539cf4",
     "curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml": "cce60ec18fb22e019b450a62bde35c1834a68d4bc1c48eea33f032ad80d8c22b",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/my-family.yaml": "c53fdb802e397673800e22eb4446070d5d3cb0373058ec77fce70a7bf6471b29",
-    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "39140dc63cd533ae6b765ce87b3b189ff5e4acf5915807214811636f081f8289",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "5110cb2984fd54b046a655d99fc3ef2100b1f81cbc93b89b672064d228ed1f39",
+    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "777c87d149916060a909fefb16e894c3d0d8015bc223807c9045b582d367a352",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "91e4196bee780112c6d389691aba21d5e7acc418e6b03f90ceca41e33af5b1aa",
     "plans/a1-plan-v4-section-2.md": "61cd5c585e71e7270a162fd1b833575a6b60d754d0ff51164d09c7b89287a885",
     "plans/a1-plan-v4.md": "445a6c2375349c5e3fcfaafabb5ea4669a1c1353338a41f86088271ec0d3b833",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
@@ -121,12 +121,6 @@
       "lesson": null,
       "message": "28 of 35 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 1), W-002 'ти' (position 9), W-007 'ви' (position 9), W-021 'з' (position 9), W-023 'зі' (position 9), W-026 'до' (position 6), W-061 'не' (position 11), W-074 'привіт' (position 1), W-075 'добрий' (position 6), W-076 'день' (position 6), W-164 'що' (position 11), W-195 'Канада' (position 9), W-198 'українець' (position 10), W-199 'українка' (position 10), W-200 'вечір' (position 6), W-204 'книжка' (position 11), W-221 'ручка' (position 11), W-225 'стіл' (position 11), W-236 'добре' (position 3), W-237 'ранок' (position 6), W-241 'книга' (position 11), W-255 'зошит' (position 11), W-269 'побачення' (position 6), W-272 'приємно' (position 9), W-276 'дуже' (position 9), W-322 'справа' (position 3), W-330 'взаємно' (position 9), W-331 'весь' (position 6) (#9487 C6)",
       "step": null
-    },
-    {
-      "code": "recap_task_quoted_ukrainian",
-      "lesson": 1,
-      "message": "Quoted Ukrainian ['Її', 'Його', 'Хто', 'Це', 'Як', 'бабуся', 'батьки', 'брат', 'брати', 'донька', 'дочка', 'дружина', 'дідусь', 'звати', 'його', 'мама', 'моя', 'мої', 'мій', 'сестра', 'син', 'тато', 'це', 'чоловік', 'її']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
-      "step": "s2"
     },
     {
       "code": "closed_class_a1",

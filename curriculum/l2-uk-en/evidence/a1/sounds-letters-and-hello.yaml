@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: 3d0e31d6613c1f2703d7461f91aa02145b7471ef
+  mcp_commit: 0f0fb628c5fe341989906983c72bed07ace9ca25
   overrides_sha256: 5dbeb854c2f92778a531e3172f8db6a3ad899daf782060f45fdd973116c03df7
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: c9f0e485d3c0c7d596f645bd24020d9a675c4a26e806bc97fb11fd2525e9ae0e
+  sources_db: 3c13f36b0d9f36cc07fb88f6157db5b317f7571710b0d351711d87e8f02764df
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 61d8ac2ce2f495b7f6bd7acd7c9b2adce44ee4430838da6f234dca7c8928c7e3
@@ -245,9 +245,9 @@ texts:
   supports: 'States that consonants before [і] are soft or semi-softened and that hard and soft consonants are distinct sounds.
     12-letter and held-out blending cue rules: vowels А (V-121), О (V-122 standalone [о]), У (V-123), Е (V-124 standalone
     [е]), І (V-125); hard consonants М (V-126 мо́рква), Н (V-127 но́жиці), Т (V-128 телефо́н), К (V-129 кни́жка), Л (V-160
-    я́блуко -лу-), С (V-131 су́мка), Р (V-132 ри́ба); soft/before-і cues — V-130 літа́к is alphabet pass only because initial
-    л before і is soft [л′]; for held-out «ні» and «ніс», н softens to [н′] before і, using final soft [н′] of день in V-102
-    (not V-127); for held-out «місто», use bound whole-word playback V-136.'
+    я́блуко, hard [л] heard before у), С (V-131 су́мка), Р (V-132 ри́ба); soft/before-і cues — V-130 літа́к is alphabet pass
+    only because initial л before і is soft [л′]; for held-out «ні» and «ніс», н softens to [н′] before і, using final soft
+    [н′] of день in V-102 (not V-127); for held-out «місто», use bound whole-word playback V-136.'
 - id: T-116
   quote: 'До побачення! — Goodbye!                                                     Дякую! — Thank you!
 
@@ -266,6 +266,21 @@ texts:
     section_id: null
   supports: Establishes «До побачення!» as the most common goodbye in a formal situation (also possible with ти, while friends
     usually say something shorter).
+- id: T-117
+  quote: 'Вимову одного зі складів з більшою силою голосу нази-
+
+    вають наголосом.'
+  sha256: 08f93771090dd972619d6311b91232728b7ac2ec7c6a4b3542f439ba39a43f88
+  source:
+    author: zabolotnyi
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0069
+    file: 5-klas-ukrmova-zabolotnyi-2023
+    grade: '5'
+    kind: textbook
+    page: 93
+    row_sha256: 5557d7503bbea31ceeed9be516362f9a35ea1792ffd2201fa70149dbc598665e
+    section_id: 38999
+  supports: Defines Ukrainian word stress (S-101) for the one-line note explaining what the accent mark shows on screen one.
 - id: T-110
   quote: 'Прочитай літери в пазлах, склади слова.
 
@@ -1570,6 +1585,5 @@ videos:
     - W-370
   title: Letter Я — яблуко (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3
-  use: Supported alphabet pass recording for letter Я with example word «я́блуко» (apple) by Anna Ohoiko (0.0 to 2.19 s; listening
-    confirmed «я» then «я́блуко») — also serves as the bound hard-[л] blending and «ла» feedback cue via syllable -лу- (л
-    before у is hard [л], unlike V-130 літа́к where л is softened by і).
+  use: Supported alphabet pass recording for letter Я with example word «я́блуко» (apple) by Anna Ohoiko (0.0 to 2.19 s) —
+    also supplies the hard [л] heard before у for blending and «ла» feedback.

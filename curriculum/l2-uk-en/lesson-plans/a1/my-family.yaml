@@ -10,18 +10,14 @@ focus: Naming close family members with matching мій, моя, or мої pairs
   giving a relative's name with Його звати or Її звати, and holding a short exchange about your own close
   family using Anna Ohoiko's ULP 1-07 recordings.
 overview_en: >-
-  Name close family members with matching forms of my — мій тато, мій брат, мій дідусь; моя мама, моя сестра,
-  моя бабуся, моя сім'я; мої батьки, мої брати — and give a relative's name with Його звати… (His name is…)
-  or Її звати… (Her name is…) using Anna Ohoiko's ULP 1-07 family-photo conversation and recordings.
+  Talk about the people in your close family and share their names in a friendly Ukrainian conversation.
+  Listen to a real family-photo chat, practise matching the right form of "my" to each relative, and get
+  ready to introduce your own family.
 objectives:
-- Name close family members using learned whole pairs with мій, моя, or мої (matching the family noun rather
-  than the speaker).
-- Give a relative's name independently with Його звати or Її звати on named picture cues, and understand
-  family words including твій / твоя / твої (every learner meets твій with V-326 and its gloss, plus glossed
-  recognition of твої and plural сестри) and optional immediate-family labels.
-- Hold a short spoken exchange answering Хто це? (plus a supported name reply to Як його звати? or Як її
-  звати?) about two or three members of your own close family, and identify eight independent relative
-  picture cues (six singular persons, two plural pairs) without a Ukrainian word list or possessive chart.
+- Name close family members with the right matching form of "my".
+- Share a relative's name when introducing a man or a woman.
+- Understand everyday family labels and questions about your family in a short conversation.
+- Hold a short casual chat introducing two or three people in your own close family.
 connects_to:
 - i-have
 prerequisites:
@@ -44,8 +40,8 @@ lessons:
   title: Моя сім'я
   kind: teach
   closes_with_recap: true
-  job: Name close family members with matching мій, моя, or мої pairs, give a relative's name with Його звати
-    or Її звати, and hold a short exchange about your own family.
+  job: Introduce close family members with the right form of "my", share a relative's name, and hold a short
+    casual chat about your own family.
   rationale: >-
     Looking at Ivanka's family photo with her friend Anna gives learners a concrete everyday reason to name
     close relatives in Ukrainian with matching whole pairs (мій / моя / мої) and to give a relative's name
@@ -59,6 +55,23 @@ lessons:
     sequence and workbook activity selection remain open to the trial writer under Change 3, with the finished
     lesson including workbook activities where strictly more than half are scored and test only taught or
     modelled words.
+
+    Closing-check evaluator and writer protocol (not printed on the learner page): two parts, with family
+    word, possessive form, and independent Part 1 naming frames scored separately, and feedback/audio shown
+    only after all first responses are recorded. Part 1: eight independent pictures in random order (never a
+    whole-family group portrait) covering the eight relative cues — six singular persons (мама, тато, брат,
+    сестра, бабуся, дідусь) and two plural pairs (a pair of parents for батьки, two brothers for брати) — each
+    marked "my" with an English family label, requiring Це plus the matching мій, моя, or мої pair; exactly
+    two singular cues carry a first name — one male relative (requiring Його звати…) and one female relative
+    (requiring Її звати…) — and Part 1 alone is scored for independent selection of that naming frame. Part 2:
+    a short spoken exchange answering Хто це? about two or three members of the learner's own close family
+    (adults who need чоловік, дружина, син, or донька / дочка from the modelled recognise list may use them),
+    where the partner asks «Як його звати?» (male) or «Як її звати?» (female); because the partner prompt
+    supplies the frame, the learner's naming reply in Part 2 is recorded as supported rather than scored as
+    independent frame selection. Allowed help: only the eight independent picture cues with English family
+    labels and first names; hide Ukrainian word banks, мій / моя / мої charts, written models, and
+    answer-revealing audio until all first responses are recorded (record any extra phrase help during Part 2
+    separately).
   inventory:
     grammar:
     - id: G-a1-033
@@ -358,38 +371,19 @@ lessons:
       id: t1
       action: personalize
       context_en: >-
-        Closing family check with two parts: (1) eight independent pictures in random order (never a whole
-        family group portrait to introduce) covering the eight relative cues — six singular-person pictures
-        (мама, тато, брат, сестра, бабуся, дідусь) and two plural-pair pictures (a pair of parents for батьки,
-        two brothers for брати) — each marked "my" with an English family label, and exactly two singular
-        relative cues carrying a first name: one male relative (requiring Його звати…) and one female relative
-        (requiring Її звати…). These two named picture cues measure Його звати / Її звати without help and they
-        alone are scored for independent selection of that frame; (2) a short spoken exchange answering Хто це?
-        about two or three members of the learner's own close family (adults who need чоловік, дружина, син, or
-        донька / дочка from the modelled recognise list may use them), in which the partner asks «Як його звати?»
-        (for a male relative) or «Як її звати?» (for a female relative) — because that partner question supplies
-        the naming frame, the learner's naming answer in Part 2 is recorded as supported rather than scored as
-        independent frame selection. Allowed help: the eight independent picture cues with their English family
-        labels and first names; no Ukrainian word bank, no мій / моя / мої chart, and no answer-revealing audio
-        or written model before all first responses are recorded (record any extra phrase help during the
-        personal exchange separately with that result).
+        You are looking through a set of family pictures showing different relatives, and two of the people have
+        their first names shown. Afterwards, a friend asks you about two or three people in your own close
+        family.
       instruction_en: >-
-        Identify each of the eight independent picture cues using Це plus the matching мій, моя, or мої family
-        pair (adding Його звати for the named male relative and Її звати for the named female relative without
-        help), then complete a short spoken exchange answering Хто це? about two or three members of your own
-        close family and answering the partner's «Як його звати?» or «Як її звати?» follow-up.
+        Look at each picture and say in Ukrainian who the person or pair is, adding the name for the two named
+        relatives. Then chat briefly with your partner about two or three people in your own close family and
+        tell your partner their names when asked.
       response_mode: spoken
       success_criteria_en:
-      - Produces the right Ukrainian family word and matching мій, моя, or мої pair for all eight independent
-        relative picture cues (six singular persons and two plural pairs) without a visible Ukrainian word bank
-        or chart.
-      - Independently selects and produces Його звати for the named male relative picture cue and Її звати for
-        the named female relative picture cue without help (Part 1 alone is scored for independent naming-frame
-        selection).
-      - Holds a short spoken exchange answering Хто це? about two or three members of the learner's own close
-        family and answers the partner's «Як його звати?» / «Як її звати?» prompt (recorded as supported because
-        the prompt supplies the frame); family word, possessive form, and independent Part 1 naming frames are
-        scored separately, with feedback and audio shown only after all first answers are recorded.
+      - You named each relative in the pictures with the matching form of "my".
+      - You gave the names of both the man and the woman in the named pictures on your own.
+      - You introduced two or three people from your own close family and answered when your partner asked their
+        names.
       learner_reads: []
     needs: []
   consolidation: []
