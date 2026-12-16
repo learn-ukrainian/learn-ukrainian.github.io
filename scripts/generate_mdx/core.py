@@ -533,6 +533,7 @@ def generate_mdx(
     # generated MDX, but gate newer rare components so ordinary A1/A2
     # regeneration does not drift just by importing unused seminar widgets.
     optional_imports = {
+        "ClipPlayer": "import ClipPlayer from '@site/src/components/ClipPlayer';",
         "RitualSequencing": "import RitualSequencing from '@site/src/components/RitualSequencing';",
         "VariantComparison": "import VariantComparison from '@site/src/components/VariantComparison';",
         "MotifFormula": "import MotifFormula from '@site/src/components/MotifFormula';",
@@ -853,7 +854,7 @@ sidebar:
         "import HighlightMorphemes from '@site/src/components/HighlightMorphemes';",
         "import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';",
     ]
-    for component in ("RitualSequencing", "VariantComparison", "MotifFormula", "PerformanceActivity", "PrimaryReading", "PhraseTable"):
+    for component in ("ClipPlayer", "RitualSequencing", "VariantComparison", "MotifFormula", "PerformanceActivity", "PrimaryReading", "PhraseTable"):
         if re.search(rf"<{component}\b", tabbed):
             import_lines.append(optional_imports[component])
     import_lines.extend([

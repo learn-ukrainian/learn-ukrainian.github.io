@@ -188,7 +188,7 @@ def is_adapt_audio(record: dict[str, Any]) -> bool:
 def adapt_ear_only_words(
     draft: dict[str, Any], lesson: dict[str, Any], pack: dict[str, Any], words: dict[str, Any], letters: frozenset[str]
 ) -> frozenset[str]:
-    # Standalone audio blocks use the native player and never print the script.
+    # Standalone audio blocks never print the script.
     # A video or a quiz item does not opt a vocabulary record out of print.
     audio_pack = {"videos": [record for record in pack.get("videos", []) if is_adapt_audio(record)]}
     covered, _ = ear_taught_coverage(
@@ -748,7 +748,7 @@ def _dialogue_audio_lines(mdx: str) -> list[tuple[str, int, int, str, str]]:
 def _media_urls(value: Any) -> Iterator[str]:
     if isinstance(value, dict):
         for key, child in value.items():
-            if key in {"src", "href", "url", "audioUrl"} and isinstance(child, str):
+            if key in {"src", "href", "url", "audioUrl", "audioSourceUrl", "sourceUrl"} and isinstance(child, str):
                 yield child
             else:
                 yield from _media_urls(child)
@@ -1001,7 +1001,7 @@ def printed_listening_target(
                     continue
                 q_urls: set[str] = set()
                 host = question.get("host")
-                if isinstance(host, dict) and host.get("kind") == "video" and isinstance(host.get("url"), str):
+                if isinstance(host, dict) and host.get("kind") in {"video", "audio"} and isinstance(host.get("url"), str):
                     q_urls.add(host["url"])
                 for media_entry in question.get("option_media") or []:
                     if (

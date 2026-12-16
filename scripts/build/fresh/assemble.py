@@ -170,6 +170,7 @@ from __future__ import annotations
 import copy
 import html
 import json
+import math
 import re
 from collections.abc import Iterable, Mapping, Set
 from dataclasses import dataclass, field
@@ -238,7 +239,6 @@ from scripts.generate_mdx.converters import (
     mdx_safe_text,
 )
 from scripts.generate_mdx.core import generate_mdx
-from scripts.generate_mdx.resources import audio_credit_mdx
 from scripts.generate_mdx.unit_map import (
     CODEC_JS_JSON_STRING,
     CODEC_PLAIN,
@@ -2688,11 +2688,36 @@ def _adapt_audio_url(record: dict[str, Any]) -> str:
         if (
             parsed.scheme != "https"
             or not parsed.hostname
+            or "%" in parsed.netloc
             or parsed.username is not None
+            or parsed.port == 0
             or re.search(r"[\s\\\x00-\x1f\x7f]", url)
         ):
             raise ValueError(f"adapt_audio_source_invalid: {record['id']}")
     return url
+
+
+def _audio_bounds(record: dict[str, Any], url: str) -> dict[str, float]:
+    """Resolve explicit pack intervals and time fragments without inventing an endpoint."""
+    segment = (record.get("models") or {}).get("segment")
+    fragment = urlsplit(url).fragment
+    ranges = []
+    number = r"[0-9]+(?:\.[0-9]+)?"
+    for interval, separator in ((segment, "–"), (fragment[2:] if fragment.startswith("t=") else None, ",")):
+        if interval is None:
+            continue
+        if not isinstance(interval, str) or not re.fullmatch(rf"{number}{separator}{number}", interval):
+            raise ValueError(f"audio_range_invalid: {record['id']}")
+        start, end = map(float, interval.split(separator))
+        if not (math.isfinite(start) and math.isfinite(end) and start < end):
+            raise ValueError(f"audio_range_invalid: {record['id']}")
+        ranges.append((start, end))
+    if not ranges:
+        return {}
+    if len(ranges) == 2 and ranges[0] != ranges[1]:
+        raise ValueError(f"audio_range_mismatch: {record['id']}")
+    start, end = ranges[0]
+    return {"audioStart": start, "audioEnd": end}
 
 
 def dialogue_lines_without_audio(draft: Mapping[str, Any]) -> list[tuple[int, str, str]]:
@@ -2731,7 +2756,7 @@ def _resolve_dialogue_line_audio(
     videos_by_id: Mapping[str, dict[str, Any]],
     *,
     repo_root: Path | None = None,
-) -> tuple[str, dict[str, str]] | None:
+) -> dict[str, str | float] | None:
     """Validate a dialogue line's optional ``audio_ref`` against the pack, local asset, and credit."""
     if "audio_ref" not in line or line["audio_ref"] is None:
         return None
@@ -2757,6 +2782,7 @@ def _resolve_dialogue_line_audio(
         )
     try:
         url = _adapt_audio_url(vid_rec)
+        bounds = _audio_bounds(vid_rec, url)
     except ValueError as exc:
         raise AssemblerError(
             DIALOGUE_AUDIO_UNPLAYABLE,
@@ -2787,7 +2813,7 @@ def _resolve_dialogue_line_audio(
             f"dialogue line {line_num}: {exc}",
             layer="pack",
         ) from exc
-    return url, credit
+    return {"audioUrl": url, **bounds, "audioEpisode": credit["text"], "audioSourceUrl": credit["url"]}
 
 
 def ear_vocabulary_entries(
@@ -3064,12 +3090,16 @@ def _render_urok_markdown(
                 if vid_rec:
                     chan = str(vid_rec.get("channel") or "")
                     url = str(vid_rec.get("url") or "")
-                    if adapt and is_adapt_audio(vid_rec):
-                        credit = publication.audio_attribution(vid_rec)
-                        url = _adapt_audio_url(vid_rec)
-                        w.line(f'<audio controls preload="none" src={{{json.dumps(url)}}} aria-label="Play audio" />')
-                        w.line()
-                        w.line(audio_credit_mdx(credit))
+                    if is_adapt_audio(vid_rec):
+                        try:
+                            url = _adapt_audio_url(vid_rec)
+                            bounds = _audio_bounds(vid_rec, url)
+                            credit = publication.audio_attribution(vid_rec)
+                        except ValueError as exc:
+                            raise AssemblerError(str(exc).split(":", 1)[0], str(exc), layer="pack") from exc
+                        props = {"audioUrl": url, **bounds, "sourceEpisode": credit["text"], "sourceUrl": credit["url"]}
+                        attrs = " ".join(f"{key}={{{json.dumps(value)}}}" for key, value in props.items())
+                        w.line(f'<ClipPlayer client:only="react" {attrs} />')
                         w.blank()
                         continue
                     # A paragraph of its own: generate_mdx replaces a YouTube link with the
@@ -3082,8 +3112,6 @@ def _render_urok_markdown(
                 # `exchanges` payload (the same JSX `generate_mdx` builds for legacy dialogues).
                 dial = draft.get("dialogue") or {}
                 payload: list[str | _UnitFragment] = [DIALOGUE_BOX_PAYLOAD_PREFIX, "["]
-                credits: list[dict[str, str]] = []
-                seen_credits: set[tuple[str, str]] = set()
                 for line_idx, line in enumerate(dial.get("lines", [])):
                     if not isinstance(line, dict):
                         continue
@@ -3098,15 +3126,11 @@ def _render_urok_markdown(
                             step_id, f"dialogue_{line_idx}", line.get("text", ""), codec=CODEC_JS_JSON_STRING
                         )
                     )
-                    if resolved_audio is not None:
-                        audio_url, credit = resolved_audio
-                        payload.append('","audioUrl":"' + encode_js_json_string(audio_url) + '"}')
-                        credit_key = (credit["text"], credit["url"])
-                        if credit_key not in seen_credits:
-                            seen_credits.add(credit_key)
-                            credits.append(credit)
-                    else:
-                        payload.append('"}')
+                    payload.append('"')
+                    for attr, value in (resolved_audio or {}).items():
+                        encoded = f'"{encode_js_json_string(value)}"' if isinstance(value, str) else json.dumps(value)
+                        payload.append(f',"{attr}":{encoded}')
+                    payload.append("}")
                 payload.extend(("]", DIALOGUE_BOX_PAYLOAD_SUFFIX))
                 for header_line in dialogue_box_header_lines("Dialogue" if adapt else DIALOGUE_BOX_DEFAULT_TITLE):
                     w.line(header_line)
@@ -3130,9 +3154,6 @@ def _render_urok_markdown(
                     english_payload.append("\"')}")
                     w.line(*english_payload)
                 w.line(DIALOGUE_BOX_CLOSING_LINE)
-                if credits:
-                    w.blank()
-                    w.line(" · ".join(audio_credit_mdx(credit) for credit in credits))
                 w.blank()
 
             elif kind == "activity":
@@ -3843,13 +3864,23 @@ def check_9_stress_and_render(
                 video = videos_by_id.get(host.get("ref"))
                 if host.get("kind") != "video" or video is None:
                     return CheckResult(check=9, passed=False, reason="listening_video_missing", layer="pack")
-                item["host"] = {
-                    "kind": "video",
-                    "ref": video["id"],
-                    "url": video["url"],
-                }
+                host_media: dict[str, Any] = {"kind": "video", "ref": video["id"], "url": video["url"]}
+                if is_adapt_audio(video):
+                    try:
+                        url = _adapt_audio_url(video)
+                        host_media.update(kind="audio", url=url, **_audio_bounds(video, url))
+                        credit = (
+                            _audio_credit(video, resource_warnings)
+                            if is_local_audio_url(url)
+                            else publication.audio_attribution(video)
+                        )
+                    except ValueError as exc:
+                        return CheckResult(check=9, passed=False, reason=str(exc), layer="pack")
+                    if credit:
+                        host_media["credit"] = credit
                 if channel := video.get("channel"):
-                    item["host"]["label"] = channel
+                    host_media["label"] = channel
+                item["host"] = host_media
 
         try:
             act_obj = activity_parser._parse_activity(act_payload)
@@ -3870,20 +3901,12 @@ def check_9_stress_and_render(
         if isinstance(act_obj, QuizActivity):
             try:
                 for item_idx, question in enumerate(act_obj.items):
-                    if (
-                        question.host
-                        and question.host.get("kind") == "video"
-                        and isinstance(url := question.host.get("url"), str)
-                        and is_local_audio_url(url)
-                    ):
-                        record = videos_by_id[question.host["ref"]]
-                        if credit := _audio_credit(record, resource_warnings):
-                            question.host["credit"] = credit
                     choice = resolved_choices.get((str(act_id), item_idx))
                     if choice and question.option_media:
                         for media, option in zip(question.option_media, choice.options, strict=True):
                             if media and media["kind"] == "audio":
                                 record = videos_by_id[option.ref]
+                                media.update(_audio_bounds(record, media["src"]))
                                 if credit := _audio_credit(record, resource_warnings):
                                     media["credit"] = credit
             except ValueError as exc:

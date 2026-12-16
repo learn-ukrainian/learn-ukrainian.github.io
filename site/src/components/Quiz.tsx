@@ -2,7 +2,9 @@ import React, { useState, useMemo } from 'react';
 import styles from './Activities.module.css';
 import { parseMarkdown, useShuffledChoices } from './utils';
 import ActivityHelp from './ActivityHelp';
+import ClipPlayer from './ClipPlayer';
 import YouTubeVideo from './YouTubeVideo';
+import { LOCAL_AUDIO_RE, isPlayableAudioUrl, isSafeExternalUrl } from '../lib/audio/clip-playback';
 import {
   chromeFacingBilingual,
   useActivityIsUkrainian,
@@ -18,16 +20,11 @@ export interface ChoiceImage {
 }
 
 type AudioCredit = { text: string; url: string };
+type AudioPlayback = { audioStart?: number; audioEnd?: number; credit?: AudioCredit };
 
 type ChoiceMedia = ChoiceImage
-  | { kind: 'audio'; src: string; credit?: AudioCredit }
+  | ({ kind: 'audio'; src: string } & AudioPlayback)
   | { kind: 'beat'; count: number; position: number };
-
-const LOCAL_AUDIO = /^\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.(?:mp3|ogg|oga|opus|wav|m4a)$/i;
-
-function isLocalAudio(url: string): boolean {
-  return LOCAL_AUDIO.test(url) && !url.split('/').some(segment => segment === '.' || segment === '..');
-}
 
 interface QuizQuestionProps {
   /**
@@ -99,18 +96,21 @@ export function QuizQuestion({
 
   const correctLabel = isUkrainian ? '✓ Правильно!' : '✓ Correct!';
   const incorrectLabel = isUkrainian ? '✗ Неправильно. Відповідь:' : '✗ Incorrect. The answer is:';
+  const hostUrl = host?.url;
+  const audioHost = host?.kind === 'audio' ||
+    (host?.kind === 'video' && isPlayableAudioUrl(hostUrl) && LOCAL_AUDIO_RE.test(hostUrl));
+  const videoHost = host?.kind === 'video' && isSafeExternalUrl(hostUrl);
 
   return (
     <div className={styles.quizQuestion} data-activity="quiz-question">
       <p className={styles.questionText}>{parseMarkdown(question)}</p>
-      {host?.kind === 'video' && host.url && (
+      {host && hostUrl && (audioHost || videoHost) && (
         <div data-activity="listening-host">
-          {isLocalAudio(host.url)
-            ? <>
-                <audio controls preload="none" src={host.url} aria-label={host.label} />
-                {host.credit && <small><a href={host.credit.url}>{host.credit.text}</a></small>}
-              </>
-            : <YouTubeVideo url={host.url} label={host.label} />}
+          {audioHost
+            ? <ClipPlayer audioUrl={hostUrl} audioStart={host.audioStart} audioEnd={host.audioEnd}
+                label={host.label} sourceEpisode={host.credit?.text} sourceUrl={host.credit?.url}
+                isUkrainian={isUkrainian} />
+            : <YouTubeVideo url={hostUrl} label={host.label} />}
         </div>
       )}
       <div className={styles.options} data-activity="quiz-options">
@@ -146,8 +146,9 @@ export function QuizQuestion({
           if (media?.kind === 'audio') {
             return (
               <div key={index} className={styles.mediaChoice}>
-                <audio controls preload="none" src={media.src} aria-label={label} />
-                {media.credit && <small><a href={media.credit.url}>{media.credit.text}</a></small>}
+                <ClipPlayer audioUrl={media.src} audioStart={media.audioStart} audioEnd={media.audioEnd}
+                  label={label} sourceEpisode={media.credit?.text} sourceUrl={media.credit?.url}
+                  isUkrainian={isUkrainian} />
                 {choice}
               </div>
             );
@@ -190,8 +191,15 @@ export function QuizQuestion({
 }
 
 interface QuizQuestionItem {
-  /** @schemaDescription Locked media host with an engine-supplied credit containing text and the source page URL. */
-  host?: { kind: string; url?: string; label?: string; credit?: AudioCredit };
+  /** @schemaDescription Locked media host with optional audio bounds in seconds and a linked source credit. */
+  host?: {
+    kind: string;
+    url?: string;
+    label?: string;
+    audioStart?: number;
+    audioEnd?: number;
+    credit?: AudioCredit;
+  };
   /** @schemaDescription Record-derived media aligned to the options in their original order. */
   option_media?: (ChoiceMedia | null)[];
   /**

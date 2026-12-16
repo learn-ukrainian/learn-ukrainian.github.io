@@ -1841,7 +1841,8 @@ def test_adapt_print_gate_checks_final_page_and_allows_audio_only_model(tmp_path
     result = render(draft, plan, pack)
     assert result.passed, result.to_dict()
     mdx = result.artifacts["mdx"]
-    assert 'src={"https://example.test/greeting.mp3"}' in mdx
+    assert 'import ClipPlayer from' in mdx
+    assert '<ClipPlayer client:only="react" audioUrl={"https://example.test/greeting.mp3"} sourceEpisode=' in mdx
     assert '<TabItem label="Урок — Lesson">' in mdx
     assert "мама" not in mdx
     assert "Audio: Speaker, Audio publisher" in mdx
@@ -1859,7 +1860,7 @@ def test_adapt_print_gate_checks_final_page_and_allows_audio_only_model(tmp_path
     local_result = render(draft, plan, local_pack, local_omitted)
     assert local_result.passed, local_result.to_dict()
     local_mdx = local_result.artifacts["mdx"]
-    assert 'src={"/audio/a1/greeting.mp3"}' in local_mdx
+    assert '<ClipPlayer client:only="react" audioUrl={"/audio/a1/greeting.mp3"} sourceEpisode=' in local_mdx
     assert "мама" not in local_mdx
     assert "Audio: Speaker, Audio publisher" in local_mdx
     local_pack["videos"][0]["url"] = "/audio/../greeting.mp3"
@@ -3485,10 +3486,10 @@ def test_numeric_options_share_declared_drill_range():
         options(short, [2, 2, 2])
 
 
-def test_dialogue_line_audio_renders_with_deduped_credits_and_matches_unchanged_without_audio(
+def test_dialogue_line_audio_keeps_bounds_and_credit_on_the_matching_line(
     tmp_path: Path, monkeypatch
 ):
-    """Defect class: recorded dialogue lines drop audioUrl or credits, break provenance/unit-map decoding,
+    """Defect class: recorded dialogue lines drop bounds or credits, break provenance/unit-map decoding,
     or change rendered MDX for dialogues without recordings (AC-01, AC-05).
     """
     from copy import deepcopy
@@ -3500,12 +3501,13 @@ def test_dialogue_line_audio_renders_with_deduped_credits_and_matches_unchanged_
     words = make_words_store(words=[word])
     clip1 = make_video_record(1, "/audio/a1/l1-line1.mp3", "Ukrainian Lessons Podcast")
     clip1["audio_source"] = {"author": "Anna Ohoiko", "url": "https://www.ukrainianlessons.com/episode1/"}
+    clip1["models"] = {"letters": [], "words": ["W-1"], "segment": "0.12–0.27"}
     clip2 = make_video_record(2, "/audio/a1/l1-line2.mp3", "Ukrainian Lessons Podcast")
     clip2["audio_source"] = {"author": "Anna Ohoiko", "url": "https://www.ukrainianlessons.com/episode1/"}
-    clip3 = make_video_record(3, "https://cdn.example.test/line3.mp3", "Second Publisher")
+    clip3 = make_video_record(3, "https://www.buzzsprout.com/episode.mp3#t=21.5,23", "Second Publisher")
     clip3["checked"] = {
         "http_status": 200,
-        "final_url": "https://cdn.example.test/line3.mp3",
+        "final_url": clip3["url"],
         "content_type": "audio/mpeg",
         "date": "2026-12-15",
     }
@@ -3574,11 +3576,19 @@ def test_dialogue_line_audio_renders_with_deduped_credits_and_matches_unchanged_
     assert [ex["audioUrl"] for ex in exchanges] == [
         "/audio/a1/l1-line1.mp3",
         "/audio/a1/l1-line2.mp3",
-        "https://cdn.example.test/line3.mp3",
+        clip3["url"],
     ]
-    # Identical credits for lines 1 & 2 are deduplicated to one link; line 3's distinct credit also appears.
-    assert mdx.count('<a href={"https://www.ukrainianlessons.com/episode1/"}>Audio: Anna Ohoiko, Ukrainian Lessons Podcast</a>') == 1
-    assert '<a href={"https://cdn.example.test/credits"}>Audio: Guest Speaker, Second Publisher</a>' in mdx
+    assert [(ex.get("audioStart"), ex.get("audioEnd")) for ex in exchanges] == [
+        (0.12, 0.27), (None, None), (21.5, 23),
+    ]
+    assert [ex["audioEpisode"] for ex in exchanges] == [
+        "Audio: Anna Ohoiko, Ukrainian Lessons Podcast",
+        "Audio: Anna Ohoiko, Ukrainian Lessons Podcast",
+        "Audio: Guest Speaker, Second Publisher",
+    ]
+    assert [ex["audioSourceUrl"] for ex in exchanges] == [
+        clip1["audio_source"]["url"], clip2["audio_source"]["url"], clip3["audio_source"]["url"],
+    ]
 
     # Check 9 also fails closed and names the line if a recording becomes unavailable after Check 5.
     (audio_dir / "l1-line2.mp3").unlink()
@@ -3597,6 +3607,9 @@ def test_dialogue_line_audio_renders_with_deduped_credits_and_matches_unchanged_
         ("raw_url", "dialogue_audio_invalid", "writer"),
         ("missing_record", "video_not_found", "pack"),
         ("not_playable", "dialogue_audio_unplayable", "pack"),
+        ("invalid_audio_url", "dialogue_audio_unplayable", "pack"),
+        ("invalid_range", "dialogue_audio_unplayable", "pack"),
+        ("conflicting_ranges", "dialogue_audio_unplayable", "pack"),
         ("missing_file", "dialogue_audio_file_missing", "pack"),
         ("empty_file", "dialogue_audio_file_missing", "pack"),
         ("missing_credit", "audio_attribution_missing", "pack"),
@@ -3626,6 +3639,19 @@ def test_dialogue_line_audio_refuses_bad_record_and_names_line(
         line2_ref = "V-99"
     elif case == "not_playable":
         bad = make_video_record(2, "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "Publisher")
+        bad["audio_source"] = {"author": "Speaker", "url": "https://example.test/credits"}
+        videos.append(bad)
+    elif case in {"invalid_audio_url", "invalid_range", "conflicting_ranges"}:
+        url = (
+            "https://user@www.buzzsprout.com/episode.mp3"
+            if case == "invalid_audio_url"
+            else "https://www.buzzsprout.com/episode.mp3#t=10,12"
+        )
+        bad = make_video_record(2, url, "Publisher")
+        bad["checked"] = {
+            "http_status": 200, "final_url": bad["url"], "content_type": "audio/mpeg", "date": "2026-12-15",
+        }
+        bad["models"] = {"letters": [], "words": ["W-1"], "segment": "4–4" if case == "invalid_range" else "10–13"}
         bad["audio_source"] = {"author": "Speaker", "url": "https://example.test/credits"}
         videos.append(bad)
     elif case == "missing_file":
