@@ -1,8 +1,8 @@
 access: full
-attempt_id: cto-c5ce-trialplans2-l1-a4
-harness: codex
-manifest_sha256: 1662e0ee278b8ad113d7e9c784c638522730a54a9165af8b515cd977b4c5e5b8
-reviewer_family: openai
-reviewer_model: gpt-6.2-sol
-validated_at: '2026-12-16T06:53:35+00:00'
+attempt_id: cto-c5ce-trialplans2-l1-a5
+harness: claude
+manifest_sha256: c27de79acaa2d4ff4c0a013a3cb541a67c5ebd55e5e66fb0305136fa4ec49ed4
+reviewer_family: anthropic
+reviewer_model: claude-opus-5-5
+validated_at: '2026-12-16T07:25:03+00:00'
 verdict: REVISE
