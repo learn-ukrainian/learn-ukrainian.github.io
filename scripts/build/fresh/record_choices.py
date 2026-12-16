@@ -275,16 +275,21 @@ class ChoiceRecords:
             raise ChoiceError(error or "listening_model_unverified")
         return host
 
-    def practice_clip(self, host: Any) -> dict:
-        """The in-place clip of one practice item: a cited, playable, locally served pack audio record."""
+    def practice_clip(self, host: Any, *, closing: bool = False) -> dict:
+        """Only closing feedback may use checked publisher audio. Assembly validates bounds and credit."""
         if not isinstance(host, dict) or host.keys() - {"kind", "ref"} or host.get("kind") != "video":
             raise ChoiceError("practice_host_ineligible")
         record = self.video(host.get("ref"))
         if not is_adapt_audio(record):
             raise ChoiceError("practice_clip_requires_audio")
+        url = record.get("url") or ""
+        if closing and not _AUDIO_PATH.fullmatch(url):
+            if (record.get("checked") or {}).get("http_status") != 200 or not url.startswith("https://"):
+                raise ChoiceError("practice_clip_unverified")
+            return {"kind": "audio", "src": url, "ref": record["id"]}
         return {**_audio_media(record, self.repo_root), "ref": record["id"]}
 
-    def practice_plan(self, activity: dict) -> list[dict] | None:
+    def practice_plan(self, activity: dict, *, closing: bool = False) -> list[dict] | None:
         """Resolve a planned observe activity's optional `practice` list; None when not declared.
 
         Each entry matches one draft example in the same order. An entry with a host plays the
@@ -305,21 +310,50 @@ class ChoiceRecords:
                 or not isinstance(entry.get("guided", False), bool)
             ):
                 raise ChoiceError("practice_entry_invalid")
-            resolved.append({"clip": self.practice_clip(entry["host"])} if "host" in entry else {})
+            if closing and "host" in entry and entry.get("guided") is not True:
+                raise ChoiceError("closing_cue_requires_guided_host")
+            resolved.append({"clip": self.practice_clip(entry["host"], closing=closing)} if "host" in entry else {})
         return resolved
 
-    def practice(self, activity: dict, examples: Any) -> list[dict] | None:
+    def _closing_word(self, activity: dict, examples: Any) -> str | None:
+        """Bind only the first model of an inline practice on the locked spoken reading step."""
+        if activity.get("placement") != "inline" or not activity.get("practice"):
+            return None
+        if not isinstance(examples, list) or not examples or not isinstance(examples[0], str):
+            return None
+        gloss = re.fullmatch(r"\{\{gloss:(W-[0-9]+)\}\}", examples[0])
+        if not gloss:
+            return None
+        for step in self.steps.values():
+            task = step.get("task") or {}
+            if task.get("response_mode") != "spoken" or activity["id"] not in (step.get("practice") or []):
+                continue
+            lemma = self.word(gloss[1]).get("lemma")
+            if any(isinstance(row, dict) and lemma in row.get("words", []) for row in task.get("learner_reads") or []):
+                return gloss[1]
+        return None
+
+    def practice(self, activity: dict, examples: Any, *, trial: bool = False) -> list[dict] | None:
         """The planned practice entries bound to the draft's examples, one to one and in order.
 
         A row whose plan entry has no host gets an after-Check comparison clip when a cited audio
         clip's models say that row's example; the learner hears it only after Check.
         """
-        resolved = self.practice_plan(activity)
+        closing_word = self._closing_word(activity, examples) if trial else None
+        resolved = self.practice_plan(activity, closing=closing_word is not None)
         if resolved is None:
             return None
         if not isinstance(examples, list) or len(examples) != len(resolved):
             drafted = len(examples) if isinstance(examples, list) else 0
             raise PracticeCountMismatch(str(activity.get("id")), len(resolved), drafted)
+        if closing_word:
+            ref = comparison_clip(
+                self.word(closing_word)["lemma"], self.lesson, self.videos, self.words, closing_word=closing_word,
+            )
+            if not ref or "clip" in resolved[0]:
+                raise ChoiceError("closing_comparison_unavailable")
+            resolved[0]["clip"] = self.practice_clip({"kind": "video", "ref": ref}, closing=True)
+            return [{**entry, "after_check": True, "closing_read": True} for entry in resolved]
         for row, entry in enumerate(resolved):
             if "clip" not in entry and (ref := comparison_clip(examples[row], self.lesson, self.videos, self.words)):
                 resolved[row] = {"clip": self.practice_clip({"kind": "video", "ref": ref}), "after_check": True}
@@ -564,6 +598,7 @@ def materialize_activities(
     *,
     repo_root: Path | None = None,
     known_letters: Iterable[str] | None = None,
+    trial: bool = False,
 ) -> tuple[list[dict], dict[tuple[str, int], ResolvedChoice]]:
     """Supply derived fields to the existing resolver, provenance and render paths."""
     activities = draft.get("activities") or []
@@ -578,7 +613,7 @@ def materialize_activities(
     for activity in activities:
         aid = activity["id"]
         plan = planned[aid]
-        practice = records.practice(plan, activity.get("examples"))
+        practice = records.practice(plan, activity.get("examples"), trial=trial)
         if practice is not None:
             materialized.append({**activity, "practice": practice})
             continue

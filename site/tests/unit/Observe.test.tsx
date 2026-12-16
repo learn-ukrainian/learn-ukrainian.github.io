@@ -65,6 +65,28 @@ describe('Observe instructions', () => {
 });
 
 describe('Observe practice', () => {
+  test('closing reading never exposes a model, cue or bounded player before the single Check', () => {
+    const credit = { text: 'Audio: Speaker, Publisher', url: 'https://example.test/credit' };
+    const audio = { src: 'https://example.test/word.mp3', credit, audioStart: 0, audioEnd: 0.65 };
+    const row = { closingRead: true, afterCheck: true, audio };
+    const { container } = render(
+      <Observe examples={['Word (meaning)', 'Sound cue']} prompt="Retry."
+        practice={[row, { ...row, guided: true, audio: { ...audio, audioStart: 2, audioEnd: 3 } }]}
+        isUkrainian={false} />,
+    );
+    expect(container.querySelector('audio, a, [data-activity="practice-model"]')).toBeNull();
+    expect(screen.queryByRole('button', { name: /Play clip/ })).toBeNull();
+    expect(screen.queryByText('Retry.')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(screen.getByText('Word (meaning)')).toBeInTheDocument();
+    expect(screen.getByText('Sound cue')).toBeInTheDocument();
+    expect(screen.getByText('Retry.')).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /Play clip/ })).toHaveLength(2);
+    expect(screen.getAllByRole('link').map(a => a.getAttribute('href'))).toEqual([
+      credit.url + '#t=0,0.65', credit.url + '#t=2,3',
+    ]);
+  });
+
   // Defect class: a practice model (the printed answer) renders before the learner's check action,
   // or a task loses its in-place credited clip.
   test('practice items keep each model hidden until checked', () => {
