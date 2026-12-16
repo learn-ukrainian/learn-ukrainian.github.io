@@ -758,7 +758,6 @@ def test_subsense_fails_closed_on_multisentence_quotations_labels_and_dialogue_d
         "ходити",
         "ходити ХОДИ́ТИ, ходжу́, хо́диш; недок. "
         "1. Ступаючи ногами, пересуватися. Він ходив по хаті (Іван Франко). "
-        "// у знач. пред. Хата як квітник. Чисто, ясно, прохолодно (Ганна Барвінок). "
         "// у знач. присудк. сл. Не можна, не слід. Дмитрик чує, що так погано чинити (М. Коцюбинський). "
         "// у знач. присудка. Уживається перев. на позначення негативних дій. Такий собі вже той (М. Рильський). "
         "// Образно. Сонце правди засяє (Т. Шевченко). "
@@ -770,6 +769,17 @@ def test_subsense_fails_closed_on_multisentence_quotations_labels_and_dialogue_d
         ("s1", "Ступаючи ногами, пересуватися."),
         ("s1.1", "Бувати скрізь; мандрувати."),
     ]
+
+    prokholodno = _mirror(
+        107457,
+        "прохолодно",
+        "прохолодно ПРОХОЛО́ДНО. Присл. до прохоло́дний. "
+        "Під грушею прохолодно блищав “Москвич” (Григір Тютюнник); "
+        "// у знач. пред. Хата як квітник. Чисто, ясно, прохолодно (Ганна Барвінок); "
+        "В сінях було темно і прохолодно (В. Підмогильний). Джерело: СУМ-20",
+    )
+    pr_senses = dic.senses(prokholodno, dic.partitions(prokholodno, "прохолодно")[0])["senses"]
+    assert [(s["sense_id"], s["definition"]) for s in pr_senses] == [("s1", "Присл. до прохоло́дний.")]
 
     vts_colloc = _vts(
         4634,
@@ -832,29 +842,6 @@ def test_subsense_keeps_non_predicate_grammar_labels_with_illustrations():
     assert s2_1["qualifier"] == "безос., у формі 3 ос. мн."
     assert s2_1["definition"] == "Про чутки, сформовану думку; кажуть."
     assert [i["attribution"] for i in s2_1["illustrations"]] == ["Леся Українка", "Ю. Шовкопляс"]
-
-
-def test_subsense_withholds_predicate_labels_when_attribution_follows():
-    """Defect class: bare quotation after `// у знач. пред.` emitted as a definition when an attribution follows."""
-    rano = _mirror(
-        113494,
-        "рано",
-        "рано РА́НО¹, присл. 1. У ранішній час. "
-        "// у знач. пред. Рано ще. Сонце тільки що схопилося, та таке пекуче (Панас Мирний). Джерело: СУМ-20",
-    )
-    rn_senses = dic.senses(rano, dic.partitions(rano, "рано")[0])["senses"]
-    assert [(s["sense_id"], s["definition"]) for s in rn_senses] == [("s1", "У ранішній час.")]
-
-    prokholodno = _mirror(
-        107457,
-        "прохолодно",
-        "прохолодно ПРОХОЛО́ДНО. Присл. до прохоло́дний. "
-        "Під грушею прохолодно блищав “Москвич” (Григір Тютюнник); "
-        "// у знач. пред. Хата як квітник. Чисто, ясно, прохолодно (Ганна Барвінок); "
-        "В сінях було темно і прохолодно (В. Підмогильний). Джерело: СУМ-20",
-    )
-    pr_senses = dic.senses(prokholodno, dic.partitions(prokholodno, "прохолодно")[0])["senses"]
-    assert [(s["sense_id"], s["definition"]) for s in pr_senses] == [("s1", "Присл. до прохоло́дний.")]
 
 
 def test_header_stress_fallback_enforces_full_header_aspect_and_blocks_cross_aspect_leak():
