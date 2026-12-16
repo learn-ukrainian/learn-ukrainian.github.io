@@ -893,7 +893,7 @@ SUBSENSE_ATTR = re.compile(
     r"\([А-ЯІЇЄҐ][^()]{0,70}\)(?=\s*(?:;|\.|//|$))"
     r"|\((?:з\s+(?:нар|газ|журн|наук|навч|казки|пісні|фольк|літ)|із\s+(?:газ|журн|нар|пісні|літ)|прислів'я|приказка|Біблія|УНТ|Сл\.)"
 )
-SUBSENSE_GRAMMAR_ONLY_QUAL = re.compile(r"\b(?:у\s+знач\.|безос\.|пред\.)", re.IGNORECASE)
+SUBSENSE_PREDICATE_QUAL = re.compile(r"\bу\s+знач\.\s+(?:пред\.|присудк\.\s*сл\.|присудка\b)", re.IGNORECASE)
 SUBSENSE_COLLOC_QUAL_TAIL = re.compile(r"\bу\s+сполуч\.\s+зі?\s+сл\.[^.]*,$", re.IGNORECASE)
 SUBSENSE_DIALOGUE_TAIL = re.compile(r"\s+[–—]\s+[а-яіїєґ]")
 DEF_START = re.compile(r"(?<![\w'’ʼ`́-])([А-ЯІЇЄҐ](?:['’]?[а-яіїєґ`́]|(?=\s+[А-Яа-яЄєІіЇїҐґ0-9«“„(])))")
@@ -1099,7 +1099,7 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
                     s_def.endswith(("?", "!"))
                     and (re.match(r"\s+[–—]", s_tail) or SUBSENSE_ATTR.search(text, s_def_at, c_end))
                 )
-                or (SUBSENSE_GRAMMAR_ONLY_QUAL.search(s_qual) and SUBSENSE_ATTR.search(text, s_def_at, c_end))
+                or (SUBSENSE_PREDICATE_QUAL.search(s_qual) and SUBSENSE_ATTR.search(text, s_def_at, c_end))
             ):
                 continue
             sub_idx += 1

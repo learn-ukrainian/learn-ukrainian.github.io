@@ -752,15 +752,15 @@ def test_secondary_meanings_after_sum20_slashes_and_vts_bars():
 
 
 def test_subsense_fails_closed_on_multisentence_quotations_labels_and_dialogue_dashes():
-    """Defect class: multi-sentence quotation after `// у знач.`, `// Образно.`, or `?`/`!` before a dash emitted as definition."""
+    """Defect class: multi-sentence quotation after predicate `// у знач.`, `// Образно.`, or `?`/`!` before a dash emitted as definition."""
     khodyty = _mirror(
         152865,
         "ходити",
         "ходити ХОДИ́ТИ, ходжу́, хо́диш; недок. "
         "1. Ступаючи ногами, пересуватися. Він ходив по хаті (Іван Франко). "
-        "// у знач. прикм. Високий дуб стояв над річкою. Вітер шумів у гіллі (Панас Мирний). "
-        "// у знач. ім. Хлопці бігли до річки. Там була вода (Панас Мирний). "
         "// у знач. пред. Хата як квітник. Чисто, ясно, прохолодно (Ганна Барвінок). "
+        "// у знач. присудк. сл. Не можна, не слід. Дмитрик чує, що так погано чинити (М. Коцюбинський). "
+        "// у знач. присудка. Уживається перев. на позначення негативних дій. Такий собі вже той (М. Рильський). "
         "// Образно. Сонце правди засяє (Т. Шевченко). "
         "// розм. Де ти був? – запитав Іван (Панас Мирний). "
         "// Бувати скрізь; мандрувати. Довго ходив по світу (М. Коцюбинський). Джерело: СУМ-20",
@@ -782,6 +782,79 @@ def test_subsense_fails_closed_on_multisentence_quotations_labels_and_dialogue_d
     assert [(s["sense_id"], s["definition"]) for s in vc_senses] == [
         ("s1", "Побачити кого-небудь, ідучи назустріч."),
     ]
+
+
+def test_subsense_keeps_non_predicate_grammar_labels_with_illustrations():
+    """Defect class: `// у знач. ім.` and `// безос.` definitions followed by attributed quotations dropped by over-broad qualifier guard."""
+    syniy = _mirror(
+        126682,
+        "синій",
+        "синій СИ́НІЙ, я, є. "
+        "1. Який має забарвлення одного з основних кольорів спектра – середній між голубим і фіолетовим. "
+        "// у знач. ім. си́нє, нього, с. Синій колір. Попереду жінка в сірому, а за нею жінка в синьому (М. Коцюбинський); "
+        "Вона малює піч синім і червоним (Ю. Яновський). Джерело: СУМ-20",
+    )
+    sy_senses = dic.senses(syniy, dic.partitions(syniy, "синій")[0])["senses"]
+    assert len(sy_senses) == 2
+    assert sy_senses[1]["sense_id"] == "s1.1"
+    assert sy_senses[1]["qualifier"] == "у знач. ім. си́нє, нього, с."
+    assert sy_senses[1]["definition"] == "Синій колір."
+    assert [i["attribution"] for i in sy_senses[1]["illustrations"]] == ["М. Коцюбинський", "Ю. Яновський"]
+
+    novyi = _mirror(
+        68727,
+        "новий",
+        "новий НОВИ́Й, а́, е́. "
+        "1. Який недавно виник, з'явився, не існував раніше. "
+        "// у знач. ім. нове́, во́го, с. Те, що недавно з'явилося, раніше не було відоме. "
+        "[Любов:] Що ж там нового у нас за сей час? (Леся Українка); "
+        "Завжди рани дістає колишнє, Як нове бере свої права (М. Рильський). Джерело: СУМ-20",
+    )
+    nv_senses = dic.senses(novyi, dic.partitions(novyi, "новий")[0])["senses"]
+    assert len(nv_senses) == 2
+    assert nv_senses[1]["sense_id"] == "s1.1"
+    assert nv_senses[1]["qualifier"] == "у знач. ім. нове́, во́го, с."
+    assert nv_senses[1]["definition"] == "Те, що недавно з'явилося, раніше не було відоме."
+    assert [i["attribution"] for i in nv_senses[1]["illustrations"]] == ["Леся Українка", "М. Рильський"]
+
+    hovoryty = _mirror(
+        29738,
+        "говорити",
+        "говорити ГОВОРИ́ТИ, ворю́, во́риш, недок. "
+        "1. Мати здатність висловлювати думки, почуття; володіти мовою. "
+        "2. що, про що і без дод. Усно висловлювати думки, погляди; розповідати про що-небудь; казати. "
+        "// безос., у формі 3 ос. мн. Про чутки, сформовану думку; кажуть. "
+        "Говорять, що матері сльози гарячі І тверде міцне каміння проймають (Леся Українка); "
+        "Про Русевича говорять як про людину, що здатна забути про невідкладні справи (Ю. Шовкопляс). Джерело: СУМ-20",
+    )
+    hv_senses = dic.senses(hovoryty, dic.partitions(hovoryty, "говорити")[0])["senses"]
+    s2_1 = next(s for s in hv_senses if s["sense_id"] == "s2.1")
+    assert s2_1["qualifier"] == "безос., у формі 3 ос. мн."
+    assert s2_1["definition"] == "Про чутки, сформовану думку; кажуть."
+    assert [i["attribution"] for i in s2_1["illustrations"]] == ["Леся Українка", "Ю. Шовкопляс"]
+
+
+def test_subsense_withholds_predicate_labels_when_attribution_follows():
+    """Defect class: bare quotation after `// у знач. пред.` emitted as a definition when an attribution follows."""
+    rano = _mirror(
+        113494,
+        "рано",
+        "рано РА́НО¹, присл. 1. У ранішній час. "
+        "// у знач. пред. Рано ще. Сонце тільки що схопилося, та таке пекуче (Панас Мирний). Джерело: СУМ-20",
+    )
+    rn_senses = dic.senses(rano, dic.partitions(rano, "рано")[0])["senses"]
+    assert [(s["sense_id"], s["definition"]) for s in rn_senses] == [("s1", "У ранішній час.")]
+
+    prokholodno = _mirror(
+        107457,
+        "прохолодно",
+        "прохолодно ПРОХОЛО́ДНО. Присл. до прохоло́дний. "
+        "Під грушею прохолодно блищав “Москвич” (Григір Тютюнник); "
+        "// у знач. пред. Хата як квітник. Чисто, ясно, прохолодно (Ганна Барвінок); "
+        "В сінях було темно і прохолодно (В. Підмогильний). Джерело: СУМ-20",
+    )
+    pr_senses = dic.senses(prokholodno, dic.partitions(prokholodno, "прохолодно")[0])["senses"]
+    assert [(s["sense_id"], s["definition"]) for s in pr_senses] == [("s1", "Присл. до прохоло́дний.")]
 
 
 def test_header_stress_fallback_enforces_full_header_aspect_and_blocks_cross_aspect_leak():
