@@ -1,0 +1,71 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: rev-13982-l12-r1
+  attempt_id: cto-c5ce-trialplans2-l12-a5
+  manifest_sha256: 26e42a8809a8448f55d0c415ee44dd7f1b3b191362f2c26dd2e17282d50ad8c5
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "218a4df84e1d677333a5968eb9337e1e07ce38c8feee64def386e000ff9c872d"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms:
+  - F-01
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit:
+  - F-02
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: is singular only to explain the contrast with plural pairs
+  dimension: fact
+  severity: MINOR
+  claim: The wording can be read as saying that the noun for family is singular-only,
+    which a writer could pass on to learners as a false rule. VESUM (verify_words,
+    forms сім'ї and сімей) lists ordinary plural forms of the same feminine lemma.
+    Reword it to say that the word names several people but is grammatically singular
+    here, so it takes моя, and that this note serves only to contrast it with the
+    plural pairs.
+  evidence:
+    receipt: rr-5d285e3c0c7d12f2b43a
+  could_be_a_gate: 'no'
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: V-308, 137.05 to 140.05 s, isolates the opening exchange
+  dimension: evidence_use
+  severity: MINOR
+  claim: The V-308 clip ends at 140.05 s, but the pack's listening note for V-301
+    times the same utterance (Це моя мама Марина) at 138.21 to 140.16 s, so the opening
+    model may lose the end of the name. The next utterance starts at 140.34 s, which
+    leaves room to extend the clip slightly. Re-listen and reconcile the two end times.
+    The searched Sources tools hold the dialogue text and the episode record but no
+    clip timings, so this rests on the pack's internal mismatch.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-581b3053423fa308941c
+      outcome: hits_but_no_support
+    - receipt: rr-18180ba0238b92844d4f
+      outcome: hits_but_no_support
+  could_be_a_gate: yes — compare clip end times with the utterance timings recorded
+    for an overlapping clip of the same episode

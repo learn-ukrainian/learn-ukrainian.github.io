@@ -1,0 +1,105 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: rev-13982-l12-r1
+  attempt_id: cto-c6d5-trialplans3-l12-a6
+  manifest_sha256: 58016f27639015b1a086e457566375e7064deeaff44794c08b7b11fe087b1065
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude
+  family: anthropic
+  prompt_sha256: "be2a2593306d2d7ef13034755ee8088b1104ef2550cbb13b953203a8f45ec6f2"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-02
+  evidence_fit:
+  - F-03
+  - F-04
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose:
+  - F-01
+findings:
+- id: F-01
+  status: active
+  locations:
+  - field: overview_en
+    quote: get ready to introduce your own family.
+  dimension: no_filler_prose
+  severity: MAJOR
+  claim: 'The learner-facing overview breaks the rule that overview_en states concretely
+    what is taught (actual words and forms) and makes no promises. It names no Ukrainian
+    word or form, describes what the learner will do, and ends on a promise. The lesson
+    has concrete content to state: мій, моя and мої with named relatives, plus Його
+    звати and Її звати, all attested by verify_words. Replace the overview with those
+    words and forms and their English meanings. This also touches title_describes_job.'
+  evidence:
+    receipt: rr-ee89fee3f90675200d8d
+  could_be_a_gate: 'no'
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: Look at each picture and say in Ukrainian who the person or pair is
+  dimension: activity
+  severity: MINOR
+  claim: The printed instruction never tells the learner to speak as if the pictured
+    people are their own relatives. «Це брат.» answers it fully but fails the separately
+    scored form of "my", which appears only in the success criteria and in the cue
+    marking described in the unprinted protocol. ULP 1-07 puts ownership in the prompt
+    itself ("Introduce your sister Katia to me", search_text chunk ulp-1-00-lesson-notes_l0007_w005).
+    Say in the instruction that each picture shows the learner's own relative.
+  evidence:
+    receipt: rr-b287c3cfba54568d9a6f
+  could_be_a_gate: 'no'
+- id: F-03
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: V-305 (Його звати Микола.)
+  dimension: evidence_gap
+  severity: MINOR
+  claim: Його is a scored core form, but W-003 leaves its stress pending and no text
+    record cited by the plan prints it stressed; T-313 and T-314 cover only її. verify_stress
+    also returns pending for його (rr-ce10a630b9dd7b4354cf). The ULP 1-07 notes do
+    print the stressed frame Його́ зва́ти, in search_text chunks ulp-1-00-lesson-notes_l0007_w005
+    and l0007_w009. Add one of them to the pack and settle the W-003 stress from it,
+    so the printed naming frame does not rest on a pending value.
+  evidence:
+    receipt: rr-67f6722c046c55902056
+  could_be_a_gate: yes — flag a core form whose word record has stress_source pending
+    and no cited stressed text
+- id: F-04
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: V-308, 137.05 to 140.05 s
+  dimension: evidence_gap
+  severity: MINOR
+  claim: The pack's own timings disagree. The V-301 listening receipt places «Це моя
+    мама Марина» at 138.21 to 140.16 s, but V-308 stops at 140.05 s, so the opening
+    model may clip the end of «Марина». The next utterance starts at 140.34 s, which
+    leaves room to extend the clip. The resource catalogue holds metadata only and
+    cannot settle this; listen to the V-308 ending and correct whichever timing is
+    wrong.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-1904789fb1b3322fd3a7
+      outcome: hits_but_no_support
+  could_be_a_gate: yes — compare a clip's end time with the utterance end times recorded
+    for the same audio file

@@ -302,7 +302,18 @@ def test_cli_position_one_without_declaration_is_ordinary(tmp_path):
 
 def test_cli_planned_a1_reads_plan_v4_histories_and_only_use_alone_counts_defect_class() -> None:
     """Defect class: non-use-alone words leaking into known core_ids or L1/L12/L14 history unreadable (AC-02)."""
-    for pos, expected_letters, expect_history in ((1, 0, False), (12, 33, True), (14, 33, True)):
+    from scripts.curriculum.validate.loader import active_plan_paths, load_plan
+
+    level_dir = Path("curriculum/l2-uk-en/lesson-plans/a1")
+    arc_positions = load_arc("a1")
+    planned_positions = {
+        int(plan["arc_ref"]["position"])
+        for plan_path in active_plan_paths(level_dir)
+        for plan in (load_plan(plan_path),)
+        if isinstance(plan.get("arc_ref"), dict) and plan["arc_ref"].get("position") is not None
+    }
+
+    for pos, expected_letters in ((1, 0), (12, 33), (14, 33)):
         res = subprocess.run(
             [PYTHON, "-m", "scripts.curriculum.learner_state", "planned", "a1", str(pos), "1", "--json"],
             capture_output=True,
@@ -313,18 +324,44 @@ def test_cli_planned_a1_reads_plan_v4_histories_and_only_use_alone_counts_defect
         assert res.returncode == 0, res.stderr
         payload = json.loads(res.stdout)
         assert len(payload["letters"]) == expected_letters
-        if not expect_history:
+        expected_history_positions = [p for p in range(1, pos) if p not in planned_positions]
+        if pos == 1:
             assert payload["cumulative_core_count"] == 0
+        if not expected_history_positions:
             assert "arc_history" not in payload
         else:
             hist = payload["arc_history"]
-            assert hist["positions"] == list(range(1, pos))
+            assert hist["positions"] == expected_history_positions
             use_alone_forms = {w["form"] for w in hist["use_alone"]}
             model_forms = {w["form"] for w in hist["use_with_model"]}
             recognise_forms = {w["form"] for w in hist["recognise"]}
-            assert "привіт" in use_alone_forms
-            assert "кіт" in recognise_forms and "кіт" not in use_alone_forms
-            assert "кава" in model_forms and "кава" not in use_alone_forms
+            if 1 in expected_history_positions:
+                assert "привіт" in use_alone_forms
+            else:
+                # Position 1 has an active plan: use_alone W-074 (привіт) enters core_ids,
+                # while recognise W-203 (кіт) must not.
+                assert "W-074" in payload["core_ids"]
+                assert "W-203" not in payload["core_ids"]
+            if 1 in expected_history_positions or 4 in expected_history_positions:
+                # Position 4 (and position 1 before its plan) supplies recognise "кіт" (W-203).
+                assert "кіт" in recognise_forms and "кіт" not in use_alone_forms
+            if pos > 12 and 12 in planned_positions:
+                # Position 12 teaches family nouns as use_with_model: W-081 (мама) stays out of core_ids.
+                assert "W-081" not in payload["core_ids"]
+            if 3 in expected_history_positions:
+                assert "кава" in model_forms and "кава" not in use_alone_forms
+            expected_tiers = {
+                item.tier
+                for entry in arc_positions
+                if entry.position in expected_history_positions and entry.history is not None
+                for item in entry.history.words
+            }
+            if "use_alone" in expected_tiers:
+                assert use_alone_forms
+            if "use_with_model" in expected_tiers:
+                assert model_forms
+            if "recognise" in expected_tiers:
+                assert recognise_forms
             assert all("source" in w and "line" in w for tier in ("use_alone", "use_with_model", "recognise") for w in hist[tier])
             # Only use_alone mapped words enter core_ids; recognise/use_with_model W-ids must not.
             model_and_rec_wids = {

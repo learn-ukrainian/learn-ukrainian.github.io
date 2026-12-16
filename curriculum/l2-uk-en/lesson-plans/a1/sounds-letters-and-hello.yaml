@@ -1,123 +1,396 @@
 plan_schema: 2
 module: sounds-letters-and-hello
 level: a1
-sequence: 2
+sequence: 1
 slug: sounds-letters-and-hello
-version: '34.0'
-title: Ukrainian sounds and first greetings
-subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
-focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
-  and courtesy, and supported reading and copying. Publisher recordings supply the listening models. The
-  letter, context and copying activities can also be done in text.
+version: '35.0'
+title: Перші літери, перші слова
+subtitle: First greeting, check-in and name exchange, supported 33-letter alphabet pass, and twelve blending
+  letters
+focus: First greeting and introduction phrases (Привіт, Добрий день, Як справи?, Все добре, Дуже добре,
+  Непогано, Мене звати, До побачення) with Anna Ohoiko recordings, supported 33-letter alphabet pass with
+  example words and sound, and unaided sound-to-letter blending on twelve letters (А, О, У, Е, І, М, Н, Т,
+  К, Л, С, Р).
+overview_en: >-
+  Practise everyday greeting, check-in, and name phrases with Anna Ohoiko recordings, stress marks, and English
+  meanings: casual «Привіт» (hi), plus «Як справи?» (how are you?), «Все добре» (all good), «Дуже добре» (very
+  good), «Непогано» (not bad), and «Мене звати…» (my name is…). Recognise polite formal ви greetings («Добрий
+  день», hello) and the formal goodbye «До побачення» (goodbye) when you hear them. See and hear all 33
+  Ukrainian letters (including soft sign ь in «день») with example words, then blend twelve letters (А, О, У,
+  Е, І, М, Н, Т, К, Л, С, Р) into short syllables and words.
 objectives:
-- Choose and say a suitable greeting, courtesy chunk and farewell for a real recipient.
-- Distinguish hearing a sound from reading a letter, using the full printed alphabet as a reference while acquiring
-  only the declared twelve letters.
-- Recognise acquired capital/small-letter forms and read a familiar greeting after all of its letters are
-  available. Copy the greeting from a visible model onto a study card.
-- Identify the stressed beat in recorded examples. Preview textbook descriptions of statement, question
-  and exclamation intonation.
+- Greet a new friend, ask how they are, answer, ask back, and share names in two short casual conversations.
+- Recognise polite formal greetings and goodbyes when you hear them.
+- Follow all 33 Ukrainian letters with example words and sound, and see how soft sign ь works in «день».
+- Sound out short syllables and words built from your first twelve Ukrainian letters on your own.
 connects_to:
-- who-am-i
-prerequisites:
-- introduction-to-ukrainian
+- whole-alphabet
+prerequisites: []
 register: neutral
 changelog:
-- '10.0 (2026-10-30): Independently authored replacement under #8425 and A1 arc r6; supersedes the exact-byte
-  retired position-1 plan without using its lesson content.'
-- '11.0 (2026-10-31): Apply CTO C20 disposition; whole visible videos retained, unverified word-model claims
-  withdrawn and listed as residuals; declare teacher modelling of acquired letters, move speaker-reference
-  introduction after its letter, and remove word ids used as pack ids. Add publisher-linked standalone word
-  recordings with measured full-file intervals as the audio models; retain the whole videos for exposure.'
-- '12.0 (2026-12-01): Apply Contract 1 findings on sound-to-letter practice, activity variation, supported
-  copying, vocabulary timing and the oral recap.'
-- '13.0 (2026-12-01): Apply Contract 1 findings on decodable print and dedicated recordings. The three whole
-  greeting and courtesy videos remain optional exposure; their word timestamps are unverified. Bring the
-  recap job into line with the oral task.'
-- '14.0 (2026-12-01): Apply the self-study decision. Model letter forms and whole phrases in text and pictures.
-  Keep available recordings as optional pronunciation support.'
-- '15.0 (2026-12-01): Bind publisher letter models under DEC-A3A0-A1LISTEN. Use the dedicated recordings
-  for listening and keep early phrase practice by ear. Vary sound-letter practice and give the recap a concrete
-  offer to answer. Teach the W-294 farewell sense in the lesson context and track the formula binding separately.'
-- '16.0 (2026-12-01): Apply the independent plan review. Keep the whole-video contour example unscored,
-  align courtesy responses and time-of-day consolidation with their situations, and apply the stress cue
-  to the familiar greeting only.'
-- '17.0 (2026-12-01): Compare stress across three bounded recordings, rehearse speech contours with a
-  familiar word, vary workbook operations, carry supported copying into the recap, and teach the
-  arc-owned oral status response here.'
-- '18.0 (2026-12-01): Model the complete initial two-sound cue, and separate the by-ear affirmative
-  response from the printed speaker and addressee sort.'
-- '19.0 (2026-12-01): Reuse the status response in the recap and distinguish the number of sounds in
-  three comparable letter models.'
-- '20.0 (2026-12-01): Use quizzes for choices that need answer feedback, keep observation for worked
-  examples, and rehearse both answers to a seat offer before the recap.'
-- '21.0 (2026-12-01): Bind the textbook contour descriptions and distinguish the isolated vowel models
-  from unstressed vowels in example words.'
-- '22.0 (2026-12-02): Use V-113 for listening-only farewell recognition and keep it out of the vocabulary deck.'
-- '23.0 (2026-12-02): Check stress on a listening example that the lesson has not already marked.'
-- '24.0 (2026-12-02): Use English lesson headings, include courtesy in the lesson 4 job,
-  explain why W-274 stays listening-only here and remove an unrelated citation from lesson 2.'
-- '25.0 (2026-12-02): Preview speech contours without scoring them. Introduce the negative reply
-  before the seat offer and give the informal farewell a one-person context.'
-- '26.0 (2026-12-02): Present T-111 as descriptions. Position 6 gives the first scored question
-  contour item using a recording, as assigned by the arc.'
-- '27.0 (2026-12-02): Use an English module title, name the reply practice in lessons 2 and 3,
-  and remove the unrelated model from the courtesy ordering activity.'
-- '28.0 (2026-12-02): Use the full printed alphabet as an unscored reference, model the affirmative
-  reply for lesson 3 and retrieve the recorded night-time word in lesson 5.'
-- '29.0 (2026-12-02): Reuse the new-acquaintance greeting in lesson 5 and use the stress source
-  for prominence in lesson 4.'
-- '30.0 (2026-12-02): Teach V-111 as a general greeting and identify the initial sound in V-129.'
-- '31.0 (2026-12-02): Make the courtesy checks depend on their recordings and use an unscored
-  schedule example without playback.'
-- '32.0 (2026-12-02): Include the source-verified stress of the acquired greeting in the review deck.'
-- '33.0 (2026-12-02): Use the contour source only for unscored descriptions of whole sentences.'
-- '34.0 (2026-12-04): Bind scored listening to lesson models and give unscored worked routes without playback.'
+- '35.0 (2026-12-16): Rewrite under Plan 4.1 and the four A1 trial rules (#13905 comment 7750386518, #13982)
+  with word tiers, Anna Ohoiko recordings and timestamps, 33-letter supported pass, 12-letter blending, and
+  open writer steps/activities under Change 3.'
 arc_ref:
   level: a1
-  position: 2
+  position: 1
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml
-  sha256: db16cd845aa217cce4fc549d56baa417d823d5f3789cd7090f82650d7d0bc394
+  sha256: a428211f2dc00adfbf5a85879c11a916ca4b7d91eb83e2564bccbea44b074fc6
 lessons:
 - n: 1
-  slug: hello-and-alphabet
-  title: First greeting by ear
+  slug: first-letters-first-words
+  title: Перші літери, перші слова
   kind: teach
-  job: Hear and practise a peer greeting, then connect the first four written letters to their spoken models.
-  rationale: Begin with a useful spoken turn. Use English for the situation, meaning and feedback. Show
-    the alphabet as a reference and use only the four acquired letters in the letter tasks.
+  closes_with_recap: true
+  job: Greet someone, ask how they are, share names in a short casual conversation, and sound out short
+    syllables and words built from your first twelve Ukrainian letters.
+  rationale: >-
+    A1 trial opener under council decision #13905 (comment 7750386518) and Plan 4.1. Open on screen one with
+    audible, stress-checked Ukrainian and English support beside it (Change 1) so an adult beginner
+    immediately hears and uses a real first exchange. Print only dialogue lines whose transcript and recording
+    agree, each with start and end times. Word tiers govern later lessons (Change 2): only use_alone words
+    (привіт, мене, звати) count as known without help later; Як справи? (A1 interrogative adverb sense of як)
+    and добре stay use_with_model until Lesson 3 (ruling 2026-12-16); reading words, alphabet example words,
+    and dialogue support words/formulas stay recognise and are glossed where they appear. Under Change 3, step
+    sequence and workbook activity selection remain open to the writer in lesson-1.steps.yaml (judged under
+    Change 4), with strictly more than half of workbook activities scored and testing only taught or modelled
+    words. Pacing trim order if lesson time runs tight: shorten first the formal items not in the opening
+    dialogue («Як ви?», «До побачення») and the intonation check; never shorten the informal exchange rehearsal
+    (both shapes) or the twelve-letter blending practice.
+
+    Closing-check evaluator and writer protocol (not printed on the learner page): score the two parts
+    separately with teaching models, notes, stress marks, and English glosses hidden throughout the first
+    attempt, recording any model-supported retry separately from the unaided first attempt. Part 1 (informal
+    spoken exchange): per Plan 4.1 Pilot item 5, the evaluator acts as the live partner reading fixed partner
+    scripts aloud (including one spoken partner name chosen from Марко, Тарас, or Роман, built only from the
+    twelve taught letters and differing from Олена — no pre-recorded audio needed for partner turns or names),
+    giving each of the five actions its own turn credited once: Meeting A (learner starts) — action 1 greeting
+    (Привіт), partner greets back and waits, action 2 check-in (Як справи? or Як ти?), partner answers without
+    asking back; Meeting B (partner starts) — partner greets and asks how the learner is, action 3 answer (Все
+    добре, Дуже добре, or Непогано) and action 4 return check-in (Як ти?; also accept ULP informal returns А у
+    тебе? / А в тебе? / А ти як? if produced), partner answers and waits, action 5 name exchange (Мене звати…
+    plus А тебе? or Як тебе звати?), partner gives their name, and the evaluator notes whether the learner
+    caught the spoken name (repeats it or picks it from written Марко, Тарас, Роман). Only these informal and
+    register-neutral phrases are scored; the formal ви contrast set (Добрий день, Як ви?, А у вас?, Як вас
+    звати?, А вас?) and «До побачення» stay listen-and-recognise only. Part 2 (unaided reading and blending):
+    test the held-out print items in s2.task.learner_reads — syllables «ну, ні, на, нан, нун» (T-110) and «ла»
+    (T-111) plus words «ніс» (T-111), «море» (T-112), and «місто» (T-113) — with zero audio, stress marks,
+    translations, or hints before the first try. Vocabulary (Slovnyk) and resource (Resursy) entries for
+    held-out reading words (ніс, море, місто, and V-136) must stay hidden until the first attempt is recorded.
+    Post-attempt feedback: play bound word audio V-136 for «місто»; for items without word audio, show the
+    syllable split, play standalone vowel clips (V-121 to V-125) and matching consonant cues — hard consonants
+    from V-126 to V-129, V-131, V-132 (initial sound), hard [л] heard before у in V-160 (яблуко) for «ла», and
+    for «ні» and «ніс» remind the learner that н softens before і (T-114, T-115) and play the soft final [н′]
+    of «день» in V-102 — then let the learner read again.
   inventory:
     phonetics:
       letters:
       - А
+      - О
+      - У
+      - Е
       - І
-      - Я
       - М
+      - Н
+      - Т
+      - К
+      - Л
+      - С
+      - Р
       sounds: []
     grammar:
-    - id: G-a1-012
-      point: An audible sound and a visible letter are different units; an alphabet overview does not make
-        every displayed letter acquired.
+    - id: G-a1-032
+      point: Sounds join into syllables and words using twelve taught letters; greetings, check-ins and name
+        exchanges are learned as whole spoken phrases.
       evidence:
       - T-101
       - T-102
-      - V-121
+      - T-106
+      - T-107
+      - T-110
+      - T-114
+      - T-115
     vocabulary:
       core:
       - lemma: привіт
         evidence: W-074
+        tier: use_alone
         forms:
         - noun:inanim:m:v_naz
       - lemma: я
         evidence: W-001
+        tier: use_alone
         forms:
-        - noun:anim:s:v_naz:pron:pers:1
-      incidental: []
+        - noun:anim:s:v_zna:pron:pers:1
+      - lemma: звати
+        evidence: W-270
+        tier: use_alone
+        forms:
+        - verb:imperf:inf
+      - lemma: як
+        evidence: W-279
+        tier: use_with_model
+        forms:
+        - adv:pron:int:rel
+      - lemma: справа
+        evidence: W-322
+        tier: use_with_model
+        forms:
+        - noun:inanim:p:v_naz
+      - lemma: добре
+        evidence: W-236
+        tier: use_with_model
+        forms:
+        - adv:compb:predic
+      incidental:
+      - lemma: мама
+        evidence: W-081
+        tier: recognise
+      - lemma: тато
+        evidence: W-101
+        tier: recognise
+      - lemma: сестра
+        evidence: W-206
+        tier: recognise
+      - lemma: метро
+        evidence: W-323
+        tier: recognise
+      - lemma: місто
+        evidence: W-324
+        tier: recognise
+      - lemma: молоко
+        evidence: W-325
+        tier: recognise
+      - lemma: море
+        evidence: W-326
+        tier: recognise
+      - lemma: кіт
+        evidence: W-203
+        tier: recognise
+      - lemma: ніс
+        evidence: W-327
+        tier: recognise
+      - lemma: сік
+        evidence: W-328
+        tier: recognise
+      - lemma: добрий
+        evidence: W-075
+        tier: recognise
+      - lemma: день
+        evidence: W-076
+        tier: recognise
+      - lemma: непогано
+        evidence: W-329
+        tier: recognise
+      - lemma: дуже
+        evidence: W-276
+        tier: recognise
+      - lemma: а
+        evidence: W-053
+        tier: recognise
+      - lemma: ви
+        evidence: W-007
+        tier: recognise
+      - lemma: ти
+        evidence: W-002
+        tier: recognise
+      - lemma: Дуже приємно!
+        evidence: W-305
+        tier: recognise
+      - lemma: взаємно
+        evidence: W-330
+        tier: recognise
+      - lemma: До побачення!
+        evidence: W-290
+        tier: recognise
+      - lemma: весь
+        evidence: W-331
+        tier: recognise
+      - lemma: ананас
+        evidence: W-349
+        tier: recognise
+      - lemma: барабан
+        evidence: W-350
+        tier: recognise
+      - lemma: валіза
+        evidence: W-351
+        tier: recognise
+      - lemma: горіх
+        evidence: W-352
+        tier: recognise
+      - lemma: ґудзик
+        evidence: W-216
+        tier: recognise
+      - lemma: дерево
+        evidence: W-353
+        tier: recognise
+      - lemma: енергія
+        evidence: W-354
+        tier: recognise
+      - lemma: єнот
+        evidence: W-127
+        tier: recognise
+      - lemma: жаба
+        evidence: W-355
+        tier: recognise
+      - lemma: зуб
+        evidence: W-118
+        tier: recognise
+      - lemma: дитина
+        evidence: W-202
+        tier: recognise
+      - lemma: іграшка
+        evidence: W-356
+        tier: recognise
+      - lemma: їжак
+        evidence: W-357
+        tier: recognise
+      - lemma: йога
+        evidence: W-358
+        tier: recognise
+      - lemma: книжка
+        evidence: W-204
+        tier: recognise
+      - lemma: літак
+        evidence: W-359
+        tier: recognise
+      - lemma: морква
+        evidence: W-360
+        tier: recognise
+      - lemma: ножиці
+        evidence: W-361
+        tier: recognise
+      - lemma: огірок
+        evidence: W-362
+        tier: recognise
+      - lemma: прапор
+        evidence: W-194
+        tier: recognise
+      - lemma: риба
+        evidence: W-363
+        tier: recognise
+      - lemma: сумка
+        evidence: W-364
+        tier: recognise
+      - lemma: телефон
+        evidence: W-207
+        tier: recognise
+      - lemma: Україна
+        evidence: W-183
+        tier: recognise
+      - lemma: фотоапарат
+        evidence: W-365
+        tier: recognise
+      - lemma: хліб
+        evidence: W-110
+        tier: recognise
+      - lemma: цукерка
+        evidence: W-366
+        tier: recognise
+      - lemma: чай
+        evidence: W-109
+        tier: recognise
+      - lemma: шапка
+        evidence: W-367
+        tier: recognise
+      - lemma: щітка
+        evidence: W-368
+        tier: recognise
+      - lemma: Юпітер
+        evidence: W-369
+        tier: recognise
+      - lemma: яблуко
+        evidence: W-370
+        tier: recognise
       recycled: []
   steps:
   - id: s1
     kind: teach
+    teach: >-
+      Open on screen one with the complete ULP 1-03 first exchange printed line by line with speaker named on
+      every turn, verified stress, English glosses beside each line, and each line carrying its own recording
+      with start and end times: (1) Джон — «Добрий день.» (V-102, 0.0 to 1.28 s), (2) Олена — «Добрий день.»
+      (V-120, 184.74 to 185.43 s), (3) Джон — «Як справи?» (V-118, 226.10 to 227.25 s), (4) Олена —
+      «Непогано.» (V-110, 187.71 to 188.59 s) «А у вас?» (V-113, 239.80 to 240.69 s, taught as a whole formal
+      formula meaning "And with you?"), (5) Джон — «Дуже добре.» (V-119, 190.05 to 190.99 s) «Як вас звати?»
+      (V-104, 0.0 to 1.44 s), (6) Олена — «Олена.» (V-137, 193.77 to 194.31 s) «А вас?» (V-112, 186.10 to
+      186.99 s), (7) Джон — «Мене звати Джон.» (V-138, 196.11 to 197.22 s), (8) Олена — «Дуже приємно.»
+      (V-114, 0.0 to 1.26 s), (9) Джон — «Взаємно.» (V-115, 0.0 to 0.99 s). On first sight of the stressed
+      lines, note in one line per T-117 (S-101) that the accent mark shows the syllable said with more force.
+      Follow with V-117 (ULP 1-03 scene 9-A, 183.19 to 200.51 s) for continuous listening exposure (keep its
+      third line, 189.02 to 189.58 s, unprinted: heard short; author's print «А у вас?», taught with V-113
+      only). Secure the conversation before moving to letters: require replay, a brief breakdown of what each
+      turn does, one brief listen-and-repeat check per T-118 (S-102) on falling statement intonation («Все
+      добре.» [V-109], «Мене звати…» [V-103]) versus rising question intonation with prominence on the question
+      word «Як» («Як справи?» [V-118], «Як вас звати?» [V-104]),
+      and a register note keeping only true ти/ви contrasts on opposite sides — informal peer ти («Привіт»
+      [V-101], «Як ти?» [V-107], «Як тебе звати?» [V-105], «А тебе?» [V-111]) versus formal adult ви («Добрий
+      день» [V-102], «Як ви?» [V-108], «А у вас?» [V-113], «Як вас звати?» [V-104], «А вас?» [V-112]) — while
+      labelling the register-neutral phrases usable with both ти and ви: «Як справи?» (V-118), «Все добре»
+      (V-109), «Дуже добре» (V-119), «Непогано» (V-110), «Мене звати…» (V-103), «Дуже приємно» (V-114), and
+      «Взаємно» (V-115). Present «До побачення» (V-116) as the standard goodbye in formal situations (T-116,
+      T-106, X-101), also possible with ти, while friends usually say something shorter. State in one line that
+      «А тебе?» asks only for a name, and present «Як ти?» as one way to ask back informally in this lesson
+      (Lesson 3 adds other informal returns such as «А в тебе?»). Focus active spoken rehearsal on the informal
+      peer set plus the register-neutral phrases needed for the closing check, and require supported rehearsal
+      of both informal peer-exchange shapes assembled from the recorded phrases (marked as written by us, on
+      cues different from the closing check) — one run where the learner starts with «Привіт» and «Як справи?»
+      or «Як ти?», and one run where the partner starts so the learner answers and asks back with «Як ти?»
+      before exchanging names; keep the formal ви contrast set and «До побачення» as
+      listen-and-recognise only (not scored here). Next, run a supported pass through all 33 Ukrainian letters:
+      the learner hears and matches the 32 sounded letters with example words with English glosses and sound
+      using Anna Ohoiko alphabet recordings (V-121 to V-132 for the twelve blending letters; V-141 to V-160 for
+      the remaining twenty sounded letters), and sees soft sign ь in «день» while hearing its softened final
+      consonant in V-102 («Добрий день.»), noting per T-114 that ь has no sound of its own and marks softness
+      of the preceding consonant. Keep unaided reading and blending strictly on the twelve taught letters А, О,
+      У, Е, І, М, Н, Т, К, Л, С, Р (T-102 for identifying initial speech sounds and vowel vs consonant classes;
+      T-110 for blending; T-114 and T-115 for hard/soft pairs and softening before і). Sound cues for the twelve
+      letters: play standalone vowel sounds at the start of V-121 to V-125 (especially О in V-122 and Е in
+      V-124); for hard consonants М, Н, Т, К, С, Р, point to the first sound of the example word in V-126 to
+      V-129, V-131, and V-132 (морква, ножиці, телефон, книжка, сумка, риба — never blend letter names); for Л,
+      keep V-130 (літак) for the alphabet pass while noting that initial л before і is soft [л′] (T-114,
+      T-115), and take the hard [л] heard before у in V-160 (яблуко); for soft [н′] before і, use the soft final
+      consonant of «день» in V-102 (T-114, T-115). Before the closing check, ensure each of the twelve assessed
+      letters has its sound heard once and used in at least one supported blend, with a worked blend and
+      supported try for every closing-check pattern using ONLY these worked teaching examples (never the
+      held-out closing-check items): (1) open CV syllables across all five vowels and all consonants including
+      before-і (ма, то, лу, ре, но, мі, сі, кі, noting briefly per T-114 and T-115 that consonants soften or
+      semi-soften before і while leaving the wider hard/soft system to its later lesson), (2) closed CVC words
+      (кіт, сік), (3) two-syllable words (мама [V-133], тато [V-134]), (4) three-syllable word (молоко —
+      мо-ло-ко), and (5) consonant-cluster words (метро, сестра [V-135]). Promise whole-word playback in s1 only
+      for V-133 (мама), V-134 (тато), and V-135 (сестра); keep the held-out closing-check items (T-110 «ну, ні,
+      на, нан, нун», T-111 «ніс, ла», T-112 «море», T-113 «місто») out of s1, and keep vocabulary and resource
+      entries for held-out reading words hidden until the first attempt is recorded. Practice and help rules:
+      use teaching clips for rehearsal and fresh cues for scored checks (keeping English options visible and
+      revealing Ukrainian transcripts and keyed translations only after all first responses are recorded).
+      Allowed help during teaching: matching recordings, verified stress, English glosses, and a supplied model
+      name for writing or typing practice. Before any scored first attempt, hide answer-revealing audio,
+      transcripts, stress marks, and teaching models; mark any writer-authored example as written by us, never
+      as a quotation.
+    introduces:
+      letters:
+      - А
+      - О
+      - У
+      - Е
+      - І
+      - М
+      - Н
+      - Т
+      - К
+      - Л
+      - С
+      - Р
+      grammar:
+      - G-a1-032
+      vocabulary:
+      - W-074
+      - W-001
+      - W-270
+      - W-279
+      - W-322
+      - W-236
     uses:
       grammar: []
       vocabulary: []
@@ -125,1110 +398,358 @@ lessons:
     - T-101
     - T-102
     - T-106
-    - V-105
-    practice:
-    - a1
-    needs: []
-    teach: Give a familiar-peer arrival situation and its meaning in English. Play the dedicated V-105 greeting,
-      let the learner echo it, and compare the sound they heard with the idea of a written letter. Keep
-      the written Ukrainian greeting out of the worked models, answer options and feedback until lesson
-      3. Pair each worked scene with its English
-      meaning so it can also be studied without playback.
-    introduces:
-      letters: []
-      grammar:
-      - G-a1-012
-      vocabulary:
-      - W-074
-  - id: s2
-    kind: teach
-    uses:
-      grammar: []
-      vocabulary: []
-    evidence:
-    - T-101
-    - T-102
+    - T-107
+    - T-109
+    - T-110
+    - T-114
+    - T-115
+    - T-116
+    - T-117
+    - T-118
+    - X-101
+    - S-101
+    - S-102
     - S-103
     - V-101
-    - V-121
-    - V-122
-    - V-123
-    - V-124
-    - T-110
-    practice:
-    - a2
-    needs: []
-    teach: Show the full 33-letter printed chart as an unscored reference, using the publisher table
-      linked by V-121. Keep practice within the staged letters. Play V-121 to V-124 and point to each
-      capital and small shape.
-      Echo the isolated vowel cues for А and І and the example's first sound for М. For Я, echo the complete two-sound cue at the start of the
-      V-123 example, a short y sound followed by the vowel а, as in T-110. Give the same letter forms
-      and English sound cues for self-study without playback. Use the complete Я cue to introduce the
-      isolated first-person word. Keep the example words by ear.
-    introduces:
-      letters:
-      - А
-      - І
-      - Я
-      - М
-      grammar: []
-      vocabulary:
-      - W-001
-  - id: s3
-    kind: practice
-    uses:
-      grammar:
-      - G-a1-012
-      vocabulary:
-      - W-074
-      - W-001
-    evidence:
-    - T-101
+    - V-102
+    - V-103
+    - V-104
     - V-105
+    - V-107
+    - V-108
+    - V-109
+    - V-110
+    - V-111
+    - V-112
+    - V-113
+    - V-114
+    - V-115
+    - V-116
+    - V-117
+    - V-118
+    - V-119
+    - V-120
     - V-121
     - V-122
     - V-123
     - V-124
-    - T-110
-    practice:
-    - a3
-    - a4
-    needs: []
-  consolidation:
-  - a3
-  - a4
-  activities:
-  - id: a1
-    type: observe
-    placement: inline
-    focus: Play V-105, then echo it as a greeting when a familiar peer arrives. Compare worked arrival
-      and departure scenes and notice the purpose of the greeting. Use English captions in the text route.
-    targets:
-    - W-074
-    learner_reads: []
-  - id: a2
-    type: quiz
-    placement: inline
-    focus: After repeating each publisher demonstration, use a small-letter initial on a capital-and-small
-      reference card to find the corresponding capital in a name-badge layout. Use А, І, Я and М. The reference
-      card supplies the same visual task when playback is unavailable.
-    targets: []
-    learner_reads: []
-    options:
-    - А
-    - І
-    - Я
-    - М
-  - id: a3
-    type: match-up
-    placement: workbook
-    focus: Play V-121 through V-124 in a new order. Match the isolated cues for А and І, both opening
-      sounds together for Я, and the example's first sound for М to the four acquired glyphs. Give the
-      matched capital and small forms in feedback. Without playback, use the four worked English sound
-      cards from s2 as an unscored preview.
-    targets: []
-    learner_reads: []
-  - id: a4
-    type: odd-one-out
-    placement: workbook
-    focus: Replay the worked cues from V-121, V-122 and V-123. Choose the cue that has a different
-      number of sounds. In feedback, contrast the one-sound cues for А and І with the two sounds held
-      together for Я. Without playback, show the taught English sound descriptions with the answer as
-      an unscored worked example.
-    targets: []
-    learner_reads: []
-  videos:
-  - evidence: V-101
-    use: Optional whole-video exposure to the alphabet.
-  - evidence: V-103
-    use: Optional whole-video exposure to greetings.
-  - evidence: V-105
-    use: Listen and echo the peer greeting in a1.
-  - evidence: V-121
-    use: Use the isolated vowel cue with its letter.
-  - evidence: V-122
-    use: Use the isolated vowel cue with its letter.
-  - evidence: V-123
-    use: Play the two sounds at the start of the publisher's example for Я.
-  - evidence: V-124
-    use: Play the publisher's initial-sound example with its letter.
-  practice:
-    vocabulary: core
-    stress: []
-    patterns: []
-- n: 2
-  slug: vowels-and-first-words
-  title: Vowels, time words and first replies
-  kind: teach
-  job: Connect the heard vowel sounds to their letters and recognise Т, place heard time words in a schedule,
-    identify the speaker and peer labels, and hear a model of the affirmative reply for lesson 3.
-  rationale: Explain the six vowel sounds with the textbook reference. The listening repeats the acquired
-    letters' models. Use English schedule cues alongside the time-word recordings.
-  inventory:
-    phonetics:
-      letters:
-      - Е
-      - И
-      - О
-      - Т
-      sounds: []
-    grammar:
-    - id: G-a1-013
-      point: Six Ukrainian vowel sounds are distinguished by hearing; the staged vowel letters connect heard
-        sounds to print.
-      evidence:
-      - T-107
-      - V-125
-      - V-126
-      - V-127
-      - V-133
-    vocabulary:
-      core:
-      - lemma: ти
-        evidence: W-002
-        forms:
-        - noun:anim:s:v_naz:pron:pers:2
-      - lemma: день
-        evidence: W-076
-        forms:
-        - noun:inanim:m:v_naz
-      - lemma: ранок
-        evidence: W-237
-        forms:
-        - noun:inanim:m:v_naz
-      - lemma: вечір
-        evidence: W-200
-        forms:
-        - noun:inanim:m:v_naz
-      - lemma: ніч
-        evidence: W-220
-        forms:
-        - noun:inanim:f:v_naz
-      - lemma: так
-        evidence: W-096
-        forms:
-        - part
-      incidental: []
-      recycled:
-      - W-001
-  steps:
-  - id: s1
-    kind: teach
-    uses:
-      grammar: []
-      vocabulary: []
-    evidence:
-    - T-102
-    - T-107
-    - V-121
-    - V-122
-    - V-133
     - V-125
     - V-126
     - V-127
     - V-128
-    - T-112
-    practice:
-    - a1
-    - a4
-    needs: []
-    teach: Use T-107 to explain that there are six vowel sounds. Replay the isolated А and І cues and
-      play the isolated Е and О cues. In V-125 the example starts with an unstressed vowel. Use the
-      isolated Е cue for a clear model and explain that unstressed Е and И can sound closer, as in T-112.
-      In V-126, listen for the stressed И in the second syllable of the example. Hear the isolated vowel
-      cue in V-133 as a preview. Leave its letter out of identification,
-      reading and copying tasks until position 3. Introduce the form and heard initial sound of Т and contrast
-      its brief closure with a held vowel. Use the same capital and small samples with English sound-production
-      cues when playback is unavailable.
-    introduces:
-      letters:
-      - Е
-      - И
-      - О
-      - Т
-      grammar:
-      - G-a1-013
-      vocabulary: []
-  - id: s2
-    kind: teach
-    uses:
-      grammar: []
-      vocabulary: []
-    evidence:
-    - V-106
-    - V-110
-    - V-108
-    - V-109
-    - V-107
-    - T-108
-    practice:
-    - a2
-    needs: []
-    teach: Use the English daily schedule to establish the four meanings, and V-106 to V-109 for the Ukrainian
-      time words. Keep them by ear here. Introduce the decodable speaker and peer labels in short illustrated
-      examples. Play the positive response V-110 as an intact spoken model and keep its spelling outside
-      the print task.
-    introduces:
-      letters: []
-      grammar: []
-      vocabulary:
-      - W-002
-      - W-076
-      - W-237
-      - W-200
-      - W-220
-      - W-096
-  - id: s3
-    kind: practice
-    uses:
-      grammar:
-      - G-a1-013
-      vocabulary:
-      - W-001
-      - W-002
-      - W-076
-      - W-237
-      - W-200
-      - W-220
-      - W-096
-    evidence:
-    - T-102
-    - V-106
-    - V-110
-    - V-108
-    - V-109
-    - V-107
-    - T-108
-    practice:
-    - a3
-    needs: []
-  consolidation:
-  - a3
-  - a4
-  activities:
-  - id: a1
-    type: letter-grid
-    placement: inline
-    focus: Find Е, И, О and Т and their small shapes on the reference grid. Use the worked print cues
-      to identify which sound briefly stops the airflow, then say all four. Playback may support
-      pronunciation practice after the print task.
-    targets: []
-    learner_reads: []
-  - id: a2
-    type: quiz
-    placement: inline
-    focus: Replay the four time-word recordings V-106 through V-109 from the worked schedule. For each
-      clip, choose the matching point in the schedule before checking against the model. Without
-      playback, use an unscored worked schedule with English meanings.
-    targets:
-    - W-076
-    - W-237
-    - W-200
-    - W-220
-    learner_reads: []
-    options: []
-  - id: a3
-    type: group-sort
-    placement: workbook
-    focus: Sort only the decodable speaker and peer labels by who is talking in an English check-in scene.
-      Change who speaks between scenes. Play V-110 as the oral response in the separate worked example,
-      then begin the sort with the two labels.
-    targets:
-    - W-001
-    - W-002
-    learner_reads: []
-  - id: a4
-    type: quiz
-    placement: workbook
-    focus: Play the worked cues and ask which acquired sign matches. For І and И use the isolated vowel
-      from V-122 and the stressed second syllable of the V-126 example. For Е use the isolated cue from
-      V-125. Give the matching capital and small form and replay the cue in feedback. Without playback,
-      show the worked sound cues from s1 and their matching glyphs without scoring.
-    targets: []
-    learner_reads: []
-    options:
-    - Е
-    - И
-    - О
-    - Т
-    - І
-  videos:
-  - evidence: V-101
-    use: Optional whole-video exposure to the alphabet.
-  - evidence: V-106
-    use: Dedicated model for the listening in s2.
-  - evidence: V-107
-    use: Dedicated model for the listening in s2.
-  - evidence: V-108
-    use: Dedicated model for the listening in s2.
-  - evidence: V-109
-    use: Dedicated model for the listening in s2.
-  - evidence: V-110
-    use: Dedicated model for the listening in s2.
-  - evidence: V-125
-    use: Use the isolated Е cue with its letter. The example's unstressed initial vowel is exposure.
-  - evidence: V-126
-    use: Play the vowel И from the stressed second syllable in the publisher's example.
-  - evidence: V-127
-    use: Use the isolated vowel cue with its letter.
-  - evidence: V-128
-    use: Play the publisher's initial-sound example with its letter.
-  - evidence: V-121
-    use: Replay the isolated vowel cue.
-  - evidence: V-122
-    use: Replay the isolated vowel cue.
-  - evidence: V-133
-    use: Preview the isolated vowel cue by ear.
-  practice:
-    vocabulary: core
-    stress: []
-    patterns: []
-- n: 3
-  slug: greetings-in-print
-  title: Read a greeting and respond to a peer
-  kind: teach
-  job: Read and copy the familiar greeting after learning its remaining letters, choose an opening or farewell
-    for the listener, answer a check-in and accept or decline a seat.
-  rationale: The familiar greeting is now decodable. Give the remaining greetings and farewells by ear with
-    English meanings. Print practice uses the familiar greeting and the newly decodable negative response.
-  inventory:
-    phonetics:
-      letters:
-      - Н
-      - В
-      - П
-      - Р
-      sounds: []
-    grammar: []
-    vocabulary:
-      core:
-      - lemma: Вітаю!
-        evidence: W-295
-        forms: []
-      - lemma: Бувай!
-        evidence: W-294
-        forms: []
-      - lemma: ні
-        evidence: W-062
-        forms:
-        - part
-      - lemma: добре
-        evidence: W-236
-        forms:
-        - adv:compb:predic
-      incidental: []
-      recycled:
-      - W-074
-      - W-001
-      - W-002
-      - W-096
-  steps:
-  - id: s1
-    kind: teach
-    uses:
-      grammar: []
-      vocabulary:
-      - W-074
-    evidence:
-    - T-101
-    - T-102
-    - V-103
-    - V-105
     - V-129
     - V-130
     - V-131
     - V-132
-    practice:
-    - a1
-    - a4
-    needs: []
-    teach: Play V-129 through V-132 and use the initial sounds in the examples as the models for Н, В, П
-      and Р. Pair those sound cues with capital and small forms. Use the visible models without playback.
-      Show the decodable greeting and read it with V-105. Find the new letters that occur in it, then use
-      the initial sound of the V-129 example for Н.
-    introduces:
-      letters:
-      - Н
-      - В
-      - П
-      - Р
-      grammar: []
-      vocabulary: []
-  - id: s2
-    kind: teach
-    uses:
-      grammar: []
-      vocabulary:
-      - W-096
-    evidence:
-    - V-110
-    - T-106
-    - X-101
-    - V-105
-    - V-111
-    - V-112
-    - V-113
+    - V-133
     - V-134
-    practice:
-    - a2
+    - V-135
+    - V-137
+    - V-138
+    - V-141
+    - V-142
+    - V-143
+    - V-144
+    - V-145
+    - V-146
+    - V-147
+    - V-148
+    - V-149
+    - V-150
+    - V-151
+    - V-152
+    - V-153
+    - V-154
+    - V-155
+    - V-156
+    - V-157
+    - V-158
+    - V-159
+    - V-160
+    practice: []
     needs: []
-    teach: Play V-111 as a general polite greeting, for example when meeting a new acquaintance.
-      Play V-112 when saying goodbye to one familiar
-      peer and V-113 for recognising another informal goodbye.
-      Keep each fixed chunk intact and by ear. Position 2 owns the V-113 farewell as a recognition
-      item pending exact-form stress verification. Play that recording and show its meaning in English.
-      The text route uses English situation cues and the decodable greeting. Teach the formula in
-      V-112 (W-294) as an informal farewell to one person, “bye”,
-      following the ВТС entry for бувати and Balla’s informal farewell sense at “so long”. Use that meaning
-      in the model and feedback. Before the seat-offer practice, show «ні» (W-062) with the English
-      meaning “no”. Blend the acquired Н and І cues to read it, then use it in a worked decline.
-      Play V-110 as the worked acceptance reply in the same scene.
-      Introduce W-236 as “well” or “fine” in reply to an English check-in.
-      Pause after the prompt and play the isolated word in V-134 before the learner echoes it. Keep
-      its spelling out of the visible model, options and feedback. In the text route, practise recognising
-      the meaning and when to use it from English situation cues.
-    introduces:
-      letters: []
-      grammar: []
-      vocabulary:
-      - W-295
-      - W-294
-      - W-062
-      - W-236
-  - id: s3
-    kind: practice
+  - id: s2
+    kind: recap
     uses:
-      grammar: []
+      grammar:
+      - G-a1-032
       vocabulary:
       - W-074
       - W-001
-      - W-002
-      - W-062
-      - W-295
-      - W-294
+      - W-270
+      - W-279
+      - W-322
       - W-236
-      - W-096
     evidence:
-    - X-101
-    - V-105
-    - V-113
-    - V-112
-    - V-111
-    - V-134
-    - V-110
-    practice:
-    - a3
-    - a5
-    needs: []
-  consolidation:
-  - a3
-  - a4
-  - a5
-  activities:
-  - id: a1
-    type: letter-grid
-    placement: inline
-    focus: Play the V-129 through V-132 examples and match their opening sounds to the worked letter
-      forms. Use the start of V-129 for Н/н. Without playback, show the four matches as an unscored
-      worked preview. In either route, find В, П and Р in the visible familiar greeting and read it.
-    targets:
-    - W-074
-    learner_reads: []
-  - id: a2
-    type: quiz
-    placement: inline
-    focus: Replay V-111 through V-113 from the worked meetings. Decide which clip opens a meeting and
-      which clips close it. Use V-111 as a general greeting with a new acquaintance or a familiar peer.
-      In English feedback, give “bye”, said to one familiar person, for V-112 and explain the purpose
-      of the V-113 farewell. Keep words with later letters out of visible choices and feedback. Without
-      playback, show the English scenes and the worked greeting or farewell choices without scoring.
-    targets:
-    - W-074
-    - W-295
-    - W-294
-    learner_reads: []
-    options: []
-  - id: a3
-    type: anagram
-    placement: workbook
-    focus: Reassemble the already decodable greeting from its letter tiles. Leave the source model visible
-      while the learner copies the greeting onto a study card. Have the learner compare each copied letter
-      to the model, then say the greeting to a chosen peer.
-    targets:
-    - W-074
-    learner_reads:
-    - ref: X-101
-      words:
-      - Привіт
-  - id: a4
-    type: quiz
-    placement: workbook
-    focus: Play the opening sound from one of the worked V-129 through V-132 examples. Choose the
-      matching heading in a different layout from the reference. In feedback, give the matched capital
-      and small forms and replay the sound. Without playback, show one worked heading match for each of
-      the four letters without scoring.
-    targets: []
-    learner_reads: []
-    options:
-    - Н
-    - В
-    - П
-    - Р
-  - id: a5
-    type: quiz
-    placement: workbook
-    focus: Give three English scenes in which a peer arrives, asks how you are or offers a seat
-      that you want to take. For each scene, choose among the worked clips V-105, V-134 and V-110
-      without English labels on the options. Explain the choice in English feedback and rehearse
-      the response. Keep the separate decline choice in print, using the taught negative reply.
-      Without playback, show the English meanings of the three worked responses without scoring.
-    targets:
-    - W-062
-    - W-074
-    - W-236
-    - W-096
-    learner_reads: []
-    options: []
-  videos:
-  - evidence: V-103
-    use: Optional whole-video exposure to greetings.
-  - evidence: V-105
-    use: Dedicated spoken model for s1.
-  - evidence: V-111
-    use: Dedicated spoken model for s2.
-  - evidence: V-112
-    use: Dedicated spoken model for s2.
-  - evidence: V-113
-    use: Dedicated spoken model for s2.
-  - evidence: V-134
-    use: Standalone native model for the oral status response in s2 and a5.
-  - evidence: V-110
-    use: Model accepting a seat in s2 and replay the response in a5.
-  - evidence: V-129
-    use: Play the publisher's initial-sound example with its letter.
-  - evidence: V-130
-    use: Play the publisher's initial-sound example with its letter.
-  - evidence: V-131
-    use: Play the publisher's initial-sound example with its letter.
-  - evidence: V-132
-    use: Play the publisher's initial-sound example with its letter.
-  practice:
-    vocabulary: core
-    stress: []
-    patterns: []
-- n: 4
-  slug: stress-and-speech-melody
-  title: Courtesy, stress and speech melody
-  kind: teach
-  job: Identify contrasting stress positions in recordings and use the three courtesy formulas in context.
-  rationale: Compare stress examples from the recordings and preview the textbook's descriptions of
-    three speech contours. Use English situations to practise thanking, requesting, responding to
-    thanks and apologising.
-  inventory:
-    phonetics:
-      letters: []
-      sounds: []
-    grammar:
-    - id: G-a1-014
-      point: A word has an audible stressed syllable; statements, questions and exclamations have source-modelled
-        speech contours.
-      evidence:
-      - T-103
-      - T-111
-      - S-101
-      - S-102
-      - V-105
-      - V-107
-      - V-108
-    vocabulary:
-      core:
-      - lemma: Будь ласка!
-        evidence: W-291
-        forms: []
-      - lemma: Дякую!
-        evidence: W-292
-        forms: []
-      - lemma: Вибачте!
-        evidence: W-293
-        forms: []
-      incidental: []
-      recycled:
-      - W-074
-      - W-237
-      - W-200
-  steps:
-  - id: s1
-    kind: teach
-    uses:
-      grammar: []
-      vocabulary:
-      - W-074
-      - W-237
-      - W-200
-    evidence:
-    - T-103
-    - T-111
-    - S-101
-    - S-102
-    - V-105
-    - V-107
-    - V-108
-    practice:
-    - a1
-    needs: []
-    teach: Play V-105, V-107 and V-108 with English meaning cues. Tap the later beat in the greeting and
-      the earlier beats in “morning” and “evening,” then show the engine-marked decodable greeting. Use
-      T-103 to explain stress prominence. Use T-111 only to describe the contours of whole statements,
-      questions and exclamations in English as an unscored preview. This instruction supersedes the
-      older three-diagram note in the evidence record.
-    introduces:
-      letters: []
-      grammar:
-      - G-a1-014
-      vocabulary: []
-  - id: s2
-    kind: teach
-    uses:
-      grammar: []
-      vocabulary: []
-    evidence:
-    - V-104
+    - T-101
+    - T-102
     - T-106
-    - X-101
-    - V-114
-    - V-115
-    - V-116
-    practice:
-    - a2
+    - T-110
+    - T-111
+    - T-112
+    - T-113
+    - T-114
+    - T-115
+    - V-101
+    - V-102
+    - V-103
+    - V-105
+    - V-107
+    - V-109
+    - V-110
+    - V-111
+    - V-118
+    - V-119
+    - V-121
+    - V-122
+    - V-123
+    - V-124
+    - V-125
+    - V-126
+    - V-127
+    - V-128
+    - V-129
+    - V-131
+    - V-132
+    - V-136
+    - V-160
+    task:
+      id: t1
+      action: respond
+      context_en: >-
+        You are meeting two new friends for the first time in a casual setting. You also have a short set of new
+        Ukrainian syllables and words built from the twelve letters you just learned.
+      instruction_en: >-
+        First, have two short chats with your partner: in the first chat, say hello and ask how they are; in the
+        second, answer how you are, ask back, share your name, and find out theirs. Then read aloud the short
+        syllables and words below on your own before checking how they sound.
+      response_mode: spoken
+      success_criteria_en:
+      - You greeted your partner, asked how they were, answered, asked back, and exchanged names without looking
+        back at the phrases.
+      - You caught your partner's name when they said it.
+      - You sounded out the syllables and words below on your own, then checked how they sound and tried any
+        tricky ones again.
+      learner_reads:
+      - ref: T-110
+        words:
+        - ну
+        - ні
+        - на
+        - нан
+        - нун
+      - ref: T-111
+        words:
+        - ніс
+        - ла
+      - ref: T-112
+        words:
+        - море
+      - ref: T-113
+        words:
+        - місто
     needs: []
-    teach: Show when to use thanks, please and excuse-me with English situations and the intact recordings
-      V-114 through V-116. Show two uses of V-114, as “please” in a request and as “you're welcome” after
-      thanks, as in СУМ-20, бути, expression 37. Play the matching phrase before the learner echoes it.
-      Keep words with untaught letters out of print. Use contextual choices and English feedback in the text route.
-    introduces:
-      letters: []
-      grammar: []
-      vocabulary:
-      - W-291
-      - W-292
-      - W-293
-  - id: s3
-    kind: practice
-    uses:
-      grammar:
-      - G-a1-014
-      vocabulary:
-      - W-074
-      - W-237
-      - W-200
-      - W-291
-      - W-292
-      - W-293
+  consolidation: []
+  activities: []
+  videos:
+  - evidence: V-117
+    use: Full recorded meeting dialogue between Olena and John from ULP 1-03 (183.19 to 200.51 s); listen as
+      the continuous scene after the line-by-line opening exchange.
+  - evidence: V-118
+    use: Standalone Anna Ohoiko recording of «Як справи?» from ULP 1-03 (226.10 to 227.25 s) for hearing and
+      repeating how to ask how someone is.
+  - evidence: V-119
+    use: Recorded register-neutral check-in reply «Дуже добре.» from ULP 1-03 (190.05 to 190.99 s).
+  - evidence: V-120
+    use: Anna Ohoiko (Olena) returned greeting «Добрий день.» from ULP 1-03 (184.74 to 185.43 s) for the
+      opening line-by-line exchange.
+  - evidence: V-101
+    use: Standalone Anna Ohoiko recording of «Привіт.» (0.0 to 0.71 s) for informal peer greeting and playback.
+  - evidence: V-102
+    use: Standalone Anna Ohoiko recording of «Добрий день.» (0.0 to 1.28 s) for formal greeting, soft sign ь in
+      «день», and soft [н′] post-attempt feedback on «ні» and «ніс».
+  - evidence: V-103
+    use: Standalone Anna Ohoiko recording of «Мене звати…» (0.0 to 1.34 s) for name introduction (usable with
+      both ти and ви).
+  - evidence: V-104
+    use: Standalone Anna Ohoiko recording of «Як вас звати?» (0.0 to 1.44 s) for asking a name formally (ви).
+  - evidence: V-105
+    use: Anna Ohoiko recording of «Як тебе звати?» from ULP 1-03 (302.71 to 303.98 s) for asking a peer's name
+      (ти).
+  - evidence: V-107
+    use: Standalone Anna Ohoiko recording of «Як ти?» (0.0 to 1.04 s) for informal check-in (ти).
+  - evidence: V-108
+    use: Standalone Anna Ohoiko recording of «Як ви?» (0.0 to 1.10 s) for formal check-in recognition (ви).
+  - evidence: V-109
+    use: Standalone Anna Ohoiko recording of «Все добре.» (0.0 to 0.98 s) for register-neutral check-in reply.
+  - evidence: V-110
+    use: Anna Ohoiko recording of «Непогано.» from ULP 1-03 (187.71 to 188.59 s) for register-neutral check-in
+      reply.
+  - evidence: V-111
+    use: Recording of «А тебе?» from FMU 1-21 (184.74 to 185.54 s) for informal name-exchange return question
+      (asks only for a name).
+  - evidence: V-112
+    use: Recording of «А вас?» from FMU 1-21 (186.1 to 186.99 s) for formal name-exchange return recognition.
+  - evidence: V-113
+    use: Anna Ohoiko recording of «А у вас?» from ULP 1-03 (239.8 to 240.69 s), taught as a whole formal
+      check-in return formula.
+  - evidence: V-114
+    use: Standalone Anna Ohoiko recording of «Дуже приємно.» (0.0 to 1.26 s) for register-neutral meeting
+      response.
+  - evidence: V-115
+    use: Standalone Anna Ohoiko recording of «Взаємно.» (0.0 to 0.99 s) for register-neutral reciprocal reply.
+  - evidence: V-116
+    use: Standalone Anna Ohoiko recording of «До побачення.» (0.0 to 1.19 s), standard formal goodbye (also
+      possible with ти).
+  - evidence: V-137
+    use: Anna Ohoiko (Olena) name turn «Олена.» from ULP 1-03 (193.77 to 194.31 s) for the opening line-by-line
+      exchange.
+  - evidence: V-138
+    use: Recorded name answer «Мене звати Джон.» from ULP 1-03 (196.11 to 197.22 s) for the opening
+      line-by-line exchange.
+  - evidence: V-121
+    use: Anna Ohoiko alphabet recording for vowel А (says sound and «ананас», 0.0 to 2.46 s).
+  - evidence: V-122
+    use: Anna Ohoiko alphabet recording for vowel О (says sound and «огірок», 0.0 to 1.95 s).
+  - evidence: V-123
+    use: Anna Ohoiko alphabet recording for vowel У (says sound and «Україна», 0.0 to 2.01 s).
+  - evidence: V-124
+    use: Anna Ohoiko alphabet recording for vowel Е (says sound and «енергія», 0.0 to 2.05 s).
+  - evidence: V-125
+    use: Anna Ohoiko alphabet recording for vowel І (says sound and «іграшка», 0.0 to 2.17 s).
+  - evidence: V-126
+    use: Anna Ohoiko alphabet recording for consonant М (says letter name and «морква», 0.0 to 2.07 s; use
+      initial sound of example word for blending).
+  - evidence: V-127
+    use: Anna Ohoiko alphabet recording for consonant Н (says letter name and «ножиці», 0.0 to 2.15 s; use
+      initial hard [н] for hard-Н blends; use the «Добрий день» recording for soft [н′] in «ні» and «ніс»).
+  - evidence: V-128
+    use: Anna Ohoiko alphabet recording for consonant Т (says letter name and «телефон», 0.0 to 1.95 s; use
+      initial sound of example word for blending).
+  - evidence: V-129
+    use: Anna Ohoiko alphabet recording for consonant К (says letter name and «книжка», 0.0 to 2.09 s; use
+      initial sound of example word for blending).
+  - evidence: V-130
+    use: Anna Ohoiko alphabet recording for consonant Л (says letter name and «літак», 0.0 to 1.88 s; alphabet
+      pass only — initial Л is softened to [л′] by і; use the «яблуко» recording for hard [л] blending and
+      «ла» feedback).
+  - evidence: V-131
+    use: Anna Ohoiko alphabet recording for consonant С (says letter name and «сумка», 0.0 to 2.03 s; use
+      initial sound of example word for blending).
+  - evidence: V-132
+    use: Anna Ohoiko alphabet recording for consonant Р (says letter name and «риба», 0.0 to 1.84 s; use
+      initial sound of example word for blending).
+  - evidence: V-133
+    use: Anna Ohoiko recording of worked word «мама» from ULP 1-06 (292.75 to 293.43 s) for teaching playback.
+  - evidence: V-134
+    use: Anna Ohoiko recording of worked word «тато» from ULP 1-06 (303.5 to 304.08 s) for teaching playback.
+  - evidence: V-135
+    use: Standalone Anna Ohoiko recording of worked word «сестра» (0.0 to 1.02 s) for teaching playback.
+  - evidence: V-136
+    use: Standalone Anna Ohoiko recording of held-out word «місто» (0.0 to 0.65 s) for post-attempt closing
+      feedback.
+  - evidence: V-141
+    use: Anna Ohoiko alphabet recording for letter Б with example word «барабан» (0.0 to 2.23 s; supported alphabet pass).
+  - evidence: V-142
+    use: Anna Ohoiko alphabet recording for letter В with example word «валіза» (0.0 to 2.13 s; supported alphabet pass).
+  - evidence: V-143
+    use: Anna Ohoiko alphabet recording for letter Г with example word «горіх» (0.0 to 1.93 s; supported alphabet pass).
+  - evidence: V-144
+    use: Anna Ohoiko alphabet recording for letter Ґ with example word «ґудзик» (0.0 to 2.25 s; supported alphabet pass).
+  - evidence: V-145
+    use: Anna Ohoiko alphabet recording for letter Д with example word «дерево» (0.0 to 1.93 s; supported alphabet pass).
+  - evidence: V-146
+    use: Anna Ohoiko alphabet recording for letter Є with example word «єнот» (0.0 to 2.01 s; supported alphabet pass).
+  - evidence: V-147
+    use: Anna Ohoiko alphabet recording for letter Ж with example word «жаба» (0.0 to 2.03 s; supported alphabet pass).
+  - evidence: V-148
+    use: Anna Ohoiko alphabet recording for letter З with example word «зуб» (0.0 to 1.97 s; supported alphabet pass).
+  - evidence: V-149
+    use: Anna Ohoiko alphabet recording for letter И with example word «дитина» (0.0 to 1.93 s; supported alphabet pass).
+  - evidence: V-150
+    use: Anna Ohoiko alphabet recording for letter Ї with example word «їжак» (0.0 to 2.07 s; supported alphabet pass).
+  - evidence: V-151
+    use: Anna Ohoiko alphabet recording for letter Й with example word «йога» (0.0 to 2.11 s; supported alphabet pass).
+  - evidence: V-152
+    use: Anna Ohoiko alphabet recording for letter П with example word «прапор» (0.0 to 1.93 s; supported alphabet pass).
+  - evidence: V-153
+    use: Anna Ohoiko alphabet recording for letter Ф with example word «фотоапарат» (0.0 to 2.42 s; supported alphabet pass).
+  - evidence: V-154
+    use: Anna Ohoiko alphabet recording for letter Х with example word «хліб» (0.0 to 1.91 s; supported alphabet pass).
+  - evidence: V-155
+    use: Anna Ohoiko alphabet recording for letter Ц with example word «цукерка» (0.0 to 2.07 s; supported alphabet pass).
+  - evidence: V-156
+    use: Anna Ohoiko alphabet recording for letter Ч with example word «чай» (0.0 to 1.91 s; supported alphabet pass).
+  - evidence: V-157
+    use: Anna Ohoiko alphabet recording for letter Ш with example word «шапка» (0.0 to 1.93 s; supported alphabet pass).
+  - evidence: V-158
+    use: Anna Ohoiko alphabet recording for letter Щ with example word «щітка» (0.0 to 2.29 s; supported alphabet pass).
+  - evidence: V-159
+    use: Anna Ohoiko alphabet recording for letter Ю with example word «Юпітер» (0.0 to 2.11 s; supported alphabet pass).
+  - evidence: V-160
+    use: Anna Ohoiko alphabet recording for letter Я with example word «яблуко» (0.0 to 2.19 s; supported
+      alphabet pass and hard [л] heard before у for blending and «ла» feedback).
+  dialogue:
+    step: s1
+    situation: >-
+      Two adults (John and Olena in ULP 1-03) meet formally (ви) for the first time and hold a complete nine-turn
+      opening exchange with every speaker named on every line and matched recordings (Джон: V-102 Добрий день;
+      Олена: V-120 Добрий день; Джон: V-118 Як справи?; Олена: V-110 Непогано, V-113 А у вас?; Джон: V-119 Дуже
+      добре, V-104 Як вас звати?; Олена: V-137 Олена, V-112 А вас?; Джон: V-138 Мене звати Джон; Олена: V-114
+      Дуже приємно; Джон: V-115 Взаємно). Play V-117 (clip 9-A, 183.19 to 200.51 s) after it as the continuous
+      scene for listening exposure (keeping line 3, 189.02 to 189.58 s, unprinted: heard short; author's print
+      «А у вас?», taught with V-113 only). Pair with a register note contrasting true ти/ви pairs
+      (Привіт/Добрий день, Як ти?/Як ви?, тебе/вас), labelling register-neutral phrases (Як справи?, Все добре,
+      Дуже добре, Непогано, Мене звати…, Дуже приємно, Взаємно) as usable with both, and presenting «До
+      побачення» as the standard formal goodbye (also possible with ти, while friends usually say something
+      shorter).
+    setting: First formal meeting between two newly introduced adults, contrasted with an informal peer greeting.
+    speakers:
+    - name: Олена
+      role: Ukrainian speaker greeting a newly met adult
+      gender: f
+      evidence: W-333
+    - name: Джон
+      role: Newcomer introducing himself formally
+      gender: m
+      evidence: W-334
+    register: formal
+    target_grammar: >-
+      Whole spoken first-contact phrases separating true register contrasts — informal ти (Привіт, Як ти?, Як
+      тебе звати?, А тебе? for names only) vs formal ви (Добрий день, Як ви?, А у вас?, Як вас звати?, А вас?,
+      listened to and recognised) — from register-neutral phrases usable with both (Як справи?, Все добре, Дуже
+      добре, Непогано, Мене звати…, Дуже приємно, Взаємно), plus «До побачення» as the standard formal goodbye
+      (also possible with ти).
     evidence:
-    - T-103
-    - X-101
-    - X-102
+    - T-106
+    - T-109
+    - T-116
+    - V-117
+    - V-118
+    - V-119
+    - V-120
+    - V-101
+    - V-102
+    - V-103
+    - V-104
     - V-105
     - V-107
     - V-108
+    - V-109
+    - V-110
+    - V-111
+    - V-112
+    - V-113
     - V-114
     - V-115
     - V-116
-    practice:
-    - a3
-    - a4
-    needs: []
-  consolidation:
-  - a3
-  - a4
-  activities:
-  - id: a1
-    type: observe
-    placement: inline
-    focus: Follow the worked beat diagrams while listening to V-105, V-107 and V-108. Notice the strong beat
-      marked in the decodable greeting and on each diagram for the time words. In the text route,
-      use the beat diagrams and stress mark as cues for the worked examples.
-    targets:
-    - W-074
-    - W-237
-    - W-200
-    learner_reads: []
-  - id: a2
-    type: quiz
-    placement: inline
-    focus: Give short English scenes for requesting a turn, thanking someone, responding to thanks and
-      apologising for bumping into someone. Choose among the three worked clips V-114 through V-116.
-      Use the same V-114 recording in both of its scenes, with one key per scene. Replay the keyed clip
-      and explain what it means in that situation. Without playback, give the English scenes and their
-      worked meanings without scoring.
-    targets:
-    - W-291
-    - W-292
-    - W-293
-    learner_reads: []
-    options: []
-  - id: a3
-    type: quiz
-    placement: workbook
-    focus: Play V-105, V-107 and V-108 in a new order and ask which beat is strongest before showing
-      the beat diagram. Replay each clip with its worked diagram in feedback. Without playback, show
-      the worked diagrams from a1 as an unscored preview.
-    targets:
-    - W-074
-    - W-237
-    - W-200
-    learner_reads: []
-    options: []
-    model: X-102
-  - id: a4
-    type: order
-    placement: workbook
-    focus: Give the pen-borrowing situation in English. Play the three taught courtesy clips V-114
-      through V-116 in shuffled order and mark them A, B and C without meanings. Order the clip labels
-      for the interruption, request and thanks. In feedback, replay the clips in order and state which
-      turn each serves. Without playback, show the sequence as an unscored worked example.
-    targets:
-    - W-291
-    - W-292
-    - W-293
-    learner_reads: []
-  videos:
-  - evidence: V-104
-    use: Optional whole-video exposure to courtesy.
-  - evidence: V-105
-    use: Dedicated stress model with a strong second beat.
-  - evidence: V-107
-    use: Dedicated stress model with a strong first beat.
-  - evidence: V-108
-    use: Dedicated stress model with a strong first beat.
-  - evidence: V-114
-    use: Dedicated spoken model for the courtesy response.
-  - evidence: V-115
-    use: Dedicated spoken model for the courtesy response.
-  - evidence: V-116
-    use: Dedicated spoken model for the courtesy response.
+    - V-137
+    - V-138
   practice:
     vocabulary: core
     stress:
     - W-074
-    patterns: []
-- n: 5
-  slug: greeting-and-leaving
-  title: Greet and take leave by time of day
-  kind: teach
-  job: Choose a time-appropriate greeting and farewell for an adult peer or receptionist, and take a short
-    spoken turn.
-  rationale: The time words already have meanings; this lesson combines them as unanalysed formulas. Greetings
-    containing later letters remain by ear. The workbook uses English situation cues and recorded models
-    to repair a greeting or farewell and order a short reception exchange.
-  inventory:
-    phonetics:
-      letters: []
-      sounds: []
-    grammar: []
-    vocabulary:
-      core:
-      - lemma: Добрий день!
-        evidence: W-287
-        forms: []
-      - lemma: Доброго ранку!
-        evidence: W-288
-        forms: []
-      - lemma: Добрий вечір!
-        evidence: W-289
-        forms: []
-      - lemma: До побачення!
-        evidence: W-290
-        forms: []
-      incidental: []
-      recycled:
-      - W-076
-      - W-237
-      - W-200
-      - W-220
-      - W-074
-      - W-295
-      - W-291
-      - W-292
-      - W-293
-  steps:
-  - id: s1
-    kind: teach
-    uses:
-      grammar: []
-      vocabulary:
-      - W-292
-      - W-076
-      - W-237
-      - W-200
-      - W-220
-    evidence:
-    - V-115
-    - V-102
-    - T-106
-    - X-101
-    - V-106
-    - V-108
-    - V-109
-    - V-107
-    - V-117
-    - V-118
-    - V-119
-    - V-120
-    practice:
-    - a1
-    needs: []
-    teach: Use an English time cue and relationship to introduce each intact greeting and farewell in V-117
-      through V-120. Replay V-109 with its night-time meaning as a worked schedule cue from lesson 2.
-      Play V-115 after the receptionist gives directions in a worked exchange. Give its meaning
-      in English and let the learner echo the thanks before the ordering task.
-      Select the suitable sound model and repeat it. Keep spellings with later letters out
-      of the visible model. Use English situation cues when playback is unavailable and reuse earlier decodable
-      Ukrainian for reading or copying.
-    introduces:
-      letters: []
-      grammar: []
-      vocabulary:
-      - W-287
-      - W-288
-      - W-289
-      - W-290
-  - id: s2
-    kind: practice
-    uses:
-      grammar: []
-      vocabulary:
-      - W-074
-      - W-295
-      - W-287
-      - W-288
-      - W-289
-      - W-290
-      - W-291
-      - W-292
-      - W-293
-    evidence:
-    - X-101
-    - V-102
-    - V-105
-    - V-111
-    - V-117
-    - V-118
-    - V-119
-    - V-120
-    - V-114
-    - V-115
-    - V-116
-    practice:
-    - a2
-    - a3
-    - a4
-    needs: []
-  consolidation:
-  - a3
-  - a4
-  activities:
-  - id: a1
-    type: quiz
-    placement: inline
-    focus: Use an English clock or situation cue for a morning or evening arrival or a departure.
-      Choose the matching clip among the worked V-118, V-119 and V-120 without English labels on the
-      options. In a separate item, replay V-109 without its English meaning and choose the matching
-      slot from morning, evening and late night. Replay each answer with its English cue. Without
-      playback, show the English situations and the worked choices without scoring, then rehearse the
-      earlier decodable greeting.
-    targets:
-    - W-287
-    - W-288
-    - W-289
-    - W-290
-    - W-220
-    learner_reads: []
-    options: []
-  - id: a2
-    type: observe
-    placement: inline
-    focus: Compare two worked exchanges, one with a familiar peer and one with a receptionist. Notice how
-      the opening and farewell change with the relationship and time. The English captions give the
-      meanings, and recordings let the learner echo the worked turns. Recall the general greeting from
-      lesson 3. Replay V-111 with its English cue, then try it when meeting either person.
-    targets:
-    - W-074
-    - W-295
-    - W-287
-    - W-288
-    - W-289
-    - W-290
-    - W-291
-    - W-292
-    - W-293
-    learner_reads: []
-    model: X-101
-  - id: a3
-    type: quiz
-    placement: workbook
-    focus: Play one mismatched greeting or farewell from V-117 through V-120, such as a morning
-      greeting in an evening arrival scene. Choose its repair from English meaning options for the
-      taught greetings and farewell. Explain what went wrong and why the replacement fits. Use evening,
-      daytime, morning and leaving contexts. Without playback, show the mismatch and its replacement in
-      English as an unscored worked example.
-    targets:
-    - W-287
-    - W-288
-    - W-289
-    - W-290
-    learner_reads: []
-    options: []
-    model: X-101
-  - id: a4
-    type: order
-    placement: workbook
-    focus: Complete a five-turn morning reception exchange. Give English cards for the visitor's
-      request and the directions. Play V-118, V-115 and V-120 in shuffled order and label the clips
-      without meanings. Put the heard morning greeting, thanks and farewell in the three remaining
-      slots. Replay the complete exchange in feedback. Without playback, show the worked sequence with
-      English meanings as an unscored rehearsal.
-    targets:
-    - W-288
-    - W-290
-    - W-292
-    learner_reads: []
-  videos:
-  - evidence: V-102
-    use: Optional whole-video exposure to greetings and farewells.
-  - evidence: V-105
-    use: Optional source recording for pronunciation practice.
-  - evidence: V-106
-    use: Optional source recording for pronunciation practice.
-  - evidence: V-107
-    use: Optional source recording for pronunciation practice.
-  - evidence: V-108
-    use: Optional source recording for pronunciation practice.
-  - evidence: V-109
-    use: Optional source recording for pronunciation practice.
-  - evidence: V-111
-    use: Replay the general greeting after learners recall it.
-  - evidence: V-114
-    use: Optional source recording for pronunciation practice.
-  - evidence: V-115
-    use: Optional source recording for pronunciation practice.
-  - evidence: V-116
-    use: Optional source recording for pronunciation practice.
-  - evidence: V-117
-    use: Dedicated phrase model for the time and relationship task.
-  - evidence: V-118
-    use: Dedicated phrase model for the time and relationship task.
-  - evidence: V-119
-    use: Dedicated phrase model for the time and relationship task.
-  - evidence: V-120
-    use: Dedicated phrase model for the time and relationship task.
-  practice:
-    vocabulary: core
-    stress: []
-    patterns: []
-- n: 6
-  slug: my-first-spoken-encounter
-  title: Rehearse a first encounter
-  kind: recap
-  job: Carry out a first encounter with a peer or receptionist. Greet them, answer a check-in and a seat
-    offer, give thanks and take leave. Read and copy the familiar peer greeting from its model.
-  rationale: Use a small choice of familiar people, times and utterances so the learner can carry out a
-    whole exchange. The same task reuses the print models and the bound audio.
-  inventory:
-    grammar: []
-    vocabulary:
-      core: []
-      incidental: []
-      recycled:
-      - W-074
-      - W-236
-      - W-096
-      - W-062
-      - W-294
-      - W-292
-      - W-287
-      - W-288
-      - W-289
-      - W-290
-  steps:
-  - id: s1
-    kind: recap
-    uses:
-      grammar:
-      - G-a1-012
-      - G-a1-014
-      vocabulary:
-      - W-074
-      - W-236
-      - W-096
-      - W-062
-      - W-294
-      - W-292
-      - W-287
-      - W-288
-      - W-289
-      - W-290
-    evidence:
-    - T-106
-    - X-101
-    - T-109
-    - V-105
-    - V-134
-    - V-110
-    - V-117
-    - V-118
-    - V-119
-    - V-120
-    - V-115
-    - V-112
-    practice: []
-    needs: []
-    task:
-      id: chosen-first-encounter
-      action: select_for_context
-      context_en: Choose a familiar peer or an unfamiliar receptionist. Pick morning, daytime or evening.
-        They ask how you are, then offer you a seat. You feel fine. Decide whether to accept the seat.
-      instruction_en: Greet the person, say you are fine, accept or decline the seat, give thanks and say
-        goodbye. Replay the dedicated phrase recordings when available. Choose the turns with the English
-        cue cards and recall their spoken models in the text route. The status reply stays by ear. Use
-        the stress-marked familiar greeting if you choose it for your peer. With a receptionist, use the
-        time-appropriate greeting and formal farewell from lesson 5. Check the worked exchange for your
-        situation. Then read and copy the familiar peer greeting onto a study card while its model is
-        visible. Compare every copied letter with the model.
-      response_mode: spoken
-      success_criteria_en:
-      - The opening and farewell fit the relationship and the chosen time.
-      - The short status reply answers the check-in and means “fine”.
-      - The answer matches the learner's decision about the seat and the exchange includes thanks.
-      - The spoken rehearsal uses the taught models. Use the stress cue when the opening is the familiar
-        peer greeting.
-      - The copied study card matches the visible greeting letter for letter.
-      learner_reads:
-      - ref: T-109
-        words:
-        - Привіт
-  consolidation: []
-  activities: []
-  videos:
-  - evidence: V-105
-    use: Replay the familiar peer opening before rehearsing and copying.
-  - evidence: V-134
-    use: Replay the status reply after the English check-in prompt.
-  - evidence: V-110
-    use: Replay the affirmative reply for accepting the seat.
-  - evidence: V-112
-    use: One choice for taking leave of a familiar peer.
-  - evidence: V-115
-    use: Replay the thanks before rehearsing that turn.
-  - evidence: V-117
-    use: Replay the daytime opening.
-  - evidence: V-118
-    use: Replay the morning opening.
-  - evidence: V-119
-    use: Replay the evening opening.
-  - evidence: V-120
-    use: Replay the formal farewell.
-  practice:
-    vocabulary: core
-    stress: []
+    - W-270
+    - W-322
+    - W-236
     patterns: []

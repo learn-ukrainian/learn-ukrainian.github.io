@@ -1,0 +1,183 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: rev-13982-l1-r1
+  attempt_id: cto-c5ce-trialplans2-l1-a5
+  manifest_sha256: c27de79acaa2d4ff4c0a013a3cb541a67c5ebd55e5e66fb0305136fa4ec49ed4
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: claude
+  prompt_sha256: "57caeef30f1288cf04c18e4b28df8003ba082c3f59c901f66075d222a7e0d372"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing:
+  - F-07
+  inventory: clean
+  activities:
+  - F-04
+  evidence_fit:
+  - F-01
+  - F-03
+  - F-05
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark:
+  - F-02
+  - F-06
+  no_filler_prose: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: «Мене звати…» (V-103), «А вас?» (V-112), «Дуже приємно» (V-114)
+  dimension: evidence_use
+  severity: MAJOR
+  claim: 'The printed first-screen exchange drops the second speaker''s name turn,
+    so «А вас?» is answered by «Дуже приємно». In the ULP 1-03 transcript (search_text,
+    ulp-1-00-lesson-notes_l0003_w002) Olena asks «а вас?», John answers «Мене звати
+    Джон», and only then does she say «Дуже приємно». The plan''s list also omits
+    the returned «Добрий день». This is the model the learner reads first, and it
+    shows a name exchange in which one person never gives a name. Fix: restore John''s
+    answer and the returned greeting, each with its own matched cut from V-117 (V-119
+    was already cut from that scene) or a reused V-103 or V-102, and mark the speaker
+    of every line.'
+  evidence:
+    receipt: rr-bfeee9c885711edb9c62
+  could_be_a_gate: 'no'
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: Все добре [V-109] / Непогано [V-110], Мене звати… [V-103]
+  - lesson: 1
+    step: s1
+    quote: Дуже добре [V-119], Як вас звати? [V-104]
+  dimension: language
+  sub_dimension: register
+  severity: MAJOR
+  claim: 'The cue meant to distinguish informal ти from formal ви sorts register-neutral
+    phrases into one side: «Як справи?», «Все добре», «Непогано» and «Мене звати…»
+    as informal, «Дуже добре» and «До побачення» as formal. The sources contradict
+    this (search_text, ulp-1-00-lesson-notes). The formal ULP 1-03 dialogue uses «Як
+    справи?», «Непогано» and «Мене звати Джон» (l0003_w002), the formal ULP 1-02 dialogue
+    asks «У вас все добре?» (l0002_w002), and the informal ULP 1-01 vocabulary lists
+    «До побачення!» (l0001_w007). The plan''s own formal opening also uses three of
+    the phrases it calls informal. A learner would be taught a false register rule.
+    Fix: keep only the true contrasts in the cue (Привіт / Добрий день, Як ти? / Як
+    ви?, тебе / вас) and label the other phrases as usable with both.'
+  evidence:
+    receipt: rr-eea8b789ba9828e6d9ec
+  could_be_a_gate: 'no'
+- id: F-03
+  status: active
+  locations:
+  - lesson: 1
+    quote: Recorded opening turn «Привіт, мене звати Андрій. А вас?» from FMU 1-21
+  dimension: language
+  sub_dimension: register
+  severity: MINOR
+  claim: 'V-106 combines «Привіт» with formal «А вас?», while the lesson teaches Привіт
+    with ти and Добрий день with ви. The plan cites the clip but gives the writer
+    no instruction about the mix. The line is authentic: in the FMU 1-21 transcript
+    (search_text, owned-fmu-1-premium_f1.182_p0001_c0001) Natalka replies that he
+    may use «ти» with her. For a first lesson it blurs the contrast being taught.
+    Fix: drop V-106, or add a one-line note that a friendly Привіт can go with ви
+    until people agree to use ти.'
+  evidence:
+    receipt: rr-bfeee9c885711edb9c62
+  could_be_a_gate: 'no'
+- id: F-04
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: check on unseen syllables and short words made strictly from the twelve
+      taught letters
+  - field: overview_en
+    quote: unseen syllables and words such as мама, тато, молоко, місто, and кіт without
+      audio
+  dimension: plan_defect
+  severity: MINOR
+  claim: 'The reading check requires unseen words, but the plan names none. All ten
+    attested reading words (мама, тато, сестра, метро, місто, молоко, море, кіт, ніс,
+    сік) appear in s1 as examples for the five worked patterns, and overview_en calls
+    five of the same words unseen. The task also plays V-133 to V-136 as feedback
+    for words used as teaching examples. learner_reads is empty although the learner
+    must read print aloud. The writer must either reuse taught words or add words
+    with no record in the pack. Fix: state which words are worked examples and which
+    are held out for the check, or limit the check to held-out syllables plus named
+    held-out words, and declare that print.'
+  evidence:
+    receipt: rr-3654a440960d43bed0fb
+  could_be_a_gate: yes — compare words named as worked blends in teach steps with
+    words available to an unseen reading check
+- id: F-05
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: has its sound said and heard once (V-121 to V-132)
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'The plan relies on V-121 to V-132 to give each letter''s sound and to act
+    as blending feedback, but the pack describes them only as a letter with an example
+    word. It does not record whether Anna Ohoiko says the sound or the letter name.
+    Her workbook separates the two (search_text, owned-oho-a1-workbook_f1_p0015_c0001):
+    the names of М, Н, К, Л, С, Р and Т are em, en, ka, el, es, er and te. If the
+    clips say names, playing them after a failed attempt at a word such as молоко
+    would not model the blend. Fix: have the pack builder record what each clip says.
+    If it is the name, point the learner to the first sound of the example word instead.'
+  evidence:
+    receipt: rr-ae09aa6a95d1870a3e7c
+  could_be_a_gate: 'no'
+- id: F-06
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: action 4 return check-in (Як ти?)
+  dimension: ulp_style_benchmark
+  severity: MINOR
+  claim: 'The only informal way to ask back after a check-in is a bare repeat of «Як
+    ти?». The informal ULP 1-01 vocabulary (search_text, ulp-1-00-lesson-notes_l0001_w007)
+    gives the return turns as «А у тебе?» after «Як справи?» and «А ти як?» after
+    «Як ти?». The lesson teaches formal «А у вас?» with no informal partner, while
+    «А тебе?» is taught only for names, so a learner may wrongly use «А тебе?» to
+    ask back here. «Як ти?» is understandable, so this does not block. Fix: add one
+    of the ULP 1-01 return turns if a matching recording exists, or tell the writer
+    to state that «А тебе?» asks only for a name.'
+  evidence:
+    receipt: rr-eea8b789ba9828e6d9ec
+  could_be_a_gate: 'no'
+- id: F-07
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: Rehearse the informal set for the closing check and rehearse the formal
+      set with the model in view
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'The load is heavy for a first lesson of about 45 minutes: 17 fixed phrases
+    in two registers, a 33-letter pass with 32 example words, and five blending patterns
+    on twelve letters. ULP gives informal greetings and formal greetings with goodbyes
+    separate episodes, 1-01 and 1-02 (search_resources, ids 206 and 317). The alphabet
+    pass, blending and five-action exchange are approved scope, but active rehearsal
+    of the unscored formal set is not needed for the closing check. Fix: make the
+    formal set listen-and-recognise only, and give the time to the informal exchange
+    and blending. The planned beginner timing should confirm the load.'
+  evidence:
+    receipt: rr-cdd19a044d9f19039aaa
+  could_be_a_gate: 'no'
