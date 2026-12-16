@@ -11,18 +11,18 @@
     "curriculum_sha256": "60b2c946b6f9c924187a50fb6f4d1c45b654921e273a14f8554b9778d81ef136"
   },
   "counts": {
-    "total": 1476,
-    "headwords": 1164,
-    "linked_forms": 312,
-    "words": 1240,
-    "phrases": 189,
+    "total": 1484,
+    "headwords": 1156,
+    "linked_forms": 328,
+    "words": 1247,
+    "phrases": 190,
     "names": 47,
     "multiword": 184,
-    "without_entry": 265,
+    "without_entry": 254,
     "several_dictionary_entries": 57,
     "left_out_old_module_45": 12,
-    "existing_card_ids": 441,
-    "minted_card_ids": 1035
+    "existing_card_ids": 440,
+    "minted_card_ids": 1044
   },
   "left_out_old_module_45": [
     "відтоді",
@@ -1031,6 +1031,16 @@
       "word_id": null,
       "reason": null,
       "card_id": "wc_nb47def20y51"
+    },
+    {
+      "word": "сім'я",
+      "pos": "noun",
+      "entry": 359285,
+      "kind": "word",
+      "lesson": 3,
+      "word_id": null,
+      "reason": null,
+      "card_id": "wc_8bkxfzzfcmjn"
     },
     {
       "word": "сім'я",
@@ -2241,6 +2251,17 @@
       "card_id": "wc_pncma3ek9w1m"
     },
     {
+      "word": "його",
+      "pos": "noun",
+      "entry": 60367,
+      "kind": "word",
+      "lesson": 12,
+      "word_id": null,
+      "reason": null,
+      "card_id": "wc_ptmdvfam1tmn",
+      "form_of": "wc_n1kd5yjsendz"
+    },
+    {
       "word": "мати",
       "pos": "noun",
       "entry": 197296,
@@ -2434,6 +2455,17 @@
       "word_id": "W-233",
       "reason": null,
       "card_id": "wc_n1jzm8ywd37m"
+    },
+    {
+      "word": "її",
+      "pos": "noun",
+      "entry": 65760,
+      "kind": "word",
+      "lesson": 12,
+      "word_id": null,
+      "reason": null,
+      "card_id": "wc_zsw3x6ggpnnh",
+      "form_of": "wc_c1vmktebvgsd"
     },
     {
       "word": "актор",
@@ -3488,13 +3520,14 @@
     },
     {
       "word": "гривні",
-      "pos": null,
-      "entry": null,
+      "pos": "noun",
+      "entry": 83682,
       "kind": "word",
       "lesson": 19,
       "word_id": null,
-      "reason": "form_several_headwords",
-      "card_id": "wc_sm57e0rvr90d"
+      "reason": null,
+      "card_id": "wc_sm57e0rvr90d",
+      "form_of": "wc_f3w4ga64h4y1"
     },
     {
       "word": "двадцять",
@@ -3726,8 +3759,8 @@
     },
     {
       "word": "скільки",
-      "pos": "adv",
-      "entry": 360598,
+      "pos": "numr",
+      "entry": 360599,
       "kind": "word",
       "lesson": 19,
       "word_id": null,
@@ -3909,12 +3942,12 @@
     },
     {
       "word": "ото",
-      "pos": "part",
-      "entry": 258160,
+      "pos": null,
+      "entry": null,
       "kind": "word",
       "lesson": 20,
       "word_id": null,
-      "reason": null,
+      "reason": "no_vesum_entry",
       "card_id": "wc_tjxeg7nbga3m"
     },
     {
@@ -4019,6 +4052,17 @@
       "reason": null,
       "card_id": "wc_hq9bzs7pddwx",
       "form_of": "wc_hqegd3tewbkh"
+    },
+    {
+      "word": "це",
+      "pos": "adj",
+      "entry": 416048,
+      "kind": "word",
+      "lesson": 20,
+      "word_id": null,
+      "reason": null,
+      "card_id": "wc_xvkp3f7v9ea3",
+      "form_of": "wc_16se443s25m6"
     },
     {
       "word": "цей",
@@ -5680,63 +5724,69 @@
     },
     {
       "word": "хоче",
-      "pos": null,
-      "entry": null,
+      "pos": "verb",
+      "entry": 414329,
       "kind": "word",
       "lesson": 26,
       "word_id": null,
-      "reason": "form_several_headwords",
-      "card_id": "wc_66srhf7w69z5"
+      "reason": null,
+      "card_id": "wc_66srhf7w69z5",
+      "form_of": "wc_44j85tkme8q8"
     },
     {
       "word": "хочемо",
-      "pos": null,
-      "entry": null,
+      "pos": "verb",
+      "entry": 414329,
       "kind": "word",
       "lesson": 26,
       "word_id": null,
-      "reason": "form_several_headwords",
-      "card_id": "wc_2p9t74mc6m4k"
+      "reason": null,
+      "card_id": "wc_2p9t74mc6m4k",
+      "form_of": "wc_44j85tkme8q8"
     },
     {
       "word": "хочете",
-      "pos": null,
-      "entry": null,
+      "pos": "verb",
+      "entry": 414329,
       "kind": "word",
       "lesson": 26,
       "word_id": null,
-      "reason": "form_several_headwords",
-      "card_id": "wc_acfz4bwhd9qj"
+      "reason": null,
+      "card_id": "wc_acfz4bwhd9qj",
+      "form_of": "wc_44j85tkme8q8"
     },
     {
       "word": "хочеш",
-      "pos": null,
-      "entry": null,
+      "pos": "verb",
+      "entry": 414329,
       "kind": "word",
       "lesson": 26,
       "word_id": null,
-      "reason": "form_several_headwords",
-      "card_id": "wc_8sa5ewaggq9z"
+      "reason": null,
+      "card_id": "wc_8sa5ewaggq9z",
+      "form_of": "wc_44j85tkme8q8"
     },
     {
       "word": "хочу",
-      "pos": null,
-      "entry": null,
+      "pos": "verb",
+      "entry": 414329,
       "kind": "word",
       "lesson": 26,
       "word_id": null,
-      "reason": "form_several_headwords",
-      "card_id": "wc_h226v6c8wwb0"
+      "reason": null,
+      "card_id": "wc_h226v6c8wwb0",
+      "form_of": "wc_44j85tkme8q8"
     },
     {
       "word": "хочуть",
-      "pos": null,
-      "entry": null,
+      "pos": "verb",
+      "entry": 414329,
       "kind": "word",
       "lesson": 26,
       "word_id": null,
-      "reason": "form_several_headwords",
-      "card_id": "wc_5ph0g5c46sm9"
+      "reason": null,
+      "card_id": "wc_5ph0g5c46sm9",
+      "form_of": "wc_44j85tkme8q8"
     },
     {
       "word": "шкода",
@@ -7144,13 +7194,14 @@
     },
     {
       "word": "ранку",
-      "pos": null,
-      "entry": null,
+      "pos": "noun",
+      "entry": 330855,
       "kind": "word",
       "lesson": 31,
       "word_id": null,
-      "reason": "form_several_headwords",
-      "card_id": "wc_yqcvqdyfa2b6"
+      "reason": null,
+      "card_id": "wc_yqcvqdyfa2b6",
+      "form_of": "wc_7tz2fj0jds88"
     },
     {
       "word": "розклад",
@@ -7164,13 +7215,24 @@
     },
     {
       "word": "сьома",
-      "pos": null,
-      "entry": null,
+      "pos": "adj",
+      "entry": 380434,
       "kind": "word",
       "lesson": 31,
       "word_id": null,
-      "reason": "form_several_headwords",
-      "card_id": "wc_zmnb27fnr260"
+      "reason": null,
+      "card_id": "wc_zmnb27fnr260",
+      "form_of": "wc_tkrwhwyhfpkd"
+    },
+    {
+      "word": "сьомий",
+      "pos": "adj",
+      "entry": 380434,
+      "kind": "word",
+      "lesson": 31,
+      "word_id": null,
+      "reason": null,
+      "card_id": "wc_tkrwhwyhfpkd"
     },
     {
       "word": "третя",
@@ -10038,10 +10100,10 @@
       "word": "смачного",
       "pos": null,
       "entry": null,
-      "kind": "word",
+      "kind": "phrase",
       "lesson": 46,
       "word_id": null,
-      "reason": "form_several_headwords",
+      "reason": null,
       "card_id": "wc_ptt59e49b449"
     },
     {
@@ -10702,6 +10764,17 @@
       "reason": null,
       "card_id": "wc_118wp0g9rpfw",
       "form_of": "wc_81a2qg9g52x4"
+    },
+    {
+      "word": "друга",
+      "pos": "noun",
+      "entry": 105869,
+      "kind": "word",
+      "lesson": 50,
+      "word_id": null,
+      "reason": null,
+      "card_id": "wc_3jrqgdp3s6p0",
+      "form_of": "wc_qp5msqsb9fzq"
     },
     {
       "word": "кого",
@@ -11425,13 +11498,14 @@
     },
     {
       "word": "пане",
-      "pos": null,
-      "entry": null,
+      "pos": "noun",
+      "entry": 260752,
       "kind": "word",
       "lesson": 52,
       "word_id": null,
-      "reason": "form_several_headwords",
-      "card_id": "wc_zr59zq5wj6da"
+      "reason": null,
+      "card_id": "wc_zr59zq5wj6da",
+      "form_of": "wc_6c4hraafqn5y"
     },
     {
       "word": "пані",
@@ -12415,13 +12489,14 @@
     },
     {
       "word": "друзі",
-      "pos": null,
-      "entry": null,
+      "pos": "noun",
+      "entry": 105869,
       "kind": "word",
       "lesson": 57,
       "word_id": null,
-      "reason": "form_several_headwords",
-      "card_id": "wc_ws0srrw4vvzf"
+      "reason": null,
+      "card_id": "wc_ws0srrw4vvzf",
+      "form_of": "wc_qp5msqsb9fzq"
     },
     {
       "word": "З Великоднем",
@@ -12585,6 +12660,16 @@
       "word_id": null,
       "reason": null,
       "card_id": "wc_7cq5e13zagb0"
+    },
+    {
+      "word": "що",
+      "pos": "conj",
+      "entry": 429016,
+      "kind": "word",
+      "lesson": 57,
+      "word_id": null,
+      "reason": null,
+      "card_id": "wc_gtkdmj7czztr"
     },
     {
       "word": "ярмарок",
@@ -12854,16 +12939,6 @@
       "card_id": "wc_nr7qn1b6925t"
     },
     {
-      "word": "з задоволенням",
-      "pos": null,
-      "entry": null,
-      "kind": "phrase",
-      "lesson": 61,
-      "word_id": null,
-      "reason": null,
-      "card_id": "wc_qa1exmx10k1q"
-    },
-    {
       "word": "звичайно",
       "pos": "adv",
       "entry": 141610,
@@ -12875,13 +12950,24 @@
     },
     {
       "word": "зустрінемося",
-      "pos": null,
-      "entry": null,
+      "pos": "verb",
+      "entry": 150972,
       "kind": "word",
       "lesson": 61,
       "word_id": null,
-      "reason": "form_several_headwords",
-      "card_id": "wc_8z8f23jmf427"
+      "reason": null,
+      "card_id": "wc_8z8f23jmf427",
+      "form_of": "wc_f54hrzzyqqcx"
+    },
+    {
+      "word": "зустрітися",
+      "pos": "verb",
+      "entry": 150972,
+      "kind": "word",
+      "lesson": 61,
+      "word_id": null,
+      "reason": null,
+      "card_id": "wc_f54hrzzyqqcx"
     },
     {
       "word": "квартира",
@@ -12892,6 +12978,16 @@
       "word_id": null,
       "reason": null,
       "card_id": "wc_x22jtw8vq912"
+    },
+    {
+      "word": "із задоволенням",
+      "pos": null,
+      "entry": null,
+      "kind": "phrase",
+      "lesson": 61,
+      "word_id": null,
+      "reason": null,
+      "card_id": "wc_qa1exmx10k1q"
     },
     {
       "word": "далі",

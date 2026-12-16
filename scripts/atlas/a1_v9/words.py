@@ -43,58 +43,309 @@ TRAILING_PUNCT_RE = re.compile(r"[!?.…]+$")
 PHRASE_WORD_RE = re.compile(r"[А-ЯІЇЄҐа-яіїєґ'ʼ’]+")
 
 # Decided rows where automatic resolution picks the wrong reading for the A1 lesson.
-DECIDED_ROWS: dict[str, dict[str, Any]] = {
-    "друга": {
-        "entry": 105874,
-        "pos": "adj",
-        "lemma": "другий",
-        "kind": "word",
-        "reason": None,
-        "why": "Lesson 31 telling time ('Зараз друга'): form of ordinal другий, not noun друг.",
-    },
-    "п'ята": {
-        "entry": 328660,
-        "pos": "adj",
-        "lemma": "п'ятий",
-        "kind": "word",
-        "reason": None,
-        "why": "Lesson 31 telling time ('Зараз п'ята'): form of ordinal п'ятий, not noun п'ята (heel).",
-    },
-    "папір": {
-        "entry": 261346,
-        "pos": "noun",
-        "lemma": "папір",
-        "kind": "word",
-        "reason": None,
-        "why": "A1 teaches the material (VESUM 261346, gen. паперу), not the document (261345).",
-    },
-    "злито": {
-        "entry": None,
-        "pos": "adv",
-        "lemma": None,
-        "kind": "word",
-        "reason": "no_vesum_entry",
-        "why": "Lesson 4 pronunciation adverb ('Читай злито'), not verb злити; VESUM has no adverb entry.",
-    },
-    "бувай": {
-        "entry": None,
-        "pos": None,
-        "lemma": None,
-        "kind": "phrase",
-        "reason": None,
-        "why": "Farewell formula ('Бувай!'); the card of бувати does not explain the farewell.",
-    },
-    "та": {
-        "add": True,
-        "word": "та",
-        "entry": 387967,
-        "pos": "adj",
-        "lemma": "той",
-        "kind": "word",
-        "lesson": 20,
-        "reason": None,
-        "why": "Lesson 20 demonstrative ('Та книга стара'): second use beside conjunction та (W-052).",
-    },
+# Each key maps to a list of specs: an override for the word's own row (`add` omitted/False)
+# and/or any number of added rows (`add: True`).
+DECIDED_ROWS: dict[str, list[dict[str, Any]]] = {
+    "друга": [
+        {
+            "entry": 105874,
+            "pos": "adj",
+            "lemma": "другий",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 31 telling time ('Зараз друга'): form of ordinal другий, not noun друг.",
+        },
+        {
+            "add": True,
+            "word": "друга",
+            "entry": 105869,
+            "pos": "noun",
+            "lemma": "друг",
+            "kind": "word",
+            "lesson": 50,
+            "reason": None,
+            "why": "Lessons 50–51 ('Я знаю друга', 'Я чекаю друга'): object form of noun друг.",
+        },
+    ],
+    "п'ята": [
+        {
+            "entry": 328660,
+            "pos": "adj",
+            "lemma": "п'ятий",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 31 telling time ('Зараз п'ята'): form of ordinal п'ятий, not noun п'ята (heel).",
+        },
+    ],
+    "папір": [
+        {
+            "entry": 261346,
+            "pos": "noun",
+            "lemma": "папір",
+            "kind": "word",
+            "reason": None,
+            "why": "A1 teaches the material (VESUM 261346, gen. паперу), not the document (261345).",
+        },
+    ],
+    "злито": [
+        {
+            "entry": None,
+            "pos": "adv",
+            "lemma": None,
+            "kind": "word",
+            "reason": "no_vesum_entry",
+            "why": "Lesson 4 pronunciation adverb ('Читай злито'), not verb злити; VESUM has no adverb entry.",
+        },
+    ],
+    "бувай": [
+        {
+            "entry": None,
+            "pos": None,
+            "lemma": None,
+            "kind": "phrase",
+            "reason": None,
+            "why": "Farewell formula ('Бувай!'); the card of бувати does not explain the farewell.",
+        },
+    ],
+    "смачного": [
+        {
+            "entry": None,
+            "pos": None,
+            "lemma": None,
+            "kind": "phrase",
+            "reason": None,
+            "why": "Lesson 46 set expression ('Смачного!'); СУМ-20 mirror under смачний gives it as a fixed wish.",
+        },
+    ],
+    "з задоволенням": [
+        {
+            "word": "із задоволенням",
+            "entry": None,
+            "pos": None,
+            "lemma": None,
+            "kind": "phrase",
+            "reason": None,
+            "why": "Правопис 2019 § 25 п. 2: із before initial з- (свистячий).",
+        },
+    ],
+    "та": [
+        {
+            "add": True,
+            "word": "та",
+            "entry": 387967,
+            "pos": "adj",
+            "lemma": "той",
+            "kind": "word",
+            "lesson": 20,
+            "reason": None,
+            "why": "Lesson 20 demonstrative ('Та книга стара'): second use beside conjunction та (W-052).",
+        },
+    ],
+    "його": [
+        {
+            "add": True,
+            "word": "його",
+            "entry": 60367,
+            "pos": "noun",
+            "lemma": "він",
+            "kind": "word",
+            "lesson": 12,
+            "reason": None,
+            "why": "Lessons 12, 50 ('Його звати…', 'Я чекаю його'): form of він beside possessive його (W-232).",
+        },
+    ],
+    "її": [
+        {
+            "add": True,
+            "word": "її",
+            "entry": 65760,
+            "pos": "noun",
+            "lemma": "вона",
+            "kind": "word",
+            "lesson": 12,
+            "reason": None,
+            "why": "Lessons 12, 50 ('Її звати…', 'Я знаю її'): form of вона beside possessive її (W-278).",
+        },
+    ],
+    "це": [
+        {
+            "add": True,
+            "word": "це",
+            "entry": 416048,
+            "pos": "adj",
+            "lemma": "цей",
+            "kind": "word",
+            "lesson": 20,
+            "reason": None,
+            "why": "Lesson 20 neuter demonstrative ('Це вікно'): form of цей beside pronoun це (W-286).",
+        },
+    ],
+    "що": [
+        {
+            "add": True,
+            "word": "що",
+            "entry": 429016,
+            "pos": "conj",
+            "lemma": "що",
+            "kind": "word",
+            "lesson": 57,
+            "reason": None,
+            "why": "Lesson 57 conjunction ('Я думаю, що все готово'): conj 429016 beside pronoun що (W-164).",
+        },
+    ],
+    "сім'я": [
+        {
+            "add": True,
+            "word": "сім'я",
+            "entry": 359285,
+            "pos": "noun",
+            "lemma": "сім'я",
+            "kind": "word",
+            "lesson": 3,
+            "reason": None,
+            "why": "Lesson 3 stress contrast ('Сі́м'я і сім'я́'): neuter noun 359285 beside feminine сім'я́ (W-138).",
+        },
+    ],
+    "скільки": [
+        {
+            "entry": 360599,
+            "pos": "numr",
+            "lemma": "скільки",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 19 ('Скільки коштує?', 'Скільки тобі років?'): numeral 360599, not adverb 360598.",
+        },
+    ],
+    "ото": [
+        {
+            "entry": None,
+            "pos": None,
+            "lemma": None,
+            "kind": "word",
+            "reason": "no_vesum_entry",
+            "why": "Lesson 20 lists ото as neuter of отой, but УМІФ/СУМ-20 give оте; must not carry particle 258160.",
+        },
+    ],
+    "хочу": [
+        {
+            "entry": 414329,
+            "pos": "verb",
+            "lemma": "хотіти",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 26 present tense of хотіти (414329), not хтіти (415170).",
+        },
+    ],
+    "хочеш": [
+        {
+            "entry": 414329,
+            "pos": "verb",
+            "lemma": "хотіти",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 26 present tense of хотіти (414329), not хтіти (415170).",
+        },
+    ],
+    "хоче": [
+        {
+            "entry": 414329,
+            "pos": "verb",
+            "lemma": "хотіти",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 26 present tense of хотіти (414329), not хтіти (415170).",
+        },
+    ],
+    "хочемо": [
+        {
+            "entry": 414329,
+            "pos": "verb",
+            "lemma": "хотіти",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 26 present tense of хотіти (414329), not хтіти (415170).",
+        },
+    ],
+    "хочете": [
+        {
+            "entry": 414329,
+            "pos": "verb",
+            "lemma": "хотіти",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 26 present tense of хотіти (414329), not хтіти (415170).",
+        },
+    ],
+    "хочуть": [
+        {
+            "entry": 414329,
+            "pos": "verb",
+            "lemma": "хотіти",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 26 present tense of хотіти (414329), not хтіти (415170).",
+        },
+    ],
+    "сьома": [
+        {
+            "entry": 380434,
+            "pos": "adj",
+            "lemma": "сьомий",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 31 telling time ('Зараз сьома'): ordinal сьомий (380434), not instrumental of сім.",
+        },
+    ],
+    "пане": [
+        {
+            "entry": 260752,
+            "pos": "noun",
+            "lemma": "пан",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 52 vocative ('Добрий день, пане Іване!'): noun пан (260752), not паня.",
+        },
+    ],
+    "друзі": [
+        {
+            "entry": 105869,
+            "pos": "noun",
+            "lemma": "друг",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 57 ('Друзі, добрий день!'): plural/vocative of друг (105869), not друза.",
+        },
+    ],
+    "ранку": [
+        {
+            "entry": 330855,
+            "pos": "noun",
+            "lemma": "ранок",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 31 ('О сьомій ранку'): genitive of ранок (330855), not ранка.",
+        },
+    ],
+    "гривні": [
+        {
+            "entry": 83682,
+            "pos": "noun",
+            "lemma": "гривня",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 19 ('Дві гривні'): form of гривня (83682), not гривна.",
+        },
+    ],
+    "зустрінемося": [
+        {
+            "entry": 150972,
+            "pos": "verb",
+            "lemma": "зустрітися",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 61 ('Давай зустрінемося о п'ятій'): future of зустрітися (150972), not зустрінутися.",
+        },
+    ],
 }
 
 
@@ -565,33 +816,40 @@ def _apply_decided_rows(draft_rows: list[dict[str, Any]]) -> None:
     present_keys = {normalize_key(row["word"]) for row in draft_rows}
     for row in draft_rows:
         key = normalize_key(row["word"])
-        spec = DECIDED_ROWS.get(key)
-        if spec is None or spec.get("add"):
+        specs = DECIDED_ROWS.get(key) or ()
+        own_spec = next((spec for spec in specs if not spec.get("add")), None)
+        if own_spec is None:
             continue
-        row["entry"] = spec["entry"]
-        row["pos"] = spec["pos"]
-        row["kind"] = spec["kind"]
-        row["reason"] = spec["reason"]
-        row["_lemma"] = spec.get("lemma")
+        if own_spec.get("word") and normalize_key(own_spec["word"]) != key:
+            row["_prior_key"] = key
+            row["word"] = own_spec["word"]
+        row["entry"] = own_spec["entry"]
+        row["pos"] = own_spec["pos"]
+        row["kind"] = own_spec["kind"]
+        row["reason"] = own_spec["reason"]
+        row["_lemma"] = own_spec.get("lemma")
         row["_decided"] = True
         if row["entry"] is not None:
             row.pop("_curated_vesum", None)
-    for key, spec in DECIDED_ROWS.items():
-        if not spec.get("add") or key not in present_keys:
+    for key, specs in DECIDED_ROWS.items():
+        if key not in present_keys:
             continue
-        draft_rows.append(
-            {
-                "word": spec["word"],
-                "pos": spec["pos"],
-                "entry": spec["entry"],
-                "kind": spec["kind"],
-                "lesson": spec.get("lesson"),
-                "word_id": None,
-                "reason": spec["reason"],
-                "_lemma": spec.get("lemma"),
-                "_decided": True,
-            }
-        )
+        for spec in specs:
+            if not spec.get("add"):
+                continue
+            draft_rows.append(
+                {
+                    "word": spec["word"],
+                    "pos": spec["pos"],
+                    "entry": spec["entry"],
+                    "kind": spec["kind"],
+                    "lesson": spec.get("lesson"),
+                    "word_id": None,
+                    "reason": spec["reason"],
+                    "_lemma": spec.get("lemma"),
+                    "_decided": True,
+                }
+            )
 
 
 def _apply_form_and_vesum_rules(
@@ -1016,6 +1274,11 @@ def build_word_list(
             cid = claim(id_tables["prior_by_sig"].get((key, row["pos"] or "", row["entry"])))
             if cid is None:
                 cid = claim(id_tables["prior_by_key"].get(key))
+            prior_key = row.get("_prior_key")
+            if cid is None and prior_key:
+                cid = claim(id_tables["prior_by_sig"].get((prior_key, row["pos"] or "", row["entry"])))
+                if cid is None:
+                    cid = claim(id_tables["prior_by_key"].get(prior_key))
             if cid is None:
                 cid = _mint_card_id(reserved_ids)
                 used_ids.add(cid)
@@ -1029,6 +1292,7 @@ def build_word_list(
         row.pop("_lemma", None)
         row.pop("_curated_vesum", None)
         row.pop("_decided", None)
+        row.pop("_prior_key", None)
 
     draft_rows.sort(
         key=lambda r: (

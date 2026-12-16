@@ -270,29 +270,29 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
         "rows": [
             {
                 "id": "curriculum/l2-uk-en/a1-v1/mod-1/vocabulary.yaml#/0",
-                "key": "сім’я́!",
+                "key": "ім’я́!",
                 "mapping": {
                     "kind": "lemma",
                     "resolution": "resolved",
                     "entry_id": 100,
                     "pos": "noun",
-                    "lemma": "сім'я",
+                    "lemma": "ім'я",
                     "candidates": [100],
                 },
-                "source": {"word": "сім’я́!", "pos": "noun"},
+                "source": {"word": "ім’я́!", "pos": "noun"},
             },
             {
                 "id": "curriculum/l2-uk-en/a1-v1/mod-2/vocabulary.yaml#/0",
-                "key": "сім'я",
+                "key": "ім'я",
                 "mapping": {
                     "kind": "lemma",
                     "resolution": "resolved",
                     "entry_id": 100,
                     "pos": "noun",
-                    "lemma": "сім'я",
+                    "lemma": "ім'я",
                     "candidates": [100],
                 },
-                "source": {"word": "сім'я", "pos": "noun"},
+                "source": {"word": "ім'я", "pos": "noun"},
             },
             {
                 "id": "curriculum/l2-uk-en/a1-v1/mod-2/vocabulary.yaml#/1",
@@ -399,13 +399,13 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
 
     doc1 = words.write_word_list(tmp_path)
     by_word = {row["word"]: row for row in doc1["rows"]}
-    assert set(by_word) == {"сім'я", "замок", "кіт", "Штати", "Новий рік", "Великдень"}
+    assert set(by_word) == {"ім'я", "замок", "кіт", "Штати", "Новий рік", "Великдень"}
     assert "передо" not in by_word
     assert doc1["counts"]["left_out_old_module_45"] == 1
     assert doc1["left_out_old_module_45"] == ["відтоді"]
     assert by_word["кіт"]["card_id"] == "wc_000000000001"
     assert by_word["кіт"]["lesson"] == 1
-    assert by_word["сім'я"]["lesson"] == 1
+    assert by_word["ім'я"]["lesson"] == 1
     assert by_word["замок"]["entry"] is None
     assert by_word["замок"]["reason"] == "several_dictionary_entries"
     assert by_word["Штати"]["kind"] == "name"
@@ -695,6 +695,16 @@ def test_build_isolates_refusal_and_exception_and_applies_finished_gate(tmp_path
                 "reason": None,
             },
             {
+                "card_id": "wc_refpron00001",
+                "word": "хто",
+                "pos": "noun",
+                "entry": 415172,
+                "kind": "word",
+                "lesson": 4,
+                "word_id": None,
+                "reason": None,
+            },
+            {
                 "card_id": "wc_crash0000001",
                 "word": "виняток",
                 "pos": "noun",
@@ -774,7 +784,7 @@ def test_build_isolates_refusal_and_exception_and_applies_finished_gate(tmp_path
 
     def fake_compile(selection: dict[str, Any], *_args: Any) -> dict[str, Any]:
         cid = selection["card_id"]
-        if cid == "wc_refusal00001":
+        if cid in ("wc_refusal00001", "wc_refpron00001"):
             raise sources.Refusal("synthetic_refusal")
         if cid == "wc_crash0000001":
             raise RuntimeError("synthetic_boom")
@@ -807,7 +817,8 @@ def test_build_isolates_refusal_and_exception_and_applies_finished_gate(tmp_path
         forms_by_entry={
             rec_finished["identity"]["vesum_entry_ids"][0]: [
                 {"form": rec_finished["headword"], "tags": "verb:imperf:inf"}
-            ]
+            ],
+            415172: [{"form": "хто", "tags": "noun:anim:m:v_naz:pron:int:rel"}],
         },
     )
 
@@ -821,10 +832,10 @@ def test_build_isolates_refusal_and_exception_and_applies_finished_gate(tmp_path
         compile_fn=fake_compile,
         admit_fn=fake_admit,
     )
-    assert summary["total"] == 6
+    assert summary["total"] == 7
     assert summary["compiled"] == 3
     assert summary["finished"] == 1
-    assert summary["waiting"] == 5
+    assert summary["waiting"] == 6
 
     cards_out = [json.loads(line) for line in (out_dir / "cards.jsonl").read_text().split("\n") if line]
     waiting_out = {
@@ -839,8 +850,23 @@ def test_build_isolates_refusal_and_exception_and_applies_finished_gate(tmp_path
     assert "decision_definition_digest_mismatch" in waiting_out[rec_stale["card_id"]]["reasons"]
     assert "sense_not_chosen" in waiting_out[rec_no_dec["card_id"]]["reasons"]
     assert "refusal:synthetic_refusal" in waiting_out["wc_refusal00001"]["reasons"]
+    assert waiting_out["wc_refusal00001"]["teaching_pos"] is None
+    assert waiting_out["wc_refpron00001"]["teaching_pos"] == "pron"
     assert "error:RuntimeError:synthetic_boom" in waiting_out["wc_crash0000001"]["reasons"]
     assert waiting_out["wc_ambig0000001"]["reasons"] == ["several_dictionary_entries"]
+
+    page = _parse_html((out_dir / "index.html").read_text())
+    pron_article = page.find(tag="article", elem_id="wc_refpron00001")
+    assert pron_article is not None
+    pron_facts = pron_article.find(tag="dl", cls="wc-facts")
+    assert pron_facts is not None
+    assert preview.POS_LABELS_UK["pron"] in pron_facts.visible_text()
+    assert preview.POS_LABELS_UK["noun"] not in pron_facts.visible_text()
+    unknown_article = page.find(tag="article", elem_id="wc_refusal00001")
+    assert unknown_article is not None
+    unknown_facts = unknown_article.find(tag="dl", cls="wc-facts")
+    assert unknown_facts is not None
+    assert preview.POS_LABELS_UK["noun"] not in unknown_facts.visible_text()
 
     # Verify --lessons and --word filters limit the build cleanly.
     out_filtered = tmp_path / "out_l1_2"
@@ -2682,19 +2708,19 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
                 },
                 "source": {"word": "батьки", "pos": "noun"},
             },
-            # Form with several headwords in VESUM (`друзі`: `друг` vs `друза`) -> stays unlinked with `form_several_headwords`
+            # Form with several headwords in VESUM (`лузі`: `луг` vs `луга`) -> stays unlinked with `form_several_headwords`
             {
                 "id": "curriculum/l2-uk-en/a1-v1/mod-7/vocabulary.yaml#/2",
-                "key": "друзі",
+                "key": "лузі",
                 "mapping": {
                     "kind": "ambiguous",
                     "resolution": "ambiguous",
                     "entry_id": None,
                     "pos": None,
                     "lemma": None,
-                    "candidates": [105869, 105967],
+                    "candidates": [700010, 700011],
                 },
-                "source": {"word": "друзі", "pos": "noun"},
+                "source": {"word": "лузі", "pos": "noun"},
             },
             # Item 3 cases: `наголос` (1 clean noun + 1 arch adv), `нуль` (wrong pos numr -> noun), `канадієць` (:alt only), `омонім` (2 clean own entries)
             {
@@ -2790,9 +2816,56 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
                 },
                 "source": {"word": "п'ята", "pos": None},
             },
+            # Word with both its own decision (`другий`) and an added second-use row (`друг`), plus display rename keeping ID.
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/mod-9/vocabulary.yaml#/6",
+                "key": "друга",
+                "mapping": {
+                    "kind": "lemma",
+                    "resolution": "resolved",
+                    "entry_id": 105869,
+                    "pos": "noun",
+                    "lemma": "друг",
+                    "candidates": [105869],
+                },
+                "source": {"word": "друга", "pos": "noun"},
+            },
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/mod-9/vocabulary.yaml#/7",
+                "key": "з задоволенням",
+                "mapping": {
+                    "kind": "phrase",
+                    "resolution": "unresolved",
+                    "entry_id": None,
+                    "pos": None,
+                    "lemma": None,
+                    "candidates": [],
+                },
+                "source": {"word": "з задоволенням", "pos": "phrase"},
+            },
         ],
     }
     (tmp_path / "registry/atlas/a1-v1-inventory.json").write_text(json.dumps(inventory, ensure_ascii=False))
+    (tmp_path / words.WORDS_FILE).write_text(
+        json.dumps(
+            {
+                "schema": words.SCHEMA,
+                "rows": [
+                    {
+                        "word": "з задоволенням",
+                        "pos": None,
+                        "entry": None,
+                        "kind": "phrase",
+                        "lesson": 9,
+                        "word_id": None,
+                        "reason": None,
+                        "card_id": "wc_000000000099",
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        )
+    )
 
     readers = _FakeReaders(
         passages={},
@@ -2806,6 +2879,8 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
             31043: [{"form": "бувай", "lemma": "бувати", "pos": "verb", "tags": "verb:imperf:impr:s:2"}],
             328660: [{"form": "п'ятий", "lemma": "п'ятий", "pos": "adj", "tags": "adj:m:v_naz:numr"}],
             387967: [{"form": "той", "lemma": "той", "pos": "adj", "tags": "adj:m:v_naz:pron:dem"}],
+            105874: [{"form": "другий", "lemma": "другий", "pos": "adj", "tags": "adj:m:v_naz:numr"}],
+            105869: [{"form": "друг", "lemma": "друг", "pos": "noun", "tags": "noun:anim:m:v_naz"}],
         },
         analyses_by_form={
             "моя": [{"entry_id": 202885, "form": "моя", "lemma": "мій", "pos": "adj", "tags": "adj:f:v_naz:pron:pos"}],
@@ -2819,9 +2894,9 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
                 {"entry_id": 18171, "form": "батьки", "lemma": "батьки", "pos": "noun", "tags": "noun:anim:p:v_naz:ns"},
                 {"entry_id": 18184, "form": "батьки", "lemma": "батько", "pos": "noun", "tags": "noun:anim:p:v_naz"},
             ],
-            "друзі": [
-                {"entry_id": 105869, "form": "друзі", "lemma": "друг", "pos": "noun", "tags": "noun:anim:p:v_naz"},
-                {"entry_id": 105967, "form": "друзі", "lemma": "друза", "pos": "noun", "tags": "noun:inanim:f:v_dav"},
+            "лузі": [
+                {"entry_id": 700010, "form": "лузі", "lemma": "луг", "pos": "noun", "tags": "noun:inanim:m:v_mis"},
+                {"entry_id": 700011, "form": "лузі", "lemma": "луга", "pos": "noun", "tags": "noun:inanim:f:v_dav"},
             ],
             "наголос": [
                 {"entry_id": 211828, "form": "наголос", "lemma": "наголос", "pos": "adv", "tags": "adv:arch"},
@@ -2891,8 +2966,8 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
 
     assert "form_of" not in by_word["батьки"]
     assert by_word["батьки"]["reason"] == "several_dictionary_entries"
-    assert "form_of" not in by_word["друзі"]
-    assert by_word["друзі"]["reason"] == "form_several_headwords"
+    assert "form_of" not in by_word["лузі"]
+    assert by_word["лузі"]["reason"] == "form_several_headwords"
 
     assert by_word["наголос"]["entry"] == 211829 and by_word["наголос"]["pos"] == "noun"
     assert by_word["нуль"]["entry"] == 241640 and by_word["нуль"]["pos"] == "noun"
@@ -2915,8 +2990,20 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
     ta_dem = next(r for r in ta_rows if r["pos"] == "adj")
     assert ta_conj["card_id"] == "wc_000000000052" and "form_of" not in ta_conj
     assert ta_dem["card_id"] != ta_conj["card_id"] and ta_dem["form_of"] == "wc_000000000017"
-    assert doc["counts"]["linked_forms"] == 6
-    assert doc["counts"]["headwords"] == doc["counts"]["total"] - 6
+    # Word with both its own decision (`другий`) and an added second-use row (`друг`).
+    druha_rows = rows_by_word["друга"]
+    assert len(druha_rows) == 2
+    druha_ord = next(r for r in druha_rows if r["pos"] == "adj")
+    druha_noun = next(r for r in druha_rows if r["pos"] == "noun")
+    assert druha_ord["card_id"] != druha_noun["card_id"]
+    assert druha_ord["form_of"] == by_word["другий"]["card_id"]
+    assert druha_noun["form_of"] == by_word["друг"]["card_id"]
+    # Phrase display rename keeps the prior card ID.
+    assert "з задоволенням" not in rows_by_word
+    assert by_word["із задоволенням"]["card_id"] == "wc_000000000099"
+    assert by_word["із задоволенням"]["kind"] == "phrase" and by_word["із задоволенням"]["entry"] is None
+    assert doc["counts"]["linked_forms"] == 8
+    assert doc["counts"]["headwords"] == doc["counts"]["total"] - 8
 
     # Offline check without readers stays byte-identical.
     doc_check = words.write_word_list(tmp_path, check=True)

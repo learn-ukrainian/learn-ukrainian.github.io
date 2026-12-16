@@ -230,6 +230,24 @@ def _uncompiled_reasons(row: dict[str, Any]) -> list[str]:
     return ["no_vesum_entry"]
 
 
+_UNAMBIGUOUS_POS = frozenset({"pron", "numr", "verb", "adv", "prep", "conj", "part", "intj"})
+
+
+def _waiting_teaching_pos(readers: Any, entry_id: int | None, raw_pos: str | None) -> str | None:
+    """Resolve the teaching POS for a waiting item, or None when raw VESUM POS may differ."""
+    if entry_id is not None and hasattr(readers, "entry_forms"):
+        try:
+            forms = readers.entry_forms(int(entry_id))
+        except Exception:
+            forms = []
+        if forms:
+            from . import compiler
+
+            chosen = next((f for f in forms if is_clean(f["tags"])), forms[0])
+            return compiler.teaching_pos(chosen["tags"])
+    return raw_pos if raw_pos in _UNAMBIGUOUS_POS else None
+
+
 SUPERSCRIPT_TO_ASCII = str.maketrans("¹²³⁴⁵⁶⁷⁸⁹", "123456789")
 
 
@@ -774,6 +792,7 @@ def build_course(
                 "card_id": broken["card_id"],
                 "word": broken["word"],
                 "pos": broken.get("pos"),
+                "teaching_pos": _waiting_teaching_pos(readers, broken.get("entry"), broken.get("pos")),
                 "kind": broken.get("kind", "word"),
                 "lesson": broken.get("lesson"),
                 "entry": broken.get("entry"),
@@ -794,6 +813,7 @@ def build_course(
                     "card_id": card_id,
                     "word": row["word"],
                     "pos": row.get("pos"),
+                    "teaching_pos": _waiting_teaching_pos(readers, None, row.get("pos")),
                     "kind": row.get("kind", "word"),
                     "lesson": lesson,
                     "entry": None,
@@ -827,6 +847,7 @@ def build_course(
                     "card_id": card_id,
                     "word": row["word"],
                     "pos": row.get("pos"),
+                    "teaching_pos": _waiting_teaching_pos(readers, None, row.get("pos")),
                     "kind": row.get("kind", "word"),
                     "lesson": lesson,
                     "entry": None,
@@ -890,6 +911,7 @@ def build_course(
                     "card_id": card_id,
                     "word": row["word"],
                     "pos": row.get("pos"),
+                    "teaching_pos": _waiting_teaching_pos(readers, int(effective_entry), row.get("pos")),
                     "kind": row.get("kind", "word"),
                     "lesson": lesson,
                     "entry": int(effective_entry),
@@ -904,6 +926,7 @@ def build_course(
                     "card_id": card_id,
                     "word": row["word"],
                     "pos": row.get("pos"),
+                    "teaching_pos": _waiting_teaching_pos(readers, int(effective_entry), row.get("pos")),
                     "kind": row.get("kind", "word"),
                     "lesson": lesson,
                     "entry": int(effective_entry),
@@ -922,6 +945,7 @@ def build_course(
                     "card_id": card_id,
                     "word": record["headword"],
                     "pos": record["grammar"]["pos"],
+                    "teaching_pos": record["grammar"]["pos"],
                     "kind": row.get("kind", "word"),
                     "lesson": lesson,
                     "entry": int(effective_entry),

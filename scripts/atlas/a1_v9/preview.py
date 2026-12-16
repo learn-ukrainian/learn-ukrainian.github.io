@@ -134,7 +134,7 @@ REASONS = {
     "held:aspect_pair_unreviewed": "видову пару ще не підтверджено словником",
     "held:redirect_dictionary_entry_missing": "словникова стаття посилається на інше слово, якого немає в словниках",
     "held:redirect_dictionary_homonym_unbound": "словникова стаття посилається на омонім без прив'язки",
-    "held:redirect_dictionary_pos_mismatch": "частина мови статті, на яку веде посилання, не збігається",
+    "held:redirect_dictionary_pos_mismatch": "частина мови статті, на яку веде посилання, не збігається із частиною мови цього слова",
     "held:redirect_dictionary_partition_unresolved": "не вдалося визначити омонім у статті, на яку веде посилання",
     "held:redirect_chain": "словникове посилання веде на інше посилання без тлумачення",
 }
@@ -637,7 +637,7 @@ def render_card(
         banner = ""
     else:
         missing_text = "; ".join(escape(reason_text(r)) for r in reasons_for_banner) if reasons_for_banner else ""
-        detail = f"<br>Чого бракує: {missing_text}." if missing_text else ""
+        detail = f"<br>Причина: {missing_text}." if missing_text else ""
         banner_cls = "wc-blocked" if status == "blocked" else "wc-held"
         banner = f"<p class='wc-banner {banner_cls}'><strong>Очікує</strong> ({STATUS[status]}){detail}</p>"
 
@@ -785,7 +785,7 @@ def render_waiting_entry(
     lesson = item.get("lesson")
     lesson_attr = str(lesson) if lesson is not None else "none"
     kind_uk = KIND_LABELS.get(item.get("kind") or "word", "слово")
-    pos_uk = POS_LABELS_UK.get(item.get("pos") or "", "")
+    pos_uk = POS_LABELS_UK.get(item.get("teaching_pos") or "", "")
     reasons = item.get("reasons") or []
     missing_text = "; ".join(escape(reason_text(r)) for r in reasons) if reasons else "картка ще не зібрана"
     facts: list[tuple[str, str]] = [("Тип запису", kind_uk)]
@@ -814,7 +814,7 @@ def render_waiting_entry(
         f"<div class='wc-head'><h2>{escape(word)}</h2>"
         f"<span class='wc-pills'><span class='wc-pill'>{escape(_lesson_label(lesson))}</span>"
         f"<span class='wc-pill wc-pill-waiting'>Очікує</span></span></div>"
-        f"<p class='wc-banner wc-held'><strong>Очікує</strong><br>Чого бракує: {missing_text}.</p>"
+        f"<p class='wc-banner wc-held'><strong>Очікує</strong><br>Причина: {missing_text}.</p>"
         f"<dl class='wc-facts'>{fact_html}</dl>{audit}</article>"
     )
 
@@ -1118,6 +1118,7 @@ def render_page(
                     "card_id": card["card_id"],
                     "word": card["headword"],
                     "pos": card["grammar"]["pos"],
+                    "teaching_pos": card["grammar"]["pos"],
                     "kind": "word",
                     "lesson": lesson_map.get(card["card_id"], a1.get("lesson")),
                     "status": pub["status"],
