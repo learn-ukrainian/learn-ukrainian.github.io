@@ -54,8 +54,9 @@
     "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "da6949a93a417d6db282e271d6b0e72324926610758cb3dfecdd1247ea2c4565",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "a49b1c5e6a75e7e5e146f1e03d6c4e21284082f26bb06dc1470c7784a8409282",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "23e351ca30e0f571df6be7d52e8d0bc86fb3d31c64a5fa88b770f511f5539cf4",
+    "curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml": "cce60ec18fb22e019b450a62bde35c1834a68d4bc1c48eea33f032ad80d8c22b",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "b0304d7b58e91c4129f3bc5ec4a7a728ce51387986451bea8879bff65b7fc635",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "8ab66fb217802c9c07e3b08614f67046ee2447e21139672f2cd720234e4922f0",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "27769d9518a1ee68ad7fdccb8ea954a0b37993063630f04334090dd6ac6ff155",
     "plans/a1-plan-v4-section-2.md": "61cd5c585e71e7270a162fd1b833575a6b60d754d0ff51164d09c7b89287a885",
     "plans/a1-plan-v4.md": "445a6c2375349c5e3fcfaafabb5ea4669a1c1353338a41f86088271ec0d3b833",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
@@ -143,6 +144,18 @@
     {
       "code": "a1_choice_checked",
       "lesson": 1,
+      "message": "a1 (quiz) item 5: listening/letters can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
+      "message": "a1 (quiz) item 6: listening/letters can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 1,
       "message": "a2 (quiz) item 1: listening/glosses can be built from the planned records",
       "step": "s2"
     },
@@ -173,7 +186,7 @@
     {
       "code": "recap_task_quoted_ukrainian",
       "lesson": 1,
-      "message": "Quoted Ukrainian ['І', 'А', 'Е', 'К', 'Л', 'М', 'Мене', 'Н', 'О', 'Привіт', 'Р', 'С', 'Т', 'У', 'звати']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
+      "message": "Quoted Ukrainian ['І', 'А', 'Е', 'К', 'Л', 'М', 'Мене', 'Н', 'О', 'Привіт', 'Р', 'С', 'Т', 'У', 'Як', 'добре', 'звати', 'справи']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
       "step": "s2"
     },
     {
