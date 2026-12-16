@@ -1,10 +1,10 @@
 built_with:
   kaikki_attribution: Wiktionary via Kaikki.org, CC BY-SA 3.0
   kaikki_content_sha256: f46d122c51fda2c6972674a544583c9137efb3ace435256dbe37abf6f8a3e5d3
-  mcp_commit: d28e2f7948e67a4a22f5b142ae6997a23b682762
+  mcp_commit: c1e6c9261447683edfbe568f9b6b5ea302f2adc8
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: f644e49a105684caa530a51f246d6f0a5432bf201f886eb47d347c15721dd198
+  sources_db: 6e6d375f3cb4ce5c6bfab6e6e68ad560111f4735db85e68c604a3d9026783bc0
   sources_db_scheme: rows-v2
   trie: c84b7add428b9fc1698b3abdac5a13f53361114d687eaa9b5e6116f1ca4fbbec
   ulif_forms: 7487d5ea22eb68949087667f5a84edd7c9f897ddf78be61a8cef5fe1e0a28493
@@ -35718,4 +35718,2685 @@ words:
     - две́рі
     - 1
     row_sha256: 76e76b525c0fa56e8b8bc284695b07f483b21f785035b94c72b2d882937913bc
+    source: ulif
+- cefr:
+    level: A2
+    row_id: 966
+    row_sha256: e3c6b00fd070dac6a0ebd65fb4788b1f9354e7b2199092b5e7d0405b0e62b684
+    source: puls
+  entry:
+    entry_id: 370584
+    source: vesum
+  forms:
+  - form: справі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́ві
+    tags: noun:inanim:f:v_dav
+  - form: справо
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́во
+    tags: noun:inanim:f:v_kly
+  - form: справі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́ві
+    tags: noun:inanim:f:v_mis
+  - form: справа
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́ва
+    tags: noun:inanim:f:v_naz
+  - form: справою
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́вою
+    tags: noun:inanim:f:v_oru
+  - form: справи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́ви
+    tags: noun:inanim:f:v_rod
+  - form: справу
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́ву
+    tags: noun:inanim:f:v_zna
+  - form: справам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́вам
+    tags: noun:inanim:p:v_dav
+  - form: справи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́ви
+    tags: noun:inanim:p:v_kly
+  - form: справах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́вах
+    tags: noun:inanim:p:v_mis
+  - form: справи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́ви
+    tags: noun:inanim:p:v_naz
+  - form: справами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́вами
+    tags: noun:inanim:p:v_oru
+  - form: справ
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: справ
+    tags: noun:inanim:p:v_rod
+  - form: справи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: спра́ви
+    tags: noun:inanim:p:v_zna
+  gloss_en: matter
+  gloss_ref:
+    id: 55
+    row_sha256: c1431b2a89fb1b7136f17fd5485c1b496715a6972f58806a7e0fcf1fae6beadb
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-322
+  lemma: справа
+  meaning: matter
+  note: Plan 4.1 L1 use_with_model (Як справи?); ULIF справа#1, PULS A2.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif: pending
+- cefr:
+    level: A1
+    row_id: 3255
+    row_sha256: 307cd3541b063695663a340649c82a2ae524635fc2947b27dfbf03bc07417404
+    source: puls
+  entry:
+    entry_id: 200835
+    source: vesum
+  forms:
+  - form: метро
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: метро́
+    tags: noun:inanim:n:v_dav:nv
+  - form: метро
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: метро́
+    tags: noun:inanim:n:v_kly:nv
+  - form: метро
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: метро́
+    tags: noun:inanim:n:v_mis:nv
+  - form: метро
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: метро́
+    tags: noun:inanim:n:v_naz:nv
+  - form: метро
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: метро́
+    tags: noun:inanim:n:v_oru:nv
+  - form: метро
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: метро́
+    tags: noun:inanim:n:v_rod:nv
+  - form: метро
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: метро́
+    tags: noun:inanim:n:v_zna:nv
+  - form: метро
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: метро́
+    tags: noun:inanim:p:v_dav:nv
+  - form: метро
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: метро́
+    tags: noun:inanim:p:v_kly:nv
+  - form: метро
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: метро́
+    tags: noun:inanim:p:v_mis:nv
+  - form: метро
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: метро́
+    tags: noun:inanim:p:v_naz:nv
+  - form: метро
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: метро́
+    tags: noun:inanim:p:v_oru:nv
+  - form: метро
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: метро́
+    tags: noun:inanim:p:v_rod:nv
+  - form: метро
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: метро́
+    tags: noun:inanim:p:v_zna:nv
+  gloss_en: metro, subway
+  gloss_source: request_meaning
+  id: W-323
+  lemma: метро
+  meaning: metro, subway
+  note: Plan 4.1 L1 recognise reading word; SUM-20 mirror, PULS A1.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - метро́
+    - 1
+    row_sha256: 232278045148c3acc255778c0a37d6b8411f991cab6925a070ea9921d4662bde
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 3200
+    row_sha256: 176956f5731bab8f53e2552b1ec1d1493031be15e45fb15a8c3b8e10b3163890
+    source: puls
+  entry:
+    entry_id: 204813
+    source: vesum
+  forms:
+  - form: містові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мі́стові
+    tags: noun:inanim:n:v_dav
+  - form: місту
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мі́сту
+    tags: noun:inanim:n:v_dav
+  - form: місто
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мі́сто
+    tags: noun:inanim:n:v_kly
+  - form: містові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мі́стові
+    tags: noun:inanim:n:v_mis
+  - form: місту
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мі́сту
+    tags: noun:inanim:n:v_mis
+  - form: місті
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мі́сті
+    tags: noun:inanim:n:v_mis
+  - form: місто
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мі́сто
+    tags: noun:inanim:n:v_naz
+  - form: містом
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мі́стом
+    tags: noun:inanim:n:v_oru
+  - form: міста
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мі́ста
+    tags: noun:inanim:n:v_rod
+  - form: місто
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мі́сто
+    tags: noun:inanim:n:v_zna
+  - form: містам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: міста́м
+    tags: noun:inanim:p:v_dav
+  - form: міста
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: міста́
+    tags: noun:inanim:p:v_kly
+  - form: містах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: міста́х
+    tags: noun:inanim:p:v_mis
+  - form: міста
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: міста́
+    tags: noun:inanim:p:v_naz
+  - form: містами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: міста́ми
+    tags: noun:inanim:p:v_oru
+  - form: міст
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: міст
+    tags: noun:inanim:p:v_rod
+  - form: міста
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: міста́
+    tags: noun:inanim:p:v_zna
+  gloss_en: city, town
+  gloss_source: request_meaning
+  id: W-324
+  lemma: місто
+  meaning: city, town
+  note: Plan 4.1 L1 recognise reading word and L12 clip 12-C; SUM-20 mirror, PULS A1.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif: pending
+- cefr:
+    level: A1
+    row_id: 3149
+    row_sha256: 5d91fa467c367d5d05f5170d07fa75bda05e3f0291afeb40d67612169da4fdb0
+    source: puls
+  entry:
+    entry_id: 206584
+    source: vesum
+  forms:
+  - form: молоку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: молоку́
+    tags: noun:inanim:n:v_dav
+  - form: молоко
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: молоко́
+    tags: noun:inanim:n:v_kly
+  - form: молоку
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: молоку́
+    tags: noun:inanim:n:v_mis
+  - form: молоці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: молоці́
+    tags: noun:inanim:n:v_mis
+  - form: молоко
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: молоко́
+    tags: noun:inanim:n:v_naz
+  - form: молоком
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: молоко́м
+    tags: noun:inanim:n:v_oru
+  - form: молока
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: молока́
+    tags: noun:inanim:n:v_rod
+  - form: молоко
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: молоко́
+    tags: noun:inanim:n:v_zna
+  gloss_en: milk
+  gloss_ref:
+    id: 2384
+    row_sha256: 043f9223d99b8e3636c89a482a8099c9ad18138107de50a1348937b257959f8c
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-325
+  lemma: молоко
+  meaning: milk
+  note: Plan 4.1 L1 recognise reading word; SUM-20 mirror, PULS A1.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - молоко́
+    - 1
+    row_sha256: 104154466e0115e6087f433e8027c54aedcd1cbd991ed4b5203e89f7112d2739
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 3139
+    row_sha256: 6eab991c196d80168ea318c4bc4707ad9fb965a45b0eb544e03fa0f843712d3e
+    source: puls
+  entry:
+    entry_id: 207546
+    source: vesum
+  forms:
+  - form: морю
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мо́рю
+    tags: noun:inanim:n:v_dav
+  - form: море
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мо́ре
+    tags: noun:inanim:n:v_kly
+  - form: морю
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мо́рю
+    tags: noun:inanim:n:v_mis
+  - form: морі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мо́рі
+    tags: noun:inanim:n:v_mis
+  - form: море
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мо́ре
+    tags: noun:inanim:n:v_naz
+  - form: морем
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мо́рем
+    tags: noun:inanim:n:v_oru
+  - form: моря
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мо́ря
+    tags: noun:inanim:n:v_rod
+  - form: море
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: мо́ре
+    tags: noun:inanim:n:v_zna
+  - form: морям
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: моря́м
+    tags: noun:inanim:p:v_dav
+  - form: моря
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: моря́
+    tags: noun:inanim:p:v_kly
+  - form: морях
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: моря́х
+    tags: noun:inanim:p:v_mis
+  - form: моря
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: моря́
+    tags: noun:inanim:p:v_naz
+  - form: морями
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: моря́ми
+    tags: noun:inanim:p:v_oru
+  - form: морів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: морі́в
+    tags: noun:inanim:p:v_rod
+  - form: моря
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: моря́
+    tags: noun:inanim:p:v_zna
+  gloss_en: sea
+  gloss_ref:
+    id: 1452
+    row_sha256: 56dd17bfbf10a353236448a935fd4e806e0f42e54b210783443d980a4647de20
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-326
+  lemma: море
+  meaning: sea
+  note: Plan 4.1 L1 recognise reading word; SUM-20 mirror, PULS A1.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - мо́ре
+    - 1
+    row_sha256: af523bf58e3461c139d8f6b5e89b60567cd8eac155e83889bc189625b03ba037
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 2775
+    row_sha256: ea89b4ed506b892af02a276ba51d9a2722a0171ff4d459f5caa2b915a5f00a0f
+    source: puls
+  entry:
+    entry_id: 239613
+    source: vesum
+  forms:
+  - form: носові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: но́сові
+    tags: noun:inanim:m:v_dav
+  - form: носу
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: но́су
+    tags: noun:inanim:m:v_dav
+  - form: носе
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: но́се
+    tags: noun:inanim:m:v_kly
+  - form: носові
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:inanim:m:v_mis
+  - form: носу
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: но́су
+    tags: noun:inanim:m:v_mis
+  - form: носі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: но́сі
+    tags: noun:inanim:m:v_mis
+  - form: ніс
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: ніс
+    tags: noun:inanim:m:v_naz
+  - form: носом
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: но́сом
+    tags: noun:inanim:m:v_oru
+  - form: носа
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: но́са
+    tags: noun:inanim:m:v_rod
+  - form: ніс
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: ніс
+    tags: noun:inanim:m:v_zna
+  - form: носа
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: но́са
+    tags: noun:inanim:m:v_zna:var
+  - form: носам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: носа́м
+    tags: noun:inanim:p:v_dav
+  - form: носи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: носи́
+    tags: noun:inanim:p:v_kly
+  - form: носах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: носа́х
+    tags: noun:inanim:p:v_mis
+  - form: носи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: носи́
+    tags: noun:inanim:p:v_naz
+  - form: носами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: носа́ми
+    tags: noun:inanim:p:v_oru
+  - form: носів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: носі́в
+    tags: noun:inanim:p:v_rod
+  - form: носи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: носи́
+    tags: noun:inanim:p:v_zna
+  gloss_en: nose
+  gloss_ref:
+    id: 4408
+    row_sha256: 70213bb2eec40eecba8e1ef12301c7db508e070a1b63f15cd91fc9207e676608
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-327
+  lemma: ніс
+  meaning: nose
+  note: Plan 4.1 L1 recognise reading word; SUM-20 mirror, PULS A1.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - ніс
+    - 1
+    row_sha256: a0b052fd78942bee8d58ad88d7f982ae238f2a8c1e18c94bdfb0aae06bee02b4
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 1187
+    row_sha256: 6698c21a702a126a86d6840deb3175ff8ddbae939b9da53a04e3fd4e01ccf0cc
+    source: puls
+  entry:
+    entry_id: 358937
+    source: vesum
+  forms:
+  - form: сокові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: со́кові
+    tags: noun:inanim:m:v_dav
+  - form: соку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: со́ку
+    tags: noun:inanim:m:v_dav
+  - form: соку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: со́ку
+    tags: noun:inanim:m:v_kly
+  - form: сокові
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:inanim:m:v_mis
+  - form: соку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: соку́
+    tags: noun:inanim:m:v_mis
+  - form: сік
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: сік
+    tags: noun:inanim:m:v_naz
+  - form: соком
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: со́ком
+    tags: noun:inanim:m:v_oru
+  - form: соку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: со́ку
+    tags: noun:inanim:m:v_rod
+  - form: сік
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: сік
+    tags: noun:inanim:m:v_zna
+  - form: сокам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: сока́м
+    tags: noun:inanim:p:v_dav
+  - form: соки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: соки́
+    tags: noun:inanim:p:v_kly
+  - form: соках
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: сока́х
+    tags: noun:inanim:p:v_mis
+  - form: соки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: соки́
+    tags: noun:inanim:p:v_naz
+  - form: соками
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: сока́ми
+    tags: noun:inanim:p:v_oru
+  - form: соків
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: сокі́в
+    tags: noun:inanim:p:v_rod
+  - form: соки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: соки́
+    tags: noun:inanim:p:v_zna
+  gloss_en: juice
+  gloss_ref:
+    id: 6787
+    row_sha256: 625f437d0e71d66dc6f20ddd6addc9891754392746b940accda17bae59fafd67
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-328
+  lemma: сік
+  meaning: juice
+  note: Plan 4.1 L1 recognise reading word; ULIF paradigm, PULS A1.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - сік
+    - 1
+    row_sha256: dc82399e5e3daea731aa81cfde6da01f9234be94cba3cd84df77ee2160b29b46
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 2839
+    row_sha256: de678c5b968352dc5f48e576a210c6eda95879f7ebb133a7044ab109eb3be81d
+    source: puls
+  entry:
+    entry_id: 235039
+    source: vesum
+  forms:
+  - form: непогано
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: непога́но
+    tags: adv:predic
+  gloss_en: not bad
+  gloss_ref:
+    id: 3626
+    row_sha256: b7dd151fe0880d9aa6663beee85dd5e39158dcb99aafe142e7ebd2e8eed85161
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-329
+  lemma: непогано
+  meaning: not bad
+  note: Plan 4.1 L1 check-in reply (clip 9-H4 / 9-A); SUM-20 mirror, PULS A1.
+  pos: adv
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - непога́но
+    - 1
+    row_sha256: 4292905745b7c09539cd1d233e3a263bd429cfbcc380f4fafc6f6f4192bf17b7
+    source: ulif
+- cefr:
+    level: B1
+    row_id: 5497
+    row_sha256: 2e50c7b110eced5a2fe7022e3aebf2e40ec40da73f08662d37d214060fee5844
+    source: puls
+  entry:
+    entry_id: 40117
+    source: vesum
+  forms:
+  - form: взаємно
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: взає́мно
+    tags: adv
+  gloss_en: likewise
+  gloss_source: request_meaning
+  id: W-330
+  lemma: взаємно
+  meaning: likewise
+  note: Plan 4.1 L1 name-exchange reply (clip 9-D2 / 9-w06 / 9-A); SUM-20 mirror, PULS B1.
+  pos: adv
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - взає́мно
+    - 1
+    row_sha256: 8297389ef0684b5f7b1df1165d7b1af85f9571184c2f1506e802a3d8a4516d29
+    source: ulif
+- entry:
+    entry_id: 39871
+    source: vesum
+  forms:
+  - form: всій
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: всій
+    tags: adj:f:v_dav:pron:gen
+  - form: всій
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: всій
+    tags: adj:f:v_mis:pron:gen
+  - form: вся
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: вся
+    tags: adj:f:v_naz:pron:gen
+  - form: всією
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: всіє́ю
+    tags: adj:f:v_oru:pron:gen
+  - form: всієї
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: всіє́ї
+    tags: adj:f:v_rod:pron:gen
+  - form: всеї
+    learner: false
+    markers:
+    - marker: arch
+      marker_class: archaic
+      origin: tag
+    stress_source: pending
+    tags: adj:f:v_rod:pron:gen:arch
+  - form: всія
+    learner: false
+    markers:
+    - marker: arch
+      marker_class: archaic
+      origin: tag
+    stress_source: pending
+    tags: adj:f:v_rod:pron:gen:arch
+  - form: всю
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: всю
+    tags: adj:f:v_zna:pron:gen
+  - form: всьому
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: всьо́му
+    tags: adj:m:v_dav:pron:gen
+  - form: всьому
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: всьо́му
+    tags: adj:m:v_mis:pron:gen
+  - form: всім
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: всім
+    tags: adj:m:v_mis:pron:gen
+  - form: весь
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: весь
+    tags: adj:m:v_naz:pron:gen
+  - form: всім
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: всім
+    tags: adj:m:v_oru:pron:gen
+  - form: всього
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: всьо́го
+    tags: adj:m:v_rod:pron:gen
+  - form: всього
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: всьо́го
+    tags: adj:m:v_zna:ranim:pron:gen
+  - form: весь
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: весь
+    tags: adj:m:v_zna:rinanim:pron:gen
+  - form: всьому
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: всьо́му
+    tags: adj:n:v_dav:pron:gen
+  - form: всьому
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: всьо́му
+    tags: adj:n:v_mis:pron:gen
+  - form: всім
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: всім
+    tags: adj:n:v_mis:pron:gen
+  - form: все
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: все
+    tags: adj:n:v_naz:pron:gen
+  - form: всім
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: всім
+    tags: adj:n:v_oru:pron:gen
+  - form: всього
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: всьо́го
+    tags: adj:n:v_rod:pron:gen
+  - form: все
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: все
+    tags: adj:n:v_zna:pron:gen
+  - form: всім
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: всім
+    tags: adj:p:v_dav:pron:gen
+  - form: всіх
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: всіх
+    tags: adj:p:v_mis:pron:gen
+  - form: всі
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: всі
+    tags: adj:p:v_naz:pron:gen
+  - form: всіма
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: всіма́
+    tags: adj:p:v_oru:pron:gen
+  - form: всіх
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: всіх
+    tags: adj:p:v_rod:pron:gen
+  - form: всіх
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: всіх
+    tags: adj:p:v_zna:ranim:pron:gen
+  - form: всі
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: всі
+    tags: adj:p:v_zna:rinanim:pron:gen
+  gloss_en: all
+  gloss_ref:
+    id: 19376
+    row_sha256: 136d12221f5c2c9bb8f4628923994c830424b9116e91c75d6db8e2b259a70eca
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-331
+  lemma: весь
+  meaning: all
+  note: Plan 4.1 L1 check-in reply (sound-index ph-children Все добре); SUM-20 mirror.
+  pos: adj
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif: pending
+- entry:
+    entry_id: 7970
+    source: vesum
+  forms:
+  - form: Андрію
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́ю
+    tags: noun:anim:m:v_dav:prop:fname
+  - form: Андрієві
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́єві
+    tags: noun:anim:m:v_dav:prop:fname
+  - form: Андрію
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́ю
+    tags: noun:anim:m:v_kly:prop:fname
+  - form: Андрію
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́ю
+    tags: noun:anim:m:v_mis:prop:fname
+  - form: Андрієві
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́єві
+    tags: noun:anim:m:v_mis:prop:fname
+  - form: Андрії
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́ї
+    tags: noun:anim:m:v_mis:prop:fname
+  - form: Андрій
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́й
+    tags: noun:anim:m:v_naz:prop:fname
+  - form: Андрієм
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́єм
+    tags: noun:anim:m:v_oru:prop:fname
+  - form: Андрія
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́я
+    tags: noun:anim:m:v_rod:prop:fname
+  - form: Андрія
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́я
+    tags: noun:anim:m:v_zna:prop:fname
+  - form: Андріям
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́ям
+    tags: noun:anim:p:v_dav:prop:fname
+  - form: Андрії
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́ї
+    tags: noun:anim:p:v_kly:prop:fname
+  - form: Андріях
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́ях
+    tags: noun:anim:p:v_mis:prop:fname
+  - form: Андрії
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́ї
+    tags: noun:anim:p:v_naz:prop:fname
+  - form: Андріями
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́ями
+    tags: noun:anim:p:v_oru:prop:fname
+  - form: Андріїв
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́їв
+    tags: noun:anim:p:v_rod:prop:fname
+  - form: Андріїв
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Андрі́їв
+    tags: noun:anim:p:v_zna:prop:fname
+  gloss_en: Andriy
+  gloss_source: request_meaning
+  id: W-332
+  lemma: Андрій
+  meaning: Andriy
+  note: Speaker name in clip 9-G1 (FMU 1-21); nominative form spoken in recording.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - Андрі́й
+    - 1
+    row_sha256: 3db51cb5c11ae3c14ea8b2033dcb5775cdbdd514a548efc641150386739a1926
+    source: ulif
+- entry:
+    entry_id: 252835
+    source: vesum
+  forms:
+  - form: Олені
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Оле́ні
+    tags: noun:anim:f:v_dav:prop:fname
+  - form: Олено
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Оле́но
+    tags: noun:anim:f:v_kly:prop:fname
+  - form: Олені
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Оле́ні
+    tags: noun:anim:f:v_mis:prop:fname
+  - form: Олена
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Оле́на
+    tags: noun:anim:f:v_naz:prop:fname
+  - form: Оленою
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Оле́ною
+    tags: noun:anim:f:v_oru:prop:fname
+  - form: Олени
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Оле́ни
+    tags: noun:anim:f:v_rod:prop:fname
+  - form: Олену
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Оле́ну
+    tags: noun:anim:f:v_zna:prop:fname
+  - form: Оленам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Оле́нам
+    tags: noun:anim:p:v_dav:prop:fname
+  - form: Олени
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Оле́ни
+    tags: noun:anim:p:v_kly:prop:fname
+  - form: Оленах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Оле́нах
+    tags: noun:anim:p:v_mis:prop:fname
+  - form: Олени
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Оле́ни
+    tags: noun:anim:p:v_naz:prop:fname
+  - form: Оленами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Оле́нами
+    tags: noun:anim:p:v_oru:prop:fname
+  - form: Олен
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Оле́н
+    tags: noun:anim:p:v_rod:prop:fname
+  - form: Олен
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Оле́н
+    tags: noun:anim:p:v_zna:prop:fname
+  gloss_en: Olena
+  gloss_ref:
+    id: 2535
+    row_sha256: d65e7240bc247737febea82051ad7c15e67b8233dade4597ba4ca636c7e674d5
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-333
+  lemma: Олена
+  meaning: Olena
+  note: Speaker name in clip 9-A (ULP 1-03); nominative form spoken in recording.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif: pending
+- entry:
+    entry_id: 94685
+    source: vesum
+  forms:
+  - form: Джонові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Джо́нові
+    tags: noun:anim:m:v_dav:prop:fname
+  - form: Джону
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Джо́ну
+    tags: noun:anim:m:v_dav:prop:fname
+  - form: Джоне
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Джо́не
+    tags: noun:anim:m:v_kly:prop:fname
+  - form: Джонові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Джо́нові
+    tags: noun:anim:m:v_mis:prop:fname
+  - form: Джону
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Джо́ну
+    tags: noun:anim:m:v_mis:prop:fname
+  - form: Джоні
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Джо́ні
+    tags: noun:anim:m:v_mis:prop:fname
+  - form: Джон
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: Джон
+    tags: noun:anim:m:v_naz:prop:fname
+  - form: Джоном
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Джо́ном
+    tags: noun:anim:m:v_oru:prop:fname
+  - form: Джона
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Джо́на
+    tags: noun:anim:m:v_rod:prop:fname
+  - form: Джона
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Джо́на
+    tags: noun:anim:m:v_zna:prop:fname
+  - form: Джонам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Джо́нам
+    tags: noun:anim:p:v_dav:prop:fname
+  - form: Джони
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Джо́ни
+    tags: noun:anim:p:v_kly:prop:fname
+  - form: Джонах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Джо́нах
+    tags: noun:anim:p:v_mis:prop:fname
+  - form: Джони
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Джо́ни
+    tags: noun:anim:p:v_naz:prop:fname
+  - form: Джонами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Джо́нами
+    tags: noun:anim:p:v_oru:prop:fname
+  - form: Джонів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Джо́нів
+    tags: noun:anim:p:v_rod:prop:fname
+  - form: Джонів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Джо́нів
+    tags: noun:anim:p:v_zna:prop:fname
+  gloss_en: John
+  gloss_ref:
+    id: 4164
+    row_sha256: bdb6c7eede8266771e6cff2e3e86bda30585ccb630ff4ef102d1cc100b62f602
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-334
+  lemma: Джон
+  meaning: John
+  note: Speaker name in clip 9-A (ULP 1-03); nominative form spoken in recording.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - Джон
+    - 1
+    row_sha256: c2deaaf3abfce9de7a94db379bd0de018db935c183ed559a40d632559f59bd32
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 5764
+    row_sha256: 421b4ec3937ede55e7a903deea643b23311582f1e07257849145b3e655dd2f1f
+    source: puls
+  entry:
+    entry_id: 18171
+    source: vesum
+  forms:
+  - form: батькам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: батька́м
+    tags: noun:anim:p:v_dav:ns
+  - form: батьки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: батьки́
+    tags: noun:anim:p:v_kly:ns
+  - form: батьках
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: батька́х
+    tags: noun:anim:p:v_mis:ns
+  - form: батьки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: батьки́
+    tags: noun:anim:p:v_naz:ns
+  - form: батьками
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: батька́ми
+    tags: noun:anim:p:v_oru:ns
+  - form: батьків
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: батькі́в
+    tags: noun:anim:p:v_rod:ns
+  - form: батьків
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: батькі́в
+    tags: noun:anim:p:v_zna:ns
+  - form: батьки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: батьки́
+    tags: noun:anim:p:v_zna:ns:rare
+  gloss_en: parents
+  gloss_source: request_meaning
+  id: W-335
+  lemma: батьки
+  meaning: parents
+  note: Plan 4.1 L12 use_with_model (clip 12-w09, 12-C); SUM-20 mirror, PULS A1.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - батьки́
+    - 2
+    row_sha256: 1841c83392c28d2d7d5a80b4ad0866483847f3b8305c5614332f97661fa5ca95
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 4597
+    row_sha256: 576636219bfe7b3a8b996a8f922b28c389b77c00ffb17d11358098c55099e995
+    source: puls
+  entry:
+    entry_id: 104589
+    source: vesum
+  forms:
+  - form: дочці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дочці́
+    tags: noun:anim:f:v_dav
+  - form: дочко
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: до́чко
+    tags: noun:anim:f:v_kly
+  - form: дочці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дочці́
+    tags: noun:anim:f:v_mis
+  - form: дочка
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дочка́
+    tags: noun:anim:f:v_naz
+  - form: дочкою
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дочко́ю
+    tags: noun:anim:f:v_oru
+  - form: дочки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дочки́
+    tags: noun:anim:f:v_rod
+  - form: дочку
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дочку́
+    tags: noun:anim:f:v_zna
+  - form: дочкам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: до́чкам
+    tags: noun:anim:p:v_dav
+  - form: дочки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: до́чки
+    tags: noun:anim:p:v_kly
+  - form: дочках
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: до́чках
+    tags: noun:anim:p:v_mis
+  - form: дочки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: до́чки
+    tags: noun:anim:p:v_naz
+  - form: дочками
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: до́чками
+    tags: noun:anim:p:v_oru
+  - form: дочок
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: до́чок
+    tags: noun:anim:p:v_rod
+  - form: дочок
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: до́чок
+    tags: noun:anim:p:v_zna
+  - form: дочки
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:p:v_zna:rare
+  gloss_en: daughter
+  gloss_ref:
+    id: 3144
+    row_sha256: e3a48328aff8072adf9bde7703ccc55d37d5985525f9a10ce1756632d11e3d50
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-336
+  lemma: дочка
+  meaning: daughter
+  note: Plan 4.1 L12 recognise (clip 12-w11); ULIF paradigm, PULS A1.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - дочка́
+    - 1
+    row_sha256: 2da2afbc448922e1c592dd7d85ab3dd419a50abeb503c4b7b772b62b755a5c88
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 412
+    row_sha256: 7ca5d30019d2f4c4f139090d09257258a073b762877e3ce24660e503accd2bc9
+    source: puls
+  entry:
+    entry_id: 408491
+    source: vesum
+  forms:
+  - form: фотографії
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотогра́фії
+    tags: noun:inanim:f:v_dav
+  - form: фотографіє
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотогра́фіє
+    tags: noun:inanim:f:v_kly
+  - form: фотографії
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотогра́фії
+    tags: noun:inanim:f:v_mis
+  - form: фотографія
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотогра́фія
+    tags: noun:inanim:f:v_naz
+  - form: фотографією
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотогра́фією
+    tags: noun:inanim:f:v_oru
+  - form: фотографії
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотогра́фії
+    tags: noun:inanim:f:v_rod
+  - form: фотографію
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотогра́фію
+    tags: noun:inanim:f:v_zna
+  - form: фотографіям
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотогра́фіям
+    tags: noun:inanim:p:v_dav
+  - form: фотографії
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотогра́фії
+    tags: noun:inanim:p:v_kly
+  - form: фотографіях
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотогра́фіях
+    tags: noun:inanim:p:v_mis
+  - form: фотографії
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотогра́фії
+    tags: noun:inanim:p:v_naz
+  - form: фотографіями
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотогра́фіями
+    tags: noun:inanim:p:v_oru
+  - form: фотографій
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотогра́фій
+    tags: noun:inanim:p:v_rod
+  - form: фотографії
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: фотогра́фії
+    tags: noun:inanim:p:v_zna
+  gloss_en: photo, photograph
+  gloss_source: request_meaning
+  id: W-337
+  lemma: фотографія
+  meaning: photo, photograph
+  note: Plan 4.1 L12 recognise (clip 12-A на фотографії); ULIF paradigm, PULS A1.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - фотогра́фія
+    - 1
+    row_sha256: e0501a73b4f89f7c7bc265a8101bc9bfa81d8f5cd7bd43807a8fc8f44382faa9
+    source: ulif
+- cefr:
+    level: A2
+    row_id: 3781
+    row_sha256: 8b4e50b9f69db4436457b021b2075aa0d718f1eb659a784129ed0f1cd585add4
+    source: puls
+  entry:
+    entry_id: 167429
+    source: vesum
+  forms:
+  - form: класно
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: кла́сно
+    tags: adv:compb
+  gloss_en: cool, great (informal)
+  gloss_source: request_meaning
+  id: W-338
+  lemma: класно
+  meaning: cool, great (informal)
+  note: Plan 4.1 L12 recognise (clip 12-A / 12-w22); ULIF headword, PULS A2.
+  pos: adv
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - кла́сно
+    - 1
+    row_sha256: 288aac8071065d76f460a3623b4359fcf89398cf06ca054c3f2093c88c4a3466
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 4482
+    row_sha256: 6e02965d2ccf1f52440ddfa859b92f5894a55fbe546b60a10bf6f3e2a974db0c
+    source: puls
+  entry:
+    entry_id: 116389
+    source: vesum
+  forms:
+  - form: житимем
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жи́тимем
+    tags: verb:imperf:futr:p:1
+  - form: житимемо
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жи́тимемо
+    tags: verb:imperf:futr:p:1
+  - form: житимете
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жи́тимете
+    tags: verb:imperf:futr:p:2
+  - form: житимуть
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жи́тимуть
+    tags: verb:imperf:futr:p:3
+  - form: житиму
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жи́тиму
+    tags: verb:imperf:futr:s:1
+  - form: житимеш
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жи́тимеш
+    tags: verb:imperf:futr:s:2
+  - form: житиме
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жи́тиме
+    tags: verb:imperf:futr:s:3
+  - form: живім
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: живі́м
+    tags: verb:imperf:impr:p:1
+  - form: живімо
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: живі́мо
+    tags: verb:imperf:impr:p:1
+  - form: жиймо
+    learner: false
+    markers:
+    - marker: arch
+      marker_class: archaic
+      origin: tag
+    stress_source: pending
+    tags: verb:imperf:impr:p:1:arch
+  - form: живіть
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: живі́ть
+    tags: verb:imperf:impr:p:2
+  - form: живіте
+    learner: false
+    markers: []
+    stress_source: pending
+    tags: verb:imperf:impr:p:2:long
+  - form: живи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: живи́
+    tags: verb:imperf:impr:s:2
+  - form: жити
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жи́ти
+    tags: verb:imperf:inf
+  - form: жить
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: жить
+    tags: verb:imperf:inf:short
+  - form: жила
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жила́
+    tags: verb:imperf:past:f
+  - form: жив
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: жив
+    tags: verb:imperf:past:m
+  - form: жило
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жило́
+    tags: verb:imperf:past:n
+  - form: жили
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: жили́
+    tags: verb:imperf:past:p
+  - form: живемо
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: живемо́
+    tags: verb:imperf:pres:p:1
+  - form: жиємо
+    learner: false
+    markers:
+    - marker: arch
+      marker_class: archaic
+      origin: tag
+    stress_source: pending
+    tags: verb:imperf:pres:p:1:arch
+  - form: живем
+    learner: false
+    markers:
+    - marker: subst
+      marker_class: nonstandard
+      origin: tag
+    stress_source: trie
+    stressed: живе́м
+    tags: verb:imperf:pres:p:1:subst
+  - form: живете
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: живете́
+    tags: verb:imperf:pres:p:2
+  - form: живуть
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: живу́ть
+    tags: verb:imperf:pres:p:3
+  - form: жиють
+    learner: false
+    markers:
+    - marker: arch
+      marker_class: archaic
+      origin: tag
+    stress_source: pending
+    tags: verb:imperf:pres:p:3:arch
+  - form: живу
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: живу́
+    tags: verb:imperf:pres:s:1
+  - form: живеш
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: живе́ш
+    tags: verb:imperf:pres:s:2
+  - form: живе
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: живе́
+    tags: verb:imperf:pres:s:3
+  - form: жиє
+    learner: false
+    markers:
+    - marker: arch
+      marker_class: archaic
+      origin: tag
+    stress_source: pending
+    tags: verb:imperf:pres:s:3:arch
+  gloss_en: to live
+  gloss_ref:
+    id: 247
+    row_sha256: 1616610630f74f1bed5e6e4ac29bc611697f8822061d536c3fa75288fd0a0898
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-339
+  lemma: жити
+  meaning: to live
+  note: Plan 4.1 L12 clip 12-C (Мої батьки живуть у місті Полонне); ULIF paradigm, PULS A1.
+  pos: verb
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - жи́ти
+    - 1
+    row_sha256: 21d967dc40ee9a8173f6539eb57ea8bffe965451c51caefb9cf2c1c5f70a572f
+    source: ulif
+- entry:
+    entry_id: 295372
+    source: vesum
+  forms:
+  - form: Полонному
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Поло́нному
+    tags: noun:inanim:n:v_dav:prop:geo
+  - form: Полонне
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Поло́нне
+    tags: noun:inanim:n:v_kly:prop:geo
+  - form: Полонному
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Поло́нному
+    tags: noun:inanim:n:v_mis:prop:geo
+  - form: Полоннім
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:inanim:n:v_mis:prop:geo
+  - form: Полонне
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Поло́нне
+    tags: noun:inanim:n:v_naz:prop:geo
+  - form: Полонним
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Поло́нним
+    tags: noun:inanim:n:v_oru:prop:geo
+  - form: Полонного
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Поло́нного
+    tags: noun:inanim:n:v_rod:prop:geo
+  - form: Полонне
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Поло́нне
+    tags: noun:inanim:n:v_zna:prop:geo
+  gloss_en: Polonne (town)
+  gloss_source: request_meaning
+  id: W-340
+  lemma: Полонне
+  meaning: Polonne (town)
+  note: Place name in clip 12-C (ULP 1-10); form spoken in recording.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - Поло́нне
+    - 1
+    row_sha256: 836764543410eccc8ccf242d7ddade810f3ac23211a33c7817cacce9ffab8e44
+    source: ulif
+- entry:
+    entry_id: 195852
+    source: vesum
+  forms:
+  - form: Марині
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мари́ні
+    tags: noun:anim:f:v_dav:prop:fname
+  - form: Марино
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мари́но
+    tags: noun:anim:f:v_kly:prop:fname
+  - form: Марині
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мари́ні
+    tags: noun:anim:f:v_mis:prop:fname
+  - form: Марина
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мари́на
+    tags: noun:anim:f:v_naz:prop:fname
+  - form: Мариною
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мари́ною
+    tags: noun:anim:f:v_oru:prop:fname
+  - form: Марини
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мари́ни
+    tags: noun:anim:f:v_rod:prop:fname
+  - form: Марину
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мари́ну
+    tags: noun:anim:f:v_zna:prop:fname
+  - form: Маринам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мари́нам
+    tags: noun:anim:p:v_dav:prop:fname
+  - form: Марини
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мари́ни
+    tags: noun:anim:p:v_kly:prop:fname
+  - form: Маринах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мари́нах
+    tags: noun:anim:p:v_mis:prop:fname
+  - form: Марини
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мари́ни
+    tags: noun:anim:p:v_naz:prop:fname
+  - form: Маринами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мари́нами
+    tags: noun:anim:p:v_oru:prop:fname
+  - form: Марин
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мари́н
+    tags: noun:anim:p:v_rod:prop:fname
+  - form: Марин
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мари́н
+    tags: noun:anim:p:v_zna:prop:fname
+  gloss_en: Maryna
+  gloss_source: request_meaning
+  id: W-341
+  lemma: Марина
+  meaning: Maryna
+  note: Relative name in clip 12-A (ULP 1-07); nominative form spoken in recording.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - Мари́на
+    - 1
+    row_sha256: b0d51902c21b7abdba06093e163a57323a52e17175f9095def9f13901067ea56
+    source: ulif
+- entry:
+    entry_id: 113538
+    source: vesum
+  forms:
+  - form: Євгенові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Євге́нові
+    tags: noun:anim:m:v_dav:prop:fname
+  - form: Євгену
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Євге́ну
+    tags: noun:anim:m:v_dav:prop:fname
+  - form: Євгене
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Євге́не
+    tags: noun:anim:m:v_kly:prop:fname
+  - form: Євгенові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Євге́нові
+    tags: noun:anim:m:v_mis:prop:fname
+  - form: Євгену
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Євге́ну
+    tags: noun:anim:m:v_mis:prop:fname
+  - form: Євгені
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Євге́ні
+    tags: noun:anim:m:v_mis:prop:fname
+  - form: Євген
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Євге́н
+    tags: noun:anim:m:v_naz:prop:fname
+  - form: Євгеном
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Євге́ном
+    tags: noun:anim:m:v_oru:prop:fname
+  - form: Євгена
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Євге́на
+    tags: noun:anim:m:v_rod:prop:fname
+  - form: Євгена
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Євге́на
+    tags: noun:anim:m:v_zna:prop:fname
+  - form: Євгенам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Євге́нам
+    tags: noun:anim:p:v_dav:prop:fname
+  - form: Євгени
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Євге́ни
+    tags: noun:anim:p:v_kly:prop:fname
+  - form: Євгенах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Євге́нах
+    tags: noun:anim:p:v_mis:prop:fname
+  - form: Євгени
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Євге́ни
+    tags: noun:anim:p:v_naz:prop:fname
+  - form: Євгенами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Євге́нами
+    tags: noun:anim:p:v_oru:prop:fname
+  - form: Євгенів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Євге́нів
+    tags: noun:anim:p:v_rod:prop:fname
+  - form: Євгенів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Євге́нів
+    tags: noun:anim:p:v_zna:prop:fname
+  gloss_en: Yevhen
+  gloss_source: request_meaning
+  id: W-342
+  lemma: Євген
+  meaning: Yevhen
+  note: Relative name in clip 12-A (ULP 1-07); nominative form spoken in recording.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - Євге́н
+    - 1
+    row_sha256: 678d878c172f0219d25c7594e6b9d1f8d188845f9d5e97355dfc0ba44671be5b
+    source: ulif
+- entry:
+    entry_id: 162511
+    source: vesum
+  forms:
+  - form: Каті
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Ка́ті
+    tags: noun:anim:f:v_dav:prop:fname
+  - form: Катю
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:f:v_kly:prop:fname
+  - form: Кать
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: Кать
+    tags: noun:anim:f:v_kly:prop:fname:short
+  - form: Каті
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Ка́ті
+    tags: noun:anim:f:v_mis:prop:fname
+  - form: Катя
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Катя́
+    tags: noun:anim:f:v_naz:prop:fname
+  - form: Катею
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:f:v_oru:prop:fname
+  - form: Каті
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Ка́ті
+    tags: noun:anim:f:v_rod:prop:fname
+  - form: Катю
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:f:v_zna:prop:fname
+  - form: Катям
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:p:v_dav:prop:fname
+  - form: Каті
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Ка́ті
+    tags: noun:anim:p:v_kly:prop:fname
+  - form: Катях
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:p:v_mis:prop:fname
+  - form: Каті
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Ка́ті
+    tags: noun:anim:p:v_naz:prop:fname
+  - form: Катями
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:p:v_oru:prop:fname
+  - form: Кать
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: Кать
+    tags: noun:anim:p:v_rod:prop:fname
+  - form: Кать
+    learner: true
+    markers: []
+    stress_source: none
+    stressed: Кать
+    tags: noun:anim:p:v_zna:prop:fname
+  gloss_en: Katia
+  gloss_source: request_meaning
+  id: W-343
+  lemma: Катя
+  meaning: Katia
+  note: Relative name in clip 12-A (ULP 1-07); nominative form spoken in recording.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif: pending
+- entry:
+    entry_id: 91887
+    source: vesum
+  forms:
+  - form: Денисові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Дени́сові
+    tags: noun:anim:m:v_dav:prop:fname
+  - form: Денису
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Дени́су
+    tags: noun:anim:m:v_dav:prop:fname
+  - form: Денисе
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Дени́се
+    tags: noun:anim:m:v_kly:prop:fname
+  - form: Денисові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Дени́сові
+    tags: noun:anim:m:v_mis:prop:fname
+  - form: Денису
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: Дени́су
+    tags: noun:anim:m:v_mis:prop:fname
+  - form: Денисі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Дени́сі
+    tags: noun:anim:m:v_mis:prop:fname
+  - form: Денис
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Дени́с
+    tags: noun:anim:m:v_naz:prop:fname
+  - form: Денисом
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Дени́сом
+    tags: noun:anim:m:v_oru:prop:fname
+  - form: Дениса
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Дени́са
+    tags: noun:anim:m:v_rod:prop:fname
+  - form: Дениса
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Дени́са
+    tags: noun:anim:m:v_zna:prop:fname
+  - form: Денисам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Дени́сам
+    tags: noun:anim:p:v_dav:prop:fname
+  - form: Дениси
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Дени́си
+    tags: noun:anim:p:v_kly:prop:fname
+  - form: Денисах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Дени́сах
+    tags: noun:anim:p:v_mis:prop:fname
+  - form: Дениси
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Дени́си
+    tags: noun:anim:p:v_naz:prop:fname
+  - form: Денисами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Дени́сами
+    tags: noun:anim:p:v_oru:prop:fname
+  - form: Денисів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Дени́сів
+    tags: noun:anim:p:v_rod:prop:fname
+  - form: Денисів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Дени́сів
+    tags: noun:anim:p:v_zna:prop:fname
+  gloss_en: Denys
+  gloss_source: request_meaning
+  id: W-344
+  lemma: Денис
+  meaning: Denys
+  note: Relative name in clip 12-A (ULP 1-07); nominative form spoken in recording.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - Дени́с
+    - 1
+    row_sha256: 5f31deb52b48b5dd448298406b4d19a59fab76b4dd86618f1d2452007f27c1b0
+    source: ulif
+- entry:
+    entry_id: 385908
+    source: vesum
+  forms:
+  - form: Тетяні
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Тетя́ні
+    tags: noun:anim:f:v_dav:prop:fname
+  - form: Тетяно
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Тетя́но
+    tags: noun:anim:f:v_kly:prop:fname
+  - form: Тетяні
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Тетя́ні
+    tags: noun:anim:f:v_mis:prop:fname
+  - form: Тетяна
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Тетя́на
+    tags: noun:anim:f:v_naz:prop:fname
+  - form: Тетяною
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Тетя́ною
+    tags: noun:anim:f:v_oru:prop:fname
+  - form: Тетяни
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Тетя́ни
+    tags: noun:anim:f:v_rod:prop:fname
+  - form: Тетяну
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Тетя́ну
+    tags: noun:anim:f:v_zna:prop:fname
+  - form: Тетянам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Тетя́нам
+    tags: noun:anim:p:v_dav:prop:fname
+  - form: Тетяни
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Тетя́ни
+    tags: noun:anim:p:v_kly:prop:fname
+  - form: Тетянах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Тетя́нах
+    tags: noun:anim:p:v_mis:prop:fname
+  - form: Тетяни
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Тетя́ни
+    tags: noun:anim:p:v_naz:prop:fname
+  - form: Тетянами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Тетя́нами
+    tags: noun:anim:p:v_oru:prop:fname
+  - form: Тетян
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Тетя́н
+    tags: noun:anim:p:v_rod:prop:fname
+  - form: Тетян
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Тетя́н
+    tags: noun:anim:p:v_zna:prop:fname
+  gloss_en: Tetiana
+  gloss_source: request_meaning
+  id: W-345
+  lemma: Тетяна
+  meaning: Tetiana
+  note: Relative name in clip 12-A (ULP 1-07 / 12-B5); nominative form spoken in recording.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - Тетя́на
+    - 1
+    row_sha256: 0df098c4922b3acbd24e2906890986fb507c524e1e30886cc0301a5b61a73f26
+    source: ulif
+- entry:
+    entry_id: 201246
+    source: vesum
+  forms:
+  - form: Миколі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мико́лі
+    tags: noun:anim:m:v_dav:prop:fname
+  - form: Миколо
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мико́ло
+    tags: noun:anim:m:v_kly:prop:fname
+  - form: Миколі
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мико́лі
+    tags: noun:anim:m:v_mis:prop:fname
+  - form: Микола
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мико́ла
+    tags: noun:anim:m:v_naz:prop:fname
+  - form: Миколою
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мико́лою
+    tags: noun:anim:m:v_oru:prop:fname
+  - form: Миколи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мико́ли
+    tags: noun:anim:m:v_rod:prop:fname
+  - form: Миколу
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мико́лу
+    tags: noun:anim:m:v_zna:prop:fname
+  - form: Миколам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мико́лам
+    tags: noun:anim:p:v_dav:prop:fname
+  - form: Миколи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мико́ли
+    tags: noun:anim:p:v_kly:prop:fname
+  - form: Миколах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мико́лах
+    tags: noun:anim:p:v_mis:prop:fname
+  - form: Миколи
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мико́ли
+    tags: noun:anim:p:v_naz:prop:fname
+  - form: Миколами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мико́лами
+    tags: noun:anim:p:v_oru:prop:fname
+  - form: Микол
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мико́л
+    tags: noun:anim:p:v_rod:prop:fname
+  - form: Микол
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Мико́л
+    tags: noun:anim:p:v_zna:prop:fname
+  gloss_en: Mykola
+  gloss_source: request_meaning
+  id: W-346
+  lemma: Микола
+  meaning: Mykola
+  note: Relative name in clip 12-A (ULP 1-07 / 12-B4); nominative form spoken in recording.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - Мико́ла
+    - 1
+    row_sha256: e9fec236e5f7a939492eadeddb9a1e5180785be21ef0cc665f205f4e291409e0
     source: ulif

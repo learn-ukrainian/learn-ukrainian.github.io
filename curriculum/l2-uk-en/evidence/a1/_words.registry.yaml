@@ -2341,3 +2341,178 @@
   id: W-321
   lemma: двері
   pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 370584
+    source: vesum
+  id: W-322
+  lemma: справа
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 200835
+    source: vesum
+  id: W-323
+  lemma: метро
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 204813
+    source: vesum
+  id: W-324
+  lemma: місто
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 206584
+    source: vesum
+  id: W-325
+  lemma: молоко
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 207546
+    source: vesum
+  id: W-326
+  lemma: море
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 239613
+    source: vesum
+  id: W-327
+  lemma: ніс
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 358937
+    source: vesum
+  id: W-328
+  lemma: сік
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 235039
+    source: vesum
+  id: W-329
+  lemma: непогано
+  pos: adv
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 40117
+    source: vesum
+  id: W-330
+  lemma: взаємно
+  pos: adv
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 39871
+    source: vesum
+  id: W-331
+  lemma: весь
+  pos: adj
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 7970
+    source: vesum
+  id: W-332
+  lemma: Андрій
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 252835
+    source: vesum
+  id: W-333
+  lemma: Олена
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 94685
+    source: vesum
+  id: W-334
+  lemma: Джон
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 18171
+    source: vesum
+  id: W-335
+  lemma: батьки
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 104589
+    source: vesum
+  id: W-336
+  lemma: дочка
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 408491
+    source: vesum
+  id: W-337
+  lemma: фотографія
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 167429
+    source: vesum
+  id: W-338
+  lemma: класно
+  pos: adv
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 116389
+    source: vesum
+  id: W-339
+  lemma: жити
+  pos: verb
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 295372
+    source: vesum
+  id: W-340
+  lemma: Полонне
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 195852
+    source: vesum
+  id: W-341
+  lemma: Марина
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 113538
+    source: vesum
+  id: W-342
+  lemma: Євген
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 162511
+    source: vesum
+  id: W-343
+  lemma: Катя
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 91887
+    source: vesum
+  id: W-344
+  lemma: Денис
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 385908
+    source: vesum
+  id: W-345
+  lemma: Тетяна
+  pos: noun
+- allocated_at_build: e096f3d48a909403b3a1b2053c5d91b6135c3194e9152fc331c6526b89f21ef3
+  entry:
+    entry_id: 201246
+    source: vesum
+  id: W-346
+  lemma: Микола
+  pos: noun
