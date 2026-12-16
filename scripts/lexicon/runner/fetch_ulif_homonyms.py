@@ -67,6 +67,7 @@ from scripts.lexicon.runner.ulif_dictua_parse import (
 )
 
 ULIF_URL = "https://lcorp.ulif.org.ua/dictua/"
+REGISTRY_FEED_URL = ULIF_URL + "registry-feed.aspx"
 USER_AGENT = (
     "learn-ukrainian-atlas/1.0 (noncommercial educational ULIF per-lemma fetch; issue #5230; "
     "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
@@ -97,6 +98,9 @@ VIEWSTATE_FIELDS = ("__VIEWSTATE", "__EVENTVALIDATION", "__VIEWSTATEGENERATOR")
 GRID_TARGET = "ctl00$ContentPlaceHolder1$dgv"
 TSEARCH_FIELD = "ctl00$ContentPlaceHolder1$tsearch"
 SEARCH_BUTTON = "ctl00$ContentPlaceHolder1$search"
+REGISTRY_SELECT = "ctl00$ContentPlaceHolder1$registrySelectButton"
+REGISTRY_CLICK_UID = "ctl00$ContentPlaceHolder1$registryClickUid"
+REGISTRY_FEED_BATCH = 60
 PAGE_BUTTONS = {
     "back": "ctl00$ContentPlaceHolder1$backpage",
     "next": "ctl00$ContentPlaceHolder1$nextpage",
@@ -1255,15 +1259,12 @@ def _validation_failure(html: str) -> bool:
 
 
 def _redact_payload(fields: Mapping[str, str] | None, *, method: str) -> bytes:
-    if fields is None:
-        body = {"method": method, "url": ULIF_URL}
-    else:
-        body = {"method": method, "url": ULIF_URL}
-        for key, value in fields.items():
-            if key in VIEWSTATE_FIELDS:
-                body[key] = hashlib.sha256(value.encode("utf-8")).hexdigest()
-            else:
-                body[key] = value
+    body = {"method": method, "url": REGISTRY_FEED_URL if method == "GET" and fields is not None else ULIF_URL}
+    for key, value in (fields or {}).items():
+        if key in VIEWSTATE_FIELDS:
+            body[key] = hashlib.sha256(value.encode("utf-8")).hexdigest()
+        else:
+            body[key] = value
     return json.dumps(body, ensure_ascii=False, sort_keys=True).encode("utf-8")
 
 
@@ -1451,16 +1452,20 @@ class HomonymFetcher:
         seed_tokens = _tokens(seed_html)
         if seed_tokens is None:
             raise SessionInvalid("seed_missing_viewstate")
+        seed = BeautifulSoup(seed_html, "html.parser")
+        submit = seed.find("input", attrs={"name": SEARCH_BUTTON, "type": "submit"})
         search_fields = _form_fields(
             seed_tokens,
             spelling=spelling,
-            extra=_image_click(SEARCH_BUTTON),
+            extra={SEARCH_BUTTON: str(submit.get("value", ""))} if submit else _image_click(SEARCH_BUTTON),
         )
         search_html, search_request = self.client.exchange("POST", search_fields)
         self._keep(spelling, "tsearch", search_html, search_request)
         search_tokens = _tokens(search_html)
         if search_tokens is None or _validation_failure(search_html):
             raise SessionInvalid("tsearch_missing_viewstate")
+        if submit is not None:
+            return self._fetch_virtual_register(spelling, search_html, search_tokens)
         if "ContentPlaceHolder1_dgv" not in search_html:
             raise SessionInvalid("tsearch_missing_register")
         rows = parse_register_list(search_html)
@@ -1491,6 +1496,81 @@ class HomonymFetcher:
             self._open_entry(spelling, tokens, row)
         return UnitOutcome("stored", len(ordered), straddled)
 
+    def _fetch_virtual_register(self, spelling: str, search_html: str, search_tokens: Mapping[str, str]) -> UnitOutcome:
+        # The browser starts a JSON register window around the search result.
+        search = BeautifulSoup(search_html, "html.parser")
+        center = search.find(id="ContentPlaceHolder1_registryCenterOrder")
+        value = str(center.get("value", "")) if center is not None else ""
+        if not value.isascii() or not value.isdecimal():
+            raise SessionInvalid("tsearch_missing_registry_center")
+        center_order = int(value)
+        start = max(0, center_order - REGISTRY_FEED_BATCH // 3)
+        total, items = self._registry_window(spelling, start, "init")
+        if not start <= center_order < start + len(items):
+            raise SessionInvalid("registry_window_missing_center")
+
+        target = normalize_ulif_spelling(spelling)
+
+        def matches(item: Mapping[str, Any]) -> bool:
+            return normalize_ulif_spelling(item["word"]) == target
+
+        before: list[dict[str, Any]] = []
+        after: list[dict[str, Any]] = []
+        first, last = items[0], items[-1]
+        while first["order"] > 0 and matches(first):
+            count = min(REGISTRY_FEED_BATCH, first["order"])
+            previous_total, previous = self._registry_window(spelling, first["order"] - count, "up", count=count)
+            if previous_total != total:
+                raise SessionInvalid("registry_size_changed")
+            before[:0] = [item for item in previous if matches(item)]
+            first = previous[0]
+        while last["order"] + 1 < total and matches(last):
+            next_total, following = self._registry_window(spelling, last["order"] + 1, "down")
+            if next_total != total:
+                raise SessionInvalid("registry_size_changed")
+            after.extend(item for item in following if matches(item))
+            last = following[-1]
+
+        ordered = [*before, *(item for item in items if matches(item)), *after]
+        for index, item in enumerate(ordered, start=1):
+            uid = item["uid"]
+            fields = _form_fields(
+                search_tokens, spelling=spelling, event_target=REGISTRY_SELECT, extra={REGISTRY_CLICK_UID: str(uid)}
+            )
+            self._open_and_keep_entry(spelling, fields, f"registry:{item['order']}", index, registry_uid=uid)
+        straddled = first["order"] != items[0]["order"] or last["order"] != items[-1]["order"]
+        return UnitOutcome("stored" if ordered else "absent_from_ulif", len(ordered), straddled)
+
+    def _registry_window(
+        self, spelling: str, start: int, direction: str, *, count: int = REGISTRY_FEED_BATCH
+    ) -> tuple[int, list[dict[str, Any]]]:
+        params = {"start": str(start), "count": str(count), "dir": direction}
+        payload, request = self.client.exchange("GET", params)
+        self._keep(spelling, f"registry:{direction}", payload, request, content_type="application/json")
+        try:
+            data = json.loads(payload)
+        except ValueError:
+            raise SessionInvalid("registry_feed_invalid_json") from None
+        if not isinstance(data, dict):
+            raise SessionInvalid("registry_feed_invalid_window")
+        total, items = data.get("total"), data.get("items")
+        if (
+            not isinstance(total, int)
+            or start >= total
+            or not isinstance(items, list)
+            or len(items) != min(count, total - start)
+        ):
+            raise SessionInvalid("registry_feed_invalid_window")
+        for order, item in enumerate(items, start=start):
+            if (
+                not isinstance(item, dict)
+                or item.get("order") != order
+                or not isinstance(item.get("uid"), int)
+                or not isinstance(item.get("word"), str)
+            ):
+                raise SessionInvalid("registry_feed_invalid_item")
+        return total, items
+
     def _adjacent(
         self,
         spelling: str,
@@ -1514,9 +1594,19 @@ class HomonymFetcher:
             event_target=GRID_TARGET,
             event_argument=str(row["select"]),
         )
-        html, request = self.client.exchange("POST", fields)
         position = f"{row['page_delta']}:{row['row_index']}"
-        homonym_index = int(row["homonym_index"])
+        self._open_and_keep_entry(spelling, fields, position, int(row["homonym_index"]))
+
+    def _open_and_keep_entry(
+        self,
+        spelling: str,
+        fields: dict[str, str],
+        position: str,
+        homonym_index: int,
+        *,
+        registry_uid: int | None = None,
+    ) -> None:
+        html, request = self.client.exchange("POST", fields)
         self._keep(
             spelling,
             "entry",
@@ -1528,11 +1618,29 @@ class HomonymFetcher:
         entry_tokens = _tokens(html)
         if entry_tokens is None:
             raise SessionInvalid("entry_missing_viewstate")
-        for kind, control in _present_tabs(html):
+        is_link = registry_uid is not None
+        if is_link:
+            soup = BeautifulSoup(html, "html.parser")
+            uid = soup.find(id="ContentPlaceHolder1_registryCurrentUid")
+            if (
+                uid is None
+                or uid.get("value") != str(registry_uid)
+                or soup.find(id="ContentPlaceHolder1_article") is None
+            ):
+                raise SessionInvalid("registry_entry_identity_mismatch")
+            tabs = [
+                (kind, control)
+                for kind, control in TAB_BUTTONS
+                if soup.find("a", id=control.removeprefix("ctl00$").replace("$", "_"))
+            ]
+        else:
+            tabs = _present_tabs(html)
+        for kind, control in tabs:
             tab_fields = _form_fields(
                 entry_tokens,
                 spelling=spelling,
-                extra=_image_click(control),
+                event_target=control if is_link else "",
+                extra=None if is_link else _image_click(control),
             )
             tab_html, tab_request = self.client.exchange("POST", tab_fields)
             self._keep(
@@ -1555,11 +1663,12 @@ class HomonymFetcher:
         homonym_index: int | None = None,
         tab_kind: str = "",
         register_position: str = "",
+        content_type: str = "text/html; charset=utf-8",
     ) -> None:
         body = html.encode("utf-8")
         response_sha = _sha256(body)
         request_sha = _sha256(request)
-        _store_blob(self.raw_cache, response_sha, body, "text/html; charset=utf-8")
+        _store_blob(self.raw_cache, response_sha, body, content_type)
         _store_blob(self.raw_cache, request_sha, request, "application/json")
         self.ledger.record_response(
             spelling=spelling,
@@ -1570,7 +1679,7 @@ class HomonymFetcher:
             tab_kind=tab_kind,
             register_position=register_position,
         )
-        size = _register_size(html)
+        size = _register_size(html) if content_type.startswith("text/html") else None
         if size is not None:
             prior = self.ledger.meta("register_size")
             self.ledger.set_meta("register_size", str(size))
@@ -1671,18 +1780,28 @@ def _parse_cached_entry(
     register_position: str,
     stressed_headword: str | None = None,
 ) -> dict[str, Any]:
-    """Recover missing identity from the paradigm tab when entry opens on a relation tab."""
+    """Recover relation-first entries and check that the article belongs to the query."""
     parsed = parse_ulif_entry(entry_html, homonym_index=homonym_index, register_position=register_position)
-    if not parsed["canonical_headword"] and "paradigm" in raw_tabs:
+    used_paradigm_tab = not parsed["canonical_headword"] and "paradigm" in raw_tabs
+    if used_paradigm_tab:
         parsed = parse_ulif_entry(
             raw_tabs["paradigm"], homonym_index=homonym_index, register_position=register_position
         )
-        if parsed["canonical_headword"] and (
-            parsed["normalized_spelling"] != normalize_ulif_spelling(spelling)
-            or (stressed_headword is not None and parsed["canonical_headword"] != stressed_headword)
-        ):
-            raise ValueError(f"cached identity mismatch for {spelling} at {register_position}")
+    headword = parsed["canonical_headword"]
+    if headword and (
+        parsed["normalized_spelling"] != normalize_ulif_spelling(spelling)
+        or (used_paradigm_tab and stressed_headword is not None and headword != stressed_headword)
+    ):
+        raise ValueError(f"cached identity mismatch for {spelling} at {register_position}")
     return parsed
+
+
+def _parsed_entry_status(parsed: Mapping[str, Any]) -> str:
+    if parsed["canonical_headword"]:
+        return "ok"
+    if parsed.get("is_empty_visible_article"):
+        return "site_has_no_table"
+    return "parse_error"
 
 
 def _repair_group_identity(cache: sqlite3.Connection, spelling: str, parsed_rows: list[dict[str, Any]]) -> int:
@@ -1710,7 +1829,7 @@ def _repair_group_identity(cache: sqlite3.Connection, spelling: str, parsed_rows
                 sense_gloss=str(parsed["sense_gloss"]),
                 content_sha256=str(parsed["content_sha256"]),
                 parser_version=ULIF_PARSER_VERSION,
-                status="ok" if parsed["canonical_headword"] else "parse_error",
+                status=_parsed_entry_status(parsed),
             )
             cache.execute(
                 """
@@ -1775,18 +1894,23 @@ def _repair_mismatch_identity(ledger: SpellingLedger, cache: sqlite3.Connection,
 def parse_stored(ledger: SpellingLedger, cache: sqlite3.Connection, *, empty_headwords_only: bool = False) -> int:
     """Parse one-mode stored bodies offline; reject mixed run/walk ledgers.
 
-    Only acquisition decides which groups are ``stored`` (eligible). Parse never
-    changes a group's state, so a discarded parse replays the same groups.
+    Replay stored groups and completed walk groups flagged for printed numbering.
+    Parse never changes acquisition state.
     """
     from scripts.wiki.sources_db import store_ulif_dictua_entry
 
     raw_cache = ulif_raw_cache.cache_path(_db_path(cache))
     mode = _ledger_data_mode(ledger)
+    walk_mode = mode == "walk"
     differing = 0
     mismatch_entries = 0
     spellings = [
         str(row["spelling"])
-        for row in ledger.conn.execute("SELECT spelling FROM spellings WHERE state = 'stored' ORDER BY spelling")
+        for row in ledger.conn.execute(
+            "SELECT spelling FROM spellings WHERE state = 'stored' OR "
+            "(? AND state = 'error' AND error LIKE 'printed_number_mismatch%') ORDER BY spelling",
+            (walk_mode and not empty_headwords_only,),
+        )
     ]
     if empty_headwords_only:
         affected = {
@@ -1818,7 +1942,6 @@ def parse_stored(ledger: SpellingLedger, cache: sqlite3.Connection, *, empty_hea
         spellings = [spelling for spelling in spellings if spelling in affected]
     total_spellings = len(spellings)
     # Walk ledgers bind each entry to a completed register row.
-    walk_mode = mode == "walk"
     entries_written = mismatch_entries
     skipped_positions = 0
     mismatch_errors = 0
@@ -1865,7 +1988,7 @@ def parse_stored(ledger: SpellingLedger, cache: sqlite3.Connection, *, empty_hea
                 if empty_headwords_only:
                     continue
                 if kind == "paradigm":
-                    paradigm = parse_ulif_paradigm(tab_html)
+                    paradigm = parse_ulif_paradigm(tab_html, expected_spelling=spelling)
                     if paradigm is not None:
                         sections["paradigm"] = paradigm
                 elif kind in {"synonyms", "antonyms", "phraseology"}:
@@ -1989,7 +2112,7 @@ def _write_group(
     existing = list(
         cache.execute(
             """
-            SELECT homonym_index, content_sha256, canonical_headword
+            SELECT homonym_index, content_sha256, canonical_headword, status, homonym_checked
             FROM ulif_dictua_entries
             WHERE normalized_query = ?
             ORDER BY homonym_index
@@ -1997,28 +2120,27 @@ def _write_group(
             (normalized,),
         )
     )
-    differing = 0
-    if existing:
-        same_count = len(existing) == len(parsed_rows)
-        same_hashes = same_count and all(
-            str(ex[1] or "") == str(pr["content_sha256"])
-            and str(ex[1] or "") != ""
-            and bool(str(ex[2] or "").strip())
-            and bool(pr["canonical_headword"])
-            for ex, pr in zip(existing, parsed_rows, strict=True)
-        )
-        if same_hashes:
+    by_index = {int(row[0]): row for row in existing}
+    unchanged: set[int] = set()
+    for parsed in parsed_rows:
+        index = int(parsed["homonym_index"])
+        old = by_index.get(index)
+        if (
+            old is not None
+            and old[1]
+            and old[1] == parsed["content_sha256"]
+            and old[3] == _parsed_entry_status(parsed)
+            and bool(old[2].strip()) == bool(parsed["canonical_headword"])
+        ):
+            unchanged.add(index)
+    if len(unchanged) == len(existing) == len(parsed_rows):
+        if any(row[4] != 1 for row in existing):
             cache.execute(
-                """
-                UPDATE ulif_dictua_entries
-                SET homonym_checked = 1
-                WHERE normalized_query = ?
-                """,
+                "UPDATE ulif_dictua_entries SET homonym_checked = 1 WHERE normalized_query = ?",
                 (normalized,),
             )
             cache.commit()
-            return 0
-        differing = 1
+        return 0
     keep = {int(row["homonym_index"]) for row in parsed_rows}
     stale_ids = [
         int(row[0])
@@ -2034,6 +2156,15 @@ def _write_group(
             cache.execute(f"DELETE FROM ulif_dictua_sections WHERE entry_id IN ({marks})", stale_ids)
             cache.execute(f"DELETE FROM ulif_dictua_entries WHERE id IN ({marks})", stale_ids)
         for parsed, sections, raw in zip(parsed_rows, section_sets, raw_sets, strict=True):
+            index = int(parsed["homonym_index"])
+            if index in unchanged:
+                if by_index[index][4] != 1:
+                    cache.execute(
+                        "UPDATE ulif_dictua_entries SET homonym_checked = 1 "
+                        "WHERE normalized_query = ? AND homonym_index = ?",
+                        (normalized, index),
+                    )
+                continue
             store(
                 word=normalized,
                 canonical_headword=str(parsed["canonical_headword"]),
@@ -2041,8 +2172,8 @@ def _write_group(
                 raw_responses=raw,
                 retrieved_at=_now_iso(),
                 parser_version=ULIF_PARSER_VERSION,
-                status="ok" if parsed["canonical_headword"] else "parse_error",
-                homonym_index=int(parsed["homonym_index"]),
+                status=_parsed_entry_status(parsed),
+                homonym_index=index,
                 grammatical_label=str(parsed["grammatical_label"]),
                 sense_gloss=str(parsed["sense_gloss"]),
                 register_position=str(parsed["register_position"]),
@@ -2055,7 +2186,7 @@ def _write_group(
     except Exception:
         cache.rollback()
         raise
-    return differing
+    return int(bool(existing))
 
 
 def _db_path(conn: sqlite3.Connection) -> str:
@@ -2232,7 +2363,10 @@ def _requests_transport(user_agent: str) -> Transport:
     session.headers["User-Agent"] = user_agent
 
     def send(method: str, data: dict[str, str] | None) -> HttpResult:
-        response = session.request(method, ULIF_URL, data=data, timeout=REQUEST_TIMEOUT_SECONDS)
+        if method == "GET" and data is not None:
+            response = session.get(REGISTRY_FEED_URL, params=data, timeout=REQUEST_TIMEOUT_SECONDS)
+        else:
+            response = session.request(method, ULIF_URL, data=data, timeout=REQUEST_TIMEOUT_SECONDS)
         return HttpResult(response.status_code, response.text, dict(response.headers))
 
     return send
