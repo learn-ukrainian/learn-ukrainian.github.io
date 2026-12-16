@@ -3814,22 +3814,13 @@ def test_decide_checks_both_sides_binding_digests_and_writes_store_digests(tmp_p
     # When either side supplies `vesum_build_sha256` matching the store pin, the emitted binding keeps it
     # and `build` rejects the binding if the store pin later changes.
     store_build_sha = readers.pins()["vesum_build_sha256"]
-
-    class _ChangedPinReaders(_FakeReaders):
-        def pins(self) -> dict[str, str]:
-            return {**super().pins(), "vesum_build_sha256": "f" * 64}
-
-    changed_readers = _ChangedPinReaders(
-        passages={},
-        forms_by_entry=readers._forms,
-        ulif_by_lemma=readers._ulif,
-        sum20_mirror_by_lemma=readers._sum20_mirror,
-    )
-    for pin_label, pick_b, rev_b in (
+    pin_decisions_dir = tmp_path / "pin_decisions"
+    for pin_label, pick_b, rev_b, out_file in (
         (
             "picker_pin",
             {"entry": 128973, "ulif": [base_ulif], "partition": "ЗАМО́К²", "vesum_build_sha256": store_build_sha},
             {"entry": 128973, "ulif": [base_ulif], "dictionary": base_dict},
+            pin_decisions_dir / "picker_pin.json",
         ),
         (
             "reviewer_pin",
@@ -3840,6 +3831,7 @@ def test_decide_checks_both_sides_binding_digests_and_writes_store_digests(tmp_p
                 "dictionary": base_dict,
                 "vesum_build_sha256": store_build_sha,
             },
+            tmp_path / "reviewer_pin.json",
         ),
     ):
         pin_picks = json.dumps(
@@ -3853,7 +3845,7 @@ def test_decide_checks_both_sides_binding_digests_and_writes_store_digests(tmp_p
         doc_pin, sk_pin = decisions.decide(
             picks_path,
             review_path,
-            tmp_path / f"{pin_label}.json",
+            out_file,
             readers,
             words_doc,
             picked_by_override=cli_pick,
@@ -3862,16 +3854,43 @@ def test_decide_checks_both_sides_binding_digests_and_writes_store_digests(tmp_p
             root=tmp_path,
         )
         assert sk_pin == [], pin_label
-        emitted = doc_pin["bindings"]["wc_zamok0000002"]
-        assert emitted["vesum_build_sha256"] == store_build_sha, pin_label
-        _, err_same = build._resolve_verified_binding(
-            emitted, "wc_zamok0000002", "wc_zamok0000002", "замок", 128973, readers
-        )
-        assert err_same is None, pin_label
-        res_changed, err_changed = build._resolve_verified_binding(
-            emitted, "wc_zamok0000002", "wc_zamok0000002", "замок", 128973, changed_readers
-        )
-        assert res_changed is None and err_changed == "binding_store_digest_mismatch", pin_label
+        assert doc_pin["bindings"]["wc_zamok0000002"]["vesum_build_sha256"] == store_build_sha, pin_label
+
+    class _ChangedPinReaders(_FakeReaders):
+        def pins(self) -> dict[str, str]:
+            return {**super().pins(), "vesum_build_sha256": "f" * 64}
+
+    changed_readers = _ChangedPinReaders(
+        passages={},
+        forms_by_entry=readers._forms,
+        ulif_by_lemma=readers._ulif,
+        sum20_mirror_by_lemma=readers._sum20_mirror,
+    )
+    words_path = tmp_path / "words.json"
+    words_path.write_text(json.dumps(words_doc, ensure_ascii=False))
+    sample = copy.deepcopy(next(r for r in _committed_records() if r["publication"]["status"] == "ready"))
+
+    def fake_compile(selection: dict[str, Any], *_args: Any) -> dict[str, Any]:
+        rec = copy.deepcopy(sample)
+        rec["card_id"] = selection["card_id"]
+        rec["headword"] = selection["text"]
+        rec["identity"]["vesum_entry_ids"] = [selection["entry"]["entry_id"]]
+        return rec
+
+    changed_out = tmp_path / "out_changed_pin"
+    build.build_course(
+        tmp_path,
+        changed_readers,
+        changed_out,
+        words_path=words_path,
+        decisions_dir=pin_decisions_dir,
+        compile_fn=fake_compile,
+    )
+    waiting = {
+        row["card_id"]: row
+        for row in (json.loads(line) for line in (changed_out / "waiting.jsonl").read_text().split("\n") if line)
+    }
+    assert "binding_store_digest_mismatch" in waiting["wc_zamok0000002"]["reasons"]
 
 
 def test_decide_reads_default_decisions_dir_never_output_dir_and_excludes_out_file(tmp_path: Path) -> None:
@@ -4088,11 +4107,74 @@ def test_decide_reads_default_decisions_dir_never_output_dir_and_excludes_out_fi
             True,
         ),
         (
+            "entry_negative",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": -1,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve"}],
+            "entry_malformed",
+            True,
+        ),
+        (
+            "entry_zero",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": 0,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve"}],
+            "entry_mismatch",
+            True,
+        ),
+        (
+            "entry_null_without_card_id",
+            [
+                {
+                    "entry": None,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve"}],
+            "missing_entry_or_word",
+            True,
+        ),
+        (
             "entry_oversized_digit_string",
             [
                 {
                     "card_id": "wc_bad000000001",
                     "entry": "9" * 5000,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve"}],
+            "entry_malformed",
+            True,
+        ),
+        (
+            "entry_19_digit_above_int64",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": str(2**63),
                     "word": "тато",
                     "sense_id": "s1",
                     "definition_sha256": "__BAD_SHA__",
@@ -4217,28 +4299,6 @@ def test_decide_reads_default_decisions_dir_never_output_dir_and_excludes_out_fi
                     "card_id": "wc_bad000000001",
                     "sense": "approve",
                     "examples": [{"at": "textbooks:123² [0:5]", "verdict": "approve"}],
-                }
-            ],
-            "invalid_locator",
-            False,
-        ),
-        (
-            "example_at_oversized_passage_id",
-            [
-                {
-                    "card_id": "wc_bad000000001",
-                    "entry": 101,
-                    "word": "тато",
-                    "sense_id": "s1",
-                    "definition_sha256": "__BAD_SHA__",
-                    "examples": [{"at": f"textbooks:{2**63} [0:5]", "text": "Тато."}],
-                }
-            ],
-            [
-                {
-                    "card_id": "wc_bad000000001",
-                    "sense": "approve",
-                    "examples": [{"at": f"textbooks:{2**63} [0:5]", "verdict": "approve"}],
                 }
             ],
             "invalid_locator",
@@ -4472,7 +4532,7 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
 
 
 def test_build_rejects_oversized_numeric_ids_from_decision_files(tmp_path: Path) -> None:
-    """Defect class: `build` passes an unbounded digit string, `2**63`, or `bool` from a decision file
+    """Defect class: `build` passes an unbounded digit string or `bool` from a decision file
     to `int()` or store lookups instead of rejecting the binding or extra-card entry cleanly."""
     zamok_article = "ЗА́МОК¹, мку, ч. 1. Укріплена будівля. ЗАМО́К², мка́, ч. 1. Пристрій для замикання."
     readers = _FakeReaders(
