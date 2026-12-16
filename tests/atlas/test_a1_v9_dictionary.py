@@ -422,6 +422,27 @@ def test_ulif_same_entry_multiple_readings_and_plural_numeral_slot():
     )
     assert cross_ctx.helper("ручки", "noun:inanim:p:v_naz")["state"] == "unresolved:ambiguous_homograph"
 
+    # Multiple bound ULIF entries where one entry omits plural/variant forms (зв'язок 83553 + 83554) must still mark.
+    partial_readers = _MockReaders(
+        ulif_rows={
+            83553: [{"id": 10, "form": "зв'язку", "stressed": "зв'язку́", "tags": ["v_mis", "s"], "variant": 1}],
+            83554: [
+                {"id": 20, "form": "зв'язки", "stressed": "зв'язки́", "tags": ["v_naz", "p"], "variant": 1},
+                {"id": 21, "form": "зв'язку", "stressed": "зв'язку́", "tags": ["v_mis", "s"], "variant": 1},
+                {"id": 22, "form": "зв'язкові", "stressed": "зв'язко́ві", "tags": ["v_mis", "s"], "variant": 2},
+            ],
+        }
+    )
+    partial_ctx = paradigm.StressContext(
+        partial_readers,
+        "зв'язок",
+        {"state": "bound", "decided_by": "test", "ulif_entry_id": 83553, "ulif_entry_ids": [83553, 83554]},
+    )
+    zv_pl = partial_ctx.helper("зв'язки", "noun:inanim:p:v_naz")
+    assert zv_pl["state"] == "marked" and zv_pl["readings"][0]["reading"] == "зв'язки́"
+    zv_loc = partial_ctx.helper("зв'язкові", "noun:inanim:m:v_mis")
+    assert zv_loc["state"] == "marked" and zv_loc["readings"][0]["reading"] == "зв'язко́ві"
+
     # Plural-only numeral «два» («двома» VESUM `numr:p:v_oru`, ULIF `['v_oru', 'm']` & `['v_oru', 'f']`).
     dva_readers = _MockReaders(
         ulif_rows={
@@ -496,3 +517,221 @@ def test_already_read_header_shapes_keep_identical_partitions_and_spans():
         expected = vts_partitions(src["article_text"], spelling, a1_rules=True)
         assert expected, f"fixture must be an already-read VTS shape: {spelling}"
         assert dic.partitions(src, spelling) == expected
+
+
+def test_sum20_official_stressed_headword_and_spaced_sense_markers():
+    """Defect class: acute mark in official СУМ-20 headword splits header into definition or misses `1 .` sense markers."""
+    apostrof = _sum20(
+        1564,
+        "АПОСТРОФ",
+        "АПО́СТРО́Ф , а, ч. Знак у вигляді коми, який ставиться вгорі після приголосного . "
+        "Апостроф в алфавіт не входить (з наук. літ.) .",
+    )
+    a_parts = dic.partitions(apostrof, "апостроф")
+    assert len(a_parts) == 1
+    assert a_parts[0]["pos"] == "noun"
+    a_senses = dic.senses(apostrof, a_parts[0])["senses"]
+    assert len(a_senses) == 1
+    assert a_senses[0]["definition"].startswith("Знак у вигляді коми")
+    assert not a_senses[0]["definition"].startswith("Ф")
+
+    aktor = _sum20(
+        876,
+        "АКТОР",
+        "АКТО́Р , а, ч. 1 . Професійний виконавець ролей у театральних виставах, кінофільмах і т. ін. "
+        "Вискочив і я по тій кладці (І. Нечуй-Левицький) . "
+        "2 . перен. Людина, яка показує себе такою, якою вона не є насправді . [ Монтаньяр :] Та годі вам!",
+    )
+    ak_parts = dic.partitions(aktor, "актор")
+    assert len(ak_parts) == 1 and ak_parts[0]["head"] == "акто́р" and ak_parts[0]["pos"] == "noun"
+    ak_senses = dic.senses(aktor, ak_parts[0])["senses"]
+    assert [(s["sense_id"], s["qualifier"], s["definition"]) for s in ak_senses] == [
+        ("s1", "", "Професійний виконавець ролей у театральних виставах, кінофільмах і т. ін."),
+        ("s2", "перен.", "Людина, яка показує себе такою, якою вона не є насправді ."),
+    ]
+
+    alergiia = _sum20(
+        958,
+        "АЛЕРГІЯ",
+        "АЛЕРГІ́Я , ї, ж. 1 . вет., мед. Підвищена чутливість організму . "
+        "2 . перен. Неприйняття кого-, чого-небудь; відраза .",
+    )
+    al_senses = dic.senses(alergiia, dic.partitions(alergiia, "алергія")[0])["senses"]
+    assert [(s["sense_id"], s["qualifier"], s["definition"]) for s in al_senses] == [
+        ("s1", "вет., мед.", "Підвищена чутливість організму ."),
+        ("s2", "перен.", "Неприйняття кого-, чого-небудь; відраза ."),
+    ]
+
+
+def test_definition_stops_before_speakers_quotes_questions_idioms_and_crossref_numbers():
+    """Defect class: speakers, opening quotes, dashes, idioms (◇/△/(1)), or cross-ref numbers leak into definitions."""
+    prizvyshche = _mirror(
+        108016,
+        "прізвище",
+        "прізвище ПРІ́ЗВИЩЕ, а, с. Найменування особи, набуте при народженні, що вказує на спорідненість. "
+        "“А як тебе зовуть? Я не знаю”. “Яремою” (Т. Шевченко). Джерело: СУМ-20",
+    )
+    assert dic.senses(prizvyshche, dic.partitions(prizvyshche, "прізвище")[0])["senses"][0]["definition"] == (
+        "Найменування особи, набуте при народженні, що вказує на спорідненість."
+    )
+
+    sviato = _mirror(
+        124794,
+        "свято",
+        "свято СВЯ́ТО, а, с. 1. Важлива, радісна подія, а також день, коли вона сталася. "
+        "[Річард:] Се, Джонатане, маю справжнє свято! (Леся Українка). Джерело: СУМ-20",
+    )
+    assert dic.senses(sviato, dic.partitions(sviato, "свято")[0])["senses"][0]["definition"] == (
+        "Важлива, радісна подія, а також день, коли вона сталася."
+    )
+
+    kudy = _mirror(
+        46770,
+        "куди",
+        "куди КУДИ́, присл. 1. пит. Уживається в питальних реченнях зі знач.: у яке місце?, в якому напрямку? "
+        "Все йде, все минає – і краю немає (Т. Шевченко). Джерело: СУМ-20",
+    )
+    assert dic.senses(kudy, dic.partitions(kudy, "куди")[0])["senses"][0]["definition"] == (
+        "Уживається в питальних реченнях зі знач.: у яке місце?, в якому напрямку?"
+    )
+
+    shchob = _mirror(
+        161954,
+        "щоб",
+        "щоб ЩОБ¹, спол. 1. Входить до складу складених сполучників. (1) Не те щоб..., а...: не так..., як... Джерело: СУМ-20",
+    )
+    assert dic.senses(shchob, dic.partitions(shchob, "щоб")[0])["senses"][0]["definition"] == (
+        "Входить до складу складених сполучників."
+    )
+
+    yushka = _mirror(
+        162466,
+        "юшка",
+        "юшка Ю́ШКА, и, ж. 1. Тільки рідина, ніщо. ◇ За сочеви́чну ю́шку продава́ти див. продава́ти. Джерело: СУМ-20",
+    )
+    assert dic.senses(yushka, dic.partitions(yushka, "юшка")[0])["senses"][0]["definition"] == "Тільки рідина, ніщо."
+
+    yabluko = _mirror(
+        162479,
+        "яблуко",
+        "яблуко Я́БЛУКО, а, с. 1. Рід орнаменту на писанці. △ (1) Ада́мове я́блуко, анат. Джерело: СУМ-20",
+    )
+    assert dic.senses(yabluko, dic.partitions(yabluko, "яблуко")[0])["senses"][0]["definition"] == (
+        "Рід орнаменту на писанці."
+    )
+
+    # Cross-reference numbers («ба́тько 1.», «та́ко́ж 1, 2.») must never trigger false sense splits.
+    tato = _mirror(
+        137819,
+        "тато",
+        "тато ТА́ТО, а, ч., розм. Те саме, що ба́тько 1. І вчила княгиня [дитину] (Т. Шевченко). Джерело: СУМ-20",
+    )
+    tato_senses = dic.senses(tato, dic.partitions(tato, "тато")[0])["senses"]
+    assert len(tato_senses) == 1 and tato_senses[0]["definition"] == "Те саме, що ба́тько 1."
+
+    tezh = _mirror(
+        138090,
+        "теж",
+        "теж ТЕЖ. 1. присл. Те саме, що та́ко́ж 1, 2. Брати дивували, і мати хвалила теж (Марко Вовчок). "
+        "2. част. Уживається для вираження несхвального ставлення. Джерело: СУМ-20",
+    )
+    tezh_adv = _fit(tezh, "теж", "adv")
+    assert len(tezh_adv) == 1
+    assert [s["definition"] for s in dic.senses(tezh, tezh_adv[0])["senses"]] == ["Те саме, що та́ко́ж 1, 2."]
+
+    # Lowercase quoted words («прийм. “з”») and grammatical abbreviations («займ. 2-ї», «займ. 3 особи») must not cut early.
+    my_src = _mirror(
+        54385,
+        "ми",
+        "ми МИ, нас, займ. 1. Разом з прийм. “з” та оруд. в. означає: я і ще хтось один. "
+        "[Перелесник:] Таж ми з тобою товариші (Леся Українка). "
+        "2. Уживається замість займ. 2-ї або 3-ї ос. одн. в емоційно-експресивному мовленні. Джерело: СУМ-20",
+    )
+    my_senses = dic.senses(my_src, dic.partitions(my_src, "ми")[0])["senses"]
+    assert [s["definition"] for s in my_senses] == [
+        "Разом з прийм. “з” та оруд. в. означає: я і ще хтось один.",
+        "Уживається замість займ. 2-ї або 3-ї ос. одн. в емоційно-експресивному мовленні.",
+    ]
+
+    ob_src = _mirror(
+        69630,
+        "об",
+        "об ОБ, прийм. 1. Уживається при означенні години (тільки перед голосним). "
+        "29 грудня об 11 годині виїхала автомашина (О. Гончар). Джерело: СУМ-20",
+    )
+    assert dic.senses(ob_src, dic.partitions(ob_src, "об")[0])["senses"][0]["definition"] == (
+        "Уживається при означенні години (тільки перед голосним)."
+    )
+
+
+def test_vts_single_pos_verb_and_soft_adj_headers_not_split_by_sense_pos():
+    """Defect class: single-POS VTS verb («давати») or soft-stem adj («домашній») split into bogus homonyms."""
+    davaty = _vts(
+        1796,
+        "давати дава́ти даю, даєш; мин. ч. давав; недок., дати, дам; док. "
+        "1》 перех. Передавати від однієї особи до іншої. "
+        "2》 наказ. сп. давай з інфін., недок., неперех. Виражає заклик. "
+        "3》 наказ. сп. дай у знач. спонук. част. Виражає готовність. Джерело: ВТС",
+    )
+    parts = dic.partitions(davaty, "давати")
+    assert len(parts) == 1
+    assert len(_fit(davaty, "давати", "verb")) == 1
+
+    domashnii = _vts(
+        2361,
+        "домашній дома́шній -я, -є. 1》 Стос. до дому. 2》 у знач. ім. домашні, -ніх, мн. Члени однієї сім'ї. Джерело: ВТС",
+    )
+    d_parts = dic.partitions(domashnii, "домашній")
+    assert len(d_parts) == 1
+    assert len(_fit(domashnii, "домашній", "adj")) == 1
+
+
+def test_official_article_definition_preserves_exact_source_substring_for_digest():
+    """Defect class: normalizing stray spaces before punctuation mutates the digest-bound definition substring."""
+    apteka = _sum20(
+        1579,
+        "АПТЕКА",
+        "АПТЕ́КА , и, ж. Медично-санітарний заклад, у якому відпускають медичні товари . Аптека була поруч (з газ.) .",
+    )
+    sense = dic.senses(apteka, dic.partitions(apteka, "аптека")[0])["senses"][0]
+    assert sense["definition"] == "Медично-санітарний заклад, у якому відпускають медичні товари ."
+    start, end = [int(n) for n in sense["definition_locator"].split("[")[1].rstrip("]").split(":")]
+    assert apteka["article_text"][start:end].strip() == sense["definition"]
+
+
+def test_secondary_meanings_after_sum20_slashes_and_vts_bars():
+    """Defect class: secondary meanings after `//` (СУМ-20) or `||` (ВТС) dropped, or quote-only/◇ tails emitted."""
+    sik = _mirror(
+        136688,
+        "сік",
+        "сік СІК, со́ку, ч. 1. Рідина в клітинах рослин. Любо глянути на ягоду (М. Коцюбинський); "
+        "// Напій з такої рідини, вигот. з ягід, фруктів. Томатний сік (Іван Франко); "
+        "// перен. Енергія, сили, які затрачають у праці. Віддали всі соки (П. Грабовський). "
+        "// розм. "
+        "// у знач. пред. Сьогодні дуже смачно (Леся Українка); "
+        "◇ У вла́сному соку́ – окремо. "
+        "2. Рідина травних органів. Джерело: СУМ-20",
+    )
+    sik_senses = dic.senses(sik, dic.partitions(sik, "сік")[0])["senses"]
+    assert [(s["sense_id"], s["number"], s["qualifier"], s["definition"]) for s in sik_senses] == [
+        ("s1", 1, "", "Рідина в клітинах рослин."),
+        ("s1.1", "1.1", "", "Напій з такої рідини, вигот. з ягід, фруктів."),
+        ("s1.2", "1.2", "перен.", "Енергія, сили, які затрачають у праці."),
+        ("s2", 2, "", "Рідина травних органів."),
+    ]
+    assert len(sik_senses[1]["illustrations"]) == 1
+    assert sik_senses[1]["illustrations"][0]["attribution"] == "Іван Франко"
+
+    zvertannia = _vts(
+        4063,
+        "звертання зверта́ння -я, с. 1》 Дія за знач. звертати 1). "
+        "2》 Вислів, думка, прохання, спрямовані до кого-небудь. "
+        "|| лінгв. Слово або сполучення слів, що називають особу, до якої звертається мовець. "
+        "|| безос. Джерело: ВТС",
+    )
+    zv_senses = dic.senses(zvertannia, dic.partitions(zvertannia, "звертання")[0])["senses"]
+    assert [(s["sense_id"], s["number"], s["qualifier"], s["definition"]) for s in zv_senses] == [
+        ("s1", 1, "", "Дія за знач. звертати 1)."),
+        ("s2", 2, "", "Вислів, думка, прохання, спрямовані до кого-небудь."),
+        ("s2.1", "2.1", "лінгв.", "Слово або сполучення слів, що називають особу, до якої звертається мовець."),
+    ]

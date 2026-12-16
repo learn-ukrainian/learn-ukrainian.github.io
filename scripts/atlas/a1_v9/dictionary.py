@@ -203,7 +203,7 @@ def _grammar_pos(text: str) -> str | None:
         (r"\bчаст\.", "part"),
         (r"\bвиг\.", "intj"),
         (r"\bім\.", "noun"),
-        (r"(?:^|[ ,;])-?а\s*,\s*-?е(?=[.,;\s]|$)", "adj"),
+        (r"(?:^|[ ,;])-?[ая]\s*,\s*-?[еє](?=[.,;\s]|$)", "adj"),
         (r"(?:^|[ ,;])(?:ч|ж|с|мн)\.(?=[,;\s]|$)", "noun"),
     ):
         if re.search(pattern, cleaned):
@@ -310,7 +310,7 @@ def _split_sense_pos_groups(
     active: str | None = None
     for sense in raw:
         b_start, b_end = sense["body"]
-        sub = re.search(r"\s(?://|\|\|)\s", text[b_start:b_end])
+        sub = SUB_SENSE_BREAK.search(text[b_start:b_end])
         main_end = b_start + sub.start() if sub else b_end
         s_pos = _sense_pos(text[b_start:main_end])
         if s_pos == "predic":
@@ -698,13 +698,36 @@ def partitions(source: dict[str, Any], spelling: str) -> list[dict[str, Any]]:
     text = source["article_text"]
     if source["table"] == "sum20_articles":
         footer = FOOTER.search(text)
+        span = _trim_span(text, 0, footer.start() if footer else len(text))
+        (h_start, h_end), _ = split_senses(source, span)
+        hdr_text = text[h_start:h_end]
+        head = ""
+        lead = re.match(r"\s*(" + MIRROR_HEAD_CAPS + r")", hdr_text)
+        if lead and _head_key(lead.group(1)) == spelling:
+            raw_head = lead.group(1)
+            if raw_head.count(ACUTE) == 1:
+                head = raw_head.replace("’", "'").lower()
+            elif ACUTE not in raw_head:
+                head = plain(raw_head.lower())
+        pos = _grammar_pos(hdr_text)
+        aspect: str | None = None
+        if not re.search(r"(?<![\w-])(?:недок\.\s+і\s+док\.|док\.\s+і\s+недок\.)", hdr_text.casefold()):
+            heads = aspect_heads(source, (h_start, h_end))
+            own_aspects = {ah["aspect"] for ah in heads if ah["head"] == spelling}
+            if len(own_aspects) == 1:
+                aspect = next(iter(own_aspects))
+            elif not heads:
+                has_imperf = bool(re.search(r"(?<![\w-])недок\.", hdr_text.casefold()))
+                has_perf = bool(re.search(r"(?<![\w-])док\.", hdr_text.casefold()))
+                if has_imperf != has_perf:
+                    aspect = "imperf" if has_imperf else "perf"
         return [
             {
                 "partition": "article",
-                "pos": None,
-                "aspect": None,
-                "head": "",
-                "span": [0, footer.start() if footer else len(text)],
+                "pos": pos,
+                "aspect": aspect,
+                "head": head,
+                "span": span,
             }
         ]
     if source["table"] == "sum20_mirror_articles":
@@ -722,11 +745,17 @@ def partitions(source: dict[str, Any], spelling: str) -> list[dict[str, Any]]:
     existing = vts_partitions(text, spelling, a1_rules=True)
     if existing:
         if len(existing) == 1 and existing[0].get("pos") is None:
-            split = _split_sense_pos_groups(
-                source, existing[0]["span"][0], existing[0]["span"][1], existing[0].get("head") or spelling, "article"
-            )
-            if split and len(split) > 1:
-                return split
+            (h_start, h_end), _ = split_senses(source, existing[0]["span"])
+            if _grammar_pos(text[h_start:h_end]) is None:
+                split = _split_sense_pos_groups(
+                    source,
+                    existing[0]["span"][0],
+                    existing[0]["span"][1],
+                    existing[0].get("head") or spelling,
+                    "article",
+                )
+                if split and len(split) > 1:
+                    return split
         return existing
     return _vts_partitions_extended(source, spelling)
 
@@ -811,12 +840,36 @@ def partition_pos(source: dict[str, Any], part: dict[str, Any]) -> set[str | Non
     return {part.get("pos"), inferred}
 
 
+SENSE_CROSS_REF_BEFORE = re.compile(
+    r"(?:(?<![\w-])(?:[Тт]е\s+саме,\s*що|[Тт]е\s+ж,\s*що|див\."
+    r"|(?:[Пп]рисл|[Пп]рикм|[Дд]ок|[Нн]едок|[Пп]естл|[Зз]менш|[Зз]груб|[Жж]ін|[Чч]ол|[Вв]іддієсл)\.\s+до)"
+    r"\s+[А-Яа-яЄєІіЇїҐґ'’ʼ`́-]+(?:[¹²³⁴⁵⁶⁷⁸⁹]|\s+\d+)?(?:\s*,\s*\d+)*,?\s+)$"
+)
+SUB_SENSE_BREAK = re.compile(r"\s(?://|\|\||◇|△|○)(?:\s|$)")
+IDIOM_BREAK = re.compile(r"\s(?:◇|△|○)(?:\s|$)")
+SUB_SENSE_SEP_SUM20 = re.compile(r"\s//\s+")
+SUB_SENSE_SEP_VTS = re.compile(r"\s\|\|\s+")
+QUOTE_OPENER_END = re.compile(r'(?:^|[\s.])(?:[–—*\[«“„"])$')
+SUBSENSE_QUOTATION = re.compile(
+    r":\]|\s\.\.(?:\s|$)"
+    r"|\([А-ЯІЇЄҐ](?:\.|[^()]{0,70}\))"
+    r"|\((?:з\s+(?:нар|газ|журн|наук|навч|казки|пісні|фольк|літ)|із\s+(?:газ|журн|нар|пісні|літ)|прислів'я|приказка|Біблія|УНТ|Сл\.)"
+    r"|^(?:(?:А|І|Та|Ой|Ох|Ну)\s+)?(?:[Яя]|[Тт]и|[Вв]ін|[Вв]она|[Вв]они|[Мм]и|[Вв]и)\s+"
+)
+DEF_START = re.compile(r"(?<![\w'’ʼ`́-])([А-ЯІЇЄҐ](?:['’]?[а-яіїєґ`́]|(?=\s+[А-Яа-яЄєІіЇїҐґ0-9«“„(])))")
+DEF_END = re.compile(
+    r"[.;]?\s*(?://|\|\||◇|△|○)"
+    r"|[.!?](?=\s+(?:[–—*\[\◇△○А-ЯІЇЄҐ]|[«“„\"][А-ЯІЇЄҐ–—.]|\(\d+\)|\d{2,}\s+[а-яіїєґА-ЯІЇЄҐ]))"
+    r"|[.!?](?=[;\s]*$)"
+)
+
+
 def sense_markers(source: dict[str, Any]) -> re.Pattern[str]:
-    return (
-        re.compile(r"(?<!\S)(\d{1,2})》\s*")
-        if source["table"] == "slovnyk_me_entries"
-        else re.compile(r"(?<![\w.])(\d{1,2})\.\s+")
-    )
+    if source["table"] == "slovnyk_me_entries":
+        return re.compile(r"(?<!\S)(\d{1,2})》\s*")
+    if source["table"] == "sum20_articles":
+        return re.compile(r"(?<![\w.])(\d{1,2})\s*\.\s+")
+    return re.compile(r"(?<![\w.])(\d{1,2})\.\s+")
 
 
 def split_senses(source: dict[str, Any], span: list[int]) -> tuple[tuple[int, int], list[dict[str, Any]]]:
@@ -835,6 +888,10 @@ def split_senses(source: dict[str, Any], span: list[int]) -> tuple[tuple[int, in
     markers, expected = [], int(leading.group(1)) if leading else 1
     for match in pattern.finditer(text, start, end):
         if int(match.group(1)) == expected:
+            if source["table"] != "slovnyk_me_entries":
+                before = text[max(start, match.start() - 80) : match.start()]
+                if SENSE_CROSS_REF_BEFORE.search(before):
+                    continue
             markers.append(match)
             expected += 1
     if not markers:
@@ -850,7 +907,7 @@ def split_senses(source: dict[str, Any], span: list[int]) -> tuple[tuple[int, in
 def _definition_start(text: str, start: int, end: int) -> int:
     """First capitalised word (or explicit lowercase VTS opening) after a lower-case header."""
     # A capital followed by a lower-case letter, or a one-letter word («У сполуч. …»).
-    for match in re.finditer(r"(?<![\w'’-])([А-ЯІЇЄҐ](?:['’]?[а-яіїєґ`́]|(?=\s)))", text[:end]):
+    for match in DEF_START.finditer(text[:end]):
         if match.start() < start:
             continue
         # A capitalised headword inside the header (e.g. «ПРИЛЕТІ́ТИ») is not a definition.
@@ -865,9 +922,9 @@ def _definition_start(text: str, start: int, end: int) -> int:
 
 def _end_of_definition(text: str, start: int, end: int) -> int:
     # «і т. ін. (про рослини, тварин).» continues the definition: a parenthesis does not end it.
-    for match in re.finditer(r"[.;]?\s*(?://|\|\|)|\.(?=\s+[«–—*А-ЯІЇЄҐ])|\.$", text[:end]):
+    for match in DEF_END.finditer(text[:end]):
         if match.start() > start:
-            return match.start() + (1 if text[match.start()] == "." else 0)
+            return match.start() + (1 if text[match.start()] in ".!?" else 0)
     return end
 
 
@@ -949,10 +1006,13 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
         ],
     }
     out = []
+    sub_sep = SUB_SENSE_SEP_VTS if source["table"] == "slovnyk_me_entries" else SUB_SENSE_SEP_SUM20
     for sense in raw:
         b_start, b_end = sense["body"]
-        sub = re.search(r"\s(?://|\|\|)\s", text[b_start:b_end])
-        main_end = b_start + sub.start() if sub else b_end
+        idiom = IDIOM_BREAK.search(text, b_start, b_end)
+        sense_end = idiom.start() if idiom else b_end
+        sub_splits = list(sub_sep.finditer(text, b_start, sense_end))
+        main_end = sub_splits[0].start() if sub_splits else sense_end
         definition_at = _definition_start(text, b_start, main_end)
         definition_end = _end_of_definition(text, definition_at, main_end)
         prefix = text[b_start:definition_at]
@@ -974,6 +1034,39 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
                 "illustrations": illustrations(text, definition_end, main_end, locator_of),
             }
         )
+        sub_idx = 0
+        for idx, split_m in enumerate(sub_splits):
+            c_start = split_m.end()
+            c_end = sub_splits[idx + 1].start() if idx + 1 < len(sub_splits) else sense_end
+            s_def_at = _definition_start(text, c_start, c_end)
+            s_def_end = _end_of_definition(text, s_def_at, c_end)
+            s_prefix = text[c_start:s_def_at]
+            s_qual_start = c_start + len(s_prefix) - len(s_prefix.lstrip())
+            s_qual_end = c_start + len(s_prefix.rstrip())
+            s_qual = text[s_qual_start:s_qual_end]
+            s_def = text[s_def_at:s_def_end].strip()
+            if not s_def or QUOTE_OPENER_END.search(s_qual) or SUBSENSE_QUOTATION.search(s_def):
+                continue
+            sub_idx += 1
+            sub_num = f"{sense['number']}.{sub_idx}"
+            out.append(
+                {
+                    "sense_id": f"s{sub_num}",
+                    "number": sub_num,
+                    "definition": s_def,
+                    "definition_locator": locator_of(s_def_at, s_def_end),
+                    "qualifier": s_qual,
+                    "qualifier_locator": locator_of(s_qual_start, s_qual_end),
+                    "government": government(text, c_start, s_def_at, locator_of),
+                    "singular_only": [
+                        locator_of(c_start + m.start(), c_start + m.end()) for m in SG_ONLY.finditer(s_prefix)
+                    ],
+                    "plural_only": [
+                        locator_of(c_start + m.start(), c_start + m.end()) for m in PL_ONLY.finditer(s_prefix)
+                    ],
+                    "illustrations": illustrations(text, s_def_end, c_end, locator_of),
+                }
+            )
     return {
         "source": source["table"],
         "source_label": SOURCE_LABELS[source["table"]],
@@ -1202,6 +1295,15 @@ def redirect_target(source: dict[str, Any]) -> str | None:
     """A whole article that only says «X див. Y.» names its target Y."""
     match = REDIRECT_RAW.match(source["article_text"])
     return _head_key(match.group(1)) if match else None
+
+
+def redirect_target_readings(source: dict[str, Any]) -> list[str]:
+    """Stressed target readings printed by a whole-article redirect («див. прокида́тися.» → ['прокида́тися'])."""
+    match = REDIRECT_RAW.match(source["article_text"])
+    if not match:
+        return []
+    norm = _normalize_stressed_token(match.group(1), source["table"])
+    return split_stress_readings(norm) if norm else []
 
 
 def redirect_homonym(source: dict[str, Any]) -> str | None:

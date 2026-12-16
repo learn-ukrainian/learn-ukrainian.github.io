@@ -207,8 +207,10 @@ class StressContext:
             return {"state": "unresolved:ulif_slot_omitted", "readings": []}
         # Within a single bound ULIF entry, multiple readings in the same slot are source-printed
         # variants (e.g. locative variants); show all of them. Across multiple bound entries,
-        # every entry must agree on the same set of readings.
-        if len(loaded) > 1 and (not all(per_entry_readings) or len(set(per_entry_readings)) > 1):
+        # every entry that lists this slot must agree on the same set of readings (an entry that
+        # omits plural or a variant form never conflicts with a sibling entry that prints it).
+        populated = [readings for readings in per_entry_readings if readings]
+        if len(loaded) > 1 and len(set(populated)) > 1:
             return {"state": "unresolved:ambiguous_homograph", "readings": []}
         return {
             "state": "marked",
