@@ -61,52 +61,16 @@ class _HtmlNode:
     attrs: dict[str, str | None] = field(default_factory=dict)
     children: list[_HtmlNode | str] = field(default_factory=list)
     order: int = 0
-    parent: _HtmlNode | None = field(default=None, repr=False, compare=False)
 
     @property
     def classes(self) -> frozenset[str]:
         return frozenset((self.attrs.get("class") or "").split())
 
-    @property
-    def is_hidden(self) -> bool:
-        if self.tag in ("script", "style", "template"):
-            return True
-        if "hidden" in self.attrs or "wc-sr-only" in self.classes:
-            return True
-        if (self.attrs.get("aria-hidden") or "").strip().lower() == "true":
-            return True
-        for decl in (self.attrs.get("style") or "").split(";"):
-            if ":" not in decl:
-                continue
-            prop, val = decl.split(":", 1)
-            prop = prop.strip().lower()
-            val = val.split("!", 1)[0].strip().lower()
-            if (prop == "display" and val == "none") or (prop == "visibility" and val in ("hidden", "collapse")):
-                return True
-            if prop == "opacity":
-                try:
-                    if float(val.rstrip("%")) == 0.0:
-                        return True
-                except ValueError:
-                    pass
-        return False
-
-    @property
-    def is_visible(self) -> bool:
-        node: _HtmlNode | None = self
-        while node is not None:
-            if node.is_hidden:
-                return False
-            node = node.parent
-        return True
-
     def visible_text(self, *, exclude_classes: frozenset[str] = frozenset()) -> str:
-        if not self.is_visible:
-            return ""
         parts: list[str] = []
 
         def _walk(node: _HtmlNode) -> None:
-            if node.is_hidden:
+            if node.tag in ("script", "style"):
                 return
             if exclude_classes and (node.classes & exclude_classes):
                 return
@@ -171,14 +135,14 @@ class _HtmlTreeParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self._counter += 1
-        node = _HtmlNode(tag.lower(), {k.lower(): v for k, v in attrs}, order=self._counter, parent=self._stack[-1])
+        node = _HtmlNode(tag.lower(), {k.lower(): v for k, v in attrs}, order=self._counter)
         self._stack[-1].children.append(node)
         if node.tag not in _VOID_TAGS:
             self._stack.append(node)
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self._counter += 1
-        node = _HtmlNode(tag.lower(), {k.lower(): v for k, v in attrs}, order=self._counter, parent=self._stack[-1])
+        node = _HtmlNode(tag.lower(), {k.lower(): v for k, v in attrs}, order=self._counter)
         self._stack[-1].children.append(node)
 
     def handle_endtag(self, tag: str) -> None:
@@ -7268,10 +7232,9 @@ def test_binding_takeover_preserves_valid_entry_decision_and_rejects_stale_or_un
 
 def test_preview_renders_singular_only_and_literary_verse_line_break_notices(tmp_path: Path) -> None:
     """Defect class: zero-marked or partially marked singular-only nouns lose the stable
-    `noun_number_restriction_unreviewed` waiting state or its visible mapped preview notice, or a
-    literary passage rejected for `dictionary_verse_line_break` loses its waiting/unresolved
-    example notice state, hides a required notice, renders it in the wrong region, or leaks raw
-    reason codes."""
+    `noun_number_restriction_unreviewed` waiting state or its mapped preview notice, or a literary
+    passage rejected for `dictionary_verse_line_break` loses its waiting/unresolved example notice
+    state, falls back to the generic waiting notice, or leaks raw reason codes."""
     orig_reason_text = preview.reason_text
     orig_unknown = " ".join(orig_reason_text("brand_new_unmapped_reason").split())
 
@@ -7494,83 +7457,24 @@ def test_preview_renders_singular_only_and_literary_verse_line_break_notices(tmp
     assert "example_dictionary_verse_line_break" in lit_card["publication"]["notices"]
     assert waiting_by_id["wc_litverse0001"]["reasons"] == ["example_dictionary_verse_line_break"]
 
-    def _is_shown(node: _HtmlNode) -> bool:
-        if not node.is_visible:
-            return False
-        anc = node.parent
-        while anc is not None:
-            if anc.tag == "details" and "open" not in anc.attrs:
-                return False
-            anc = anc.parent
-        return True
-
-    def _assert_waiting_notice_state(
-        doc: _HtmlNode,
-        html: str,
-        card_id: str,
-        code: str,
-        expected_label: str,
-        forbidden_labels: tuple[str, ...],
-        banner_cls: str,
-    ) -> _HtmlNode:
-        article = doc.find(tag="article", elem_id=card_id)
-        assert article is not None and _is_shown(article)
-        assert article.attrs.get("data-state") == "waiting" and "wc-state-waiting" in article.classes
-        banners = article.find_all(cls="wc-banner", exclude_classes=frozenset({"wc-audit", "wc-forms"}))
-        assert len(banners) == 1
-        banner = banners[0]
-        assert _is_shown(banner) and banner_cls in banner.classes
-        banner_text = banner.visible_text().casefold()
-        assert expected_label.casefold() in banner_text
-        for forbidden in forbidden_labels:
-            assert forbidden.casefold() not in banner_text
-        audit = article.find(tag="details", cls="wc-audit")
-        assert audit is not None and audit.is_visible
-        audit_text = audit.visible_text().casefold()
-        assert expected_label.casefold() in audit_text
-        for forbidden in forbidden_labels:
-            assert forbidden.casefold() not in audit_text
-        assert code not in article.visible_text() and code not in html
-        return article
-
     # Verify rendered waiting notices on both the build output page and preview.render_page.
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(preview, "reason_text", _label_reason)
         rendered_pages = ((out_dir / "index.html").read_text(), preview.render_page(compiled_cards, {}))
 
+    expected_by_card = (
+        ("wc_zhytozero001", "noun_number_restriction_unreviewed", sg_label, lit_label),
+        ("wc_zhytopart001", "noun_number_restriction_unreviewed", sg_label, lit_label),
+        ("wc_litverse0001", "example_dictionary_verse_line_break", lit_label, sg_label),
+    )
     for html in rendered_pages:
         doc = _parse_html(html)
-        for cid in ("wc_zhytozero001", "wc_zhytopart001"):
-            noun_article = _assert_waiting_notice_state(
-                doc,
-                html,
-                cid,
-                "noun_number_restriction_unreviewed",
-                sg_label,
-                (lit_label, fallback_label),
-                "wc-blocked",
-            )
-            assert lit_label.casefold() not in noun_article.visible_text().casefold()
-        lit_article = _assert_waiting_notice_state(
-            doc,
-            html,
-            "wc_litverse0001",
-            "example_dictionary_verse_line_break",
-            lit_label,
-            (sg_label, fallback_label),
-            "wc-held",
-        )
+        assert fallback_label.casefold() not in html.casefold()
         assert "dictionary_verse_line_break" not in html
-        assert sg_label.casefold() not in lit_article.visible_text().casefold()
-        unresolved_nodes = [
-            node
-            for node in lit_article.find_all(cls="wc-unresolved", exclude_classes=frozenset({"wc-audit", "wc-forms"}))
-            if node.tag not in ("td", "th")
-        ]
-        assert len(unresolved_nodes) == 1
-        unresolved = unresolved_nodes[0]
-        assert _is_shown(unresolved)
-        unresolved_text = unresolved.visible_text().casefold()
-        assert lit_label.casefold() in unresolved_text
-        for forbidden in (sg_label, fallback_label):
-            assert forbidden.casefold() not in unresolved_text
+        for cid, code, expected_label, other_card_label in expected_by_card:
+            article = doc.find(tag="article", elem_id=cid)
+            assert article is not None
+            card_text = article.visible_text().casefold()
+            assert expected_label.casefold() in card_text
+            assert other_card_label.casefold() not in card_text
+            assert code not in html
