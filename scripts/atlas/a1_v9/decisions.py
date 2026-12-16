@@ -193,23 +193,6 @@ def validate_attestation(
     return cli_picked_model, cli_picked_task, cli_approved_model, cli_approved_task, expected_picks_sha
 
 
-def _load_reviewed_targets(path: Path | None) -> dict[str, dict[str, Any]]:
-    if path is None:
-        return {}
-    try:
-        raw = json.loads(path.read_bytes())
-    except (OSError, json.JSONDecodeError) as exc:
-        raise Refusal(f"reviewed_targets_malformed:{exc}") from exc
-    if not isinstance(raw, dict):
-        raise Refusal("reviewed_targets_malformed")
-    out: dict[str, dict[str, Any]] = {}
-    for key, val in raw.items():
-        if not isinstance(val, dict):
-            raise Refusal(f"reviewed_targets_malformed:{key}")
-        out[str(key).strip()] = val
-    return out
-
-
 def _is_independent(picked_by: dict[str, str], approved_by: dict[str, str]) -> bool:
     if not (picked_by.get("model") and picked_by.get("task")):
         return False
@@ -384,7 +367,6 @@ def decide(
     picked_by_override: dict[str, str] | None = None,
     approved_by_override: dict[str, str] | None = None,
     picks_sha256: str | None = None,
-    reviewed_targets_path: Path | None = None,
     root: Path | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Turn a picks file and a review file into a verified `a1-v9-decisions.v1` file.
@@ -406,7 +388,6 @@ def decide(
         raise Refusal("picks_sha256_mismatch")
 
     review_bytes = review_path.read_bytes()
-    reviewed_targets = _load_reviewed_targets(reviewed_targets_path)
 
     picks_doc = json.loads(picks_bytes)
     review_doc = json.loads(review_bytes)
@@ -520,12 +501,10 @@ def decide(
                 "locator": str(resolved.get("definition_locator") or ""),
                 "definition_sha256": text_sha256(resolved["definition"]),
             }
-            cli_ref = reviewed_targets.get(str(entry)) or reviewed_targets.get(card_id)
             ref_mismatch_reason: str | None = None
             target_reviewed = False
             for side_name, declared_ref, satisfies_review in (
                 ("pick", pick.get("cross_reference"), True),
-                ("reviewed_target", cli_ref, True),
                 ("review", review.get("cross_reference"), False),
             ):
                 if declared_ref is None:
@@ -535,15 +514,19 @@ def decide(
                     break
                 decl_sha = str(declared_ref.get("definition_sha256") or "").strip()
                 decl_loc = str(declared_ref.get("locator") or "").strip()
-                if (decl_sha and decl_sha != cross_reference["definition_sha256"]) or (
-                    decl_loc and decl_loc != cross_reference["locator"]
+                decl_target = str(declared_ref.get("target") or "").strip()
+                if (
+                    (decl_sha and decl_sha != cross_reference["definition_sha256"])
+                    or (decl_loc and decl_loc != cross_reference["locator"])
+                    or (decl_target and normalize_key(decl_target) != normalize_key(cross_reference["target"]))
                 ):
                     ref_mismatch_reason = f"{side_name}_cross_reference_mismatch"
                     break
                 if (
                     satisfies_review
                     and decl_sha == cross_reference["definition_sha256"]
-                    and (not cross_reference["locator"] or decl_loc == cross_reference["locator"])
+                    and bool(decl_loc)
+                    and decl_loc == cross_reference["locator"]
                 ):
                     target_reviewed = True
             if ref_mismatch_reason is not None:
