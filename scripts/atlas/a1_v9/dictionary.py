@@ -100,6 +100,19 @@ HEADER_LABEL = re.compile(
     r"(?<![\w-])(?:діал|заст|розм|рідко|книжн|спец|ірон|зневажл|жарт|поет|фольк|уроч|вульг|лайл|арх|іст|офіц"
     r"|канц|фам|пестл|згруб|евф|церк|жарг|прост|бот|зоол|анат|мед|хім|фіз|грам|лінгв|муз|військ|юр|техн|мор|спорт)\."
 )
+_LABEL_BEFORE_CHAIN = re.compile(r"(?:" + HEADER_LABEL.pattern + r"|ц-с\.|рідко\.?)\s*[,;]?\s*$")
+_LABEL_VARIANT_CONJ = re.compile(r"(?<![\w-])(?:і|й|та|або)\s+$")
+_LABEL_CHAIN_NEXT = re.compile(
+    r"^\s*[,;]\s*(?:"
+    + HEADER_LABEL.pattern
+    + r"|рідко(?:\.|(?=\s|,|;|$))"
+    + r"|(?:ц-с|перен|зменш|збільш|фарм|астр|біол|геогр|геол|ек|етн|мат|міф|політ|психол|рел|с\.-г\.|театр|філос|фін|фото|шах)\.)"
+)
+_HEADER_LABEL_TAIL_OK = re.compile(
+    r"^(?:[.;:]\s*$|[;:]"
+    r"|,\s*(?:(?:перех|неперех|безос|невідм)\.|(?:тільки|лише)\s+(?:одн|мн)\.)"
+    r"|[А-ЯІЇЄҐ][а-яіїєґ'’ʼ`́])"
+)
 ATTRIBUTION = re.compile(r"\(([А-ЯІЇЄҐ][^()]{0,70})\)(?=\s*(?:;|\.|//|$))")
 WORD = re.compile(r"[А-Яа-яЄєІіЇїҐґ'ʼ’]+")
 VOWEL_CHARS = "аеєиіїоуюяАЕЄИІЇОУЮЯ"
@@ -983,6 +996,49 @@ def illustrations(text: str, start: int, end: int, locator_of) -> list[dict[str,
     return out
 
 
+def _mask_parens(text: str) -> str:
+    """Replace parenthesised text with equal-length spaces so character offsets stay exact."""
+    out: list[str] = []
+    depth = 0
+    for ch in text:
+        if ch == "(":
+            depth += 1
+            out.append(" ")
+        elif ch == ")":
+            if depth > 0:
+                depth -= 1
+            out.append(" ")
+        else:
+            out.append(" " if depth > 0 else ch)
+    return "".join(out)
+
+
+def header_labels(text: str, start: int, end: int, locator_of) -> list[dict[str, Any]]:
+    """Whole-headword usage labels inside `text[start:end]`, excluding variant/form/government labels."""
+    masked = _mask_parens(text[start:end])
+    out: list[dict[str, Any]] = []
+    for match in HEADER_LABEL.finditer(masked):
+        group_start = match.start()
+        while True:
+            prev = _LABEL_BEFORE_CHAIN.search(masked[:group_start])
+            if prev is None:
+                break
+            group_start = prev.start()
+        if _LABEL_VARIANT_CONJ.search(masked[:group_start]):
+            continue
+        pos = match.end()
+        while True:
+            nxt = _LABEL_CHAIN_NEXT.match(masked, pos)
+            if nxt is None:
+                break
+            pos = nxt.end()
+        tail = masked[pos:].lstrip()
+        if tail and not _HEADER_LABEL_TAIL_OK.match(tail):
+            continue
+        out.append({"label": match.group(0), "locator": locator_of(start + match.start(), start + match.end())})
+    return out
+
+
 def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
     text = source["article_text"]
 
@@ -997,10 +1053,7 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
         "singular_only": [
             locator_of(h_start + m.start(), h_start + m.end()) for m in SG_ONLY.finditer(text[h_start:h_end])
         ],
-        "labels": [
-            {"label": m.group(0), "locator": locator_of(h_start + m.start(), h_start + m.end())}
-            for m in HEADER_LABEL.finditer(text[h_start:h_end])
-        ],
+        "labels": header_labels(text, h_start, h_end, locator_of),
     }
     out = []
     sub_sep = SUB_SENSE_SEP_VTS if source["table"] == "slovnyk_me_entries" else SUB_SENSE_SEP_SUM20

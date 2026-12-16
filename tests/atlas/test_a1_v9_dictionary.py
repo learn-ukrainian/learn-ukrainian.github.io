@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+import pytest
+
 from scripts.atlas.a1_v9 import dictionary as dic
 from scripts.atlas.a1_v9 import paradigm
 from scripts.atlas.word_card_meanings import mirror_partitions, vts_partitions
@@ -766,3 +768,117 @@ def test_plural_headword_header_substantivized_senses_and_official_dual_stress_h
     lysh = _mirror(49760, "лиш", "лиш ЛИШ¹ див. лише́1. ЛИШ² див. лише́2. Джерело: СУМ-20")
     lysh_parts = dic.partitions(lysh, "лиш")
     assert dic.part_redirect_readings(lysh, lysh_parts[0]) == ["лише́"]
+
+
+@pytest.mark.parametrize(
+    ("lemma", "pos", "source", "expected_labels"),
+    [
+        (
+            "вулиця",
+            "noun",
+            _mirror(22322, "вулиця", "вулиця ВУ́ЛИЦЯ (заст. У́ЛИЦЯ), і, ж. 1. Простір між будинками. Джерело: СУМ-20"),
+            [],
+        ),
+        (
+            "вухо",
+            "noun",
+            _mirror(22428, "вухо", "вухо ВУ́ХО (розм. У́ХО), а, с. 1. Орган слуху. Джерело: СУМ-20"),
+            [],
+        ),
+        (
+            "хотіти",
+            "verb",
+            _mirror(
+                153237,
+                "хотіти",
+                "хотіти ХОТІ́ТИ, хо́чу, хо́чеш (розм. хоч), хо́чемо, хо́чете (розм. хочте), недок. 1. Мати бажання. Джерело: СУМ-20",
+            ),
+            [],
+        ),
+        (
+            "зелений",
+            "adj",
+            _vts(4265, "зелений зеле́ний поет. зелен, -а, -е. 1》 Кольору трави. Джерело: ВТС"),
+            [],
+        ),
+        (
+            "познайомитися",
+            "verb",
+            _mirror(
+                90427,
+                "познайомитися",
+                "познайомитися ПОЗНАЙО́МИТИСЯ і розм., рідко ПОЗНАКО́МИТИСЯ, млюся, мишся; мн. познайо́мляться. "
+                "Док. до знайо́митися. Джерело: СУМ-20",
+            ),
+            [],
+        ),
+        (
+            "познайомити",
+            "verb",
+            _mirror(
+                90426,
+                "познайомити",
+                "познайомити ПОЗНАЙО́МИТИ і розм., рідко ПОЗНАКО́МИТИ, млю, миш, мн. познайо́млять; кого. "
+                "Док. до знайо́мити. Джерело: СУМ-20",
+            ),
+            [],
+        ),
+        (
+            "поснідати",
+            "verb",
+            _mirror(
+                96411,
+                "поснідати",
+                "поснідати ПОСНІ́ДАТИ, аю, аєш, док., без прям. дод., розм., що. Поїсти вранці. Джерело: СУМ-20",
+            ),
+            [],
+        ),
+        (
+            "в",
+            "prep",
+            _mirror(
+                10936,
+                "в",
+                "в В¹, невідм., с. Літера. В² (У), рідко УВ – із знах. в.; ц-с., уроч. ВО, рідко ВВІ (УВІ́) – із знах. в.; прийм. "
+                "1. Уживається на позначення місця. Джерело: СУМ-20",
+            ),
+            [],
+        ),
+        (
+            "донька",
+            "noun",
+            _vts(2391, "донька до́нька -и, ж., розм. Те саме, що дочка. Джерело: ВТС"),
+            ["розм."],
+        ),
+        (
+            "отой",
+            "pron",
+            _mirror(77567, "отой", "отой ОТО́Й, ота́, оте́; займ. вказ., розм. 1. Те саме, що той. Джерело: СУМ-20"),
+            ["розм."],
+        ),
+    ],
+    ids=[
+        "vulytsia_bracket_variant",
+        "vukho_bracket_variant",
+        "khotity_bracket_form_variant",
+        "zelenyi_inline_poetic_variant",
+        "poznaiomytysia_i_variant_with_ridko",
+        "poznaiomyty_i_variant_with_ridko",
+        "posnidaty_government_label",
+        "v_other_variant_part",
+        "donka_whole_article_label_kept",
+        "otoi_whole_article_label_kept",
+    ],
+)
+def test_header_labels_exclude_variant_government_and_other_part_labels(
+    lemma: str, pos: str, source: dict[str, Any], expected_labels: list[str]
+):
+    """Defect class: usage labels of variants, forms, government patterns, or other parts shown as the headword's own label."""
+    parts = _fit(source, lemma, pos)
+    assert len(parts) == 1
+    extracted = dic.senses(source, parts[0])
+    labels = extracted["header"]["labels"]
+    assert [item["label"] for item in labels] == expected_labels
+    for item in labels:
+        start, end = [int(n) for n in item["locator"].split("[")[1].rstrip("]").split(":")]
+        assert source["article_text"][start:end] == item["label"]
