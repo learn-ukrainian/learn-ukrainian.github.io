@@ -208,7 +208,9 @@ def test_coordination_task_rejects_invalid_task_id(tmp_path: Path):
         async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:8765") as client:
             return await client.get("/api/coordination/tasks/bad%20id")
 
-    assert asyncio.run(request_task()).status_code == 400
+    response = asyncio.run(request_task())
+    assert response.status_code == 400
+    assert response.json()["detail"].startswith("task ids must match ")
 
 
 def test_cli_reports_bad_json(tmp_path: Path, capsys):
