@@ -514,20 +514,27 @@ def _reading_tokens(text: str) -> list[str]:
 
 def closing_reading(lesson: dict, pack: dict, words: dict, text: Sequence[str]) -> ClosingReading:
     """Find spellings and recording URLs reserved for the trial's own closing read."""
-    read = {token for line in text for token in _reading_tokens(line) if _CYRILLIC_CHAR_RE.search(token)}
+    groups = [_reading_tokens(part) for line in text for part in re.split(r" / |[.!?…]", line)]
+    read = {token for group in groups for token in group if _CYRILLIC_CHAR_RE.search(token)}
     if not read:
         return ClosingReading()
+    phrases = [f" {' '.join(group)} " for group in groups]
     vocabulary = (lesson.get("inventory") or {}).get("vocabulary") or {}
     core = {item["evidence"] for item in vocabulary.get("core") or []}
     listed = {item["evidence"] if isinstance(item, dict) else item
               for group in ("incidental", "recycled") for item in vocabulary.get(group) or []}
     word_ids: set[str] = set()
     glosses: set[str] = set()
+    taught_glosses: set[str] = set()
     headwords: set[str] = set()
     taught: set[str] = set()
     for record in words.get("words") or []:
         head = _reading_tokens(printed(record) or "")
         spellings = {head[0]} if len(head) == 1 else set()
+        if len(head) > 1 and is_formula(record):
+            phrase = f" {' '.join(head)} "
+            if any(phrase in line for line in phrases):
+                spellings.update(head)
         for form in record.get("forms") or []:
             tokens = _reading_tokens(form.get("form") or "")
             if len(tokens) == 1:
@@ -535,6 +542,8 @@ def closing_reading(lesson: dict, pack: dict, words: dict, text: Sequence[str]) 
         wid = record["id"]
         if wid in core:
             taught.update(spellings)
+            if gloss := record.get("gloss_en"):
+                taught_glosses.add(" ".join(_reading_tokens(gloss)))
         elif read & spellings:
             word_ids.add(wid)
             if wid in listed:
@@ -545,7 +554,9 @@ def closing_reading(lesson: dict, pack: dict, words: dict, text: Sequence[str]) 
         video["url"] for video in pack.get("videos") or []
         if word_ids.intersection((video.get("models") or {}).get("words") or [])
     }
-    return ClosingReading(frozenset((read | headwords) - taught), frozenset(word_ids), frozenset(glosses), frozenset(urls))
+    return ClosingReading(
+        frozenset((read | headwords) - taught), frozenset(word_ids), frozenset(glosses - taught_glosses), frozenset(urls),
+    )
 
 
 @dataclass(frozen=True)
