@@ -217,6 +217,25 @@ def test_structural_failures(mutation, code):
     assert code in gates.report.codes()
 
 
+@pytest.mark.parametrize("field,code", [
+    ("context_en", codes.A1_TRIAL_RECAP_CONTEXT_EN),
+    ("instruction_en", codes.A1_TRIAL_RECAP_INSTRUCTION_EN),
+    ("success_criteria_en", codes.A1_TRIAL_RECAP_SUCCESS_CRITERIA_EN),
+])
+@pytest.mark.parametrize("answer", ["село", "W-7", "G-a1-007", "use_alone"])
+def test_trial_recap_rejects_answer_notation_in_each_printed_field(field, code, answer):
+    gates, step = gate_world(embedded=True)
+    gates.trial_lessons = {1: object()}
+    gates.plan["lessons"][0]["rationale"] = "Check село using W-001 (recognise)."
+    step["task"]["learner_reads"] = [{"ref": "T-001", "words": ["село"]}]
+    gates.pack = Pack(Path("pack"), ids=frozenset({"T-001"}), recap_records={"T-001": ("texts", registered_quote("село"))})
+    text = f"The expected answer is {answer}."
+    step["task"][field] = [text] if field == "success_criteria_en" else text
+    gates.check_practical_recaps()
+    assert [failure.code for failure in gates.report.failures] == [code]
+    assert f"task.{field}" in gates.report.failures[0].message
+
+
 def test_early_definition_and_later_scoping():
     for count, rejected in [(0, True), (400, False)]:
         gates, step = gate_world(early_count=count)
@@ -334,6 +353,35 @@ def test_assembler_permitted_source_print():
         assemble_expanded_document(draft, plan, pack, words, "a1", "unit", 1)
 
 
+def test_trial_recap_does_not_seed_vocabulary_or_recording_titles_from_whole_source():
+    from scripts.build.fresh.a1_trial import A1TrialLesson
+
+    compound = "замок-замок"
+    draft, plan, pack, words = assembly_world()
+    lesson = plan["lessons"][0]
+    lesson["inventory"]["vocabulary"].update(core=[{"evidence": "W-1"}], incidental=["W-2"])
+    lesson["steps"][0]["evidence"].append("V-1")
+    lesson["steps"][0]["task"]["learner_reads"] = ["T-001"]
+    pack["texts"] = [registered_quote(f"село {compound}")]
+    pack["videos"] = [{"id": "V-1", "url": "/audio/fixture.mp3", "title": compound, "models": {"words": ["W-2"]}}]
+    words["words"] = [{"id": "W-1", "lemma": "село"}, {"id": "W-2", "lemma": compound}]
+    trial = A1TrialLesson("unit", 1, "opener", "trial.yaml", "digest", "test", "review", True, True, True, True)
+    expanded, _ = assemble_expanded_document(draft, plan, pack, words, "a1", "unit", 1, trial=trial)
+    units = {unit["block"]: unit for unit in expanded["units"]}
+    assert units["core_W-1"]["text"] == "село"
+    assert "inc_W-2" not in units
+    assert units["res_V-1"]["text"] == "№ 1"
+    assert units["recap_print_0"]["role"] == "phonetics"
+    assert units["recap_print_0"]["text"] == f"село {compound}"
+    assert units["recap_attribution_0"]["text"]
+
+    ordinary, _ = assemble_expanded_document(draft, plan, pack, words, "a1", "unit", 1)
+    ordinary_units = {unit["block"]: unit for unit in ordinary["units"]}
+    assert ordinary_units["inc_W-2"]["text"] == compound
+    assert ordinary_units["res_V-1"]["text"] == compound
+    assert ordinary_units["recap_print_0"]["role"] == "record_print"
+
+
 @pytest.mark.parametrize("section,record,selection,code", [
     ("texts", {**registered_quote("x" * 860), "source": {"kind": "textbook", "file": "unregistered", "page": 39}},
      "T-001", "publication_right"),
@@ -434,6 +482,12 @@ def produced_recap_codes() -> set[str]:
         produced |= g.report.codes()
     g, _ = gate_world(embedded=True, orientation=True)
     g.plan["lessons"][0]["kind"] = "about"
+    g.check_practical_recaps()
+    produced |= g.report.codes()
+
+    g, step = gate_world(embedded=True)
+    g.trial_lessons = {1: object()}
+    step["task"].update(context_en="Say село.", instruction_en="Use T-001.", success_criteria_en=["Score as recognise."])
     g.check_practical_recaps()
     return produced | g.report.codes()
 
@@ -721,3 +775,66 @@ def test_quoted_tasks_real_resolution_stress_and_check9(tmp_path, monkeypatch, q
     assert all(captured["pedagogical_stressed_form"] in u["text"] for u in stressed["units"]
                if str(u["block"]).startswith("recap_") and quote in u["text"])
     print("quoted_tasks: assembly=PASS resolver=resolved (3) check9=PASS MDX=written")
+
+
+def test_trial_check9_ships_unaided_recap_but_refuses_a_rendered_vocabulary_leak(tmp_path, monkeypatch):
+    import yaml
+
+    from scripts.build.fresh import assemble, listening
+    from scripts.build.fresh.a1_trial import A1TrialLesson
+    from scripts.curriculum.evidence import lesson_lock, lock
+    from scripts.curriculum.evidence.sources import Sources
+    from scripts.curriculum.resolver import codes as resolver_codes
+    from scripts.curriculum.resolver.inputs import ExpandedDocument
+    from scripts.curriculum.resolver.stream import load_allowlist, resolve
+    from tests.build.test_fresh_assemble import make_video_record
+
+    world = quoted_task_world(tmp_path, "село")
+    plan, pack, words, draft = (world[key] for key in ("plan", "pack", "words", "draft"))
+    plans_dir, evidence_dir = world["plans_dir"], world["evidence_dir"]
+    slug = "sample-slug"
+    lesson = plan["lessons"][0]
+    intro, closing = lesson["steps"]
+    letters = list(dict.fromkeys("селозамк"))
+    intro["introduces"]["letters"] = lesson["inventory"]["phonetics"]["letters"] = letters
+    lesson["inventory"]["vocabulary"]["incidental"] = [{"lemma": "замок", "evidence": "W-3"}]
+    closing["task"] = {**task(), "learner_reads": [{"ref": "T-1", "words": ["село", "замок"]}]}
+    closing["evidence"].append("V-1")
+    pack["texts"][0]["quote"] = "село замок"
+    url = "https://example.com/fixture.mp3"
+    pack["videos"] = [{**make_video_record(1, url, "Test"), "title": "за́мок", "models": {"words": ["W-3"]}}]
+    for path, data in ((plans_dir / f"{slug}.yaml", plan), (evidence_dir / f"{slug}.yaml", pack)):
+        lock.write(path, lock.yaml_bytes(data))
+    lesson_lock_path, _ = lesson_lock.write_lesson_lock("a1", slug, repo_root=tmp_path)
+    draft["inputs"]["lesson_lock_entry_sha256"] = yaml.safe_load(lesson_lock_path.read_text())["lessons"][0]["entry_sha256"]
+    trial = A1TrialLesson(slug, 1, "opener", "trial.yaml", "digest", "test", "review", True, True, True, True)
+
+    expanded, provenance = assemble.assemble_expanded_document(draft, plan, pack, words, "a1", slug, 1, trial=trial)
+    with Sources(vesum_db=world["vesum_db"], sources_db=tmp_path / "unused.db") as sources:
+        allowlist = load_allowlist("a1", slug, 1, plans_dir=plans_dir, evidence_dir=evidence_dir)
+        stream = resolve(ExpandedDocument.from_data(expanded), allowlist, sources)
+    assert not stream.failures
+    assert {t["class"] for t in stream.tokens if t["role"] == "phonetics"} == {resolver_codes.LETTER_OR_SYLLABLE}
+
+    def render():
+        return assemble.check_9_stress_and_render(
+            expanded, draft, plan, pack, words, stream, "a1", slug, 1,
+            trial=trial, repo_root=tmp_path, provenance_doc=provenance,
+        )
+
+    built = render()
+    assert built.passed, built.to_dict()
+    assert [item["lemma"] for item in built.artifacts["vocab_items"]] == [world["captured"]["pedagogical_stressed_form"]]
+    mdx = built.artifacts["mdx"]
+    assert "село / замок" in mdx and mdx.count("замок") == 1
+    assert "№ 1" in mdx and url not in mdx
+
+    original = assemble.build_slovnyk_entries
+
+    def restore_incidental_entry(*args, **kwargs):
+        return original(*args, **{**kwargs, "ear_only_words": frozenset()})
+
+    monkeypatch.setattr(assemble, "build_slovnyk_entries", restore_incidental_entry)
+    leak = render()
+    assert leak.code == listening.READING_ANSWER_EXPOSED
+    assert "Словник" in leak.reason

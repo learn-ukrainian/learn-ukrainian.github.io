@@ -815,6 +815,41 @@ def test_stop2_unaided_reading_refuses_playable_audio_or_translation_before_firs
         assert leak.code == listening.READING_ANSWER_EXPOSED
 
 
+@pytest.mark.parametrize("tab,content", [
+    ("Словник — Vocabulary", "**за́мок**"),
+    ("Словник — Vocabulary", "**castle**"),
+    ("Ресурси — Resources", "[№ 1](/audio/fixture.mp3)"),
+    ("Урок — Lesson", '<audio controls src={"/audio/fixture.mp3"} />'),
+    ("Вправи — Activities", '<Quiz questions={JSON.parse(\'{"host":{"url":"/audio/fixture.mp3"}}\')} />'),
+])
+def test_stop2_refuses_rendered_closing_answers_in_other_page_content(tab, content):
+    reading = listening.ClosingReading(
+        words=frozenset({"замок"}), glosses=frozenset({"castle"}), urls=frozenset({"/audio/fixture.mp3"}),
+    )
+    mdx = f'---\ntitle: L1\n---\n<Tabs>\n<TabItem label="{tab}">\n\n{content}\n\n</TabItem>\n</Tabs>\n'
+    leak = listening.printed_closing_reading_answer(mdx, reading)
+    assert leak is not None
+    assert leak.code == listening.READING_ANSWER_EXPOSED
+    assert tab in leak.location
+
+
+def test_closing_read_keeps_core_glosses_and_reserves_a_held_out_formula_recording():
+    lesson = {"inventory": {"vocabulary": {"core": [{"evidence": "W-1"}, {"evidence": "W-3"}],
+                                           "incidental": ["W-2", "W-4"]}}}
+    pack = {"videos": [{"url": "/audio/fixture.mp3", "models": {"words": ["W-4"]}}]}
+    words = {"words": [
+        {"id": "W-1", "lemma": "село", "gloss_en": "shared fixture gloss"},
+        {"id": "W-2", "lemma": "замок", "gloss_en": "shared fixture gloss"},
+        {"id": "W-3", "kind": "formula", "text": "Добрий день!"},
+        {"id": "W-4", "kind": "formula", "text": "До побачення!"},
+    ]}
+    reading = listening.closing_reading(lesson, pack, words, ["село / Добрий день! / До побачення! / замок"])
+    assert reading.words == {"до", "побачення", "замок"}
+    assert reading.word_ids == {"W-2", "W-4"}
+    assert reading.glosses == set()
+    assert reading.urls == {"/audio/fixture.mp3"}
+
+
 def test_stop3_refuses_half_or_more_unscored_activities():
     """Defect class: Stop 3 — trial lesson passes with >=50% unscored activities."""
     # 1 scored + 1 unscored (50% unscored) -> REFUSED.

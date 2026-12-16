@@ -74,3 +74,9 @@ Under the council decision on `#13905` (comment `7750386518`), `scripts/build/fr
 4. **Reviewer structure judgement (Change 4):** the lesson review and re-review prompts permit rejecting step order, load, or choice of material when the finding names the place and what the learner cannot do because of it (preference alone does not block; the approved outcome stays fixed).
 
 All five program stops apply to every trial lesson (printed dialogue line without its own recording, answer visible or playable before the first try on any tab including writer-added activities, half or more of activities unscored, unknown word / pending stress / missing gloss / broken source link, and missing use-alone word or untaught letters in unaided reading). The settings file hash is pinned inside the lesson slice (`inputs.slice`) and gate report. Lessons outside the settings file keep all existing rules unchanged.
+
+| Closing plan fields | What the learner sees |
+|---|---|
+| `task.context_en`, `task.instruction_en`, `task.success_criteria_en` | Context, directions and criteria as written. The validator refuses Cyrillic, record IDs and word tiers in these fields. |
+| `task.response_mode`, `task.learner_reads` | A response-mode label and the selected source text without stress marks, with its source credit. |
+| `task.id`, `task.action`, step `uses` and `evidence`, lesson `rationale` | The metadata and rationale stay in the plan. Cited records may supply resource links or source credit. Put examiner scripts, answer keys and scoring notes in `rationale`. |

@@ -252,6 +252,7 @@ _LISTENING_KIND = re.compile(r"\bkind:\s*listening\b")
 _CLAUSE_BREAK = re.compile(r"[.;:,!?()]|\b(?:then|before|after)\b", re.IGNORECASE)
 _HEARING = re.compile(r"\b(?:hear|hears|heard|hearing|listen|listens|listened|listening)\b", re.IGNORECASE)
 _PACK_ID = re.compile(r"\b[A-Z][A-Z0-9]*-\d+\b")
+_RECAP_GRAMMAR_ID = re.compile(r"\bG-[a-z0-9]+-\d+\b", re.IGNORECASE)
 _COMPREHENSION_KIND = re.compile(r"\bkind:\s*comprehension\b")
 _HOST = quote_bytes.HOST
 _QUOTE_HOST_REFS = quote_bytes.QUOTE_HOST_REFS
@@ -936,11 +937,13 @@ class ReviewGates(Gates):
         Availability is measured before each step, including earlier teaching in the
         same lesson. Early A1 is the table's English-only activity-instruction role.
         """
+        from scripts.build.fresh.a1_trial import VALID_WORD_TIERS
         from scripts.build.fresh.immersion import get_immersion_table
         from scripts.curriculum import pedagogy_config as immersion_config
 
         if self.level != "a1":
             return
+        tier = re.compile(r"\b(?:" + "|".join(sorted(VALID_WORD_TIERS)) + r")\b", re.IGNORECASE)
         orientation = any(p.position == self.plan["arc_ref"]["position"] and p.band_key == "a1-orientation"
                           for p in self.arc or [])
         if orientation:
@@ -990,7 +993,18 @@ class ReviewGates(Gates):
                         self.fail(codes.RECAP_TASK_INVALID, "context, instruction and observable criteria must be nonempty English", lesson["n"], step_id)
                     quoted = sorted({token for value in fields for token in _ROW_TOKEN.findall(value)
                                      if _LETTER.search(token)})
-                    if quoted:
+                    if self._trial(lesson["n"]) is not None:
+                        for field, values, code in (
+                            ("context_en", [task["context_en"]], codes.A1_TRIAL_RECAP_CONTEXT_EN),
+                            ("instruction_en", [task["instruction_en"]], codes.A1_TRIAL_RECAP_INSTRUCTION_EN),
+                            ("success_criteria_en", task["success_criteria_en"], codes.A1_TRIAL_RECAP_SUCCESS_CRITERIA_EN),
+                        ):
+                            if any(any("CYRILLIC" in unicodedata.name(ch, "") for ch in value) or _PACK_ID.search(value)
+                                   or _RECAP_GRAMMAR_ID.search(value) or tier.search(value) for value in values):
+                                self.fail(code, f"task.{field} prints for the learner and must omit Cyrillic, "
+                                          "record IDs and word tiers. Put examiner material in rationale.",
+                                          lesson["n"], step_id)
+                    elif quoted:
                         self.note(codes.RECAP_TASK_QUOTED_UKRAINIAN,
                                   f"Quoted Ukrainian {quoted}: teacher metalanguage, not learner print or "
                                   "inventory evidence; review must confirm each form and construction is taught "
