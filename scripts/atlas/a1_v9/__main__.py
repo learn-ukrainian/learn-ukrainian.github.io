@@ -88,12 +88,17 @@ def main(argv: list[str] | None = None) -> int:
     d_cmd.add_argument("--review", required=True, type=Path, help="review JSON path")
     d_cmd.add_argument("--out", required=True, type=Path, help="output decision JSON path")
     d_cmd.add_argument("--words", type=Path, default=None, help="override words.json path")
-    d_cmd.add_argument("--picked-by-model", default=None, help="override picker model name")
-    d_cmd.add_argument("--picked-by-family", default=None, help="override picker model family")
-    d_cmd.add_argument("--picked-by-task", default=None, help="override picker task id")
-    d_cmd.add_argument("--approved-by-model", default=None, help="override reviewer model name")
-    d_cmd.add_argument("--approved-by-family", default=None, help="override reviewer model family")
-    d_cmd.add_argument("--approved-by-task", default=None, help="override reviewer task id")
+    d_cmd.add_argument("--picked-by-model", default=None, help="attested picker model name (wins over answer files)")
+    d_cmd.add_argument("--picked-by-task", default=None, help="attested picker task id")
+    d_cmd.add_argument(
+        "--approved-by-model", default=None, help="attested reviewer model name (wins over answer files)"
+    )
+    d_cmd.add_argument("--approved-by-task", default=None, help="attested reviewer task id")
+    d_cmd.add_argument(
+        "--picks-sha256",
+        default=None,
+        help="expected SHA-256 of the picks file (required to allow review rows without sense_id)",
+    )
 
     cert = sub.add_parser(
         "certify",
@@ -152,7 +157,6 @@ def main(argv: list[str] | None = None) -> int:
                 k: v
                 for k, v in (
                     ("model", args.picked_by_model),
-                    ("family", args.picked_by_family),
                     ("task", args.picked_by_task),
                 )
                 if v
@@ -161,7 +165,6 @@ def main(argv: list[str] | None = None) -> int:
                 k: v
                 for k, v in (
                     ("model", args.approved_by_model),
-                    ("family", args.approved_by_family),
                     ("task", args.approved_by_task),
                 )
                 if v
@@ -176,6 +179,8 @@ def main(argv: list[str] | None = None) -> int:
                     words_doc,
                     picked_by_override=picked_override or None,
                     approved_by_override=approved_override or None,
+                    picks_sha256=args.picks_sha256,
+                    root=ROOT,
                 )
             for item in skipped:
                 loc = f" {item['at']}" if item.get("at") else ""
