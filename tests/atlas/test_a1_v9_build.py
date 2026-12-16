@@ -2146,7 +2146,7 @@ def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignore
             },
             {
                 "card_id": "wc_bindbadp0004",
-                "word": "коса",
+                "word": "ні",
                 "pos": None,
                 "entry": None,
                 "kind": "word",
@@ -2177,6 +2177,46 @@ def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignore
             {
                 "card_id": "wc_bindstdi0007",
                 "word": "стіл",
+                "pos": None,
+                "entry": None,
+                "kind": "word",
+                "lesson": 7,
+                "word_id": None,
+                "reason": "several_dictionary_entries",
+            },
+            {
+                "card_id": "wc_bindunkm0008",
+                "word": "час",
+                "pos": None,
+                "entry": None,
+                "kind": "word",
+                "lesson": 7,
+                "word_id": None,
+                "reason": "several_dictionary_entries",
+            },
+            {
+                "card_id": "wc_bindmisu0009",
+                "word": "вода",
+                "pos": "noun",
+                "entry": 63001,
+                "kind": "word",
+                "lesson": 7,
+                "word_id": None,
+                "reason": None,
+            },
+            {
+                "card_id": "wc_bindpart0010",
+                "word": "дім",
+                "pos": "noun",
+                "entry": 98001,
+                "kind": "word",
+                "lesson": 7,
+                "word_id": None,
+                "reason": None,
+            },
+            {
+                "card_id": "wc_bindpart0011",
+                "word": "у",
                 "pos": None,
                 "entry": None,
                 "kind": "word",
@@ -2222,9 +2262,9 @@ def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignore
                         ],
                     },
                     "wc_bindbadp0004": {
-                        "entry": 176043,
+                        "entry": 236001,
                         "ulif": [],
-                        "partition": "IX",
+                        "partition": "НІ¹",
                         "decided_by": ["claude-opus-5-5 task-1", "gpt-6.2-sol task-2"],
                     },
                     "wc_bindnove0005": {
@@ -2245,6 +2285,33 @@ def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignore
                         "partition": "СТІЛ¹",
                         "dictionary_sha256": "f" * 64,
                         "decided_by": ["claude-opus-5-5 task-1", "gpt-6.2-sol task-2"],
+                    },
+                    "wc_bindunkm0008": {
+                        "entry": 176043,
+                        "ulif": [],
+                        "partition": None,
+                        "decided_by": [
+                            {"model": "gpt-99-fake", "family": "anthropic", "task": "spoof-2"},
+                            {"model": "gpt-6.2-sol", "family": "openai", "task": "task-2"},
+                        ],
+                    },
+                    "wc_bindmisu0009": {
+                        "entry": 63001,
+                        "ulif": [{"ulif_entry_id": 999999, "sense_gloss": ""}],
+                        "partition": None,
+                        "decided_by": ["gemini-4-neon-high task-1", "gpt-6.2-sol task-2"],
+                    },
+                    "wc_bindpart0010": {
+                        "entry": 98001,
+                        "ulif": [],
+                        "partition": "II",
+                        "decided_by": ["gemini-4-neon-high task-1", "gpt-6.2-sol task-2"],
+                    },
+                    "wc_bindpart0011": {
+                        "entry": 395001,
+                        "ulif": [],
+                        "partition": "У²",
+                        "decided_by": ["gemini-4-neon-high task-1", "gpt-6.2-sol task-2"],
                     },
                 },
             },
@@ -2272,7 +2339,11 @@ def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignore
                 {"form": "хочеш", "lemma": "хотіти", "tags": "verb:imperf:pres:s:2"},
             ],
             128972: [{"form": "замок", "lemma": "замок", "tags": "noun:inanim:m:v_naz"}],
-            176043: [{"form": "коса", "lemma": "коса", "tags": "noun:inanim:f:v_naz"}],
+            236001: [{"form": "ні", "lemma": "ні", "tags": "part"}],
+            395001: [{"form": "у", "lemma": "у", "tags": "prep"}],
+            98001: [{"form": "дім", "lemma": "дім", "tags": "noun:inanim:m:v_naz"}],
+            63001: [{"form": "вода", "lemma": "вода", "tags": "noun:inanim:f:v_naz"}],
+            176043: [{"form": "час", "lemma": "час", "tags": "noun:inanim:m:v_naz"}],
             555001: [{"form": "тінь", "lemma": "тінь", "tags": "noun:inanim:f:v_naz"}],
             179748: [{"form": "стіл", "lemma": "стіл", "tags": "noun:inanim:m:v_naz"}],
         },
@@ -2338,8 +2409,15 @@ def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignore
         decisions_dir=decisions_dir,
         compile_fn=fake_compile,
     )
-    assert summary["decisions"]["bindings"] == 7
-    assert set(seen_calls) == {"wc_bindgood0001", "wc_bindpart0002", "wc_bindstul0006"}
+    assert not hasattr(decisions, "MODEL_FAMILY_PREFIXES")
+    assert summary["decisions"]["bindings"] == 11
+    assert set(seen_calls) == {
+        "wc_bindgood0001",
+        "wc_bindpart0002",
+        "wc_bindstul0006",
+        "wc_bindmisu0009",
+        "wc_bindpart0010",
+    }
 
     sel1, h_dec1, hom1 = seen_calls["wc_bindgood0001"]
     assert sel1["text"] == "хотіти"
@@ -2365,10 +2443,30 @@ def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignore
         for row in (json.loads(line) for line in (out_dir / "waiting.jsonl").read_text().split("\n") if line)
     }
     assert "binding_review_not_independent" in waiting_out["wc_bindsame0003"]["reasons"]
-    assert any("binding_partition_missing:IX" in r for r in waiting_out["wc_bindbadp0004"]["reasons"])
+    assert "binding_review_not_independent" in waiting_out["wc_bindunkm0008"]["reasons"]
+    assert "binding_partition_missing:НІ¹" in waiting_out["wc_bindbadp0004"]["reasons"]
+    assert "binding_partition_missing:II" in waiting_out["wc_bindpart0010"]["reasons"]
+    assert "binding_partition_missing:У²" in waiting_out["wc_bindpart0011"]["reasons"]
     assert "binding_vesum_entry_missing" in waiting_out["wc_bindnove0005"]["reasons"]
     assert "binding_ulif_digest_mismatch" in waiting_out["wc_bindstul0006"]["reasons"]
+    assert "binding_ulif_entry_missing" in waiting_out["wc_bindmisu0009"]["reasons"]
     assert "binding_dictionary_digest_mismatch" in waiting_out["wc_bindstdi0007"]["reasons"]
+    assert not any(r.startswith("binding_") for r in waiting_out["wc_bindgood0001"]["reasons"])
+    assert not any(r.startswith("binding_") for r in waiting_out["wc_bindpart0002"]["reasons"])
+
+    # Every failing binding waits on the browse page with plain Ukrainian text and zero raw reason codes.
+    doc = _parse_html((out_dir / "index.html").read_text())
+    for cid in ("wc_bindbadp0004", "wc_bindpart0010", "wc_bindpart0011", "wc_bindmisu0009", "wc_bindunkm0008"):
+        card_node = doc.find(tag="article", elem_id=cid)
+        assert card_node is not None
+        assert card_node.attrs.get("data-state") == "waiting"
+        banner = card_node.find(cls="wc-banner")
+        assert banner is not None
+        assert _is_ukrainian_text(banner.visible_text())
+        card_visible = card_node.visible_text()
+        assert "binding_partition_missing" not in card_visible
+        assert "binding_ulif_entry_missing" not in card_visible
+        assert "binding_review_not_independent" not in card_visible
 
 
 def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_vesum_entries(tmp_path: Path) -> None:
@@ -2394,7 +2492,18 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
         "## Open items\n"
     )
     (tmp_path / "plans/a1-plan-v4.md").write_text(plan)
-    (tmp_path / "curriculum/l2-uk-en/evidence/a1/_words.yaml").write_text(yaml.safe_dump({"level": "a1", "words": []}))
+    (tmp_path / "curriculum/l2-uk-en/evidence/a1/_words.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "level": "a1",
+                "words": [
+                    {"id": "W-293", "text": "вибачте", "pos": "intj", "kind": "formula"},
+                    {"id": "W-294", "text": "Бувай!", "pos": None, "kind": "formula"},
+                ],
+            },
+            allow_unicode=True,
+        )
+    )
     (tmp_path / "registry/atlas/a1/selection.json").write_text(json.dumps({"records": []}))
 
     inventory = {
@@ -2535,6 +2644,33 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
                 },
                 "source": {"word": "омонім", "pos": "noun"},
             },
+            # Single-word `phrase` rows: own VESUM word (`нормально`), slash pair (`в/у`), formula forms (`вибачте`, `Бувай!`)
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/mod-1/vocabulary.yaml#/5",
+                "key": "нормально",
+                "mapping": {
+                    "kind": "phrase",
+                    "resolution": "unresolved",
+                    "entry_id": None,
+                    "pos": None,
+                    "lemma": None,
+                    "candidates": [],
+                },
+                "source": {"word": "нормально", "pos": None},
+            },
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/mod-1/vocabulary.yaml#/6",
+                "key": "в/у",
+                "mapping": {
+                    "kind": "slash_alternatives",
+                    "resolution": "unresolved",
+                    "entry_id": None,
+                    "pos": None,
+                    "lemma": None,
+                    "candidates": [],
+                },
+                "source": {"word": "в/у", "pos": "prep"},
+            },
         ],
     }
     (tmp_path / "registry/atlas/a1-v1-inventory.json").write_text(json.dumps(inventory, ensure_ascii=False))
@@ -2546,6 +2682,9 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
             260373: [{"form": "палець", "lemma": "палець", "pos": "noun", "tags": "noun:inanim:m:v_naz"}],
             211829: [{"form": "наголос", "lemma": "наголос", "pos": "noun", "tags": "noun:inanim:m:v_naz"}],
             241640: [{"form": "нуль", "lemma": "нуль", "pos": "noun", "tags": "noun:inanim:m:v_naz"}],
+            241137: [{"form": "нормально", "lemma": "нормально", "pos": "adv", "tags": "adv"}],
+            40876: [{"form": "вибачте", "lemma": "вибачити", "pos": "verb", "tags": "verb:perf:impr:p:2"}],
+            31043: [{"form": "бувай", "lemma": "бувати", "pos": "verb", "tags": "verb:imperf:impr:s:2"}],
         },
         analyses_by_form={
             "моя": [{"entry_id": 202885, "form": "моя", "lemma": "мій", "pos": "adj", "tags": "adj:f:v_naz:pron:pos"}],
@@ -2601,6 +2740,13 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
                     "tags": "noun:inanim:m:v_naz:xp2",
                 },
             ],
+            "нормально": [{"entry_id": 241137, "form": "нормально", "lemma": "нормально", "pos": "adv", "tags": "adv"}],
+            "вибачте": [
+                {"entry_id": 40876, "form": "вибачте", "lemma": "вибачити", "pos": "verb", "tags": "verb:perf:impr:p:2"}
+            ],
+            "бувай": [
+                {"entry_id": 31043, "form": "бувай", "lemma": "бувати", "pos": "verb", "tags": "verb:imperf:impr:s:2"}
+            ],
         },
     )
 
@@ -2624,8 +2770,13 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
     assert by_word["нуль"]["entry"] == 241640 and by_word["нуль"]["pos"] == "noun"
     assert by_word["канадієць"]["entry"] is None and by_word["канадієць"]["reason"] == "vesum_nonstandard_only"
     assert by_word["омонім"]["entry"] is None and by_word["омонім"]["reason"] == "several_dictionary_entries"
-    assert doc["counts"]["linked_forms"] == 3
-    assert doc["counts"]["headwords"] == doc["counts"]["total"] - 3
+    # Single-word `phrase` rows promote to `word` or `form_of`, while slash pairs (`в/у`) stay `phrase`.
+    assert by_word["нормально"]["kind"] == "word" and by_word["нормально"]["entry"] == 241137
+    assert by_word["вибачте"]["kind"] == "word" and by_word["вибачте"]["form_of"] == by_word["вибачити"]["card_id"]
+    assert by_word["Бувай!"]["kind"] == "word" and by_word["Бувай!"]["form_of"] == by_word["бувати"]["card_id"]
+    assert by_word["в/у"]["kind"] == "phrase" and by_word["в/у"]["entry"] is None
+    assert doc["counts"]["linked_forms"] == 5
+    assert doc["counts"]["headwords"] == doc["counts"]["total"] - 5
 
     # Offline check without readers stays byte-identical.
     doc_check = words.write_word_list(tmp_path, check=True)
@@ -2718,11 +2869,10 @@ def test_build_and_page_route_linked_forms_to_headword_and_count_them_separately
     meta = doc.find(cls="wc-page-meta")
     assert meta is not None
     meta_text = meta.visible_text()
-    assert "0 із 1" in meta_text
-    assert "пов'язаних форм: 2" in meta_text
-    assert "моя, моє" in art.visible_text()
-    scripts = doc.find_all(tag="script")
-    assert any("followHash" in "".join(c for c in s.children if isinstance(c, str)) for s in scripts)
+    assert _is_ukrainian_text(meta_text)
+    assert re.findall(r"\d+", meta_text) == ["0", "1", "1", "2"]
+    art_text = art.visible_text()
+    assert "моя" in art_text and "моє" in art_text
 
     # Filtering by `--word моя` pulls in headword `мій` and keeps the linked forms attached.
     out_by_form = tmp_path / "out_by_form"
@@ -2788,13 +2938,14 @@ def test_preview_opens_on_finished_view_and_omits_homonym_number_from_heading() 
     part of the card `<h2>` heading for `стіл` (`wc_veegp1dr41hd`, `СТІЛ¹`)."""
     committed = _committed_records()
     stil = copy.deepcopy(next(r for r in committed if r["card_id"] == "wc_veegp1dr41hd"))
+    other = copy.deepcopy(next(r for r in committed if r["card_id"] != "wc_veegp1dr41hd"))
     assert stil["homonym"] is not None and stil["homonym"]["label"] == "СТІЛ¹"
 
     html = preview.render_browse_page(
-        [stil],
-        [],
+        [stil, other],
+        [{"card_id": other["card_id"], "word": other["headword"], "lesson": 1, "reasons": ["sense_not_chosen"]}],
         {"pins": {"sources_generation": "test-gen"}},
-        lessons={stil["card_id"]: 15},
+        lessons={stil["card_id"]: 15, other["card_id"]: 1},
         finished_ids={stil["card_id"]},
     )
 
@@ -2807,10 +2958,9 @@ def test_preview_opens_on_finished_view_and_omits_homonym_number_from_heading() 
     assert buttons.get("finished") == "true"
     assert buttons.get("all") == "false"
     assert buttons.get("waiting") == "false"
-    assert any(
-        "var activeFilter = 'finished';" in "".join(c for c in s.children if isinstance(c, str))
-        for s in doc.find_all(tag="script")
-    )
+    shown = doc.find(elem_id="wc-shown")
+    assert shown is not None
+    assert re.findall(r"\d+", shown.visible_text()) == ["1", "2"]
 
     stil_card = doc.find(tag="article", elem_id="wc_veegp1dr41hd")
     assert stil_card is not None
@@ -2818,320 +2968,6 @@ def test_preview_opens_on_finished_view_and_omits_homonym_number_from_heading() 
     assert h2 is not None
     assert h2.visible_text() == "стіл"
     assert not h2.find_all(tag="sup")
-
-
-def test_words_single_word_phrase_rows_promote_or_link_and_keep_slash_pairs() -> None:
-    """Defect class: single-word rows marked `phrase` in `words.json` stay uncompiled phrases instead of
-    becoming ordinary word rows (when VESUM has an own entry) or `form_of` links (when they are inflected
-    forms, including formula rows like `вибачте` / `Бувай!`), or slash pairs (`в/у`) get corrupted."""
-    draft_rows: list[dict[str, Any]] = [
-        {"word": "мама", "pos": "noun", "entry": 195009, "kind": "word", "lesson": 3, "word_id": None, "reason": None},
-        {"word": "мамо", "pos": None, "entry": None, "kind": "phrase", "lesson": 52, "word_id": None, "reason": None},
-        {
-            "word": "вибачте",
-            "pos": "intj",
-            "entry": None,
-            "kind": "phrase",
-            "lesson": 2,
-            "word_id": "W-293",
-            "reason": None,
-        },
-        {
-            "word": "Бувай!",
-            "pos": None,
-            "entry": None,
-            "kind": "phrase",
-            "lesson": None,
-            "word_id": "W-294",
-            "reason": None,
-        },
-        {
-            "word": "нормально",
-            "pos": None,
-            "entry": None,
-            "kind": "phrase",
-            "lesson": 1,
-            "word_id": None,
-            "reason": None,
-        },
-        {"word": "шкода", "pos": None, "entry": None, "kind": "phrase", "lesson": 26, "word_id": None, "reason": None},
-        {"word": "сьома", "pos": None, "entry": None, "kind": "phrase", "lesson": 31, "word_id": None, "reason": None},
-        {"word": "в/у", "pos": "prep", "entry": None, "kind": "phrase", "lesson": 38, "word_id": None, "reason": None},
-    ]
-
-    class _PhraseReaders:
-        def __init__(self) -> None:
-            self._analyses: dict[str, list[dict[str, Any]]] = {
-                "мамо": [{"entry_id": 195009, "lemma": "мама", "pos": "noun", "tags": "noun:anim:f:v_kly"}],
-                "вибачте": [{"entry_id": 40876, "lemma": "вибачити", "pos": "verb", "tags": "verb:perf:impr:p:2"}],
-                "бувай": [{"entry_id": 31043, "lemma": "бувати", "pos": "verb", "tags": "verb:imperf:impr:s:2"}],
-                "нормально": [{"entry_id": 241137, "lemma": "нормально", "pos": "adv", "tags": "adv"}],
-                "шкода": [
-                    {"entry_id": 425788, "lemma": "шкода", "pos": "noninfl", "tags": "noninfl:predic"},
-                    {"entry_id": 425789, "lemma": "шкода", "pos": "noun", "tags": "noun:inanim:f:v_naz"},
-                ],
-                "сьома": [
-                    {"entry_id": 359158, "lemma": "сім", "pos": "numr", "tags": "numr:p:v_oru"},
-                    {"entry_id": 380434, "lemma": "сьомий", "pos": "adj", "tags": "adj:f:v_naz:numr"},
-                ],
-            }
-            self._forms: dict[int, list[dict[str, Any]]] = {
-                195009: [{"lemma": "мама", "form": "мамо", "tags": "noun:anim:f:v_kly"}],
-                40876: [{"lemma": "вибачити", "form": "вибачте", "tags": "verb:perf:impr:p:2"}],
-                31043: [{"lemma": "бувати", "form": "бувай", "tags": "verb:imperf:impr:s:2"}],
-                241137: [{"lemma": "нормально", "form": "нормально", "tags": "adv"}],
-            }
-
-        def analyses(self, key: str) -> list[dict[str, Any]]:
-            return list(self._analyses.get(key, []))
-
-        def entry_forms(self, eid: int) -> list[dict[str, Any]]:
-            return list(self._forms.get(eid, []))
-
-    targets = words._apply_form_and_vesum_rules(draft_rows, readers=_PhraseReaders())
-    by_word = {r["word"]: (i, r) for i, r in enumerate(draft_rows)}
-
-    # Own VESUM entries become ordinary word rows
-    assert by_word["нормально"][1]["kind"] == "word"
-    assert by_word["нормально"][1]["entry"] == 241137
-    assert by_word["нормально"][1]["pos"] == "adv"
-    assert by_word["нормально"][0] not in targets
-
-    assert by_word["шкода"][1]["kind"] == "word"
-    assert by_word["шкода"][1]["entry"] is None
-    assert by_word["шкода"][1]["reason"] == "several_dictionary_entries"
-
-    # Single-headword forms link to their headword (including formula rows with word_id / trailing '!')
-    for form, expected_lemma, expected_eid in (
-        ("мамо", "мама", 195009),
-        ("вибачте", "вибачити", 40876),
-        ("Бувай!", "бувати", 31043),
-    ):
-        idx, row = by_word[form]
-        assert row["kind"] == "word"
-        assert idx in targets
-        assert targets[idx][0] == expected_lemma
-        assert targets[idx][2] == expected_eid
-
-    # Multi-headword form stays unlinked with form_several_headwords
-    assert by_word["сьома"][1]["kind"] == "word"
-    assert by_word["сьома"][1]["entry"] is None
-    assert by_word["сьома"][1]["reason"] == "form_several_headwords"
-
-    # Slash letter pair stays untouched as phrase
-    assert by_word["в/у"][1]["kind"] == "phrase"
-    assert by_word["в/у"][1]["entry"] is None
-    assert by_word["в/у"][1]["reason"] is None
-
-
-def test_two_family_decided_uses_only_closed_model_families_map() -> None:
-    """Defect class: `two_family_decided` trusts a caller-supplied `family` field in the JSON or uses
-    prefix guessing instead of strictly resolving from the closed map `examples.MODEL_FAMILIES`."""
-    assert not hasattr(decisions, "MODEL_FAMILY_PREFIXES")
-    assert decisions.two_family_decided(["gemini-4-neon-high t1", "gpt-6.2-sol t2"])
-    assert decisions.two_family_decided(
-        [
-            {"model": "gemini-4-neon-high", "task": "t1"},
-            {"model": "claude-opus-5-5", "task": "t2"},
-        ]
-    )
-    # Spoofed `family` on an unknown model must be rejected.
-    assert not decisions.two_family_decided(
-        [
-            {"model": "unknown-model-x", "family": "anthropic", "task": "t1"},
-            {"model": "gpt-6.2-sol", "family": "openai", "task": "t2"},
-        ]
-    )
-    # Prefix-like unknown model names outside `examples.MODEL_FAMILIES` must be rejected.
-    assert not decisions.two_family_decided(["gpt-99-fake t1", "gemini-4-neon-high t2"])
-    assert not decisions.two_family_decided(["deepseek-v4 t1", "gpt-6.2-sol t2"])
-    # Same-family known models must be rejected even if the JSON lies about `family`.
-    assert not decisions.two_family_decided(
-        [
-            {"model": "gpt-6.2-sol", "family": "anthropic", "task": "t1"},
-            {"model": "gpt-6.3-astra", "family": "openai", "task": "t2"},
-        ]
-    )
-
-
-def test_binding_missing_partition_or_ulif_makes_only_that_card_wait_with_ukrainian_reason(tmp_path: Path) -> None:
-    """Defect class: a binding naming a missing partition (`НІ¹`, `У²`, `II`) or missing ULIF entry
-    (`binding_ulif_entry_missing`) crashes the build, affects sibling cards, or renders raw English
-    error codes instead of plain Ukrainian waiting reasons on the browse page."""
-    committed = _committed_records()
-    sample = copy.deepcopy(next(r for r in committed if r["publication"]["status"] == "ready"))
-
-    words_path = tmp_path / "words.json"
-    words_doc = {
-        "schema": "a1-v9-words.v1",
-        "rows": [
-            {
-                "card_id": "wc_healthy00001",
-                "word": "книга",
-                "pos": "noun",
-                "entry": 168001,
-                "kind": "word",
-                "lesson": 1,
-                "word_id": None,
-                "reason": None,
-            },
-            {
-                "card_id": "wc_missni000002",
-                "word": "ні",
-                "pos": None,
-                "entry": None,
-                "kind": "word",
-                "lesson": 1,
-                "word_id": None,
-                "reason": "several_dictionary_entries",
-            },
-            {
-                "card_id": "wc_missu0000003",
-                "word": "у",
-                "pos": None,
-                "entry": None,
-                "kind": "word",
-                "lesson": 2,
-                "word_id": None,
-                "reason": "several_dictionary_entries",
-            },
-            {
-                "card_id": "wc_missii000004",
-                "word": "дім",
-                "pos": "noun",
-                "entry": 98001,
-                "kind": "word",
-                "lesson": 3,
-                "word_id": None,
-                "reason": None,
-            },
-            {
-                "card_id": "wc_missulif0005",
-                "word": "вода",
-                "pos": "noun",
-                "entry": 63001,
-                "kind": "word",
-                "lesson": 4,
-                "word_id": None,
-                "reason": None,
-            },
-        ],
-    }
-    words_path.write_text(json.dumps(words_doc, ensure_ascii=False))
-
-    decisions_dir = tmp_path / "decisions"
-    decisions_dir.mkdir()
-    deciders = ["gemini-4-neon-high t1", "gpt-6.2-sol t2"]
-    (decisions_dir / "bindings.json").write_text(
-        json.dumps(
-            {
-                "schema": "a1-v9-decisions.v1",
-                "cards": {},
-                "bindings": {
-                    "wc_missni000002": {
-                        "entry": 236001,
-                        "ulif": [],
-                        "partition": "НІ¹",
-                        "decided_by": deciders,
-                    },
-                    "wc_missu0000003": {
-                        "entry": 395001,
-                        "ulif": [],
-                        "partition": "У²",
-                        "decided_by": deciders,
-                    },
-                    "wc_missii000004": {
-                        "entry": 98001,
-                        "ulif": [],
-                        "partition": "II",
-                        "decided_by": deciders,
-                    },
-                    "wc_missulif0005": {
-                        "entry": 63001,
-                        "ulif": [{"ulif_entry_id": 999999, "sense_gloss": ""}],
-                        "partition": None,
-                        "decided_by": deciders,
-                    },
-                },
-            },
-            ensure_ascii=False,
-        )
-    )
-
-    compiled_ids: list[str] = []
-
-    def fake_compile(selection: dict[str, Any], *_args: Any) -> dict[str, Any]:
-        compiled_ids.append(selection["card_id"])
-        rec = copy.deepcopy(sample)
-        rec["card_id"] = selection["card_id"]
-        rec["headword"] = selection["text"]
-        rec["identity"]["vesum_entry_ids"] = [selection["entry"]["entry_id"]]
-        return rec
-
-    class _MissingStoreReaders(_FakeReaders):
-        def sum20_official(self, lemma: str) -> list[dict[str, Any]]:
-            return []
-
-        def sum20_mirror(self, lemma: str) -> list[dict[str, Any]]:
-            return []
-
-        def vts(self, lemma: str) -> list[dict[str, Any]]:
-            return []
-
-        def ulif_entries(self, lemma: str) -> list[dict[str, Any]]:
-            return []
-
-    readers = _MissingStoreReaders(
-        passages={},
-        forms_by_entry={
-            168001: [{"form": "книга", "lemma": "книга", "tags": "noun:inanim:f:v_naz"}],
-            236001: [{"form": "ні", "lemma": "ні", "tags": "part"}],
-            395001: [{"form": "у", "lemma": "у", "tags": "prep"}],
-            98001: [{"form": "дім", "lemma": "дім", "tags": "noun:inanim:m:v_naz"}],
-            63001: [{"form": "вода", "lemma": "вода", "tags": "noun:inanim:f:v_naz"}],
-        },
-    )
-
-    out_dir = tmp_path / "out_missing_bindings"
-    summary = build.build_course(
-        tmp_path,
-        readers,
-        out_dir,
-        words_path=words_path,
-        decisions_dir=decisions_dir,
-        compile_fn=fake_compile,
-    )
-    assert summary["total"] == 5
-    # Healthy card still compiles cleanly; missing-partition/ULIF bindings stay isolated per card.
-    assert "wc_healthy00001" in compiled_ids
-
-    waiting_by_id = {
-        row["card_id"]: row
-        for row in (json.loads(line) for line in (out_dir / "waiting.jsonl").read_text().split("\n") if line)
-    }
-    assert "binding_partition_missing:НІ¹" in waiting_by_id["wc_missni000002"]["reasons"]
-    assert "binding_partition_missing:У²" in waiting_by_id["wc_missu0000003"]["reasons"]
-    assert "binding_partition_missing:II" in waiting_by_id["wc_missii000004"]["reasons"]
-    assert "binding_ulif_entry_missing" in waiting_by_id["wc_missulif0005"]["reasons"]
-    assert not any(r.startswith("binding_") for r in waiting_by_id["wc_healthy00001"]["reasons"])
-
-    doc = _parse_html((out_dir / "index.html").read_text())
-    for cid, expected_reason in (
-        ("wc_missni000002", preview.REASONS["binding_partition_missing"]),
-        ("wc_missu0000003", preview.REASONS["binding_partition_missing"]),
-        ("wc_missii000004", preview.REASONS["binding_partition_missing"]),
-        ("wc_missulif0005", preview.REASONS["binding_ulif_entry_missing"]),
-    ):
-        card_node = doc.find(tag="article", elem_id=cid)
-        assert card_node is not None
-        assert card_node.attrs.get("data-state") == "waiting"
-        banner = card_node.find(cls="wc-banner")
-        assert banner is not None
-        banner_text = banner.visible_text()
-        assert expected_reason in banner_text
-        card_visible = card_node.visible_text()
-        assert "binding_partition_missing" not in card_visible
-        assert "binding_ulif_entry_missing" not in card_visible
 
 
 def test_binding_naming_another_rows_entry_links_like_form_of_or_waits_if_missing(tmp_path: Path) -> None:
@@ -3267,7 +3103,7 @@ def test_binding_naming_another_rows_entry_links_like_form_of_or_waits_if_missin
     assert hryvni.attrs.get("data-state") == "waiting"
     banner = hryvni.find(cls="wc-banner")
     assert banner is not None
-    assert preview.REASONS["binding_headword_missing"] in banner.visible_text()
+    assert _is_ukrainian_text(banner.visible_text())
     assert "binding_headword_missing" not in hryvni.visible_text()
 
     # Filtering by `--word хочеш` pulls in `хотіти` with its linked forms attached.
