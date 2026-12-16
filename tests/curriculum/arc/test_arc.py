@@ -131,14 +131,20 @@ def test_plan_v4_65_lessons_match_plan_tables_and_moving_lesson_fails_defect_cla
 
 def test_plan_v4_histories_cite_real_lines_and_respect_tiers_defect_class(tmp_path: Path) -> None:
     """Defect class: missing plan line citations, tier demotion, or stale section-2 detail (AC-02)."""
-    plan_lines = PLAN_V4_DOC.read_text(encoding="utf-8").splitlines()
+    s2_real = REPO_ROOT / "plans/a1-plan-v4-section-2.md"
+    source_line_counts = {"plans/a1-plan-v4.md": len(PLAN_V4_DOC.read_text(encoding="utf-8").splitlines())}
+    if s2_real.is_file():
+        source_line_counts["plans/a1-plan-v4-section-2.md"] = len(s2_real.read_text(encoding="utf-8").splitlines())
     positions = loader.load_arc("a1")
     for pos in positions[:13]:
         assert pos.history is not None and pos.history.words, f"lesson {pos.position} missing history"
+        expected_source = (
+            "plans/a1-plan-v4-section-2.md" if (pos.position >= 9 and s2_real.is_file()) else "plans/a1-plan-v4.md"
+        )
         for entry in pos.history.words:
             assert entry.tier in {"use_alone", "use_with_model", "recognise"}
-            assert entry.source == "plans/a1-plan-v4.md"
-            assert 1 <= entry.line <= len(plan_lines)
+            assert entry.source == expected_source
+            assert 1 <= entry.line <= source_line_counts[entry.source]
 
     # Before lesson 1: empty history; before lesson 12 and 14: all 33 letters and non-demoted tiers.
     h1 = loader.cumulative_arc_history(positions, 1)
@@ -153,8 +159,13 @@ def test_plan_v4_histories_cite_real_lines_and_respect_tiers_defect_class(tmp_pa
     assert "мій" in {w.form for w in h14.use_with_model}  # C5: L12 possessives modelled
     assert "будь" in {w.form for w in h14.use_with_model}  # C6: never demoted
 
-    # Companion section-2 detail file upgrades L9–13 out of provisional mode and fails closed when stale.
-    s2 = tmp_path / "a1-plan-v4-section-2.md"
+    # Companion section-2 detail file upgrades L9–13 out of provisional mode and fails closed when stale,
+    # including when callers pass an explicit doc_path (F1).
+    plans_dir = tmp_path / "plans"
+    plans_dir.mkdir()
+    doc_copy = plans_dir / "a1-plan-v4.md"
+    doc_copy.write_bytes(PLAN_V4_DOC.read_bytes())
+    s2 = plans_dir / "a1-plan-v4-section-2.md"
     s2.write_text(
         "\n".join(
             [
@@ -178,31 +189,27 @@ def test_plan_v4_histories_cite_real_lines_and_respect_tiers_defect_class(tmp_pa
         + "\n",
         encoding="utf-8",
     )
-    rendered = generate_arc.generate_yaml(PLAN_V4_DOC, "a1", section2_path=s2)
+    rendered = generate_arc.render_arc_yaml(
+        doc_copy.read_bytes(),
+        "plans/a1-plan-v4.md",
+        "a1",
+        section2_bytes=s2.read_bytes(),
+        section2_rel_path="plans/a1-plan-v4-section-2.md",
+    )
+    arc_copy = tmp_path / "_arc.yaml"
+    arc_copy.write_text(rendered, encoding="utf-8")
     parsed = yaml.safe_load(rendered)
-    assert parsed["source"]["section_details"][0]["path"].endswith("a1-plan-v4-section-2.md")
+    assert parsed["source"]["section_details"][0]["path"] == "plans/a1-plan-v4-section-2.md"
     assert parsed["positions"][8]["history"].get("provisional") is not True
-    # C6 non-demotion: L13 recognises будь ласка, but cumulative history before L14 keeps use_with_model from L3.
-    loaded_positions = [
-        loader.ArcPosition(
-            position=r["position"],
-            slug=r["slug"],
-            est_lessons=r["est_lessons"],
-            job=r["job"],
-            inventory_text=r["inventory_text"],
-            phase=r["phase"],
-            skills_text=r["skills_text"],
-            skills=list(r["skills"]),
-            standard_line_refs=[],
-            letters=list(r["letters"]) if "letters" in r else None,
-            history=loader._parse_history(r.get("history")),
-        )
-        for r in parsed["positions"]
-    ]
+    # Fresh companion loads cleanly with explicit doc_path; mutating it must raise ArcStaleError.
+    loaded_positions = loader.load_arc("a1", arc_path=arc_copy, doc_path=doc_copy)
     h14_s2 = loader.cumulative_arc_history(loaded_positions, 14)
     assert h14_s2.words["будь"].tier == "use_with_model"
     assert h14_s2.words["немає"].tier == "use_alone"
     assert h14_s2.words["мій"].tier == "use_with_model"  # C5 ruling
+    s2.write_text(s2.read_text(encoding="utf-8") + "\n<!-- drift -->\n", encoding="utf-8")
+    with pytest.raises(loader.ArcStaleError, match="section detail"):
+        loader.load_arc("a1", arc_path=arc_copy, doc_path=doc_copy)
 
 
 def test_published_a1_reader_preserves_55_archived_positions_defect_class() -> None:

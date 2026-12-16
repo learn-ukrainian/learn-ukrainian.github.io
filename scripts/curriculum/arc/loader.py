@@ -195,9 +195,23 @@ def load_arc(level: str, *, arc_path: Path | None = None, doc_path: Path | None 
             f"current {actual[:12]}…) but {arc_path} was not regenerated; run "
             f".venv/bin/python scripts/curriculum/arc/generate_arc.py --level {level} --write"
         )
-    if doc_path is None:
-        for detail in source.get("section_details") or []:
-            detail_path = REPO_ROOT / detail["path"]
+    section_details = source.get("section_details") or []
+    if section_details:
+        if doc_path is None:
+            detail_root: Path | None = REPO_ROOT
+        else:
+            rel_parts = Path(source["path"]).parts
+            resolved_parts = resolved_doc.resolve().parts
+            if len(resolved_parts) > len(rel_parts) and resolved_parts[-len(rel_parts) :] == rel_parts:
+                detail_root = Path(*resolved_parts[: -len(rel_parts)])
+            else:
+                detail_root = None
+        for detail in section_details:
+            if detail_root is not None:
+                detail_path = detail_root / detail["path"]
+            else:
+                sibling = resolved_doc.resolve().parent / Path(detail["path"]).name
+                detail_path = sibling if sibling.is_file() else REPO_ROOT / detail["path"]
             detail_actual = hashlib.sha256(detail_path.read_bytes()).hexdigest()
             if detail_actual != detail["sha256"]:
                 raise ArcStaleError(

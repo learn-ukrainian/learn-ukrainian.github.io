@@ -332,7 +332,7 @@
                     "line": {
                       "type": "integer",
                       "minimum": 1,
-                      "description": "1-based line number in source where the word appears"
+                      "description": "1-based line number in source where the word appears (or the plan line interpreted by a ruling)"
                     },
                     "ruling": {
                       "type": "string",

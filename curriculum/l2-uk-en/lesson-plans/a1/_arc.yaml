@@ -2,7 +2,10 @@ arc_schema: 1
 level: a1
 source:
   path: plans/a1-plan-v4.md
-  sha256: e29ccb0c5016e404bf2ad23e9f62dee34b6de214c639b3add3e828d478901926
+  sha256: 445a6c2375349c5e3fcfaafabb5ea4669a1c1353338a41f86088271ec0d3b833
+  section_details:
+  - path: plans/a1-plan-v4-section-2.md
+    sha256: 61cd5c585e71e7270a162fd1b833575a6b60d754d0ff51164d09c7b89287a885
 est_lessons_total: 65
 positions:
 - position: 1
@@ -659,26 +662,154 @@ positions:
   skills: []
   standard_line_refs: []
   history:
-    provisional: true
     words:
     - form: ти
       tier: use_alone
-      source: plans/a1-plan-v4.md
-      line: 84
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
     - form: ви
       tier: use_alone
-      source: plans/a1-plan-v4.md
-      line: 84
-    - form: хто
-      tier: recognise
-      source: plans/a1-plan-v4.md
-      line: 84
-      careful_mark: true
-    - form: я
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: як
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: тебе
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: звати
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: вас
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: дуже
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: приємно
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: взаємно
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: звідки
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: можна
       tier: use_with_model
-      source: plans/a1-plan-v4.md
-      line: 84
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
       careful_mark: true
+    - form: на
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+      careful_mark: true
+    - form: непогано
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+      careful_mark: true
+    - form: а
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: з
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: Канади
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: Англії
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: Нью-Йорка
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: зі
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: США
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 40
+    - form: він
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: вона
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: воно
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: ми
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: вони
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: але
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: зараз
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: я
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: живу
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: в
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: Києві
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: ім'я
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: прізвище
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: місто
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: ваш
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
+    - form: ваше
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 41
 - position: 10
   slug: language-and-nationality
   title_uk: Мова і національність
@@ -691,23 +822,129 @@ positions:
   skills: []
   standard_line_refs: []
   history:
-    provisional: true
     words:
+    - form: українець
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: українка
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: американець
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: американка
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: канадець
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: канадка
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: я
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: говорю
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: англійською
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+      careful_mark: true
+    - form: українською
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+      careful_mark: true
+    - form: трохи
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: і
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 68
+    - form: англієць
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: англійка
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: польською
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: іспанською
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: французькою
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: якими
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: мовами
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: ти
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: говориш
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: ви
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: говорите
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: моя
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: рідна
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
     - form: мова
       tier: recognise
-      source: plans/a1-plan-v4.md
-      line: 85
-      careful_mark: true
-    - form: і
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: українська
       tier: recognise
-      source: plans/a1-plan-v4.md
-      line: 85
-      careful_mark: true
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: країна
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
     - form: національність
       tier: recognise
-      source: plans/a1-plan-v4.md
-      line: 85
-      careful_mark: true
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
+    - form: англійська
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 69
 - position: 11
   slug: who-and-what
   title_uk: Хто це? Що це?
@@ -720,21 +957,60 @@ positions:
   skills: []
   standard_line_refs: []
   history:
-    provisional: true
     words:
     - form: хто
       tier: use_alone
-      source: plans/a1-plan-v4.md
-      line: 86
-    - form: це
-      tier: use_alone
-      source: plans/a1-plan-v4.md
-      line: 86
-      ruling: 'ruling: claude-cto 2026-12-16'
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
     - form: що
       tier: use_alone
-      source: plans/a1-plan-v4.md
-      line: 86
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+    - form: це
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: не
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+    - form: книжка
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+    - form: книга
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+    - form: зошит
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+    - form: ручка
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+    - form: стіл
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 93
+    - form: таке
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 94
+    - form: халва
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 94
+    - form: сумка
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 94
+    - form: олівець
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 94
 - position: 12
   slug: my-family
   title_uk: Моя сім'я
@@ -747,28 +1023,138 @@ positions:
   skills: []
   standard_line_refs: []
   history:
-    provisional: true
     words:
+    - form: сім'я
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: мама
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: тато
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: брат
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: сестра
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: бабуся
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: дідусь
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: батьки
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: брати
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
     - form: мій
       tier: use_with_model
-      source: plans/a1-plan-v4.md
-      line: 87
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
       ruling: 'ruling: claude-cto 2026-12-16'
     - form: моя
       tier: use_with_model
-      source: plans/a1-plan-v4.md
-      line: 87
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
       ruling: 'ruling: claude-cto 2026-12-16'
     - form: мої
       tier: use_with_model
-      source: plans/a1-plan-v4.md
-      line: 87
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
       ruling: 'ruling: claude-cto 2026-12-16'
-    - form: сім'я
+    - form: його
       tier: use_with_model
-      source: plans/a1-plan-v4.md
-      line: 87
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
       ruling: 'ruling: claude-cto 2026-12-16'
+    - form: звати
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: її
+      tier: use_with_model
+      source: plans/a1-plan-v4-section-2.md
+      line: 117
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: твій
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: твоя
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: твої
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: сестри
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: син
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: донька
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: дочка
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: чоловік
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: дружина
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: діти
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: родина
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: на
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: фотографії
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
+    - form: класно
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 118
 - position: 13
   slug: i-have
   title_uk: У мене є…
@@ -781,20 +1167,101 @@ positions:
   skills: []
   standard_line_refs: []
   history:
-    provisional: true
     words:
     - form: у
       tier: use_alone
-      source: plans/a1-plan-v4.md
-      line: 88
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
     - form: мене
       tier: use_alone
-      source: plans/a1-plan-v4.md
-      line: 88
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
     - form: є
       tier: use_alone
-      source: plans/a1-plan-v4.md
-      line: 88
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: тебе
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: вас
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: так
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: ні
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: немає
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: брати
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: чи
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: сестри
+      tier: use_alone
+      source: plans/a1-plan-v4-section-2.md
+      line: 147
+    - form: на
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: жаль
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: скажіть
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: будь
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: ласка
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+      ruling: 'ruling: claude-cto 2026-12-16'
+    - form: один
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: брат
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: одна
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: сестра
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: два
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: тільки
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
+    - form: ого
+      tier: recognise
+      source: plans/a1-plan-v4-section-2.md
+      line: 148
 - position: 14
   slug: review-meeting-people
   title_uk: Повторення 2
