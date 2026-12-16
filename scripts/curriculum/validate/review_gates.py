@@ -239,7 +239,7 @@ from scripts.practice.euphony_stem_engine import VOWELS as VOWEL_LETTERS
 
 from ..arc.loader import ArcPosition
 from . import a1_reference, codes, config, quote_bytes
-from .cross import LevelPlans
+from .cross import LevelPlans, PriorHistory
 from .mechanical import Gates, _names_letter, tokens_of
 from .pack import Pack, WordStore
 from .report import Outcome, Report
@@ -873,17 +873,20 @@ class ReviewGates(Gates):
         position = self.plan["arc_ref"]["position"]
         if position <= 1:
             return
-        missing = [p for p in range(1, position) if p not in self.level_plans.by_position]
+        missing = self.missing_prior
         if missing:
             self.skip("C6", "earlier arc positions " + ", ".join(map(str, missing)) + " have no plan file")
             return
-        earlier: dict[str, int] = {}
-        for prior in range(1, position):
-            for lesson in self.level_plans.by_position[prior][1].get("lessons") or []:
+        earlier = dict(self.prior_history.word_positions) if self.prior_history is not None else {}
+        for prior, (_, plan, _) in sorted(self.level_plans.by_position.items()):
+            if prior >= position:
+                break
+            for lesson in plan.get("lessons") or []:
                 vocabulary = ((lesson or {}).get("inventory") or {}).get("vocabulary") or {}
                 for entry in vocabulary.get("core") or []:
                     if isinstance(entry, dict) and isinstance(entry.get("evidence"), str):
-                        earlier.setdefault(entry["evidence"], prior)
+                        word_id = entry["evidence"]
+                        earlier[word_id] = min(prior, earlier.get(word_id, prior))
         recycled = {item for lesson in self.plan["lessons"] for item in lesson["inventory"]["vocabulary"]["recycled"]}
         absent = sorted(set(earlier) - recycled)
         if absent:
@@ -949,7 +952,7 @@ class ReviewGates(Gates):
         base, _base_reason = self._base_layer
         earlier, _earlier_reason = self._earlier_introduced
         available = set(base or ()) | set(earlier or ())
-        core: set[str] = set()
+        core = set(self.prior_history.word_positions) if self.prior_history is not None else set()
         grammar: set[str] = set()
         for pos, (_, prior, _path) in self.level_plans.by_position.items():
             if pos < self.plan["arc_ref"]["position"]:
@@ -1132,8 +1135,7 @@ class ReviewGates(Gates):
         through = self.taught_through
         if through is None:
             return None
-        position = self.plan["arc_ref"]["position"]
-        before = {letter.casefold() for e in self.arc or [] if e.position < position for letter in e.letters or []}
+        before = self.prior_letters
         state: dict[int, set[str]] = {}
         for lesson in self.plan["lessons"]:
             state[lesson["n"]] = set(before)
@@ -2373,6 +2375,7 @@ def check_review_gates(
     vesum_declared_unavailable: bool = False,
     repo_root: Path | None = None,
     trial_lessons: Mapping[int, Any] | None = None,
+    prior_history: PriorHistory | None = None,
 ) -> None:
     """Run gates C1–C29 on a plan that already passed the schema, with its pack and word store loaded."""
     gates = ReviewGates(
@@ -2388,6 +2391,7 @@ def check_review_gates(
         vesum_declared_unavailable=vesum_declared_unavailable,
         repo_root=repo_root,
         trial_lessons=trial_lessons or {},
+        prior_history=prior_history,
     )
     gates.check_named_before_introduction()
     gates.check_duplicate_focus()

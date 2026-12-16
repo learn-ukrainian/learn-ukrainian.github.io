@@ -22,7 +22,7 @@ from scripts.curriculum.evidence.word_records import is_formula
 from scripts.curriculum.resolver.tokenize import lookup_form
 
 from . import codes
-from .cross import LevelPlans, collect_introductions
+from .cross import LevelPlans, PriorHistory, collect_introductions
 from .pack import Pack, WordStore
 from .report import Outcome, Report
 from .scope import CYRILLIC_LETTER_CLASS
@@ -178,15 +178,17 @@ def _plan_inventory_taught(plan_doc: dict) -> tuple[set[str], set[str], set[str]
     return words, letters, grammar
 
 
-def _prior_taught(plan: dict, level_plans: LevelPlans | None) -> tuple[set[str], set[str], set[str], bool]:
+def _prior_taught(
+    plan: dict, level_plans: LevelPlans | None, history: PriorHistory | None = None,
+) -> tuple[set[str], set[str], set[str], bool]:
     """Cumulative taught records from earlier arc positions and declared prerequisites."""
     position = plan["arc_ref"]["position"]
     if level_plans is None:
         return set(), set(), set(), position > 1
     prereqs = set(plan.get("prerequisites") or [])
-    missing_prior = any(pos not in level_plans.by_position for pos in range(1, position))
-    words: set[str] = set()
-    letters: set[str] = set()
+    missing_prior = bool(history.missing if history is not None else level_plans.missing_before(position))
+    words = set(history.word_positions) if history is not None else set()
+    letters = {letter.casefold() for letter in history.letters} if history is not None else set()
     grammar: set[str] = set()
     for prior_pos, (prior_slug, prior_plan, _path) in level_plans.by_position.items():
         if prior_pos < position or prior_slug in prereqs:
@@ -313,6 +315,7 @@ def check_choice_plans(
     repo_root: Path,
     level_plans: LevelPlans | None = None,
     allow_missing_prior: bool = False,
+    prior_history: PriorHistory | None = None,
 ) -> None:
     """Check R2 taught-target compliance on all A1 activities and R3 / representability on A1 choices."""
     if plan["level"] != "a1":
@@ -331,7 +334,7 @@ def check_choice_plans(
     )
     videos_by_id = {video["id"]: video for video in evidence.get("videos") or [] if isinstance(video, dict) and video.get("id")}
     words_doc = {"words": store.choice_records} if store else None
-    cum_words, cum_letters, cum_grammar, missing_prior = _prior_taught(plan, level_plans)
+    cum_words, cum_letters, cum_grammar, missing_prior = _prior_taught(plan, level_plans, prior_history)
     waived_missing_prior = allow_missing_prior and missing_prior
     plan_words, plan_letters, plan_grammar = _plan_inventory_taught(plan)
     for lesson in plan["lessons"]:

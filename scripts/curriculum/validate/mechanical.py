@@ -49,7 +49,7 @@ from scripts.practice.euphony_stem_engine import VOWELS as VOWEL_LETTERS
 
 from ..arc.loader import ArcPosition
 from . import codes, quote_bytes
-from .cross import LevelPlans, collect_introductions
+from .cross import LevelPlans, PriorHistory, collect_introductions
 from .pack import WordRecord, WordStore
 from .report import Outcome, Report
 from .scope import CYRILLIC_LETTER_CLASS
@@ -127,6 +127,7 @@ class Gates:
     #: --not-checked-when-unavailable vesum: the run declares an environment without VESUM (the CI runner), so an
     #: undecided lookup stays a not_checked line under --strict too, and says why.
     vesum_declared_unavailable: bool = field(default=False, kw_only=True)
+    prior_history: PriorHistory | None = field(default=None, kw_only=True)
 
     # -- shared state ---------------------------------------------------------
 
@@ -140,15 +141,26 @@ class Gates:
         return index
 
     @cached_property
+    def prior_letters(self) -> set[str]:
+        position = self.plan["arc_ref"]["position"]
+        if self.prior_history is None:
+            return {
+                letter.casefold() for entry in self.arc or [] if entry.position < position for letter in entry.letters or []
+            }
+        letters = {letter.casefold() for letter in self.prior_history.letters}
+        for prior, (_, plan, _) in self.level_plans.by_position.items():
+            if prior < position:
+                letters.update(letter.casefold() for letter in collect_introductions(plan)["letters"])
+        return letters
+
+    @cached_property
     def taught_through(self) -> dict[int, set[str]] | None:
         """Letters taught through the end of each lesson, or None outside a letter stage."""
         position = self.plan["arc_ref"]["position"]
         record = next((entry for entry in self.arc or [] if entry.position == position), None)
         if record is None or record.letters is None:
             return None
-        taught = {
-            letter.casefold() for entry in self.arc or [] if entry.position < position for letter in entry.letters or []
-        }
+        taught = set(self.prior_letters)
         through: dict[int, set[str]] = {}
         for lesson in self.plan["lessons"]:
             taught |= {
@@ -170,14 +182,21 @@ class Gates:
         return frozenset(ids), ""
 
     @cached_property
+    def missing_prior(self) -> list[int]:
+        if self.prior_history is not None:
+            return self.prior_history.missing
+        return self.level_plans.missing_before(self.plan["arc_ref"]["position"])
+
+    @cached_property
     def _earlier_introduced(self) -> tuple[set[str] | None, str]:
         position = self.plan["arc_ref"]["position"]
-        missing = [p for p in range(1, position) if p not in self.level_plans.by_position]
+        missing = self.missing_prior
         if missing:
             return None, "earlier arc positions " + ", ".join(map(str, missing)) + " have no plan file"
-        ids: set[str] = set()
-        for prior in range(1, position):
-            ids |= collect_introductions(self.level_plans.by_position[prior][1])["vocabulary"]
+        ids = set(self.prior_history.word_positions) if self.prior_history is not None else set()
+        for prior, (_, plan, _) in self.level_plans.by_position.items():
+            if prior < position:
+                ids |= collect_introductions(plan)["vocabulary"]
         return ids, ""
 
     def allowed_ids(self, lesson_index: int, rule: str) -> set[str] | None:
@@ -406,6 +425,7 @@ def check_mechanical(
     words_path: Path,
     strict: bool = False,
     vesum_declared_unavailable: bool = False,
+    prior_history: PriorHistory | None = None,
 ) -> None:
     """Run gates M1, M3 and M5 on a plan that already passed the schema."""
     gates = Gates(
@@ -418,6 +438,7 @@ def check_mechanical(
         words_path,
         strict=strict,
         vesum_declared_unavailable=vesum_declared_unavailable,
+        prior_history=prior_history,
     )
     gates.check_step_letters()
     gates.check_tokens()
