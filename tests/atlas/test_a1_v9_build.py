@@ -16,7 +16,7 @@ import pytest
 import yaml
 
 from scripts.atlas.a1_v9 import __main__ as cli
-from scripts.atlas.a1_v9 import build, decisions, examples, preview, sources, words
+from scripts.atlas.a1_v9 import build, compiler, decisions, examples, paradigm, preview, sources, words
 
 _CYRILLIC_RE = re.compile(r"[А-ЯІЇЄҐа-яіїєґ]")
 _VOID_TAGS = frozenset(
@@ -7231,50 +7231,144 @@ def test_binding_takeover_preserves_valid_entry_decision_and_rejects_stale_or_un
 
 
 def test_preview_renders_singular_only_and_literary_verse_line_break_notices() -> None:
-    """Defect class: preview waiting notices omit the absent or partial «тільки одн.» condition,
-    falsely imply some senses carry «тільки одн.» when zero senses do, or mislabel a literary
-    verse line-break refusal as a dictionary quotation."""
+    """Defect class: zero-marked or partially marked singular-only nouns lose the stable
+    `noun_number_restriction_unreviewed` waiting state or its mapped preview notice, or a
+    literary passage rejected for `dictionary_verse_line_break` loses its waiting/unresolved
+    example notice state or leaks raw reason codes."""
     base_rec = next(r for r in _committed_records() if r["publication"]["status"] == "ready" and len(r["senses"]) >= 2)
+    unknown_fallback = preview.reason_text("brand_new_unmapped_reason")
 
-    def _assert_singular_only_notice(html: str) -> None:
-        banner = _parse_html(html).find(cls="wc-banner")
-        assert banner is not None
-        notice = banner.visible_text().lower()
-        assert "noun_number_restriction_unreviewed" not in notice
-        assert re.search(r"\bмножин\w*\b", notice)
-        assert "тільки одн." in notice
-        assert re.search(r"\b(?:немає|відсутн\w*)\b", notice)
-        assert re.search(r"\bне\s+(?:для\s+|до\s+)?всіх\s+значень\b", notice)
-        assert re.search(
-            r"(?:\b(?:немає|відсутн\w*)\b.*\b(?:або|чи)\b.*\bне\s+(?:для\s+|до\s+)?всіх\s+значень\b"
-            r"|\bне\s+(?:для\s+|до\s+)?всіх\s+значень\b.*\b(?:або|чи)\b.*\b(?:немає|відсутн\w*)\b)",
-            notice,
+    def _assert_mapped_reason(code: str) -> str:
+        mapped = preview.reason_text(code)
+        assert mapped != code
+        assert code not in mapped
+        assert mapped != unknown_fallback
+        assert _is_ukrainian_text(mapped)
+        return mapped
+
+    sg_notice = _assert_mapped_reason("noun_number_restriction_unreviewed")
+    lit_notice = _assert_mapped_reason("example_dictionary_verse_line_break")
+    assert sg_notice != lit_notice
+
+    def _assert_waiting_notice_state(
+        html: str,
+        *,
+        code: str,
+        expected_notice: str,
+        banner_cls: str,
+        card_id: str | None = None,
+    ) -> str:
+        doc = _parse_html(html)
+        article = (
+            doc.find(tag="article", elem_id=card_id) if card_id is not None else doc.find(tag="article", cls="wc-entry")
         )
-        assert not re.search(r"\b(?:частин[аиіу]|деяк(?:их|і)|окрем(?:их|і))\s+значен", notice)
+        assert article is not None
+        assert article.attrs.get("data-state") == "waiting"
+        assert "wc-state-waiting" in article.classes
+        banner = article.find(cls="wc-banner")
+        assert banner is not None
+        assert banner_cls in banner.classes
+        banner_text = banner.visible_text()
+        assert expected_notice in banner_text
+        assert unknown_fallback not in banner_text
+        audit = article.find(tag="details", cls="wc-audit")
+        assert audit is not None
+        assert expected_notice in audit.visible_text()
+        assert code not in article.visible_text()
+        assert code not in html
+        return banner_text
 
-    # Case 1a: zero of three senses marked singular-only (like жито).
-    zero_sg = copy.deepcopy(base_rec)
-    zero_sg["headword"] = "жито"
-    zero_sg["publication"]["status"] = "blocked"
-    zero_sg["publication"]["blockers"] = ["noun_number_restriction_unreviewed"]
-    zero_sg["senses"] = [
-        {**zero_sg["senses"][0], "sense_id": "s1", "number": 1, "singular_only": []},
-        {**zero_sg["senses"][1], "sense_id": "s2", "number": 2, "singular_only": []},
-        {**zero_sg["senses"][0], "sense_id": "s3", "number": 3, "singular_only": [], "qualifier": "тільки мн."},
+    sg_forms = [
+        {"id": 1, "form": "жито", "tags": "noun:inanim:n:v_naz"},
+        {"id": 2, "form": "жита", "tags": "noun:inanim:n:v_rod"},
     ]
-    zero_html = preview.render_card(zero_sg, finished=False, waiting_reasons=["noun_number_restriction_unreviewed"])
-    _assert_singular_only_notice(zero_html)
 
-    # Case 1b: some senses marked singular-only, others unmarked.
-    partial_sg = copy.deepcopy(zero_sg)
-    partial_sg["senses"][0]["singular_only"] = ["тільки одн."]
-    partial_html = preview.render_card(
-        partial_sg, finished=False, waiting_reasons=["noun_number_restriction_unreviewed"]
+    def _sg_table() -> dict[str, Any]:
+        return {
+            "columns": [{"key": "s", "label": "однина"}],
+            "cells": {
+                "s": [
+                    paradigm.make_cell("s:v_naz", "називний", "required", []),
+                    paradigm.make_cell("s:v_rod", "родовий", "required", []),
+                ]
+            },
+        }
+
+    # Case 1a: every sense lacks the singular-only mark (like жито).
+    zero_sg = copy.deepcopy(base_rec)
+    zero_sg["card_id"] = "wc_zhytozero001"
+    zero_sg["headword"] = "жито"
+    zero_sg["senses"] = [
+        {**zero_sg["senses"][0], "sense_id": "s1", "number": 1, "singular_only": [], "plural_only": []},
+        {**zero_sg["senses"][1], "sense_id": "s2", "number": 2, "singular_only": [], "plural_only": []},
+        {
+            **zero_sg["senses"][0],
+            "sense_id": "s3",
+            "number": 3,
+            "singular_only": [],
+            "plural_only": ["slovnyk_me_entries:3159 [116:126]"],
+            "qualifier": "тільки мн.",
+        },
+    ]
+    zero_block = {"header": {"singular_only": []}, "senses": zero_sg["senses"]}
+    zero_rule = compiler.number_restriction(zero_block)
+    assert zero_rule["card_wide"] is False
+    assert zero_rule["restrictions"] == []
+    assert zero_rule["uncovered"] == ["s1", "s2", "s3"]
+    zero_table = _sg_table()
+    zero_number, zero_restrictions = compiler.noun_number(zero_table, sg_forms, {}, zero_block)
+    assert zero_number == "plural_unverified"
+    assert zero_restrictions == []
+    zero_blockers = sorted({c for cell in zero_table["cells"]["p"] for c in paradigm.blockers(cell)})
+    assert zero_blockers == ["noun_number_restriction_unreviewed"]
+    zero_sg["restrictions"] = zero_restrictions
+    zero_sg["publication"]["status"] = "blocked"
+    zero_sg["publication"]["blockers"] = zero_blockers
+    zero_finished, zero_reasons = build.evaluate_card(zero_sg, {})
+    assert zero_finished is False
+    assert "noun_number_restriction_unreviewed" in zero_reasons
+    zero_html = preview.render_card(zero_sg)
+    zero_banner = _assert_waiting_notice_state(
+        zero_html,
+        code="noun_number_restriction_unreviewed",
+        expected_notice=sg_notice,
+        banner_cls="wc-blocked",
     )
-    _assert_singular_only_notice(partial_html)
 
-    # Case 2: literary fable passage rejected for verse line break renders «приклад» with verse detail.
+    # Case 1b: only some senses carry the singular-only mark; others remain unmarked.
+    partial_sg = copy.deepcopy(zero_sg)
+    partial_sg["card_id"] = "wc_zhytopart001"
+    partial_sg["senses"][0]["singular_only"] = ["slovnyk_me_entries:3159 [21:33]"]
+    partial_block = {"header": {"singular_only": []}, "senses": partial_sg["senses"]}
+    partial_rule = compiler.number_restriction(partial_block)
+    assert partial_rule["card_wide"] is False
+    assert [r["sense_id"] for r in partial_rule["restrictions"]] == ["s1"]
+    assert partial_rule["uncovered"] == ["s2", "s3"]
+    partial_table = _sg_table()
+    partial_number, partial_restrictions = compiler.noun_number(partial_table, sg_forms, {}, partial_block)
+    assert partial_number == "plural_unverified"
+    assert [r["sense_id"] for r in partial_restrictions] == ["s1"]
+    partial_blockers = sorted({c for cell in partial_table["cells"]["p"] for c in paradigm.blockers(cell)})
+    assert partial_blockers == ["noun_number_restriction_unreviewed"]
+    partial_sg["restrictions"] = partial_restrictions
+    partial_sg["publication"]["status"] = "blocked"
+    partial_sg["publication"]["blockers"] = partial_blockers
+    partial_finished, partial_reasons = build.evaluate_card(partial_sg, {})
+    assert partial_finished is False
+    assert "noun_number_restriction_unreviewed" in partial_reasons
+    partial_html = preview.render_card(partial_sg)
+    partial_banner = _assert_waiting_notice_state(
+        partial_html,
+        code="noun_number_restriction_unreviewed",
+        expected_notice=sg_notice,
+        banner_cls="wc-blocked",
+    )
+    assert zero_banner == partial_banner
+
+    # Case 2: literary fable passage rejected for verse line break keeps its waiting/unresolved notice state.
     lit_card = copy.deepcopy(base_rec)
+    lit_card["card_id"] = "wc_litverse0001"
+    lit_card["views"] = {"a1": {"sense_id": lit_card["senses"][0]["sense_id"]}}
     lit_card["examples"] = [
         {
             "text": "В торбині у казки літо, Зима в тій торбині та осінь,",
@@ -7284,13 +7378,46 @@ def test_preview_renders_singular_only_and_literary_verse_line_break_notices() -
         }
     ]
     lit_card["publication"]["notices"] = ["example_dictionary_verse_line_break"]
+    lit_finished, lit_reasons = build.evaluate_card(lit_card, {"sense_approved": True})
+    assert lit_finished is False
+    assert lit_reasons == ["example_dictionary_verse_line_break"]
     lit_html = preview.render_card(
         lit_card,
-        finished=False,
-        waiting_reasons=["example_dictionary_verse_line_break"],
+        finished=lit_finished,
+        waiting_reasons=lit_reasons,
+    )
+    _assert_waiting_notice_state(
+        lit_html,
+        code="example_dictionary_verse_line_break",
+        expected_notice=lit_notice,
+        banner_cls="wc-held",
     )
     lit_doc = _parse_html(lit_html)
-    lit_text = lit_doc.visible_text()
-    assert "приклад містить перенесення віршового рядка" in lit_text
-    assert "Приклад містить перенесення віршового рядка." in lit_text
-    assert "словникова цитата" not in lit_text
+    assert "dictionary_verse_line_break" not in lit_html
+    unresolved = lit_doc.find(tag="p", cls="wc-unresolved")
+    assert unresolved is not None
+    assert lit_notice.casefold() in unresolved.visible_text().casefold()
+
+    # Actual page entry point shows the waiting notice state for all three fixtures.
+    page_html = preview.render_page([zero_sg, partial_sg, lit_card], {})
+    _assert_waiting_notice_state(
+        page_html,
+        code="noun_number_restriction_unreviewed",
+        expected_notice=sg_notice,
+        banner_cls="wc-blocked",
+        card_id=zero_sg["card_id"],
+    )
+    _assert_waiting_notice_state(
+        page_html,
+        code="noun_number_restriction_unreviewed",
+        expected_notice=sg_notice,
+        banner_cls="wc-blocked",
+        card_id=partial_sg["card_id"],
+    )
+    _assert_waiting_notice_state(
+        page_html,
+        code="example_dictionary_verse_line_break",
+        expected_notice=lit_notice,
+        banner_cls="wc-held",
+        card_id=lit_card["card_id"],
+    )
