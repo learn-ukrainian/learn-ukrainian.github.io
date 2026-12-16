@@ -64,6 +64,32 @@ def test_search_result_requires_exact_stress_insensitive_membership():
     assert ulif_parse.ulif_search_result_matches(html, "привіточок") is False
 
 
+@pytest.mark.parametrize(
+    ("html", "expected_status", "expected_headword"),
+    [
+        pytest.param("privit-paradigm.html", "ok", "приві́т", id="matching-article"),
+        pytest.param("hovoryty-paradigm.html", "parse_error", "", id="sample-page-after-exact-search-hit"),
+    ],
+)
+def test_targeted_cache_rejects_another_headword_even_after_an_exact_register_hit(
+    html, expected_status, expected_headword
+):
+    article = BeautifulSoup(_fixture(html), "html.parser").find(id="ContentPlaceHolder1_article")
+    response = f'<div id="ContentPlaceHolder1_dgv"><a>приві́т</a></div>{article}'
+    envelope = {
+        "lemma": "привіт",
+        "status": "ok",
+        "responses": [
+            {"stage": "paradigm", "html": response},
+            {"stage": "synonyms", "html": _fixture("privit-synonyms.html")},
+        ],
+    }
+    artifact = ulif_parse.parse_dictua_envelope(envelope)
+    assert artifact["status"] == expected_status
+    assert artifact["canonical_headword"] == expected_headword
+    assert bool(artifact["sections"]) == (expected_status == "ok")
+
+
 def test_synonym_groups_preserve_order_registers_and_citations():
     groups = ulif_parse.parse_ulif_relation_groups(
         _fixture("privit-synonyms.html"), "synonyms"
@@ -435,6 +461,39 @@ def test_cached_entry_reader_keeps_empty_single_homonym_and_ambiguous_states(tmp
     assert [entry["homonym_index"] for entry in sources_db.get_ulif_dictua_entries(
         "term", db_path=db_path
     )] == [1, 2]
+
+
+@pytest.mark.parametrize(
+    ("stored_status", "checked", "answer"),
+    [
+        pytest.param("not_found", 0, "not_found", id="absent-from-register"),
+        pytest.param("site_has_no_table", 1, "site_has_no_table", id="confirmed-empty-article"),
+        pytest.param("parse_error", 0, "not_read", id="unchecked-archive-page"),
+    ],
+)
+def test_local_lookup_distinguishes_absence_empty_article_and_unread_page(tmp_path, stored_status, checked, answer):
+    db_path = tmp_path / "dispositions.db"
+    sources_db.store_ulif_dictua_entry(
+        word="хто",
+        canonical_headword="",
+        sections={},
+        raw_responses={},
+        retrieved_at="captured",
+        parser_version="captured",
+        status=stored_status,
+        homonym_checked=checked,
+        db_path=db_path,
+    )
+    with closing(sqlite3.connect(db_path)) as conn:
+        conn.execute(
+            "INSERT INTO ulif_forms_build (id, state, parser_version, source_fingerprint) VALUES (1, 'complete', ?, ?)",
+            (sources_db.ULIF_FORMS_PARSER_VERSION, "fixture"),
+        )
+        conn.commit()
+    result = sources_db.query_ulif_local("хто", ["paradigm"], db_path=db_path)
+    assert result["status"] == answer
+    assert result["sections"] == {}
+    assert result.get("authoritative", False) is (answer == "not_found")
 
 
 def test_cached_materializer_preserves_non_dict_payload_view(tmp_path):

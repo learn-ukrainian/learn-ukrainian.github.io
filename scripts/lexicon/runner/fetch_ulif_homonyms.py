@@ -1780,18 +1780,28 @@ def _parse_cached_entry(
     register_position: str,
     stressed_headword: str | None = None,
 ) -> dict[str, Any]:
-    """Recover missing identity from the paradigm tab when entry opens on a relation tab."""
+    """Recover relation-first entries and check that the article belongs to the query."""
     parsed = parse_ulif_entry(entry_html, homonym_index=homonym_index, register_position=register_position)
-    if not parsed["canonical_headword"] and "paradigm" in raw_tabs:
+    used_paradigm_tab = not parsed["canonical_headword"] and "paradigm" in raw_tabs
+    if used_paradigm_tab:
         parsed = parse_ulif_entry(
             raw_tabs["paradigm"], homonym_index=homonym_index, register_position=register_position
         )
-        if parsed["canonical_headword"] and (
-            parsed["normalized_spelling"] != normalize_ulif_spelling(spelling)
-            or (stressed_headword is not None and parsed["canonical_headword"] != stressed_headword)
-        ):
-            raise ValueError(f"cached identity mismatch for {spelling} at {register_position}")
+    headword = parsed["canonical_headword"]
+    if headword and (
+        parsed["normalized_spelling"] != normalize_ulif_spelling(spelling)
+        or (used_paradigm_tab and stressed_headword is not None and headword != stressed_headword)
+    ):
+        raise ValueError(f"cached identity mismatch for {spelling} at {register_position}")
     return parsed
+
+
+def _parsed_entry_status(parsed: Mapping[str, Any]) -> str:
+    if parsed["canonical_headword"]:
+        return "ok"
+    if parsed.get("has_article") and parsed.get("is_empty_visible_article"):
+        return "site_has_no_table"
+    return "parse_error"
 
 
 def _repair_group_identity(cache: sqlite3.Connection, spelling: str, parsed_rows: list[dict[str, Any]]) -> int:
@@ -1819,7 +1829,7 @@ def _repair_group_identity(cache: sqlite3.Connection, spelling: str, parsed_rows
                 sense_gloss=str(parsed["sense_gloss"]),
                 content_sha256=str(parsed["content_sha256"]),
                 parser_version=ULIF_PARSER_VERSION,
-                status="ok" if parsed["canonical_headword"] else "parse_error",
+                status=_parsed_entry_status(parsed),
             )
             cache.execute(
                 """
@@ -1884,18 +1894,23 @@ def _repair_mismatch_identity(ledger: SpellingLedger, cache: sqlite3.Connection,
 def parse_stored(ledger: SpellingLedger, cache: sqlite3.Connection, *, empty_headwords_only: bool = False) -> int:
     """Parse one-mode stored bodies offline; reject mixed run/walk ledgers.
 
-    Only acquisition decides which groups are ``stored`` (eligible). Parse never
-    changes a group's state, so a discarded parse replays the same groups.
+    Replay stored groups and completed walk groups flagged for printed numbering.
+    Parse never changes acquisition state.
     """
     from scripts.wiki.sources_db import store_ulif_dictua_entry
 
     raw_cache = ulif_raw_cache.cache_path(_db_path(cache))
     mode = _ledger_data_mode(ledger)
+    walk_mode = mode == "walk"
     differing = 0
     mismatch_entries = 0
     spellings = [
         str(row["spelling"])
-        for row in ledger.conn.execute("SELECT spelling FROM spellings WHERE state = 'stored' ORDER BY spelling")
+        for row in ledger.conn.execute(
+            "SELECT spelling FROM spellings WHERE state = 'stored' OR "
+            "(? AND state = 'error' AND error LIKE 'printed_number_mismatch%') ORDER BY spelling",
+            (walk_mode and not empty_headwords_only,),
+        )
     ]
     if empty_headwords_only:
         affected = {
@@ -1927,7 +1942,6 @@ def parse_stored(ledger: SpellingLedger, cache: sqlite3.Connection, *, empty_hea
         spellings = [spelling for spelling in spellings if spelling in affected]
     total_spellings = len(spellings)
     # Walk ledgers bind each entry to a completed register row.
-    walk_mode = mode == "walk"
     entries_written = mismatch_entries
     skipped_positions = 0
     mismatch_errors = 0
@@ -1974,7 +1988,7 @@ def parse_stored(ledger: SpellingLedger, cache: sqlite3.Connection, *, empty_hea
                 if empty_headwords_only:
                     continue
                 if kind == "paradigm":
-                    paradigm = parse_ulif_paradigm(tab_html)
+                    paradigm = parse_ulif_paradigm(tab_html, expected_spelling=spelling)
                     if paradigm is not None:
                         sections["paradigm"] = paradigm
                 elif kind in {"synonyms", "antonyms", "phraseology"}:
@@ -2098,7 +2112,7 @@ def _write_group(
     existing = list(
         cache.execute(
             """
-            SELECT homonym_index, content_sha256, canonical_headword
+            SELECT homonym_index, content_sha256, canonical_headword, status, homonym_checked
             FROM ulif_dictua_entries
             WHERE normalized_query = ?
             ORDER BY homonym_index
@@ -2106,28 +2120,27 @@ def _write_group(
             (normalized,),
         )
     )
-    differing = 0
-    if existing:
-        same_count = len(existing) == len(parsed_rows)
-        same_hashes = same_count and all(
-            str(ex[1] or "") == str(pr["content_sha256"])
-            and str(ex[1] or "") != ""
-            and bool(str(ex[2] or "").strip())
-            and bool(pr["canonical_headword"])
-            for ex, pr in zip(existing, parsed_rows, strict=True)
-        )
-        if same_hashes:
+    by_index = {int(row[0]): row for row in existing}
+    unchanged: set[int] = set()
+    for parsed in parsed_rows:
+        index = int(parsed["homonym_index"])
+        old = by_index.get(index)
+        if (
+            old is not None
+            and old[1]
+            and old[1] == parsed["content_sha256"]
+            and old[3] == _parsed_entry_status(parsed)
+            and bool(old[2].strip()) == bool(parsed["canonical_headword"])
+        ):
+            unchanged.add(index)
+    if len(unchanged) == len(existing) == len(parsed_rows):
+        if any(row[4] != 1 for row in existing):
             cache.execute(
-                """
-                UPDATE ulif_dictua_entries
-                SET homonym_checked = 1
-                WHERE normalized_query = ?
-                """,
+                "UPDATE ulif_dictua_entries SET homonym_checked = 1 WHERE normalized_query = ?",
                 (normalized,),
             )
             cache.commit()
-            return 0
-        differing = 1
+        return 0
     keep = {int(row["homonym_index"]) for row in parsed_rows}
     stale_ids = [
         int(row[0])
@@ -2143,6 +2156,15 @@ def _write_group(
             cache.execute(f"DELETE FROM ulif_dictua_sections WHERE entry_id IN ({marks})", stale_ids)
             cache.execute(f"DELETE FROM ulif_dictua_entries WHERE id IN ({marks})", stale_ids)
         for parsed, sections, raw in zip(parsed_rows, section_sets, raw_sets, strict=True):
+            index = int(parsed["homonym_index"])
+            if index in unchanged:
+                if by_index[index][4] != 1:
+                    cache.execute(
+                        "UPDATE ulif_dictua_entries SET homonym_checked = 1 "
+                        "WHERE normalized_query = ? AND homonym_index = ?",
+                        (normalized, index),
+                    )
+                continue
             store(
                 word=normalized,
                 canonical_headword=str(parsed["canonical_headword"]),
@@ -2150,8 +2172,8 @@ def _write_group(
                 raw_responses=raw,
                 retrieved_at=_now_iso(),
                 parser_version=ULIF_PARSER_VERSION,
-                status="ok" if parsed["canonical_headword"] else "parse_error",
-                homonym_index=int(parsed["homonym_index"]),
+                status=_parsed_entry_status(parsed),
+                homonym_index=index,
                 grammatical_label=str(parsed["grammatical_label"]),
                 sense_gloss=str(parsed["sense_gloss"]),
                 register_position=str(parsed["register_position"]),
@@ -2164,7 +2186,7 @@ def _write_group(
     except Exception:
         cache.rollback()
         raise
-    return differing
+    return int(bool(existing))
 
 
 def _db_path(conn: sqlite3.Connection) -> str:

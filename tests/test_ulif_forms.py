@@ -84,14 +84,17 @@ def test_ulif_forms_build_idempotent_and_verifies(tmp_path):
     assert ver2["verified"] is True
 
 
-def test_stored_headword_empty_derives_identity_from_raw(tmp_path):
-    """Hazard 1: 12,899 checked entries have canonical_headword=''.
-
-    The builder must derive the lemma row from the raw page and record
-    stored-vs-raw mismatches.
-    """
+@pytest.mark.parametrize(
+    ("fixture", "expected_state"),
+    [
+        pytest.param("zamok-entry-1.html", "complete", id="matching-raw-headword"),
+        pytest.param("privit-paradigm.html", "failed", id="wrong-raw-headword"),
+    ],
+)
+def test_stored_headword_empty_derives_identity_only_from_a_matching_raw_article(tmp_path, fixture, expected_state):
+    """Derive the lemma row from the requested article, never from a sample page."""
     db_path = tmp_path / "sources.db"
-    par_html = _read_fixture("zamok-entry-1.html")
+    par_html = _read_fixture(fixture)
 
     sources_db.store_ulif_dictua_entry(
         word="замок",
@@ -109,7 +112,11 @@ def test_stored_headword_empty_derives_identity_from_raw(tmp_path):
 
     report_path = tmp_path / "report.json"
     rep = ulif_forms.build_ulif_forms(db_path=db_path, report_path=report_path)
-    assert rep["state"] == "complete"
+    assert rep["state"] == expected_state
+    if expected_state == "failed":
+        assert rep["total_forms"] == 0
+        assert rep["failures_by_reason"] == {"extraction_defect: article_headword_mismatch": 1}
+        return
     assert rep["mismatches_count"] == 1
     assert rep["mismatches_sample"][0]["stored_headword"] == ""
     assert rep["mismatches_sample"][0]["parsed_headword"] == "За́мок"

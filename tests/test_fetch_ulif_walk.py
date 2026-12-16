@@ -273,6 +273,17 @@ class MockULIFServer:
                 # замо́к (homonym 2)
                 return HttpResult(200, self._fix_html(_html("zamok-entry-2.html")), {})
 
+        # Tabs for Page 3 use their own entry viewstates.
+        if vs == "VS-entry-dobryi" and "ctl00$ContentPlaceHolder1$par.x" in data:
+            return HttpResult(200, self._fix_html(_html("dobryi-paradigm.html"), self.page3_size), {})
+        if vs == "VS-entry-privit" and "ctl00$ContentPlaceHolder1$par.x" in data:
+            return HttpResult(200, self._fix_html(_html("privit-paradigm.html"), self.page3_size), {})
+
+        if data.get("ctl00$ContentPlaceHolder1$tsearch") == "дуже" and (
+            "ctl00$ContentPlaceHolder1$par.x" in data or "ctl00$ContentPlaceHolder1$syn.x" in data
+        ):
+            return HttpResult(200, self._fix_html(_html("duzhe.html")), {})
+
         # Tab selections for Page 1 entries
         if "ctl00$ContentPlaceHolder1$par.x" in data:
             if "zamok" in vs or "1" in vs:
@@ -324,12 +335,6 @@ class MockULIFServer:
                     register_size=self.page3_size,
                 )
                 return HttpResult(200, privit_html, {})
-
-        # Tabs for Page 3
-        if vs == "VS-entry-dobryi" and "ctl00$ContentPlaceHolder1$par.x" in data:
-            return HttpResult(200, self._fix_html(_html("dobryi-paradigm.html"), self.page3_size), {})
-        if vs == "VS-entry-privit" and "ctl00$ContentPlaceHolder1$par.x" in data:
-            return HttpResult(200, self._fix_html(_html("privit-paradigm.html"), self.page3_size), {})
 
         return HttpResult(200, "<html></html>", {})
 

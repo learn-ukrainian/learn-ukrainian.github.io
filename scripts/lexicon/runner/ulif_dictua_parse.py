@@ -164,9 +164,15 @@ def correct_cached_ulif_relation_terms(payload: dict[str, Any], kind: str) -> No
                 term["text"] = text
 
 
-def parse_ulif_paradigm(html: str) -> dict[str, object] | None:
+def parse_ulif_paradigm(html: str, *, expected_spelling: str | None = None) -> dict[str, object] | None:
     """Parse a noun/adjective or verb paradigm table from a DictUA response."""
     soup = BeautifulSoup(html, "html.parser")
+    if expected_spelling is not None:
+        word_node = soup.select_one("#ContentPlaceHolder1_article .word_style")
+        if word_node is not None:
+            headword, _ = _split_printed_homonym(_direct_text(word_node))
+            if headword and normalize_ulif_spelling(headword) != normalize_ulif_spelling(expected_spelling):
+                raise ValueError(f"cached identity mismatch for {expected_spelling} in paradigm tab")
     for table in soup.find_all("table"):
         rows: list[list[str]] = []
         for tr in table.find_all("tr", recursive=False):
@@ -260,10 +266,11 @@ def ulif_headword(html: str, requested_word: str) -> str:
     soup = BeautifulSoup(html, "html.parser")
     article = soup.find(id="ContentPlaceHolder1_article")
     if article is not None:
-        article_text = _ulif_text(article)
-        match = re.match(r"^(.+?)\s+[–—-]\s+", article_text)
-        if match:
-            return match.group(1).strip()
+        word_node = article.select_one(".word_style")
+        if word_node is not None:
+            headword, _ = _split_printed_homonym(_direct_text(word_node))
+            if headword:
+                return headword
     input_control = soup.find("input", attrs={"name": "ctl00$ContentPlaceHolder1$tsearch"})
     return str(input_control.get("value", requested_word)).strip() if input_control else requested_word
 
@@ -315,6 +322,7 @@ def parse_dictua_envelope(
     sections: dict[str, Any] = {}
     canonical_headword = lemma
     status = source_status
+    article_mismatch = False
 
     paradigm_html = by_stage.get("paradigm") or by_stage.get("search")
     if paradigm_html:
@@ -325,9 +333,14 @@ def parse_dictua_envelope(
             status = "parse_error"
         elif match is True or source_status == "ok":
             canonical_headword = ulif_headword(paradigm_html, lemma or "")
-            paradigm = parse_ulif_paradigm(paradigm_html)
-            if paradigm is not None:
-                sections["paradigm"] = paradigm if include_raw_html else strip_raw_html(paradigm)
+            article_mismatch = normalize_ulif_spelling(canonical_headword) != normalize_ulif_spelling(lemma)
+            if article_mismatch:
+                status = "parse_error"
+                canonical_headword = ""
+            else:
+                paradigm = parse_ulif_paradigm(paradigm_html)
+                if paradigm is not None:
+                    sections["paradigm"] = paradigm if include_raw_html else strip_raw_html(paradigm)
 
     for stage, section_name in _STAGE_SECTION.items():
         if section_name == "paradigm":
@@ -339,7 +352,7 @@ def parse_dictua_envelope(
         if groups:
             sections[section_name] = groups if include_raw_html else strip_raw_html(groups)
 
-    if status == "not_found":
+    if status == "not_found" or article_mismatch:
         sections = {}
 
     # A successful fetch can legitimately have no paradigm when at least one
@@ -851,6 +864,7 @@ def _article_identity(html: str) -> dict[str, Any]:
             "sense_gloss": "",
             "invariable_phrase": False,
             "paradigm_table": None,
+            "has_article": False,
             "content_sha256": hashlib.sha256(html.encode("utf-8")).hexdigest(),
             "printed_homonym_number": None,
             "is_empty_visible_article": is_empty_visible,
@@ -875,6 +889,7 @@ def _article_identity(html: str) -> dict[str, Any]:
         "sense_gloss": " ".join(notes).strip(),
         "invariable_phrase": _INVARIABLE_PHRASE in article_text,
         "paradigm_table": _find_paradigm_table(article),
+        "has_article": True,
         "content_sha256": hashlib.sha256(str(article).encode("utf-8")).hexdigest(),
         "printed_homonym_number": printed,
         "is_empty_visible_article": is_empty_visible,
@@ -1073,6 +1088,7 @@ def parse_ulif_entry(
         "register_position": register_position,
         "printed_homonym_number": identity.get("printed_homonym_number"),
         "is_invariable": invariable,
+        "has_article": identity["has_article"],
         "is_empty_visible_article": identity.get("is_empty_visible_article", False),
         "parser_version": ULIF_FORMS_PARSER_VERSION,
         "forms": forms,
