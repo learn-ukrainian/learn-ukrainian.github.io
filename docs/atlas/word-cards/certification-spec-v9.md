@@ -1,9 +1,11 @@
 # A1 word cards, design v9: compiler and certification
 
 The approved design is [`design-v9.md`](design-v9.md). It is committed byte for byte with SHA-256
-`caa6662b662492211839d772196a1c71e8fe82c2d060d4f00348beaed792353f`. Designated approval came on
-2026-12-04 from `gpt-6.2-sol` and `claude-opus-5-5`, with two non-blocking defects. This page
-records how `scripts/atlas/a1_v9/` implements the design, and how it fixes those two defects.
+`5fcb480cbf025c29bf7862c493c91f5ce45e7de9a2b8fb388b5a0b50c79ad087`. Designated approval came on
+2026-12-04 from `gpt-6.2-sol` and `claude-opus-5-5`, with two non-blocking defects; section §6.A
+was replaced on 2026-12-16 with designated council approval from `gpt-6.3-astra` and
+`gemini-4-neon-high` (both approve with changes). This page records how `scripts/atlas/a1_v9/`
+implements the design, and how it fixes those two defects.
 
 ## Commands
 
@@ -92,49 +94,67 @@ numbering is the mirror's, and it makes no claim of official headword completene
 | стіл (W-225) | СТІЛ¹ «меблі» (A1, ULIF 179748), СТІЛ² «престол» (226339); mirror 134865 | both ready. On both cards the variants стола (accusative) and столові (locative) are unconfirmed by ULIF and left off; on стіл² so is the locative столу. The genitive сто́лу on стіл² comes from the mirror head (ULIF 226339 omits it) |
 | кава (W-151) | ВТС 4779 I (A1, ULIF 91699 «напій»), II «діал. Галка» (ULIF 91700), III (no ULIF entry) | I blocked: ULIF prints no plural. II is held: ULIF 91700 is «істота», but the only clean VESUM entry 157965 is inanimate. III is held: `held:homonym_ulif_entry_missing` |
 
-## Example admission (design §6.A)
+## Example admission (design §6.A, amended 2026-12-16)
 
 This build records no example picks: #13746 withdrew every textbook example, so `example-admissions.json`
 is empty and every card shows a pending-example notice. Re-admission under the rules below is #13747.
 
-`scripts/atlas/a1_v9/examples.py` decides admission in code; only the choice of sentence and sense is
-editorial. A recorded pick in `example-admissions.json` is admitted when all of these hold on every compile:
+`scripts/atlas/a1_v9/examples.py` decides admission in code; semantic judgement and selection stay with
+the picker and independent reviewer. A recorded pick in `example-admissions.json` is admitted when all of
+these hold on every compile:
 
-1. The passage is a whole chunk of a school textbook (grades 1–11) or of the ULP lesson notes, seasons 1–3.
-   The chunk digest and chunk ID still match the store, and the sentence is the exact substring at the
-   recorded offsets.
-2. The whole chunk is classified, and any exercise mark excludes it (`example_in_excluded_scope:<kinds>`):
-   `error_correction` (Ukrainian or English instructions to fix mistakes, an owner order), `task` (a line
-   or sentence opening with an imperative, also after a dash, quote or icon; English task verbs),
-   `exercise_gap`, `numbered_item` and `rule_or_heading`. Exercise boundaries are never guessed.
-   The span scopes of the v5 passage-admission rules (carried forward by design §6.A.1) also apply. A
-   sentence that intersects any of them is refused:
-   - `heading`: a line whose letters are all capitals.
-   - `rule_table`: a line with a table separator.
-   - `task`: from a line opening with an exercise number, «Завдання», «Вправа» or a bullet to the chunk end.
-     The two words match in any case and with a stress mark («ЗАВДАННЯ», «Впра́ва»).
-   - `pupil_prompt`: a sentence outside character speech that addresses the pupil (ти, ви, твій, ваш, or a
-     second-person or imperative verb), with everything after it up to the next paragraph break, or to the
-     chunk end when no break is proven.
+1. **Whole page out for defective text (`textbooks`).** A textbook page (grades 1–11; ULP seasons 1–3) is
+   excluded as a whole (`example_in_excluded_scope:<kinds>`) if it contains any mark of error correction
+   or defective text, whatever the heading:
+   - `error_correction`: error correction or criticism of wrong, calque or surzhyk usage;
+   - `punctuation_or_boundary_restoration`: restoring removed punctuation or sentence boundaries;
+   - `form_choice_or_gap_drill`: drills on wrong/uninflected forms, slash choices or fill-in-the-blank gaps;
+   - `bracket_substitution`: substitution in brackets;
+   - `jumbled_words`: jumbled words or scattered proverbs.
 
-   Character speech opens at a dialogue dash after a line start or sentence end, before a capital. It closes
-   at a narrator dash after punctuation, a paragraph break or a sentence-final line break.
-3. The sentence has sentence boundaries on both sides (no wrapped fragment and no mention inside a
-   sentence). It is at most 10 words, has no Latin script or gaps, and uses a form of the lexeme. Every
-   other word is a VESUM form of a PULS A1/A2 lemma or a function word. A question with a second-person
-   verb outside a dialogue line is a `pupil_prompt`.
-4. The card is ready with no hold, and the pick names one of its senses.
-5. An `APPROVE` from a Ukrainian review seat of another family (`gpt-6.2-sol`, `gemini-4-neon-high`,
-   `claude-opus-5-5`) binds `value_sha256`. That is the digest of the card, the text, the passage, the sense
-   ID and definition, and the meaning-to-forms link: the card's VESUM entries, ULIF binding and dictionary
-   partition (design §6.A.3). The approval also records the reviewer's task ID and the exact head they read.
-   Any change reopens it (`admission_review_reopened`). A recorded rejection keeps the pick in the audit
+   `textbooks:54195` (ULP lesson 184, «Виправте помилки в реченнях») and `textbooks:72422` stay as
+   regression fixtures.
+2. **Sentence by sentence on all other textbook pages.** The chunk digest and chunk ID still match the
+   store, and the sentence is verbatim at the recorded offsets with complete sentence boundaries, 3 to 10
+   words, no gaps, brackets, slash choices, Latin letters or scanning noise, using a form of the lexeme
+   with clean VESUM forms at the card's level (A1: target form plus PULS A1/A2 words, function words and
+   pronouns). A sentence intersecting any of these inside-page scopes is refused:
+   - `heading`: an all-caps line, a section/lesson/vocabulary header line, or a lesson title immediately
+     following a bare section/lesson header (`Lesson 4.`, `Урок 4.`);
+   - `rule_table`: a line with a table/column separator (`|`, tab, wide multi-column gap) or a
+     `Правило` / `Запам'ятай` / `Зауважте` rule block;
+   - `answer_key`: an answer key (`Відповіді`, `Ключ`, `Answer key`) or worked answer (`Зразок`);
+   - `task`: a `Завдання` / `Вправа` or English task instruction line (the instruction line only);
+   - `pupil_prompt`: a sentence outside character dialogue that addresses the pupil (`ти`, `ви`, `твій`,
+     `ваш`, second-person or imperative verb) or asks a question (`?`).
+
+   Character speech opens at a dialogue dash after a line start or sentence end, before a capital, and
+   closes at a narrator dash after punctuation, a paragraph break or a sentence-final line break.
+3. **Dictionary and modern literature.** Verbatim literal-sense quotations are also admitted from
+   `sum20_articles` (unquarantined), `sum20_mirror_articles` (labelled as mirror) and `slovnyk_me_entries`
+   (`dictionary_slug='vts'`, `use_role='reference'`, `sovietization_risk=0`), only when printed with a
+   named Ukrainian-language author (work title recorded when printed, not required). Excluded: text after
+   `//` or `||` in the sense, idioms after `◇`, `Образно.`, `У порівн.`, ellipses `..`, editorial `[...]`,
+   verse line breaks, archaic, dialectal or Sovietized wording, Latin lookalikes, СУМ-11, Russian-language
+   authors, translations from Russian (`пер. з тв. ...`), and anonymous sources (`з газ.`, `з навч. літ.`,
+   `з наук. літ.`, `із журн.`, `з усн. мови`, `прислів'я`). Modern literary passages from `literary_texts`
+   are admitted when `language_period='modern'`, `genre IN ('prose', 'fable')`, author and work are named,
+   and spelling is modern standard Ukrainian.
+4. **Level.** The first example must be readable at the card's level. A harder dictionary or literary
+   quotation with modern standard spelling may appear only as a second example beside a readable first one,
+   labelled as `literature`.
+5. **Independent review in full context.** The card is ready with no hold, and the pick names one of its
+   senses. An `APPROVE` from a Ukrainian review seat of another family (`gpt-6.2-sol`,
+   `gemini-4-neon-high`, `claude-opus-5-5`) binds `value_sha256` (card, text, passage locator and digest,
+   sense ID and definition, and meaning-to-forms link) and records the reviewer's task ID plus either the
+   reviewed Git head (`pinned_head`) or the SHA-256 of the answer file it was read from (`review_sha256`).
+   Any rewrite reopens it (`admission_review_reopened`). A recorded rejection keeps the pick in the audit
    as `admission_review_rejected`, with the reviewer's finding.
 
 The certifier re-checks every admitted example against the store and recomputes its approval digest. The
-exclusion marks are case-insensitive, because textbooks also print them in capitals («НЕПРАВИЛЬНИМ є
-твердження»). It refuses any example whose chunk matches the error-correction marks, and it requires `textbooks:54195` (ULP lesson 184, «Виправте помилки в
-реченнях») and `textbooks:72422` to stay excluded.
+exclusion marks are case-insensitive and stress-mark-insensitive, and rejoin Cyrillic line-break hyphens.
+It refuses any textbook example whose page matches a Rule 1 mark, and requires `textbooks:54195` and
+`textbooks:72422` to stay excluded.
 
 ## The blocked cards of #13721
 
@@ -163,6 +183,6 @@ exclusion marks are case-insensitive, because textbooks also print them in capit
 - Comparison strips are omitted (`comparison_forms_not_linked`). VESUM and ULIF do not link `:compb`
   lemmas to their comparative entries, and the design treats suppletive degrees as reviewed.
 - `views.a1.sense_id` stays `null` until a reviewed sense choice exists.
-- Dictionary illustrations are not admitted as passages; they stay candidates in the audit details.
-- Strict whole-chunk exclusion leaves many words without an admissible sentence in the textbook corpus;
-  those cards show no example (`example_unavailable`).
+- Unreviewed dictionary illustrations remain `pending_admission` candidates in the audit details until an
+  independent review records an admission in `example-admissions.json`.
+- Cards with no admitted example show `example_unavailable`.

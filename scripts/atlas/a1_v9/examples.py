@@ -1,24 +1,35 @@
-"""Design v9 §6.A example admission: whole-passage classification, recorded pick, independent review.
+"""Design v9 §6.A example admission (2026-12-16 council-approved rule).
 
-An example reaches the learner card only when all of these hold:
+An example reaches a learner card only when all of these hold:
 
-1. Its passage is a whole chunk of a school textbook (grades 1–11) or of the beginner ULP lesson
-   notes (seasons 1–3).
-2. The whole chunk is classified, not just the sentence. A chunk with any exercise mark is out of
-   scope as a whole: an error-correction instruction (the chunk contains deliberate mistakes), a task
-   line opening with an imperative (also after a dash, quote or icon), an answer gap, a numbered
-   item, a rule or a model pattern. Uncertain exercise boundaries therefore fail closed (design
-   §6.A.1).
-3. The sentence is the exact source substring at the recorded offsets, and the chunk digest still
-   matches the store.
-4. The sentence is A1-readable: it uses a form of the lexeme, and every other word is a VESUM form of a
-   PULS A1/A2 lemma or a function word. A question put to the pupil (a second-person verb outside a
-   dialogue line) is a prompt, not an example.
-5. A recorded pick names the card sense it illustrates, and an independent review from another model
-   family approved exactly that value (design §6.A.3). The review binds the digest of the example
-   text, its passage locator, the card and the sense definition; any change reopens it.
+1. Whole page out for defective text: a textbook page (grades 1–11; ULP seasons 1–3) is excluded as
+   a whole if it contains any mark of error correction or defective text — error correction,
+   criticism of wrong or surzhyk usage, restoring removed punctuation or sentence boundaries, drills
+   on wrong forms, choices or gaps, substitution in brackets, or jumbled words — whatever the
+   heading. `textbooks:54195` and `textbooks:72422` stay as regression fixtures.
+2. Sentence by sentence on all other textbook pages: verbatim substring at the recorded place
+   (`chunk_id`, `chunk_sha256`, `span`), complete sentence boundaries, 3 to 10 words, no gaps,
+   brackets, slash choices, Latin letters or scanning noise; not a heading, rule table, answer key /
+   worked answer, or instruction or question to the pupil outside character dialogue; clean VESUM
+   forms at the card's level (A1: target form plus PULS A1/A2 words, function words and pronouns).
+3. Dictionary and modern literature: verbatim literal-sense quotation from `sum20_articles`
+   (unquarantined), `sum20_mirror_articles` (labelled as mirror) or `slovnyk_me_entries`
+   (`vts`, `reference`, `sovietization_risk = 0`), printed with a named Ukrainian-language author
+   (work title recorded when printed, not required), excluding text after `//` or `||`, idioms after
+   `◇`, `Образно.`, `У порівн.`, ellipses `..`, editorial `[...]`, verse line breaks, archaic,
+   dialectal or Sovietized wording, Latin lookalikes, СУМ-11, Russian-language authors, translations
+   from Russian (`пер. з тв. ...`) and anonymous sources (`з газ.`, `з навч. літ.`, `з наук. літ.`,
+   `із журн.`, `з усн. мови`, `прислів'я`). After that, `literary_texts` with
+   `language_period = 'modern'`, `genre IN ('prose', 'fable')`, a named Ukrainian author and work,
+   and modern standard spelling.
+4. Level: the first example must be readable at the card's level. A harder dictionary or literary
+   quotation may appear only as a second example beside a readable first one, labelled as
+   literature.
+5. Independent review: approved by a Ukrainian review seat outside the picker's model family,
+   binding `value_sha256` and either a Git head (`pinned_head`) or the answer file digest
+   (`review_sha256`). Any rewrite reopens it.
 
-Choosing the example is editorial (a model may pick it); admission is this code.
+Code decides only what it can prove; semantic judgement stays with the independent reviewer.
 """
 
 from __future__ import annotations
@@ -26,87 +37,175 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from . import dictionary as dic
-from .paradigm import is_clean, tag_parts
+from .paradigm import NONSTD, is_clean, tag_parts
 from .sources import digest, text_sha256
 
 ADMISSIONS = "registry/atlas/a1-v9/example-admissions.json"
 ADMISSIONS_SCHEMA = "a1-v9-example-admissions.v1"
 SCHOOL_GRADES = ("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11")
 A1_LESSON_NOTES = ("ulp-1-00-lesson-notes", "ulp-2-00-lesson-notes", "ulp-3-00-lesson-notes")
+DICT_TABLES = frozenset({"sum20_articles", "sum20_mirror_articles", "slovnyk_me_entries"})
+SUPPORTED_TABLES = frozenset({"textbooks", "literary_texts"}) | DICT_TABLES
+LITERARY_GENRES = frozenset({"prose", "fable"})
+SOURCE_LABELS = {
+    "sum20_articles": "СУМ-20",
+    "sum20_mirror_articles": "СУМ-20 (дзеркало slovnyk.me)",
+    "slovnyk_me_entries": "ВТС (slovnyk.me)",
+}
+MIN_WORDS = 3
 MAX_WORDS = 10
 # Ukrainian-language review seats outside the contributor's family (rules core P2).
 UKRAINIAN_REVIEWERS = {"gpt-6.2-sol": "openai", "gemini-4-neon-high": "google", "claude-opus-5-5": "anthropic"}
-# The owner's standing order: never take an example from an activity where the learner fixes
-# errors. Instructions appear in Ukrainian (school textbooks) and in English (ULP notes).
-# Case-insensitive: textbooks also print these marks in capitals («НЕПРАВИЛЬНИМ є твердження»).
+FUNCTION_POS = frozenset({"prep", "conj", "part", "intj"})
+WORD = re.compile(r"[А-Яа-яЄєІіЇїҐґ'ʼ’]+")
+SHA256_HEX = re.compile(r"[0-9a-f]{64}")
+
+# ---------------------------------------------------------------------- Rule 1: whole-page defective text
+
+# Error correction and criticism of wrong, calque or surzhyk usage.
 ERROR_CORRECTION = re.compile(
-    r"виправ|помилк|відредаг|редагу|неправильн|перевір(?:те|)\s+(?:чи|себе)|\b(?:correct|mistake|error|wrong|fix)",
+    r"виправ\w*|помилк\w*|відредаг\w*|редагу\w*|неправильн\w*|перевір(?:те)?\s+(?:чи|себе)"
+    r"|\b(?:correct|mistake|error|wrong|fix)"
+    r"|суржик\w*"
+    r"|кальк(?:а|и|у|ою|ок|ам|ами|ах|уван\w*)"
+    r"|(?:росіянізм|русизм)\w*"
+    r"|норм\w*[^.!?\n]{0,45}поруш\w*|поруш\w*[^.!?\n]{0,45}норм\w*"
+    r"|недотриман\w*[^.!?\n]{0,35}норм\w*"
+    r"|не\s+відповіда\w*[^.!?\n]{0,25}норм\w*"
+    r"|(?:усун|усув)\w*[^.!?\n]{0,45}(?:недолік|повтор|тавтолог|поруш|кальк|суржик|помилк|хиб|росіянізм|русизм)"
+    r"|(?:мовн\w*|мовленнєв\w*|лексичн\w*|граматичн\w*|стилістичн\w*)\s+(?:недолік|поруш|хиб|неточн)"
+    r"|(?:нелітературн|ненормативн|неприпустим|недоречн|помилков)\w*"
+    r"|не\s+(?:можна|слід|варто|треба)\s+(?:вжива|ужива|каза|говори|писа)"
+    r"|(?:слід\s+уникати|уникайте)"
+    r"|не\s+[ув]\s+властив\w*\s+значенн"
+    r"|допущен\w*"
+    r"|тавтологі\w*|плеоназм\w*"
+    r"|чи\s+правильно\s+(?:вжит|ужит|побудован|написан|сказано|перекладен)"
+    r"|замін\w*[^.!?\n]{0,45}(?:нормативн|правильн|літературн|власне\s+українськ|українськ\w*\s+відповідник)",
     re.IGNORECASE,
 )
-ENGLISH_TASK = re.compile(
-    r"(?im)^\s*(?:\d+[.)]\s*)?(?:translate|fill|choose|complete|answer|listen|repeat|read|write|match|put|make"
-    r"|use|find|insert|open|look|say|practi[cs]e|try|conjugate|decline|form|change|replace|underline|circle)\b"
+
+# Restoring removed punctuation or sentence boundaries (allows intervening phrases such as «, де потрібно,»).
+PUNCTUATION_RESTORATION = re.compile(
+    r"(?:розстав\w*|\bпостав(?:те|ити|лячи)?\b|\bстав(?:те)?\b|\bвстав(?:те|ити|ляючи)?\b|\bдостав(?:те|ляючи)?\b)"
+    r"[^.!?\n]{0,45}розділов\w*\s+знак\w*"
+    r"|розділов\w*\s+знак\w*[^.!?\n]{0,30}пропущен\w*"
+    r"|пропущен\w*[^.!?\n]{0,30}розділов\w*\s+знак\w*"
+    r"|(?:[ув]станов\w*|визнач\w*|познач\w*|віднов\w*)[^.!?\n]{0,35}меж[іу]\s+речен\w*"
+    r"|речен\w*[^.!?\n]{0,35}(?:[ув]станов\w*|визнач\w*|познач\w*|віднов\w*)[^.!?\n]{0,20}меж[іу]"
+    r"|поділ\w*[^.!?\n]{0,30}на\s+речення",
+    re.IGNORECASE,
 )
-GAP = re.compile(r"_{2,}|\.{3}|…|\(\s*\)|\[\s*\]|→|зразок|\bexample\b|\S {5,}\S", re.IGNORECASE)
-NUMBERED = re.compile(r"(?m)^\s*\d+\s*[.)]\s")
-RULE = re.compile(r"§|правило|запам['’]ятай", re.IGNORECASE)
-# The first word of a line or sentence, after any dash, quote, bullet or textbook icon.
-LINE_START = re.compile(r"(?:^|(?<=[.!?:])|\n)[^\w\n]*([А-ЯІЇЄҐа-яіїєґ'’]+)")
-DIALOGUE_LINE = re.compile(r"[ \t]*[—–-]")
-SENTENCE = re.compile(r"[А-ЯІЇЄҐ][^.!?\n]*[.!?]")
-LATIN = re.compile(r"[A-Za-z]")
-FUNCTION_POS = frozenset({"prep", "conj", "part", "intj"})
+
+# Drills on wrong/uninflected forms, slash choices or fill-in-the-blank gaps.
+# Trailing narrative ellipses attached to a word (e.g. «відчуття́...») are NOT gaps.
+FORM_CHOICE_OR_GAP = re.compile(
+    r"_{2,}|\(\s*\)|\[\s*\]"
+    r"|[А-ЯІЇЄҐа-яіїєґ'](?:\.{2,}|…)[А-ЯІЇЄҐа-яіїєґ']"
+    r"|(?<!\S)(?:\.{2,}|…)[А-ЯІЇЄҐа-яіїєґ']"
+    r"|(?:^|\s)(?:\.{3}|…)\s+(?:[.!?]|[А-ЯІЇЄҐа-яіїєґ])"
+    r"|пропущен\w*\s+(?:букв\w*|літер\w*|буквосполучен\w*|слово|слова|слів|закінчен\w*|склад\w*|префікс\w*|суфікс\w*)"
+    r"|(?:допис\w*|встав\w*|впиш\w*)[^.!?\n]{0,35}пропущен\w*"
+    r"|доповн\w*[^.!?\n]{0,25}(?:речен\w*|текст\w*|прислів\w*|діалог\w*)"
+    r"|щоб[^.!?\n]{0,35}слова[^.!?\n]{0,35}пов'язан\w*"
+    r"|(?:постав\w*|вжи\w*|ужи\w*|запиш\w*|змін\w*)[^.!?\n]{0,40}"
+    r"(?:[ув]\s+(?:потрібн|відповідн|правильн)\w*\s+форм|початков\w*\s+форм)"
+    r"|(?:вибер\w*|обер\w*)[^.!?\n]{0,35}"
+    r"(?:правильн\w*\s+(?:варіант|форм|слово|відповід)|потрібн\w*\s+(?:форм|слово|варіант|букв|літер|закінчен))"
+    r"|[А-ЯІЇЄҐа-яіїєґ']+(?:\s*/\s*[А-ЯІЇЄҐа-яіїєґ']+){2,}",
+    re.IGNORECASE,
+)
+NUMBERED_SLASH_CHOICE = re.compile(r"(?m)^\s*\d+[.)]\s+[^\n]*[А-ЯІЇЄҐа-яіїєґ']+\s*/\s*[А-ЯІЇЄҐа-яіїєґ']+")
+
+# Substitution in brackets (e.g. «замінюючи пояснення в дужках», «розкрийте дужки»).
+BRACKET_SUBSTITUTION = re.compile(
+    r"(?:замін\w*|розкри\w*|постав\w*|змін\w*|вибер\w*|обер\w*|використ\w*)[^.!?\n]{0,55}"
+    r"(?:[ув]\s+дужках|з\s+дужок|із\s+дужок|дужки)"
+    r"|(?:подан\w*|слова|поясненн\w*|дієслов\w*|іменник\w*|прикметник\w*)\s+[ув]\s+дужках",
+    re.IGNORECASE,
+)
+
+# Jumbled words (e.g. «розсипані прислів'я», «Склади речення зі слів»).
+JUMBLED_WORDS = re.compile(
+    r"розсипан\w*"
+    r"|переплутан\w*"
+    r"|(?:склад\w*|утвор\w*|збер\w*|побуду\w*)[^.!?\n]{0,30}"
+    r"(?:зі\s+слів|із\s+слів|з\s+(?:поданих|окремих|розсипаних)\s+слів|із\s+(?:поданих|окремих|розсипаних)\s+слів)"
+    r"|віднов\w*[^.!?\n]{0,30}порядок\s+слів",
+    re.IGNORECASE,
+)
 
 
-def has_error_correction(text: str) -> bool:
-    """The owner's error-correction marks, also under a stress mark (U+0301)."""
-    return bool(ERROR_CORRECTION.search(text.replace("\u0301", "")))
+def _normalize_for_marks(text: str) -> str:
+    """Strip stress marks, normalize apostrophes and rejoin Cyrillic line-break hyphens."""
+    cleaned = text.replace("\u0301", "").replace("’", "'").replace("ʼ", "'")
+    return re.sub(r"([А-ЯІЇЄҐа-яіїєґ])-[ \t]*\n[ \t]*([а-яіїєґ])", r"\1\2", cleaned)
 
 
-def classify_passage(readers: Any, text: str) -> list[str]:
-    """Excluded-scope kinds of one whole chunk; [] means the chunk is admissible prose."""
-    # Stress marks never hide a mark: «Ви́правте» is still «Виправте».
-    text = text.replace("\u0301", "")
-    kinds = set()
-    if has_error_correction(text):
+def defective_page_marks(text: str) -> list[str]:
+    """Rule 1 whole-page exclusion kinds for one textbook chunk; [] means the page stays."""
+    norm = _normalize_for_marks(text)
+    flat = re.sub(r"(?<!\n)\n(?!\s*\n)", " ", norm)
+    kinds: set[str] = set()
+    if ERROR_CORRECTION.search(flat):
         kinds.add("error_correction")
-    if ENGLISH_TASK.search(text):
-        kinds.add("task")
-    for match in LINE_START.finditer(text):
-        word = match.group(1).lower().replace("’", "'")
-        if any(is_clean(row["tags"]) and "impr" in tag_parts(row["tags"]) for row in readers.analyses(word)):
-            kinds.add("task")
-            break
-    if GAP.search(text):
-        kinds.add("exercise_gap")
-    if NUMBERED.search(text):
-        kinds.add("numbered_item")
-    if RULE.search(text):
-        kinds.add("rule_or_heading")
+    if PUNCTUATION_RESTORATION.search(flat):
+        kinds.add("punctuation_or_boundary_restoration")
+    if FORM_CHOICE_OR_GAP.search(flat) or len(NUMBERED_SLASH_CHOICE.findall(norm)) >= 2:
+        kinds.add("form_choice_or_gap_drill")
+    if BRACKET_SUBSTITUTION.search(flat):
+        kinds.add("bracket_substitution")
+    if JUMBLED_WORDS.search(flat):
+        kinds.add("jumbled_words")
     return sorted(kinds)
 
 
-# v5 §Passage admission scopes, read over the whole chunk before any span is judged.
+def has_error_correction(text: str) -> bool:
+    """True when a textbook chunk carries any Rule 1 defective-text or error-correction mark."""
+    return bool(defective_page_marks(text))
+
+
+def classify_passage(readers: Any, text: str) -> list[str]:
+    """Whole-page Rule 1 exclusion kinds (kept for certifier import compatibility)."""
+    return defective_page_marks(text)
+
+
+# ---------------------------------------------------------------------- Rule 2: scopes inside a textbook page
+
 SPEECH_OPEN = re.compile(r"(?:^|(?<=[.!?…]))[ \t]*[—–-][ \t]+(?=[А-ЯІЇЄҐ])", re.MULTILINE)
 SPEECH_CLOSE = re.compile(r"[,.!?…][ \t]+[—–-][ \t]|\n[ \t]*\n|[.!?…»][ \t]*(?=\n)")
-BLOCK_BREAK = re.compile(r"\n[ \t]*\n")
 SENTENCE_SPAN = re.compile(r"[^.!?…]+[.!?…]+[»\"”)]*", re.DOTALL)
 TOKEN = re.compile(r"[А-ЯІЇЄҐа-яіїєґ'’́]+")
-
-
-def _marked_word(word: str) -> str:
-    """A literal that also matches with a stress mark (U+0301) after any letter, so offsets stay those
-    of the unmodified chunk."""
-    return "".join(re.escape(letter) + "\u0301?" for letter in word) + r"(?!\w)"
-
-
-# Case-insensitive: textbooks print «ЗАВДАННЯ» and «ВПРАВА» in capitals too.
-TASK_LINE = re.compile(
-    r"^[ \t]*(?:\d+[.)]|" + _marked_word("завдання") + "|" + _marked_word("вправа") + r"|[•▪●◦►*·])",
-    re.MULTILINE | re.IGNORECASE,
-)
 PUPIL_LEMMAS = frozenset({"ти", "ви", "твій", "ваш"})
+
+HEADING_LINE = re.compile(
+    r"^\s*(?:§\s*\d+|(?:урок|розділ|тема|частина|параграф|заняття|дієслово\s+дня|словник|словничок"
+    r"|unit|lesson|chapter|module|section|key\s+vocabulary)\b)",
+    re.IGNORECASE,
+)
+BARE_SECTION_HEADER = re.compile(
+    r"^\s*(?:§\s*\d+|(?:урок|розділ|тема|частина|параграф|заняття|unit|lesson|chapter|module|section)\s+\d+)"
+    r"[.:—–\s]*$",
+    re.IGNORECASE,
+)
+RULE_HEADER = re.compile(r"^\s*(?:правило|запам'ятайте?|зауважте)\b", re.IGNORECASE)
+ANSWER_KEY_HEADER = re.compile(
+    r"^\s*(?:відповіді|відповідь|ключі?|ключі?\s+до\s+(?:вправ|завдань)"
+    r"|відповіді\s+до\s+(?:вправ|завдань)|answer\s+key|answers)[ \t.:—–-]*$",
+    re.IGNORECASE,
+)
+WORKED_ANSWER = re.compile(
+    r"^\s*(?:зразок(?:\s+(?:відповіді|виконання))?|model\s+answer)(?:[ \t.:—–-]|$)",
+    re.IGNORECASE,
+)
+TASK_HEADER = re.compile(r"^\s*(?:завдання|вправа)\b", re.IGNORECASE)
+ENGLISH_TASK = re.compile(
+    r"^\s*(?:\d+[.)]?\s+)?(?:translate|fill|choose|complete|answer|listen|repeat|read|write|match|put|make"
+    r"|use|find|insert|open|look|say|practi[cs]e|try|conjugate|decline|form|change|replace|underline|circle)\b",
+    re.IGNORECASE,
+)
+WIDE_COLUMN_GAP = re.compile(r"\S {5,}\S")
+DIALOGUE_LINE = re.compile(r"[ \t]*[—–-]")
 
 
 def _speech_spans(text: str) -> list[tuple[int, int]]:
@@ -120,9 +219,9 @@ def _speech_spans(text: str) -> list[tuple[int, int]]:
 
 
 def _addresses_pupil(readers: Any, sentence: str) -> bool:
-    """Ти, ви, твій, ваш or a second-person or imperative verb (v5 `pupil_prompt`)."""
+    """Ти, ви, твій, ваш or a second-person or imperative verb."""
     for token in TOKEN.findall(sentence):
-        word = token.replace("́", "").lower().replace("’", "'")
+        word = token.replace("\u0301", "").lower().replace("’", "'").replace("ʼ", "'")
         for row in readers.analyses(word):
             if not is_clean(row["tags"]):
                 continue
@@ -132,34 +231,71 @@ def _addresses_pupil(readers: Any, sentence: str) -> bool:
     return False
 
 
-def excluded_scopes(readers: Any, text: str) -> list[dict[str, Any]]:
-    """Every excluded scope of one chunk, with offsets into the unmodified text (v5 §Passage admission).
+def _block_end(lines: list[tuple[int, int, str]], index: int, total: int) -> int:
+    """End offset of the paragraph block starting at line `index` (to next blank line or chunk end)."""
+    for start, _end, line in lines[index + 1 :]:
+        if not line.strip():
+            return start
+    return total
 
-    `heading`: a line whose letters are all capitals. `rule_table`: a line with a table separator.
-    `task`: from a line opening with an exercise number, «Завдання», «Вправа» or a bullet to the chunk
-    end. `pupil_prompt`: a sentence outside character speech that addresses the pupil, with what follows
-    it up to the next paragraph break; with no proven break the scope runs to the chunk end.
+
+def excluded_scopes(readers: Any, text: str) -> list[dict[str, Any]]:
+    """Every excluded Rule 2 scope inside one textbook chunk, with offsets into the unmodified text.
+
+    - `heading`: all-caps line, section/lesson/vocabulary header line, or the title line immediately
+      following a bare lesson/section header (e.g. `Lesson 4.` -> `Чия це іграшка?`).
+    - `rule_table`: line with a table/column separator (`|`, tab, wide multi-column gap), or a
+      `Правило` / `Запам'ятай` / `Зауважте` rule block up to the next blank line.
+    - `answer_key`: from an answer-key header (`Відповіді`, `Ключ`, `Answer key`) to chunk end, or a
+      worked-answer (`Зразок`) block up to the next blank line.
+    - `task`: a `Завдання` / `Вправа` or English-task instruction line (the instruction line only,
+      not sweeping clean prose below it).
+    - `pupil_prompt`: a sentence outside character speech that addresses the pupil (ти/ви/твій/ваш,
+      second-person or imperative verb) or asks a question (`?`).
     """
     scopes: list[dict[str, Any]] = []
+    lines: list[tuple[int, int, str]] = []
     offset = 0
     for line in text.split("\n"):
-        letters = [c for c in line.replace("́", "") if c.isalpha()]
+        end = offset + len(line)
+        lines.append((offset, end, line))
+        offset = end + 1
+
+    expect_subtitle = False
+    for index, (start, end, line) in enumerate(lines):
+        plain_line = line.replace("\u0301", "").replace("’", "'").replace("ʼ", "'")
+        stripped = plain_line.strip()
+        if expect_subtitle:
+            expect_subtitle = False
+            if stripped and not DIALOGUE_LINE.match(line):
+                scopes.append({"kind": "heading", "start": start, "end": end})
+        letters = [c for c in plain_line if c.isalpha()]
         if len(letters) >= 2 and all(c.isupper() for c in letters):
-            scopes.append({"kind": "heading", "start": offset, "end": offset + len(line)})
-        if "|" in line or "\t" in line.strip():
-            scopes.append({"kind": "rule_table", "start": offset, "end": offset + len(line)})
-        offset += len(line) + 1
-    task = TASK_LINE.search(text)
-    if task:
-        scopes.append({"kind": "task", "start": task.start(), "end": len(text)})
+            scopes.append({"kind": "heading", "start": start, "end": end})
+        if HEADING_LINE.match(plain_line):
+            scopes.append({"kind": "heading", "start": start, "end": end})
+            if BARE_SECTION_HEADER.match(plain_line):
+                expect_subtitle = True
+        if "|" in line or "\t" in line.strip() or WIDE_COLUMN_GAP.search(line):
+            scopes.append({"kind": "rule_table", "start": start, "end": end})
+        if RULE_HEADER.match(plain_line):
+            scopes.append({"kind": "rule_table", "start": start, "end": _block_end(lines, index, len(text))})
+        if ANSWER_KEY_HEADER.match(plain_line):
+            scopes.append({"kind": "answer_key", "start": start, "end": len(text)})
+        elif WORKED_ANSWER.match(plain_line):
+            scopes.append({"kind": "answer_key", "start": start, "end": _block_end(lines, index, len(text))})
+        if TASK_HEADER.match(plain_line) or ENGLISH_TASK.match(plain_line):
+            scopes.append({"kind": "task", "start": start, "end": end})
+
     speech = _speech_spans(text)
     for match in SENTENCE_SPAN.finditer(text):
-        start = match.start() + len(match.group(0)) - len(match.group(0).lstrip())
-        if any(a <= start < b for a, b in speech):
+        raw = match.group(0)
+        start = match.start() + len(raw) - len(raw.lstrip())
+        content_start = match.start() + len(raw) - len(raw.lstrip(" \t\r\n—–-"))
+        if any(a <= content_start < b for a, b in speech):
             continue
-        if _addresses_pupil(readers, match.group(0)):
-            block = BLOCK_BREAK.search(text, match.end())
-            scopes.append({"kind": "pupil_prompt", "start": start, "end": block.start() if block else len(text)})
+        if raw.rstrip('»"”) \t').endswith("?") or _addresses_pupil(readers, raw):
+            scopes.append({"kind": "pupil_prompt", "start": start, "end": match.end()})
     return scopes
 
 
@@ -168,25 +304,180 @@ def scope_hits(readers: Any, text: str, start: int, end: int) -> list[str]:
     return sorted({s["kind"] for s in excluded_scopes(readers, text) if s["start"] < end and start < s["end"]})
 
 
+# ---------------------------------------------------------------------- Rule 3: dictionary & literature
+
+DICT_EXCLUDED_MARKER = re.compile(r"//|\|\||[◇♦]|образно\.|[ув]\s+порівн\.", re.IGNORECASE)
+DICT_REGISTER_EXCLUDE = re.compile(
+    r"(?<![\w-])(?:діал|діялект|заст|арх|старовин|обл|церк|жарг|вульг|лайл)\.",
+    re.IGNORECASE,
+)
+DICT_ATTRIBUTION = re.compile(r"\s*\(([^()]{1,120})\)")
+DICT_RUSSIAN_TRANSLATION = re.compile(r"пер(?:екл)?\.\s*з\s*(?:тв\.|рос\.)|\bз\s+рос\.", re.IGNORECASE)
+DICT_ANONYMOUS_SOURCE = re.compile(
+    r"^(?:і?з\s+(?:газ\.|навч\.\s*літ\.|наук\.\s*літ\.|журн\.|усн\.\s*мови|нар\.|фольк|інтернет|словн\.|розм\.|підруч|літоп)"
+    r"|прислів'я|приказк|нар\.\s*(?:тв\.|пісн|казк)|укр\.\s*нар\.|фольк\.|пор\.|див\.)",
+    re.IGNORECASE,
+)
+RUSSIAN_OR_SOVIET_AUTHOR = re.compile(
+    r"(?<![А-ЯІЇЄҐа-яіїєґ])(?:"
+    r"пушкін|толстой|горьк\w*|чехов|лермонтов|тургенєв|достоєвськ|маяковськ|некрасов|крилов"
+    r"|шолохов|бєлінськ|чернишевськ|добролюбов|герцен|салтиков|гончаров|фадєєв|твардовськ"
+    r"|симонов|блок|єсенін|паустовськ|лен[іi]н|стал[іi]н|маркс|енгельс|кпрс|рад\.\s*україна|комуніст\s+україни"
+    r")(?![А-ЯІЇЄҐа-яіїєґ])",
+    re.IGNORECASE,
+)
+BIBLIO_PART = re.compile(
+    r"^(?:[IVXLCDM]+|\d[\d\s–-]*|(?:т|вип|ч|кн|с|вид|зібр|тв)\.\s*\d*)$",
+    re.IGNORECASE,
+)
+VERSE_CAP = re.compile(r"[,;:]\s+([А-ЯІЇЄҐ][а-яіїєґ'’]+)")
+VTS_HOMONYM_MARK = re.compile(r"(?<!\S)[IVX]+\s+")
+VTS_SENSE_MARK = re.compile(r"(?<!\S)\d{1,2}》\s*")
+SUM20_HOMONYM_MARK = re.compile(r"(?:^|\s)[А-ЯІЇЄҐ][А-ЯІЇЄҐ'’\u0301-]+[¹²³⁴⁵⁶⁷⁸⁹]")
+SUM20_SENSE_MARK = re.compile(r"(?<![\w.])\d{1,2}\.\s+")
+
+
+def _parse_dict_attribution(raw_attr: str) -> tuple[str | None, str | None]:
+    """Extract (author, optional_work) from a dictionary parenthetical attribution."""
+    parts = [part.strip() for part in raw_attr.split(",") if part.strip()]
+    if not parts:
+        return None, None
+    author = parts[0]
+    if len(author) < 3 or not author[0].isupper() or not WORD.search(author):
+        return None, None
+    work = None
+    if len(parts) >= 2:
+        candidate = parts[1]
+        if not BIBLIO_PART.match(candidate) and WORD.search(candidate):
+            work = candidate
+    return author, work
+
+
+def _has_verse_break(readers: Any, text: str) -> bool:
+    """A capitalized non-proper word right after a comma, semicolon or colon marks a verse line break."""
+    plain = text.replace("\u0301", "")
+    for match in VERSE_CAP.finditer(plain):
+        word = match.group(1)
+        lower = word.lower().replace("’", "'").replace("ʼ", "'")
+        proper = any("prop" in tag_parts(r["tags"]) for r in readers.analyses(word))
+        common = any(is_clean(r["tags"]) for r in readers.analyses(lower))
+        if common or not proper:
+            return True
+    return False
+
+
+# ---------------------------------------------------------------------- Store readers & corpus gates
+
+
+def passage_row(readers: Any, row_id: int, table: str = "textbooks") -> dict[str, Any] | None:
+    """Load one passage row from an admitted table."""
+    if table == "textbooks":
+        row = readers.sources.execute(
+            "SELECT id, chunk_id, source_file, grade, title, author, author_uk, text FROM textbooks WHERE id=?",
+            (row_id,),
+        ).fetchone()
+        if row is None:
+            return None
+        tb_keys = ("id", "chunk_id", "source_file", "grade", "title", "author", "author_uk", "text")
+        return {"table": "textbooks", **dict(zip(tb_keys, row, strict=True))}
+    if table == "sum20_articles":
+        row = readers.sources.execute(
+            "SELECT id, headword, article_text, quarantine_reason FROM sum20_articles WHERE id=?",
+            (row_id,),
+        ).fetchone()
+        if row is None:
+            return None
+        return {
+            "table": "sum20_articles",
+            "id": row[0],
+            "headword": row[1],
+            "text": row[2],
+            "quarantine_reason": row[3] or "",
+        }
+    if table == "sum20_mirror_articles":
+        row = readers.sources.execute(
+            "SELECT id, headword, article_text FROM sum20_mirror_articles WHERE id=?",
+            (row_id,),
+        ).fetchone()
+        if row is None:
+            return None
+        return {"table": "sum20_mirror_articles", "id": row[0], "headword": row[1], "text": row[2]}
+    if table == "slovnyk_me_entries":
+        row = readers.sources.execute(
+            "SELECT id, word, dictionary_slug, use_role, sovietization_risk, text FROM slovnyk_me_entries WHERE id=?",
+            (row_id,),
+        ).fetchone()
+        if row is None:
+            return None
+        vts_keys = ("id", "word", "dictionary_slug", "use_role", "sovietization_risk", "text")
+        return {"table": "slovnyk_me_entries", **dict(zip(vts_keys, row, strict=True))}
+    if table == "literary_texts":
+        row = readers.sources.execute(
+            "SELECT id, chunk_id, source_file, author, work, genre, language_period, text "
+            "FROM literary_texts WHERE id=?",
+            (row_id,),
+        ).fetchone()
+        if row is None:
+            return None
+        lit_keys = ("id", "chunk_id", "source_file", "author", "work", "genre", "language_period", "text")
+        return {"table": "literary_texts", **dict(zip(lit_keys, row, strict=True))}
+    return None
+
+
 def in_example_corpus(row: dict[str, Any]) -> bool:
-    return row["grade"] in SCHOOL_GRADES or row["source_file"] in A1_LESSON_NOTES
+    table = row.get("table", "textbooks")
+    if table == "textbooks":
+        return row["grade"] in SCHOOL_GRADES or row["source_file"] in A1_LESSON_NOTES
+    if table == "sum20_articles":
+        return not (row.get("quarantine_reason") or "")
+    if table == "sum20_mirror_articles":
+        return True
+    if table == "slovnyk_me_entries":
+        return (
+            row.get("dictionary_slug") == "vts"
+            and row.get("use_role") == "reference"
+            and row.get("sovietization_risk") == 0
+        )
+    if table == "literary_texts":
+        author = (row.get("author") or "").strip()
+        work = (row.get("work") or "").strip()
+        return (
+            row.get("language_period") == "modern"
+            and row.get("genre") in LITERARY_GENRES
+            and bool(author)
+            and bool(work)
+            and not RUSSIAN_OR_SOVIET_AUTHOR.search(author)
+        )
+    return False
 
 
-def passage_row(readers: Any, row_id: int) -> dict[str, Any] | None:
-    row = readers.sources.execute(
-        "SELECT id, chunk_id, source_file, grade, title, author, author_uk, text FROM textbooks WHERE id=?",
-        (row_id,),
-    ).fetchone()
-    if row is None:
-        return None
-    keys = ("id", "chunk_id", "source_file", "grade", "title", "author", "author_uk", "text")
-    return dict(zip(keys, row, strict=True))
-
-
-def attribution(row: dict[str, Any]) -> str:
-    author = row["author_uk"] or row["author"] or ""
-    parts = [part for part in (author, row["source_file"], row["title"]) if part]
+def attribution(row: dict[str, Any], *, author: str | None = None, work: str | None = None) -> str:
+    table = row.get("table", "textbooks")
+    if table in DICT_TABLES:
+        head = f"{author}, {work}" if author and work else (author or "")
+        parts = [part for part in (head, SOURCE_LABELS[table]) if part]
+        return " · ".join(parts)
+    if table == "literary_texts":
+        parts = [part for part in ((row.get("author") or "").strip(), (row.get("work") or "").strip()) if part]
+        return " · ".join(parts)
+    tb_author = row["author_uk"] or row["author"] or ""
+    parts = [part for part in (tb_author, row["source_file"], row["title"]) if part]
     return " · ".join(parts)
+
+
+# ---------------------------------------------------------------------- Sentence & level checks
+
+SENTENCE = re.compile(r"[А-ЯІЇЄҐ][^.!?\n]*[.!?]")
+DICT_SENTENCE = re.compile(r"[А-ЯІЇЄҐ][^.!?\n]+[.!?]?")
+SENTENCE_NOISE = re.compile(
+    r"[A-Za-z]"  # Latin letters / lookalikes
+    r"|  "  # double space (gap or column break)
+    r"|/|_{2,}|\.{2,}|…"  # slash choices, blank gaps, ellipses
+    r"|[()\[\]{}]"  # brackets / editorial insertions / parentheticals
+    r"|[•▪●◦►*·■□◆◇♦@#^~|\\<>+=№§®©™\x00-\x1f\x7f\ufffd]"  # scanning noise / icons / control chars
+    r"|[а-яіїєґ][А-ЯІЇЄҐ]|[А-ЯІЇЄҐ]{2}[а-яіїєґ]"  # OCR mixed-case noise (УкрАЇНА, ПРостого)
+    r"|[0-9][А-ЯІЇЄҐа-яіїєґ]|[А-ЯІЇЄҐа-яіїєґ][0-9]"  # digits glued to letters
+)
 
 
 def a1_readable(readers: Any, words: list[str]) -> bool:
@@ -200,6 +491,17 @@ def a1_readable(readers: Any, words: list[str]) -> bool:
                 ok = True
                 break
         if not ok:
+            return False
+    return True
+
+
+def _standard_spelling(readers: Any, words: list[str], forms: set[str]) -> bool:
+    """Every word has a modern standard VESUM reading (no archaic, dialectal or nonstandard tag)."""
+    for word in words:
+        if word in forms:
+            continue
+        rows = readers.analyses(word)
+        if not any(not (set(tag_parts(r["tags"])) & NONSTD) for r in rows):
             return False
     return True
 
@@ -232,40 +534,122 @@ def at_sentence_boundaries(chunk: str, start: int, end: int) -> bool:
     return not after or after[0] == "\n" or after[0] in '—–-«"' or after[0].isupper()
 
 
-def pupil_prompt(readers: Any, words: list[str]) -> bool:
-    """A question with a second-person verb (любиш, бачив … ти) put to the reader."""
-    for word in words:
-        for row in readers.analyses(word):
-            parts = tag_parts(row["tags"])
-            if parts[0] == "verb" and "impr" not in parts and ("2" in parts or word in ("ти", "ви")):
-                return True
-        if word in ("ти", "ви", "тобі", "вам", "тебе", "вас", "твій", "твоя", "твоє", "твої", "ваш", "ваша"):
-            return True
-    return False
+def _words(text: str) -> list[str]:
+    return [w.lower().replace("’", "'").replace("ʼ", "'") for w in WORD.findall(text.replace("\u0301", ""))]
 
 
 def sentence_problem(
-    readers: Any, text: str, forms: set[str], *, chunk: str | None = None, start: int | None = None
+    readers: Any,
+    text: str,
+    forms: set[str],
+    *,
+    chunk: str | None = None,
+    start: int | None = None,
+    require_a1: bool = True,
+    allow_non_dialogue_question: bool = False,
 ) -> str | None:
-    """Why a sentence cannot be an A1 example, or None. `chunk`/`start` locate its line."""
-    if LATIN.search(text) or "  " in text:
+    """Why a sentence cannot be an example, or None. `chunk`/`start` locate its position."""
+    plain = text.replace("\u0301", "")
+    if SENTENCE_NOISE.search(plain):
         return "sentence_mixed_or_gapped"
     if not SENTENCE.fullmatch(text):
         return "sentence_incomplete"
-    words = [w.lower().replace("’", "'") for w in dic.WORD.findall(text.replace("́", ""))]
+    words = _words(text)
+    if len(words) < MIN_WORDS:
+        return "sentence_too_short"
     if len(words) > MAX_WORDS:
         return "sentence_too_long"
     if not set(words) & forms:
         return "sentence_without_lexeme_form"
-    if not a1_readable(readers, [w for w in words if w not in forms]):
-        return "sentence_not_a1_readable"
-    if chunk is not None and start is not None and not at_sentence_boundaries(chunk, start, start + len(text)):
-        return "sentence_fragment"
-    if text.endswith("?") and chunk is not None and start is not None:
-        line = chunk[chunk.rfind("\n", 0, start) + 1 : start]
-        if not DIALOGUE_LINE.match(line) and pupil_prompt(readers, words):
-            return "pupil_prompt"
+    if require_a1:
+        if not a1_readable(readers, [w for w in words if w not in forms]):
+            return "sentence_not_a1_readable"
+    elif not _standard_spelling(readers, words, forms):
+        return "sentence_not_standard_ukrainian"
+    if chunk is not None and start is not None:
+        if not at_sentence_boundaries(chunk, start, start + len(text)):
+            return "sentence_fragment"
+        if text.endswith("?") and not allow_non_dialogue_question:
+            speech = _speech_spans(chunk)
+            line = chunk[chunk.rfind("\n", 0, start) + 1 : start]
+            if not DIALOGUE_LINE.match(line) and not any(a <= start < b for a, b in speech):
+                return "pupil_prompt"
     return None
+
+
+def _dictionary_check(
+    readers: Any, row: dict[str, Any], text: str, start: int, end: int, forms: set[str]
+) -> tuple[str | None, str | None, str | None, bool]:
+    """Validate a dictionary quotation span. Returns `(problem, author, work, is_a1)`."""
+    article = row["text"]
+    table = row["table"]
+    # Boundary before the quotation: start of article or after sentence/sense/list punctuation.
+    i = start - 1
+    while i >= 0 and article[i] in " \t":
+        i -= 1
+    if i >= 0 and article[i] not in ".!?;:—–-*»)\n":
+        return "sentence_fragment", None, None, False
+
+    homonym_re = VTS_HOMONYM_MARK if table == "slovnyk_me_entries" else SUM20_HOMONYM_MARK
+    sense_re = VTS_SENSE_MARK if table == "slovnyk_me_entries" else SUM20_SENSE_MARK
+    homonym_matches = list(homonym_re.finditer(article, 0, start))
+    homonym_start = homonym_matches[-1].start() if homonym_matches else 0
+    sense_matches = list(sense_re.finditer(article, homonym_start, start))
+    sense_start = sense_matches[-1].end() if sense_matches else homonym_start
+    first_sense_start = sense_matches[0].start() if sense_matches else homonym_start
+
+    homonym_prefix = article[homonym_start:start]
+    sense_prefix = article[sense_start:start]
+    header_prefix = article[homonym_start:first_sense_start]
+
+    if "◇" in homonym_prefix or "♦" in homonym_prefix or "◇" in text or "♦" in text:
+        return "dictionary_excluded_marker", None, None, False
+    if DICT_EXCLUDED_MARKER.search(sense_prefix) or DICT_EXCLUDED_MARKER.search(text):
+        return "dictionary_excluded_marker", None, None, False
+    if DICT_REGISTER_EXCLUDE.search(header_prefix) or DICT_REGISTER_EXCLUDE.search(sense_prefix):
+        return "dictionary_archaic_or_dialect", None, None, False
+
+    attr_match = DICT_ATTRIBUTION.match(article, end)
+    if not attr_match:
+        return "dictionary_author_missing", None, None, False
+    after_attr = article[attr_match.end() :].lstrip(" \t")
+    if text[-1] not in ".!?" and after_attr and after_attr[0] not in ".;\n" and not after_attr.startswith(("//", "||")):
+        return "sentence_fragment", None, None, False
+
+    raw_attr = attr_match.group(1).strip()
+    attr_norm = raw_attr.replace("\u0301", "").replace("’", "'").replace("ʼ", "'")
+    if DICT_RUSSIAN_TRANSLATION.search(attr_norm):
+        return "dictionary_russian_translation", None, None, False
+    if DICT_ANONYMOUS_SOURCE.search(attr_norm):
+        return "dictionary_anonymous_source", None, None, False
+    if RUSSIAN_OR_SOVIET_AUTHOR.search(attr_norm):
+        return "dictionary_russian_or_soviet_author", None, None, False
+    author, work = _parse_dict_attribution(raw_attr)
+    if not author:
+        return "dictionary_author_missing", None, None, False
+
+    plain = text.replace("\u0301", "")
+    if SENTENCE_NOISE.search(plain):
+        return "sentence_mixed_or_gapped", author, work, False
+    if not DICT_SENTENCE.fullmatch(text) or text.rstrip()[-1] in ",;:-–—":
+        return "sentence_incomplete", author, work, False
+    if _has_verse_break(readers, text):
+        return "dictionary_verse_line_break", author, work, False
+
+    words = _words(text)
+    if len(words) < MIN_WORDS:
+        return "sentence_too_short", author, work, False
+    if len(words) > MAX_WORDS:
+        return "sentence_too_long", author, work, False
+    if not set(words) & forms:
+        return "sentence_without_lexeme_form", author, work, False
+    if not _standard_spelling(readers, words, forms):
+        return "sentence_not_standard_ukrainian", author, work, False
+    is_a1 = a1_readable(readers, [w for w in words if w not in forms])
+    return None, author, work, is_a1
+
+
+# ---------------------------------------------------------------------- Candidates & admission
 
 
 def candidates(readers: Any, forms: set[str], limit: int = 40) -> list[dict[str, Any]]:
@@ -279,10 +663,10 @@ def candidates(readers: Any, forms: set[str], limit: int = 40) -> list[dict[str,
     for (row_id,) in rows:
         row = passage_row(readers, row_id)
         assert row is not None
-        plain_text = row["text"].replace("́", "").lower().replace("’", "'")
-        if not set(dic.WORD.findall(plain_text)) & forms:
+        plain_text = row["text"].replace("\u0301", "").lower().replace("’", "'").replace("ʼ", "'")
+        if not set(WORD.findall(plain_text)) & forms:
             continue
-        if classify_passage(readers, row["text"]):
+        if defective_page_marks(row["text"]):
             continue
         scopes = excluded_scopes(readers, row["text"])
         for match in SENTENCE.finditer(row["text"]):
@@ -301,14 +685,17 @@ def candidates(readers: Any, forms: set[str], limit: int = 40) -> list[dict[str,
 
 
 def passage_ref(row: dict[str, Any], span: list[int]) -> dict[str, Any]:
-    return {
-        "table": "textbooks",
+    table = row.get("table", "textbooks")
+    ref: dict[str, Any] = {
+        "table": table,
         "id": row["id"],
-        "chunk_id": row["chunk_id"],
-        "source_file": row["source_file"],
         "chunk_sha256": text_sha256(row["text"]),
         "span": span,
     }
+    if table in ("textbooks", "literary_texts"):
+        ref["chunk_id"] = row["chunk_id"]
+        ref["source_file"] = row["source_file"]
+    return ref
 
 
 def meaning_form_link(identity: dict[str, Any]) -> str:
@@ -325,7 +712,7 @@ def meaning_form_link(identity: dict[str, Any]) -> str:
 
 def review_value(card_id: str, text: str, passage: dict[str, Any], sense: dict[str, Any], link: str) -> str:
     """The digest an independent review approves: example, passage, card, sense and the meaning-to-forms
-    link together (design §6.A.3: an example depends on its sense and on the meaning-to-forms link)."""
+    link together (design §6.A.5: an example depends on its sense and on the meaning-to-forms link)."""
     return digest(
         {
             "card_id": card_id,
@@ -338,6 +725,14 @@ def review_value(card_id: str, text: str, passage: dict[str, Any], sense: dict[s
     )
 
 
+def _passage_digest(passage: dict[str, Any]) -> str | None:
+    for key in ("chunk_sha256", "article_sha256", "sha256"):
+        val = passage.get(key)
+        if isinstance(val, str) and val:
+            return val
+    return None
+
+
 def admit(
     readers: Any,
     admission: dict[str, Any],
@@ -345,6 +740,8 @@ def admit(
     senses: list[dict[str, Any]],
     forms: set[str],
     link: str,
+    *,
+    has_readable_first: bool = False,
 ) -> dict[str, Any]:
     """Check one recorded pick against the stores; `admitted` only when every gate holds."""
     text, passage = admission["text"], admission["passage"]
@@ -359,52 +756,116 @@ def admit(
     def pending(reason: str, kinds: list[str] | None = None) -> dict[str, Any]:
         return {**base, "state": "pending_admission", "reason": reason, "excluded_scope": kinds or []}
 
-    if passage["table"] != "textbooks":
+    table = passage.get("table")
+    if table not in SUPPORTED_TABLES:
         return pending("admission_passage_table_unsupported")
-    row = passage_row(readers, passage["id"])
+    row = passage_row(readers, passage["id"], table)
     if row is None:
         return pending("admission_passage_missing")
-    if text_sha256(row["text"]) != passage["chunk_sha256"] or row["chunk_id"] != passage["chunk_id"]:
+    expected_sha = _passage_digest(passage)
+    if expected_sha is None or text_sha256(row["text"]) != expected_sha:
         return pending("admission_passage_changed")
-    start, end = passage["span"]
-    if row["text"][start:end] != text:
+    if table in ("textbooks", "literary_texts") and row["chunk_id"] != passage.get("chunk_id"):
+        return pending("admission_passage_changed")
+    span = passage.get("span")
+    if not isinstance(span, list) or len(span) != 2 or not all(isinstance(x, int) for x in span):
+        return pending("admission_text_not_verbatim")
+    start, end = span
+    if start < 0 or end <= start or end > len(row["text"]) or row["text"][start:end] != text:
         return pending("admission_text_not_verbatim")
     if not in_example_corpus(row):
         return pending("example_outside_corpus")
-    kinds = classify_passage(readers, row["text"])
-    if kinds:
-        return pending("example_in_excluded_scope:" + ",".join(kinds), kinds)
-    hits = scope_hits(readers, row["text"], start, end)
-    if hits:
-        return pending("example_in_excluded_scope:" + ",".join(hits), hits)
-    problem = sentence_problem(readers, text, forms, chunk=row["text"], start=start)
-    if problem:
-        return pending(problem)
+
+    dict_author: str | None = None
+    dict_work: str | None = None
+    literature_second = False
+
+    if table == "textbooks":
+        kinds = defective_page_marks(row["text"])
+        if kinds:
+            return pending("example_in_excluded_scope:" + ",".join(kinds), kinds)
+        hits = scope_hits(readers, row["text"], start, end)
+        if hits:
+            return pending("example_in_excluded_scope:" + ",".join(hits), hits)
+        problem = sentence_problem(readers, text, forms, chunk=row["text"], start=start)
+        if problem:
+            return pending(problem)
+    elif table in DICT_TABLES:
+        problem, dict_author, dict_work, is_a1 = _dictionary_check(readers, row, text, start, end, forms)
+        if problem:
+            return pending(problem)
+        if not is_a1:
+            if not has_readable_first:
+                return pending("literature_example_requires_readable_first")
+            literature_second = True
+    else:
+        # literary_texts (modern prose/fable with named Ukrainian author and work).
+        if _has_verse_break(readers, text):
+            return pending("dictionary_verse_line_break")
+        problem = sentence_problem(
+            readers, text, forms, chunk=row["text"], start=start, require_a1=False, allow_non_dialogue_question=True
+        )
+        if problem:
+            return pending(problem)
+        words = _words(text)
+        if not a1_readable(readers, [w for w in words if w not in forms]):
+            if not has_readable_first:
+                return pending("literature_example_requires_readable_first")
+            literature_second = True
+
     if sense is None or not sense["definition"]:
         return pending("admission_sense_missing")
     value = review_value(card_id, text, passage, sense, link)
     review = admission.get("review") or {}
-    contributor_family = UKRAINIAN_REVIEWERS.get(admission["contributor"]["model"], admission["contributor"]["family"])
+    contributor = admission.get("contributor") or {}
+    contributor_family = UKRAINIAN_REVIEWERS.get(contributor.get("model", ""), contributor.get("family"))
     if review.get("id") and review.get("verdict") in ("REQUEST_CHANGES", "BLOCKED"):
         # A recorded rejection keeps the pick in the audit with the reviewer's finding.
         return {**pending("admission_review_rejected"), "finding": review.get("finding")}
-    if not review.get("id") or review.get("verdict") != "APPROVE" or not review.get("pinned_head"):
-        # An approval counts only with its task id and the exact head the reviewer saw.
+    has_head = bool(review.get("pinned_head"))
+    raw_review_sha = review.get("review_sha256")
+    has_review_sha = isinstance(raw_review_sha, str) and bool(SHA256_HEX.fullmatch(raw_review_sha))
+    if raw_review_sha is not None and not has_review_sha:
         return pending("admission_review_missing")
-    if UKRAINIAN_REVIEWERS.get(review.get("reviewer_model", "")) in (None, contributor_family):
+    if not review.get("id") or review.get("verdict") != "APPROVE" or not (has_head or has_review_sha):
+        # An approval counts only with its task id and either a Git head or the answer file SHA-256.
+        return pending("admission_review_missing")
+    if not contributor_family or UKRAINIAN_REVIEWERS.get(review.get("reviewer_model", "")) in (
+        None,
+        contributor_family,
+    ):
         return pending("admission_review_not_independent")
     if review.get("value_sha256") != value:
-        # A rewrite after review reopens the decision (design §6.A.3).
+        # A rewrite after review reopens the decision (design §6.A.5).
         return pending("admission_review_reopened")
-    return {
+
+    review_out: dict[str, Any] = {
+        k: review.get(k) for k in ("id", "reviewer_model", "verdict", "value_sha256", "recorded_at")
+    }
+    if has_head:
+        review_out["pinned_head"] = review["pinned_head"]
+    if has_review_sha:
+        review_out["review_sha256"] = raw_review_sha
+
+    out: dict[str, Any] = {
         **base,
         "state": "admitted",
         "reason": None,
         "excluded_scope": [],
-        "attribution": attribution(row),
+        "attribution": attribution(row, author=dict_author, work=dict_work),
         "meaning_form_link_sha256": link,
         "value_sha256": value,
-        "review": {
-            k: review[k] for k in ("id", "reviewer_model", "verdict", "value_sha256", "pinned_head", "recorded_at")
-        },
+        "review": review_out,
     }
+    if table in DICT_TABLES:
+        out["author"] = dict_author
+        out["work"] = dict_work
+        out["source_label"] = SOURCE_LABELS[table]
+        if table == "sum20_mirror_articles":
+            out["mirror"] = True
+    elif table == "literary_texts":
+        out["author"] = row["author"].strip()
+        out["work"] = row["work"].strip()
+    if literature_second:
+        out["label"] = "literature"
+    return out
