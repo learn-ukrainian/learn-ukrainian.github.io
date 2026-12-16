@@ -10,10 +10,10 @@ from __future__ import annotations
 
 import itertools
 import re
+from collections.abc import Callable
 from typing import Any
 
 from scripts.atlas.word_card_meanings import (
-    MIRROR_HEADER,
     SUPERSCRIPTS,
     mirror_partitions,
     vts_partitions,
@@ -100,6 +100,19 @@ HEADER_LABEL = re.compile(
     r"(?<![\w-])(?:діал|заст|розм|рідко|книжн|спец|ірон|зневажл|жарт|поет|фольк|уроч|вульг|лайл|арх|іст|офіц"
     r"|канц|фам|пестл|згруб|евф|церк|жарг|прост|бот|зоол|анат|мед|хім|фіз|грам|лінгв|муз|військ|юр|техн|мор|спорт)\."
 )
+_LABEL_BEFORE_CHAIN = re.compile(r"(?:" + HEADER_LABEL.pattern + r"|ц-с\.|рідко\.?)\s*[,;]?\s*$")
+_LABEL_VARIANT_CONJ = re.compile(r"(?<![\w-])(?:і|й|та|або)\s+$")
+_LABEL_CHAIN_NEXT = re.compile(
+    r"^\s*[,;]\s*(?:"
+    + HEADER_LABEL.pattern
+    + r"|рідко(?:\.|(?=\s|,|;|$))"
+    + r"|(?:ц-с|перен|зменш|збільш|фарм|астр|біол|геогр|геол|ек|етн|мат|міф|політ|психол|рел|с\.-г\.|театр|філос|фін|фото|шах)\.)"
+)
+_HEADER_LABEL_TAIL_OK = re.compile(
+    r"^(?:[.;:]\s*$|[;:]"
+    r"|,\s*(?:(?:перех|неперех|безос|невідм)\.|(?:тільки|лише)\s+(?:одн|мн)\.)"
+    r"|[А-ЯІЇЄҐ][а-яіїєґ'’ʼ`́])"
+)
 ATTRIBUTION = re.compile(r"\(([А-ЯІЇЄҐ][^()]{0,70})\)(?=\s*(?:;|\.|//|$))")
 WORD = re.compile(r"[А-Яа-яЄєІіЇїҐґ'ʼ’]+")
 # Usage notes inside a header/sense that mention another POS («у сполуч. із займ. “я”», «з підсил. част. ж»).
@@ -164,6 +177,7 @@ EMPTY_MIRROR_STUB = re.compile(
     r"^\s*\S+\s+(" + MIRROR_HEAD_CAPS + r")(?:\s*,\s*а\s*,\s*е)?\.\s*$",
 )
 LOWERCASE_DEF_OPEN = re.compile(r"(?<![\w'’-])(?:те\s+саме,\s*що|те\s+ж,\s*що|а\))\s+")
+INSERT_DEF_OPEN = re.compile(r"(?<![\w-])у\s+знач\.\s+вставн\.\s*сл\.\s+(?=[а-яіїєґ])")
 STRESSED_TOKEN = re.compile(r"(?<![\w'’`-])([А-Яа-яЄєІіЇїҐґ'’ʼ`́-]+)")
 
 
@@ -202,6 +216,7 @@ def _grammar_pos(text: str) -> str | None:
         (r"\bчаст\.", "part"),
         (r"\bвиг\.", "intj"),
         (r"\bім\.", "noun"),
+        (r"\b(?:присудк\.\s*сл\.|пред\.)", "predic"),
         (r"(?:^|[ ,;])-?[ая]\s*,\s*-?[еє](?=[.,;\s]|$)", "adj"),
         (r"(?:^|[ ,;])(?:ч|ж|с|мн)\.(?=[,;\s]|$)", "noun"),
     ):
@@ -234,7 +249,12 @@ def _pos_fits(teaching: str | None, printed: set[str | None]) -> bool:
     labels = printed - {None}
     if "redirect" in labels:
         return False
-    return not labels or teaching in labels or (teaching == "pron" and "adj" in labels)
+    return (
+        not labels
+        or teaching in labels
+        or (teaching == "pron" and "adj" in labels)
+        or (teaching in ("adv", "noninfl") and "predic" in labels)
+    )
 
 
 def is_empty_stub(source: dict[str, Any]) -> bool:
@@ -704,10 +724,7 @@ def partitions(source: dict[str, Any], spelling: str) -> list[dict[str, Any]]:
         lead = re.match(r"\s*(" + MIRROR_HEAD_CAPS + r")", hdr_text)
         if lead and _head_key(lead.group(1)) == spelling:
             raw_head = lead.group(1)
-            if raw_head.count(ACUTE) == 1:
-                head = raw_head.replace("’", "'").lower()
-            elif ACUTE not in raw_head:
-                head = plain(raw_head.lower())
+            head = raw_head.replace("’", "'").lower() if ACUTE in raw_head else plain(raw_head.lower())
         pos = _grammar_pos(hdr_text)
         aspect: str | None = None
         if not re.search(r"(?<![\w-])(?:недок\.\s+і\s+док\.|док\.\s+і\s+недок\.)", hdr_text.casefold()):
@@ -768,52 +785,73 @@ ROMAN_ORDER = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X")
 def explicit_partition(source: dict[str, Any], spelling: str, label: str) -> dict[str, Any] | None:
     """The homonym partition a recorded decision names, read from the store or None.
 
-    A decision names the printed homonym label: a numbered СУМ-20 mirror head («КОСА́¹») or a
-    ВТС Roman number («I»). The label must occur exactly once, every header of the page must
-    run in order (¹, ², … or I, II, …), and the partition ends at the next header of the
-    same spelling. Unnumbered heads after the numbered ones («КО́СА, невідм.») close the
-    span and are never read as part of it. Nothing is guessed: any other shape is None.
+    A decision names the printed homonym label: a numbered or distinct-stress СУМ-20 mirror
+    head («КОСА́¹», «НІ¹», «У²», «ВИХО́ДИТИ», or a unique bare superscript «¹») or a ВТС Roman
+    number («I», «II»). The label must occur exactly once, every header of the page must run
+    in valid order, and the partition ends at the next header of the same spelling. Redirect
+    partitions carry `pos='redirect'` and `redirect_to`. Nothing is guessed: any other shape
+    is None.
     """
     text = source["article_text"]
     footer = FOOTER.search(text)
     end = footer.start() if footer else len(text)
+    extra: dict[str, Any] = {}
     if source["table"] == "sum20_mirror_articles":
-        heads = [m for m in MIRROR_HEADER.finditer(text, 0, end) if _head_key(m[1]) == spelling]
-        numbered = [m for m in heads if m[2]]
-        if [m[2] for m in numbered] != list(SUPERSCRIPTS[: len(numbered)]):
+        lookup = re.match(rf"\s*{re.escape(source['headword'])}\s+", text, re.IGNORECASE)
+        start = lookup.end() if lookup else 0
+        heads = _mirror_header_matches(text, start, end, spelling)
+        if not heads or not _mirror_headers_valid(heads):
             return None
-        hits = [m for m in numbered if m[1] + m[2] == label]
+        hits = [m for m in heads if m.group(1) + m.group(2) == label]
+        if not hits and label in SUPERSCRIPTS:
+            hits = [m for m in heads if m.group(2) == label]
+        if not hits and ACUTE not in label and label[-1:] in SUPERSCRIPTS:
+            hits = [m for m in heads if plain(m.group(1)) + m.group(2) == label]
         if len(hits) != 1:
             return None
         hit = hits[0]
         later = [m.start() for m in heads if m.start() > hit.start()]
-        span = [hit.start(), later[0] if later else end]
-        head = plain(hit[1].lower()) if ACUTE not in hit[1] else hit[1].lower()
+        span = _trim_span(text, hit.start(), later[0] if later else end)
+        head = plain(hit.group(1).lower()) if ACUTE not in hit.group(1) else hit.group(1).lower()
+        redir_m = MIRROR_PART_REDIRECT.match(text[span[0] : span[1]])
+        if redir_m:
+            extra = {
+                "pos": "redirect",
+                "redirect_to": _head_key(redir_m.group(1)),
+                "redirect_homonym": redir_m.group(2) or redir_m.group(3) or redir_m.group(4),
+            }
     elif source["table"] == "slovnyk_me_entries":
-        markers = list(ROMAN.finditer(text, 0, end))
-        if [m[1] for m in markers] != list(ROMAN_ORDER[: len(markers)]):
+        lookup = re.match(rf"\s*{re.escape(spelling)}\s+", text[:end], re.IGNORECASE)
+        after_lookup = lookup.end() if lookup else 0
+        default_head = ""
+        roman_start = after_lookup
+        pre_head = re.match(r"([А-Яа-яІіЇїЄєҐґ'’`́-]+)\s+(?=I\s)", text[after_lookup:end])
+        if pre_head and _head_key(pre_head.group(1)) == spelling:
+            default_head = _vts_head(pre_head.group(1))
+            roman_start = after_lookup + pre_head.end()
+        markers = _vts_roman_markers(text, roman_start, end)
+        if not markers or [m.group(1) for m in markers] != list(ROMAN_ORDER[: len(markers)]):
             return None
-        hits = [m for m in markers if m[1] == label]
+        hits = [m for m in markers if m.group(1) == label]
         if len(hits) != 1:
             return None
         hit = hits[0]
         later = [m.start() for m in markers if m.start() > hit.start()]
-        span = [hit.start(), later[0] if later else end]
-        printed = re.match(r"[IVX]+\s+(" + HEAD_WORD + r")", text[hit.start() : span[1]])
-        head = ""
-        if printed and _head_key(printed[1].split("-")[0]) == spelling:
-            head = _vts_head(printed[1].split("-")[0])
+        span = _trim_span(text, hit.start(), later[0] if later else end)
+        segment = text[span[0] : span[1]]
+        redir_m = VTS_HEADER_REDIRECT.match(segment)
+        if redir_m:
+            head = default_head
+            extra = {
+                "pos": "redirect",
+                "redirect_to": _head_key(redir_m.group(1)),
+                "redirect_homonym": redir_m.group(2) or redir_m.group(3),
+            }
         else:
-            # An implicit head («ка́ва I -и, ж. … II -и, ж.»): the stressed spelling printed
-            # once before the first number heads every partition.
-            lead = re.match(r"\s*\S+\s+(" + HEAD_WORD + r")\s+I\s", text)
-            if lead and _head_key(lead[1]) == spelling:
-                head = _vts_head(lead[1])
+            head, _ = _vts_extract_head(segment, spelling, default_head)
     else:
         return None
-    while span[1] > span[0] and text[span[1] - 1].isspace():
-        span[1] -= 1
-    return {"partition": label, "pos": None, "aspect": None, "head": head, "span": span}
+    return {"partition": label, "pos": None, "aspect": None, "head": head, "span": span, **extra}
 
 
 def _vts_head(raw: str) -> str:
@@ -881,6 +919,12 @@ SUB_SENSE_BREAK = re.compile(r"\s(?://|\|\||◇|△|○)(?:\s|$)")
 IDIOM_BREAK = re.compile(r"\s(?:◇|△|○)(?:\s|$)")
 SUB_SENSE_SEP_SUM20 = re.compile(r"\s//\s+")
 SUB_SENSE_SEP_VTS = re.compile(r"\s\|\|\s+")
+MIRROR_SENT_START = re.compile(r"(?:^\s*|(?<=[.!?;])\s+)")
+MIRROR_CLAUSE = re.compile(r"(?:[^;.!?]|[.!?](?!\s+(?:[А-ЯІЇЄҐ(\[]|$)))+")
+MIRROR_NUMBERED_PHRASE = re.compile(r"^\(\d+\)\s+\[?[А-ЯІЇЄҐ]")
+MIRROR_XREF_PHRASE = re.compile(r"^\[?[А-ЯІЇЄҐ].*(?<![\w-])див\.\s+[а-яіїєґ'’ʼ́-]+[¹²³⁴⁵⁶⁷⁸⁹]?\.?\s*$")
+IMPERATIVE_QUALIFIER = re.compile(r"(?<![\w-])(?<!з\s)(?<!із\s)(?<!зі\s)наказ\.\s*сп\.\s+")
+IMPERATIVE_LIST = re.compile(r"([а-яіїєґ'’ʼ́`-]+)!?(?:\s*(?:,\s*[а-яіїєґ'’ʼ́`-]+!?|\(\s*[а-яіїєґ'’ʼ́`-]+!?\s*\)))*")
 QUOTE_OPENER_END = re.compile(r'(?:^|[\s.])(?:[–—*\[«“„"])$')
 SUBSENSE_QUOTATION = re.compile(
     r":\]|\s\.\.(?:\s|$)"
@@ -902,6 +946,132 @@ DEF_END = re.compile(
     r"|[.!?](?=\s+(?:[–—*\[\◇△○А-ЯІЇЄҐ]|[«“„\"][А-ЯІЇЄҐ–—.]|\(\d+\)))"
     r"|(?<=\))[.!?](?=\s+\d{2,}\s+[а-яіїєґА-ЯІЇЄҐ])"
     r"|[.!?](?=[;\s]*$)"
+)
+DAMAGED_ANTONYM_TAIL = re.compile(r"\s*;\s*[ІI]прот\..*$")
+CONTENTLESS_DEF_END = re.compile(
+    r"(?:(?:при|на|для|з)\s+(?:позначенн[іяю]|позначенням|означенн[іяю]|означенням)"
+    r"|(?:у|в)\s+знач\.?|(?:у|в)живається)[\s.:;]*$",
+    re.IGNORECASE,
+)
+LIST_FIRST_POINT = re.compile(r"\s*(?:[–—]\s*)?(?:[Аа]\)|1\)|\(1\))\s+")
+LIST_SECOND_POINT = re.compile(r"[.;]?\s+(?:[–—]\s*)?(?:[Бб]\)|2\)|\(2\))\s+")
+REPEATED_WORD = re.compile(
+    r"(?<![А-Яа-яЄєІіЇїҐґ'’ʼ-])([А-Яа-яЄєІіЇїҐґ]+)\s+\1(?![А-Яа-яЄєІіЇїҐґ'’ʼ-])",
+    re.IGNORECASE,
+)
+OPENING_TWO_WORDS = re.compile(r"^([А-ЯІЇЄҐ][а-яіїєґ'’ʼ]+)\s+([а-яіїєґ'’ʼ]+)(?![А-Яа-яЄєІіЇїҐґ'’ʼ-])")
+BARE_WORD_TAIL = re.compile(r"^\s+[а-яіїєґ'’ʼ]+\.?\s*$")
+# Ukrainian phase, modal, volitional and directive verbs that legitimately govern a bare infinitive.
+INFINITIVE_GOVERNORS = frozenset(
+    {
+        "бажати",
+        "боятися",
+        "веліти",
+        "вимагати",
+        "вирішити",
+        "вирішувати",
+        "відмовитися",
+        "відмовлятися",
+        "вміти",
+        "встигати",
+        "встигнути",
+        "вчити",
+        "вчитися",
+        "давати",
+        "дати",
+        "дозволити",
+        "дозволяти",
+        "допомагати",
+        "допомогти",
+        "заборонити",
+        "забороняти",
+        "забувати",
+        "забути",
+        "закінчити",
+        "закінчувати",
+        "залишати",
+        "залишити",
+        "запропонувати",
+        "запросити",
+        "запрошувати",
+        "захотіти",
+        "збиратися",
+        "звикати",
+        "звикнути",
+        "згодитися",
+        "згоджуватися",
+        "зібратися",
+        "змогти",
+        "змусити",
+        "змушувати",
+        "зуміти",
+        "іти",
+        "йти",
+        "кидати",
+        "кинути",
+        "лінуватися",
+        "любити",
+        "лягати",
+        "лягти",
+        "мати",
+        "могти",
+        "мусити",
+        "наважитися",
+        "наважуватися",
+        "навчати",
+        "навчатися",
+        "навчити",
+        "навчитися",
+        "наказати",
+        "наказувати",
+        "намагатися",
+        "обіцяти",
+        "перестати",
+        "переставати",
+        "піти",
+        "планувати",
+        "побажати",
+        "погодитися",
+        "погоджуватися",
+        "поїхати",
+        "полюбити",
+        "пообіцяти",
+        "попросити",
+        "порадити",
+        "посміти",
+        "поспішати",
+        "поспішити",
+        "почати",
+        "починати",
+        "прагнути",
+        "прийти",
+        "примусити",
+        "примушувати",
+        "припинити",
+        "припиняти",
+        "приходити",
+        "пробувати",
+        "продовжити",
+        "продовжувати",
+        "пропонувати",
+        "просити",
+        "радити",
+        "сідати",
+        "сісти",
+        "сміти",
+        "соромитися",
+        "спонукати",
+        "спробувати",
+        "ставати",
+        "старатися",
+        "стати",
+        "уміти",
+        "учити",
+        "учитися",
+        "ходити",
+        "хотіти",
+        "їхати",
+    }
 )
 
 
@@ -958,15 +1128,73 @@ def _definition_start(text: str, start: int, end: int) -> int:
     lower = LOWERCASE_DEF_OPEN.search(text, start, end)
     if lower:
         return lower.start()
+    insert = INSERT_DEF_OPEN.search(text, start, end)
+    if insert:
+        return insert.end()
     return end
 
 
 def _end_of_definition(text: str, start: int, end: int) -> int:
     # «і т. ін. (про рослини, тварин).» continues the definition: a parenthesis does not end it.
+    def_end = end
     for match in DEF_END.finditer(text[:end]):
         if match.start() > start:
-            return match.start() + (1 if text[match.start()] in ".!?" else 0)
+            def_end = match.start() + (1 if text[match.start()] in ".!?" else 0)
+            break
+    if def_end < end and CONTENTLESS_DEF_END.search(text[start:def_end]):
+        first = LIST_FIRST_POINT.match(text, def_end, end)
+        if first:
+            item_start = first.end()
+            nxt = LIST_SECOND_POINT.search(text, item_start, end)
+            nxt_stop = (nxt.start() + (1 if text[nxt.start()] == "." else 0)) if nxt else end
+            norm_stop = next(
+                (
+                    m.start() + (1 if text[m.start()] in ".!?" else 0)
+                    for m in DEF_END.finditer(text[:end])
+                    if m.start() > item_start
+                ),
+                end,
+            )
+            return min(nxt_stop, norm_stop)
+    return def_end
+
+
+def _trim_damaged_tail(text: str, start: int, end: int) -> int:
+    """Cut a damaged «; Іпрот. …» / «; Iпрот. …» antonym tail with exact source offsets."""
+    match = DAMAGED_ANTONYM_TAIL.search(text, start, end)
+    if match and match.start() > start:
+        return match.start()
     return end
+
+
+def definition_damaged(
+    definition: str,
+    *,
+    source_table: str = "",
+    vts_definitions: set[str] | None = None,
+    is_infinitive: Callable[[str], bool] | None = None,
+) -> str | None:
+    """Typed damage reason when a dictionary definition is corrupted by a mirror, else None."""
+    text = definition.strip()
+    if not text:
+        return None
+    if REPEATED_WORD.search(text):
+        return "repeated_word"
+    if CONTENTLESS_DEF_END.search(text):
+        return "contentless_definition"
+    if source_table == "sum20_mirror_articles" and vts_definitions and text not in vts_definitions:
+        for vts_def in vts_definitions:
+            stem = vts_def.rstrip(".")
+            if stem and text.startswith(stem) and BARE_WORD_TAIL.match(text[len(stem) :]):
+                return "mirror_vts_bare_tail"
+    pair = OPENING_TWO_WORDS.match(text)
+    if pair:
+        first = pair.group(1).lower().replace("’", "'").replace("ʼ", "'")
+        second = pair.group(2).lower().replace("’", "'").replace("ʼ", "'")
+        check_inf = is_infinitive or (lambda w: w.endswith(("ти", "тися", "тись")))
+        if first not in INFINITIVE_GOVERNORS and check_inf(first) and check_inf(second):
+            return "adjacent_infinitives"
+    return None
 
 
 def government(text: str, start: int, end: int, locator_of) -> list[dict[str, Any]]:
@@ -1002,6 +1230,31 @@ def government(text: str, start: int, end: int, locator_of) -> list[dict[str, An
     return out
 
 
+def _mirror_quotation_end(source: dict[str, Any], start: int, end: int) -> int:
+    """Stop СУМ-20 quotations where unmarked trailing set phrases begin."""
+    if source["table"] not in ("sum20_articles", "sum20_mirror_articles"):
+        return end
+    segment = source["article_text"][start:end]
+    for match in MIRROR_SENT_START.finditer(segment):
+        pos = match.end()
+        clause_m = MIRROR_CLAUSE.match(segment, pos)
+        if clause_m:
+            clause = clause_m.group(0)
+            if MIRROR_NUMBERED_PHRASE.match(clause) or (ACUTE in clause and MIRROR_XREF_PHRASE.match(clause)):
+                return start + pos
+    return end
+
+
+def imperative_qualifier_forms(qualifier: str) -> list[str]:
+    """Lowercase forms explicitly named right after «наказ. сп.» in a sense qualifier."""
+    cleaned = plain(qualifier).replace("`", "").replace("’", "'").replace("ʼ", "'")
+    match = IMPERATIVE_QUALIFIER.search(cleaned)
+    span = IMPERATIVE_LIST.match(cleaned, match.end()) if match else None
+    if not span:
+        return []
+    return re.findall(r"[а-яіїєґ'-]+", span.group(0))
+
+
 def illustrations(text: str, start: int, end: int, locator_of) -> list[dict[str, Any]]:
     """Attributed quotations inside one sense, each with exact offsets."""
     out = []
@@ -1027,6 +1280,49 @@ def illustrations(text: str, start: int, end: int, locator_of) -> list[dict[str,
     return out
 
 
+def _mask_parens(text: str) -> str:
+    """Replace parenthesised text with equal-length spaces so character offsets stay exact."""
+    out: list[str] = []
+    depth = 0
+    for ch in text:
+        if ch == "(":
+            depth += 1
+            out.append(" ")
+        elif ch == ")":
+            if depth > 0:
+                depth -= 1
+            out.append(" ")
+        else:
+            out.append(" " if depth > 0 else ch)
+    return "".join(out)
+
+
+def header_labels(text: str, start: int, end: int, locator_of) -> list[dict[str, Any]]:
+    """Whole-headword usage labels inside `text[start:end]`, excluding variant/form/government labels."""
+    masked = _mask_parens(text[start:end])
+    out: list[dict[str, Any]] = []
+    for match in HEADER_LABEL.finditer(masked):
+        group_start = match.start()
+        while True:
+            prev = _LABEL_BEFORE_CHAIN.search(masked[:group_start])
+            if prev is None:
+                break
+            group_start = prev.start()
+        if _LABEL_VARIANT_CONJ.search(masked[:group_start]):
+            continue
+        pos = match.end()
+        while True:
+            nxt = _LABEL_CHAIN_NEXT.match(masked, pos)
+            if nxt is None:
+                break
+            pos = nxt.end()
+        tail = masked[pos:].lstrip()
+        if tail and not _HEADER_LABEL_TAIL_OK.match(tail):
+            continue
+        out.append({"label": match.group(0), "locator": locator_of(start + match.start(), start + match.end())})
+    return out
+
+
 def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
     text = source["article_text"]
 
@@ -1041,10 +1337,7 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
         "singular_only": [
             locator_of(h_start + m.start(), h_start + m.end()) for m in SG_ONLY.finditer(text[h_start:h_end])
         ],
-        "labels": [
-            {"label": m.group(0), "locator": locator_of(h_start + m.start(), h_start + m.end())}
-            for m in HEADER_LABEL.finditer(text[h_start:h_end])
-        ],
+        "labels": header_labels(text, h_start, h_end, locator_of),
     }
     out = []
     sub_sep = SUB_SENSE_SEP_VTS if source["table"] == "slovnyk_me_entries" else SUB_SENSE_SEP_SUM20
@@ -1055,7 +1348,8 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
         sub_splits = list(sub_sep.finditer(text, b_start, sense_end))
         main_end = sub_splits[0].start() if sub_splits else sense_end
         definition_at = _definition_start(text, b_start, main_end)
-        definition_end = _end_of_definition(text, definition_at, main_end)
+        raw_def_end = _end_of_definition(text, definition_at, main_end)
+        definition_end = _trim_damaged_tail(text, definition_at, raw_def_end)
         prefix = text[b_start:definition_at]
         qualifier_start = b_start + len(prefix) - len(prefix.lstrip())
         qualifier_end = b_start + len(prefix.rstrip())
@@ -1074,7 +1368,9 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
                 "government": government(text, b_start, definition_at, locator_of),
                 "singular_only": parent_sg,
                 "plural_only": parent_pl,
-                "illustrations": illustrations(text, definition_end, main_end, locator_of),
+                "illustrations": illustrations(
+                    text, raw_def_end, _mirror_quotation_end(source, raw_def_end, main_end), locator_of
+                ),
             }
         )
         sub_idx = 0
@@ -1082,13 +1378,14 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
             c_start = split_m.end()
             c_end = sub_splits[idx + 1].start() if idx + 1 < len(sub_splits) else sense_end
             s_def_at = _definition_start(text, c_start, c_end)
-            s_def_end = _end_of_definition(text, s_def_at, c_end)
+            s_raw_def_end = _end_of_definition(text, s_def_at, c_end)
+            s_def_end = _trim_damaged_tail(text, s_def_at, s_raw_def_end)
             s_prefix = text[c_start:s_def_at]
             s_qual_start = c_start + len(s_prefix) - len(s_prefix.lstrip())
             s_qual_end = c_start + len(s_prefix.rstrip())
             s_qual = text[s_qual_start:s_qual_end]
             s_def = text[s_def_at:s_def_end].strip()
-            s_tail = text[s_def_end:c_end]
+            s_tail = text[s_raw_def_end:c_end]
             if (
                 not s_def
                 or QUOTE_OPENER_END.search(s_qual)
@@ -1120,7 +1417,9 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
                     "government": government(text, c_start, s_def_at, locator_of),
                     "singular_only": sub_sg,
                     "plural_only": sub_pl,
-                    "illustrations": illustrations(text, s_def_end, c_end, locator_of),
+                    "illustrations": illustrations(
+                        text, s_raw_def_end, _mirror_quotation_end(source, s_raw_def_end, c_end), locator_of
+                    ),
                 }
             )
     return {
@@ -1342,3 +1641,103 @@ def redirect_target(source: dict[str, Any]) -> str | None:
     """A whole article that only says «X див. Y.» names its target Y."""
     match = REDIRECT_RAW.match(source["article_text"])
     return _head_key(match.group(1)) if match else None
+
+
+def redirect_target_readings(source: dict[str, Any]) -> list[str]:
+    """Stressed target readings printed by a whole-article redirect («див. прокида́тися.» → ['прокида́тися'])."""
+    match = REDIRECT_RAW.match(source["article_text"])
+    if not match:
+        return []
+    norm = _normalize_stressed_token(match.group(1), source["table"])
+    return split_stress_readings(norm) if norm else []
+
+
+def redirect_homonym(source: dict[str, Any]) -> str | None:
+    """The homonym label a whole-article redirect prints after its target («в²» → '²', «з II» → 'II')."""
+    match = REDIRECT_RAW.match(source["article_text"])
+    if not match:
+        return None
+    return match.group(2) or match.group(3) or match.group(4)
+
+
+PLURAL_HEADWORD_LABEL = re.compile(r"(?:^|[ ,;])мн\.(?=[,;\s]|$)")
+SINGULAR_IN_PLURAL_HEADER = re.compile(r"(?<![\w-])одн\.\s+")
+NONINFL_QUALIFIER = re.compile(r"(?<![\w-])невідм\.")
+PART_REDIRECT_TARGET = re.compile(r"(?:див\.|те\s+саме,\s*що)\s+(" + HEAD_WORD + r")", re.IGNORECASE)
+
+
+def is_plural_headword_header(header_text: str) -> bool:
+    """True when the article header (outside parentheses) declares a plural headword («мн.»)."""
+    return bool(PLURAL_HEADWORD_LABEL.search(plain(_strip_parens(header_text)).casefold()))
+
+
+def plural_header_prints_singular(
+    source: dict[str, Any], header_span: tuple[int, int], lemma: str, head_readings: list[str]
+) -> bool:
+    """True when a plural-headword header itself prints `lemma` in «одн. ...» with an agreeing stress mark."""
+    text = source["article_text"]
+    h_start, h_end = header_span
+    odn = SINGULAR_IN_PLURAL_HEADER.search(text, h_start, h_end)
+    if not odn:
+        return False
+    tokens = _header_tokens_from_span(source, odn.end(), h_end)
+    readings = [reading for key, reading, _ in tokens if key == lemma]
+    if not readings:
+        return False
+    return not head_readings or any(r in head_readings for r in readings)
+
+
+def part_redirect_readings(source: dict[str, Any], part: dict[str, Any]) -> list[str]:
+    """Stressed target readings printed by a redirect partition («ЛИШ¹ див. лише́1.» → ['лише́'])."""
+    start, end = part["span"]
+    match = PART_REDIRECT_TARGET.search(source["article_text"][start:end])
+    if not match:
+        return []
+    norm = _normalize_stressed_token(match.group(1), source["table"])
+    return split_stress_readings(norm) if norm else []
+
+
+def substantivized_noun_senses(
+    source: dict[str, Any],
+    part: dict[str, Any],
+    *,
+    feminine_lemma: str | None = None,
+    head_readings: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Senses/subsenses inside an adjective partition explicitly marked «у знач. ім.» with a definition.
+
+    When `feminine_lemma` is set (e.g. «наречена» inside «наречений»), only senses whose qualifier
+    explicitly names that feminine form with «ж.» (and agreeing stress if marked) are returned.
+    """
+    if "adj" not in partition_pos(source, part):
+        return []
+    extracted = senses(source, part)["senses"]
+    out: list[dict[str, Any]] = []
+    for item in extracted:
+        raw_qual = item.get("qualifier") or ""
+        qual = plain(raw_qual).casefold()
+        match = IN_MEANING_POS.search(qual)
+        if not (match and match.group(1) == "ім" and item.get("definition")):
+            continue
+        if feminine_lemma is not None:
+            if not re.search(rf"(?<![\w-]){re.escape(feminine_lemma)}(?![\w-])", qual):
+                continue
+            if not re.search(r"(?:^|[ ,;])ж\.(?=[,;\s]|$)", qual):
+                continue
+            if head_readings:
+                q_start, q_end = [int(n) for n in item["qualifier_locator"].split("[")[1].rstrip("]").split(":")]
+                q_readings = [r for k, r, _ in _header_tokens_from_span(source, q_start, q_end) if k == feminine_lemma]
+                if q_readings and not any(r in head_readings for r in q_readings):
+                    continue
+        out.append(item)
+    return out
+
+
+def noninfl_senses(source: dict[str, Any], part: dict[str, Any]) -> list[dict[str, Any]]:
+    """Senses/subsenses explicitly marked «невідм.» with a definition (e.g. «мінус» / «плюс» s2)."""
+    extracted = senses(source, part)["senses"]
+    return [
+        item
+        for item in extracted
+        if item.get("definition") and NONINFL_QUALIFIER.search(plain(item.get("qualifier") or "").casefold())
+    ]
