@@ -21,7 +21,11 @@ from .words import normalize_key, parse_plan_word_order
 
 ROOT = Path(__file__).resolve().parents[3]
 SITE_CSS = "site/src/styles/word-card-preview.css"
-STATUS = {"ready": "Готова до публікації", "held": "Утримана до перевірки", "blocked": "Заблокована"}
+STATUS = {
+    "ready": "форми, наголос і тлумачення перевірено",
+    "held": "відкладено до перевірки",
+    "blocked": "заблоковано",
+}
 KIND_LABELS = {"word": "слово", "phrase": "словосполучення", "name": "власна назва"}
 POS_LABELS_UK = {
     "noun": "іменник",
@@ -50,7 +54,7 @@ REASONS = {
     ),
     "held:dictionary_partition_unresolved": "картку ще не прив'язано до відповідного омоніма словникової статті",
     "held:dictionary_entry_missing": "немає статті в дозволених словниках",
-    "held:dictionary_pos_mismatch": "частина мови у словнику не збігається",
+    "held:dictionary_pos_mismatch": "частина мови у словнику не збігається з частиною мови у ВЕСУМ",
     "held:dictionary_sense_unparsed": "не вдалося розібрати одне зі значень словникової статті",
     "optional_stress_unresolved": "наголос необов'язкової форми не підтверджено",
     "sense_not_chosen": "не вибрано значення для уроку",
@@ -63,8 +67,8 @@ REASONS = {
     "decision_definition_digest_mismatch": "текст значення у словнику змінився після затвердження рішення",
     "decision_sense_missing": "вибраного значення більше немає у словниковій статті",
     "decision_review_not_independent": "вибір значення або прикладу має схвалити незалежна модель іншої родини",
-    "decision_example_digest_mismatch": "контрольна сума прикладу не збігається з рішенням",
-    "decision_entry_mismatch": "номер статті ВЕСУМ у рішенні не збігається з карткою",
+    "decision_example_digest_mismatch": "контрольна сума прикладу не збігається із записаною в рішенні",
+    "decision_entry_mismatch": "номер статті ВЕСУМ у рішенні не збігається з номером на картці",
     "decision_duplicate_card": "для цієї картки знайдено кілька суперечливих файлів рішень",
     "binding_review_not_independent": "прив'язку словникової статті мають схвалити два читачі різних родин моделей",
     "binding_duplicate_card": "для цієї картки знайдено кілька суперечливих прив'язок",
@@ -86,7 +90,7 @@ REASONS = {
     "decision_cross_reference_changed": "цільове тлумачення, на яке посилається значення, змінилося після затвердження рішення",
     "example_unavailable": "на картці немає схваленого прикладу",
     "example_candidate_pending_admission": (
-        "кандидата прикладу не допущено: приклад на картці можливий лише після незалежної перевірки"
+        "запропонований приклад ще не схвалено: на картці показуємо лише приклад після незалежної перевірки"
     ),
     "example_admission_failed": "приклад не пройшов перевірку допуску",
     "example_admission_review_missing": "незалежний рецензент ще не схвалив вибраного прикладу",
@@ -116,8 +120,8 @@ REASONS = {
     "example_sentence_not_standard_ukrainian": "приклад містить ненормативну або застарілу форму слова",
     "example_sentence_too_long": "приклад задовгий для картки A1",
     "example_sentence_without_lexeme_form": "у прикладі немає форми цього слова",
-    "example_sentence_fragment": "приклад є неповним фрагментом речення",
-    "example_pupil_prompt": "приклад є питанням-завданням до учня",
+    "example_sentence_fragment": "приклад — це лише уривок, а не повне речення",
+    "example_pupil_prompt": "приклад — це запитання або завдання для учня",
     "example_sentence_unknown_vesum_word": "у прикладі є слово, якого немає у ВЕСУМ",
     "example_literature_example_requires_readable_first": (
         "літературний приклад складнішого рівня можливий лише після простого прикладу A1"
@@ -130,8 +134,8 @@ REASONS = {
     "held:aspect_pair_unreviewed": "видову пару ще не підтверджено словником",
     "held:redirect_dictionary_entry_missing": "словникова стаття посилається на інше слово, якого немає в словниках",
     "held:redirect_dictionary_homonym_unbound": "словникова стаття посилається на омонім без прив'язки",
-    "held:redirect_dictionary_pos_mismatch": "частина мови цільової статті-посилання у словнику не збігається",
-    "held:redirect_dictionary_partition_unresolved": "не вдалося визначити омонім цільової статті-посилання",
+    "held:redirect_dictionary_pos_mismatch": "частина мови статті, на яку веде посилання, не збігається",
+    "held:redirect_dictionary_partition_unresolved": "не вдалося визначити омонім у статті, на яку веде посилання",
     "held:redirect_chain": "словникове посилання веде на інше посилання без тлумачення",
 }
 WITHHELD_LABELS = {
@@ -185,8 +189,8 @@ CELL_REASONS = {
     "required_form_missing": "форму не засвідчено",
     "plural_unattested_unverified": "у прив'язаних статтях ВЕСУМ і УМІФ немає форм множини",
     "ulif_entry_unparsed": "стаття УМІФ без таблиці форм",
-    "aspect_label_conflict": "вид у словнику УМІФ не збігається з ВЕСУМ",
-    "pos_label_conflict": "частина мови у словнику УМІФ не збігається",
+    "aspect_label_conflict": "вид дієслова в УМІФ не збігається з видом у ВЕСУМ",
+    "pos_label_conflict": "частина мови в УМІФ не збігається з частиною мови у ВЕСУМ",
     "vesum_impr_absent": "немає в прив'язаних статтях ВЕСУМ і УМІФ",
     "impr_ulif_only": "є лише в прив'язаній статті УМІФ, немає в статті ВЕСУМ",
     "pluralia_tantum_unconfirmed": "не підтверджено як множинний іменник",

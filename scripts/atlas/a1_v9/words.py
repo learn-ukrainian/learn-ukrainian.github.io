@@ -22,7 +22,7 @@ from typing import Any
 
 import yaml
 
-from .paradigm import is_clean
+from .paradigm import is_clean, nonstandard, tag_parts
 from .sources import ACUTE, Refusal, SourceReaders, require
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -40,6 +40,62 @@ ALPHABET = "0123456789abcdefghjkmnpqrstvwxyz"
 CARD_ID_RE = re.compile(r"wc_[0-9a-hjkmnp-tv-z]{12}")
 MOD_SLUG_RE = re.compile(r"a1-v1/([^/]+)/vocabulary\.yaml")
 TRAILING_PUNCT_RE = re.compile(r"[!?.…]+$")
+PHRASE_WORD_RE = re.compile(r"[А-ЯІЇЄҐа-яіїєґ'ʼ’]+")
+
+# Decided rows where automatic resolution picks the wrong reading for the A1 lesson.
+DECIDED_ROWS: dict[str, dict[str, Any]] = {
+    "друга": {
+        "entry": 105874,
+        "pos": "adj",
+        "lemma": "другий",
+        "kind": "word",
+        "reason": None,
+        "why": "Lesson 31 telling time ('Зараз друга'): form of ordinal другий, not noun друг.",
+    },
+    "п'ята": {
+        "entry": 328660,
+        "pos": "adj",
+        "lemma": "п'ятий",
+        "kind": "word",
+        "reason": None,
+        "why": "Lesson 31 telling time ('Зараз п'ята'): form of ordinal п'ятий, not noun п'ята (heel).",
+    },
+    "папір": {
+        "entry": 261346,
+        "pos": "noun",
+        "lemma": "папір",
+        "kind": "word",
+        "reason": None,
+        "why": "A1 teaches the material (VESUM 261346, gen. паперу), not the document (261345).",
+    },
+    "злито": {
+        "entry": None,
+        "pos": "adv",
+        "lemma": None,
+        "kind": "word",
+        "reason": "no_vesum_entry",
+        "why": "Lesson 4 pronunciation adverb ('Читай злито'), not verb злити; VESUM has no adverb entry.",
+    },
+    "бувай": {
+        "entry": None,
+        "pos": None,
+        "lemma": None,
+        "kind": "phrase",
+        "reason": None,
+        "why": "Farewell formula ('Бувай!'); the card of бувати does not explain the farewell.",
+    },
+    "та": {
+        "add": True,
+        "word": "та",
+        "entry": 387967,
+        "pos": "adj",
+        "lemma": "той",
+        "kind": "word",
+        "lesson": 20,
+        "reason": None,
+        "why": "Lesson 20 demonstrative ('Та книга стара'): second use beside conjunction та (W-052).",
+    },
+}
 
 
 def normalize_key(text: str) -> str:
@@ -277,16 +333,92 @@ def _inventory_pos(rows: list[dict[str, Any]], context_pos: dict[str, str]) -> s
     return next(iter(inferred)) if len(inferred) == 1 else None
 
 
-def _inventory_display(norm_key: str, rows: list[dict[str, Any]], kind: str) -> str:
+def _is_withheld_store_record(item: dict[str, Any]) -> bool:
+    """True when a `_words.yaml` record is marked not for learners (`learner: false`)."""
+    if item.get("learner") is False:
+        return True
+    forms = item.get("forms") or []
+    return bool(forms) and all(f.get("learner") is False for f in forms)
+
+
+def _is_proper_only_word(token: str, readers: Any) -> bool:
+    """True when VESUM knows `token` as a proper name and has no clean common-word reading."""
+    if readers is None or not hasattr(readers, "analyses") or not token:
+        return False
+    cap_analyses = readers.analyses(token)
+    low_analyses = readers.analyses(token.lower()) if token.lower() != token else []
+    all_analyses = [*cap_analyses, *low_analyses]
+    if not all_analyses:
+        return False
+    has_prop = any("prop" in tag_parts(a["tags"]) and nonstandard(a["tags"]) is None for a in all_analyses)
+    has_common = any(is_clean(a["tags"]) for a in all_analyses)
+    return has_prop and not has_common
+
+
+def _phrase_display(
+    norm_key: str,
+    raw_candidates: list[str],
+    *,
+    is_holiday: bool = False,
+    readers: Any = None,
+) -> str:
+    """Format a phrase headword as running text while keeping capital letters in names and feasts."""
+    for raw in raw_candidates:
+        cleaned = TRAILING_PUNCT_RE.sub("", _clean_display(raw)).strip()
+        if not cleaned or normalize_key(cleaned) != norm_key:
+            continue
+        tokens = PHRASE_WORD_RE.findall(cleaned)
+        if any(tok[:1].isupper() for tok in tokens[1:]):
+            return cleaned
+        if is_holiday and cleaned[:1].isupper():
+            return cleaned
+        if tokens and tokens[0][:1].isupper() and _is_proper_only_word(tokens[0], readers):
+            return cleaned
+    return norm_key
+
+
+def _inventory_display(
+    norm_key: str,
+    rows: list[dict[str, Any]],
+    kind: str,
+    *,
+    store_rows: list[dict[str, Any]] | None = None,
+    readers: Any = None,
+) -> str:
     if kind == "name":
         for r in rows:
             lemma = (r.get("mapping") or {}).get("lemma")
             if lemma and normalize_key(lemma) == norm_key:
                 return _clean_display(lemma)
         for r in rows:
-            src_word = (r.get("source") or {}).get("word")
+            src = r.get("source") or {}
+            src_word = src.get("word") or src.get("lemma")
+            if src_word and normalize_key(str(src_word)) == norm_key:
+                return _clean_display(str(src_word))
+    is_holiday = any("/holidays/" in str(r.get("id") or "") for r in rows)
+    if kind == "phrase":
+        raw_cands = [
+            str((r.get("source") or {}).get("word") or "") for r in rows if (r.get("source") or {}).get("word")
+        ]
+        for item in store_rows or []:
+            raw = item.get("text") or item.get("lemma")
+            if raw:
+                raw_cands.append(str(raw))
+        return _phrase_display(norm_key, raw_cands, is_holiday=is_holiday, readers=readers)
+    if kind == "word" and is_holiday:
+        for r in rows:
+            src = r.get("source") or {}
+            src_word = src.get("word") or src.get("lemma")
             if src_word:
-                return _clean_display(src_word)
+                cleaned = _clean_display(str(src_word))
+                if cleaned[:1].isupper() and normalize_key(cleaned) == norm_key:
+                    return cleaned
+        if readers is not None and hasattr(readers, "ulif_entries"):
+            ulifs = [e for e in readers.ulif_entries(norm_key) if e.get("status") == "ok" and e.get("headword")]
+            if ulifs and all(str(e["headword"])[:1].isupper() for e in ulifs):
+                cleaned = _clean_display(str(ulifs[0]["headword"]))
+                if normalize_key(cleaned) == norm_key:
+                    return cleaned
     return norm_key
 
 
@@ -320,6 +452,57 @@ def _is_single_word_phrase(row: dict[str, Any]) -> bool:
 
 def _vesum_lookup_key(word: str) -> str:
     return normalize_key(word).rstrip("!?.…")
+
+
+def _resolve_vesum_name(row: dict[str, Any], readers: Any) -> tuple[str, str] | None:
+    """Resolve an entryless `name` row via VESUM `:prop` entries.
+
+    Returns `(lemma_key, lemma_display)` when the row is an inflected form (e.g. vocative «Олено»)
+    pointing to a single proper-name lemma with multiple `:prop` entries; otherwise updates `row`
+    in place and returns None.
+    """
+    raw = str(row["word"]).strip()
+    key = _vesum_lookup_key(raw)
+    analyses = list(readers.analyses(raw))
+    if raw and raw[0].islower():
+        cap = raw[:1].upper() + raw[1:]
+        analyses.extend(readers.analyses(cap))
+    prop_analyses = [a for a in analyses if "prop" in tag_parts(a["tags"]) and nonstandard(a["tags"]) is None]
+    if not prop_analyses:
+        return None
+    own_prop = sorted(
+        {
+            (int(a["entry_id"]), _clean_display(str(a["lemma"])), str(a["pos"]))
+            for a in prop_analyses
+            if normalize_key(a["lemma"]) == key
+        }
+    )
+    if len(own_prop) == 1:
+        eid, lemma_disp, pos = own_prop[0]
+        row["entry"] = eid
+        row["pos"] = pos
+        row["word"] = lemma_disp
+        row["reason"] = None
+        return None
+    if len(own_prop) > 1:
+        row["pos"] = None
+        row["reason"] = "several_dictionary_entries"
+        return None
+
+    prop_lemmas = sorted({(normalize_key(a["lemma"]), _clean_display(str(a["lemma"]))) for a in prop_analyses})
+    if len(prop_lemmas) == 1:
+        lemma_key, lemma_disp = prop_lemmas[0]
+        prop_eids = sorted({(int(a["entry_id"]), str(a["pos"])) for a in prop_analyses})
+        row["reason"] = None
+        if len(prop_eids) == 1:
+            row["entry"], row["pos"] = prop_eids[0]
+            row["_lemma"] = lemma_disp
+            return None
+        row["pos"] = prop_eids[0][1]
+        return lemma_key, lemma_disp
+    row["pos"] = None
+    row["reason"] = "form_several_headwords"
+    return None
 
 
 def _resolve_vesum_unresolved(row: dict[str, Any], readers: Any) -> bool:
@@ -377,17 +560,58 @@ def _resolve_vesum_unresolved(row: dict[str, Any], readers: Any) -> bool:
     return False
 
 
+def _apply_decided_rows(draft_rows: list[dict[str, Any]]) -> None:
+    """Apply `DECIDED_ROWS` overrides and additions to rows present in `draft_rows`."""
+    present_keys = {normalize_key(row["word"]) for row in draft_rows}
+    for row in draft_rows:
+        key = normalize_key(row["word"])
+        spec = DECIDED_ROWS.get(key)
+        if spec is None or spec.get("add"):
+            continue
+        row["entry"] = spec["entry"]
+        row["pos"] = spec["pos"]
+        row["kind"] = spec["kind"]
+        row["reason"] = spec["reason"]
+        row["_lemma"] = spec.get("lemma")
+        row["_decided"] = True
+        if row["entry"] is not None:
+            row.pop("_curated_vesum", None)
+    for key, spec in DECIDED_ROWS.items():
+        if not spec.get("add") or key not in present_keys:
+            continue
+        draft_rows.append(
+            {
+                "word": spec["word"],
+                "pos": spec["pos"],
+                "entry": spec["entry"],
+                "kind": spec["kind"],
+                "lesson": spec.get("lesson"),
+                "word_id": None,
+                "reason": spec["reason"],
+                "_lemma": spec.get("lemma"),
+                "_decided": True,
+            }
+        )
+
+
 def _apply_form_and_vesum_rules(
     draft_rows: list[dict[str, Any]],
     *,
     readers: Any = None,
     existing_words: dict[str, Any] | None = None,
-) -> dict[int, tuple[str, str, int, str | None, str]]:
-    """Apply VESUM entry resolution (item 3) and identify inflected form rows (item 2).
+) -> tuple[
+    dict[int, tuple[str, str, int, str | None, str]],
+    dict[int, tuple[str, str, str]],
+]:
+    """Apply decided rows, VESUM entry resolution, name vocatives, and inflected form rules.
 
-    Returns a mapping `row_index -> (lemma_key, lemma_display, entry_id, pos, kind)` for rows
-    that must receive `form_of` pointing to their headword's card ID.
+    Returns `(form_targets, key_targets)`:
+    - `form_targets`: `row_index -> (lemma_key, lemma_display, entry_id, pos, kind)`
+    - `key_targets`: `row_index -> (target_key, target_display, target_kind)` for name vocatives
+      pointing to a proper-name headword with multiple `:prop` entries.
     """
+    _apply_decided_rows(draft_rows)
+
     prior_by_key: dict[str, dict[str, Any]] = {}
     prior_by_cid: dict[str, dict[str, Any]] = {}
     if existing_words:
@@ -396,13 +620,47 @@ def _apply_form_and_vesum_rules(
                 prior_by_cid[str(prow["card_id"])] = prow
             prior_by_key.setdefault(normalize_key(prow["word"]), prow)
 
-    # Step 1: Resolve entryless words and single-word `phrase` rows via VESUM (or preserve prior
-    # VESUM resolutions when running offline). Slash pairs (`в/у`, `у/в`, `і/й`, `з/із/зі`) stay `phrase`.
-    for row in draft_rows:
+    key_targets: dict[int, tuple[str, str, str]] = {}
+
+    # Step 1: Resolve entryless words, single-word `phrase` rows, and `name` rows via VESUM
+    # (or preserve prior VESUM/display resolutions when running offline).
+    for idx, row in enumerate(draft_rows):
+        if row.get("_decided"):
+            continue
+        key = normalize_key(row["word"])
+        if readers is None and existing_words and row["kind"] == "word":
+            prow = prior_by_key.get(key)
+            if prow is not None and str(prow.get("word") or "")[:1].isupper() and row["word"][:1].islower():
+                row["word"] = str(prow["word"])
+
+        if row["kind"] == "name" and row["entry"] is None:
+            if readers is not None:
+                name_link = _resolve_vesum_name(row, readers)
+                if name_link is not None:
+                    key_targets[idx] = (name_link[0], name_link[1], "name")
+            elif existing_words:
+                prow = prior_by_key.get(key)
+                if prow is not None:
+                    if prow.get("word") and normalize_key(prow["word"]) == key:
+                        row["word"] = prow["word"]
+                    if prow.get("entry") is not None:
+                        row["entry"] = int(prow["entry"])
+                        row["pos"] = prow.get("pos")
+                        row["reason"] = prow.get("reason")
+                        if prow.get("form_of") and str(prow["form_of"]) in prior_by_cid:
+                            row["_lemma"] = prior_by_cid[str(prow["form_of"])]["word"]
+                    elif prow.get("form_of") and str(prow["form_of"]) in prior_by_cid:
+                        trow = prior_by_cid[str(prow["form_of"])]
+                        row["pos"] = prow.get("pos")
+                        row["reason"] = prow.get("reason")
+                        key_targets[idx] = (normalize_key(trow["word"]), trow["word"], "name")
+                    elif prow.get("reason"):
+                        row["reason"] = prow.get("reason")
+            continue
+
         single_phrase = _is_single_word_phrase(row)
         if row["entry"] is not None or (row["kind"] != "word" and not single_phrase):
             continue
-        key = normalize_key(row["word"])
         if readers is not None:
             if row["reason"] is None:
                 if _resolve_vesum_unresolved(row, readers) and single_phrase:
@@ -436,12 +694,12 @@ def _apply_form_and_vesum_rules(
     # Step 2: Identify inflected form rows (`word` != lemma of its VESUM entry).
     form_targets: dict[int, tuple[str, str, int, str | None, str]] = {}
     for idx, row in enumerate(draft_rows):
-        if row["entry"] is None or row.get("_curated_vesum"):
+        if idx in key_targets or row["entry"] is None or row.get("_curated_vesum"):
             continue
         key = _vesum_lookup_key(row["word"])
         entry_id = int(row["entry"])
         lemma_raw: str | None = row.get("_lemma")
-        if readers is not None:
+        if readers is not None and not row.get("_decided"):
             e_forms = readers.entry_forms(entry_id)
             if e_forms and e_forms[0].get("lemma"):
                 lemma_raw = str(e_forms[0]["lemma"])
@@ -451,7 +709,7 @@ def _apply_form_and_vesum_rules(
         if lemma_key == key:
             continue
 
-        if readers is not None and row["kind"] != "name":
+        if readers is not None and row["kind"] != "name" and not row.get("_decided"):
             analyses = readers.analyses(key)
             pos_filter = row.get("pos")
             own_clean = sorted(
@@ -485,7 +743,7 @@ def _apply_form_and_vesum_rules(
         lemma_display = _clean_display(lemma_raw) if row["kind"] == "name" else lemma_key
         form_targets[idx] = (lemma_key, lemma_display, entry_id, row.get("pos"), row["kind"])
 
-    return form_targets
+    return form_targets, key_targets
 
 
 def build_word_list(
@@ -522,6 +780,8 @@ def build_word_list(
     for item in word_store["words"]:
         text = item.get("lemma") or item.get("text")
         require(text, f"word_store_missing_text:{item.get('id')}")
+        if _is_withheld_store_record(item):
+            continue
         store_by_key[normalize_key(text)].append(item)
 
     all_keys = sorted(set(inv_by_key) | set(store_by_key))
@@ -567,13 +827,19 @@ def build_word_list(
         # Formula entries from `_words.yaml` (no VESUM entry) or inventory-only entries.
         if store_rows and not inv_rows:
             item = store_rows[0]
-            text = _clean_display(item.get("text") or item.get("lemma") or key)
+            raw_text = str(item.get("text") or item.get("lemma") or key)
+            row_kind = "phrase" if item.get("kind") == "formula" or " " in key else "word"
+            text = (
+                _phrase_display(key, [raw_text], readers=readers)
+                if row_kind == "phrase" and " " in key
+                else _clean_display(raw_text)
+            )
             draft_rows.append(
                 {
                     "word": text,
                     "pos": item.get("pos"),
                     "entry": None,
-                    "kind": "phrase" if item.get("kind") == "formula" or " " in key else "word",
+                    "kind": row_kind,
                     "lesson": lesson,
                     "word_id": item["id"],
                     "reason": None,
@@ -615,7 +881,7 @@ def build_word_list(
             reason = "several_dictionary_entries"
 
         pos = _inventory_pos(inv_rows, context_pos) if reason != "several_dictionary_entries" else None
-        word = _inventory_display(key, inv_rows, kind)
+        word = _inventory_display(key, inv_rows, kind, store_rows=store_rows, readers=readers)
         word_id = store_rows[0]["id"] if store_rows else None
         resolved_lemmas = sorted(
             {
@@ -639,22 +905,25 @@ def build_word_list(
             }
         )
 
-    form_targets = _apply_form_and_vesum_rules(draft_rows, readers=readers, existing_words=existing_words)
+    form_targets, key_targets = _apply_form_and_vesum_rules(draft_rows, readers=readers, existing_words=existing_words)
 
     # Index existing non-form headword rows and add missing headword rows for linked forms.
-    form_indices = set(form_targets)
+    form_indices = set(form_targets) | set(key_targets)
     head_by_key_entry: dict[tuple[str, int], dict[str, Any]] = {}
     head_by_key_kind_unassigned: dict[tuple[str, str], dict[str, Any]] = {}
+    heads_by_key_kind: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for idx, row in enumerate(draft_rows):
         if idx in form_indices:
             continue
         k = normalize_key(row["word"])
+        heads_by_key_kind[(k, row["kind"])].append(row)
         if row["entry"] is not None:
             head_by_key_entry.setdefault((k, int(row["entry"])), row)
         else:
             head_by_key_kind_unassigned.setdefault((k, row["kind"]), row)
 
     missing_heads: dict[tuple[str, int], dict[str, Any]] = {}
+    missing_key_heads: dict[tuple[str, str], dict[str, Any]] = {}
     form_row_to_head: dict[int, dict[str, Any]] = {}
     for idx, (lemma_key, lemma_display, entry_id, pos, kind) in form_targets.items():
         form_row = draft_rows[idx]
@@ -681,7 +950,39 @@ def build_word_list(
                     target["lesson"] = new_l
         form_row_to_head[idx] = target
 
+    for idx, (target_key, target_display, target_kind) in key_targets.items():
+        form_row = draft_rows[idx]
+        cands = heads_by_key_kind.get((target_key, target_kind), [])
+        target_row: dict[str, Any] | None = None
+        if len(cands) == 1:
+            target_row = cands[0]
+        elif len(cands) > 1 and form_row.get("pos"):
+            pos_cands = [c for c in cands if c.get("pos") == form_row["pos"]]
+            if len(pos_cands) == 1:
+                target_row = pos_cands[0]
+        if target_row is None and not cands:
+            target_row = missing_key_heads.get((target_key, target_kind))
+            if target_row is None:
+                target_row = {
+                    "word": target_display,
+                    "pos": form_row.get("pos"),
+                    "entry": None,
+                    "kind": target_kind,
+                    "lesson": form_row.get("lesson"),
+                    "word_id": None,
+                    "reason": "several_dictionary_entries" if target_kind == "name" else None,
+                }
+                missing_key_heads[(target_key, target_kind)] = target_row
+        if target_row is not None:
+            if form_row["entry"] is None and target_row.get("entry") is not None:
+                form_row["entry"] = target_row["entry"]
+            if form_row["pos"] is None and target_row.get("pos") is not None:
+                form_row["pos"] = target_row["pos"]
+            form_row_to_head[idx] = target_row
+
     for added in missing_heads.values():
+        draft_rows.append(added)
+    for added in missing_key_heads.values():
         draft_rows.append(added)
 
     # Assign card IDs: headword rows first so they always claim existing IDs before form rows.
@@ -727,6 +1028,7 @@ def build_word_list(
     for row in draft_rows:
         row.pop("_lemma", None)
         row.pop("_curated_vesum", None)
+        row.pop("_decided", None)
 
     draft_rows.sort(
         key=lambda r: (

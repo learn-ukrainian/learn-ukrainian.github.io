@@ -201,7 +201,13 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
   lists; `null` for store-only entries not named in Section 1), `word_id` and `reason`. Twelve entries
   used solely in old module 45 (`when-and-where`) are left out and counted; `саме` (`W-073`) stays via
   `_words.yaml` with `lesson: null`, and `так` keeps both `_words.yaml`/`selection.json` POS entries
-  (`part` and `adv`), giving 1,445 entries (184 multiword). Inventory keys with several VESUM entries keep
+  (`part` and `adv`), giving 1,476 rows (184 multiword). Store records marked `learner: false`
+  (such as archaic `передо`) are withheld and produce no row. Proper names and Ukrainian feasts keep
+  their Правопис 2019 capital letters in `word` (`Павло`, `Штати`, `Великдень`, `Святвечір`, `Новий рік`,
+  `День Незалежності України`, and their greetings). A small `DECIDED_ROWS` table in `words.py` resolves
+  lesson-specific homographs where automatic resolution picks the wrong entry (`друга` → `другий`,
+  `п'ята` → `п'ятий`, `папір` → 261346, `злито` waiting with `no_vesum_entry`, `Бувай!` waiting as a
+  phrase, and a second lesson-20 `та` row linked to `той`). Inventory keys with several VESUM entries keep
   one row with `entry: null` and `reason: "several_dictionary_entries"`. Existing `wc_` IDs from
   `selection.json`, `pilot.json` and `registry/atlas/identity/` are kept read-only; new opaque `wc_` IDs
   are minted once and preserved on rerun.
@@ -246,7 +252,9 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
   Ukrainian browse page `index.html` (finished cards first in lesson order, plan order within a lesson
   then Ukrainian alphabet, larger lesson meaning before smaller other meanings, clean `Керування`, whole
   examples with line wraps collapsed to one space, top summary with top three waiting reasons in plain
-  Ukrainian, and one closed `Перевірка` block in plain words with zero technical identifiers in view).
+  Ukrainian, waiting cards never labelled ready for publication even when compiler status is `ready`,
+  the dictionary source named `УМІФ` throughout, and one closed `Перевірка` block in plain words with
+  zero technical identifiers in view).
 - **Store index use (`sources.py`):** `vts` filters `normalized_word=? COLLATE NOCASE AND normalized_word=?`
   to use the `COLLATE NOCASE` index while keeping exact-case filtering; `ulif_entries` filters
   `status IN ('ok', 'not_found', 'transient_error', 'parse_error') AND normalized_query=? ORDER BY id`

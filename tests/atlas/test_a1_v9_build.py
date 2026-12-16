@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import sqlite3
+import subprocess
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
@@ -238,15 +239,16 @@ def _committed_records() -> list[dict[str, Any]]:
 
 
 def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path: Path) -> None:
-    """Defect class: key normalization misses punctuation/stress/apostrophe variants, old module 45 leaks
-    into the word list, multi-entry keys silently pick one VESUM entry, or a rerun changes minted card IDs."""
+    """Defect class: key normalization misses punctuation/stress/apostrophe variants, old module 45 or
+    `learner: false` records leak into the word list, proper names/feasts lose capital letters,
+    multi-entry keys silently pick one VESUM entry, or a rerun changes minted card IDs."""
     (tmp_path / "registry/atlas/a1").mkdir(parents=True)
     (tmp_path / "registry/atlas/a1-v9").mkdir(parents=True)
     (tmp_path / "registry/atlas/identity").mkdir(parents=True)
     (tmp_path / "curriculum/l2-uk-en/evidence/a1").mkdir(parents=True)
     (tmp_path / "plans").mkdir(parents=True)
 
-    curriculum = {"levels": {"a1-v1": {"modules": [f"mod-{i}" for i in range(1, 56)]}}}
+    curriculum = {"levels": {"a1-v1": {"modules": [*(f"mod-{i}" for i in range(1, 55)), "holidays"]}}}
     (tmp_path / "curriculum/l2-uk-en/curriculum.yaml").write_text(yaml.safe_dump(curriculum))
 
     plan = (
@@ -255,6 +257,7 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
         "|---|---|---|---|---|---|\n"
         "| 1 | L1 | g | e | 1 | 01 |\n"
         "| 2 | L2 | g | e | 2 | 02 |\n"
+        "| 56 | L56 | g | e | 55 | 56 |\n"
         "## Section 1 in detail\n"
         "### Lesson 1. Перші літери\n"
         "- **Words to read:** кіт.\n"
@@ -316,6 +319,45 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
                 },
                 "source": {"word": "відтоді", "pos": "adv"},
             },
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/mod-2/vocabulary.yaml#/2",
+                "key": "Штати",
+                "mapping": {
+                    "kind": "name",
+                    "resolution": "unresolved",
+                    "entry_id": None,
+                    "pos": None,
+                    "lemma": None,
+                    "candidates": [],
+                },
+                "source": {"lemma": "Штати", "pos": "proper noun plural"},
+            },
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/holidays/vocabulary.yaml#/0",
+                "key": "Новий рік",
+                "mapping": {
+                    "kind": "phrase",
+                    "resolution": "unresolved",
+                    "entry_id": None,
+                    "pos": None,
+                    "lemma": None,
+                    "candidates": [],
+                },
+                "source": {"word": "Новий рік", "pos": "noun phrase"},
+            },
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/holidays/vocabulary.yaml#/1",
+                "key": "Великдень",
+                "mapping": {
+                    "kind": "lemma",
+                    "resolution": "resolved",
+                    "entry_id": 37660,
+                    "pos": "noun",
+                    "lemma": "великдень",
+                    "candidates": [37660],
+                },
+                "source": {"word": "Великдень", "pos": "noun"},
+            },
         ],
     }
     (tmp_path / "registry/atlas/a1-v1-inventory.json").write_text(json.dumps(inventory))
@@ -329,7 +371,14 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
                 "pos": "noun",
                 "entry": {"source": "vesum", "entry_id": 200},
                 "forms": [{"form": "кіт", "tags": "noun:anim:m:v_naz"}],
-            }
+            },
+            {
+                "id": "W-040",
+                "lemma": "передо",
+                "pos": "prep",
+                "entry": {"source": "vesum", "entry_id": 266787},
+                "forms": [{"form": "передо", "learner": False, "tags": "prep:arch"}],
+            },
         ],
     }
     (tmp_path / "curriculum/l2-uk-en/evidence/a1/_words.yaml").write_text(yaml.safe_dump(word_store))
@@ -350,7 +399,8 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
 
     doc1 = words.write_word_list(tmp_path)
     by_word = {row["word"]: row for row in doc1["rows"]}
-    assert set(by_word) == {"сім'я", "замок", "кіт"}
+    assert set(by_word) == {"сім'я", "замок", "кіт", "Штати", "Новий рік", "Великдень"}
+    assert "передо" not in by_word
     assert doc1["counts"]["left_out_old_module_45"] == 1
     assert doc1["left_out_old_module_45"] == ["відтоді"]
     assert by_word["кіт"]["card_id"] == "wc_000000000001"
@@ -358,6 +408,9 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
     assert by_word["сім'я"]["lesson"] == 1
     assert by_word["замок"]["entry"] is None
     assert by_word["замок"]["reason"] == "several_dictionary_entries"
+    assert by_word["Штати"]["kind"] == "name"
+    assert by_word["Новий рік"]["kind"] == "phrase"
+    assert by_word["Великдень"]["kind"] == "word" and by_word["Великдень"]["entry"] == 37660
 
     first_bytes = (tmp_path / words.WORDS_FILE).read_bytes()
     doc2 = words.write_word_list(tmp_path, check=True)
@@ -366,17 +419,39 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
 
 
 def test_committed_words_json_matches_git_inputs_and_preserves_selection_ids() -> None:
-    """Defect class: committed `registry/atlas/a1-v9/words.json` drifts from Git inputs, drops an
-    existing `selection.json` card ID, or collides with a non-A1 pilot homonym card ID."""
+    """Defect class: committed `registry/atlas/a1-v9/words.json` drifts from Git inputs, includes
+    withheld `learner: false` records, drops a non-withheld `selection.json` card ID, or collides
+    with a non-A1 pilot homonym card ID."""
     doc = words.write_word_list(words.ROOT, check=True)
     rows = doc["rows"]
     card_ids = [r["card_id"] for r in rows]
     assert len(card_ids) == len(set(card_ids))
     assert all(words.CARD_ID_RE.fullmatch(cid) for cid in card_ids)
 
+    store_path = words.ROOT / words.WORD_STORE
+    store_raw = (
+        store_path.read_text()
+        if store_path.exists()
+        else subprocess.check_output(["git", "-C", str(words.ROOT), "show", f"HEAD:{words.WORD_STORE}"]).decode("utf-8")
+    )
+    word_store = yaml.safe_load(store_raw)
+    withheld_word_ids = {
+        item["id"]
+        for item in word_store["words"]
+        if item.get("learner") is False
+        or (bool(item.get("forms")) and all(f.get("learner") is False for f in item["forms"]))
+    }
+    assert withheld_word_ids
+
     selection = json.loads((words.ROOT / words.SELECTION).read_text())
-    selected_ids = {r["card_id"] for r in selection["records"] if r.get("card_id")}
+    selected_ids = {
+        r["card_id"] for r in selection["records"] if r.get("card_id") and r.get("word_id") not in withheld_word_ids
+    }
+    withheld_card_ids = {
+        r["card_id"] for r in selection["records"] if r.get("card_id") and r.get("word_id") in withheld_word_ids
+    }
     assert selected_ids <= set(card_ids)
+    assert not (withheld_card_ids & set(card_ids))
 
     pilot = json.loads((words.ROOT / words.PILOT).read_text())
     non_a1_homonyms = {
@@ -789,7 +864,9 @@ def test_preview_page_orders_finished_first_lesson_sense_first_and_waiting_reaso
     network dependencies."""
     committed = _committed_records()
     ready_two = next(r for r in committed if r["publication"]["status"] == "ready" and len(r["senses"]) >= 2)
-    other_card = next(r for r in committed if r["card_id"] != ready_two["card_id"])
+    other_card = next(
+        r for r in committed if r["publication"]["status"] == "ready" and r["card_id"] != ready_two["card_id"]
+    )
 
     finished_card = copy.deepcopy(ready_two)
     chosen = finished_card["senses"][1]
@@ -857,6 +934,13 @@ def test_preview_page_orders_finished_first_lesson_sense_first_and_waiting_reaso
     waiting_banners = doc.find_all(cls="wc-banner")
     assert len(waiting_banners) == 2
     assert all(_is_ukrainian_text(banner.visible_text()) for banner in waiting_banners)
+    waiting_el = doc.find(tag="article", elem_id=waiting_card["card_id"])
+    assert waiting_el is not None
+    waiting_banner = waiting_el.find(cls="wc-banner")
+    assert waiting_banner is not None
+    waiting_banner_text = waiting_banner.visible_text().lower()
+    assert "готова" not in waiting_banner_text and "публікації" not in waiting_banner_text
+    assert "уліф" not in visible_all.lower()
     forms_blocks = doc.find_all(tag="details", cls="wc-forms")
     assert forms_blocks
     assert all("open" not in block.attrs for block in forms_blocks)
@@ -2483,12 +2567,49 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
                 "words": [
                     {"id": "W-293", "text": "вибачте", "pos": "intj", "kind": "formula"},
                     {"id": "W-294", "text": "Бувай!", "pos": None, "kind": "formula"},
+                    {
+                        "id": "W-017",
+                        "lemma": "той",
+                        "pos": "adj",
+                        "entry": {"source": "vesum", "entry_id": 387967},
+                        "forms": [{"form": "той", "tags": "adj:m:v_naz:pron:dem"}],
+                    },
+                    {
+                        "id": "W-052",
+                        "lemma": "та",
+                        "pos": "conj",
+                        "entry": {"source": "vesum", "entry_id": 380642},
+                        "forms": [{"form": "та", "tags": "conj:coord"}],
+                    },
                 ],
             },
             allow_unicode=True,
         )
     )
-    (tmp_path / "registry/atlas/a1/selection.json").write_text(json.dumps({"records": []}))
+    (tmp_path / "registry/atlas/a1/selection.json").write_text(
+        json.dumps(
+            {
+                "records": [
+                    {
+                        "word_id": "W-017",
+                        "text": "той",
+                        "pos": "adj",
+                        "status": "selected",
+                        "card_id": "wc_000000000017",
+                        "entry": {"source": "vesum", "entry_id": 387967},
+                    },
+                    {
+                        "word_id": "W-052",
+                        "text": "та",
+                        "pos": "conj",
+                        "status": "selected",
+                        "card_id": "wc_000000000052",
+                        "entry": {"source": "vesum", "entry_id": 380642},
+                    },
+                ]
+            }
+        )
+    )
 
     inventory = {
         "normalization": {"context_pos": {"noun": "noun", "adj": "adj", "numr": "numr", "verb": "verb"}},
@@ -2655,6 +2776,20 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
                 },
                 "source": {"word": "в/у", "pos": "prep"},
             },
+            # Decided row beating automatic own-lemma resolution (`п'ята` -> ordinal `п'ятий`, not noun heel).
+            {
+                "id": "curriculum/l2-uk-en/a1-v1/mod-9/vocabulary.yaml#/5",
+                "key": "п'ята",
+                "mapping": {
+                    "kind": "phrase",
+                    "resolution": "unresolved",
+                    "entry_id": None,
+                    "pos": None,
+                    "lemma": None,
+                    "candidates": [],
+                },
+                "source": {"word": "п'ята", "pos": None},
+            },
         ],
     }
     (tmp_path / "registry/atlas/a1-v1-inventory.json").write_text(json.dumps(inventory, ensure_ascii=False))
@@ -2669,6 +2804,8 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
             241137: [{"form": "нормально", "lemma": "нормально", "pos": "adv", "tags": "adv"}],
             40876: [{"form": "вибачте", "lemma": "вибачити", "pos": "verb", "tags": "verb:perf:impr:p:2"}],
             31043: [{"form": "бувай", "lemma": "бувати", "pos": "verb", "tags": "verb:imperf:impr:s:2"}],
+            328660: [{"form": "п'ятий", "lemma": "п'ятий", "pos": "adj", "tags": "adj:m:v_naz:numr"}],
+            387967: [{"form": "той", "lemma": "той", "pos": "adj", "tags": "adj:m:v_naz:pron:dem"}],
         },
         analyses_by_form={
             "моя": [{"entry_id": 202885, "form": "моя", "lemma": "мій", "pos": "adj", "tags": "adj:f:v_naz:pron:pos"}],
@@ -2731,11 +2868,18 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
             "бувай": [
                 {"entry_id": 31043, "form": "бувай", "lemma": "бувати", "pos": "verb", "tags": "verb:imperf:impr:s:2"}
             ],
+            "п'ята": [
+                {"entry_id": 328515, "form": "п'ята", "lemma": "п'ята", "pos": "noun", "tags": "noun:inanim:f:v_naz"},
+                {"entry_id": 328660, "form": "п'ята", "lemma": "п'ятий", "pos": "adj", "tags": "adj:f:v_naz:numr"},
+            ],
         },
     )
 
     doc = words.write_word_list(tmp_path, readers=readers)
-    by_word = {row["word"]: row for row in doc["rows"]}
+    rows_by_word: dict[str, list[dict[str, Any]]] = {}
+    for row in doc["rows"]:
+        rows_by_word.setdefault(row["word"], []).append(row)
+    by_word = {w: items[0] for w, items in rows_by_word.items() if len(items) == 1}
 
     assert by_word["моя"]["form_of"] == by_word["мій"]["card_id"]
     assert "палець" in by_word
@@ -2754,13 +2898,25 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
     assert by_word["нуль"]["entry"] == 241640 and by_word["нуль"]["pos"] == "noun"
     assert by_word["канадієць"]["entry"] is None and by_word["канадієць"]["reason"] == "vesum_nonstandard_only"
     assert by_word["омонім"]["entry"] is None and by_word["омонім"]["reason"] == "several_dictionary_entries"
-    # Single-word `phrase` rows promote to `word` or `form_of`, while slash pairs (`в/у`) stay `phrase`.
+    # Single-word `phrase` rows promote to `word` or `form_of`, while slash pairs (`в/у`) and decided
+    # farewells (`Бувай!`) stay waiting phrases.
     assert by_word["нормально"]["kind"] == "word" and by_word["нормально"]["entry"] == 241137
     assert by_word["вибачте"]["kind"] == "word" and by_word["вибачте"]["form_of"] == by_word["вибачити"]["card_id"]
-    assert by_word["Бувай!"]["kind"] == "word" and by_word["Бувай!"]["form_of"] == by_word["бувати"]["card_id"]
+    assert by_word["Бувай!"]["kind"] == "phrase" and by_word["Бувай!"]["entry"] is None
+    assert "form_of" not in by_word["Бувай!"] and "бувати" not in rows_by_word
     assert by_word["в/у"]["kind"] == "phrase" and by_word["в/у"]["entry"] is None
-    assert doc["counts"]["linked_forms"] == 5
-    assert doc["counts"]["headwords"] == doc["counts"]["total"] - 5
+    # Decided row beats automatic own-lemma choice (`п'ята` -> ordinal `п'ятий`, not noun `п'ята`).
+    assert by_word["п'ята"]["entry"] == 328660 and by_word["п'ята"]["pos"] == "adj"
+    assert by_word["п'ята"]["form_of"] == by_word["п'ятий"]["card_id"]
+    # Second use of `та` adds a form row linked to `той` while preserving the conjunction's card ID.
+    ta_rows = rows_by_word["та"]
+    assert len(ta_rows) == 2
+    ta_conj = next(r for r in ta_rows if r["pos"] == "conj")
+    ta_dem = next(r for r in ta_rows if r["pos"] == "adj")
+    assert ta_conj["card_id"] == "wc_000000000052" and "form_of" not in ta_conj
+    assert ta_dem["card_id"] != ta_conj["card_id"] and ta_dem["form_of"] == "wc_000000000017"
+    assert doc["counts"]["linked_forms"] == 6
+    assert doc["counts"]["headwords"] == doc["counts"]["total"] - 6
 
     # Offline check without readers stays byte-identical.
     doc_check = words.write_word_list(tmp_path, check=True)
