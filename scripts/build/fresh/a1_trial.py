@@ -94,7 +94,11 @@ def _construct_unique_mapping(loader: _UniqueKeySafeLoader, node: yaml.MappingNo
     mapping: dict[Any, Any] = {}
     for key_node, value_node in node.value:
         key = loader.construct_object(key_node, deep=deep)
-        if key in mapping:
+        try:
+            present = key in mapping
+        except TypeError as err:
+            raise A1TrialConfigError(CODE_CONFIG_INVALID, f"unhashable YAML key {key!r}") from err
+        if present:
             raise A1TrialConfigError(CODE_CONFIG_INVALID, f"duplicate YAML key {key!r}")
         mapping[key] = loader.construct_object(value_node, deep=deep)
     return mapping
@@ -187,11 +191,16 @@ class A1TrialSettings:
 
 
 def _checked_settings_path(repo_root: Path, path: Path | None) -> tuple[Path, str]:
-    root = repo_root.resolve()
-    target = path if path is not None else root / SETTINGS_RELATIVE_PATH
-    if target.is_symlink():
-        raise A1TrialConfigError(CODE_CONFIG_INVALID, f"settings file must not be a symlink: {target}")
-    resolved = target.resolve()
+    try:
+        root = repo_root.resolve()
+        target = path if path is not None else root / SETTINGS_RELATIVE_PATH
+        if target.is_symlink():
+            raise A1TrialConfigError(CODE_CONFIG_INVALID, f"settings file must not be a symlink: {target}")
+        resolved = target.resolve()
+    except A1TrialConfigError:
+        raise
+    except (OSError, RuntimeError) as err:
+        raise A1TrialConfigError(CODE_CONFIG_INVALID, f"cannot resolve settings path: {err}") from err
     if path is None:
         if not resolved.is_relative_to(root):
             raise A1TrialConfigError(CODE_CONFIG_INVALID, f"settings path escapes repo root: {target}")
@@ -223,7 +232,7 @@ def parse_a1_trial_bytes(raw: bytes, *, path: str = SETTINGS_PATH_POSIX) -> A1Tr
     if extra or missing:
         raise A1TrialConfigError(
             CODE_CONFIG_INVALID,
-            f"{path} keys invalid (missing={sorted(missing)}, extra={sorted(extra)})",
+            f"{path} keys invalid (missing={sorted(missing, key=str)}, extra={sorted(extra, key=str)})",
         )
     if type(data["schema"]) is not int or data["schema"] != 1:
         raise A1TrialConfigError(CODE_CONFIG_INVALID, f"schema must be integer 1, got {data['schema']!r}")
@@ -365,10 +374,10 @@ def word_tier(item: Any, *, group: str) -> str:
     """Return the Change-2 word tier (``use_alone``, ``use_with_model``, or ``recognise``).
 
     Existing plans without an explicit tier map ``core`` -> ``use_alone`` and ``incidental`` -> ``recognise``.
-    An explicit ``tier`` or ``use_mode`` on a vocabulary item is validated fail-closed.
+    An explicit ``tier`` on a vocabulary item is validated fail-closed.
     """
     if isinstance(item, Mapping):
-        raw = item.get("tier", item.get("use_mode"))
+        raw = item.get("tier")
         if raw is not None:
             if not isinstance(raw, str) or raw not in VALID_WORD_TIERS:
                 raise A1TrialConfigError(
@@ -397,6 +406,18 @@ def writer_structure_path(state_dir: Path, lesson_n: int) -> Path:
     return state_dir / f"lesson-{lesson_n}.steps.yaml"
 
 
+def parse_writer_structure_bytes(raw: bytes, *, name: str = "steps.yaml") -> dict[str, Any]:
+    """Parse and type-check Change-3 ``lesson-<n>.steps.yaml`` bytes, failing closed."""
+    try:
+        text = raw.decode("utf-8")
+        data = yaml.load(text, Loader=_UniqueKeySafeLoader)
+    except (UnicodeDecodeError, yaml.YAMLError, A1TrialConfigError) as err:
+        raise A1TrialStructureError(CODE_WRITER_STRUCTURE_INVALID, f"cannot parse {name}: {err}") from err
+    if not isinstance(data, dict):
+        raise A1TrialStructureError(CODE_WRITER_STRUCTURE_INVALID, f"{name} must be a YAML mapping")
+    return data
+
+
 def load_writer_structure(state_dir: Path, lesson_n: int) -> dict[str, Any] | None:
     """Load optional Change-3 ``lesson-<n>.steps.yaml`` from ``state_dir`` if present."""
     path = writer_structure_path(state_dir, lesson_n)
@@ -405,12 +426,18 @@ def load_writer_structure(state_dir: Path, lesson_n: int) -> dict[str, Any] | No
     if path.is_symlink() or not path.is_file():
         raise A1TrialStructureError(CODE_WRITER_STRUCTURE_INVALID, f"invalid writer structure file: {path.name}")
     try:
-        data = yaml.load(path.read_text(encoding="utf-8"), Loader=_UniqueKeySafeLoader)
-    except (OSError, yaml.YAMLError, A1TrialConfigError) as err:
-        raise A1TrialStructureError(CODE_WRITER_STRUCTURE_INVALID, f"cannot parse {path.name}: {err}") from err
-    if not isinstance(data, dict):
-        raise A1TrialStructureError(CODE_WRITER_STRUCTURE_INVALID, f"{path.name} must be a YAML mapping")
-    return data
+        raw = path.read_bytes()
+    except OSError as err:
+        raise A1TrialStructureError(CODE_WRITER_STRUCTURE_INVALID, f"cannot read {path.name}: {err}") from err
+    return parse_writer_structure_bytes(raw, name=path.name)
+
+
+def _validate_string_list(value: Any, *, field: str) -> list[str]:
+    if value is None:
+        return []
+    if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+        raise A1TrialStructureError(CODE_WRITER_STRUCTURE_INVALID, f"{field} must be a list of strings")
+    return list(value)
 
 
 def apply_writer_structure(
@@ -426,7 +453,8 @@ def apply_writer_structure(
 
     Keeps Check 3 unchanged by letting the trial writer supply the step/activity list Check 3
     compares the draft against, while locking the approved plan's ``job``, ``kind``, ``title``,
-    ``inventory``, ``videos``, closing ``task``, and ``learner_reads`` declarations.
+    ``inventory`` (and the union of step ``introduces``), ``videos``, closing ``task``, and
+    ``learner_reads`` declarations.
     """
     if trial is None or not trial.writer_step_freedom:
         raise A1TrialStructureError(
@@ -442,7 +470,7 @@ def apply_writer_structure(
         )
     if not isinstance(writer_structure, Mapping):
         raise A1TrialStructureError(CODE_WRITER_STRUCTURE_INVALID, "writer_structure must be a mapping")
-    extra_keys = sorted(set(writer_structure.keys()) - _WRITER_STRUCTURE_KEYS)
+    extra_keys = sorted(set(writer_structure.keys()) - _WRITER_STRUCTURE_KEYS, key=str)
     if extra_keys:
         raise A1TrialStructureError(
             CODE_PLAN_LOCKED_FIELD,
@@ -453,18 +481,31 @@ def apply_writer_structure(
     is_about = effective.get("kind") == "about"
     pack_ids = _pack_record_ids(pack)
 
-    # Validate and apply steps.
+    # Compute the locked plan's step-introduction union (letters, grammar, vocabulary) and closing tasks.
+    plan_intro: dict[str, set[str]] = {"letters": set(), "grammar": set(), "vocabulary": set()}
+    for p_step in effective.get("steps") or []:
+        if not isinstance(p_step, Mapping):
+            continue
+        p_intro = p_step.get("introduces")
+        if isinstance(p_intro, Mapping):
+            for field in ("letters", "grammar", "vocabulary"):
+                for item in p_intro.get(field) or []:
+                    if isinstance(item, str):
+                        plan_intro[field].add(item)
     plan_tasks = [
         copy.deepcopy(step["task"])
         for step in effective.get("steps") or []
         if isinstance(step, Mapping) and step.get("task") is not None
     ]
+
+    # Validate and apply steps.
     raw_steps = writer_structure.get("steps")
     if not isinstance(raw_steps, list) or not raw_steps:
         raise A1TrialStructureError(CODE_WRITER_STRUCTURE_INVALID, "writer_structure.steps must be a non-empty list")
     seen_step_ids: set[str] = set()
     new_steps: list[dict[str, Any]] = []
     preserved_tasks: list[Any] = []
+    writer_intro: dict[str, set[str]] = {"letters": set(), "grammar": set(), "vocabulary": set()}
     for idx, step in enumerate(raw_steps):
         if not isinstance(step, Mapping):
             raise A1TrialStructureError(CODE_WRITER_STRUCTURE_INVALID, f"steps[{idx}] must be a mapping")
@@ -477,13 +518,42 @@ def apply_writer_structure(
         kind = step.get("kind", "teach")
         if not isinstance(kind, str) or kind not in _VALID_STEP_KINDS:
             raise A1TrialStructureError(CODE_WRITER_STRUCTURE_INVALID, f"steps[{idx}].kind invalid: {kind!r}")
-        evidence = list(step.get("evidence") or [])
+        raw_evidence = step.get("evidence")
+        evidence = _validate_string_list(raw_evidence, field=f"step {sid} evidence")
         for ref in evidence:
-            if not isinstance(ref, str) or ref not in pack_ids:
+            if ref not in pack_ids:
                 raise A1TrialStructureError(
                     CODE_BROKEN_SOURCE_LINK,
                     f"step {sid} cites unknown pack record {ref!r}",
                 )
+        raw_intro = step.get("introduces")
+        if raw_intro is not None:
+            if not isinstance(raw_intro, Mapping):
+                raise A1TrialStructureError(CODE_WRITER_STRUCTURE_INVALID, f"step {sid} introduces must be a mapping")
+            extra_intro = sorted(set(raw_intro.keys()) - {"letters", "grammar", "vocabulary"}, key=str)
+            if extra_intro:
+                raise A1TrialStructureError(
+                    CODE_WRITER_STRUCTURE_INVALID, f"step {sid} introduces has unknown keys: {extra_intro}"
+                )
+            for field in ("letters", "grammar", "vocabulary"):
+                vals = _validate_string_list(raw_intro.get(field), field=f"step {sid} introduces.{field}")
+                if field == "letters" and vals and kind != "teach":
+                    raise A1TrialStructureError(
+                        CODE_PLAN_LOCKED_FIELD,
+                        f"step {sid} (kind={kind!r}) may not introduce letters; only teach steps may introduce letters",
+                    )
+                writer_intro[field].update(vals)
+        raw_uses = step.get("uses")
+        if raw_uses is not None:
+            if not isinstance(raw_uses, Mapping):
+                raise A1TrialStructureError(CODE_WRITER_STRUCTURE_INVALID, f"step {sid} uses must be a mapping")
+            extra_uses = sorted(set(raw_uses.keys()) - {"grammar", "vocabulary"}, key=str)
+            if extra_uses:
+                raise A1TrialStructureError(
+                    CODE_WRITER_STRUCTURE_INVALID, f"step {sid} uses has unknown keys: {extra_uses}"
+                )
+            for field in ("grammar", "vocabulary"):
+                _validate_string_list(raw_uses.get(field), field=f"step {sid} uses.{field}")
         step_copy = copy.deepcopy(dict(step))
         step_copy["kind"] = kind
         step_copy["evidence"] = evidence
@@ -501,6 +571,15 @@ def apply_writer_structure(
         if step_copy.get("task") is not None:
             preserved_tasks.append(step_copy["task"])
         new_steps.append(step_copy)
+
+    # Lock introduced letters, grammar, and vocabulary to the plan's exact union (prevents widening taught letters).
+    for field in ("letters", "grammar", "vocabulary"):
+        if writer_intro[field] != plan_intro[field]:
+            raise A1TrialStructureError(
+                CODE_PLAN_LOCKED_FIELD,
+                f"writer_structure steps introduces.{field} ({sorted(writer_intro[field])}) must equal "
+                f"the approved plan's introduces.{field} ({sorted(plan_intro[field])})",
+            )
 
     # Lock the plan's closing task(s): the writer may not drop or alter the approved final task.
     if plan_tasks and preserved_tasks != plan_tasks:
@@ -553,15 +632,30 @@ def apply_writer_structure(
                 CODE_WRITER_STRUCTURE_INVALID, f"activity {aid!r} placement must be 'inline' or 'workbook'"
             )
         act_copy = copy.deepcopy(dict(act))
-        # Preserve approved learner_reads on any kept plan activity so unaided-reading guards cannot be dropped.
-        if aid in plan_acts_by_id and "learner_reads" in plan_acts_by_id[aid] and "learner_reads" not in act_copy:
-            act_copy["learner_reads"] = copy.deepcopy(plan_acts_by_id[aid]["learner_reads"])
-        for ref in act_copy.get("error_refs") or []:
-            if not isinstance(ref, str) or ref not in pack_ids:
+        # Lock approved learner_reads on any kept plan activity: refuse conflicting/cleared values and copy from plan.
+        if aid in plan_acts_by_id and plan_acts_by_id[aid].get("learner_reads"):
+            plan_reads = plan_acts_by_id[aid]["learner_reads"]
+            if "learner_reads" in act_copy and act_copy["learner_reads"] != plan_reads:
+                raise A1TrialStructureError(
+                    CODE_PLAN_LOCKED_FIELD,
+                    f"writer_structure may not alter or clear learner_reads on activity {aid!r}",
+                )
+            act_copy["learner_reads"] = copy.deepcopy(plan_reads)
+        error_refs = _validate_string_list(act_copy.get("error_refs"), field=f"activity {aid!r} error_refs")
+        for ref in error_refs:
+            if ref not in pack_ids:
                 raise A1TrialStructureError(
                     CODE_BROKEN_SOURCE_LINK, f"activity {aid!r} cites unknown error_ref {ref!r}"
                 )
         new_activities.append(act_copy)
+
+    # Refuse dropping any plan activity that declares learner_reads (unaided-reading stop).
+    for aid, pact in plan_acts_by_id.items():
+        if pact.get("learner_reads") and aid not in seen_act_ids:
+            raise A1TrialStructureError(
+                CODE_PLAN_LOCKED_FIELD,
+                f"writer_structure may not drop learner_reads activity {aid!r}",
+            )
 
     consolidation = writer_structure.get("consolidation")
     if consolidation is None:
@@ -632,16 +726,3 @@ def check_scored_activity_share(lesson: Mapping[str, Any]) -> tuple[bool, str | 
             f"({', '.join(unscored)}); trial lessons require strictly more than half scored",
         )
     return True, None
-
-
-def unrecorded_dialogue_lines(
-    draft: Mapping[str, Any],
-) -> list[tuple[int, str, str]]:
-    """Stop 1: list 1-based ``(line_number, speaker, text)`` for printed dialogue lines missing ``audio_ref``.
-
-    Delegates directly to #13965's canonical ``dialogue_lines_without_audio`` helper in
-    ``scripts.build.fresh.assemble``.
-    """
-    from scripts.build.fresh.assemble import dialogue_lines_without_audio
-
-    return dialogue_lines_without_audio(draft)

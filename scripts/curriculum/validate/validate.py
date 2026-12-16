@@ -446,6 +446,16 @@ def _check_inventory_and_order(
                 )
         trial = (trial_lessons or {}).get(n)
         relax_recycled = bool(trial is not None and getattr(trial, "planned_word_tiers", False))
+        if not relax_recycled:
+            for group in ("core", "incidental"):
+                for item in vocabulary.get(group) or []:
+                    if isinstance(item, dict) and "tier" in item:
+                        _fail(
+                            report,
+                            codes.A1_TRIAL_CONFIG_INVALID,
+                            f"lesson {n} {group} word {item.get('evidence')!r}: vocabulary 'tier' is only permitted on active A1 trial lessons",
+                            lesson=n,
+                        )
         for item in recycled:
             if item in lesson_introduced_words:
                 _fail(

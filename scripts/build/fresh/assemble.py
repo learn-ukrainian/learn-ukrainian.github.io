@@ -3375,28 +3375,6 @@ def _page_unit_label(key: Any, stressed_doc: dict[str, Any]) -> str:
     return repr(key)
 
 
-def _trial_taught_letters(
-    p_state: Any, lesson_entry: dict[str, Any], known_letters: Set[str] | None
-) -> tuple[set[str], set[str], dict[str, set[str]]]:
-    try:
-        return taught_letters(p_state, lesson_entry)
-    except ValueError:
-        prior = {lookup_form(letter).casefold() for letter in getattr(p_state, "letters", ())}
-        inv_letters = ((lesson_entry.get("inventory") or {}).get("phonetics") or {}).get("letters") or []
-        cumulative = prior | {lookup_form(letter).casefold() for letter in inv_letters}
-        if known_letters is not None:
-            cumulative |= {lookup_form(letter).casefold() for letter in known_letters}
-        by_step: dict[str, set[str]] = {}
-        running = prior.copy()
-        for step in lesson_entry.get("steps") or []:
-            if isinstance(step, dict) and isinstance(step.get("id"), str):
-                running |= {
-                    lookup_form(letter).casefold() for letter in (step.get("introduces") or {}).get("letters") or []
-                }
-                by_step[step["id"]] = running.copy()
-        return prior, cumulative, by_step
-
-
 def _trial_unaided_reading_check(
     draft: dict[str, Any],
     lesson_entry: dict[str, Any],
@@ -3661,7 +3639,16 @@ def check_9_stress_and_render(
 
     trial_print = trial is not None and trial.print_with_support
     if trial_print:
-        prior, cumulative, by_step = _trial_taught_letters(p_state, lesson_entry, known_letters)
+        try:
+            prior, cumulative, by_step = taught_letters(p_state, lesson_entry)
+        except ValueError as exc:
+            return CheckResult(
+                check=9,
+                passed=False,
+                layer="plan",
+                code=CODE_UNAIDED_READING_UNTAUGHT_LETTER,
+                reason=f"{CODE_UNAIDED_READING_UNTAUGHT_LETTER}: {exc}",
+            )
     elif adapt:
         prior, cumulative, by_step = taught_letters(p_state, lesson_entry)
     else:
@@ -4275,6 +4262,54 @@ def assemble_lesson(
             },
         }
 
+    from scripts.build.fresh.a1_trial import (
+        A1TrialConfigError,
+        A1TrialStructureError,
+        active_trial_context,
+        apply_writer_structure,
+        load_a1_trial,
+        load_writer_structure,
+        refuse_draft_trial_keys,
+    )
+
+    try:
+        trial_settings = load_a1_trial(root)
+    except A1TrialConfigError as err:
+        return {
+            "ok": False,
+            "failure": {"check": 5, "passed": False, "reason": str(err), "layer": "engine", "code": err.code},
+        }
+    trial = trial_settings.lesson_for(level, slug, lesson_n) if trial_settings is not None else None
+    draft_trial_err = refuse_draft_trial_keys(draft)
+    if draft_trial_err is not None:
+        return {
+            "ok": False,
+            "failure": {
+                "check": 5,
+                "passed": False,
+                "reason": draft_trial_err,
+                "layer": "writer",
+                "code": draft_trial_err.split(":", 1)[0],
+            },
+        }
+    if trial is not None and trial.writer_step_freedom:
+        try:
+            ws = load_writer_structure(state_dir, lesson_n)
+            if ws is not None:
+                plan_copy = dict(plan)
+                plan_copy["lessons"] = [
+                    apply_writer_structure(entry, ws, level=level, pack=pack, trial=trial)
+                    if isinstance(entry, dict) and entry.get("n") == lesson_n
+                    else entry
+                    for entry in plan.get("lessons") or []
+                ]
+                plan = plan_copy
+        except A1TrialStructureError as err:
+            return {
+                "ok": False,
+                "failure": {"check": 5, "passed": False, "reason": str(err), "layer": err.layer, "code": err.code},
+            }
+
     # Validate locked disk inputs before assembly can write any state artifacts.
     try:
         allowlist = load_allowlist(
@@ -4299,7 +4334,7 @@ def assemble_lesson(
     # Check 5: Assembly
     c5 = check_5_assembly(
         draft, plan, pack, words_store, level, slug, lesson_n, output_dir=state_dir, repo_root=root,
-        known_letters=allowlist.letters, allowlist=allowlist,
+        known_letters=allowlist.letters, allowlist=allowlist, trial=trial,
     )
     if not c5.passed:
         return {"ok": False, "failure": c5.to_dict()}
@@ -4308,7 +4343,7 @@ def assemble_lesson(
 
     # Resolver resolution
     try:
-        with Sources() as sources:
+        with active_trial_context(trial_settings), Sources() as sources:
             expanded_obj = ExpandedDocument.from_data(expanded_doc)
             lesson = next(entry for entry in plan["lessons"] if entry["n"] == lesson_n)
             stream = resolve(
@@ -4387,6 +4422,7 @@ def assemble_lesson(
         plans_dir=plans_dir,
         evidence_dir=evidence_dir,
         known_letters=allowlist.letters,
+        trial=trial,
     )
     if not c9.passed:
         return {"ok": False, "failure": c9.to_dict()}

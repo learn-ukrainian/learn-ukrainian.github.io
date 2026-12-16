@@ -438,6 +438,11 @@
                       },
                       "evidence": { "$ref": "#/$defs/wordId" },
                       "a1_reference_exception": { "$ref": "#/$defs/a1ReferenceException" },
+                      "tier": {
+                        "type": "string",
+                        "enum": ["use_alone", "use_with_model", "recognise"],
+                        "description": "Optional A1 trial word tier (Change 2; refused outside active A1 trial lessons)"
+                      },
                       "forms": {
                         "type": "array",
                         "items": { "type": "string" },
@@ -460,6 +465,11 @@
                       },
                       "evidence": { "$ref": "#/$defs/wordId" },
                       "a1_reference_exception": { "$ref": "#/$defs/a1ReferenceException" },
+                      "tier": {
+                        "type": "string",
+                        "enum": ["use_alone", "use_with_model", "recognise"],
+                        "description": "Optional A1 trial word tier (Change 2; refused outside active A1 trial lessons)"
+                      },
                       "forms": {
                         "type": "array",
                         "items": { "type": "string" },

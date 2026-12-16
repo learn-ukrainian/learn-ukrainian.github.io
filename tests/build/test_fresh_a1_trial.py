@@ -15,6 +15,7 @@ import copy
 import hashlib
 from pathlib import Path
 from types import SimpleNamespace
+from typing import Any
 
 import pytest
 import yaml
@@ -38,15 +39,20 @@ from scripts.build.fresh.a1_trial import (
     CODE_USE_ALONE_NOT_PRACTISED,
     CODE_WORD_UNGLOSSED,
     CODE_WRITER_STRUCTURE_FORBIDDEN,
+    CODE_WRITER_STRUCTURE_INVALID,
     SETTINGS_RELATIVE_PATH,
+    WORD_TIER_USE_ALONE,
+    WORD_TIER_USE_WITH_MODEL,
     A1TrialConfigError,
     A1TrialStructureError,
     active_trial_context,
     apply_writer_structure,
     check_scored_activity_share,
     load_a1_trial,
+    load_writer_structure,
     parse_a1_trial_bytes,
     refuse_draft_trial_keys,
+    word_tier,
 )
 from scripts.build.fresh.adapt import AdaptSelection, SelectedBlock
 from scripts.curriculum.evidence import lesson_lock, lock
@@ -130,9 +136,9 @@ def test_committed_a1_trial_yaml_names_opener_and_family_with_expiry():
     assert settings.lesson_for("b1", "my-family", 1) is None
 
 
-@pytest.mark.parametrize("bad_level", ["a2", "b1", "b2", "c1", "A1", ""])
+@pytest.mark.parametrize("bad_level", ["a2", "A1", "", None])
 def test_a1_trial_config_refuses_any_level_other_than_a1(bad_level):
-    """Defect class: trial switch activates for A2+ or malformed level."""
+    """Defect class: trial switch activates for A2+, wrong case, empty string, or non-string level."""
     raw = yaml.safe_dump(_default_trial_doc(level=bad_level), sort_keys=False).encode("utf-8")
     with pytest.raises(A1TrialConfigError) as exc:
         parse_a1_trial_bytes(raw)
@@ -1092,3 +1098,619 @@ def test_ac05_non_trial_lesson_validate_plan_unchanged_with_a1_trial_installed(t
 
     assert after == before
     assert SETTINGS_RELATIVE_PATH.as_posix() not in after["inputs"]
+
+
+# ---------------------------------------------------------------------------
+# Round 2 regression tests (F1-F6, F8 + non-trial byte-identity & tier refusal)
+# ---------------------------------------------------------------------------
+
+
+def _seed_build_module_world(
+    tmp_path: Path, *, slug: str = "sounds-letters-and-hello", install_trial: bool = True
+) -> tuple[Path, Path, dict[str, Any], dict[str, Any], dict[str, Any]]:
+    """Build a minimal isolated module tree for build_module / writer / slice end-to-end tests."""
+    plans_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    ev_dir = tmp_path / "curriculum/l2-uk-en/evidence/a1"
+    state_dir = ev_dir / "_state" / slug
+    site_dir = tmp_path / "site/src/content/docs/a1" / slug
+    cards_dir = tmp_path / "docs/style-cards"
+    for d in (plans_dir, ev_dir, state_dir, site_dir, cards_dir):
+        d.mkdir(parents=True, exist_ok=True)
+    (cards_dir / "a1.md").write_text("# A1 Style Card\nKeep explanations concise.\n", encoding="utf-8")
+    (plans_dir / "_grammar.yaml").write_text("[]\n", encoding="utf-8")
+
+    w1 = make_word_record(1, "мама", gloss_en="mom")
+    words_doc = make_words_store(words=[w1])
+    t1 = make_text_record(1, "Мама")
+    t2 = make_text_record(2, "Тато")
+    pack_doc = make_pack(texts=[t1, t2])
+    lesson1: dict[str, Any] = {
+        "n": 1,
+        "slug": f"{slug}-l1",
+        "kind": "teach",
+        "title": "Lesson 1",
+        "job": "Meet Ukrainian letters and say мама.",
+        "rationale": "First lesson.",
+        "inventory": {
+            "phonetics": {"letters": ["А", "М"]},
+            "grammar": [],
+            "vocabulary": {
+                "core": [{"lemma": "мама", "evidence": "W-1", "forms": ["nom.sg"]}],
+                "incidental": [],
+                "recycled": [],
+            },
+        },
+        "steps": [
+            {
+                "id": "s1",
+                "kind": "teach",
+                "teach": "Introduce А, М and мама.",
+                "introduces": {"letters": ["А", "М"], "grammar": [], "vocabulary": ["W-1"]},
+                "uses": {"grammar": [], "vocabulary": []},
+                "evidence": ["T-1"],
+                "practice": ["a1"],
+            }
+        ],
+        "activities": [
+            {
+                "id": "a1",
+                "type": "quiz",
+                "placement": "inline",
+                "focus": "Recognize мама.",
+                "learner_reads": ["T-1"],
+            }
+        ],
+        "consolidation": [],
+    }
+    lesson2 = copy.deepcopy(lesson1)
+    lesson2["n"] = 2
+    lesson2["slug"] = f"{slug}-l2"
+    lesson2["title"] = "Lesson 2"
+    lesson2["inventory"]["phonetics"]["letters"] = []
+    lesson2["inventory"]["vocabulary"]["core"] = []
+    lesson2["steps"][0]["introduces"] = {"letters": [], "grammar": [], "vocabulary": []}
+    lesson2["steps"][0]["evidence"] = ["T-1"]
+
+    plan_doc = {
+        "plan_schema": 2,
+        "module": f"a1/{slug}",
+        "title": "Trial Module",
+        "arc_ref": {"position": 1},
+        "lessons": [lesson1, lesson2],
+    }
+    plan_path = plans_dir / f"{slug}.yaml"
+    pack_path = ev_dir / f"{slug}.yaml"
+    words_path = ev_dir / "_words.yaml"
+    lock.write(plan_path, lock.yaml_bytes(plan_doc))
+    lock.write(pack_path, lock.yaml_bytes(pack_doc))
+    lock.write(words_path, lock.yaml_bytes(words_doc))
+    lesson_lock.write_lesson_lock("a1", slug, repo_root=tmp_path)
+    if install_trial:
+        _write_trial_yaml(tmp_path, _default_trial_doc())
+    return plan_path, state_dir, plan_doc, pack_doc, words_doc
+
+
+def test_f1_build_module_and_cli_render_prompt_pass_trial_and_keep_nontrial_byte_identical(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    """Defect class: F1 — production build_module/cli render-prompt omit trial hash/rules or alter non-trial prompts."""
+    from scripts.build.fresh import cli, module, preflight
+    from scripts.build.fresh.adapt import AdaptSelection
+    from scripts.curriculum import pedagogy_config
+
+    monkeypatch.setattr(pedagogy_config, "_immersion_track_key", lambda track: str(track).lower().split("-")[0])
+    monkeypatch.setattr(
+        module,
+        "planned_state",
+        lambda *a, **kw: planned.PlannedState(
+            level="a1",
+            position=1,
+            lesson_n=1,
+            base_ids=(),
+            core_ids={},
+            grammar_ids={},
+            letters={},
+            name_ids={},
+            cumulative_core_count=0,
+        ),
+    )
+    imm_payload = {
+        "band_key": "a1-0",
+        "advisory_uk_share": (15, 25),
+        "permitted_languages": {"prose": ["en"], "dialogue_line": ["uk"]},
+    }
+    monkeypatch.setattr(module, "lesson_immersion_payload", lambda *a, **kw: copy.deepcopy(imm_payload))
+    monkeypatch.setattr(cli, "lesson_immersion_payload", lambda *a, **kw: copy.deepcopy(imm_payload))
+    monkeypatch.setattr(
+        module,
+        "preflight_lesson",
+        lambda *a, **kw: preflight.PreflightResult(
+            passed=True, status="ok", gaps=[], homographs=[], homograph_count=0
+        ),
+    )
+    fake_selection = AdaptSelection(
+        path=tmp_path / "adapt.json",
+        sha256="b" * 64,
+        blocks={},
+        fixes={},
+        letters=frozenset({"а", "м"}),
+    )
+
+    # 1. Non-trial lesson 2 prompt MUST be byte-identical with and without a1_trial.yaml installed.
+    tree_without = tmp_path / "without"
+    _, state_without, _, _, _ = _seed_build_module_world(tree_without, install_trial=False)
+    monkeypatch.setattr(module, "load_selection", lambda *a, **kw: fake_selection)
+
+    def _stop_writer(**kw):
+        raise module.WriterCallError("stop-after-prompt")
+
+    module.build_module(
+        "a1",
+        "sounds-letters-and-hello",
+        repo_root=tree_without,
+        lesson_n=2,
+        writer_seat="claude:claude-opus-5-5",
+        writer_dispatch=_stop_writer,
+        adapt=True,
+    )
+    prompt_without = (state_without / "lesson-2.prompt.md").read_bytes()
+
+    tree_with = tmp_path / "with"
+    _, state_with, _, _, _ = _seed_build_module_world(tree_with, install_trial=True)
+    module.build_module(
+        "a1",
+        "sounds-letters-and-hello",
+        repo_root=tree_with,
+        lesson_n=2,
+        writer_seat="claude:claude-opus-5-5",
+        writer_dispatch=_stop_writer,
+        adapt=True,
+    )
+    prompt_with = (state_with / "lesson-2.prompt.md").read_bytes()
+    assert prompt_with == prompt_without
+    assert b"A1 Trial Rules" not in prompt_with
+    assert b"Print only letters already taught or introduced at that step" in prompt_with
+
+    # 2. Trial lesson 1 prompt via build_module MUST include settings hash + Change 1-3 rules + Change 1 adapt text.
+    trial_settings = load_a1_trial(tree_with)
+    assert trial_settings is not None
+    module.build_module(
+        "a1",
+        "sounds-letters-and-hello",
+        repo_root=tree_with,
+        lesson_n=1,
+        writer_seat="claude:claude-opus-5-5",
+        writer_dispatch=_stop_writer,
+        adapt=True,
+    )
+    trial_prompt = (state_with / "lesson-1.prompt.md").read_text(encoding="utf-8")
+    assert trial_settings.sha256 in trial_prompt
+    assert "A1 Trial Rules" in trial_prompt
+    assert "A1 trial print rule (Change 1)" in trial_prompt
+    assert "writer_structure" in trial_prompt
+    assert "Keep the spoken script out of every printed field" not in trial_prompt
+
+    # 3. cli.py render-prompt also passes trial for lesson 1 and omits it for lesson 2.
+    monkeypatch.setattr(cli, "REPO_ROOT", tree_with)
+    monkeypatch.setattr(
+        cli,
+        "planned_state",
+        lambda *a, **kw: planned.PlannedState(
+            level="a1",
+            position=1,
+            lesson_n=1,
+            base_ids=(),
+            core_ids={},
+            grammar_ids={},
+            letters={},
+            name_ids={},
+            cumulative_core_count=0,
+        ),
+    )
+    capsys.readouterr()
+    assert cli.main(["--repo-root", str(tree_with), "render-prompt", "a1", "sounds-letters-and-hello", "--lesson", "1"]) == 0
+    out_trial = capsys.readouterr().out
+    assert cli.main(["--repo-root", str(tree_with), "render-prompt", "a1", "sounds-letters-and-hello", "--lesson", "2"]) == 0
+    out_nontrial = capsys.readouterr().out
+    assert trial_settings.sha256 in out_trial
+    assert "A1 Trial Rules" not in out_nontrial
+
+
+def test_f2_writer_extracts_writer_structure_and_validates_added_activity(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """Defect class: F2 — Change 3 unreachable in production because writer cannot deliver steps or add activities."""
+    from scripts.build.fresh import cli, module, preflight, writer
+    from scripts.curriculum import pedagogy_config
+
+    monkeypatch.setattr(pedagogy_config, "_immersion_track_key", lambda track: str(track).lower().split("-")[0])
+    monkeypatch.setattr(
+        module,
+        "planned_state",
+        lambda *a, **kw: planned.PlannedState(
+            level="a1",
+            position=1,
+            lesson_n=1,
+            base_ids=(),
+            core_ids={},
+            grammar_ids={},
+            letters={},
+            name_ids={},
+            cumulative_core_count=0,
+        ),
+    )
+    imm_payload = {
+        "band_key": "a1-0",
+        "advisory_uk_share": (15, 25),
+        "permitted_languages": {"prose": ["en"], "dialogue_line": ["uk"]},
+    }
+    monkeypatch.setattr(module, "lesson_immersion_payload", lambda *a, **kw: copy.deepcopy(imm_payload))
+    monkeypatch.setattr(cli, "lesson_immersion_payload", lambda *a, **kw: copy.deepcopy(imm_payload))
+    monkeypatch.setattr(
+        module,
+        "preflight_lesson",
+        lambda *a, **kw: preflight.PreflightResult(
+            passed=True, status="ok", gaps=[], homographs=[], homograph_count=0
+        ),
+    )
+
+    tree = tmp_path / "repo"
+    _, _state_dir, plan_doc, pack_doc, _ = _seed_build_module_world(tree, install_trial=True)
+    trial_settings = load_a1_trial(tree)
+    assert trial_settings is not None
+    trial = trial_settings.lesson_for("a1", "sounds-letters-and-hello", 1)
+    assert trial is not None
+
+    reply_payload = make_draft(
+        module="a1/sounds-letters-and-hello",
+        n=1,
+        steps=[
+            {
+                "id": "s1",
+                "blocks": [
+                    {"kind": "quote", "ref": "T-1"},
+                    {"kind": "quote", "ref": "T-2"},
+                    {"kind": "activity", "ref": "a1"},
+                    {"kind": "activity", "ref": "a2"},
+                ],
+            }
+        ],
+        activities=[
+            {
+                "id": "a1",
+                "instruction": "Pick the word.",
+                "items": [
+                    {
+                        "kind": "vocabulary",
+                        "target_record": "W-1",
+                        "option_records": ["W-1", "W-2", "W-3"],
+                        "question": "Find mom",
+                        "options": ["мама", "тато", "дім"],
+                        "correct": 0,
+                        "explanation": "мама means mom.",
+                        "option_why": ["mom", "dad", "home"],
+                    }
+                ]
+                * 4,
+            },
+            {
+                "id": "a2",
+                "instruction": "Match words.",
+                "left_role": "form",
+                "right_role": "gloss",
+                "pairs": [
+                    {"left": "мама", "left_record": "W-1", "right": "mom", "why": "mother"},
+                    {"left": "тато", "left_record": "W-2", "right": "dad", "why": "father"},
+                    {"left": "дім", "left_record": "W-3", "right": "home", "why": "house"},
+                    {"left": "кіт", "left_record": "W-4", "right": "cat", "why": "animal"},
+                ],
+            },
+        ],
+        consolidation={"activities": []},
+        validate=False,
+    )
+    reply_payload["writer_structure"] = {
+        "steps": [
+            {
+                "id": "s1",
+                "kind": "teach",
+                "introduces": {"letters": ["А", "М"], "grammar": [], "vocabulary": ["W-1"]},
+                "evidence": ["T-1", "T-2"],
+                "practice": ["a1", "a2"],
+            }
+        ],
+        "activities": [
+            {"id": "a1", "type": "quiz", "placement": "inline"},
+            {"id": "a2", "type": "match-up", "placement": "inline"},
+        ],
+        "consolidation": [],
+    }
+
+    # 1. Non-trial writer returning writer_structure MUST be refused by schema validation.
+    raw_yaml = yaml.safe_dump(reply_payload, sort_keys=False, allow_unicode=True)
+    with pytest.raises(writer.DraftValidationError):
+        writer.parse_and_validate_reply(raw_yaml, level="a1", plan_activity_types={"a1": "quiz"})
+
+    # 2. Through build_module + real dispatch_writer (with fake_seat): extracts writer_structure,
+    #    saves lesson-1.steps.yaml atomically, validates added activity a_new, and passes Check 3!
+    captured: dict[str, Any] = {}
+
+    def _fake_seat(task_id: str, prompt_path: Path, result_path: Path) -> None:
+        payload = copy.deepcopy(reply_payload)
+        result_path.write_text(yaml.safe_dump(payload, sort_keys=False, allow_unicode=True), encoding="utf-8")
+
+    def _fake_runner(level, slug, n, **kw):
+        captured["draft"] = kw["draft"]
+        captured["steps_path"] = kw["state_dir"] / f"lesson-{n}.steps.yaml"
+        ws = load_writer_structure(kw["state_dir"], n)
+        assert ws is not None
+        effective = apply_writer_structure(plan_doc["lessons"][0], ws, level="a1", pack=pack_doc, trial=trial)
+        c3 = runner.check_3_structure(kw["draft"], effective)
+        captured["c3"] = c3
+        return {"passed": True, "manifest_sha256": "a" * 64}
+
+    res = module.build_module(
+        "a1",
+        "sounds-letters-and-hello",
+        repo_root=tree,
+        lesson_n=1,
+        writer_seat="claude:claude-opus-5-5",
+        writer_dispatch=lambda **kw: writer.dispatch_writer(**kw, fake_seat=_fake_seat),
+        runner=_fake_runner,
+    )
+    assert res["lessons"][0]["passed"] is True
+    assert captured["steps_path"].is_file()
+    assert "writer_structure" not in captured["draft"]
+    assert captured["c3"]["status"] == "passed"
+
+
+def test_f3_writer_structure_cannot_widen_introduces_or_weaken_learner_reads():
+    """Defect class: F3 (security) — writer step list widens taught letters or clears/drops learner_reads to bypass Stops 2 & 5."""
+    settings = parse_a1_trial_bytes(yaml.safe_dump(_default_trial_doc(), sort_keys=False).encode("utf-8"))
+    trial = settings.lesson_for("a1", "sounds-letters-and-hello", 1)
+    pack = make_pack(texts=[make_text_record(1, "Мама")])
+    plan_lesson = {
+        "n": 1,
+        "kind": "teach",
+        "title": "L1",
+        "job": "Read мама.",
+        "inventory": {"phonetics": {"letters": ["А", "М"]}, "grammar": [], "vocabulary": {"core": [], "incidental": [], "recycled": []}},
+        "steps": [
+            {"id": "s1", "kind": "teach", "introduces": {"letters": ["А", "М"], "grammar": [], "vocabulary": []}, "evidence": ["T-1"], "practice": ["a1"]},
+        ],
+        "activities": [{"id": "a1", "type": "quiz", "placement": "inline", "learner_reads": ["T-1"]}],
+        "consolidation": [],
+    }
+
+    # Route 1a: widening introduces.letters with untaught letters Ж, Б MUST fail closed.
+    widened_letters = {
+        "steps": [{"id": "s1", "kind": "teach", "introduces": {"letters": ["А", "М", "Ж", "Б"]}, "evidence": ["T-1"], "practice": ["a1"]}],
+        "activities": [{"id": "a1", "type": "quiz", "placement": "inline"}],
+        "consolidation": [],
+    }
+    with pytest.raises(A1TrialStructureError) as exc_wide:
+        apply_writer_structure(plan_lesson, widened_letters, level="a1", pack=pack, trial=trial)
+    assert exc_wide.value.code == CODE_PLAN_LOCKED_FIELD
+
+    # Route 1b: moving letter introductions onto a non-teach step MUST fail closed.
+    non_teach_letters = {
+        "steps": [{"id": "s1", "kind": "practice", "introduces": {"letters": ["А", "М"]}, "evidence": ["T-1"], "practice": ["a1"]}],
+        "activities": [{"id": "a1", "type": "quiz", "placement": "inline"}],
+        "consolidation": [],
+    }
+    with pytest.raises(A1TrialStructureError) as exc_kind:
+        apply_writer_structure(plan_lesson, non_teach_letters, level="a1", pack=pack, trial=trial)
+    assert exc_kind.value.code == CODE_PLAN_LOCKED_FIELD
+
+    # Route 2a: clearing learner_reads to [] or None on a kept activity MUST fail closed.
+    for cleared in ([], None):
+        cleared_reads = {
+            "steps": [{"id": "s1", "kind": "teach", "introduces": {"letters": ["А", "М"]}, "evidence": ["T-1"], "practice": ["a1"]}],
+            "activities": [{"id": "a1", "type": "quiz", "placement": "inline", "learner_reads": cleared}],
+            "consolidation": [],
+        }
+        with pytest.raises(A1TrialStructureError) as exc_clr:
+            apply_writer_structure(plan_lesson, cleared_reads, level="a1", pack=pack, trial=trial)
+        assert exc_clr.value.code == CODE_PLAN_LOCKED_FIELD
+
+    # Route 2b: dropping a learner_reads activity altogether MUST fail closed.
+    dropped_reads = {
+        "steps": [{"id": "s1", "kind": "teach", "introduces": {"letters": ["А", "М"]}, "evidence": ["T-1"], "practice": ["a_other"]}],
+        "activities": [{"id": "a_other", "type": "quiz", "placement": "inline"}],
+        "consolidation": [],
+    }
+    with pytest.raises(A1TrialStructureError) as exc_drop:
+        apply_writer_structure(plan_lesson, dropped_reads, level="a1", pack=pack, trial=trial)
+    assert exc_drop.value.code == CODE_PLAN_LOCKED_FIELD
+
+
+def test_f4_scored_word_order_catches_bilingual_table_paradigm_and_recap_after_task():
+    """Defect class: F4 — words modelled after a scored task in bilingual/table/paradigm/recap/unknown blocks falsely pass."""
+    lesson = {
+        "n": 1,
+        "kind": "teach",
+        "inventory": {
+            "vocabulary": {
+                "core": [{"lemma": "мама", "evidence": "W-9", "forms": ["nom.sg"]}],
+                "incidental": [],
+                "recycled": [],
+            }
+        },
+        "steps": [{"id": "s1", "kind": "teach", "practice": ["a1"]}],
+        "activities": [{"id": "a1", "type": "quiz", "placement": "inline"}],
+    }
+    draft = {
+        "steps": [
+            {
+                "id": "s1",
+                "blocks": [
+                    {"kind": "prose", "text": "Intro"},
+                    {"kind": "activity", "ref": "a1"},
+                    {"kind": "prose", "text": "Middle"},
+                    {"kind": "bilingual", "lines": [["Мама", "Mom"]]},
+                ],
+            }
+        ],
+        "activities": [{"id": "a1", "items": []}],
+    }
+    allow = Allowlist.from_records([make_word_record(9, "мама", gloss_en="mom")])
+
+    # Word first shown AFTER the quiz at block 1 in bilingual_3_0, table_3_0_0, paradigm_3_0, recap_print_0, or unknown key -> MUST FAIL.
+    for late_key in ("bilingual_3_0", "table_3_0_0", "paradigm_3_0", "recap_print_0", "future_unknown_block"):
+        stream_late = SimpleNamespace(
+            failures=[],
+            tokens=[
+                {"class": "word_resolved", "token": "мама", "selected": {"record": "W-9"}, "unit": {"tab": "urok", "step": "s1", "block": late_key}},
+                {"class": "word_resolved", "role": "item_answer", "token": "мама", "selected": {"record": "W-9"}, "unit": {"tab": "urok", "step": "s1", "activity": "a1"}},
+            ],
+            open_tokens=lambda: [],
+        )
+        res = runner._trial_check_scored_word_order(stream_late, lesson, draft, pack=None, allowlist=allow)
+        assert res is not None, f"expected late_key={late_key!r} to fail"
+        assert res["code"] == CODE_UNMODELLED_SCORED_WORD
+
+    # Word first shown BEFORE the quiz at block 0 in bilingual_0_0 -> MUST PASS.
+    stream_early = SimpleNamespace(
+        failures=[],
+        tokens=[
+            {"class": "word_resolved", "token": "мама", "selected": {"record": "W-9"}, "unit": {"tab": "urok", "step": "s1", "block": "bilingual_0_0"}},
+            {"class": "word_resolved", "role": "item_answer", "token": "мама", "selected": {"record": "W-9"}, "unit": {"tab": "urok", "step": "s1", "activity": "a1"}},
+        ],
+        open_tokens=lambda: [],
+    )
+    assert runner._trial_check_scored_word_order(stream_early, lesson, draft, pack=None, allowlist=allow) is None
+
+
+def test_f5_plan_validate_accepts_tier_on_trial_and_refuses_outside_trial(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """Defect class: F5 — plan schema rejects Change-2 tier field OR non-trial lesson accepts tier."""
+    from scripts.curriculum import pedagogy_config
+
+    monkeypatch.setattr(pedagogy_config, "_immersion_track_key", lambda track: str(track).lower().split("-")[0])
+
+    # Drop use_mode alias: only 'tier' is read.
+    assert word_tier({"lemma": "мама", "evidence": "W-1", "use_mode": "use_with_model"}, group="core") == WORD_TIER_USE_ALONE
+    assert word_tier({"lemma": "мама", "evidence": "W-1", "tier": "use_with_model"}, group="core") == WORD_TIER_USE_WITH_MODEL
+
+    plan = mechanical_plan()
+    plan["lessons"][0]["inventory"]["vocabulary"]["core"][0]["tier"] = "use_with_model"
+    pack = mechanical_pack()
+    words = mechanical_words()
+
+    # 1. Non-trial lesson with tier -> MUST FAIL plan validation (even though schema allows the optional key).
+    non_trial_root = tmp_path / "nontrial"
+    world_off = write_world(non_trial_root, plan, pack, words)
+    _write_trial_yaml(non_trial_root, _default_trial_doc())  # names sounds-letters-and-hello, NOT SLUG
+    rep_off = plan_validate.validate_plan(LEVEL, SLUG, plan_path=world_off.plan_path)
+    assert any(f.code == validate_codes.A1_TRIAL_CONFIG_INVALID and "tier" in f.message for f in rep_off.failures)
+
+    # 2. Active A1 trial lesson with tier -> MUST PASS schema + tier check (no schema_violation or trial tier refusal).
+    trial_root = tmp_path / "trial"
+    world_on = write_world(trial_root, plan, pack, words)
+    _write_trial_yaml(
+        trial_root,
+        _default_trial_doc(lessons=[{"slug": SLUG, "lesson": 1, "role": "opener"}]),
+    )
+    rep_on = plan_validate.validate_plan(LEVEL, SLUG, plan_path=world_on.plan_path)
+    assert not any(f.code in {validate_codes.SCHEMA_VIOLATION, validate_codes.A1_TRIAL_CONFIG_INVALID} for f in rep_on.failures)
+
+
+def test_f6_slice_and_review_prompts_include_writer_structure_and_added_records(tmp_path: Path):
+    """Defect class: F6 — reviewer sees only plan steps/records and misses writer_structure or records cited by added steps."""
+    tree = tmp_path / "repo"
+    _, state_dir, _, _, _ = _seed_build_module_world(tree, install_trial=True)
+    ws_data = {
+        "steps": [
+            {
+                "id": "s1",
+                "kind": "teach",
+                "introduces": {"letters": ["А", "М"], "grammar": [], "vocabulary": ["W-1"]},
+                "evidence": ["T-1", "T-2"],
+                "practice": ["a1", "a_new"],
+            }
+        ],
+        "activities": [
+            {"id": "a1", "type": "quiz", "placement": "inline"},
+            {"id": "a_new", "type": "match-up", "placement": "inline"},
+        ],
+        "consolidation": [],
+    }
+    lock.atomic_write(state_dir / "lesson-1.steps.yaml", lock.yaml_bytes(ws_data))
+
+    slice_doc = manifest.project_lesson_slice(tree, "a1", "sounds-letters-and-hello", 1, state_dir / "lessons.lock.yaml")
+    # T-2 was cited ONLY by writer_structure, NOT by the plan -> MUST appear in projected pack records.
+    assert "T-2" in slice_doc["pack"]["records"]
+    assert slice_doc["writer_structure"]["structure"] == ws_data
+
+    # Both review and re-review templates render writer_structure_yaml when present, and emit zero extra bytes when absent.
+    for template_name in ("lesson-review.md.j2", "lesson-rereview.md.j2"):
+        src = (review_render.PROMPTS_DIR / template_name).read_text(encoding="utf-8")
+        idx = src.index("### Lesson Plan Entry")
+        snippet = "\n".join(src[idx:].splitlines()[:12])
+        env = review_render.ImmutableSandboxedEnvironment(
+            loader=review_render.DictLoader({"t": snippet}),
+            undefined=review_render.StrictUndefined,
+        )
+        env.filters["fence"] = review_render.data_fence
+        base = {"lesson_plan_yaml": "n: 1\n", "learner_state_yaml": "{}\n", "immersion_yaml": "{}\n"}
+        without_ws = env.get_template("t").render(**base)
+        with_ws = env.get_template("t").render(**base, writer_structure_yaml=review_render.dump_yaml(ws_data))
+        assert "Writer's Step And Activity List" not in without_ws
+        assert "Writer's Step And Activity List (A1 Trial Change 3" in with_ws
+        assert "T-2" in with_ws
+
+
+def test_f8_malformed_yaml_and_symlink_loop_raise_typed_errors(tmp_path: Path):
+    """Defect class: F8 / python-314-fail-closed — malformed YAML, invalid UTF-8, unhashable keys, scalar fields, or symlink loops raise raw exceptions."""
+    # 1. Invalid UTF-8 bytes in settings and in writer steps file -> typed errors.
+    with pytest.raises(A1TrialConfigError) as exc_utf8:
+        parse_a1_trial_bytes(b"\xff\xfe\x00invalid")
+    assert exc_utf8.value.code == CODE_CONFIG_INVALID
+
+    (tmp_path / "lesson-1.steps.yaml").write_bytes(b"\xff\xfe\x00invalid")
+    with pytest.raises(A1TrialStructureError) as exc_ws_utf8:
+        load_writer_structure(tmp_path, 1)
+    assert exc_ws_utf8.value.code == CODE_WRITER_STRUCTURE_INVALID
+
+    # 2. Unhashable YAML key in settings and steps file -> typed errors (never TypeError).
+    unhashable = b"{[1, 2]: value}\n"
+    with pytest.raises(A1TrialConfigError) as exc_uh:
+        parse_a1_trial_bytes(unhashable)
+    assert exc_uh.value.code == CODE_CONFIG_INVALID
+
+    (tmp_path / "lesson-1.steps.yaml").write_bytes(unhashable)
+    with pytest.raises(A1TrialStructureError) as exc_ws_uh:
+        load_writer_structure(tmp_path, 1)
+    assert exc_ws_uh.value.code == CODE_WRITER_STRUCTURE_INVALID
+
+    # 3. Mixed-type extra keys in settings -> typed error (never TypeError from sorted()).
+    mixed_keys = _default_trial_doc()
+    mixed_keys[1] = "int-key"
+    mixed_keys["extra_str"] = "str-key"
+    with pytest.raises(A1TrialConfigError) as exc_mix:
+        parse_a1_trial_bytes(yaml.safe_dump(mixed_keys, sort_keys=False).encode("utf-8"))
+    assert exc_mix.value.code == CODE_CONFIG_INVALID
+
+    # 4. Scalar evidence / introduces / error_refs in apply_writer_structure -> typed error (never TypeError).
+    settings = parse_a1_trial_bytes(yaml.safe_dump(_default_trial_doc(), sort_keys=False).encode("utf-8"))
+    trial = settings.lesson_for("a1", "sounds-letters-and-hello", 1)
+    pack = make_pack(texts=[make_text_record(1, "Мама")])
+    plan_lesson = {"n": 1, "kind": "teach", "steps": [{"id": "s1", "kind": "teach"}], "activities": [], "consolidation": []}
+    for bad_ws in (
+        {"steps": [{"id": "s1", "kind": "teach", "evidence": 5}]},
+        {"steps": [{"id": "s1", "kind": "teach", "introduces": 5}]},
+        {"steps": [{"id": "s1", "kind": "teach"}], "activities": [{"id": "a1", "type": "quiz", "placement": "inline", "error_refs": 5}]},
+    ):
+        with pytest.raises(A1TrialStructureError) as exc_scalar:
+            apply_writer_structure(plan_lesson, bad_ws, level="a1", pack=pack, trial=trial)
+        assert exc_scalar.value.code == CODE_WRITER_STRUCTURE_INVALID
+
+    # 5. Parent-directory symlink loop -> typed A1TrialConfigError (CPython 3.12 & 3.14).
+    loop_a = tmp_path / "loop_a"
+    loop_b = tmp_path / "loop_b"
+    loop_a.symlink_to(loop_b)
+    loop_b.symlink_to(loop_a)
+    with pytest.raises(A1TrialConfigError) as exc_loop:
+        load_a1_trial(tmp_path, path=loop_a / "a1_trial.yaml")
+    assert exc_loop.value.code == CODE_CONFIG_INVALID

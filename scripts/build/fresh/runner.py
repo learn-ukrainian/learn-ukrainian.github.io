@@ -1446,8 +1446,11 @@ def _lesson_taught_letters(lesson: dict[str, Any], allowlist: Allowlist | None, 
     return level_str, None
 
 
+_INDEXED_BLOCK_KEY_RE = re.compile(r"^(?:bilingual(?:_en)?|table|paradigm)_(\d+)_")
+
+
 def _trial_block_index(step_blocks: list[Any], block_key: Any) -> int:
-    if isinstance(block_key, int):
+    if type(block_key) is int:
         return block_key
     key = str(block_key or "")
     if key == "lead_in":
@@ -1456,7 +1459,13 @@ def _trial_block_index(step_blocks: list[Any], block_key: Any) -> int:
         for idx, blk in enumerate(step_blocks):
             if isinstance(blk, dict) and blk.get("kind") == "dialogue":
                 return idx
-    return 0
+        return len(step_blocks)
+    if match := _INDEXED_BLOCK_KEY_RE.match(key):
+        return int(match.group(1))
+    if key.startswith("recap_"):
+        return len(step_blocks)
+    # Unknown block key fails closed by placing it after every block in the step.
+    return len(step_blocks)
 
 
 def _trial_check_scored_word_order(

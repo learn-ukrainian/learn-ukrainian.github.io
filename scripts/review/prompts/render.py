@@ -349,7 +349,7 @@ def _cited_records_context(reader: ManifestReader, plan_entries: list[dict[str, 
 
 def _slice_context(
     reader: ManifestReader, manifest: dict[str, Any]
-) -> tuple[dict[str, Any], dict[str, str], dict[str, Any] | None]:
+) -> tuple[dict[str, Any], dict[str, str], dict[str, Any] | None, dict[str, Any] | None]:
     """The plan entry, cited-record texts, and optional A1 trial pin from a schema-2 lesson manifest's pinned slice (#13803).
 
     The engine wrote the slice's records with the writer's loader, split by the word store's ids, so the two
@@ -372,18 +372,23 @@ def _slice_context(
     a1_trial = document.get("a1_trial")
     if a1_trial is not None and not isinstance(a1_trial, dict):
         raise RenderError("the pinned slice's a1_trial section must be a mapping")
+    writer_structure = document.get("writer_structure")
+    if writer_structure is not None and not isinstance(writer_structure, dict):
+        raise RenderError("the pinned slice's writer_structure section must be a mapping")
     return (
         entry,
         {"pack_text": dump_yaml(dict(sorted(pack.items()))), "words_text": dump_yaml(dict(sorted(words.items())))},
         a1_trial,
+        writer_structure,
     )
 
 
 def _lesson_context(reader: ManifestReader, manifest: dict[str, Any], review_id: str | None = None) -> dict[str, Any]:
     context: dict[str, Any] = {}
     a1_trial_pin: dict[str, Any] | None = None
+    writer_structure_pin: dict[str, Any] | None = None
     if manifest.get("manifest_schema") == 2:
-        entry, records, a1_trial_pin = _slice_context(reader, manifest)
+        entry, records, a1_trial_pin, writer_structure_pin = _slice_context(reader, manifest)
     else:
         plan = reader.pin_yaml("inputs.plan")
         found = next((row for row in plan.get("lessons", []) if row.get("n") == int(manifest["lesson"])), None)
@@ -403,6 +408,8 @@ def _lesson_context(reader: ManifestReader, manifest: dict[str, Any], review_id:
         a1_trial_review = changes.get("reviewer_judges_structure") is True
     context["a1_trial_review"] = a1_trial_review
     context["lesson_plan_yaml"] = dump_yaml(entry)
+    if writer_structure_pin is not None and isinstance(writer_structure_pin.get("structure"), dict):
+        context["writer_structure_yaml"] = dump_yaml(writer_structure_pin["structure"])
     context.update(records)
     context.update(_learner_state_context(reader, manifest))
     context["lesson_content"] = reader.pin_text("inputs.lesson")

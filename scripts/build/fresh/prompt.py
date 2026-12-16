@@ -606,7 +606,13 @@ def render_recap_prompt(
         a1_trial=trial,
     )
     candidates = _render_form_candidates(pe, cited_records, level=level)
-    return rendered + ("\n" + candidates if candidates else "")
+    out = rendered + ("\n" + candidates if candidates else "")
+    if trial is not None:
+        out += (
+            f"\n\n## A1 Trial Rules (Settings SHA-256: `{trial.sha256}`)\n"
+            f"- Settings file: `{trial.path}` (role: `{trial.role}`; do not add trial keys to the draft).\n"
+        )
+    return out
 
 
 def _expected_item_kinds_lines(plan_entry: dict[str, Any]) -> set[str]:

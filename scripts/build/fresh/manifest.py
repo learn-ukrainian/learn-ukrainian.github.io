@@ -497,7 +497,10 @@ def project_lesson_slice(
     from scripts.build.fresh.a1_trial import (
         SETTINGS_RELATIVE_PATH,
         A1TrialConfigError,
+        A1TrialStructureError,
+        apply_writer_structure,
         load_a1_trial,
+        parse_writer_structure_bytes,
         writer_structure_path,
     )
 
@@ -514,9 +517,25 @@ def project_lesson_slice(
                 checked_steps = checked_existing_path(root, steps_path, EVIDENCE_ROOT)
                 if checked_steps.is_file():
                     steps_bytes = read(checked_steps)
+                    try:
+                        ws_data = parse_writer_structure_bytes(steps_bytes, name=checked_steps.name)
+                        effective_entry = apply_writer_structure(
+                            entry, ws_data, level=level, pack=pack_doc, trial=trial
+                        )
+                    except A1TrialStructureError as err:
+                        raise ManifestInputError(checked_steps, str(err), root) from err
+                    extra_resolved = _load_cited_records(effective_entry, pack_doc, words_doc)
+                    merged_resolved = {**resolved, **extra_resolved}
+                    document["pack"]["records"] = {
+                        rid: rec for rid, rec in merged_resolved.items() if rid not in word_ids
+                    }
+                    document["words"]["records"] = {
+                        rid: rec for rid, rec in merged_resolved.items() if rid in word_ids
+                    }
                     document["writer_structure"] = {
                         "path": checked_steps.resolve().relative_to(root).as_posix(),
                         "sha256": hashlib.sha256(steps_bytes).hexdigest(),
+                        "structure": ws_data,
                     }
     return document
 

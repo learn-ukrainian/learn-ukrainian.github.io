@@ -1164,6 +1164,15 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 1
 
+        from scripts.build.fresh.a1_trial import A1TrialConfigError, load_a1_trial
+
+        try:
+            trial_settings = load_a1_trial(repo_root)
+        except A1TrialConfigError as err:
+            print(f"Error loading A1 trial settings: {err}", file=sys.stderr)
+            return 1
+        trial = trial_settings.lesson_for(args.level, args.slug, args.lesson) if trial_settings is not None else None
+
         if is_recap:
             # Load built lessons 1..N-1 from real files, failing closed if missing (Finding 1)
             try:
@@ -1188,6 +1197,7 @@ def main(argv: list[str] | None = None) -> int:
                 lesson_lock_entry_sha256=hashes["lesson_lock_entry_sha256"],
                 learner_state_sha256=hashes["learner_state_sha256"],
                 **state_sources,
+                trial=trial,
             )
             check_res = check_rendered_prompt(
                 rendered,
@@ -1214,6 +1224,7 @@ def main(argv: list[str] | None = None) -> int:
                 lesson_lock_entry_sha256=hashes["lesson_lock_entry_sha256"],
                 learner_state_sha256=hashes["learner_state_sha256"],
                 **state_sources,
+                trial=trial,
             )
             check_res = check_rendered_prompt(
                 rendered, lesson_entry, card_path, is_recap=False, learner_state=p_state, **state_sources
@@ -1337,6 +1348,15 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"Error loading recap built lessons: {err}", file=sys.stderr)
                 return 1
 
+        from scripts.build.fresh.a1_trial import A1TrialConfigError, load_a1_trial
+
+        try:
+            trial_settings = load_a1_trial(repo_root)
+        except A1TrialConfigError as err:
+            print(f"Error loading A1 trial settings: {err}", file=sys.stderr)
+            return 1
+        trial = trial_settings.lesson_for(args.level, args.slug, args.lesson) if trial_settings is not None else None
+
         if args.prompt_file is not None:
             try:
                 rendered_prompt = args.prompt_file.read_bytes().decode("utf-8")
@@ -1344,6 +1364,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"frozen_prompt_unreadable: {err}", file=sys.stderr)
                 return 1
             missing_hashes = [key for key, digest in hashes.items() if f'{key}: "{digest}"' not in rendered_prompt]
+            if trial is not None and trial.sha256 not in rendered_prompt:
+                missing_hashes.append("a1_trial_sha256")
             if missing_hashes:
                 print(f"frozen_prompt_input_mismatch: {', '.join(missing_hashes)}", file=sys.stderr)
                 return 1
@@ -1367,6 +1389,7 @@ def main(argv: list[str] | None = None) -> int:
                 learner_state_sha256=hashes["learner_state_sha256"],
                 word_store=words_dict,
                 grammar_registry=grammar_registry,
+                trial=trial,
             )
 
         check_res = check_rendered_prompt(
@@ -1413,6 +1436,7 @@ def main(argv: list[str] | None = None) -> int:
                 task_namespace=args.task_namespace,
                 repo_root=repo_root,
                 inputs=writer_inputs(hashes, card_sha, check_res.prompt_sha256),
+                **({"trial": trial, "plan_lesson": lesson_entry, "pack": pack_dict} if trial is not None else {}),
             )
         except (OSError, ValueError, WriterCallError) as err:
             if args.task_namespace is None:
