@@ -12,7 +12,7 @@ import yaml
 
 from scripts.build import build_arc_landing as gen
 from scripts.build import build_landing_pages
-from scripts.curriculum.arc.loader import ArcPosition, load_arc
+from scripts.curriculum.arc.loader import ArcPosition, load_published_arc
 from scripts.curriculum.validate import loader as plan_loader
 
 pytestmark = pytest.mark.reads_content
@@ -110,7 +110,7 @@ def root(tmp_path: Path) -> gen.Roots:
 
 def test_real_arc_generates_55_positions_and_is_current() -> None:
     roots = gen.Roots(REPO_ROOT, LEVEL)
-    arc = load_arc(LEVEL)
+    arc = load_published_arc(LEVEL)
     files = gen.generated_files(roots, arc)
 
     assert len(arc) == 55
@@ -135,6 +135,29 @@ def test_generation_is_byte_stable(root: gen.Roots) -> None:
     arc = _arc("alpha", "beta")
     _plan(root, "alpha", 2)
     assert _generated(root, arc) == _generated(root, arc)
+
+
+def test_trial_plan_does_not_change_landing_bytes_until_lesson_is_published(root, monkeypatch):
+    from tests.build.test_fresh_a1_trial import _default_trial_doc, _write_trial_yaml
+
+    slug = "my-family"
+    arc = _arc(slug)
+    _write_trial_yaml(root.repo, _default_trial_doc())
+    before = _generated(root, arc)
+    _plan(root, slug, 1, overview_en="A new lesson.")
+    _scope(root, slug)
+    _stub_fresh_plan_status(monkeypatch, root)
+    _review(root, slug, "plan-review.yaml")
+    assert _generated(root, arc) == before
+
+    _lesson_built(root, slug, 1, passed=False)
+    assert _generated(root, arc) == before
+    _lesson_built(root, slug, 1)
+    after = _generated(root, arc)
+    record = json.loads(after[root.data_json])["positions"][0]
+    assert record["state"] == "built"
+    assert record["built_lessons"] == [1]
+    assert record["overview_en"] == "A new lesson."
 
 
 def _stub_fresh_plan_status(monkeypatch, root):

@@ -20,7 +20,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from scripts.curriculum.arc.loader import load_arc
+from scripts.curriculum.arc.loader import load_arc, load_published_arc
 from scripts.curriculum.evidence import lock
 from scripts.curriculum.learner_state import codes
 
@@ -212,8 +212,11 @@ def test_cli_planned_json_output(tmp_path: Path) -> None:
 
 
 def test_cli_band_json_output(tmp_path: Path) -> None:
-    orientation = load_arc("a1")[0]
-    assert (orientation.position, orientation.slug, orientation.band_key) == (
+    active_first = load_arc("a1")[0]
+    assert (active_first.position, active_first.slug, active_first.band_key) == (
+        1, "sounds-letters-and-hello", None)
+    published_first = load_published_arc("a1")[0]
+    assert (published_first.position, published_first.slug, published_first.band_key) == (
         1, "introduction-to-ukrainian", "a1-orientation")
     plans_dir, evidence_dir = _setup_fixture(tmp_path)
     res = subprocess.run(
@@ -244,6 +247,11 @@ def test_cli_band_json_output(tmp_path: Path) -> None:
     assert payload["module_structural"] == {}
     assert codes.LESSON_STRUCTURAL_MINIMUMS_NOT_CALIBRATED in payload["not_checked"]
 
+    # Explicit a1-orientation declaration on position 1 selects orientation for about lessons.
+    arc = yaml.safe_load(Path("curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml").read_text())
+    arc["positions"][0]["band_key"] = "a1-orientation"
+    orientation_arc = tmp_path / "_arc_orientation.yaml"
+    _write_yaml(orientation_arc, arc)
     about_res = subprocess.run(
         [
             PYTHON,
@@ -253,6 +261,8 @@ def test_cli_band_json_output(tmp_path: Path) -> None:
             "a1",
             "1",
             "1",
+            "--arc-path",
+            str(orientation_arc),
             "--cumulative-count",
             "0",
             "--lesson-kind",
@@ -272,9 +282,9 @@ def test_cli_band_json_output(tmp_path: Path) -> None:
 
 
 def test_cli_position_one_without_declaration_is_ordinary(tmp_path):
-    # A private fixture removes the marker, preserving the public source lock.
+    # Plan 4.1 position 1 carries no band_key declaration, so even an about lesson uses ulp_vocab.
     arc = yaml.safe_load(Path("curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml").read_text())
-    del arc["positions"][0]["band_key"]
+    arc["positions"][0].pop("band_key", None)
     arc_path = tmp_path / "_arc.yaml"
     _write_yaml(arc_path, arc)
     before = arc_path.read_bytes()
@@ -288,6 +298,40 @@ def test_cli_position_one_without_declaration_is_ordinary(tmp_path):
     assert (payload["band_key"], payload["source"], payload["advisory_uk_share"]) == (
         "a1-m01-03", "ulp_vocab", [0, 15])
     assert arc_path.read_bytes() == before
+
+
+def test_cli_planned_a1_reads_plan_v4_histories_and_only_use_alone_counts_defect_class() -> None:
+    """Defect class: non-use-alone words leaking into known core_ids or L1/L12/L14 history unreadable (AC-02)."""
+    for pos, expected_letters, expect_history in ((1, 0, False), (12, 33, True), (14, 33, True)):
+        res = subprocess.run(
+            [PYTHON, "-m", "scripts.curriculum.learner_state", "planned", "a1", str(pos), "1", "--json"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            env={**os.environ, "PYTHONPATH": "."},
+        )
+        assert res.returncode == 0, res.stderr
+        payload = json.loads(res.stdout)
+        assert len(payload["letters"]) == expected_letters
+        if not expect_history:
+            assert payload["cumulative_core_count"] == 0
+            assert "arc_history" not in payload
+        else:
+            hist = payload["arc_history"]
+            assert hist["positions"] == list(range(1, pos))
+            use_alone_forms = {w["form"] for w in hist["use_alone"]}
+            model_forms = {w["form"] for w in hist["use_with_model"]}
+            recognise_forms = {w["form"] for w in hist["recognise"]}
+            assert "привіт" in use_alone_forms
+            assert "кіт" in recognise_forms and "кіт" not in use_alone_forms
+            assert "кава" in model_forms and "кава" not in use_alone_forms
+            assert all("source" in w and "line" in w for tier in ("use_alone", "use_with_model", "recognise") for w in hist[tier])
+            # Only use_alone mapped words enter core_ids; recognise/use_with_model W-ids must not.
+            model_and_rec_wids = {
+                w["word_id"] for tier in ("use_with_model", "recognise") for w in hist[tier] if "word_id" in w
+            }
+            use_alone_wids = {w["word_id"] for w in hist["use_alone"] if "word_id" in w}
+            assert set(payload["core_ids"]).isdisjoint(model_and_rec_wids - use_alone_wids)
 
 
 def test_cli_failing_planned_exits_nonzero(tmp_path: Path) -> None:

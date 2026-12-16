@@ -521,6 +521,9 @@ HANDLING = {
     # 0.1.98 (machinery ee9cfc1d9): an exact-head APPROVE makes release_cut return
     # already_approved and skip the review dispatch; it never merges or enqueues.
     "lu_machinery/release_cut.py": "accept-as-approval",
+    # 0.1.129 (machinery b4fe0975a, #2852/#2336): reads trusted verdict markers only to
+    # record historical model-credit rows; it approves, merges, enqueues and refuses nothing.
+    "lu_machinery/credits/sync.py": "ignore",
 }
 
 

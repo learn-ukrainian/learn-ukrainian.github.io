@@ -36,6 +36,7 @@ import json
 import re
 import sys
 import unicodedata
+from collections.abc import Mapping
 from pathlib import Path
 
 import yaml
@@ -45,6 +46,7 @@ if __package__ in (None, ""):  # run as a file: put the repository root on sys.p
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
     __package__ = "scripts.curriculum.validate"
 
+from scripts.build.fresh.a1_trial import SETTINGS_RELATIVE_PATH, A1TrialConfigError, A1TrialLesson, load_a1_trial
 from scripts.build.fresh.draft_schema import load_schema
 from scripts.build.fresh.gen_draft_schemas import LEVELS as DRAFT_LEVELS
 from scripts.build.fresh.gen_draft_schemas import draft_schema_filename
@@ -54,7 +56,7 @@ from ..evidence import lock as evidence_lock
 from . import a1_reference, codes, config
 from .activity_report import UNSCORED_ACTIVITY_TYPES
 from .activity_report import plan_report as build_plan_report
-from .cross import check_arc, check_rule4, load_level_plans
+from .cross import check_arc, check_rule4, load_level_plans, read_prior_history
 from .loader import (
     PLAN_SCHEMA_PATH,
     REPO_ROOT,
@@ -354,7 +356,7 @@ def _step_introduces(step: dict) -> dict[str, list]:
 
 
 def _check_inventory_and_order(
-    report: Report, plan: dict, *, trial_lessons: dict[int, object] | None = None
+    report: Report, plan: dict, *, trial_lessons: Mapping[int, object] | None = None
 ) -> None:
     """Inventory equals declared introductions; the single-plan part of rule 4 (§2a)."""
     for lesson in plan["lessons"]:
@@ -479,7 +481,7 @@ def _check_activities(
     allowlist: set[str] | None,
     *,
     legacy_overlap_digest: str | None = None,
-    trial_lessons: dict[int, object] | None = None,
+    trial_lessons: Mapping[int, object] | None = None,
 ) -> None:
     """Rule 6 and the r9 error_refs/paradigm checks."""
     for lesson in plan["lessons"]:
@@ -644,7 +646,9 @@ def _check_activities(
                 )
 
 
-def _check_workbook_presence(report: Report, plan: dict) -> None:
+def _check_workbook_presence(
+    report: Report, plan: dict, *, trial_lessons: Mapping[int, A1TrialLesson] | None = None,
+) -> None:
     """Every lesson that is neither recap nor about has a workbook activity (issue #8889 r5 §A1).
 
     The recap lesson (``kind: recap``) is identified structurally, not by
@@ -657,6 +661,9 @@ def _check_workbook_presence(report: Report, plan: dict) -> None:
     """
     for lesson in plan["lessons"]:
         if lesson["kind"] in {"recap", "about"}:
+            continue
+        trial = trial_lessons.get(lesson["n"]) if trial_lessons is not None else None
+        if trial is not None and trial.writer_step_freedom:
             continue
         activities = lesson.get("activities") or []
         if not any(activity["placement"] == "workbook" for activity in activities):
@@ -1278,16 +1285,26 @@ def _input_files(context: dict) -> set[Path]:
         scope_sidecar_path(plan_path, plan_path.stem),
         *context.get("prior_plan_paths", []),
     }
+    retirement_path = plan_path.parent / "_retired.yaml"
+    if context.get("a1_trial_path") is not None and retirement_path.is_file():
+        files.add(retirement_path)
     for path in (pack_path, words_path):
         if path is not None:
             files.update((path, Path(f"{path}.lock")))
     if arc_path.is_file():
         try:
-            source_rel = (yaml.safe_load(arc_path.read_text(encoding="utf-8")) or {}).get("source", {}).get("path")
+            arc_source = (yaml.safe_load(arc_path.read_text(encoding="utf-8")) or {}).get("source", {})
         except (OSError, yaml.YAMLError, AttributeError):
-            source_rel = None
-        if isinstance(source_rel, str):
-            files.add(tree_root / source_rel)
+            arc_source = {}
+        if isinstance(arc_source, dict):
+            source_rel = arc_source.get("path")
+            if isinstance(source_rel, str):
+                files.add(tree_root / source_rel)
+            details = arc_source.get("section_details")
+            if isinstance(details, list):
+                for detail in details:
+                    if isinstance(detail, dict) and isinstance(detail.get("path"), str):
+                        files.add(tree_root / detail["path"])
     return files - {None}
 
 
@@ -1315,16 +1332,21 @@ def provisional_input_paths(plan_path: Path, level: str, position: int) -> set[s
     level_plans = load_level_plans(plan_path.parent)
     if level_plans.failures:
         raise ValueError(level_plans.failures[0].render())
-    missing = set(range(1, position)) - level_plans.by_position.keys()
+    trial_lessons = _trial_lessons(curriculum.parent.parent, level, plan_path.stem)
+    if trial_lessons:
+        missing = read_prior_history(plan_path, level, position, level_plans).missing
+    else:
+        missing = level_plans.missing_before(position)
     if missing:
-        raise ValueError(f"prior plans missing at positions {', '.join(map(str, sorted(missing)))}")
+        raise ValueError(f"prior plans missing at positions {', '.join(map(str, missing))}")
     files = _input_files({
         "plan_path": plan_path,
         "pack_path": curriculum / "evidence" / level / plan_path.name,
         "words_path": curriculum / "evidence" / level / "_words.yaml",
         "draft_schema_path": REPO_ROOT / "schemas" / _draft_schema_name(level),
         "activity_schema_path": REPO_ROOT / f"schemas/activities-{level}.schema.json",
-        "prior_plan_paths": [level_plans.by_position[i][2] for i in range(1, position)],
+        "prior_plan_paths": [path for prior, (_, _, path) in level_plans.by_position.items() if prior < position],
+        "a1_trial_path": curriculum.parent.parent / SETTINGS_RELATIVE_PATH if trial_lessons else None,
     })
     if level == "a1":
         # C29 records these in addition to the general validator inventory.
@@ -1332,6 +1354,11 @@ def provisional_input_paths(plan_path: Path, level: str, position: int) -> set[s
 
         files.update((a1_reference.INVENTORY_PATH, a1_reference.CLOSED_CLASS_PATH, Path(config.__file__), CONSTRAINTS_PATH))
     return {_relative_input(path, curriculum.parent.parent) for path in files}
+
+
+def _trial_lessons(repo_root: Path, level: str, slug: str) -> dict[int, A1TrialLesson]:
+    settings = load_a1_trial(repo_root) if level == "a1" else None
+    return settings.lessons_for_module(level, slug) if settings is not None else {}
 
 
 def pending_promotion(plan_sha: str, pack_sha: str) -> Outcome:
@@ -1385,19 +1412,13 @@ def _validate_plan_run(
     report.not_checked.append(title_quantities_outcome(plan))
     root = evidence_root(plan_path)
     tree_root = root.parent.parent
-    trial_lessons: dict[int, object] = {}
-    if level == "a1":
-        from scripts.build.fresh.a1_trial import SETTINGS_RELATIVE_PATH, A1TrialConfigError, load_a1_trial
-
-        try:
-            trial_settings = load_a1_trial(tree_root)
-        except A1TrialConfigError as trial_err:
-            _fail(report, codes.A1_TRIAL_CONFIG_INVALID, str(trial_err))
-            return report
-        if trial_settings is not None:
-            trial_lessons = dict(trial_settings.lessons_for_module(level, slug))
-            if trial_lessons:
-                context["a1_trial_path"] = tree_root / SETTINGS_RELATIVE_PATH
+    try:
+        trial_lessons = _trial_lessons(tree_root, level, slug)
+    except A1TrialConfigError as trial_err:
+        _fail(report, codes.A1_TRIAL_CONFIG_INVALID, str(trial_err))
+        return report
+    if trial_lessons:
+        context["a1_trial_path"] = tree_root / SETTINGS_RELATIVE_PATH
     words_path = words_path or root / f"evidence/{level}/_words.yaml"
     context["words_path"] = words_path
 
@@ -1479,7 +1500,7 @@ def _validate_plan_run(
         report, plan, allowlist, legacy_overlap_digest=legacy_overlap_digest, trial_lessons=trial_lessons
     )
     context["placement_table_path"] = placement_table_path
-    _check_workbook_presence(report, plan)
+    _check_workbook_presence(report, plan, trial_lessons=trial_lessons)
     _check_activity_placement(report, plan, level, allowlist, placement_table_path)
     draft_schema_name = _draft_schema_name(level)
     context["draft_schema_path"] = REPO_ROOT / "schemas" / draft_schema_name
@@ -1488,6 +1509,8 @@ def _validate_plan_run(
     _check_true_false_placement(report, plan)
     report.activity_report = build_plan_report(plan)
     level_plans = load_level_plans(plan_path.parent)
+    history = read_prior_history(plan_path, level, plan["arc_ref"]["position"], level_plans, words_path=words_path)
+    trial_history = history if trial_lessons else None
     if level == "a1":
         from .a1_choices import CONSTRAINTS_PATH, check_choice_plans
 
@@ -1495,6 +1518,7 @@ def _validate_plan_run(
         check_choice_plans(
             report, plan, pack, store, provisional=provisional_pack, strict=strict,
             repo_root=root.parents[1], level_plans=level_plans, allow_missing_prior=allow_missing_prior,
+            prior_history=trial_history,
         )
 
     if pack is not None and store is not None:
@@ -1528,7 +1552,10 @@ def _validate_plan_run(
         for position, (_slug, _plan, path) in level_plans.by_position.items()
         if position < plan["arc_ref"]["position"]
     ]
-    check_rule4(report, plan, plan_path, allow_missing_prior=allow_missing_prior, level_plans=level_plans)
+    check_rule4(
+        report, plan, plan_path, allow_missing_prior=allow_missing_prior,
+        level_plans=level_plans, history=history, use_alone_only=trial_history is not None,
+    )
     arc = check_arc(report, level, plan, plan_path)
     if store is not None:
         check_mechanical(
@@ -1541,6 +1568,7 @@ def _validate_plan_run(
             words_path=words_path,
             strict=strict,
             vesum_declared_unavailable=vesum_declared_unavailable,
+            prior_history=trial_history,
         )
     if store is not None and pack is not None:
         check_review_gates(
@@ -1556,6 +1584,7 @@ def _validate_plan_run(
             vesum_declared_unavailable=vesum_declared_unavailable,
             repo_root=evidence_root(plan_path).parents[1],
             trial_lessons=trial_lessons,
+            prior_history=trial_history,
         )
     registry_path = registry_path_for(plan_path)
     registry_failures: list[Outcome] = []

@@ -58,7 +58,12 @@ import yaml
 if __package__ in (None, ""):  # run as a file: put the repository root on sys.path
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from scripts.curriculum.arc.loader import ArcPosition, load_arc
+from scripts.build.fresh.a1_trial import load_a1_trial
+from scripts.curriculum.arc.loader import ArcPosition, load_published_arc
+
+# Alias kept so scripts/audit/check_mdx_source_parity.py and tests patching
+# build_arc_landing.load_arc continue to resolve the published-pages order.
+load_arc = load_published_arc
 from scripts.curriculum.validate.loader import PlanError, check_plan_slug, load_plan, retirement_record
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -271,6 +276,12 @@ def build_record(roots: Roots, arc_position: ArcPosition, title_en: str) -> dict
     slug = arc_position.slug
     plan = _load_module_plan(roots, slug)
     built = _built_lessons(roots, slug, plan) if plan is not None else []
+    if plan is not None and roots.level == "a1":
+        settings = load_a1_trial(roots.repo)
+        trial_lessons = settings.lessons_for_module(roots.level, slug) if settings is not None else {}
+        if trial_lessons and not trial_lessons.keys() & set(built):
+            plan = None
+            built = []
     previous_page = roots.previous_docs / f"{slug}.mdx"
     raw_overview = plan.get("overview_en") if plan is not None else None
     overview_en = raw_overview.strip() if isinstance(raw_overview, str) and raw_overview.strip() else None
