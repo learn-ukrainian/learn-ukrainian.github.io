@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: 499ce781581cef77c35a124807870b533ae37cde
+  mcp_commit: d61823be3f39fc759de765087e7f8476b639f486
   overrides_sha256: 2d777b2f4f6b948e46aa1654f5c7b8febe87b865a34a25a23198ab092647bcba
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: f1ed5be6b3033878bec032be99f722b2418b87e9ea19205619c2896a85a553a1
@@ -9,6 +9,167 @@ built_with:
   ulif_forms: pending
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
 evidence_schema: 1
+images:
+- alt_en: A single adult woman
+  blind_check:
+    image_sha256: 17e710090456b3341ebdb092ec413726a26806efbc0f49730ca8790b4a048b79
+    observed_en: One middle-aged adult woman in a blue blouse, shown head to toe against white.
+    receipt_id: a1lead1-family-vision (sha256:a6249db5b57cd585deb43dd59664b3810069468cf9acb021965526644faa4924)
+    reviewer: Gemini 4 Neon High via AGY
+    text_inside: ''
+    verdict: pass
+  depicts:
+  - W-081
+  file: site/public/images/a1/my-family/i-301.webp
+  id: I-301
+  label_en: my mum
+  maker: Learn Ukrainian
+  origin: drawn
+  sha256: 17e710090456b3341ebdb092ec413726a26806efbc0f49730ca8790b4a048b79
+  style: Semi-realistic digital course illustration on a plain white background, with restrained shading and contemporary
+    everyday clothes
+  text_inside: ''
+  tool: OpenAI built-in ImageGen (exact backend model undisclosed by tool)
+- alt_en: A single adult man
+  blind_check:
+    image_sha256: d90ae6154b6063a74979e9afca978e38213a27ec6f26ea3b170100538465fc92
+    observed_en: One middle-aged adult man in an ochre sweater, shown head to toe against white.
+    receipt_id: a1lead1-family-vision (sha256:a6249db5b57cd585deb43dd59664b3810069468cf9acb021965526644faa4924)
+    reviewer: Gemini 4 Neon High via AGY
+    text_inside: ''
+    verdict: pass
+  depicts:
+  - W-101
+  file: site/public/images/a1/my-family/i-302.webp
+  id: I-302
+  label_en: my dad
+  maker: Learn Ukrainian
+  origin: drawn
+  sha256: d90ae6154b6063a74979e9afca978e38213a27ec6f26ea3b170100538465fc92
+  style: Semi-realistic digital course illustration on a plain white background, with restrained shading and contemporary
+    everyday clothes
+  text_inside: ''
+  tool: OpenAI built-in ImageGen (exact backend model undisclosed by tool)
+- alt_en: A single young man
+  blind_check:
+    image_sha256: 7c93e9270447df70b89901ee4df20863e39da0dd528d635c857008bb51c15b51
+    observed_en: One young adult man shown head to toe against white, with both palms up.
+    receipt_id: a1lead1-family-vision (sha256:a6249db5b57cd585deb43dd59664b3810069468cf9acb021965526644faa4924)
+    reviewer: Gemini 4 Neon High via AGY
+    text_inside: ''
+    verdict: pass
+  depicts:
+  - W-239
+  file: site/public/images/a1/my-family/i-303.webp
+  id: I-303
+  label_en: my brother (Bohdan)
+  maker: Learn Ukrainian
+  origin: drawn
+  sha256: 7c93e9270447df70b89901ee4df20863e39da0dd528d635c857008bb51c15b51
+  style: Semi-realistic digital course illustration on a plain white background, with restrained shading and contemporary
+    everyday clothes
+  text_inside: ''
+  tool: OpenAI built-in ImageGen (exact backend model undisclosed by tool)
+- alt_en: A single young woman
+  blind_check:
+    image_sha256: 740e8b392f3ec0407a8b3a35f8ee3779a8f9e06ac656b7cdf412590deb2aa814
+    observed_en: One young adult woman shown head to toe against white, with both palms up.
+    receipt_id: a1lead1-family-vision (sha256:a6249db5b57cd585deb43dd59664b3810069468cf9acb021965526644faa4924)
+    reviewer: Gemini 4 Neon High via AGY
+    text_inside: ''
+    verdict: pass
+  depicts:
+  - W-206
+  file: site/public/images/a1/my-family/i-304.webp
+  id: I-304
+  label_en: my sister (Oksana)
+  maker: Learn Ukrainian
+  origin: drawn
+  sha256: 740e8b392f3ec0407a8b3a35f8ee3779a8f9e06ac656b7cdf412590deb2aa814
+  style: Semi-realistic digital course illustration on a plain white background, with restrained shading and contemporary
+    everyday clothes
+  text_inside: ''
+  tool: OpenAI built-in ImageGen (exact backend model undisclosed by tool)
+- alt_en: A single older woman
+  blind_check:
+    image_sha256: f3b8871ff6d956b400cb7c6cded3b9eb3a7a182ec767a6630becc30d1461b3ed
+    observed_en: One older adult woman with silver hair, shown head to toe against white.
+    receipt_id: a1lead1-family-vision (sha256:a6249db5b57cd585deb43dd59664b3810069468cf9acb021965526644faa4924)
+    reviewer: Gemini 4 Neon High via AGY
+    text_inside: ''
+    verdict: pass
+  depicts:
+  - W-234
+  file: site/public/images/a1/my-family/i-305.webp
+  id: I-305
+  label_en: my grandma
+  maker: Learn Ukrainian
+  origin: drawn
+  sha256: f3b8871ff6d956b400cb7c6cded3b9eb3a7a182ec767a6630becc30d1461b3ed
+  style: Semi-realistic digital course illustration on a plain white background, with restrained shading and contemporary
+    everyday clothes
+  text_inside: ''
+  tool: OpenAI built-in ImageGen (exact backend model undisclosed by tool)
+- alt_en: A single older man
+  blind_check:
+    image_sha256: 865b893863782f1ec7f2735f29f71f2adddf1dea43dfce567c9ad406d5e2d1be
+    observed_en: One older adult man with a silver moustache, shown head to toe against white.
+    receipt_id: a1lead1-family-vision (sha256:a6249db5b57cd585deb43dd59664b3810069468cf9acb021965526644faa4924)
+    reviewer: Gemini 4 Neon High via AGY
+    text_inside: ''
+    verdict: pass
+  depicts:
+  - W-235
+  file: site/public/images/a1/my-family/i-306.webp
+  id: I-306
+  label_en: my grandad
+  maker: Learn Ukrainian
+  origin: drawn
+  sha256: 865b893863782f1ec7f2735f29f71f2adddf1dea43dfce567c9ad406d5e2d1be
+  style: Semi-realistic digital course illustration on a plain white background, with restrained shading and contemporary
+    everyday clothes
+  text_inside: ''
+  tool: OpenAI built-in ImageGen (exact backend model undisclosed by tool)
+- alt_en: An adult woman and an adult man
+  blind_check:
+    image_sha256: 8bc160d58493f0c742865ece3dca90d626a3ee0ecc43a22aab3cf7a16434fbf5
+    observed_en: Two middle-aged adults shown head to toe, with a wide white gap between the figures.
+    receipt_id: a1lead1-family-vision (sha256:a6249db5b57cd585deb43dd59664b3810069468cf9acb021965526644faa4924)
+    reviewer: Gemini 4 Neon High via AGY
+    text_inside: ''
+    verdict: pass
+  depicts:
+  - W-335
+  file: site/public/images/a1/my-family/i-307.webp
+  id: I-307
+  label_en: my parents
+  maker: Learn Ukrainian
+  origin: drawn
+  sha256: 8bc160d58493f0c742865ece3dca90d626a3ee0ecc43a22aab3cf7a16434fbf5
+  style: Semi-realistic digital course illustration on a plain white background, with restrained shading and contemporary
+    everyday clothes
+  text_inside: ''
+  tool: OpenAI built-in ImageGen (exact backend model undisclosed by tool)
+- alt_en: Two young men
+  blind_check:
+    image_sha256: fd950992ebb5e31d45101b4e968b340eace3b483db80bb341ef27e4823e9d289
+    observed_en: Two young adult men shown head to toe, with a clear white gap between the figures.
+    receipt_id: a1lead1-family-vision (sha256:a6249db5b57cd585deb43dd59664b3810069468cf9acb021965526644faa4924)
+    reviewer: Gemini 4 Neon High via AGY
+    text_inside: ''
+    verdict: pass
+  depicts:
+  - W-239
+  file: site/public/images/a1/my-family/i-308.webp
+  id: I-308
+  label_en: my brothers
+  maker: Learn Ukrainian
+  origin: drawn
+  sha256: fd950992ebb5e31d45101b4e968b340eace3b483db80bb341ef27e4823e9d289
+  style: Semi-realistic digital course illustration on a plain white background, with restrained shading and contemporary
+    everyday clothes
+  text_inside: ''
+  tool: OpenAI built-in ImageGen (exact backend model undisclosed by tool)
 module: a1/my-family
 texts:
 - id: T-303
@@ -949,3 +1110,175 @@ videos:
   title: класно (cool, informal)
   url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=499.44,500.27
   use: Recorded word «класно» from ULP 1-07 (clip 12-w22, 499.44 to 500.27 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
+    http_status: 200
+  id: V-331
+  models:
+    letters: []
+    segment: 133.65–135.96
+    words:
+    - W-286
+    - W-010
+    - W-138
+    - W-025
+    - W-337
+  title: Family photo dialogue, line 1 (ULP 1-07)
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=133.65,135.96
+  use: Ivanka's line 1 in the ULP 1-07 family-photo conversation.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
+    http_status: 200
+  id: V-332
+  models:
+    letters: []
+    segment: 136.46–137.93
+    words:
+    - W-338
+    - W-162
+    - W-286
+  title: Family photo dialogue, line 2 (ULP 1-07)
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=136.46,137.93
+  use: Anna's line 2 in the ULP 1-07 family-photo conversation.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
+    http_status: 200
+  id: V-333
+  models:
+    letters: []
+    segment: 138.11–140.20
+    words:
+    - W-286
+    - W-010
+    - W-081
+    - W-341
+  title: Family photo dialogue, line 3 (ULP 1-07)
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=138.11,140.20
+  use: Ivanka's line 3 in the ULP 1-07 family-photo conversation.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
+    http_status: 200
+  id: V-334
+  models:
+    letters: []
+    segment: 140.36–142.72
+    words:
+    - W-286
+    - W-010
+    - W-101
+    - W-342
+  title: Family photo dialogue, line 4 (ULP 1-07)
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=140.36,142.72
+  use: Ivanka's line 4 in the ULP 1-07 family-photo conversation.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
+    http_status: 200
+  id: V-335
+  models:
+    letters: []
+    segment: 143.03–147.39
+    words:
+    - W-286
+    - W-010
+    - W-206
+    - W-343
+    - W-050
+    - W-239
+    - W-093
+    - W-344
+  title: Family photo dialogue, line 5 (ULP 1-07)
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=143.03,147.39
+  use: Ivanka's line 5 in the ULP 1-07 family-photo conversation.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
+    http_status: 200
+  id: V-336
+  models:
+    letters: []
+    segment: 147.82–149.33
+    words:
+    - W-053
+    - W-286
+    - W-011
+    - W-234
+  title: Family photo dialogue, line 6 (ULP 1-07)
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=147.82,149.33
+  use: Anna's line 6 in the ULP 1-07 family-photo conversation.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
+    http_status: 200
+  id: V-337
+  models:
+    letters: []
+    segment: 149.53–151.50
+    words:
+    - W-096
+    - W-004
+    - W-270
+    - W-345
+  title: Family photo dialogue, line 7 (ULP 1-07)
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=149.53,151.50
+  use: Ivanka's line 7 in the ULP 1-07 family-photo conversation.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
+    http_status: 200
+  id: V-338
+  models:
+    letters: []
+    segment: 151.62–153.45
+    words:
+    - W-053
+    - W-286
+    - W-235
+    - W-346
+  title: Family photo dialogue, line 8 (ULP 1-07)
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=151.62,153.45
+  use: Ivanka's line 8 in the ULP 1-07 family-photo conversation.

@@ -2,13 +2,16 @@ import React, { useState } from 'react';
 import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
+import ClipPlayer from './ClipPlayer';
 import { parseMarkdown } from './utils';
 
 type AudioCredit = { text: string; url: string };
 
 /** One practice task: an optional in-place clip from the locked evidence pack. */
 export interface PracticeItem {
-  audio?: { src: string; credit?: AudioCredit };
+  audio?: { src: string; credit?: AudioCredit; audioStart?: number; audioEnd?: number };
+  /** @schemaDescription Engine-bound closing reading. One Check reveals all models and sound cues after the spoken attempt. */
+  closingRead?: boolean;
   /** @schemaDescription Plan-owned flag. Only guided rows show the clip credit before Check. */
   guided?: boolean;
   /** @schemaDescription Engine-set flag for a comparison clip: its player and credit appear only after Check, with the model. */
@@ -79,6 +82,8 @@ interface PracticeProps {
 export function PracticeActivity({ examples, practice, prompt, instruction, isUkrainian }: PracticeProps) {
   const [checked, setChecked] = useState<Set<number>>(new Set());
   const checkLabel = isUkrainian ? 'Перевірити' : 'Check';
+  const closingRead = practice.length === examples.length && practice.length > 0 &&
+    practice.every(row => row.closingRead === true && row.afterCheck === true);
 
   return (
     <div className={styles.observeContainer}>
@@ -93,24 +98,31 @@ export function PracticeActivity({ examples, practice, prompt, instruction, isUk
           const audio = item?.audio;
           const guided = item?.guided === true;
           const afterCheck = item?.afterCheck === true;
-          const shown = checked.has(idx);
+          // One spoken attempt covers the whole closing list. Ordinary tasks stay independent.
+          const checkIndex = closingRead ? 0 : idx;
+          const shown = checked.has(checkIndex);
+          if (closingRead && !shown && idx !== 0) return null;
+          const label = isUkrainian ? `Запис ${idx + 1}` : `Clip ${idx + 1}`;
           const credit = audio?.credit && (
             <small><a href={audio.credit.url}>{audio.credit.text}</a></small>
           );
           const player = (withCredit: boolean) => audio && (
             <div className={styles.mediaChoice} data-activity="practice-clip">
-              <audio
-                controls
-                preload="none"
-                src={audio.src}
-                aria-label={isUkrainian ? `Запис ${idx + 1}` : `Clip ${idx + 1}`}
-              />
-              {withCredit && credit}
+              {closingRead ? (
+                <ClipPlayer audioUrl={audio.src} audioStart={audio.audioStart} audioEnd={audio.audioEnd}
+                  label={label} sourceEpisode={audio.credit?.text} sourceUrl={audio.credit?.url}
+                  isUkrainian={isUkrainian} />
+              ) : (
+                <>
+                  <audio controls preload="none" src={audio.src} aria-label={label} />
+                  {withCredit && credit}
+                </>
+              )}
             </div>
           );
           return (
             <li key={idx} className={styles.practiceItem} data-activity="practice-item">
-              <span className={styles.exampleNumber}>{idx + 1}.</span>
+              {(!closingRead || shown) && <span className={styles.exampleNumber}>{idx + 1}.</span>}
               {!afterCheck && player(guided)}
               {shown ? (
                 <>
@@ -121,7 +133,7 @@ export function PracticeActivity({ examples, practice, prompt, instruction, isUk
                 <button
                   type="button"
                   className={styles.revealButton}
-                  onClick={() => setChecked(prev => new Set(prev).add(idx))}
+                  onClick={() => setChecked(prev => new Set(prev).add(checkIndex))}
                 >
                   {checkLabel}
                 </button>
@@ -130,7 +142,7 @@ export function PracticeActivity({ examples, practice, prompt, instruction, isUk
           );
         })}
       </ol>
-      {prompt && (
+      {prompt && (!closingRead || checked.has(0)) && (
         <div className={styles.observePrompt}>
           <span className={styles.observeIcon}>🔎</span>
           <span>{prompt}</span>

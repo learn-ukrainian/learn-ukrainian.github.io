@@ -84,14 +84,17 @@ def test_ulif_forms_build_idempotent_and_verifies(tmp_path):
     assert ver2["verified"] is True
 
 
-def test_stored_headword_empty_derives_identity_from_raw(tmp_path):
-    """Hazard 1: 12,899 checked entries have canonical_headword=''.
-
-    The builder must derive the lemma row from the raw page and record
-    stored-vs-raw mismatches.
-    """
+@pytest.mark.parametrize(
+    ("fixture", "expected_state"),
+    [
+        pytest.param("zamok-entry-1.html", "complete", id="matching-raw-headword"),
+        pytest.param("privit-paradigm.html", "failed", id="wrong-raw-headword"),
+    ],
+)
+def test_stored_headword_empty_derives_identity_only_from_a_matching_raw_article(tmp_path, fixture, expected_state):
+    """Derive the lemma row from the requested article, never from a sample page."""
     db_path = tmp_path / "sources.db"
-    par_html = _read_fixture("zamok-entry-1.html")
+    par_html = _read_fixture(fixture)
 
     sources_db.store_ulif_dictua_entry(
         word="замок",
@@ -109,7 +112,11 @@ def test_stored_headword_empty_derives_identity_from_raw(tmp_path):
 
     report_path = tmp_path / "report.json"
     rep = ulif_forms.build_ulif_forms(db_path=db_path, report_path=report_path)
-    assert rep["state"] == "complete"
+    assert rep["state"] == expected_state
+    if expected_state == "failed":
+        assert rep["total_forms"] == 0
+        assert rep["failures_by_reason"] == {"extraction_defect: article_headword_mismatch": 1}
+        return
     assert rep["mismatches_count"] == 1
     assert rep["mismatches_sample"][0]["stored_headword"] == ""
     assert rep["mismatches_sample"][0]["parsed_headword"] == "За́мок"
@@ -566,25 +573,27 @@ def test_parser_exception_fails_build_and_blocks_verification(tmp_path, monkeypa
     assert "Injected parser explosion" in entry["forms_state"]
 
 
-def test_nonempty_unrecognized_article_defect_fails_build(tmp_path):
-    """Item 2: Nonempty page without recognizable head is an extraction defect and blocks acceptance."""
+@pytest.mark.parametrize(
+    "html",
+    [
+        pytest.param(
+            '<div id="ContentPlaceHolder1_article"><p>Unrecognized layout</p></div>', id="unrecognized-heading"
+        ),
+        pytest.param("<html></html>", id="missing-article-container"),
+    ],
+)
+def test_unrecognized_article_fails_build_and_stays_unread(tmp_path, html):
+    """A missing or unrecognized article is an extraction defect, not an empty article."""
     db_path = tmp_path / "sources.db"
-    nonempty_unparseable_html = """
-    <html><body>
-      <div id="ContentPlaceHolder1_article">
-        <p>Нерозпізнаний вміст без стандартних стилів заголовка</p>
-      </div>
-    </body></html>
-    """
 
     sources_db.store_ulif_dictua_entry(
         word="дефект",
         canonical_headword="",
         sections={},
-        raw_responses={"paradigm": nonempty_unparseable_html},
+        raw_responses={"paradigm": html},
         retrieved_at="2026-09-28T00:00:00Z",
         parser_version="ulif-dictua-v2",
-        status="ok",
+        status="parse_error",
         homonym_index=1,
         homonym_checked=1,
         db_path=db_path,
@@ -593,6 +602,12 @@ def test_nonempty_unrecognized_article_defect_fails_build(tmp_path):
     rep = ulif_forms.build_ulif_forms(db_path=db_path)
     assert rep["state"] == "failed"
     assert rep["failures_by_reason"].get("extraction_defect: unrecognized_article") == 1
+
+    record = sources_db.get_ulif_word_records("дефект", db_path=db_path)[0]["entries"][0]
+    assert record["identity_from_raw"]["error"] == "unrecognized_article_defect"
+    lookup = sources_db.query_ulif_local("дефект", ["paradigm"], db_path=db_path)
+    assert lookup["status"] == "not_read"
+    assert lookup["sections"] == {}
 
     ver = ulif_forms.verify_ulif_forms(db_path)
     assert ver["verified"] is False

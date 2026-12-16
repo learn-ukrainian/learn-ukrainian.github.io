@@ -42,13 +42,13 @@
   "inputs": {
     "curriculum/l2-uk-en/evidence/a1/_words.yaml": "dfa6ad9b0e6c5b60cdee2cc00076b759290e591180c90b9c7122a7b6cfdd93dc",
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "af756ce5e919dba0d7dcdc63aadecf13ff2d515b4c56ba2c2c8312664982cc6c",
-    "curriculum/l2-uk-en/evidence/a1/my-family.yaml": "e81a121a1b82632604a77c092a5453012710d5db2a3086e407db00e730a13259",
-    "curriculum/l2-uk-en/evidence/a1/my-family.yaml.lock": "2a9ba278ca709c0aa0e07a409d79512c42886947e2529d823837c0608ee522b4",
+    "curriculum/l2-uk-en/evidence/a1/my-family.yaml": "7eb863c655d9d6bb9e761b1bef443a4e20a1aa6865b51be9ff2eae1ef4c09426",
+    "curriculum/l2-uk-en/evidence/a1/my-family.yaml.lock": "5e5ac638a47ccb1fadb1e8cc1c4c6bc24ed25cd0d22cf0be9b197911ff67bed0",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "a49b1c5e6a75e7e5e146f1e03d6c4e21284082f26bb06dc1470c7784a8409282",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "23e351ca30e0f571df6be7d52e8d0bc86fb3d31c64a5fa88b770f511f5539cf4",
     "curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml": "cce60ec18fb22e019b450a62bde35c1834a68d4bc1c48eea33f032ad80d8c22b",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/my-family.yaml": "c53fdb802e397673800e22eb4446070d5d3cb0373058ec77fce70a7bf6471b29",
-    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "a6044c981c72eba3c0373cc0d2a6e221aad0e5a2c02daba97ddb76f4b8d13bac",
+    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "41136d75fad8dd9627291c5098c2677fb1e5690f5e28038acf3597fa30ec51d1",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "7dfcd7006b746e12df9f6cbd6bd8140ca112c28457d4e1ab4383c740da278f21",
     "plans/a1-plan-v4-section-2.md": "61cd5c585e71e7270a162fd1b833575a6b60d754d0ff51164d09c7b89287a885",
     "plans/a1-plan-v4.md": "445a6c2375349c5e3fcfaafabb5ea4669a1c1353338a41f86088271ec0d3b833",
@@ -82,6 +82,12 @@
       "code": "title_quantities_not_parsed",
       "lesson": null,
       "message": "no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
+      "step": null
+    },
+    {
+      "code": "pending_promotion",
+      "lesson": null,
+      "message": "evidence_ref.sha256 is e81a121a1b82632604a77c092a5453012710d5db2a3086e407db00e730a13259 and the provisional pack's sha256 is 7eb863c655d9d6bb9e761b1bef443a4e20a1aa6865b51be9ff2eae1ef4c09426; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
       "step": null
     },
     {

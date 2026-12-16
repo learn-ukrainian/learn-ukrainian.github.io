@@ -10,6 +10,7 @@ import json
 import socket
 import sqlite3
 import sys
+from contextlib import closing
 from pathlib import Path
 
 import pytest
@@ -17,6 +18,13 @@ import requests
 from bs4 import BeautifulSoup
 
 from scripts.lexicon import ulif_raw_cache
+from scripts.lexicon.runner.fetch_ulif_homonyms import (
+    HttpResult,
+    SpellingLedger,
+    parse_stored,
+    prepare_database,
+    run_fetch,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -31,6 +39,16 @@ FIXTURES = ROOT / "tests" / "fixtures" / "ulif_dictua"
 
 def _fixture(name: str) -> str:
     return (FIXTURES / name).read_text(encoding="utf-8")
+
+
+@pytest.fixture
+def sources_server(monkeypatch):
+    spec = importlib.util.spec_from_file_location("sources_server_dictua_test", ROOT / ".mcp/servers/sources/server.py")
+    assert spec and spec.loader
+    server = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, spec.name, server)
+    spec.loader.exec_module(server)
+    return server
 
 
 @pytest.mark.parametrize("name", ["privit-paradigm.html", "hovoryty-paradigm.html"])
@@ -54,6 +72,32 @@ def test_search_result_requires_exact_stress_insensitive_membership():
     html = _fixture("privit-paradigm.html")
     assert ulif_parse.ulif_search_result_matches(html, "ПРИВІТ") is True
     assert ulif_parse.ulif_search_result_matches(html, "привіточок") is False
+
+
+@pytest.mark.parametrize(
+    ("html", "expected_status", "expected_headword"),
+    [
+        pytest.param("privit-paradigm.html", "ok", "приві́т", id="matching-article"),
+        pytest.param("hovoryty-paradigm.html", "parse_error", "", id="sample-page-after-exact-search-hit"),
+    ],
+)
+def test_targeted_cache_rejects_another_headword_even_after_an_exact_register_hit(
+    html, expected_status, expected_headword
+):
+    article = BeautifulSoup(_fixture(html), "html.parser").find(id="ContentPlaceHolder1_article")
+    response = f'<div id="ContentPlaceHolder1_dgv"><a>приві́т</a></div>{article}'
+    envelope = {
+        "lemma": "привіт",
+        "status": "ok",
+        "responses": [
+            {"stage": "paradigm", "html": response},
+            {"stage": "synonyms", "html": _fixture("privit-synonyms.html")},
+        ],
+    }
+    artifact = ulif_parse.parse_dictua_envelope(envelope)
+    assert artifact["status"] == expected_status
+    assert artifact["canonical_headword"] == expected_headword
+    assert bool(artifact["sections"]) == (expected_status == "ok")
 
 
 def test_synonym_groups_preserve_order_registers_and_citations():
@@ -201,9 +245,7 @@ def test_relation_term_explicit_br_is_a_boundary_but_inline_tags_are_not():
         assert [term["raw_html"] for term in terms] == expected_raw
 
 
-def test_explicit_br_stale_cache_and_actual_mcp_views_are_corrected_without_io(
-    tmp_path, monkeypatch
-):
+def test_explicit_br_stale_cache_and_actual_mcp_views_are_corrected_without_io(tmp_path, monkeypatch, sources_server):
     scripts_sources_db = importlib.import_module("scripts.wiki.sources_db")
     sources = {
         "synonyms": '<div class="p_cl"><p><b><a>ні</a><br/><a>так</a></b></p></div>',
@@ -308,30 +350,23 @@ def test_explicit_br_stale_cache_and_actual_mcp_views_are_corrected_without_io(
             result = reader.query_ulif_local("boundary", [kind])
             assert [term["text"] for term in terms_in(result["sections"][kind], kind)] == expected[kind]
 
-    server_spec = importlib.util.spec_from_file_location(
-        "sources_server_br_boundary_test", ROOT / ".mcp/servers/sources/server.py"
+    query = json.loads(
+        asyncio.run(sources_server.handle_query_ulif({"word": "boundary", "sections": list(sources)}))[0].text
     )
-    assert server_spec and server_spec.loader
-    server = importlib.util.module_from_spec(server_spec)
-    sys.modules[server_spec.name] = server
-    server_spec.loader.exec_module(server)
-    query = json.loads(asyncio.run(server.handle_query_ulif(
-        {"word": "boundary", "sections": list(sources)}
-    ))[0].text)
     for kind in sources:
         query_terms = terms_in(query["sections"][kind], kind)
         assert [term["text"] for term in query_terms] == expected[kind]
         assert [term["raw_html"] for term in query_terms] == expected_raw[kind]
-        relation = json.loads(asyncio.run(getattr(server, f"handle_query_ulif_{kind}")(
-            {"word": "boundary"}
-        ))[0].text)
+        relation = json.loads(
+            asyncio.run(getattr(sources_server, f"handle_query_ulif_{kind}")({"word": "boundary"}))[0].text
+        )
         assert [term["text"] for term in terms_in(relation["sections"][kind], kind)] == expected[kind]
-    full = json.loads(asyncio.run(server.handle_query_ulif_records(
-        {"words": ["boundary"], "detail": "full"}
-    ))[0].text)
-    compact = json.loads(asyncio.run(server.handle_query_ulif_records(
-        {"words": ["boundary"], "detail": "compact"}
-    ))[0].text)
+    full = json.loads(
+        asyncio.run(sources_server.handle_query_ulif_records({"words": ["boundary"], "detail": "full"}))[0].text
+    )
+    compact = json.loads(
+        asyncio.run(sources_server.handle_query_ulif_records({"words": ["boundary"], "detail": "compact"}))[0].text
+    )
     for kind in sources:
         full_terms = terms_in(full["records"][0]["entries"][0]["sections"][kind], kind)
         compact_terms = terms_in(compact["records"][0]["entries"][0]["sections"][kind], kind)
@@ -427,6 +462,59 @@ def test_cached_entry_reader_keeps_empty_single_homonym_and_ambiguous_states(tmp
     assert [entry["homonym_index"] for entry in sources_db.get_ulif_dictua_entries(
         "term", db_path=db_path
     )] == [1, 2]
+
+
+@pytest.mark.parametrize(
+    ("stored_status", "checked", "answer", "text_fragments"),
+    [
+        pytest.param("not_found", 0, "not_found", ("Authoritative miss",), id="absent-from-register"),
+        pytest.param(
+            "site_has_no_table",
+            1,
+            "site_has_no_table",
+            ("dictionary site", "no paradigm table"),
+            id="confirmed-empty-article",
+        ),
+        pytest.param(
+            "parse_error",
+            0,
+            "not_read",
+            ("stored ULIF page", "not read", "Nothing is known"),
+            id="unchecked-archive-page",
+        ),
+    ],
+)
+def test_local_lookup_distinguishes_absence_empty_article_and_unread_page(
+    tmp_path, monkeypatch, sources_server, stored_status, checked, answer, text_fragments
+):
+    db_path = tmp_path / "dispositions.db"
+    sources_db.store_ulif_dictua_entry(
+        word="хто",
+        canonical_headword="",
+        sections={},
+        raw_responses={},
+        retrieved_at="captured",
+        parser_version="captured",
+        status=stored_status,
+        homonym_checked=checked,
+        db_path=db_path,
+    )
+    with closing(sqlite3.connect(db_path)) as conn:
+        conn.execute(
+            "INSERT INTO ulif_forms_build (id, state, parser_version, source_fingerprint) VALUES (1, 'complete', ?, ?)",
+            (sources_db.ULIF_FORMS_PARSER_VERSION, "fixture"),
+        )
+        conn.commit()
+    result = sources_db.query_ulif_local("хто", ["paradigm"], db_path=db_path)
+    assert result["status"] == answer
+    assert result["sections"] == {}
+    assert result.get("authoritative", False) is (answer == "not_found")
+    monkeypatch.setattr(sources_db, "SOURCES_DB_PATH", db_path)
+    text = asyncio.run(sources_server.handle_query_ulif({"word": "хто"}))[0].text
+    assert all(fragment in text for fragment in text_fragments)
+    if answer == "not_read":
+        assert "headword" not in text
+        assert "paradigm table" not in text
 
 
 def test_cached_materializer_preserves_non_dict_payload_view(tmp_path):
@@ -558,6 +646,76 @@ def test_zamok_result_list_groups_homonyms_by_stress_and_capitalisation():
     assert rows[0]["unstressed"].casefold() != "замок"
     assert rows[-1]["unstressed"].casefold() != "замок"
     assert all(not row["stressed"][-1].isdigit() for row in group)
+
+
+def test_targeted_fetch_follows_json_register_and_opens_each_homonym(tmp_path):
+    prefix = "ctl00$ContentPlaceHolder1$"
+    seed = (
+        '<input name="__VIEWSTATE" value="seed"><input name="__EVENTVALIDATION" value="seed-event">'
+        f'<input name="{prefix}search" type="submit" value="Знайти">'
+    )
+    search = (
+        '<input name="__VIEWSTATE" value="search"><input name="__EVENTVALIDATION" value="search-event">'
+        '<input id="ContentPlaceHolder1_registryCenterOrder" value="1"><div id="registryItems"></div>'
+    )
+    register = json.dumps(
+        {
+            "total": 3,
+            "items": [
+                {"order": 0, "uid": 105, "word": "За́мок"},
+                {"order": 1, "uid": 93, "word": "за́мок"},
+                {"order": 2, "uid": 412, "word": "за́мок-бли́скавка"},
+            ],
+        }
+    )
+    articles = {
+        uid: str(BeautifulSoup(_fixture(name), "html.parser").find(id="ContentPlaceHolder1_article"))
+        for uid, name in {"105": "zamok-entry-1-par.html", "93": "zamok-entry-2-par.html"}.items()
+    }
+
+    def transport(method, data):
+        if method == "GET":
+            if data is None:
+                body = seed
+            else:
+                assert data == {"start": "0", "count": "60", "dir": "init"}
+                body = register
+        elif not data["__EVENTTARGET"]:
+            assert data[prefix + "search"] == "Знайти"
+            assert data[prefix + "tsearch"] == "замок"
+            body = search
+        elif data["__EVENTTARGET"] == prefix + "registrySelectButton":
+            assert data["__VIEWSTATE"] == "search"
+            uid = data[prefix + "registryClickUid"]
+            body = (
+                f'<input name="__VIEWSTATE" value="{uid}"><input name="__EVENTVALIDATION" value="entry-event">'
+                f'<input id="ContentPlaceHolder1_registryCurrentUid" value="{uid}">'
+                '<a id="ContentPlaceHolder1_par">СЛОВОЗМІНА</a>' + articles[uid]
+            )
+        else:
+            assert data["__EVENTTARGET"] == prefix + "par"
+            body = articles[data["__VIEWSTATE"]]
+        return HttpResult(200, body, {})
+
+    db_path = tmp_path / "sources.sqlite"
+    state_dir = tmp_path / "state"
+    assert (
+        run_fetch(
+            spellings=["замок"],
+            state_dir=state_dir,
+            db_path=db_path,
+            transport=transport,
+            delay_seconds=2,
+            sleep=lambda _: None,
+            scanner=lambda: False,
+        )
+        == 0
+    )
+    with closing(SpellingLedger(state_dir / "ledger.sqlite")) as ledger, closing(prepare_database(db_path)) as db:
+        parse_stored(ledger, db)
+    entries = sources_db.get_ulif_dictua_entries("замок", db_path=db_path)
+    assert [(entry["homonym_index"], entry["canonical_headword"]) for entry in entries] == [(1, "За́мок"), (2, "за́мок")]
+    assert all(entry["sections"]["paradigm"]["rows"] for entry in entries)
 
 
 def test_zamok_entry_pages_print_no_homonym_number_and_distinct_keys():
@@ -1485,7 +1643,7 @@ def test_captured_unstressed_gender_rows_preserve_all_source_forms():
 
 
 def test_article_identity_without_article_container():
-    """R2-N3: absent article container classifies actual visible body after excluding scripts/styles."""
+    """Without an article container, page body contents cannot establish an empty article."""
     nonempty_html = '<html><body><div id="other"><span class="word_style">Синтети́чне</span> нерозпізнаний вміст</div></body></html>'
     res_nonempty = ulif_parse.parse_ulif_entry(nonempty_html, homonym_index=1)
     assert res_nonempty["is_empty_visible_article"] is False
@@ -1493,4 +1651,4 @@ def test_article_identity_without_article_container():
 
     empty_html = '<html><head><style>.foo { color: red; }</style></head><body><script>var x = 1;</script></body></html>'
     res_empty = ulif_parse.parse_ulif_entry(empty_html, homonym_index=1)
-    assert res_empty["is_empty_visible_article"] is True
+    assert res_empty["is_empty_visible_article"] is False

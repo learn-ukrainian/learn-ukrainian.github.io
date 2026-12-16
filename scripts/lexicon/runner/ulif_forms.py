@@ -350,6 +350,14 @@ def build_ulif_forms(
                 parsed_headword = parsed.get("canonical_headword") or ""
                 forms = parsed.get("forms") or []
 
+                if parsed_headword and parsed["normalized_spelling"] != ulif_dictua_parse.normalize_ulif_spelling(
+                    entry["normalized_query"]
+                ):
+                    reason = "extraction_defect: article_headword_mismatch"
+                    batch_failure_rows.append((entry_id, reason, f"ulif:entry:{entry_id}"))
+                    has_extraction_defect = True
+                    continue
+
                 if not parsed_headword or not forms or forms[0]["form_unstressed"] == "":
                     if parsed.get("is_empty_visible_article", False):
                         reason = "empty_visible_article"

@@ -4206,6 +4206,20 @@ async def handle_query_ulif(args: dict) -> list[TextContent]:
         return [TextContent(type="text", text="\n".join(lines))]
     if status in {"not_found", "unavailable"}:
         return [TextContent(type="text", text=_ulif_miss_text(word, result))]
+    if status == "not_read":
+        return [
+            TextContent(
+                type="text",
+                text=f"A stored ULIF page for '{word}' exists but was not read. Nothing is known from that page.",
+            )
+        ]
+    if status == "site_has_no_table":
+        return [
+            TextContent(
+                type="text",
+                text=f"The ULIF dictionary site shows no paradigm table for the '{word}' article.",
+            )
+        ]
 
     paradigm = result.get("sections", {}).get("paradigm")
     rows = paradigm.get("rows") if isinstance(paradigm, dict) else None

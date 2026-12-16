@@ -1031,7 +1031,9 @@ def test_walk_printed_number_mismatch_records_and_saves_group(tmp_path, monkeypa
             },
         ]
         for h_idx in (1, 2):
-            body = _html(f"ishym-entry-{h_idx}.html").encode("utf-8")
+            body = (
+                f'<div id="ContentPlaceHolder1_article"><span class="word_style">Арканзас {h_idx}</span></div>'
+            ).encode()
             digest = runner._sha256(body)
             runner._store_blob(raw_cache, digest, body, "text/html; charset=utf-8")
             ledger.conn.execute(
@@ -1094,7 +1096,9 @@ def test_walk_printed_number_mismatch_retry_idempotent(tmp_path, monkeypatch):
     cache.row_factory = sqlite3.Row
     try:
         for h_idx in (1, 2):
-            body = _html(f"ishym-entry-{h_idx}.html").encode("utf-8")
+            body = (
+                f'<div id="ContentPlaceHolder1_article"><span class="word_style">Арканзас {h_idx}</span></div>'
+            ).encode()
             digest = runner._sha256(body)
             runner._store_blob(raw_cache, digest, body, "text/html; charset=utf-8")
             ledger.conn.execute(

@@ -51,7 +51,9 @@ CREATE TABLE IF NOT EXISTS {table_name} (
     retrieved_at TEXT NOT NULL DEFAULT '',
     response_sha256 TEXT NOT NULL DEFAULT '',
     parser_version TEXT NOT NULL DEFAULT '',
-    status TEXT NOT NULL CHECK (status IN ('ok', 'not_found', 'transient_error', 'parse_error')),
+    status TEXT NOT NULL CHECK (
+        status IN ('ok', 'not_found', 'transient_error', 'parse_error', 'site_has_no_table')
+    ),
     UNIQUE(normalized_query, homonym_index)
 );
 """
