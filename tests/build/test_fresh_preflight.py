@@ -797,3 +797,45 @@ def test_preflight_multi_form_tag_checks_selected_form_stress(clean_pack):
     assert multi_res.passed is False
     assert [g.need for g in multi_res.gaps] == ["cited_form_stress_pending"]
     assert "'діти'" in multi_res.gaps[0].detail
+
+
+def test_one_available_picture_never_hides_a_missing_or_changed_cue(tmp_path, clean_word_store):
+    from tests.build.test_fresh_assemble import seed_publication_registry
+    from tests.curriculum.evidence.test_pack import picture_pair
+
+    seed_publication_registry(tmp_path)
+    images = picture_pair(tmp_path)
+    step = {"id": "s1", "needs": ["image"], "evidence": ["I-1", "I-2"]}
+
+    def preflight():
+        return preflight_lesson({"steps": [step]}, pack={"images": images}, word_store=clean_word_store, repo_root=tmp_path)
+
+    assert preflight().passed
+    images[1]["depicts"] = ["W-999"]
+    assert any(g.need == "image" and "W-999" in g.detail for g in preflight().gaps)
+    images[1]["depicts"] = ["W-001"]
+    step["evidence"].append("I-3")
+    assert any(g.need == "image" and "I-3" in g.detail for g in preflight().gaps)
+    step["evidence"] = []
+    assert any(g.need == "image" for g in preflight().gaps)
+    step.update(evidence=["I-1", "I-2"], needs=[])
+    (tmp_path / images[1]["file"]).write_bytes(b"changed")
+    assert any(g.need == "image" and "lock_mismatch" in g.detail for g in preflight().gaps)
+
+
+@pytest.mark.parametrize("plan_text", [None, "", "[]", "lessons: [1]", "lessons: [{steps: [null]}]", "lessons: ["])
+def test_unreadable_picture_plan_reports_a_gap_instead_of_crashing(tmp_path, clean_word_store, plan_text):
+    from tests.build.test_fresh_assemble import seed_publication_registry
+    from tests.curriculum.evidence.test_pack import picture_pair
+
+    seed_publication_registry(tmp_path)
+    if plan_text is not None:
+        (tmp_path / "sample.yaml").write_text(plan_text)
+    gap_report = tmp_path / "gaps.yaml"
+    result = preflight_lesson(
+        {"steps": [{"id": "s1", "needs": ["image"], "evidence": ["I-1"]}]},
+        level="a1", slug="sample", plans_dir=tmp_path, repo_root=tmp_path, gap_report_path=gap_report,
+        pack={"images": picture_pair(tmp_path, 1)}, word_store=clean_word_store,
+    )
+    assert not result.passed
+    assert any(gap["need"] == "image" for gap in yaml.safe_load(gap_report.read_text())["gaps"])

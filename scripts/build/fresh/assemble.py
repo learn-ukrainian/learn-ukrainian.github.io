@@ -210,13 +210,14 @@ from scripts.build.fresh.path_guard import checked_existing_path, checked_path
 from scripts.build.fresh.record_choices import (
     ChoiceError,
     ResolvedChoice,
+    image_credit,
     learner_form_stress,
     materialize_activities,
 )
 from scripts.build.text_utils import display_apostrophe
 from scripts.curriculum import pedagogy_config as config
 from scripts.curriculum.evidence import lesson_lock, lock, publication
-from scripts.curriculum.evidence.pack import is_local_audio_url
+from scripts.curriculum.evidence.pack import image_file_digest, is_local_audio_url
 from scripts.curriculum.evidence.sources import Sources
 from scripts.curriculum.evidence.word_records import form_for_tag, printed
 from scripts.curriculum.learner_state.immersion import compute_lesson_immersion_band
@@ -320,6 +321,7 @@ def derive_record_kind(ref: str | None, tab: str | None = None) -> str:
       E-  -> error
       N-  -> note
       V-  -> video
+      I-  -> image
       T-  -> resource (resursy tab) or quote (urok tab)
     Any unknown prefix fails with unknown_record_prefix (layer engine).
     """
@@ -337,6 +339,8 @@ def derive_record_kind(ref: str | None, tab: str | None = None) -> str:
         return "note"
     if ref.startswith("V-"):
         return "video"
+    if ref.startswith("I-"):
+        return "image"
     if ref.startswith("T-"):
         if tab == "resursy":
             return "resource"
@@ -408,6 +412,18 @@ LEARNER_TEXT_ALLOWLIST = {
     "plan.lessons.*.reading_passages.*.genre": "Hosted reading genre label.",
     "pack.examples.*.text": "Example bytes explicitly selected by the draft.",
     "pack.examples.*.translation_en": "Example translation with A1 scaffolding.",
+    "pack.images.*.file": "Verified public picture asset.",
+    "pack.images.*.alt_en": "Accessible picture description.",
+    "pack.images.*.label_en": "Separate A1 picture label.",
+    "pack.images.*.author": "Source attribution.",
+    "pack.images.*.owner": "Rights holder.",
+    "pack.images.*.source_url": "Original source page.",
+    "pack.images.*.license": "Source licence.",
+    "pack.images.*.license_url": "Source licence link.",
+    "pack.images.*.adaptation": "Adaptation notice.",
+    "pack.images.*.maker": "Drawing credit.",
+    "pack.images.*.tool": "Reported drawing tool.",
+    "pack.images.*.style": "Drawing style.",
     "pack.videos.*.title": "Public video title.",
     "pack.videos.*.channel": "Public media attribution.",
     "pack.videos.*.url": "Public media link.",
@@ -649,6 +665,7 @@ _PAIR_SIDE_BLOCK_RE = re.compile(r"^pair_([lr])_([0-9]+)$")
 _PAIR_SIDES = (("left", "l"), ("right", "r"))
 _ENTRY_WHY_BLOCK_RE = re.compile(r"^entry_why_([0-9]+)_([0-9]+)$")
 _GROUP_ENTRY_BLOCK_RE = re.compile(r"^group_([0-9]+)_([0-9]+)$")
+_PHRASE_BLOCK_RE = re.compile(r"phrase_([0-9]+)_([0-9]+)")
 #: The learner label of each recap-task `response_mode` (schemas/module-plan-v2.schema.json).
 #: `spoken_or_written` asks for both a spoken and a written part, so the page must not offer a choice.
 RESPONSE_MODE_LABELS = {
@@ -773,6 +790,12 @@ def page_field_text(
             pair_idx = int(pair_side_match.group(2))
             if isinstance(pairs, list) and pair_idx < len(pairs) and isinstance(pairs[pair_idx], dict):
                 return _prop_text(pairs[pair_idx].get("left" if pair_side_match.group(1) == "l" else "right"))
+            return None
+        if act_type == "phrase-table" and (phrase := _PHRASE_BLOCK_RE.fullmatch(block_key)):
+            groups = props.get("groups")
+            group_idx, phrase_idx = map(int, phrase.groups())
+            if isinstance(groups, list) and group_idx < len(groups) and isinstance(groups[group_idx], dict):
+                return _option_text(groups[group_idx].get("phrases"), phrase_idx, "phrase")
             return None
         entry_why_match = _ENTRY_WHY_BLOCK_RE.match(block_key)
         group_entry_match = _GROUP_ENTRY_BLOCK_RE.match(block_key)
@@ -1463,6 +1486,7 @@ def assemble_expanded_document(
     try:
         activities, resolved_choices = materialize_activities(
             draft, lesson_entry, pack, words_store, repo_root=repo_root, known_letters=known_letters,
+            trial=trial is not None,
         )
     except ChoiceError as error:
         raise AssemblerError(error.code, error.detail, layer=error.layer) from error
@@ -1544,6 +1568,16 @@ def assemble_expanded_document(
                             role,
                             span_text,
                             source="writer_prose",
+                        )
+
+        if act_type == "phrase-table":
+            for group_idx, group in enumerate(act["groups"]):
+                for phrase_idx, phrase in enumerate(group["phrases"]):
+                    text = phrase["phrase"] if isinstance(phrase, dict) else phrase
+                    for role, span_text in _split_inline_spans(text, "item_prompt"):
+                        add_unit(
+                            act_tab, act_step, act_id, None, f"phrase_{group_idx}_{phrase_idx}",
+                            role, span_text, source="writer_prose",
                         )
 
         if act_type == "group-sort":
@@ -2874,7 +2908,7 @@ class _UrokWriter:
                 encoded = (
                     encode_js_json_string(fragment.piece)
                     if fragment.codec == CODEC_JS_JSON_STRING
-                    else mdx_safe_text(fragment.piece, preserve_heading_markup=True)
+                    else mdx_safe_text(fragment.piece, preserve_heading_markup=True).replace("[", "&#91;")
                 )
                 # Plain units track their source entities; check 9 decodes them
                 # only after verifying their exact location in the final page.
@@ -2901,6 +2935,29 @@ class _UrokWriter:
         return text, unit_map
 
 
+def _picture_lines(record: dict, repo_root: Path | None) -> list[str]:
+    """Print only the verified public fields. Metadata stays out of vocabulary resolution."""
+    try:
+        image_file_digest(record, repo_root=repo_root)
+    except ValueError as exc:
+        raise AssemblerError("image_file_invalid", str(exc), layer="pack") from exc
+
+    def literal(value: str) -> str:
+        # Keep names and descriptions literal in MDX, including braces and quotes.
+        return "{" + json.dumps(value, ensure_ascii=False) + "}"
+
+    src = literal(record["file"].removeprefix("site/public"))
+    credit = literal(image_credit(record))
+    if record["origin"] == "sourced":
+        credit += f' · <a href={literal(record["source_url"])}>Source</a> · <a href={literal(record["license_url"])}>Licence</a>'
+    return [
+        "<figure>",
+        f'<img src={src} alt={literal(record["alt_en"])} loading="lazy" />',
+        f'<figcaption><strong>{literal(record["label_en"])}</strong><br /><small>{credit}</small></figcaption>',
+        "</figure>",
+    ]
+
+
 def _render_urok_markdown(
     draft: dict[str, Any],
     stressed_doc: dict[str, Any],
@@ -2911,6 +2968,7 @@ def _render_urok_markdown(
     repo_root: Path | None = None,
     adapt: bool = False,
     require_audio_credit: bool = False,
+    closing_feedback: Set[str] = frozenset(),
 ) -> tuple[str, LessonUnitMap]:
     """Render Tab 1 (Urok) markdown from draft and stressed units.
 
@@ -2961,7 +3019,7 @@ def _render_urok_markdown(
         return [
             encode_js_json_string(piece)
             if codec == CODEC_JS_JSON_STRING
-            else mdx_safe_text(piece, preserve_heading_markup=True)
+            else mdx_safe_text(piece, preserve_heading_markup=True).replace("[", "&#91;")
         ]
 
     def joined(cells: list[list[str | _UnitFragment]], separator: str) -> list[str | _UnitFragment]:
@@ -2972,6 +3030,7 @@ def _render_urok_markdown(
             out.extend(cell)
         return out
 
+    images = {image["id"]: image for image in pack.get("images") or []}
     w = _UrokWriter()
 
     for step in draft.get("steps", []):
@@ -2984,6 +3043,7 @@ def _render_urok_markdown(
             w.line(*block_fragments(step_id, "lead_in", lead_in))
             w.blank()
 
+        deferred: list[str] = []
         for block_idx, block in enumerate(step.get("blocks", [])):
             if not isinstance(block, dict):
                 continue
@@ -3160,8 +3220,19 @@ def _render_urok_markdown(
                 w.line(DIALOGUE_BOX_CLOSING_LINE)
                 w.blank()
 
+            elif kind == "image":
+                for ref in block["refs"]:
+                    if ref not in images:
+                        raise AssemblerError("image_not_found", f"missing picture {ref}", layer="pack")
+                    for line in _picture_lines(images[ref], repo_root):
+                        w.line(line)
+                    w.blank()
+
             elif kind == "activity":
                 ref_id = block.get("ref", "")
+                if ref_id in closing_feedback:
+                    deferred.append(ref_id)
+                    continue
                 if ref_id:
                     w.line(f"<!-- INJECT_ACTIVITY: {ref_id} -->")
                     w.blank()
@@ -3173,6 +3244,10 @@ def _render_urok_markdown(
                 else:
                     w.line(*unit_fragments(indices))
                 w.blank()
+        # A step's task and its unaided print follow the writer blocks. Check belongs below both.
+        for ref_id in deferred:
+            w.line(f"<!-- INJECT_ACTIVITY: {ref_id} -->")
+            w.blank()
 
     consol_lead = (draft.get("consolidation") or {}).get("lead_in")
     if consol_lead:
@@ -3324,6 +3399,14 @@ def apply_stress_to_activities(
                     pair[side] = format_act_text(act_id, None, block, pair[side])
                 if isinstance(pair, dict) and isinstance(pair.get("why"), str):
                     pair["why"] = format_act_text(act_id, None, f"pair_why_{pair_idx}", pair["why"])
+        if act_type == "phrase-table":
+            for group_idx, group in enumerate(act["groups"]):
+                for phrase_idx, phrase in enumerate(group["phrases"]):
+                    block = f"phrase_{group_idx}_{phrase_idx}"
+                    if isinstance(phrase, dict):
+                        phrase["phrase"] = format_act_text(act_id, None, block, phrase["phrase"])
+                    else:
+                        group["phrases"][phrase_idx] = format_act_text(act_id, None, block, phrase)
         if isinstance(act.get("groups"), list):
             for group_idx, group in enumerate(act["groups"]):
                 if not isinstance(group, dict) or not isinstance(group.get("items"), list):
@@ -3792,6 +3875,7 @@ def check_9_stress_and_render(
     try:
         choices, resolved_choices = materialize_activities(
             draft, lesson_entry, pack, words_store, repo_root=repo_root, known_letters=known_letters,
+            trial=trial is not None,
         )
     except ChoiceError as error:
         return CheckResult(check=9, passed=False, reason=str(error), layer="writer", code=error.code)
@@ -3799,10 +3883,12 @@ def check_9_stress_and_render(
         apply_choice_stress(stressed_doc, resolved_choices, choices, words_store)
     except AssemblerError as exc:
         return CheckResult(check=9, passed=False, reason=str(exc), layer=exc.layer, code=exc.code)
+    closing_feedback = {act["id"] for act in choices if any(r.get("closing_read") for r in act.get("practice", []))}
     try:
         urok_md, unit_map = _render_urok_markdown(
             draft, stressed_doc, pack, words_store, include_english=include_english,
             repo_root=repo_root, adapt=(adapt and not trial_print), require_audio_credit=trial_print,
+            closing_feedback=closing_feedback,
         )
     except AssemblerError as exc:
         return CheckResult(check=9, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer, code=exc.code)
@@ -3840,22 +3926,33 @@ def check_9_stress_and_render(
             act_payload["title"] = ""
         if act_payload.get("type") in _PAGE_INSTRUCTION_FIELD and act_payload.get("instruction"):
             act_payload["title"] = act_payload["instruction"]
-        act_payload["title"] = mdx_safe_text(act_payload["title"])
+        act_payload["title"] = mdx_safe_text(act_payload["title"]).replace("[", "&#91;")
         if "practice" in act_payload:
             # Only the plan can permit a credit to appear before Check. A comparison clip the draft binds
             # to a hostless row plays only after Check, with the model.
             page_practice: list[dict[str, Any]] = []
             for entry, planned in zip(act_payload["practice"], plan_act["practice"], strict=True):
                 row: dict[str, Any] = {"guided": True} if planned.get("guided") is True else {}
+                if act_id in closing_feedback:
+                    row["closingRead"] = True
+                if entry.get("after_check") is True:
+                    row["afterCheck"] = True
                 clip = entry.get("clip")
                 if clip is not None:
                     try:
-                        clip_credit = publication.audio_attribution(videos_by_id[clip["ref"]])
+                        record = videos_by_id[clip["ref"]]
+                        clip_credit = publication.audio_attribution(record)
                     except (KeyError, ValueError) as exc:
                         return CheckResult(check=9, passed=False, reason=f"practice_clip_credit_missing: {exc}", layer="pack")
                     row["audio"] = {"src": clip["src"], "credit": clip_credit}
-                    if entry.get("after_check") is True:
-                        row["afterCheck"] = True
+                    if act_id in closing_feedback:
+                        try:
+                            bounds = _audio_bounds(record, _adapt_audio_url(record))
+                            if not bounds:
+                                raise ValueError(f"audio_range_missing: {clip['ref']}")
+                        except ValueError as exc:
+                            return CheckResult(check=9, passed=False, reason=str(exc), layer="pack")
+                        row["audio"].update(bounds)
                 page_practice.append(row)
             act_payload["practice"] = page_practice
         # The parser already preserves host metadata in each quiz question. Resolve

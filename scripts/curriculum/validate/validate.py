@@ -84,7 +84,7 @@ REPORT_NAME = "plan-validate.report.json"
 
 #: Where a needs entry's evidence record lives (r9): pack id prefix, or the
 #: step's own paradigm block.
-_NEED_ID_PREFIX = {"example": "EX-", "quote": "T-", "culture": "T-", "error": "E-", "video": "V-"}
+_NEED_ID_PREFIX = {"example": "EX-", "quote": "T-", "culture": "T-", "error": "E-", "video": "V-", "image": "I-"}
 
 #: Exact-digest legacy hold list for the 6 promoted A1 plans predating the
 #: activity-in-step-and-consolidation rule (AC-3 decision, 2026-12-06).

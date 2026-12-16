@@ -41,6 +41,12 @@
         "$ref": "#/$defs/note_request"
       }
     },
+    "images": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/image_request"
+      }
+    },
     "videos": {
       "type": "array",
       "items": {
@@ -302,6 +308,80 @@
         "source"
       ],
       "additionalProperties": false
+    },
+    "image_request": {
+      "type": "object",
+      "description": "An A1 picture cue. The English label is separate from the text-free picture and its accessible description.",
+      "properties": {
+        "id": {"type": "string", "pattern": "^I-[0-9]+$"},
+        "file": {
+          "type": "string",
+          "pattern": "^site/public/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(?:png|jpg|jpeg|webp)$",
+          "description": "Repository-relative asset under site/public/; the page loads it from the same path without the site/public prefix."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Digest of the committed file bytes; the build fails closed when the file differs."
+        },
+        "depicts": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^W-[0-9]+$"},
+          "uniqueItems": true,
+          "description": "Level-store word ids the picture shows; an image block's target_record must be one of them.",
+          "minItems": 1
+        },
+        "origin": {"enum": ["sourced", "drawn"]},
+        "alt_en": {"type": "string", "pattern": "[A-Za-z]", "not": {"pattern": "[\\u0400-\\u052F\\x00-\\x1F]"}},
+        "label_en": {"type": "string", "pattern": "[A-Za-z]", "not": {"pattern": "[\\u0400-\\u052F\\x00-\\x1F]"}},
+        "text_inside": {"const": ""}
+      },
+      "required": ["id", "file", "sha256", "depicts", "origin", "alt_en", "label_en", "text_inside"],
+      "if": {"properties": {"origin": {"const": "sourced"}}},
+      "then": {
+        "properties": {
+          "source_url": {"type": "string", "pattern": "^https://\\S+$", "description": "Public page the picture was taken from."},
+          "author": {"type": "string", "pattern": "\\S", "not": {"pattern": "[\\x00-\\x1f]"}},
+          "owner": {"type": "string", "pattern": "\\S", "not": {"pattern": "[\\x00-\\x1f]"}},
+          "license": {
+            "enum": ["CC0-1.0", "CC-BY-3.0-US", "CC-BY-4.0", "CC-BY-SA-3.0", "CC-BY-SA-4.0", "CC-BY-NC-SA-4.0"],
+            "description": "SPDX-style license id; any other license is refused."
+          },
+          "license_url": {"type": "string", "pattern": "^https://\\S+$"},
+          "adapted": {"type": "boolean"},
+          "adaptation": {"type": "string", "pattern": "\\S", "not": {"pattern": "[\\x00-\\x1f]"}}
+        },
+        "required": ["source_url", "author", "owner", "license", "license_url", "adapted"],
+        "if": {"properties": {"adapted": {"const": true}}, "required": ["adapted"]},
+        "then": {"required": ["adaptation"]},
+        "else": {"not": {"required": ["adaptation"]}}
+      },
+      "else": {
+        "properties": {
+          "maker": {"const": "Learn Ukrainian"},
+          "tool": {"type": "string", "pattern": "\\S", "not": {"pattern": "[\\x00-\\x1f]"}},
+          "style": {"type": "string", "pattern": "\\S", "not": {"pattern": "[\\x00-\\x1f]"}},
+          "blind_check": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["receipt_id", "reviewer", "image_sha256", "observed_en", "verdict", "text_inside"],
+            "properties": {
+              "receipt_id": {"type": "string", "pattern": "\\S", "not": {"pattern": "[\\x00-\\x1f]"}},
+              "reviewer": {"type": "string", "pattern": "\\S", "not": {"pattern": "[\\x00-\\x1f]"}},
+              "image_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "description": "Digest of the committed file bytes; the build fails closed when the file differs."
+              },
+              "observed_en": {"type": "string", "pattern": "[A-Za-z]", "not": {"pattern": "[\\u0400-\\u052F\\x00-\\x1F]"}},
+              "verdict": {"const": "pass"},
+              "text_inside": {"const": ""}
+            }
+          }
+        },
+        "required": ["maker", "tool", "style", "blind_check"]
+      },
+      "unevaluatedProperties": false
     },
     "video_request": {
       "type": "object",

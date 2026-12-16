@@ -355,6 +355,88 @@ def test_hosted_audio_bounds_reach_the_teaching_block_and_listening_quiz(tmp_pat
     assert clip["title"] not in mdx
 
 
+def test_closing_read_keeps_bounded_publisher_model_and_cues_behind_check(tmp_path, monkeypatch):
+    """Defect class: the recap omits its recording, loses its interval or reveals it in another tab."""
+    from scripts.build.fresh.a1_trial import A1TrialLesson
+    from scripts.build.fresh.listening import closing_reading, printed_closing_reading_answer
+    from scripts.build.fresh.record_choices import ChoiceError, materialize_activities
+    from tests.build.test_fresh_recap_contract import task
+
+    word = make_word_record(1, "мама", gloss_en="mother")
+    word["forms"][0]["stressed"] = "ма́ма"
+    words = make_words_store(words=[word])
+    url = "https://example.test/word.mp3"
+    video = make_video_record(1, url, "Publisher")
+    video.update(
+        models={"words": ["W-1"], "segment": "0.12–0.65"},
+        checked={"http_status": 200, "content_type": "audio/mpeg", "final_url": url},
+        audio_source={"author": "Speaker", "url": "https://example.test/source"},
+    )
+    pack = {"videos": [video], "texts": [make_text_record(1, "мама")]}
+    closing = {**task(), "response_mode": "spoken", "learner_reads": [{"ref": "T-1", "words": ["мама"]}]}
+    lesson = make_plan_lesson(
+        1, [{"id": "s1", "kind": "recap", "task": closing, "evidence": ["T-1"], "practice": ["a1"]}],
+        incidental_words=[word], videos=[{"evidence": "V-1", "use": "Check the reading."}],
+        activities=[{"id": "a1", "type": "observe", "placement": "inline", "practice": [{}, {}]}],
+    )
+    plan = {"arc_ref": {"position": 1}, "lessons": [lesson]}
+    draft = make_draft(
+        steps=[{"id": "s1", "blocks": [{"kind": "activity", "ref": "a1"}]}],
+        activities=[{"id": "a1", "instruction": "Read.", "examples": ["{{gloss:W-1}}", "Two beats."], "prompt": "Try again."}],
+    )
+    trial = A1TrialLesson("sample-slug", 1, "opener", "trial.yaml", "digest", "test", "review", True, True, True, True)
+    seed_publication_registry(tmp_path)
+    monkeypatch.setattr(assemble, "planned_state", lambda *a, **kw: SimpleNamespace(
+        letters={"м": 1, "а": 1}, cumulative_core_count=0, waiver=None,
+    ))
+    monkeypatch.setattr(lesson_lock, "check_lesson_lock", lambda *a, **kw: (True, ""))
+    monkeypatch.setattr(
+        lesson_lock, "compute_lesson_lock", lambda *a, **kw: {"lessons": [{"n": 1, "entry_sha256": "0" * 64}]},
+    )
+    expanded, provenance = assemble.assemble_expanded_document(
+        draft, plan, pack, words, "a1", "sample-slug", 1, trial=trial, repo_root=tmp_path,
+    )
+
+    def render():
+        return assemble.check_9_stress_and_render(
+            expanded, draft, plan, pack, words, {"tokens": []}, "a1", "sample-slug", 1,
+            trial=trial, repo_root=tmp_path, provenance_doc=provenance,
+        )
+
+    result = render()
+    assert result.passed, result.to_dict()
+    mdx = result.artifacts["mdx"]
+    jsx = next(line for line in mdx.splitlines() if line.startswith("<Observe "))
+    assert mdx.index("мама") < mdx.index(jsx) and mdx.count(url) == 1
+    props = assemble.component_props_from_jsx(jsx)
+    assert props["examples"] == ["ма́ма (mother)", "Two beats."]
+    assert all(row["closingRead"] and row["afterCheck"] for row in props["practice"])
+    assert props["practice"][0]["audio"] == {
+        "src": url, "audioStart": 0.12, "audioEnd": 0.65,
+        "credit": {"text": "Audio: Speaker, Publisher", "url": "https://example.test/source"},
+    }
+    reading = closing_reading(lesson, pack, words, ["мама"])
+    for tab in ("Lesson", "Vocabulary", "Activities", "Resources"):
+        page = f'---\ntitle: Test\n---\n<TabItem label="{tab}">\n{jsx}\n\n'
+        assert printed_closing_reading_answer(page + "</TabItem>", reading) is None
+        for leak in ("ма́ма", "It means mother.", f"[Play]({url})", "[Credit](https://example.test/source)"):
+            assert printed_closing_reading_answer(page + leak + "\n</TabItem>", reading) is not None
+    with pytest.raises(ChoiceError, match="closing_cue_requires_guided_host"):
+        lesson["activities"][0]["practice"][1] = {"host": {"kind": "video", "ref": "V-1"}}
+        materialize_activities(draft, lesson, pack, words, trial=True)
+    lesson["activities"][0]["practice"][1] = {}
+    del video["models"]["segment"]
+    assert "audio_range_missing" in render().reason
+    video["models"]["segment"] = "1–0"
+    assert "audio_range_invalid" in render().reason
+    video["checked"]["http_status"] = 404
+    with pytest.raises(ChoiceError, match="practice_clip_unverified"):
+        materialize_activities(draft, lesson, pack, words, trial=True)
+    video["models"]["words"] = ["W-2"]
+    with pytest.raises(ChoiceError, match="closing_comparison_unavailable"):
+        materialize_activities(draft, lesson, pack, words, trial=True)
+
+
 def test_scored_clip_title_hidden_on_resources():
     """A learner cannot read a scored answer in a Resources link, whichever route binds its clip.
 

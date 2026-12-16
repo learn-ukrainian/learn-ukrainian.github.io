@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -12,12 +14,21 @@ from pathlib import Path
 import pytest
 import yaml
 
-from scripts.build.fresh import assemble, runner
-from scripts.build.fresh.regeneration import invalidate_lesson_resolution, load_ledger, record_failure
+from scripts.build.fresh import assemble, module, runner, writer
+from scripts.build.fresh.preflight import PreflightResult
+from scripts.build.fresh.regeneration import (
+    invalidate_lesson_resolution,
+    load_ledger,
+    record_failure,
+    record_success,
+    writer_inputs,
+)
 from scripts.curriculum.evidence import lock
 from scripts.curriculum.learner_state.inventory_gate import GateFailure, GateReport
+from scripts.curriculum.learner_state.planned import PlannedState
 from scripts.curriculum.resolver import receipts
 from scripts.curriculum.resolver.inputs import Allowlist
+from tests.build.test_fresh_a1_trial import _seed_build_module_world
 from tests.build.test_fresh_assemble import (
     make_draft,
     make_pack,
@@ -36,6 +47,162 @@ from tests.curriculum.resolver.evidence_helpers import receipt_sources  # noqa: 
 
 pytestmark = pytest.mark.reads_content
 ROOT = Path(__file__).resolve().parents[2]
+
+
+@pytest.mark.parametrize("saved", ["valid", "stale", "malformed", "symlink", "dangling", "replaced", "generated", "retry"])
+def test_module_build_checks_saved_steps_when_writer_omits_structure(tmp_path, monkeypatch, saved):
+    """A prewritten structure must reach the writer and survive a reply that omits writer_structure."""
+    slug = "sounds-letters-and-hello"
+    _, state, plan, _, _ = _seed_build_module_world(tmp_path)
+    lesson = plan["lessons"][0]
+    structure = {
+        "steps": [dict(lesson["steps"][0], id="s3", evidence=["T-1", "T-2"], teach="Use the {{gloss:...}} marker.")],
+        "activities": [{"id": "a1", "type": "order", "placement": "inline"}],
+    }
+    steps = state / "lesson-1.steps.yaml"
+    original = b"# Prewritten steps\n" + lock.yaml_bytes(structure)
+    if saved == "stale":
+        stale = copy.deepcopy(structure)
+        stale["steps"][0]["introduces"]["letters"] = []
+        original = lock.yaml_bytes(stale)
+    elif saved in {"malformed", "replaced"}:
+        original = b"steps: [\n"
+    if saved in {"symlink", "dangling"}:
+        target = tmp_path / "steps-target.yaml"
+        if saved == "symlink":
+            target.write_bytes(original)
+        steps.symlink_to(target)
+    elif saved != "generated":
+        steps.write_bytes(original)
+
+    monkeypatch.setattr(module, "planned_state", lambda *a, **kw: PlannedState("a1", 1, 1, (), {}, {}, {}, {}, 0))
+    monkeypatch.setattr(
+        module,
+        "lesson_immersion_payload",
+        lambda *a, **kw: {"band_key": "a1-0", "advisory_uk_share": (15, 25), "permitted_languages": {"prose": ["en"]}},
+    )
+    monkeypatch.setattr(module, "preflight_lesson", lambda *a, **kw: PreflightResult(True, "ok", [], [], 0))
+
+    class CheckedStructure(Exception):
+        pass
+
+    def stop_after_structure(*args, **kwargs):
+        raise CheckedStructure
+
+    monkeypatch.setattr(runner, "check_4_activities", stop_after_structure)
+    ledger_path = state / "lesson-1.regeneration.yaml"
+    seat_attempts = []
+
+    def finish_after_structure(*args, **kwargs):
+        # Exercise the real structure gate, then provide the successful ledger
+        # snapshot that the later checks would record.
+        try:
+            report = runner.run_lesson(*args, **kwargs)
+        except CheckedStructure:
+            inputs = kwargs["expected_inputs"]
+            snapshot = writer_inputs(inputs, inputs["style_card_sha256"], inputs["prompt_sha256"])
+            snapshot["draft_sha256"] = hashlib.sha256((state / "lesson-1.draft.yaml").read_bytes()).hexdigest()
+            record_success(ledger_path, slug, 1, snapshot)
+            return {"passed": True, "manifest_sha256": "a" * 64}
+        if saved == "retry" and report["checks"][2]["reason"] == "evidence_not_in_plan: ['T-999']":
+            return report
+        pytest.fail(f"Expected to reach Check 4: {report}")
+
+    def dispatch(**kwargs):
+        reply = make_draft(
+            module=f"a1/{slug}",
+            steps=[
+                {
+                    "id": "s3",
+                    "blocks": [
+                        {"kind": "quote", "ref": "T-1"},
+                        {"kind": "quote", "ref": "T-2"},
+                        {"kind": "activity", "ref": "a1"},
+                    ],
+                },
+            ],
+            activities=[
+                {
+                    "id": "a1",
+                    "instruction": "Put these in order.",
+                    "items": ["Second", "First"],
+                    "correct_order": [1, 0],
+                    "explanation": "First comes before Second.",
+                },
+            ],
+            validate=False,
+        )
+        if saved in {"replaced", "generated"}:
+            reply["writer_structure"] = structure
+        if saved == "retry" and kwargs["attempt"] == 1:
+            reply["steps"][0]["blocks"].append({"kind": "quote", "ref": "T-999"})
+
+        def fake_seat(task_id, prompt_file, result_file):
+            seat_attempts.append(kwargs["attempt"])
+            prompt = prompt_file.read_text(encoding="utf-8")
+            if saved in {"valid", "retry"}:
+                assert "#### Step `s3`" in prompt
+                assert "#### Step `s1`" not in prompt
+                assert "- `a1`: type: `order`" in prompt
+                assert "### Record `T-2`" in prompt
+                assert "- teach: Use the {{gloss:W-...}} marker." in prompt
+            if saved == "retry" and kwargs["attempt"] == 2:
+                assert "evidence_not_in_plan: ['T-999']" in prompt
+            echoed = dict(re.findall(r'^  (\w+): "([0-9a-f]{64})"$', prompt, re.MULTILINE))
+            reply["inputs"] = {key: echoed[key] for key in reply["inputs"]}
+            result_file.write_bytes(lock.yaml_bytes(reply))
+
+        written = writer.dispatch_writer(**kwargs, fake_seat=fake_seat)
+        if saved in {"valid", "retry"}:
+            actual_prompt = state / f"lesson-1.attempt-{kwargs['attempt']}.prompt.md"
+            assert written["prompt_sha256"] == hashlib.sha256(actual_prompt.read_bytes()).hexdigest()
+            assert written["prompt_sha256"] != kwargs["prompt_sha256"]
+        return written
+
+    result = module.build_module(
+        "a1",
+        slug,
+        repo_root=tmp_path,
+        lesson_n=1,
+        writer_seat="agy:fixture",
+        writer_dispatch=dispatch,
+        runner=finish_after_structure,
+    )["lessons"][0]
+    if saved in {"valid", "replaced", "generated", "retry"}:
+        assert result["passed"], result["reason"]
+        if saved in {"valid", "retry"}:
+            assert steps.read_bytes() == original
+        else:
+            assert yaml.safe_load(steps.read_bytes()) == structure
+        if saved == "retry":
+            assert seat_attempts == [1, 2]
+            assert result["regenerations"] == 1
+        if saved == "generated":
+            ledger_before = ledger_path.read_bytes()
+
+            def unexpected_writer(**kwargs):
+                pytest.fail("A current successful draft must not make another writer call")
+
+            rerun = module.build_module(
+                "a1",
+                slug,
+                repo_root=tmp_path,
+                lesson_n=1,
+                writer_seat="agy:fixture",
+                writer_dispatch=unexpected_writer,
+                runner=finish_after_structure,
+            )
+            assert rerun["complete"]
+            assert ledger_path.read_bytes() == ledger_before
+    else:
+        code = "a1_trial_plan_locked_field" if saved == "stale" else "a1_trial_writer_structure_invalid"
+        assert result["reason"].startswith(code), result
+        assert result["stopping_check"] == 1
+        assert not (state / "lesson-1.draft.yaml").exists()
+        if saved in {"symlink", "dangling"}:
+            assert steps.is_symlink()
+        else:
+            assert steps.read_bytes() == original
 
 
 def _confirm_fixture_form(state: Path, item: dict) -> None:
@@ -1527,3 +1694,109 @@ def test_ear_taught_word_credited_via_cited_clip_while_decodable_word_requires_p
         "a1", "sample-slug", 1, unprinted_mama, plans_dir=tmp_path, evidence_dir=tmp_path, expanded=expanded_stub, draft=draft, pack=pack
     )
     assert any(f.code == "core_not_introduced" and f.record == "W-1" for f in ig_need_print.failures)
+
+
+def _picture_lesson(tmp_path):
+    from tests.curriculum.evidence.test_pack import picture_pair
+
+    draft, plan, pack, words = _fixture()
+    images = picture_pair(tmp_path)
+    for image in images:
+        image["depicts"] = ["W-1"]
+    pack["images"] = images
+    step = plan["lessons"][0]["steps"][0]
+    step["needs"] = ["image"]
+    step["evidence"].extend(["I-1", "I-2"])
+    draft["steps"][0]["blocks"].append({"kind": "image", "refs": ["I-2", "I-1"], "target_record": "W-1"})
+    return draft, plan, pack, words
+
+
+def test_picture_placement_and_each_depicted_target_are_bound_to_the_step(tmp_path):
+    draft, plan, pack, words = _picture_lesson(tmp_path)
+    lesson = plan["lessons"][0]
+    block = draft["steps"][0]["blocks"][-1]
+    assert runner.check_3_structure(draft, lesson)["status"] == "passed"
+    pack["images"][0]["depicts"] = ["W-2"]
+    error, _ = runner.check_4_activities(draft, lesson, words, pack, level="a1")
+    assert error["reason"] == "image_target_not_depicted" and error["token"] == "I-1"
+    block.pop("target_record")
+    for refs in (["I-1"], ["I-1", "I-3"], ["I-1", "I-1", "I-2"]):
+        block["refs"] = refs
+        assert runner.check_3_structure(draft, lesson)["reason"] == "image_evidence_mismatch"
+
+
+def test_saved_draft_rechecks_changed_picture_before_assembly_and_recovers(tmp_path, monkeypatch):
+    draft, plan, pack, words = _picture_lesson(tmp_path)
+    path = tmp_path / pack["images"][0]["file"]
+    original = path.read_bytes()
+    path.write_bytes(b"changed")
+    report, _, _ = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)
+    assert report["checks"][3]["code"] == "image_file_unverified"
+    assert not (tmp_path / "site/1.mdx").exists()
+    path.write_bytes(original)
+    report, _, _ = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)
+    assert report["passed"], report
+    page = (tmp_path / "site/1.mdx").read_text()
+    assert page.index("/card-2.png") < page.index("/card-1.png")
+    assert "Drawn by Learn Ukrainian with Pillow" in page and "Fixture artist, Fixture archive (CC-BY-4.0)" in page
+    assert "fixture-check-2" not in page
+
+
+def _picture_assessment(root):
+    from tests.build.test_fresh_recap_contract import task
+    from tests.curriculum.evidence.test_pack import picture_pair
+
+    draft, plan, pack, words = _fixture()
+    pack["images"] = picture_pair(root, 8)
+    for image in pack["images"]:
+        image["depicts"] = ["W-1"]
+    refs = [image["id"] for image in pack["images"]]
+    plan["lessons"][0]["steps"].append({
+        "id": "s2", "kind": "recap", "needs": ["image"], "evidence": refs,
+        "uses": {"grammar": [], "vocabulary": ["W-1"]}, "practice": [],
+        "task": dict(task(), response_mode="spoken", instruction_en="Describe the eight pictures aloud."),
+    })
+    draft["steps"].append({"id": "s2", "blocks": [{"kind": "image", "refs": refs[::-1]}]})
+    return draft, plan, pack, words
+
+
+def test_eight_picture_assessment_keeps_order_without_printing_or_playing_the_answer(tmp_path, monkeypatch):
+    draft, plan, pack, words = _picture_assessment(tmp_path)
+    lesson = plan["lessons"][0]
+    for lead_in in (words["words"][0]["lemma"], "{{gloss:W-1}}"):
+        draft["steps"][1]["lead_in"] = lead_in
+        assert runner.check_3_structure(draft, lesson)["reason"] == "image_task_answer_support"
+    draft["steps"][1]["lead_in"] = "Look at each card."
+    assert runner.check_3_structure(draft, lesson)["status"] == "passed"
+    draft["steps"][1].pop("lead_in")
+    for leak in ({"kind": "prose", "text": words["words"][0]["lemma"]}, {"kind": "video", "ref": "V-1"}):
+        draft["steps"][1]["blocks"].append(leak)
+        assert runner.check_3_structure(draft, lesson)["reason"] == "image_task_answer_support"
+        draft["steps"][1]["blocks"].pop()
+    pack["images"][0]["owner"] = words["words"][0]["lemma"]
+    with pytest.raises(ValueError, match="credit discloses"):
+        runner.pack_module.check_planned_images(pack["images"], plan, tmp_path, tmp_path, words=words)
+    pack["images"][0]["owner"] = "Fixture archive"
+    report, _, _ = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)
+    assert report["passed"], report
+    page = (tmp_path / "site/1.mdx").read_text()
+    cues = page[page.index("<figure>"):page.index("Describe the eight pictures aloud.")]
+    assert cues.count("<figure>") == 8
+    assert words["words"][0]["lemma"] not in cues.replace("\u0301", "")
+    assert [int(part.split(".png")[0]) for part in cues.split("/card-")[1:]] == list(range(8, 0, -1))
+
+
+def test_practice_consumes_only_planned_images_and_rejects_a_typed_asset(tmp_path):
+    draft, plan, pack, words = _picture_lesson(tmp_path)
+    lesson = plan["lessons"][0]
+    lesson["activities"] = [{"id": "a1", "type": "image-to-letter", "item_kinds": [{"cue_record": "I-1"}]}]
+    lesson["steps"][0]["practice"] = ["a1"]
+    blocks = draft["steps"][0]["blocks"]
+    blocks[-1]["refs"] = ["I-2"]
+    blocks.append({"kind": "activity", "ref": "a1"})
+    draft["activities"] = [{"id": "a1", "items": [{"image": "/images/unlocked.png", "options_from": "letters"}]}]
+    assert runner.check_3_structure(draft, lesson)["status"] == "passed"
+    error, _ = runner.check_4_activities(draft, lesson, words, pack, level="a1")
+    assert error["reason"] == "image_path_not_allowed"
+    lesson["activities"][0]["item_kinds"][0]["cue_record"] = "I-3"
+    assert runner.check_3_structure(draft, lesson)["reason"] == "image_evidence_mismatch"

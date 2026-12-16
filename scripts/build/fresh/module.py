@@ -116,6 +116,22 @@ def _check_prompt(
     )
 
 
+def _prepare_prompt(
+    entry: dict[str, Any],
+    *,
+    render: Callable[..., str],
+    pack: dict[str, Any],
+    words: dict[str, Any],
+    check: Callable[..., RenderedPromptCheckResult],
+    adapt_section: str,
+    context: dict[str, Any],
+) -> tuple[str, Callable[[str], RenderedPromptCheckResult]]:
+    from scripts.build.fresh.cli import _load_cited_records
+
+    prompt = render(entry, cited_records=_load_cited_records(entry, pack, words), **context) + adapt_section
+    return prompt, partial(check, entry=entry)
+
+
 def check_draft(
     level: str,
     slug: str,
@@ -184,7 +200,6 @@ def build_module(
     from scripts.build.fresh.a1_trial import load_a1_trial
     from scripts.build.fresh.cli import (
         _compute_input_hashes,
-        _load_cited_records,
         _load_lesson_data,
         _load_recap_built_lessons,
     )
@@ -237,8 +252,8 @@ def build_module(
             state_sources = dict(
                 word_store=words, grammar_registry=grammar_points(paths["plan"].parent / "_grammar.yaml", level)
             )
+            trial = trial_settings.lesson_for(level, slug, n) if trial_settings is not None else None
             common = dict(
-                cited_records=_load_cited_records(entry, pack, words),
                 learner_state=learner,
                 **state_sources,
                 immersion=lesson_immersion_payload(level, position, n, learner, lesson_kind=entry.get("kind")),
@@ -246,6 +261,7 @@ def build_module(
                 slug=slug,
                 lesson_n=n,
                 style_card_path=card_path,
+                trial=trial,
                 **{
                     key: expected[key]
                     for key in (
@@ -257,16 +273,25 @@ def build_module(
                     )
                 },
             )
-            trial = trial_settings.lesson_for(level, slug, n) if trial_settings is not None else None
-            if entry.get("kind") == "recap":
-                prompt = render_recap_prompt(entry, built_lessons=built, **common, trial=trial)
-            else:
-                prompt = render_lesson_prompt(entry, **common, trial=trial)
-            prompt_check = partial(
-                _check_prompt, entry=entry, card_path=card_path, built=built, learner=learner, state_sources=state_sources
+            render = (
+                partial(render_recap_prompt, built_lessons=built) if entry.get("kind") == "recap" else render_lesson_prompt
             )
-            if selection is not None:
-                prompt += selection.prompt_section(trial=trial)
+            prepare_prompt = partial(
+                _prepare_prompt,
+                render=render,
+                pack=pack,
+                words=words,
+                check=partial(
+                    _check_prompt,
+                    card_path=card_path,
+                    built=built,
+                    learner=learner,
+                    state_sources=state_sources,
+                ),
+                adapt_section=selection.prompt_section(trial=trial) if selection is not None else "",
+                context=common,
+            )
+            prompt, prompt_check = prepare_prompt(entry)
             checked = prompt_check(prompt)
             if not checked.passed:
                 raise ValueError(f"rendered_prompt_invalid: {checked.errors}")
@@ -355,7 +380,16 @@ def build_module(
                             plan_activity_types={a["id"]: a["type"] for a in entry.get("activities") or []},
                             repo_root=repo_root,
                             **({"validate_prompt": prompt_check} if selection is not None else {}),
-                            **({"trial": trial, "plan_lesson": entry, "pack": pack} if trial is not None else {}),
+                            **(
+                                {
+                                    "trial": trial,
+                                    "plan_lesson": entry,
+                                    "pack": pack,
+                                    "render_saved_prompt": prepare_prompt,
+                                }
+                                if trial is not None
+                                else {}
+                            ),
                         )
                     except (OSError, ValueError, KeyError, TypeError, WriterCallError) as err:
                         error_reason = public_diagnostic(str(err), repo_root)

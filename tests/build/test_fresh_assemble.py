@@ -1105,6 +1105,49 @@ def test_activities_stress_applied_from_stream():
     assert "word" in act_pieces[max(vpravy_units)]
 
 
+def test_phrase_table_stress_reaches_only_the_resolved_phrase_at_its_own_page_location():
+    """Defect class: the activity parser forwards bare text or applies a resolution to the wrong field."""
+    from scripts.build.fresh.assemble import component_props_from_jsx, page_field_text
+    from scripts.yaml_activities import ActivityParser
+
+    activity = {"id": "a1", "instruction": "Read.", "groups": [
+        {"label": "мама", "phrases": ["Мама!", {"phrase": "тато", "context": "мама", "emoji": "👋"}]},
+        {"label": "Second", "phrases": [{"phrase": "Мама!"}]},
+    ]}
+    plan = make_plan(lessons=[make_plan_lesson(
+        1, [{"id": "s1", "kind": "teach", "practice": ["a1"]}],
+        activities=[{"id": "a1", "type": "phrase-table", "placement": "inline", "focus": "Read"}],
+    )])
+    expanded, provenance = assemble_expanded_document(
+        make_draft(steps=[{"id": "s1", "blocks": [{"kind": "activity", "ref": "a1"}]}], activities=[activity]),
+        plan, make_pack(), {}, "a1", "sample", 1,
+    )
+    tokens = []
+    for index, unit in enumerate(expanded["units"]):
+        if unit["activity"] == "a1" and unit["block"] != "instruction":
+            assert provenance["spans"][index]["source"] == "writer_prose"
+            surface = unit["text"].rstrip("!")
+            stress = {"Мама": "ма́ма", "тато": "та́то"}[surface]
+            tokens.append({"unit_index": index, "offset": 0, "token": surface, "selected": {"stressed": stress}})
+    assert len(tokens) == 3
+    stressed = apply_stress(expanded, {"tokens": tokens})
+    payloads, pieces = apply_stress_to_activities(
+        [activity], stressed, lambda _: "", activity_types={"a1": "phrase-table"},
+    )
+    parser = ActivityParser()
+    parsed = parser._parse_activity({**payloads[0], "type": "phrase-table"})
+    props = component_props_from_jsx(parser._activity_to_mdx(parsed))
+    assert props["groups"][0]["label"] == "мама"
+    assert props["groups"][0]["phrases"] == [
+        {"phrase": "Ма́ма!"}, {"phrase": "та́то", "context": "мама", "emoji": "👋"},
+    ]
+    assert activity["groups"][0]["phrases"][0] == "Мама!"
+    for index, piece in pieces.items():
+        assert page_field_text("phrase-table", props, None, expanded["units"][index]["block"]) == piece
+    assert page_field_text("phrase-table", props, None, "phrase_1_0") == "Ма́ма!"
+    assert page_field_text("phrase-table", props, None, "phrase_1_1") is None
+
+
 def test_immersion_band_key_matches_function(monkeypatch):
     """Major 3: compute_lesson_immersion_band called with real signature, no bare except."""
     w1 = make_word_record(1, "слово", gloss_en="word")
@@ -3723,3 +3766,19 @@ def test_dialogue_lines_without_audio_reports_missing_printed_lines():
         "dialogue": {"lines": [{"speaker": "Тарас", "text": "Добрий день!"}]},
     }
     assert dialogue_lines_without_audio(unplaced) == []
+
+
+def test_picture_captions_use_locked_fields_and_do_not_leak_the_blind_check(tmp_path):
+    from tests.curriculum.evidence.test_pack import picture_pair
+
+    images = picture_pair(tmp_path)
+    images[0].update(adapted=True, adaptation="Cropped", owner='Archive "B"')
+    draft = {"steps": [{"id": "s1", "blocks": [{"kind": "image", "refs": ["I-1", "I-2"]}]}]}
+    mdx, _ = _render_urok_markdown(draft, {}, {"images": images}, {}, repo_root=tmp_path)
+    sourced, drawn = mdx.split("</figure>")[:2]
+    assert 'alt={"Solid orange square"}' in sourced and '<strong>{"Card 1"}</strong>' in sourced
+    assert "Cropped" in sourced and images[0]["source_url"] in sourced and images[0]["license_url"] in sourced
+    assert "Drawn by Learn Ukrainian with Pillow" in drawn
+    assert "https:" not in drawn and "Independent fixture reviewer" not in drawn and "W-001" not in drawn
+    with pytest.raises(AssemblerError, match="missing picture"):
+        _render_urok_markdown(draft, {}, {"images": images[1:]}, {}, repo_root=tmp_path)

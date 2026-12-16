@@ -1843,3 +1843,18 @@ def test_f8_malformed_yaml_and_symlink_loop_raise_typed_errors(tmp_path: Path):
     with pytest.raises(A1TrialConfigError) as exc_loop:
         load_a1_trial(tmp_path, path=loop_a / "a1_trial.yaml")
     assert exc_loop.value.code == CODE_CONFIG_INVALID
+
+
+def test_step_freedom_cannot_replace_or_drop_an_assessment_picture():
+    trial = parse_a1_trial_bytes(yaml.safe_dump(_default_trial_doc()).encode()).lesson_for("a1", "my-family", 1)
+    task = {"context_en": "Name the two people."}
+    step = {"id": "s1", "kind": "recap", "task": task, "evidence": ["I-1", "I-2"]}
+    plan = {"steps": [step], "activities": [], "consolidation": []}
+    pack = {"images": [{"id": f"I-{n}"} for n in range(1, 4)]}
+    for refs in (["I-1"], ["I-1", "I-3"], ["I-2", "I-1"]):
+        structure = {"steps": [dict(step, evidence=refs)], "activities": [], "consolidation": []}
+        if set(refs) == set(step["evidence"]):
+            assert apply_writer_structure(plan, structure, level="a1", pack=pack, trial=trial)["steps"][0]["evidence"] == refs
+        else:
+            with pytest.raises(A1TrialStructureError, match="picture cues"):
+                apply_writer_structure(plan, structure, level="a1", pack=pack, trial=trial)
