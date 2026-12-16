@@ -560,6 +560,8 @@ def _word_index(
             cid_s = str(cid)
             used_card_ids.add(cid_s)
             by_card_id[cid_s] = row
+        if row.get("form_of"):
+            continue
         norm = normalize_key(row["word"])
         by_word.setdefault(norm, []).append(row)
         eid = parse_id(row.get("entry"))
@@ -1615,6 +1617,7 @@ def apply_decision(
     own_forms: set[str],
     *,
     admit_fn: Any = None,
+    decision_card_id: str | None = None,
 ) -> dict[str, Any]:
     """Verify a card's decision against the compiled record and store, and run `examples.admit`.
 
@@ -1689,6 +1692,7 @@ def apply_decision(
     pending_list: list[dict[str, Any]] = []
     deferred_literature: list[dict[str, Any]] = []
     card_id = record["card_id"]
+    digest_card_id = decision_card_id or card_id
     card_ready = record["publication"]["status"] == "ready"
     file_sha = decision.get("_file_sha256") or ""
 
@@ -1756,7 +1760,7 @@ def apply_decision(
         ):
             reasons.append("decision_passage_malformed")
             continue
-        expected_val = decision_example_digest(card_id, entry, sense_id, def_sha, text, passage, dec_link)
+        expected_val = decision_example_digest(digest_card_id, entry, sense_id, def_sha, text, passage, dec_link)
         if ex.get("value_sha256") != expected_val:
             reasons.append("decision_example_digest_mismatch")
             continue

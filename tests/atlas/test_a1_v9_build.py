@@ -6814,3 +6814,472 @@ def test_build_invalidates_decision_when_meaning_form_link_changes_or_is_missing
     assert not any(ex.get("state") == "admitted" for ex in card_out.get("examples") or [])
     if expected_reason == "decision_meaning_form_link_changed":
         assert preview.reason_text(expected_reason) in _parse_html((out_dir / "index.html").read_text()).visible_text()
+
+
+def test_binding_takeover_preserves_valid_entry_decision_and_rejects_stale_or_unrelated(tmp_path: Path) -> None:
+    """Defect class: a saved binding on a multi-entry row silently drops a valid pre-binding
+    entry-specific meaning and example decision, fails to isolate another row's crash, or
+    wrongly adopts a stale, tampered, conflicting, or unrelated approval."""
+    base_rec = next(r for r in _committed_records() if r["publication"]["status"] == "ready" and r.get("senses"))
+    sense_def = "В який час."
+    koli_art = _sum20_article(42729, "КОЛИ", f"КОЛИ́. 1. {sense_def}")
+    other_art = _sum20_article(42730, "ІНШЕ", f"І́НШЕ. 1. {sense_def}")
+    no_ulif = {"state": "unresolved:ulif_entry_missing", "candidates": []}
+
+    def _make_record(card_id: str, entry_id: int, *, ulif_state: dict[str, Any] | None = None) -> dict[str, Any]:
+        rec = copy.deepcopy(base_rec)
+        rec["card_id"] = card_id
+        rec["word_id"] = card_id
+        rec["headword"] = "коли"
+        rec["grammar"]["pos"] = "adv" if entry_id == 170386 else "conj"
+        rec["senses"] = [
+            {
+                "sense_id": "s1",
+                "number": 1,
+                "definition": sense_def,
+                "definition_locator": "sum20_articles:42729 [8:19]",
+                "qualifier": "",
+                "government": [],
+                "singular_only": [],
+                "plural_only": [],
+                "illustrations": [],
+            }
+        ]
+        rec["identity"]["vesum_entry_ids"] = [entry_id]
+        rec["identity"]["ulif"] = copy.deepcopy(ulif_state if ulif_state is not None else no_ulif)
+        rec["identity"]["dictionary"] = {
+            "source": "sum20_articles",
+            "id": koli_art["id"],
+            "sha256": koli_art["sha256"],
+            "partition": "article",
+        }
+        rec["examples"] = []
+        rec["views"] = {"a1": {"sense_id": None}}
+        return rec
+
+    orig_cid = "wc_f3awgyz6stdk"
+    ex_text = "Її пісні гріють душу, коли мені сумно."
+    chunk = f"Урок.\n\n{ex_text}\n"
+    start = chunk.index(ex_text)
+    end = start + len(ex_text)
+    at_loc = f"textbooks:52922 [{start}:{end}]"
+    chunk_sha = sources.text_sha256(chunk)
+    def_sha = sources.text_sha256(sense_def)
+    link_186 = _fake_link(170386, koli_art, ulif=no_ulif)
+    link_187 = _fake_link(170387, koli_art, ulif=no_ulif)
+
+    readers = _FakeReaders(
+        passages={
+            ("textbooks", 52922): {
+                "table": "textbooks",
+                "id": 52922,
+                "chunk_id": "tb_52922",
+                "source_file": "1-klas-test",
+                "text": chunk,
+            }
+        },
+        forms_by_entry={
+            170386: [{"form": "коли", "lemma": "коли", "pos": "adv", "tags": "adv:pron:int:rel"}],
+            170387: [{"form": "коли", "lemma": "коли", "pos": "conj", "tags": "conj:subord"}],
+        },
+        dict_articles={"коли": [koli_art], "інше": [other_art]},
+    )
+
+    words_doc = {
+        "schema": "a1-v9-words.v1",
+        "rows": [
+            {
+                "card_id": orig_cid,
+                "word": "коли",
+                "pos": None,
+                "entry": None,
+                "kind": "word",
+                "lesson": 3,
+                "word_id": None,
+                "reason": "several_dictionary_entries",
+            },
+            {
+                "card_id": "wc_koli_form01",
+                "word": "коли-небудь",
+                "pos": "adv",
+                "entry": 170386,
+                "kind": "word",
+                "lesson": 3,
+                "form_of": orig_cid,
+                "reason": None,
+            },
+            {
+                "card_id": "wc_crash_row01",
+                "word": "злам",
+                "pos": "noun",
+                "entry": 999888,
+                "kind": "word",
+                "lesson": 4,
+                "word_id": None,
+                "reason": None,
+            },
+        ],
+    }
+    words_path = tmp_path / "words.json"
+    words_path.write_text(json.dumps(words_doc, ensure_ascii=False))
+
+    ulif_override: dict[str, Any] = {}
+
+    def _compile_koli(sel: dict[str, Any], *_rest: Any) -> dict[str, Any]:
+        eid = int(sel["entry"]["entry_id"])
+        if eid == 999888:
+            raise RuntimeError("isolated_other_row_boom")
+        return _make_record(sel["card_id"], eid, ulif_state=ulif_override.get("state"))
+
+    def _admit_koli(
+        _readers: Any,
+        payload: dict[str, Any],
+        cid: str,
+        senses: list[dict[str, Any]],
+        _forms: set[str],
+        link: str,
+        *,
+        has_readable_first: bool = False,
+    ) -> dict[str, Any]:
+        sense = next(s for s in senses if s["sense_id"] == payload["sense_id"])
+        expected = examples.review_value(cid, payload["text"], payload["passage"], sense, link)
+        assert payload["review"]["value_sha256"] == expected
+        return {
+            "text": payload["text"],
+            "passage": payload["passage"],
+            "sense_id": payload["sense_id"],
+            "contributor": payload["contributor"],
+            "state": "admitted",
+            "reason": None,
+            "excluded_scope": [],
+            "attribution": "Буквар",
+            "meaning_form_link_sha256": link,
+            "value_sha256": expected,
+            "review": payload["review"],
+        }
+
+    dec_dir = tmp_path / "decisions"
+    dec_dir.mkdir()
+
+    # Batch 1: entry-specific meaning + example decision for коли 170386 via decide().
+    p1_bytes = json.dumps(
+        {
+            "rows": [
+                {
+                    "entry": 170386,
+                    "word": "коли",
+                    "sense_id": "s1",
+                    "definition_sha256": def_sha,
+                    "meaning_form_link_sha256": link_186,
+                    "examples": [{"text": ex_text, "at": at_loc, "chunk_sha256": chunk_sha}],
+                }
+            ]
+        },
+        ensure_ascii=False,
+    ).encode()
+    p1_path = tmp_path / "p1.json"
+    r1_path = tmp_path / "r1.json"
+    p1_path.write_bytes(p1_bytes)
+    r1_path.write_text(
+        json.dumps(
+            {
+                "rows": [
+                    {
+                        "entry": 170386,
+                        "sense": "approve",
+                        "sense_id": "s1",
+                        "definition_sha256": def_sha,
+                        "meaning_form_link_sha256": link_186,
+                        "examples": [{"at": at_loc, "verdict": "approve", "text": ex_text, "chunk_sha256": chunk_sha}],
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc1, sk1 = decisions.decide(
+        p1_path,
+        r1_path,
+        dec_dir / "batch1.json",
+        readers,
+        words_doc,
+        picked_by_override={"model": "gemini-4-neon-high", "task": "pick-b1"},
+        approved_by_override={"model": "gpt-6.2-sol", "task": "rev-b1"},
+        picks_sha256=hashlib.sha256(p1_bytes).hexdigest(),
+        decisions_dir=dec_dir,
+        root=tmp_path,
+    )
+    assert sk1 == []
+    assert len(doc1["cards"]) == 1
+    gen_cid = next(iter(doc1["cards"]))
+    assert gen_cid != orig_cid
+
+    # Build 1 (before binding): finishes 1 card under generated ID, with linked form attached.
+    out1 = tmp_path / "out1"
+    sum1 = build.build_course(
+        tmp_path,
+        readers,
+        out1,
+        words=["коли", "коли-небудь"],
+        words_path=words_path,
+        decisions_dir=dec_dir,
+        compile_fn=_compile_koli,
+        admit_fn=_admit_koli,
+    )
+    assert sum1["compiled"] == 1 and sum1["finished"] == 1 and sum1["waiting"] == 0 and sum1["linked_forms"] == 1
+    cards1 = [json.loads(line) for line in (out1 / "cards.jsonl").read_text().splitlines() if line]
+    assert [c["card_id"] for c in cards1] == [gen_cid]
+
+    # Batch 2: valid binding for original word-list ID -> same entry 170386 via decide().
+    p2_bytes = json.dumps(
+        {
+            "rows": [
+                {
+                    "card_id": orig_cid,
+                    "word": "коли",
+                    "binding": {"entry": 170386, "ulif": [], "partition": None},
+                }
+            ]
+        },
+        ensure_ascii=False,
+    ).encode()
+    p2_path = tmp_path / "p2.json"
+    r2_path = tmp_path / "r2.json"
+    p2_path.write_bytes(p2_bytes)
+    r2_path.write_text(
+        json.dumps(
+            {
+                "rows": [
+                    {
+                        "card_id": orig_cid,
+                        "word": "коли",
+                        "binding": {"entry": 170386, "ulif": [], "partition": None},
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc2, sk2 = decisions.decide(
+        p2_path,
+        r2_path,
+        dec_dir / "batch2.json",
+        readers,
+        words_doc,
+        picked_by_override={"model": "gemini-4-neon-high", "task": "pick-b2"},
+        approved_by_override={"model": "gpt-6.2-sol", "task": "rev-b2"},
+        picks_sha256=hashlib.sha256(p2_bytes).hexdigest(),
+        decisions_dir=dec_dir,
+        root=tmp_path,
+    )
+    assert sk2 == []
+    assert list(doc2["bindings"]) == [orig_cid]
+
+    # Build 2 (after binding, including an unrelated crashing row): finishes 1 card under stable orig_cid.
+    out2 = tmp_path / "out2"
+    sum2 = build.build_course(
+        tmp_path,
+        readers,
+        out2,
+        words_path=words_path,
+        decisions_dir=dec_dir,
+        compile_fn=_compile_koli,
+        admit_fn=_admit_koli,
+    )
+    assert sum2["compiled"] == 1 and sum2["finished"] == 1 and sum2["waiting"] == 1 and sum2["linked_forms"] == 1
+    cards2 = [json.loads(line) for line in (out2 / "cards.jsonl").read_text().splitlines() if line]
+    assert [c["card_id"] for c in cards2] == [orig_cid]
+    assert cards2[0]["views"]["a1"]["sense_id"] == "s1"
+    assert [ex["text"] for ex in cards2[0]["examples"] if ex.get("state") == "admitted"] == [ex_text]
+    wait2 = [json.loads(line) for line in (out2 / "waiting.jsonl").read_text().splitlines() if line]
+    assert [w["card_id"] for w in wait2] == ["wc_crash_row01"]
+    assert wait2[0]["reasons"] == ["error:RuntimeError:isolated_other_row_boom"]
+    art_orig = _parse_html((out2 / "index.html").read_text()).find(tag="article", elem_id=orig_cid)
+    assert art_orig is not None and "wc_koli_form01" in (art_orig.attrs.get("data-form-ids") or "")
+
+    # Negative control 1: binding changes meaning-to-forms link -> stale pre-binding approval rejected.
+    ulif_override["state"] = {"state": "bound", "ulif_entry_id": 555555, "decided_by": "test", "candidates": []}
+    out_link = tmp_path / "out_stale_link"
+    sum_link = build.build_course(
+        tmp_path,
+        readers,
+        out_link,
+        words=["коли"],
+        words_path=words_path,
+        decisions_dir=dec_dir,
+        compile_fn=_compile_koli,
+        admit_fn=_admit_koli,
+    )
+    ulif_override.clear()
+    assert sum_link["finished"] == 0 and sum_link["waiting"] == 1
+    wait_link = json.loads((out_link / "waiting.jsonl").read_text().strip())
+    assert "decision_meaning_form_link_changed" in wait_link["reasons"]
+
+    # Negative control 2: unrelated word / unrelated entry never finish the bound 170386 card.
+    dec_unrel = tmp_path / "dec_unrel"
+    dec_unrel.mkdir()
+    (dec_unrel / "batch2.json").write_text((dec_dir / "batch2.json").read_text())
+    unrel_card = copy.deepcopy(doc1["cards"][gen_cid])
+    unrel_word_card = {**unrel_card, "word": "інше"}
+    unrel_entry_card = {
+        **unrel_card,
+        "entry": 170387,
+        "meaning_form_link_sha256": link_187,
+        "examples": [
+            {
+                **unrel_card["examples"][0],
+                "value_sha256": decisions.decision_example_digest(
+                    "wc_unrel187001", 170387, "s1", def_sha, ex_text, unrel_card["examples"][0]["passage"], link_187
+                ),
+            }
+        ],
+    }
+    (dec_unrel / "batch1.json").write_text(
+        json.dumps(
+            {
+                "schema": "a1-v9-decisions.v1",
+                "cards": {"wc_unrelword01": unrel_word_card, "wc_unrel187001": unrel_entry_card},
+            },
+            ensure_ascii=False,
+        )
+    )
+    out_unrel = tmp_path / "out_unrel"
+    sum_unrel = build.build_course(
+        tmp_path,
+        readers,
+        out_unrel,
+        words=["коли"],
+        words_path=words_path,
+        decisions_dir=dec_unrel,
+        compile_fn=_compile_koli,
+        admit_fn=_admit_koli,
+    )
+    wait_unrel = {
+        w["card_id"]: w
+        for w in (json.loads(line) for line in (out_unrel / "waiting.jsonl").read_text().splitlines() if line)
+    }
+    assert sum_unrel["finished"] == 1 and orig_cid in wait_unrel
+    assert {"sense_not_chosen", "example_unavailable"} <= set(wait_unrel[orig_cid]["reasons"])
+
+    # Negative control 3: tampered example digest (wrong card_id in value_sha256) never admits example.
+    dec_tamper = tmp_path / "dec_tamper"
+    dec_tamper.mkdir()
+    (dec_tamper / "batch2.json").write_text((dec_dir / "batch2.json").read_text())
+    tampered_doc = copy.deepcopy(doc1)
+    tampered_doc["cards"][gen_cid]["examples"][0]["value_sha256"] = decisions.decision_example_digest(
+        "wc_othercard99", 170386, "s1", def_sha, ex_text, doc1["cards"][gen_cid]["examples"][0]["passage"], link_186
+    )
+    (dec_tamper / "batch1.json").write_text(json.dumps(tampered_doc, ensure_ascii=False))
+    out_tamper = tmp_path / "out_tamper"
+    sum_tamper = build.build_course(
+        tmp_path,
+        readers,
+        out_tamper,
+        words=["коли"],
+        words_path=words_path,
+        decisions_dir=dec_tamper,
+        compile_fn=_compile_koli,
+        admit_fn=_admit_koli,
+    )
+    assert sum_tamper["finished"] == 0 and sum_tamper["waiting"] == 1
+    wait_tamper = json.loads((out_tamper / "waiting.jsonl").read_text().strip())
+    assert "decision_example_digest_mismatch" in wait_tamper["reasons"]
+
+    # Negative control 4: duplicate extra decisions for the same (word, bound_entry) conflict and wait.
+    dec_dup = tmp_path / "dec_dup"
+    dec_dup.mkdir()
+    (dec_dup / "batch2.json").write_text((dec_dir / "batch2.json").read_text())
+    dup_doc = copy.deepcopy(doc1)
+    dup_doc["cards"]["wc_secondgen01"] = copy.deepcopy(doc1["cards"][gen_cid])
+    (dec_dup / "batch1.json").write_text(json.dumps(dup_doc, ensure_ascii=False))
+    out_dup = tmp_path / "out_dup"
+    sum_dup = build.build_course(
+        tmp_path,
+        readers,
+        out_dup,
+        words=["коли"],
+        words_path=words_path,
+        decisions_dir=dec_dup,
+        compile_fn=_compile_koli,
+        admit_fn=_admit_koli,
+    )
+    assert sum_dup["finished"] == 0 and sum_dup["waiting"] == 1
+    wait_dup = json.loads((out_dup / "waiting.jsonl").read_text().strip())
+    assert "decision_duplicate_card" in wait_dup["reasons"]
+
+    # Negative control 5: a stale direct decision on orig_cid is not bypassed by falling back to gen_cid.
+    dec_direct = tmp_path / "dec_direct"
+    dec_direct.mkdir()
+    (dec_direct / "batch1.json").write_text((dec_dir / "batch1.json").read_text())
+    b2_with_stale = copy.deepcopy(doc2)
+    b2_with_stale["cards"][orig_cid] = {**copy.deepcopy(doc1["cards"][gen_cid]), "definition_sha256": "0" * 64}
+    (dec_direct / "batch2.json").write_text(json.dumps(b2_with_stale, ensure_ascii=False))
+    out_direct = tmp_path / "out_direct"
+    sum_direct = build.build_course(
+        tmp_path,
+        readers,
+        out_direct,
+        words=["коли"],
+        words_path=words_path,
+        decisions_dir=dec_direct,
+        compile_fn=_compile_koli,
+        admit_fn=_admit_koli,
+    )
+    assert sum_direct["finished"] == 0 and sum_direct["waiting"] == 1
+    wait_direct = json.loads((out_direct / "waiting.jsonl").read_text().strip())
+    assert "decision_definition_digest_mismatch" in wait_direct["reasons"]
+
+
+def test_preview_renders_singular_only_and_literary_verse_line_break_notices() -> None:
+    """Defect class: preview waiting notices falsely imply some senses carry «тільки одн.»
+    when zero senses do, or mislabel a literary verse line-break refusal as a dictionary quotation."""
+    base_rec = next(r for r in _committed_records() if r["publication"]["status"] == "ready" and len(r["senses"]) >= 2)
+
+    # Case 1a: zero of three senses marked singular-only (like жито).
+    zero_sg = copy.deepcopy(base_rec)
+    zero_sg["headword"] = "жито"
+    zero_sg["publication"]["status"] = "blocked"
+    zero_sg["publication"]["blockers"] = ["noun_number_restriction_unreviewed"]
+    zero_sg["senses"] = [
+        {**zero_sg["senses"][0], "sense_id": "s1", "number": 1, "singular_only": []},
+        {**zero_sg["senses"][1], "sense_id": "s2", "number": 2, "singular_only": []},
+        {**zero_sg["senses"][0], "sense_id": "s3", "number": 3, "singular_only": [], "qualifier": "тільки мн."},
+    ]
+    zero_html = preview.render_card(zero_sg, finished=False, waiting_reasons=["noun_number_restriction_unreviewed"])
+    zero_text = _parse_html(zero_html).visible_text()
+    expected_sg = (
+        "форми множини ще не прив'язано до значень картки, а в словнику немає позначки «тільки одн.» "
+        "або вона стосується не всіх значень"
+    )
+    assert expected_sg in zero_text
+    assert "для частини значень" not in zero_text
+
+    # Case 1b: some senses marked singular-only, others unmarked.
+    partial_sg = copy.deepcopy(zero_sg)
+    partial_sg["senses"][0]["singular_only"] = ["тільки одн."]
+    partial_html = preview.render_card(
+        partial_sg, finished=False, waiting_reasons=["noun_number_restriction_unreviewed"]
+    )
+    assert expected_sg in _parse_html(partial_html).visible_text()
+
+    # Case 2: literary fable passage rejected for verse line break renders «приклад» with verse detail.
+    lit_card = copy.deepcopy(base_rec)
+    lit_card["examples"] = [
+        {
+            "text": "В торбині у казки літо, Зима в тій торбині та осінь,",
+            "passage": {"table": "literary_texts", "id": 40917, "span": [0, 52], "chunk_sha256": "a" * 64},
+            "state": "pending_admission",
+            "reason": "dictionary_verse_line_break",
+        }
+    ]
+    lit_card["publication"]["notices"] = ["example_dictionary_verse_line_break"]
+    lit_html = preview.render_card(
+        lit_card,
+        finished=False,
+        waiting_reasons=["example_dictionary_verse_line_break"],
+    )
+    lit_doc = _parse_html(lit_html)
+    lit_text = lit_doc.visible_text()
+    assert "приклад містить перенесення віршового рядка" in lit_text
+    assert "Приклад містить перенесення віршового рядка." in lit_text
+    assert "словникова цитата" not in lit_text

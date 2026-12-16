@@ -1059,6 +1059,7 @@ def build_course(
             occupied_by_word.setdefault(wkey, set()).add(int(res_b["effective_entry"]))
 
     expanded_rows: list[dict[str, Any]] = []
+    fallback_decisions: dict[str, tuple[str, dict[str, Any]]] = {}
     for row in selected_rows:
         old_cid = row["card_id"]
         wkey = normalize_key(row["word"])
@@ -1079,6 +1080,19 @@ def build_course(
                 if bound_entry is not None:
                     expanded_by_entry[bound_entry] = old_cid
                     word_occupied.add(bound_entry)
+                    if (
+                        old_cid not in decisions_by_card
+                        and res_b is not None
+                        and normalize_key(res_b["lemma_text"]) == wkey
+                    ):
+                        matching_extras = [(cid, dec) for cid, dec_entry, dec in extras if dec_entry == bound_entry]
+                        if len(matching_extras) == 1:
+                            fallback_decisions[old_cid] = matching_extras[0]
+                        elif len(matching_extras) > 1:
+                            fallback_decisions[old_cid] = (
+                                matching_extras[0][0],
+                                {**matching_extras[0][1], "_conflict": True},
+                            )
             for cid, dec_entry, dec in extras:
                 if dec_entry in expanded_by_entry or dec_entry in word_occupied:
                     continue
@@ -1253,8 +1267,22 @@ def build_course(
                 for f in readers.entry_forms(eid)
                 if is_clean(f["tags"])
             }
+            direct_decision = decisions_by_card.get(card_id)
+            if direct_decision is not None:
+                card_decision: dict[str, Any] | None = direct_decision
+                decision_card_id: str | None = card_id
+            elif card_id in fallback_decisions:
+                decision_card_id, card_decision = fallback_decisions[card_id]
+            else:
+                card_decision = None
+                decision_card_id = None
             decision_outcome = apply_decision(
-                record, decisions_by_card.get(card_id), readers, own_forms, admit_fn=admit_fn
+                record,
+                card_decision,
+                readers,
+                own_forms,
+                admit_fn=admit_fn,
+                decision_card_id=decision_card_id,
             )
             is_finished, reasons = evaluate_card(record, decision_outcome)
             if binding_ignore_reason and binding_ignore_reason not in reasons:
