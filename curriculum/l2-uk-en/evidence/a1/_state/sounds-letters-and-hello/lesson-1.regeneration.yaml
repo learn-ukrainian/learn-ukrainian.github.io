@@ -1,0 +1,26 @@
+attempts:
+- at: '2026-12-16T14:34:47.754652Z'
+  attempt: 1
+  code: a1_trial_word_unglossed
+  failed_check: 7
+  inputs:
+    card_sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+    pack_lock: a428211f2dc00adfbf5a85879c11a916ca4b7d91eb83e2564bccbea44b074fc6
+    plan_sha256: 7dfcd7006b746e12df9f6cbd6bd8140ca112c28457d4e1ab4383c740da278f21
+    prompt_sha256: e4bbfb8193e5cf0846bff5ac76c48ac5fc499470a8981014d574fd1ad57ff2eb
+    words_lock: dfa6ad9b0e6c5b60cdee2cc00076b759290e591180c90b9c7122a7b6cfdd93dc
+  reason: non-use-alone word W-053 ('А') appears in step 's1' without a gloss ({{gloss:...}}) or paired English translation
+last_success:
+  at: '2026-12-16T15:26:51.538468Z'
+  inputs:
+    card_sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+    draft_sha256: 0a65b5b467d4000a20f94eb5dd937d2d50a48df64d196cc5bad2dede993b8983
+    pack_lock: a428211f2dc00adfbf5a85879c11a916ca4b7d91eb83e2564bccbea44b074fc6
+    plan_sha256: 7dfcd7006b746e12df9f6cbd6bd8140ca112c28457d4e1ab4383c740da278f21
+    prompt_sha256: e4bbfb8193e5cf0846bff5ac76c48ac5fc499470a8981014d574fd1ad57ff2eb
+    words_lock: dfa6ad9b0e6c5b60cdee2cc00076b759290e591180c90b9c7122a7b6cfdd93dc
+  through_check: 12
+n: 1
+regenerations: 1
+slug: sounds-letters-and-hello
+terminal_layer: null

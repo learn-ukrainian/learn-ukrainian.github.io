@@ -1,0 +1,404 @@
+inputs:
+  allowlist_sha256: f35f9459b7cd27bafdab1ca7a8d4cf033e20bb6435cf764bdcb33a14bd06d0c3
+  expanded_sha256: 104ae64ae550e2e928f24566746d8f68d34fd58a8f2f5561d5e969230ae9749f
+  trie_digest: 5b34d76f0ba543e64bbccd9a2d12842646a9b4620655d39ce85d2e7063358500
+  vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
+  words_lock: dfa6ad9b0e6c5b60cdee2cc00076b759290e591180c90b9c7122a7b6cfdd93dc
+lesson:
+  level: a1
+  n: 1
+  slug: sounds-letters-and-hello
+questions:
+- blocking: false
+  candidates:
+  - forms:
+    - adj:n:v_kly:compb
+    - adj:n:v_naz:compb
+    - adj:n:v_zna:compb
+    gloss_en: good
+    lemma: добрий
+    pos: adj
+    record: W-075
+    stressed: до́бре
+  - forms:
+    - adv:compb:predic
+    gloss_en: well
+    lemma: добре
+    pos: adv
+    record: W-236
+    stressed: до́бре
+  id: Q-001
+  offset: 5
+  proposal: null
+  sentence: Дуже добре.
+  token: добре
+  unit:
+    activity: null
+    block: dialogue_5
+    item: null
+    tab: urok
+- blocking: false
+  candidates:
+  - forms:
+    - adj:n:v_kly:compb
+    - adj:n:v_naz:compb
+    - adj:n:v_zna:compb
+    gloss_en: good
+    lemma: добрий
+    pos: adj
+    record: W-075
+    stressed: до́бре
+  - forms:
+    - adv:compb:predic
+    gloss_en: well
+    lemma: добре
+    pos: adv
+    record: W-236
+    stressed: до́бре
+  id: Q-002
+  offset: 5
+  proposal: null
+  sentence: Дуже добре
+  token: добре
+  unit:
+    activity: null
+    block: 3
+    item: null
+    tab: urok
+- blocking: false
+  candidates:
+  - forms:
+    - adj:n:v_kly:compb
+    - adj:n:v_naz:compb
+    - adj:n:v_zna:compb
+    gloss_en: good
+    lemma: добрий
+    pos: adj
+    record: W-075
+    stressed: до́бре
+  - forms:
+    - adv:compb:predic
+    gloss_en: well
+    lemma: добре
+    pos: adv
+    record: W-236
+    stressed: до́бре
+  id: Q-003
+  offset: 4
+  proposal: null
+  sentence: Все добре
+  token: добре
+  unit:
+    activity: null
+    block: 3
+    item: null
+    tab: urok
+- blocking: false
+  candidates:
+  - forms:
+    - adj:n:v_kly:compb
+    - adj:n:v_naz:compb
+    - adj:n:v_zna:compb
+    gloss_en: good
+    lemma: добрий
+    pos: adj
+    record: W-075
+    stressed: до́бре
+  - forms:
+    - adv:compb:predic
+    gloss_en: well
+    lemma: добре
+    pos: adv
+    record: W-236
+    stressed: до́бре
+  id: Q-004
+  offset: 0
+  proposal: null
+  sentence: добре
+  token: добре
+  unit:
+    activity: null
+    block: 3
+    item: null
+    tab: urok
+- blocking: false
+  candidates:
+  - forms:
+    - adj:n:v_kly:compb
+    - adj:n:v_naz:compb
+    - adj:n:v_zna:compb
+    gloss_en: good
+    lemma: добрий
+    pos: adj
+    record: W-075
+    stressed: до́бре
+  - forms:
+    - adv:compb:predic
+    gloss_en: well
+    lemma: добре
+    pos: adv
+    record: W-236
+    stressed: до́бре
+  id: Q-005
+  offset: 4
+  proposal: null
+  sentence: Все добре.
+  token: добре
+  unit:
+    activity: null
+    block: 4
+    item: null
+    tab: urok
+- blocking: false
+  candidates:
+  - forms:
+    - adj:n:v_kly:compb
+    - adj:n:v_naz:compb
+    - adj:n:v_zna:compb
+    gloss_en: good
+    lemma: добрий
+    pos: adj
+    record: W-075
+    stressed: до́бре
+  - forms:
+    - adv:compb:predic
+    gloss_en: well
+    lemma: добре
+    pos: adv
+    record: W-236
+    stressed: до́бре
+  id: Q-006
+  offset: 4
+  proposal: null
+  sentence: Все добре.
+  token: добре
+  unit:
+    activity: null
+    block: video_lead_5
+    item: null
+    tab: urok
+- blocking: false
+  candidates:
+  - forms:
+    - adj:n:v_kly:compb
+    - adj:n:v_naz:compb
+    - adj:n:v_zna:compb
+    gloss_en: good
+    lemma: добрий
+    pos: adj
+    record: W-075
+    stressed: до́бре
+  - forms:
+    - adv:compb:predic
+    gloss_en: well
+    lemma: добре
+    pos: adv
+    record: W-236
+    stressed: до́бре
+  id: Q-007
+  offset: 5
+  proposal: null
+  sentence: Дуже добре.
+  token: добре
+  unit:
+    activity: null
+    block: video_lead_10
+    item: null
+    tab: urok
+- blocking: false
+  candidates:
+  - forms:
+    - adj:n:v_kly:compb
+    - adj:n:v_naz:compb
+    - adj:n:v_zna:compb
+    gloss_en: good
+    lemma: добрий
+    pos: adj
+    record: W-075
+    stressed: до́бре
+  - forms:
+    - adv:compb:predic
+    gloss_en: well
+    lemma: добре
+    pos: adv
+    record: W-236
+    stressed: до́бре
+  id: Q-008
+  offset: 4
+  proposal: null
+  sentence: Все добре
+  token: добре
+  unit:
+    activity: null
+    block: 0
+    item: null
+    tab: urok
+- blocking: false
+  candidates:
+  - forms:
+    - adj:n:v_kly:compb
+    - adj:n:v_naz:compb
+    - adj:n:v_zna:compb
+    gloss_en: good
+    lemma: добрий
+    pos: adj
+    record: W-075
+    stressed: до́бре
+  - forms:
+    - adv:compb:predic
+    gloss_en: well
+    lemma: добре
+    pos: adv
+    record: W-236
+    stressed: до́бре
+  id: Q-009
+  offset: 5
+  proposal: null
+  sentence: Дуже добре
+  token: добре
+  unit:
+    activity: null
+    block: 0
+    item: null
+    tab: urok
+- blocking: false
+  candidates:
+  - forms:
+    - adj:n:v_kly:compb
+    - adj:n:v_naz:compb
+    - adj:n:v_zna:compb
+    gloss_en: good
+    lemma: добрий
+    pos: adj
+    record: W-075
+    stressed: до́бре
+  - forms:
+    - adv:compb:predic
+    gloss_en: well
+    lemma: добре
+    pos: adv
+    record: W-236
+    stressed: до́бре
+  id: Q-010
+  offset: 0
+  proposal: null
+  sentence: добре
+  token: добре
+  unit:
+    activity: null
+    block: 0
+    item: null
+    tab: urok
+- blocking: false
+  candidates:
+  - forms:
+    - adj:n:v_kly:compb
+    - adj:n:v_naz:compb
+    - adj:n:v_zna:compb
+    gloss_en: good
+    lemma: добрий
+    pos: adj
+    record: W-075
+    stressed: до́бре
+  - forms:
+    - adv:compb:predic
+    gloss_en: well
+    lemma: добре
+    pos: adv
+    record: W-236
+    stressed: до́бре
+  id: Q-011
+  offset: 4
+  proposal: null
+  sentence: Все добре.
+  token: добре
+  unit:
+    activity: null
+    block: bilingual_12_3
+    item: null
+    tab: urok
+- blocking: false
+  candidates:
+  - forms:
+    - adj:n:v_kly:compb
+    - adj:n:v_naz:compb
+    - adj:n:v_zna:compb
+    gloss_en: good
+    lemma: добрий
+    pos: adj
+    record: W-075
+    stressed: до́бре
+  - forms:
+    - adv:compb:predic
+    gloss_en: well
+    lemma: добре
+    pos: adv
+    record: W-236
+    stressed: до́бре
+  id: Q-012
+  offset: 5
+  proposal: null
+  sentence: Дуже добре.
+  token: добре
+  unit:
+    activity: null
+    block: bilingual_14_2
+    item: null
+    tab: urok
+- blocking: false
+  candidates:
+  - forms:
+    - adj:n:v_kly:compb
+    - adj:n:v_naz:compb
+    - adj:n:v_zna:compb
+    gloss_en: good
+    lemma: добрий
+    pos: adj
+    record: W-075
+    stressed: до́бре
+  - forms:
+    - adv:compb:predic
+    gloss_en: well
+    lemma: добре
+    pos: adv
+    record: W-236
+    stressed: до́бре
+  id: Q-013
+  offset: 0
+  proposal: null
+  sentence: добре
+  token: добре
+  unit:
+    activity: null
+    block: core_W-236
+    item: null
+    tab: slovnyk
+- blocking: false
+  candidates:
+  - forms:
+    - adj:n:v_kly:compb
+    - adj:n:v_naz:compb
+    - adj:n:v_zna:compb
+    gloss_en: good
+    lemma: добрий
+    pos: adj
+    record: W-075
+    stressed: до́бре
+  - forms:
+    - adv:compb:predic
+    gloss_en: well
+    lemma: добре
+    pos: adv
+    record: W-236
+    stressed: до́бре
+  id: Q-014
+  offset: 5
+  proposal: null
+  sentence: Дуже добре. (Very good.)
+  token: добре
+  unit:
+    activity: null
+    block: res_V-119
+    item: null
+    tab: resursy
+questions_schema: 1

@@ -1,0 +1,530 @@
+activities:
+- focus: Check comprehension of the opening formal meeting dialogue between John and Olena.
+  id: a1
+  placement: inline
+  type: quiz
+- focus: Group first-contact phrases into informal peer, register-neutral, and formal recognition sets.
+  id: a2
+  placement: inline
+  type: phrase-table
+- focus: Match recorded Anna Ohoiko first-contact phrases outside the opening dialogue to their English meanings.
+  id: a3
+  item_kinds:
+  - host:
+      kind: video
+      ref: V-101
+    kind: listening
+    option_records:
+    - W-074
+    - W-290
+    - W-236
+    options_from: glosses
+    target_record: W-074
+  - host:
+      kind: video
+      ref: V-109
+    kind: listening
+    option_records:
+    - W-236
+    - W-074
+    - W-290
+    options_from: glosses
+    target_record: W-236
+  - host:
+      kind: video
+      ref: V-103
+    kind: listening
+    option_records:
+    - W-270
+    - W-074
+    - W-290
+    options_from: glosses
+    target_record: W-270
+  - host:
+      kind: video
+      ref: V-116
+    kind: listening
+    option_records:
+    - W-290
+    - W-074
+    - W-236
+    options_from: glosses
+    target_record: W-290
+  placement: inline
+  targets:
+  - W-074
+  - W-236
+  - W-270
+  - W-290
+  type: quiz
+- focus: Identify each of the twelve taught letters from its Anna Ohoiko sound recording.
+  id: a4
+  item_kinds:
+  - host:
+      kind: video
+      ref: V-121
+    kind: listening
+    option_records:
+    - А
+    - О
+    - У
+    - Е
+    options_from: letters
+    target_record: А
+  - host:
+      kind: video
+      ref: V-122
+    kind: listening
+    option_records:
+    - О
+    - А
+    - У
+    - І
+    options_from: letters
+    target_record: О
+  - host:
+      kind: video
+      ref: V-123
+    kind: listening
+    option_records:
+    - У
+    - О
+    - Е
+    - І
+    options_from: letters
+    target_record: У
+  - host:
+      kind: video
+      ref: V-124
+    kind: listening
+    option_records:
+    - Е
+    - А
+    - І
+    - У
+    options_from: letters
+    target_record: Е
+  - host:
+      kind: video
+      ref: V-125
+    kind: listening
+    option_records:
+    - І
+    - Е
+    - А
+    - О
+    options_from: letters
+    target_record: І
+  - host:
+      kind: video
+      ref: V-126
+    kind: listening
+    option_records:
+    - М
+    - Н
+    - Л
+    - Р
+    options_from: letters
+    target_record: М
+  - host:
+      kind: video
+      ref: V-127
+    kind: listening
+    option_records:
+    - Н
+    - М
+    - Т
+    - К
+    options_from: letters
+    target_record: Н
+  - host:
+      kind: video
+      ref: V-128
+    kind: listening
+    option_records:
+    - Т
+    - К
+    - С
+    - Н
+    options_from: letters
+    target_record: Т
+  - host:
+      kind: video
+      ref: V-129
+    kind: listening
+    option_records:
+    - К
+    - Т
+    - Р
+    - С
+    options_from: letters
+    target_record: К
+  - host:
+      kind: video
+      ref: V-160
+    kind: listening
+    option_records:
+    - Л
+    - М
+    - Н
+    - Р
+    options_from: letters
+    target_record: Л
+  - host:
+      kind: video
+      ref: V-131
+    kind: listening
+    option_records:
+    - С
+    - Т
+    - К
+    - Л
+    options_from: letters
+    target_record: С
+  - host:
+      kind: video
+      ref: V-132
+    kind: listening
+    option_records:
+    - Р
+    - Л
+    - М
+    - С
+    options_from: letters
+    target_record: Р
+  placement: inline
+  type: quiz
+- focus: Count syllables in taught twelve-letter words (one syllable per vowel).
+  id: a5
+  placement: inline
+  targets:
+  - W-203
+  - W-328
+  - W-081
+  - W-101
+  - W-001
+  - W-323
+  - W-206
+  - W-325
+  type: count-syllables
+- focus: Recognise recorded worked blending words and the question word in a casual check-in.
+  id: a6
+  item_kinds:
+  - host:
+      kind: video
+      ref: V-133
+    kind: listening
+    option_records:
+    - W-081
+    - W-101
+    - W-206
+    options_from: glosses
+    target_record: W-081
+  - host:
+      kind: video
+      ref: V-134
+    kind: listening
+    option_records:
+    - W-101
+    - W-081
+    - W-206
+    options_from: glosses
+    target_record: W-101
+  - host:
+      kind: video
+      ref: V-135
+    kind: listening
+    option_records:
+    - W-206
+    - W-081
+    - W-101
+    options_from: glosses
+    target_record: W-206
+  - host:
+      kind: video
+      ref: V-107
+    kind: listening
+    option_records:
+    - W-279
+    - W-074
+    - W-290
+    options_from: glosses
+    target_record: W-279
+  placement: workbook
+  targets:
+  - W-081
+  - W-101
+  - W-206
+  - W-279
+  type: quiz
+- focus: Read taught twelve-letter words unaided and match each English meaning to the right word.
+  id: a7
+  item_kinds:
+  - kind: vocabulary
+    option_records:
+    - W-203
+    - W-328
+    - W-323
+    options_from: words
+    target_record: W-203
+  - kind: vocabulary
+    option_records:
+    - W-328
+    - W-203
+    - W-325
+    options_from: words
+    target_record: W-328
+  - kind: vocabulary
+    option_records:
+    - W-323
+    - W-325
+    - W-206
+    options_from: words
+    target_record: W-323
+  - kind: vocabulary
+    option_records:
+    - W-325
+    - W-081
+    - W-101
+    options_from: words
+    target_record: W-325
+  placement: workbook
+  targets:
+  - W-203
+  - W-328
+  - W-323
+  - W-325
+  type: quiz
+- focus: Assemble taught twelve-letter words from scrambled letters.
+  id: a8
+  placement: workbook
+  targets:
+  - W-203
+  - W-328
+  - W-081
+  - W-101
+  - W-001
+  - W-323
+  type: anagram
+- focus: Match taught twelve-letter words to their English meanings.
+  id: a9
+  placement: workbook
+  targets:
+  - W-081
+  - W-101
+  - W-206
+  - W-323
+  - W-325
+  - W-203
+  - W-328
+  type: match-up
+consolidation:
+- a6
+- a7
+- a8
+- a9
+dialogue_step: s1
+steps:
+- evidence:
+  - S-101
+  - S-102
+  - T-106
+  - T-109
+  - T-116
+  - T-117
+  - T-118
+  - X-101
+  - V-103
+  - V-104
+  - V-109
+  - V-110
+  - V-114
+  - V-115
+  - V-117
+  - V-118
+  - V-119
+  id: s1
+  introduces:
+    grammar: []
+    letters: []
+    vocabulary:
+    - W-001
+    - W-270
+    - W-279
+    - W-322
+    - W-236
+  kind: teach
+  practice:
+  - a1
+  uses:
+    grammar: []
+    vocabulary: []
+- evidence:
+  - T-106
+  - T-109
+  - T-116
+  - X-101
+  - V-101
+  - V-102
+  - V-105
+  - V-107
+  - V-108
+  - V-111
+  - V-112
+  - V-113
+  - V-116
+  id: s2
+  introduces:
+    grammar: []
+    letters: []
+    vocabulary:
+    - W-074
+  kind: teach
+  practice:
+  - a2
+  - a3
+  uses:
+    grammar: []
+    vocabulary:
+    - W-001
+    - W-270
+    - W-279
+    - W-322
+    - W-236
+- evidence:
+  - S-103
+  - T-101
+  - T-102
+  - T-114
+  - V-102
+  - V-121
+  - V-122
+  - V-123
+  - V-124
+  - V-125
+  - V-126
+  - V-127
+  - V-128
+  - V-129
+  - V-130
+  - V-131
+  - V-132
+  - V-141
+  - V-142
+  - V-143
+  - V-144
+  - V-145
+  - V-146
+  - V-147
+  - V-148
+  - V-149
+  - V-150
+  - V-151
+  - V-152
+  - V-153
+  - V-154
+  - V-155
+  - V-156
+  - V-157
+  - V-158
+  - V-159
+  - V-160
+  id: s3
+  introduces:
+    grammar: []
+    letters: []
+    vocabulary: []
+  kind: teach
+  practice: []
+  uses:
+    grammar: []
+    vocabulary: []
+- evidence:
+  - T-102
+  - T-107
+  - T-110
+  - T-114
+  - T-115
+  - V-133
+  - V-134
+  - V-135
+  id: s4
+  introduces:
+    grammar:
+    - G-a1-032
+    letters:
+    - А
+    - О
+    - У
+    - Е
+    - І
+    - М
+    - Н
+    - Т
+    - К
+    - Л
+    - С
+    - Р
+    vocabulary: []
+  kind: teach
+  practice:
+  - a4
+  - a5
+  uses:
+    grammar: []
+    vocabulary:
+    - W-001
+- evidence:
+  - T-101
+  - T-102
+  - T-106
+  - T-110
+  - T-111
+  - T-112
+  - T-113
+  - T-114
+  - T-115
+  id: s5
+  kind: recap
+  task:
+    action: respond
+    context_en: You are meeting two new friends for the first time in a casual setting. You also have a short set of new Ukrainian
+      syllables and words built from the twelve letters you just learned.
+    id: t1
+    instruction_en: 'First, have two short chats with your partner: in the first chat, say hello and ask how they are; in
+      the second, answer how you are, ask back, share your name, and find out theirs. Then read aloud the short syllables
+      and words below on your own before checking how they sound.'
+    learner_reads:
+    - ref: T-110
+      words:
+      - ну
+      - ні
+      - на
+      - нан
+      - нун
+    - ref: T-111
+      words:
+      - ніс
+      - ла
+    - ref: T-112
+      words:
+      - море
+    - ref: T-113
+      words:
+      - місто
+    response_mode: spoken
+    success_criteria_en:
+    - You greeted your partner, asked how they were, answered, asked back, and exchanged names without looking back at the
+      phrases.
+    - You caught your partner's name when they said it.
+    - You sounded out the syllables and words below on your own, then checked how they sound and tried any tricky ones again.
+  uses:
+    grammar:
+    - G-a1-032
+    vocabulary:
+    - W-074
+    - W-001
+    - W-270
+    - W-279
+    - W-322
+    - W-236

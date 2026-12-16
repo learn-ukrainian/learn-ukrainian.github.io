@@ -1,0 +1,9 @@
+closure_schema: 1
+lessons:
+- current_manifest_sha256: 2aedd9fcbc1395cf1f8e80c118c07c0c6ef0d324ba277239e0de2e23144343fc
+  kind: lesson
+  lesson_sha256: e83eb387ea6433a4e527fffa04e4fbc9e7d19a54bd95143cb924851412edb76c
+  n: 1
+level: a1
+slug: sounds-letters-and-hello
+stale: []

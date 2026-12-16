@@ -1,0 +1,129 @@
+checks:
+- check: 1
+  details:
+    a1_trial:
+      approval_ref: learn-ukrainian/learn-ukrainian.github.io#13905 (comment 7750386518)
+      changes:
+        planned_word_tiers: true
+        print_with_support: true
+        reviewer_judges_structure: true
+        writer_step_freedom: true
+      expires_at: a1-lesson-8-review
+      path: scripts/build/fresh/a1_trial.yaml
+      role: opener
+      sha256: f0db2271c91defe4008509a69ff21cf1f412b8fe56599466254f9427aac239db
+  status: passed
+- check: 2
+  status: passed
+- check: 3
+  status: passed
+- check: 4
+  details:
+    draft_report:
+      lessons:
+      - explanation_coverage:
+          explained: 48
+          total: 48
+        n: 1
+        planned_workbook: 4
+        rendered_and_playable: not_available_at_this_stage
+        response_opportunities:
+          by_type:
+            anagram: 6
+            count-syllables: 8
+            match-up: 7
+            phrase-table: 0
+            quiz: 27
+          total: 48
+      module:
+        explanation_coverage:
+          explained: 48
+          total: 48
+        inline_activities: 5
+        inline_response_opportunities_total: 27
+        planned_workbook_total: 4
+        rendered_and_playable_total: not_available_at_this_stage
+        response_opportunities_by_type:
+          anagram: 6
+          count-syllables: 8
+          match-up: 7
+          phrase-table: 0
+          quiz: 27
+        response_opportunities_total: 48
+        workbook_activities: 4
+        workbook_response_opportunities_total: 21
+      module_slug: sounds-letters-and-hello
+      rendered: not_available_at_this_stage
+      stage: draft
+  status: passed
+- check: 5
+  status: passed
+- check: 6
+  details:
+    not_checked:
+    - lesson_structural_minimums_not_calibrated
+    ukrainian_share: 0.167208
+    ukrainian_tokens: 515
+    urok_tokens: 3080
+  status: passed
+- check: 7
+  details:
+    open_questions: 14
+    requirement_receipts: []
+    tokens: 3829
+  status: passed
+- check: 8
+  details:
+    answered: 14
+    questions: 14
+  status: passed
+- check: 9
+  status: passed
+- check: 10
+  reason: grammar_checker_undecided
+  status: not_checked
+- check: 11
+  details:
+    verify_shippable:
+      corpus_hammer_required: true
+      level: a1
+      render_fully_validated: true
+      shippable: true
+      slug: sounds-letters-and-hello
+      steps:
+      - detail: all 1 planned lesson files present
+        missing_count: 0
+        missing_lesson_ids: []
+        passed: true
+        planned_count: 1
+        reason: planned_lessons_present
+        required_count: 1
+        required_lesson_ids:
+        - 1
+        step: fresh_lessons
+      - detail: 'lesson 1: all four tabs present'
+        lesson_id: 1
+        missing_tabs: []
+        passed: true
+        reason: lesson_tabs_present
+        step: fresh_tabs.1
+      - detail: page compiled with Astro MDX; all 11 JSON.parse(`…`) island prop(s) evaluate
+        layer: null
+        passed: true
+        step: mdx_compile.1
+      - detail: page compiled with Astro MDX; all 0 JSON.parse(`…`) island prop(s) evaluate
+        layer: null
+        passed: true
+        step: mdx_compile.index
+      - detail: compiled and evaluated 2/2 fresh MDX pages
+        passed: true
+        step: mdx_render
+      - detail: astro build green
+        layer: null
+        passed: true
+        step: astro_build
+  status: passed
+level: a1
+n: 1
+passed: true
+slug: sounds-letters-and-hello

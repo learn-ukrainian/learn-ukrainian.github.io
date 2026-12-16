@@ -1,0 +1,46 @@
+blocked_by: []
+diff: null
+digest_generator_version: '4'
+inputs:
+  activity_data: []
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: 0b2f9b30c6612588bc7de8768d4eed768072f686993a985afbe5505785486358
+  gate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-1.gates.yaml
+    sha256: fe4cb7aa0673fae6c1c22a8d71580928e50a043b330e310dafecdc6543112be0
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-1.learner-state.yaml
+    sha256: cfbd193fdd7e649482a19b76f5d153360223dad579f55d1584d96ce4b2fedb00
+  lesson:
+    path: site/src/content/docs/a1/sounds-letters-and-hello/1.mdx
+    sha256: e83eb387ea6433a4e527fffa04e4fbc9e7d19a54bd95143cb924851412edb76c
+  provenance:
+    path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-1.provenance.yaml
+    sha256: 651845612888d594e7e1beb85b7df2ab9396bf89aacf616a88f54f60ae8561ad
+  slice:
+    path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-1.inputs.68bc0880afd516ec5040c831499e13c13dfae563ae0b18ecfa5a54d9ec26072c.yaml
+    sha256: 68bc0880afd516ec5040c831499e13c13dfae563ae0b18ecfa5a54d9ec26072c
+  style_card:
+    path: docs/style-cards/a1.md
+    sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+kind: lesson
+learner_state:
+  sha256: 503260f9bd8e5bcb6d139b5aa5aad54d3bde115a5ba791c732a0687d74993db7
+  source: planned_state
+lesson: 1
+lesson_kind: lesson
+lesson_lock_entry:
+  entry_sha256: d888d51145ec21016da1c70a1d760f462efa4c9d9dd9e853297f94ec3795a613
+  lesson: 1
+  path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lessons.lock.yaml
+level: a1
+manifest_schema: 2
+module_digest:
+  path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/digest-upto-1.yaml
+  sha256: d4beb6731e80fd8b042a6c681d54e9a525420bbb70f62b573bd21ce19e190f74
+previous_attempt: null
+recap: false
+review_eligible: true
+slug: sounds-letters-and-hello
+upstream_lessons: []
