@@ -1,0 +1,65 @@
+---
+import CourseLayout from '../../layouts/CourseLayout.astro';
+import { ClipPreviewList, type PreviewClipRecord } from '../../components/ClipPlayer';
+import rawClips from '../../data/a1-clips-preview.json';
+
+const clips = rawClips as PreviewClipRecord[];
+const lessons = Array.from(new Set(clips.map((item) => item.lesson))).sort((a, b) => a - b);
+const lessonRange =
+  lessons.length > 0 ? `${lessons[0]}–${lessons[lessons.length - 1]}` : '';
+---
+
+<CourseLayout
+  title="A1 podcast clips preview"
+  description="Unlisted listening preview of A1 podcast clip boundaries"
+  currentPath="/preview/a1-clips/"
+  showHero={false}
+>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+
+  <div class="a1-clips-preview">
+    <aside role="note" class="a1-clips-banner" data-preview-banner>
+      Unlisted preview · not indexed · sound has not been human-checked yet
+    </aside>
+
+    <h1>A1 podcast clips preview</h1>
+    <p class="a1-clips-summary">
+      {clips.length} clips across lessons {lessonRange}. Press play beside any line to listen to
+      that stretch and compare the audio with the printed text. Nothing loads until you press play.
+    </p>
+
+    <ClipPreviewList client:load clips={clips} isUkrainian={false} />
+  </div>
+</CourseLayout>
+
+<style>
+  .a1-clips-preview {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0.5rem 0 2.5rem;
+  }
+
+  .a1-clips-banner {
+    display: inline-block;
+    margin: 0 0 1rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--lu-border);
+    background: var(--lu-surface-muted);
+    color: var(--lu-text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .a1-clips-preview h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    line-height: 1.2;
+  }
+
+  .a1-clips-summary {
+    margin: 0 0 1.5rem;
+    color: var(--lu-text-muted);
+    line-height: 1.55;
+  }
+</style>

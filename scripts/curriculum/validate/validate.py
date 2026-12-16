@@ -1283,11 +1283,18 @@ def _input_files(context: dict) -> set[Path]:
             files.update((path, Path(f"{path}.lock")))
     if arc_path.is_file():
         try:
-            source_rel = (yaml.safe_load(arc_path.read_text(encoding="utf-8")) or {}).get("source", {}).get("path")
+            arc_source = (yaml.safe_load(arc_path.read_text(encoding="utf-8")) or {}).get("source", {})
         except (OSError, yaml.YAMLError, AttributeError):
-            source_rel = None
-        if isinstance(source_rel, str):
-            files.add(tree_root / source_rel)
+            arc_source = {}
+        if isinstance(arc_source, dict):
+            source_rel = arc_source.get("path")
+            if isinstance(source_rel, str):
+                files.add(tree_root / source_rel)
+            details = arc_source.get("section_details")
+            if isinstance(details, list):
+                for detail in details:
+                    if isinstance(detail, dict) and isinstance(detail.get("path"), str):
+                        files.add(tree_root / detail["path"])
     return files - {None}
 
 

@@ -1,10 +1,11 @@
-"""Tests for the A1 arc generator, generated YAML, and loader (issue #8411).
+"""Tests for the A1 arc generator, generated YAML, and loader (issues #8411, #13975).
 
-The arc document docs/epics/fresh-build-a1-arc.md is the reviewed source of
-truth; curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml must stay byte-identical
-to a fresh run of scripts/curriculum/arc/generate_arc.py. Mutation tests run
-the generator against temporary copies of the document — the real document
-and the committed YAML are never touched.
+Active A1 order: plans/a1-plan-v4.md (Plan 4.1, 65 lessons) is the source of truth;
+curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml must stay byte-identical to a fresh
+run of scripts/curriculum/arc/generate_arc.py --level a1.
+Published A1 landing order: docs/epics/fresh-build-a1-arc.md (55 positions) stays
+archived and is read via loader.load_published_arc("a1") without a second _arc.yaml.
+Mutation tests run against temporary copies — committed files are never touched.
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ from scripts.curriculum.arc import generate_arc, loader
 pytestmark = [pytest.mark.reads_content]
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+PLAN_V4_DOC = REPO_ROOT / "plans/a1-plan-v4.md"
 ARC_DOC = REPO_ROOT / "docs/epics/fresh-build-a1-arc.md"
 ARC_YAML = REPO_ROOT / "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml"
 
@@ -74,8 +76,149 @@ def test_standard_line_refs_parsing() -> None:
 
 
 def test_mutation_one_slug_breaks_check(tmp_path: Path) -> None:
+    """Defect class: silent drift when an archived legacy arc doc mutates."""
     mutated = _mutated_doc(tmp_path, "`euphony`", "`euphony-x`")
     assert generate_arc.main(["--level", "a1", "--check", "--doc", str(mutated)]) == 1
+
+
+def test_plan_v4_65_lessons_match_plan_tables_and_moving_lesson_fails_defect_class(tmp_path: Path) -> None:
+    """Defect class: A1 _arc.yaml drifting from plans/a1-plan-v4.md lesson order, goals, or letters (AC-01)."""
+    plan_text = PLAN_V4_DOC.read_text(encoding="utf-8")
+    positions = loader.load_arc("a1")
+    assert len(positions) == 65
+    assert [p.position for p in positions] == list(range(1, 66))
+    assert len({p.slug for p in positions}) == 65
+    assert positions[0].slug == "sounds-letters-and-hello"
+    assert positions[0].title_uk == "Перші літери, перші слова"
+    assert positions[0].letters == ["А", "О", "У", "Е", "І", "М", "Н", "Т", "К", "Л", "С", "Р"]
+    assert positions[11].slug == "my-family"
+    assert positions[11].title_uk == "Моя сім'я"
+    assert positions[64].slug == "a1-finale"
+
+    # Compare directly against the 65 table rows under ## Sections and lessons in plans/a1-plan-v4.md.
+    table_rows: list[tuple[int, str, str]] = []
+    in_sections = False
+    for line in plan_text.splitlines():
+        if line.strip() == "## Sections and lessons":
+            in_sections = True
+            continue
+        if in_sections and line.startswith("## "):
+            break
+        if in_sections and re.match(r"^\|\s*\d+\s*\|", line):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            table_rows.append((int(cells[0]), cells[1], cells[2]))
+    assert len(table_rows) == 65
+    assert [(p.position, p.title_uk, p.job) for p in positions] == table_rows
+
+    # All 33 Ukrainian letters appear exactly once across Section 1 (lessons 1–8).
+    s1_letters = [ch for p in positions[:8] for ch in (p.letters or [])]
+    assert len(s1_letters) == len(set(s1_letters)) == 33
+    assert set(s1_letters) == set("АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩьЮЯ")
+
+    # Mutating one lesson's position (swapping lessons 12 and 13) fails --check.
+    l12 = "| 12 | Моя сім'я | name your family; мій, моя, мої | 6 | 24 |"
+    l13 = "| 13 | У мене є… | say what you have, ask what someone has (things, brothers and sisters), and answer yes or no | 6 | 13 |"
+    assert l12 in plan_text and l13 in plan_text
+    swapped = plan_text.replace(
+        f"{l12}\n{l13}",
+        f"{l13.replace('| 13 |', '| 12 |', 1)}\n{l12.replace('| 12 |', '| 13 |', 1)}",
+        1,
+    )
+    mutated = tmp_path / "a1-plan-v4.md"
+    mutated.write_text(swapped, encoding="utf-8")
+    assert generate_arc.main(["--level", "a1", "--check", "--doc", str(mutated)]) == 1
+
+
+def test_plan_v4_histories_cite_real_lines_and_respect_tiers_defect_class(tmp_path: Path) -> None:
+    """Defect class: missing plan line citations, tier demotion, or stale section-2 detail (AC-02)."""
+    s2_real = REPO_ROOT / "plans/a1-plan-v4-section-2.md"
+    source_line_counts = {"plans/a1-plan-v4.md": len(PLAN_V4_DOC.read_text(encoding="utf-8").splitlines())}
+    if s2_real.is_file():
+        source_line_counts["plans/a1-plan-v4-section-2.md"] = len(s2_real.read_text(encoding="utf-8").splitlines())
+    positions = loader.load_arc("a1")
+    for pos in positions[:13]:
+        assert pos.history is not None and pos.history.words, f"lesson {pos.position} missing history"
+        expected_source = (
+            "plans/a1-plan-v4-section-2.md" if (pos.position >= 9 and s2_real.is_file()) else "plans/a1-plan-v4.md"
+        )
+        for entry in pos.history.words:
+            assert entry.tier in {"use_alone", "use_with_model", "recognise"}
+            assert entry.source == expected_source
+            assert 1 <= entry.line <= source_line_counts[entry.source]
+
+    # Before lesson 1: empty history; before lesson 12 and 14: all 33 letters and non-demoted tiers.
+    h1 = loader.cumulative_arc_history(positions, 1)
+    assert h1.letters == {} and h1.words == {}
+    h12 = loader.cumulative_arc_history(positions, 12)
+    h14 = loader.cumulative_arc_history(positions, 14)
+    assert len(h12.letters) == 33 and len(h14.letters) == 33
+    assert "привіт" in {w.form for w in h12.use_alone}
+    assert "кіт" in {w.form for w in h12.recognise}  # C4: never raised
+    assert "кава" in {w.form for w in h12.use_with_model}  # C4: stays modelled
+    assert "це" in {w.form for w in h12.use_alone}  # C4: use_alone from L11
+    assert "мій" in {w.form for w in h14.use_with_model}  # C5: L12 possessives modelled
+    assert "будь" in {w.form for w in h14.use_with_model}  # C6: never demoted
+
+    # Companion section-2 detail file upgrades L9–13 out of provisional mode and fails closed when stale,
+    # including when callers pass an explicit doc_path (F1).
+    plans_dir = tmp_path / "plans"
+    plans_dir.mkdir()
+    doc_copy = plans_dir / "a1-plan-v4.md"
+    doc_copy.write_bytes(PLAN_V4_DOC.read_bytes())
+    s2 = plans_dir / "a1-plan-v4-section-2.md"
+    s2.write_text(
+        "\n".join(
+            [
+                "### Lesson 9. Хто я?",
+                "- **Words to use:** ти, ви, взаємно, непогано.",
+                "- **Words to recognise:** він, вона.",
+                "### Lesson 10. Мова і національність",
+                "- **Words to use:** українець, говорю, українською.",
+                "- **Words to recognise:** мова.",
+                "### Lesson 11. Хто це? Що це?",
+                "- **Words to use:** хто, що, це, стіл.",
+                "- **Words to recognise:** халва.",
+                "### Lesson 12. Моя сім'я",
+                "- **Words to use:** сім'я, мама, мій.",
+                "- **Words to recognise:** родина.",
+                "### Lesson 13. У мене є…",
+                "- **Words to use:** у, мене, є, немає.",
+                "- **Words to recognise:** будь ласка, жаль.",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    rendered = generate_arc.render_arc_yaml(
+        doc_copy.read_bytes(),
+        "plans/a1-plan-v4.md",
+        "a1",
+        section2_bytes=s2.read_bytes(),
+        section2_rel_path="plans/a1-plan-v4-section-2.md",
+    )
+    arc_copy = tmp_path / "_arc.yaml"
+    arc_copy.write_text(rendered, encoding="utf-8")
+    parsed = yaml.safe_load(rendered)
+    assert parsed["source"]["section_details"][0]["path"] == "plans/a1-plan-v4-section-2.md"
+    assert parsed["positions"][8]["history"].get("provisional") is not True
+    # Fresh companion loads cleanly with explicit doc_path; mutating it must raise ArcStaleError.
+    loaded_positions = loader.load_arc("a1", arc_path=arc_copy, doc_path=doc_copy)
+    h14_s2 = loader.cumulative_arc_history(loaded_positions, 14)
+    assert h14_s2.words["будь"].tier == "use_with_model"
+    assert h14_s2.words["немає"].tier == "use_alone"
+    assert h14_s2.words["мій"].tier == "use_with_model"  # C5 ruling
+    s2.write_text(s2.read_text(encoding="utf-8") + "\n<!-- drift -->\n", encoding="utf-8")
+    with pytest.raises(loader.ArcStaleError, match="section detail"):
+        loader.load_arc("a1", arc_path=arc_copy, doc_path=doc_copy)
+
+
+def test_published_a1_reader_preserves_55_archived_positions_defect_class() -> None:
+    """Defect class: published /a1/ site reader accidentally reading 65-lesson Plan 4.1 order (AC-03)."""
+    published = loader.load_published_arc("a1")
+    assert len(published) == 55
+    assert published[0].slug == "introduction-to-ukrainian"
+    assert published[0].band_key == "a1-orientation"
+    assert sum(p.est_lessons for p in published) == 162
 
 
 def test_mutation_one_lesson_count_fails_stated_total_check(tmp_path: Path) -> None:
@@ -152,14 +295,14 @@ def test_non_range_position_row_range_fails(tmp_path: Path) -> None:
 
 def test_loader_roundtrip() -> None:
     positions = loader.load_arc("a1")
-    assert len(positions) == 55
+    assert len(positions) == 65
     first = positions[0]
-    assert first.slug == "introduction-to-ukrainian"
-    assert first.letters == []
-    assert positions[27].slug == "euphony"
-    assert positions[27].skills == []
-    assert positions[27].letters is None
-    assert positions[44].standard_line_refs == [(294, 311), (358, 360), (489, 493)]
+    assert first.slug == "sounds-letters-and-hello"
+    assert first.letters == ["А", "О", "У", "Е", "І", "М", "Н", "Т", "К", "Л", "С", "Р"]
+    assert first.band_key is None
+    assert positions[11].slug == "my-family"
+    assert positions[11].letters is None
+    assert positions[64].slug == "a1-finale"
 
 
 def test_generated_a1_orientation_loads_all_55_positions(tmp_path: Path) -> None:
@@ -205,7 +348,7 @@ def test_loader_raises_on_schema_invalid_yaml(tmp_path: Path) -> None:
 
 def test_loader_raises_on_inverted_line_ref_range(tmp_path: Path) -> None:
     """The schema cannot express start <= end with prefixItems; the loader checks it."""
-    data = yaml.safe_load(ARC_YAML.read_text(encoding="utf-8"))
+    data = yaml.safe_load(generate_arc.generate_yaml(ARC_DOC))
     refs = data["positions"][4]["standard_line_refs"]
     assert refs == [[571, 572], [343, 344], [362, 365]]
     refs[0] = [572, 571]

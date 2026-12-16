@@ -34,12 +34,13 @@ from pathlib import Path
 
 import yaml
 
-from ..arc.loader import ArcPosition, ArcStaleError, load_arc
+from ..arc.loader import ArcPosition, ArcStaleError, cumulative_arc_history, load_arc
 from . import codes
 from .loader import PlanError, active_plan_paths, evidence_root
 from .report import Outcome, Report
 
 _INTRO_KINDS = ("letters", "grammar", "vocabulary")
+_APOSTROPHE_TRANS = str.maketrans({"\u2019": "'", "\u02bc": "'", "\u2018": "'"})
 
 
 @dataclass
@@ -115,6 +116,58 @@ def collect_introductions(plan: dict) -> dict[str, set[str]]:
     return introduced
 
 
+def _arc_prior_history_introductions(
+    plan_path: Path,
+    level: str,
+    position: int,
+    missing_positions: list[int],
+) -> tuple[set[int], dict[str, set[str]]]:
+    """Read prior letters and use_alone word IDs from ``_arc.yaml`` history for missing positions."""
+    introduced: dict[str, set[str]] = {kind: set() for kind in _INTRO_KINDS}
+    arc_path = plan_path.parent / "_arc.yaml"
+    if not missing_positions or not arc_path.is_file():
+        return set(), introduced
+    try:
+        source_rel = (yaml.safe_load(arc_path.read_text(encoding="utf-8")) or {}).get("source", {}).get("path")
+    except (OSError, yaml.YAMLError, AttributeError):
+        source_rel = None
+    repo_root = evidence_root(plan_path).parent.parent
+    doc_path = repo_root / source_rel if isinstance(source_rel, str) else None
+    try:
+        arc = load_arc(level, arc_path=arc_path, doc_path=doc_path)
+    except (OSError, ValueError, ArcStaleError):
+        return set(), introduced
+
+    hist = cumulative_arc_history([entry for entry in arc if entry.position in missing_positions], position)
+    if not hist.covered_positions:
+        return set(), introduced
+
+    introduced["letters"].update(hist.letters.keys())
+    words_file = evidence_root(plan_path) / level / "_words.yaml"
+    if words_file.is_file():
+        try:
+            words_doc = yaml.safe_load(words_file.read_text(encoding="utf-8")) or {}
+        except (OSError, yaml.YAMLError):
+            words_doc = {}
+        lemma_map: dict[str, str] = {}
+        form_map: dict[str, str] = {}
+        for rec in words_doc.get("words") or []:
+            if not isinstance(rec, dict) or not isinstance(rec.get("id"), str):
+                continue
+            wid = rec["id"]
+            if isinstance(rec.get("lemma"), str):
+                lemma_map.setdefault(rec["lemma"].strip().translate(_APOSTROPHE_TRANS).casefold(), wid)
+            for form_rec in rec.get("forms") or []:
+                if isinstance(form_rec, dict) and isinstance(form_rec.get("form"), str):
+                    form_map.setdefault(form_rec["form"].strip().translate(_APOSTROPHE_TRANS).casefold(), wid)
+        form_index = {**form_map, **lemma_map}
+        for item in hist.use_alone:
+            wid = form_index.get(item.form.translate(_APOSTROPHE_TRANS).casefold())
+            if wid is not None:
+                introduced["vocabulary"].add(wid)
+    return set(hist.covered_positions), introduced
+
+
 def check_rule4(
     report: Report,
     plan: dict,
@@ -129,11 +182,14 @@ def check_rule4(
     report.failures.extend(level_plans.failures)
 
     position = plan["arc_ref"]["position"]
+    level = plan["arc_ref"]["level"]
     present_prior = sorted(p for p in level_plans.by_position if p < position)
     missing = [p for p in range(1, position) if p not in level_plans.by_position]
+    covered_by_arc, arc_introduced = _arc_prior_history_introductions(plan_path, level, position, missing)
+    still_missing = [p for p in missing if p not in covered_by_arc]
     waived = False
-    if missing:
-        message = f"missing positions: {', '.join(map(str, missing))}"
+    if still_missing:
+        message = f"missing positions: {', '.join(map(str, still_missing))}"
         if allow_missing_prior:
             report.waivers.append(Outcome(codes.WAIVER_PRIOR_PLANS_MISSING, message))
             waived = True
@@ -146,7 +202,7 @@ def check_rule4(
                 )
             )
 
-    prior_introduced: dict[str, set[str]] = {kind: set() for kind in _INTRO_KINDS}
+    prior_introduced: dict[str, set[str]] = {kind: set(arc_introduced[kind]) for kind in _INTRO_KINDS}
     for prior_position in present_prior:
         _slug, prior_plan, _path = level_plans.by_position[prior_position]
         for kind, ids in collect_introductions(prior_plan).items():

@@ -6,7 +6,7 @@ import pytest
 import yaml
 
 from scripts.build.lesson_assembler import assemble_lessons
-from scripts.curriculum.arc.loader import load_arc
+from scripts.curriculum.arc.loader import load_published_arc
 from tests.build.upgrade_fixtures import UPGRADED, extract_upgrade_fixtures, fixture_text
 
 pytestmark = pytest.mark.reads_content
@@ -99,7 +99,7 @@ def test_gold_activity_payloads_and_render(gold, tmp_path):
 
 
 def _approved_a1_route_membership():
-    active = {position.slug for position in load_arc("a1")}
+    active = {position.slug for position in load_published_arc("a1")}
     inventory = yaml.safe_load(Path("curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml").read_text())
     retired = {entry["slug"] for entry in inventory["routes"]}
     assert retired == {"special-signs", "stress-and-melody"}
