@@ -147,6 +147,9 @@ FORM_CHOICE_OR_GAP = re.compile(
     re.IGNORECASE,
 )
 NUMBERED_SLASH_CHOICE = re.compile(r"(?m)^\s*\d+[.)]\s+[^\n]*[А-ЯІЇЄҐа-яіїєґ']+\s*/\s*[А-ЯІЇЄҐа-яіїєґ']+")
+NUMBERED_SLASH_CHOICE_SINGLE = re.compile(
+    r"(?m)^[ \t]*\d+[.)][ \t]+[^\n]*\b[А-ЯІЇЄҐа-яіїєґ']{2,}[ \t]+/[ \t]+[А-ЯІЇЄҐа-яіїєґ']{2,}\b"
+)
 
 # Substitution in brackets (e.g. «замінюючи пояснення в дужках», «розкрийте дужки»).
 # Arithmetic parentheses («використовуючи знаки арифметичних дій ... і дужки») are excluded.
@@ -187,7 +190,11 @@ def defective_page_marks(text: str) -> list[str]:
         kinds.add("error_correction")
     if PUNCTUATION_RESTORATION.search(flat):
         kinds.add("punctuation_or_boundary_restoration")
-    if FORM_CHOICE_OR_GAP.search(flat) or len(NUMBERED_SLASH_CHOICE.findall(norm)) >= 2:
+    if (
+        FORM_CHOICE_OR_GAP.search(flat)
+        or NUMBERED_SLASH_CHOICE_SINGLE.search(norm)
+        or len(NUMBERED_SLASH_CHOICE.findall(norm)) >= 2
+    ):
         kinds.add("form_choice_or_gap_drill")
     if BRACKET_SUBSTITUTION.search(flat):
         kinds.add("bracket_substitution")
@@ -295,8 +302,13 @@ BARE_SECTION_HEADER = re.compile(
 )
 RULE_HEADER = re.compile(r"^\s*(?:правило|запам'ятайте?|зауважте)\b", re.IGNORECASE)
 ANSWER_KEY_HEADER = re.compile(
-    r"^\s*(?:відповіді|відповідь|ключі?|ключі?\s+до\s+(?:вправ|завдань)"
-    r"|відповіді\s+(?:до\s+(?:вправ|завдань)|на\s+(?:за)?питання)|answer\s+key|answers)[ \t.:—–-]*$",
+    r"^\s*(?:"
+    r"(?:відповіді|відповідь|ключі?)"
+    r"(?:[ \t]+(?:до[ \t]+(?:вправ[аи]?|завдан(?:ь|ня))|на[ \t]+(?:за)?питання))?"
+    r"(?:[ \t]*[:—–-]?[ \t]*(?:(?:вправ[аи]?|завдан(?:ь|ня)|урок(?:у|ів)?)[ \t]*)?\d+(?:[ \t]*[-–—,][ \t]*\d+)*)?"
+    r"|(?:answer[ \t]+key|answers)"
+    r"(?:[ \t]*[:—–-]?[ \t]*(?:(?:exercises?|tasks?|units?|lessons?)[ \t]*)?\d+(?:[ \t]*[-–—,][ \t]*\d+)*)?"
+    r")[ \t.:—–-]*$",
     re.IGNORECASE,
 )
 WORKED_ANSWER = re.compile(
@@ -972,10 +984,12 @@ def candidates(readers: Any, forms: set[str], limit: int = 40) -> list[dict[str,
                 )
                 is None
             ):
+                ref = passage_ref(row, [match.start(), match.end()])
                 out.append(
                     {
                         "text": match.group(0),
-                        "passage": passage_ref(row, [match.start(), match.end()]),
+                        "chunk_sha256": ref["chunk_sha256"],
+                        "passage": ref,
                         "attribution": attribution(row),
                     }
                 )

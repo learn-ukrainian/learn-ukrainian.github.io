@@ -621,6 +621,7 @@ def test_decide_keeps_approved_rows_recomputes_digests_and_isolates_failures(tmp
             {"card_id": "wc_000000000003", "word": "сік", "entry": 102, "pos": "noun", "kind": "word", "lesson": 1},
         ]
     }
+    chunk_sha = sources.text_sha256(chunk)
     def_sha = sources.text_sha256("Жінка стосовно її дітей.")
     picks_doc = {
         "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "pick-1"},
@@ -632,11 +633,16 @@ def test_decide_keeps_approved_rows_recomputes_digests_and_isolates_failures(tmp
                 "definition_sha256": def_sha,
                 "meaning_form_link_sha256": _fake_link(100, mama_art),
                 "examples": [
-                    {"text": sentence, "at": f"textbooks:123 [{start}:{end}]", "tier": "a1"},
-                    {"text": sentence, "at": f"textbooks:123 [{start}:{end}]", "tier": "a1"},
-                    {"text": "Неправильний текст.", "at": f"textbooks:123 [{start}:{end}]", "tier": "a1"},
-                    {"text": sentence, "at": "textbooks:123 [0:6]", "tier": "a1"},
-                    {"text": "Ранок.", "at": "textbooks:124 [0:6]", "tier": "a1"},
+                    {"text": sentence, "at": f"textbooks:123 [{start}:{end}]", "chunk_sha256": chunk_sha, "tier": "a1"},
+                    {"text": sentence, "at": f"textbooks:123 [{start}:{end}]", "chunk_sha256": chunk_sha, "tier": "a1"},
+                    {
+                        "text": "Неправильний текст.",
+                        "at": f"textbooks:123 [{start}:{end}]",
+                        "chunk_sha256": chunk_sha,
+                        "tier": "a1",
+                    },
+                    {"text": sentence, "at": "textbooks:123 [0:6]", "chunk_sha256": chunk_sha, "tier": "a1"},
+                    {"text": "Ранок.", "at": "textbooks:124 [0:6]", "chunk_sha256": chunk_sha, "tier": "a1"},
                 ],
                 "doubt": False,
             },
@@ -1168,7 +1174,13 @@ def test_decide_reads_dictionary_and_literary_tables_and_creates_multi_entry_car
                 "sense_id": "s1",
                 "definition_sha256": def_sha,
                 "meaning_form_link_sha256": _fake_link(170386, koli_art),
-                "examples": [{"text": quote, "at": f"sum20_articles:10 [{q_start}:{q_start + len(quote)}]"}],
+                "examples": [
+                    {
+                        "text": quote,
+                        "at": f"sum20_articles:10 [{q_start}:{q_start + len(quote)}]",
+                        "chunk_sha256": sources.text_sha256(article),
+                    }
+                ],
             },
             {
                 "entry": 170387,
@@ -1176,7 +1188,13 @@ def test_decide_reads_dictionary_and_literary_tables_and_creates_multi_entry_car
                 "sense_id": "s1",
                 "definition_sha256": def_sha,
                 "meaning_form_link_sha256": _fake_link(170387, koli_art),
-                "examples": [{"text": lit_sent, "at": f"literary_texts:20 [{l_start}:{len(lit_sent)}]"}],
+                "examples": [
+                    {
+                        "text": lit_sent,
+                        "at": f"literary_texts:20 [{l_start}:{len(lit_sent)}]",
+                        "chunk_sha256": sources.text_sha256(lit_sent),
+                    }
+                ],
             },
         ],
     }
@@ -2178,6 +2196,7 @@ def test_f4_reason_text_maps_every_emitted_admit_and_decision_code_to_ukrainian(
         "dictionary_verse_line_break",
         "example_in_excluded_scope:error_correction",
         "example_outside_corpus",
+        "literature_example_limit",
         "literature_example_requires_readable_first",
         "pupil_prompt",
         "sentence_fragment",
@@ -5134,6 +5153,50 @@ def test_decide_reads_default_decisions_dir_never_output_dir_and_excludes_out_fi
             "error:ValueError:word_compile_boom",
             True,
         ),
+        (
+            "example_chunk_sha256_missing_or_mismatch",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": 101,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "meaning_form_link_sha256": "__BAD_LINK__",
+                    "examples": [
+                        {"at": "__GOOD_AT__", "text": "Мама готує сніданок."},
+                        {"at": "__GOOD_AT__", "text": "Мама готує сніданок.", "chunk_sha256": "f" * 64},
+                    ],
+                }
+            ],
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "sense": "approve",
+                    "sense_id": "s1",
+                    "examples": [{"at": "__GOOD_AT__", "verdict": "approve"}],
+                }
+            ],
+            ("example_chunk_sha256_missing", "example_chunk_sha256_mismatch"),
+            False,
+        ),
+        (
+            "saved_binding_overrides_list_entry_in_both_passes",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": 101,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "meaning_form_link_sha256": "__BOUND_TATO_LINK__",
+                    "examples": [],
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "entry": 102, "sense": "approve", "sense_id": "s1"}],
+            "entry_mismatch",
+            True,
+        ),
     ],
 )
 def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
@@ -5169,6 +5232,7 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
     no_ulif = {"state": "unresolved:ulif_entry_missing", "candidates": []}
     good_link = _fake_link(100, mama_art, ulif=no_ulif)
     bad_link = _fake_link(101, tato_art, ulif=no_ulif)
+    bound_tato_link = _fake_link(102, tato_art, ulif=no_ulif)
     moya_link = _fake_link(200, moya_art)
     koli_link = _fake_link(170386, koli_art, ulif=no_ulif)
 
@@ -5227,6 +5291,7 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
     base_forms: dict[int, list[dict[str, Any]]] = {
         100: [{"id": 1, "entry_id": 100, "form": "мама", "lemma": "мама", "pos": "noun", "tags": "noun:anim:f:v_naz"}],
         101: [{"id": 2, "entry_id": 101, "form": "тато", "lemma": "тато", "pos": "noun", "tags": "noun:anim:m:v_naz"}],
+        102: [{"id": 5, "entry_id": 102, "form": "тато", "lemma": "тато", "pos": "noun", "tags": "noun:anim:m:v_naz"}],
         128973: [{"form": "замок", "lemma": "замок", "pos": "noun", "tags": "noun:inanim:m:v_naz"}],
         170386: [{"form": "коли", "lemma": "коли", "pos": "adv", "tags": "adv:pron:int:rel"}],
         170387: [{"form": "коли", "lemma": "коли", "pos": "conj", "tags": "conj:subord"}],
@@ -5321,11 +5386,19 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
     words_doc = {"schema": "a1-v9-words.v1", "rows": words_rows}
 
     case_decisions_dir: Path | None = None
-    if case_name in ("bound_entry_differs_from_pick_entry", "aux_chosen_by_compiled_entry_pos"):
+    if case_name in (
+        "bound_entry_differs_from_pick_entry",
+        "aux_chosen_by_compiled_entry_pos",
+        "saved_binding_overrides_list_entry_in_both_passes",
+    ):
         case_decisions_dir = tmp_path / f"{case_name}_decisions"
         case_decisions_dir.mkdir()
         bind_card = "wc_koli00000001" if case_name == "bound_entry_differs_from_pick_entry" else "wc_bad000000001"
-        bind_entry = 170386 if case_name == "bound_entry_differs_from_pick_entry" else 301
+        bind_entry = (
+            170386
+            if case_name == "bound_entry_differs_from_pick_entry"
+            else (102 if case_name == "saved_binding_overrides_list_entry_in_both_passes" else 301)
+        )
         (case_decisions_dir / "01-bind.json").write_text(
             json.dumps(
                 {
@@ -5354,15 +5427,24 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
         repl = {
             "__BAD_SHA__": bad_sha,
             "__BAD_LINK__": bad_link,
+            "__BOUND_TATO_LINK__": bound_tato_link,
             "__MOYA_LINK__": moya_link,
             "__KOLI_LINK__": koli_link,
+            "__GOOD_AT__": good_at,
         }
-        for row in out:
-            for key, val in list(row.items()):
-                if isinstance(val, str) and val in repl:
-                    row[key] = repl[val]
-        return out
 
+        def _walk(obj: Any) -> Any:
+            if isinstance(obj, str):
+                return repl.get(obj, obj)
+            if isinstance(obj, list):
+                return [_walk(x) for x in obj]
+            if isinstance(obj, dict):
+                return {k: _walk(v) for k, v in obj.items()}
+            return obj
+
+        return [_walk(row) for row in out]
+
+    good_chunk_sha = sources.text_sha256(chunk)
     good_pick = {
         "card_id": "wc_good00000009",
         "entry": 100,
@@ -5371,9 +5453,9 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
         "definition_sha256": good_sha,
         "meaning_form_link_sha256": good_link,
         "examples": [
-            {"at": good_at, "text": sentence},
+            {"at": good_at, "text": sentence, "chunk_sha256": good_chunk_sha},
             *(
-                [{"at": "textbooks:999 [0:5]", "text": "Мама."}]
+                [{"at": "textbooks:999 [0:5]", "text": "Мама.", "chunk_sha256": "0" * 64}]
                 if case_name == "aux_failure_and_compile_exception_isolated"
                 else []
             ),
@@ -5405,7 +5487,7 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
     out_path = tmp_path / f"{case_name}_out.json"
     picks_bytes = _raw_json({"rows": [*_subst(bad_picks), good_pick]})
     picks_path.write_bytes(picks_bytes)
-    review_path.write_bytes(_raw_json({"rows": [*bad_reviews, good_review]}))
+    review_path.write_bytes(_raw_json({"rows": [*_subst(bad_reviews), good_review]}))
 
     doc, skipped = decisions.decide(
         picks_path,
@@ -5440,6 +5522,99 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
         assert set(doc["cards"]) == {"wc_good00000009"}, case_name
     else:
         assert doc["cards"]["wc_bad000000001"]["examples"] == [], case_name
+    if case_name == "example_chunk_sha256_missing_or_mismatch":
+        assert doc["cards"]["wc_good00000009"]["examples"][0]["passage"]["chunk_sha256"] == good_chunk_sha
+
+        class _CandReaders:
+            def __init__(self) -> None:
+                self.sources = self
+
+            def execute(self, sql: str, params: tuple[Any, ...]) -> Any:
+                class _Cur:
+                    def fetchall(self_cur) -> list[tuple[Any, ...]]:
+                        return [(123,)]
+
+                    def fetchone(self_cur) -> tuple[Any, ...] | None:
+                        if params == (123,):
+                            return (123, "tb_123", "1-klas-test", "1", "Заг", "Автор", "Автор", chunk)
+                        return None
+
+                return _Cur()
+
+            def analyses(self, word: str) -> list[dict[str, str]]:
+                return [{"lemma": word, "tags": "noun:inanim:m:v_naz"}]
+
+            def puls_level(self, lemma: str) -> str:
+                return "A1"
+
+        found_cands = examples.candidates(_CandReaders(), {"мама"}, limit=5)
+        assert len(found_cands) == 1
+        assert found_cands[0]["chunk_sha256"] == good_chunk_sha
+        assert found_cands[0]["passage"]["chunk_sha256"] == good_chunk_sha
+    if case_name == "saved_binding_overrides_list_entry_in_both_passes":
+        # With the verified saved binding (entry 102 overriding list entry 101), a pick & review naming
+        # entry 102 pass both passes, while a review naming the old list entry 101 is rejected.
+        ok_picks_bytes = json.dumps(
+            {
+                "rows": [
+                    {
+                        "card_id": "wc_bad000000001",
+                        "entry": 102,
+                        "word": "тато",
+                        "sense_id": "s1",
+                        "definition_sha256": bad_sha,
+                        "meaning_form_link_sha256": bound_tato_link,
+                        "examples": [],
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        ).encode()
+        ok_p = tmp_path / "saved_bind_ok_picks.json"
+        ok_r = tmp_path / "saved_bind_ok_rev.json"
+        ok_p.write_bytes(ok_picks_bytes)
+        ok_r.write_text(
+            json.dumps(
+                {"rows": [{"card_id": "wc_bad000000001", "entry": 102, "sense": "approve", "sense_id": "s1"}]},
+                ensure_ascii=False,
+            )
+        )
+        ok_doc, ok_sk = decisions.decide(
+            ok_p,
+            ok_r,
+            tmp_path / "saved_bind_ok_out.json",
+            readers,
+            words_doc,
+            picked_by_override={"model": "gemini-4-neon-high", "task": "pick-b"},
+            approved_by_override={"model": "gpt-6.2-sol", "task": "rev-b"},
+            picks_sha256=hashlib.sha256(ok_picks_bytes).hexdigest(),
+            decisions_dir=case_decisions_dir,
+            root=tmp_path,
+        )
+        assert ok_sk == []
+        assert ok_doc["cards"]["wc_bad000000001"]["entry"] == 102
+
+        bad_rev_r = tmp_path / "saved_bind_bad_rev.json"
+        bad_rev_r.write_text(
+            json.dumps(
+                {"rows": [{"card_id": "wc_bad000000001", "entry": 101, "sense": "approve", "sense_id": "s1"}]},
+                ensure_ascii=False,
+            )
+        )
+        bad_rev_doc, bad_rev_sk = decisions.decide(
+            ok_p,
+            bad_rev_r,
+            tmp_path / "saved_bind_bad_rev_out.json",
+            readers,
+            words_doc,
+            picked_by_override={"model": "gemini-4-neon-high", "task": "pick-b"},
+            approved_by_override={"model": "gpt-6.2-sol", "task": "rev-b"},
+            picks_sha256=hashlib.sha256(ok_picks_bytes).hexdigest(),
+            decisions_dir=case_decisions_dir,
+            root=tmp_path,
+        )
+        assert bad_rev_doc["cards"] == {}
+        assert [s["reason"] for s in bad_rev_sk] == ["review_entry_mismatch"]
     if case_name == "aux_failure_and_compile_exception_isolated":
         assert aux_attempts == 1
         assert reasons.count("refusal:aux_unavailable:RuntimeError:aux_db_down") == 2
@@ -5621,6 +5796,10 @@ def test_build_rejects_oversized_numeric_ids_from_decision_files(tmp_path: Path)
         ("link_field_missing", "drop_link_field", "decision_meaning_form_link_changed", False),
         ("example_digest_stale_link", "stale_example_link", "decision_example_digest_mismatch", True),
         ("several_entries_waiting_candidates", "multi_entry_candidates", "several_dictionary_entries", False),
+        ("stale_example_alongside_admitted_waits", "stale_example_with_good", "decision_passage_changed", True),
+        ("binding_lookup_exception_isolated", "binding_lookup_boom", "error:RuntimeError:binding_store_boom", False),
+        ("linked_forms_reattach_on_multi_entry_expand", "linked_forms_expand", "form_target_missing", False),
+        ("extra_hard_literature_quotation_waits", "extra_hard_literature", "example_literature_example_limit", True),
     ],
 )
 def test_build_invalidates_decision_when_meaning_form_link_changes_or_is_missing(
@@ -5752,6 +5931,206 @@ def test_build_invalidates_decision_when_meaning_form_link_changes_or_is_missing
         assert card_out["views"]["a1"]["sense_id"] == "s1"
         return
     base_rec = copy.deepcopy(next(r for r in _committed_records() if r["publication"]["status"] == "ready"))
+    if mutation == "binding_lookup_boom":
+
+        class _BoomBindingReaders(_FakeReaders):
+            def entry_forms(self, entry_id: int) -> list[dict[str, Any]]:
+                if entry_id == 999111:
+                    raise RuntimeError("binding_store_boom")
+                return super().entry_forms(entry_id)
+
+        boom_readers = _BoomBindingReaders(
+            passages={},
+            forms_by_entry={
+                base_rec["identity"]["vesum_entry_ids"][0]: [
+                    {
+                        "form": base_rec["headword"],
+                        "lemma": base_rec["headword"],
+                        "pos": base_rec["grammar"]["pos"],
+                        "tags": "noun:inanim:m:v_naz",
+                    }
+                ]
+            },
+        )
+        w_path = tmp_path / "boom_words.json"
+        w_path.write_text(
+            json.dumps(
+                {
+                    "schema": "a1-v9-words.v1",
+                    "rows": [
+                        {
+                            "card_id": "wc_boom00000001",
+                            "word": "рік",
+                            "pos": None,
+                            "entry": None,
+                            "kind": "word",
+                            "lesson": 1,
+                            "reason": "several_dictionary_entries",
+                        },
+                        {
+                            "card_id": base_rec["card_id"],
+                            "word": base_rec["headword"],
+                            "pos": base_rec["grammar"]["pos"],
+                            "entry": base_rec["identity"]["vesum_entry_ids"][0],
+                            "kind": "word",
+                            "lesson": 1,
+                            "reason": None,
+                        },
+                    ],
+                },
+                ensure_ascii=False,
+            )
+        )
+        d_dir = tmp_path / "boom_decisions"
+        d_dir.mkdir()
+        (d_dir / "bind.json").write_text(
+            json.dumps(
+                {
+                    "schema": "a1-v9-decisions.v1",
+                    "cards": {},
+                    "bindings": {
+                        "wc_boom00000001": {
+                            "entry": 999111,
+                            "ulif": [],
+                            "partition": None,
+                            "decided_by": [
+                                {"model": "gemini-4-neon-high", "family": "google", "task": "b1"},
+                                {"model": "gpt-6.2-sol", "family": "openai", "task": "b2"},
+                            ],
+                        }
+                    },
+                },
+                ensure_ascii=False,
+            )
+        )
+        out_b = tmp_path / "boom_out"
+        summary_b = build.build_course(
+            tmp_path,
+            boom_readers,
+            out_b,
+            words_path=w_path,
+            decisions_dir=d_dir,
+            compile_fn=lambda *_args: copy.deepcopy(base_rec),
+        )
+        assert summary_b["compiled"] == 1
+        assert summary_b["waiting"] == 2
+        wait_map = {
+            row["card_id"]: row
+            for row in (json.loads(line) for line in (out_b / "waiting.jsonl").read_text().split("\n") if line)
+        }
+        assert expected_reason in wait_map["wc_boom00000001"]["reasons"]
+        return
+
+    if mutation == "linked_forms_expand":
+        rik_rec = copy.deepcopy(base_rec)
+        rik_rec["card_id"] = "wc_rik336719001"
+        rik_rec["headword"] = "рік"
+        rik_rec["identity"]["vesum_entry_ids"] = [336719]
+        rik_link = examples.meaning_form_link(rik_rec["identity"])
+        rik_sense = rik_rec["senses"][0]
+        w_path = tmp_path / "rik_words.json"
+        w_path.write_text(
+            json.dumps(
+                {
+                    "schema": "a1-v9-words.v1",
+                    "rows": [
+                        {
+                            "card_id": "wc_rikopen00001",
+                            "word": "рік",
+                            "pos": None,
+                            "entry": None,
+                            "kind": "word",
+                            "lesson": 19,
+                            "reason": "several_dictionary_entries",
+                        },
+                        {
+                            "card_id": "wc_roky00000002",
+                            "word": "роки",
+                            "pos": "noun",
+                            "entry": 336719,
+                            "kind": "word",
+                            "lesson": 19,
+                            "form_of": "wc_rikopen00001",
+                            "reason": None,
+                        },
+                        {
+                            "card_id": "wc_rokiv0000003",
+                            "word": "років",
+                            "pos": "noun",
+                            "entry": 336719,
+                            "kind": "word",
+                            "lesson": 19,
+                            "form_of": "wc_rikopen00001",
+                            "reason": None,
+                        },
+                        {
+                            "card_id": "wc_rikother0004",
+                            "word": "роком",
+                            "pos": "noun",
+                            "entry": 999999,
+                            "kind": "word",
+                            "lesson": 19,
+                            "form_of": "wc_rikopen00001",
+                            "reason": None,
+                        },
+                    ],
+                },
+                ensure_ascii=False,
+            )
+        )
+        d_dir = tmp_path / "rik_decisions"
+        d_dir.mkdir()
+        (d_dir / "rik.json").write_text(
+            json.dumps(
+                {
+                    "schema": "a1-v9-decisions.v1",
+                    "cards": {
+                        "wc_rik336719001": {
+                            "word": "рік",
+                            "entry": 336719,
+                            "pos": "noun",
+                            "sense_id": rik_sense["sense_id"],
+                            "definition_sha256": sources.text_sha256(rik_sense["definition"]),
+                            "meaning_form_link_sha256": rik_link,
+                            "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "p1"},
+                            "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "r1"},
+                            "examples": [],
+                        }
+                    },
+                },
+                ensure_ascii=False,
+            )
+        )
+        rik_readers = _FakeReaders(
+            passages={},
+            forms_by_entry={336719: [{"form": "рік", "lemma": "рік", "pos": "noun", "tags": "noun:inanim:m:v_naz"}]},
+        )
+        out_r = tmp_path / "rik_out"
+        summary_r = build.build_course(
+            tmp_path,
+            rik_readers,
+            out_r,
+            words_path=w_path,
+            decisions_dir=d_dir,
+            compile_fn=lambda *_args: copy.deepcopy(rik_rec),
+        )
+        assert summary_r["linked_forms"] == 2
+        wait_r = {
+            row["card_id"]: row
+            for row in (json.loads(line) for line in (out_r / "waiting.jsonl").read_text().split("\n") if line)
+        }
+        assert expected_reason in wait_r["wc_rikother0004"]["reasons"]
+        doc_r = _parse_html((out_r / "index.html").read_text())
+        rik_art = doc_r.find(tag="article", elem_id="wc_rik336719001")
+        assert rik_art is not None
+        assert {"рік", "роки", "років"} <= set((rik_art.attrs.get("data-forms") or "").split("|"))
+        anchor_ids = {n.attrs["id"] for n in rik_art.find_all() if n.attrs.get("id") and n is not rik_art}
+        assert anchor_ids == {"wc_roky00000002", "wc_rokiv0000003"}
+        meta_r = doc_r.find(cls="wc-page-meta")
+        assert meta_r is not None
+        assert re.findall(r"\d+", meta_r.visible_text())[-1] == str(summary_r["linked_forms"])
+        return
+
     chosen_sense = base_rec["senses"][0]
     card_id = base_rec["card_id"]
     entry_id = base_rec["identity"]["vesum_entry_ids"][0]
@@ -5810,6 +6189,71 @@ def test_build_invalidates_decision_when_meaning_form_link_changes_or_is_missing
     val_sha = decisions.decision_example_digest(
         card_id, entry_id, chosen_sense["sense_id"], def_sha, ex_text, passage, ex_link
     )
+    if mutation == "stale_example_with_good":
+        stale_chunk = f"Урок.\n\nІнше {base_rec['headword']} тут.\n"
+        stale_passage = {
+            "table": "textbooks",
+            "id": 78,
+            "span": [7, 7 + len(ex_text)],
+            "chunk_sha256": sources.text_sha256(stale_chunk),
+        }
+        readers._passages[("textbooks", 78)] = {
+            "table": "textbooks",
+            "id": 78,
+            "chunk_id": "tb_78",
+            "source_file": "1-klas-test",
+            "text": stale_chunk + "ЗМІНА",
+        }
+        stale_val = decisions.decision_example_digest(
+            card_id, entry_id, chosen_sense["sense_id"], def_sha, ex_text, stale_passage, orig_link
+        )
+        dec_examples = [
+            {"text": ex_text, "passage": passage, "value_sha256": val_sha},
+            {"text": ex_text, "passage": stale_passage, "value_sha256": stale_val},
+        ]
+    elif mutation == "extra_hard_literature":
+        lit1_text = f"Перша складна цитата про {base_rec['headword']}."
+        lit2_text = f"Друга складна цитата про {base_rec['headword']}."
+        lit1_passage = {
+            "table": "literary_texts",
+            "id": 81,
+            "span": [0, len(lit1_text)],
+            "chunk_sha256": sources.text_sha256(lit1_text),
+        }
+        lit2_passage = {
+            "table": "literary_texts",
+            "id": 82,
+            "span": [0, len(lit2_text)],
+            "chunk_sha256": sources.text_sha256(lit2_text),
+        }
+        readers._passages[("literary_texts", 81)] = {
+            "table": "literary_texts",
+            "id": 81,
+            "chunk_id": "lit_81",
+            "source_file": "ukrlib-test",
+            "text": lit1_text,
+        }
+        readers._passages[("literary_texts", 82)] = {
+            "table": "literary_texts",
+            "id": 82,
+            "chunk_id": "lit_82",
+            "source_file": "ukrlib-test",
+            "text": lit2_text,
+        }
+        lit1_val = decisions.decision_example_digest(
+            card_id, entry_id, chosen_sense["sense_id"], def_sha, lit1_text, lit1_passage, orig_link
+        )
+        lit2_val = decisions.decision_example_digest(
+            card_id, entry_id, chosen_sense["sense_id"], def_sha, lit2_text, lit2_passage, orig_link
+        )
+        # Put both harder quotations before the readable one to exercise deferral and second-place placement.
+        dec_examples = [
+            {"text": lit1_text, "passage": lit1_passage, "value_sha256": lit1_val},
+            {"text": lit2_text, "passage": lit2_passage, "value_sha256": lit2_val},
+            {"text": ex_text, "passage": passage, "value_sha256": val_sha},
+        ]
+    else:
+        dec_examples = [{"text": ex_text, "passage": passage, "value_sha256": val_sha}]
     card_dec: dict[str, Any] = {
         "word": base_rec["headword"],
         "entry": entry_id,
@@ -5818,7 +6262,7 @@ def test_build_invalidates_decision_when_meaning_form_link_changes_or_is_missing
         "meaning_form_link_sha256": orig_link,
         "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "pick-link"},
         "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-link"},
-        "examples": [{"text": ex_text, "passage": passage, "value_sha256": val_sha}],
+        "examples": dec_examples,
     }
     if mutation == "drop_link_field":
         del card_dec["meaning_form_link_sha256"]
@@ -5845,11 +6289,43 @@ def test_build_invalidates_decision_when_meaning_form_link_changes_or_is_missing
         return copy.deepcopy(compiled_rec)
 
     def fake_admit(
-        _readers: Any, payload: dict[str, Any], cid: str, senses: list[dict[str, Any]], _forms: set[str], link: str
+        _readers: Any,
+        payload: dict[str, Any],
+        cid: str,
+        senses: list[dict[str, Any]],
+        _forms: set[str],
+        link: str,
+        *,
+        has_readable_first: bool = False,
     ) -> dict[str, Any]:
         sense = next(s for s in senses if s["sense_id"] == payload["sense_id"])
         expected = examples.review_value(cid, payload["text"], payload["passage"], sense, link)
         assert payload["review"]["value_sha256"] == expected
+        if payload["passage"]["table"] == "literary_texts":
+            if not has_readable_first:
+                return {
+                    "text": payload["text"],
+                    "passage": payload["passage"],
+                    "sense_id": payload["sense_id"],
+                    "contributor": payload["contributor"],
+                    "state": "pending_admission",
+                    "reason": "literature_example_requires_readable_first",
+                    "excluded_scope": [],
+                }
+            return {
+                "text": payload["text"],
+                "passage": payload["passage"],
+                "sense_id": payload["sense_id"],
+                "contributor": payload["contributor"],
+                "state": "admitted",
+                "reason": None,
+                "excluded_scope": [],
+                "attribution": "І. Франко, «Твір»",
+                "meaning_form_link_sha256": link,
+                "value_sha256": expected,
+                "review": payload["review"],
+                "label": "literature",
+            }
         return {
             "text": payload["text"],
             "passage": payload["passage"],
@@ -5874,6 +6350,60 @@ def test_build_invalidates_decision_when_meaning_form_link_changes_or_is_missing
         compile_fn=fake_compile,
         admit_fn=fake_admit,
     )
+    if mutation == "extra_hard_literature":
+        assert summary["finished"] == 1
+        assert summary["waiting"] == 0
+        card_out = json.loads((out_dir / "cards.jsonl").read_text().strip())
+        admitted = [ex for ex in card_out["examples"] if ex.get("state") == "admitted"]
+        pending = [ex for ex in card_out["examples"] if ex.get("state") == "pending_admission"]
+        assert len(admitted) == 2
+        assert admitted[0]["text"] == ex_text
+        assert admitted[1]["label"] == "literature"
+        assert len(pending) == 1
+        assert pending[0]["reason"] == "literature_example_limit"
+        return
+    if mutation == "stale_example_with_good":
+        assert summary["finished"] == 0
+        assert summary["waiting"] == 1
+        waiting = json.loads((out_dir / "waiting.jsonl").read_text().strip())
+        assert expected_reason in waiting["reasons"]
+        # Negative control: a non-stale gate refusal (level/length/scope) alongside an admitted example still finishes.
+        readers._passages[("textbooks", 78)]["text"] = stale_chunk
+
+        def admit_refuse_78(
+            _r: Any,
+            payload: dict[str, Any],
+            cid: str,
+            senses: list[dict[str, Any]],
+            forms: set[str],
+            link: str,
+            *,
+            has_readable_first: bool = False,
+        ) -> dict[str, Any]:
+            if payload["passage"]["id"] == 78:
+                return {
+                    "text": payload["text"],
+                    "passage": payload["passage"],
+                    "sense_id": payload["sense_id"],
+                    "contributor": payload["contributor"],
+                    "state": "pending_admission",
+                    "reason": "sentence_not_a1_readable",
+                    "excluded_scope": [],
+                }
+            return fake_admit(_r, payload, cid, senses, forms, link, has_readable_first=has_readable_first)
+
+        summary_ctrl = build.build_course(
+            tmp_path,
+            readers,
+            tmp_path / f"{case_name}_ctrl_out",
+            words_path=words_path,
+            decisions_dir=decisions_dir,
+            compile_fn=fake_compile,
+            admit_fn=admit_refuse_78,
+        )
+        assert summary_ctrl["finished"] == 1
+        assert summary_ctrl["waiting"] == 0
+        return
     assert summary["finished"] == 0
     assert summary["waiting"] == 1
     waiting = json.loads((out_dir / "waiting.jsonl").read_text().strip())

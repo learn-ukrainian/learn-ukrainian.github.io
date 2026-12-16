@@ -297,6 +297,16 @@ DECIDED_ROWS: dict[str, list[dict[str, Any]]] = {
             "why": "Lesson 31 telling time ('Зараз сьома'): ordinal сьомий (380434), not instrumental of сім.",
         },
     ],
+    "лавра": [
+        {
+            "entry": 183425,
+            "pos": "noun",
+            "lemma": "лавра",
+            "kind": "name",
+            "reason": None,
+            "why": "Lesson 65 ('Я хочу побачити Лавру в Києві'): monastery in Kyiv (VESUM 183425 лавра), not the river Лавра (183424).",
+        },
+    ],
     "пане": [
         {
             "entry": 260752,

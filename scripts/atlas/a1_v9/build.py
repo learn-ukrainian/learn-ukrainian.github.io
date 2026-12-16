@@ -168,13 +168,24 @@ def filter_words(
     return selected
 
 
+STALE_EXAMPLE_REASONS = frozenset(
+    {
+        "decision_passage_missing",
+        "decision_passage_changed",
+        "example_admission_passage_missing",
+        "example_admission_passage_changed",
+    }
+)
+
+
 def evaluate_card(record: dict[str, Any], decision_outcome: dict[str, Any]) -> tuple[bool, list[str]]:
     """Return `(is_finished, waiting_reasons)` for one compiled card.
 
     Finished means: publication status `ready`, a chosen sense approved by another model
-    family (`views.a1.sense_id` filled and verified), at least one admitted example, and if
-    the chosen sense is a cross-reference («Те саме, що …», «Присл. до …»), its target
-    article definition was found.
+    family (`views.a1.sense_id` filled and verified), at least one admitted example, no
+    approved example invalidated by missing/changed stored passage text, and if the chosen
+    sense is a cross-reference («Те саме, що …», «Присл. до …»), its target article
+    definition was found.
     """
     pub = record["publication"]
     sense_id = (record.get("views") or {}).get("a1", {}).get("sense_id")
@@ -186,7 +197,8 @@ def evaluate_card(record: dict[str, Any], decision_outcome: dict[str, Any]) -> t
         chosen_sense is not None and (chosen_sense.get("cross_reference") or {}).get("status") == "missing"
     )
     has_admitted_example = any(ex.get("state") == "admitted" for ex in record.get("examples") or [])
-    if pub["status"] == "ready" and has_sense and not ref_missing and has_admitted_example:
+    has_stale_example = any(code in STALE_EXAMPLE_REASONS for code in decision_outcome.get("reasons") or [])
+    if pub["status"] == "ready" and has_sense and not ref_missing and has_admitted_example and not has_stale_example:
         return True, []
 
     reasons: list[str] = []
@@ -482,6 +494,23 @@ def _resolve_verified_binding(
         "homonym": homonym,
         "h_decisions": h_decisions,
     }, None
+
+
+def _resolve_verified_binding_isolated(
+    binding: dict[str, Any],
+    card_id: str,
+    word_key: str,
+    row_word: str,
+    row_entry: int | None,
+    readers: Any,
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Run `_resolve_verified_binding` while isolating any store exception to that card alone."""
+    try:
+        return _resolve_verified_binding(binding, card_id, word_key, row_word, row_entry, readers)
+    except Refusal as refusal:
+        return None, f"refusal:{refusal}"
+    except Exception as exc:
+        return None, f"error:{type(exc).__name__}:{exc}"
 
 
 def resolve_word_binding_context(
@@ -909,7 +938,7 @@ def build_course(
         if binding is None:
             continue
         word_key = row.get("word_id") or cid
-        resolved_bindings[cid] = _resolve_verified_binding(
+        resolved_bindings[cid] = _resolve_verified_binding_isolated(
             binding, cid, word_key, row["word"], row.get("entry"), readers
         )
 
@@ -965,20 +994,26 @@ def build_course(
     headword_rows: list[dict[str, Any]] = []
     seen_head_ids: set[str] = set()
     pulled_in_head_ids: set[str] = set()
-    broken_form_rows: list[dict[str, Any]] = []
-    linked_forms_by_head: dict[str, list[dict[str, Any]]] = {}
+    broken_form_rows: list[tuple[dict[str, Any], str]] = []
+    linked_rows_by_head: dict[str, list[tuple[dict[str, Any], int | None, str]]] = {}
     seen_linked_ids: set[str] = set()
     for row in selected_raw:
         cid = row["card_id"]
         target_row: dict[str, Any] | None = None
+        linked_entry: int | None = None
+        missing_reason = "form_target_missing"
         if row.get("form_of"):
             raw_target = all_by_id.get(str(row["form_of"]))
             if raw_target is None or raw_target.get("form_of"):
-                broken_form_rows.append(row)
+                broken_form_rows.append((row, "form_target_missing"))
                 continue
             target_row = bound_form_target.get(raw_target["card_id"], raw_target)
+            linked_entry = parse_id(row.get("entry"))
         elif cid in bound_form_target:
             target_row = bound_form_target[cid]
+            res_b = resolved_bindings.get(cid, (None, None))[0]
+            linked_entry = parse_id(res_b.get("bound_entry")) if res_b is not None else parse_id(row.get("entry"))
+            missing_reason = "binding_headword_missing"
 
         if target_row is not None:
             target_cid = target_row["card_id"]
@@ -989,13 +1024,7 @@ def build_course(
                     pulled_in_head_ids.add(target_cid)
             if cid not in seen_linked_ids:
                 seen_linked_ids.add(cid)
-                linked_forms_by_head.setdefault(target_cid, []).append(
-                    {
-                        "word": row["word"],
-                        "card_id": cid,
-                        "lesson": row.get("lesson"),
-                    }
-                )
+                linked_rows_by_head.setdefault(target_cid, []).append((row, linked_entry, missing_reason))
             continue
 
         if cid not in seen_head_ids:
@@ -1019,9 +1048,12 @@ def build_course(
 
     expanded_rows: list[dict[str, Any]] = []
     for row in selected_rows:
+        old_cid = row["card_id"]
         extras = extra_dec_by_word.get(normalize_key(row["word"])) if row.get("entry") is None else None
         if extras:
+            expanded_by_entry: dict[int, str] = {}
             for cid, dec_entry, dec in extras:
+                expanded_by_entry.setdefault(dec_entry, cid)
                 expanded_rows.append(
                     {
                         "card_id": cid,
@@ -1034,10 +1066,31 @@ def build_course(
                         "reason": None,
                     }
                 )
+            for linked_row, linked_entry, missing_reason in linked_rows_by_head.pop(old_cid, []):
+                if linked_entry is not None and linked_entry in expanded_by_entry:
+                    linked_rows_by_head.setdefault(expanded_by_entry[linked_entry], []).append(
+                        (linked_row, linked_entry, missing_reason)
+                    )
+                else:
+                    seen_linked_ids.discard(linked_row["card_id"])
+                    broken_form_rows.append((linked_row, missing_reason))
         else:
             expanded_rows.append(row)
     expansion_delta = len(expanded_rows) - len(selected_rows)
     selected_rows = expanded_rows
+
+    linked_forms_by_head: dict[str, list[dict[str, Any]]] = {
+        head_cid: [
+            {
+                "word": lrow["word"],
+                "card_id": lrow["card_id"],
+                "lesson": lrow.get("lesson"),
+            }
+            for lrow, _le, _mr in items
+        ]
+        for head_cid, items in linked_rows_by_head.items()
+        if items
+    }
 
     # Map lemma spelling -> card_id across headword rows so aspect partners can cross-link.
     selection_ids: dict[str, str] = {}
@@ -1060,7 +1113,7 @@ def build_course(
     lessons_by_card: dict[str, int | None] = {}
     finished_ids: set[str] = set()
 
-    for broken in broken_form_rows:
+    for broken, broken_reason in broken_form_rows:
         lessons_by_card[broken["card_id"]] = broken.get("lesson")
         waiting_rows.append(
             {
@@ -1072,7 +1125,7 @@ def build_course(
                 "lesson": broken.get("lesson"),
                 "entry": broken.get("entry"),
                 "status": "uncompiled",
-                "reasons": ["form_target_missing"],
+                "reasons": [broken_reason],
             }
         )
 
@@ -1106,7 +1159,7 @@ def build_course(
             if cached is not None:
                 resolved_binding, binding_ignore_reason = cached
             else:
-                resolved_binding, binding_ignore_reason = _resolve_verified_binding(
+                resolved_binding, binding_ignore_reason = _resolve_verified_binding_isolated(
                     binding, card_id, word_key, row["word"], row.get("entry"), readers
                 )
 
@@ -1233,10 +1286,12 @@ def build_course(
         for reason in item["reasons"]:
             reason_counts[reason] += 1
 
-    linked_forms_count = sum(len(items) for items in linked_forms_by_head.values())
-    selected_rows_count = len(selected_raw) + len(pulled_in_head_ids) + expansion_delta
     waiting_ids = {w["card_id"] for w in waiting_rows}
     compiled_ids = {c["card_id"] for c in compiled_cards}
+    page_card_ids = compiled_ids | waiting_ids
+    require(set(linked_forms_by_head) <= page_card_ids, "build_linked_forms_orphan_headword")
+    linked_forms_count = sum(len(items) for items in linked_forms_by_head.values())
+    selected_rows_count = len(selected_raw) + len(pulled_in_head_ids) + expansion_delta
     uncompiled_waiting_count = sum(1 for w in waiting_rows if w["card_id"] not in compiled_ids)
     require(not (finished_ids & waiting_ids), "build_card_both_finished_and_waiting")
     require(linked_forms_count == len(seen_linked_ids), "build_linked_forms_count_mismatch")

@@ -27,7 +27,7 @@ STATUS = {
     "held": "відкладено до перевірки",
     "blocked": "заблоковано",
 }
-KIND_LABELS = {"word": "слово", "phrase": "словосполучення", "name": "власна назва"}
+KIND_LABELS = {"word": "слово", "phrase": "вислів", "name": "власна назва"}
 POS_LABELS_UK = {
     "noun": "іменник",
     "adj": "прикметник",
@@ -59,12 +59,12 @@ REASONS = {
     "held:dictionary_pos_mismatch": "частина мови у словнику не збігається з частиною мови у ВЕСУМ",
     "held:dictionary_sense_unparsed": "не вдалося розібрати одне зі значень словникової статті",
     "held:dictionary_definition_damaged": "у тлумаченні словникової статті виявлено пошкоджений текст",
-    "held:dictionary_head_stress_mismatch": "наголос заголовного слова у словнику не збігається з наголосом прив'язаної статті",
+    "held:dictionary_head_stress_mismatch": "наголос заголовного слова у словнику не збігається з наголосом слова в прив'язаній статті",
     "optional_stress_unresolved": "наголос необов'язкової форми не підтверджено",
     "sense_not_chosen": "не вибрано значення для уроку",
     "sense_reference_missing": "словникове значення посилається на інше слово, але його статті не знайдено",
     "several_dictionary_entries": "у ВЕСУМ кілька словникових статей для цього слова, потрібне уточнення",
-    "phrase_no_vesum_entry": "це словосполучення або вираз без окремої словникової статті ВЕСУМ",
+    "phrase_no_vesum_entry": "це вислів без окремої словникової статті ВЕСУМ",
     "proper_name_no_vesum_entry": "власна назва без прив'язаної статті ВЕСУМ",
     "proper_name_excluded": "власна назва не входить до загальномовного набору карток",
     "no_vesum_entry": "слово не прив'язано до статті ВЕСУМ",
@@ -131,6 +131,7 @@ REASONS = {
     "example_literature_example_requires_readable_first": (
         "літературний приклад складнішого рівня можливий лише після простого прикладу A1"
     ),
+    "example_literature_example_limit": "на картці показуємо щонайбільше один складніший літературний приклад",
     "example_sentence_too_short": "приклад закороткий для картки A1",
     "example_sentence_mixed_or_gapped": "у прикладі є пропуск, сторонні знаки або іншомовні літери",
     "example_sentence_incomplete": "приклад не є завершеним реченням",
@@ -302,7 +303,13 @@ def _human_source_label(raw: str) -> str:
     return raw
 
 
-def _human_book_label(source_file: str, chunk_id: str = "", raw_attribution: str = "") -> str:
+def _human_book_label(
+    source_file: str,
+    chunk_id: str = "",
+    raw_attribution: str = "",
+    *,
+    include_original_title: bool = False,
+) -> str:
     """Turn a textbook `source_file` and `chunk_id` into a reader-friendly book name and page/lesson."""
     page_m = CHUNK_PAGE_RE.search(chunk_id or "")
     lesson_m = CHUNK_LESSON_RE.search(chunk_id or "")
@@ -311,13 +318,17 @@ def _human_book_label(source_file: str, chunk_id: str = "", raw_attribution: str
 
     ulp_m = ULP_SEASON_RE.match(source_file or "")
     if ulp_m:
-        return f"Ukrainian Lessons Podcast, сезон {ulp_m.group(1)}{lesson_note}"
+        if include_original_title:
+            return f"подкаст «Ukrainian Lessons» (Ukrainian Lessons Podcast), сезон {ulp_m.group(1)}{lesson_note}"
+        return f"подкаст «Ukrainian Lessons», сезон {ulp_m.group(1)}{lesson_note}"
     if source_file == "anna-ohoiko-1000-words-2nd-ed":
         return "Анна Огойко, «1000 найуживаніших українських слів»"
     if source_file == "anna-ohoiko-500-verbs":
         return "Анна Огойко, «500 українських дієслів»"
     if source_file == "owned-oho-a1-workbook":
-        return f"Анна Огойко, «Oho! Ukrainian Grammar & Workbook A1»{page_note}"
+        if include_original_title:
+            return f"робочий зошит рівня A1 (Анна Огойко, «Oho! Ukrainian Grammar & Workbook A1»){page_note}"
+        return f"робочий зошит рівня A1 (Анна Огойко){page_note}"
 
     school_m = SCHOOL_SLUG_RE.match(source_file or "")
     if school_m:
@@ -339,7 +350,7 @@ def _human_book_label(source_file: str, chunk_id: str = "", raw_attribution: str
     return "Український підручник" + page_note
 
 
-def _human_example_source(example: dict[str, Any]) -> str:
+def _human_example_source(example: dict[str, Any], *, include_original_title: bool = False) -> str:
     """Reader-friendly attribution for an admitted example (never raw slugs, row numbers, or offsets)."""
     passage = example.get("passage") or {}
     table = passage.get("table") or ""
@@ -359,6 +370,7 @@ def _human_example_source(example: dict[str, Any]) -> str:
         str(passage.get("source_file") or ""),
         str(passage.get("chunk_id") or ""),
         str(example.get("attribution") or ""),
+        include_original_title=include_original_title,
     )
 
 
@@ -739,12 +751,12 @@ def render_card(
             if others:
                 other_items = "".join(_sense_item_html(s) for s in others)
                 sense_html += (
-                    f"<h4 class='wc-other-head'>Інші значення словника</h4>"
+                    f"<h4 class='wc-other-head'>Інші словникові значення</h4>"
                     f"<ol class='wc-senses wc-other-senses'>{other_items}</ol>"
                 )
         else:
             items = "".join(_sense_item_html(s) for s in senses)
-            sense_html = f"<h3>Значення словника</h3>{label_html}<ol class='wc-senses'>{items}</ol>"
+            sense_html = f"<h3>Словникові значення</h3>{label_html}<ol class='wc-senses'>{items}</ol>"
     else:
         sense_html = "<h3>Значення</h3><p class='wc-unresolved'>Значення не прив'язано до словникової статті.</p>"
 
@@ -799,12 +811,13 @@ def render_card(
         for example in admitted_examples:
             shown_text = display_text(example["text"])
             human_src = _human_example_source(example)
+            audit_src = _human_example_source(example, include_original_title=True)
             lit_note = " · літературний приклад" if example.get("label") == "literature" else ""
             blocks.append(
                 f"<blockquote lang='uk'>{escape(shown_text)}</blockquote>"
                 f"<p class='wc-credits'>{escape(human_src)}{lit_note}</p>"
             )
-            audit_examples.append(f"<li>Приклад: {escape(human_src)}; перевірив другий читач.</li>")
+            audit_examples.append(f"<li>Приклад: {escape(audit_src)}; перевірив другий читач.</li>")
         examples_html = f"<h3>{heading}</h3>" + "".join(blocks)
     else:
         pending = [reason_text(n) for n in publication["notices"] if n.startswith("example_")]
@@ -1074,19 +1087,23 @@ def render_browse_page(
         finished_ids = {card["card_id"] for card in compiled_cards if card["card_id"] not in waiting_by_id}
 
     entries: list[tuple[tuple[Any, ...], str, int | None]] = []
+    shown_forms_by_card: dict[str, list[dict[str, Any]]] = {}
     for card in compiled_cards:
         cid = card["card_id"]
         is_fin = cid in finished_ids
         lesson = lesson_map.get(cid, (card.get("views") or {}).get("a1", {}).get("lesson"))
         w_row = waiting_by_id.get(cid)
         w_reasons = w_row["reasons"] if w_row else None
+        card_links = forms_map.get(cid)
+        if card_links:
+            shown_forms_by_card[cid] = card_links
         html = render_card(
             card,
             lesson=lesson,
             finished=is_fin,
             waiting_reasons=w_reasons,
             collapsible_forms=True,
-            linked_forms=forms_map.get(cid),
+            linked_forms=card_links,
         )
         entries.append((_sort_key(is_fin, lesson, card["headword"], cid, plan_order), html, lesson))
 
@@ -1095,19 +1112,22 @@ def render_browse_page(
         if cid in compiled_by_id:
             continue
         lesson = row.get("lesson", lesson_map.get(cid))
-        html = render_waiting_entry({**row, "lesson": lesson}, linked_forms=forms_map.get(cid))
+        row_links = forms_map.get(cid)
+        if row_links:
+            shown_forms_by_card[cid] = row_links
+        html = render_waiting_entry({**row, "lesson": lesson}, linked_forms=row_links)
         entries.append((_sort_key(False, lesson, row["word"], cid, plan_order), html, lesson))
 
     entries.sort(key=lambda item: item[0])
     total = len(entries)
     finished_count = sum(1 for item in entries if item[0][0] == 0)
     waiting_count = total - finished_count
-    linked_forms_count = sum(len(items) for items in forms_map.values())
+    linked_forms_count = sum(len(items) for items in shown_forms_by_card.values())
 
     present_lessons = sorted(
         {
             *(item[2] for item in entries if item[2] is not None),
-            *(f["lesson"] for items in forms_map.values() for f in items if f.get("lesson") is not None),
+            *(f["lesson"] for items in shown_forms_by_card.values() for f in items if f.get("lesson") is not None),
         }
     )
     has_unassigned = any(item[2] is None for item in entries)

@@ -618,18 +618,20 @@ def _resolve_word_row(
     minted: dict[tuple[int, str], str],
     readers: Any = None,
     bound_by_entry_word: dict[tuple[int, str], dict[str, Any]] | None = None,
+    overridden_entries: dict[str, int] | None = None,
 ) -> dict[str, Any] | None:
     norm = normalize_key(word)
-    direct = by_entry_word.get((entry, norm))
-    if direct is not None:
-        return direct
-    matches = by_entry.get(entry, [])
-    if len(matches) == 1:
-        return matches[0]
+    overridden = overridden_entries or {}
     if bound_by_entry_word is not None:
         bound = bound_by_entry_word.get((entry, norm))
         if bound is not None:
             return bound
+    direct = by_entry_word.get((entry, norm))
+    if direct is not None and overridden.get(direct["card_id"], entry) == entry:
+        return direct
+    matches = [r for r in by_entry.get(entry, []) if overridden.get(r["card_id"], entry) == entry]
+    if len(matches) == 1:
+        return matches[0]
     word_rows = by_word.get(norm, [])
     # A pick naming an explicit VESUM entry for a word marked `several_dictionary_entries`
     # (e.g. `коли` 170386 adv and 170387 conj) gets its own deterministic card for that entry.
@@ -684,12 +686,40 @@ def decide(
     existing_bindings = load_bindings(d_dir, exclude=out_path)
 
     by_card_id, by_entry_word, by_entry, by_word, reserved_ids = _word_index(words_doc)
+    verified_existing_bindings: dict[str, tuple[dict[str, Any] | None, str | None]] = {}
+
+    def _get_verified_existing_binding(cid: str, wrow: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
+        if cid in verified_existing_bindings:
+            return verified_existing_bindings[cid]
+        existing_b = existing_bindings.get(cid)
+        if existing_b is None:
+            res: tuple[dict[str, Any] | None, str | None] = (None, None)
+        else:
+            wkey = wrow.get("word_id") or cid
+            try:
+                res = build_mod._resolve_verified_binding(
+                    existing_b, cid, wkey, wrow["word"], wrow.get("entry"), readers
+                )
+            except Exception as exc:
+                res = (None, _exc_reason(exc))
+        verified_existing_bindings[cid] = res
+        return res
+
     bound_by_entry_word: dict[tuple[int, str], dict[str, Any]] = {}
     bound_key_counts: dict[tuple[int, str], int] = {}
+    overridden_entries: dict[str, int] = {}
     for b_cid, b_item in existing_bindings.items():
         b_row = by_card_id.get(b_cid)
-        b_eid = parse_id(b_item.get("entry")) if not b_item.get("_conflict") else None
-        if b_row is None or parse_id(b_row.get("entry")) is not None or b_eid is None:
+        if b_row is None or b_item.get("_conflict"):
+            continue
+        res_b, b_err = _get_verified_existing_binding(b_cid, b_row)
+        if b_err is not None or res_b is None or res_b.get("effective_entry") is None:
+            continue
+        b_eid = int(res_b["effective_entry"])
+        row_eid = parse_id(b_row.get("entry"))
+        if row_eid is not None and b_eid != row_eid:
+            overridden_entries[b_cid] = b_eid
+        if row_eid is not None and b_eid == row_eid:
             continue
         b_key = (b_eid, normalize_key(b_row["word"]))
         bound_key_counts[b_key] = bound_key_counts.get(b_key, 0) + 1
@@ -827,15 +857,17 @@ def decide(
                 continue
             resolved_word = word or str(word_row["word"])
             row_entry = parse_id(word_row.get("entry"))
-            if parsed_entry is not None and row_entry is not None and parsed_entry != row_entry:
+            res_ex_b, ex_b_err = _get_verified_existing_binding(pick_card_id, word_row)
+            expected_entry = (
+                parse_id(res_ex_b.get("effective_entry")) if (res_ex_b is not None and ex_b_err is None) else row_entry
+            )
+            if parsed_entry is not None and expected_entry is not None and parsed_entry != expected_entry:
                 pre_picks.append(
                     {"err": "entry_mismatch", "card_id": pick_card_id, "entry": parsed_entry, "word": resolved_word}
                 )
                 continue
-            entry_for_pick = parsed_entry if parsed_entry is not None else row_entry
-            ex_b = existing_bindings.get(pick_card_id)
-            ex_entry = parse_id(ex_b.get("entry")) if isinstance(ex_b, dict) else None
-            count_entry = entry_for_pick if entry_for_pick is not None else ex_entry
+            entry_for_pick = parsed_entry if parsed_entry is not None else expected_entry
+            count_entry = entry_for_pick
         else:
             if parsed_entry is None or not word:
                 pre_picks.append(
@@ -853,6 +885,7 @@ def decide(
                     minted_ids,
                     readers,
                     bound_by_entry_word,
+                    overridden_entries,
                 )
             except Exception as exc:
                 pre_picks.append({"err": _exc_reason(exc), "card_id": None, "entry": parsed_entry, "word": word})
@@ -1087,9 +1120,7 @@ def decide(
             else:
                 existing_b = existing_bindings.get(card_id)
                 if existing_b is not None:
-                    resolved_binding, bind_err = build_mod._resolve_verified_binding(
-                        existing_b, card_id, word_key, word_row["word"], word_row.get("entry"), readers
-                    )
+                    resolved_binding, bind_err = _get_verified_existing_binding(card_id, word_row)
                     if bind_err is not None or resolved_binding is None:
                         skipped.append(
                             {
@@ -1100,8 +1131,24 @@ def decide(
                             }
                         )
                         continue
-                    if entry is None and resolved_binding["effective_entry"] is not None:
-                        entry = int(resolved_binding["effective_entry"])
+                    saved_eff = parse_id(resolved_binding.get("effective_entry"))
+                    if saved_eff is not None:
+                        if parsed_entry is not None and parsed_entry != saved_eff:
+                            skipped.append(
+                                {"card_id": card_id, "entry": entry, "word": word, "reason": "entry_mismatch"}
+                            )
+                            continue
+                        entry = saved_eff
+                else:
+                    list_entry = parse_id(word_row.get("entry"))
+                    if list_entry is not None:
+                        if parsed_entry is not None and parsed_entry != list_entry:
+                            skipped.append(
+                                {"card_id": card_id, "entry": entry, "word": word, "reason": "entry_mismatch"}
+                            )
+                            continue
+                        if entry is None:
+                            entry = list_entry
                 if rev_entry is not None and entry is not None and rev_entry != entry:
                     skipped.append(
                         {"card_id": card_id, "entry": entry, "word": word, "reason": "review_entry_mismatch"}
@@ -1360,6 +1407,30 @@ def decide(
                         }
                     )
                     continue
+                pick_chunk_sha, pick_chunk_ok = _opt_str(ex.get("chunk_sha256"))
+                if not pick_chunk_ok or not pick_chunk_sha or not SHA256_RE.fullmatch(pick_chunk_sha):
+                    skipped.append(
+                        {
+                            "card_id": card_id,
+                            "entry": entry,
+                            "word": word,
+                            "at": at,
+                            "reason": "example_chunk_sha256_missing",
+                        }
+                    )
+                    continue
+                rev_ex_sha = verdict_row.get("chunk_sha256")
+                if rev_ex_sha is not None and (not isinstance(rev_ex_sha, str) or rev_ex_sha != pick_chunk_sha):
+                    skipped.append(
+                        {
+                            "card_id": card_id,
+                            "entry": entry,
+                            "word": word,
+                            "at": at,
+                            "reason": "review_example_chunk_sha256_mismatch",
+                        }
+                    )
+                    continue
                 table, row_id, span = parsed
                 try:
                     passage_data = _read_passage(readers, table, row_id)
@@ -1374,6 +1445,17 @@ def decide(
                     )
                     continue
                 chunk_text = passage_data["text"]
+                if text_sha256(chunk_text) != pick_chunk_sha:
+                    skipped.append(
+                        {
+                            "card_id": card_id,
+                            "entry": entry,
+                            "word": word,
+                            "at": at,
+                            "reason": "example_chunk_sha256_mismatch",
+                        }
+                    )
+                    continue
                 start, end = span
                 if end > len(chunk_text):
                     skipped.append(
@@ -1395,7 +1477,7 @@ def decide(
                     "table": table,
                     "id": row_id,
                     "span": span,
-                    "chunk_sha256": text_sha256(chunk_text),
+                    "chunk_sha256": pick_chunk_sha,
                 }
                 val_sha = decision_example_digest(card_id, entry, sense_id, def_sha, text, passage, pick_link_sha)
                 verified_examples.append({"text": text, "passage": passage, "value_sha256": val_sha})
@@ -1604,6 +1686,28 @@ def apply_decision(
         res_plain: dict[str, Any] = fn(readers, payload, card_id, record["senses"], own_forms, live_link)
         return res_plain
 
+    def _record_verdict(verdict: dict[str, Any]) -> None:
+        if verdict["state"] == "admitted":
+            if verdict.get("label") == "literature":
+                if admitted_literature:
+                    reasons.append("example_literature_example_limit")
+                    pending_list.append(
+                        {
+                            **verdict,
+                            "state": "pending_admission",
+                            "reason": "literature_example_limit",
+                            "review": {"state": "pending_admission", "reason": "literature_example_limit"},
+                        }
+                    )
+                else:
+                    admitted_literature.append(verdict)
+            else:
+                admitted_readable.append(verdict)
+        else:
+            code = (verdict.get("reason") or "admission_failed").split(":")[0]
+            reasons.append(code if code.startswith("example_") else f"example_{code}")
+            pending_list.append({**verdict, "review": {"state": "pending_admission", "reason": verdict["reason"]}})
+
     for ex in decision.get("examples") or []:
         if not isinstance(ex, dict):
             reasons.append("decision_passage_malformed")
@@ -1668,29 +1772,20 @@ def apply_decision(
             },
         }
         verdict = _call_admit(admission_payload, has_readable_first=bool(admitted_readable))
-        if verdict["state"] == "admitted":
-            if verdict.get("label") == "literature":
-                admitted_literature.append(verdict)
-            else:
-                admitted_readable.append(verdict)
-        elif verdict.get("reason") == "literature_example_requires_readable_first":
+        if verdict["state"] != "admitted" and verdict.get("reason") == "literature_example_requires_readable_first":
             deferred_literature.append(admission_payload)
         else:
-            code = (verdict.get("reason") or "admission_failed").split(":")[0]
-            reasons.append(code if code.startswith("example_") else f"example_{code}")
-            pending_list.append({**verdict, "review": {"state": "pending_admission", "reason": verdict["reason"]}})
+            _record_verdict(verdict)
 
     for payload in deferred_literature:
-        verdict = _call_admit(payload, has_readable_first=bool(admitted_readable))
-        if verdict["state"] == "admitted":
-            admitted_literature.append(verdict)
-        else:
-            code = (verdict.get("reason") or "admission_failed").split(":")[0]
-            reasons.append(code if code.startswith("example_") else f"example_{code}")
-            pending_list.append({**verdict, "review": {"state": "pending_admission", "reason": verdict["reason"]}})
+        _record_verdict(_call_admit(payload, has_readable_first=bool(admitted_readable)))
 
-    # Readable examples always stand first on the card; harder literature examples follow.
-    admitted_list = admitted_readable + admitted_literature
+    # Readable first example stands first; at most one harder literature quotation takes second place.
+    admitted_list = (
+        admitted_readable[:1] + admitted_literature[:1] + admitted_readable[1:]
+        if admitted_readable
+        else list(admitted_literature[:1])
+    )
 
     if admitted_list:
         record["examples"] = admitted_list + pending_list

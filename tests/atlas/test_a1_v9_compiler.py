@@ -1556,7 +1556,7 @@ def test_decided_ulif_binding_empty_gloss_requires_exact_stressed_headword():
         readers, "мова", "noun", [{"ulif_entry_id": 10, "sense_gloss": "", "headword": "мо́ва"}], "review"
     )
     assert bound["state"] == "bound" and bound["ulif_entry_id"] == 10
-    assert "headword мо́ва" in bound["decided_by"]
+    assert "мо́ва" in bound["decided_by"]
     for bad_pick in (
         {"ulif_entry_id": 10, "sense_gloss": ""},
         {"ulif_entry_id": 10, "sense_gloss": "", "headword": "мова́"},
@@ -1598,7 +1598,7 @@ def test_decided_ulif_binding_empty_gloss_requires_exact_stressed_headword():
         },
     )
     assert chosen is not None and chosen["id"] == 244000
-    assert ev is not None and "headword хоті́ти" in ev
+    assert ev is not None and "хоті́ти" in ev
     for bad_gloss_pick in (
         {"ulif_entry_id": 244000, "sense_gloss": "", "decided_by": "g t1, s t2"},
         {"ulif_entry_id": 244000, "sense_gloss": "", "headword": "хо́тіти", "decided_by": "g t1, s t2"},

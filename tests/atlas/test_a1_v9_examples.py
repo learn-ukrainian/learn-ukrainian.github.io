@@ -200,6 +200,11 @@ def test_ordinary_textbook_page_with_numbered_task_admits_prose_but_refuses_inst
             "У лісі квітнуть підсніжники.\n",
             "form_choice_or_gap_drill",
         ),
+        (
+            51590,
+            "1. пишу / пише\nУ лісі квітнуть підсніжники.\n",
+            "form_choice_or_gap_drill",
+        ),
     ],
 )
 def test_appendix_defective_pages_excluded_as_a_whole(page_id: int, snippet: str, expected_kind: str):
@@ -216,6 +221,13 @@ def test_appendix_defective_pages_excluded_as_a_whole(page_id: int, snippet: str
     )
     assert result["state"] == "pending_admission"
     assert expected_kind in result["excluded_scope"]
+    if page_id == 51590:
+        for clean_page in (
+            "Ми йдемо додому / на прогулянку.\nУ лісі квітнуть підсніжники.\n",
+            "1. 01/09/2025 почався новий навчальний рік.\nУ лісі квітнуть підсніжники.\n",
+            "Правило: займенники він/вона позначають особу.\nУ лісі квітнуть підсніжники.\n",
+        ):
+            assert examples.defective_page_marks(clean_page) == []
 
 
 def test_appendix_52726_page_stays_but_answer_key_and_worked_answer_are_refused():
@@ -772,12 +784,22 @@ def _learner_passage(
             {},
             "example_in_excluded_scope:",
         ),
-        # 3. Answer key (extended header)
+        # 3. Answer key (extended header and numbered exercise headers)
         (
             "answer_key_ulp6",
             54623,
             "ulp-6-00-lesson-notes",
             "Відповіді на запитання\n\n1.   Ми любимо читати книжки.\n",
+            "Ми любимо читати книжки.",
+            {"книжки"},
+            {},
+            "example_in_excluded_scope:",
+        ),
+        (
+            "answer_key_with_exercise_numbers",
+            54624,
+            "ulp-6-00-lesson-notes",
+            "Відповіді до вправ 1–2\n\n1.   Ми любимо читати книжки.\n",
             "Ми любимо читати книжки.",
             {"книжки"},
             {},
@@ -936,6 +958,36 @@ def test_learner_books_refusal_set(
     res = examples.admit(readers, _approved_pick(sentence, passage), CARD_ID, [SENSE], forms, LINK)
     assert res["state"] == "pending_admission", (kind, res)
     assert res["reason"].startswith(expected_prefix), (kind, res)
+    if kind == "answer_key_with_exercise_numbers":
+        for hdr in ("Відповіді: вправа 3", "Відповіді 2-57"):
+            c_hdr = f"{hdr}\n\n1.   {sentence}\n"
+            r_hdr = _FakeReaders(
+                rows={("textbooks", row_id): _textbook_row(row_id, c_hdr, grade="", source_file=source_file)}
+            )
+            res_hdr = examples.admit(
+                r_hdr,
+                _approved_pick(sentence, _learner_passage(row_id, source_file, c_hdr, sentence)),
+                CARD_ID,
+                [SENSE],
+                forms,
+                LINK,
+            )
+            assert res_hdr["state"] == "pending_admission", (hdr, res_hdr)
+            assert "answer_key" in res_hdr["excluded_scope"], (hdr, res_hdr)
+        prose_sent = "Відповідь була дуже проста."
+        prose_chunk = f"{prose_sent}\n"
+        r_prose = _FakeReaders(
+            rows={("textbooks", row_id): _textbook_row(row_id, prose_chunk, grade="", source_file=source_file)}
+        )
+        res_prose = examples.admit(
+            r_prose,
+            _approved_pick(prose_sent, _learner_passage(row_id, source_file, prose_chunk, prose_sent)),
+            CARD_ID,
+            [SENSE],
+            {"проста"},
+            LINK,
+        )
+        assert res_prose["state"] == "admitted", res_prose
 
 
 def test_approved_learner_books_admit_clean_first_example_and_refuse_unknown_source() -> None:
