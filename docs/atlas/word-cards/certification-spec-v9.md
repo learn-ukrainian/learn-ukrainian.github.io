@@ -198,10 +198,10 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
   marks, ASCII apostrophe, lowercase, trailing `! ? . …` stripped). Each row records `card_id`, `word`,
   `pos`, VESUM `entry` (or `null`), `kind` (`word`, `phrase`, `name`), first `plans/a1-plan-v4.md` `lesson`
   (mapped via `old` module numbers in `curriculum/l2-uk-en/curriculum.yaml` `a1-v1` and Section 1 word
-  lists; `null` for store-only entries not named in Section 1), `word_id` and `reason`. Twelve entries
+  lists; `null` for store-only entries not named in Section 1), `word_id` and `reason`. Eleven entries
   used solely in old module 45 (`when-and-where`) are left out and counted; `саме` (`W-073`) stays via
   `_words.yaml` with `lesson: null`, and `так` keeps both `_words.yaml`/`selection.json` POS entries
-  (`part` and `adv`), giving 1,484 rows (1,156 headwords, 328 linked forms, 184 multiword). Store records marked `learner: false`
+  (`part` and `adv`), giving 1,514 rows (1,186 headwords, 328 linked forms, 184 multiword). Store records marked `learner: false`
   (such as archaic `передо`) are withheld and produce no row. Proper names and Ukrainian feasts keep
   their Правопис 2019 capital letters in `word` (`Павло`, `Штати`, `Великдень`, `Святвечір`, `Новий рік`,
   `День Незалежності України`, and their greetings). A `DECIDED_ROWS` table in `words.py` maps each decided
@@ -215,7 +215,11 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
   `що` 429016, and neuter `сім'я` 359285). Inventory keys with several VESUM entries keep
   one row with `entry: null` and `reason: "several_dictionary_entries"`. Existing `wc_` IDs from
   `selection.json`, `pilot.json` and `registry/atlas/identity/` are kept read-only; new opaque `wc_` IDs
-  are minted once and preserved on rerun.
+  are minted once and preserved on rerun. `sources` records the SHA-256 digest of every input file
+  (including all `plans/a1-plan-v4*.md` files and `selection.json`): the committed-list test runs the
+  byte comparison and `_words.yaml`/`selection.json` checks only when those recorded digests match the
+  present inputs (while always checking committed card IDs and row-count consistency), whereas
+  `words --check` keeps refusing any drift.
 - **Decisions (`registry/atlas/a1-v9/decisions/*.json`, schema `a1-v9-decisions.v1`):**
   `python -m scripts.atlas.a1_v9 decide --picks P --review R --picked-by-model M1 --approved-by-model M2 --picks-sha256 SHA --out registry/atlas/a1-v9/decisions/NAME.json`
   requires `--picked-by-model`, `--approved-by-model` and `--picks-sha256` before reading any answer file

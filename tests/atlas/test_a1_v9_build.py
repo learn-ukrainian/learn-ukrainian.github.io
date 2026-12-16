@@ -7,7 +7,6 @@ import hashlib
 import json
 import re
 import sqlite3
-import subprocess
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
@@ -264,6 +263,7 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
         "## Open items\n"
     )
     (tmp_path / "plans/a1-plan-v4.md").write_text(plan)
+    (tmp_path / "plans/a1-plan-v4-section-2.md").write_text("### Lesson 2. Другий урок\n")
 
     inventory = {
         "normalization": {"context_pos": {"noun": "noun", "verb": "verb"}},
@@ -413,45 +413,63 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
     assert by_word["Великдень"]["kind"] == "word" and by_word["Великдень"]["entry"] == 37660
 
     first_bytes = (tmp_path / words.WORDS_FILE).read_bytes()
+    assert set(doc1["sources"]["plan_files"]) == {"plans/a1-plan-v4.md", "plans/a1-plan-v4-section-2.md"}
     doc2 = words.write_word_list(tmp_path, check=True)
     assert doc2 == doc1
     assert (tmp_path / words.WORDS_FILE).read_bytes() == first_bytes
 
+    # Point 3: committed-list check refuses hand-edited list when inputs match, allows changed inputs,
+    # while `write_word_list(..., check=True)` keeps refusing any drift.
+    words_path = tmp_path / words.WORDS_FILE
+    edited = copy.deepcopy(doc1)
+    edited["rows"][0]["lesson"] = 99
+    words_path.write_text(json.dumps(edited, ensure_ascii=False, indent=2) + "\n")
+    with pytest.raises(sources.Refusal, match="words_list_drift"):
+        words.check_committed_word_list(tmp_path)
+
+    words_path.write_bytes(first_bytes)
+    (tmp_path / "plans/a1-plan-v4-section-2.md").write_text("### Lesson 2. Новий текст\n")
+    checked = words.check_committed_word_list(tmp_path)
+    assert checked["inputs_match"] is False
+    with pytest.raises(sources.Refusal, match="words_list_drift"):
+        words.write_word_list(tmp_path, check=True)
+
 
 def test_committed_words_json_matches_git_inputs_and_preserves_selection_ids() -> None:
-    """Defect class: committed `registry/atlas/a1-v9/words.json` drifts from Git inputs, includes
-    withheld `learner: false` records, drops a non-withheld `selection.json` card ID, or collides
-    with a non-A1 pilot homonym card ID."""
-    doc = words.write_word_list(words.ROOT, check=True)
+    """Defect class: committed `registry/atlas/a1-v9/words.json` has malformed/duplicate IDs or
+    inconsistent counts, drifts from unchanged Git inputs, includes withheld `learner: false` records,
+    drops a non-withheld `selection.json` card ID, or collides with a non-A1 pilot homonym card ID."""
+    checked = words.check_committed_word_list(words.ROOT)
+    doc = checked["doc"]
     rows = doc["rows"]
     card_ids = [r["card_id"] for r in rows]
     assert len(card_ids) == len(set(card_ids))
     assert all(words.CARD_ID_RE.fullmatch(cid) for cid in card_ids)
 
-    store_path = words.ROOT / words.WORD_STORE
-    store_raw = (
-        store_path.read_text()
-        if store_path.exists()
-        else subprocess.check_output(["git", "-C", str(words.ROOT), "show", f"HEAD:{words.WORD_STORE}"]).decode("utf-8")
-    )
-    word_store = yaml.safe_load(store_raw)
-    withheld_word_ids = {
-        item["id"]
-        for item in word_store["words"]
-        if item.get("learner") is False
-        or (bool(item.get("forms")) and all(f.get("learner") is False for f in item["forms"]))
-    }
-    assert withheld_word_ids
+    if checked["word_store_matches"]:
+        store_raw = words.read_repo_bytes(words.ROOT, words.WORD_STORE).decode("utf-8")
+        word_store = yaml.safe_load(store_raw)
+        withheld_word_ids = {
+            item["id"]
+            for item in word_store["words"]
+            if item.get("learner") is False
+            or (bool(item.get("forms")) and all(f.get("learner") is False for f in item["forms"]))
+        }
+        assert withheld_word_ids
+        assert not ({r.get("word_id") for r in rows} & withheld_word_ids)
 
-    selection = json.loads((words.ROOT / words.SELECTION).read_text())
-    selected_ids = {
-        r["card_id"] for r in selection["records"] if r.get("card_id") and r.get("word_id") not in withheld_word_ids
-    }
-    withheld_card_ids = {
-        r["card_id"] for r in selection["records"] if r.get("card_id") and r.get("word_id") in withheld_word_ids
-    }
-    assert selected_ids <= set(card_ids)
-    assert not (withheld_card_ids & set(card_ids))
+        if checked["selection_matches"]:
+            selection = json.loads(words.read_repo_bytes(words.ROOT, words.SELECTION).decode("utf-8"))
+            selected_ids = {
+                r["card_id"]
+                for r in selection["records"]
+                if r.get("card_id") and r.get("word_id") not in withheld_word_ids
+            }
+            withheld_card_ids = {
+                r["card_id"] for r in selection["records"] if r.get("card_id") and r.get("word_id") in withheld_word_ids
+            }
+            assert selected_ids <= set(card_ids)
+            assert not (withheld_card_ids & set(card_ids))
 
     pilot = json.loads((words.ROOT / words.PILOT).read_text())
     non_a1_homonyms = {
@@ -461,8 +479,6 @@ def test_committed_words_json_matches_git_inputs_and_preserves_selection_ids() -
         if not c["a1_view"]
     }
     assert not (non_a1_homonyms & set(card_ids))
-    assert doc["counts"]["multiword"] == 184
-    assert doc["counts"]["left_out_old_module_45"] == 12
 
 
 class _RecordingConn:
@@ -1188,7 +1204,11 @@ def test_page_hides_technical_internals_resolves_cross_ref_filters_gov_and_order
             "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-99"},
         },
     }
-    card_a["withheld"] = [{"plain": "кафею", "reason": "vesum_rare"}]
+    card_a["withheld"] = [
+        {"plain": "кафею", "reason": "vesum_rare"},
+        {"plain": "діти", "tags": "noun:anim:p:v_zna:rare", "reason": "vesum_rare"},
+        {"plain": "бажаєм", "tags": "verb:imperf:pres:p:1:subst", "reason": "vesum_subst"},
+    ]
     card_a["examples"] = [
         {
             "state": "admitted",
@@ -1307,6 +1327,14 @@ def test_page_hides_technical_internals_resolves_cross_ref_filters_gov_and_order
         assert forbidden not in html, f"Technical string leaked into HTML: {forbidden}"
     assert "кафею" in visible_all
     assert "кафею" not in visible_outside_audit
+    card_a_node = doc.find(tag="article", elem_id="wc_aaaaaaaaaaaa")
+    assert card_a_node is not None
+    card_a_audit_el = card_a_node.find(tag="details", cls="wc-audit")
+    assert card_a_audit_el is not None
+    withheld_lis = [li.visible_text() for li in card_a_audit_el.find_all(tag="li") if "діти" in li.visible_text()]
+    assert len(withheld_lis) == 1
+    assert "знахідний відмінок множини" in withheld_lis[0]
+    assert "бажаєм" in withheld_lis[0] and "теперішній час" in withheld_lis[0] and "ми" in withheld_lis[0]
     credits_el = doc.find(cls="wc-credits")
     assert credits_el is not None
     credits_text = credits_el.visible_text()
@@ -2623,6 +2651,7 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
         "## Open items\n"
     )
     (tmp_path / "plans/a1-plan-v4.md").write_text(plan)
+    (tmp_path / "plans/a1-plan-v4-section-2.md").write_text("### Lesson 2. Другий урок\n")
     (tmp_path / "curriculum/l2-uk-en/evidence/a1/_words.yaml").write_text(
         yaml.safe_dump(
             {

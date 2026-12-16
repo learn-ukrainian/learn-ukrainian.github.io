@@ -4,29 +4,38 @@
     "inventory": "registry/atlas/a1-v1-inventory.json",
     "inventory_sha256": "4cbcb769f0e8379d43a2cd86e48ef353e2328e0b5a895b410f540547cc409a59",
     "word_store": "curriculum/l2-uk-en/evidence/a1/_words.yaml",
-    "word_store_sha256": "2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb",
+    "word_store_sha256": "dfa6ad9b0e6c5b60cdee2cc00076b759290e591180c90b9c7122a7b6cfdd93dc",
     "plan": "plans/a1-plan-v4.md",
     "plan_sha256": "445a6c2375349c5e3fcfaafabb5ea4669a1c1353338a41f86088271ec0d3b833",
+    "plan_files": {
+      "plans/a1-plan-v4-section-2.md": "61cd5c585e71e7270a162fd1b833575a6b60d754d0ff51164d09c7b89287a885",
+      "plans/a1-plan-v4-section-3.md": "e9709157f83d9d1aa0125c1f885433b1f3e13041982f3ba1f19c59f0d4c69202",
+      "plans/a1-plan-v4-section-4.md": "31bbbecd8ee6d1e10f8aad784838ab4aea26188fd03d310983726b537c21dcb4",
+      "plans/a1-plan-v4-section-5.md": "4c8b9e48b3e14f8369d8b2d1f1bfba2e40cdc486bd04a637e5b7b79c71b842ed",
+      "plans/a1-plan-v4-section-6.md": "522442b6de97a849178e5dd12b70d7274d83194da6cb6459d3989689d709416b",
+      "plans/a1-plan-v4.md": "445a6c2375349c5e3fcfaafabb5ea4669a1c1353338a41f86088271ec0d3b833"
+    },
     "curriculum": "curriculum/l2-uk-en/curriculum.yaml",
-    "curriculum_sha256": "60b2c946b6f9c924187a50fb6f4d1c45b654921e273a14f8554b9778d81ef136"
+    "curriculum_sha256": "60b2c946b6f9c924187a50fb6f4d1c45b654921e273a14f8554b9778d81ef136",
+    "selection": "registry/atlas/a1/selection.json",
+    "selection_sha256": "36792abc3396ffd02ef484a898b293454f52c9fcb74f3c376815da7a77c4ceac"
   },
   "counts": {
-    "total": 1484,
-    "headwords": 1156,
+    "total": 1514,
+    "headwords": 1186,
     "linked_forms": 328,
-    "words": 1247,
+    "words": 1267,
     "phrases": 190,
-    "names": 47,
+    "names": 57,
     "multiword": 184,
-    "without_entry": 254,
-    "several_dictionary_entries": 57,
-    "left_out_old_module_45": 12,
+    "without_entry": 249,
+    "several_dictionary_entries": 54,
+    "left_out_old_module_45": 11,
     "existing_card_ids": 440,
-    "minted_card_ids": 1044
+    "minted_card_ids": 1074
   },
   "left_out_old_module_45": [
     "відтоді",
-    "дерево",
     "деталь",
     "казати",
     "кома",
@@ -215,7 +224,7 @@
       "entry": 200835,
       "kind": "word",
       "lesson": 1,
-      "word_id": null,
+      "word_id": "W-323",
       "reason": null,
       "card_id": "wc_pjpsnj7c7ctd"
     },
@@ -225,18 +234,18 @@
       "entry": 206584,
       "kind": "word",
       "lesson": 1,
-      "word_id": null,
+      "word_id": "W-325",
       "reason": null,
       "card_id": "wc_f1k1r2j836hx"
     },
     {
       "word": "море",
-      "pos": null,
-      "entry": null,
+      "pos": "noun",
+      "entry": 207546,
       "kind": "word",
       "lesson": 1,
-      "word_id": null,
-      "reason": "several_dictionary_entries",
+      "word_id": "W-326",
+      "reason": null,
       "card_id": "wc_yzbbz2w9p3f5"
     },
     {
@@ -245,7 +254,7 @@
       "entry": 204813,
       "kind": "word",
       "lesson": 1,
-      "word_id": null,
+      "word_id": "W-324",
       "reason": null,
       "card_id": "wc_ahfex5jz3eb1"
     },
@@ -285,7 +294,7 @@
       "entry": 239613,
       "kind": "word",
       "lesson": 1,
-      "word_id": null,
+      "word_id": "W-327",
       "reason": null,
       "card_id": "wc_3w85wae3fyva"
     },
@@ -375,7 +384,7 @@
       "entry": 358937,
       "kind": "word",
       "lesson": 1,
-      "word_id": null,
+      "word_id": "W-328",
       "reason": null,
       "card_id": "wc_3yy18dm7bfjn"
     },
@@ -747,7 +756,7 @@
       "entry": 436589,
       "kind": "word",
       "lesson": 2,
-      "word_id": null,
+      "word_id": "W-370",
       "reason": null,
       "card_id": "wc_jhar8ysqfdjp"
     },
@@ -1078,7 +1087,7 @@
       "entry": 408491,
       "kind": "word",
       "lesson": 3,
-      "word_id": null,
+      "word_id": "W-337",
       "reason": null,
       "card_id": "wc_t1zm7d8arhta"
     },
@@ -2171,12 +2180,12 @@
     },
     {
       "word": "батьки",
-      "pos": null,
-      "entry": null,
+      "pos": "noun",
+      "entry": 18171,
       "kind": "word",
       "lesson": 12,
-      "word_id": null,
-      "reason": "several_dictionary_entries",
+      "word_id": "W-335",
+      "reason": null,
       "card_id": "wc_8bznfew6cnwn"
     },
     {
@@ -2216,7 +2225,7 @@
       "entry": 104589,
       "kind": "word",
       "lesson": 12,
-      "word_id": null,
+      "word_id": "W-336",
       "reason": null,
       "card_id": "wc_j9q52sf0yac7"
     },
@@ -2573,7 +2582,7 @@
       "entry": 201246,
       "kind": "name",
       "lesson": 15,
-      "word_id": null,
+      "word_id": "W-346",
       "reason": null,
       "card_id": "wc_p2115pbkvgfc"
     },
@@ -2673,7 +2682,7 @@
       "entry": 377643,
       "kind": "word",
       "lesson": 15,
-      "word_id": null,
+      "word_id": "W-364",
       "reason": null,
       "card_id": "wc_rcxyyvh7qtww"
     },
@@ -6004,7 +6013,7 @@
       "entry": 334929,
       "kind": "word",
       "lesson": 27,
-      "word_id": null,
+      "word_id": "W-363",
       "reason": null,
       "card_id": "wc_vk8sh6re8ywa"
     },
@@ -6153,7 +6162,7 @@
       "entry": 116389,
       "kind": "word",
       "lesson": 28,
-      "word_id": null,
+      "word_id": "W-339",
       "reason": null,
       "card_id": "wc_k2zx23s3frd0"
     },
@@ -8864,12 +8873,12 @@
     },
     {
       "word": "Олена",
-      "pos": null,
-      "entry": null,
+      "pos": "noun",
+      "entry": 252835,
       "kind": "name",
       "lesson": 38,
-      "word_id": null,
-      "reason": "several_dictionary_entries",
+      "word_id": "W-333",
+      "reason": null,
       "card_id": "wc_8bb9ddgstrbb"
     },
     {
@@ -9441,7 +9450,7 @@
       "entry": 188792,
       "kind": "word",
       "lesson": 43,
-      "word_id": null,
+      "word_id": "W-359",
       "reason": null,
       "card_id": "wc_2m7ckvpehwzw"
     },
@@ -9972,7 +9981,7 @@
       "entry": 207634,
       "kind": "word",
       "lesson": 46,
-      "word_id": null,
+      "word_id": "W-360",
       "reason": null,
       "card_id": "wc_09xajc4phx27"
     },
@@ -10002,7 +10011,7 @@
       "entry": 247639,
       "kind": "word",
       "lesson": 46,
-      "word_id": null,
+      "word_id": "W-362",
       "reason": null,
       "card_id": "wc_7wrr6g9ckrmt"
     },
@@ -10885,7 +10894,7 @@
     {
       "word": "Олену",
       "pos": "noun",
-      "entry": null,
+      "entry": 252835,
       "kind": "name",
       "lesson": 50,
       "word_id": null,
@@ -11321,7 +11330,7 @@
       "entry": 7970,
       "kind": "name",
       "lesson": 52,
-      "word_id": null,
+      "word_id": "W-332",
       "reason": null,
       "card_id": "wc_8zsg5vsnctsn"
     },
@@ -11478,7 +11487,7 @@
     {
       "word": "Олено",
       "pos": "noun",
-      "entry": null,
+      "entry": 252835,
       "kind": "name",
       "lesson": 52,
       "word_id": null,
@@ -13588,6 +13597,26 @@
       "card_id": "wc_nj86cj7g771m"
     },
     {
+      "word": "ананас",
+      "pos": "noun",
+      "entry": 7446,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-349",
+      "reason": null,
+      "card_id": "wc_8797em0kt8ts"
+    },
+    {
+      "word": "Анна",
+      "pos": "noun",
+      "entry": 8449,
+      "kind": "name",
+      "lesson": null,
+      "word_id": "W-347",
+      "reason": null,
+      "card_id": "wc_d5h9n0zrjke4"
+    },
+    {
       "word": "Аргентина",
       "pos": "noun",
       "entry": 10944,
@@ -13606,6 +13635,16 @@
       "word_id": "W-145",
       "reason": null,
       "card_id": "wc_y5z6rzcf009h"
+    },
+    {
+      "word": "барабан",
+      "pos": "noun",
+      "entry": 17194,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-350",
+      "reason": null,
+      "card_id": "wc_9rnyq5t27t9h"
     },
     {
       "word": "без",
@@ -13718,6 +13757,16 @@
       "card_id": "wc_x88rb37sz9mg"
     },
     {
+      "word": "валіза",
+      "pos": "noun",
+      "entry": 34394,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-351",
+      "reason": null,
+      "card_id": "wc_trjyq00e9awt"
+    },
+    {
       "word": "ваш",
       "pos": "adj",
       "entry": 35684,
@@ -13728,6 +13777,16 @@
       "card_id": "wc_gn9j4k4701nf"
     },
     {
+      "word": "весь",
+      "pos": "adj",
+      "entry": 39871,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-331",
+      "reason": null,
+      "card_id": "wc_6fnzq4bs7s9p"
+    },
+    {
       "word": "вже",
       "pos": "adv",
       "entry": 40046,
@@ -13736,6 +13795,16 @@
       "word_id": "W-068",
       "reason": null,
       "card_id": "wc_444tyr4bp2q8"
+    },
+    {
+      "word": "взаємно",
+      "pos": "adv",
+      "entry": 40117,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-330",
+      "reason": null,
+      "card_id": "wc_b62fc2bapsz0"
     },
     {
       "word": "вибачити",
@@ -13818,6 +13887,16 @@
       "card_id": "wc_02jam7k0br5x"
     },
     {
+      "word": "горіх",
+      "pos": "noun",
+      "entry": 81578,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-352",
+      "reason": null,
+      "card_id": "wc_9g62vs3z6ry2"
+    },
+    {
       "word": "грім",
       "pos": "noun",
       "entry": 84094,
@@ -13858,6 +13937,26 @@
       "card_id": "wc_w6g505evqyps"
     },
     {
+      "word": "Денис",
+      "pos": "noun",
+      "entry": 91887,
+      "kind": "name",
+      "lesson": null,
+      "word_id": "W-344",
+      "reason": null,
+      "card_id": "wc_p1x4kzdpmtas"
+    },
+    {
+      "word": "дерево",
+      "pos": "noun",
+      "entry": 92383,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-353",
+      "reason": null,
+      "card_id": "wc_z6c7j8k2j6w2"
+    },
+    {
       "word": "джміль",
       "pos": "noun",
       "entry": 94631,
@@ -13866,6 +13965,16 @@
       "word_id": "W-132",
       "reason": null,
       "card_id": "wc_t9h79v5h4fmf"
+    },
+    {
+      "word": "Джон",
+      "pos": "noun",
+      "entry": 94685,
+      "kind": "name",
+      "lesson": null,
+      "word_id": "W-334",
+      "reason": null,
+      "card_id": "wc_xkyf4f0kb90t"
     },
     {
       "word": "дзвінок",
@@ -14048,6 +14157,16 @@
       "card_id": "wc_pymerpgyd5nv"
     },
     {
+      "word": "енергія",
+      "pos": "noun",
+      "entry": 111440,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-354",
+      "reason": null,
+      "card_id": "wc_ehsprnh0g7jv"
+    },
+    {
       "word": "ж",
       "pos": "part",
       "entry": 114826,
@@ -14056,6 +14175,16 @@
       "word_id": "W-064",
       "reason": null,
       "card_id": "wc_a2va4p0vxsb9"
+    },
+    {
+      "word": "жаба",
+      "pos": "noun",
+      "entry": 114827,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-355",
+      "reason": null,
+      "card_id": "wc_6atc3rzg56r6"
     },
     {
       "word": "жабка",
@@ -14148,6 +14277,16 @@
       "card_id": "wc_mwvwf46gv8m6"
     },
     {
+      "word": "йога",
+      "pos": "noun",
+      "entry": 157451,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-358",
+      "reason": null,
+      "card_id": "wc_jxg12vnza7da"
+    },
+    {
       "word": "калина",
       "pos": "noun",
       "entry": 158856,
@@ -14156,6 +14295,16 @@
       "word_id": "W-191",
       "reason": null,
       "card_id": "wc_xbsn7xgtjx16"
+    },
+    {
+      "word": "Катя",
+      "pos": "noun",
+      "entry": 162511,
+      "kind": "name",
+      "lesson": null,
+      "word_id": "W-343",
+      "reason": null,
+      "card_id": "wc_69pgh8fby2dz"
     },
     {
       "word": "квітувати",
@@ -14186,6 +14335,16 @@
       "word_id": "W-310",
       "reason": null,
       "card_id": "wc_pq90pa9b9p4c"
+    },
+    {
+      "word": "класно",
+      "pos": "adv",
+      "entry": 167429,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-338",
+      "reason": null,
+      "card_id": "wc_5mzj7m8ykfaw"
     },
     {
       "word": "клен",
@@ -14348,6 +14507,16 @@
       "card_id": "wc_2bms3z5tgfap"
     },
     {
+      "word": "Марина",
+      "pos": "noun",
+      "entry": 195852,
+      "kind": "name",
+      "lesson": null,
+      "word_id": "W-341",
+      "reason": null,
+      "card_id": "wc_kkmpp9zmab9e"
+    },
+    {
       "word": "межи",
       "pos": "prep",
       "entry": 198975,
@@ -14466,6 +14635,26 @@
       "word_id": "W-258",
       "reason": null,
       "card_id": "wc_fwmv055j4gay"
+    },
+    {
+      "word": "непогано",
+      "pos": "adv",
+      "entry": 235039,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-329",
+      "reason": null,
+      "card_id": "wc_81p7z8a7wx9d"
+    },
+    {
+      "word": "ножиці",
+      "pos": "noun",
+      "entry": 240880,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-361",
+      "reason": null,
+      "card_id": "wc_nfec4syd3zhe"
     },
     {
       "word": "Нонна",
@@ -14656,6 +14845,16 @@
       "word_id": "W-090",
       "reason": null,
       "card_id": "wc_75hgxg6s9p6f"
+    },
+    {
+      "word": "Полонне",
+      "pos": "noun",
+      "entry": 295372,
+      "kind": "name",
+      "lesson": null,
+      "word_id": "W-340",
+      "reason": null,
+      "card_id": "wc_zeqnvwjpjq09"
     },
     {
       "word": "Поліна",
@@ -14908,6 +15107,16 @@
       "card_id": "wc_yd5bn0j0m0j2"
     },
     {
+      "word": "справа",
+      "pos": "noun",
+      "entry": 370584,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-322",
+      "reason": null,
+      "card_id": "wc_nxepb09rqn6k"
+    },
+    {
       "word": "старенький",
       "pos": "adj",
       "entry": 371973,
@@ -14936,6 +15145,16 @@
       "word_id": "W-316",
       "reason": null,
       "card_id": "wc_6hprqx1dg9b3"
+    },
+    {
+      "word": "Тетяна",
+      "pos": "noun",
+      "entry": 385908,
+      "kind": "name",
+      "lesson": null,
+      "word_id": "W-345",
+      "reason": null,
+      "card_id": "wc_ddn0nc0cevg4"
     },
     {
       "word": "тин",
@@ -15008,6 +15227,16 @@
       "card_id": "wc_ym7059rgw2y5"
     },
     {
+      "word": "фотоапарат",
+      "pos": "noun",
+      "entry": 408412,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-365",
+      "reason": null,
+      "card_id": "wc_2zxck2s7hhb0"
+    },
+    {
       "word": "цимбали",
       "pos": "noun",
       "entry": 416897,
@@ -15016,6 +15245,16 @@
       "word_id": "W-128",
       "reason": null,
       "card_id": "wc_cb293gm63402"
+    },
+    {
+      "word": "цукерка",
+      "pos": "noun",
+      "entry": 417733,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-366",
+      "reason": null,
+      "card_id": "wc_mtkb2jm7ws8k"
     },
     {
       "word": "через",
@@ -15046,6 +15285,16 @@
       "word_id": "W-086",
       "reason": null,
       "card_id": "wc_4jz4agdm3dd7"
+    },
+    {
+      "word": "шапка",
+      "pos": "noun",
+      "entry": 423084,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-367",
+      "reason": null,
+      "card_id": "wc_74ym5cfzpmwt"
     },
     {
       "word": "шафа",
@@ -15086,6 +15335,26 @@
       "word_id": "W-129",
       "reason": null,
       "card_id": "wc_vh6m2cat8bq5"
+    },
+    {
+      "word": "щітка",
+      "pos": "noun",
+      "entry": 429002,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-368",
+      "reason": null,
+      "card_id": "wc_1hf3dzyb5b8c"
+    },
+    {
+      "word": "Юпітер",
+      "pos": "noun",
+      "entry": 436215,
+      "kind": "name",
+      "lesson": null,
+      "word_id": "W-369",
+      "reason": null,
+      "card_id": "wc_j5ddgexshrkj"
     },
     {
       "word": "юрист",
@@ -15138,6 +15407,16 @@
       "card_id": "wc_6zctbdgkh9dj"
     },
     {
+      "word": "Євген",
+      "pos": "noun",
+      "entry": 113538,
+      "kind": "name",
+      "lesson": null,
+      "word_id": "W-342",
+      "reason": null,
+      "card_id": "wc_3azc7vqc4x9d"
+    },
+    {
       "word": "єнот",
       "pos": "noun",
       "entry": 114516,
@@ -15148,6 +15427,26 @@
       "card_id": "wc_1nf7n6beqbnw"
     },
     {
+      "word": "Іванка",
+      "pos": "noun",
+      "entry": 151618,
+      "kind": "name",
+      "lesson": null,
+      "word_id": "W-348",
+      "reason": null,
+      "card_id": "wc_vtbkmv5ntdwb"
+    },
+    {
+      "word": "іграшка",
+      "pos": "noun",
+      "entry": 151967,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-356",
+      "reason": null,
+      "card_id": "wc_rgmq0p465251"
+    },
+    {
       "word": "іще",
       "pos": "adv",
       "entry": 157179,
@@ -15156,6 +15455,16 @@
       "word_id": "W-067",
       "reason": null,
       "card_id": "wc_ct26h54kmxbr"
+    },
+    {
+      "word": "їжак",
+      "pos": "noun",
+      "entry": 157276,
+      "kind": "word",
+      "lesson": null,
+      "word_id": "W-357",
+      "reason": null,
+      "card_id": "wc_w39e7c58cn02"
     },
     {
       "word": "їхній",

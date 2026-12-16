@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from .examples import display_text
+from .paradigm import CASES, PAST, PERSONS, tag_parts
 from .words import normalize_key, parse_plan_word_order
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -227,6 +228,18 @@ VERB_SECTIONS = (
 )
 GOVERNMENT_MARK = re.compile(r"(?<![\w-])(?:інфін\.|спол\.|дієсл\.)")
 PERSON_ROWS = ("я", "ти", "він, вона, воно", "ми", "ви", "вони")
+CASE_LABELS = dict(CASES)
+PERSON_LABELS = dict(PERSONS)
+PAST_LABELS = dict(PAST)
+VERB_SECTION_LABELS = {key: title.lower() for key, title in VERB_SECTIONS}
+VERB_SECTION_LABELS["futr"] = VERB_SECTION_LABELS["future"]
+NOMINAL_COLUMN_GEN = {
+    "s": "однини",
+    "p": "множини",
+    "m": "чоловічого роду",
+    "f": "жіночого роду",
+    "n": "середнього роду",
+}
 
 
 def reason_text(code: str) -> str:
@@ -350,6 +363,56 @@ def _human_example_source(example: dict[str, Any]) -> str:
 
 def _withheld_label(reason: str) -> str:
     return WITHHELD_LABELS.get(reason, "ненормативний варіант")
+
+
+def _withheld_place(tags: str, *, pos: str = "") -> str:
+    """Grammatical place of a withheld VESUM form in Ukrainian, using the page's table labels."""
+    if not tags:
+        return ""
+    parts = tag_parts(tags)
+    lead = parts[0]
+    if lead == "verb":
+        if "inf" in parts:
+            return VERB_SECTION_LABELS["inf"]
+        if "impers" in parts:
+            return VERB_SECTION_LABELS["impers"]
+        if "past" in parts:
+            who = next((PAST_LABELS[g] for g in ("m", "f", "n", "p") if g in parts), "")
+            return f"{VERB_SECTION_LABELS['past']}, «{who}»" if who else VERB_SECTION_LABELS["past"]
+        tense = next((t for t in ("pres", "futr", "impr") if t in parts), None)
+        if tense is not None:
+            num = "s" if "s" in parts else "p" if "p" in parts else ""
+            person = next((p for p in ("1", "2", "3") if p in parts), "")
+            who = PERSON_LABELS.get(f"{num}:{person}", "")
+            label = VERB_SECTION_LABELS[tense]
+            return f"{label}, «{who}»" if who else label
+        return ""
+    if lead == "advp":
+        return VERB_SECTION_LABELS["advp"]
+    if pos == "verb" and "adjp" in parts:
+        return VERB_SECTION_LABELS["adjp"]
+    case = next((tag for tag in parts if tag in CASE_LABELS), None)
+    if case is not None:
+        case_text = f"{CASE_LABELS[case]} відмінок"
+        if lead == "noun" and "pron" in parts:
+            return case_text
+        if lead in ("adj", "numr"):
+            col = next((tag for tag in ("m", "f", "n", "p") if tag in parts), "")
+        else:
+            col = "p" if "p" in parts else ("s" if any(tag in parts for tag in ("s", "m", "f", "n")) else "")
+        if col:
+            return f"{case_text} {NOMINAL_COLUMN_GEN[col]}"
+        return case_text
+    if "adjp" in parts:
+        return VERB_SECTION_LABELS["adjp"]
+    return ""
+
+
+def _withheld_entry_text(item: dict[str, Any], *, pos: str = "") -> str:
+    label = _withheld_label(str(item.get("reason") or ""))
+    place = _withheld_place(str(item.get("tags") or ""), pos=pos)
+    detail = f"{place}, {label}" if place else label
+    return f"{item['plain']} ({detail})"
 
 
 def _uk_sort_key(word: str) -> tuple[Any, ...]:
@@ -758,7 +821,7 @@ def render_card(
     audit_rows.extend(audit_examples)
     withheld = card.get("withheld") or []
     if withheld:
-        variant_notes = ", ".join(f"{w['plain']} ({_withheld_label(str(w.get('reason') or ''))})" for w in withheld)
+        variant_notes = ", ".join(_withheld_entry_text(w, pos=str(grammar.get("pos") or "")) for w in withheld)
         audit_rows.append(f"<li>Ненормативні або рідковживані варіанти (не показано): {escape(variant_notes)}.</li>")
     if not finished and reasons_for_banner:
         plain_reasons = "; ".join(dict.fromkeys(reason_text(r) for r in reasons_for_banner))
@@ -1075,7 +1138,7 @@ def render_browse_page(
         f"<button type='button' data-filter='finished' aria-pressed='true'>Готові ({finished_count})</button>"
         f"<button type='button' data-filter='waiting' aria-pressed='false'>Очікують ({waiting_count})</button>"
         "</div>"
-        "<label class='wc-sr-only' for='wc-lesson'>Фільтр уроку</label>"
+        "<label class='wc-sr-only' for='wc-lesson'>Показати слова уроку</label>"
         f"<select id='wc-lesson'>{''.join(lesson_options)}</select>"
         f"<span id='wc-shown' class='wc-shown' aria-live='polite'>Показано {finished_count} із {total}</span>"
         "</div>"

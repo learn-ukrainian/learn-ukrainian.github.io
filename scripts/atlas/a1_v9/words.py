@@ -9,6 +9,7 @@ Merges the 2,144 rows of `registry/atlas/a1-v1-inventory.json` and the 321 entri
 
 from __future__ import annotations
 
+import fnmatch
 import hashlib
 import json
 import re
@@ -384,7 +385,7 @@ def _clean_display(text: str) -> str:
     return " ".join(cleaned.strip().split())
 
 
-def _read_repo_bytes(root: Path, rel: str) -> bytes:
+def read_repo_bytes(root: Path, rel: str) -> bytes:
     path = root / rel
     if path.exists():
         return path.read_bytes()
@@ -398,6 +399,30 @@ def _read_repo_bytes(root: Path, rel: str) -> bytes:
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
             raise FileNotFoundError(str(path)) from exc
     raise FileNotFoundError(str(path))
+
+
+def _list_plan_files(root: Path) -> list[str]:
+    """Return sorted repo-relative paths matching `plans/a1-plan-v4*.md` on disk or in `HEAD`."""
+    rels: set[str] = set()
+    plans_dir = root / "plans"
+    if plans_dir.is_dir():
+        for path in plans_dir.glob("a1-plan-v4*.md"):
+            if path.is_file():
+                rels.add(f"plans/{path.name}")
+    if (root / ".git").exists():
+        try:
+            listing = subprocess.check_output(
+                ["git", "-C", str(root), "ls-tree", "--name-only", "HEAD", "plans/"],
+                stderr=subprocess.DEVNULL,
+                timeout=30,
+            ).decode("utf-8")
+        except subprocess.CalledProcessError, subprocess.TimeoutExpired:
+            listing = ""
+        for line in listing.splitlines():
+            rel = line.strip()
+            if rel.startswith("plans/") and fnmatch.fnmatch(rel.removeprefix("plans/"), "a1-plan-v4*.md"):
+                rels.add(rel)
+    return sorted(rels)
 
 
 def parse_plan_lessons(plan_text: str) -> tuple[dict[int, list[int]], dict[str, int]]:
@@ -465,17 +490,12 @@ def _extract_plan_items(raw: str) -> list[str]:
 def parse_plan_word_order(root: Path = ROOT) -> dict[int, dict[str, int]]:
     """Return `{lesson_number: {normalized_word: order_index}}` from `plans/a1-plan-v4*.md`."""
     order: dict[int, dict[str, int]] = {}
-    plan_files: list[Path] = []
-    main_plan = root / PLAN
-    if main_plan.exists():
-        plan_files.append(main_plan)
-    plans_dir = root / "plans"
-    if plans_dir.is_dir():
-        plan_files.extend(sorted(plans_dir.glob("a1-plan-v4-section-*.md")))
-
-    for path in plan_files:
-        text = path.read_text()
-        if path == main_plan:
+    for rel in _list_plan_files(root):
+        try:
+            text = read_repo_bytes(root, rel).decode("utf-8")
+        except FileNotFoundError:
+            continue
+        if rel == PLAN:
             if "## Section 1 in detail" not in text:
                 continue
             text = text.split("## Section 1 in detail", 1)[1]
@@ -506,9 +526,12 @@ def _load_existing_ids(
     by_sp_pos_candidates: dict[tuple[str, str], set[str]] = defaultdict(set)
     reserved: set[str] = set()
 
-    sel_path = root / SELECTION
-    if sel_path.exists():
-        selection = json.loads(sel_path.read_text())
+    try:
+        sel_raw = read_repo_bytes(root, SELECTION)
+    except FileNotFoundError:
+        sel_raw = None
+    if sel_raw is not None:
+        selection = json.loads(sel_raw.decode("utf-8"))
         for rec in selection.get("records") or []:
             card_id = rec.get("card_id")
             if not card_id:
@@ -1032,10 +1055,10 @@ def build_word_list(
     readers: Any = None,
 ) -> dict[str, Any]:
     """Build the canonical A1 plan 4.1 word list document from Git inputs and (when available) VESUM."""
-    inv_bytes = _read_repo_bytes(root, INVENTORY)
-    store_bytes = _read_repo_bytes(root, WORD_STORE)
-    plan_bytes = _read_repo_bytes(root, PLAN)
-    cur_bytes = _read_repo_bytes(root, CURRICULUM)
+    inv_bytes = read_repo_bytes(root, INVENTORY)
+    store_bytes = read_repo_bytes(root, WORD_STORE)
+    plan_bytes = read_repo_bytes(root, PLAN)
+    cur_bytes = read_repo_bytes(root, CURRICULUM)
 
     inventory = json.loads(inv_bytes.decode("utf-8"))
     word_store = yaml.safe_load(store_bytes.decode("utf-8"))
@@ -1339,21 +1362,123 @@ def build_word_list(
         "existing_card_ids": existing_count,
         "minted_card_ids": minted_count,
     }
+    plan_file_digests: dict[str, str] = {}
+    for rel in _list_plan_files(root):
+        data = plan_bytes if rel == PLAN else read_repo_bytes(root, rel)
+        plan_file_digests[rel] = hashlib.sha256(data).hexdigest()
+    sources_meta: dict[str, Any] = {
+        "inventory": INVENTORY,
+        "inventory_sha256": hashlib.sha256(inv_bytes).hexdigest(),
+        "word_store": WORD_STORE,
+        "word_store_sha256": hashlib.sha256(store_bytes).hexdigest(),
+        "plan": PLAN,
+        "plan_sha256": hashlib.sha256(plan_bytes).hexdigest(),
+        "plan_files": plan_file_digests,
+        "curriculum": CURRICULUM,
+        "curriculum_sha256": hashlib.sha256(cur_bytes).hexdigest(),
+    }
+    try:
+        sel_bytes = read_repo_bytes(root, SELECTION)
+    except FileNotFoundError:
+        pass
+    else:
+        sources_meta["selection"] = SELECTION
+        sources_meta["selection_sha256"] = hashlib.sha256(sel_bytes).hexdigest()
     return {
         "schema": SCHEMA,
-        "sources": {
-            "inventory": INVENTORY,
-            "inventory_sha256": hashlib.sha256(inv_bytes).hexdigest(),
-            "word_store": WORD_STORE,
-            "word_store_sha256": hashlib.sha256(store_bytes).hexdigest(),
-            "plan": PLAN,
-            "plan_sha256": hashlib.sha256(plan_bytes).hexdigest(),
-            "curriculum": CURRICULUM,
-            "curriculum_sha256": hashlib.sha256(cur_bytes).hexdigest(),
-        },
+        "sources": sources_meta,
         "counts": counts,
         "left_out_old_module_45": sorted(left_out_45),
         "rows": draft_rows,
+    }
+
+
+def input_digests(root: Path = ROOT) -> dict[str, Any]:
+    """Return SHA-256 digests of the present Git inputs read by `words.json`."""
+    plan_bytes = read_repo_bytes(root, PLAN)
+    plan_files: dict[str, str] = {}
+    for rel in _list_plan_files(root):
+        data = plan_bytes if rel == PLAN else read_repo_bytes(root, rel)
+        plan_files[rel] = hashlib.sha256(data).hexdigest()
+    out: dict[str, Any] = {
+        "inventory": INVENTORY,
+        "inventory_sha256": hashlib.sha256(read_repo_bytes(root, INVENTORY)).hexdigest(),
+        "word_store": WORD_STORE,
+        "word_store_sha256": hashlib.sha256(read_repo_bytes(root, WORD_STORE)).hexdigest(),
+        "plan": PLAN,
+        "plan_sha256": hashlib.sha256(plan_bytes).hexdigest(),
+        "plan_files": plan_files,
+        "curriculum": CURRICULUM,
+        "curriculum_sha256": hashlib.sha256(read_repo_bytes(root, CURRICULUM)).hexdigest(),
+    }
+    try:
+        sel_bytes = read_repo_bytes(root, SELECTION)
+    except FileNotFoundError:
+        pass
+    else:
+        out["selection"] = SELECTION
+        out["selection_sha256"] = hashlib.sha256(sel_bytes).hexdigest()
+    return out
+
+
+def check_committed_word_list(root: Path = ROOT, out: Path | None = None) -> dict[str, Any]:
+    """Verify committed `words.json` invariants always, and byte-parity only when recorded input digests match."""
+    target = out or (root / WORDS_FILE)
+    if not target.exists():
+        raise Refusal("words_list_missing")
+    doc = json.loads(target.read_text())
+    rows = doc.get("rows")
+    require(isinstance(rows, list), "words_list_rows_malformed")
+    card_ids = [r.get("card_id") for r in rows]
+    require(
+        all(isinstance(cid, str) and CARD_ID_RE.fullmatch(cid) for cid in card_ids)
+        and len(card_ids) == len(set(card_ids)),
+        "words_list_invalid_card_ids",
+    )
+    counts = doc.get("counts")
+    require(isinstance(counts, dict), "words_list_counts_malformed")
+    expected_counts = {
+        "total": len(rows),
+        "headwords": sum(1 for r in rows if not r.get("form_of")),
+        "linked_forms": sum(1 for r in rows if r.get("form_of")),
+        "words": sum(1 for r in rows if r["kind"] == "word"),
+        "phrases": sum(1 for r in rows if r["kind"] == "phrase"),
+        "names": sum(1 for r in rows if r["kind"] == "name"),
+        "multiword": sum(1 for r in rows if " " in normalize_key(r["word"])),
+        "without_entry": sum(1 for r in rows if r["entry"] is None),
+        "several_dictionary_entries": sum(1 for r in rows if r["reason"] == "several_dictionary_entries"),
+        "left_out_old_module_45": len(doc.get("left_out_old_module_45") or []),
+    }
+    for key, val in expected_counts.items():
+        require(counts.get(key) == val, f"words_list_count_mismatch:{key}")
+    require(
+        isinstance(counts.get("existing_card_ids"), int)
+        and isinstance(counts.get("minted_card_ids"), int)
+        and counts["existing_card_ids"] + counts["minted_card_ids"] == len(rows),
+        "words_list_count_mismatch:card_id_totals",
+    )
+
+    recorded = doc.get("sources") or {}
+    current = input_digests(root)
+    word_store_matches = recorded.get("word_store_sha256") == current["word_store_sha256"]
+    selection_matches = (
+        "selection_sha256" in current and recorded.get("selection_sha256") == current["selection_sha256"]
+    )
+    all_inputs_match = (
+        recorded.get("inventory_sha256") == current["inventory_sha256"]
+        and word_store_matches
+        and recorded.get("plan_sha256") == current["plan_sha256"]
+        and recorded.get("plan_files") == current["plan_files"]
+        and recorded.get("curriculum_sha256") == current["curriculum_sha256"]
+        and ("selection_sha256" not in current or selection_matches)
+    )
+    if all_inputs_match:
+        write_word_list(root, out=target, check=True)
+    return {
+        "doc": doc,
+        "inputs_match": all_inputs_match,
+        "word_store_matches": word_store_matches,
+        "selection_matches": selection_matches,
     }
 
 
