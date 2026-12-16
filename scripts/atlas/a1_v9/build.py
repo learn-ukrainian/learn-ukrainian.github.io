@@ -20,6 +20,7 @@ from .decisions import (
     load_bindings,
     load_decisions,
     load_pilot_homonyms,
+    parse_id,
     validate_binding,
 )
 from .paradigm import AuxForms, is_clean
@@ -294,9 +295,11 @@ def _binding_dictionary_source(
     pool = readers.sum20_official(lemma) + readers.sum20_mirror(lemma) + readers.vts(lemma)
     if isinstance(dict_spec, dict):
         table = dict_spec.get("table")
-        source_id = dict_spec.get("id")
+        source_id = parse_id(dict_spec.get("id"))
         part_label = str(dict_spec.get("partition") or partition or "")
         expected_sha = dict_spec.get("sha256") or binding.get("dictionary_sha256")
+        if source_id is None:
+            return None, None, "binding_dictionary_entry_missing"
         src = next((s for s in pool if s["table"] == table and s["id"] == source_id), None)
         if src is None:
             return None, None, "binding_dictionary_entry_missing"
@@ -340,7 +343,12 @@ def _resolve_verified_binding(
     ):
         return None, "binding_store_digest_mismatch"
 
-    bound_entry = int(binding["entry"]) if binding.get("entry") is not None else None
+    raw_bound_entry = binding.get("entry")
+    bound_entry: int | None = None
+    if raw_bound_entry is not None:
+        bound_entry = parse_id(raw_bound_entry)
+        if bound_entry is None:
+            return None, "binding_vesum_entry_missing"
     effective_entry = bound_entry if bound_entry is not None else row_entry
     vesum_entry_sha: str | None = None
     if bound_entry is not None and hasattr(readers, "entry_forms"):
@@ -360,10 +368,13 @@ def _resolve_verified_binding(
 
     ulif_picks: list[dict[str, Any]] = []
     for raw_u in binding.get("ulif") or []:
-        if not isinstance(raw_u, dict) or raw_u.get("ulif_entry_id") is None:
+        if not isinstance(raw_u, dict):
+            return None, "binding_ulif_entry_missing"
+        uid = parse_id(raw_u.get("ulif_entry_id"))
+        if uid is None:
             return None, "binding_ulif_entry_missing"
         pick: dict[str, Any] = {
-            "ulif_entry_id": int(raw_u["ulif_entry_id"]),
+            "ulif_entry_id": uid,
             "sense_gloss": str(raw_u.get("sense_gloss") or ""),
         }
         if raw_u.get("headword"):
@@ -692,25 +703,26 @@ def build_course(
     # Expand `several_dictionary_entries` rows when verified decisions name explicit VESUM entries
     # for that word (e.g. `коли` 170386 adv and 170387 conj).
     known_card_ids = {row["card_id"] for row in all_rows}
-    extra_dec_by_word: dict[str, list[tuple[str, dict[str, Any]]]] = {}
+    extra_dec_by_word: dict[str, list[tuple[str, int, dict[str, Any]]]] = {}
     for cid, dec in decisions_by_card.items():
-        if cid in known_card_ids or dec.get("entry") is None or not dec.get("word"):
+        dec_entry = parse_id(dec.get("entry"))
+        if cid in known_card_ids or dec_entry is None or not dec.get("word"):
             continue
-        extra_dec_by_word.setdefault(normalize_key(dec["word"]), []).append((cid, dec))
+        extra_dec_by_word.setdefault(normalize_key(dec["word"]), []).append((cid, dec_entry, dec))
     for items in extra_dec_by_word.values():
-        items.sort(key=lambda pair: (int(pair[1]["entry"]), pair[0]))
+        items.sort(key=lambda item: (item[1], item[0]))
 
     expanded_rows: list[dict[str, Any]] = []
     for row in selected_rows:
         extras = extra_dec_by_word.get(normalize_key(row["word"])) if row.get("entry") is None else None
         if extras:
-            for cid, dec in extras:
+            for cid, dec_entry, dec in extras:
                 expanded_rows.append(
                     {
                         "card_id": cid,
                         "word": dec["word"],
                         "pos": dec.get("pos"),
-                        "entry": int(dec["entry"]),
+                        "entry": dec_entry,
                         "kind": row.get("kind", "word"),
                         "lesson": row.get("lesson"),
                         "word_id": None,

@@ -24,18 +24,21 @@ DECISIONS_DIR = "registry/atlas/a1-v9/decisions"
 ASCII_DIGITS_RE = re.compile(r"^[0-9]+$")
 AT_RE = re.compile(r"^([a-zA-Z0-9_]+):([^\s]+)\s+\[([^\s:]+):([^\s\]]+)\]$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+MAX_ID = (1 << 63) - 1
+MAX_ID_DIGITS = 19
 
 
 def parse_id(value: Any) -> int | None:
-    """Parse a non-negative integer id from an `int` (not `bool`) or ASCII digits `0-9`, else None."""
+    """Parse a non-negative integer id up to `2**63 - 1` from an `int` (not `bool`) or <=19 ASCII digits, else None."""
     if isinstance(value, bool):
         return None
     if isinstance(value, int):
-        return value if value >= 0 else None
+        return value if 0 <= value <= MAX_ID else None
     if isinstance(value, str):
         text = value.strip()
-        if ASCII_DIGITS_RE.fullmatch(text):
-            return int(text)
+        if len(text) <= MAX_ID_DIGITS and ASCII_DIGITS_RE.fullmatch(text):
+            parsed = int(text)
+            return parsed if parsed <= MAX_ID else None
     return None
 
 
@@ -898,7 +901,6 @@ def decide(
         raw_rev_binding = review.get("binding")
         has_rev_binding = raw_rev_binding is not None
         resolved_binding: dict[str, Any] | None = None
-        binding_record: dict[str, Any] | None = None
         if has_pick_binding or has_rev_binding:
             pick_b: dict[str, Any] | None = None
             rev_b: dict[str, Any] | None = None
@@ -954,7 +956,7 @@ def decide(
             if digest_err is not None:
                 skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": digest_err})
                 continue
-            binding_record = {
+            binding_record: dict[str, Any] = {
                 "entry": resolved_binding["bound_entry"],
                 "ulif": resolved_binding["verified_ulif"],
                 "partition": resolved_binding["partition"],
@@ -964,8 +966,12 @@ def decide(
                 binding_record["dictionary"] = resolved_binding["homonym"]["dictionary"]
             if resolved_binding.get("vesum_entry_sha256"):
                 binding_record["vesum_entry_sha256"] = resolved_binding["vesum_entry_sha256"]
+            supplied_build_sha = pick_b.get("vesum_build_sha256") or rev_b.get("vesum_build_sha256")
+            if supplied_build_sha:
+                binding_record["vesum_build_sha256"] = supplied_build_sha
             if hom_key:
                 binding_record["homonym_key"] = hom_key
+            bindings[card_id] = binding_record
             if resolved_binding["effective_entry"] is not None:
                 entry = int(resolved_binding["effective_entry"])
         else:
@@ -1017,8 +1023,6 @@ def decide(
             and pick.get("cross_reference") is None
             and review.get("cross_reference") is None
         ):
-            if binding_record is not None:
-                bindings[card_id] = binding_record
             continue
 
         sense_verdict = review.get("sense")
@@ -1233,8 +1237,6 @@ def decide(
             card_entry["pos"] = word_row["pos"]
         if cross_reference is not None:
             card_entry["cross_reference"] = cross_reference
-        if binding_record is not None:
-            bindings[card_id] = binding_record
         cards[card_id] = card_entry
 
     doc: dict[str, Any] = {

@@ -3471,6 +3471,55 @@ def test_decide_writes_verified_bindings_and_build_compiles_bound_second_homonym
     assert doc_notask["bindings"] == {}
     assert [s["reason"] for s in sk_notask] == ["binding_review_not_independent"]
 
+    # 5. Agreed binding with a refused lesson meaning keeps the verified binding and drops only meaning/examples.
+    rej_picks = json.dumps(
+        {
+            "rows": [
+                {
+                    "card_id": "wc_zamok0000002",
+                    "entry": 128973,
+                    "word": "замок",
+                    "binding": binding_spec,
+                    "sense_id": "s1",
+                    "definition_sha256": zamok2_sha,
+                    "examples": [{"at": "textbooks:123 [0:5]", "text": "Замок"}],
+                }
+            ]
+        },
+        ensure_ascii=False,
+    ).encode()
+    picks_path.write_bytes(rej_picks)
+    review_path.write_text(
+        json.dumps(
+            {
+                "rows": [
+                    {
+                        "card_id": "wc_zamok0000002",
+                        "binding": binding_spec,
+                        "sense": "reject",
+                        "sense_id": "s1",
+                        "examples": [{"at": "textbooks:123 [0:5]", "verdict": "approve"}],
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc_rej, sk_rej = decisions.decide(
+        picks_path,
+        review_path,
+        tmp_path / "out_sense_rej.json",
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=hashlib.sha256(rej_picks).hexdigest(),
+    )
+    assert set(doc_rej["bindings"]) == {"wc_zamok0000002"}
+    assert doc_rej["bindings"]["wc_zamok0000002"]["dictionary"]["sha256"] == zamok_sha
+    assert doc_rej["cards"] == {}
+    assert [s["reason"] for s in sk_rej] == ["sense_not_approved:reject"]
+
 
 def _make_zamok_binding_fixture() -> tuple[_FakeReaders, dict[str, Any], str, str, str]:
     """Synthetic homonym fixture (`замок`: `ЗА́МОК¹` / `ЗАМО́К²`) with ULIF and mirror digests."""
@@ -3760,6 +3809,69 @@ def test_decide_checks_both_sides_binding_digests_and_writes_store_digests(tmp_p
     written = doc_ok["bindings"]["wc_zamok0000002"]
     assert written["dictionary"]["sha256"] == zamok_sha
     assert written["ulif"][0]["sha256"] == ulif_sha
+    assert "vesum_build_sha256" not in written
+
+    # When either side supplies `vesum_build_sha256` matching the store pin, the emitted binding keeps it
+    # and `build` rejects the binding if the store pin later changes.
+    store_build_sha = readers.pins()["vesum_build_sha256"]
+
+    class _ChangedPinReaders(_FakeReaders):
+        def pins(self) -> dict[str, str]:
+            return {**super().pins(), "vesum_build_sha256": "f" * 64}
+
+    changed_readers = _ChangedPinReaders(
+        passages={},
+        forms_by_entry=readers._forms,
+        ulif_by_lemma=readers._ulif,
+        sum20_mirror_by_lemma=readers._sum20_mirror,
+    )
+    for pin_label, pick_b, rev_b in (
+        (
+            "picker_pin",
+            {"entry": 128973, "ulif": [base_ulif], "partition": "ЗАМО́К²", "vesum_build_sha256": store_build_sha},
+            {"entry": 128973, "ulif": [base_ulif], "dictionary": base_dict},
+        ),
+        (
+            "reviewer_pin",
+            {"entry": 128973, "ulif": [base_ulif], "partition": "ЗАМО́К²"},
+            {
+                "entry": 128973,
+                "ulif": [base_ulif],
+                "dictionary": base_dict,
+                "vesum_build_sha256": store_build_sha,
+            },
+        ),
+    ):
+        pin_picks = json.dumps(
+            {"rows": [{"card_id": "wc_zamok0000002", "binding": pick_b}]},
+            ensure_ascii=False,
+        ).encode()
+        picks_path.write_bytes(pin_picks)
+        review_path.write_text(
+            json.dumps({"rows": [{"card_id": "wc_zamok0000002", "binding": rev_b}]}, ensure_ascii=False)
+        )
+        doc_pin, sk_pin = decisions.decide(
+            picks_path,
+            review_path,
+            tmp_path / f"{pin_label}.json",
+            readers,
+            words_doc,
+            picked_by_override=cli_pick,
+            approved_by_override=cli_rev,
+            picks_sha256=hashlib.sha256(pin_picks).hexdigest(),
+            root=tmp_path,
+        )
+        assert sk_pin == [], pin_label
+        emitted = doc_pin["bindings"]["wc_zamok0000002"]
+        assert emitted["vesum_build_sha256"] == store_build_sha, pin_label
+        _, err_same = build._resolve_verified_binding(
+            emitted, "wc_zamok0000002", "wc_zamok0000002", "замок", 128973, readers
+        )
+        assert err_same is None, pin_label
+        res_changed, err_changed = build._resolve_verified_binding(
+            emitted, "wc_zamok0000002", "wc_zamok0000002", "замок", 128973, changed_readers
+        )
+        assert res_changed is None and err_changed == "binding_store_digest_mismatch", pin_label
 
 
 def test_decide_reads_default_decisions_dir_never_output_dir_and_excludes_out_file(tmp_path: Path) -> None:
@@ -3976,6 +4088,38 @@ def test_decide_reads_default_decisions_dir_never_output_dir_and_excludes_out_fi
             True,
         ),
         (
+            "entry_oversized_digit_string",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": "9" * 5000,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve"}],
+            "entry_malformed",
+            True,
+        ),
+        (
+            "entry_above_sqlite_int64",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": 2**63,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [],
+                }
+            ],
+            [{"card_id": "wc_bad000000001", "sense": "approve"}],
+            "entry_malformed",
+            True,
+        ),
+        (
             "word_wrong_type",
             [
                 {
@@ -4073,6 +4217,28 @@ def test_decide_reads_default_decisions_dir_never_output_dir_and_excludes_out_fi
                     "card_id": "wc_bad000000001",
                     "sense": "approve",
                     "examples": [{"at": "textbooks:123² [0:5]", "verdict": "approve"}],
+                }
+            ],
+            "invalid_locator",
+            False,
+        ),
+        (
+            "example_at_oversized_passage_id",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "entry": 101,
+                    "word": "тато",
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "examples": [{"at": f"textbooks:{2**63} [0:5]", "text": "Тато."}],
+                }
+            ],
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "sense": "approve",
+                    "examples": [{"at": f"textbooks:{2**63} [0:5]", "verdict": "approve"}],
                 }
             ],
             "invalid_locator",
@@ -4303,3 +4469,138 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
         assert set(doc["cards"]) == {"wc_good00000009"}, case_name
     else:
         assert doc["cards"]["wc_bad000000001"]["examples"] == [], case_name
+
+
+def test_build_rejects_oversized_numeric_ids_from_decision_files(tmp_path: Path) -> None:
+    """Defect class: `build` passes an unbounded digit string, `2**63`, or `bool` from a decision file
+    to `int()` or store lookups instead of rejecting the binding or extra-card entry cleanly."""
+    zamok_article = "ЗА́МОК¹, мку, ч. 1. Укріплена будівля. ЗАМО́К², мка́, ч. 1. Пристрій для замикання."
+    readers = _FakeReaders(
+        passages={},
+        forms_by_entry={
+            100: [{"form": "мама", "lemma": "мама", "pos": "noun", "tags": "noun:anim:f:v_naz"}],
+            128973: [{"form": "замок", "lemma": "замок", "pos": "noun", "tags": "noun:inanim:m:v_naz"}],
+        },
+        sum20_mirror_by_lemma={
+            "замок": [
+                {
+                    "table": "sum20_mirror_articles",
+                    "id": 1,
+                    "headword": "ЗАМОК",
+                    "article_text": zamok_article,
+                    "sha256": sources.text_sha256(zamok_article),
+                }
+            ]
+        },
+    )
+    two_family = ["gemini-4-neon-high t1", "gpt-6.2-sol t2"]
+    words_path = tmp_path / "words.json"
+    words_path.write_text(
+        json.dumps(
+            {
+                "schema": "a1-v9-words.v1",
+                "rows": [
+                    {
+                        "card_id": "wc_bigentry0001",
+                        "word": "замок",
+                        "pos": None,
+                        "entry": None,
+                        "kind": "word",
+                        "lesson": 1,
+                        "reason": "several_dictionary_entries",
+                    },
+                    {
+                        "card_id": "wc_bigulif00002",
+                        "word": "замок",
+                        "pos": "noun",
+                        "entry": 128973,
+                        "kind": "word",
+                        "lesson": 1,
+                        "reason": None,
+                    },
+                    {
+                        "card_id": "wc_booldict0003",
+                        "word": "замок",
+                        "pos": "noun",
+                        "entry": 128973,
+                        "kind": "word",
+                        "lesson": 1,
+                        "reason": None,
+                    },
+                    {
+                        "card_id": "wc_goodmama0004",
+                        "word": "мама",
+                        "pos": "noun",
+                        "entry": 100,
+                        "kind": "word",
+                        "lesson": 1,
+                        "reason": None,
+                    },
+                ],
+            },
+            ensure_ascii=False,
+        )
+    )
+    decisions_dir = tmp_path / "decisions"
+    decisions_dir.mkdir()
+    (decisions_dir / "bad_ids.json").write_text(
+        json.dumps(
+            {
+                "schema": "a1-v9-decisions.v1",
+                "cards": {
+                    "wc_extra_big001": {
+                        "word": "замок",
+                        "entry": "9" * 5000,
+                        "sense_id": "s1",
+                        "definition_sha256": "0" * 64,
+                        "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "t1"},
+                        "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "t2"},
+                        "examples": [],
+                    }
+                },
+                "bindings": {
+                    "wc_bigentry0001": {"entry": "9" * 5000, "ulif": [], "partition": None, "decided_by": two_family},
+                    "wc_bigulif00002": {
+                        "entry": 128973,
+                        "ulif": [{"ulif_entry_id": "9" * 5000, "sense_gloss": ""}],
+                        "partition": None,
+                        "decided_by": two_family,
+                    },
+                    "wc_booldict0003": {
+                        "entry": 128973,
+                        "ulif": [],
+                        "dictionary": {"table": "sum20_mirror_articles", "id": True, "partition": "ЗА́МОК¹"},
+                        "decided_by": two_family,
+                    },
+                },
+            },
+            ensure_ascii=False,
+        )
+    )
+    sample = copy.deepcopy(next(r for r in _committed_records() if r["publication"]["status"] == "ready"))
+
+    def fake_compile(selection: dict[str, Any], *_args: Any) -> dict[str, Any]:
+        rec = copy.deepcopy(sample)
+        rec["card_id"] = selection["card_id"]
+        rec["headword"] = selection["text"]
+        rec["identity"]["vesum_entry_ids"] = [selection["entry"]["entry_id"]]
+        return rec
+
+    out_dir = tmp_path / "out"
+    build.build_course(
+        tmp_path,
+        readers,
+        out_dir,
+        words_path=words_path,
+        decisions_dir=decisions_dir,
+        compile_fn=fake_compile,
+    )
+    waiting = {
+        row["card_id"]: row
+        for row in (json.loads(line) for line in (out_dir / "waiting.jsonl").read_text().split("\n") if line)
+    }
+    assert "binding_vesum_entry_missing" in waiting["wc_bigentry0001"]["reasons"]
+    assert "binding_ulif_entry_missing" in waiting["wc_bigulif00002"]["reasons"]
+    assert "binding_dictionary_entry_missing" in waiting["wc_booldict0003"]["reasons"]
+    assert "wc_extra_big001" not in waiting
+    assert "wc_goodmama0004" in waiting
