@@ -75,6 +75,22 @@ texts:
     first_words: Мій тато завжди
     last_words: Мій тато завжди
   supports: Attests the masculine possessive pair мій тато.
+- id: T-313
+  source:
+    table: textbooks
+    chunk_id: ulp-1-00-lesson-notes_l0007_w001
+  span:
+    first_words: 'Іванка: Це моя́ сім’я́ на'
+    last_words: 'Анна: Кла́сно! Хто це?'
+  supports: Provides the stressed ULP 1-07 author-printed opening two turns of the family-photo dialogue matching V-301.
+- id: T-314
+  source:
+    table: textbooks
+    chunk_id: ulp-1-00-lesson-notes_l0007_w002
+  span:
+    first_words: 'Іванка: Це — моя́ ма́ма'
+    last_words: 'Мико́ла.'
+  supports: Provides the stressed ULP 1-07 author-printed continuation of the family-photo dialogue matching V-301, including first-syllable stress on Ка́тя.
 videos:
 - id: V-301
   title: Family photo conversation (ULP 1-07)
@@ -239,7 +255,10 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-essential/
-  use: Standalone recording of «брат» from the Ukrainian Lessons essential phrases page (clip 12-w05, 0.0 to 0.9 s).
+  use: >-
+    Standalone recording of «брат» from the Ukrainian Lessons essential phrases page (clip 12-w05, 0.0 to 0.9 s);
+    used as rehearsal audio for singular «брат» (excluded from first-attempt held-out listening score because
+    V-301 models plural «брати»).
   models:
     letters: []
     words: [W-239]

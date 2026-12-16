@@ -43,6 +43,13 @@ stress_pending:
 # Title-case Київ is correct (Ки́їв); lowercase trie returns киї́в (#7994 scar).
 # Annotator casefolds before lookup, so without this override it rewrites capital Kyiv wrong.
 київ: "ки́їв"
+# Personal name Ка́тя (W-343, A1 Lesson 12, #13982): ULIF has no paradigm for the personal
+# name and the trie fallback returns final-syllable Катя́. Exact-string override matches
+# nominative Катя only (leaving Каті, Катю, and lowercase forms untouched), grounded in two
+# receipts: (1) author-printed ULP 1-07 notes (ulp-1-00-lesson-notes_l0007_w002: «Це моя́
+# сестра́ Ка́тя і мої́ брати́ — Іва́н і Дени́с.») and (2) direct audio listening of ULP 1-07
+# clip V-301 at 143.11-147.27 s confirming first-syllable stress on two listens.
+Катя: "Ка́тя"
 
 # Source readings for хто, scoped to VESUM identity and case. Bare кому
 # remains ambiguous: dative кому́ versus locative ко́му. Nouns are unaffected.

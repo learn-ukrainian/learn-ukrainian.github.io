@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: dd99ab7a1e840a25ea376d177cdc375946c0cee9
+  mcp_commit: 1cbb53a07bf8118186190944f13d49956fc5e13c
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: 5d2731f15d916166b2bdd833c96ede05be27c26815a3f9de280e1f2ed61ff0f2
@@ -626,6 +626,26 @@ videos:
     boundaries, replacing the earlier provisional dialogue cut). Evidence metadata note on W-279 (як): Lesson 1 teaches the
     A1 interrogative adverb sense (PULS row 26: як, A1, прислівник); the shared word store''s single-row PULS lookup binds
     row 25 (B1 particle) globally.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode3/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
+    http_status: 200
+  id: V-119
+  models:
+    letters: []
+    segment: 190.05–190.99
+    words:
+    - W-276
+    - W-236
+  title: Дуже добре. (Very good.)
+  url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=190.05,190.99
+  use: Excerpted check-in reply «Дуже добре.» from ULP 1-03 scene 9-A (190.05 to 190.99 s; verified clean by direct listening
+    with silence at both boundaries) so the first-screen line-by-line exchange has matched print and audio on every turn.
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/

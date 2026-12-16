@@ -40,15 +40,15 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "8cf7d8776996f2c3b16e52b5f8c0974728857d4b17e2fc21fa2c1804063bc98a",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "a0954fcc507d59e8e2fee7ed1812f2e2abb147247f8e0fc106d76499cf524fcb",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "9446eb61f02c10eb1c9d32521902c48a63f7853c7e96d84acb45f3ff0c06ed14",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "ae72fa47665baa8662fea4ee96ba68a9e8e578c26b723e41a0c2054e274e7770",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "16e7059a4936ab1b3d1191a5ba6fa15276db1917eb71d97e930519f4eb8c3791",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "6366ec6b65fe88be38b0de63530dfec5883822c792d8290f3f05ef363142306e",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "0846e623300dce4ac081ebaea3bf2230369aee4a305517efea4fd2c0990b4b40",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "262fde85289eea545d143c4e61fd906c165322488bab7109a93dc546ae61c0cf",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "a49b1c5e6a75e7e5e146f1e03d6c4e21284082f26bb06dc1470c7784a8409282",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "23e351ca30e0f571df6be7d52e8d0bc86fb3d31c64a5fa88b770f511f5539cf4",
     "curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml": "cce60ec18fb22e019b450a62bde35c1834a68d4bc1c48eea33f032ad80d8c22b",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "b0304d7b58e91c4129f3bc5ec4a7a728ce51387986451bea8879bff65b7fc635",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "896b33b8caeebba4b1144031457bb1c7f112a0f5aae06f3f12b5f9a0469ad395",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "477a49bd9a21f53a7bf5cb0934d65cbad6ca57b0ac0dacd880af02e4d136133c",
     "plans/a1-plan-v4-section-2.md": "61cd5c585e71e7270a162fd1b833575a6b60d754d0ff51164d09c7b89287a885",
     "plans/a1-plan-v4.md": "445a6c2375349c5e3fcfaafabb5ea4669a1c1353338a41f86088271ec0d3b833",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
@@ -118,7 +118,7 @@
     {
       "code": "recap_task_quoted_ukrainian",
       "lesson": 1,
-      "message": "Quoted Ukrainian ['І', 'А', 'Все', 'Добрий', 'Е', 'К', 'Л', 'М', 'Мене', 'Н', 'Непогано', 'О', 'Привіт', 'Р', 'С', 'Т', 'У', 'Як', 'вас', 'ви', 'день', 'добре', 'звати', 'справи', 'тебе', 'ти', 'у', 'і']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
+      "message": "Quoted Ukrainian ['І', 'А', 'Все', 'Добрий', 'Е', 'К', 'Л', 'М', 'Мене', 'Н', 'Непогано', 'О', 'Привіт', 'Р', 'С', 'Т', 'У', 'Як', 'вас', 'ви', 'день', 'добре', 'звати', 'мама', 'місто', 'сестра', 'справи', 'тато', 'тебе', 'ти', 'у', 'і']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
       "step": "s2"
     },
     {

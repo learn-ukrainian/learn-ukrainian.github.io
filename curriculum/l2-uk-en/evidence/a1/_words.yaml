@@ -1,8 +1,8 @@
 built_with:
   kaikki_attribution: Wiktionary via Kaikki.org, CC BY-SA 3.0
   kaikki_content_sha256: f46d122c51fda2c6972674a544583c9137efb3ace435256dbe37abf6f8a3e5d3
-  mcp_commit: d658a11b5d7798c1e919c8db02a7d6e4d19c5b5d
-  overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
+  mcp_commit: 1cbb53a07bf8118186190944f13d49956fc5e13c
+  overrides_sha256: 5dbeb854c2f92778a531e3172f8db6a3ad899daf782060f45fdd973116c03df7
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: 4a4ab7c4e9042a493a1edacaa158da118086ce0e072175c778e9eeaf633f6add
   sources_db_scheme: rows-v2
@@ -38001,8 +38001,9 @@ words:
   - form: Катя
     learner: true
     markers: []
+    override: true
     stress_source: trie
-    stressed: Катя́
+    stressed: Ка́тя
     tags: noun:anim:f:v_naz:prop:fname
   - form: Катею
     learner: true
@@ -38064,7 +38065,8 @@ words:
   id: W-343
   lemma: Катя
   meaning: Katia
-  note: Relative name in clip 12-A (ULP 1-07); nominative form spoken in recording.
+  note: Relative name in clip 12-A (ULP 1-07, V-301); speaker-specific first-syllable stress Ка́тя settled by ULP 1-07 author-printed
+    notes (ulp-1-00-lesson-notes_l0007_w002, T-314) and direct audio listening of V-301 (143.11-147.27 s, two listens).
   pos: noun
   shadow:
     russian_shadow: false

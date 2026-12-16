@@ -289,6 +289,21 @@ videos:
     letters: []
     words: [W-279, W-322]
     segment: 226.10–227.25
+- id: V-119
+  title: Дуже добре. (Very good.)
+  url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=190.05,190.99
+  channel: Ukrainian Lessons
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode3/
+  use: >-
+    Excerpted check-in reply «Дуже добре.» from ULP 1-03 scene 9-A (190.05 to 190.99 s; verified clean by direct
+    listening with silence at both boundaries) so the first-screen line-by-line exchange has matched print and
+    audio on every turn.
+  models:
+    letters: []
+    words: [W-276, W-236]
+    segment: 190.05–190.99
 - id: V-121
   title: Letter А — ананас (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_a_ananas.mp3
