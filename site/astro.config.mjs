@@ -235,6 +235,8 @@ export default defineConfig({
                 !pathname.startsWith('/lexicon-v2/') &&
                 pathname !== '/lexicon-review' &&
                 !pathname.startsWith('/lexicon-review/') &&
+                pathname !== '/preview' &&
+                !pathname.startsWith('/preview/') &&
                 !isRedirectSource(page) &&
                 !isHiddenTrackPath(pathname)
               );
