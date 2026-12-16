@@ -919,7 +919,7 @@ SUB_SENSE_BREAK = re.compile(r"\s(?://|\|\||◇|△|○)(?:\s|$)")
 IDIOM_BREAK = re.compile(r"\s(?:◇|△|○)(?:\s|$)")
 SUB_SENSE_SEP_SUM20 = re.compile(r"\s//\s+")
 SUB_SENSE_SEP_VTS = re.compile(r"\s\|\|\s+")
-MIRROR_SENT_START = re.compile(r"(?:^\s*|(?<=[.!?])\s+)")
+MIRROR_SENT_START = re.compile(r"(?:^\s*|(?<=[.!?;])\s+)")
 MIRROR_CLAUSE = re.compile(r"(?:[^;.!?]|[.!?](?!\s+(?:[А-ЯІЇЄҐ(\[]|$)))+")
 MIRROR_NUMBERED_PHRASE = re.compile(r"^\(\d+\)\s+\[?[А-ЯІЇЄҐ]")
 MIRROR_XREF_PHRASE = re.compile(r"^\[?[А-ЯІЇЄҐ].*(?<![\w-])див\.\s+[а-яіїєґ'’ʼ́-]+[¹²³⁴⁵⁶⁷⁸⁹]?\.?\s*$")
@@ -1231,16 +1231,16 @@ def government(text: str, start: int, end: int, locator_of) -> list[dict[str, An
 
 
 def _mirror_quotation_end(source: dict[str, Any], start: int, end: int) -> int:
-    """Stop СУМ-20 mirror quotations where unmarked trailing set phrases begin."""
-    if source["table"] != "sum20_mirror_articles":
+    """Stop СУМ-20 quotations where unmarked trailing set phrases begin."""
+    if source["table"] not in ("sum20_articles", "sum20_mirror_articles"):
         return end
     segment = source["article_text"][start:end]
     for match in MIRROR_SENT_START.finditer(segment):
         pos = match.end()
         clause_m = MIRROR_CLAUSE.match(segment, pos)
-        if clause_m and ACUTE in clause_m.group(0):
+        if clause_m:
             clause = clause_m.group(0)
-            if MIRROR_NUMBERED_PHRASE.match(clause) or MIRROR_XREF_PHRASE.match(clause):
+            if MIRROR_NUMBERED_PHRASE.match(clause) or (ACUTE in clause and MIRROR_XREF_PHRASE.match(clause)):
                 return start + pos
     return end
 
