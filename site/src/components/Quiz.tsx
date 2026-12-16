@@ -108,7 +108,7 @@ export function QuizQuestion({
         <div data-activity="listening-host">
           {audioHost
             ? <ClipPlayer audioUrl={hostUrl} audioStart={host.audioStart} audioEnd={host.audioEnd}
-                label={host.label} sourceEpisode={host.credit?.text} sourceUrl={host.credit?.url}
+                label={host.label} sourceEpisode={host.credit?.text ?? host.label} sourceUrl={host.credit?.url}
                 isUkrainian={isUkrainian} />
             : <YouTubeVideo url={hostUrl} label={host.label} />}
         </div>

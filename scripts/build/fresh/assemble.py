@@ -2910,6 +2910,7 @@ def _render_urok_markdown(
     include_english: bool | None = None,
     repo_root: Path | None = None,
     adapt: bool = False,
+    require_audio_credit: bool = False,
 ) -> tuple[str, LessonUnitMap]:
     """Render Tab 1 (Urok) markdown from draft and stressed units.
 
@@ -3093,11 +3094,14 @@ def _render_urok_markdown(
                     if is_adapt_audio(vid_rec):
                         try:
                             url = _adapt_audio_url(vid_rec)
-                            bounds = _audio_bounds(vid_rec, url)
-                            credit = publication.audio_attribution(vid_rec)
+                            props: dict[str, str | float] = {
+                                "audioUrl": url, **_audio_bounds(vid_rec, url), "sourceEpisode": chan,
+                            }
+                            if adapt or require_audio_credit or "audio_source" in vid_rec:
+                                credit = publication.audio_attribution(vid_rec)
+                                props.update(sourceEpisode=credit["text"], sourceUrl=credit["url"])
                         except ValueError as exc:
                             raise AssemblerError(str(exc).split(":", 1)[0], str(exc), layer="pack") from exc
-                        props = {"audioUrl": url, **bounds, "sourceEpisode": credit["text"], "sourceUrl": credit["url"]}
                         attrs = " ".join(f"{key}={{{json.dumps(value)}}}" for key, value in props.items())
                         w.line(f'<ClipPlayer client:only="react" {attrs} />')
                         w.blank()
@@ -3797,7 +3801,8 @@ def check_9_stress_and_render(
         return CheckResult(check=9, passed=False, reason=str(exc), layer=exc.layer, code=exc.code)
     try:
         urok_md, unit_map = _render_urok_markdown(
-            draft, stressed_doc, pack, words_store, include_english=include_english, repo_root=repo_root, adapt=(adapt and not trial_print)
+            draft, stressed_doc, pack, words_store, include_english=include_english,
+            repo_root=repo_root, adapt=(adapt and not trial_print), require_audio_credit=trial_print,
         )
     except AssemblerError as exc:
         return CheckResult(check=9, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer, code=exc.code)
@@ -3870,9 +3875,9 @@ def check_9_stress_and_render(
                         url = _adapt_audio_url(video)
                         host_media.update(kind="audio", url=url, **_audio_bounds(video, url))
                         credit = (
-                            _audio_credit(video, resource_warnings)
-                            if is_local_audio_url(url)
-                            else publication.audio_attribution(video)
+                            publication.audio_attribution(video)
+                            if trial_print
+                            else _audio_credit(video, resource_warnings)
                         )
                     except ValueError as exc:
                         return CheckResult(check=9, passed=False, reason=str(exc), layer="pack")
