@@ -472,26 +472,107 @@ def build_course(
             headword_rows.append(row)
             seen_head_ids.add(row["card_id"])
 
-    linked_forms_by_head: dict[str, list[dict[str, Any]]] = {}
-    for row in all_rows:
-        target_cid = row.get("form_of")
-        if not target_cid:
-            continue
-        target_id = str(target_cid)
-        if target_id in seen_head_ids:
-            linked_forms_by_head.setdefault(target_id, []).append(
-                {
-                    "word": row["word"],
-                    "card_id": row["card_id"],
-                    "lesson": row.get("lesson"),
-                }
-            )
     selected_rows = headword_rows
 
     d_dir = decisions_dir or (root / DECISIONS_DIR)
     decisions_by_card, decision_files = load_decisions(d_dir)
     bindings_by_card = load_bindings(d_dir)
     homonym_decisions, a1_homonyms = _pilot_homonym_maps(root)
+
+    # Resolve verified bindings once so bindings that name another row's headword entry (e.g.
+    # `хочеш` -> `хотіти`) link to that headword card like `form_of` instead of compiling a duplicate
+    # card, or wait with `binding_headword_missing` when the headword has no row in the word list.
+    resolved_bindings: dict[str, tuple[dict[str, Any] | None, str | None]] = {}
+    for row in all_rows:
+        if row.get("form_of"):
+            continue
+        cid = row["card_id"]
+        binding = bindings_by_card.get(cid)
+        if binding is None:
+            continue
+        word_key = row.get("word_id") or cid
+        resolved_bindings[cid] = _resolve_verified_binding(
+            binding, cid, word_key, row["word"], row.get("entry"), readers
+        )
+
+    head_by_key_entry: dict[tuple[str, int], dict[str, Any]] = {}
+    heads_by_key: dict[str, list[dict[str, Any]]] = {}
+    for row in all_rows:
+        if row.get("form_of"):
+            continue
+        cid = row["card_id"]
+        rkey = normalize_key(row["word"])
+        heads_by_key.setdefault(rkey, []).append(row)
+        if row.get("entry") is not None:
+            head_by_key_entry.setdefault((rkey, int(row["entry"])), row)
+        res_b = resolved_bindings.get(cid, (None, None))[0]
+        if res_b is not None and res_b["bound_entry"] is not None and normalize_key(res_b["lemma_text"]) == rkey:
+            head_by_key_entry.setdefault((rkey, int(res_b["bound_entry"])), row)
+
+    bound_form_target: dict[str, dict[str, Any]] = {}
+    bound_headword_missing: set[str] = set()
+    for row in all_rows:
+        if row.get("form_of"):
+            continue
+        cid = row["card_id"]
+        res_b = resolved_bindings.get(cid, (None, None))[0]
+        if res_b is None or res_b["bound_entry"] is None:
+            continue
+        bound_eid = int(res_b["bound_entry"])
+        lemma_key = normalize_key(res_b["lemma_text"])
+        row_key = normalize_key(row["word"])
+        target = head_by_key_entry.get((lemma_key, bound_eid))
+        if target is not None and target["card_id"] == cid:
+            target = None
+        if lemma_key != row_key:
+            if target is None:
+                cands = [
+                    h
+                    for h in heads_by_key.get(lemma_key, [])
+                    if h["card_id"] != cid and (h.get("entry") is None or int(h["entry"]) == bound_eid)
+                ]
+                if len(cands) == 1:
+                    target = cands[0]
+            if target is not None:
+                bound_form_target[cid] = target
+            else:
+                bound_headword_missing.add(cid)
+        elif target is not None:
+            bound_form_target[cid] = target
+
+    if bound_form_target:
+        filtered_heads: list[dict[str, Any]] = []
+        seen_after_bound: set[str] = set()
+        for row in selected_rows:
+            cid = row["card_id"]
+            target = bound_form_target.get(cid)
+            if target is not None:
+                if words and target["card_id"] not in seen_after_bound:
+                    filtered_heads.append(target)
+                    seen_after_bound.add(target["card_id"])
+                continue
+            if cid not in seen_after_bound:
+                filtered_heads.append(row)
+                seen_after_bound.add(cid)
+        selected_rows = filtered_heads
+        seen_head_ids = seen_after_bound
+
+    linked_forms_by_head: dict[str, list[dict[str, Any]]] = {}
+    for row in all_rows:
+        cid = row["card_id"]
+        target_id: str | None = None
+        if row.get("form_of"):
+            target_id = str(row["form_of"])
+        elif cid in bound_form_target:
+            target_id = bound_form_target[cid]["card_id"]
+        if target_id and target_id in seen_head_ids:
+            linked_forms_by_head.setdefault(target_id, []).append(
+                {
+                    "word": row["word"],
+                    "card_id": cid,
+                    "lesson": row.get("lesson"),
+                }
+            )
 
     # Expand `several_dictionary_entries` rows when verified decisions name explicit VESUM entries
     # for that word (e.g. `коли` 170386 adv and 170387 conj).
@@ -579,13 +660,32 @@ def build_course(
         lessons_by_card[card_id] = lesson
         word_key = row.get("word_id") or card_id
 
+        if card_id in bound_headword_missing:
+            waiting_rows.append(
+                {
+                    "card_id": card_id,
+                    "word": row["word"],
+                    "pos": row.get("pos"),
+                    "kind": row.get("kind", "word"),
+                    "lesson": lesson,
+                    "entry": None,
+                    "status": "uncompiled",
+                    "reasons": ["binding_headword_missing"],
+                }
+            )
+            continue
+
         binding = bindings_by_card.get(card_id)
         binding_ignore_reason: str | None = None
         resolved_binding: dict[str, Any] | None = None
         if binding is not None:
-            resolved_binding, binding_ignore_reason = _resolve_verified_binding(
-                binding, card_id, word_key, row["word"], row.get("entry"), readers
-            )
+            cached = resolved_bindings.get(card_id)
+            if cached is not None:
+                resolved_binding, binding_ignore_reason = cached
+            else:
+                resolved_binding, binding_ignore_reason = _resolve_verified_binding(
+                    binding, card_id, word_key, row["word"], row.get("entry"), readers
+                )
 
         effective_entry = resolved_binding["effective_entry"] if resolved_binding is not None else row.get("entry")
 

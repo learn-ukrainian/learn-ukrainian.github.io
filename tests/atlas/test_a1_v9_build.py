@@ -2116,7 +2116,7 @@ def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignore
         "rows": [
             {
                 "card_id": "wc_bindgood0001",
-                "word": "хочеш",
+                "word": "хотіти",
                 "pos": None,
                 "entry": None,
                 "kind": "word",
@@ -3132,3 +3132,154 @@ def test_binding_missing_partition_or_ulif_makes_only_that_card_wait_with_ukrain
         card_visible = card_node.visible_text()
         assert "binding_partition_missing" not in card_visible
         assert "binding_ulif_entry_missing" not in card_visible
+
+
+def test_binding_naming_another_rows_entry_links_like_form_of_or_waits_if_missing(tmp_path: Path) -> None:
+    """Defect class: a binding on an inflected row (`хочеш`, `хочу`) naming another row's VESUM entry
+    (`хотіти`) compiles duplicate `хотіти` cards instead of linking to `хотіти` like `form_of`, or
+    compiles an orphan card instead of waiting when the bound entry's headword (`гривня`) is in no row."""
+    committed = _committed_records()
+    sample = copy.deepcopy(next(r for r in committed if r["publication"]["status"] == "ready"))
+
+    words_path = tmp_path / "words.json"
+    words_doc = {
+        "schema": "a1-v9-words.v1",
+        "rows": [
+            {
+                "card_id": "wc_hotity000001",
+                "word": "хотіти",
+                "pos": "verb",
+                "entry": 414329,
+                "kind": "word",
+                "lesson": 26,
+                "word_id": None,
+                "reason": None,
+            },
+            {
+                "card_id": "wc_hochesh00002",
+                "word": "хочеш",
+                "pos": None,
+                "entry": None,
+                "kind": "word",
+                "lesson": 26,
+                "word_id": None,
+                "reason": "form_several_headwords",
+            },
+            {
+                "card_id": "wc_hochu0000003",
+                "word": "хочу",
+                "pos": None,
+                "entry": None,
+                "kind": "word",
+                "lesson": 27,
+                "word_id": None,
+                "reason": "form_several_headwords",
+            },
+            {
+                "card_id": "wc_hryvni000004",
+                "word": "гривні",
+                "pos": None,
+                "entry": None,
+                "kind": "word",
+                "lesson": 15,
+                "word_id": None,
+                "reason": "form_several_headwords",
+            },
+        ],
+    }
+    words_path.write_text(json.dumps(words_doc, ensure_ascii=False))
+
+    decisions_dir = tmp_path / "decisions"
+    decisions_dir.mkdir()
+    deciders = ["gemini-4-neon-high t1", "gpt-6.2-sol t2"]
+    (decisions_dir / "bindings.json").write_text(
+        json.dumps(
+            {
+                "schema": "a1-v9-decisions.v1",
+                "cards": {},
+                "bindings": {
+                    "wc_hochesh00002": {"entry": 414329, "ulif": [], "partition": None, "decided_by": deciders},
+                    "wc_hochu0000003": {"entry": 414329, "ulif": [], "partition": None, "decided_by": deciders},
+                    "wc_hryvni000004": {"entry": 84000, "ulif": [], "partition": None, "decided_by": deciders},
+                },
+            },
+            ensure_ascii=False,
+        )
+    )
+
+    compiled_ids: list[str] = []
+
+    def fake_compile(selection: dict[str, Any], *_args: Any) -> dict[str, Any]:
+        compiled_ids.append(selection["card_id"])
+        rec = copy.deepcopy(sample)
+        rec["card_id"] = selection["card_id"]
+        rec["headword"] = selection["text"]
+        rec["identity"]["vesum_entry_ids"] = [selection["entry"]["entry_id"]]
+        return rec
+
+    readers = _FakeReaders(
+        passages={},
+        forms_by_entry={
+            414329: [
+                {"form": "хотіти", "lemma": "хотіти", "tags": "verb:imperf:inf"},
+                {"form": "хочеш", "lemma": "хотіти", "tags": "verb:imperf:pres:s:2"},
+                {"form": "хочу", "lemma": "хотіти", "tags": "verb:imperf:pres:s:1"},
+            ],
+            84000: [
+                {"form": "гривня", "lemma": "гривня", "tags": "noun:inanim:f:v_naz"},
+                {"form": "гривні", "lemma": "гривня", "tags": "noun:inanim:p:v_naz"},
+            ],
+        },
+    )
+
+    out_dir = tmp_path / "out_bound_forms"
+    summary = build.build_course(
+        tmp_path,
+        readers,
+        out_dir,
+        words_path=words_path,
+        decisions_dir=decisions_dir,
+        compile_fn=fake_compile,
+    )
+    # Only one `хотіти` card compiled; `хочеш` and `хочу` are linked forms, `гривні` waits (no `гривня` row).
+    assert compiled_ids == ["wc_hotity000001"]
+    assert summary["total"] == 2
+    assert summary["compiled"] == 1
+    assert summary["linked_forms"] == 2
+
+    waiting_by_id = {
+        row["card_id"]: row
+        for row in (json.loads(line) for line in (out_dir / "waiting.jsonl").read_text().split("\n") if line)
+    }
+    assert "wc_hochesh00002" not in waiting_by_id
+    assert "wc_hochu0000003" not in waiting_by_id
+    assert waiting_by_id["wc_hryvni000004"]["reasons"] == ["binding_headword_missing"]
+
+    doc = _parse_html((out_dir / "index.html").read_text())
+    hotity = doc.find(tag="article", elem_id="wc_hotity000001")
+    assert hotity is not None
+    assert {"хотіти", "хочеш", "хочу"} <= set((hotity.attrs.get("data-forms") or "").split("|"))
+    anchor_ids = {n.attrs["id"] for n in hotity.find_all() if n.attrs.get("id") and n is not hotity}
+    assert {"wc_hochesh00002", "wc_hochu0000003"} <= anchor_ids
+
+    hryvni = doc.find(tag="article", elem_id="wc_hryvni000004")
+    assert hryvni is not None
+    assert hryvni.attrs.get("data-state") == "waiting"
+    banner = hryvni.find(cls="wc-banner")
+    assert banner is not None
+    assert preview.REASONS["binding_headword_missing"] in banner.visible_text()
+    assert "binding_headword_missing" not in hryvni.visible_text()
+
+    # Filtering by `--word хочеш` pulls in `хотіти` with its linked forms attached.
+    out_by_word = tmp_path / "out_by_bound_form"
+    sub = build.build_course(
+        tmp_path,
+        readers,
+        out_by_word,
+        words=["хочеш"],
+        words_path=words_path,
+        decisions_dir=decisions_dir,
+        compile_fn=fake_compile,
+    )
+    assert sub["total"] == 1
+    assert sub["linked_forms"] == 2
