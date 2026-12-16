@@ -9,6 +9,7 @@ display evidence, so a trie-only reading stays unresolved.
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
 import re
 import unicodedata
@@ -62,6 +63,21 @@ def single_mark_readings(stressed: str) -> list[str]:
         else:
             index += 1
     return [bare[:position] + ACUTE + bare[position:] for position in positions]
+
+
+def split_stress_readings(stressed: str) -> list[str]:
+    """Expand alternative stress marks while preserving compound hyphenated stresses.
+
+    «виши́ва́нка» (one word, two marks) → ['виши́ванка', 'вишива́нка'].
+    «си́ньо-жо́втий» (compound, one mark per part) → ['си́ньо-жо́втий'].
+    """
+    if ACUTE not in stressed:
+        return []
+    if "-" not in stressed:
+        return single_mark_readings(stressed)
+    parts = stressed.split("-")
+    expanded = [single_mark_readings(p) if ACUTE in p else [p] for p in parts]
+    return ["-".join(combo) for combo in itertools.product(*expanded)]
 
 
 def parse_anna_header(section_number: int, full_text: str) -> dict[str, list[str]]:
@@ -201,6 +217,30 @@ class SourceReaders:
             for r in rows
         ]
 
+    def ulif_stressed_forms(self, form: str, *, allow_capitalized_head: bool = False) -> list[dict[str, Any]]:
+        """Verified stressed ULIF form rows (`status='ok'`, `homonym_checked=1`) matching `form`."""
+        rows = self.sources.execute(
+            "SELECT f.id, f.entry_id, e.canonical_headword, e.grammatical_label, f.form_unstressed, f.form_stressed "
+            "FROM ulif_forms f JOIN ulif_dictua_entries e ON f.entry_id = e.id "
+            "WHERE e.status='ok' AND e.homonym_checked=1 AND f.form_unstressed=? AND f.form_stressed LIKE ? "
+            "ORDER BY f.id",
+            (form, f"%{ACUTE}%"),
+        )
+        out = [
+            {
+                "id": r[0],
+                "entry_id": r[1],
+                "headword": r[2],
+                "label": r[3],
+                "form": r[4],
+                "stressed": r[5],
+            }
+            for r in rows
+        ]
+        if not allow_capitalized_head:
+            out = [r for r in out if not r["headword"][:1].isupper()]
+        return out
+
     # ------------------------------------------------------------------ stress
 
     def stress(self, form: str, tags: str | None, lemma: str | None) -> dict[str, Any]:
@@ -235,7 +275,7 @@ class SourceReaders:
                 evidence = ["stress_overrides"]
             else:
                 evidence = [f"ulif_forms:{e['id']}" for e in match.get("evidence") or []]
-            for reading in single_mark_readings(match["stressed_form"]):
+            for reading in split_stress_readings(match["stressed_form"]):
                 if reading not in [r["reading"] for r in readings]:
                     readings.append({"reading": reading, "evidence": evidence})
         return {"state": "marked", "reason": None, "readings": readings}

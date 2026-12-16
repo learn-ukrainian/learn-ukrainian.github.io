@@ -2048,3 +2048,105 @@ def test_meaning_form_link_unreviewed_cleared_only_by_two_family_binding():
         {},
     )
     assert "held:meaning_form_link_unreviewed" not in rec_two_fam["publication"]["holds"]
+
+
+def test_bound_ulif_dual_readings_not_erased_by_stress_override_and_compounds_stay_single():
+    """Defect class: teacher stress override erases bound ULIF dual readings; compound stress splits into two readings."""
+    from scripts.atlas.a1_v9 import paradigm, sources
+
+    class _OverrideReaders:
+        def ulif_forms(self, entry_id: int) -> list[dict]:
+            if entry_id == 230984:
+                return [{"id": 4060136, "form": "також", "stressed": "та́ко́ж", "tags": ["adv"], "variant": 1}]
+            return []
+
+        def stress(self, form: str, tags: str | None, lemma: str | None) -> dict:
+            if form == "також":
+                return {
+                    "state": "marked",
+                    "reason": None,
+                    "readings": [{"reading": "та́кож", "evidence": ["stress_overrides"]}],
+                }
+            if form == "її":
+                return {
+                    "state": "marked",
+                    "reason": None,
+                    "readings": [{"reading": "її́", "evidence": ["stress_overrides"]}],
+                }
+            return {"state": "unresolved", "reason": "no_dictionary_reading", "readings": []}
+
+    readers = _OverrideReaders()
+    bound_ctx = paradigm.StressContext(
+        readers,
+        "також",
+        {"state": "bound", "ulif_entry_id": 230984, "headword": "та́ко́ж", "label": "прислівник"},
+    )
+    res_bound = bound_ctx.helper("також", "adv")
+    assert res_bound["state"] == "marked"
+    assert [r["reading"] for r in res_bound["readings"]] == ["та́кож", "тако́ж"]
+    assert all(r["evidence"] == ["ulif_forms:4060136"] for r in res_bound["readings"])
+
+    unbound_ctx = paradigm.StressContext(readers, "її", {"state": "unresolved:ulif_entry_missing", "candidates": []})
+    res_unbound = unbound_ctx.helper("її", "pron")
+    assert res_unbound["state"] == "marked"
+    assert [r["reading"] for r in res_unbound["readings"]] == ["її́"]
+    assert res_unbound["readings"][0]["evidence"] == ["stress_overrides"]
+
+    assert sources.split_stress_readings("сві́тло-си́ній") == ["сві́тло-си́ній"]
+    assert sources.split_stress_readings("та́ко́ж") == ["та́кож", "тако́ж"]
+
+
+def test_damaged_mirror_conjunction_falls_back_to_vts_or_holds_when_vts_absent():
+    """Defect class: damaged mirror conjunction binds malformed text instead of VTS fallback or typed hold, or breaks adv."""
+    mirror_text = (
+        "проте ПРОТЕ́. 1. спол. протиставний. Виражає протиставний зв'язок між сурядними частинами "
+        "складного реченнями або однорідними членами речення; але, та, однак. "
+        "2. присл., у знач. вставн. сл. Незважаючи на це, все ж, все-таки. "
+        "Джерело: Словник української мови (СУМ-20) на Slovnyk.me"
+    )
+    vts_text = (
+        "проте проте́ 1》 спол., також у сполуч. зі спол. а, та. Виражає протиставний зв'язок між "
+        "сурядними реченнями або однорідними членами речення; але, та, однак. "
+        "2》 присл., у знач. вставн. сл. Незважаючи на це, все ж, все-таки. "
+        "Джерело: Великий тлумачний словник сучасної української мови на Slovnyk.me"
+    )
+    mirror_row = {
+        "table": "sum20_mirror_articles",
+        "id": 106735,
+        "headword": "проте",
+        "article_text": mirror_text,
+        "sha256": "1" * 64,
+    }
+    vts_row = {
+        "table": "slovnyk_me_entries",
+        "id": 9669,
+        "article_text": vts_text,
+        "sha256": "2" * 64,
+    }
+
+    class _ProteReaders(_DictReaders):
+        def analyses(self, form: str) -> list[dict]:
+            return {
+                "складного": [{"pos": "adj", "tags": "adj:n:v_rod"}],
+                "реченнями": [{"pos": "noun", "tags": "noun:inanim:p:v_oru"}],
+                "сурядними": [{"pos": "adj", "tags": "adj:p:v_oru"}],
+            }.get(form, [])
+
+    readers_with_vts = _ProteReaders(mirror={"проте": [mirror_row]}, vts={"проте": [vts_row]})
+    conj_block = compiler.dictionary_block(readers_with_vts, "проте", "conj", ["проте́"])
+    assert conj_block["state"] == "bound"
+    assert conj_block["source"] == "slovnyk_me_entries"
+    assert conj_block["id"] == 9669
+    assert conj_block["partition"] == "s1"
+    assert [s["sense_id"] for s in conj_block["senses"]] == ["s1"]
+
+    adv_block = compiler.dictionary_block(readers_with_vts, "проте", "adv", ["проте́"])
+    assert adv_block["state"] == "bound"
+    assert adv_block["source"] == "sum20_mirror_articles"
+    assert adv_block["id"] == 106735
+    assert adv_block["partition"] == "s2"
+    assert [s["sense_id"] for s in adv_block["senses"]] == ["s2"]
+
+    readers_no_vts = _ProteReaders(mirror={"проте": [mirror_row]}, vts={})
+    held_block = compiler.dictionary_block(readers_no_vts, "проте", "conj", ["проте́"])
+    assert held_block["state"] == "unresolved:dictionary_definition_damaged"

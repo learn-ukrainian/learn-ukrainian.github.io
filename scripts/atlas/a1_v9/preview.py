@@ -1,8 +1,9 @@
 """Render self-contained Ukrainian HTML pages for v9 cards (no store reads, no network).
 
 Every learner-facing label is Ukrainian; there is no English content and no audio.
-Stress is a helper line, never inside the plain headword. A `—` appears only for a
-proven structural absence; an unresolved cell says so and blocks publication.
+Verified single-reading stress renders in the display heading from the structured stress
+record while stable plain spellings stay in IDs, anchors, and search attributes. A `—`
+appears only for a proven structural absence; an unresolved cell says so and blocks publication.
 Cards render in lesson order with finished cards first by default, with client-side
 search, finished/waiting filter, lesson filter, and click-to-open paradigm tables so
 a 1,440-card page stays responsive when opened directly from disk.
@@ -17,7 +18,8 @@ from pathlib import Path
 from typing import Any
 
 from .examples import display_text
-from .paradigm import CASES, PAST, PERSONS, tag_parts
+from .paradigm import CASES, PAST, PERSONS, tag_parts, transfer_marks
+from .sources import ACUTE, plain
 from .words import normalize_key, parse_plan_word_order
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -216,7 +218,12 @@ SOURCE_NAMES = {
     "sum20_articles": "СУМ-20",
     "sum20_mirror_articles": "СУМ-20 (дзеркало)",
     "slovnyk_me_entries": "Великий тлумачний словник (ВТС)",
+    "sum20": "СУМ-20",
+    "sum20_mirror": "СУМ-20 (дзеркало)",
+    "vts": "Великий тлумачний словник (ВТС)",
 }
+DIV_REDIRECT_OPEN_RE = re.compile(r"^\s*див\.\s+([А-ЯІЇЄҐа-яіїєґ'’`\u0301-]+)(.*)$", re.IGNORECASE)
+INTRA_ARTICLE_DIV_RE = re.compile(r"^\s*див\.\s+(?:[ув]\s+)?(?:\d+\s+)?знач\.", re.IGNORECASE)
 VERB_SECTIONS = (
     ("inf", "Інфінітив"),
     ("pres", "Теперішній час"),
@@ -276,21 +283,107 @@ def _stress_source_label(stress: dict[str, Any]) -> str:
         sources: list[str] = []
         for reading in stress.get("readings") or []:
             for ev in reading.get("evidence") or []:
-                if ev.startswith("ulif_forms:"):
+                if ev.startswith(("ulif_forms:", "ulif_dictua_entries:")):
                     label = "УМІФ"
                 elif ev == "stress_overrides":
                     label = "перевірений наголос"
+                elif ev.startswith("sum20_head:"):
+                    label = "СУМ-20"
                 elif ev.startswith("sum20_mirror_head:"):
                     label = "СУМ-20 (дзеркало)"
+                elif ev.startswith("vts_head:"):
+                    label = "Великий тлумачний словник (ВТС)"
                 else:
                     label = "словник"
                 if label not in sources:
                     sources.append(label)
         return ", ".join(sources) if sources else "УМІФ"
+    if state == "partial":
+        return "УМІФ (частково; потребує перевірки)"
     if state.startswith("unresolved:"):
         reason = state.split(":", 1)[1]
         return f"не підтверджено ({CELL_REASONS.get(reason, 'потребує перевірки')})"
     return "не підтверджено"
+
+
+def _phrase_unresolved_note(unresolved: list[dict[str, Any]]) -> str:
+    details: list[str] = []
+    for comp in unresolved:
+        token = str(comp.get("token") or "")
+        reason = str(comp.get("reason") or "")
+        readings = [str(r) for r in (comp.get("readings") or []) if r]
+        if reason == "ambiguous_homograph" and readings:
+            details.append(f"«{token}» (УМІФ подає варіанти: {' / '.join(readings)})")
+        else:
+            details.append(f"«{token}» ({CELL_REASONS.get(reason, 'немає підтвердженого наголосу')})")
+    joined = "; ".join(details)
+    return f"Наголос вислову потребує перевірки: без знака залишено {joined}."
+
+
+def _headword_display(headword: str, stress: dict[str, Any] | None) -> tuple[str, str, str | None]:
+    """Return `(displayed_heading, stress_state_attr, audit_note)` from the structured stress record."""
+    if not isinstance(stress, dict):
+        return headword, "none", None
+    state = str(stress.get("state") or "")
+    if state == "none":
+        return headword, "none", None
+    if state == "marked":
+        readings = stress.get("readings") or []
+        if len(readings) == 1:
+            raw = str(readings[0].get("reading") or "")
+            bare_raw = raw.replace(ACUTE, "")
+            if (
+                raw
+                and len(bare_raw) == len(headword)
+                and bare_raw.replace("’", "'").replace("ʼ", "'").lower()
+                == headword.replace("’", "'").replace("ʼ", "'").lower()
+            ):
+                return transfer_marks(raw.lower(), headword), "single", None
+            return headword, "unmarked", None
+        if len(readings) >= 2:
+            src = _stress_source_label(stress)
+            opts = " / ".join(str(r.get("reading") or "") for r in readings if r.get("reading"))
+            return headword, "multi", f"Заголовок без знака наголосу: {src} подає кілька варіантів ({opts})."
+        return headword, "unresolved", "Заголовок без знака наголосу: немає підтвердженого запису."
+    if state == "partial":
+        display = str(stress.get("display_reading") or headword)
+        unresolved = stress.get("unresolved_components") or []
+        note = _phrase_unresolved_note(unresolved) if unresolved else "Наголос вислову потребує перевірки."
+        return display, "partial", note
+    if state.startswith("unresolved:"):
+        unresolved = stress.get("unresolved_components") or []
+        if unresolved:
+            return headword, "unresolved", _phrase_unresolved_note(unresolved)
+        conflicts = stress.get("conflicts") or []
+        if conflicts:
+            seen: list[str] = []
+            for item in conflicts:
+                rd = str(item.get("reading") or "")
+                src = _human_source_label(str(item.get("source") or ""))
+                entry = f"{rd} ({src})" if src else rd
+                if entry and entry not in seen:
+                    seen.append(entry)
+            if seen:
+                return (
+                    headword,
+                    "unresolved",
+                    f"Заголовок без знака наголосу: словники подають різні наголоси ({'; '.join(seen)}).",
+                )
+        return headword, "unresolved", f"Заголовок без знака наголосу: {_stress_source_label(stress)}."
+    return headword, "none", None
+
+
+def _external_div_target(definition: str, own_headword: str) -> str | None:
+    """Return the normalized target lemma when `definition` opens with an external «Див.» redirect."""
+    if not definition or INTRA_ARTICLE_DIV_RE.match(definition):
+        return None
+    match = DIV_REDIRECT_OPEN_RE.match(definition)
+    if not match:
+        return None
+    target = normalize_key(plain(match.group(1)).replace("`", "").strip("-"))
+    if not target or target == normalize_key(own_headword):
+        return None
+    return target
 
 
 def _human_source_label(raw: str) -> str:
@@ -709,20 +802,35 @@ def render_card(
         stress_line = escape(stress) if card["stress"]["state"] != "none" else escape(card["headword"])
     stress_src = _stress_source_label(card["stress"])
 
+    display_headword, head_stress_state, head_stress_note = _headword_display(card["headword"], card.get("stress"))
+
     a1_view = (card.get("views") or {}).get("a1") or {}
     if lesson is None and "lesson" in a1_view:
         lesson = a1_view.get("lesson")
     chosen_sense_id = a1_view.get("sense_id")
+    chosen_obj = (
+        next((s for s in card.get("senses") or [] if s.get("sense_id") == chosen_sense_id), None)
+        if chosen_sense_id
+        else None
+    )
+    chosen_div_target = (
+        _external_div_target(str(chosen_obj.get("definition") or ""), card["headword"])
+        if chosen_obj is not None
+        else None
+    )
+    chosen_ref = (chosen_obj.get("cross_reference") or {}) if chosen_obj is not None else {}
+    div_ref_unresolved = bool(
+        chosen_div_target is not None and (chosen_ref.get("status") != "resolved" or not chosen_ref.get("definition"))
+    )
 
     reasons_for_banner = list(waiting_reasons or [])
     if not reasons_for_banner and finished is not True:
         reasons_for_banner = list(publication["blockers"]) + list(publication["holds"])
+    if div_ref_unresolved and "sense_reference_missing" not in reasons_for_banner:
+        reasons_for_banner.append("sense_reference_missing")
     if finished is None:
         has_admitted = any(e.get("state") == "admitted" for e in card.get("examples") or [])
-        chosen_obj = next((s for s in card.get("senses") or [] if s.get("sense_id") == chosen_sense_id), None)
-        ref_missing = bool(
-            chosen_obj is not None and (chosen_obj.get("cross_reference") or {}).get("status") == "missing"
-        )
+        ref_missing = bool(chosen_ref.get("status") == "missing") or div_ref_unresolved
         finished = status == "ready" and bool(chosen_sense_id) and not ref_missing and has_admitted
 
     if finished:
@@ -739,16 +847,53 @@ def render_card(
     gov_all = (card.get("dictionary_header") or {}).get("government", [])
     labels = [item["label"] for item in (card.get("dictionary_header") or {}).get("labels") or []]
     label_html = f"<p class='wc-labels'>Позначка словника: <em>{escape(' '.join(labels))}</em></p>" if labels else ""
+    redirect_audit_row = ""
     if senses:
         chosen = next((s for s in senses if s["sense_id"] == chosen_sense_id), None) if chosen_sense_id else None
         if chosen is not None:
             others = [s for s in senses if s["sense_id"] != chosen_sense_id]
             qualifier = f"<em class='wc-gov'>{escape(chosen['qualifier'])}</em> " if chosen.get("qualifier") else ""
-            sense_html = (
-                f"<h3>Значення для уроку</h3>{label_html}"
-                f"<div class='wc-lesson-sense'><p>{qualifier}{escape(chosen['definition'])}</p>"
-                f"{_cross_ref_html(chosen)}</div>"
-            )
+            if chosen_div_target is not None:
+                ref = chosen.get("cross_reference") if isinstance(chosen.get("cross_reference"), dict) else None
+                if ref is not None and ref.get("status") == "resolved" and ref.get("definition"):
+                    ref_src = _human_source_label(str(ref.get("source") or ref.get("source_label") or ""))
+                    ref_src_html = f" <span class='wc-ref-src'>({escape(ref_src)})</span>" if ref_src else ""
+                    sense_html = (
+                        f"<h3>Значення для уроку</h3>{label_html}"
+                        f"<div class='wc-lesson-sense' data-redirect-lead='resolved'>"
+                        f"<p class='wc-lesson-def'>{qualifier}{escape(str(ref['definition']))}</p>"
+                        f"<p class='wc-ref-def'>{escape(chosen['definition'])}{ref_src_html}</p>"
+                        f"</div>"
+                    )
+                    origin_src = dic_src or "словник"
+                    target_src = ref_src or "словник"
+                    target_label = str(ref.get("target") or chosen_div_target)
+                    redirect_audit_row = (
+                        f"<li data-check='redirect-sense' data-citations='2'>"
+                        f"Переадресація значення: «{escape(chosen['definition'])}» ({escape(origin_src)}) "
+                        f"→ «{escape(target_label)}» ({escape(target_src)}).</li>"
+                    )
+                else:
+                    missing_target = str((ref or {}).get("target") or chosen_div_target)
+                    sense_html = (
+                        f"<h3>Значення для уроку</h3>{label_html}"
+                        f"<div class='wc-lesson-sense' data-redirect-lead='unresolved'>"
+                        f"<p class='wc-unresolved'>Статтю для «{escape(missing_target)}» не знайдено.</p>"
+                        f"<p class='wc-ref-def'>{qualifier}{escape(chosen['definition'])}</p>"
+                        f"</div>"
+                    )
+                    origin_src = dic_src or "словник"
+                    redirect_audit_row = (
+                        f"<li data-check='redirect-sense' data-citations='1'>"
+                        f"Переадресація значення: «{escape(chosen['definition'])}» ({escape(origin_src)}) — "
+                        f"цільову статтю «{escape(missing_target)}» не знайдено.</li>"
+                    )
+            else:
+                sense_html = (
+                    f"<h3>Значення для уроку</h3>{label_html}"
+                    f"<div class='wc-lesson-sense'><p>{qualifier}{escape(chosen['definition'])}</p>"
+                    f"{_cross_ref_html(chosen)}</div>"
+                )
             if others:
                 other_items = "".join(_sense_item_html(s) for s in others)
                 sense_html += (
@@ -830,7 +975,11 @@ def render_card(
     audit_rows: list[str] = []
     if dic_src:
         audit_rows.append(f"<li>Словник: {escape(dic_src)}.</li>")
+    if redirect_audit_row:
+        audit_rows.append(redirect_audit_row)
     audit_rows.append(f"<li>Форми: ВЕСУМ; наголос: {escape(stress_src)}.</li>")
+    if head_stress_note:
+        audit_rows.append(f"<li data-check='headword-stress'>{escape(head_stress_note)}</li>")
     if a1_view.get("decision") or chosen_sense_id:
         audit_rows.append("<li>Значення для уроку: перевірив другий читач.</li>")
     audit_rows.extend(audit_examples)
@@ -859,7 +1008,7 @@ def render_card(
         f"data-forms='{escape(data_forms)}' data-form-ids='{escape(data_form_ids)}' "
         f"data-search='{escape(search_blob)}'>"
         f"{anchors_html}"
-        f"<div class='wc-head'><h2>{escape(card['headword'])}</h2>"
+        f"<div class='wc-head'><h2 data-stress-state='{head_stress_state}'>{escape(display_headword)}</h2>"
         f"<span class='wc-pills'><span class='wc-pill'>{escape(_lesson_label(lesson))}</span>"
         f"<span class='wc-pill {badge_cls}'>{state_badge}</span></span></div>"
         f"<p class='wc-kind'>Наголос: {stress_line}</p>{banner}"
@@ -890,12 +1039,22 @@ def render_waiting_entry(
     if forms_display:
         facts.append(("Форми зі списку", forms_display))
     fact_html = "".join(f"<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>" for k, v in facts)
-    audit = (
-        f"<details class='wc-audit'><summary>Перевірка</summary><ul>"
-        f"<li>Запис зі списку слів курсу A1.</li>"
-        f"<li>Причина очікування: {missing_text}.</li>"
-        f"</ul></details>"
-    )
+    item_stress = item.get("stress") if isinstance(item.get("stress"), dict) else None
+    display_word, head_stress_state, head_stress_note = _headword_display(word, item_stress)
+    audit_items = ["<li>Запис зі списку слів курсу A1.</li>"]
+    if item_stress is not None:
+        if head_stress_note:
+            audit_items.append(f"<li data-check='phrase-stress'>{escape(head_stress_note)}</li>")
+        elif item_stress.get("state") == "marked":
+            audit_items.append(
+                f"<li data-check='phrase-stress'>Наголос: {escape(_stress_source_label(item_stress))}.</li>"
+            )
+        elif item_stress.get("state") == "none":
+            audit_items.append(
+                "<li data-check='phrase-stress'>Наголос: односкладові слова (наголос не ставиться).</li>"
+            )
+    audit_items.append(f"<li>Причина очікування: {missing_text}.</li>")
+    audit = f"<details class='wc-audit'><summary>Перевірка</summary><ul>{''.join(audit_items)}</ul></details>"
     search_parts = [word.lower(), kind_uk, pos_uk, _lesson_label(lesson).lower(), *extra_search]
     search_blob = " ".join(p for p in search_parts if p).strip()
     return (
@@ -904,7 +1063,7 @@ def render_waiting_entry(
         f"data-forms='{escape(data_forms)}' data-form-ids='{escape(data_form_ids)}' "
         f"data-search='{escape(search_blob)}'>"
         f"{anchors_html}"
-        f"<div class='wc-head'><h2>{escape(word)}</h2>"
+        f"<div class='wc-head'><h2 data-stress-state='{head_stress_state}'>{escape(display_word)}</h2>"
         f"<span class='wc-pills'><span class='wc-pill'>{escape(_lesson_label(lesson))}</span>"
         f"<span class='wc-pill wc-pill-waiting'>Очікує</span></span></div>"
         f"<p class='wc-banner wc-held'><strong>Очікує</strong><br>Причина: {missing_text}.</p>"

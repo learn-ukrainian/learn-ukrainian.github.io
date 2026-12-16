@@ -20,7 +20,7 @@ from scripts.atlas.word_card_meanings import (
     vts_stress,
 )
 
-from .sources import ACUTE, plain, single_mark_readings
+from .sources import ACUTE, plain, split_stress_readings
 
 SOURCE_LABELS = {
     "sum20_articles": "СУМ-20",
@@ -712,6 +712,31 @@ def _vts_partitions_extended(source: dict[str, Any], spelling: str) -> list[dict
     ]
 
 
+def _has_distinct_primary_sense_pos(source: dict[str, Any], span: list[int]) -> bool:
+    """True when at least two numbered senses print distinct primary grammar POS labels (e.g. `1》 спол.` vs `2》 присл.`)."""
+    text = source["article_text"]
+    _, raw = split_senses(source, span)
+    if len(raw) < 2:
+        return False
+    first_marker = sense_markers(source).search(text, span[0], span[1])
+    if first_marker is None or int(first_marker.group(1)) != raw[0]["number"]:
+        return False
+    primary: set[str] = set()
+    for sense in raw:
+        b_start, b_end = sense["body"]
+        sub = SUB_SENSE_BREAK.search(text[b_start:b_end])
+        main_end = b_start + sub.start() if sub else b_end
+        segment = text[b_start:main_end]
+        def_at = _definition_start(segment, 0, len(segment))
+        qualifier = segment[:def_at]
+        if IN_MEANING_POS.search(plain(qualifier).casefold()):
+            continue
+        pos = _grammar_pos(qualifier)
+        if pos and pos != "predic":
+            primary.add(pos)
+    return len(primary) >= 2
+
+
 def partitions(source: dict[str, Any], spelling: str) -> list[dict[str, Any]]:
     """Source-local homonym partitions; [] means the article stays unresolved."""
     text = source["article_text"]
@@ -762,9 +787,11 @@ def partitions(source: dict[str, Any], spelling: str) -> list[dict[str, Any]]:
         return _mirror_partitions_extended(source, spelling)
     existing = vts_partitions(text, spelling, a1_rules=True)
     if existing:
-        if len(existing) == 1 and existing[0].get("pos") is None:
+        if len(existing) == 1:
             (h_start, h_end), _ = split_senses(source, existing[0]["span"])
-            if _grammar_pos(text[h_start:h_end]) is None:
+            if _grammar_pos(text[h_start:h_end]) is None and (
+                existing[0].get("pos") is None or _has_distinct_primary_sense_pos(source, existing[0]["span"])
+            ):
                 split = _split_sense_pos_groups(
                     source,
                     existing[0]["span"][0],
@@ -830,6 +857,12 @@ def explicit_partition(source: dict[str, Any], spelling: str, label: str) -> dic
             default_head = _vts_head(pre_head.group(1))
             roman_start = after_lookup + pre_head.end()
         markers = _vts_roman_markers(text, roman_start, end)
+        if not markers and re.fullmatch(r"s\d+", label):
+            parts = partitions(source, spelling)
+            sense_hits = [p for p in parts if p.get("partition") == label]
+            if len(parts) > 1 and len(sense_hits) == 1:
+                return dict(sense_hits[0])
+            return None
         if not markers or [m.group(1) for m in markers] != list(ROMAN_ORDER[: len(markers)]):
             return None
         hits = [m for m in markers if m.group(1) == label]
@@ -1167,12 +1200,78 @@ def _trim_damaged_tail(text: str, start: int, end: int) -> int:
     return end
 
 
+_MIRROR_CLAUSE_SPLIT = re.compile(r"[,.;:!?()\[\]«»–—]")
+_MIRROR_TOKEN_RE = re.compile(r"[А-Яа-яЄєІіЇїҐґ'’ʼ-]+")
+_VESUM_NONCLEAN = frozenset(
+    {
+        "arch",
+        "subst",
+        "short",
+        "long",
+        "alt",
+        "rare",
+        "bad",
+        "slang",
+        "vulg",
+        "coll",
+        "obsc",
+        "prop",
+        "fname",
+        "lname",
+        "patr",
+        "abbr",
+    }
+)
+
+
+def _mirror_case_number_mismatch(text: str, analyses: Callable[[str], list[dict[str, Any]]]) -> bool:
+    """True when a mirror definition splices a pure singular gen/acc adjective directly onto a pure plural instrumental noun."""
+    for clause in _MIRROR_CLAUSE_SPLIT.split(text):
+        tokens = _MIRROR_TOKEN_RE.findall(clause)
+        for first, second in itertools.pairwise(tokens):
+            f_rows = [
+                row
+                for row in analyses(first.lower().replace("’", "'").replace("ʼ", "'"))
+                if not (set(str(row.get("tags") or "").split(":")) & _VESUM_NONCLEAN)
+            ]
+            if not f_rows:
+                continue
+            f_only_sg_gen_adj = all(
+                row.get("pos") == "adj"
+                and not (
+                    set(str(row.get("tags") or "").split(":"))
+                    & {"adjp", "pron", "nv", "p", "v_oru", "v_naz", "v_dav", "v_mis"}
+                )
+                for row in f_rows
+            )
+            if not f_only_sg_gen_adj:
+                continue
+            s_rows = [
+                row
+                for row in analyses(second.lower().replace("’", "'").replace("ʼ", "'"))
+                if not (set(str(row.get("tags") or "").split(":")) & _VESUM_NONCLEAN)
+            ]
+            if not s_rows:
+                continue
+            s_only_pl_oru_noun = all(
+                row.get("pos") == "noun"
+                and "pron" not in str(row.get("tags") or "").split(":")
+                and "p" in str(row.get("tags") or "").split(":")
+                and "v_oru" in str(row.get("tags") or "").split(":")
+                for row in s_rows
+            )
+            if s_only_pl_oru_noun:
+                return True
+    return False
+
+
 def definition_damaged(
     definition: str,
     *,
     source_table: str = "",
     vts_definitions: set[str] | None = None,
     is_infinitive: Callable[[str], bool] | None = None,
+    analyses: Callable[[str], list[dict[str, Any]]] | None = None,
 ) -> str | None:
     """Typed damage reason when a dictionary definition is corrupted by a mirror, else None."""
     text = definition.strip()
@@ -1187,6 +1286,12 @@ def definition_damaged(
             stem = vts_def.rstrip(".")
             if stem and text.startswith(stem) and BARE_WORD_TAIL.match(text[len(stem) :]):
                 return "mirror_vts_bare_tail"
+    if (
+        source_table == "sum20_mirror_articles"
+        and analyses is not None
+        and _mirror_case_number_mismatch(text, analyses)
+    ):
+        return "case_number_mismatch"
     pair = OPENING_TWO_WORDS.match(text)
     if pair:
         first = pair.group(1).lower().replace("’", "'").replace("ʼ", "'")
@@ -1446,21 +1551,6 @@ REDIRECT_RAW = re.compile(
 
 def _head_key(word: str) -> str:
     return plain(word.replace("`", "").replace("’", "'").lower())
-
-
-def split_stress_readings(stressed: str) -> list[str]:
-    """Expand alternative stress marks while preserving compound hyphenated stresses.
-
-    «виши́ва́нка» (one word, two marks) → ['виши́ванка', 'вишива́нка'].
-    «си́ньо-жо́втий» (compound, one mark per part) → ['си́ньо-жо́втий'].
-    """
-    if ACUTE not in stressed:
-        return []
-    if "-" not in stressed:
-        return single_mark_readings(stressed)
-    parts = stressed.split("-")
-    expanded = [single_mark_readings(p) if ACUTE in p else [p] for p in parts]
-    return ["-".join(combo) for combo in itertools.product(*expanded)]
 
 
 def _normalize_stressed_token(token: str, table: str) -> str | None:

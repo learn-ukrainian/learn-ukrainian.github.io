@@ -27,7 +27,7 @@ from .decisions import (
     validate_binding,
 )
 from .examples import meaning_form_link
-from .paradigm import AuxForms, is_clean
+from .paradigm import AuxForms, is_clean, resolve_phrase_stress
 from .preview import render_browse_page
 from .sources import ACUTE, Refusal, canonical, digest, require, text_sha256
 from .words import WORDS_FILE, normalize_key, parse_plan_word_order
@@ -41,11 +41,15 @@ CROSS_REF_RE = re.compile(
     re.IGNORECASE,
 )
 REF_SENSE_NUM_RE = re.compile(r"\(\s*[ув]\s+(\d{1,2})\s+знач\.", re.IGNORECASE)
+INTRA_ARTICLE_DIV_RE = re.compile(r"^\s*див\.\s+(?:[ув]\s+)?(?:\d+\s+)?знач\.", re.IGNORECASE)
+DIV_OPEN_RE = re.compile(r"^\s*див\.\s+", re.IGNORECASE)
 
 
 def parse_cross_reference(definition: str, own_pos: str | None) -> tuple[str, str | None, int | None] | None:
     """If `definition` only points to another article («Те саме, що кав'ярня», «Присл. до добрий»),
     return `(target_lemma, preferred_pos, optional_sense_number)`; else None."""
+    if INTRA_ARTICLE_DIV_RE.match(definition or ""):
+        return None
     match = CROSS_REF_RE.match(definition or "")
     if not match:
         return None
@@ -195,9 +199,19 @@ def evaluate_card(record: dict[str, Any], decision_outcome: dict[str, Any]) -> t
     chosen_sense = (
         next((s for s in record.get("senses") or [] if s.get("sense_id") == sense_id), None) if has_sense else None
     )
-    ref_missing = bool(
-        chosen_sense is not None and (chosen_sense.get("cross_reference") or {}).get("status") == "missing"
-    )
+    chosen_ref = (chosen_sense.get("cross_reference") or {}) if chosen_sense is not None else {}
+    ref_missing = bool(chosen_ref.get("status") == "missing")
+    if not ref_missing and chosen_sense is not None and DIV_OPEN_RE.match(chosen_sense.get("definition") or ""):
+        parsed_div = parse_cross_reference(
+            chosen_sense.get("definition") or "",
+            (record.get("grammar") or {}).get("pos"),
+        )
+        if (
+            parsed_div is not None
+            and parsed_div[0] != normalize_key(record.get("headword") or "")
+            and (chosen_ref.get("status") != "resolved" or not chosen_ref.get("definition"))
+        ):
+            ref_missing = True
     has_admitted_example = any(ex.get("state") == "admitted" for ex in record.get("examples") or [])
     has_stale_example = any(code in STALE_EXAMPLE_REASONS for code in decision_outcome.get("reasons") or [])
     if pub["status"] == "ready" and has_sense and not ref_missing and has_admitted_example and not has_stale_example:
@@ -1231,6 +1245,8 @@ def build_course(
                 "status": "uncompiled",
                 "reasons": reasons_uncomp,
             }
+            if row.get("kind") == "phrase":
+                waiting_item["stress"] = resolve_phrase_stress(readers, row["word"])
             if "several_dictionary_entries" in reasons_uncomp:
                 waiting_item["candidates"] = _multi_entry_candidates(
                     readers,

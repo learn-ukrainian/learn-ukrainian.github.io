@@ -630,13 +630,21 @@ def _senses_damaged(
     def is_inf(word: str) -> bool:
         return _vesum_is_infinitive(readers, word)
 
+    analyses_fn = getattr(readers, "analyses", None)
+
     for sense in sense_list:
         text = sense.get("definition") or ""
         if not text:
             continue
         if source_table == "sum20_mirror_articles" and vts_defs is None:
             vts_defs = _vts_definitions(readers, lemma)
-        reason = dic.definition_damaged(text, source_table=source_table, vts_definitions=vts_defs, is_infinitive=is_inf)
+        reason = dic.definition_damaged(
+            text,
+            source_table=source_table,
+            vts_definitions=vts_defs,
+            is_infinitive=is_inf,
+            analyses=analyses_fn,
+        )
         if reason:
             return reason
     return None

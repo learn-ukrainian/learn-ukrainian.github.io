@@ -7479,3 +7479,614 @@ def test_preview_renders_singular_only_and_literary_verse_line_break_notices(tmp
             assert expected_label.casefold() in card_text
             assert other_card_label.casefold() not in card_text
             assert code not in html
+
+
+def test_headword_stress_display_single_dual_absent_and_phrases_keep_stable_anchors_and_search():
+    """Defect class: paired-verb single reading drops from heading, dual/absent/ambiguous headings gain marks, or search/IDs drift."""
+    from scripts.atlas.a1_v9 import paradigm
+
+    records = [
+        json.loads(line)
+        for line in (words.ROOT / "registry/atlas/a1-v9/records.jsonl").read_text().splitlines()
+        if line
+    ]
+    base_verb = copy.deepcopy(next(r for r in records if r["card_id"] == "wc_mksarbeeytde"))
+    assert base_verb["headword"] == "писати"
+    assert [r["reading"] for r in base_verb["stress"]["readings"]] == ["писа́ти"]
+    assert any(p["state"] == "bound" for p in base_verb["aspect_partners"])
+
+    dual_card = copy.deepcopy(base_verb)
+    dual_card["card_id"] = "wc_dualhead0001"
+    dual_card["headword"] = "також"
+    dual_card["stress"] = {
+        "state": "marked",
+        "readings": [
+            {"reading": "та́кож", "evidence": ["ulif_forms:4060136"]},
+            {"reading": "тако́ж", "evidence": ["ulif_forms:4060136"]},
+        ],
+    }
+
+    absent_card = copy.deepcopy(base_verb)
+    absent_card["card_id"] = "wc_absenthead01"
+    absent_card["headword"] = "бариста"
+    absent_card["stress"] = {"state": "unresolved:ulif_entry_missing", "readings": []}
+
+    class _PhraseReaders:
+        def ulif_entries(self, lemma: str) -> list[dict[str, Any]]:
+            if lemma == "будь ласка":
+                return [
+                    {
+                        "id": 29489,
+                        "headword": "будь ла́ска",
+                        "label": "сполука",
+                        "sha256": "c" * 64,
+                        "status": "ok",
+                        "gloss": "",
+                    }
+                ]
+            return []
+
+        def ulif_stressed_forms(self, form: str, *, allow_capitalized_head: bool = False) -> list[dict[str, Any]]:
+            table = {
+                "добре": [
+                    {
+                        "id": 989485,
+                        "entry_id": 62126,
+                        "headword": "до́бре",
+                        "label": "прислівник",
+                        "form": "добре",
+                        "stressed": "до́бре",
+                    }
+                ],
+                "вечір": [
+                    {
+                        "id": 449720,
+                        "entry_id": 33722,
+                        "headword": "ве́чір",
+                        "label": "іменник",
+                        "form": "вечір",
+                        "stressed": "ве́чір",
+                    }
+                ],
+                "добрий": [
+                    {
+                        "id": 131,
+                        "entry_id": 10,
+                        "headword": "до́брий",
+                        "label": "прикметник",
+                        "form": "добрий",
+                        "stressed": "до́брий",
+                    },
+                    {
+                        "id": 990161,
+                        "entry_id": 62171,
+                        "headword": "добри́ти",
+                        "label": "дієслово",
+                        "form": "добрий",
+                        "stressed": "добри́й",
+                    },
+                ],
+            }
+            return table.get(form, [])
+
+    pr = _PhraseReaders()
+    exact_phrase = paradigm.resolve_phrase_stress(pr, "будь ласка")
+    comp_phrase = paradigm.resolve_phrase_stress(pr, "на все добре")
+    partial_phrase = paradigm.resolve_phrase_stress(pr, "добрий вечір")
+    unres_phrase = paradigm.resolve_phrase_stress(pr, "добрий день")
+
+    assert exact_phrase["state"] == "marked" and exact_phrase["mode"] == "exact_ulif_phrase"
+    assert exact_phrase["readings"] == [{"reading": "будь ла́ска", "evidence": ["ulif_dictua_entries:29489"]}]
+    assert comp_phrase["state"] == "marked" and comp_phrase["mode"] == "components"
+    assert comp_phrase["readings"] == [{"reading": "на все до́бре", "evidence": ["ulif_forms:989485"]}]
+    assert partial_phrase["state"] == "partial" and partial_phrase["display_reading"] == "добрий ве́чір"
+    assert [c["token"] for c in partial_phrase["unresolved_components"]] == ["добрий"]
+    assert unres_phrase["state"] == "unresolved:component_stress_unresolved"
+    assert unres_phrase["display_reading"] == "добрий день"
+    assert [c["token"] for c in unres_phrase["unresolved_components"]] == ["добрий"]
+
+    waiting_rows = [
+        {
+            "card_id": "wc_pqvxdvae1sa2",
+            "word": "будь ласка",
+            "kind": "phrase",
+            "lesson": 3,
+            "reasons": ["phrase_no_vesum_entry"],
+            "stress": exact_phrase,
+        },
+        {
+            "card_id": "wc_ek639ayrzphc",
+            "word": "на все добре",
+            "kind": "phrase",
+            "lesson": 1,
+            "reasons": ["phrase_no_vesum_entry"],
+            "stress": comp_phrase,
+        },
+        {
+            "card_id": "wc_jq3e77hy75dc",
+            "word": "добрий вечір",
+            "kind": "phrase",
+            "lesson": 1,
+            "reasons": ["phrase_no_vesum_entry"],
+            "stress": partial_phrase,
+        },
+        {
+            "card_id": "wc_4s5z4pgnda9y",
+            "word": "добрий день",
+            "kind": "phrase",
+            "lesson": 1,
+            "reasons": ["phrase_no_vesum_entry"],
+            "stress": unres_phrase,
+        },
+    ]
+    html = preview.render_browse_page(
+        [base_verb, dual_card, absent_card],
+        waiting_rows,
+        {"pins": {}},
+        lessons={"wc_mksarbeeytde": 2, "wc_dualhead0001": 9, "wc_absenthead01": 10},
+        finished_ids={"wc_mksarbeeytde"},
+    )
+    doc = _parse_html(html)
+
+    # Single reading on paired verb displays marked heading while keeping plain ID, data-forms, and data-search.
+    verb_el = doc.find(tag="article", elem_id="wc_mksarbeeytde")
+    assert verb_el is not None
+    verb_h2 = verb_el.find(tag="h2")
+    assert verb_h2 is not None and verb_h2.visible_text() == "писа́ти"
+    assert verb_h2.attrs.get("data-stress-state") == "single"
+    assert verb_el.attrs.get("data-forms") == "писати"
+    assert "писати" in (verb_el.attrs.get("data-search") or "")
+    assert "\u0301" not in (verb_el.attrs.get("data-search") or "")
+
+    # Dual reading and absent reading leave heading unmarked and record a structured check entry in wc-audit.
+    for cid, plain_hw, expected_state in (
+        ("wc_dualhead0001", "також", "multi"),
+        ("wc_absenthead01", "бариста", "unresolved"),
+    ):
+        el = doc.find(tag="article", elem_id=cid)
+        assert el is not None
+        h2 = el.find(tag="h2")
+        assert h2 is not None and h2.visible_text() == plain_hw
+        assert h2.attrs.get("data-stress-state") == expected_state
+        audit = el.find(tag="details", cls="wc-audit")
+        assert audit is not None
+        checks = [li for li in audit.find_all(tag="li") if li.attrs.get("data-check") == "headword-stress"]
+        assert len(checks) == 1
+
+    # Phrases: exact ULIF, unambiguous components, partial, and unresolved keep plain anchors/search and structured states.
+    for cid, expected_h2, expected_state, plain_search, expect_check in (
+        ("wc_pqvxdvae1sa2", "будь ла́ска", "single", "будь ласка", True),
+        ("wc_ek639ayrzphc", "на все до́бре", "single", "на все добре", True),
+        ("wc_jq3e77hy75dc", "добрий ве́чір", "partial", "добрий вечір", True),
+        ("wc_4s5z4pgnda9y", "добрий день", "unresolved", "добрий день", True),
+    ):
+        el = doc.find(tag="article", elem_id=cid)
+        assert el is not None
+        h2 = el.find(tag="h2")
+        assert h2 is not None and h2.visible_text() == expected_h2
+        assert h2.attrs.get("data-stress-state") == expected_state
+        assert plain_search in (el.attrs.get("data-search") or "")
+        assert "\u0301" not in (el.attrs.get("data-search") or "")
+        audit = el.find(tag="details", cls="wc-audit")
+        assert audit is not None
+        checks = [li for li in audit.find_all(tag="li") if li.attrs.get("data-check") == "phrase-stress"]
+        assert bool(checks) is expect_check
+    assert "ulif_dictua_entries:" not in html
+    assert "ulif_forms:" not in html
+
+
+def test_selected_div_redirect_puts_explanation_first_holds_unresolved_and_preserves_intra_article():
+    """Defect class: selected «Див.» lead hides sourced explanation behind redirect, skips hold on missing target, or alters self-reference."""
+    records = [
+        json.loads(line)
+        for line in (words.ROOT / "registry/atlas/a1-v9/records.jsonl").read_text().splitlines()
+        if line
+    ]
+    base_card = copy.deepcopy(records[0])
+    base_card["publication"] = {"status": "ready", "blockers": [], "blocked_cells": [], "holds": [], "notices": []}
+    base_card["identity"]["dictionary"] = {
+        "source": "sum20_mirror_articles",
+        "id": 39871,
+        "sha256": "a" * 64,
+        "partition": "article",
+        "redirect": None,
+    }
+    admitted_ex = [
+        {
+            "state": "admitted",
+            "text": "Вона канадка.",
+            "sense_id": "s1",
+            "attribution": "Підручник",
+            "passage": {"table": "textbooks", "id": 1, "span": [0, 13], "source_file": "1-klas-ukrmova-2023"},
+            "review": {"id": "rev-1", "reviewer_model": "gpt-6.2-sol"},
+        }
+    ]
+
+    # 1. Resolved external «Див.» lead: explanation renders before redirect, both citations preserved in wc-audit.
+    orig_def = "Див. кана́дці."
+    target_def = "Населення Канади."
+    resolved_card = copy.deepcopy(base_card)
+    resolved_card["card_id"] = "wc_e4z1pzzscypr"
+    resolved_card["headword"] = "канадка"
+    resolved_card["stress"] = {"state": "marked", "readings": [{"reading": "кана́дка", "evidence": ["ulif_forms:1"]}]}
+    resolved_card["senses"] = [
+        {
+            "sense_id": "s1",
+            "number": 1,
+            "definition": orig_def,
+            "qualifier": "",
+            "government": [],
+            "cross_reference": {
+                "status": "resolved",
+                "target": "канадці",
+                "sense_number": 1,
+                "definition": target_def,
+                "definition_locator": "slovnyk_me_entries:195607 [70:87]",
+                "source": "slovnyk_me_entries",
+                "source_label": "ВТС (slovnyk.me)",
+                "id": 195607,
+            },
+        }
+    ]
+    resolved_card["views"] = {"a1": {"sense_id": "s1", "lesson": 8}}
+    resolved_card["examples"] = admitted_ex
+    fin_ok, reasons_ok = build.evaluate_card(
+        resolved_card, {"sense_approved": True, "admitted_examples": 1, "reasons": []}
+    )
+    assert fin_ok is True and reasons_ok == []
+
+    # 2. Unresolved external «Див.» lead (even when cross_reference is absent): held with sense_reference_missing.
+    unresolved_card = copy.deepcopy(resolved_card)
+    unresolved_card["card_id"] = "wc_divmissing01"
+    unresolved_card["senses"][0].pop("cross_reference")
+    fin_miss, reasons_miss = build.evaluate_card(
+        unresolved_card, {"sense_approved": True, "admitted_examples": 1, "reasons": []}
+    )
+    assert fin_miss is False and "sense_reference_missing" in reasons_miss
+
+    # 3. Intra-article «Див.» (self headword and `у 1 знач.`): no external redirect attached, not held, existing layout preserved.
+    assert build.parse_cross_reference("Див. у 1 знач.", "noun") is None
+    self_card = copy.deepcopy(base_card)
+    self_card["card_id"] = "wc_divself00001"
+    self_card["headword"] = "канадка"
+    self_card["senses"] = [
+        {"sense_id": "s1", "number": 1, "definition": "Див. канадка 2.", "qualifier": "", "government": []},
+        {"sense_id": "s2", "number": 2, "definition": "Тепла куртка.", "qualifier": "", "government": []},
+    ]
+    self_card["views"] = {"a1": {"sense_id": "s1", "lesson": 8}}
+    self_card["examples"] = admitted_ex
+    fin_self, reasons_self = build.evaluate_card(
+        self_card, {"sense_approved": True, "admitted_examples": 1, "reasons": []}
+    )
+    assert fin_self is True and reasons_self == []
+
+    html = preview.render_browse_page(
+        [resolved_card, unresolved_card, self_card],
+        [{"card_id": unresolved_card["card_id"], "word": "канадка", "lesson": 8, "reasons": reasons_miss}],
+        {"pins": {}},
+        lessons={resolved_card["card_id"]: 8, unresolved_card["card_id"]: 8, self_card["card_id"]: 8},
+        finished_ids={resolved_card["card_id"], self_card["card_id"]},
+    )
+    doc = _parse_html(html)
+    assert "slovnyk_me_entries" not in html and "sum20_mirror_articles" not in html
+
+    res_el = doc.find(tag="article", elem_id="wc_e4z1pzzscypr")
+    assert res_el is not None and res_el.attrs.get("data-state") == "finished"
+    lead = res_el.find(tag="div", cls="wc-lesson-sense")
+    assert lead is not None and lead.attrs.get("data-redirect-lead") == "resolved"
+    def_p = lead.find(tag="p", cls="wc-lesson-def")
+    ref_p = lead.find(tag="p", cls="wc-ref-def")
+    assert def_p is not None and ref_p is not None and def_p.order < ref_p.order
+    assert def_p.visible_text() == target_def
+    assert orig_def in ref_p.visible_text()
+    audit = res_el.find(tag="details", cls="wc-audit")
+    assert audit is not None
+    redir_checks = [li for li in audit.find_all(tag="li") if li.attrs.get("data-check") == "redirect-sense"]
+    assert len(redir_checks) == 1 and redir_checks[0].attrs.get("data-citations") == "2"
+
+    unres_el = doc.find(tag="article", elem_id="wc_divmissing01")
+    assert unres_el is not None and unres_el.attrs.get("data-state") == "waiting"
+    unres_lead = unres_el.find(tag="div", cls="wc-lesson-sense")
+    assert unres_lead is not None and unres_lead.attrs.get("data-redirect-lead") == "unresolved"
+
+    # Also verify standalone render_card holds an unresolved external «Див.» card without caller overrides.
+    standalone_doc = _parse_html(preview.render_card(unresolved_card))
+    standalone_art = standalone_doc.find(tag="article", elem_id="wc_divmissing01")
+    assert standalone_art is not None and standalone_art.attrs.get("data-state") == "waiting"
+
+    self_el = doc.find(tag="article", elem_id="wc_divself00001")
+    assert self_el is not None and self_el.attrs.get("data-state") == "finished"
+    self_lead = self_el.find(tag="div", cls="wc-lesson-sense")
+    assert self_lead is not None and "data-redirect-lead" not in self_lead.attrs
+
+
+def test_damaged_mirror_conjunction_decide_and_build_replay_binds_vts_and_rejects_stale_mirror(tmp_path: Path):
+    """Defect class: decide/build fails to bind VTS fallback for a damaged mirror conjunction or still accepts stale mirror digests."""
+    mirror_text = (
+        "проте ПРОТЕ́. 1. спол. протиставний. Виражає протиставний зв'язок між сурядними частинами "
+        "складного реченнями або однорідними членами речення; але, та, однак. "
+        "2. присл., у знач. вставн. сл. Незважаючи на це, все ж, все-таки. "
+        "Джерело: Словник української мови (СУМ-20) на Slovnyk.me"
+    )
+    vts_text = (
+        "проте проте́ 1》 спол., також у сполуч. зі спол. а, та. Виражає протиставний зв'язок між "
+        "сурядними реченнями або однорідними членами речення; але, та, однак. "
+        "2》 присл., у знач. вставн. сл. Незважаючи на це, все ж, все-таки. "
+        "Джерело: Великий тлумачний словник сучасної української мови на Slovnyk.me"
+    )
+    vts_def = "Виражає протиставний зв'язок між сурядними реченнями або однорідними членами речення; але, та, однак."
+    stale_mirror_def = "Виражає протиставний зв'язок між сурядними частинами складного реченнями або однорідними членами речення; але, та, однак."
+
+    class _ProteBuildReaders:
+        def pins(self) -> dict[str, str]:
+            return {"sources_generation": "test", "vesum_build_sha256": "0" * 64, "stress_oracle_sha256": "0" * 64}
+
+        def entry_forms(self, entry_id: int) -> list[dict[str, Any]]:
+            if entry_id == 323467:
+                return [
+                    {
+                        "id": 1,
+                        "entry_id": 323467,
+                        "form": "проте",
+                        "lemma": "проте",
+                        "pos": "conj",
+                        "tags": "conj:coord",
+                    }
+                ]
+            if entry_id == 323466:
+                return [
+                    {"id": 2, "entry_id": 323466, "form": "проте", "lemma": "проте", "pos": "adv", "tags": "adv:insert"}
+                ]
+            return []
+
+        def lemma_entries(self, lemma: str, pos: str) -> list[int]:
+            if lemma == "проте" and pos == "conj":
+                return [323467]
+            if lemma == "проте" and pos == "adv":
+                return [323466]
+            return []
+
+        def analyses(self, form: str) -> list[dict[str, Any]]:
+            return {
+                "складного": [
+                    {
+                        "id": 10,
+                        "entry_id": 10,
+                        "form": "складного",
+                        "lemma": "складний",
+                        "pos": "adj",
+                        "tags": "adj:n:v_rod",
+                    }
+                ],
+                "реченнями": [
+                    {
+                        "id": 11,
+                        "entry_id": 11,
+                        "form": "реченнями",
+                        "lemma": "речення",
+                        "pos": "noun",
+                        "tags": "noun:inanim:p:v_oru",
+                    }
+                ],
+                "сурядними": [
+                    {
+                        "id": 12,
+                        "entry_id": 12,
+                        "form": "сурядними",
+                        "lemma": "сурядний",
+                        "pos": "adj",
+                        "tags": "adj:p:v_oru",
+                    }
+                ],
+            }.get(form, [])
+
+        def ulif_entries(self, lemma: str) -> list[dict[str, Any]]:
+            if lemma != "проте":
+                return []
+            return [
+                {
+                    "id": 188240,
+                    "headword": "проте́",
+                    "label": "сполучник",
+                    "sha256": "u" * 64,
+                    "status": "ok",
+                    "gloss": "",
+                },
+                {
+                    "id": 188241,
+                    "headword": "проте́",
+                    "label": "прислівник",
+                    "sha256": "v" * 64,
+                    "status": "ok",
+                    "gloss": "",
+                },
+            ]
+
+        def ulif_forms(self, entry_id: int) -> list[dict[str, Any]]:
+            if entry_id == 188240:
+                return [{"id": 3282000, "form": "проте", "stressed": "проте́", "tags": [], "variant": 1}]
+            if entry_id == 188241:
+                return [{"id": 3282001, "form": "проте", "stressed": "проте́", "tags": ["adv"], "variant": 1}]
+            return []
+
+        def stress(self, form: str, tags: str | None, lemma: str | None) -> dict[str, Any]:
+            return {
+                "state": "marked",
+                "reason": None,
+                "readings": [{"reading": "проте́", "evidence": ["ulif_forms:3282000"]}],
+            }
+
+        def sum20_official(self, key: str) -> list[dict[str, Any]]:
+            return []
+
+        def sum20_mirror(self, key: str) -> list[dict[str, Any]]:
+            if key != "проте":
+                return []
+            return [
+                {
+                    "table": "sum20_mirror_articles",
+                    "id": 106735,
+                    "headword": "проте",
+                    "article_text": mirror_text,
+                    "sha256": sources.text_sha256(mirror_text),
+                }
+            ]
+
+        def vts(self, key: str) -> list[dict[str, Any]]:
+            if key != "проте":
+                return []
+            return [
+                {
+                    "table": "slovnyk_me_entries",
+                    "id": 9669,
+                    "article_text": vts_text,
+                    "sha256": sources.text_sha256(vts_text),
+                }
+            ]
+
+    readers = _ProteBuildReaders()
+    words_doc = {
+        "rows": [
+            {
+                "card_id": "wc_zrpwz8c4j8t8",
+                "word": "проте",
+                "pos": "conj",
+                "entry": 323467,
+                "kind": "word",
+                "lesson": 54,
+            },
+            {
+                "card_id": "wc_proteadv0001",
+                "word": "проте",
+                "pos": "adv",
+                "entry": 323466,
+                "kind": "word",
+                "lesson": 54,
+            },
+        ]
+    }
+    words_path = tmp_path / "words.json"
+    words_path.write_text(json.dumps(words_doc, ensure_ascii=False))
+
+    compiled_conj = build.compile_word_card(readers, words_doc["rows"][0], None, {}, {})
+    assert compiled_conj is not None
+    assert compiled_conj["identity"]["dictionary"]["source"] == "slovnyk_me_entries"
+    assert compiled_conj["identity"]["dictionary"]["id"] == 9669
+    assert compiled_conj["identity"]["dictionary"]["partition"] == "s1"
+    link_sha = examples.meaning_form_link(compiled_conj["identity"])
+
+    # 1. Stale mirror digest is rejected by normal `decide`.
+    stale_picks = tmp_path / "stale_picks.json"
+    stale_review = tmp_path / "stale_review.json"
+    stale_payload = {
+        "rows": [
+            {
+                "card_id": "wc_zrpwz8c4j8t8",
+                "word": "проте",
+                "entry": 323467,
+                "sense_id": "s1",
+                "definition_sha256": sources.text_sha256(stale_mirror_def),
+                "meaning_form_link_sha256": link_sha,
+                "examples": [],
+            }
+        ]
+    }
+    stale_bytes = json.dumps(stale_payload, ensure_ascii=False).encode()
+    stale_picks.write_bytes(stale_bytes)
+    stale_review.write_text(
+        json.dumps(
+            {
+                "rows": [
+                    {
+                        "card_id": "wc_zrpwz8c4j8t8",
+                        "word": "проте",
+                        "entry": 323467,
+                        "sense": "approve",
+                        "sense_id": "s1",
+                        "definition_sha256": sources.text_sha256(stale_mirror_def),
+                        "meaning_form_link_sha256": link_sha,
+                        "examples": [],
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        )
+    )
+    _, skipped_stale = decisions.decide(
+        stale_picks,
+        stale_review,
+        tmp_path / "stale_out.json",
+        readers,
+        words_doc,
+        picked_by_override={"model": "gemini-4-neon-high", "task": "pick-1"},
+        approved_by_override={"model": "gpt-6.2-sol", "task": "rev-1"},
+        picks_sha256=hashlib.sha256(stale_bytes).hexdigest(),
+        decisions_dir=tmp_path / "empty_dec",
+        root=tmp_path,
+    )
+    assert [s["reason"] for s in skipped_stale] == ["definition_digest_mismatch"]
+
+    # 2. Exact VTS sense passes normal `decide` and replays cleanly in `build_course`, while separate adv stays mirror s2.
+    good_picks = tmp_path / "good_picks.json"
+    good_review = tmp_path / "good_review.json"
+    dec_dir = tmp_path / "decisions"
+    dec_dir.mkdir()
+    good_payload = {
+        "rows": [
+            {
+                "card_id": "wc_zrpwz8c4j8t8",
+                "word": "проте",
+                "entry": 323467,
+                "sense_id": "s1",
+                "definition_sha256": sources.text_sha256(vts_def),
+                "meaning_form_link_sha256": link_sha,
+                "examples": [],
+            }
+        ]
+    }
+    good_bytes = json.dumps(good_payload, ensure_ascii=False).encode()
+    good_picks.write_bytes(good_bytes)
+    good_review.write_text(
+        json.dumps(
+            {
+                "rows": [
+                    {
+                        "card_id": "wc_zrpwz8c4j8t8",
+                        "word": "проте",
+                        "entry": 323467,
+                        "sense": "approve",
+                        "sense_id": "s1",
+                        "definition_sha256": sources.text_sha256(vts_def),
+                        "meaning_form_link_sha256": link_sha,
+                        "examples": [],
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc, skipped = decisions.decide(
+        good_picks,
+        good_review,
+        dec_dir / "batch.json",
+        readers,
+        words_doc,
+        picked_by_override={"model": "gemini-4-neon-high", "task": "pick-1"},
+        approved_by_override={"model": "gpt-6.2-sol", "task": "rev-1"},
+        picks_sha256=hashlib.sha256(good_bytes).hexdigest(),
+        decisions_dir=dec_dir,
+        root=tmp_path,
+    )
+    assert skipped == [] and "wc_zrpwz8c4j8t8" in doc["cards"]
+
+    out_dir = tmp_path / "out"
+    build.build_course(tmp_path, readers, out_dir, words_path=words_path, decisions_dir=dec_dir)
+    built = {
+        c["card_id"]: c
+        for c in (json.loads(line) for line in (out_dir / "cards.jsonl").read_text().splitlines() if line)
+    }
+    assert built["wc_zrpwz8c4j8t8"]["views"]["a1"]["sense_id"] == "s1"
+    assert built["wc_zrpwz8c4j8t8"]["identity"]["dictionary"]["source"] == "slovnyk_me_entries"
+    assert built["wc_zrpwz8c4j8t8"]["identity"]["dictionary"]["id"] == 9669
+    assert built["wc_proteadv0001"]["identity"]["dictionary"]["source"] == "sum20_mirror_articles"
+    assert built["wc_proteadv0001"]["identity"]["dictionary"]["partition"] == "s2"

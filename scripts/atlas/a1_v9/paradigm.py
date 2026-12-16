@@ -13,7 +13,7 @@ import re
 from typing import Any
 
 from . import dictionary as dic
-from .sources import ACUTE, Refusal, plain, require, single_mark_readings
+from .sources import ACUTE, Refusal, plain, require, single_mark_readings, split_stress_readings
 
 VOWELS = frozenset("аеєиіїоуюяАЕЄИІЇОУЮЯ")
 NONSTD = frozenset({"arch", "subst", "short", "long", "alt", "rare", "bad", "slang", "vulg", "coll", "obsc"})
@@ -96,7 +96,9 @@ def syllables(word: str) -> int:
 
 def transfer_marks(marked: str, written: str) -> str:
     bare = marked.replace(ACUTE, "")
-    require(bare == written.lower(), "stress_reading_base_mismatch")
+    norm_bare = bare.replace("’", "'").replace("ʼ", "'").lower()
+    norm_written = written.replace("’", "'").replace("ʼ", "'").lower()
+    require(norm_bare == norm_written and len(bare) == len(written), "stress_reading_base_mismatch")
     out, index = [], 0
     for char in marked:
         if char == ACUTE:
@@ -385,7 +387,10 @@ class StressContext:
             # A homonym chosen through СУМ-20: every slot takes its stress from that ULIF entry.
             return self._from_bound_entry(form, tags)
         result = self.readers.stress(form.lower(), tags, target_lemma)
-        if result["state"] == "marked":
+        from_override = result["state"] == "marked" and any(
+            "stress_overrides" in (item.get("evidence") or []) for item in result["readings"]
+        )
+        if result["state"] == "marked" and not (from_override and self.binding.get("state") == "bound"):
             return {
                 "state": "marked",
                 "readings": [
@@ -397,6 +402,14 @@ class StressContext:
             bound_res = self._from_bound_entry(form, tags)
             if bound_res["state"] == "marked":
                 return bound_res
+        if result["state"] == "marked":
+            return {
+                "state": "marked",
+                "readings": [
+                    {"reading": transfer_marks(item["reading"], form), "evidence": item["evidence"]}
+                    for item in result["readings"]
+                ],
+            }
         reason = result["reason"]
         if reason == "ambiguous_homograph":
             if self.binding.get("state") != "bound":
@@ -878,4 +891,137 @@ def nominal_table(forms: list[dict[str, Any]], stored: str, teaching: str, stres
         "columns": [{"key": key, "label": NOMINAL_COLUMNS[key]} for key in columns],
         "cells": table,
         "withheld": withheld,
+    }
+
+
+PHRASE_TOKEN_RE = re.compile(r"([А-Яа-яЄєІіЇїҐґ'’ʼ-]+)")
+
+
+def resolve_phrase_stress(readers: Any, phrase: str) -> dict[str, Any]:
+    """Resolve verified stress for a phrase: exact ULIF headword first, then unique ULIF component forms.
+
+    Monosyllabic words do not need marks. Ambiguous or unattested multisyllabic components stay
+    unmarked and are recorded in `unresolved_components` so card checks flag the phrase for reading.
+    """
+    norm_phrase = phrase.replace("’", "'").replace("ʼ", "'").lower()
+    if hasattr(readers, "ulif_entries"):
+        exact_entries = [
+            e
+            for e in readers.ulif_entries(norm_phrase)
+            if e.get("status") == "ok"
+            and ACUTE in (e.get("headword") or "")
+            and plain(str(e["headword"])).replace("’", "'").replace("ʼ", "'").lower() == norm_phrase
+        ]
+        if exact_entries:
+            by_head: dict[str, list[str]] = {}
+            for entry in exact_entries:
+                head = str(entry["headword"]).lower()
+                by_head.setdefault(head, []).append(f"ulif_dictua_entries:{entry['id']}")
+            readings = [{"reading": transfer_marks(head, phrase), "evidence": evs} for head, evs in by_head.items()]
+            return {
+                "state": "marked",
+                "mode": "exact_ulif_phrase",
+                "readings": readings,
+                "unresolved_components": [],
+            }
+
+    parts = PHRASE_TOKEN_RE.split(phrase)
+    if not hasattr(readers, "ulif_stressed_forms"):
+        has_multi = any(syllables(parts[i]) > 1 for i in range(1, len(parts), 2))
+        if not has_multi:
+            return {"state": "none", "readings": [], "unresolved_components": []}
+        return {
+            "state": "unresolved:no_dictionary_reading",
+            "mode": "components",
+            "display_reading": phrase,
+            "readings": [],
+            "evidence": [],
+            "unresolved_components": [
+                {"token": parts[i], "reason": "no_dictionary_reading", "readings": [], "evidence": []}
+                for i in range(1, len(parts), 2)
+                if syllables(parts[i]) > 1
+            ],
+        }
+
+    rendered: list[str] = []
+    component_evidence: list[str] = []
+    unresolved: list[dict[str, Any]] = []
+    multisyllabic = 0
+    marked_count = 0
+    for idx, part in enumerate(parts):
+        if idx % 2 == 0 or syllables(part) <= 1:
+            rendered.append(part)
+            continue
+        multisyllabic += 1
+        norm_cased = part.replace("’", "'").replace("ʼ", "'")
+        low = norm_cased.lower()
+        rows = readers.ulif_stressed_forms(low, allow_capitalized_head=False)
+        if not rows and part[:1].isupper():
+            rows = readers.ulif_stressed_forms(norm_cased, allow_capitalized_head=True)
+        by_reading: dict[str, list[str]] = {}
+        for row in rows:
+            ev = f"ulif_forms:{row['id']}"
+            for reading in split_stress_readings(str(row["stressed"]).lower()):
+                bucket = by_reading.setdefault(reading, [])
+                if ev not in bucket:
+                    bucket.append(ev)
+        if len(by_reading) == 1:
+            only_reading, evs = next(iter(by_reading.items()))
+            rendered.append(transfer_marks(only_reading, part))
+            marked_count += 1
+            for ev in evs:
+                if ev not in component_evidence:
+                    component_evidence.append(ev)
+        elif len(by_reading) > 1:
+            rendered.append(part)
+            all_evs: list[str] = []
+            for evs in by_reading.values():
+                for ev in evs:
+                    if ev not in all_evs:
+                        all_evs.append(ev)
+            unresolved.append(
+                {
+                    "token": part,
+                    "reason": "ambiguous_homograph",
+                    "readings": [transfer_marks(r, part) for r in by_reading],
+                    "evidence": all_evs,
+                }
+            )
+        else:
+            rendered.append(part)
+            unresolved.append(
+                {
+                    "token": part,
+                    "reason": "no_dictionary_reading",
+                    "readings": [],
+                    "evidence": [],
+                }
+            )
+
+    if multisyllabic == 0:
+        return {"state": "none", "readings": [], "unresolved_components": []}
+    display = "".join(rendered)
+    if not unresolved:
+        return {
+            "state": "marked",
+            "mode": "components",
+            "readings": [{"reading": display, "evidence": component_evidence}],
+            "unresolved_components": [],
+        }
+    if marked_count > 0:
+        return {
+            "state": "partial",
+            "mode": "components",
+            "display_reading": display,
+            "readings": [],
+            "evidence": component_evidence,
+            "unresolved_components": unresolved,
+        }
+    return {
+        "state": "unresolved:component_stress_unresolved",
+        "mode": "components",
+        "display_reading": phrase,
+        "readings": [],
+        "evidence": [],
+        "unresolved_components": unresolved,
     }

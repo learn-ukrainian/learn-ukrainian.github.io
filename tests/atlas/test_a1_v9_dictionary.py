@@ -1189,3 +1189,70 @@ def test_mirror_quotations_stop_before_unmarked_set_phrases_without_dropping_rea
         block = dic.senses(src, dic.partitions(src, lemma)[0])
         sense = next(s for s in block["senses"] if s["sense_id"] == sense_id)
         assert [q["attribution"] for q in sense["illustrations"]] == expected_attrs, (lemma, src["table"])
+
+
+def test_definition_damaged_detects_mirror_case_number_mismatch_and_ignores_participles():
+    """Defect class: mirror splice case/number mismatch escapes damage check while valid participle+instrumental must pass."""
+    analyses_map = {
+        "складного": [{"pos": "adj", "tags": "adj:m:v_rod"}, {"pos": "adj", "tags": "adj:n:v_rod"}],
+        "реченнями": [{"pos": "noun", "tags": "noun:inanim:p:v_oru"}],
+        "сурядними": [{"pos": "adj", "tags": "adj:p:v_oru"}],
+        "передану": [{"pos": "adj", "tags": "adj:f:v_zna:adjp:pasv:perf"}],
+        "жестами": [{"pos": "noun", "tags": "noun:inanim:p:v_oru"}],
+    }
+
+    def fake_analyses(word: str) -> list[dict[str, str]]:
+        return analyses_map.get(word, [])
+
+    damaged = (
+        "Виражає протиставний зв'язок між сурядними частинами складного реченнями або однорідними членами речення."
+    )
+    clean_vts = "Виражає протиставний зв'язок між сурядними реченнями або однорідними членами речення."
+    participle_ok = "Сприймати інформацію, передану жестами."
+
+    assert (
+        dic.definition_damaged(damaged, source_table="sum20_mirror_articles", analyses=fake_analyses)
+        == "case_number_mismatch"
+    )
+    assert dic.definition_damaged(clean_vts, source_table="sum20_mirror_articles", analyses=fake_analyses) is None
+    assert dic.definition_damaged(clean_vts, source_table="slovnyk_me_entries", analyses=fake_analyses) is None
+    assert dic.definition_damaged(participle_ok, source_table="sum20_mirror_articles", analyses=fake_analyses) is None
+
+
+def test_vts_primary_sense_pos_splits_conj_and_adv_without_splitting_derived_adv():
+    """Defect class: VTS multi-POS entries lump distinct primary POS senses into one partition and hide the second POS."""
+    prote_vts = {
+        "table": "slovnyk_me_entries",
+        "id": 9669,
+        "sha256": "a" * 64,
+        "article_text": (
+            "проте проте́ 1》 спол., також у сполуч. зі спол. а, та. Виражає протиставний зв'язок між "
+            "сурядними реченнями; але, та, однак. || За наявності допустового сполучника – все ж. "
+            "2》 присл., у знач. вставн. сл. Незважаючи на це, все ж, все-таки. "
+            "Джерело: Великий тлумачний словник сучасної української мови на Slovnyk.me"
+        ),
+    }
+    parts = dic.partitions(prote_vts, "проте")
+    assert [(p["partition"], p["pos"]) for p in parts] == [("s1", "conj"), ("s2", "adv")]
+    assert [s["sense_id"] for s in dic.senses(prote_vts, parts[0])["senses"]] == ["s1", "s1.1"]
+    assert [s["sense_id"] for s in dic.senses(prote_vts, parts[1])["senses"]] == ["s2"]
+
+    exp_s1 = dic.explicit_partition(prote_vts, "проте", "s1")
+    exp_s2 = dic.explicit_partition(prote_vts, "проте", "s2")
+    assert exp_s1 is not None and exp_s1["pos"] == "conj"
+    assert exp_s2 is not None and exp_s2["pos"] == "adv"
+    assert dic.explicit_partition(prote_vts, "проте", "s9") is None
+
+    # Derived POS + `у знач.` shift stays one `article` partition (preserves pilot `добре`).
+    dobre_vts = {
+        "table": "slovnyk_me_entries",
+        "id": 2215,
+        "sha256": "b" * 64,
+        "article_text": (
+            "добре до́бре 1》 Присл. до добрий. 2》 присл., розм. Дуже, вельми. "
+            "3》 у знач. част. Уживається на означення згоди. "
+            "Джерело: Великий тлумачний словник сучасної української мови на Slovnyk.me"
+        ),
+    }
+    dobre_parts = dic.partitions(dobre_vts, "добре")
+    assert len(dobre_parts) == 1 and dobre_parts[0]["partition"] == "article"
