@@ -25,6 +25,11 @@ interface DialogueExchange {
    */
   text: string;
   /**
+   * @schemaDescription Optional English support for this exchange.
+   * @ukrainianText false
+   */
+  translationEn?: string;
+  /**
    * @schemaDescription Emoji value consumed by this component.
    * @ukrainianText false
    */
@@ -315,6 +320,11 @@ export default function DialogueBox({
           const hasCredit = Boolean(
             ex.audioProgramme || ex.audioEpisode || ex.audioSourceUrl,
           );
+          const translation = ex.translationEn && (
+            <div className={directStyles.dialogueTranslation} lang="en">
+              {ex.translationEn}
+            </div>
+          );
           return (
             <div
               key={i}
@@ -349,6 +359,7 @@ export default function DialogueBox({
                       {ex.speaker}
                     </div>
                     <div className={directStyles.dialogueText}>{ex.text}</div>
+                    {translation}
                     {hasCredit && (
                       <ClipCredit
                         programme={ex.audioProgramme}
@@ -366,6 +377,7 @@ export default function DialogueBox({
                     {ex.speaker}
                   </div>
                   <div className={directStyles.dialogueText}>{ex.text}</div>
+                  {translation}
                 </>
               )}
               {usesLegacyLine && en && (

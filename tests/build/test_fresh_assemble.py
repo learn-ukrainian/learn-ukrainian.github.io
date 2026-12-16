@@ -3529,16 +3529,18 @@ def test_numeric_options_share_declared_drill_range():
         options(short, [2, 2, 2])
 
 
+@pytest.mark.parametrize("trial_case", ["nontrial", "paired", "too_few", "too_many", "absent"])
 def test_dialogue_line_audio_keeps_bounds_and_credit_on_the_matching_line(
-    tmp_path: Path, monkeypatch
+    tmp_path: Path, monkeypatch, trial_case
 ):
     """Defect class: recorded dialogue lines drop bounds or credits, break provenance/unit-map decoding,
-    or change rendered MDX for dialogues without recordings (AC-01, AC-05).
+    mispair English support, or publish a trial dialogue with a translation count mismatch.
     """
     from copy import deepcopy
     from types import SimpleNamespace
 
     from scripts.build.fresh import assemble
+    from scripts.build.fresh.a1_trial import A1TrialLesson
 
     word = make_word_record(1, "привіт", gloss_en="hi")
     words = make_words_store(words=[word])
@@ -3603,19 +3605,49 @@ def test_dialogue_line_audio_keeps_bounds_and_credit_on_the_matching_line(
     draft_audio["dialogue"]["lines"][0]["audio_ref"] = "V-1"
     draft_audio["dialogue"]["lines"][1]["audio_ref"] = "V-2"
     draft_audio["dialogue"]["lines"].append({"speaker": "Олена", "text": "Привіт!", "audio_ref": "V-3"})
-    draft_audio["dialogue"]["translation_en"].append("Hi!")
+    translations = ["Hi!", "Hello there!", "Hello again!"]
+    draft_audio["dialogue"]["translation_en"] = translations.copy()
+    trial = None
+    if trial_case != "nontrial":
+        trial = A1TrialLesson(
+            "sample-slug", 1, "opener", "trial.yaml", "0" * 64, "fixture", "after the trial",
+            print_with_support=trial_case == "paired", planned_word_tiers=False,
+            writer_step_freedom=False, reviewer_judges_structure=False,
+        )
+    if trial_case == "too_few":
+        draft_audio["dialogue"]["translation_en"].pop()
+    elif trial_case == "too_many":
+        draft_audio["dialogue"]["translation_en"].append("Extra line")
+    elif trial_case == "absent":
+        del draft_audio["dialogue"]["translation_en"]
     exp_audio, prov_audio = assemble_expanded_document(
-        draft_audio, plan, pack, words, "a1", "sample-slug", 1, repo_root=tmp_path
+        draft_audio, plan, pack, words, "a1", "sample-slug", 1, repo_root=tmp_path, trial=trial
     )
+    site_dir = tmp_path / "generated"
     res_audio = check_9_stress_and_render(
         exp_audio, draft_audio, plan, pack, words, {"tokens": []}, "a1", "sample-slug", 1,
-        repo_root=tmp_path, provenance_doc=prov_audio,
+        repo_root=tmp_path, provenance_doc=prov_audio, trial=trial, site_dir=site_dir,
     )
+    if trial_case in {"too_few", "too_many"}:
+        assert not res_audio.passed
+        assert res_audio.code == "translation_en_length"
+        assert f"{len(draft_audio['dialogue']['translation_en'])} English lines for 3 dialogue turns" in res_audio.reason
+        assert not site_dir.exists()
+        return
     assert res_audio.passed, res_audio.to_dict()
-    mdx = res_audio.artifacts["mdx"]
+    mdx = (site_dir / "1.mdx").read_text(encoding="utf-8")
     dlg_jsx = re.search(r"<DialogueBox[\s\S]*?/>", mdx)
     assert dlg_jsx is not None
-    exchanges = assemble.component_props_from_jsx(dlg_jsx.group(0))["exchanges"]
+    props = assemble.component_props_from_jsx(dlg_jsx.group(0))
+    exchanges = props["exchanges"]
+    assert [(ex["speaker"], ex["text"]) for ex in exchanges] == [
+        (line["speaker"], line["text"]) for line in draft_audio["dialogue"]["lines"]
+    ]
+    if trial_case == "paired":
+        assert [ex["translationEn"] for ex in exchanges] == translations
+    else:
+        assert all("translationEn" not in ex for ex in exchanges)
+    assert props.get("en") == ("\n".join(translations) if trial_case == "nontrial" else None)
     assert [ex["audioUrl"] for ex in exchanges] == [
         "/audio/a1/l1-line1.mp3",
         "/audio/a1/l1-line2.mp3",
