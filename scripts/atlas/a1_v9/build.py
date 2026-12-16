@@ -17,11 +17,104 @@ from typing import Any
 from .decisions import DECISIONS_DIR, apply_decision, load_decisions
 from .paradigm import AuxForms, is_clean
 from .preview import render_browse_page
-from .sources import Refusal, canonical
-from .words import PILOT, WORDS_FILE, normalize_key
+from .sources import ACUTE, Refusal, canonical
+from .words import PILOT, WORDS_FILE, normalize_key, parse_plan_word_order
 
 SUMMARY_SCHEMA = "a1-v9-build-summary.v1"
 LESSON_PART_RE = re.compile(r"^(\d+)(?:-(\d+))?$")
+CROSS_REF_RE = re.compile(
+    r"^\s*(?:(?:те\s+саме|те\s+ж(?:\s+саме)?),\s*що|"
+    r"(присл|зменш(?:-пестл)?|пестл|збірн|жін|док|недок|пас|див)\.\s*(?:до\s+)?)"
+    r"\s*([А-ЯІЇЄҐа-яіїєґ'’`\u0301-]+)(.*)$",
+    re.IGNORECASE,
+)
+REF_SENSE_NUM_RE = re.compile(r"\(\s*[ув]\s+(\d{1,2})\s+знач\.", re.IGNORECASE)
+
+
+def parse_cross_reference(definition: str, own_pos: str | None) -> tuple[str, str | None, int | None] | None:
+    """If `definition` only points to another article («Те саме, що кав'ярня», «Присл. до добрий»),
+    return `(target_lemma, preferred_pos, optional_sense_number)`; else None."""
+    match = CROSS_REF_RE.match(definition or "")
+    if not match:
+        return None
+    prefix = (match.group(1) or "").lower()
+    raw_target = match.group(2)
+    tail = match.group(3) or ""
+    target = raw_target.replace(ACUTE, "").replace("`", "").replace("’", "'").replace("ʼ", "'").strip("-").lower()
+    if not target:
+        return None
+    if prefix == "присл":
+        preferred_pos: str | None = "adj"
+    elif prefix in ("док", "недок", "пас"):
+        preferred_pos = "verb"
+    elif prefix in ("зменш", "зменш-пестл", "пестл", "збірн", "жін"):
+        preferred_pos = "noun"
+    else:
+        preferred_pos = own_pos
+    num_match = REF_SENSE_NUM_RE.search(tail)
+    sense_num = int(num_match.group(1)) if num_match else None
+    return target, preferred_pos, sense_num
+
+
+def _lookup_reference_sense(
+    readers: Any,
+    target: str,
+    preferred_pos: str | None,
+    sense_num: int | None,
+) -> dict[str, Any] | None:
+    """Resolve one cross-reference target (single hop) using the existing allowlisted dictionary readers."""
+    if not all(hasattr(readers, attr) for attr in ("sum20_official", "sum20_mirror", "vts")):
+        return None
+    from . import compiler
+
+    tried: list[str] = []
+    pos_order = [p for p in (preferred_pos, "noun", "adj", "verb", "adv", "pron", "numr") if p]
+    for pos in pos_order:
+        if pos in tried:
+            continue
+        tried.append(pos)
+        block = compiler.dictionary_block(readers, target, pos, [])
+        if block.get("state") != "bound":
+            continue
+        senses = block.get("senses") or []
+        if not senses:
+            continue
+        chosen = next((s for s in senses if s.get("number") == sense_num), None) if sense_num is not None else senses[0]
+        if chosen is None or not chosen.get("definition"):
+            continue
+        # Do not accept a circular reference back to another bare cross-reference with no real definition.
+        if parse_cross_reference(chosen["definition"], pos) is not None:
+            continue
+        return {
+            "status": "resolved",
+            "target": target,
+            "sense_number": chosen["number"],
+            "definition": chosen["definition"],
+            "source": block["source"],
+            "source_label": block["source_label"],
+            "id": block["id"],
+        }
+    return None
+
+
+def resolve_cross_references(record: dict[str, Any], readers: Any) -> None:
+    """Attach `sense['cross_reference']` for any sense whose definition only refers to another word."""
+    if not all(hasattr(readers, attr) for attr in ("sum20_official", "sum20_mirror", "vts")):
+        return
+    own_pos = (record.get("grammar") or {}).get("pos")
+    own_lemma = normalize_key(record.get("headword") or "")
+    for sense in record.get("senses") or []:
+        parsed = parse_cross_reference(sense.get("definition") or "", own_pos)
+        if parsed is None:
+            continue
+        target, preferred_pos, sense_num = parsed
+        if target == own_lemma:
+            continue
+        resolved = _lookup_reference_sense(readers, target, preferred_pos, sense_num)
+        if resolved is not None:
+            sense["cross_reference"] = resolved
+        else:
+            sense["cross_reference"] = {"status": "missing", "target": target}
 
 
 def parse_lesson_spec(spec: str) -> set[int]:
@@ -67,13 +160,21 @@ def evaluate_card(record: dict[str, Any], decision_outcome: dict[str, Any]) -> t
     """Return `(is_finished, waiting_reasons)` for one compiled card.
 
     Finished means: publication status `ready`, a chosen sense approved by another model
-    family (`views.a1.sense_id` filled and verified), and at least one admitted example.
+    family (`views.a1.sense_id` filled and verified), at least one admitted example, and if
+    the chosen sense is a cross-reference («Те саме, що …», «Присл. до …»), its target
+    article definition was found.
     """
     pub = record["publication"]
     sense_id = (record.get("views") or {}).get("a1", {}).get("sense_id")
     has_sense = bool(decision_outcome.get("sense_approved") and sense_id)
+    chosen_sense = (
+        next((s for s in record.get("senses") or [] if s.get("sense_id") == sense_id), None) if has_sense else None
+    )
+    ref_missing = bool(
+        chosen_sense is not None and (chosen_sense.get("cross_reference") or {}).get("status") == "missing"
+    )
     has_admitted_example = any(ex.get("state") == "admitted" for ex in record.get("examples") or [])
-    if pub["status"] == "ready" and has_sense and has_admitted_example:
+    if pub["status"] == "ready" and has_sense and not ref_missing and has_admitted_example:
         return True, []
 
     reasons: list[str] = []
@@ -90,6 +191,8 @@ def evaluate_card(record: dict[str, Any], decision_outcome: dict[str, Any]) -> t
         add(code)
     if not has_sense:
         add("sense_not_chosen")
+    if ref_missing:
+        add("sense_reference_missing")
     if not has_admitted_example:
         has_example_reason = any(r.startswith(("example_", "decision_example_", "decision_passage_")) for r in reasons)
         if not has_example_reason:
@@ -162,12 +265,47 @@ def build_course(
     decisions_by_card, decision_files = load_decisions(d_dir)
     homonym_decisions, a1_homonyms = _pilot_homonym_maps(root)
 
+    # Expand `several_dictionary_entries` rows when verified decisions name explicit VESUM entries
+    # for that word (e.g. `коли` 170386 adv and 170387 conj).
+    known_card_ids = {row["card_id"] for row in all_rows}
+    extra_dec_by_word: dict[str, list[tuple[str, dict[str, Any]]]] = {}
+    for cid, dec in decisions_by_card.items():
+        if cid in known_card_ids or dec.get("entry") is None or not dec.get("word"):
+            continue
+        extra_dec_by_word.setdefault(normalize_key(dec["word"]), []).append((cid, dec))
+    for items in extra_dec_by_word.values():
+        items.sort(key=lambda pair: (int(pair[1]["entry"]), pair[0]))
+
+    expanded_rows: list[dict[str, Any]] = []
+    for row in selected_rows:
+        extras = extra_dec_by_word.get(normalize_key(row["word"])) if row.get("entry") is None else None
+        if extras:
+            for cid, dec in extras:
+                expanded_rows.append(
+                    {
+                        "card_id": cid,
+                        "word": dec["word"],
+                        "pos": dec.get("pos"),
+                        "entry": int(dec["entry"]),
+                        "kind": row.get("kind", "word"),
+                        "lesson": row.get("lesson"),
+                        "word_id": None,
+                        "reason": None,
+                    }
+                )
+        else:
+            expanded_rows.append(row)
+    selected_rows = expanded_rows
+
     # Map lemma spelling -> card_id across the word list so aspect partners can cross-link.
     selection_ids: dict[str, str] = {}
     for row in all_rows:
         if row.get("entry") is not None and row.get("word_id"):
             selection_ids.setdefault(row["word"], row["card_id"])
     for row in all_rows:
+        if row.get("entry") is not None:
+            selection_ids.setdefault(row["word"], row["card_id"])
+    for row in selected_rows:
         if row.get("entry") is not None:
             selection_ids.setdefault(row["word"], row["card_id"])
 
@@ -269,6 +407,7 @@ def build_course(
             continue
 
         record.setdefault("views", {}).setdefault("a1", {"sense_id": None})["lesson"] = lesson
+        resolve_cross_references(record, readers)
         own_forms = {
             f["form"].lower()
             for eid in record.get("identity", {}).get("vesum_entry_ids") or []
@@ -327,6 +466,7 @@ def build_course(
         summary,
         lessons=lessons_by_card,
         finished_ids=finished_ids,
+        plan_order=parse_plan_word_order(root),
     )
     (out_dir / "index.html").write_text(html)
     return summary

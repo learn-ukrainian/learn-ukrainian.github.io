@@ -755,3 +755,392 @@ def test_rule5_review_sha256_accepted_without_git_head_and_malformed_digest_refu
         examples.admit(readers, pick_same_family, CARD_ID, [SENSE], {"вода"}, LINK)["reason"]
         == "admission_review_not_independent"
     )
+
+
+def _learner_passage(
+    row_id: int, source_file: str, chunk: str, sentence: str, *, chunk_id: str = "chunk_1"
+) -> dict[str, Any]:
+    start = chunk.index(sentence)
+    return {
+        "table": "textbooks",
+        "id": row_id,
+        "chunk_id": chunk_id,
+        "source_file": source_file,
+        "chunk_sha256": examples.text_sha256(chunk),
+        "span": [start, start + len(sentence)],
+    }
+
+
+@pytest.mark.parametrize(
+    ("kind", "row_id", "source_file", "chunk", "sentence", "forms", "vesum", "expected_prefix"),
+    [
+        # 1. Gap or choice of forms (two real passages)
+        (
+            "gap_ulp4",
+            52942,
+            "ulp-4-00-lesson-notes",
+            "Коли мені було сімнадцять років, я вирішив не йти вчитися в університет. Я ніколи не був\n"
+            "    ___________________________________ , вчився на «четвірки», у школі мені було просто нудно.\n"
+            "А що мене цікавило? У школі вчаться діти.\n",
+            "У школі вчаться діти.",
+            {"школі"},
+            {},
+            "example_in_excluded_scope:",
+        ),
+        (
+            "choice_oho",
+            115103,
+            "owned-oho-a1-workbook",
+            "24\n05\nВправи\nдам / там\nґа́ва / ка́ва\n............ем\nдо........\nгру........ка\n"
+            "У школі вчаться діти.\n",
+            "У школі вчаться діти.",
+            {"школі"},
+            {},
+            "example_in_excluded_scope:",
+        ),
+        # 2. Jumbled words (two real passages)
+        (
+            "jumbled_ulp4_a",
+            53331,
+            "ulp-4-00-lesson-notes",
+            "Поставте слова у правильному порядку:\n\n"
+            "будуть | діти | здорові | нехай | усі\n\n"
+            "Нехай усі діти будуть здорові.\n",
+            "Нехай усі діти будуть здорові.",
+            {"діти"},
+            {},
+            "example_in_excluded_scope:",
+        ),
+        (
+            "jumbled_ulp4_b",
+            53564,
+            "ulp-4-00-lesson-notes",
+            "Поставте слова у правильному порядку:\n\n"
+            "1.   дуже | можна | ще | рано | поспати | ще | , |\n\n"
+            "Ми рано встаємо вранці.\n",
+            "Ми рано встаємо вранці.",
+            {"рано"},
+            {},
+            "example_in_excluded_scope:",
+        ),
+        # 3. Answer key (two real passages)
+        (
+            "answer_key_oho",
+            115266,
+            "owned-oho-a1-workbook",
+            "186\nВідповіді\nAnswer Key\nМій батько працює у Львові.\nНаші діти люблять малювати.\n",
+            "Наші діти люблять малювати.",
+            {"діти"},
+            {},
+            "example_in_excluded_scope:",
+        ),
+        (
+            "answer_key_ulp6",
+            54623,
+            "ulp-6-00-lesson-notes",
+            "Відповіді на запитання\n\n1.   Ми любимо читати книжки.\n",
+            "Ми любимо читати книжки.",
+            {"книжки"},
+            {},
+            "example_in_excluded_scope:",
+        ),
+        # 4. Instruction to the learner (two real passages)
+        (
+            "instruction_ulp6",
+            54629,
+            "ulp-6-00-lesson-notes",
+            "Прочитайте уважно цей текст.\n\nМи любимо читати книжки.\n",
+            "Прочитайте уважно цей текст.",
+            {"текст"},
+            {"прочитайте": [{"lemma": "прочитати", "tags": "verb:perf:impr:p:2"}]},
+            "example_in_excluded_scope:",
+        ),
+        (
+            "instruction_ulp5",
+            53687,
+            "ulp-5-00-lesson-notes",
+            "Повторіть ці прості слова.\n\nСьогодні дуже гарний день.\n",
+            "Повторіть ці прості слова.",
+            {"слова"},
+            {"повторіть": [{"lemma": "повторити", "tags": "verb:perf:impr:p:2"}]},
+            "example_in_excluded_scope:",
+        ),
+        # 5. Line with an English gloss or transcription inside (two real passages)
+        (
+            "english_gloss_oho",
+            115088,
+            "owned-oho-a1-workbook",
+            "Вступ\nМене звати Анна Огойко, and I am the author of this book.\n",
+            "Мене звати Анна Огойко, and I am the author of this book.",
+            {"звати"},
+            {},
+            "sentence_mixed_or_gapped",
+        ),
+        (
+            "transcription_ulp4",
+            52948,
+            "ulp-4-00-lesson-notes",
+            "Треба було знати все про Present Simple і часи.\n",
+            "Треба було знати все про Present Simple і часи.",
+            {"знати"},
+            {},
+            "sentence_mixed_or_gapped",
+        ),
+        # 6. Heading or word list (two real passages)
+        (
+            "heading_ulp6",
+            54611,
+            "ulp-6-00-lesson-notes",
+            "Lesson 201: Про шостий сезон подкасту.\n\nСьогодні гарний теплий день.\n",
+            "Lesson 201: Про шостий сезон подкасту.",
+            {"сезон"},
+            {},
+            "example_in_excluded_scope:",
+        ),
+        (
+            "word_list_ulp6",
+            54613,
+            "ulp-6-00-lesson-notes",
+            "Словничок\nповномасшта́бний                               full-scale\n"
+            "відповіда́льність                              responsibility\n",
+            "повномасшта́бний                               full-scale",
+            {"повномасштабний"},
+            {},
+            "sentence_mixed_or_gapped",
+        ),
+        # 7. Sentence with a word cut short (two real passages from 1000 Words / 500 Verbs)
+        (
+            "cut_short_1000words",
+            56098,
+            "anna-ohoiko-1000-words-2nd-ed",
+            "388. ку́рка  1) hen; 2) chicken\nЦя ку́рка несе́ бага́то яєц.\n",
+            "Ця ку́рка несе́ бага́то яєц.",
+            {"курка"},
+            {"яєц": []},
+            "sentence_",
+        ),
+        (
+            "cut_short_500verbs",
+            56395,
+            "anna-ohoiko-500-verbs",
+            "685. проєкт\nНаш нови́й клієн чита́є проєк.\n",
+            "Наш нови́й клієн чита́є проєк.",
+            {"читає"},
+            {"клієн": [], "проєк": []},
+            "sentence_",
+        ),
+        # 8. Two speakers run together (two real passages)
+        (
+            "two_speakers_inline",
+            53216,
+            "ulp-4-00-lesson-notes",
+            "— Привіт! Як справи? — Добре, дякую!\n",
+            "Привіт! Як справи? — Добре, дякую!",
+            {"добре"},
+            {},
+            "sentence_",
+        ),
+        (
+            "two_speakers_newline",
+            115268,
+            "owned-oho-a1-workbook",
+            "― Там ванна чи душ?\n― Там душ.\n",
+            "Там ванна чи душ?\n― Там душ.",
+            {"душ"},
+            {},
+            "sentence_",
+        ),
+        # 9. Sentence from a passage that shows a mistake (two real passages)
+        (
+            "mistake_ulp5",
+            53801,
+            "ulp-5-00-lesson-notes",
+            "Тобто взагалі це неправильно казати «людини», бо множина від слова «людина» — «люди».\n"
+            "Це цікавий український серіал.\n",
+            "Це цікавий український серіал.",
+            {"цікавий"},
+            {},
+            "example_in_excluded_scope:",
+        ),
+        (
+            "mistake_ulp4",
+            52937,
+            "ulp-4-00-lesson-notes",
+            "Українською мовою, якщо перекласти слово в слово, буде:\n"
+            "Я була запрошена.\n"
+            "Але це звучить неприродно. Неприродно — тобто ми так не говоримо.\n",
+            "Я була запрошена.",
+            {"була"},
+            {},
+            "example_in_excluded_scope:",
+        ),
+        # 10. Private teacher notes (made-up neutral sentences, never real private text) & damaged FMU
+        (
+            "private_teacher_notes",
+            990001,
+            "private-teacher-lessons-a",
+            "Мама готує теплий сніданок.\n",
+            "Мама готує теплий сніданок.",
+            {"мама"},
+            {},
+            "example_outside_corpus",
+        ),
+        (
+            "owned_teacher_slides",
+            990002,
+            "owned-teacher-a-slides",
+            "Ми читаємо нову книжку.\n",
+            "Ми читаємо нову книжку.",
+            {"книжку"},
+            {},
+            "example_outside_corpus",
+        ),
+        (
+            "damaged_fmu_excluded",
+            990003,
+            "owned-fmu-1-premium",
+            "Я люблю теплу каву.\n",
+            "Я люблю теплу каву.",
+            {"каву"},
+            {},
+            "example_outside_corpus",
+        ),
+    ],
+)
+def test_learner_books_refusal_set(
+    kind: str,
+    row_id: int,
+    source_file: str,
+    chunk: str,
+    sentence: str,
+    forms: set[str],
+    vesum: dict[str, list[dict[str, str]]],
+    expected_prefix: str,
+) -> None:
+    """Defect class: disallowed passages from newly added Anna Ohoiko learner books, damaged FMU, or
+    private teacher notes slip through the example admission gate."""
+    readers = _FakeReaders(
+        rows={("textbooks", row_id): _textbook_row(row_id, chunk, grade="", source_file=source_file)},
+        vesum=vesum,
+    )
+    passage = _learner_passage(row_id, source_file, chunk, sentence)
+    res = examples.admit(readers, _approved_pick(sentence, passage), CARD_ID, [SENSE], forms, LINK)
+    assert res["state"] == "pending_admission", (kind, res)
+    assert res["reason"].startswith(expected_prefix), (kind, res)
+
+
+def test_approved_learner_books_admit_clean_first_example_and_refuse_unknown_source() -> None:
+    """Defect class: clean A1 sentence from newly approved Anna Ohoiko learner books is refused, or
+    an unlisted source_file slips in."""
+    sentence = "У нас є нова цікава книжка."
+    chunk = f"Вступ\n\n{sentence}                               We have a new interesting book.\n"
+    for idx, sf in enumerate(
+        (
+            "ulp-4-00-lesson-notes",
+            "ulp-5-00-lesson-notes",
+            "ulp-6-00-lesson-notes",
+            "anna-ohoiko-1000-words-2nd-ed",
+            "anna-ohoiko-500-verbs",
+            "owned-oho-a1-workbook",
+        ),
+        start=600,
+    ):
+        readers = _FakeReaders(rows={("textbooks", idx): _textbook_row(idx, chunk, grade="", source_file=sf)})
+        res = examples.admit(
+            readers,
+            _approved_pick(sentence, _learner_passage(idx, sf, chunk, sentence)),
+            CARD_ID,
+            [SENSE],
+            {"книжка"},
+            LINK,
+        )
+        assert res["state"] == "admitted", (sf, res)
+
+    readers_bad = _FakeReaders(
+        rows={("textbooks", 700): _textbook_row(700, chunk, grade="", source_file="unlisted-book")}
+    )
+    res_bad = examples.admit(
+        readers_bad,
+        _approved_pick(sentence, _learner_passage(700, "unlisted-book", chunk, sentence)),
+        CARD_ID,
+        [SENSE],
+        {"книжка"},
+        LINK,
+    )
+    assert res_bad["state"] == "pending_admission"
+    assert res_bad["reason"] == "example_outside_corpus"
+
+
+def test_fault3_fault4_fault5_and_truncated_dictionary_quote() -> None:
+    """Defect class: false-positive rule_table/pupil_prompt/gap/bracket refusals on clean passages,
+    digits counted as words, wrapped two-line sentences rejected, or cut dictionary quotations admitted."""
+    # Two-column ULP dialogue with speaker name and твій + digits + tab after task number + wrapped line
+    ulp_chunk = (
+        "   Тарас: До́бре! Ви́бач, мені́ тре́ба йти.                     Taras: Okay! Sorry, I have to go.\n"
+        "        У ме́не є твій но́мер.                                      I have your number.\n"
+    )
+    ulp_sent = "У ме́не є твій но́мер."
+    readers_ulp = _FakeReaders(
+        rows={("textbooks", 51880): _textbook_row(51880, ulp_chunk, grade="", source_file="ulp-2-00-lesson-notes")},
+        vesum={"твій": [{"lemma": "твій", "tags": "adj:m:v_naz:pron:pos"}]},
+    )
+    res_ulp = examples.admit(
+        readers_ulp,
+        _approved_pick(ulp_sent, _learner_passage(51880, "ulp-2-00-lesson-notes", ulp_chunk, ulp_sent)),
+        CARD_ID,
+        [SENSE],
+        {"номер"},
+        LINK,
+    )
+    assert res_ulp["state"] == "admitted", res_ulp
+
+    # Math page with horizontal rule divider, digits, and arithmetic parentheses (not grammar brackets)
+    math_chunk = (
+        "РОЗДІЛ 3\n________________________________________________________________\n"
+        "6. Використовуючи знаки арифметичних дій (а в разі потреби і дужки), обчисли.\n"
+        "1506*.\tУ коробці 8 синіх і 2 червоних олівці.\n"
+    )
+    math_sent = "У коробці 8 синіх і 2 червоних олівці."
+    readers_math = _FakeReaders(rows={("textbooks", 73783): _textbook_row(73783, math_chunk, grade="11")})
+    res_math = examples.admit(
+        readers_math,
+        _approved_pick(math_sent, _textbook_passage(73783, math_chunk, math_sent)),
+        CARD_ID,
+        [SENSE],
+        {"синіх"},
+        LINK,
+    )
+    assert res_math["state"] == "admitted", res_math
+
+    # Wrapped two-line sentence stored verbatim as printed
+    wrap_chunk = "Ранок.\n\nМоя сестра живе\nу великому місті.\n"
+    wrap_sent = "Моя сестра живе\nу великому місті."
+    readers_wrap = _FakeReaders(rows={("textbooks", 900): _textbook_row(900, wrap_chunk)})
+    res_wrap = examples.admit(
+        readers_wrap,
+        _approved_pick(wrap_sent, _textbook_passage(900, wrap_chunk, wrap_sent)),
+        CARD_ID,
+        [SENSE],
+        {"місті"},
+        LINK,
+    )
+    assert res_wrap["state"] == "admitted", res_wrap
+    assert res_wrap["text"] == wrap_sent
+
+    # Dictionary quotation cut in the middle (second sentence of a two-sentence quotation) is refused
+    article = (
+        "АПТЕ́КА, и, ж. Медичний заклад. Перша цитата (М. Коцюбинський); "
+        "Ніколи досі в нас не було аптеки. А тепер – дивіться – є (Ірина Вільде)."
+    )
+    cut_quote = "А тепер – дивіться – є"
+    start = article.index(cut_quote)
+    readers_dict = _FakeReaders(rows={("sum20_articles", 1579): (1579, "аптека", article, "")})
+    passage_dict = {
+        "table": "sum20_articles",
+        "id": 1579,
+        "chunk_sha256": examples.text_sha256(article),
+        "span": [start, start + len(cut_quote)],
+    }
+    res_cut = examples.admit(readers_dict, _approved_pick(cut_quote, passage_dict), CARD_ID, [SENSE], {"тепер"}, LINK)
+    assert res_cut["state"] == "pending_admission", res_cut
+    assert res_cut["reason"] == "sentence_fragment"

@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from .sources import Refusal, digest, text_sha256
-from .words import normalize_key
+from .words import ALPHABET, normalize_key
 
 SCHEMA = "a1-v9-decisions.v1"
 DECISIONS_DIR = "registry/atlas/a1-v9/decisions"
@@ -67,22 +67,15 @@ def decision_example_digest(
 
 
 def _read_passage(readers: Any, table: str, row_id: int) -> dict[str, Any] | None:
+    if hasattr(readers, "sources"):
+        from . import examples
+
+        row = examples.passage_row(readers, row_id, table)
+        if row is not None:
+            return row
     if hasattr(readers, "read_passage"):
         found: dict[str, Any] | None = readers.read_passage(table, row_id)
         return found
-    if table == "textbooks":
-        from . import examples
-
-        row = examples.passage_row(readers, row_id)
-        if row is None:
-            return None
-        return {
-            "table": "textbooks",
-            "id": row["id"],
-            "chunk_id": row["chunk_id"],
-            "source_file": row["source_file"],
-            "text": row["text"],
-        }
     return None
 
 
@@ -136,17 +129,43 @@ def _is_independent(picked_by: dict[str, str], approved_by: dict[str, str]) -> b
 
 def _word_index(
     words_doc: dict[str, Any],
-) -> tuple[dict[tuple[int, str], dict[str, Any]], dict[int, list[dict[str, Any]]]]:
+) -> tuple[
+    dict[tuple[int, str], dict[str, Any]],
+    dict[int, list[dict[str, Any]]],
+    dict[str, list[dict[str, Any]]],
+    set[str],
+]:
     by_entry_word: dict[tuple[int, str], dict[str, Any]] = {}
     by_entry: dict[int, list[dict[str, Any]]] = {}
+    by_word: dict[str, list[dict[str, Any]]] = {}
+    used_card_ids: set[str] = set()
     for row in words_doc.get("rows") or []:
+        cid = row.get("card_id")
+        if cid:
+            used_card_ids.add(str(cid))
+        norm = normalize_key(row["word"])
+        by_word.setdefault(norm, []).append(row)
         entry = row.get("entry")
         if entry is None:
             continue
         eid = int(entry)
-        by_entry_word[(eid, normalize_key(row["word"]))] = row
+        by_entry_word[(eid, norm)] = row
         by_entry.setdefault(eid, []).append(row)
-    return by_entry_word, by_entry
+    return by_entry_word, by_entry, by_word, used_card_ids
+
+
+def _deterministic_card_id(entry: int, word: str, reserved: set[str]) -> str:
+    """Mint a deterministic opaque `wc_` card ID for a multi-entry pick not pinned in `words.json`."""
+    norm = normalize_key(word)
+    salt = 0
+    while True:
+        seed = f"a1-v9:entry:{entry}:{norm}" if salt == 0 else f"a1-v9:entry:{entry}:{norm}:{salt}"
+        raw = hashlib.sha256(seed.encode()).digest()
+        candidate = "wc_" + "".join(ALPHABET[b % len(ALPHABET)] for b in raw[:12])
+        if candidate not in reserved:
+            reserved.add(candidate)
+            return candidate
+        salt += 1
 
 
 def _resolve_word_row(
@@ -154,12 +173,35 @@ def _resolve_word_row(
     word: str,
     by_entry_word: dict[tuple[int, str], dict[str, Any]],
     by_entry: dict[int, list[dict[str, Any]]],
+    by_word: dict[str, list[dict[str, Any]]],
+    reserved: set[str],
+    readers: Any = None,
 ) -> dict[str, Any] | None:
-    direct = by_entry_word.get((entry, normalize_key(word)))
+    norm = normalize_key(word)
+    direct = by_entry_word.get((entry, norm))
     if direct is not None:
         return direct
     matches = by_entry.get(entry, [])
-    return matches[0] if len(matches) == 1 else None
+    if len(matches) == 1:
+        return matches[0]
+    # A pick naming an explicit VESUM entry for a word marked `several_dictionary_entries`
+    # (e.g. `коли` 170386 adv and 170387 conj) gets its own deterministic card for that entry.
+    word_rows = by_word.get(norm, [])
+    ambig = next((r for r in word_rows if r.get("entry") is None), None)
+    if ambig is None:
+        return None
+    pos: str | None = None
+    if readers is not None and hasattr(readers, "entry_forms"):
+        forms = readers.entry_forms(entry)
+        if forms:
+            pos = str(forms[0].get("pos") or "") or None
+    return {
+        "card_id": _deterministic_card_id(entry, ambig["word"], reserved),
+        "word": ambig["word"],
+        "entry": entry,
+        "pos": pos,
+        "lesson": ambig.get("lesson"),
+    }
 
 
 def decide(
@@ -192,7 +234,7 @@ def decide(
         if rrow.get("entry") is not None:
             reviews_by_entry[int(rrow["entry"])] = rrow
 
-    by_entry_word, by_entry = _word_index(words_doc)
+    by_entry_word, by_entry, by_word, reserved_ids = _word_index(words_doc)
     cards: dict[str, dict[str, Any]] = {}
     skipped: list[dict[str, Any]] = []
 
@@ -232,7 +274,7 @@ def decide(
             skipped.append({"entry": entry, "word": word, "reason": "missing_sense_or_digest"})
             continue
 
-        word_row = _resolve_word_row(entry, word, by_entry_word, by_entry)
+        word_row = _resolve_word_row(entry, word, by_entry_word, by_entry, by_word, reserved_ids, readers)
         if word_row is None:
             skipped.append({"entry": entry, "word": word, "reason": "unknown_word_entry"})
             continue
@@ -287,7 +329,7 @@ def decide(
             val_sha = decision_example_digest(card_id, entry, sense_id, def_sha, text, passage)
             verified_examples.append({"text": text, "passage": passage, "value_sha256": val_sha})
 
-        cards[card_id] = {
+        card_entry: dict[str, Any] = {
             "word": word_row["word"],
             "entry": entry,
             "sense_id": sense_id,
@@ -296,6 +338,9 @@ def decide(
             "approved_by": approved_by,
             "examples": verified_examples,
         }
+        if word_row.get("pos"):
+            card_entry["pos"] = word_row["pos"]
+        cards[card_id] = card_entry
 
     doc: dict[str, Any] = {
         "schema": SCHEMA,
@@ -398,12 +443,28 @@ def apply_decision(
     }
 
     reasons: list[str] = []
-    admitted_list: list[dict[str, Any]] = []
+    admitted_readable: list[dict[str, Any]] = []
+    admitted_literature: list[dict[str, Any]] = []
     pending_list: list[dict[str, Any]] = []
+    deferred_literature: list[dict[str, Any]] = []
     card_id = record["card_id"]
     card_ready = record["publication"]["status"] == "ready"
     link = _meaning_form_link(record["identity"])
     file_sha = decision.get("_file_sha256") or ""
+
+    def _call_admit(payload: dict[str, Any], *, has_readable_first: bool) -> dict[str, Any]:
+        fn = admit_fn
+        if fn is None:
+            from . import examples
+
+            fn = examples.admit
+        if has_readable_first:
+            res: dict[str, Any] = fn(
+                readers, payload, card_id, record["senses"], own_forms, link, has_readable_first=True
+            )
+            return res
+        res_plain: dict[str, Any] = fn(readers, payload, card_id, record["senses"], own_forms, link)
+        return res_plain
 
     for ex in decision.get("examples") or []:
         text = ex.get("text") or ""
@@ -428,15 +489,10 @@ def apply_decision(
             reasons.append("example_card_not_ready")
             continue
 
-        if admit_fn is None:
-            from . import examples
-
-            admit_fn = examples.admit
-        passage_for_admit = {
-            **canonical_passage(passage),
-            "chunk_id": row.get("chunk_id") or "",
-            "source_file": row.get("source_file") or "",
-        }
+        passage_for_admit = canonical_passage(passage)
+        if passage["table"] in ("textbooks", "literary_texts"):
+            passage_for_admit["chunk_id"] = row.get("chunk_id") or ""
+            passage_for_admit["source_file"] = row.get("source_file") or ""
         admission_payload = {
             "text": text,
             "passage": passage_for_admit,
@@ -451,13 +507,30 @@ def apply_decision(
                 "recorded_at": "",
             },
         }
-        verdict = admit_fn(readers, admission_payload, card_id, record["senses"], own_forms, link)
+        verdict = _call_admit(admission_payload, has_readable_first=bool(admitted_readable))
         if verdict["state"] == "admitted":
-            admitted_list.append(verdict)
+            if verdict.get("label") == "literature":
+                admitted_literature.append(verdict)
+            else:
+                admitted_readable.append(verdict)
+        elif verdict.get("reason") == "literature_example_requires_readable_first":
+            deferred_literature.append(admission_payload)
         else:
             code = (verdict.get("reason") or "admission_failed").split(":")[0]
             reasons.append(code if code.startswith("example_") else f"example_{code}")
             pending_list.append({**verdict, "review": {"state": "pending_admission", "reason": verdict["reason"]}})
+
+    for payload in deferred_literature:
+        verdict = _call_admit(payload, has_readable_first=bool(admitted_readable))
+        if verdict["state"] == "admitted":
+            admitted_literature.append(verdict)
+        else:
+            code = (verdict.get("reason") or "admission_failed").split(":")[0]
+            reasons.append(code if code.startswith("example_") else f"example_{code}")
+            pending_list.append({**verdict, "review": {"state": "pending_admission", "reason": verdict["reason"]}})
+
+    # Readable examples always stand first on the card; harder literature examples follow.
+    admitted_list = admitted_readable + admitted_literature
 
     if admitted_list:
         record["examples"] = admitted_list + pending_list

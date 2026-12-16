@@ -1,10 +1,11 @@
 # A1 word cards, design v9: compiler and certification
 
 The approved design is [`design-v9.md`](design-v9.md). It is committed byte for byte with SHA-256
-`5fcb480cbf025c29bf7862c493c91f5ce45e7de9a2b8fb388b5a0b50c79ad087`. Designated approval came on
+`86c1e7bcf2937510995446d8f0b660f8899f6ec092b59b9a46a012e40454c67e`. Designated approval came on
 2026-12-04 from `gpt-6.2-sol` and `claude-opus-5-5`, with two non-blocking defects; section §6.A
 was replaced on 2026-12-16 with designated council approval from `gpt-6.3-astra` and
-`gemini-4-neon-high` (both approve with changes). This page records how `scripts/atlas/a1_v9/`
+`gemini-4-neon-high` (both approve with changes), and the closed list of Anna Ohoiko learner books
+was added by designated decision on 2026-12-16 02:49Z. This page records how `scripts/atlas/a1_v9/`
 implements the design, and how it fixes those two defects.
 
 ## Commands
@@ -107,33 +108,40 @@ is empty and every card shows a pending-example notice. Re-admission under the r
 the picker and independent reviewer. A recorded pick in `example-admissions.json` is admitted when all of
 these hold on every compile:
 
-1. **Whole page out for defective text (`textbooks`).** A textbook page (grades 1–11; ULP seasons 1–3) is
-   excluded as a whole (`example_in_excluded_scope:<kinds>`) if it contains any mark of error correction
-   or defective text, whatever the heading:
-   - `error_correction`: error correction or criticism of wrong, calque or surzhyk usage;
+1. **Whole page out for defective text (`textbooks`).** A textbook page (grades 1–11) or passage from the
+   closed list of published Anna Ohoiko learner books (`ulp-1-00-lesson-notes` through
+   `ulp-6-00-lesson-notes`, `anna-ohoiko-1000-words-2nd-ed`, `anna-ohoiko-500-verbs`,
+   `owned-oho-a1-workbook`) is excluded as a whole (`example_in_excluded_scope:<kinds>`) if it contains
+   any mark of error correction or defective text, whatever the heading:
+   - `error_correction`: error correction or criticism of wrong, unnatural, calque or surzhyk usage;
    - `punctuation_or_boundary_restoration`: restoring removed punctuation or sentence boundaries;
    - `form_choice_or_gap_drill`: drills on wrong/uninflected forms, slash choices or fill-in-the-blank gaps;
-   - `bracket_substitution`: substitution in brackets;
+   - `bracket_substitution`: substitution in brackets (arithmetic parentheses in math problems stay admitted);
    - `jumbled_words`: jumbled words or scattered proverbs.
 
-   `textbooks:54195` (ULP lesson 184, «Виправте помилки в реченнях») and `textbooks:72422` stay as
-   regression fixtures.
+   `owned-fmu-1-premium` is excluded because its text layer in the store is damaged (`"ходиғ ти"`), and
+   `private-teacher-*` / `owned-teacher-*` stay refused. Every word of an example from the listed learner
+   books must be a form known to VESUM. `textbooks:54195` (ULP lesson 184, «Виправте помилки в реченнях»)
+   and `textbooks:72422` stay as regression fixtures.
 2. **Sentence by sentence on all other textbook pages.** The chunk digest and chunk ID still match the
-   store, and the sentence is verbatim at the recorded offsets with complete sentence boundaries, 3 to 10
-   words, no gaps, brackets, slash choices, Latin letters or scanning noise, using a form of the lexeme
-   with clean VESUM forms at the card's level (A1: target form plus PULS A1/A2 words, function words and
-   pronouns). A sentence intersecting any of these inside-page scopes is refused:
+   store, and the sentence is verbatim at the recorded offsets with complete sentence boundaries (a
+   printed two-line wrap is stored as printed and rendered with one space), 3 to 10 words (digits are not
+   words and do not count against the level check), no gaps, brackets, slash choices, Latin letters, two
+   speakers run together, or scanning noise, using a form of the lexeme with clean VESUM forms at the
+   card's level (A1: target form plus PULS A1/A2 words, function words and pronouns). A sentence
+   intersecting any of these inside-page scopes is refused:
    - `heading`: an all-caps line, a section/lesson/vocabulary header line, or a lesson title immediately
      following a bare section/lesson header (`Lesson 4.`, `Урок 4.`);
-   - `rule_table`: a line with a table/column separator (`|`, tab, wide multi-column gap) or a
+   - `rule_table`: a line with a table/column separator (`|`, non-leading-number tab, multi-column table;
+     a two-column Ukrainian/English parallel layout or a tab after a task number is not a table) or a
      `Правило` / `Запам'ятай` / `Зауважте` rule block;
    - `answer_key`: an answer key (`Відповіді`, `Ключ`, `Answer key`) or worked answer (`Зразок`);
    - `task`: a `Завдання` / `Вправа` or English task instruction line (the instruction line only);
-   - `pupil_prompt`: a sentence outside character dialogue that addresses the pupil (`ти`, `ви`, `твій`,
-     `ваш`, second-person or imperative verb) or asks a question (`?`).
+   - `pupil_prompt`: a sentence outside character speech that itself gives the pupil a task (imperative
+     of a closed list of textbook task verbs) or asks the pupil a question (`?`).
 
-   Character speech opens at a dialogue dash after a line start or sentence end, before a capital, and
-   closes at a narrator dash after punctuation, a paragraph break or a sentence-final line break.
+   Character speech includes dialogue dashes (`—`, `–`, `―`, `-`), speaker-name lines in podcast notes
+   (`Тарас: …`), and turns immediately followed by a dialogue reply dash.
 3. **Dictionary and modern literature.** Verbatim literal-sense quotations are also admitted from
    `sum20_articles` (unquarantined), `sum20_mirror_articles` (labelled as mirror) and `slovnyk_me_entries`
    (`dictionary_slug='vts'`, `use_role='reference'`, `sovietization_risk=0`), only when printed with a
@@ -205,12 +213,18 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
 - **Isolated build (`python -m scripts.atlas.a1_v9 build --out DIR`):** compiles each row of `words.json`
   on its own (`--lessons 1-8` and `--word X` filter the run). A `Refusal`, hold, blocker or exception
   affects that word alone. Approved decisions fill `views.a1.sense_id` and pass examples through
-  `examples.admit`; stale digests are ignored and recorded as waiting reasons. A card is **finished** only
-  when `publication.status == "ready"`, a cross-family approved sense is verified, and at least one
-  example is admitted. Outputs (not committed to Git): `cards.jsonl`, `waiting.jsonl`, `summary.json` and
-  the self-contained offline Ukrainian browse page `index.html` (finished cards first in lesson order,
-  lesson meaning before other dictionary senses, source attribution on facts, plain-Ukrainian waiting
-  reasons, search, finished/waiting and lesson filters, and click-to-open paradigm tables).
+  `examples.admit`; stale digests are ignored and recorded as waiting reasons. Verified decisions naming
+  explicit VESUM entries for `several_dictionary_entries` words (e.g. `коли` 170386 `adv` and 170387
+  `conj`) expand into separate deterministic cards at build time. Cross-reference senses («Те саме, що …»,
+  «Присл. до …») resolve their target article definition once and show it underneath with its source; a
+  lesson sense whose reference target cannot be found keeps the card waiting (`sense_reference_missing`).
+  A card is **finished** only when `publication.status == "ready"`, a cross-family approved sense is
+  verified (and resolved if it is a cross-reference), and at least one example is admitted. Outputs (not
+  committed to Git): `cards.jsonl`, `waiting.jsonl`, `summary.json` and the self-contained offline
+  Ukrainian browse page `index.html` (finished cards first in lesson order, plan order within a lesson
+  then Ukrainian alphabet, larger lesson meaning before smaller other meanings, clean `Керування`, whole
+  examples with line wraps collapsed to one space, top summary with top three waiting reasons in plain
+  Ukrainian, and one closed `Перевірка` block in plain words with zero technical identifiers in view).
 - **Store index use (`sources.py`):** `vts` filters `normalized_word=? COLLATE NOCASE AND normalized_word=?`
   to use the `COLLATE NOCASE` index while keeping exact-case filtering; `ulif_entries` filters
   `status IN ('ok', 'not_found', 'transient_error', 'parse_error') AND normalized_query=? ORDER BY id`

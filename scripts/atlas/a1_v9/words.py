@@ -91,6 +91,67 @@ def parse_plan_lessons(plan_text: str) -> tuple[dict[int, list[int]], dict[str, 
     return dict(old_to_lessons), sec1_first
 
 
+CYRILLIC_RE = re.compile(r"[А-ЯІЇЄҐа-яіїєґ]")
+PAREN_GLOSS_RE = re.compile(r"\([^)]*\)")
+PLAN_WORDS_LINE_RE = re.compile(r"^- \*\*Words to (?:read|use|recognise):\*\*\s*(.+)$")
+LESSON_HEADING_RE = re.compile(r"^### Lesson (\d+)\.")
+
+
+def _extract_plan_items(raw: str) -> list[str]:
+    """Extract ordered Ukrainian word/phrase keys from one plan `Words to ...` bullet line."""
+    no_gloss = PAREN_GLOSS_RE.sub("", raw).replace("`", "").strip().rstrip(".")
+    out: list[str] = []
+    for chunk in re.split(r"[,;/]", no_gloss):
+        text = chunk.strip()
+        if not CYRILLIC_RE.search(text):
+            continue
+        # Strip leading English framing prose (e.g. "and four form words for Lesson 14: ім'я").
+        if ":" in text and not CYRILLIC_RE.search(text.split(":", 1)[0]):
+            text = text.split(":", 1)[1].strip()
+        # Split pairs joined by English "and"/"or" or spaced dash ("стіл – столи").
+        for sub in re.split(r"\s+(?:and|or|in)\s+|\s+[–—]\s+", text):
+            cleaned = re.sub(r"\b[A-Za-z][A-Za-z0-9'-]*\b", "", sub).strip()
+            if not CYRILLIC_RE.search(cleaned):
+                continue
+            key = normalize_key(cleaned)
+            if key:
+                out.append(key)
+    return out
+
+
+def parse_plan_word_order(root: Path = ROOT) -> dict[int, dict[str, int]]:
+    """Return `{lesson_number: {normalized_word: order_index}}` from `plans/a1-plan-v4*.md`."""
+    order: dict[int, dict[str, int]] = {}
+    plan_files: list[Path] = []
+    main_plan = root / PLAN
+    if main_plan.exists():
+        plan_files.append(main_plan)
+    plans_dir = root / "plans"
+    if plans_dir.is_dir():
+        plan_files.extend(sorted(plans_dir.glob("a1-plan-v4-section-*.md")))
+
+    for path in plan_files:
+        text = path.read_text()
+        if path == main_plan:
+            if "## Section 1 in detail" not in text:
+                continue
+            text = text.split("## Section 1 in detail", 1)[1]
+            if "## Open items" in text:
+                text = text.split("## Open items", 1)[0]
+        current_lesson: int | None = None
+        for line in text.splitlines():
+            heading = LESSON_HEADING_RE.match(line)
+            if heading:
+                current_lesson = int(heading.group(1))
+                continue
+            words_line = PLAN_WORDS_LINE_RE.match(line)
+            if words_line and current_lesson is not None:
+                bucket = order.setdefault(current_lesson, {})
+                for key in _extract_plan_items(words_line.group(1)):
+                    bucket.setdefault(key, len(bucket))
+    return order
+
+
 def _load_existing_ids(
     root: Path,
     inventory: dict[str, Any],

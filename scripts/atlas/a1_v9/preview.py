@@ -11,9 +11,13 @@ a 1,440-card page stays responsive when opened directly from disk.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from html import escape
 from pathlib import Path
 from typing import Any
+
+from .examples import display_text
+from .words import normalize_key, parse_plan_word_order
 
 ROOT = Path(__file__).resolve().parents[3]
 SITE_CSS = "site/src/styles/word-card-preview.css"
@@ -50,6 +54,7 @@ REASONS = {
     "held:dictionary_sense_unparsed": "не вдалося розібрати одне зі значень словникової статті",
     "optional_stress_unresolved": "наголос необов'язкової форми не підтверджено",
     "sense_not_chosen": "не вибрано значення для уроку",
+    "sense_reference_missing": "словникове значення посилається на інше слово, але його статті не знайдено",
     "several_dictionary_entries": "у ВЕСУМ кілька словникових статей для цього слова, потрібне уточнення",
     "phrase_no_vesum_entry": "це словосполучення або вираз без окремої словникової статті ВЕСУМ",
     "proper_name_no_vesum_entry": "власна назва без прив'язаної статті ВЕСУМ",
@@ -86,9 +91,58 @@ REASONS = {
     "example_sentence_without_lexeme_form": "у прикладі немає форми цього слова",
     "example_sentence_fragment": "приклад є неповним фрагментом речення",
     "example_pupil_prompt": "приклад є питанням-завданням до учня",
+    "example_sentence_unknown_vesum_word": "у прикладі є слово, якого немає у ВЕСУМ",
+    "example_literature_example_requires_readable_first": (
+        "літературний приклад складнішого рівня можливий лише після простого прикладу A1"
+    ),
+    "example_sentence_too_short": "приклад закороткий для картки A1",
+    "example_sentence_mixed_or_gapped": "у прикладі є пропуск, сторонні знаки або іншомовні літери",
+    "example_sentence_incomplete": "приклад не є завершеним реченням",
     "held:meaning_form_link_unresolved": "повний набір форм цього омоніма не підтверджено",
     "held:homonym_ulif_entry_missing": "повний набір форм цього омоніма не підтверджено",
 }
+WITHHELD_LABELS = {
+    "vesum_rare": "рідковживаний",
+    "vesum_arch": "застарілий",
+    "vesum_coll": "розмовний",
+    "vesum_dial": "діалектний",
+    "vesum_slang": "жаргонний",
+    "vesum_vulg": "грубий",
+    "vesum_bad": "ненормативний",
+    "vesum_subst": "просторічний",
+    "vesum_alt": "варіантний",
+    "vesum_short": "короткий",
+    "vesum_long": "повний",
+    "vesum_obsc": "маловживаний",
+    "omitted_unverified_variant": "варіант без підтвердженого наголосу",
+}
+UK_ALPHABET = "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя"
+UK_CHAR_RANK = {ch: idx for idx, ch in enumerate(UK_ALPHABET)}
+ULP_SEASON_RE = re.compile(r"^ulp-(\d+)-00-lesson-notes$")
+SCHOOL_SLUG_RE = re.compile(r"^(\d+)-klas-([a-z0-9-]+?)(?:-(\d{4}))?(?:-\d+)?$")
+SUBJECT_LABELS_UK = {
+    "ukrmova": "Українська мова",
+    "ukrajinska-mova": "Українська мова",
+    "ukrlit": "Українська література",
+    "zarlit": "Зарубіжна література",
+    "bukvar": "Буквар",
+    "chytannia": "Літературне читання",
+    "matematyka": "Математика",
+    "algebra": "Алгебра",
+    "heometriia": "Геометрія",
+    "fizyka": "Фізика",
+    "biologiia": "Біологія",
+    "heohrafiia": "Географія",
+    "istoriia": "Історія",
+    "pravoznavstvo": "Правознавство",
+    "zdorovia": "Здоров'я, безпека та добробут",
+}
+GOV_EXTRA_RE = re.compile(
+    r"(?<![\w-])(?:з\s+інфін\.|із\s+спол\.\s*[а-яіїєґ', ]+|зі\s+спол\.\s*[а-яіїєґ', ]+|з\s+дієсл\.|без\s+дод\.)",
+    re.IGNORECASE,
+)
+CHUNK_PAGE_RE = re.compile(r"_p0*(\d+)(?:_|$)")
+CHUNK_LESSON_RE = re.compile(r"_l0*(\d+)(?:_|$)")
 CELL_REASONS = {
     "ulif_slot_omitted": "у прив'язаній статті УМІФ немає цієї форми",
     "ulif_entry_missing": "немає статті УМІФ",
@@ -108,8 +162,8 @@ CELL_REASONS = {
 }
 SOURCE_NAMES = {
     "sum20_articles": "СУМ-20",
-    "sum20_mirror_articles": "СУМ-20 (дзеркало slovnyk.me)",
-    "slovnyk_me_entries": "ВТС (slovnyk.me)",
+    "sum20_mirror_articles": "СУМ-20 (дзеркало)",
+    "slovnyk_me_entries": "Великий тлумачний словник (ВТС)",
 }
 VERB_SECTIONS = (
     ("inf", "Інфінітив"),
@@ -157,42 +211,100 @@ def _stress_source_label(stress: dict[str, Any]) -> str:
         for reading in stress.get("readings") or []:
             for ev in reading.get("evidence") or []:
                 if ev.startswith("ulif_forms:"):
-                    label = "УМІФ (ULIF)"
+                    label = "УМІФ"
                 elif ev == "stress_overrides":
-                    label = "реєстр перевірених наголосів"
+                    label = "перевірений наголос"
                 elif ev.startswith("sum20_mirror_head:"):
-                    label = "СУМ-20 (дзеркало slovnyk.me)"
+                    label = "СУМ-20 (дзеркало)"
                 else:
-                    label = ev
+                    label = "словник"
                 if label not in sources:
                     sources.append(label)
-        return ", ".join(sources) if sources else "УМІФ (ULIF)"
+        return ", ".join(sources) if sources else "УМІФ"
     if state.startswith("unresolved:"):
         reason = state.split(":", 1)[1]
-        return f"не підтверджено ({CELL_REASONS.get(reason, reason)})"
+        return f"не підтверджено ({CELL_REASONS.get(reason, 'потребує перевірки')})"
     return "не підтверджено"
 
 
-def _vesum_source_label(card: dict[str, Any]) -> str:
-    ids = card.get("identity", {}).get("vesum_entry_ids") or []
-    if ids:
-        joined = ", ".join(f"#{eid}" for eid in ids)
-        return f"ВЕСУМ ({joined})"
-    ulif = card.get("identity", {}).get("ulif") or {}
-    if ulif.get("state") == "bound" and ulif.get("ulif_entry_id"):
-        return f"УМІФ (#{ulif['ulif_entry_id']})"
-    dic_info = card.get("identity", {}).get("dictionary") or {}
-    src = SOURCE_NAMES.get(dic_info.get("source") or "", "")
-    return src or "словник"
+def _human_source_label(raw: str) -> str:
+    """Turn a dictionary table name or internal label into reader-friendly Ukrainian."""
+    if raw in SOURCE_NAMES:
+        return SOURCE_NAMES[raw]
+    if "slovnyk.me" in raw:
+        if "ВТС" in raw:
+            return "Великий тлумачний словник (ВТС)"
+        return "СУМ-20 (дзеркало)"
+    return raw
 
 
-def _ulif_source_label(card: dict[str, Any]) -> str:
-    ulif = card.get("identity", {}).get("ulif") or {}
-    entries = ulif.get("by_aspect") or [ulif]
-    ids = [str(e["ulif_entry_id"]) for e in entries if e.get("state") == "bound" and e.get("ulif_entry_id")]
-    if ids:
-        return "УМІФ (" + ", ".join(f"#{i}" for i in ids) + ")"
-    return "УМІФ (не прив'язано)"
+def _human_book_label(source_file: str, chunk_id: str = "", raw_attribution: str = "") -> str:
+    """Turn a textbook `source_file` and `chunk_id` into a reader-friendly book name and page/lesson."""
+    page_m = CHUNK_PAGE_RE.search(chunk_id or "")
+    lesson_m = CHUNK_LESSON_RE.search(chunk_id or "")
+    page_note = f", с. {page_m.group(1)}" if page_m else ""
+    lesson_note = f", урок {lesson_m.group(1)}" if lesson_m else ""
+
+    ulp_m = ULP_SEASON_RE.match(source_file or "")
+    if ulp_m:
+        return f"Ukrainian Lessons Podcast, сезон {ulp_m.group(1)}{lesson_note}"
+    if source_file == "anna-ohoiko-1000-words-2nd-ed":
+        return "Анна Огойко, «1000 найуживаніших українських слів»"
+    if source_file == "anna-ohoiko-500-verbs":
+        return "Анна Огойко, «500 українських дієслів»"
+    if source_file == "owned-oho-a1-workbook":
+        return f"Анна Огойко, «Oho! Ukrainian Grammar & Workbook A1»{page_note}"
+
+    school_m = SCHOOL_SLUG_RE.match(source_file or "")
+    if school_m:
+        grade = school_m.group(1)
+        rest = school_m.group(2)
+        subj = next((label for key, label in SUBJECT_LABELS_UK.items() if rest.startswith(key)), "Підручник")
+        author_part = ""
+        if raw_attribution:
+            first_part = raw_attribution.split(" · ")[0].strip()
+            if first_part and first_part != source_file and not re.match(r"^[a-z0-9-]+$", first_part):
+                author_part = f" ({first_part})"
+        return f"{subj}, {grade} клас{author_part}{page_note}"
+
+    if raw_attribution:
+        parts = [p.strip() for p in raw_attribution.split(" · ") if p.strip() and p.strip() != source_file]
+        cleaned = [_human_source_label(p) for p in parts if not re.match(r"^[a-z0-9_:-]+$", p)]
+        if cleaned:
+            return " · ".join(cleaned) + page_note
+    return "Український підручник" + page_note
+
+
+def _human_example_source(example: dict[str, Any]) -> str:
+    """Reader-friendly attribution for an admitted example (never raw slugs, row numbers, or offsets)."""
+    passage = example.get("passage") or {}
+    table = passage.get("table") or ""
+    if table in SOURCE_NAMES:
+        author = example.get("author") or ""
+        work = example.get("work") or ""
+        head = f"{author}, «{work}»" if author and work else author
+        src = SOURCE_NAMES[table]
+        return f"{head} ({src})" if head else src
+    if table == "literary_texts":
+        author = example.get("author") or ""
+        work = example.get("work") or ""
+        if author and work:
+            return f"{author}, «{work}»"
+        return author or work or "Художня література"
+    return _human_book_label(
+        str(passage.get("source_file") or ""),
+        str(passage.get("chunk_id") or ""),
+        str(example.get("attribution") or ""),
+    )
+
+
+def _withheld_label(reason: str) -> str:
+    return WITHHELD_LABELS.get(reason, "ненормативний варіант")
+
+
+def _uk_sort_key(word: str) -> tuple[Any, ...]:
+    folded = normalize_key(word)
+    return tuple((0, UK_CHAR_RANK[ch]) if ch in UK_CHAR_RANK else (1, ord(ch)) for ch in folded)
 
 
 def render_cell(cell: dict[str, Any] | None) -> str:
@@ -308,7 +420,22 @@ def render_nominal(paradigm: dict[str, Any]) -> str:
 
 def governs(sense: dict[str, Any]) -> bool:
     """A sense whose qualifier prints government: a case frame, an infinitive, a clause or a verb form."""
-    return bool(sense["government"]) or bool(GOVERNMENT_MARK.search(sense["qualifier"]))
+    return bool(sense.get("government")) or bool(GOVERNMENT_MARK.search(sense.get("qualifier") or ""))
+
+
+def sense_government_text(sense: dict[str, Any]) -> str:
+    """Extract only what a sense governs (never usage/register labels such as «перен.», «розм.»)."""
+    parts: list[str] = []
+    for gov in sense.get("government") or []:
+        frame = (gov.get("reading") or gov.get("frame") or "").strip().rstrip(".")
+        if frame and frame not in parts:
+            parts.append(frame)
+    qual = sense.get("qualifier") or ""
+    for match in GOV_EXTRA_RE.finditer(qual):
+        chunk = match.group(0).strip().rstrip(",.")
+        if chunk and not any(chunk in existing for existing in parts):
+            parts.append(chunk)
+    return ", ".join(parts)
 
 
 def withheld_reason(card: dict[str, Any]) -> str:
@@ -339,11 +466,28 @@ def _lesson_label(lesson: int | None) -> str:
     return f"Урок {lesson}" if lesson is not None else "Без уроку"
 
 
+def _cross_ref_html(sense: dict[str, Any]) -> str:
+    ref = sense.get("cross_reference")
+    if not isinstance(ref, dict):
+        return ""
+    if ref.get("status") == "resolved" and ref.get("definition"):
+        src = _human_source_label(str(ref.get("source") or ref.get("source_label") or ""))
+        src_html = f" <span class='wc-ref-src'>({escape(src)})</span>" if src else ""
+        return (
+            f"<p class='wc-ref-def'><strong>{escape(str(ref['target']))}</strong> — "
+            f"{escape(str(ref['definition']))}{src_html}</p>"
+        )
+    if ref.get("status") == "missing" and ref.get("target"):
+        return f"<p class='wc-unresolved'>Статтю для «{escape(str(ref['target']))}» не знайдено.</p>"
+    return ""
+
+
 def _sense_item_html(sense: dict[str, Any]) -> str:
     qualifier = f"<em class='wc-gov'>{escape(sense['qualifier'])}</em> " if sense.get("qualifier") else ""
     num = sense.get("number")
     val_attr = f" value='{int(num)}'" if isinstance(num, int) else ""
-    return f"<li{val_attr}>{qualifier}{escape(sense['definition'])}</li>"
+    ref_html = _cross_ref_html(sense)
+    return f"<li{val_attr}>{qualifier}{escape(sense['definition'])}{ref_html}</li>"
 
 
 def render_card(
@@ -357,35 +501,32 @@ def render_card(
     grammar = card["grammar"]
     publication = card["publication"]
     status = publication["status"]
-    vesum_src = _vesum_source_label(card)
     dic_info = card.get("identity", {}).get("dictionary") or {}
     dic_src = SOURCE_NAMES.get(dic_info.get("source") or "", "")
-    dic_ref = f"{dic_src} (#{dic_info['id']})" if dic_src and dic_info.get("id") else dic_src
 
-    facts: list[tuple[str, str, str]] = [("Частина мови", grammar["pos_label"], vesum_src)]
+    facts: list[tuple[str, str]] = [("Частина мови", grammar["pos_label"])]
     if grammar.get("aspect_label"):
-        facts.append(("Вид", grammar["aspect_label"], vesum_src))
+        facts.append(("Вид", grammar["aspect_label"]))
     if grammar.get("conjugation"):
-        facts.append(("Дієвідміна", ", ".join(grammar["conjugation"]), f"Правопис 2019 § 115 · {vesum_src}"))
+        facts.append(("Дієвідміна", ", ".join(grammar["conjugation"])))
     if grammar.get("gender"):
-        facts.append(("Рід", grammar["gender"], vesum_src))
+        facts.append(("Рід", grammar["gender"]))
     if grammar.get("number"):
-        facts.append(("Число", grammar["number"], vesum_src))
+        facts.append(("Число", grammar["number"]))
     if grammar.get("animacy"):
-        facts.append(("Істота / неістота", grammar["animacy"], vesum_src))
+        facts.append(("Істота / неістота", grammar["animacy"]))
     if grammar.get("pron_type"):
-        facts.append(("Розряд", ", ".join(grammar["pron_type"]), vesum_src))
+        facts.append(("Розряд", ", ".join(grammar["pron_type"])))
     if grammar.get("conj_type"):
-        facts.append(("Тип", f"{grammar['conj_type']} сполучник", vesum_src))
+        facts.append(("Тип", f"{grammar['conj_type']} сполучник"))
     profile = card["paradigm"]["profile"]
     if profile in ("invariable", "indeclinable"):
-        facts.append(("Словозміна", card["paradigm"]["label"], vesum_src))
+        facts.append(("Словозміна", card["paradigm"]["label"]))
     bound_partners = [p for p in card["aspect_partners"] if p["state"] == "bound"]
     if bound_partners:
-        partner_src = dic_ref or "словник"
-        facts.append(("Видова пара", ", ".join(p["lemma"] for p in bound_partners), f"{partner_src} · ВЕСУМ"))
+        facts.append(("Видова пара", ", ".join(p["lemma"] for p in bound_partners)))
     if grammar.get("reflexive"):
-        facts.append(("Зворотна форма", grammar["reflexive"]["lemma"], "ВЕСУМ"))
+        facts.append(("Зворотна форма", grammar["reflexive"]["lemma"]))
 
     stress = " / ".join(r["reading"] for r in card["stress"]["readings"]) or card["headword"]
     if bound_partners and profile == "verb_paired":
@@ -411,21 +552,21 @@ def render_card(
         reasons_for_banner = list(publication["blockers"]) + list(publication["holds"])
     if finished is None:
         has_admitted = any(e.get("state") == "admitted" for e in card.get("examples") or [])
-        finished = status == "ready" and bool(chosen_sense_id) and has_admitted
+        chosen_obj = next((s for s in card.get("senses") or [] if s.get("sense_id") == chosen_sense_id), None)
+        ref_missing = bool(
+            chosen_obj is not None and (chosen_obj.get("cross_reference") or {}).get("status") == "missing"
+        )
+        finished = status == "ready" and bool(chosen_sense_id) and not ref_missing and has_admitted
 
-    codes = [f"<li>Коди стану: <code>{escape(', '.join(reasons_for_banner))}</code></li>"] if reasons_for_banner else []
     if finished:
-        banner = "<p class='wc-banner wc-ready'><strong>Готова картка</strong></p>"
+        banner = ""
     else:
         missing_text = "; ".join(escape(reason_text(r)) for r in reasons_for_banner) if reasons_for_banner else ""
         detail = f"<br>Чого бракує: {missing_text}." if missing_text else ""
         banner_cls = "wc-blocked" if status == "blocked" else "wc-held"
         banner = f"<p class='wc-banner {banner_cls}'><strong>Очікує</strong> ({STATUS[status]}){detail}</p>"
 
-    fact_html = "".join(
-        f"<div><dt>{escape(k)}</dt><dd>{escape(v)} <small class='wc-src'>({escape(s)})</small></dd></div>"
-        for k, v, s in facts
-    )
+    fact_html = "".join(f"<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>" for k, v in facts)
 
     senses = card["senses"]
     gov_all = (card.get("dictionary_header") or {}).get("government", [])
@@ -438,60 +579,51 @@ def render_card(
             qualifier = f"<em class='wc-gov'>{escape(chosen['qualifier'])}</em> " if chosen.get("qualifier") else ""
             sense_html = (
                 f"<h3>Значення для уроку</h3>{label_html}"
-                f"<p class='wc-lesson-sense'>{qualifier}{escape(chosen['definition'])}</p>"
-                f"<p class='wc-credits'>Джерело: {escape(dic_ref or dic_src)}</p>"
+                f"<div class='wc-lesson-sense'><p>{qualifier}{escape(chosen['definition'])}</p>"
+                f"{_cross_ref_html(chosen)}</div>"
             )
             if others:
                 other_items = "".join(_sense_item_html(s) for s in others)
                 sense_html += (
-                    f"<h4>Інші значення словника</h4><ol class='wc-senses'>{other_items}</ol>"
-                    f"<p class='wc-credits'>Джерело: {escape(dic_ref or dic_src)}</p>"
+                    f"<h4 class='wc-other-head'>Інші значення словника</h4>"
+                    f"<ol class='wc-senses wc-other-senses'>{other_items}</ol>"
                 )
         else:
             items = "".join(_sense_item_html(s) for s in senses)
-            sense_html = (
-                f"<h3>Значення словника</h3>{label_html}<ol class='wc-senses'>{items}</ol>"
-                f"<p class='wc-credits'>Джерело: {escape(dic_ref or dic_src)}</p>"
-            )
+            sense_html = f"<h3>Значення словника</h3>{label_html}<ol class='wc-senses'>{items}</ol>"
     else:
         sense_html = "<h3>Значення</h3><p class='wc-unresolved'>Значення не прив'язано до словникової статті.</p>"
 
     gov_html = ""
     gov_rows = [escape(g["reading"] or g["frame"]) for g in gov_all]
-    gov_rows += [f"{sense['number']}: {escape(sense['qualifier'])}" for sense in senses if governs(sense)]
+    for sense in senses:
+        if governs(sense):
+            gov_text = sense_government_text(sense)
+            if gov_text:
+                gov_rows.append(f"{sense['number']}: {escape(gov_text)}")
     if gov_rows:
-        gov_src = f"<p class='wc-credits'>Джерело: {escape(dic_ref or dic_src)}</p>" if (dic_ref or dic_src) else ""
-        gov_html = "<h3>Керування</h3><ul>" + "".join(f"<li>{row}</li>" for row in gov_rows) + f"</ul>{gov_src}"
+        gov_html = "<h3>Керування</h3><ul>" + "".join(f"<li>{row}</li>" for row in gov_rows) + "</ul>"
 
-    forms_source = f"Джерело форм: {vesum_src}; наголос: {_ulif_source_label(card)}"
     if profile == "verb_paired":
         raw_forms = render_verb(card["paradigm"])
         if collapsible_forms:
             forms_block = (
-                f"<details class='wc-forms'><summary>Форми слова (відкрити таблицю)</summary>"
-                f"<section class='wc-paradigm'>{raw_forms}</section>"
-                f"<p class='wc-credits'>{escape(forms_source)}</p></details>"
+                f"<details class='wc-forms'><summary>Форми слова</summary>"
+                f"<section class='wc-paradigm'>{raw_forms}</section></details>"
             )
         else:
-            forms_block = (
-                f"<h3>Форми</h3><section class='wc-paradigm'>{raw_forms}</section>"
-                f"<p class='wc-credits'>{escape(forms_source)}</p>"
-            )
+            forms_block = f"<h3>Форми</h3><section class='wc-paradigm'>{raw_forms}</section>"
     elif profile == "nominal":
         raw_forms = render_nominal(card["paradigm"])
         if card["paradigm"].get("number") == "pluralia_tantum":
             raw_forms += "<p>Множинний іменник: форм однини немає.</p>"
         if collapsible_forms:
             forms_block = (
-                f"<details class='wc-forms'><summary>Форми слова (відкрити таблицю)</summary>"
-                f"<section class='wc-paradigm'>{raw_forms}</section>"
-                f"<p class='wc-credits'>{escape(forms_source)}</p></details>"
+                f"<details class='wc-forms'><summary>Форми слова</summary>"
+                f"<section class='wc-paradigm'>{raw_forms}</section></details>"
             )
         else:
-            forms_block = (
-                f"<h3>Форми</h3><section class='wc-paradigm'>{raw_forms}</section>"
-                f"<p class='wc-credits'>{escape(forms_source)}</p>"
-            )
+            forms_block = f"<h3>Форми</h3><section class='wc-paradigm'>{raw_forms}</section>"
     elif profile == "withheld":
         forms_block = (
             f"<h3>Форми</h3><section class='wc-paradigm'>"
@@ -502,68 +634,46 @@ def render_card(
         forms_block = (
             f"<h3>Форми</h3><section class='wc-paradigm'>"
             f"<p>{escape(card['paradigm']['label'])}: {render_cell(cell)[4:-5]}</p></section>"
-            f"<p class='wc-credits'>{escape(forms_source)}</p>"
         )
 
     examples_html = ""
-    candidates: list[str] = []
-    for example in card["examples"]:
-        if example.get("state") == "admitted":
-            sense = next((x for x in senses if x["sense_id"] == example["sense_id"]), None)
-            number = f"Значення {sense['number']}. " if sense else ""
-            examples_html += (
-                f"<h3>Приклад</h3><blockquote lang='uk'>{escape(example['text'])}</blockquote>"
-                f"<p class='wc-credits'>{number}Джерело: {escape(example['attribution'])}</p>"
+    audit_examples: list[str] = []
+    admitted_examples = [ex for ex in card["examples"] if ex.get("state") == "admitted"]
+    if admitted_examples:
+        heading = "Приклади" if len(admitted_examples) > 1 else "Приклад"
+        blocks: list[str] = []
+        for example in admitted_examples:
+            shown_text = display_text(example["text"])
+            human_src = _human_example_source(example)
+            lit_note = " · літературний приклад" if example.get("label") == "literature" else ""
+            blocks.append(
+                f"<blockquote lang='uk'>{escape(shown_text)}</blockquote>"
+                f"<p class='wc-credits'>{escape(human_src)}{lit_note}</p>"
             )
-            passage = example["passage"]
-            audit_example = (
-                f"<li>Приклад допущено: уривок <code>{escape(passage['table'])}:{passage['id']} "
-                f"[{passage['span'][0]}:{passage['span'][1]}]</code>, перевірка "
-                f"<code>{escape(example['review']['id'])}</code> ({escape(example['review']['reviewer_model'])})</li>"
-            )
-            candidates.append(audit_example)
-            continue
-        cite = f" <cite>({escape(example['attribution'])})</cite>" if example.get("attribution") else ""
-        reason = example["review"].get("reason", "")
-        kind = "Словникова ілюстрація" if reason == "design_6a_passage_admission_required" else "Кандидат прикладу"
-        candidates.append(
-            f"<li>{kind} (на картці не показано): {escape(example['text'])}{cite} <code>{escape(reason)}</code></li>"
-        )
-    if not examples_html:
+            audit_examples.append(f"<li>Приклад: {escape(human_src)}; перевірив другий читач.</li>")
+        examples_html = f"<h3>{heading}</h3>" + "".join(blocks)
+    else:
         pending = [reason_text(n) for n in publication["notices"] if n.startswith("example_")]
         if pending:
-            text = "; ".join(pending)
+            text = "; ".join(dict.fromkeys(pending))
             examples_html = f"<h3>Приклад</h3><p class='wc-unresolved'>{escape(text[0].upper() + text[1:])}.</p>"
 
+    # One closed `Перевірка` block at the end of the card, in plain reader-friendly Ukrainian.
+    audit_rows: list[str] = []
+    if dic_src:
+        audit_rows.append(f"<li>Словник: {escape(dic_src)}.</li>")
+    audit_rows.append(f"<li>Форми: ВЕСУМ; наголос: {escape(stress_src)}.</li>")
+    if a1_view.get("decision") or chosen_sense_id:
+        audit_rows.append("<li>Значення для уроку: перевірив другий читач.</li>")
+    audit_rows.extend(audit_examples)
     withheld = card.get("withheld") or []
-    restrictions = card.get("restrictions") or []
-    audit_rows = [
-        f"<li>Ідентифікатор картки: <code>{escape(card['card_id'])}</code></li>",
-        f"<li>Наголос: {escape(card['stress']['state'])}</li>",
-        f"<li>Словник: <code>{escape(str(card['identity']['dictionary']))}</code></li>",
-        *codes,
-    ]
-    for partner in card["aspect_partners"]:
-        audit_rows.append(
-            f"<li>Видова пара {escape(partner['lemma'])}: {escape(partner['state'])}, "
-            f"<code>{escape(str(partner['evidence']))}</code>, Anna-500: "
-            f"{escape(str(partner['anna_500_cross_check']))}</li>"
-        )
-    for restriction in restrictions:
-        audit_rows.append(
-            f"<li>Обмеження {escape(restriction['kind'])} для {escape(restriction['sense_id'])}: "
-            f"<code>{escape(', '.join(restriction['evidence']))}</code></li>"
-        )
     if withheld:
-        audit_rows.append(
-            "<li>Ненормативні варіанти ВЕСУМ (не показано): "
-            + escape(", ".join(f"{w['plain']} ({w['reason']})" for w in withheld))
-            + "</li>"
-        )
-    for note in publication["notices"]:
-        audit_rows.append(f"<li>{escape(reason_text(note))} <code>{escape(note)}</code></li>")
-    audit_rows += candidates
-    audit = f"<details class='wc-audit'><summary>Джерела і перевірка</summary><ul>{''.join(audit_rows)}</ul></details>"
+        variant_notes = ", ".join(f"{w['plain']} ({_withheld_label(str(w.get('reason') or ''))})" for w in withheld)
+        audit_rows.append(f"<li>Ненормативні або рідковживані варіанти (не показано): {escape(variant_notes)}.</li>")
+    if not finished and reasons_for_banner:
+        plain_reasons = "; ".join(dict.fromkeys(reason_text(r) for r in reasons_for_banner))
+        audit_rows.append(f"<li>Причина очікування: {escape(plain_reasons)}.</li>")
+    audit = f"<details class='wc-audit'><summary>Перевірка</summary><ul>{''.join(audit_rows)}</ul></details>"
 
     state_key = "finished" if finished else "waiting"
     lesson_attr = str(lesson) if lesson is not None else "none"
@@ -577,7 +687,7 @@ def render_card(
         f"<div class='wc-head'><h2>{escape(card['headword'])}{homonym_mark(card)}</h2>"
         f"<span class='wc-pills'><span class='wc-pill'>{escape(_lesson_label(lesson))}</span>"
         f"<span class='wc-pill {badge_cls}'>{state_badge}</span></span></div>"
-        f"<p class='wc-kind'>Наголос: {stress_line} <small class='wc-src'>({escape(stress_src)})</small></p>{banner}"
+        f"<p class='wc-kind'>Наголос: {stress_line}</p>{banner}"
         f"<dl class='wc-facts'>{fact_html}</dl>{sense_html}{gov_html}"
         f"{forms_block}{examples_html}{audit}</article>"
     )
@@ -592,19 +702,14 @@ def render_waiting_entry(item: dict[str, Any]) -> str:
     pos_uk = POS_LABELS_UK.get(item.get("pos") or "", "")
     reasons = item.get("reasons") or []
     missing_text = "; ".join(escape(reason_text(r)) for r in reasons) if reasons else "картка ще не зібрана"
-    facts = [("Тип запису", kind_uk, "реєстр слів A1")]
+    facts: list[tuple[str, str]] = [("Тип запису", kind_uk)]
     if pos_uk:
-        facts.append(("Частина мови", pos_uk, "реєстр слів A1"))
-    if item.get("entry") is not None:
-        facts.append(("Стаття ВЕСУМ", f"#{item['entry']}", "реєстр слів A1"))
-    fact_html = "".join(
-        f"<div><dt>{escape(k)}</dt><dd>{escape(v)} <small class='wc-src'>({escape(s)})</small></dd></div>"
-        for k, v, s in facts
-    )
+        facts.append(("Частина мови", pos_uk))
+    fact_html = "".join(f"<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>" for k, v in facts)
     audit = (
-        f"<details class='wc-audit'><summary>Джерела і перевірка</summary><ul>"
-        f"<li>Ідентифікатор картки: <code>{escape(item['card_id'])}</code></li>"
-        f"<li>Коди очікування: <code>{escape(', '.join(reasons))}</code></li>"
+        f"<details class='wc-audit'><summary>Перевірка</summary><ul>"
+        f"<li>Запис зі списку слів курсу A1.</li>"
+        f"<li>Причина очікування: {missing_text}.</li>"
         f"</ul></details>"
     )
     search_blob = f"{word.lower()} {kind_uk} {pos_uk} {_lesson_label(lesson).lower()}".strip()
@@ -633,7 +738,13 @@ thead th { background: #f2f2f2; } .wc-absent { text-align: center; }
 .wc-pill-ready { background: #e6f4ea; border-color: #2e7d32; }
 .wc-pill-waiting { background: #fff4e0; border-color: #b26a00; }
 .wc-src { color: #444; font-weight: 400; }
-.wc-lesson-sense { font-size: 1.05rem; margin: .25rem 0 .4rem; padding: .4rem .6rem; background: #f4f8f4; border-left: 3px solid #2e7d32; }
+.wc-lesson-sense { font-size: 1.2rem; font-weight: 500; line-height: 1.5; margin: .3rem 0 .5rem; padding: .5rem .75rem; background: #f4f8f4; border-left: 3px solid #2e7d32; }
+.wc-lesson-sense > p:first-child { margin: 0; }
+.wc-other-head { font-size: .92rem; color: #555; margin: .6rem 0 .2rem; font-weight: 600; }
+.wc-other-senses { font-size: .86rem; color: #444; margin-top: .2rem; }
+.wc-ref-def { font-size: .92rem; font-weight: 400; color: #333; margin: .35rem 0 0; padding-left: .6rem; border-left: 2px solid #bbb; }
+.wc-ref-src { color: #666; font-size: .85em; }
+.wc-top-reasons { font-size: .95rem; color: #333; margin: .25rem 0 .6rem; }
 .wc-forms { margin: .6rem 0; border: 1px solid #ccc; border-radius: .25rem; padding: .3rem .7rem; }
 .wc-forms > summary { cursor: pointer; font-weight: 600; padding: .2rem 0; }
 .wc-controls { position: sticky; top: 0; background: #fff; padding: .6rem 0; border-bottom: 1px solid #ccc; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; z-index: 2; }
@@ -701,8 +812,37 @@ BROWSE_JS = """
 """
 
 
-def _sort_key(finished: bool, lesson: int | None, word: str, card_id: str) -> tuple[Any, ...]:
-    return (0 if finished else 1, lesson is None, lesson if lesson is not None else 0, word.lower(), card_id)
+def _sort_key(
+    finished: bool,
+    lesson: int | None,
+    word: str,
+    card_id: str,
+    plan_order: dict[int, dict[str, int]] | None = None,
+) -> tuple[Any, ...]:
+    plan_pos: int | None = None
+    if lesson is not None and plan_order:
+        plan_pos = (plan_order.get(lesson) or {}).get(normalize_key(word))
+    return (
+        0 if finished else 1,
+        lesson is None,
+        lesson if lesson is not None else 0,
+        0 if plan_pos is not None else 1,
+        plan_pos if plan_pos is not None else 0,
+        _uk_sort_key(word),
+        card_id,
+    )
+
+
+def _top_waiting_reasons(waiting_rows: list[dict[str, Any]], limit: int = 3) -> list[tuple[str, int]]:
+    counts: Counter[str] = Counter()
+    for row in waiting_rows:
+        seen: set[str] = set()
+        for code in row.get("reasons") or []:
+            label = reason_text(str(code))
+            if label not in seen:
+                counts[label] += 1
+                seen.add(label)
+    return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]
 
 
 def render_browse_page(
@@ -712,6 +852,7 @@ def render_browse_page(
     *,
     lessons: dict[str, int | None] | None = None,
     finished_ids: set[str] | None = None,
+    plan_order: dict[int, dict[str, int]] | None = None,
 ) -> str:
     """Render one self-contained Ukrainian browse page with finished cards first and lesson order."""
     css = (ROOT / SITE_CSS).read_text() if (ROOT / SITE_CSS).exists() else ""
@@ -730,7 +871,7 @@ def render_browse_page(
         w_row = waiting_by_id.get(cid)
         w_reasons = w_row["reasons"] if w_row else None
         html = render_card(card, lesson=lesson, finished=is_fin, waiting_reasons=w_reasons, collapsible_forms=True)
-        entries.append((_sort_key(is_fin, lesson, card["headword"], cid), html, lesson))
+        entries.append((_sort_key(is_fin, lesson, card["headword"], cid, plan_order), html, lesson))
 
     for row in waiting_rows:
         cid = row["card_id"]
@@ -738,7 +879,7 @@ def render_browse_page(
             continue
         lesson = row.get("lesson", lesson_map.get(cid))
         html = render_waiting_entry({**row, "lesson": lesson})
-        entries.append((_sort_key(False, lesson, row["word"], cid), html, lesson))
+        entries.append((_sort_key(False, lesson, row["word"], cid, plan_order), html, lesson))
 
     entries.sort(key=lambda item: item[0])
     total = len(entries)
@@ -753,9 +894,12 @@ def render_browse_page(
     if has_unassigned:
         lesson_options.append("<option value='none'>Без уроку</option>")
 
-    gen = ((summary.get("pins") or {}).get("sources_generation")) or ""
-    gen_note = f" Генерація джерел: {escape(gen)}." if gen else ""
-    summary_line = f"Усього записів: {total} · готових карток: {finished_count} · очікують: {waiting_count}."
+    summary_line = f"Готових карток: {finished_count} із {total} · очікують: {waiting_count}."
+    top_reasons = _top_waiting_reasons(waiting_rows, limit=3)
+    top_reasons_html = ""
+    if top_reasons:
+        joined = "; ".join(f"{escape(label)} ({count})" for label, count in top_reasons)
+        top_reasons_html = f"<p class='wc-top-reasons'>Найчастіші причини очікування: {joined}.</p>"
 
     controls = (
         "<div class='wc-controls' role='search'>"
@@ -776,9 +920,9 @@ def render_browse_page(
     return (
         "<!doctype html><html lang='uk'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>"
-        f"<title>Картки слів A1</title><style>{css}{EXTRA_CSS}</style></head>"
-        "<body class='word-card-preview'><h1 lang='uk'>Картки слів A1</h1>"
-        f"<p class='wc-page-meta'>{escape(summary_line)} Джерела: ВЕСУМ, УМІФ (ULIF), СУМ-20, ВТС.{gen_note}</p>"
+        f"<title>Словник A1</title><style>{css}{EXTRA_CSS}</style></head>"
+        "<body class='word-card-preview'><h1 lang='uk'>Словник A1</h1>"
+        f"<p class='wc-page-meta'>{escape(summary_line)}</p>{top_reasons_html}"
         f"{controls}"
         f"<main id='wc-list'>{body_cards}</main>"
         "<p id='wc-empty' class='wc-empty' hidden>Нічого не знайдено.</p>"
@@ -830,4 +974,11 @@ def render_page(
                     "reasons": reasons,
                 }
             )
-    return render_browse_page(cards, waiting_rows, receipt, lessons=lesson_map, finished_ids=finished_ids)
+    return render_browse_page(
+        cards,
+        waiting_rows,
+        receipt,
+        lessons=lesson_map,
+        finished_ids=finished_ids,
+        plan_order=parse_plan_word_order(ROOT),
+    )

@@ -34,6 +34,7 @@ Code decides only what it can prove; semantic judgement stays with the independe
 
 from __future__ import annotations
 
+import itertools
 import re
 from typing import Any
 
@@ -44,6 +45,20 @@ ADMISSIONS = "registry/atlas/a1-v9/example-admissions.json"
 ADMISSIONS_SCHEMA = "a1-v9-example-admissions.v1"
 SCHOOL_GRADES = ("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11")
 A1_LESSON_NOTES = ("ulp-1-00-lesson-notes", "ulp-2-00-lesson-notes", "ulp-3-00-lesson-notes")
+# Closed list of published Anna Ohoiko (Ukrainian Lessons) learner books approved 2026-12-16 02:49Z.
+# `owned-fmu-1-premium` stays excluded (damaged text layer); `private-teacher-*` and `owned-teacher-*` stay refused.
+LEARNER_BOOKS = frozenset(
+    {
+        *A1_LESSON_NOTES,
+        "ulp-4-00-lesson-notes",
+        "ulp-5-00-lesson-notes",
+        "ulp-6-00-lesson-notes",
+        "anna-ohoiko-1000-words-2nd-ed",
+        "anna-ohoiko-500-verbs",
+        "owned-oho-a1-workbook",
+    }
+)
+PRIVATE_SOURCE_PREFIXES = ("private-teacher-", "owned-teacher-")
 DICT_TABLES = frozenset({"sum20_articles", "sum20_mirror_articles", "slovnyk_me_entries"})
 SUPPORTED_TABLES = frozenset({"textbooks", "literary_texts"}) | DICT_TABLES
 LITERARY_GENRES = frozenset({"prose", "fable"})
@@ -62,7 +77,7 @@ SHA256_HEX = re.compile(r"[0-9a-f]{64}")
 
 # ---------------------------------------------------------------------- Rule 1: whole-page defective text
 
-# Error correction and criticism of wrong, calque or surzhyk usage.
+# Error correction and criticism of wrong, unnatural, calque or surzhyk usage.
 ERROR_CORRECTION = re.compile(
     r"виправ\w*|помилк\w*|відредаг\w*|редагу\w*|неправильн\w*|перевір(?:те)?\s+(?:чи|себе)"
     r"|\b(?:correct|mistake|error|wrong|fix)"
@@ -76,6 +91,7 @@ ERROR_CORRECTION = re.compile(
     r"|(?:мовн\w*|мовленнєв\w*|лексичн\w*|граматичн\w*|стилістичн\w*)\s+(?:недолік|поруш|хиб|неточн)"
     r"|(?:нелітературн|ненормативн|неприпустим|недоречн|помилков)\w*"
     r"|не\s+(?:можна|слід|варто|треба)\s+(?:вжива|ужива|каза|говори|писа)"
+    r"|звучить\s+неприродн\w*|ми\s+так\s+не\s+(?:говорим\w*|кажем\w*)"
     r"|(?:слід\s+уникати|уникайте)"
     r"|не\s+[ув]\s+властив\w*\s+значенн"
     r"|допущен\w*"
@@ -97,18 +113,24 @@ PUNCTUATION_RESTORATION = re.compile(
     re.IGNORECASE,
 )
 
+# Standalone PDF horizontal divider lines (e.g. `______________________________` under chapter headers).
+HORIZONTAL_RULE_LINE = re.compile(r"(?m)^[ \t]*_{15,}[ \t]*$")
+
 # Drills on wrong/uninflected forms, slash choices or fill-in-the-blank gaps.
-# Trailing narrative ellipses attached to a word (e.g. «відчуття́...») are NOT gaps.
+# Trailing narrative ellipses attached to a word (e.g. «відчуття́...»), uppercase hesitation
+# («— ...Не тисне?»), and list-continuation «, … .» are NOT gaps.
 FORM_CHOICE_OR_GAP = re.compile(
     r"_{2,}|\(\s*\)|\[\s*\]"
+    r"|[А-ЯІЇЄҐа-яіїєґ']+[ ]{15,}[.,(]"
     r"|[А-ЯІЇЄҐа-яіїєґ'](?:\.{2,}|…)[А-ЯІЇЄҐа-яіїєґ']"
-    r"|(?<!\S)(?:\.{2,}|…)[А-ЯІЇЄҐа-яіїєґ']"
-    r"|(?:^|\s)(?:\.{3}|…)\s+(?:[.!?]|[А-ЯІЇЄҐа-яіїєґ])"
+    r"|[А-ЯІЇЄҐа-яіїєґ']\.{4,}"
+    r"|(?<!\S)(?:\.{2,}|…)(?-i:[а-яіїєґ'])"
+    r"|[А-ЯІЇЄҐа-яіїєґ']+\s+(?:\.{3}|…)\s+(?-i:[а-яіїєґ'])"
     r"|пропущен\w*\s+(?:букв\w*|літер\w*|буквосполучен\w*|слово|слова|слів|закінчен\w*|склад\w*|префікс\w*|суфікс\w*)"
     r"|(?:допис\w*|встав\w*|впиш\w*)[^.!?\n]{0,35}пропущен\w*"
     r"|доповн\w*[^.!?\n]{0,25}(?:речен\w*|текст\w*|прислів\w*|діалог\w*)"
     r"|щоб[^.!?\n]{0,35}слова[^.!?\n]{0,35}пов'язан\w*"
-    r"|(?:постав\w*|вжи\w*|ужи\w*|запиш\w*|змін\w*)[^.!?\n]{0,40}"
+    r"|(?:постав\w*|встав\w*|вжи\w*|ужи\w*|запиш\w*|змін\w*)[^.!?\n]{0,55}"
     r"(?:[ув]\s+(?:потрібн|відповідн|правильн)\w*\s+форм|початков\w*\s+форм)"
     r"|(?:вибер\w*|обер\w*)[^.!?\n]{0,35}"
     r"(?:правильн\w*\s+(?:варіант|форм|слово|відповід)|потрібн\w*\s+(?:форм|слово|варіант|букв|літер|закінчен))"
@@ -118,20 +140,24 @@ FORM_CHOICE_OR_GAP = re.compile(
 NUMBERED_SLASH_CHOICE = re.compile(r"(?m)^\s*\d+[.)]\s+[^\n]*[А-ЯІЇЄҐа-яіїєґ']+\s*/\s*[А-ЯІЇЄҐа-яіїєґ']+")
 
 # Substitution in brackets (e.g. «замінюючи пояснення в дужках», «розкрийте дужки»).
+# Arithmetic parentheses («використовуючи знаки арифметичних дій ... і дужки») are excluded.
 BRACKET_SUBSTITUTION = re.compile(
-    r"(?:замін\w*|розкри\w*|постав\w*|змін\w*|вибер\w*|обер\w*|використ\w*)[^.!?\n]{0,55}"
-    r"(?:[ув]\s+дужках|з\s+дужок|із\s+дужок|дужки)"
+    r"розкри\w*[^.!?\n]{0,30}дужки"
+    r"|(?:замін\w*|постав\w*|змін\w*|вибер\w*|обер\w*|використ\w*)[^.!?\n]{0,55}"
+    r"(?:[ув]\s+дужках|з\s+дужок|із\s+дужок)"
     r"|(?:подан\w*|слова|поясненн\w*|дієслов\w*|іменник\w*|прикметник\w*)\s+[ув]\s+дужках",
     re.IGNORECASE,
 )
 
-# Jumbled words (e.g. «розсипані прислів'я», «Склади речення зі слів»).
+# Jumbled words (e.g. «розсипані прислів'я», «Склади речення зі слів», «Поставте слова у правильному порядку»).
 JUMBLED_WORDS = re.compile(
     r"розсипан\w*"
     r"|переплутан\w*"
     r"|(?:склад\w*|утвор\w*|збер\w*|побуду\w*)[^.!?\n]{0,30}"
     r"(?:зі\s+слів|із\s+слів|з\s+(?:поданих|окремих|розсипаних)\s+слів|із\s+(?:поданих|окремих|розсипаних)\s+слів)"
-    r"|віднов\w*[^.!?\n]{0,30}порядок\s+слів",
+    r"|віднов\w*[^.!?\n]{0,30}порядок\s+слів"
+    r"|(?:постав\w*|розташу\w*|розміст\w*|запиш\w*)[^.!?\n]{0,30}правильн\w*\s+порядк"
+    r"|\bunscramble\b|put\s+the\s+words\s+in\s+(?:the\s+)?correct\s+order",
     re.IGNORECASE,
 )
 
@@ -145,7 +171,8 @@ def _normalize_for_marks(text: str) -> str:
 def defective_page_marks(text: str) -> list[str]:
     """Rule 1 whole-page exclusion kinds for one textbook chunk; [] means the page stays."""
     norm = _normalize_for_marks(text)
-    flat = re.sub(r"(?<!\n)\n(?!\s*\n)", " ", norm)
+    no_rules = HORIZONTAL_RULE_LINE.sub("", norm)
+    flat = re.sub(r"(?<!\n)\n(?!\s*\n)", " ", no_rules)
     kinds: set[str] = set()
     if ERROR_CORRECTION.search(flat):
         kinds.add("error_correction")
@@ -172,11 +199,80 @@ def classify_passage(readers: Any, text: str) -> list[str]:
 
 # ---------------------------------------------------------------------- Rule 2: scopes inside a textbook page
 
-SPEECH_OPEN = re.compile(r"(?:^|(?<=[.!?…]))[ \t]*[—–-][ \t]+(?=[А-ЯІЇЄҐ])", re.MULTILINE)
-SPEECH_CLOSE = re.compile(r"[,.!?…][ \t]+[—–-][ \t]|\n[ \t]*\n|[.!?…»][ \t]*(?=\n)")
+SPEECH_OPEN = re.compile(r"(?:^|(?<=[.!?…]))[ \t]*[—–―-][ \t]+(?=[А-ЯІЇЄҐ])", re.MULTILINE)
+SPEECH_CLOSE = re.compile(r"[,.!?…][ \t]+[—–―-][ \t]|\n[ \t]*\n|[.!?…»][ \t]*(?=\n)")
+SPEAKER_LINE = re.compile(r"^[ \t]*[А-ЯІЇЄҐ][а-яіїєґ'’]+:[ \t]+")
+SPEAKER_REPLY_AFTER = re.compile(r"[ \t]+[—–―][ \t]+[А-ЯІЇЄҐ]")
 SENTENCE_SPAN = re.compile(r"[^.!?…]+[.!?…]+[»\"”)]*", re.DOTALL)
 TOKEN = re.compile(r"[А-ЯІЇЄҐа-яіїєґ'’́]+")
-PUPIL_LEMMAS = frozenset({"ти", "ви", "твій", "ваш"})
+# Closed list of Ukrainian textbook task verbs whose imperative instructs the pupil.
+TASK_VERB_LEMMAS = frozenset(
+    {
+        "прочитати",
+        "записати",
+        "списати",
+        "переписати",
+        "дописати",
+        "вписати",
+        "виписати",
+        "підкреслити",
+        "обвести",
+        "позначити",
+        "визначити",
+        "виконати",
+        "виконувати",
+        "поставити",
+        "вставити",
+        "розставити",
+        "доповнити",
+        "замінити",
+        "вибрати",
+        "обрати",
+        "виправити",
+        "відредагувати",
+        "редагувати",
+        "перевірити",
+        "порівняти",
+        "пояснити",
+        "обґрунтувати",
+        "довести",
+        "обговорити",
+        "переказати",
+        "скласти",
+        "утворити",
+        "побудувати",
+        "перекласти",
+        "відповісти",
+        "поділити",
+        "розподілити",
+        "згрупувати",
+        "поєднати",
+        "зіставити",
+        "проаналізувати",
+        "розібрати",
+        "провідміняти",
+        "прослухати",
+        "повторити",
+        "запам'ятати",
+        "з'ясувати",
+        "поміркувати",
+        "описати",
+        "навести",
+        "оцінити",
+        "опрацювати",
+        "розв'язати",
+        "обчислити",
+        "пригадати",
+        "сформулювати",
+        "прокоментувати",
+        "переглянути",
+        "розглянути",
+        "виділити",
+        "установити",
+        "встановити",
+        "відновити",
+    }
+)
 
 HEADING_LINE = re.compile(
     r"^\s*(?:§\s*\d+|(?:урок|розділ|тема|частина|параграф|заняття|дієслово\s+дня|словник|словничок"
@@ -191,68 +287,134 @@ BARE_SECTION_HEADER = re.compile(
 RULE_HEADER = re.compile(r"^\s*(?:правило|запам'ятайте?|зауважте)\b", re.IGNORECASE)
 ANSWER_KEY_HEADER = re.compile(
     r"^\s*(?:відповіді|відповідь|ключі?|ключі?\s+до\s+(?:вправ|завдань)"
-    r"|відповіді\s+до\s+(?:вправ|завдань)|answer\s+key|answers)[ \t.:—–-]*$",
+    r"|відповіді\s+(?:до\s+(?:вправ|завдань)|на\s+(?:за)?питання)|answer\s+key|answers)[ \t.:—–-]*$",
     re.IGNORECASE,
 )
 WORKED_ANSWER = re.compile(
     r"^\s*(?:зразок(?:\s+(?:відповіді|виконання))?|model\s+answer)(?:[ \t.:—–-]|$)",
     re.IGNORECASE,
 )
-TASK_HEADER = re.compile(r"^\s*(?:завдання|вправа)\b", re.IGNORECASE)
+TASK_HEADER = re.compile(r"^\s*(?:завдання|вправа|вправи)\b", re.IGNORECASE)
 ENGLISH_TASK = re.compile(
     r"^\s*(?:\d+[.)]?\s+)?(?:translate|fill|choose|complete|answer|listen|repeat|read|write|match|put|make"
     r"|use|find|insert|open|look|say|practi[cs]e|try|conjugate|decline|form|change|replace|underline|circle)\b",
     re.IGNORECASE,
 )
-WIDE_COLUMN_GAP = re.compile(r"\S {5,}\S")
-DIALOGUE_LINE = re.compile(r"[ \t]*[—–-]")
+LEADING_TASK_TAB = re.compile(r"^\s*\d+\*?[.)]?\t")
+WIDE_COLUMN_SPLIT = re.compile(r" {5,}")
+LATIN_LETTER = re.compile(r"[A-Za-z]")
+DIALOGUE_LINE = re.compile(r"[ \t]*[—–―-]")
+BLOCK_BREAK_LINE = re.compile(r"^\s*(?:\d+\*?[.)]?\s+|•|[—–―-]\s+)")
+
+
+def _is_all_caps_line(plain_line: str) -> bool:
+    letters = [c for c in plain_line if c.isalpha()]
+    return len(letters) >= 2 and all(c.isupper() for c in letters)
+
+
+def _is_rule_table_line(line: str) -> bool:
+    """True for pipe tables, non-leading-number tabs, 3+ column tables, or 2-column Ukrainian tables.
+
+    A two-column Ukrainian + English parallel layout (e.g. ULP notes) or a verbatim ULP parallel
+    repeat is NOT a rule table.
+    """
+    if "|" in line:
+        return True
+    no_task_tab = LEADING_TASK_TAB.sub("", line)
+    if "\t" in no_task_tab.strip():
+        return True
+    cols = WIDE_COLUMN_SPLIT.split(line.strip())
+    if len(cols) >= 3:
+        return True
+    if len(cols) == 2:
+        left, right = cols
+        if LATIN_LETTER.search(right):
+            return False
+        return left.replace("\u0301", "") != right.replace("\u0301", "")
+    return False
 
 
 def _speech_spans(text: str) -> list[tuple[int, int]]:
-    """Character speech: from a dialogue dash at a line start or sentence end, followed by a capital,
-    to a narrator dash after punctuation, a paragraph break or a sentence-final line break."""
-    spans = []
+    """Character speech: dialogue dashes, speaker-name lines (ULP dialogues), and turns followed by a reply dash."""
+    spans: list[tuple[int, int]] = []
     for opening in SPEECH_OPEN.finditer(text):
         close = SPEECH_CLOSE.search(text, opening.end())
         spans.append((opening.end(), close.start() + 1 if close else len(text)))
+
+    lines: list[tuple[int, int, str]] = []
+    offset = 0
+    for line in text.split("\n"):
+        end = offset + len(line)
+        lines.append((offset, end, line))
+        offset = end + 1
+
+    in_speaker = False
+    for start, end, line in lines:
+        stripped = line.strip()
+        if not stripped:
+            in_speaker = False
+            continue
+        plain_line = line.replace("\u0301", "").replace("’", "'").replace("ʼ", "'")
+        if ANSWER_KEY_HEADER.match(plain_line) or HEADING_LINE.match(plain_line):
+            in_speaker = False
+            continue
+        if SPEAKER_LINE.match(plain_line):
+            in_speaker = True
+            spans.append((start, end))
+            continue
+        if in_speaker:
+            if line[0] in " \t":
+                spans.append((start, end))
+            else:
+                in_speaker = False
     return spans
 
 
-def _addresses_pupil(readers: Any, sentence: str) -> bool:
-    """Ти, ви, твій, ваш or a second-person or imperative verb."""
+def _is_task_imperative(readers: Any, sentence: str) -> bool:
+    """True only when the sentence contains an imperative of the closed list of textbook task verbs."""
     for token in TOKEN.findall(sentence):
         word = token.replace("\u0301", "").lower().replace("’", "'").replace("ʼ", "'")
         for row in readers.analyses(word):
             if not is_clean(row["tags"]):
                 continue
             parts = tag_parts(row["tags"])
-            if row["lemma"] in PUPIL_LEMMAS or (parts[0] == "verb" and ("2" in parts or "impr" in parts)):
+            if parts[0] == "verb" and "impr" in parts and row["lemma"] in TASK_VERB_LEMMAS:
                 return True
     return False
 
 
 def _block_end(lines: list[tuple[int, int, str]], index: int, total: int) -> int:
-    """End offset of the paragraph block starting at line `index` (to next blank line or chunk end)."""
+    """End offset of a rule or worked-answer block (stops at blank line, new task/heading/dialogue)."""
     for start, _end, line in lines[index + 1 :]:
         if not line.strip():
+            return start
+        plain_line = line.replace("\u0301", "").replace("’", "'").replace("ʼ", "'")
+        if (
+            _is_all_caps_line(plain_line)
+            or HEADING_LINE.match(plain_line)
+            or TASK_HEADER.match(plain_line)
+            or BLOCK_BREAK_LINE.match(plain_line)
+        ):
             return start
     return total
 
 
-def excluded_scopes(readers: Any, text: str) -> list[dict[str, Any]]:
-    """Every excluded Rule 2 scope inside one textbook chunk, with offsets into the unmodified text.
+def _segment_spans(text: str) -> list[tuple[int, int]]:
+    """Split text into sentence-scanning segments that never cross blank lines or dialogue-turn starts."""
+    breaks = [0]
+    for m in re.finditer(
+        r"\n[ \t]*\n|(?<=\n)(?=[ \t]*[—–―-][ \t]+)|(?<=\n)(?=[ \t]*[А-ЯІЇЄҐ][а-яіїєґ'’]+:[ \t]+)|(?<=:)[ \t]*\n",
+        text,
+    ):
+        breaks.append(m.start())
+        breaks.append(m.end())
+    breaks.append(len(text))
+    uniq = sorted(set(breaks))
+    return [(a, b) for a, b in itertools.pairwise(uniq) if a < b and text[a:b].strip()]
 
-    - `heading`: all-caps line, section/lesson/vocabulary header line, or the title line immediately
-      following a bare lesson/section header (e.g. `Lesson 4.` -> `Чия це іграшка?`).
-    - `rule_table`: line with a table/column separator (`|`, tab, wide multi-column gap), or a
-      `Правило` / `Запам'ятай` / `Зауважте` rule block up to the next blank line.
-    - `answer_key`: from an answer-key header (`Відповіді`, `Ключ`, `Answer key`) to chunk end, or a
-      worked-answer (`Зразок`) block up to the next blank line.
-    - `task`: a `Завдання` / `Вправа` or English-task instruction line (the instruction line only,
-      not sweeping clean prose below it).
-    - `pupil_prompt`: a sentence outside character speech that addresses the pupil (ти/ви/твій/ваш,
-      second-person or imperative verb) or asks a question (`?`).
-    """
+
+def excluded_scopes(readers: Any, text: str) -> list[dict[str, Any]]:
+    """Every excluded Rule 2 scope inside one textbook chunk, with offsets into the unmodified text."""
     scopes: list[dict[str, Any]] = []
     lines: list[tuple[int, int, str]] = []
     offset = 0
@@ -269,14 +431,13 @@ def excluded_scopes(readers: Any, text: str) -> list[dict[str, Any]]:
             expect_subtitle = False
             if stripped and not DIALOGUE_LINE.match(line):
                 scopes.append({"kind": "heading", "start": start, "end": end})
-        letters = [c for c in plain_line if c.isalpha()]
-        if len(letters) >= 2 and all(c.isupper() for c in letters):
+        if _is_all_caps_line(plain_line):
             scopes.append({"kind": "heading", "start": start, "end": end})
         if HEADING_LINE.match(plain_line):
             scopes.append({"kind": "heading", "start": start, "end": end})
             if BARE_SECTION_HEADER.match(plain_line):
                 expect_subtitle = True
-        if "|" in line or "\t" in line.strip() or WIDE_COLUMN_GAP.search(line):
+        if _is_rule_table_line(line):
             scopes.append({"kind": "rule_table", "start": start, "end": end})
         if RULE_HEADER.match(plain_line):
             scopes.append({"kind": "rule_table", "start": start, "end": _block_end(lines, index, len(text))})
@@ -288,14 +449,17 @@ def excluded_scopes(readers: Any, text: str) -> list[dict[str, Any]]:
             scopes.append({"kind": "task", "start": start, "end": end})
 
     speech = _speech_spans(text)
-    for match in SENTENCE_SPAN.finditer(text):
-        raw = match.group(0)
-        start = match.start() + len(raw) - len(raw.lstrip())
-        content_start = match.start() + len(raw) - len(raw.lstrip(" \t\r\n—–-"))
-        if any(a <= content_start < b for a, b in speech):
-            continue
-        if raw.rstrip('»"”) \t').endswith("?") or _addresses_pupil(readers, raw):
-            scopes.append({"kind": "pupil_prompt", "start": start, "end": match.end()})
+    for seg_start, seg_end in _segment_spans(text):
+        for match in SENTENCE_SPAN.finditer(text, seg_start, seg_end):
+            raw = match.group(0)
+            start = match.start() + len(raw) - len(raw.lstrip())
+            content_start = match.start() + len(raw) - len(raw.lstrip(" \t\r\n—–―-"))
+            if any(a <= content_start < b for a, b in speech):
+                continue
+            if SPEAKER_REPLY_AFTER.match(text, match.end()):
+                continue
+            if raw.rstrip('»"”) \t').endswith("?") or _is_task_imperative(readers, raw):
+                scopes.append({"kind": "pupil_prompt", "start": start, "end": match.end()})
     return scopes
 
 
@@ -427,7 +591,10 @@ def passage_row(readers: Any, row_id: int, table: str = "textbooks") -> dict[str
 def in_example_corpus(row: dict[str, Any]) -> bool:
     table = row.get("table", "textbooks")
     if table == "textbooks":
-        return row["grade"] in SCHOOL_GRADES or row["source_file"] in A1_LESSON_NOTES
+        sf = row.get("source_file") or ""
+        if sf.startswith(PRIVATE_SOURCE_PREFIXES):
+            return False
+        return row["grade"] in SCHOOL_GRADES or sf in LEARNER_BOOKS
     if table == "sum20_articles":
         return not (row.get("quarantine_reason") or "")
     if table == "sum20_mirror_articles":
@@ -474,10 +641,19 @@ SENTENCE_NOISE = re.compile(
     r"|  "  # double space (gap or column break)
     r"|/|_{2,}|\.{2,}|…"  # slash choices, blank gaps, ellipses
     r"|[()\[\]{}]"  # brackets / editorial insertions / parentheticals
-    r"|[•▪●◦►*·■□◆◇♦@#^~|\\<>+=№§®©™\x00-\x1f\x7f\ufffd]"  # scanning noise / icons / control chars
+    r"|[•▪●◦►*·■□◆◇♦@#^~|\\<>+=№§®©™\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffd]"  # scanning noise / icons / control chars
     r"|[а-яіїєґ][А-ЯІЇЄҐ]|[А-ЯІЇЄҐ]{2}[а-яіїєґ]"  # OCR mixed-case noise (УкрАЇНА, ПРостого)
     r"|[0-9][А-ЯІЇЄҐа-яіїєґ]|[А-ЯІЇЄҐа-яіїєґ][0-9]"  # digits glued to letters
 )
+TWO_SPEAKERS_LINE = re.compile(r"[.!?][ \t]+[—–―-][ \t]*[А-ЯІЇЄҐ]")
+NEWLINE_SPEAKER_TURN = re.compile(r"\n[ \t]*[—–―-][ \t]*")
+INLINE_SPEAKER_LABEL = re.compile(r"[А-ЯІЇЄҐ][а-яіїєґ'’]+:[ \t]+")
+
+
+def display_text(text: str) -> str:
+    """Render a verbatim stored sentence with printed line wraps collapsed to one space."""
+    joined = re.sub(r"([А-ЯІЇЄҐа-яіїєґ])-[ \t]*\r?\n[ \t]*([а-яіїєґ])", r"\1\2", text)
+    return re.sub(r"[ \t]*\r?\n[ \t]*", " ", joined).strip()
 
 
 def a1_readable(readers: Any, words: list[str]) -> bool:
@@ -495,6 +671,11 @@ def a1_readable(readers: Any, words: list[str]) -> bool:
     return True
 
 
+def _vesum_known(readers: Any, words: list[str]) -> bool:
+    """Every word has at least one VESUM analysis (catches cut-short words like `проєк`, `клієн`)."""
+    return all(bool(readers.analyses(word)) for word in words)
+
+
 def _standard_spelling(readers: Any, words: list[str], forms: set[str]) -> bool:
     """Every word has a modern standard VESUM reading (no archaic, dialectal or nonstandard tag)."""
     for word in words:
@@ -506,36 +687,74 @@ def _standard_spelling(readers: Any, words: list[str], forms: set[str]) -> bool:
     return True
 
 
-def at_sentence_boundaries(chunk: str, start: int, end: int) -> bool:
-    """The span is a whole sentence: a boundary before it and after it, never a wrapped fragment.
+def _left_column_tail(line: str) -> str:
+    """For a two-column Ukrainian + English line, return the Ukrainian left column; else the line."""
+    cols = WIDE_COLUMN_SPLIT.split(line.strip())
+    if len(cols) == 2 and LATIN_LETTER.search(cols[1]):
+        return cols[0].rstrip()
+    return line.rstrip()
 
-    Before: the chunk start, a sentence end (.!?), or a line break whose previous line ends a
-    sentence (.!?:) — a dialogue dash opening the line is allowed. A line break after any other
-    character continues the previous sentence («Ми знайшли Край / Казки, ми прилетіли!»).
-    After: the chunk end, a line break, or a capital, dash or quote opening the next sentence
-    («Привіт! чи Добрий день! тощо» is a mention inside a sentence, not a sentence).
-    """
+
+def at_sentence_boundaries(chunk: str, start: int, end: int) -> bool:
+    """The span is a whole sentence: a boundary before it and after it, never a wrapped fragment."""
     i = start - 1
     while i >= 0 and chunk[i] in " \t":
         i -= 1
-    if i >= 0 and chunk[i] in "—–-":
+    if i >= 0 and chunk[i] in "—–―-":
         line_start = chunk.rfind("\n", 0, i) + 1
         if chunk[line_start:i].strip():
             return False
         i = line_start - 1
     if i >= 0 and chunk[i] == "\n":
-        while i >= 0 and chunk[i].isspace():
-            i -= 1
-        if i >= 0 and chunk[i] not in ".!?:":
-            return False
-    elif i >= 0 and chunk[i] not in ".!?":
+        nl_count = 0
+        prev_nl = i
+        while prev_nl >= 0 and chunk[prev_nl] in "\n\r \t":
+            if chunk[prev_nl] == "\n":
+                nl_count += 1
+            prev_nl -= 1
+        # A blank line (`\n\n`) opens a new paragraph (e.g. prose after a heading without punctuation).
+        if nl_count < 2 and prev_nl >= 0:
+            prev_line_start = chunk.rfind("\n", 0, prev_nl) + 1
+            prev_tail = _left_column_tail(chunk[prev_line_start : prev_nl + 1])
+            if prev_tail and prev_tail[-1] not in ".!?:":
+                return False
+    elif i >= 0 and chunk[i] not in ".!?:":
         return False
-    after = chunk[end:].lstrip(" \t")
-    return not after or after[0] == "\n" or after[0] in '—–-«"' or after[0].isupper()
+    raw_after = chunk[end:]
+    if raw_after.startswith("     "):
+        after_gap = raw_after.lstrip(" \t")
+        if after_gap and LATIN_LETTER.search(after_gap.split("\n", 1)[0]):
+            return True
+    after = raw_after.lstrip(" \t")
+    return not after or after[0] == "\n" or after[0] in '—–―-«"' or after[0].isupper()
 
 
 def _words(text: str) -> list[str]:
     return [w.lower().replace("’", "'").replace("ʼ", "'") for w in WORD.findall(text.replace("\u0301", ""))]
+
+
+def _wrap_problem(readers: Any, text: str) -> str | None:
+    """Validate single-paragraph printed line wraps; reject blank lines, two speakers, or verse."""
+    if "\n" not in text:
+        return None
+    if text.count("\n") > 2 or re.search(r"\n[ \t]*\n", text):
+        return "sentence_incomplete"
+    if NEWLINE_SPEAKER_TURN.search(text):
+        return "sentence_incomplete"
+    raw_lines = text.split("\n")
+    for idx, line in enumerate(raw_lines):
+        if "  " in line.strip() or "\t" in line.strip():
+            return "sentence_mixed_or_gapped"
+        if idx > 0:
+            first_word = WORD.match(line.lstrip().replace("\u0301", ""))
+            if first_word and first_word.group(0)[0].isupper():
+                word = first_word.group(0)
+                lower = word.lower().replace("’", "'").replace("ʼ", "'")
+                proper = any("prop" in tag_parts(r["tags"]) for r in readers.analyses(word))
+                common = any(is_clean(r["tags"]) for r in readers.analyses(lower))
+                if common or not proper:
+                    return "sentence_incomplete"
+    return None
 
 
 def sentence_problem(
@@ -546,21 +765,30 @@ def sentence_problem(
     chunk: str | None = None,
     start: int | None = None,
     require_a1: bool = True,
+    require_vesum_all: bool = False,
     allow_non_dialogue_question: bool = False,
 ) -> str | None:
     """Why a sentence cannot be an example, or None. `chunk`/`start` locate its position."""
-    plain = text.replace("\u0301", "")
+    wrap_err = _wrap_problem(readers, text)
+    if wrap_err:
+        return wrap_err
+    normalized = display_text(text) if "\n" in text else text
+    plain = normalized.replace("\u0301", "")
     if SENTENCE_NOISE.search(plain):
         return "sentence_mixed_or_gapped"
-    if not SENTENCE.fullmatch(text):
+    if TWO_SPEAKERS_LINE.search(plain) or len(INLINE_SPEAKER_LABEL.findall(plain)) >= 2:
         return "sentence_incomplete"
-    words = _words(text)
+    if not SENTENCE.fullmatch(normalized):
+        return "sentence_incomplete"
+    words = _words(normalized)
     if len(words) < MIN_WORDS:
         return "sentence_too_short"
     if len(words) > MAX_WORDS:
         return "sentence_too_long"
     if not set(words) & forms:
         return "sentence_without_lexeme_form"
+    if require_vesum_all and not _vesum_known(readers, words):
+        return "sentence_unknown_vesum_word"
     if require_a1:
         if not a1_readable(readers, [w for w in words if w not in forms]):
             return "sentence_not_a1_readable"
@@ -569,10 +797,15 @@ def sentence_problem(
     if chunk is not None and start is not None:
         if not at_sentence_boundaries(chunk, start, start + len(text)):
             return "sentence_fragment"
-        if text.endswith("?") and not allow_non_dialogue_question:
+        if normalized.endswith("?") and not allow_non_dialogue_question:
             speech = _speech_spans(chunk)
             line = chunk[chunk.rfind("\n", 0, start) + 1 : start]
-            if not DIALOGUE_LINE.match(line) and not any(a <= start < b for a, b in speech):
+            in_speech = (
+                bool(DIALOGUE_LINE.match(line))
+                or any(a <= start < b for a, b in speech)
+                or bool(SPEAKER_REPLY_AFTER.match(chunk, start + len(text)))
+            )
+            if not in_speech:
                 return "pupil_prompt"
     return None
 
@@ -609,6 +842,14 @@ def _dictionary_check(
     if DICT_REGISTER_EXCLUDE.search(header_prefix) or DICT_REGISTER_EXCLUDE.search(sense_prefix):
         return "dictionary_archaic_or_dialect", None, None, False
 
+    # Reject a dictionary quotation cut in the middle (e.g. taking only the second sentence of a
+    # two-sentence quotation after a previous attribution such as `... (М. Коцюбинський); Ніколи досі...`).
+    prev_attrs = list(DICT_ATTRIBUTION.finditer(article, sense_start, start))
+    if prev_attrs:
+        between = article[prev_attrs[-1].end() : start].strip(" \t\n;.,–—-*")
+        if between:
+            return "sentence_fragment", None, None, False
+
     attr_match = DICT_ATTRIBUTION.match(article, end)
     if not attr_match:
         return "dictionary_author_missing", None, None, False
@@ -628,15 +869,19 @@ def _dictionary_check(
     if not author:
         return "dictionary_author_missing", None, None, False
 
-    plain = text.replace("\u0301", "")
+    wrap_err = _wrap_problem(readers, text)
+    if wrap_err:
+        return wrap_err, author, work, False
+    normalized = display_text(text) if "\n" in text else text
+    plain = normalized.replace("\u0301", "")
     if SENTENCE_NOISE.search(plain):
         return "sentence_mixed_or_gapped", author, work, False
-    if not DICT_SENTENCE.fullmatch(text) or text.rstrip()[-1] in ",;:-–—":
+    if not DICT_SENTENCE.fullmatch(normalized) or normalized.rstrip()[-1] in ",;:-–—":
         return "sentence_incomplete", author, work, False
-    if _has_verse_break(readers, text):
+    if _has_verse_break(readers, normalized):
         return "dictionary_verse_line_break", author, work, False
 
-    words = _words(text)
+    words = _words(normalized)
     if len(words) < MIN_WORDS:
         return "sentence_too_short", author, work, False
     if len(words) > MAX_WORDS:
@@ -655,10 +900,11 @@ def _dictionary_check(
 def candidates(readers: Any, forms: set[str], limit: int = 40) -> list[dict[str, Any]]:
     """Admissible textbook sentences for a lexeme, shortest first (input to the editorial pick)."""
     out: list[dict[str, Any]] = []
+    learner_list = tuple(sorted(LEARNER_BOOKS))
     rows = readers.sources.execute(
         "SELECT id FROM textbooks WHERE grade IN (" + ",".join("?" * len(SCHOOL_GRADES)) + ") "
-        "OR source_file IN (?,?,?) ORDER BY id",
-        (*SCHOOL_GRADES, *A1_LESSON_NOTES),
+        "OR source_file IN (" + ",".join("?" * len(learner_list)) + ") ORDER BY id",
+        (*SCHOOL_GRADES, *learner_list),
     ).fetchall()
     for (row_id,) in rows:
         row = passage_row(readers, row_id)
@@ -787,7 +1033,10 @@ def admit(
         hits = scope_hits(readers, row["text"], start, end)
         if hits:
             return pending("example_in_excluded_scope:" + ",".join(hits), hits)
-        problem = sentence_problem(readers, text, forms, chunk=row["text"], start=start)
+        is_learner_book = (row.get("source_file") or "") in LEARNER_BOOKS
+        problem = sentence_problem(
+            readers, text, forms, chunk=row["text"], start=start, require_vesum_all=is_learner_book
+        )
         if problem:
             return pending(problem)
     elif table in DICT_TABLES:

@@ -268,23 +268,11 @@ class SourceReaders:
     # ------------------------------------------------------------------ passages
 
     def read_passage(self, table: str, row_id: int) -> dict[str, Any] | None:
-        """Read one passage row from an allowlisted corpus table in `sources.db`."""
-        if table == "textbooks":
-            row = self.sources.execute(
-                "SELECT id, chunk_id, source_file, text FROM textbooks WHERE id=?",
-                (row_id,),
-            ).fetchone()
-            if row is None:
-                return None
-            return {"table": table, "id": row[0], "chunk_id": row[1], "source_file": row[2], "text": row[3]}
-        if table == "literary_texts":
-            row = self.sources.execute(
-                "SELECT id, chunk_id, source_file, text FROM literary_texts WHERE id=?",
-                (row_id,),
-            ).fetchone()
-            if row is None:
-                return None
-            return {"table": table, "id": row[0], "chunk_id": row[1], "source_file": row[2], "text": row[3]}
+        """Read one passage row from an allowlisted corpus or dictionary table in `sources.db`."""
+        from . import examples
+
+        if table in examples.SUPPORTED_TABLES:
+            return examples.passage_row(self, row_id, table)
         if table == "external_articles":
             row = self.sources.execute(
                 "SELECT id, chunk_id, source_file, text FROM external_articles WHERE id=?",

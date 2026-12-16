@@ -636,3 +636,287 @@ def test_preview_page_orders_finished_first_lesson_sense_first_and_waiting_reaso
     assert "<details class='wc-forms'>" in html
     assert "http://" not in html and "https://" not in html
     assert "<audio" not in html
+
+
+def test_decide_reads_dictionary_and_literary_tables_and_creates_multi_entry_cards(tmp_path: Path) -> None:
+    """Defect class: `decide` drops approved dictionary/literary quotations as `passage_missing` (Fault 1)
+    or drops picks for `several_dictionary_entries` words like `коли` as `unknown_word_entry` (Fault 2)."""
+    quote = "Чиста вода тече в річці"
+    article = f"ВОДА́, и́, ж. 1. Рідина. {quote} (О. Гончар)."
+    lit_sent = "Коли сонце сідає, стає тихо."
+    q_start = article.index(quote)
+    l_start = 0
+
+    class _TableCursor:
+        def __init__(self, row: tuple[Any, ...] | None) -> None:
+            self._row = row
+
+        def fetchone(self) -> tuple[Any, ...] | None:
+            return self._row
+
+    class _MultiTableReaders:
+        def __init__(self) -> None:
+            self.sources = self
+            self._rows = {
+                ("sum20_articles", 10): (10, "вода", article, ""),
+                ("literary_texts", 20): (
+                    20,
+                    "lit_20",
+                    "ukrlib-test",
+                    "М. Коцюбинський",
+                    "Твір",
+                    "prose",
+                    "modern",
+                    lit_sent,
+                ),
+            }
+
+        def execute(self, sql: str, params: tuple[Any, ...]) -> _TableCursor:
+            for tbl in ("sum20_articles", "literary_texts"):
+                if f"FROM {tbl} " in sql:
+                    return _TableCursor(self._rows.get((tbl, params[0])))
+            return _TableCursor(None)
+
+        def entry_forms(self, entry_id: int) -> list[dict[str, Any]]:
+            if entry_id == 170386:
+                return [{"form": "коли", "pos": "adv", "tags": "adv:pron:int:rel"}]
+            if entry_id == 170387:
+                return [{"form": "коли", "pos": "conj", "tags": "conj:subord"}]
+            return []
+
+    words_doc = {
+        "rows": [
+            {
+                "card_id": "wc_f3awgyz6stdk",
+                "word": "коли",
+                "pos": None,
+                "entry": None,
+                "kind": "word",
+                "lesson": 3,
+                "reason": "several_dictionary_entries",
+            }
+        ]
+    }
+    def_sha = sources.text_sha256("В який час.")
+    picks_doc = {
+        "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "pick-1"},
+        "rows": [
+            {
+                "entry": 170386,
+                "word": "коли",
+                "sense_id": "s1",
+                "definition_sha256": def_sha,
+                "examples": [{"text": quote, "at": f"sum20_articles:10 [{q_start}:{q_start + len(quote)}]"}],
+            },
+            {
+                "entry": 170387,
+                "word": "коли",
+                "sense_id": "s1",
+                "definition_sha256": def_sha,
+                "examples": [{"text": lit_sent, "at": f"literary_texts:20 [{l_start}:{len(lit_sent)}]"}],
+            },
+        ],
+    }
+    review_doc = {
+        "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-1"},
+        "rows": [
+            {
+                "entry": 170386,
+                "sense": "approve",
+                "examples": [{"at": f"sum20_articles:10 [{q_start}:{q_start + len(quote)}]", "verdict": "approve"}],
+            },
+            {
+                "entry": 170387,
+                "sense": "approve",
+                "examples": [{"at": f"literary_texts:20 [{l_start}:{len(lit_sent)}]", "verdict": "approve"}],
+            },
+        ],
+    }
+    picks_path = tmp_path / "picks.json"
+    review_path = tmp_path / "review.json"
+    out_path = tmp_path / "dec.json"
+    picks_path.write_text(json.dumps(picks_doc, ensure_ascii=False))
+    review_path.write_text(json.dumps(review_doc, ensure_ascii=False))
+
+    doc1, skipped1 = decisions.decide(picks_path, review_path, out_path, _MultiTableReaders(), words_doc)
+    assert skipped1 == []
+    assert len(doc1["cards"]) == 2
+    entries_out = {c["entry"]: (cid, c) for cid, c in doc1["cards"].items()}
+    assert set(entries_out) == {170386, 170387}
+    assert entries_out[170386][0] != entries_out[170387][0]
+    assert entries_out[170386][1]["pos"] == "adv"
+    assert entries_out[170387][1]["pos"] == "conj"
+    assert entries_out[170386][1]["examples"][0]["passage"]["table"] == "sum20_articles"
+    assert entries_out[170387][1]["examples"][0]["passage"]["table"] == "literary_texts"
+
+    # Re-running decide produces deterministic identical card IDs.
+    doc2, _ = decisions.decide(picks_path, review_path, out_path, _MultiTableReaders(), words_doc)
+    assert list(doc2["cards"]) == list(doc1["cards"])
+
+
+def test_page_hides_technical_internals_resolves_cross_ref_filters_gov_and_orders_within_lesson() -> None:
+    """Defect class: browse page leaks store names/row numbers/spans/task names/state codes/vesum_rare,
+    fails to resolve or gate cross-reference senses, prints `перен.` in Керування, omits top 3 waiting
+    reasons, or ignores within-lesson plan order / Ukrainian alphabet."""
+    committed = _committed_records()
+    base_card = copy.deepcopy(
+        next(r for r in committed if r["publication"]["status"] == "ready" and len(r["senses"]) >= 2)
+    )
+
+    # Card A: finished card with cross-reference lesson sense, government with `перен.`, wrapped example, vesum_rare
+    card_a = copy.deepcopy(base_card)
+    card_a["card_id"] = "wc_aaaaaaaaaaaa"
+    card_a["headword"] = "кафе"
+    card_a["senses"] = [
+        {
+            "sense_id": "s1",
+            "number": 1,
+            "definition": "Те саме, що кав'я́рня.",
+            "qualifier": "чого, перен.",
+            "government": [{"frame": "чого", "reading": None, "locator": "sum20_mirror_articles:40462 [1:5]"}],
+            "cross_reference": {
+                "status": "resolved",
+                "target": "кав'ярня",
+                "sense_number": 1,
+                "definition": "Невеликий заклад, де подають каву й чай.",
+                "source": "sum20_articles",
+                "source_label": "СУМ-20",
+                "id": 999,
+            },
+        },
+        {"sense_id": "s2", "number": 2, "definition": "Друге значення.", "qualifier": "", "government": []},
+    ]
+    card_a["views"]["a1"] = {
+        "sense_id": "s1",
+        "lesson": 1,
+        "decision": {
+            "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "pick-99"},
+            "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-99"},
+        },
+    }
+    card_a["withheld"] = [{"plain": "кафею", "reason": "vesum_rare"}]
+    card_a["examples"] = [
+        {
+            "state": "admitted",
+            "text": "Ми п'ємо каву\nу новому кафе.",
+            "sense_id": "s1",
+            "attribution": "ulp-2-00-lesson-notes",
+            "passage": {
+                "table": "textbooks",
+                "id": 51880,
+                "span": [10, 38],
+                "chunk_id": "ulp-2-00-lesson-notes_l0045_w001",
+                "source_file": "ulp-2-00-lesson-notes",
+            },
+            "review": {"id": "rev-task-secret", "reviewer_model": "gpt-6.2-sol"},
+        }
+    ]
+
+    # Card B: lesson sense has missing cross-reference -> evaluate_card must mark it waiting!
+    card_b = copy.deepcopy(base_card)
+    card_b["card_id"] = "wc_bbbbbbbbbbbb"
+    card_b["headword"] = "ґанок"
+    card_b["senses"] = [
+        {
+            "sense_id": "s1",
+            "number": 1,
+            "definition": "Те саме, що неіснуючеслово.",
+            "qualifier": "",
+            "government": [],
+            "cross_reference": {"status": "missing", "target": "неіснуючеслово"},
+        }
+    ]
+    card_b["views"]["a1"] = {"sense_id": "s1", "lesson": 1}
+    card_b["examples"] = [
+        {
+            "state": "admitted",
+            "text": "Діти сидять на ґанку.",
+            "sense_id": "s1",
+            "attribution": "Підручник",
+            "passage": {"table": "textbooks", "id": 1, "span": [0, 21], "source_file": "1-klas-ukrmova-2023"},
+            "review": {"id": "rev-2", "reviewer_model": "gpt-6.2-sol"},
+        }
+    ]
+    is_fin_b, reasons_b = build.evaluate_card(card_b, {"sense_approved": True, "admitted_examples": 1, "reasons": []})
+    assert is_fin_b is False
+    assert "sense_reference_missing" in reasons_b
+
+    # Card C: finished card in lesson 1 listed BEFORE card_a in plan_order -> must sort ahead of card_a!
+    card_c = copy.deepcopy(card_a)
+    card_c["card_id"] = "wc_cccccccccccc"
+    card_c["headword"] = "тато"
+
+    # Card D: waiting card in lesson 1 (`дерево`) vs `ґанок` -> Ukrainian alphabet puts `ґ` before `д`!
+    card_d = copy.deepcopy(card_b)
+    card_d["card_id"] = "wc_dddddddddddd"
+    card_d["headword"] = "дерево"
+
+    waiting_rows = [
+        {"card_id": card_b["card_id"], "word": "ґанок", "lesson": 1, "reasons": ["sense_reference_missing"]},
+        {
+            "card_id": card_d["card_id"],
+            "word": "дерево",
+            "lesson": 1,
+            "reasons": ["sense_not_chosen", "example_unavailable"],
+        },
+        {"card_id": "wc_eeeeeeeeeeee", "word": "єнот", "lesson": 1, "kind": "word", "reasons": ["sense_not_chosen"]},
+    ]
+    html = preview.render_browse_page(
+        [card_a, card_b, card_c, card_d],
+        waiting_rows,
+        {"pins": {"sources_generation": "sources-secret-gen"}},
+        lessons={
+            card_a["card_id"]: 1,
+            card_b["card_id"]: 1,
+            card_c["card_id"]: 1,
+            card_d["card_id"]: 1,
+            "wc_eeeeeeeeeeee": 1,
+        },
+        finished_ids={card_a["card_id"], card_c["card_id"]},
+        plan_order={1: {"тато": 0, "кафе": 1}},
+    )
+
+    # 1. Nothing technical in view; closed `Перевірка` line in plain Ukrainian.
+    assert "<summary>Перевірка</summary>" in html
+    assert "перевірив другий читач" in html
+    for forbidden in (
+        "sum20_mirror_articles",
+        "sum20_articles",
+        "slovnyk_me_entries",
+        "textbooks:51880",
+        "[10:38]",
+        "rev-task-secret",
+        "pick-99",
+        "vesum_rare",
+        "sense_reference_missing",
+        "sense_not_chosen",
+        "sources-secret-gen",
+        "ulp-2-00-lesson-notes",
+        "#40462",
+    ):
+        assert forbidden not in html, f"Technical string leaked into HTML: {forbidden}"
+    assert "рідковживаний" in html
+    assert "Ukrainian Lessons Podcast, сезон 2, урок 45" in html
+
+    # 2. Cross-reference resolved definition shown under it with source.
+    assert "Невеликий заклад, де подають каву й чай." in html
+    assert "Статтю для «неіснуючеслово» не знайдено." in html
+
+    # 3. Lesson meaning first and larger, other meanings in smaller print.
+    assert "wc-lesson-sense" in html and "wc-other-senses" in html
+
+    # 4. Wrapped two-line example shown whole with one space.
+    assert "Ми п&#x27;ємо каву у новому кафе." in html
+
+    # 5. Top summary shows finished/total, waiting, and top 3 waiting reasons in plain Ukrainian.
+    assert "Готових карток: 2 із 5 · очікують: 3." in html
+    assert "Найчастіші причини очікування:" in html
+
+    # 6. Plan order within lesson (`тато` before `кафе`), Ukrainian alphabet for others (`ґанок` before `дерево`).
+    assert html.index("id='wc_cccccccccccc'") < html.index("id='wc_aaaaaaaaaaaa'")
+    assert html.index("id='wc_bbbbbbbbbbbb'") < html.index("id='wc_dddddddddddd'")
+
+    # 7. Керування shows only governed frame (`чого`), never `перен.`.
+    gov_section = html.split("<h3>Керування</h3>", 1)[1].split("</ul>", 1)[0]
+    assert "1: чого" in gov_section
+    assert "перен" not in gov_section
