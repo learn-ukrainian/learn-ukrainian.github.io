@@ -882,3 +882,175 @@ def test_header_labels_exclude_variant_government_and_other_part_labels(
     for item in labels:
         start, end = [int(n) for n in item["locator"].split("[")[1].rstrip("]").split(":")]
         assert source["article_text"][start:end] == item["label"]
+
+
+def test_explicit_partition_reads_period_redirect_unnumbered_mirror_and_crossref_vts():
+    """Defect class: explicit_partition returns None on period/redirect/distinct-stress mirror headers or VTS cross-ref Romans."""
+    ni = _mirror(
+        69342,
+        "ні",
+        "ні НІ¹, част. 1. Заперечення. НІ². 1. присудк. сл. Немає. НІ³, спол. 1. Повторюється. Джерело: СУМ-20",
+    )
+    assert dic.explicit_partition(ni, "ні", "НІ¹") is not None
+    assert dic.explicit_partition(ni, "ні", "НІ³") is not None
+    assert dic.explicit_partition(ni, "ні", "НІ⁴") is None
+
+    u = _mirror(
+        143528,
+        "у",
+        "у У¹, невідм., с. Літера. У² (В), рідко УВ, УВІ́ див. в². У³, виг. Виражає почуття. Джерело: СУМ-20",
+    )
+    u2 = dic.explicit_partition(u, "у", "У²")
+    assert u2 is not None and u2["pos"] == "redirect" and u2["redirect_to"] == "в" and u2["redirect_homonym"] == "²"
+
+    vykh = _mirror(
+        18211,
+        "виходити",
+        "виходити ВИ́ХОДИТИ¹ див. вихо́джувати¹. ВИ́ХОДИТИ² див. вихо́джувати². "
+        "ВИХО́ДИТИ, джу, диш, недок. 1. Іти назовні. Джерело: СУМ-20",
+    )
+    v_part = dic.explicit_partition(vykh, "виходити", "ВИХО́ДИТИ")
+    assert v_part is not None and v_part["head"] == "вихо́дити"
+
+    kyianka = _mirror(41479, "киянка", "киянка КИЯ́НКА¹ див. кия́ни. КИЯ́НКА², и, ж. Молоток. Джерело: СУМ-20")
+    k1 = dic.explicit_partition(kyianka, "киянка", "¹")
+    assert k1 is not None and k1["pos"] == "redirect" and k1["redirect_to"] == "кияни"
+    assert dic.explicit_partition(kyianka, "киянка", "КИЯ́НКА¹") is not None
+    assert dic.explicit_partition(kyianka, "киянка", "КИЯНКА¹") is not None
+
+    zakh = _vts(
+        3949,
+        "західний I зах`ідний-а, -е. 1》 Стос. до заходу (див. захід III 3)). "
+        "II з`ахідний-а, -е. Прикм. до захід I; прот. східний. Джерело: ВТС",
+    )
+    z2 = dic.explicit_partition(zakh, "західний", "II")
+    assert z2 is not None and z2["head"] == "за́хідний"
+    assert dic.explicit_partition(zakh, "західний", "IX") is None
+
+
+def test_lowercase_insert_definition_parsed_while_truncated_senses_stay_blank():
+    """Defect class: lowercase parenthetical definition after «у знач. вставн. сл.» blank, or truncated senses given fake definitions."""
+    dyv = _vts(
+        2075,
+        "дивитися диви́тися дивлюся, дивишся; недок. 1》 Спрямовувати погляд. "
+        "2》 1 ос. теп. ч. дивлюсь, дивимось, у знач. вставн. сл. помічаю, помічаємо; бачу, бачите. Джерело: ВТС",
+    )
+    dyv_senses = dic.senses(dyv, _fit(dyv, "дивитися", "verb")[0])["senses"]
+    assert dyv_senses[1]["qualifier"] == "1 ос. теп. ч. дивлюсь, дивимось, у знач. вставн. сл."
+    assert dyv_senses[1]["definition"] == "помічаю, помічаємо; бачу, бачите."
+
+    # Genuinely truncated store senses without a definition must stay blank so the compiler holds them.
+    dumaty = _vts(
+        2652,
+        "думати ду́мати -аю, -аєш, недок. 1》 Розмірковувати. 2》 зі спол. що. || на кого, розм. Вважати винним. Джерело: ВТС",
+    )
+    assert dic.senses(dumaty, _fit(dumaty, "думати", "verb")[0])["senses"][1]["definition"] == ""
+
+    laska = _mirror(
+        48615,
+        "ласка",
+        "ласка ЛА́СКА¹, и, ж. 1. Доброзичливе ставлення. 2. у знач. присл. ла́скою. 3. Милування. Джерело: СУМ-20",
+    )
+    assert dic.senses(laska, dic.partitions(laska, "ласка")[0])["senses"][1]["definition"] == ""
+
+
+def test_plural_header_singular_stress_noninfl_and_feminine_substantivized_senses():
+    """Defect class: stressed «одн.» in plural header missed, unstressed accepted, or «невідм.» / feminine «у знач. ім.» missed."""
+    ukr_mir = _mirror(
+        145068,
+        "українці",
+        "українці УКРАЇ́НЦІ, ів, мн. (одн. украї́нець, нця, ч.; украї́нка, и, ж.). Народ України. Джерело: СУМ-20",
+    )
+    (hs, he), _ = dic.split_senses(ukr_mir, dic.partitions(ukr_mir, "українці")[0]["span"])
+    assert dic.plural_header_prints_singular(ukr_mir, (hs, he), "українець", ["украї́нець"])
+    assert dic.plural_header_prints_singular(ukr_mir, (hs, he), "українка", ["украї́нка"])
+    assert not dic.plural_header_prints_singular(ukr_mir, (hs, he), "українець", ["україне́ць"])
+
+    ukr_vts = _vts(
+        11965,
+        "українці -ів, мн. (одн. українець, -нця, ч.; українка, -и, ж.). Народ України. Джерело: ВТС",
+    )
+    (vhs, vhe), _ = dic.split_senses(ukr_vts, dic.partitions(ukr_vts, "українці")[0]["span"])
+    assert not dic.plural_header_prints_singular(ukr_vts, (vhs, vhe), "українець", ["украї́нець"])
+
+    minus = _mirror(
+        56984,
+        "мінус",
+        "мінус МІ́НУС, ч. 1. род. а. Математичний знак. 2. невідм. Уживається між двома числами. Джерело: СУМ-20",
+    )
+    n_senses = dic.noninfl_senses(minus, dic.partitions(minus, "мінус")[0])
+    assert [s["definition"] for s in n_senses] == ["Уживається між двома числами."]
+
+    kokh = _mirror(
+        45212,
+        "коханий",
+        "коханий КОХА́НИЙ, а, е. 1. Любий. 2. у знач. ім. коха́ний, ного, ч.; коха́на, ної, ж. Той (та), кого кохають. Джерело: СУМ-20",
+    )
+    f_senses = dic.substantivized_noun_senses(
+        kokh, dic.partitions(kokh, "коханий")[0], feminine_lemma="кохана", head_readings=["коха́на"]
+    )
+    assert [s["definition"] for s in f_senses] == ["Той (та), кого кохають."]
+
+
+def test_stress_context_handles_capitalized_ulif_inanimate_acc_and_pronoun_refs():
+    """Defect class: capitalized ULIF forms, inanimate accusative on animate ULIF, or standalone pronoun refs left unresolved."""
+    # 1. Capitalized ULIF holiday paradigm («Великдень») transfers stress cleanly to lowercase VESUM forms.
+    vel_readers = _MockReaders(
+        ulif_rows={
+            32643: [{"id": 1, "form": "Великодня", "stressed": "Вели́кодня", "tags": ["v_rod", "s"], "variant": 1}]
+        }
+    )
+    vel_ctx = paradigm.StressContext(vel_readers, "великдень", {"state": "bound", "ulif_entry_id": 32643})
+    vel_res = vel_ctx.helper("великодня", "noun:inanim:m:v_rod")
+    assert vel_res["state"] == "marked" and vel_res["readings"][0]["reading"] == "вели́кодня"
+
+    # 2. Inanimate noun accusative reads bound ULIF nominative when ULIF tags the noun animate («круасан»).
+    krua_readers = _MockReaders(
+        ulif_rows={
+            105158: [
+                {"id": 10, "form": "круасани", "stressed": "круаса́ни", "tags": ["v_naz", "p"], "variant": 1},
+                {"id": 11, "form": "круасанів", "stressed": "круаса́нів", "tags": ["v_zna", "p"], "variant": 1},
+            ]
+        }
+    )
+    krua_ctx = paradigm.StressContext(krua_readers, "круасан", {"state": "bound", "ulif_entry_id": 105158})
+    krua_res = krua_ctx.helper("круасани", "noun:inanim:p:v_zna")
+    assert krua_res["state"] == "marked" and krua_res["readings"][0]["reading"] == "круаса́ни"
+
+    # 3. Standalone pronoun form citing its lemma («чому» → «від що») resolves stress; non-citing articles do not.
+    chomu_mir = _mirror(
+        157376,
+        "чому",
+        "чому ЧОМУ́. 1. займ., дав. відм. від що 1. 2. у знач. присл. Питання про причину. Джерело: СУМ-20",
+    )
+
+    class _ByLemmaReaders(_MockReaders):
+        def __init__(self, mirror_by_lemma: dict[str, list[dict[str, Any]]], **kwargs: Any) -> None:
+            super().__init__(**kwargs)
+            self._m = mirror_by_lemma
+
+        def sum20_mirror(self, lemma: str) -> list[dict[str, Any]]:
+            return self._m.get(lemma, [])
+
+    shcho_ctx = paradigm.StressContext(
+        _ByLemmaReaders({"чому": [chomu_mir]}), "що", {"state": "unresolved:pos_label_conflict", "candidates": []}
+    )
+    chomu_res = shcho_ctx.helper("чому", "noun:inanim:n:v_dav:pron:int:rel")
+    assert chomu_res["state"] == "marked" and chomu_res["readings"][0]["reading"] == "чому́"
+
+    # 4. Unparsed pronoun («ніхто») consults its own СУМ-20 header even when bare lookup is ambiguous_homograph.
+    nikhto_mir = _mirror(
+        69574,
+        "ніхто",
+        "ніхто НІХТО́, ніко́го, ніко́му (з прийм. ні з ким), займ. запереч. 1. Ні одна людина. Джерело: СУМ-20",
+    )
+    nikhto_ctx = paradigm.StressContext(
+        _ByLemmaReaders(
+            {"ніхто": [nikhto_mir]},
+            stress_result={"state": "unresolved", "reason": "ambiguous_homograph", "readings": []},
+        ),
+        "ніхто",
+        {"state": "unresolved:ulif_entry_unparsed", "candidates": []},
+    )
+    nikomu_res = nikhto_ctx.helper("нікому", "noun:anim:m:v_dav:pron:neg")
+    assert nikomu_res["state"] == "marked" and nikomu_res["readings"][0]["reading"] == "ніко́му"

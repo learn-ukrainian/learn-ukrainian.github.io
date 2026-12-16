@@ -13,7 +13,6 @@ import re
 from typing import Any
 
 from scripts.atlas.word_card_meanings import (
-    MIRROR_HEADER,
     SUPERSCRIPTS,
     mirror_partitions,
     vts_partitions,
@@ -178,6 +177,7 @@ EMPTY_MIRROR_STUB = re.compile(
     r"^\s*\S+\s+(" + MIRROR_HEAD_CAPS + r")(?:\s*,\s*а\s*,\s*е)?\.\s*$",
 )
 LOWERCASE_DEF_OPEN = re.compile(r"(?<![\w'’-])(?:те\s+саме,\s*що|те\s+ж,\s*що|див\.|а\))\s+")
+INSERT_DEF_OPEN = re.compile(r"(?<![\w-])у\s+знач\.\s+вставн\.\s*сл\.\s+(?=[а-яіїєґ])")
 STRESSED_TOKEN = re.compile(r"(?<![\w'’`-])([А-Яа-яЄєІіЇїҐґ'’ʼ`́-]+)")
 
 
@@ -216,6 +216,7 @@ def _grammar_pos(text: str) -> str | None:
         (r"\bчаст\.", "part"),
         (r"\bвиг\.", "intj"),
         (r"\bім\.", "noun"),
+        (r"\b(?:присудк\.\s*сл\.|пред\.)", "predic"),
         (r"(?:^|[ ,;])-?[ая]\s*,\s*-?[еє](?=[.,;\s]|$)", "adj"),
         (r"(?:^|[ ,;])(?:ч|ж|с|мн)\.(?=[,;\s]|$)", "noun"),
     ):
@@ -248,7 +249,12 @@ def _pos_fits(teaching: str | None, printed: set[str | None]) -> bool:
     labels = printed - {None}
     if "redirect" in labels:
         return False
-    return not labels or teaching in labels or (teaching == "pron" and "adj" in labels)
+    return (
+        not labels
+        or teaching in labels
+        or (teaching == "pron" and "adj" in labels)
+        or (teaching in ("adv", "noninfl") and "predic" in labels)
+    )
 
 
 def is_empty_stub(source: dict[str, Any]) -> bool:
@@ -777,52 +783,73 @@ ROMAN_ORDER = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X")
 def explicit_partition(source: dict[str, Any], spelling: str, label: str) -> dict[str, Any] | None:
     """The homonym partition a recorded decision names, read from the store or None.
 
-    A decision names the printed homonym label: a numbered СУМ-20 mirror head («КОСА́¹») or a
-    ВТС Roman number («I»). The label must occur exactly once, every header of the page must
-    run in order (¹, ², … or I, II, …), and the partition ends at the next header of the
-    same spelling. Unnumbered heads after the numbered ones («КО́СА, невідм.») close the
-    span and are never read as part of it. Nothing is guessed: any other shape is None.
+    A decision names the printed homonym label: a numbered or distinct-stress СУМ-20 mirror
+    head («КОСА́¹», «НІ¹», «У²», «ВИХО́ДИТИ», or a unique bare superscript «¹») or a ВТС Roman
+    number («I», «II»). The label must occur exactly once, every header of the page must run
+    in valid order, and the partition ends at the next header of the same spelling. Redirect
+    partitions carry `pos='redirect'` and `redirect_to`. Nothing is guessed: any other shape
+    is None.
     """
     text = source["article_text"]
     footer = FOOTER.search(text)
     end = footer.start() if footer else len(text)
+    extra: dict[str, Any] = {}
     if source["table"] == "sum20_mirror_articles":
-        heads = [m for m in MIRROR_HEADER.finditer(text, 0, end) if _head_key(m[1]) == spelling]
-        numbered = [m for m in heads if m[2]]
-        if [m[2] for m in numbered] != list(SUPERSCRIPTS[: len(numbered)]):
+        lookup = re.match(rf"\s*{re.escape(source['headword'])}\s+", text, re.IGNORECASE)
+        start = lookup.end() if lookup else 0
+        heads = _mirror_header_matches(text, start, end, spelling)
+        if not heads or not _mirror_headers_valid(heads):
             return None
-        hits = [m for m in numbered if m[1] + m[2] == label]
+        hits = [m for m in heads if m.group(1) + m.group(2) == label]
+        if not hits and label in SUPERSCRIPTS:
+            hits = [m for m in heads if m.group(2) == label]
+        if not hits and ACUTE not in label and label[-1:] in SUPERSCRIPTS:
+            hits = [m for m in heads if plain(m.group(1)) + m.group(2) == label]
         if len(hits) != 1:
             return None
         hit = hits[0]
         later = [m.start() for m in heads if m.start() > hit.start()]
-        span = [hit.start(), later[0] if later else end]
-        head = plain(hit[1].lower()) if ACUTE not in hit[1] else hit[1].lower()
+        span = _trim_span(text, hit.start(), later[0] if later else end)
+        head = plain(hit.group(1).lower()) if ACUTE not in hit.group(1) else hit.group(1).lower()
+        redir_m = MIRROR_PART_REDIRECT.match(text[span[0] : span[1]])
+        if redir_m:
+            extra = {
+                "pos": "redirect",
+                "redirect_to": _head_key(redir_m.group(1)),
+                "redirect_homonym": redir_m.group(2) or redir_m.group(3) or redir_m.group(4),
+            }
     elif source["table"] == "slovnyk_me_entries":
-        markers = list(ROMAN.finditer(text, 0, end))
-        if [m[1] for m in markers] != list(ROMAN_ORDER[: len(markers)]):
+        lookup = re.match(rf"\s*{re.escape(spelling)}\s+", text[:end], re.IGNORECASE)
+        after_lookup = lookup.end() if lookup else 0
+        default_head = ""
+        roman_start = after_lookup
+        pre_head = re.match(r"([А-Яа-яІіЇїЄєҐґ'’`́-]+)\s+(?=I\s)", text[after_lookup:end])
+        if pre_head and _head_key(pre_head.group(1)) == spelling:
+            default_head = _vts_head(pre_head.group(1))
+            roman_start = after_lookup + pre_head.end()
+        markers = _vts_roman_markers(text, roman_start, end)
+        if not markers or [m.group(1) for m in markers] != list(ROMAN_ORDER[: len(markers)]):
             return None
-        hits = [m for m in markers if m[1] == label]
+        hits = [m for m in markers if m.group(1) == label]
         if len(hits) != 1:
             return None
         hit = hits[0]
         later = [m.start() for m in markers if m.start() > hit.start()]
-        span = [hit.start(), later[0] if later else end]
-        printed = re.match(r"[IVX]+\s+(" + HEAD_WORD + r")", text[hit.start() : span[1]])
-        head = ""
-        if printed and _head_key(printed[1].split("-")[0]) == spelling:
-            head = _vts_head(printed[1].split("-")[0])
+        span = _trim_span(text, hit.start(), later[0] if later else end)
+        segment = text[span[0] : span[1]]
+        redir_m = VTS_HEADER_REDIRECT.match(segment)
+        if redir_m:
+            head = default_head
+            extra = {
+                "pos": "redirect",
+                "redirect_to": _head_key(redir_m.group(1)),
+                "redirect_homonym": redir_m.group(2) or redir_m.group(3),
+            }
         else:
-            # An implicit head («ка́ва I -и, ж. … II -и, ж.»): the stressed spelling printed
-            # once before the first number heads every partition.
-            lead = re.match(r"\s*\S+\s+(" + HEAD_WORD + r")\s+I\s", text)
-            if lead and _head_key(lead[1]) == spelling:
-                head = _vts_head(lead[1])
+            head, _ = _vts_extract_head(segment, spelling, default_head)
     else:
         return None
-    while span[1] > span[0] and text[span[1] - 1].isspace():
-        span[1] -= 1
-    return {"partition": label, "pos": None, "aspect": None, "head": head, "span": span}
+    return {"partition": label, "pos": None, "aspect": None, "head": head, "span": span, **extra}
 
 
 def _vts_head(raw: str) -> str:
@@ -927,6 +954,9 @@ def _definition_start(text: str, start: int, end: int) -> int:
     lower = LOWERCASE_DEF_OPEN.search(text, start, end)
     if lower:
         return lower.start()
+    insert = INSERT_DEF_OPEN.search(text, start, end)
+    if insert:
+        return insert.end()
     return end
 
 
@@ -1365,12 +1395,30 @@ def redirect_homonym(source: dict[str, Any]) -> str | None:
 
 
 PLURAL_HEADWORD_LABEL = re.compile(r"(?:^|[ ,;])мн\.(?=[,;\s]|$)")
+SINGULAR_IN_PLURAL_HEADER = re.compile(r"(?<![\w-])одн\.\s+")
+NONINFL_QUALIFIER = re.compile(r"(?<![\w-])невідм\.")
 PART_REDIRECT_TARGET = re.compile(r"(?:див\.|те\s+саме,\s*що)\s+(" + HEAD_WORD + r")", re.IGNORECASE)
 
 
 def is_plural_headword_header(header_text: str) -> bool:
     """True when the article header (outside parentheses) declares a plural headword («мн.»)."""
     return bool(PLURAL_HEADWORD_LABEL.search(plain(_strip_parens(header_text)).casefold()))
+
+
+def plural_header_prints_singular(
+    source: dict[str, Any], header_span: tuple[int, int], lemma: str, head_readings: list[str]
+) -> bool:
+    """True when a plural-headword header itself prints `lemma` in «одн. ...» with an agreeing stress mark."""
+    text = source["article_text"]
+    h_start, h_end = header_span
+    odn = SINGULAR_IN_PLURAL_HEADER.search(text, h_start, h_end)
+    if not odn:
+        return False
+    tokens = _header_tokens_from_span(source, odn.end(), h_end)
+    readings = [reading for key, reading, _ in tokens if key == lemma]
+    if not readings:
+        return False
+    return not head_readings or any(r in head_readings for r in readings)
 
 
 def part_redirect_readings(source: dict[str, Any], part: dict[str, Any]) -> list[str]:
@@ -1383,15 +1431,47 @@ def part_redirect_readings(source: dict[str, Any], part: dict[str, Any]) -> list
     return split_stress_readings(norm) if norm else []
 
 
-def substantivized_noun_senses(source: dict[str, Any], part: dict[str, Any]) -> list[dict[str, Any]]:
-    """Senses/subsenses inside an adjective partition explicitly marked «у знач. ім.» with a definition."""
+def substantivized_noun_senses(
+    source: dict[str, Any],
+    part: dict[str, Any],
+    *,
+    feminine_lemma: str | None = None,
+    head_readings: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Senses/subsenses inside an adjective partition explicitly marked «у знач. ім.» with a definition.
+
+    When `feminine_lemma` is set (e.g. «наречена» inside «наречений»), only senses whose qualifier
+    explicitly names that feminine form with «ж.» (and agreeing stress if marked) are returned.
+    """
     if "adj" not in partition_pos(source, part):
         return []
     extracted = senses(source, part)["senses"]
     out: list[dict[str, Any]] = []
     for item in extracted:
-        qual = plain(item.get("qualifier") or "").casefold()
+        raw_qual = item.get("qualifier") or ""
+        qual = plain(raw_qual).casefold()
         match = IN_MEANING_POS.search(qual)
-        if match and match.group(1) == "ім" and item.get("definition"):
-            out.append(item)
+        if not (match and match.group(1) == "ім" and item.get("definition")):
+            continue
+        if feminine_lemma is not None:
+            if not re.search(rf"(?<![\w-]){re.escape(feminine_lemma)}(?![\w-])", qual):
+                continue
+            if not re.search(r"(?:^|[ ,;])ж\.(?=[,;\s]|$)", qual):
+                continue
+            if head_readings:
+                q_start, q_end = [int(n) for n in item["qualifier_locator"].split("[")[1].rstrip("]").split(":")]
+                q_readings = [r for k, r, _ in _header_tokens_from_span(source, q_start, q_end) if k == feminine_lemma]
+                if q_readings and not any(r in head_readings for r in q_readings):
+                    continue
+        out.append(item)
     return out
+
+
+def noninfl_senses(source: dict[str, Any], part: dict[str, Any]) -> list[dict[str, Any]]:
+    """Senses/subsenses explicitly marked «невідм.» with a definition (e.g. «мінус» / «плюс» s2)."""
+    extracted = senses(source, part)["senses"]
+    return [
+        item
+        for item in extracted
+        if item.get("definition") and NONINFL_QUALIFIER.search(plain(item.get("qualifier") or "").casefold())
+    ]

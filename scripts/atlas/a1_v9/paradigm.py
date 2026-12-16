@@ -9,10 +9,11 @@ only when every polysyllabic component is marked.
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from . import dictionary as dic
-from .sources import ACUTE, Refusal, require, single_mark_readings
+from .sources import ACUTE, Refusal, plain, require, single_mark_readings
 
 VOWELS = frozenset("аеєиіїоуюяАЕЄИІЇОУЮЯ")
 NONSTD = frozenset({"arch", "subst", "short", "long", "alt", "rare", "bad", "slang", "vulg", "coll", "obsc"})
@@ -163,13 +164,21 @@ class StressContext:
             # Plural-only numerals («два» → «двома») print identical oblique forms per gender in ULIF.
             parts |= {"m", "f", "n"}
         # A ULIF row fits when every slot tag it prints is in the VESUM analysis.
-        matched = [
-            row
-            for row in rows
-            if row["form"] == form.lower()
-            and (ACUTE in (row["stressed"] or "") or not stressed_only)
-            and all(tag in parts for tag in row["tags"] if tag in SLOT_TAGS)
-        ]
+        target = form.lower()
+
+        def _match(allowed: set[str]) -> list[dict[str, Any]]:
+            return [
+                row
+                for row in rows
+                if row["form"].lower() == target
+                and (ACUTE in (row["stressed"] or "") or not stressed_only)
+                and all(tag in allowed for tag in row["tags"] if tag in SLOT_TAGS)
+            ]
+
+        matched = _match(parts)
+        if not matched and "noun" in parts and "inanim" in parts and "v_zna" in parts:
+            # Inanimate accusative is syncretic with nominative; recovers nouns ULIF tags animate («круасан»).
+            matched = _match((parts - {"v_zna"}) | {"v_naz"})
         matched.sort(key=lambda row: (row.get("variant") or 1, row["id"]))
         return matched
 
@@ -195,7 +204,7 @@ class StressContext:
             entry_set: set[str] = set()
             for row in matched:
                 ev = f"ulif_forms:{row['id']}"
-                for reading in dic.split_stress_readings(row["stressed"]):
+                for reading in dic.split_stress_readings((row["stressed"] or "").lower()):
                     entry_set.add(reading)
                     if reading not in evidence_by_reading:
                         evidence_by_reading[reading] = []
@@ -252,6 +261,41 @@ class StressContext:
             self._dict_cache[key] = tiers
         return self._dict_cache[key]
 
+    def _pronoun_form_tiers(self, form_key: str, target_lemma: str) -> list[tuple[str, dict[str, dict[str, Any]]]]:
+        """Standalone dictionary entries for a pronoun form explicitly citing `target_lemma` («чому» → «від що»/«див. що»)."""
+        ref_re = re.compile(rf"(?<![\w-])(?:від|див\.)\s+{re.escape(target_lemma)}(?![\w-])", re.IGNORECASE)
+        tiers: list[tuple[str, dict[str, dict[str, Any]]]] = []
+        for tier_name, method in (("sum20", "sum20_official"), ("sum20_mirror", "sum20_mirror"), ("vts", "vts")):
+            reader = getattr(self.readers, method, None)
+            if reader is None:
+                continue
+            merged: dict[str, dict[str, Any]] = {}
+            for source in reader(form_key):
+                parts = dic.partitions(source, form_key)
+                cites_lemma = any(
+                    "pron" in dic.partition_pos(source, p)
+                    and ref_re.search(plain(source["article_text"][p["span"][0] : p["span"][1]]).casefold())
+                    for p in parts
+                )
+                if not cites_lemma:
+                    continue
+                payload = dic.header_stress_forms(source, form_key, "pron", None).get(form_key)
+                if not payload or not payload["readings"]:
+                    continue
+                if form_key not in merged:
+                    merged[form_key] = {"readings": list(payload["readings"]), "conflict": bool(payload["conflict"])}
+                    continue
+                existing_set = {r["reading"] for r in merged[form_key]["readings"]}
+                new_set = {r["reading"] for r in payload["readings"]}
+                if existing_set != new_set or payload["conflict"]:
+                    merged[form_key]["conflict"] = True
+                for item in payload["readings"]:
+                    if all(r["reading"] != item["reading"] for r in merged[form_key]["readings"]):
+                        merged[form_key]["readings"].append(item)
+            if merged:
+                tiers.append((tier_name, merged))
+        return tiers
+
     def _dict_stress(self, form: str, target_lemma: str, tags: str | None) -> dict[str, Any] | None:
         """Header stress fallback in strict order: СУМ-20 (official, mirror), then ВТС.
 
@@ -267,6 +311,11 @@ class StressContext:
             entry = forms_map.get(form_key)
             if entry and entry["readings"]:
                 hits.append((tier_name, entry["readings"], entry["conflict"]))
+        if not hits and teaching == "pron" and form_key != target_lemma.lower():
+            for tier_name, forms_map in self._pronoun_form_tiers(form_key, target_lemma.lower()):
+                entry = forms_map.get(form_key)
+                if entry and entry["readings"]:
+                    hits.append((tier_name, entry["readings"], entry["conflict"]))
         if not hits:
             return None
         reading_sets = {frozenset(item["reading"] for item in items) for _, items, _ in hits}
@@ -338,6 +387,10 @@ class StressContext:
                 return bound_res
         reason = result["reason"]
         if reason == "ambiguous_homograph":
+            if self.binding.get("state") != "bound":
+                fallback = self._dict_stress(form, target_lemma, tags)
+                if fallback is not None:
+                    return fallback
             return {"state": "unresolved:ambiguous_homograph", "readings": []}
         fallback = self._dict_stress(form, target_lemma, tags)
         if fallback is not None:
@@ -445,8 +498,8 @@ def notices(cell: dict[str, Any]) -> list[str]:
 def order_by_ulif(items: list[dict[str, Any]], ulif_forms: list[dict[str, Any]]) -> list[dict[str, Any]]:
     rank: dict[str, int] = {}
     for form in ulif_forms:
-        rank.setdefault(form["form"], form["variant"] or 1)
-    return sorted(items, key=lambda item: (rank.get(item["plain"], 9), item["vesum_form_id"] or 0))
+        rank.setdefault(form["form"].lower(), form["variant"] or 1)
+    return sorted(items, key=lambda item: (rank.get(item["plain"].lower(), 9), item["vesum_form_id"] or 0))
 
 
 # ====================================================================== verbs

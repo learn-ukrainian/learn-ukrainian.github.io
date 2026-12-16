@@ -59,6 +59,10 @@ Meanings derive **exclusively** from Ukrainian authorities in strict precedence:
 3. `slovnyk_me_entries` **strictly filtered to `dictionary_slug = 'vts' AND use_role = 'reference' AND sovietization_risk = 0`** (201,891 clean rows; excludes candidate-discovery rows, non-ВТС slugs, and **228** `vts` rows with `sovietization_risk > 0`).
 - **Required v3 compiler change (Opus Note 1):** Current `scripts/atlas/word_card_meanings.py:335,375` filters **only** `+dictionary_slug='vts'`. The v3 compiler must add `use_role='reference' AND sovietization_risk=0`, and the certifier (§7.8) must assert both predicates on every admitted ВТС row.
 - `sum11` is strictly `soviet_colonization_context` (never normative, P5/P9). `esum_etymology_meta` supplies optional non-blocking etymology.
+- **Header usage labels (`dictionary_header.labels`):** A usage label counts for the card only when it stands in the grammar part of the headword itself — never inside parentheses (`ВУ́ЛИЦЯ (заст. У́ЛИЦЯ)`), never before a variant/form (including after `і` or with `рідко` between), never before a government pattern (`док., без прям. дод., розм., що.`), and never in another homonym's or sense's part.
+- **Identical same-POS ULIF homonyms:** When every ULIF entry of the spelling with the same POS (and aspect for verbs) prints the same stressed headword and identical stressed forms, they bind together with `decided_by: identical_ulif_homonyms:<ids>`; if headword stress or forms differ, the card waits (`held:ulif_homonyms_unseparated`).
+- **Plural-headword article redirects:** When a singular noun redirects to a plural-headword article (`мн. (одн. украї́нець, ...)`), the card may show the plural article's meaning with source note `стаття про множину` only when that header itself prints the singular with an agreeing stress mark; otherwise it waits (`held:redirect_plural_headword_definition`).
+- **VESUM `noninfl` entries:** Compiled under the `invariable` profile (`присудкове слово` for `noninfl:predic`, `незмінюване слово` otherwise).
 
 ---
 
