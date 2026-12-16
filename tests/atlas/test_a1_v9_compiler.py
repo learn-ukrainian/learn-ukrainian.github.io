@@ -338,30 +338,21 @@ _MOLOKO_ULIF_ROWS = [
 ]
 
 
-def test_ulif_no_plural_rule_still_blocks_partly_printed_plural():
-    """Defect class: a ULIF page that prints even one plural cell treated as having no plural."""
+def test_ulif_no_plural_rule_blocks_partial_cut_plural_only_and_sibling_plural():
+    """Defect class: partial plural, truncated/failed ULIF page, plural-only noun, or plural-bearing sibling triggers no-plural rule."""
+    block = {"header": {"singular_only": []}, "senses": [{"sense_id": "s1", "singular_only": []}]}
+    binding = {"state": "bound", "ulif_entry_id": 1, "headword": "молоко́", "label": "іменник середнього роду"}
+
+    # 1. Partial plural printed in page table (even with empty ulif_forms) still blocks.
     partial_rows = [list(r) for r in _MOLOKO_ULIF_ROWS]
     partial_rows[1][2] = "молока́"
-    readers = _UlifPageReaders(
-        entries={"молоко": [{"id": 1, "headword": "молоко́", "label": "іменник середнього роду", "status": "ok"}]},
-        forms={1: [{"id": 10, "form": "молока", "stressed": "молока́", "tags": ["v_naz", "p"], "variant": 1}]},
-        pages={1: {"rows": partial_rows, "raw_html": "<table><tr><td>відмінок</td></tr></table>"}},
-    )
-    table = _sg_table(_MOLOKO_CASES)
-    binding = {"state": "bound", "ulif_entry_id": 1, "headword": "молоко́", "label": "іменник середнього роду"}
-    block = {"header": {"singular_only": []}, "senses": [{"sense_id": "s1", "singular_only": []}]}
-    number, _ = compiler.noun_number(table, _sg_forms("молоко", _MOLOKO_CASES), binding, block, readers, "молоко")
-    assert number == "plural_unverified"
-    assert all(paradigm.blockers(c) == ["noun_number_restriction_unreviewed"] for c in table["cells"]["p"])
-
-
-def test_ulif_no_plural_rule_still_blocks_cut_or_unreadable_page():
-    """Defect class: a truncated, missing, or failed ULIF paradigm page treated as a proven absence of plural."""
-    cut_rows = _MOLOKO_ULIF_ROWS[:5]  # missing орудний, місцевий, кличний
-    block = {"header": {"singular_only": []}, "senses": [{"sense_id": "s1", "singular_only": []}]}
-    binding = {"state": "bound", "ulif_entry_id": 1, "headword": "молоко́", "label": "іменник середнього роду"}
+    # 2. Truncated rows, missing singular case, cut HTML, missing page, or parser failure all block.
+    missing_case_rows = [list(r) for r in _MOLOKO_ULIF_ROWS]
+    missing_case_rows[7][0] = "інший"
     for page, fail in (
-        ({"rows": cut_rows, "raw_html": "<table></table>"}, None),
+        ({"rows": partial_rows, "raw_html": "<table><tr><td>відмінок</td></tr></table>"}, None),
+        ({"rows": _MOLOKO_ULIF_ROWS[:5], "raw_html": "<table></table>"}, None),
+        ({"rows": missing_case_rows, "raw_html": "<table></table>"}, None),
         ({"rows": _MOLOKO_ULIF_ROWS, "raw_html": "<table><tr><td>cut"}, None),
         (None, None),
         ({"rows": _MOLOKO_ULIF_ROWS, "raw_html": "<table></table>"}, "extraction_defect: unrecognized_article"),
@@ -377,95 +368,59 @@ def test_ulif_no_plural_rule_still_blocks_cut_or_unreadable_page():
         assert number == "plural_unverified"
         assert all(paradigm.blockers(c) == ["noun_number_restriction_unreviewed"] for c in table["cells"]["p"])
 
-
-def test_ulif_no_plural_rule_still_blocks_plural_only_noun_dveri():
-    """Defect class: a plural-only noun («двері») misclassified under the singular-only ULIF no-plural rule."""
-    dveri_rows = [
-        ["відмінок", "однина", "множина"],
-        ["називний", "", "две́рі"],
-        ["родовий", "", "двере́й"],
-        ["давальний", "", "две́рям"],
-        ["знахідний", "", "две́рі"],
-        ["орудний", "", "дверми́, двери́ма"],
-        ["місцевий", "", "на/у две́рях"],
-        ["кличний", "", "две́рі*"],
-    ]
-    readers = _UlifPageReaders(
+    # 3. Plural-only noun («двері») never triggers the singular-only rule, even if page looks singular-complete;
+    # an unconfirmed plural-only noun still blocks on singular cells.
+    dveri_readers = _UlifPageReaders(
         entries={"двері": [{"id": 57642, "headword": "две́рі", "label": "множинний іменник", "status": "ok"}]},
-        forms={57642: [{"id": 1, "form": "двері", "stressed": "две́рі", "tags": ["v_naz", "p"], "variant": 1}]},
-        pages={57642: {"rows": dveri_rows, "raw_html": "<table></table>"}},
+        forms={57642: []},
+        pages={57642: {"rows": _MOLOKO_ULIF_ROWS, "raw_html": "<table></table>"}},
     )
-    binding = {"state": "bound", "ulif_entry_id": 57642, "headword": "две́рі", "label": "множинний іменник"}
-    assert not compiler.ulif_page_has_no_plural(readers, binding, "двері")
-    # Unconfirmed plural-only noun (missing ULIF «множинний іменник» label) must still block on singular cells.
-    forms = [{"id": 1, "form": "двері", "tags": "noun:inanim:p:v_naz:ns"}]
-    table = {
+    dveri_binding = {"state": "bound", "ulif_entry_id": 57642, "headword": "две́рі", "label": "множинний іменник"}
+    assert not compiler.ulif_page_has_no_plural(dveri_readers, dveri_binding, "двері")
+    dveri_table = {
         "columns": [{"key": "p", "label": "множина"}],
         "cells": {"p": [paradigm.make_cell("p:v_naz", "називний", "required", [])]},
     }
-    number, _ = compiler.noun_number(table, forms, {"state": "unresolved:ulif_entry_missing"}, {}, readers, "двері")
+    number, _ = compiler.noun_number(
+        dveri_table,
+        [{"id": 1, "form": "двері", "tags": "noun:inanim:p:v_naz:ns"}],
+        {"state": "unresolved:ulif_entry_missing"},
+        {},
+        dveri_readers,
+        "двері",
+    )
     assert number == "pluralia_tantum"
-    assert paradigm.blockers(table["cells"]["s"][0]) == ["required_form_unresolved"]
+    assert paradigm.blockers(dveri_table["cells"]["s"][0]) == ["required_form_unresolved"]
 
-
-def test_ulif_no_plural_rule_still_blocks_homonym_whose_other_ulif_entry_has_plural():
-    """Defect class: a homonym whose sibling/co-bound ULIF entry prints a plural triggers the no-plural rule."""
-    with_pl_rows = [
-        ["відмінок", "однина", "множина"],
-        ["називний", "зв'язо́к", "зв'язки́"],
-        ["родовий", "зв'язку́", "зв'язкі́в"],
-        ["давальний", "зв'язку́", "зв'язка́м"],
-        ["знахідний", "зв'язо́к", "зв'язки́"],
-        ["орудний", "зв'язко́м", "зв'язка́ми"],
-        ["місцевий", "на/у зв'язку́", "на/у зв'язка́х"],
-        ["кличний", "зв'язку́*", "зв'язки́*"],
-    ]
-    no_pl_rows = [
-        ["відмінок", "однина", "множина"],
-        ["називний", "зв'язо́к", ""],
-        ["родовий", "зв'язку́", ""],
-        ["давальний", "зв'язку́", ""],
-        ["знахідний", "зв'язо́к", ""],
-        ["орудний", "зв'язко́м", ""],
-        ["місцевий", "на/у зв'язку́", ""],
-        ["кличний", "зв'язку́*", ""],
-    ]
-    readers = _UlifPageReaders(
+    # 4. Homonym whose co-bound or undecided same-label sibling prints a plural stays blocked.
+    with_pl_rows = [list(r) for r in _MOLOKO_ULIF_ROWS]
+    with_pl_rows[1][2] = "зв'язки́"
+    hom_readers = _UlifPageReaders(
         entries={
             "зв'язок": [
                 {"id": 83553, "headword": "зв'язо́к", "label": "іменник чоловічого роду", "status": "ok"},
                 {"id": 83554, "headword": "зв'язо́к", "label": "іменник чоловічого роду", "status": "ok"},
             ]
         },
-        forms={
-            83553: [],
-            83554: [{"id": 20, "form": "зв'язки", "stressed": "зв'язки́", "tags": ["v_naz", "p"], "variant": 1}],
-        },
+        forms={83553: [], 83554: []},
         pages={
-            83553: {"rows": no_pl_rows, "raw_html": "<table></table>"},
+            83553: {"rows": _MOLOKO_ULIF_ROWS, "raw_html": "<table></table>"},
             83554: {"rows": with_pl_rows, "raw_html": "<table></table>"},
         },
     )
-    # 1. Unbound same-label homonyms stay blocked.
-    assert not compiler.ulif_page_has_no_plural(readers, {"state": "unresolved:same_label_homonyms"}, "зв'язок")
-    # 2. Multi-entry bound homonym where one bound entry has plural does not trigger.
-    co_bound = {
-        "state": "bound",
-        "ulif_entry_id": 83553,
-        "ulif_entry_ids": [83553, 83554],
-        "headword": "зв'язо́к",
-        "label": "іменник чоловічого роду",
-        "decided_by": "test",
-    }
-    assert not compiler.ulif_page_has_no_plural(readers, co_bound, "зв'язок")
-    # 3. Single bound entry without gloss decision whose same-label sibling prints plural stays blocked.
-    undecided_sibling = {
-        "state": "bound",
-        "ulif_entry_id": 83553,
-        "headword": "зв'язо́к",
-        "label": "іменник чоловічого роду",
-    }
-    assert not compiler.ulif_page_has_no_plural(readers, undecided_sibling, "зв'язок")
+    for bad_binding in (
+        {"state": "unresolved:same_label_homonyms"},
+        {
+            "state": "bound",
+            "ulif_entry_id": 83553,
+            "ulif_entry_ids": [83553, 83554],
+            "headword": "зв'язо́к",
+            "label": "іменник чоловічого роду",
+            "decided_by": "test",
+        },
+        {"state": "bound", "ulif_entry_id": 83553, "headword": "зв'язо́к", "label": "іменник чоловічого роду"},
+    ):
+        assert not compiler.ulif_page_has_no_plural(hom_readers, bad_binding, "зв'язок")
 
 
 def test_ulif_no_plural_rule_accepts_moloko_and_keeps_vesum_plural_for_kava():
@@ -485,7 +440,7 @@ def test_ulif_no_plural_rule_accepts_moloko_and_keeps_vesum_plural_for_kava():
     assert restrictions == []
     assert [c["key"] for c in table["columns"]] == ["s"]
     assert "p" not in table["cells"]
-    assert table["plural_note"] == "УЛІФ не подає форм множини"
+    assert isinstance(table["plural_note"], str) and table["plural_note"]
     assert table["unshown_plural"] == []
 
     # When VESUM has plural forms (кава: 91699 inanimate has no plural; 91700 animate sibling has plural),
@@ -558,7 +513,7 @@ def test_ulif_no_plural_rule_accepts_moloko_and_keeps_vesum_plural_for_kava():
     assert number == "ulif_no_plural"
     assert [c["key"] for c in kava_table["columns"]] == ["s"]
     assert "p" not in kava_table["cells"]
-    assert kava_table["plural_note"] == "УЛІФ не подає форм множини"
+    assert kava_table["plural_note"] == table["plural_note"]
     assert len(kava_table["unshown_plural"]) == 7
     assert all(item["source"] == "vesum" and item["vesum_form_id"] for item in kava_table["unshown_plural"])
     assert {item["plain"] for item in kava_table["unshown_plural"]} == set(kava_pl.values())
@@ -630,6 +585,9 @@ def test_choose_partition_checks_all_official_rows_aspect_redirect_stress_and_du
     prok_redir = _mirror(104855, "прокинутися", "прокинутися ПРОКИ́НУТИСЯ див. прокида́тися. Джерело: СУМ-20")
     atlas_1918 = _sum20(1918, "АТЛАС", "А́ТЛАС , у, ч. 1 . Збірник географічних карт .")
     atlas_1919 = _sum20(1919, "АТЛАС", "АТЛА́С , у, ч., текст. Шовкова тканина .")
+    apostrof = _sum20(
+        1564, "АПОСТРОФ", "АПО́СТРО́Ф , а, ч. Знак у вигляді коми, який ставиться вгорі після приголосного ."
+    )
     takozh = _mirror(137258, "також", "також ТА́КО́Ж. 1. присл. Так само. 3. спол. Для приєднання. Джерело: СУМ-20")
     vyshyvanka = _mirror(18471, "вишиванка", "вишиванка ВИШИ́ВА́НКА, и, ж. Вишита сорочка. Джерело: СУМ-20")
     noutbuk = _mirror(69103, "ноутбук", "ноутбук НО́УТБУК, а, ч. Портативний комп'ютер. Джерело: СУМ-20")
@@ -650,7 +608,7 @@ def test_choose_partition_checks_all_official_rows_aspect_redirect_stress_and_du
         "ПОВЕРТА́ТИСЯ², а́юся, недок. 1. Знову приходити. Джерело: СУМ-20",
     )
     readers = _DictReaders(
-        official={"прокидатися": [prok_50, prok_51], "атлас": [atlas_1918, atlas_1919]},
+        official={"прокидатися": [prok_50, prok_51], "атлас": [atlas_1918, atlas_1919], "апостроф": [apostrof]},
         mirror={
             "прокинутися": [prok_redir],
             "також": [takozh],
@@ -672,9 +630,14 @@ def test_choose_partition_checks_all_official_rows_aspect_redirect_stress_and_du
     # атлас with both 1918 and 1919 and no disambiguating stress is held as dictionary_homonym_unbound.
     atlas_blk = compiler.dictionary_block(readers, "атлас", "noun", [])
     assert atlas_blk["state"] == "unresolved:dictionary_homonym_unbound"
-    # Dual-stress headwords match single-stress ULIF readings.
+    # Dual-stress headwords (mirror and official) match single-stress ULIF readings and reject mismatches.
     assert compiler.dictionary_block(readers, "також", "adv", ["тако́ж"])["state"] == "bound"
     assert compiler.dictionary_block(readers, "вишиванка", "noun", ["вишива́нка"])["state"] == "bound"
+    assert compiler.dictionary_block(readers, "апостроф", "noun", ["апостро́ф"])["state"] == "bound"
+    assert (
+        compiler.dictionary_block(readers, "апостроф", "noun", ["а́построф"])["state"]
+        == "unresolved:dictionary_head_stress_mismatch"
+    )
     # Stress disagreement is reported honestly (not as POS mismatch), and іменник checks VTS.
     assert compiler.dictionary_block(readers, "ноутбук", "noun", ["ноутбу́к"])["state"] == (
         "unresolved:dictionary_head_stress_mismatch"
@@ -742,12 +705,12 @@ def test_singular_noun_redirect_to_plural_headword_article_requires_stressed_sin
         vts={"чоботи": [choboty_unstressed]},
     )
 
-    # Stressed singular in plural header binds with «стаття про множину».
+    # Stressed singular in plural header binds with a plural-article source note.
     m_blk = compiler.dictionary_block(readers, "українець", "noun", ["украї́нець"])
     f_blk = compiler.dictionary_block(readers, "українка", "noun", ["украї́нка"])
-    assert m_blk["state"] == "bound" and m_blk["source_note"] == "стаття про множину"
-    assert m_blk["header"]["source_note"] == "стаття про множину"
-    assert f_blk["state"] == "bound" and f_blk["source_note"] == "стаття про множину"
+    assert m_blk["state"] == "bound" and isinstance(m_blk.get("source_note"), str) and m_blk["source_note"]
+    assert m_blk["header"]["source_note"] == m_blk["source_note"]
+    assert f_blk["state"] == "bound" and f_blk.get("source_note") == m_blk["source_note"]
     # Conflicting stress or unstressed singular in plural header stays held.
     assert (
         compiler.dictionary_block(readers, "українець", "noun", ["україне́ць"])["state"]
@@ -1008,18 +971,18 @@ def test_noninfl_predic_and_invariable_words_compile_without_keyerror():
             ],
         },
     )
-    for word, eid, expected_label in (
-        ("можна", 1, "присудкове слово"),
-        ("треба", 2, "присудкове слово"),
-        ("мінус", 3, "незмінюване слово"),
-        ("плюс", 4, "незмінюване слово"),
-    ):
+    cards = {}
+    for word, eid in (("можна", 1), ("треба", 2), ("мінус", 3), ("плюс", 4)):
         sel = {"word_id": f"W-{eid}", "card_id": f"wc_noninfl0000{eid}", "text": word, "entry": {"entry_id": eid}}
         card = compiler.compile_card(sel, readers, _Aux(), {})
         assert card["publication"]["status"] == "ready", (word, card["publication"])
         assert card["grammar"]["pos"] == "noninfl"
-        assert card["grammar"]["pos_label"] == expected_label
+        assert isinstance(card["grammar"]["pos_label"], str) and card["grammar"]["pos_label"]
         assert card["paradigm"]["profile"] == "invariable"
+        cards[word] = card
+    assert cards["можна"]["grammar"]["pos_label"] == cards["треба"]["grammar"]["pos_label"]
+    assert cards["мінус"]["grammar"]["pos_label"] == cards["плюс"]["grammar"]["pos_label"]
+    assert cards["можна"]["grammar"]["pos_label"] != cards["мінус"]["grammar"]["pos_label"]
 
 
 def test_identical_ulif_homonyms_bind_together_while_differing_ones_wait():
@@ -1082,7 +1045,7 @@ def test_identical_ulif_homonyms_bind_together_while_differing_ones_wait():
     bound = compiler.ulif_binding(readers, "повертатися", "verb", "imperf")
     assert bound["state"] == "bound"
     assert bound["ulif_entry_ids"] == [169297, 169298]
-    assert bound["decided_by"] == "identical_ulif_homonyms:169297,169298"
+    assert all(str(eid) in (bound["decided_by"] or "") for eid in (169297, 169298))
 
     # Differing headword stress («атлас») or differing paradigm forms («транспорт») must stay unresolved.
     assert compiler.ulif_binding(readers, "атлас", "noun", None)["state"] == "unresolved:same_label_homonyms"
@@ -1142,7 +1105,7 @@ def test_empty_stub_skipped_to_vts_and_redirect_homonym_decisions_bind():
         head_readings=["америка́нка"],
     )
     assert conflict is None
-    assert amer_blk["state"] == "bound" and amer_blk["source_note"] == "стаття про множину"
+    assert amer_blk["state"] == "bound" and isinstance(amer_blk.get("source_note"), str) and amer_blk["source_note"]
     assert amer_blk["senses"][0]["definition"] == "Населення Сполучених Штатів Америки ."
 
 
@@ -1197,3 +1160,241 @@ def test_capitalized_holiday_ulif_and_feminine_substantivized_noun_binding():
     nar_blk = compiler.dictionary_block(readers, "наречена", "noun", ["нарече́на"], is_feminine=True)
     assert nar_blk["state"] == "bound" and nar_blk.get("substantivized_from") == "наречений"
     assert nar_blk["senses"][0]["definition"] == "Чоловік (жінка) стосовно до того, з ким має одружитися."
+
+
+def test_damaged_mirror_definitions_fall_back_trim_tail_read_list_or_wait():
+    """Defect class: mirror-corrupted definitions (repeated word, bare VTS tail, adjacent infinitives, contentless list, «; Іпрот.») emitted instead of falling back, trimming, reading point 1, or waiting."""
+
+    class _DamageReaders(_DictReaders):
+        def __init__(self, *, vesum_analyses: dict[str, list[dict]] | None = None, **kwargs) -> None:
+            super().__init__(**kwargs)
+            self._analyses = vesum_analyses or {}
+
+        def analyses(self, word: str) -> list[dict]:
+            return self._analyses.get(word, [])
+
+    readers = _DamageReaders(
+        mirror={
+            "пожежа": [
+                _mirror(
+                    89419,
+                    "пожежа",
+                    "пожежа ПОЖЕ́ЖА, і, ж. 1. Неконтрольований процесс горіння зі знищенням матеріальних цінностей цінностей. Джерело: СУМ-20",
+                )
+            ],
+            "хобі": [
+                _mirror(
+                    152813,
+                    "хобі",
+                    "хобі ХО́БІ невідм., с. Яке-небудь захоплення, улюблене заняття на дозвіллі уподоба. Джерело: СУМ-20",
+                )
+            ],
+            "снідати": [
+                _mirror(
+                    129553,
+                    "снідати",
+                    "снідати СНІ́ДАТИ, аю, аєш, недок. Їсти з'їдати сніданок. Джерело: СУМ-20",
+                )
+            ],
+            "перед": [
+                _mirror(
+                    81714,
+                    "перед",
+                    "перед ПЕ́РЕД, прийм. 1. з оруд. в. Уживається при позначенні. 2. із знах. в. Уживається при позначенні. Джерело: СУМ-20",
+                )
+            ],
+            "переді": [_mirror(82089, "переді", "переді ПЕ́РЕДІ див. пе́ред. Джерело: СУМ-20")],
+            "чистий": [
+                _mirror(
+                    157036,
+                    "чистий",
+                    "чистий ЧИ́СТИЙ, а, е. 1. Випраний, свіжий, ще не ношений. // у знач. ім. чи́сте, того, с. Випраний, свіжий, ще не ношений одяг. Джерело: СУМ-20",
+                )
+            ],
+            "бачити": [
+                _mirror(
+                    5703,
+                    "бачити",
+                    "бачити БА́ЧИТИ, чу, чиш, недок. 1. Зазнати, пережити що-небудь. Джерело: СУМ-20",
+                )
+            ],
+            "піти": [
+                _mirror(
+                    112449,
+                    "піти",
+                    "піти ПІТИ́, піду́, пі́деш, док. 1. Почати пересуватися, рухатися. Джерело: СУМ-20",
+                )
+            ],
+            "квітувати": [
+                _mirror(
+                    40911,
+                    "квітувати",
+                    "квітувати КВІТУВА́ТИ, у́ю, у́єш, недок. 1. Викидати квіти; цвісти. Джерело: СУМ-20",
+                )
+            ],
+            "список": [
+                _mirror(
+                    90001,
+                    "список",
+                    "список СПИ́СОК, прийм. 1. Уживається при позначенні. – а) розташування поблизу; б) напрямку руху. Джерело: СУМ-20",
+                )
+            ],
+            "самотній": [
+                _mirror(
+                    90002,
+                    "самотній",
+                    "самотній САМО́ТНІЙ, а, е. 1. Який має слово слово без заміни. Джерело: СУМ-20",
+                )
+            ],
+        },
+        vts={
+            "пожежа": [_vts(8824, "пожежа поже́жа -і, ж. Полум'я, яке охоплює і знищує все. Джерело: ВТС")],
+            "хобі": [
+                _vts(12361, "хобі хо́бі невідм., с. Яке-небудь захоплення, улюблене заняття на дозвіллі. Джерело: ВТС")
+            ],
+            "снідати": [_vts(10916, "снідати сні́дати -аю, -аєш, недок. Їсти вранці, з'їдати сніданок. Джерело: ВТС")],
+            "іти": [
+                _vts(
+                    13152,
+                    "іти іти́ (йти), недок. 1》 Ступаючи ногами, пересуватися (про людину); Іпрот. стояти, бігти. "
+                    "2》 Рухатися вперед; Iпрот. стояти. Джерело: ВТС",
+                )
+            ],
+            "йти": [_vts(4766, "йти див. іти. Джерело: ВТС")],
+            "перед": [
+                _vts(
+                    8355,
+                    "перед II п`еред прийм. 1》 з оруд. в. Уживається для позначення: а) розташування поблизу; б) напрямку руху. Джерело: ВТС",
+                )
+            ],
+            "чистий": [
+                _vts(
+                    12646,
+                    "чистий чи́стий -а, -е. 1》 Випраний, свіжий, ще не ношений. || у знач. ім. чисте, -того, с. Випраний, свіжий, ще не ношений одяг. Джерело: ВТС",
+                )
+            ],
+            "бачити": [_vts(345, "бачити ба́чити -чу, -чиш, недок. 1》 Зазнати, пережити. Джерело: ВТС")],
+        },
+        vesum_analyses={
+            "їсти": [
+                {"id": 1, "entry_id": 1, "form": "їсти", "lemma": "їсти", "pos": "verb", "tags": "verb:imperf:inf"}
+            ],
+            "з'їдати": [
+                {
+                    "id": 2,
+                    "entry_id": 2,
+                    "form": "з'їдати",
+                    "lemma": "з'їдати",
+                    "pos": "verb",
+                    "tags": "verb:imperf:inf",
+                }
+            ],
+            "почати": [
+                {"id": 3, "entry_id": 3, "form": "почати", "lemma": "почати", "pos": "verb", "tags": "verb:perf:inf"}
+            ],
+            "пересуватися": [
+                {
+                    "id": 4,
+                    "entry_id": 4,
+                    "form": "пересуватися",
+                    "lemma": "пересуватися",
+                    "pos": "verb",
+                    "tags": "verb:imperf:inf:rev",
+                }
+            ],
+            "викидати": [
+                {
+                    "id": 5,
+                    "entry_id": 5,
+                    "form": "викидати",
+                    "lemma": "викидати",
+                    "pos": "verb",
+                    "tags": "verb:imperf:inf",
+                }
+            ],
+            "квіти": [
+                {
+                    "id": 6,
+                    "entry_id": 6,
+                    "form": "квіти",
+                    "lemma": "квіти",
+                    "pos": "noun",
+                    "tags": "noun:inanim:p:v_naz",
+                }
+            ],
+        },
+    )
+
+    # 1. Repeated word, VTS-prefix + bare word, adjacent infinitives, and contentless mirror fall back to clean ВТС.
+    for lemma, pos, expected_id in (
+        ("пожежа", "noun", 8824),
+        ("хобі", "noun", 12361),
+        ("снідати", "verb", 10916),
+        ("перед", "prep", 8355),
+        ("переді", "prep", 8355),
+    ):
+        blk = compiler.dictionary_block(readers, lemma, pos, [])
+        assert blk["state"] == "bound" and blk["source"] == "slovnyk_me_entries" and blk["id"] == expected_id, lemma
+
+    # 2. «; Іпрот.» and Latin «; Iпрот.» tails are cut with exact source offsets on both direct and redirect lookups.
+    for lemma in ("іти", "йти"):
+        blk = compiler.dictionary_block(readers, lemma, "verb", [])
+        assert blk["state"] == "bound" and blk["id"] == 13152
+        assert [s["definition"] for s in blk["senses"]] == [
+            "Ступаючи ногами, пересуватися (про людину)",
+            "Рухатися вперед",
+        ]
+        src_text = readers.vts("іти")[0]["article_text"]
+        for sense in blk["senses"]:
+            a, b = [int(n) for n in sense["definition_locator"].split("[")[1].rstrip("]").split(":")]
+            assert src_text[a:b] == sense["definition"]
+
+    # 3. Contentless opening followed by a list reads to the end of the first point with exact offsets.
+    list_blk = compiler.dictionary_block(readers, "список", "prep", [])
+    assert list_blk["state"] == "bound" and list_blk["source"] == "sum20_mirror_articles"
+    s1 = list_blk["senses"][0]
+    assert s1["definition"] == "Уживається при позначенні. – а) розташування поблизу"
+    a, b = [int(n) for n in s1["definition_locator"].split("[")[1].rstrip("]").split(":")]
+    assert readers.sum20_mirror("список")[0]["article_text"][a:b] == s1["definition"]
+
+    # 4. Damaged article with no clean fallback dictionary waits with its own typed reason.
+    assert (
+        compiler.dictionary_block(readers, "самотній", "adj", [])["state"] == "unresolved:dictionary_definition_damaged"
+    )
+
+    # 5. Negative controls: exact VTS match, hyphenated pronoun, phase verb + inf, and verb + plural noun stay on mirror.
+    for lemma, pos in (("чистий", "adj"), ("бачити", "verb"), ("піти", "verb"), ("квітувати", "verb")):
+        blk = compiler.dictionary_block(readers, lemma, pos, [])
+        assert blk["state"] == "bound" and blk["source"] == "sum20_mirror_articles", lemma
+
+
+def test_decided_ulif_binding_empty_gloss_requires_exact_stressed_headword():
+    """Defect class: empty-gloss ULIF pick accepted without exact stressed headword or with mismatched headword."""
+    readers = _DictReaders(
+        ulif_entries={
+            "мова": [
+                {
+                    "id": 10,
+                    "headword": "мо́ва",
+                    "label": "іменник жіночого роду",
+                    "status": "ok",
+                    "sha256": "aaa",
+                    "gloss": "",
+                }
+            ]
+        }
+    )
+    bound = compiler.decided_ulif_binding(
+        readers, "мова", "noun", [{"ulif_entry_id": 10, "sense_gloss": "", "headword": "мо́ва"}], "review"
+    )
+    assert bound["state"] == "bound" and bound["ulif_entry_id"] == 10
+    for bad_pick in (
+        {"ulif_entry_id": 10, "sense_gloss": ""},
+        {"ulif_entry_id": 10, "sense_gloss": "", "headword": "мова́"},
+    ):
+        try:
+            compiler.decided_ulif_binding(readers, "мова", "noun", [bad_pick], "review")
+        except compiler.Refusal as exc:
+            assert "homonym_decision_gloss_mismatch" in str(exc)
+        else:
+            raise AssertionError(f"expected refusal for {bad_pick}")

@@ -148,23 +148,40 @@ def sum20_homonym(
     return matched[0], heads[matched[0]["headword"].lower()]
 
 
+def _ulif_pick_matches(entry: dict[str, Any], pick: dict[str, Any]) -> bool:
+    """Match a recorded ULIF pick against the store entry.
+
+    Requires exact `sense_gloss` when ULIF prints one; accepts an empty ULIF `sense_gloss` only when
+    the recorded pick also has an empty gloss and matches the entry's exact stressed `headword`.
+    """
+    if pick.get("sha256") and entry.get("sha256") != pick["sha256"]:
+        return False
+    if pick.get("headword") and entry["headword"] != pick["headword"]:
+        return False
+    if entry["gloss"]:
+        return bool(entry["gloss"] == pick.get("sense_gloss"))
+    return (
+        (pick.get("sense_gloss") or "") == "" and bool(pick.get("headword")) and entry["headword"] == pick["headword"]
+    )
+
+
 def gloss_homonym(
     candidates: list[dict[str, Any]], decision: dict[str, Any] | None
 ) -> tuple[dict[str, Any] | None, str | None]:
-    """The ULIF homonym named by a recorded sense decision, checked against ULIF's own gloss.
+    """The ULIF homonym named by a recorded sense decision, checked against ULIF's own gloss or headword.
 
-    The decision names the entry and quotes its `sense_gloss`; a decision whose entry is not a
-    candidate or whose gloss does not match the store exactly is refused, never trusted.
+    The decision names the entry and quotes its `sense_gloss` (or, when ULIF has an empty gloss, its
+    exact stressed `headword`); a decision whose entry is not a candidate or does not match the store
+    is refused, never trusted.
     """
     if decision is None:
         return None, None
     entry = next((e for e in candidates if e["id"] == decision["ulif_entry_id"]), None)
     require(entry is not None, f"homonym_decision_entry_not_candidate:{decision['ulif_entry_id']}")
     assert entry is not None
-    require(
-        entry["gloss"] and entry["gloss"] == decision["sense_gloss"], f"homonym_decision_gloss_mismatch:{entry['id']}"
-    )
-    return entry, f"ulif_dictua_entries:{entry['id']} sense_gloss {entry['gloss']} ({decision['decided_by']})"
+    require(_ulif_pick_matches(entry, decision), f"homonym_decision_gloss_mismatch:{entry['id']}")
+    evidence = f"sense_gloss {entry['gloss']}" if entry["gloss"] else f"headword {entry['headword']}"
+    return entry, f"ulif_dictua_entries:{entry['id']} {evidence} ({decision['decided_by']})"
 
 
 def label_facts(label: str) -> dict[str, Any]:
@@ -319,22 +336,21 @@ def decided_ulif_binding(
         # A numbered dictionary homonym that no ULIF entry carries (кава III): no stress source.
         return {"state": "unresolved:homonym_ulif_entry_missing", "decided_by": None, "candidates": []}
     fetched = {e["id"]: e for e in readers.ulif_entries(lemma) if e["status"] == "ok"}
-    same_pos = [e for e in fetched.values() if e["label"].startswith(ULIF_POS[teaching])]
     chosen = []
     for pick in picks:
         entry = fetched.get(pick["ulif_entry_id"])
         require(entry is not None, f"homonym_decision_entry_not_candidate:{pick['ulif_entry_id']}")
         assert entry is not None
         require(entry["label"].startswith(ULIF_POS[teaching]), f"homonym_decision_pos_mismatch:{entry['id']}")
-        if entry["gloss"]:
-            require(entry["gloss"] == pick["sense_gloss"], f"homonym_decision_gloss_mismatch:{entry['id']}")
-        else:
-            unique_unlabeled = len([e for e in same_pos if e["label"] == entry["label"]]) == 1
-            require(not pick["sense_gloss"] and unique_unlabeled, f"homonym_decision_gloss_mismatch:{entry['id']}")
+        require(_ulif_pick_matches(entry, pick), f"homonym_decision_gloss_mismatch:{entry['id']}")
         chosen.append(entry)
     require(chosen and len({e["headword"] for e in chosen}) == 1, f"homonym_decision_stress_differs:{lemma}")
     return {
-        "decided_by": "; ".join(f"ulif_dictua_entries:{e['id']} sense_gloss {e['gloss']}" for e in chosen)
+        "decided_by": "; ".join(
+            f"ulif_dictua_entries:{e['id']} "
+            + (f"sense_gloss {e['gloss']}" if e["gloss"] else f"headword {e['headword']}")
+            for e in chosen
+        )
         + f" ({decided_by})",
         "state": "bound",
         "ulif_entry_id": chosen[0]["id"],
@@ -444,6 +460,8 @@ def decided_dictionary_block(
                         None,
                     )
     block = dic.senses(source, part)
+    if _senses_damaged(readers, lemma, source["table"], block["senses"]):
+        return {"state": "unresolved:dictionary_definition_damaged", "senses": [], "redirect": redirect}, None
     if source_note:
         block["source_note"] = source_note
         block["source_label"] = f"{block['source_label']} ({source_note})"
@@ -558,6 +576,68 @@ def _pron_adverb_partition(
     }
 
 
+def _vesum_is_infinitive(readers: SourceReaders, word: str) -> bool:
+    """True when `word` is an infinitive in VESUM (falls back to suffix when analyses are unmocked)."""
+    analyses_fn = getattr(readers, "analyses", None)
+    if analyses_fn is None:
+        return word.endswith(("ти", "тися", "тись"))
+    rows = analyses_fn(word)
+    if not rows:
+        return word.endswith(("ти", "тися", "тись"))
+    return any(row["pos"] == "verb" and "inf" in tag_parts(row["tags"]) for row in rows)
+
+
+def _vts_definitions(readers: SourceReaders, lemma: str) -> set[str]:
+    """Stripped ВТС definitions for `lemma`, used to spot СУМ-20 mirror bare-word tails."""
+    out: set[str] = set()
+    for src in readers.vts(lemma):
+        if dic.is_empty_stub(src) or dic.redirect_target(src):
+            continue
+        for part in dic.partitions(src, lemma):
+            for sense in dic.senses(src, part)["senses"]:
+                text = (sense.get("definition") or "").strip()
+                if text:
+                    out.add(text)
+    return out
+
+
+def _senses_damaged(
+    readers: SourceReaders, lemma: str, source_table: str, sense_list: list[dict[str, Any]]
+) -> str | None:
+    """First damage reason across `sense_list`, loading ВТС definitions lazily for mirror rows."""
+    vts_defs: set[str] | None = None
+
+    def is_inf(word: str) -> bool:
+        return _vesum_is_infinitive(readers, word)
+
+    for sense in sense_list:
+        text = sense.get("definition") or ""
+        if not text:
+            continue
+        if source_table == "sum20_mirror_articles" and vts_defs is None:
+            vts_defs = _vts_definitions(readers, lemma)
+        reason = dic.definition_damaged(text, source_table=source_table, vts_definitions=vts_defs, is_infinitive=is_inf)
+        if reason:
+            return reason
+    return None
+
+
+def _partition_senses(source: dict[str, Any], part: dict[str, Any]) -> list[dict[str, Any]]:
+    if part.get("parts"):
+        return [item for sub in part["parts"] for item in dic.senses(source, sub)["senses"]]
+    if part.get("substantivized_noun"):
+        return dic.substantivized_noun_senses(source, part)
+    if part.get("noninfl_senses"):
+        return dic.noninfl_senses(source, part)
+    return list(dic.senses(source, part)["senses"])
+
+
+def _partition_damaged(readers: SourceReaders, lemma: str, source: dict[str, Any], part: dict[str, Any]) -> str | None:
+    if part.get("partition") == "redirect":
+        return None
+    return _senses_damaged(readers, lemma, source["table"], _partition_senses(source, part))
+
+
 def choose_partition(
     readers: SourceReaders,
     lemma: str,
@@ -634,6 +714,9 @@ def choose_partition(
                         subst_matches.append((source, {**part, "noninfl_senses": True}))
             saw_pos_mismatch = True
         if len(matches) == 1:
+            if _partition_damaged(readers, lemma, matches[0][0], matches[0][1]):
+                fallback_reason = fallback_reason or "dictionary_definition_damaged"
+                continue
             return matches[0][0], matches[0][1], None
         if len(matches) > 1:
             return None, None, "dictionary_homonym_unbound"
@@ -660,6 +743,9 @@ def choose_partition(
             if len(resolved_redirects) > 1:
                 return None, None, "dictionary_homonym_unbound"
         if len(subst_matches) == 1:
+            if _partition_damaged(readers, lemma, subst_matches[0][0], subst_matches[0][1]):
+                fallback_reason = fallback_reason or "dictionary_definition_damaged"
+                continue
             return subst_matches[0][0], subst_matches[0][1], None
         if len(subst_matches) > 1:
             return None, None, "dictionary_homonym_unbound"
@@ -670,8 +756,12 @@ def choose_partition(
             fallback_reason = fallback_reason or "dictionary_homonym_unbound"
             continue
         if saw_pos_mismatch:
+            if fallback_reason == "dictionary_definition_damaged":
+                continue
             return None, None, "dictionary_pos_mismatch"
         if saw_unresolved:
+            if fallback_reason == "dictionary_definition_damaged":
+                continue
             return None, None, "dictionary_partition_unresolved"
     return None, None, fallback_reason or "dictionary_entry_missing"
 
@@ -683,6 +773,7 @@ def _feminine_substantivized_block(
     if not lemma.endswith(("а", "я")):
         return None
     masc = lemma[:-1] + ("ий" if lemma.endswith("а") else "ій")
+    saw_damaged = False
     for group in (readers.sum20_official(masc), readers.sum20_mirror(masc), readers.vts(masc)):
         if not group:
             continue
@@ -696,6 +787,9 @@ def _feminine_substantivized_block(
                     hits.append((source, part, found))
         if len(hits) == 1:
             src, part, found = hits[0]
+            if _senses_damaged(readers, masc, src["table"], found):
+                saw_damaged = True
+                continue
             block = dic.senses(src, part)
             block["senses"] = found
             block["substantivized_noun"] = True
@@ -707,6 +801,8 @@ def _feminine_substantivized_block(
             return block
         if len(hits) > 1:
             return {"state": "unresolved:dictionary_homonym_unbound", "senses": []}
+    if saw_damaged:
+        return {"state": "unresolved:dictionary_definition_damaged", "senses": []}
     return None
 
 

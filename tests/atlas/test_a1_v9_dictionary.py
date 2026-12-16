@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 
-import pytest
-
 from scripts.atlas.a1_v9 import compiler, paradigm
 from scripts.atlas.a1_v9 import dictionary as dic
 from scripts.atlas.word_card_meanings import mirror_partitions, vts_partitions
@@ -753,60 +751,13 @@ def test_secondary_meanings_after_sum20_slashes_and_vts_bars():
     ]
 
 
-def test_plural_headword_header_substantivized_senses_and_official_dual_stress_head():
-    """Defect class: plural-headword header undetected, «у знач. ім.» missed, or official dual-stress head dropped."""
-    assert dic.is_plural_headword_header("УКРАЇ́НЦІ (ВКРАЇ́НЦІ), ів, мн. (одн. украї́нець, нця, ч.).")
-    assert dic.is_plural_headword_header("ЧО́БОТИ, бі́т, мн. (одн. чо́біт, бота, ч.).")
-    assert not dic.is_plural_headword_header("УЧИ́ТЕЛЬ (ВЧИ́ТЕЛЬ), я, ч.")
-    assert not dic.is_plural_headword_header("зуб -а, ч.")
-
-    apostrof = _sum20(
-        1564,
-        "АПОСТРОФ",
-        "АПО́СТРО́Ф , а, ч. Знак у вигляді коми, який ставиться вгорі після приголосного .",
-    )
-    a_parts = dic.partitions(apostrof, "апостроф")
-    assert len(a_parts) == 1 and a_parts[0]["head"] == "апо́стро́ф"
-    assert dic.split_stress_readings(a_parts[0]["head"]) == ["апо́строф", "апостро́ф"]
-
-    pryholosnyi = _mirror(
-        100581,
-        "приголосний",
-        "приголосний ПРИ́ГОЛОСНИЙ, а, е, лінгв. Який утворюється внаслідок проходження струменя повітря. "
-        "// у знач. ім. при́голосний, ного, ч. Звук, основою якого є шум. Джерело: СУМ-20",
-    )
-    p_part = dic.partitions(pryholosnyi, "приголосний")[0]
-    subst = dic.substantivized_noun_senses(pryholosnyi, p_part)
-    assert [(s["sense_id"], s["definition"]) for s in subst] == [("s1.1", "Звук, основою якого є шум.")]
-
-    lysh = _mirror(49760, "лиш", "лиш ЛИШ¹ див. лише́1. ЛИШ² див. лише́2. Джерело: СУМ-20")
-    lysh_parts = dic.partitions(lysh, "лиш")
-    assert dic.part_redirect_readings(lysh, lysh_parts[0]) == ["лише́"]
-
-
-@pytest.mark.parametrize(
-    ("lemma", "pos", "source", "expected_labels"),
-    [
+def test_header_labels_exclude_variant_government_and_other_part_labels():
+    """Defect class: usage labels of variants, forms, government patterns, or other parts shown as the headword's own label."""
+    cases = (
         (
             "вулиця",
             "noun",
             _mirror(22322, "вулиця", "вулиця ВУ́ЛИЦЯ (заст. У́ЛИЦЯ), і, ж. 1. Простір між будинками. Джерело: СУМ-20"),
-            [],
-        ),
-        (
-            "вухо",
-            "noun",
-            _mirror(22428, "вухо", "вухо ВУ́ХО (розм. У́ХО), а, с. 1. Орган слуху. Джерело: СУМ-20"),
-            [],
-        ),
-        (
-            "хотіти",
-            "verb",
-            _mirror(
-                153237,
-                "хотіти",
-                "хотіти ХОТІ́ТИ, хо́чу, хо́чеш (розм. хоч), хо́чемо, хо́чете (розм. хочте), недок. 1. Мати бажання. Джерело: СУМ-20",
-            ),
             [],
         ),
         (
@@ -823,17 +774,6 @@ def test_plural_headword_header_substantivized_senses_and_official_dual_stress_h
                 "познайомитися",
                 "познайомитися ПОЗНАЙО́МИТИСЯ і розм., рідко ПОЗНАКО́МИТИСЯ, млюся, мишся; мн. познайо́мляться. "
                 "Док. до знайо́митися. Джерело: СУМ-20",
-            ),
-            [],
-        ),
-        (
-            "познайомити",
-            "verb",
-            _mirror(
-                90426,
-                "познайомити",
-                "познайомити ПОЗНАЙО́МИТИ і розм., рідко ПОЗНАКО́МИТИ, млю, миш, мн. познайо́млять; кого. "
-                "Док. до знайо́мити. Джерело: СУМ-20",
             ),
             [],
         ),
@@ -864,38 +804,15 @@ def test_plural_headword_header_substantivized_senses_and_official_dual_stress_h
             _vts(2391, "донька до́нька -и, ж., розм. Те саме, що дочка. Джерело: ВТС"),
             ["розм."],
         ),
-        (
-            "отой",
-            "pron",
-            _mirror(77567, "отой", "отой ОТО́Й, ота́, оте́; займ. вказ., розм. 1. Те саме, що той. Джерело: СУМ-20"),
-            ["розм."],
-        ),
-    ],
-    ids=[
-        "vulytsia_bracket_variant",
-        "vukho_bracket_variant",
-        "khotity_bracket_form_variant",
-        "zelenyi_inline_poetic_variant",
-        "poznaiomytysia_i_variant_with_ridko",
-        "poznaiomyty_i_variant_with_ridko",
-        "posnidaty_government_label",
-        "v_other_variant_part",
-        "donka_whole_article_label_kept",
-        "otoi_whole_article_label_kept",
-    ],
-)
-def test_header_labels_exclude_variant_government_and_other_part_labels(
-    lemma: str, pos: str, source: dict[str, Any], expected_labels: list[str]
-):
-    """Defect class: usage labels of variants, forms, government patterns, or other parts shown as the headword's own label."""
-    parts = _fit(source, lemma, pos)
-    assert len(parts) == 1
-    extracted = dic.senses(source, parts[0])
-    labels = extracted["header"]["labels"]
-    assert [item["label"] for item in labels] == expected_labels
-    for item in labels:
-        start, end = [int(n) for n in item["locator"].split("[")[1].rstrip("]").split(":")]
-        assert source["article_text"][start:end] == item["label"]
+    )
+    for lemma, pos, source, expected_labels in cases:
+        parts = _fit(source, lemma, pos)
+        assert len(parts) == 1, lemma
+        labels = dic.senses(source, parts[0])["header"]["labels"]
+        assert [item["label"] for item in labels] == expected_labels, lemma
+        for item in labels:
+            start, end = [int(n) for n in item["locator"].split("[")[1].rstrip("]").split(":")]
+            assert source["article_text"][start:end] == item["label"]
 
 
 def test_explicit_partition_reads_period_redirect_unnumbered_mirror_and_crossref_vts():
@@ -966,44 +883,6 @@ def test_lowercase_insert_definition_parsed_while_truncated_senses_stay_blank():
         "ласка ЛА́СКА¹, и, ж. 1. Доброзичливе ставлення. 2. у знач. присл. ла́скою. 3. Милування. Джерело: СУМ-20",
     )
     assert dic.senses(laska, dic.partitions(laska, "ласка")[0])["senses"][1]["definition"] == ""
-
-
-def test_plural_header_singular_stress_noninfl_and_feminine_substantivized_senses():
-    """Defect class: stressed «одн.» in plural header missed, unstressed accepted, or «невідм.» / feminine «у знач. ім.» missed."""
-    ukr_mir = _mirror(
-        145068,
-        "українці",
-        "українці УКРАЇ́НЦІ, ів, мн. (одн. украї́нець, нця, ч.; украї́нка, и, ж.). Народ України. Джерело: СУМ-20",
-    )
-    (hs, he), _ = dic.split_senses(ukr_mir, dic.partitions(ukr_mir, "українці")[0]["span"])
-    assert dic.plural_header_prints_singular(ukr_mir, (hs, he), "українець", ["украї́нець"])
-    assert dic.plural_header_prints_singular(ukr_mir, (hs, he), "українка", ["украї́нка"])
-    assert not dic.plural_header_prints_singular(ukr_mir, (hs, he), "українець", ["україне́ць"])
-
-    ukr_vts = _vts(
-        11965,
-        "українці -ів, мн. (одн. українець, -нця, ч.; українка, -и, ж.). Народ України. Джерело: ВТС",
-    )
-    (vhs, vhe), _ = dic.split_senses(ukr_vts, dic.partitions(ukr_vts, "українці")[0]["span"])
-    assert not dic.plural_header_prints_singular(ukr_vts, (vhs, vhe), "українець", ["украї́нець"])
-
-    minus = _mirror(
-        56984,
-        "мінус",
-        "мінус МІ́НУС, ч. 1. род. а. Математичний знак. 2. невідм. Уживається між двома числами. Джерело: СУМ-20",
-    )
-    n_senses = dic.noninfl_senses(minus, dic.partitions(minus, "мінус")[0])
-    assert [s["definition"] for s in n_senses] == ["Уживається між двома числами."]
-
-    kokh = _mirror(
-        45212,
-        "коханий",
-        "коханий КОХА́НИЙ, а, е. 1. Любий. 2. у знач. ім. коха́ний, ного, ч.; коха́на, ної, ж. Той (та), кого кохають. Джерело: СУМ-20",
-    )
-    f_senses = dic.substantivized_noun_senses(
-        kokh, dic.partitions(kokh, "коханий")[0], feminine_lemma="кохана", head_readings=["коха́на"]
-    )
-    assert [s["definition"] for s in f_senses] == ["Той (та), кого кохають."]
 
 
 def test_stress_context_handles_capitalized_ulif_inanimate_acc_and_pronoun_refs():

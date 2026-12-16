@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import itertools
 import re
+from collections.abc import Callable
 from typing import Any
 
 from scripts.atlas.word_card_meanings import (
@@ -940,6 +941,132 @@ DEF_END = re.compile(
     r"|(?<=\))[.!?](?=\s+\d{2,}\s+[а-яіїєґА-ЯІЇЄҐ])"
     r"|[.!?](?=[;\s]*$)"
 )
+DAMAGED_ANTONYM_TAIL = re.compile(r"\s*;\s*[ІI]прот\..*$")
+CONTENTLESS_DEF_END = re.compile(
+    r"(?:(?:при|на|для|з)\s+(?:позначенн[іяю]|позначенням|означенн[іяю]|означенням)"
+    r"|(?:у|в)\s+знач\.?|(?:у|в)живається)[\s.:;]*$",
+    re.IGNORECASE,
+)
+LIST_FIRST_POINT = re.compile(r"\s*(?:[–—]\s*)?(?:[Аа]\)|1\)|\(1\))\s+")
+LIST_SECOND_POINT = re.compile(r"[.;]?\s+(?:[–—]\s*)?(?:[Бб]\)|2\)|\(2\))\s+")
+REPEATED_WORD = re.compile(
+    r"(?<![А-Яа-яЄєІіЇїҐґ'’ʼ-])([А-Яа-яЄєІіЇїҐґ]+)\s+\1(?![А-Яа-яЄєІіЇїҐґ'’ʼ-])",
+    re.IGNORECASE,
+)
+OPENING_TWO_WORDS = re.compile(r"^([А-ЯІЇЄҐ][а-яіїєґ'’ʼ]+)\s+([а-яіїєґ'’ʼ]+)(?![А-Яа-яЄєІіЇїҐґ'’ʼ-])")
+BARE_WORD_TAIL = re.compile(r"^\s+[а-яіїєґ'’ʼ]+\.?\s*$")
+# Ukrainian phase, modal, volitional and directive verbs that legitimately govern a bare infinitive.
+INFINITIVE_GOVERNORS = frozenset(
+    {
+        "бажати",
+        "боятися",
+        "веліти",
+        "вимагати",
+        "вирішити",
+        "вирішувати",
+        "відмовитися",
+        "відмовлятися",
+        "вміти",
+        "встигати",
+        "встигнути",
+        "вчити",
+        "вчитися",
+        "давати",
+        "дати",
+        "дозволити",
+        "дозволяти",
+        "допомагати",
+        "допомогти",
+        "заборонити",
+        "забороняти",
+        "забувати",
+        "забути",
+        "закінчити",
+        "закінчувати",
+        "залишати",
+        "залишити",
+        "запропонувати",
+        "запросити",
+        "запрошувати",
+        "захотіти",
+        "збиратися",
+        "звикати",
+        "звикнути",
+        "згодитися",
+        "згоджуватися",
+        "зібратися",
+        "змогти",
+        "змусити",
+        "змушувати",
+        "зуміти",
+        "іти",
+        "йти",
+        "кидати",
+        "кинути",
+        "лінуватися",
+        "любити",
+        "лягати",
+        "лягти",
+        "мати",
+        "могти",
+        "мусити",
+        "наважитися",
+        "наважуватися",
+        "навчати",
+        "навчатися",
+        "навчити",
+        "навчитися",
+        "наказати",
+        "наказувати",
+        "намагатися",
+        "обіцяти",
+        "перестати",
+        "переставати",
+        "піти",
+        "планувати",
+        "побажати",
+        "погодитися",
+        "погоджуватися",
+        "поїхати",
+        "полюбити",
+        "пообіцяти",
+        "попросити",
+        "порадити",
+        "посміти",
+        "поспішати",
+        "поспішити",
+        "почати",
+        "починати",
+        "прагнути",
+        "прийти",
+        "примусити",
+        "примушувати",
+        "припинити",
+        "припиняти",
+        "приходити",
+        "пробувати",
+        "продовжити",
+        "продовжувати",
+        "пропонувати",
+        "просити",
+        "радити",
+        "сідати",
+        "сісти",
+        "сміти",
+        "соромитися",
+        "спонукати",
+        "спробувати",
+        "ставати",
+        "старатися",
+        "стати",
+        "уміти",
+        "учити",
+        "учитися",
+        "ходити",
+        "хотіти",
+        "їхати",
+    }
+)
 
 
 def sense_markers(source: dict[str, Any]) -> re.Pattern[str]:
@@ -1003,10 +1130,65 @@ def _definition_start(text: str, start: int, end: int) -> int:
 
 def _end_of_definition(text: str, start: int, end: int) -> int:
     # «і т. ін. (про рослини, тварин).» continues the definition: a parenthesis does not end it.
+    def_end = end
     for match in DEF_END.finditer(text[:end]):
         if match.start() > start:
-            return match.start() + (1 if text[match.start()] in ".!?" else 0)
+            def_end = match.start() + (1 if text[match.start()] in ".!?" else 0)
+            break
+    if def_end < end and CONTENTLESS_DEF_END.search(text[start:def_end]):
+        first = LIST_FIRST_POINT.match(text, def_end, end)
+        if first:
+            item_start = first.end()
+            nxt = LIST_SECOND_POINT.search(text, item_start, end)
+            nxt_stop = (nxt.start() + (1 if text[nxt.start()] == "." else 0)) if nxt else end
+            norm_stop = next(
+                (
+                    m.start() + (1 if text[m.start()] in ".!?" else 0)
+                    for m in DEF_END.finditer(text[:end])
+                    if m.start() > item_start
+                ),
+                end,
+            )
+            return min(nxt_stop, norm_stop)
+    return def_end
+
+
+def _trim_damaged_tail(text: str, start: int, end: int) -> int:
+    """Cut a damaged «; Іпрот. …» / «; Iпрот. …» antonym tail with exact source offsets."""
+    match = DAMAGED_ANTONYM_TAIL.search(text, start, end)
+    if match and match.start() > start:
+        return match.start()
     return end
+
+
+def definition_damaged(
+    definition: str,
+    *,
+    source_table: str = "",
+    vts_definitions: set[str] | None = None,
+    is_infinitive: Callable[[str], bool] | None = None,
+) -> str | None:
+    """Typed damage reason when a dictionary definition is corrupted by a mirror, else None."""
+    text = definition.strip()
+    if not text:
+        return None
+    if REPEATED_WORD.search(text):
+        return "repeated_word"
+    if CONTENTLESS_DEF_END.search(text):
+        return "contentless_definition"
+    if source_table == "sum20_mirror_articles" and vts_definitions and text not in vts_definitions:
+        for vts_def in vts_definitions:
+            stem = vts_def.rstrip(".")
+            if stem and text.startswith(stem) and BARE_WORD_TAIL.match(text[len(stem) :]):
+                return "mirror_vts_bare_tail"
+    pair = OPENING_TWO_WORDS.match(text)
+    if pair:
+        first = pair.group(1).lower().replace("’", "'").replace("ʼ", "'")
+        second = pair.group(2).lower().replace("’", "'").replace("ʼ", "'")
+        check_inf = is_infinitive or (lambda w: w.endswith(("ти", "тися", "тись")))
+        if first not in INFINITIVE_GOVERNORS and check_inf(first) and check_inf(second):
+            return "adjacent_infinitives"
+    return None
 
 
 def government(text: str, start: int, end: int, locator_of) -> list[dict[str, Any]]:
@@ -1135,7 +1317,8 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
         sub_splits = list(sub_sep.finditer(text, b_start, sense_end))
         main_end = sub_splits[0].start() if sub_splits else sense_end
         definition_at = _definition_start(text, b_start, main_end)
-        definition_end = _end_of_definition(text, definition_at, main_end)
+        raw_def_end = _end_of_definition(text, definition_at, main_end)
+        definition_end = _trim_damaged_tail(text, definition_at, raw_def_end)
         prefix = text[b_start:definition_at]
         qualifier_start = b_start + len(prefix) - len(prefix.lstrip())
         qualifier_end = b_start + len(prefix.rstrip())
@@ -1154,7 +1337,7 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
                 "government": government(text, b_start, definition_at, locator_of),
                 "singular_only": parent_sg,
                 "plural_only": parent_pl,
-                "illustrations": illustrations(text, definition_end, main_end, locator_of),
+                "illustrations": illustrations(text, raw_def_end, main_end, locator_of),
             }
         )
         sub_idx = 0
@@ -1162,13 +1345,14 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
             c_start = split_m.end()
             c_end = sub_splits[idx + 1].start() if idx + 1 < len(sub_splits) else sense_end
             s_def_at = _definition_start(text, c_start, c_end)
-            s_def_end = _end_of_definition(text, s_def_at, c_end)
+            s_raw_def_end = _end_of_definition(text, s_def_at, c_end)
+            s_def_end = _trim_damaged_tail(text, s_def_at, s_raw_def_end)
             s_prefix = text[c_start:s_def_at]
             s_qual_start = c_start + len(s_prefix) - len(s_prefix.lstrip())
             s_qual_end = c_start + len(s_prefix.rstrip())
             s_qual = text[s_qual_start:s_qual_end]
             s_def = text[s_def_at:s_def_end].strip()
-            s_tail = text[s_def_end:c_end]
+            s_tail = text[s_raw_def_end:c_end]
             if (
                 not s_def
                 or QUOTE_OPENER_END.search(s_qual)
@@ -1200,7 +1384,7 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
                     "government": government(text, c_start, s_def_at, locator_of),
                     "singular_only": sub_sg,
                     "plural_only": sub_pl,
-                    "illustrations": illustrations(text, s_def_end, c_end, locator_of),
+                    "illustrations": illustrations(text, s_raw_def_end, c_end, locator_of),
                 }
             )
     return {
