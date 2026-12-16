@@ -31,7 +31,7 @@ import yaml
 
 from scripts.curriculum.evidence import lesson_lock, lock, publication
 from scripts.curriculum.evidence import pack as pack_module
-from scripts.curriculum.evidence.word_records import printed
+from scripts.curriculum.evidence.word_records import form_for_tag, printed
 from scripts.curriculum.resolver.ambiguity import readings
 from scripts.curriculum.resolver.inputs import Allowlist
 from scripts.curriculum.resolver.narrow import FormIndex, learner_usable
@@ -366,9 +366,9 @@ def preflight_lesson(
                     else:
                         w_rec = store_records[wid]
                         p_forms = paradigm.get("forms") or []
-                        store_form_tags = {f["tags"]: f for f in w_rec.get("forms") or []}
                         for p_tag in p_forms:
-                            if p_tag not in store_form_tags:
+                            chosen_form = form_for_tag(w_rec, p_tag)
+                            if chosen_form is None:
                                 gaps.append(
                                     Gap(
                                         step=step_id,
@@ -376,13 +376,12 @@ def preflight_lesson(
                                         detail=f"paradigm form tag {p_tag} not found in {wid}",
                                     )
                                 )
-                            elif store_form_tags[p_tag].get("stress_source") == "pending":
-                                pending_form = store_form_tags[p_tag]
+                            elif chosen_form.get("stress_source") == "pending":
                                 gaps.append(
                                     Gap(
                                         step=step_id,
                                         need="cited_form_stress_pending",
-                                        detail=f"word_store: cited paradigm form {pending_form.get('form')!r} ({p_tag}) in {wid} has pending stress",
+                                        detail=f"word_store: cited paradigm form {chosen_form.get('form')!r} ({p_tag}) in {wid} has pending stress",
                                     )
                                 )
 
@@ -442,15 +441,15 @@ def preflight_lesson(
     for wid in dict.fromkeys((*cited_tags, *cited_spellings)):
         record = store_records.get(wid, {})
         forms = record.get("forms") or []
-        forms_by_tag = {form["tags"]: form for form in forms}
         tags = cited_tags.get(wid, set())
+        chosen_by_tag = {tag: chosen for tag in tags if (chosen := form_for_tag(record, tag)) is not None}
         spellings = cited_spellings.get(wid, set())
         for form in forms:
             if form.get("stress_source") != "pending":
                 continue
             tag = form["tags"]
             spelling = form["form"]
-            matches_tag = tag in tags and form is forms_by_tag[tag]
+            matches_tag = form is chosen_by_tag.get(tag)
             matches_spelling = learner_usable(form) and lookup_form(spelling).casefold() in spellings
             if matches_tag or matches_spelling:
                 gaps.append(

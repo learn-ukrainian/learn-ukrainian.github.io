@@ -217,7 +217,7 @@ from scripts.curriculum import pedagogy_config as config
 from scripts.curriculum.evidence import lesson_lock, lock, publication
 from scripts.curriculum.evidence.pack import is_local_audio_url
 from scripts.curriculum.evidence.sources import Sources
-from scripts.curriculum.evidence.word_records import printed
+from scripts.curriculum.evidence.word_records import form_for_tag, printed
 from scripts.curriculum.learner_state.immersion import compute_lesson_immersion_band
 from scripts.curriculum.learner_state.planned import PlannedStateError, planned_state
 from scripts.curriculum.resolver import codes as resolver_codes
@@ -1288,9 +1288,8 @@ def assemble_expanded_document(
                     raise AssemblerError(
                         WORD_NOT_FOUND, f"word record {wid} for paradigm {ref_id} not found in words store"
                     )
-                forms_by_tag = {f.get("tags"): f for f in w_rec.get("forms", []) if isinstance(f, dict)}
                 for f_idx, ftag in enumerate(p_info.get("forms", [])):
-                    form_entry = forms_by_tag.get(ftag)
+                    form_entry = form_for_tag(w_rec, ftag)
                     if form_entry is None:
                         raise AssemblerError(
                             FORM_NOT_FOUND, f"form tag {ftag} not found for word {wid} in paradigm {ref_id}"
@@ -2454,10 +2453,9 @@ def build_slovnyk_entries(
             atlas_href = None
 
         # Taught forms are the stressed forms of the plan's form tags
-        forms_by_tag = {f.get("tags"): f for f in w_rec.get("forms", []) if isinstance(f, dict)}
         taught_forms: list[str] = []
         for ftag in forms_list:
-            f_entry = forms_by_tag.get(ftag)
+            f_entry = form_for_tag(w_rec, ftag)
             if f_entry:
                 if f_entry.get("stress_source") == "pending" or not f_entry.get("stressed"):
                     taught_forms.append(str(f_entry.get("form", "")))
