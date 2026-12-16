@@ -25,7 +25,7 @@ import re
 import subprocess
 import sys
 from collections.abc import Callable, Mapping
-from functools import wraps
+from functools import partial, wraps
 from pathlib import Path
 from typing import Any
 
@@ -36,6 +36,14 @@ from lu_machinery.common.task_store_paths import tasks_dir
 from lu_machinery.dispatcher.store import read as read_task_record
 from lu_machinery.orchestration.task_record_store import locate_task_record
 
+from scripts.build.fresh.a1_trial import (
+    CODE_WRITER_STRUCTURE_INVALID,
+    A1TrialStructureError,
+    apply_writer_structure,
+    load_writer_structure,
+    refuse_draft_trial_keys,
+    writer_structure_path,
+)
 from scripts.build.fresh.draft_schema import (
     DraftError,
     DraftValidationError,
@@ -182,8 +190,9 @@ def _parse_validate_and_extract(
     trial: Any | None = None,
     plan_lesson: Mapping[str, Any] | None = None,
     pack: Mapping[str, Any] | None = None,
+    load_saved_structure: Callable[[], dict[str, Any] | None] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any] | None]:
-    """Strip markdown fence, parse YAML, extract optional Change-3 ``writer_structure``, and validate."""
+    """Validate the draft against the applicable structure and return any replacement to save."""
     clean_yaml = strip_markdown_fence(raw_reply)
     try:
         draft = yaml.safe_load(clean_yaml)
@@ -196,37 +205,26 @@ def _parse_validate_and_extract(
     effective_types = plan_activity_types
     writer_structure: dict[str, Any] | None = None
     if trial is not None:
-        from scripts.build.fresh.a1_trial import (
-            A1TrialStructureError,
-            apply_writer_structure,
-            refuse_draft_trial_keys,
-        )
-
         trial_key_err = refuse_draft_trial_keys(draft)
         if trial_key_err is not None:
             raise WriterCallError(trial_key_err)
-        if getattr(trial, "writer_step_freedom", False) and "writer_structure" in draft:
-            raw_ws = draft.pop("writer_structure")
-            if plan_lesson is None or pack is None:
-                raise WriterCallError(
-                    "a1_trial_writer_structure_invalid: plan_lesson and pack are required to validate writer_structure"
-                )
+        if getattr(trial, "writer_step_freedom", False):
+            replaces_structure = "writer_structure" in draft
             try:
-                effective = apply_writer_structure(
-                    plan_lesson,
-                    raw_ws,
-                    level=level,
-                    pack=pack,
-                    trial=trial,
-                )
+                structure = draft.pop("writer_structure", None)
+                if not replaces_structure and load_saved_structure is not None:
+                    structure = load_saved_structure()
+                if replaces_structure or structure is not None:
+                    if plan_lesson is None or pack is None:
+                        raise WriterCallError(
+                            f"{CODE_WRITER_STRUCTURE_INVALID}: plan_lesson and pack are required to validate writer_structure"
+                        )
+                    effective = apply_writer_structure(plan_lesson, structure, level=level, pack=pack, trial=trial)
+                    effective_types = {act["id"]: act["type"] for act in effective["activities"]}
+                    if replaces_structure:
+                        writer_structure = structure
             except A1TrialStructureError as err:
                 raise WriterCallError(str(err)) from err
-            writer_structure = raw_ws
-            effective_types = {
-                str(act["id"]): str(act["type"])
-                for act in (effective.get("activities") or [])
-                if isinstance(act, Mapping) and "id" in act and "type" in act
-            }
 
     errors = validate_draft(
         draft,
@@ -378,6 +376,11 @@ def dispatch_writer(
     draft_file = output_dir / f"lesson-{lesson_n}.draft.yaml"
     raw_file = output_dir / f"lesson-{lesson_n}.raw.txt"
     writer_meta_file = output_dir / f"lesson-{lesson_n}.writer.yaml"
+    steps_file = None
+    if trial is not None and getattr(trial, "writer_step_freedom", False):
+        steps_file = writer_structure_path(output_dir, lesson_n)
+        if steps_file.is_symlink():
+            raise WriterCallError(f"{CODE_WRITER_STRUCTURE_INVALID}: invalid writer structure file: {steps_file.name}")
 
     # Retry feedback must reach the writer without changing the stable input
     # series that bounds its regeneration budget. Seal the augmented prompt
@@ -594,7 +597,7 @@ def dispatch_writer(
         meta["base_prompt_sha256"] = base_prompt_sha256
     lock.atomic_write(writer_meta_file, yaml.safe_dump(meta, sort_keys=False).encode("utf-8"))
 
-    # 5. Parse and validate draft (and extract Change-3 writer_structure if active) before anything else reads it
+    # 5. Validate against an explicit replacement or the saved structure.
     draft, writer_structure = _parse_validate_and_extract(
         raw_reply,
         level=level,
@@ -603,19 +606,12 @@ def dispatch_writer(
         trial=trial,
         plan_lesson=plan_lesson,
         pack=pack,
+        load_saved_structure=partial(load_writer_structure, output_dir, lesson_n) if steps_file is not None else None,
     )
 
-    # 6. Save validated writer structure (when active) and validated draft with lock sidecar
-    steps_file: Path | None = None
-    if trial is not None and getattr(trial, "writer_step_freedom", False):
-        from scripts.build.fresh.a1_trial import writer_structure_path
-
-        candidate_steps = writer_structure_path(output_dir, lesson_n)
-        if writer_structure is not None:
-            lock.atomic_write(candidate_steps, lock.yaml_bytes(writer_structure))
-            steps_file = candidate_steps
-        elif candidate_steps.exists() and not candidate_steps.is_symlink():
-            candidate_steps.unlink()
+    # 6. Leave checked prewritten steps intact, or save the validated replacement.
+    if steps_file is not None and writer_structure is not None:
+        lock.atomic_write(steps_file, lock.yaml_bytes(writer_structure))
     lock.write(draft_file, lock.yaml_bytes(draft))
 
     result = {
@@ -629,6 +625,6 @@ def dispatch_writer(
         "raw_file": raw_file,
         "writer_meta_file": writer_meta_file,
     }
-    if steps_file is not None:
+    if steps_file is not None and steps_file.is_file():
         result["steps_file"] = steps_file
     return result

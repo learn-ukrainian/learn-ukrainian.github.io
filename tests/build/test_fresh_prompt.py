@@ -13,6 +13,7 @@ import pytest
 import yaml
 
 from scripts.build.fresh import runner
+from scripts.build.fresh.a1_trial import parse_a1_trial_bytes
 from scripts.build.fresh.immersion import compute_immersion_payload
 from scripts.build.fresh.manifest import learner_state_document, learner_state_sha256, materialize_learner_state
 from scripts.build.fresh.prompt import (
@@ -38,6 +39,7 @@ from scripts.build.fresh.requires_confirm import questions_from_draft, write_que
 from scripts.curriculum.evidence import lock
 from scripts.curriculum.learner_state.planned import PlannedState
 from scripts.review.prompts.render import ManifestReader, _learner_state_context
+from tests.build.test_fresh_a1_trial import _default_trial_doc
 
 pytestmark = pytest.mark.reads_content
 
@@ -232,6 +234,52 @@ def test_render_lesson_prompt_uncited_pending_form(sample_plan_entry, sample_lea
         "stress_source: pending"
     ) in rendered
     assert "stressed: mamy" not in rendered
+    assert check_rendered_prompt(
+        rendered,
+        sample_plan_entry,
+        CARDS_DIR / "a1.md",
+        learner_state=sample_learner_state,
+        word_store=SAMPLE_WORD_STORE,
+    ).passed
+
+
+def test_free_step_prompt_exposes_exact_locked_fields(sample_plan_entry, sample_learner_state, sample_cited_records):
+    settings = parse_a1_trial_bytes(lock.yaml_bytes(_default_trial_doc()))
+    trial = settings.lesson_for("a1", "sounds-letters-and-hello", 1)
+    assert trial is not None and trial.writer_step_freedom
+    introduces = {"letters": ["А"], "grammar": [], "vocabulary": ["W-001"]}
+    task = {
+        "id": "closing-task",
+        "action": "respond",
+        "context_en": "Someone greets you.",
+        "instruction_en": "Give a reply using the speaker's model.",
+        "response_mode": "spoken",
+        "success_criteria_en": ["Reply once.", "Speak without reading."],
+        "learner_reads": [],
+    }
+    sample_plan_entry["steps"][0]["introduces"] = introduces
+    sample_plan_entry["steps"][1]["task"] = task
+
+    rendered = render_lesson_prompt(
+        sample_plan_entry,
+        sample_cited_records,
+        sample_learner_state,
+        {"band_key": "a1-0", "advisory_uk_share": (15, 25), "permitted_languages": {"prose": ["en"]}},
+        level="a1",
+        slug="sounds-letters-and-hello",
+        lesson_n=1,
+        word_store=SAMPLE_WORD_STORE,
+        trial=trial,
+    )
+    first, closing = rendered.split("#### Step `s1`\n", 1)[1].split("#### Step `s2`\n", 1)
+    assert [
+        json.loads(line.removeprefix("- introduces: "))
+        for line in first.splitlines()
+        if line.startswith("- introduces: ")
+    ] == [introduces]
+    assert [
+        json.loads(line.removeprefix("- task: ")) for line in closing.splitlines() if line.startswith("- task: ")
+    ] == [task]
     assert check_rendered_prompt(
         rendered,
         sample_plan_entry,

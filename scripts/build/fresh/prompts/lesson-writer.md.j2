@@ -58,6 +58,12 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
 {% if step.evidence is defined and step.evidence %}- evidence: {{ step.evidence | join(', ') }}{% endif %}
 {% if step.practice is defined and step.practice %}- practice: {{ step.practice | join(', ') }}{% endif %}
 {% if step.paradigm is defined and step.paradigm %}- paradigm: {{ step.paradigm.id }} (word: {{ step.paradigm.word }}, forms: {{ step.paradigm.forms | join(', ') }}){% endif %}
+{% if a1_trial is defined and a1_trial and a1_trial.writer_step_freedom -%}
+{% if step.introduces is defined %}- introduces: {{ step.introduces | literal_json }}
+{% endif -%}
+{% if step.task is defined %}- task: {{ step.task | literal_json }}
+{% endif -%}
+{% endif -%}
 {% endfor %}
 
 {% if plan_entry.consolidation is defined and plan_entry.consolidation %}

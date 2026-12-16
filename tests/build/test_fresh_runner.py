@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -12,12 +13,15 @@ from pathlib import Path
 import pytest
 import yaml
 
-from scripts.build.fresh import assemble, runner
+from scripts.build.fresh import assemble, module, runner, writer
+from scripts.build.fresh.preflight import PreflightResult
 from scripts.build.fresh.regeneration import invalidate_lesson_resolution, load_ledger, record_failure
 from scripts.curriculum.evidence import lock
 from scripts.curriculum.learner_state.inventory_gate import GateFailure, GateReport
+from scripts.curriculum.learner_state.planned import PlannedState
 from scripts.curriculum.resolver import receipts
 from scripts.curriculum.resolver.inputs import Allowlist
+from tests.build.test_fresh_a1_trial import _seed_build_module_world
 from tests.build.test_fresh_assemble import (
     make_draft,
     make_pack,
@@ -36,6 +40,92 @@ from tests.curriculum.resolver.evidence_helpers import receipt_sources  # noqa: 
 
 pytestmark = pytest.mark.reads_content
 ROOT = Path(__file__).resolve().parents[2]
+
+
+@pytest.mark.parametrize("saved", ["valid", "stale", "malformed", "symlink", "dangling", "replaced"])
+def test_module_build_checks_saved_steps_when_writer_omits_structure(tmp_path, monkeypatch, saved):
+    """A missing writer_structure must not discard the only copy of the active step and activity list."""
+    slug = "sounds-letters-and-hello"
+    _, state, plan, _, _ = _seed_build_module_world(tmp_path)
+    lesson = plan["lessons"][0]
+    structure = {
+        "steps": [dict(lesson["steps"][0], id="s3")],
+        "activities": [dict(lesson["activities"][0], type="order")],
+    }
+    steps = state / "lesson-1.steps.yaml"
+    original = b"# Prewritten steps\n" + lock.yaml_bytes(structure)
+    if saved == "stale":
+        stale = copy.deepcopy(structure)
+        stale["steps"][0]["introduces"]["letters"] = []
+        original = lock.yaml_bytes(stale)
+    elif saved in {"malformed", "replaced"}:
+        original = b"steps: [\n"
+    if saved in {"symlink", "dangling"}:
+        target = tmp_path / "steps-target.yaml"
+        if saved == "symlink":
+            target.write_bytes(original)
+        steps.symlink_to(target)
+    else:
+        steps.write_bytes(original)
+
+    monkeypatch.setattr(module, "planned_state", lambda *a, **kw: PlannedState("a1", 1, 1, (), {}, {}, {}, {}, 0))
+    monkeypatch.setattr(
+        module,
+        "lesson_immersion_payload",
+        lambda *a, **kw: {"band_key": "a1-0", "advisory_uk_share": (15, 25), "permitted_languages": {"prose": ["en"]}},
+    )
+    monkeypatch.setattr(module, "preflight_lesson", lambda *a, **kw: PreflightResult(True, "ok", [], [], 0))
+    # End the real runner after Check 3 without reaching the resolver or any paid seat.
+    monkeypatch.setattr(
+        runner, "check_4_activities", lambda *a, **kw: (runner.failure(4, "fixture_boundary", "engine"), None)
+    )
+
+    def dispatch(**kwargs):
+        reply = make_draft(
+            module=f"a1/{slug}",
+            steps=[{"id": "s3", "blocks": [{"kind": "quote", "ref": "T-1"}, {"kind": "activity", "ref": "a1"}]}],
+            activities=[
+                {
+                    "id": "a1",
+                    "instruction": "Put these in order.",
+                    "items": ["Second", "First"],
+                    "correct_order": [1, 0],
+                    "explanation": "First comes before Second.",
+                },
+            ],
+            validate=False,
+        )
+        if saved == "replaced":
+            reply["writer_structure"] = structure
+
+        def fake_seat(task_id, prompt_file, result_file):
+            echoed = dict(re.findall(r'^  (\w+): "([0-9a-f]{64})"$', prompt_file.read_text(), re.MULTILINE))
+            reply["inputs"] = {key: echoed[key] for key in reply["inputs"]}
+            result_file.write_bytes(lock.yaml_bytes(reply))
+
+        return writer.dispatch_writer(**kwargs, fake_seat=fake_seat)
+
+    result = module.build_module(
+        "a1", slug, repo_root=tmp_path, lesson_n=1, writer_seat="agy:fixture", writer_dispatch=dispatch
+    )["lessons"][0]
+    if saved in {"valid", "replaced"}:
+        assert result["reason"] == "fixture_boundary", result
+        assert result["stopping_check"] == 4
+        checks = yaml.safe_load((state / "lesson-1.gates.yaml").read_bytes())["checks"]
+        assert [row["status"] for row in checks[:3]] == ["passed"] * 3
+        if saved == "valid":
+            assert steps.read_bytes() == original
+        else:
+            assert yaml.safe_load(steps.read_bytes()) == structure
+    else:
+        code = "a1_trial_plan_locked_field" if saved == "stale" else "a1_trial_writer_structure_invalid"
+        assert result["reason"].startswith(code), result
+        assert result["stopping_check"] == 1
+        assert not (state / "lesson-1.draft.yaml").exists()
+        if saved in {"symlink", "dangling"}:
+            assert steps.is_symlink()
+        else:
+            assert steps.read_bytes() == original
 
 
 def _confirm_fixture_form(state: Path, item: dict) -> None:
