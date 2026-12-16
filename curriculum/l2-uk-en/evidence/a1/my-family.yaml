@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: 33cdfed6a1a5ba1e483d95209023c4718e594661
+  mcp_commit: dd99ab7a1e840a25ea376d177cdc375946c0cee9
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: 4aa98720074c7b708916f3cda2d8735967e3b8aab911c222cd4a3e49a5ebb06e
@@ -311,7 +311,7 @@ videos:
   id: V-301
   models:
     letters: []
-    segment: 133.1–155.25
+    segment: 133.65–153.45
     words:
     - W-286
     - W-010
@@ -340,11 +340,14 @@ videos:
     - W-235
     - W-346
   title: Family photo conversation (ULP 1-07)
-  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=133.1,155.25
-  use: 'Full recorded family-photo conversation between Ivanka and Anna from ULP 1-07 (clip 12-A, 133.1 to 155.25 s). Open
-    check note for listener verification — Listen: the stress in «Ка́тя» (ULP 1-07 transcript prints first-syllable stress
-    «Ка́тя» while the trie fallback returns final-syllable stress «Катя́»; keep that line out of authoritative stress-marked
-    print until a listener checks the audio).'
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=133.65,153.45
+  use: 'Full recorded family-photo conversation between Ivanka and Anna from ULP 1-07 (clip 12-A, trimmed from 133.1-155.25
+    to 133.65-153.45 s to exclude the opening breath and trailing English commentary starting at 154.04 s). Listening receipt
+    settled all eight utterances and timestamps: 133.73-135.78 Це моя сім''я на фотографії; 136.56-137.75 Класно! Хто це?;
+    138.21-140.16 Це моя мама Марина; 140.34-142.63 Це мій тато Євген; 143.11-147.27 Це моя сестра Катя і мої брати Іван і
+    Денис (first-syllable stress on Катя confirmed on two listens, matching ULP 1-07 author-printed notes ulp-1-00-lesson-notes_l0007_w002;
+    trie fallback ignored as non-source); 147.96-149.17 А це твоя бабуся?; 149.64-151.38 Так, її звати Тетяна; 151.76-153.34
+    А це дідусь Микола.'
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/episode7/
@@ -401,8 +404,9 @@ videos:
     - W-239
   title: мої брати (my brothers)
   url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=266.55,267.85
-  use: 'Recorded drill phrase «мої брати» from ULP 1-07 (clip 12-B3, 266.55 to 267.85 s). Open check note for listener verification
-    — Listen: the recogniser heard an extra syllable between the two words.'
+  use: 'Recorded drill phrase «мої брати» from ULP 1-07 (clip 12-B3, 266.55 to 267.85 s). Settled by direct listening across
+    two passes and surrounding context (265.00 to 269.00 s): Anna Ohoiko clearly pronounces «Мої брати» with no extra syllable
+    and no English bleed.'
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/episode10/

@@ -13,18 +13,21 @@ focus: First greeting and introduction phrases (Привіт, Добрий де�
 overview_en: >-
   Greet someone with Привіт or Добрий день, ask Як справи?, reply Все добре or Непогано, introduce yourself
   with Мене звати…, ask a partner's name, and say До побачення using Anna Ohoiko recordings with verified
-  stress and English glosses. Hear and match all 33 Ukrainian letters in a supported alphabet pass with
-  familiar example words, sound, and glosses (soft sign ь shown in день with no standalone sound of its own),
-  then blend twelve taught letters (А, О, У, Е, І, М, Н, Т, К, Л, С, Р) into unseen syllables and words such
-  as мама, тато, молоко, місто, and кіт without audio or English help.
+  stress and English glosses. Hear and match the 32 sounded Ukrainian letters in a supported alphabet pass
+  with familiar example words, sound, and glosses, and see soft sign ь in день while hearing its softened
+  final consonant in the greeting recording «Добрий день», then blend twelve taught letters (А, О, У, Е, І,
+  М, Н, Т, К, Л, С, Р) into unseen syllables and words such as мама, тато, молоко, місто, and кіт without
+  audio or English help.
 objectives:
-- Carry out a short five-action spoken exchange (greet, ask how someone is, answer, ask back, and exchange
-  names) on a fresh cue with teaching models hidden during the first attempt.
-- Use Привіт and Мене звати independently, and handle Як справи? and добре with model support during
-  teaching (keeping them as use_with_model until Lesson 3).
-- Follow a supported pass through all 33 Ukrainian letters with Anna Ohoiko sound, example word, print, and
-  English gloss (noting soft sign ь has no standalone sound of its own) while keeping unaided reading and
-  blending to the twelve taught letters.
+- Carry out a short five-action informal spoken exchange across two brief meetings (greet, ask how the
+  partner is, answer, ask back, and exchange names) on a fresh cue with teaching models hidden on the first
+  attempt, while rehearsing the formal register with models in view.
+- Use Привіт and Мене звати independently, and handle Як справи? and добре with model support in teaching
+  (keeping them as use_with_model until Lesson 3); the closing check scores whole phrases rehearsed here,
+  while each word's tier states what later lessons may assume.
+- Follow a supported pass through all 33 Ukrainian letters using 32 Anna Ohoiko alphabet recordings with
+  example words, print, and English glosses, seeing soft sign ь in день while hearing «Добрий день», and
+  keep unaided reading and blending to the twelve taught letters.
 - Blend the twelve taught letters (А, О, У, Е, І, М, Н, Т, К, Л, С, Р) across the taught syllable and word
   patterns into unseen combinations without audio or English help before the first attempt.
 connects_to:
@@ -32,22 +35,16 @@ connects_to:
 prerequisites: []
 register: neutral
 changelog:
-- '35.0 (2026-12-16): Rewrite under Plan 4.1 and the four A1 trial rules (#13905 comment 7750386518, #13982).
-  Align with position 1 of the Plan 4.1 order file, mark all planned words by tier (use_alone, use_with_model,
-  recognise), bind Anna Ohoiko recordings with start and end times and listener open-point notes, and leave
-  step and workbook activity choices to the trial writer under Change 3 while locking outcome, inventory,
-  allowed help, and closing task. Revised after round-1 (F-01 to F-09) and round-2 (F-01 to F-06) Contract 1
-  reviews: restored full 33-letter supported alphabet pass with all 32 Anna Ohoiko ph-alphabet recordings and
-  glossed recognise example words (soft sign shown in den with no standalone sound), fixed three-syllable
-  open-CV classification of moloko, bound accepted recap return turns strictly to modelled check-in vs name
-  registers, added provisional check-in model cut V-118 and primer blending precedent T-110, and kept
-  learner-facing resource descriptions clean while keeping listener verification notes in teach/pack records.'
+- '35.0 (2026-12-16): Rewrite under Plan 4.1 and the four A1 trial rules (#13905 comment 7750386518, #13982)
+  with word tiers, Anna Ohoiko clips and timestamps, 33-letter supported pass, 12-letter blending, and open
+  writer steps/activities under Change 3; refined through Contract 1 rounds 1-3 (two-meeting informal closing
+  script, settled Anna Ohoiko V-118 cut, soft-sign V-102 pairing, print-only unseen blending feedback).'
 arc_ref:
   level: a1
   position: 1
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml
-  sha256: c30b880837295f2fc5e0708ac43dd19ead730883c7b94e2f9255f105be890875
+  sha256: 9446eb61f02c10eb1c9d32521902c48a63f7853c7e96d84acb45f3ff0c06ed14
 lessons:
 - n: 1
   slug: first-letters-first-words
@@ -55,24 +52,21 @@ lessons:
   kind: teach
   closes_with_recap: true
   job: Blend twelve taught letters across taught syllable patterns into unseen words, and carry out a short
-    first greeting, check-in, and name exchange on a fresh cue without teaching models.
+    five-action informal greeting, check-in, and name exchange on a fresh cue without teaching models.
   rationale: >-
     A1 trial opener under council decision #13905 (comment 7750386518) and Plan 4.1. Open on screen one
     with audible, stress-checked Ukrainian and English support beside it (Change 1) so an adult beginner
     immediately hears and uses a real first exchange. Keep the exchange short (greeting, name, how are you,
     goodbye at most) and print only dialogue lines whose transcript and Anna Ohoiko recording agree, each
-    with start and end times. Only use_alone words (привіт, мене, звати) must be used without help and count
-    as known later; Як справи? and добре are use_with_model until Lesson 3 (ruling 2026-12-16); all ten
-    reading words, all 32 supported-alphabet-pass example words, and dialogue support words are recognise and
-    glossed where they appear (Change 2). Note on W-279 (як, adv): this lesson uses the A1 interrogative-adverb
-    sense (PULS row 26: як, A1, прислівник) inside Як справи?; the shared word-store builder's limit=1 PULS
-    lookup (scripts/wiki/sources_db.py query_cefr_levels and scripts/curriculum/evidence/verify.py) binds row
-    25 (B1 particle) globally and refuses manual override, so the validator's advisory core_cefr_above_module
-    note is a word-store lookup artifact rather than an above-level teaching choice. Under Change 3, this plan
-    locks outcome, closing task, allowed help, and inventory while leaving the step sequence and workbook
-    activity selection (activities/consolidation empty here) to the trial writer in lesson-1.steps.yaml, judged
-    by the independent reviewer under Change 4; the finished teaching lesson must still include workbook
-    activities with strictly more than half scored, testing only taught or modelled words.
+    with start and end times. The closing check scores whole informal phrases rehearsed in this lesson,
+    while each word's tier states what later lessons may assume: only use_alone words (привіт, мене, звати)
+    count as known without help later; Як справи? (using the A1 interrogative adverb sense of як) and добре
+    stay use_with_model until Lesson 3 (ruling 2026-12-16); all ten reading words, 32 alphabet-pass example
+    words, and dialogue support words (including the formal set rehearsed with models in view) stay recognise
+    and are glossed where they appear (Change 2). Under Change 3, this plan locks outcome, closing task,
+    allowed help, and inventory while leaving step sequence and workbook activity selection to the trial
+    writer in lesson-1.steps.yaml (judged under Change 4); the finished teaching lesson must still include
+    workbook activities with strictly more than half scored, testing only taught or modelled words.
   inventory:
     phonetics:
       letters:
@@ -308,25 +302,24 @@ lessons:
       Open on screen one with a short audible first exchange (greeting, check-in, reply, ask back, name
       exchange, and goodbye at most) using only Anna Ohoiko recordings with verified stress and English glosses
       beside each line. Print a dialogue line only when transcript and recording agree, each carrying its own
-      recording with start and end times (V-101 to V-116 supply settled single-line clips). For the modelled
-      check-in «Як справи?», V-118 supplies a provisional interval cut from ULP 1-03 (185.50 to 187.50 s,
-      inside 183.19 to 187.71 s before V-110; listener open point — confirm exact start and end timestamps
-      before locking playback; use strictly as a teaching model line, never as a scored item). Play V-117
-      (ULP 1-03 scene 9-A, 183.19 to 200.51 s) for continuous listening exposure, keeping its unresolved third
-      line out of authoritative print until a listener settles the open point — Listen: «А у вас?» or «А вас?»
-      in the third line; in a test of both texts the recogniser leaned to «А вас?» here, while in 9-H3 it heard
-      «А у вас?» clearly. Secure the conversation before moving to letters: require replay, a brief breakdown of
-      what each turn does, a clear who-is-speaking-to-whom cue distinguishing formal ви for a newly met adult
-      (greeting Добрий день, check-in Як справи? / Як ви?, check-in return А у вас? [V-113] or Як ви? [V-108],
-      name question Як вас звати? [V-104] and name return А вас? [V-112], farewell До побачення) from informal
-      ти for a peer or friend (greeting Привіт, check-in Як справи? / Як ти? [V-107], name question Як тебе
-      звати? [V-105] and name return А тебе? [V-111]), a real choice of taught check-in replies (Все добре /
-      Непогано), and supported spoken rehearsal to answer, ask back on both check-in and name turns in the
-      matching register, and give one's own name. Then run a supported pass through all 33 Ukrainian letters
-      where the learner hears and matches every letter with its familiar example word, print, and English gloss
-      using all 32 Anna Ohoiko alphabet recordings (V-121 to V-132 for the twelve blending letters; V-141 to
-      V-160 for the remaining twenty sounded letters), and show soft sign ь in the taught word день while
-      explaining that ь has no recording and no sound of its own. Keep unaided reading and blending strictly on
+      recording with start and end times: V-101 to V-116 and V-118 (settled standalone Anna Ohoiko recording of
+      «Як справи?» from ULP 1-03 breakdown, 226.10 to 227.25 s) supply settled single-line clips. Play V-117
+      (ULP 1-03 scene 9-A, 183.19 to 200.51 s) for continuous listening exposure while keeping its third line
+      (189.02 to 189.58 s; closed for the plan: line not printed; heard short; author's print «А у вас?») out of
+      authoritative print and teaching «А у вас?» with settled V-113 (239.80 to 240.69 s) only. Secure the
+      conversation before moving to letters: require replay, a brief breakdown of what each turn does, a clear
+      who-is-speaking-to-whom cue distinguishing informal ти for a peer or friend (Привіт [V-101], Як справи?
+      [V-118] / Як ти? [V-107], Все добре [V-109] / Непогано [V-110], Мене звати… [V-103], Як тебе звати?
+      [V-105], А тебе? [V-111]) from formal ви for a newly met adult (Добрий день [V-102], Як ви? [V-108],
+      А у вас? [V-113], Як вас звати? [V-104], А вас? [V-112], До побачення [V-116]; etiquette formula
+      recognition grounded in X-101, check-in reply choice grounded in ULP models V-107 to V-110, V-113, V-118).
+      Rehearse the informal set for the closing check and rehearse the formal set with the model in view (not
+      scored in this lesson's closing check). Then run a supported pass through all 33 Ukrainian letters where
+      the learner hears and matches the 32 sounded letters with their familiar example words, print, and English
+      glosses using Anna Ohoiko alphabet recordings (V-121 to V-132 for the twelve blending letters; V-141 to
+      V-160 for the remaining twenty sounded letters), and sees soft sign ь in the printed word день while
+      hearing its softened final consonant in V-102 («Добрий день.»), noting that ь marks softness of the
+      preceding consonant and has no standalone sound of its own. Keep unaided reading and blending strictly on
       the twelve taught letters А, О, У, Е, І, М, Н, Т, К, Л, С, Р (grounded in T-102 for sound identification
       and T-110 for syllable and word blending). Require a worked blend and supported try for every blending
       pattern sampled in the closing check: (1) open CV syllables across all five taught vowels (explicitly
@@ -334,16 +327,17 @@ lessons:
       the consonant sounds softened before і while leaving the wider hard/soft consonant system to its later
       lesson), (2) closed CVC words (кіт, ніс, сік), (3) two-syllable open-CV words (мама, тато, море),
       (4) three-syllable open-CV words (молоко — мо-ло-ко, three syllables with one consonant before each
-      vowel), and (5) simple consonant-cluster words (місто, метро, сестра; V-133 to V-136 give word audio).
-      Practice and help rules: use familiar teaching clips (V-121 to V-132, V-141 to V-160, and dialogue lines)
-      for rehearsal, never locking scored transfer checks to the exact teaching-model clip; reserve scored
-      transfer checks for fresh cues (unseen blends of taught letters and patterns, held-out word recordings
-      specifying whether the learner identifies an isolated sound or a word's initial sound, or fresh meaning
-      checks that keep English options visible and reveal Ukrainian transcripts and keyed translations only
-      after all first responses are recorded). Allowed help during teaching: matching Anna Ohoiko audio,
-      verified stress, English glosses, and a supplied model name for writing or typing practice. Before any
-      scored first attempt, hide answer-revealing audio, transcripts, stress marks, and teaching models; mark
-      any writer-authored example as written by us, never as a quotation.
+      vowel), and (5) simple consonant-cluster words (місто, метро, сестра). Promise word playback audio only
+      for the four words that have bound recordings (V-133 мама, V-134 тато, V-135 сестра, V-136 молоко); other
+      unseen blending combinations receive the printed answer after the first try. Practice and help rules: use
+      familiar teaching clips (V-121 to V-132, V-141 to V-160, and dialogue lines) for rehearsal, never locking
+      scored transfer checks to the exact teaching-model clip; reserve scored transfer checks for fresh cues
+      (unseen blends of taught letters and patterns, or fresh meaning checks that keep English options visible
+      and reveal Ukrainian transcripts and keyed translations only after all first responses are recorded).
+      Allowed help during teaching: matching Anna Ohoiko audio, verified stress, English glosses, and a supplied
+      model name for writing or typing practice. Before any scored first attempt, hide answer-revealing audio,
+      transcripts, stress marks, and teaching models; mark any writer-authored example as written by us, never
+      as a quotation.
     introduces:
       letters:
       - А
@@ -456,9 +450,12 @@ lessons:
     - T-110
     - V-101
     - V-103
+    - V-105
+    - V-107
     - V-109
-    - V-116
-    - V-117
+    - V-110
+    - V-111
+    - V-118
     - V-121
     - V-122
     - V-123
@@ -475,37 +472,44 @@ lessons:
       id: t1
       action: respond
       context_en: >-
-        Closing check with two parts scored separately: (1) a short spoken first exchange on a fresh situation
-        separate from the teaching dialogue — the learner receives only the fresh cue (explicitly naming formal
-        ви with a newly met adult or informal ти with a peer) and the partner's spoken turns, with all teaching
-        models, notes, stress marks, and English glosses withheld throughout the scored first attempt. Accepted
-        taught responses match the preceding turn and register actually modelled and rehearsed in teaching:
-        greeting (Привіт informal / Добрий день formal), check-in (Як справи?, Як ти? informal, or Як ви?
-        formal), check-in reply (Все добре or Непогано), check-in return (А у вас? or Як ви? formal; Як ти?
-        informal), and name exchange (Мене звати… plus name return А вас? or Як вас звати? formal; А тебе? or
-        Як тебе звати? informal). Record any model-supported retry separately from the first attempt, while
-        keeping Як справи? and добре as use_with_model in course progression until Lesson 3; (2) a separate
-        unaided reading and blending check on unseen syllables and short words made strictly from the twelve
-        taught letters (А, О, У, Е, І, М, Н, Т, К, Л, С, Р) and only the blending patterns demonstrated and
-        rehearsed in teaching (open CV including before-і, closed CVC, two-syllable open CV, three-syllable
-        open CV if rehearsed, and taught consonant-cluster patterns), with zero audio, stress marks,
-        translations, or hints before the first try.
+        Closing check with two parts scored separately: (1) a single first-attempt informal spoken check across
+        two brief peer meetings on the same fresh cue card (teaching models, notes, stress marks, and English
+        glosses hidden throughout the first attempt), with fixed partner scripts so each of the five actions has
+        its own turn and is credited once: Meeting A (learner starts) — learner greets (action 1: Привіт),
+        partner greets back only and waits, learner asks how the partner is (action 2: Як справи? or Як ти?),
+        partner answers and does not ask back; Meeting B (partner starts) — partner greets and asks how the
+        learner is, learner answers (action 3: Все добре or Непогано) and asks back (action 4: Як ти?), partner
+        answers and waits, learner gives their own name and asks for the partner's (action 5: Мене звати… plus
+        А тебе? or Як тебе звати?), partner gives their name. Only these pack-recorded informal whole phrases
+        count on the scored attempt; the formal set (Добрий день, Як ви?, А у вас?, Як вас звати?, А вас?) is
+        rehearsed with the model in view during teaching and is not scored here. The check scores whole phrases
+        rehearsed in this lesson, while the tier of a word states what later lessons may assume; record any
+        model-supported retry separately from the first attempt; (2) a separate unaided reading and blending
+        check on unseen syllables and short words made strictly from the twelve taught letters (А, О, У, Е, І,
+        М, Н, Т, К, Л, С, Р) and only the blending patterns demonstrated and rehearsed in teaching (open CV
+        including before-і, closed CVC, two-syllable open CV, three-syllable open CV, and taught
+        consonant-cluster patterns), with zero audio, stress marks, translations, or hints before the first try;
+        after the first try, show the printed answer (and play bound audio only for words that have it, V-133 to
+        V-136).
       instruction_en: >-
-        First, hold a short spoken exchange on the new situation — greet your partner, ask how they are, answer
-        when asked, ask back using the taught return phrase for that turn and register, give your name and find
-        out theirs (and say goodbye if closing) — with all teaching models and notes hidden during your first
-        attempt. Second, read aloud unseen syllables and short words built only from the twelve taught letters
-        and taught blending patterns, with sound and English help hidden until after your first try.
+        First, complete the two brief informal peer meetings on the new cue card — in Meeting A greet your
+        partner and ask how they are; in Meeting B answer how you are, ask back, give your name, and ask theirs
+        — with teaching models and notes hidden on your first attempt. Second, read aloud unseen syllables and
+        short words built only from the twelve taught letters and taught blending patterns, with help hidden
+        until after your first try.
       response_mode: spoken
       success_criteria_en:
-      - 'Completes all five spoken actions on the first attempt with teaching models withheld, matching the
-        preceding turn and register modelled in teaching: greeting, asking how the partner is, answering, asking
-        back on the check-in, and exchanging names (giving own name and asking theirs).'
-      - Records any model-supported retry separately from the unaided first attempt; preserves Привіт and Мене
-        звати as use_alone and Як справи? / добре as use_with_model until Lesson 3.
+      - 'Completes all five informal spoken actions once each on the first attempt with models hidden: Meeting A
+        action 1 greeting (Привіт) and action 2 check-in (Як справи? or Як ти?); Meeting B action 3 answer (Все
+        добре or Непогано), action 4 return check-in (Як ти?), and action 5 name exchange (Мене звати… plus А
+        тебе? or Як тебе звати?).'
+      - Records any model-supported retry separately from the unaided first attempt; the closing check scores
+        whole phrases rehearsed in this lesson while word tiers govern later progression (Привіт and Мене звати
+        as use_alone; Як справи? and добре as use_with_model until Lesson 3).
       - Blends unseen syllables and short words built strictly from А, О, У, Е, І, М, Н, Т, К, Л, С, Р and
         rehearsed blending patterns with audio, stress marks, and English glosses hidden until after the first
-        response; conversation and blending are scored separately.
+        response (showing printed answers after the first try, with playback only where bound in V-133 to V-136);
+        conversation and blending are scored separately.
       learner_reads: []
     needs: []
   consolidation: []
@@ -515,8 +519,8 @@ lessons:
     use: Full recorded meeting dialogue between Olena and John from ULP 1-03 (183.19 to 200.51 s); listen for
       how the speakers greet each other, check in, and exchange names.
   - evidence: V-118
-    use: Recorded check-in model «Як справи?» from ULP 1-03 (provisional cut 185.50 to 187.50 s) for hearing
-      and repeating how to ask how someone is.
+    use: Standalone Anna Ohoiko recording of «Як справи?» from ULP 1-03 (226.10 to 227.25 s) for hearing and
+      repeating how to ask how someone is.
   - evidence: V-101
     use: Standalone Anna Ohoiko recording of «Привіт.» (0.0 to 0.71 s) for informal peer greeting and playback.
   - evidence: V-102
@@ -632,11 +636,11 @@ lessons:
       Two adults (Olena and John in ULP 1-03) meet formally (ви) for the first time and hold a short opening
       exchange covering greeting, check-in, reply, return turn, name exchange, and closing, paired with a clear
       register cue contrasting formal Добрий день / ви with informal peer greeting Привіт / ти. Print only lines
-      where transcript and Anna Ohoiko recording agree with start and end times (single-line clips V-101 to
-      V-116, plus provisional check-in model cut V-118 «Як справи?» 185.50 to 187.50 s pending listener
-      confirmation of exact boundaries); play V-117 (clip 9-A, 183.19 to 200.51 s) for continuous listening
-      exposure while keeping its unresolved third line («А у вас?» vs «А вас?») out of authoritative print
-      until a listener confirms it.
+      where transcript and Anna Ohoiko recording agree with start and end times (settled single-line clips V-101
+      to V-116 and standalone Anna Ohoiko V-118 «Як справи?» 226.10 to 227.25 s); play V-117 (clip 9-A, 183.19 to
+      200.51 s) for continuous listening exposure while keeping its line 3 return turn (189.02 to 189.58 s;
+      closed for the plan: line not printed; heard short; author's print «А у вас?») out of authoritative print
+      and teaching «А у вас?» with settled V-113 (239.80 to 240.69 s) only.
     setting: First formal meeting between two newly introduced adults, contrasted with an informal peer greeting.
     speakers:
     - name: Олена

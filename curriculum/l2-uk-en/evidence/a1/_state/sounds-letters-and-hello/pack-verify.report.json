@@ -17,11 +17,11 @@
   "not_checked": [],
   "pack": {
     "path": "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml",
-    "sha256": "c30b880837295f2fc5e0708ac43dd19ead730883c7b94e2f9255f105be890875"
+    "sha256": "9446eb61f02c10eb1c9d32521902c48a63f7853c7e96d84acb45f3ff0c06ed14"
   },
   "pack_lock": {
     "path": "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock",
-    "sha256": "2535684652788cf3fc559268fbf87154d52ea718d78c1ec3c8425e384f3608a0"
+    "sha256": "ae72fa47665baa8662fea4ee96ba68a9e8e578c26b723e41a0c2054e274e7770"
   },
   "report_schema": 1,
   "reports": [],

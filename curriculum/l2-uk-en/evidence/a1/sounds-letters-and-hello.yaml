@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: d658a11b5d7798c1e919c8db02a7d6e4d19c5b5d
+  mcp_commit: dd99ab7a1e840a25ea376d177cdc375946c0cee9
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: 5d2731f15d916166b2bdd833c96ede05be27c26815a3f9de280e1f2ed61ff0f2
@@ -19,7 +19,8 @@ exercises:
     Подяка: Вельми вдячний! Щиро дякую! Красненько дякую!
 
     Прощання: До побачення! Бувайте! Щасливо! На все добре!'
-  pattern: Choose an appropriate greeting, check-in response, or farewell for a peer or newly met adult.
+  pattern: Identify appropriate etiquette formulas (greetings and farewells) for a peer or newly met adult; ULP check-in models
+    V-107 to V-110 and V-113 ground check-in reply choice.
   quote: '2. Визначте етикетні формули ділового спілкування (усно).
 
     Вітання: Привіт! Доброго ранку! Вітаннячко! Добрий день!
@@ -596,10 +597,12 @@ videos:
   title: First greeting and introduction scene (ULP 1-03)
   url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=183.19,200.51
   use: 'Full recorded meeting dialogue between Olena and John from ULP 1-03 (clip 9-A, 183.19 to 200.51 s), covering greeting,
-    asking how someone is, answering, asking back and exchanging names. Open check note for listener verification — Listen:
-    «А у вас?» or «А вас?» in the third line. In a test of both texts the recogniser leaned to «А вас?» here; in 9-H3 it heard
-    «А у вас?» clearly. Keep line 3 out of authoritative print until settled by a listener; use the settled individual clips
-    (V-101 to V-116) for printed dialogue lines.'
+    asking how someone is, answering, asking back and exchanging names. Listening check confirmed ten utterances cleanly (183.19-183.94,
+    184.74-185.43, 186.19-186.88, 187.65-188.53, 190.05-190.99, 191.82-192.72, 193.77-194.31, 194.86-195.48, 196.11-197.22,
+    198.02-199.04, 199.87-200.51 s). Line 3 return turn (189.02 to 189.58 s) is closed for the plan: line not printed; heard
+    short; author''s print «А у вас?» (in fast speech у before вас shortens to a long в; let it be heard inside the whole
+    clip and teach «А у вас?» with V-113 239.80 to 240.69 s only). Use settled standalone clips (V-101 to V-116, V-118) for
+    printed teaching lines.'
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/episode3/
@@ -612,15 +615,17 @@ videos:
   id: V-118
   models:
     letters: []
-    segment: 185.50–187.50
+    segment: 226.10–227.25
     words:
     - W-279
     - W-322
   title: Як справи? (How are you?)
-  url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=185.50,187.50
-  use: 'Excerpted check-in model line «Як справи?» from ULP 1-03 scene 9-A (provisional cut 185.50 to 187.50 s, inside 183.19
-    to 187.71 s before clip 9-H4 «Непогано.»). Open check note for listener verification — Listen: confirm exact start and
-    end timestamps of «Як справи?» before locking playback; use strictly as a teaching model line, never as a scored item.'
+  url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=226.10,227.25
+  use: 'Standalone Anna Ohoiko recording of «Як справи?» from the ULP 1-03 dialogue breakdown (226.10 to 227.25 s; settled
+    by direct listening and silence-boundary check: clean standalone utterance in Anna Ohoiko''s voice with silence at both
+    boundaries, replacing the earlier provisional dialogue cut). Evidence metadata note on W-279 (як): Lesson 1 teaches the
+    A1 interrogative adverb sense (PULS row 26: як, A1, прислівник); the shared word store''s single-row PULS lookup binds
+    row 25 (B1 particle) globally.'
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
