@@ -1,920 +1,526 @@
 plan_schema: 2
 module: my-family
 level: a1
-sequence: 4
+sequence: 12
 slug: my-family
-version: '15.0'
-title: родина
-subtitle: Family photo captions, five new letters, the apostrophe and the b/p sound pair
-focus: Introduce people in a chosen family photo or equivalent using supported possessive phrases.
-  Practise the new letters and sound contrasts with English support, then write captions and rehearse a short exchange.
+version: '16.0'
+title: Моя сім'я
+subtitle: Naming close family members, мій / моя / мої pairs, and giving a relative's name
+focus: A1 trial family lesson (position 12 of Plan 4.1). Open with the ULP 1-07 family-photo conversation
+  (clip 12-A), practise close family nouns paired with мій, моя, or мої and Його звати / Її звати with
+  Anna Ohoiko recordings, and finish with a short exchange introducing the learner's own close family and
+  separate single-picture checks.
+overview_en: >-
+  Learn to name close family members — мама, тато, брат, сестра, бабуся, дідусь, батьки, брати, and сім'я —
+  pair each word with the matching form of my (мій, моя, or мої), and give a relative's name with Його звати
+  or Її звати using Anna Ohoiko's ULP 1-07 family-photo conversation and recordings.
 objectives:
-- Introduce selected people or a pet using supported possessive chunks.
-- Acquire the five staged letters and use the apostrophe in a source-attested family word.
-- Distinguish the b/p family and write meaningful supported captions.
-- Reuse word stress and question and statement contours when speaking about a photo.
+- Name close family members using learned whole pairs with мій, моя, or мої (matching the family noun rather
+  than the speaker).
+- Give a relative's name with Його звати or Її звати and understand family words including твій / твоя / твої
+  and optional immediate-family labels.
+- Hold a short spoken exchange answering Хто це? about two or three members of your own close family and
+  identify separate single family pictures without a Ukrainian word list or possessive chart.
 connects_to:
-- reading-ukrainian
+- i-have
 prerequisites:
-- who-am-i
-register: neutral
+- who-and-what
+register: informal
 changelog:
-- '1.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only;
-  no lesson builds.'
-- '2.0 (2026-12-01): Practise letters, apostrophe placement and voicing with feedback. Reuse stress
-  and intonation, teach complete family captions, and give the recap a solo route.'
-- '3.0 (2026-12-01): Practise sound values in words, sort voiced and voiceless sounds across
-  familiar pairs, and model the photo question and its reply.'
-- '4.0 (2026-12-01): Add a sourced spouse caption and the two whole oral possessive chunks
-  before their agreement lesson in position 8.'
-- '5.0 (2026-12-01): Contrast joined and separate pronunciation, and align the worked
-  replies, replay cues and recap print with their activities.'
-- '6.0 (2026-12-01): Teach the existing mother, father, children and dog forms.
-  Keep the closing captions within constructions taught in the module.'
-- '7.0 (2026-12-01): Teach the attested spouse and partner labels and a fixed first-person
-  possession opening.'
-- '8.0 (2026-12-01): Add bounded original audio models for the two pet labels and
-  practise their meaning by ear.'
-- '9.0 (2026-12-01): Limit the recap caption bank to whole possessive phrases
-  already modelled in the module.'
-- '10.0 (2026-12-01): Use the two practised photo captions in the recap and
-  name the work of the third lesson.'
-- '11.0 (2026-12-01): Offer both practised parent caption pairs in the recap
-  and ground the romantic noun cues in their attested meaning.'
-- '12.0 (2026-12-02): Use five stress-verified words in the opening-sound sort and preserve the
-  child and spouse tasks while the two romantic nouns await exact-form stress verification.'
-- '13.0 (2026-12-04): Bind the animal-label check to its recordings and make print cues explicit for the sound sorts.'
-- '14.0 (2026-12-04): Let learners choose any two practised family photos for the closing captions.'
-- '15.0 (2026-12-04): Name the practised son and daughter captions in the recap.'
+- '16.0 (2026-12-16): Rewrite under Plan 4.1 section 2 and the four A1 trial rules (#13905 comment 7750386518,
+  #13982). Align with position 12 of the Plan 4.1 order file, mark all family target words as use_with_model
+  per the 2026-12-16 ruling and extended family words as recognise, bind ULP 1-07 / ULP 1-06 / ULP 1-10 / FMU
+  1-33 / phrase-page Anna Ohoiko recordings with listener open points (12-A, 12-B3), and leave step ordering
+  to the trial writer under Change 3 while keeping the post-L13 held-out family trial completely out of this lesson.'
 arc_ref:
   level: a1
-  position: 4
+  position: 12
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/my-family.yaml
-  sha256: 'cc348cf8497d6028b97d143aaf7c909301daf84c68524a2af682473cf6f94515'
+  sha256: cc348cf8497d6028b97d143aaf7c909301daf84c68524a2af682473cf6f94515
 lessons:
 - n: 1
-  slug: people-in-my-circle
-  title: Naming people in a photo
+  slug: my-family
+  title: Моя сім'я
   kind: teach
-  job: Identify chosen people with supported family labels and recognise four new letters.
-  rationale: A chosen family, trusted circle or fictional photo avoids assumptions about household or
-    relationships. Possessives are supported label chunks here, not an agreement lesson. English explains
-    the task and the source-grounded model. Spoken rehearsal precedes supported print. New words are chosen
-    for this adult purpose rather than to fill a vocabulary quota; no activity prompt gives its answer,
-    and choice order is shuffled.
+  closes_with_recap: true
+  job: Name close family members with matching мій, моя, or мої pairs, give a relative's name with Його звати
+    or Її звати, and hold a short exchange about your own family.
+  rationale: >-
+    A1 trial family confirmation lesson (position 12 of Plan 4.1, section 2) under council decision #13905
+    (comment 7750386518). Uses Anna Ohoiko's ULP 1-07 family-photo conversation (clip 12-A), drills 12-B1 to
+    12-B5 and 12-C, and single-word recordings 12-w01 to 12-w22. Per the 2026-12-16 builder ruling, all new
+    family words and possessive pairs in Lesson 12 carry tier use_with_model (recognise words are glossed
+    inline); only prior use_alone words (звати, це, хто, а, і, на) are recycled as known. Systematic gender
+    agreement and моє wait for Section 3 (Lessons 15 to 17), and У мене є waits for Lesson 13. Do not mention,
+    describe, or imitate the post-Lesson 13 held-out family trial; keep scored picture items as separate
+    single pictures, never a whole family group to introduce. Under Change 3, the trial writer chooses the
+    step sequence and practice structure in lesson-1.steps.yaml while preserving this outcome, inventory,
+    allowed help, and closing task.
   inventory:
-    phonetics:
-      letters: &id001
-      - Й
-      - Ї
-      - Ю
-      - Є
-      sounds: []
     grammar:
-    - id: G-a1-019
-      point: The newly acquired iotated vowel letters are interpreted from source sound models; the letter
-        with two dots always represents two sounds.
+    - id: G-a1-033
+      point: Possessive forms for my match the family noun rather than the speaker and are learned as whole
+        masculine, feminine and plural pairs before systematic gender agreement.
       evidence:
-      - T-302
-    vocabulary:
-      core:
-      - lemma: мама
-        evidence: W-081
-        forms:
-        - noun:anim:f:v_naz
-      - lemma: мати
-        evidence: W-210
-        forms:
-        - noun:anim:f:v_naz
-      - lemma: тато
-        evidence: W-101
-        forms:
-        - noun:anim:m:v_naz
-      - lemma: родина
-        evidence: W-205
-        forms:
-        - noun:inanim:f:v_naz
-      - lemma: мій
-        evidence: W-010
-        forms:
-        - adj:m:v_naz:pron:pos
-        - adj:f:v_naz:pron:pos
-        - adj:n:v_naz:pron:pos
-        - adj:p:v_naz:pron:pos
-        - adj:f:v_zna:pron:pos
-      - lemma: твій
-        evidence: W-011
-        forms:
-        - adj:m:v_naz:pron:pos
-        - adj:f:v_naz:pron:pos
-      incidental: []
-      recycled:
-      - W-001
-      - W-002
-      - W-091
-      - W-093
-      - W-096
-      - W-062
-  steps:
-  - id: s1
-    kind: teach
-    teach: Connect the letters with their sound cues in T-302. Read «мій» for one sound at Й.
-      Read «мої» for two sounds at Ї, and «мою» and «моє» for the two sounds of Ю and Є after a vowel.
-      Present the last three as fixed sound examples. Offer V-302 through V-305 for optional replay.
-      Teach mother and father captions as whole speaker pairs from T-303 and T-304.
-      Place «мати» and «мама» under the same mother card so the learner recognises both labels.
-      Model «моя мама» and «твоя мама» for the
-      mother, «мій тато» and «твій тато» for the father. Use the speaker arrow on the caption card
-      to choose a whole label. Ask «Твоя мама?» with the familiar question contour and answer
-      «Так, моя мама.» with the statement contour. Show a wrong guess on the same photo,
-      «Твій тато?» and the short reply «Ні.» before showing the correct caption. Say the question
-      and both possible replies with the visible contour cues. Save agreement for position 8.
-    introduces:
-      letters: *id001
-      grammar:
-      - G-a1-019
-      vocabulary:
-      - W-081
-      - W-210
-      - W-101
-      - W-205
-      - W-010
-      - W-011
-    uses:
-      grammar:
-      - G-a1-014
-      vocabulary:
-      - W-001
-      - W-002
-      - W-091
-      - W-093
-      - W-096
-      - W-062
-    evidence: &id003
-    - T-302
-    - T-303
-    - T-304
-    - V-301
-    - V-302
-    - V-303
-    - V-304
-    - V-305
-    practice:
-    - a1
-    needs: []
-  - id: s2
-    kind: practice
-    uses:
-      grammar:
-      - G-a1-019
-      - G-a1-014
-      vocabulary:
-      - W-081
-      - W-210
-      - W-101
-      - W-205
-      - W-010
-      - W-011
-      - W-001
-      - W-002
-      - W-091
-      - W-093
-      - W-096
-      - W-062
-    evidence: *id003
-    practice:
-    - a2
-    - a3
-    needs: []
-  consolidation:
-  - a2
-  - a3
-  activities:
-  - id: a1
-    type: observe
-    placement: inline
-    focus: Follow a worked photo card with two speakers. Model the question and reply, and mark their
-      speech contours. Point to a person's place on the card, ask the two-word question and choose a
-      known affirmative or negative response using its English cue and the matching whole caption.
-    targets:
-    - W-081
-    - W-210
-    - W-101
-    - W-205
-    - W-010
-    - W-011
-    - W-096
-    - W-062
-    learner_reads: []
-  - id: a2
-    type: match-up
-    placement: workbook
-    focus: Match acquired family labels to the selected people on a fictional profile. Use only the supported
-      possessive-label models and both labels for the mother. Put synonymous labels on different
-      cards and explain how their meanings relate in feedback.
-    targets:
-    - W-081
-    - W-210
-    - W-101
-    - W-205
-    - W-010
-    - W-011
-    - W-001
-    - W-002
-    - W-091
-    learner_reads: []
-  - id: a3
-    type: quiz
-    placement: workbook
-    focus: Highlight the last letter in each of «мій», «мої», «мою» and «моє» in shuffled order.
-      Choose how many sounds that letter represents in the word. Use the T-302 diagram for feedback
-      and show the one sound or two sounds of that specific example. Compare with the worked graphic
-      before saying each cue. Optional recordings illustrate the letters.
-    targets:
-    - W-010
-    learner_reads: []
-  videos:
-  - evidence: V-301
-    use: Optional whole-video exposure to the lesson situation.
-  - evidence: V-302
-    use: Replay Й to hear its sound before choosing the count in the worked word.
-  - evidence: V-303
-    use: Optional replay of Ї to hear its two sounds.
-  - evidence: V-304
-    use: Replay Ю to hear its two sounds before the word examples.
-  - evidence: V-305
-    use: Replay Є to hear its two sounds before the word examples.
-  practice:
-    vocabulary: core
-    stress: []
-    patterns:
-    - a2
-- n: 2
-  slug: family-and-apostrophe
-  title: сім’я
-  kind: teach
-  job: Read a family word with the apostrophe and choose labels for children and spouses.
-  rationale: Separate pronunciation has an immediate use in a familiar family label. The source rules
-    are reduced to the encountered pattern; no exhaustive spelling exceptions or line-break drills appear.
-    English explains the task and the source-grounded model. Spoken rehearsal precedes supported print.
-    New words are chosen for this adult purpose rather than to fill a vocabulary quota; no activity prompt
-    gives its answer, and choice order is shuffled.
-  inventory:
-    phonetics:
-      letters: &id004 []
-      sounds: []
-    grammar:
-    - id: G-a1-020
-      point: 'An apostrophe marks separate pronunciation: the preceding consonant remains hard and the
-        following iotated vowel letter represents two sounds.'
-      evidence:
-      - T-301
+      - T-304
+      - T-306
+      - T-308
+      - T-312
     vocabulary:
       core:
       - lemma: сім'я
         evidence: W-138
+        tier: use_with_model
         forms:
         - noun:inanim:f:v_naz:xp1
-      - lemma: дитина
-        evidence: W-202
+      - lemma: мама
+        evidence: W-081
+        tier: use_with_model
         forms:
         - noun:anim:f:v_naz
-        - noun:anim:p:v_naz
-      - lemma: син
-        evidence: W-158
+      - lemma: тато
+        evidence: W-101
+        tier: use_with_model
         forms:
         - noun:anim:m:v_naz
-      - lemma: донька
-        evidence: W-229
-        forms:
-        - noun:anim:f:v_naz
-      - lemma: дружина
-        evidence: W-240
-        forms:
-        - noun:anim:f:v_naz
-      - lemma: чоловік
-        evidence: W-233
-        forms:
-        - noun:anim:m:v_naz
-      incidental: []
-      recycled:
-      - W-081
-      - W-101
-      - W-205
-      - W-010
-      - W-011
-  steps:
-  - id: s1
-    kind: teach
-    teach: Use «пюре» and «п’ю» from T-307 as fixed sound examples. In «пюре» the soft consonant
-      joins to the vowel. In «п’ю» the hard consonant stays separate and the vowel letter represents
-      two sounds. Show the joined and split diagrams, then apply the split cue to «сім’я».
-      Keep the typographic apostrophe in learner print. Introduce the child, son and daughter labels in
-      a chosen profile. Contrast a one-child picture labelled «дитина» with a group labelled «діти».
-      Present these as whole labels. Show two caption choices for the same speaker, such as «мій син» and
-      «моя донька», then show the matching your captions. Reuse the speaker arrow from lesson 1.
-      Offer the wife and husband labels in two worked adult spouse profiles. Play V-307 and V-310
-      with each photo cue. Teach the spouse meanings here and keep the labels by ear until Ж and Ч
-      are acquired. Let the learner choose a worked adult profile.
-    introduces:
-      letters: *id004
-      grammar: &id005
-      - G-a1-020
-      vocabulary:
-      - W-138
-      - W-202
-      - W-158
-      - W-229
-      - W-240
-      - W-233
-    uses:
-      grammar: []
-      vocabulary:
-      - W-081
-      - W-101
-      - W-205
-      - W-010
-      - W-011
-    evidence: &id006
-    - T-301
-    - T-303
-    - T-304
-    - T-306
-    - T-307
-    - V-301
-    - V-307
-    - V-310
-    practice:
-    - a1
-    needs: []
-  - id: s2
-    kind: practice
-    uses:
-      grammar: *id005
-      vocabulary:
-      - W-138
-      - W-202
-      - W-158
-      - W-229
-      - W-240
-      - W-233
-      - W-081
-      - W-101
-      - W-205
-      - W-010
-      - W-011
-    evidence: *id006
-    practice:
-    - a2
-    - a3
-    needs: []
-  consolidation:
-  - a2
-  - a3
-  activities:
-  - id: a1
-    type: observe
-    placement: inline
-    focus: Observe the apostrophe in the source-attested family word. Use the two separate print cues
-      from T-301 and say the worked form. Use the word as the title of a family photo. Match the English
-      spouse cues to their two adult photos and rehearse the oral models.
-    targets:
-    - W-138
-    - W-202
-    - W-158
-    - W-229
-    - W-240
-    - W-233
-    learner_reads: []
-  - id: a2
-    type: quiz
-    placement: workbook
-    focus: Select a label matching a person or group on a fictional family card. Include the one-child
-      and group-photo contrast. Each item has at least two plausible printed choices with exactly one
-      contextual key. Put the two words for a family in separate items. Shuffle the choices and explain
-      the relationship in feedback.
-    targets:
-    - W-138
-    - W-202
-    - W-158
-    - W-229
-    - W-081
-    - W-101
-    - W-205
-    learner_reads: []
-    options:
-    - сім’я
-    - родина
-    - дитина
-    - діти
-    - син
-    - донька
-    - мама
-    - тато
-  - id: a3
-    type: quiz
-    placement: workbook
-    focus: Match the two printed T-307 examples to the joined or separate diagram using the worked
-      print cues. Explain what the apostrophe changes before Ю. Then show the letters of the family
-      word as tiles with the apostrophe misplaced. Select the repair, assemble the word in its correct
-      order, and check the gap against the split pronunciation diagram.
-    targets:
-    - W-138
-    learner_reads:
-    - ref: T-307
-      words:
-      - пюре
-      - п’ю
-      - сім’я
-    options: []
-  videos:
-  - evidence: V-301
-    use: Listen for familiar family words, then build labels for the worked photo.
-  practice:
-    vocabulary: core
-    stress: []
-    patterns:
-    - a2
-- n: 3
-  slug: family-voice-pair
-  title: Family and pet labels with the b/p sound pair
-  kind: teach
-  job: Introduce siblings, grandparents or a pet and distinguish the b/p sound family.
-  rationale: The new voice pair recycles a letter in useful family words. Learners choose which people
-    to discuss, including fictional profiles. English explains the task and the source-grounded model.
-    Spoken rehearsal precedes supported print. New words are chosen for this adult purpose rather than
-    to fill a vocabulary quota; no activity prompt gives its answer, and choice order is shuffled.
-  inventory:
-    phonetics:
-      letters: &id007
-      - Б
-      sounds: []
-    grammar:
-    - id: G-a1-021
-      point: The newly acquired voiced consonant and its previously acquired voiceless partner are contrasted
-        by voice in source-modelled family words.
-      evidence:
-      - T-305
-    vocabulary:
-      core:
-      - lemma: сестра
-        evidence: W-206
-        forms:
-        - noun:anim:f:v_naz
       - lemma: брат
         evidence: W-239
+        tier: use_with_model
         forms:
         - noun:anim:m:v_naz
-      - lemma: батько
-        evidence: W-222
+        - noun:anim:p:v_naz
+      - lemma: сестра
+        evidence: W-206
+        tier: use_with_model
         forms:
-        - noun:anim:m:v_naz
+        - noun:anim:f:v_naz
       - lemma: бабуся
         evidence: W-234
+        tier: use_with_model
         forms:
         - noun:anim:f:v_naz
       - lemma: дідусь
         evidence: W-235
+        tier: use_with_model
         forms:
         - noun:anim:m:v_naz
-      - lemma: кіт
-        evidence: W-203
+      - lemma: батьки
+        evidence: W-335
+        tier: use_with_model
         forms:
-        - noun:anim:m:v_naz
-      - lemma: пес
-        evidence: W-247
-        forms:
-        - noun:anim:m:v_naz
-      - lemma: наш
-        evidence: W-013
+        - noun:anim:p:v_naz:ns
+      - lemma: мій
+        evidence: W-010
+        tier: use_with_model
         forms:
         - adj:m:v_naz:pron:pos
-      - lemma: ваш
-        evidence: W-014
+        - adj:f:v_naz:pron:pos
+        - adj:p:v_naz:pron:pos
+      - lemma: він
+        evidence: W-003
+        tier: use_with_model
         forms:
-        - adj:m:v_naz:pron:pos
-      incidental: []
+        - noun:unanim:m:v_zna:pron:pers:3
+      - lemma: вона
+        evidence: W-004
+        tier: use_with_model
+        forms:
+        - noun:unanim:f:v_zna:pron:pers:3
+      incidental:
+      - lemma: твій
+        evidence: W-011
+        tier: recognise
+      - lemma: син
+        evidence: W-158
+        tier: recognise
+      - lemma: донька
+        evidence: W-229
+        tier: recognise
+      - lemma: дочка
+        evidence: W-336
+        tier: recognise
+      - lemma: чоловік
+        evidence: W-233
+        tier: recognise
+      - lemma: дружина
+        evidence: W-240
+        tier: recognise
+      - lemma: дитина
+        evidence: W-202
+        tier: recognise
+      - lemma: родина
+        evidence: W-205
+        tier: recognise
+      - lemma: фотографія
+        evidence: W-337
+        tier: recognise
+      - lemma: класно
+        evidence: W-338
+        tier: recognise
+      - lemma: так
+        evidence: W-096
+        tier: recognise
+      - lemma: або
+        evidence: W-056
+        tier: recognise
+      - lemma: жити
+        evidence: W-339
+        tier: recognise
+      - lemma: у
+        evidence: W-018
+        tier: recognise
+      - lemma: місто
+        evidence: W-324
+        tier: recognise
+      - lemma: Марина
+        evidence: W-341
+        tier: recognise
+      - lemma: Євген
+        evidence: W-342
+        tier: recognise
+      - lemma: Катя
+        evidence: W-343
+        tier: recognise
+      - lemma: Іван
+        evidence: W-093
+        tier: recognise
+      - lemma: Денис
+        evidence: W-344
+        tier: recognise
+      - lemma: Тетяна
+        evidence: W-345
+        tier: recognise
+      - lemma: Микола
+        evidence: W-346
+        tier: recognise
+      - lemma: Полонне
+        evidence: W-340
+        tier: recognise
       recycled:
-      - W-081
-      - W-101
-      - W-205
-      - W-010
-      - W-011
-      - W-138
-      - W-202
-      - W-158
-      - W-229
-      - W-074
+      - W-270
+      - W-286
+      - W-162
+      - W-053
+      - W-050
+      - W-025
   steps:
   - id: s1
     kind: teach
-    teach: Introduce Б with the brother and grandmother labels. Use T-305 to contrast Б and П.
-      Offer the Б recording V-306 for optional replay. Show the printed cues side by side and feel the
-      difference in throat vibration. Teach the sister and grandfather labels. Read «батько» as
-      another label for the father already identified as «тато». Label the pictured dog and cat
-      «пес» and «кіт». Model the available possessive captions as whole chunks,
-      including «моя сестра», «твоя сестра», «мій брат» and «твій брат». Mark word stress in the
-      sister and grandmother labels using their verified word records and tap their strongest beat.
-      Play V-308 and V-309 and combine each recorded word with the familiar grandfather label.
-      Show two English captions and arrows to the owners. Model «наш дідусь» when the speakers share
-      a grandfather and «ваш дідусь» when a guest addresses the family. Ground the fixed chunks in
-      T-304 and T-306. Keep both captions by ear until Ш is acquired. Teach agreement in position 8.
-    introduces:
-      letters: *id007
-      grammar:
-      - G-a1-021
-      vocabulary:
-      - W-206
-      - W-239
-      - W-222
-      - W-234
-      - W-235
-      - W-203
-      - W-247
-      - W-013
-      - W-014
-    uses:
-      grammar:
-      - G-a1-014
-      - G-a1-018
-      vocabulary:
-      - W-081
-      - W-101
-      - W-205
-      - W-010
-      - W-011
-      - W-138
-      - W-202
-      - W-158
-      - W-229
-      - W-074
-    evidence: &id009
-    - T-305
-    - T-303
-    - T-304
-    - T-306
-    - V-301
-    - V-306
-    - V-308
-    - V-309
-    practice:
-    - a1
-    needs: []
-  - id: s2
-    kind: practice
-    uses:
-      grammar:
-      - G-a1-021
-      - G-a1-018
-      vocabulary:
-      - W-206
-      - W-239
-      - W-222
-      - W-234
-      - W-235
-      - W-203
-      - W-247
-      - W-013
-      - W-014
-      - W-081
-      - W-101
-      - W-205
-      - W-010
-      - W-011
-      - W-138
-      - W-202
-      - W-158
-      - W-229
-      - W-074
-    evidence: *id009
-    practice:
-    - a2
-    - a3
-    needs: []
-  consolidation:
-  - a2
-  - a3
-  activities:
-  - id: a1
-    type: observe
-    placement: inline
-    focus: Use the printed voice marks for Б and П. Alternate the sounds and feel the difference in
-      throat vibration. Rehearse the family labels from the worked photo with verified stress cues.
-      Hear each whole grandfather caption and point to its English cue, for shared ownership or
-      a guest speaking to the family. Use the recordings and the familiar grandfather label.
-    targets:
-    - W-206
-    - W-239
-    - W-222
-    - W-234
-    - W-235
-    - W-203
-    - W-247
-    - W-013
-    - W-014
-    learner_reads: []
-  - id: a2
-    type: match-up
-    placement: workbook
-    focus: Match each person or pet label to its profile entry. Keep the two labels for the father
-      in different items and contrast the dog and cat in the same picture. Bind each form to its
-      word record and explain each match.
-    targets:
-    - W-206
-    - W-239
-    - W-222
-    - W-234
-    - W-235
-    - W-203
-    - W-247
-    - W-081
-    - W-101
-    - W-205
-    learner_reads: []
-  - id: a3
-    type: group-sort
-    placement: workbook
-    focus: Sort the printed cards «брат», «бабуся», «привіт», «дідусь» and «тато» by the voice cue
-      of their first letter. Use the T-305 throat-vibration reference and the worked Д/Т pair from
-      position 3. Shuffle the cards and give the opening sound, group and reason for each answer.
-      Finish with an unscored rehearsal using the two stress-marked family word models.
-    targets:
-    - W-206
-    - W-239
-    - W-234
-    - W-235
-    - W-101
-    - W-074
-    learner_reads: []
-  videos:
-  - evidence: V-301
-    use: Optional whole-video exposure to the lesson situation.
-  - evidence: V-306
-    use: Optional replay of Б before comparing the two sounds.
-  practice:
-    vocabulary: core
-    stress:
-    - W-206
-    - W-234
-    patterns:
-    - a2
-- n: 4
-  slug: who-is-in-my-circle
-  title: Saying who is in my circle
-  kind: teach
-  job: Use a fixed first-person possession opening with a familiar family or pet label.
-  rationale: A short possession sentence connects the family and pet labels to a usable exchange.
-    A fictional profile gives the speaker a reason to answer and lets the learner keep their own
-    relationships private. A worked sentence and picture key support independent practice.
-  inventory:
-    phonetics:
-      letters: []
-      sounds: []
-    grammar: []
-    vocabulary:
-      core:
-      - lemma: У мене є...
-        evidence: W-301
-        forms: []
-      - lemma: домашня тварина
-        evidence: W-318
-        forms: []
-      - lemma: домашній улюбленець
-        evidence: W-319
-        forms: []
-      incidental: []
-      recycled:
-      - W-206
-      - W-239
-      - W-203
-      - W-247
-  steps:
-  - id: s1
-    kind: teach
-    teach: Use the fixed opening «У мене є» from T-309. Read it with one familiar noun label,
-      for example «У мене є сестра». Point from the speaker to the pictured sister and let the
-      learner change the final label to match a pictured brother, cat or dog. Keep the opening whole.
-      Use T-306 to ground the family context and keep other source material outside the model.
-      Play the short original V-311 and V-312 excerpts over the same dog or cat photo. Give the
-      meaning of each whole label in English. Explain that both can fit a companion animal,
-      with the second making the pet relationship explicit. Keep both new labels entirely by ear
-      until the learner has acquired the letter Ш.
+    teach: >-
+      Trial contract envelope (Change 3: the writer chooses the teaching step sequence, ordering, and practice
+      activities in lesson-1.steps.yaml while preserving this inventory, outcome, allowed help, and closing task).
+      Set the scene of two friends looking at a family photo (ти) and present the ULP 1-07 photo conversation
+      (V-301, clip 12-A, 133.1 to 155.25 s) twice on screen one with verified stress and English glosses beside
+      new items. Print conversation lines verbatim as recorded; never invent unrecorded dialogue lines. Copy
+      both listener open points from the clip list — clip 12-A (V-301): Listen: the stress in «Катя»; clip
+      12-B3 (V-304, 266.55 to 267.85 s): Listen: the recogniser heard an extra syllable between the two words.
+      Note that clip 12-A is a single continuous recording in the clip list (V-302 to V-308 and V-309 to V-330
+      provide standalone phrase and word clips). Explain the pattern: мій, моя, мої match the family noun
+      rather than the speaker (мій тато, мій брат, мій дідусь; моя мама, моя сестра, моя бабуся, моя сім'я;
+      мої батьки, мої брати), and сім'я is singular so it takes моя. Use drills V-302 to V-307 (12-B1 to 12-B5
+      and 12-C «Мої батьки живуть у місті Полонне.» with gloss) and single-word clips V-309 to V-330. Allow
+      adults who need чоловік, дружина, син, or донька / дочка for their own family to use them from the
+      recognise set. Keep У мене є for Lesson 13 and systematic gender agreement / моє for Lessons 15 to 17.
+      Never mention, describe, or imitate the post-L13 held-out family trial. Before any scored first attempt,
+      hide Ukrainian word lists, possessive charts, models, and answer audio until every first response is
+      recorded; mark any writer-authored example as written by us, never as a quotation.
     introduces:
       letters: []
-      grammar: []
-      vocabulary:
-      - W-301
-      - W-318
-      - W-319
-    uses:
-      grammar: []
-      vocabulary:
-      - W-206
-      - W-239
-      - W-203
-      - W-247
-    evidence:
-    - T-306
-    - T-309
-    - T-310
-    - T-311
-    - V-311
-    - V-312
-    practice:
-    - a1
-    - a3
-    needs: []
-  - id: s2
-    kind: practice
-    uses:
-      grammar: []
-      vocabulary:
-      - W-301
-      - W-206
-      - W-239
-      - W-203
-      - W-247
-    evidence:
-    - T-306
-    - T-309
-    practice:
-    - a2
-    needs: []
-  consolidation:
-  - a2
-  activities:
-  - id: a1
-    type: phrase-table
-    placement: inline
-    focus: Read the fixed possession opening next to the worked sister picture and its label. Say
-      and copy a version for the pictured cat or dog, then use the worked model and the label key
-      to check both parts.
-    targets:
-    - W-301
-    - W-206
-    - W-239
-    - W-203
-    - W-247
-    learner_reads:
-    - ref: T-309
-      words:
-      - У мене є
-  - id: a2
-    type: quiz
-    placement: workbook
-    focus: Read several whole possession captions for a small set of adult profiles. Select the
-      caption that matches the picture named in the prompt. Give the relevant detail in feedback
-      and let the learner say one variation in the first person.
-    targets:
-    - W-301
-    - W-206
-    - W-239
-    - W-203
-    - W-247
-    learner_reads: []
-  - id: a3
-    type: quiz
-    placement: inline
-    focus: Play one original recording from V-311 or V-312. Choose its matching English meaning from
-      the two labels, with the photo used for context. Give the matching meaning after the choice and
-      replay the recorded words. Vary the order of the recordings and the choices. Keep the two
-      Ukrainian labels out of the printed options. Without playback, show both English meanings with
-      the worked photo as an unscored preview.
-    targets:
-    - W-318
-    - W-319
-    learner_reads: []
-  videos:
-  - evidence: V-311
-    use: Hear the domestic-animal label in the original bounded excerpt.
-  - evidence: V-312
-    use: Hear the pet label in the original bounded excerpt.
-  practice:
-    vocabulary: core
-    stress: []
-    patterns:
-    - a2
-- n: 5
-  slug: my-chosen-circle
-  title: Captions for my chosen circle
-  kind: recap
-  job: Introduce selected people in a chosen photo or fictional circle.
-  rationale: Use acquired language to accomplish a chosen adult purpose. The learner makes meaningful
-    choices, then checks the result against the stated criteria. This task replaces a second exercise
-    set; it introduces nothing.
-  inventory:
-    phonetics:
-      letters: []
-      sounds: []
-    grammar: []
-    vocabulary:
-      core: []
-      incidental: []
-      recycled:
-      - W-074
-      - W-081
-      - W-210
-      - W-101
-      - W-222
-      - W-205
-      - W-010
-      - W-011
-      - W-138
-      - W-202
-      - W-158
-      - W-229
-      - W-206
-      - W-239
-      - W-234
-      - W-235
-      - W-203
-      - W-247
-      - W-301
-  steps:
-  - id: s1
-    kind: recap
-    uses:
       grammar:
-      - G-a1-014
-      - G-a1-019
-      - G-a1-020
-      - G-a1-021
+      - G-a1-033
       vocabulary:
-      - W-074
-      - W-081
-      - W-210
-      - W-101
-      - W-222
-      - W-205
-      - W-010
-      - W-011
       - W-138
-      - W-202
-      - W-158
-      - W-229
-      - W-206
+      - W-081
+      - W-101
       - W-239
+      - W-206
       - W-234
       - W-235
-      - W-203
-      - W-247
-      - W-301
+      - W-335
+      - W-010
+      - W-003
+      - W-004
+    uses:
+      grammar: []
+      vocabulary:
+      - W-270
+      - W-286
+      - W-162
+      - W-053
+      - W-050
+      - W-025
     evidence:
-    - T-301
     - T-303
     - T-304
     - T-306
     - T-307
     - T-308
-    - T-309
     - T-312
     - V-301
+    - V-302
+    - V-303
+    - V-304
+    - V-305
+    - V-306
+    - V-307
+    - V-308
+    - V-309
+    - V-310
+    - V-311
+    - V-312
+    - V-313
+    - V-314
+    - V-315
+    - V-316
+    - V-317
+    - V-318
+    - V-319
+    - V-320
+    - V-321
+    - V-322
+    - V-323
+    - V-324
+    - V-325
+    - V-326
+    - V-327
+    - V-328
+    - V-329
+    - V-330
     practice: []
     needs: []
+  - id: s2
+    kind: recap
+    uses:
+      grammar:
+      - G-a1-033
+      vocabulary:
+      - W-138
+      - W-081
+      - W-101
+      - W-239
+      - W-206
+      - W-234
+      - W-235
+      - W-335
+      - W-010
+      - W-003
+      - W-004
+      - W-270
+      - W-286
+      - W-162
+    evidence:
+    - T-304
+    - T-306
+    - T-308
+    - V-301
+    - V-302
+    - V-303
+    - V-304
+    - V-305
+    - V-306
+    - V-307
     task:
-      id: my-chosen-circle-task
+      id: t1
       action: personalize
-      context_en: At a photo exchange, choose two people to introduce from fictional family cards
-        or your own photo. Pick which speaker to play. Use the supplied cards if you prefer to keep
-        your circle private.
-      instruction_en: Greet your peer. Choose any two people from the practised photos of a mother,
-        father, son, daughter, brother or sister. Say and write a whole "my" caption for each,
-        using the worked models and pointing to the person it identifies. Ask about one person with the practised
-        question contour, then give the matching whole caption with the statement contour. Keep the
-        strongest beat in one practised family word. Add one possession sentence about a sibling or
-        pet. If working alone, play both roles and compare the two captions with the speaker-arrow
-        examples from lesson 1.
-      response_mode: spoken_or_written
+      context_en: >-
+        Closing family check using eight separate single pictures in random order (never a whole family group
+        to introduce) and a short spoken exchange answering Хто це? about the learner's own close family.
+        Allowed help: the separate single pictures with their English family labels and first names on two
+        pictures; no Ukrainian family words, no мій / моя / мої chart, and no written model before the first try.
+      instruction_en: >-
+        Identify each separate single picture using Це plus the matching мій, моя, or мої family pair (adding
+        Його звати or Її звати when a first name appears), then complete a short spoken exchange answering
+        Хто це? about two or three members of your own close family.
+      response_mode: spoken
       success_criteria_en:
-      - Both selected captions identify the intended people.
-      - Both captions use whole practised "my" phrases for the speaker.
-      - The chosen family word uses its practised strong beat and the question and reply use their modelled contours.
-      - The written captions follow the worked models, including the apostrophe if you use the family heading.
-      - The possession sentence follows the model and matches the speaker and picture.
-      learner_reads:
-      - ref: T-307
-        words:
-        - сім’я
-      - ref: T-303
-        words:
-        - твоя мама
-        - моя мама
-      - ref: T-308
-        words:
-        - твій
-      - ref: T-312
-        words:
-        - Мій тато
-      - ref: T-309
-        words:
-        - У мене є
-  consolidation: []
-  activities: []
+      - Produces the right Ukrainian family word and matching мій, моя, or мої pair for each separate single
+        picture cue without a visible Ukrainian word bank or chart.
+      - Adds Його звати or Її звати accurately for pictured relatives who carry a first name.
+      - Holds a short spoken exchange answering Хто це? about two or three members of the learner's own close
+        family; family word, possessive form, and name line are scored separately, with feedback and audio
+        shown only after all first answers are recorded.
+      learner_reads: []
+    needs: []
+  consolidation:
+  - a1
+  - a2
+  activities:
+  - id: a1
+    type: quiz
+    placement: workbook
+    focus: >-
+      Scored listening check on close family nouns using Anna Ohoiko recordings (V-309, V-311 to V-317).
+      Keep Ukrainian transcripts and translations hidden until all first responses are recorded; the writer
+      may add or reorder practice activities under Change 3 while keeping strictly more than half scored.
+    targets:
+    - W-138
+    - W-081
+    - W-101
+    - W-239
+    - W-206
+    - W-234
+    - W-235
+    - W-335
+    options: []
+    item_kinds:
+    - kind: listening
+      options_from: glosses
+      host:
+        kind: video
+        ref: V-309
+      target_record: W-138
+      option_records: [W-138, W-081, W-101]
+    - kind: listening
+      options_from: glosses
+      host:
+        kind: video
+        ref: V-311
+      target_record: W-081
+      option_records: [W-081, W-206, W-234]
+    - kind: listening
+      options_from: glosses
+      host:
+        kind: video
+        ref: V-313
+      target_record: W-239
+      option_records: [W-239, W-101, W-235]
+    - kind: listening
+      options_from: glosses
+      host:
+        kind: video
+        ref: V-317
+      target_record: W-335
+      option_records: [W-335, W-138, W-234]
+  - id: a2
+    type: match-up
+    placement: workbook
+    focus: >-
+      Scored workbook pairing of the eight taught family words with their learned мій, моя, or мої phrases
+      and English picture cues (separate single-person cues, never a whole family photo). Keep answer models
+      hidden until first responses are submitted; the writer may expand practice under Change 3.
+    targets:
+    - W-138
+    - W-081
+    - W-101
+    - W-239
+    - W-206
+    - W-234
+    - W-235
+    - W-335
+    - W-010
   videos:
   - evidence: V-301
-    use: Revisit familiar family words as an optional warm-up before you make your captions.
+    use: >-
+      Full recorded family-photo conversation from ULP 1-07 (clip 12-A, 133.1 to 155.25 s). Listener open
+      point — Listen: the stress in «Катя».
+  - evidence: V-302
+    use: Recorded drill phrase «мій тато» from ULP 1-07 (clip 12-B1, 248.66 to 249.73 s).
+  - evidence: V-303
+    use: Recorded drill phrase «моя мама» from ULP 1-07 (clip 12-B2, 250.74 to 251.89 s).
+  - evidence: V-304
+    use: >-
+      Recorded drill phrase «мої брати» from ULP 1-07 (clip 12-B3, 266.55 to 267.85 s). Listener open
+      point — Listen: the recogniser heard an extra syllable between the two words.
+  - evidence: V-305
+    use: Recorded drill sentence «Його звати Микола.» from ULP 1-10 (clip 12-B4, 205.48 to 207.35 s).
+  - evidence: V-306
+    use: Recorded drill sentence «Її звати Тетяна.» from ULP 1-07 (clip 12-B5, 467.27 to 469.35 s).
+  - evidence: V-307
+    use: Recorded sentence «Мої батьки живуть у місті Полонне.» from ULP 1-10 (clip 12-C, 180.75 to 184.93 s)
+      modelling the plural pair «мої батьки».
+  - evidence: V-308
+    use: Recorded two-turn question and answer «Хто це? — Це моя мама Марина.» from ULP 1-07 (clip 11-C,
+      137.05 to 140.05 s).
+  - evidence: V-309
+    use: Standalone Anna Ohoiko recording of «сім'я» (clip 12-w01, 0.0 to 1.16 s).
+  - evidence: V-310
+    use: Recorded phrase «родина або сім'я» from FMU 1-33 (clip 12-w02, 31.74 to 35.75 s).
+  - evidence: V-311
+    use: Anna Ohoiko recording of «мама» from ULP 1-06 (clip 12-w03, 292.75 to 293.43 s).
+  - evidence: V-312
+    use: Anna Ohoiko recording of «тато» from ULP 1-06 (clip 12-w04, 303.5 to 304.08 s).
+  - evidence: V-313
+    use: Standalone Anna Ohoiko recording of «брат» (clip 12-w05, 0.0 to 0.9 s).
+  - evidence: V-314
+    use: Standalone Anna Ohoiko recording of «сестра» (clip 12-w06, 0.0 to 1.02 s).
+  - evidence: V-315
+    use: Standalone Anna Ohoiko recording of «бабуся» (clip 12-w07, 0.0 to 1.25 s).
+  - evidence: V-316
+    use: Standalone Anna Ohoiko recording of «дідусь» (clip 12-w08, 0.0 to 1.1 s).
+  - evidence: V-317
+    use: Standalone Anna Ohoiko recording of «батьки» (clip 12-w09, 0.0 to 0.82 s).
+  - evidence: V-318
+    use: Standalone Anna Ohoiko recording of «син» (clip 12-w10, 0.0 to 0.84 s).
+  - evidence: V-319
+    use: Standalone Anna Ohoiko recording of «дочка» (clip 12-w11, 0.0 to 1.16 s).
+  - evidence: V-320
+    use: Anna Ohoiko recording of «донька» from ULP 1-06 (clip 12-w12, 326.45 to 327.15 s).
+  - evidence: V-321
+    use: Standalone Anna Ohoiko recording of «чоловік» (clip 12-w13, 0.0 to 1.07 s).
+  - evidence: V-322
+    use: Standalone Anna Ohoiko recording of «дружина» (clip 12-w14, 0.0 to 1.28 s).
+  - evidence: V-323
+    use: Standalone Anna Ohoiko recording of «діти» (clip 12-w15, 0.0 to 1.1 s).
+  - evidence: V-324
+    use: Standalone Anna Ohoiko recording of «мій» (clip 12-w16, 0.0 to 0.87 s).
+  - evidence: V-325
+    use: Anna Ohoiko recording of «мій, моя, моє, мої» from ULP 1-07 (clip 12-w17, 383.78 to 386.09 s).
+  - evidence: V-326
+    use: Standalone Anna Ohoiko recording of «твій» (clip 12-w18, 0.0 to 1.02 s).
+  - evidence: V-327
+    use: Anna Ohoiko recording of «твій, твоя, твоє, твої» from ULP 1-07 (clip 12-w19, 388.81 to 391.53 s).
+  - evidence: V-328
+    use: Standalone Anna Ohoiko recording of «його» (clip 12-w20, 0.0 to 0.9 s).
+  - evidence: V-329
+    use: Standalone Anna Ohoiko recording of «її» (clip 12-w21, 0.0 to 1.05 s).
+  - evidence: V-330
+    use: Anna Ohoiko recording of «класно» from ULP 1-07 (clip 12-w22, 499.44 to 500.27 s).
+  dialogue:
+    step: s1
+    situation: >-
+      Two friends look at a family photo together using informal ти (ULP 1-07 clip 12-A, V-301, 133.1 to
+      155.25 s; listener open point: check the stress in «Катя»). One friend points out mum Maryna, dad Yevhen,
+      sister Katia, brothers Ivan and Denys, grandma Tetiana, and grandad Mykola.
+    setting: Looking at a family photo together in an informal conversation between two friends.
+    speakers:
+    - name: Олена
+      role: Friend showing her family photo
+      gender: f
+      evidence: W-333
+    - name: Андрій
+      role: Friend asking about the people in the photo
+      gender: m
+      evidence: W-332
+    places:
+    - name: Полонне
+      evidence: W-340
+    register: informal
+    target_grammar: >-
+      Introducing family members with Це мій / моя / мої and giving relatives' names with Його звати / Її звати.
+    evidence:
+    - T-304
+    - T-306
+    - V-301
+    - V-302
+    - V-303
+    - V-304
+    - V-305
+    - V-306
+    - V-307
+    - V-308
   practice:
     vocabulary: core
-    stress: []
-    patterns: []
+    stress:
+    - W-138
+    - W-081
+    - W-101
+    - W-206
+    - W-234
+    - W-235
+    - W-335
+    - W-010
+    - W-004
+    patterns:
+    - a1
+    - a2

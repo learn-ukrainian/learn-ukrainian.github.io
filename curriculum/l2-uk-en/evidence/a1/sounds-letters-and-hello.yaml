@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: 6a462cc46696ead1106e8aa13973c23240aef469
+  mcp_commit: 08db4ff055620bc6f7cac01befbd51abcfb00d6e
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: a440711d901abae074dd21acbbfb44936a721c263b5125a2789470d3e04cae08
+  sources_db: 158791b08a4b422caac2ab198f70a701a6550d87a8c4d33b6dbee2a162e006f2
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -19,7 +19,7 @@ exercises:
     Подяка: Вельми вдячний! Щиро дякую! Красненько дякую!
 
     Прощання: До побачення! Бувайте! Щасливо! На все добре!'
-  pattern: Choose a greeting, thanks or farewell for a real interlocutor; adapt the school setting to an adult peer or receptionist.
+  pattern: Choose an appropriate greeting, check-in response, or farewell for a peer or newly met adult.
   quote: '2. Визначте етикетні формули ділового спілкування (усно).
 
     Вітання: Привіт! Доброго ранку! Вітаннячко! Добрий день!
@@ -37,26 +37,6 @@ exercises:
     page: 81
     row_sha256: 7a48b7e65003358760f05ee6d1307bbf7f4b5c091fe42efb244a59b70b85a44a
     section_id: 33812
-- id: X-102
-  items_sample:
-  - 'Що «зайве»? Поділи слова на склади. Визнач
-
-    наголошений склад.'
-  pattern: Notice the stronger vowel in source-verified familiar spoken words; no written syllable division or line breaking
-    at this position.
-  quote: 'Що «зайве»? Поділи слова на склади. Визнач
-
-    наголошений склад.'
-  sha256: 72989374a8a8e17178b8d94812211addae863d317cd6456d128c545a389907b0
-  source:
-    author: zaharijchuk
-    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0008
-    file: 1-klas-bukvar-zaharijchuk-2025-1
-    grade: '1'
-    kind: textbook
-    page: 11
-    row_sha256: 5b276c070cc93e24320f37882a830e089f271ac22a0c481922797a2e0517eb83
-    section_id: 12959
 module: a1/sounds-letters-and-hello
 standard:
 - file_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
@@ -92,7 +72,8 @@ texts:
     page: 86
     row_sha256: 5d17fe32ef3fdc0d31a28d84f995bac352ce6b7f9ca47cdc1c742a8a016caf50
     section_id: 38992
-  supports: Sound and letter are different units; the alphabet overview shows 33 letters without claiming acquired decoding.
+  supports: Sound and letter are different units; the alphabet overview shows 33 letters while independent blending uses only
+    the twelve taught letters.
 - id: T-102
   quote: 'Мовні звуки: голосні та приголосні
 
@@ -131,90 +112,8 @@ texts:
     page: 15
     row_sha256: 08b94515e5a3c8c8eb7f716c0e4c7002803687a510c51e45e516145108792741
     section_id: 12963
-  supports: Begin with hearing and saying a sound, then connect it with its visible letter; adapt the operation to adult communication.
-- id: T-103
-  quote: 'Вимову одного зі складів з більшою силою голосу нази-
-
-    вають наголосом.
-
-    Склад, на який падає наголос, називають наголошеним,'
-  sha256: 6747dccfc9b5491671fd95949035b75c6675b88332815090890d5cdf217668af
-  source:
-    author: zabolotnyi
-    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0069
-    file: 5-klas-ukrmova-zabolotnyi-2023
-    grade: '5'
-    kind: textbook
-    page: 93
-    row_sha256: 5557d7503bbea31ceeed9be516362f9a35ea1792ffd2201fa70149dbc598665e
-    section_id: 38999
-  supports: Stress is audible prominence; first model it by ear, and display stress marking only after the target word is
-    decodable.
-- id: T-104
-  quote: '403. А. Прочитайте речення вголос з відповідною
-
-    інтонацією. Від чого вона залежить?
-
-    1. Діти читають сучасні художні твори.
-
-    2. Діти читають сучасні художні твори?
-
-    3. Діти, читайте сучасні художні твори.
-
-    Б. У якому реченні розповідають про читання, у якому – закликають
-
-    читати, а в якому – запитують про читання?
-
-    В. Зробіть висновок про те, чим розповідні речення відрізняються від
-
-    питальних.'
-  sha256: 89ebfb29362aa8f49545eb3993ccf11e9a88ab0aa64a38971b7239c7afdfa279
-  source:
-    author: zabolotnyi
-    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0134
-    file: 5-klas-ukrmova-zabolotnyi-2023
-    grade: '5'
-    kind: textbook
-    page: 166
-    row_sha256: c08f53195545178c64911796118d0c86a492441611e24284bbab4ddee4958d45
-    section_id: 39064
-  supports: The same spoken material can convey a statement or question through its contour; no sentence analysis is taught.
-- id: T-105
-  quote: 'Окличні речення виражають сильні емоції – радість,
-
-    здивування, захоплення, біль, сум, відчай, страх, обурення
-
-    тощо. НАПРИКЛАД: 1. Яка розкішна цьогоріч зима! Стільки
-
-    снігу намело!.. (Дара Корній). 2. Вода?! Вода!
-
-    –
-
-    закричав
-
-    Остап.
-
-    –
-
-    Дарино, вода! (Т. Поставна).
-
-    В усному мовленні окличні речення вимовляємо з оклич-
-
-    ною інтонацією, тон підвищуємо на початку й у кінці речення.
-
-    На письмі в кінці окличного речення ставимо знак оклику.'
-  sha256: 6d103fcc6edb1a7282d84dd4a86804b581fd39ab513a140147e124486254ba78
-  source:
-    author: zabolotnyi
-    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0136
-    file: 5-klas-ukrmova-zabolotnyi-2023
-    grade: '5'
-    kind: textbook
-    page: 168
-    row_sha256: a0025c7561cc84d35d2556e8558e0b22ceb4516f256a42bf91ae00405371582b
-    section_id: 39066
-  supports: An exclamation conveys emotion with a distinct speech contour; the plan uses a familiar response rather than the
-    source's literary sentences.
+  supports: Begin with hearing and saying a sound, then connect it with its visible letter and blend sounds into syllables
+    and first words.
 - id: T-106
   quote: 'Успішному діалогові сприяє використання етикетних формул, а саме: вітання, дяки, прощання: Добрий день! Щиро дякую!
     До побачення!'
@@ -228,7 +127,7 @@ texts:
     page: 81
     row_sha256: 7a48b7e65003358760f05ee6d1307bbf7f4b5c091fe42efb244a59b70b85a44a
     section_id: 33812
-  supports: A useful exchange has a greeting, a purpose and a farewell, with courtesy appropriate to the relationship.
+  supports: A useful opening exchange covers greeting, check-in, name exchange and polite farewell appropriate to the relationship.
 - id: T-107
   quote: 'В українській мові шість голосних
 
@@ -251,24 +150,7 @@ texts:
     page: 4
     row_sha256: 6c8166f1d630ec8f4b8b4673fa3493fe3182fa7b3dec9ad4f5ca7a4c58d405b5
     section_id: 22002
-  supports: Six Ukrainian vowel sounds, distinguished from the number of written letters.
-- id: T-108
-  quote: 'Однина Множина
-
-    1 особа (мовець) я ми
-
-    2 особа (співрозмовник) ти ви'
-  sha256: aab00be50bea2537a1b25c79289405cfc223902e728ac47389ab9c2bdc39e8bc
-  source:
-    author: litvinova
-    chunk_id: 6-klas-ukrmova-litvinova-2023_s0261
-    file: 6-klas-ukrmova-litvinova-2023
-    grade: '6'
-    kind: textbook
-    page: 256
-    row_sha256: 996c2cdd316cf521e16a96bf41e120780c5d616e3c9bd2418a914df5b858c6c2
-    section_id: 47457
-  supports: Grounds speaker and addressee reference in the drill. Teach the two fixed words without the pronoun system.
+  supports: Grounds the first five vowel sounds and letters taught for blending in Lesson 1.
 - id: T-109
   quote: 'Вітання: Привіт!'
   sha256: c1312bf479ca1675aa052258c7dc7db59b7df38eebb899fb195e5a0d908fcca3
@@ -281,61 +163,7 @@ texts:
     page: 81
     row_sha256: 7a48b7e65003358760f05ee6d1307bbf7f4b5c091fe42efb244a59b70b85a44a
     section_id: 33812
-  supports: Use the familiar one-word greeting as the visible model for supported recap copying.
-- id: T-110
-  quote: '[йа], [йу], [йе] — два звуки:
-
-    •
-
-    на початку слова:'
-  sha256: 9949a9d17a964d55981e6396e2936611a453aeda84a3a190fbc702a9bc21d53c
-  source:
-    author: avramenko
-    chunk_id: 5-klas-ukrmova-avramenko-2022_s0083
-    file: 5-klas-ukrmova-avramenko-2022
-    grade: '5'
-    kind: textbook
-    page: 82
-    row_sha256: feb76ce1322581f2b9a04d16e667f1c8fd972325369b73cf9485ee7b39e51de8
-    section_id: 26260
-  supports: The two-sound cue [йа] for word-initial Я. Only Я enters the lesson inventory here.
-- id: T-111
-  quote: 'В усному мовленні в кінці розповідного речення тон понижуємо.
-
-    У питальному – у кінці речення тон підвищуємо, а також інтонаційно
-
-    виокремлюємо слово, у якому міститься суть запитання. В окличних
-
-    реченнях позитивні емоції виражаємо рівною висхідною інтонацією,
-
-    а негативні – висхідно-низхідною інтонацією.'
-  sha256: 1322920050e87cf4184f301a79337520c97c513188e827435994c98ba5317dd6
-  source:
-    author: zabolotnyi
-    chunk_id: 8-klas-ukrmova-zabolotnyi-2025_s0047
-    file: 8-klas-ukrmova-zabolotnyi-2025
-    grade: '8'
-    kind: textbook
-    page: 51
-    row_sha256: bfb641c2c416fc52aee37885580413b82f68755a03c9f35e6969b0c1bd489a94
-    section_id: 51411
-  supports: Use the descriptions of whole-sentence intonation in statements, questions and exclamations for the unscored English-language
-    preview in lesson 4, step s1.
-- id: T-112
-  quote: 'звуки [е], [и] у ненаголошеній пози-
-
-    ції уподібнюються один одному:'
-  sha256: 3b78485cd5a751d9cfc0652582bb887c5a217bcff04fc1c58a2aaa4d1a86ee47
-  source:
-    author: karaman
-    chunk_id: 10-klas-ukrmova-karaman-2018_s0109
-    file: 10-klas-ukrmova-karaman-2018
-    grade: '10'
-    kind: textbook
-    page: 61
-    row_sha256: 8216262c8af76f85dff091cfdf0f0349ee7a391359f9b828baa5e71a766cdc80
-    section_id: 50093
-  supports: Unstressed Е and И can sound closer. Use clear isolated or stressed vowel cues for early discrimination.
+  supports: Attests the informal greeting used as a core first-contact turn.
 unsupported:
 - claim: No confirmed free recording models the exact primer CV/VC/CVC combinations required to be heard in lesson 3 s1 and
     lesson 5 s1, or the W-084/W-085 and before-І contrasts in lessons 4 s2 and 5 s2. The letter videos establish their named
@@ -378,534 +206,652 @@ unsupported:
     tool: sources.search_external + tracked docs/resources catalogs (round 2)
   status: resolved
 videos:
-- channel: Speak Ukrainian
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
   checked:
-    content_type: text/html
-    date: '2026-12-04'
-    final_url: https://www.youtube.com/watch?v=Gt7O4FLGxjI
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3
     http_status: 200
   id: V-101
-  url: https://www.youtube.com/watch?v=Gt7O4FLGxjI
-  use: Whole visible video as a listening preview alongside the full alphabet chart; only the plan's staged letters enter
-    acquired inventory. No claim that the video models every letter or a scored greeting.
-- channel: Ukrainian Lessons
+  models:
+    letters: []
+    segment: 0.0–0.71
+    words:
+    - W-074
+  title: Привіт (Hi)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3
+  use: Standalone recording of «Привіт.» from the Ukrainian Lessons essential phrases page (clip 9-w01, 0.0 to 0.71 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
   checked:
-    content_type: text/html
-    date: '2026-12-04'
-    final_url: https://www.youtube.com/watch?v=GMcB5rsb3HM
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
     http_status: 200
   id: V-102
   models:
     letters: []
-    segment: null
-    words: []
-  url: https://www.youtube.com/watch?v=GMcB5rsb3HM
-  use: Whole visible Ukrainian Lessons video, with its picture and sound together, for unscored listening exposure and repetition.
-    No bounded word model is claimed without verified timings; separate linked word recordings supply those models.
-- channel: Ukrainian Lessons
+    segment: 0.0–1.28
+    words:
+    - W-075
+    - W-076
+  title: Добрий день (Hello, formal)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
+  use: Standalone recording of «Добрий день.» from the Ukrainian Lessons essential phrases page (clip 9-w02, 0.0 to 1.28 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
   checked:
-    content_type: text/html
-    date: '2026-12-04'
-    final_url: https://www.youtube.com/watch?v=dtufctJhBrY
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_mene_zvaty.mp3
     http_status: 200
   id: V-103
   models:
     letters: []
-    segment: null
-    words: []
-  url: https://www.youtube.com/watch?v=dtufctJhBrY
-  use: Whole visible Ukrainian Lessons video, with its picture and sound together, for unscored listening exposure and repetition.
-    No bounded word model is claimed without verified timings; separate linked word recordings supply those models.
-- channel: Ukrainian Lessons
+    segment: 0.0–1.34
+    words:
+    - W-001
+    - W-270
+  title: Мене звати… (My name is…)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_mene_zvaty.mp3
+  use: Standalone recording of «Мене звати…» from the Ukrainian Lessons essential phrases page (clip 9-w03, 0.0 to 1.34 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
   checked:
-    content_type: text/html
-    date: '2026-12-04'
-    final_url: https://www.youtube.com/watch?v=_w8gRvkBFB4
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3
     http_status: 200
   id: V-104
   models:
     letters: []
-    segment: null
-    words: []
-  url: https://www.youtube.com/watch?v=_w8gRvkBFB4
-  use: Whole visible Ukrainian Lessons video, with its picture and sound together, for unscored listening exposure and repetition.
-    No bounded word model is claimed without verified timings; separate linked word recordings supply those models.
-- channel: Ukrainian Lessons
+    segment: 0.0–1.44
+    words:
+    - W-279
+    - W-007
+    - W-270
+  title: Як вас звати? (What is your name? formal)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3
+  use: Standalone recording of «Як вас звати?» from the Ukrainian Lessons essential phrases page (clip 9-w04, 0.0 to 1.44
+    s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode3/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
     http_status: 200
   id: V-105
   models:
     letters: []
-    segment: 0–0.711678
+    segment: 302.71–303.98
     words:
-    - W-074
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3
-  use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
-- channel: Ukrainian Lessons
+    - W-279
+    - W-002
+    - W-270
+  title: Як тебе звати? (What is your name? informal)
+  url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=302.71,303.98
+  use: Recorded line «Як тебе звати?» from ULP 1-03 (clip 9-C2, 302.71 to 303.98 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/fmu21/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/88_den.mp3
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/2ymli02xfpx2kjn889uaac6xy5c0?response-content-disposition=inline
     http_status: 200
   id: V-106
   models:
     letters: []
-    segment: 0–0.900476
+    segment: 69.28–72.79
     words:
-    - W-076
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/88_den.mp3
-  use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
-- channel: Ukrainian Lessons
+    - W-074
+    - W-001
+    - W-270
+    - W-332
+    - W-053
+    - W-007
+  title: Привіт, мене звати Андрій. А вас? (Hi, my name is Andriy. And you?)
+  url: https://www.buzzsprout.com/1370695/episodes/6610096-fmu-1-21-how-to-introduce-yourself-in-ukrainian-5-minute-ukrainian.mp3#t=69.28,72.79
+  use: Recorded line «Привіт, мене звати Андрій. А вас?» from FMU 1-21 (clip 9-G1, 69.28 to 72.79 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-feelings/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/90_ranok.mp3
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_yak_ty.mp3
     http_status: 200
   id: V-107
   models:
     letters: []
-    segment: 0–1.016689
+    segment: 0.0–1.04
     words:
-    - W-237
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/90_ranok.mp3
-  use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
-- channel: Ukrainian Lessons
+    - W-279
+    - W-002
+  title: Як ти? (How are you? informal)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_yak_ty.mp3
+  use: Standalone recording of «Як ти?» from the Ukrainian Lessons feelings phrases page (0.0 to 1.04 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-feelings/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/91_vechir.mp3
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_yak_vy.mp3
     http_status: 200
   id: V-108
   models:
     letters: []
-    segment: 0–0.987642
+    segment: 0.0–1.10
     words:
-    - W-200
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/91_vechir.mp3
-  use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
-- channel: Ukrainian Lessons
+    - W-279
+    - W-007
+  title: Як ви? (How are you? formal)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_yak_vy.mp3
+  use: Standalone recording of «Як ви?» from the Ukrainian Lessons feelings phrases page (0.0 to 1.10 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-children/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/89_nich.mp3
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/16_vse_dobre.mp3
     http_status: 200
   id: V-109
   models:
     letters: []
-    segment: 0–1.016667
+    segment: 0.0–0.98
     words:
-    - W-220
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/89_nich.mp3
-  use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
-- channel: Ukrainian Lessons
+    - W-331
+    - W-236
+  title: Все добре. (Everything is fine.)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/16_vse_dobre.mp3
+  use: Standalone recording of «Все добре.» from the Ukrainian Lessons phrases page (0.0 to 0.98 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode3/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_tak.mp3
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
     http_status: 200
   id: V-110
   models:
     letters: []
-    segment: 0–0.595488
+    segment: 187.71–188.59
     words:
-    - W-096
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_tak.mp3
-  use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
-- channel: Ukrainian Lessons
+    - W-329
+  title: Непогано. (Not bad.)
+  url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=187.71,188.59
+  use: Recorded reply «Непогано.» from ULP 1-03 (clip 9-H4, 187.71 to 188.59 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/fmu21/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/7.-vitaju.mp3
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/2ymli02xfpx2kjn889uaac6xy5c0?response-content-disposition=inline
     http_status: 200
   id: V-111
   models:
     letters: []
-    segment: 0–1.310227
+    segment: 184.74–185.54
     words:
-    - W-295
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/7.-vitaju.mp3
-  use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/greetings/. The
-    complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
-- channel: Ukrainian Lessons
+    - W-053
+    - W-002
+  title: А тебе? (And you? informal)
+  url: https://www.buzzsprout.com/1370695/episodes/6610096-fmu-1-21-how-to-introduce-yourself-in-ukrainian-5-minute-ukrainian.mp3#t=184.74,185.54
+  use: Recorded return question «А тебе?» from FMU 1-21 (clip 9-H1, 184.74 to 185.54 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/fmu21/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/2.-buvaj.mp3
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/2ymli02xfpx2kjn889uaac6xy5c0?response-content-disposition=inline
     http_status: 200
   id: V-112
   models:
     letters: []
-    segment: 0–0.987710
+    segment: 186.1–186.99
     words:
-    - W-294
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/2.-buvaj.mp3
-  use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/goodbye-in-ukrainian/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
-- channel: Ukrainian Lessons
+    - W-053
+    - W-007
+  title: А вас? (And you? formal)
+  url: https://www.buzzsprout.com/1370695/episodes/6610096-fmu-1-21-how-to-introduce-yourself-in-ukrainian-5-minute-ukrainian.mp3#t=186.1,186.99
+  use: Recorded return question «А вас?» from FMU 1-21 (clip 9-H2, 186.1 to 186.99 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode3/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/8.-pa-pa.mp3
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
     http_status: 200
   id: V-113
   models:
     letters: []
-    segment: 0–0.967551
+    segment: 239.8–240.69
     words:
-    - W-274
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/8.-pa-pa.mp3
-  use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/goodbye-in-ukrainian/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
-- channel: Ukrainian Lessons
+    - W-053
+    - W-018
+    - W-007
+  title: А у вас? (And how about you? formal)
+  url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=239.8,240.69
+  use: Recorded return question «А у вас?» from ULP 1-03 (clip 9-H3, 239.8 to 240.69 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_bud_laska.mp3
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/14_duzhe_pryiemno.mp3
     http_status: 200
   id: V-114
   models:
     letters: []
-    segment: 0–1.016667
+    segment: 0.0–1.26
     words:
-    - W-291
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_bud_laska.mp3
-  use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
-- channel: Ukrainian Lessons
+    - W-276
+    - W-272
+  title: Дуже приємно. (Very nice to meet you.)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/14_duzhe_pryiemno.mp3
+  use: Standalone recording of «Дуже приємно.» from the Ukrainian Lessons essential phrases page (clip 9-w05, 0.0 to 1.26
+    s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_diakuiu.mp3
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_vzaiemno.mp3
     http_status: 200
   id: V-115
   models:
     letters: []
-    segment: 0–0.813333
+    segment: 0.0–0.99
     words:
-    - W-292
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_diakuiu.mp3
-  use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
-- channel: Ukrainian Lessons
+    - W-330
+  title: Взаємно. (Likewise.)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_vzaiemno.mp3
+  use: Standalone recording of «Взаємно.» from the Ukrainian Lessons essential phrases page (clip 9-w06, 0.0 to 0.99 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_vybachte.mp3
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
     http_status: 200
   id: V-116
   models:
     letters: []
-    segment: 0–0.973107
+    segment: 0.0–1.19
     words:
-    - W-293
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_vybachte.mp3
-  use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
-- channel: Ukrainian Lessons
+    - W-026
+    - W-269
+  title: До побачення. (Goodbye.)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
+  use: Standalone recording of «До побачення.» from the Ukrainian Lessons essential phrases page (clip 14-w02, 0.0 to 1.19
+    s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode3/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
     http_status: 200
   id: V-117
   models:
     letters: []
-    segment: 0–1.278118
+    segment: 183.19–200.51
     words:
-    - W-287
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
-  use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
-- channel: Ukrainian Lessons
+    - W-075
+    - W-076
+    - W-279
+    - W-322
+    - W-329
+    - W-053
+    - W-018
+    - W-007
+    - W-276
+    - W-236
+    - W-270
+    - W-333
+    - W-001
+    - W-334
+    - W-272
+    - W-330
+  title: First greeting and introduction scene (ULP 1-03)
+  url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=183.19,200.51
+  use: 'Full recorded meeting dialogue between Olena and John from ULP 1-03 (clip 9-A, 183.19 to 200.51 s), covering greeting,
+    asking how someone is, answering, asking back and exchanging names. Open check note for listener verification — Listen:
+    «А у вас?» or «А вас?» in the third line. In a test of both texts the recogniser leaned to «А вас?» here; in 9-H3 it heard
+    «А у вас?» clearly.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dobroho_ranku.mp3
-    http_status: 200
-  id: V-118
-  models:
-    letters: []
-    segment: 0–1.249070
-    words:
-    - W-288
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dobroho_ranku.mp3
-  use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
-- channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3
-    http_status: 200
-  id: V-119
-  models:
-    letters: []
-    segment: 0–1.016689
-    words:
-    - W-289
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3
-  use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
-- channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
-    http_status: 200
-  id: V-120
-  models:
-    letters: []
-    segment: 0–1.190975
-    words:
-    - W-290
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
-  use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
-- channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-04'
+    date: '2026-12-16'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_a_ananas.mp3
     http_status: 200
   id: V-121
   models:
     letters:
     - А
-    segment: null
+    segment: 0.0–2.46
     words: []
+  title: Letter А sound model (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_a_ananas.mp3
-  use: Ukrainian Lessons public alphabet audio for А. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row A
-    а -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    bb489654a5a2340eaf7ec072c50070619afbde6a77412e4185ca914bf9ca1981. Use the isolated vowel cue. The example word is listening
-    exposure.
-- channel: Ukrainian Lessons
+  use: Public alphabet recording for letter А by Anna Ohoiko (0.0 to 2.46 s). Use the isolated vowel sound for blending; the
+    example word is listening exposure.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_i_ihrashka.mp3
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3
     http_status: 200
   id: V-122
   models:
     letters:
-    - І
-    segment: null
+    - О
+    segment: 0.0–1.95
     words: []
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_i_ihrashka.mp3
-  use: Ukrainian Lessons public alphabet audio for І. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row І
-    і -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    4e12606f909f6d8ae70dc3e6a3dc720bad8ced2439564a36a5798819fc74d728. Use the isolated vowel cue. The example word is listening
-    exposure.
-- channel: Ukrainian Lessons
+  title: Letter О sound model (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3
+  use: Public alphabet recording for letter О by Anna Ohoiko (0.0 to 1.95 s). Use the isolated vowel sound for blending; the
+    example word is listening exposure.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3
     http_status: 200
   id: V-123
   models:
     letters:
-    - Я
-    segment: null
+    - У
+    segment: 0.0–2.01
     words: []
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3
-  use: Ukrainian Lessons public alphabet audio for Я. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Я
-    я -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    e6aa571f87476392bb4d1bdd946a108e6d3915ba8227cfaa7dba6bbab9ecf984. The recording gives the letter and the example яблуко.
-    Listen to both opening sounds [йа] together. The example word is listening exposure only. Use the complete cue for the
-    first-person word.
-- channel: Ukrainian Lessons
+  title: Letter У sound model (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3
+  use: Public alphabet recording for letter У by Anna Ohoiko (0.0 to 2.01 s). Use the isolated vowel sound for blending; the
+    example word is listening exposure.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/17_m_morkva.mp3
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3
     http_status: 200
   id: V-124
   models:
     letters:
-    - М
-    segment: null
+    - Е
+    segment: 0.0–2.05
     words: []
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/17_m_morkva.mp3
-  use: Ukrainian Lessons public alphabet audio for М. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row М
-    м -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    61eafa295166f075a8bf3dd3c03c804e987866f89df37f0d898fd3fbb52eb255. The recording gives the letter and an example word.
-    Listen to the example's initial sound. Other words in the clip are listening exposure only.
-- channel: Ukrainian Lessons
+  title: Letter Е sound model (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3
+  use: Public alphabet recording for letter Е by Anna Ohoiko (0.0 to 2.05 s). Use the isolated vowel sound for blending; the
+    example word is listening exposure.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_i_ihrashka.mp3
     http_status: 200
   id: V-125
   models:
     letters:
-    - Е
-    segment: null
+    - І
+    segment: 0.0–2.17
     words: []
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3
-  use: Ukrainian Lessons public alphabet audio for Е. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Е
-    е -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    0c4e45281cafa97b8ebe41572875cc08a7f6115690d87423240630152ac44d12. Use the isolated Е cue. The first vowel of ене́ргія
-    is unstressed and is listening exposure.
-- channel: Ukrainian Lessons
+  title: Letter І sound model (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_i_ihrashka.mp3
+  use: Public alphabet recording for letter І by Anna Ohoiko (0.0 to 2.17 s). Use the isolated vowel sound for blending; the
+    example word is listening exposure.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/11_y_dytyna.mp3
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/17_m_morkva.mp3
     http_status: 200
   id: V-126
   models:
     letters:
-    - И
-    segment: null
+    - М
+    segment: 0.0–2.07
     words: []
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/11_y_dytyna.mp3
-  use: Ukrainian Lessons public alphabet audio for И. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row и
-    -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 5d306dee024e77fa2a69a3a2c59a0edd103f353ba0b649ef377d39e3d9cb9d57.
-    The recording gives the letter and the example дити́на. The stressed vowel И is in the second syllable. The word starts
-    with Д. The example word is listening exposure only.
-- channel: Ukrainian Lessons
+  title: Letter М sound model (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/17_m_morkva.mp3
+  use: Public alphabet recording for letter М by Anna Ohoiko (0.0 to 2.07 s). Listen to the initial consonant sound for blending;
+    the example word is listening exposure.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
     http_status: 200
   id: V-127
   models:
     letters:
-    - О
-    segment: null
+    - Н
+    segment: 0.0–2.15
     words: []
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3
-  use: Ukrainian Lessons public alphabet audio for О. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row О
-    о -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    ec5e421dc305dbc0b4874c388fbfc9e2eaf1315a6fefd82f41152ab64bbefec6. Use the isolated vowel cue. The example word is listening
-    exposure.
-- channel: Ukrainian Lessons
+  title: Letter Н sound model (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
+  use: Public alphabet recording for letter Н by Anna Ohoiko (0.0 to 2.15 s). Listen to the initial consonant sound for blending;
+    the example word is listening exposure.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
+    date: '2026-12-16'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_t_telefon.mp3
     http_status: 200
   id: V-128
   models:
     letters:
     - Т
-    segment: null
+    segment: 0.0–1.95
     words: []
+  title: Letter Т sound model (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_t_telefon.mp3
-  use: Ukrainian Lessons public alphabet audio for Т. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Т
-    т -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    ec5cba59ad71e395be458bc96b5445840abe1bc71f1e23c393a8cf92ca63aff6. The recording gives the letter and an example word.
-    Listen to the example's initial sound. Other words in the clip are listening exposure only.
-- channel: Ukrainian Lessons
+  use: Public alphabet recording for letter Т by Anna Ohoiko (0.0 to 1.95 s). Listen to the initial consonant sound for blending;
+    the example word is listening exposure.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_k_knyzhka.mp3
     http_status: 200
   id: V-129
   models:
     letters:
-    - Н
-    segment: null
+    - К
+    segment: 0.0–2.09
     words: []
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
-  use: Ukrainian Lessons public alphabet audio for Н. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Н
-    н -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    6a7696925445eade19f709f90bb150b132bd2479726c5926fc1b28835f86730c. The recording gives the letter and an example word.
-    Listen to the example's initial sound. Other words in the clip are listening exposure only.
-- channel: Ukrainian Lessons
+  title: Letter К sound model (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_k_knyzhka.mp3
+  use: Public alphabet recording for letter К by Anna Ohoiko (0.0 to 2.09 s). Listen to the initial consonant sound for blending;
+    the example word is listening exposure.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_v_valiza.mp3
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3
     http_status: 200
   id: V-130
   models:
     letters:
-    - В
-    segment: null
+    - Л
+    segment: 0.0–1.88
     words: []
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_v_valiza.mp3
-  use: Ukrainian Lessons public alphabet audio for В. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row В
-    в -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    9334d674d4f07eb1bb7acb25e7fa6550df6dbf7f2dd2ab9cec7541f736dab006. The recording gives the letter and an example word.
-    Listen to the example's initial sound. Other words in the clip are listening exposure only.
-- channel: Ukrainian Lessons
+  title: Letter Л sound model (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3
+  use: Public alphabet recording for letter Л by Anna Ohoiko (0.0 to 1.88 s). Listen to the initial consonant sound for blending;
+    the example word is listening exposure.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/20_p_prapor.mp3
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/22_s_sumka.mp3
     http_status: 200
   id: V-131
   models:
     letters:
-    - П
-    segment: null
+    - С
+    segment: 0.0–2.03
     words: []
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/20_p_prapor.mp3
-  use: Ukrainian Lessons public alphabet audio for П. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row П
-    п -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    569e20a780dc50b34c8f17450ea6c10efa0fd6677166a7559c3934b3b0ead4b9. The recording gives the letter and an example word.
-    Listen to the example's initial sound. Other words in the clip are listening exposure only.
-- channel: Ukrainian Lessons
+  title: Letter С sound model (Anna Ohoiko)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/22_s_sumka.mp3
+  use: Public alphabet recording for letter С by Anna Ohoiko (0.0 to 2.03 s). Listen to the initial consonant sound for blending;
+    the example word is listening exposure.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
+    date: '2026-12-16'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/21_r_ryba.mp3
     http_status: 200
   id: V-132
   models:
     letters:
     - Р
-    segment: null
+    segment: 0.0–1.84
     words: []
+  title: Letter Р sound model (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/21_r_ryba.mp3
-  use: Ukrainian Lessons public alphabet audio for Р. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Р
-    р -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    e0066219536170728cb9d8cd9063b0a05a106edcaea9ea8ceef0cb10705d3075. The recording gives the letter and an example word.
-    Listen to the example's initial sound. Other words in the clip are listening exposure only.
-- channel: Ukrainian Lessons
+  use: Public alphabet recording for letter Р by Anna Ohoiko (0.0 to 1.84 s). Listen to the initial consonant sound for blending;
+    the example word is listening exposure.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode6/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-04'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/i34ihgm7fvcz8ao73yjvxei9amya?response-content-disposition=inline
     http_status: 200
   id: V-133
   models:
-    letters:
-    - У
-    segment: null
-    words: []
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3
-  use: Ukrainian Lessons public alphabet audio for У. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row У
-    у -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    4d28705334cec9b95c0f342cf468e9214960bd5244278123c50d9c56f0187657. Preview the isolated vowel cue. The example word is
-    listening exposure. Position 3 teaches the written letter.
-- channel: Shtooka Project, via Wikimedia Commons
+    letters: []
+    segment: 292.75–293.43
+    words:
+    - W-081
+  title: мама (mum)
+  url: https://www.buzzsprout.com/1370836/episodes/5566324-ulp-1-06-talking-about-family-in-ukrainian-i-have.mp3#t=292.75,293.43
+  use: Recorded reading word «мама» from ULP 1-06 (clip 12-w03, 292.75 to 293.43 s) for post-attempt audio feedback.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode6/
+  channel: Ukrainian Lessons
   checked:
-    content_type: application/ogg
-    date: '2026-12-04'
-    final_url: https://upload.wikimedia.org/wikipedia/commons/2/26/Uk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B5.ogg
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/i34ihgm7fvcz8ao73yjvxei9amya?response-content-disposition=inline
     http_status: 200
   id: V-134
   models:
     letters: []
-    segment: 0–1.350000
+    segment: 303.5–304.08
     words:
-    - W-236
-  url: https://upload.wikimedia.org/wikipedia/commons/2/26/Uk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B5.ogg
-  use: Native pronunciation by Галя Раптова, credited with Nicolas Vion. The original, unchanged file is licensed under CC
-    BY 3.0 US (https://creativecommons.org/licenses/by/3.0/us/). The Commons attribution and speaker description are at https://commons.wikimedia.org/w/index.php?oldid=1118859417&title=File%3AUk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B5.ogg.
-    Ogg SHA-256 252a700aa08d855accf35ab1cd31a0b900bbaaaf59d214c90319c369c6b64e03. The full recording models the word in isolation.
-    Use an English check-in scene to establish the “well/fine” sense and keep the word by ear.
+    - W-101
+  title: тато (dad)
+  url: https://www.buzzsprout.com/1370836/episodes/5566324-ulp-1-06-talking-about-family-in-ukrainian-i-have.mp3#t=303.5,304.08
+  use: Recorded reading word «тато» from ULP 1-06 (clip 12-w04, 303.5 to 304.08 s) for post-attempt audio feedback.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/76_sestra.mp3
+    http_status: 200
+  id: V-135
+  models:
+    letters: []
+    segment: 0.0–1.02
+    words:
+    - W-206
+  title: сестра (sister)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/76_sestra.mp3
+  use: Standalone recording of reading word «сестра» from the Ukrainian Lessons essential phrases page (clip 12-w06, 0.0 to
+    1.02 s) for post-attempt audio feedback.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-places/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/21_misto.mp3
+    http_status: 200
+  id: V-136
+  models:
+    letters: []
+    segment: 0.0–0.65
+    words:
+    - W-324
+  title: місто (city, town)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/21_misto.mp3
+  use: Standalone recording of reading word «місто» from the Ukrainian Lessons places phrases page (clip 9-w15, 0.0 to 0.65
+    s) for post-attempt audio feedback.

@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: a6f590084d4b0e54d02ca484198d3a2cc49ffb78
+  mcp_commit: 08db4ff055620bc6f7cac01befbd51abcfb00d6e
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: f0d59e153bb8cb9fa04f7f5ac2f8056f959aef977caeea3b072313bbd083d7d1
+  sources_db: fba07ea42bea578d6e44ea13723cd801bfd1e6db0cf0f132ac2973875c9a4bf9
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -11,167 +11,6 @@ built_with:
 evidence_schema: 1
 module: a1/my-family
 texts:
-- id: T-301
-  quote: '§ 57–58. Апостроф
-
-    § 57–58. АПОСТРОФ
-
-    1. Чітко вимовте слова та виконайте завдання.
-
-    бур..як бур..ян
-
-    А. В. У якому із цих слів виділена буквосполука передає тверду, роздільну
-
-    вимову, а в якому — м’яку, злиту?
-
-    Яке із цих слів треба писати з апострофом?
-
-    Апостроф позначає роздільну вимову твердих приголосних із такими
-
-    звукосполученнями: [йа], [йу], [йе], [йі] (на письмі — букви я, ю, є, ї).
-
-    Порівняйте пари слів: бюро — б’ю, пюре — п’ю, свято — зв’язок.
-
-    бур’ян [бурйан], подвір’я,
-
-    пір’їна
-
-    Апостроф пишемо перед я, ю, є, ї
-
-    після б, п, в, м, ф б’єш, п’ю, в’ялий, сім’я, солов’ї
-
-    після р при роздільній вимові (чути
-
-    [й])
-
-    після префіксів, що закінчуються на
-
-    приголосний
-
-    від’їхати, роз’яснити,
-
-    АЛЕ: заїхати, пояснити
-
-    після першої частини, що закінчуєть-
-
-    ся на приголосний (у складних словах)
-
-    дит’ясла, Мін’юст
-
-    у слові Лук’ян і похідних Апостроф не пишемо перед я, ю, є, ї
-
-    Лук’янченко, Лук’янчук,
-
-    станція метро «Лук’янівська»
-
-    після б, п, в, м, ф, якщо перед ними
-
-    стоїть кореневий приголосний, крім р
-
-    після р при злитій (м’якій) вимові свято, духмяний, різьбяр,
-
-    АЛЕ: зв’язок, черв’як
-
-    буряк [бур′ак], рюмка
-
-    Зауважте!
-
-    Перей йо апостроф не пишемо: зйомка, Воробйов, серйозний.
-
-    Також апостроф не пишемо в російських назвах міст і прізвищах після
-
-    губного перед я, ю, є при злитій вимові: Вязьма, Мягков, Рєпін.
-
-    131'
-  sha256: 3b0857840cf16ddf27bf12f38def0d8c48d7b57729bcbf6abb19523180e0160c
-  source:
-    author: avramenko
-    chunk_id: 5-klas-ukrmova-avramenko-2022_s0133
-    file: 5-klas-ukrmova-avramenko-2022
-    grade: '5'
-    kind: textbook
-    page: 131
-    row_sha256: d241a7f71b8484e12c267c59bfb37923824eb28cd4cbd18a08514b1bc2d1ea70
-    section_id: 26309
-  supports: The apostrophe marks separate pronunciation, including the exact family word in the source; advanced spelling
-    conditions are not taught.
-- id: T-302
-  quote: 'Букви та звуки
-
-    В українській мові здебільшого одній букві відповідає
-
-    один звук. НАПРИКЛАД: будинок [будинок].
-
-    Але є букви, які можуть позначати по два звуки. Або ж
-
-    дві букви позначають один звук.
-
-    Букви щ ї дж дз
-
-    Звуки [шч] [йі] [дж] [дз]
-
-    Букви я, ю, є можуть позначати два звуки або один:
-
-    Букви я ю є
-
-    Звуки [йа] [а] [йу] [у] [йе] [е]
-
-    СПІВВІДНОШЕННЯ ЗВУКІВ І БУКВ
-
-    Букви Що позначають
-
-    щ Два звуки [шч] : щука [шчука]
-
-    ї Два звуки [йі] : їсти [йѕсти]
-
-    я, ю, є
-
-    1. ОДИН звук [а], [у], [е] та м’якість (напівпом’якшеність)
-
-    приголосного, ЯКЩО стоять піс-
-
-    ля букви на позначення приголосного: маля
-
-    [мал′а].
-
-    2. ДВА звуки [йа], [йу], [йе], ЯКЩО стоять
-
-    на початку слова, а також після букви на по-
-
-    значення голосного, апострофа чи м’якого
-
-    знака: яма [йама], моє [мойе], м’яч [мйач],
-
-    мільярд [м’іл′йард]
-
-    дж
-
-    дз
-
-    1. Злиті звуки [дж], [дз]: ходжу [ходжу],
-
-    дзиґа [дзиґа].
-
-    2. Окремі звуки [д] і [ж], [д] і [з], якщо [д]
-
-    належить до префікса, а [ж], [з] – до кореня:
-
-    підземний [п’ідземний]
-
-    ь М’якість приголосного: день [ден′]
-
-    84'
-  sha256: db3ea91bd51c98665cf79b0064909a86aebe9d208bbdbcb1f43e450e4f3e7f11
-  source:
-    author: zabolotnyi
-    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0063
-    file: 5-klas-ukrmova-zabolotnyi-2023
-    grade: '5'
-    kind: textbook
-    page: 87
-    row_sha256: d9720d45c51439ad17a1553fb1a4543a1b221f5c3e6293ea01e43e7319bd6a39
-    section_id: 38993
-  supports: Iotated vowels and the always-two-sound letter; stage the new letters through meaningful family labels.
 - id: T-303
   quote: '— Доброго ранку! Ти не бачило
 
@@ -234,7 +73,7 @@ texts:
     page: 102
     row_sha256: 090bdf75a8a0484dab81ccf6b55269d8cfbf32bc0bb0fefe4778b43c1e3f484b
     section_id: 13161
-  supports: Attested mother and supported possessive-label chunks; animal-story plot and complex clauses are not learner input.
+  supports: Attests family noun and possessive framing in natural Ukrainian context.
 - id: T-304
   quote: '2. Що цікавого щодо займенників ви помітили в реченнях?
 
@@ -321,76 +160,8 @@ texts:
     page: 259
     row_sha256: c653fb04229d2fd59ea794f4c08ce56b289aac316750276512d7c845d6bcb621
     section_id: 47460
-  supports: The public possessive table grounds fixed family-label chunks. Position 8 owns systematic singular-gender agreement.
-- id: T-305
-  quote: '§ 33. Приголосні дзвінкі та глухі
-
-    § 33. ПРИГОЛОСНІ ДЗВІНКІ ТА ГЛУХІ
-
-    1. Прочитайте діалог і виконайте завдання.
-
-    — У тебе гри[п]?
-
-    — Ні, я здоровий! Щойно з лісу повернувся. Зібрав багато лисичок, мас-
-
-    люків і підберезників.
-
-    А. Через яке слово виникло непорозуміння? Прокоментуйте мовну ситуацію.
-
-    Б. Як треба було вимовити це слово? У ньому останній звук має бути
-
-    глухий чи дзвінкий?
-
-    Приголосні звуки бувають дзвінкі та глухі.
-
-    Звуки дзвінкі глухі
-
-    Творення голос + шум шум
-
-    Приклади [ж], [д], [ґ] та ін. [ш], [т], [к] та ін.
-
-    Коли вимовляємо дзвінкі приголосні, голосові зв’язки вібрують,
-
-    а коли глухі — то вони непорушні.
-
-    Більшість приголосних утворюють пари за дзвінкістю/глухістю:
-
-    Дзвінкі [д] [д′] [з] [з′] [ж] [г] [ґ] [дз] [дз′] [дж] [б]
-
-    Глухі [т] [т′] [с] [с′] [ш] [х] [к] [ц] [ц′] [ч] [п]
-
-    Глухий звук [ф] не має пари за дзвінкістю / глухістю.
-
-    Звуки [в], [м], [н], [н′], [л], [л′] [р], [р′], [й] (опорна фраза «Ми винили
-
-    рій») не дзвінкі й не глухі, тому пар за дзвінкістю / глухістю не утво-
-
-    рюють.
-
-    Зауважте!
-
-    Дзвінкі приголосні звуки [дж], [дз], [дз′] позначають двома буквами й
-
-    дужкою над ними: джміль [джм’іл′], дзиґа [дзиґа], ґедзь [ґедз′].
-
-    2. Прочитайте пари слів, чітко їх артикулюючи. З’ясуйте, яким приголосним
-
-    вони відрізняються. Визначте, який цей звук — дзвінкий чи глухий.
-
-    Ґуля — куля, плоди — плоти, дужка — душка, дам — там.
-
-    77'
-  sha256: ce3841c824d5205d563bb2a114076a0b8e09d6eaded3e74e4ab49025e450015a
-  source:
-    author: avramenko
-    chunk_id: 5-klas-ukrmova-avramenko-2022_s0078
-    file: 5-klas-ukrmova-avramenko-2022
-    grade: '5'
-    kind: textbook
-    page: 77
-    row_sha256: fcd4edf0ce83c4ebf9b8f2248df6bba74d31a3d2a5f9a6919e4ccc9880308cd4
-    section_id: 26255
-  supports: The b/p family is rehearsed with the newly acquired b letter; no unrelated pair families are introduced.
+  supports: Grounds the possessive pronoun forms мій, моя, мої and твій, твоя, твої taught as whole family-word pairs here
+    before systematic gender agreement in Section 3.
 - id: T-306
   quote: "В) Це (наш, наше, наші) дідусь Олег.\n                                                                6.    У неї\
     \ є одна племінниця.\nГ)   Це (їхня, їхнє, їхні) батьки.\n                                                           \
@@ -405,8 +176,7 @@ texts:
     page: null
     row_sha256: 193e31ac6bc8b132220e0dc53bf6ff30b08404fa5debf9dfdfff7185504af6c7
     section_id: null
-  supports: Gives the adult spouse label and the photo context for the fixed oral our-grandfather chunk. The source choices
-    and the agreement explanation are reserved for later study.
+  supports: Grounds the photo-introduction context and family-member naming pattern from ULP 1-07.
 - id: T-307
   quote: 'Апостроф позначає роздільну вимову твердих приголосних із такими
 
@@ -431,8 +201,7 @@ texts:
     page: 131
     row_sha256: d241a7f71b8484e12c267c59bfb37923824eb28cd4cbd18a08514b1bc2d1ea70
     section_id: 26309
-  supports: Gives the joined and split examples for the apostrophe exercise and the attested family heading for the closing
-    label bank.
+  supports: Attests the spelling and pronunciation of the core family word сім'я.
 - id: T-308
   quote: 'Особові Присвійні Особові Присвійні
 
@@ -461,60 +230,7 @@ texts:
     page: 259
     row_sha256: c653fb04229d2fd59ea794f4c08ce56b289aac316750276512d7c845d6bcb621
     section_id: 47460
-  supports: Gives the two practised caption openings selected for the closing label bank.
-- id: T-309
-  quote: 'У мене є брошка, нічого особливого, можна сказати, непри-
-
-    мітна.'
-  sha256: a10a0593d380d13c7d6f511a8e5a6fcd3c3cbc36c7749260b8476957bd53c066
-  source:
-    author: golub
-    chunk_id: 5-klas-ukrmova-golub-2022_s0136
-    file: 5-klas-ukrmova-golub-2022
-    grade: '5'
-    kind: textbook
-    page: 137
-    row_sha256: 75383f1e3c6ae1ab7f31565744477a7326a729b3ffbe00448f6d8ae5c40381ab
-    section_id: 26522
-  supports: A public example of the fixed possession opening, used without a case lesson.
-- id: T-310
-  quote: '3. Особа, у якої залишена бездоглядна домашня тварина, відповідає за її заги-
-
-    бель або пошкодження в межах її вартості лише в разі свого умислу або грубої
-
-    необережності.'
-  sha256: dacb9965707d5f6927788ce5e2354302fc20b09c055c6058799413dbcdc77b65
-  source:
-    author: narovlianskyi
-    chunk_id: 11-klas-pravoznavstvo-narovlianskyi-2019_s0193
-    file: 11-klas-pravoznavstvo-narovlianskyi-2019
-    grade: '11'
-    kind: textbook
-    page: 125
-    row_sha256: 5faae5c51b445275ec23276241414214c5241d4d560f10094aee493a700d4eb5
-    section_id: 42549
-  supports: Attests the singular domestic-animal label. The surrounding legal prose is source context.
-- id: T-311
-  quote: 'анкета «мій домашній улюбленець»
-
-    запитання відповіді
-
-    1. Яка тварина живе
-
-    Собака
-
-    в тебе або у твоїх рідних?'
-  sha256: b949683804cc64cfff2454bc930ab0d8d1314f2b45e2d4735cc4de0703a505fa
-  source:
-    author: bolshakova
-    chunk_id: 2-klas-ukrmova-bolshakova-2019-2_s0031
-    file: 2-klas-ukrmova-bolshakova-2019-2
-    grade: '2'
-    kind: textbook
-    page: 31
-    row_sha256: 1ab3e88579b6a620d34fecd84fa89147412b1445673c4ecd4470cf728666c546
-    section_id: 46867
-  supports: Attests the singular pet label in a worked pet profile.
+  supports: Supplies the reference possessive forms for мій, моя, мої and твій, твоя, твої.
 - id: T-312
   quote: Мій тато завжди
   sha256: 4ab579a79e567f543a894cbd6d19aeca10e15a2654b2a1fa7e46ea5822793ea3
@@ -527,179 +243,591 @@ texts:
     page: 92
     row_sha256: 34f8163b6adebbbbe649ff76eba0e367daab1e5c2a48a9d00c3780a2e73aaa73
     section_id: 50622
-  supports: Gives the father caption opening. Show only the first two words to the learner.
+  supports: Attests the masculine possessive pair мій тато.
 videos:
-- channel: VERBA SCHOOL
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
   checked:
-    content_type: text/html
-    date: '2026-12-01'
-    final_url: https://www.youtube.com/watch?v=LARvKb7D38M
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
     http_status: 200
   id: V-301
   models:
     letters: []
-    segment: null
-    words: []
-  url: https://www.youtube.com/watch?v=LARvKb7D38M
-  use: Collected family and possessive video, used for listening and repeated supported family labels, without teaching the
-    full agreement system before position 8. Show the whole video visibly with sound and picture. No verified word-level timing
-    or models.words is claimed.
-- channel: Ukrainian Lessons
+    segment: 133.1–155.25
+    words:
+    - W-286
+    - W-010
+    - W-138
+    - W-025
+    - W-337
+    - W-338
+    - W-162
+    - W-081
+    - W-341
+    - W-101
+    - W-342
+    - W-206
+    - W-343
+    - W-050
+    - W-239
+    - W-093
+    - W-344
+    - W-053
+    - W-011
+    - W-234
+    - W-096
+    - W-004
+    - W-270
+    - W-345
+    - W-235
+    - W-346
+  title: Family photo conversation (ULP 1-07)
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=133.1,155.25
+  use: 'Full recorded family-photo conversation from ULP 1-07 (clip 12-A, 133.1 to 155.25 s). Open check note for listener
+    verification — Listen: the stress in «Ка́тя».'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
   checked:
-    content_type: text/html
-    date: '2026-12-01'
-    final_url: https://www.youtube.com/watch?v=aq0cjB90s3w
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
     http_status: 200
   id: V-302
   models:
-    letters:
-    - Й
-    segment: null
-    words: []
-  url: https://www.youtube.com/watch?v=aq0cjB90s3w
-  use: Optional Й pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Й й and its
-    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
-- channel: Ukrainian Lessons
+    letters: []
+    segment: 248.66–249.73
+    words:
+    - W-010
+    - W-101
+  title: мій тато (my dad)
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=248.66,249.73
+  use: Recorded drill phrase «мій тато» from ULP 1-07 (clip 12-B1, 248.66 to 249.73 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
   checked:
-    content_type: text/html
-    date: '2026-12-01'
-    final_url: https://www.youtube.com/watch?v=UcjdjQXhAY8
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
     http_status: 200
   id: V-303
   models:
-    letters:
-    - Ї
-    segment: null
-    words: []
-  url: https://www.youtube.com/watch?v=UcjdjQXhAY8
-  use: Optional Ї pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ї ї and its
-    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
-- channel: Ukrainian Lessons
+    letters: []
+    segment: 250.74–251.89
+    words:
+    - W-010
+    - W-081
+  title: моя мама (my mum)
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=250.74,251.89
+  use: Recorded drill phrase «моя мама» from ULP 1-07 (clip 12-B2, 250.74 to 251.89 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
   checked:
-    content_type: text/html
-    date: '2026-12-01'
-    final_url: https://www.youtube.com/watch?v=9JdIBYCTWGw
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
     http_status: 200
   id: V-304
   models:
-    letters:
-    - Ю
-    segment: null
-    words: []
-  url: https://www.youtube.com/watch?v=9JdIBYCTWGw
-  use: Optional Ю pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ю ю and its
-    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
-- channel: Ukrainian Lessons
+    letters: []
+    segment: 266.55–267.85
+    words:
+    - W-010
+    - W-239
+  title: мої брати (my brothers)
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=266.55,267.85
+  use: 'Recorded drill phrase «мої брати» from ULP 1-07 (clip 12-B3, 266.55 to 267.85 s). Open check note for listener verification
+    — Listen: the recogniser heard an extra syllable between the two words.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode10/
+  channel: Ukrainian Lessons
   checked:
-    content_type: text/html
-    date: '2026-12-01'
-    final_url: https://www.youtube.com/watch?v=O0bwRyyBQSc
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/phd8lue7iyoeiz0u05ly63cf9046?response-content-disposition=inline
     http_status: 200
   id: V-305
   models:
-    letters:
-    - Є
-    segment: null
-    words: []
-  url: https://www.youtube.com/watch?v=O0bwRyyBQSc
-  use: Optional Є pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Є є and its
-    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
-- channel: Ukrainian Lessons
+    letters: []
+    segment: 205.48–207.35
+    words:
+    - W-003
+    - W-270
+    - W-346
+  title: Його звати Микола. (His name is Mykola.)
+  url: https://www.buzzsprout.com/1370836/episodes/5566312-ulp-1-10-about-me-in-ukrainian-review-01-09.mp3#t=205.48,207.35
+  use: Recorded drill sentence «Його звати Микола.» from ULP 1-10 (clip 12-B4, 205.48 to 207.35 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
   checked:
-    content_type: text/html
-    date: '2026-12-01'
-    final_url: https://www.youtube.com/watch?v=V1hxBE_JbGg
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
     http_status: 200
   id: V-306
   models:
-    letters:
-    - Б
-    segment: null
-    words: []
-  url: https://www.youtube.com/watch?v=V1hxBE_JbGg
-  use: Optional Б pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Б б and its
-    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
-- channel: Ukrainian Lessons
+    letters: []
+    segment: 467.27–469.35
+    words:
+    - W-004
+    - W-270
+    - W-345
+  title: Її звати Тетяна. (Her name is Tetiana.)
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=467.27,469.35
+  use: Recorded drill sentence «Її звати Тетяна.» from ULP 1-07 (clip 12-B5, 467.27 to 469.35 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode10/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/66_druzhyna.mp3
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/phd8lue7iyoeiz0u05ly63cf9046?response-content-disposition=inline
     http_status: 200
   id: V-307
   models:
     letters: []
-    segment: 0–1.278118
+    segment: 180.75–184.93
     words:
-    - W-240
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/66_druzhyna.mp3
-  use: Listen to the word for wife and choose the matching photo cue.
-- channel: Ukrainian Lessons
+    - W-010
+    - W-335
+    - W-339
+    - W-018
+    - W-324
+    - W-340
+  title: Мої батьки живуть у місті Полонне. (My parents live in the town of Polonne.)
+  url: https://www.buzzsprout.com/1370836/episodes/5566312-ulp-1-10-about-me-in-ukrainian-review-01-09.mp3#t=180.75,184.93
+  use: Recorded sentence «Мої батьки живуть у місті Полонне.» from ULP 1-10 (clip 12-C, 180.75 to 184.93 s) modelling the
+    plural pair «мої батьки».
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/62_nash.mp3
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
     http_status: 200
   id: V-308
   models:
     letters: []
-    segment: 0–1.190975
+    segment: 137.05–140.05
     words:
-    - W-013
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/62_nash.mp3
-  use: Listen to the word for our and combine it with the familiar grandfather label.
-- channel: Ukrainian Lessons
+    - W-162
+    - W-286
+    - W-010
+    - W-081
+    - W-341
+  title: Хто це? — Це моя мама Марина.
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=137.05,140.05
+  use: Recorded two-turn question and answer «Хто це? — Це моя мама Марина.» from ULP 1-07 (clip 11-C, 137.05 to 140.05 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/63_vash.mp3
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/65_simia.mp3
     http_status: 200
   id: V-309
   models:
     letters: []
-    segment: 0–1.132880
+    segment: 0.0–1.16
     words:
-    - W-014
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/63_vash.mp3
-  use: Listen to the word for your and combine it with the grandfather label when speaking to the family.
-- channel: Ukrainian Lessons
+    - W-138
+  title: сім'я (family)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/65_simia.mp3
+  use: Standalone recording of «сім'я» from the Ukrainian Lessons essential phrases page (clip 12-w01, 0.0 to 1.16 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/fmu33/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/67_cholovik.mp3
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/c3g9kgkdjrjqght87us1vh2bz03r?response-content-disposition=inline
     http_status: 200
   id: V-310
   models:
     letters: []
-    segment: 0–1.074762
+    segment: 31.74–35.75
     words:
-    - W-233
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/67_cholovik.mp3
-  use: Listen to the word for husband and choose the matching photo cue.
-- channel: Kunsht
+    - W-205
+    - W-056
+    - W-138
+  title: родина або сім'я (family)
+  url: https://www.buzzsprout.com/1370695/episodes/7427968-fmu-1-33-vocabulary-booster-family-members-in-ukrainian-5-minute-ukrainian.mp3#t=31.74,35.75
+  use: Recorded phrase «родина або сім'я» from FMU 1-33 (clip 12-w02, 31.74 to 35.75 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode6/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
-    final_url: https://cdn.simplecast.com/audio/b7e970e8-0e04-475e-a4ac-1d4724cbba9b/episodes/b8f666d8-d247-41c8-a024-39ce7b61313a/audio/c2e3e5a5-7577-46ff-9bef-767474b79c47/default_tc.mp3?aid=rss_feed&feed=UWFdAM_Z#t=0.83,1.71
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/i34ihgm7fvcz8ao73yjvxei9amya?response-content-disposition=inline
     http_status: 200
   id: V-311
   models:
     letters: []
-    segment: 0.83–1.71
+    segment: 292.75–293.43
     words:
-    - W-318
-  url: https://cdn.simplecast.com/audio/b7e970e8-0e04-475e-a4ac-1d4724cbba9b/episodes/b8f666d8-d247-41c8-a024-39ce7b61313a/audio/c2e3e5a5-7577-46ff-9bef-767474b79c47/default_tc.mp3?aid=rss_feed&feed=UWFdAM_Z#t=0.83,1.71
-  use: Replay the bounded original model for the domestic-animal label.
-- channel: Hromadske Radio
+    - W-081
+  title: мама (mum)
+  url: https://www.buzzsprout.com/1370836/episodes/5566324-ulp-1-06-talking-about-family-in-ukrainian-i-have.mp3#t=292.75,293.43
+  use: Recorded word «мама» from ULP 1-06 (clip 12-w03, 292.75 to 293.43 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode6/
+  channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
-    final_url: https://static.hromadske.radio/2026/07/hr-oshatna-ukr-2026-07-27-21.mp3#t=1408.40,1410.17
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/i34ihgm7fvcz8ao73yjvxei9amya?response-content-disposition=inline
     http_status: 200
   id: V-312
   models:
     letters: []
-    segment: 1408.40–1410.17
+    segment: 303.5–304.08
     words:
-    - W-319
-  url: https://static.hromadske.radio/2026/07/hr-oshatna-ukr-2026-07-27-21.mp3#t=1408.40,1410.17
-  use: Replay the bounded original model for the pet label.
+    - W-101
+  title: тато (dad)
+  url: https://www.buzzsprout.com/1370836/episodes/5566324-ulp-1-06-talking-about-family-in-ukrainian-i-have.mp3#t=303.5,304.08
+  use: Recorded word «тато» from ULP 1-06 (clip 12-w04, 303.5 to 304.08 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/77_brat.mp3
+    http_status: 200
+  id: V-313
+  models:
+    letters: []
+    segment: 0.0–0.9
+    words:
+    - W-239
+  title: брат (brother)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/77_brat.mp3
+  use: Standalone recording of «брат» from the Ukrainian Lessons essential phrases page (clip 12-w05, 0.0 to 0.9 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/76_sestra.mp3
+    http_status: 200
+  id: V-314
+  models:
+    letters: []
+    segment: 0.0–1.02
+    words:
+    - W-206
+  title: сестра (sister)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/76_sestra.mp3
+  use: Standalone recording of «сестра» from the Ukrainian Lessons essential phrases page (clip 12-w06, 0.0 to 1.02 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/74_babusia.mp3
+    http_status: 200
+  id: V-315
+  models:
+    letters: []
+    segment: 0.0–1.25
+    words:
+    - W-234
+  title: бабуся (grandma)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/74_babusia.mp3
+  use: Standalone recording of «бабуся» from the Ukrainian Lessons essential phrases page (clip 12-w07, 0.0 to 1.25 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/75_didus.mp3
+    http_status: 200
+  id: V-316
+  models:
+    letters: []
+    segment: 0.0–1.1
+    words:
+    - W-235
+  title: дідусь (grandad)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/75_didus.mp3
+  use: Standalone recording of «дідусь» from the Ukrainian Lessons essential phrases page (clip 12-w08, 0.0 to 1.1 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-children/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/8_batky.mp3
+    http_status: 200
+  id: V-317
+  models:
+    letters: []
+    segment: 0.0–0.82
+    words:
+    - W-335
+  title: батьки (parents)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/8_batky.mp3
+  use: Standalone recording of «батьки» from the Ukrainian Lessons children phrases page (clip 12-w09, 0.0 to 0.82 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/71_syn.mp3
+    http_status: 200
+  id: V-318
+  models:
+    letters: []
+    segment: 0.0–0.84
+    words:
+    - W-158
+  title: син (son)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/71_syn.mp3
+  use: Standalone recording of «син» from the Ukrainian Lessons essential phrases page (clip 12-w10, 0.0 to 0.84 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/70_dochka.mp3
+    http_status: 200
+  id: V-319
+  models:
+    letters: []
+    segment: 0.0–1.16
+    words:
+    - W-336
+  title: дочка (daughter)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/70_dochka.mp3
+  use: Standalone recording of «дочка» from the Ukrainian Lessons essential phrases page (clip 12-w11, 0.0 to 1.16 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode6/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/i34ihgm7fvcz8ao73yjvxei9amya?response-content-disposition=inline
+    http_status: 200
+  id: V-320
+  models:
+    letters: []
+    segment: 326.45–327.15
+    words:
+    - W-229
+  title: донька (daughter)
+  url: https://www.buzzsprout.com/1370836/episodes/5566324-ulp-1-06-talking-about-family-in-ukrainian-i-have.mp3#t=326.45,327.15
+  use: Recorded word «донька» from ULP 1-06 (clip 12-w12, 326.45 to 327.15 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/67_cholovik.mp3
+    http_status: 200
+  id: V-321
+  models:
+    letters: []
+    segment: 0.0–1.07
+    words:
+    - W-233
+  title: чоловік (husband)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/67_cholovik.mp3
+  use: Standalone recording of «чоловік» from the Ukrainian Lessons essential phrases page (clip 12-w13, 0.0 to 1.07 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/66_druzhyna.mp3
+    http_status: 200
+  id: V-322
+  models:
+    letters: []
+    segment: 0.0–1.28
+    words:
+    - W-240
+  title: дружина (wife)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/66_druzhyna.mp3
+  use: Standalone recording of «дружина» from the Ukrainian Lessons essential phrases page (clip 12-w14, 0.0 to 1.28 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/69_dity.mp3
+    http_status: 200
+  id: V-323
+  models:
+    letters: []
+    segment: 0.0–1.1
+    words:
+    - W-202
+  title: діти (children)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/69_dity.mp3
+  use: Standalone recording of «діти» from the Ukrainian Lessons essential phrases page (clip 12-w15, 0.0 to 1.1 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/56_mii.mp3
+    http_status: 200
+  id: V-324
+  models:
+    letters: []
+    segment: 0.0–0.87
+    words:
+    - W-010
+  title: мій (my, masculine)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/56_mii.mp3
+  use: Standalone recording of «мій» from the Ukrainian Lessons essential phrases page (clip 12-w16, 0.0 to 0.87 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
+    http_status: 200
+  id: V-325
+  models:
+    letters: []
+    segment: 383.78–386.09
+    words:
+    - W-010
+  title: мій, моя, моє, мої (my forms)
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=383.78,386.09
+  use: Recorded possessive set «мій, моя, моє, мої» from ULP 1-07 (clip 12-w17, 383.78 to 386.09 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/58_tvii.mp3
+    http_status: 200
+  id: V-326
+  models:
+    letters: []
+    segment: 0.0–1.02
+    words:
+    - W-011
+  title: твій (your, masculine)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/58_tvii.mp3
+  use: Standalone recording of «твій» from the Ukrainian Lessons essential phrases page (clip 12-w18, 0.0 to 1.02 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
+    http_status: 200
+  id: V-327
+  models:
+    letters: []
+    segment: 388.81–391.53
+    words:
+    - W-011
+  title: твій, твоя, твоє, твої (your forms)
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=388.81,391.53
+  use: Recorded possessive set «твій, твоя, твоє, твої» from ULP 1-07 (clip 12-w19, 388.81 to 391.53 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/59_yoho.mp3
+    http_status: 200
+  id: V-328
+  models:
+    letters: []
+    segment: 0.0–0.9
+    words:
+    - W-003
+  title: його (him / his)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/59_yoho.mp3
+  use: Standalone recording of «його» from the Ukrainian Lessons essential phrases page (clip 12-w20, 0.0 to 0.9 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/60_yii.mp3
+    http_status: 200
+  id: V-329
+  models:
+    letters: []
+    segment: 0.0–1.05
+    words:
+    - W-004
+  title: її (her)
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/60_yii.mp3
+  use: Standalone recording of «її» from the Ukrainian Lessons essential phrases page (clip 12-w21, 0.0 to 1.05 s).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode7/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/9egbsulmopqnuyyj7w7ekmcn2pu5?response-content-disposition=inline
+    http_status: 200
+  id: V-330
+  models:
+    letters: []
+    segment: 499.44–500.27
+    words:
+    - W-338
+  title: класно (cool, informal)
+  url: https://www.buzzsprout.com/1370836/episodes/5566321-ulp-1-07-more-about-family-in-ukrainian-possessive-pronouns.mp3#t=499.44,500.27
+  use: Recorded word «класно» from ULP 1-07 (clip 12-w22, 499.44 to 500.27 s).

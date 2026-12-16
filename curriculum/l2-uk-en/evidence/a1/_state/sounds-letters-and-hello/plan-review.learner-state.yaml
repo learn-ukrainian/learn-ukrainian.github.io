@@ -79,5 +79,11 @@ learner_state:
   lesson_n: 1
   letters: {}
   level: a1
-  name_ids: {}
-  position: 2
+  name_ids:
+    W-333:
+      lesson: 1
+      position: 1
+    W-334:
+      lesson: 1
+      position: 1
+  position: 1

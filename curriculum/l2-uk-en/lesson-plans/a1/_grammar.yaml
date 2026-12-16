@@ -186,3 +186,15 @@
   introduced_at:
     position: 3
     lesson: names-and-professions
+- id: G-a1-032
+  point: Sounds join into syllables and words using twelve taught letters; greetings, check-ins and name exchanges
+    are learned as whole spoken phrases.
+  introduced_at:
+    position: 1
+    lesson: first-letters-first-words
+- id: G-a1-033
+  point: Possessive forms for my match the family noun rather than the speaker and are learned as whole masculine,
+    feminine and plural pairs before systematic gender agreement.
+  introduced_at:
+    position: 12
+    lesson: my-family
