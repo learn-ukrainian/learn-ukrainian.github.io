@@ -51,6 +51,30 @@ texts:
     first_words: 'Вітання: Привіт!'
     last_words: Привіт!
   supports: Attests the informal greeting used as a core first-contact turn.
+- id: T-111
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0072
+  span:
+    first_words: пі по па
+    last_words: ніс ла
+  supports: Supplies held-out closing-check print items «ніс» and «ла» built from the twelve taught letters.
+- id: T-112
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0038
+  span:
+    first_words: Квіти, море, річка, гай!
+    last_words: Квіти, море, річка, гай!
+  supports: Supplies held-out closing-check print word «море» built from the twelve taught letters.
+- id: T-113
+  source:
+    table: textbooks
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0026
+  span:
+    first_words: Моє місто / село
+    last_words: Моє місто / село
+  supports: Supplies held-out closing-check print word «місто» built from the twelve taught letters.
 exercises:
 - id: X-101
   source:
@@ -121,18 +145,6 @@ videos:
     letters: []
     words: [W-279, W-002, W-270]
     segment: 302.71–303.98
-- id: V-106
-  title: Привіт, мене звати Андрій. А вас? (Hi, my name is Andriy. And you?)
-  url: https://www.buzzsprout.com/1370695/episodes/6610096-fmu-1-21-how-to-introduce-yourself-in-ukrainian-5-minute-ukrainian.mp3#t=69.28,72.79
-  channel: Ukrainian Lessons
-  audio_source:
-    author: Anna Ohoiko
-    url: https://www.ukrainianlessons.com/fmu21/
-  use: Recorded line «Привіт, мене звати Андрій. А вас?» from FMU 1-21 (clip 9-G1, 69.28 to 72.79 s).
-  models:
-    letters: []
-    words: [W-074, W-001, W-270, W-332, W-053, W-007]
-    segment: 69.28–72.79
 - id: V-107
   title: Як ти? (How are you? informal)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_yak_ty.mp3
@@ -304,6 +316,18 @@ videos:
     letters: []
     words: [W-276, W-236]
     segment: 190.05–190.99
+- id: V-120
+  title: Добрий день. (Olena's returned greeting, ULP 1-03)
+  url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=184.74,185.43
+  channel: Ukrainian Lessons
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode3/
+  use: Excerpted Anna Ohoiko (Olena) returned greeting «Добрий день.» from ULP 1-03 scene 9-A (184.74 to 185.43 s; verified clean by direct listening).
+  models:
+    letters: []
+    words: [W-075, W-076]
+    segment: 184.74–185.43
 - id: V-121
   title: Letter А — ананас (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_a_ananas.mp3
@@ -311,7 +335,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for letter А with example word «ананас» (pineapple) by Anna Ohoiko (0.0 to 2.46 s).
+  use: Public alphabet recording for vowel А by Anna Ohoiko (0.0 to 2.46 s); listening confirmed she says vowel sound «а» then example word «ананас» (pineapple).
   models:
     letters: [А]
     words: [W-349]
@@ -323,7 +347,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for letter О with example word «огірок» (cucumber) by Anna Ohoiko (0.0 to 1.95 s).
+  use: Public alphabet recording for vowel О by Anna Ohoiko (0.0 to 1.95 s); listening confirmed she says vowel sound «о» then example word «огірок» (cucumber).
   models:
     letters: [О]
     words: [W-362]
@@ -335,7 +359,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for letter У with example word «Україна» (Ukraine) by Anna Ohoiko (0.0 to 2.01 s).
+  use: Public alphabet recording for vowel У by Anna Ohoiko (0.0 to 2.01 s); listening confirmed she says vowel sound «у» then example word «Україна» (Ukraine).
   models:
     letters: [У]
     words: [W-183]
@@ -347,7 +371,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for letter Е with example word «енергія» (energy) by Anna Ohoiko (0.0 to 2.05 s).
+  use: Public alphabet recording for vowel Е by Anna Ohoiko (0.0 to 2.05 s); listening confirmed she says vowel sound «е» then example word «енергія» (energy).
   models:
     letters: [Е]
     words: [W-354]
@@ -359,7 +383,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for letter І with example word «іграшка» (toy) by Anna Ohoiko (0.0 to 2.17 s).
+  use: Public alphabet recording for vowel І by Anna Ohoiko (0.0 to 2.17 s); listening confirmed she says vowel sound «і» then example word «іграшка» (toy).
   models:
     letters: [І]
     words: [W-356]
@@ -371,7 +395,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for letter М with example word «морква» (carrot) by Anna Ohoiko (0.0 to 2.07 s).
+  use: Public alphabet recording for consonant М by Anna Ohoiko (0.0 to 2.07 s); listening confirmed she says letter name «ем» then example word «морква» (carrot) — point learners to the first sound of «морква» for blending.
   models:
     letters: [М]
     words: [W-360]
@@ -383,7 +407,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for letter Н with example word «ножиці» (scissors) by Anna Ohoiko (0.0 to 2.15 s).
+  use: Public alphabet recording for consonant Н by Anna Ohoiko (0.0 to 2.15 s); listening confirmed she says letter name «ен» then example word «ножиці» (scissors) — point learners to the first sound of «ножиці» for blending.
   models:
     letters: [Н]
     words: [W-361]
@@ -395,7 +419,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for letter Т with example word «телефон» (telephone) by Anna Ohoiko (0.0 to 1.95 s).
+  use: Public alphabet recording for consonant Т by Anna Ohoiko (0.0 to 1.95 s); listening confirmed she says letter name «те» then example word «телефон» (telephone) — point learners to the first sound of «телефон» for blending.
   models:
     letters: [Т]
     words: [W-207]
@@ -407,7 +431,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for letter К with example word «книжка» (book) by Anna Ohoiko (0.0 to 2.09 s).
+  use: Public alphabet recording for consonant К by Anna Ohoiko (0.0 to 2.09 s); listening confirmed she says letter name «ка» then example word «книжка» (book) — point learners to the first sound of «книжка» for blending.
   models:
     letters: [К]
     words: [W-204]
@@ -419,7 +443,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for letter Л with example word «літак» (airplane) by Anna Ohoiko (0.0 to 1.88 s).
+  use: Public alphabet recording for consonant Л by Anna Ohoiko (0.0 to 1.88 s); listening confirmed she says letter name «ел» then example word «літак» (airplane) — point learners to the first sound of «літак» for blending.
   models:
     letters: [Л]
     words: [W-359]
@@ -431,7 +455,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for letter С with example word «сумка» (bag) by Anna Ohoiko (0.0 to 2.03 s).
+  use: Public alphabet recording for consonant С by Anna Ohoiko (0.0 to 2.03 s); listening confirmed she says letter name «ес» then example word «сумка» (bag) — point learners to the first sound of «сумка» for blending.
   models:
     letters: [С]
     words: [W-364]
@@ -443,7 +467,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for letter Р with example word «риба» (fish) by Anna Ohoiko (0.0 to 1.84 s).
+  use: Public alphabet recording for consonant Р by Anna Ohoiko (0.0 to 1.84 s); listening confirmed she says letter name «ер» then example word «риба» (fish) — point learners to the first sound of «риба» for blending.
   models:
     letters: [Р]
     words: [W-363]
@@ -498,6 +522,30 @@ videos:
     letters: []
     words: [W-324]
     segment: 0.0–0.65
+- id: V-137
+  title: Олена. (Olena's name answer, ULP 1-03)
+  url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=193.77,194.31
+  channel: Ukrainian Lessons
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode3/
+  use: Excerpted Anna Ohoiko (Olena) name turn «Олена.» from ULP 1-03 scene 9-A (193.77 to 194.31 s; verified clean by direct listening).
+  models:
+    letters: []
+    words: [W-333]
+    segment: 193.77–194.31
+- id: V-138
+  title: Мене звати Джон. (John's name answer, ULP 1-03)
+  url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=196.11,197.22
+  channel: Ukrainian Lessons
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode3/
+  use: Excerpted John name answer «Мене звати Джон.» from ULP 1-03 scene 9-A (196.11 to 197.22 s; verified clean by direct listening).
+  models:
+    letters: []
+    words: [W-001, W-270, W-334]
+    segment: 196.11–197.22
 - id: V-141
   title: Letter Б — барабан (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_b_baraban.mp3

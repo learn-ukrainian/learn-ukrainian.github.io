@@ -1,11 +1,11 @@
 built_with:
-  mcp_commit: 1cbb53a07bf8118186190944f13d49956fc5e13c
-  overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
+  mcp_commit: 30b6d8f88bad7af0abc1884efe3f09529c37ab5d
+  overrides_sha256: 5dbeb854c2f92778a531e3172f8db6a3ad899daf782060f45fdd973116c03df7
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 5d2731f15d916166b2bdd833c96ede05be27c26815a3f9de280e1f2ed61ff0f2
+  sources_db: e256c4dfe89e740845c5d3209827162acfb2b0d8151f66b9d53ad30d1b90538f
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
-  trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
+  trie: 61d8ac2ce2f495b7f6bd7acd7c9b2adce44ee4430838da6f234dca7c8928c7e3
   ulif_forms: pending
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
 evidence_schema: 1
@@ -211,6 +211,51 @@ texts:
     row_sha256: 7a48b7e65003358760f05ee6d1307bbf7f4b5c091fe42efb244a59b70b85a44a
     section_id: 33812
   supports: Attests the informal greeting used as a core first-contact turn.
+- id: T-111
+  quote: 'пі по па
+
+    ва
+
+    ніс
+
+    ла'
+  sha256: ed2f5cf1ecbc41a83136f2f1e609b23bff4bf8530758bd350e71c5d674bfb01f
+  source:
+    author: zaharijchuk
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0072
+    file: 1-klas-bukvar-zaharijchuk-2025-1
+    grade: '1'
+    kind: textbook
+    page: 76
+    row_sha256: 70d576bba7247b5042ce303c633e74218bc49104f6c401903d2a5790812c7d76
+    section_id: 13023
+  supports: Supplies held-out closing-check print items «ніс» and «ла» built from the twelve taught letters.
+- id: T-112
+  quote: Квіти, море, річка, гай!
+  sha256: fc872ee20adba941e642fd116d527e38218db08481906b4028b508dab286bffb
+  source:
+    author: zaharijchuk
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0038
+    file: 1-klas-bukvar-zaharijchuk-2025-2
+    grade: '1'
+    kind: textbook
+    page: 41
+    row_sha256: 73964f4fb4b608df018875fc76bbb230b6a63104385e90b7a138b037cfb55256
+    section_id: 13100
+  supports: Supplies held-out closing-check print word «море» built from the twelve taught letters.
+- id: T-113
+  quote: Моє місто / село
+  sha256: 1d85c85b1eaedfb3c8a73b1958613411b8de6abe81f8a2ad4085d7a415114dca
+  source:
+    author: zaharijchuk
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0026
+    file: 1-klas-bukvar-zaharijchuk-2025-1
+    grade: '1'
+    kind: textbook
+    page: 30
+    row_sha256: 0ccaa66f07561d5a4c91dfe07194731feda237d052fb56e67683ee2f10dcfe80
+    section_id: 12977
+  supports: Supplies held-out closing-check print word «місто» built from the twelve taught letters.
 unsupported:
 - claim: No confirmed free recording models the exact primer CV/VC/CVC combinations required to be heard in lesson 3 s1 and
     lesson 5 s1, or the W-084/W-085 and before-І contrasts in lessons 4 s2 and 5 s2. The letter videos establish their named
@@ -350,29 +395,6 @@ videos:
   title: Як тебе звати? (What is your name? informal)
   url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=302.71,303.98
   use: Recorded line «Як тебе звати?» from ULP 1-03 (clip 9-C2, 302.71 to 303.98 s).
-- audio_source:
-    author: Anna Ohoiko
-    url: https://www.ukrainianlessons.com/fmu21/
-  channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-16'
-    final_url: https://audio.buzzsprout.com/2ymli02xfpx2kjn889uaac6xy5c0?response-content-disposition=inline
-    http_status: 200
-  id: V-106
-  models:
-    letters: []
-    segment: 69.28–72.79
-    words:
-    - W-074
-    - W-001
-    - W-270
-    - W-332
-    - W-053
-    - W-007
-  title: Привіт, мене звати Андрій. А вас? (Hi, my name is Andriy. And you?)
-  url: https://www.buzzsprout.com/1370695/episodes/6610096-fmu-1-21-how-to-introduce-yourself-in-ukrainian-5-minute-ukrainian.mp3#t=69.28,72.79
-  use: Recorded line «Привіт, мене звати Андрій. А вас?» from FMU 1-21 (clip 9-G1, 69.28 to 72.79 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-feelings/
@@ -648,6 +670,26 @@ videos:
     with silence at both boundaries) so the first-screen line-by-line exchange has matched print and audio on every turn.
 - audio_source:
     author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode3/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
+    http_status: 200
+  id: V-120
+  models:
+    letters: []
+    segment: 184.74–185.43
+    words:
+    - W-075
+    - W-076
+  title: Добрий день. (Olena's returned greeting, ULP 1-03)
+  url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=184.74,185.43
+  use: Excerpted Anna Ohoiko (Olena) returned greeting «Добрий день.» from ULP 1-03 scene 9-A (184.74 to 185.43 s; verified
+    clean by direct listening).
+- audio_source:
+    author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
   channel: Ukrainian Lessons
   checked:
@@ -664,7 +706,8 @@ videos:
     - W-349
   title: Letter А — ананас (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_a_ananas.mp3
-  use: Public alphabet recording for letter А with example word «ананас» (pineapple) by Anna Ohoiko (0.0 to 2.46 s).
+  use: Public alphabet recording for vowel А by Anna Ohoiko (0.0 to 2.46 s); listening confirmed she says vowel sound «а»
+    then example word «ананас» (pineapple).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -683,7 +726,8 @@ videos:
     - W-362
   title: Letter О — огірок (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3
-  use: Public alphabet recording for letter О with example word «огірок» (cucumber) by Anna Ohoiko (0.0 to 1.95 s).
+  use: Public alphabet recording for vowel О by Anna Ohoiko (0.0 to 1.95 s); listening confirmed she says vowel sound «о»
+    then example word «огірок» (cucumber).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -702,7 +746,8 @@ videos:
     - W-183
   title: Letter У — Україна (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3
-  use: Public alphabet recording for letter У with example word «Україна» (Ukraine) by Anna Ohoiko (0.0 to 2.01 s).
+  use: Public alphabet recording for vowel У by Anna Ohoiko (0.0 to 2.01 s); listening confirmed she says vowel sound «у»
+    then example word «Україна» (Ukraine).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -721,7 +766,8 @@ videos:
     - W-354
   title: Letter Е — енергія (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3
-  use: Public alphabet recording for letter Е with example word «енергія» (energy) by Anna Ohoiko (0.0 to 2.05 s).
+  use: Public alphabet recording for vowel Е by Anna Ohoiko (0.0 to 2.05 s); listening confirmed she says vowel sound «е»
+    then example word «енергія» (energy).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -740,7 +786,8 @@ videos:
     - W-356
   title: Letter І — іграшка (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_i_ihrashka.mp3
-  use: Public alphabet recording for letter І with example word «іграшка» (toy) by Anna Ohoiko (0.0 to 2.17 s).
+  use: Public alphabet recording for vowel І by Anna Ohoiko (0.0 to 2.17 s); listening confirmed she says vowel sound «і»
+    then example word «іграшка» (toy).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -759,7 +806,8 @@ videos:
     - W-360
   title: Letter М — морква (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/17_m_morkva.mp3
-  use: Public alphabet recording for letter М with example word «морква» (carrot) by Anna Ohoiko (0.0 to 2.07 s).
+  use: Public alphabet recording for consonant М by Anna Ohoiko (0.0 to 2.07 s); listening confirmed she says letter name
+    «ем» then example word «морква» (carrot) — point learners to the first sound of «морква» for blending.
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -778,7 +826,8 @@ videos:
     - W-361
   title: Letter Н — ножиці (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
-  use: Public alphabet recording for letter Н with example word «ножиці» (scissors) by Anna Ohoiko (0.0 to 2.15 s).
+  use: Public alphabet recording for consonant Н by Anna Ohoiko (0.0 to 2.15 s); listening confirmed she says letter name
+    «ен» then example word «ножиці» (scissors) — point learners to the first sound of «ножиці» for blending.
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -797,7 +846,8 @@ videos:
     - W-207
   title: Letter Т — телефон (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_t_telefon.mp3
-  use: Public alphabet recording for letter Т with example word «телефон» (telephone) by Anna Ohoiko (0.0 to 1.95 s).
+  use: Public alphabet recording for consonant Т by Anna Ohoiko (0.0 to 1.95 s); listening confirmed she says letter name
+    «те» then example word «телефон» (telephone) — point learners to the first sound of «телефон» for blending.
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -816,7 +866,8 @@ videos:
     - W-204
   title: Letter К — книжка (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_k_knyzhka.mp3
-  use: Public alphabet recording for letter К with example word «книжка» (book) by Anna Ohoiko (0.0 to 2.09 s).
+  use: Public alphabet recording for consonant К by Anna Ohoiko (0.0 to 2.09 s); listening confirmed she says letter name
+    «ка» then example word «книжка» (book) — point learners to the first sound of «книжка» for blending.
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -835,7 +886,8 @@ videos:
     - W-359
   title: Letter Л — літак (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3
-  use: Public alphabet recording for letter Л with example word «літак» (airplane) by Anna Ohoiko (0.0 to 1.88 s).
+  use: Public alphabet recording for consonant Л by Anna Ohoiko (0.0 to 1.88 s); listening confirmed she says letter name
+    «ел» then example word «літак» (airplane) — point learners to the first sound of «літак» for blending.
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -854,7 +906,8 @@ videos:
     - W-364
   title: Letter С — сумка (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/22_s_sumka.mp3
-  use: Public alphabet recording for letter С with example word «сумка» (bag) by Anna Ohoiko (0.0 to 2.03 s).
+  use: Public alphabet recording for consonant С by Anna Ohoiko (0.0 to 2.03 s); listening confirmed she says letter name
+    «ес» then example word «сумка» (bag) — point learners to the first sound of «сумка» for blending.
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -873,7 +926,8 @@ videos:
     - W-363
   title: Letter Р — риба (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/21_r_ryba.mp3
-  use: Public alphabet recording for letter Р with example word «риба» (fish) by Anna Ohoiko (0.0 to 1.84 s).
+  use: Public alphabet recording for consonant Р by Anna Ohoiko (0.0 to 1.84 s); listening confirmed she says letter name
+    «ер» then example word «риба» (fish) — point learners to the first sound of «риба» for blending.
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/episode6/
@@ -948,6 +1002,46 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/21_misto.mp3
   use: Standalone recording of reading word «місто» from the Ukrainian Lessons places phrases page (clip 9-w15, 0.0 to 0.65
     s) for post-attempt audio feedback.
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode3/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
+    http_status: 200
+  id: V-137
+  models:
+    letters: []
+    segment: 193.77–194.31
+    words:
+    - W-333
+  title: Олена. (Olena's name answer, ULP 1-03)
+  url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=193.77,194.31
+  use: Excerpted Anna Ohoiko (Olena) name turn «Олена.» from ULP 1-03 scene 9-A (193.77 to 194.31 s; verified clean by direct
+    listening).
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode3/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-16'
+    final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
+    http_status: 200
+  id: V-138
+  models:
+    letters: []
+    segment: 196.11–197.22
+    words:
+    - W-001
+    - W-270
+    - W-334
+  title: Мене звати Джон. (John's name answer, ULP 1-03)
+  url: https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=196.11,197.22
+  use: Excerpted John name answer «Мене звати Джон.» from ULP 1-03 scene 9-A (196.11 to 197.22 s; verified clean by direct
+    listening).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
