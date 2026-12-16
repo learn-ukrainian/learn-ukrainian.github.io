@@ -10,6 +10,7 @@ import json
 import socket
 import sqlite3
 import sys
+from contextlib import closing
 from pathlib import Path
 
 import pytest
@@ -17,6 +18,13 @@ import requests
 from bs4 import BeautifulSoup
 
 from scripts.lexicon import ulif_raw_cache
+from scripts.lexicon.runner.fetch_ulif_homonyms import (
+    HttpResult,
+    SpellingLedger,
+    parse_stored,
+    prepare_database,
+    run_fetch,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -558,6 +566,76 @@ def test_zamok_result_list_groups_homonyms_by_stress_and_capitalisation():
     assert rows[0]["unstressed"].casefold() != "замок"
     assert rows[-1]["unstressed"].casefold() != "замок"
     assert all(not row["stressed"][-1].isdigit() for row in group)
+
+
+def test_targeted_fetch_follows_json_register_and_opens_each_homonym(tmp_path):
+    prefix = "ctl00$ContentPlaceHolder1$"
+    seed = (
+        '<input name="__VIEWSTATE" value="seed"><input name="__EVENTVALIDATION" value="seed-event">'
+        f'<input name="{prefix}search" type="submit" value="Знайти">'
+    )
+    search = (
+        '<input name="__VIEWSTATE" value="search"><input name="__EVENTVALIDATION" value="search-event">'
+        '<input id="ContentPlaceHolder1_registryCenterOrder" value="1"><div id="registryItems"></div>'
+    )
+    register = json.dumps(
+        {
+            "total": 3,
+            "items": [
+                {"order": 0, "uid": 105, "word": "За́мок"},
+                {"order": 1, "uid": 93, "word": "за́мок"},
+                {"order": 2, "uid": 412, "word": "за́мок-бли́скавка"},
+            ],
+        }
+    )
+    articles = {
+        uid: str(BeautifulSoup(_fixture(name), "html.parser").find(id="ContentPlaceHolder1_article"))
+        for uid, name in {"105": "zamok-entry-1-par.html", "93": "zamok-entry-2-par.html"}.items()
+    }
+
+    def transport(method, data):
+        if method == "GET":
+            if data is None:
+                body = seed
+            else:
+                assert data == {"start": "0", "count": "60", "dir": "init"}
+                body = register
+        elif not data["__EVENTTARGET"]:
+            assert data[prefix + "search"] == "Знайти"
+            assert data[prefix + "tsearch"] == "замок"
+            body = search
+        elif data["__EVENTTARGET"] == prefix + "registrySelectButton":
+            assert data["__VIEWSTATE"] == "search"
+            uid = data[prefix + "registryClickUid"]
+            body = (
+                f'<input name="__VIEWSTATE" value="{uid}"><input name="__EVENTVALIDATION" value="entry-event">'
+                f'<input id="ContentPlaceHolder1_registryCurrentUid" value="{uid}">'
+                '<a id="ContentPlaceHolder1_par">СЛОВОЗМІНА</a>' + articles[uid]
+            )
+        else:
+            assert data["__EVENTTARGET"] == prefix + "par"
+            body = articles[data["__VIEWSTATE"]]
+        return HttpResult(200, body, {})
+
+    db_path = tmp_path / "sources.sqlite"
+    state_dir = tmp_path / "state"
+    assert (
+        run_fetch(
+            spellings=["замок"],
+            state_dir=state_dir,
+            db_path=db_path,
+            transport=transport,
+            delay_seconds=2,
+            sleep=lambda _: None,
+            scanner=lambda: False,
+        )
+        == 0
+    )
+    with closing(SpellingLedger(state_dir / "ledger.sqlite")) as ledger, closing(prepare_database(db_path)) as db:
+        parse_stored(ledger, db)
+    entries = sources_db.get_ulif_dictua_entries("замок", db_path=db_path)
+    assert [(entry["homonym_index"], entry["canonical_headword"]) for entry in entries] == [(1, "За́мок"), (2, "за́мок")]
+    assert all(entry["sections"]["paradigm"]["rows"] for entry in entries)
 
 
 def test_zamok_entry_pages_print_no_homonym_number_and_distinct_keys():
