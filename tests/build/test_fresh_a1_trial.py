@@ -55,6 +55,7 @@ from scripts.build.fresh.a1_trial import (
     word_tier,
 )
 from scripts.build.fresh.adapt import AdaptSelection, SelectedBlock
+from scripts.curriculum.arc.generate_arc import _extract_uk_words
 from scripts.curriculum.evidence import lesson_lock, lock
 from scripts.curriculum.learner_state import inventory_gate, planned
 from scripts.curriculum.resolver import classify
@@ -72,6 +73,7 @@ from tests.build.test_fresh_assemble import (
     make_word_record,
     make_words_store,
 )
+from tests.curriculum import test_plan_validate_cross as cross_fixture
 from tests.curriculum.test_plan_validate import LEVEL, SLUG, write_world
 from tests.curriculum.test_plan_validate_mechanical import (
     mechanical_pack,
@@ -843,6 +845,90 @@ def test_stop3_refuses_half_or_more_unscored_activities():
 
     # about lessons have 0 activities by contract -> PASSES.
     assert check_scored_activity_share({"kind": "about", "activities": []}) == (True, None)
+
+
+def test_stop3_refuses_non_about_lesson_without_activities():
+    ok, reason = check_scored_activity_share({"kind": "teach", "activities": []})
+    assert not ok
+    assert reason is not None and "0 activities" in reason
+
+
+def test_arc_history_excludes_words_in_multiline_comments():
+    assert _extract_uk_words("<!-- Note for the author:\nмама -->") == []
+
+
+def test_trial_plan_history_feeds_checks_and_manifest_with_active_plan_precedence(tmp_path):
+    """Defect class: earlier-position readers disagree on coverage, tiers or plan precedence."""
+    earlier = cross_fixture.arc_position(1, "earlier", ["м"])
+    earlier["history"] = {
+        "words": [
+            {"form": f"lemma-{n:03}", "tier": tier, "source": cross_fixture.ARC_DOC_REL, "line": 1}
+            for n, tier in enumerate(("use_alone", "use_with_model", "recognise"), 1)
+        ],
+    }
+    active = cross_fixture.arc_position(2, "active")
+    active["history"] = {
+        "words": [{"form": "lemma-004", "tier": "use_alone", "source": cross_fixture.ARC_DOC_REL, "line": 1}],
+    }
+    active_plan = cross_fixture.target_plan("active", 2, core=["W-005", "W-007", "W-008"])
+    active_core = active_plan["lessons"][0]["inventory"]["vocabulary"]["core"]
+    active_core[1]["tier"] = "use_with_model"
+    active_core[2]["tier"] = "recognise"
+    slug = "my-family"
+    plan = cross_fixture.target_plan(slug, 3)
+    activity = plan["lessons"][0]["activities"][0]
+    activity["targets"] = ["W-001", "W-005"]
+    plan["lessons"][0]["inventory"]["vocabulary"]["recycled"] = ["W-001"]
+    plan["lessons"][0]["activities"] = [activity]
+    paths = cross_fixture.write_level(
+        tmp_path,
+        plans=[
+            cross_fixture.target_plan("earlier", 1, core=["W-006"]),
+            active_plan,
+            plan,
+        ],
+        arc=[earlier, active, cross_fixture.arc_position(3, slug)],
+    )
+    retired = paths["earlier"].parent / "_retired.yaml"
+    retired.write_text(yaml.safe_dump({
+        "retirement_schema": 1,
+        "plans": [{"slug": "earlier", "sha256": hashlib.sha256(paths["earlier"].read_bytes()).hexdigest(), "old_position": 1}],
+        "routes": [],
+    }))
+    settings = _default_trial_doc()
+    settings["lessons"].append({"slug": "active", "lesson": 1, "role": "earlier_trial"})
+    config = _write_trial_yaml(tmp_path, settings)
+    report = plan_validate.validate_plan(LEVEL, slug, plan_path=paths[slug])
+    assert report.ok, report.render_text()
+    c6 = next(note for note in report.notes if note.code == validate_codes.EARLIER_CORE_NOT_RECYCLED)
+    assert "1 of 2" in c6.message and "W-005" in c6.message
+    assert all(f"W-00{n}" not in c6.message for n in (2, 3, 4, 6, 7, 8))
+    inputs = plan_validate.provisional_input_paths(paths[slug], LEVEL, 3)
+    for path in (config, retired, paths["active"], retired.with_name("_arc.yaml")):
+        relative = path.relative_to(tmp_path).as_posix()
+        assert relative in inputs and relative in report.inputs
+    assert paths["earlier"].relative_to(tmp_path).as_posix() not in inputs
+
+    unavailable = {"W-002", "W-003", "W-004", "W-006", "W-007", "W-008"}
+    activity["targets"].extend(sorted(unavailable))
+    plan["lessons"][0]["inventory"]["vocabulary"]["recycled"].extend(["W-007", "W-008"])
+    plan["evidence_ref"] = yaml.safe_load(paths[slug].read_bytes())["evidence_ref"]
+    rejected = plan_validate.validate_plan(LEVEL, slug, plan_path=paths[slug], plan_bytes=yaml.safe_dump(plan).encode())
+    untaught = [failure.message for failure in rejected.failures if failure.code == validate_codes.A1_ACTIVITY_TARGET_UNTAUGHT]
+    assert len(untaught) == len(unavailable)
+    assert all(any(word in message for message in untaught) for word in unavailable)
+    recycled = [
+        failure.message for failure in rejected.failures if failure.code == validate_codes.USED_NOT_INTRODUCED_EARLIER
+    ]
+    assert len(recycled) == 2 and all(any(word in message for message in recycled) for word in ("W-007", "W-008"))
+
+    _write_trial_yaml(tmp_path, _default_trial_doc(expired=True))
+    outside = plan_validate.validate_plan(LEVEL, slug, plan_path=paths[slug])
+    assert {validate_codes.A1_ACTIVITY_TARGET_UNTAUGHT, validate_codes.WORKBOOK_ACTIVITY_MISSING} <= {
+        failure.code for failure in outside.failures
+    }
+    with pytest.raises(ValueError, match="prior plans missing at positions 1"):
+        plan_validate.provisional_input_paths(paths[slug], LEVEL, 3)
 
 
 def test_stop5b_unaided_reading_untaught_letters_refused_in_trial_assemble():

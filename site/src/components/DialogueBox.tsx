@@ -1,5 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  getPageClipPlayer,
+  isPlayableAudioUrl,
+  validateClipBounds,
+  type ClipBounds,
+} from '../lib/audio/clip-playback';
 import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
+import {
+  ClipCredit,
+  PlaybackIcon,
+  resolveFallbackEpisodeHref,
+} from './ClipPlayer';
 import directStyles from './Direct.module.css';
 
 interface DialogueExchange {
@@ -23,6 +34,31 @@ interface DialogueExchange {
    * @ukrainianText false
    */
   audioUrl?: string;
+  /**
+   * @schemaDescription Optional clip start time in seconds (requires audioEnd).
+   * @ukrainianText false
+   */
+  audioStart?: number;
+  /**
+   * @schemaDescription Optional clip end time in seconds (requires audioStart).
+   * @ukrainianText false
+   */
+  audioEnd?: number;
+  /**
+   * @schemaDescription Optional source programme name credited for a podcast clip.
+   * @ukrainianText false
+   */
+  audioProgramme?: string;
+  /**
+   * @schemaDescription Optional source episode label credited for a podcast clip.
+   * @ukrainianText false
+   */
+  audioEpisode?: string;
+  /**
+   * @schemaDescription Optional source episode link for attribution and playback fallback.
+   * @ukrainianText false
+   */
+  audioSourceUrl?: string;
 }
 
 interface DialogueBoxProps {
@@ -53,22 +89,9 @@ interface DialogueBoxProps {
   isUkrainian?: boolean;
 }
 
-const LOCAL_AUDIO_RE = /^\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.(?:mp3|ogg|oga|opus|wav|m4a)$/i;
-const UNSAFE_URL_CHARS_RE = /[\s\\\x00-\x1f\x7f]/;
-
-let activeDialogueStop: (() => void) | null = null;
-
-function isPlayableAudioUrl(url: string | undefined): url is string {
-  if (typeof url !== 'string' || !url || UNSAFE_URL_CHARS_RE.test(url)) return false;
-  if (LOCAL_AUDIO_RE.test(url)) {
-    return !url.split('/').some((segment) => segment === '.' || segment === '..');
-  }
-  try {
-    const parsed = new URL(url);
-    return parsed.protocol === 'https:' && Boolean(parsed.hostname) && !parsed.username && !parsed.password;
-  } catch {
-    return false;
-  }
+interface ResolvedLineAudio {
+  url: string;
+  bounds: ClipBounds | null;
 }
 
 const COPY = {
@@ -79,6 +102,7 @@ const COPY = {
     stopLine: (n: number, detail: string) => `Stop line ${n}: ${detail}`,
     playingLine: (n: number, detail: string) => `Playing line ${n}: ${detail}`,
     error: 'Audio unavailable. Try again.',
+    openEpisode: 'Open episode',
   },
   uk: {
     playDialogue: 'Послухати діалог',
@@ -87,6 +111,7 @@ const COPY = {
     stopLine: (n: number, detail: string) => `Зупинити репліку ${n}: ${detail}`,
     playingLine: (n: number, detail: string) => `Відтворюється репліка ${n}: ${detail}`,
     error: 'Аудіо недоступне. Спробуйте ще раз.',
+    openEpisode: 'Відкрити епізод',
   },
 };
 
@@ -94,35 +119,6 @@ function formatLineDetail(ex: DialogueExchange): string {
   const speaker = ex.speaker.trim();
   const text = ex.text.trim();
   return speaker ? `${speaker} — ${text}` : text;
-}
-
-function PlaybackIcon({ playing }: { playing: boolean }) {
-  if (playing) {
-    return (
-      <svg
-        width="12"
-        height="12"
-        viewBox="0 0 12 12"
-        fill="currentColor"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <rect x="2" y="2" width="8" height="8" rx="1" />
-      </svg>
-    );
-  }
-  return (
-    <svg
-      width="12"
-      height="12"
-      viewBox="0 0 12 12"
-      fill="currentColor"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <polygon points="3,1.5 10.5,6 3,10.5" />
-    </svg>
-  );
 }
 
 export default function DialogueBox({
@@ -146,14 +142,20 @@ export default function DialogueBox({
     [exchanges, uk],
   );
 
-  const playableUrls = useMemo(
-    () => normalizedExchanges.map((ex) => (isPlayableAudioUrl(ex.audioUrl) ? ex.audioUrl : null)),
+  const playableAudio = useMemo<Array<ResolvedLineAudio | null>>(
+    () =>
+      normalizedExchanges.map((ex) => {
+        if (!isPlayableAudioUrl(ex.audioUrl)) return null;
+        const boundsCheck = validateClipBounds(ex.audioStart, ex.audioEnd);
+        if (!boundsCheck.ok) return null;
+        return { url: ex.audioUrl, bounds: boundsCheck.bounds };
+      }),
     [normalizedExchanges],
   );
-  const hasAnyAudio = playableUrls.some((url) => url !== null);
+  const hasAnyAudio = playableAudio.some((entry) => entry !== null);
 
-  const audioRef = useRef<HTMLAudioElement>(null);
   const playSeqRef = useRef(0);
+  const activeTokenRef = useRef<number | null>(null);
   const playingIndexRef = useRef<number | null>(null);
   const playingAllRef = useRef(false);
 
@@ -161,41 +163,35 @@ export default function DialogueBox({
   const [isPlayingAll, setIsPlayingAll] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
   const [hasError, setHasError] = useState(false);
+  const [errorFallbackHref, setErrorFallbackHref] = useState<string | null>(null);
+
+  const clearLocalState = useCallback(() => {
+    playingAllRef.current = false;
+    playingIndexRef.current = null;
+    activeTokenRef.current = null;
+    setPlayingIndex(null);
+    setIsPlayingAll(false);
+  }, []);
 
   const stopPlayback = useCallback(() => {
     playSeqRef.current += 1;
-    playingAllRef.current = false;
-    playingIndexRef.current = null;
-    const audio = audioRef.current;
-    if (audio) {
-      audio.pause();
-      try {
-        audio.currentTime = 0;
-      } catch {
-        // Ignore currentTime reset errors on unloaded media elements.
-      }
-    }
-    setPlayingIndex(null);
-    setIsPlayingAll(false);
+    const token = activeTokenRef.current;
+    clearLocalState();
     setStatusMessage('');
-    if (activeDialogueStop === stopPlayback) {
-      activeDialogueStop = null;
+    setHasError(false);
+    setErrorFallbackHref(null);
+    if (token !== null) {
+      getPageClipPlayer().stop(token);
     }
-  }, []);
+  }, [clearLocalState]);
 
   useEffect(() => stopPlayback, [stopPlayback]);
 
   const startLine = useCallback(
     (index: number, playAll: boolean) => {
-      const url = playableUrls[index];
+      const entry = playableAudio[index];
       const exchange = normalizedExchanges[index];
-      const audio = audioRef.current;
-      if (!url || !exchange || !audio) return;
-
-      if (activeDialogueStop && activeDialogueStop !== stopPlayback) {
-        activeDialogueStop();
-      }
-      activeDialogueStop = stopPlayback;
+      if (!entry || !exchange) return;
 
       const seq = ++playSeqRef.current;
       playingAllRef.current = playAll;
@@ -203,29 +199,63 @@ export default function DialogueBox({
       setPlayingIndex(index);
       setIsPlayingAll(playAll);
       setHasError(false);
+      setErrorFallbackHref(null);
       setStatusMessage(copy.playingLine(index + 1, formatLineDetail(exchange)));
 
-      audio.pause();
-      if (audio.getAttribute('src') !== url) {
-        audio.src = url;
-      }
-      try {
-        audio.currentTime = 0;
-      } catch {
-        // Ignore currentTime reset errors before metadata loads.
-      }
+      const fallbackHref = resolveFallbackEpisodeHref(
+        exchange.audioSourceUrl,
+        exchange.audioUrl,
+        entry.bounds,
+      );
 
-      const result = audio.play();
-      if (result && typeof result.catch === 'function') {
-        result.catch(() => {
-          if (playSeqRef.current !== seq) return;
-          stopPlayback();
-          setHasError(true);
-          setStatusMessage(copy.error);
-        });
+      const result = getPageClipPlayer().play(
+        {
+          url: entry.url,
+          start: entry.bounds?.start,
+          end: entry.bounds?.end,
+        },
+        {
+          onStateChange: (state) => {
+            if (playSeqRef.current !== seq) return;
+            if (state === 'playing') {
+              setPlayingIndex(index);
+              setIsPlayingAll(playingAllRef.current);
+              setHasError(false);
+              setErrorFallbackHref(null);
+              setStatusMessage(copy.playingLine(index + 1, formatLineDetail(exchange)));
+            } else if (state === 'error') {
+              clearLocalState();
+              setHasError(true);
+              setErrorFallbackHref(fallbackHref);
+              setStatusMessage(copy.error);
+            } else {
+              // Stopped externally (e.g., another clip on the page started) or finished.
+              clearLocalState();
+              setStatusMessage('');
+            }
+          },
+          onEnded: () => {
+            if (playSeqRef.current !== seq) return;
+            if (playAll) {
+              const nextIndex = playableAudio.findIndex(
+                (item, idx) => idx > index && item !== null,
+              );
+              if (nextIndex >= 0) {
+                startLine(nextIndex, true);
+                return;
+              }
+            }
+            clearLocalState();
+            setStatusMessage('');
+          },
+        },
+      );
+
+      if (result.ok && playSeqRef.current === seq) {
+        activeTokenRef.current = result.token;
       }
     },
-    [copy, normalizedExchanges, playableUrls, stopPlayback],
+    [clearLocalState, copy, normalizedExchanges, playableAudio],
   );
 
   const handleLineClick = useCallback(
@@ -244,41 +274,20 @@ export default function DialogueBox({
       stopPlayback();
       return;
     }
-    const firstPlayable = playableUrls.findIndex((url) => url !== null);
+    const firstPlayable = playableAudio.findIndex((entry) => entry !== null);
     if (firstPlayable >= 0) {
       startLine(firstPlayable, true);
     }
-  }, [playableUrls, startLine, stopPlayback]);
-
-  const handleEnded = useCallback(() => {
-    const seq = playSeqRef.current;
-    const current = playingIndexRef.current;
-    if (playingAllRef.current && current !== null) {
-      const nextIndex = playableUrls.findIndex((url, idx) => idx > current && url !== null);
-      if (nextIndex >= 0 && playSeqRef.current === seq) {
-        startLine(nextIndex, true);
-        return;
-      }
-    }
-    stopPlayback();
-  }, [playableUrls, startLine, stopPlayback]);
-
-  const handleError = useCallback(() => {
-    if (playingIndexRef.current === null) return;
-    stopPlayback();
-    setHasError(true);
-    setStatusMessage(copy.error);
-  }, [copy.error, stopPlayback]);
+  }, [playableAudio, startLine, stopPlayback]);
 
   if (normalizedExchanges.length === 0) return null;
 
-  const headerLabel =
-    title || (isUkrainian ? 'Діалог' : 'Dialogue');
+  const headerLabel = title || (isUkrainian ? 'Діалог' : 'Dialogue');
 
   return (
     <div className={directStyles.dialogueContainer}>
-      {!usesLegacyLine && (
-        hasAnyAudio ? (
+      {!usesLegacyLine &&
+        (hasAnyAudio ? (
           <div className={directStyles.dialogueHeader}>
             <h3 className={directStyles.dialogueTitle}>{headerLabel}</h3>
             <button
@@ -296,14 +305,16 @@ export default function DialogueBox({
           </div>
         ) : (
           <h3 className={directStyles.dialogueTitle}>{headerLabel}</h3>
-        )
-      )}
+        ))}
       <div className={directStyles.dialogueExchanges}>
         {normalizedExchanges.map((ex, i) => {
           const isEven = i % 2 === 0;
-          const lineUrl = playableUrls[i];
+          const lineAudio = playableAudio[i];
           const isLinePlaying = playingIndex === i;
           const detail = formatLineDetail(ex);
+          const hasCredit = Boolean(
+            ex.audioProgramme || ex.audioEpisode || ex.audioSourceUrl,
+          );
           return (
             <div
               key={i}
@@ -311,11 +322,11 @@ export default function DialogueBox({
                 isEven
                   ? directStyles.dialogueBubbleLeft
                   : directStyles.dialogueBubbleRight
-              }${lineUrl ? ` ${directStyles.dialogueBubbleWithAudio}` : ''}${
+              }${lineAudio ? ` ${directStyles.dialogueBubbleWithAudio}` : ''}${
                 isLinePlaying ? ` ${directStyles.dialogueBubblePlaying}` : ''
               }`}
             >
-              {lineUrl ? (
+              {lineAudio ? (
                 <div className={directStyles.dialogueBubbleRow}>
                   <button
                     type="button"
@@ -338,6 +349,14 @@ export default function DialogueBox({
                       {ex.speaker}
                     </div>
                     <div className={directStyles.dialogueText}>{ex.text}</div>
+                    {hasCredit && (
+                      <ClipCredit
+                        programme={ex.audioProgramme}
+                        episode={ex.audioEpisode}
+                        sourceUrl={ex.audioSourceUrl ?? lineAudio.url}
+                        bounds={lineAudio.bounds}
+                      />
+                    )}
                   </div>
                 </div>
               ) : (
@@ -349,31 +368,40 @@ export default function DialogueBox({
                   <div className={directStyles.dialogueText}>{ex.text}</div>
                 </>
               )}
-              {usesLegacyLine && en && <div className={directStyles.dialogueTranslation}>{en}</div>}
+              {usesLegacyLine && en && (
+                <div className={directStyles.dialogueTranslation}>{en}</div>
+              )}
             </div>
           );
         })}
       </div>
       {hasAnyAudio && (
-        <>
-          <div
-            role="status"
-            aria-live="polite"
-            className={hasError ? directStyles.dialogueAudioError : directStyles.srOnly}
-          >
-            {statusMessage}
-          </div>
-          <audio
-            ref={audioRef}
-            preload="none"
-            hidden
-            onEnded={handleEnded}
-            onError={handleError}
-          />
-        </>
+        <div
+          role="status"
+          aria-live="polite"
+          className={hasError ? directStyles.dialogueAudioError : directStyles.srOnly}
+        >
+          <span>{statusMessage}</span>
+          {hasError && errorFallbackHref && (
+            <>
+              {' '}
+              <a
+                className={directStyles.clipErrorLink}
+                href={errorFallbackHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {copy.openEpisode}
+              </a>
+            </>
+          )}
+        </div>
       )}
       {!usesLegacyLine && en && (
-        <div className={directStyles.dialogueTranslation} style={{ whiteSpace: 'pre-line' }}>
+        <div
+          className={directStyles.dialogueTranslation}
+          style={{ whiteSpace: 'pre-line' }}
+        >
           {en}
         </div>
       )}

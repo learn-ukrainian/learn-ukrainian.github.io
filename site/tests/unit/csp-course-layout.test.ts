@@ -2,9 +2,28 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, test } from 'vitest';
 
+const EXPECTED_MEDIA_SRC =
+  "media-src 'self' https://www.buzzsprout.com https://audio.buzzsprout.com https://storage.buzzsprout.com";
+
+function extractCspDirective(cspContent: string, directive: string): string {
+  const part = cspContent
+    .split(';')
+    .map((segment) => segment.trim())
+    .find((segment) => segment.startsWith(`${directive} `));
+  if (!part) {
+    throw new Error(`Missing CSP directive: ${directive}`);
+  }
+  return part;
+}
+
 describe('CourseLayout CSP & Clickjacking Hardening', () => {
   const layoutPath = resolve(__dirname, '../../src/layouts/CourseLayout.astro');
   const layoutSource = readFileSync(layoutPath, 'utf8');
+  const trailPostFramePath = resolve(
+    __dirname,
+    '../../src/trail-post/frame/TrailPostA1Frame.astro',
+  );
+  const trailPostFrameSource = readFileSync(trailPostFramePath, 'utf8');
 
   test('enforces Content-Security-Policy meta tag with required directives', () => {
     expect(layoutSource).toContain('http-equiv="Content-Security-Policy"');
@@ -37,8 +56,37 @@ describe('CourseLayout CSP & Clickjacking Hardening', () => {
     // Connect sources (GoatCounter, Google APIs for Drive AppData sync)
     expect(cspContent).toContain("connect-src 'self' https://learn-ukrainian.goatcounter.com https://accounts.google.com https://www.googleapis.com");
 
-    // Media sources
-    expect(cspContent).toContain("media-src 'self'");
+    // Media sources: self plus named Buzzsprout podcast playback and redirect hosts only (AC-02)
+    expect(extractCspDirective(cspContent, 'media-src')).toBe(EXPECTED_MEDIA_SRC);
+  });
+
+  test('defect class: csp_media_src_wildcard_or_frame_drift allows only named Buzzsprout hosts in both layouts (AC-02)', () => {
+    for (const [label, source] of [
+      ['CourseLayout.astro', layoutSource],
+      ['TrailPostA1Frame.astro', trailPostFrameSource],
+    ] as const) {
+      const cspMatch = source.match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/);
+      expect(cspMatch, label).not.toBeNull();
+      const mediaSrc = extractCspDirective(cspMatch![1], 'media-src');
+      expect(mediaSrc, label).toBe(EXPECTED_MEDIA_SRC);
+      const tokens = mediaSrc.split(/\s+/).slice(1);
+      expect(tokens, label).toEqual([
+        "'self'",
+        'https://www.buzzsprout.com',
+        'https://audio.buzzsprout.com',
+        'https://storage.buzzsprout.com',
+      ]);
+      for (const token of tokens) {
+        expect(token, `${label}: wildcard media-src forbidden`).not.toContain('*');
+        expect(token, `${label}: bare scheme media-src forbidden`).not.toMatch(/^https?:$/);
+      }
+    }
+  });
+
+  test('defect class: preview_page_leaked_into_sitemap excludes /preview/ from Astro sitemap filter (AC-05)', () => {
+    const astroConfigSource = readFileSync(resolve(__dirname, '../../astro.config.mjs'), 'utf8');
+    expect(astroConfigSource).toContain("pathname !== '/preview'");
+    expect(astroConfigSource).toContain("!pathname.startsWith('/preview/')");
   });
 
   test('enforces strict-origin-when-cross-origin referrer policy', () => {
