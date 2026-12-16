@@ -1542,6 +1542,7 @@ def test_examples_admit_f1_ignores_declared_family_and_refuses_unknown_contribut
         assert res["state"] == "pending_admission"
         assert res["reason"] == "admission_review_not_independent"
 
+
 def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignores_stale_store(tmp_path: Path) -> None:
     """Defect class: `bindings` in decisions/*.json fails to bind `several_dictionary_entries` words,
     accepts same-family or spoofed-family `decided_by`, omits `homonym_key`, or applies a binding whose
@@ -2201,3 +2202,100 @@ def test_build_and_page_route_linked_forms_to_headword_and_count_them_separately
     )
     assert sub["total"] == 1
     assert sub["linked_forms"] == 2
+
+
+def test_sources_entry_forms_index_range_matches_plain_query_with_interleaved_ids() -> None:
+    """Defect class: `SourceReaders.entry_forms` range-bounded query drops interleaved rows, leaks rows
+    from another `entry_id`, loses `ORDER BY id`, or scans all rows instead of searching the primary key."""
+    conn = sqlite3.connect(":memory:")
+    conn.execute(
+        "CREATE TABLE forms_all (id INTEGER PRIMARY KEY, entry_id INTEGER, word_form TEXT, lemma TEXT, pos TEXT, tags TEXT)"
+    )
+    # Interleave row ids across three entries so each entry's [min(id), max(id)] spans other entries' rows.
+    seed = [
+        (1, 10, "кіт", "кіт", "noun", "noun:anim:m:v_naz"),
+        (2, 20, "стіл", "стіл", "noun", "noun:inanim:m:v_naz"),
+        (3, 30, "дім", "дім", "noun", "noun:inanim:m:v_naz"),
+        (4, 20, "стола", "стіл", "noun", "noun:inanim:m:v_rod"),
+        (5, 10, "кота", "кіт", "noun", "noun:anim:m:v_rod"),
+        (6, 30, "дому", "дім", "noun", "noun:inanim:m:v_rod"),
+        (7, 30, "домом", "дім", "noun", "noun:inanim:m:v_oru"),
+        (8, 20, "столи", "стіл", "noun", "noun:inanim:p:v_naz"),
+        (9, 10, "коти", "кіт", "noun", "noun:anim:p:v_naz"),
+    ]
+    conn.executemany("INSERT INTO forms_all VALUES (?, ?, ?, ?, ?, ?)", seed)
+
+    plan = " ".join(
+        str(r)
+        for r in conn.execute(
+            "EXPLAIN QUERY PLAN SELECT id, entry_id, word_form, lemma, pos, tags FROM forms_all "
+            "WHERE id BETWEEN ? AND ? AND +entry_id=? ORDER BY id",
+            (1, 9, 10),
+        )
+    )
+    assert "USING INTEGER PRIMARY KEY" in plan
+
+    reader = sources.SourceReaders.__new__(sources.SourceReaders)
+    reader.vesum = conn
+
+    for eid in (10, 20, 30, 999):
+        plain = [
+            sources.SourceReaders._form(row)
+            for row in conn.execute(
+                "SELECT id, entry_id, word_form, lemma, pos, tags FROM forms_all WHERE entry_id=? ORDER BY id",
+                (eid,),
+            )
+        ]
+        assert reader.entry_forms(eid) == plain
+
+
+def test_preview_opens_on_finished_view_and_omits_homonym_number_from_heading() -> None:
+    """Defect class: browse page opens on `Усі` instead of `Готові`, or prints the homonym number as
+    part of the card `<h2>` heading for `стіл` (`wc_veegp1dr41hd`, `СТІЛ¹`)."""
+    from html.parser import HTMLParser
+
+    committed = _committed_records()
+    stil = copy.deepcopy(next(r for r in committed if r["card_id"] == "wc_veegp1dr41hd"))
+    assert stil["homonym"] is not None and stil["homonym"]["label"] == "СТІЛ¹"
+
+    html = preview.render_browse_page(
+        [stil],
+        [],
+        {"pins": {"sources_generation": "test-gen"}},
+        lessons={stil["card_id"]: 15},
+        finished_ids={stil["card_id"]},
+    )
+
+    class _HeadAndFilterParser(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__(convert_charrefs=True)
+            self.buttons: dict[str, str] = {}
+            self.h2_text = ""
+            self.h2_has_sup = False
+            self._in_h2 = False
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            attr_map = {k: (v or "") for k, v in attrs}
+            if tag == "button" and attr_map.get("data-filter"):
+                self.buttons[attr_map["data-filter"]] = attr_map.get("aria-pressed", "")
+            elif tag == "h2":
+                self._in_h2 = True
+            elif tag == "sup" and self._in_h2:
+                self.h2_has_sup = True
+
+        def handle_endtag(self, tag: str) -> None:
+            if tag == "h2":
+                self._in_h2 = False
+
+        def handle_data(self, data: str) -> None:
+            if self._in_h2:
+                self.h2_text += data
+
+    parsed = _HeadAndFilterParser()
+    parsed.feed(html)
+    assert parsed.buttons.get("finished") == "true"
+    assert parsed.buttons.get("all") == "false"
+    assert parsed.buttons.get("waiting") == "false"
+    assert "var activeFilter = 'finished';" in html
+    assert parsed.h2_text == "стіл"
+    assert not parsed.h2_has_sup

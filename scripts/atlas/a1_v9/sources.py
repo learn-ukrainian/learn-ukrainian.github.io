@@ -103,10 +103,12 @@ class SourceReaders:
         self.vesum: Any = stack.enter_context(open_readonly(bindings["vesum"].path))
         self._stress_cache: dict[tuple[str, str | None, str | None], dict[str, Any]] = {}
         self._anna: dict[str, list[dict[str, Any]]] | None = None
+        self._entry_ranges: dict[int, tuple[int, int]] | None = None
 
     def reset_caches(self) -> None:
         self._stress_cache.clear()
         self._anna = None
+        self._entry_ranges = None
 
     # ------------------------------------------------------------------ pins
 
@@ -126,9 +128,23 @@ class SourceReaders:
     def _form(row: Any) -> dict[str, Any]:
         return {"id": row[0], "entry_id": row[1], "form": row[2], "lemma": row[3], "pos": row[4], "tags": row[5]}
 
+    def _entry_id_ranges(self) -> dict[int, tuple[int, int]]:
+        ranges: dict[int, tuple[int, int]] | None = getattr(self, "_entry_ranges", None)
+        if ranges is None:
+            rows = self.vesum.execute("SELECT entry_id, min(id), max(id) FROM forms_all GROUP BY entry_id")
+            ranges = {int(row[0]): (int(row[1]), int(row[2])) for row in rows}
+            self._entry_ranges = ranges
+        return ranges
+
     def entry_forms(self, entry_id: int) -> list[dict[str, Any]]:
+        bounds = self._entry_id_ranges().get(int(entry_id))
+        if bounds is None:
+            return []
+        lo, hi = bounds
         rows = self.vesum.execute(
-            "SELECT id, entry_id, word_form, lemma, pos, tags FROM forms_all WHERE entry_id=? ORDER BY id", (entry_id,)
+            "SELECT id, entry_id, word_form, lemma, pos, tags FROM forms_all "
+            "WHERE id BETWEEN ? AND ? AND +entry_id=? ORDER BY id",
+            (lo, hi, int(entry_id)),
         )
         return [self._form(row) for row in rows]
 

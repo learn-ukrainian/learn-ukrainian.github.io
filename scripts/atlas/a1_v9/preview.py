@@ -494,12 +494,6 @@ def withheld_reason(card: dict[str, Any]) -> str:
     return reason_text(reason)
 
 
-def homonym_mark(card: dict[str, Any]) -> str:
-    """The dictionary homonym number as a superscript (коса¹), never part of the plain headword."""
-    homonym = card.get("homonym")
-    return f"<sup>{escape(homonym['key'])}</sup>" if homonym else ""
-
-
 def _lesson_label(lesson: int | None) -> str:
     return f"Урок {lesson}" if lesson is not None else "Без уроку"
 
@@ -767,7 +761,7 @@ def render_card(
         f"data-forms='{escape(data_forms)}' data-form-ids='{escape(data_form_ids)}' "
         f"data-search='{escape(search_blob)}'>"
         f"{anchors_html}"
-        f"<div class='wc-head'><h2>{escape(card['headword'])}{homonym_mark(card)}</h2>"
+        f"<div class='wc-head'><h2>{escape(card['headword'])}</h2>"
         f"<span class='wc-pills'><span class='wc-pill'>{escape(_lesson_label(lesson))}</span>"
         f"<span class='wc-pill {badge_cls}'>{state_badge}</span></span></div>"
         f"<p class='wc-kind'>Наголос: {stress_line}</p>{banner}"
@@ -863,7 +857,7 @@ BROWSE_JS = """
   var empty = document.getElementById('wc-empty');
   var cards = Array.prototype.slice.call(document.querySelectorAll('#wc-list > article.wc-entry'));
   var total = cards.length;
-  var activeFilter = 'all';
+  var activeFilter = 'finished';
 
   function fold(s) {
     return (s || '').replace(/\\u0301/g, '').replace(/[’ʼ`]/g, "'").trim().toLowerCase();
@@ -1057,13 +1051,13 @@ def render_browse_page(
         "<label class='wc-sr-only' for='wc-search'>Пошук слова</label>"
         "<input id='wc-search' type='search' placeholder='Пошук слова або уроку…' autocomplete='off'>"
         "<div class='wc-filters' role='group' aria-label='Фільтр стану'>"
-        f"<button type='button' data-filter='all' aria-pressed='true'>Усі ({total})</button>"
-        f"<button type='button' data-filter='finished' aria-pressed='false'>Готові ({finished_count})</button>"
+        f"<button type='button' data-filter='all' aria-pressed='false'>Усі ({total})</button>"
+        f"<button type='button' data-filter='finished' aria-pressed='true'>Готові ({finished_count})</button>"
         f"<button type='button' data-filter='waiting' aria-pressed='false'>Очікують ({waiting_count})</button>"
         "</div>"
         "<label class='wc-sr-only' for='wc-lesson'>Фільтр уроку</label>"
         f"<select id='wc-lesson'>{''.join(lesson_options)}</select>"
-        f"<span id='wc-shown' class='wc-shown' aria-live='polite'>Показано {total} із {total}</span>"
+        f"<span id='wc-shown' class='wc-shown' aria-live='polite'>Показано {finished_count} із {total}</span>"
         "</div>"
     )
 
