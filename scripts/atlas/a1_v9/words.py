@@ -310,9 +310,24 @@ def _row_lesson(
     return (min(lessons) if lessons else None), old_mods
 
 
-def _resolve_vesum_unresolved(row: dict[str, Any], readers: Any) -> None:
-    """Resolve an entryless `word` row using VESUM clean entries, correcting POS when needed."""
-    key = normalize_key(row["word"])
+def _is_single_word_phrase(row: dict[str, Any]) -> bool:
+    """True for a row marked `phrase` that is a single word (not multi-word and not a slash pair like `в/у`)."""
+    if row["kind"] != "phrase":
+        return False
+    text = str(row["word"]).strip()
+    return bool(text) and " " not in text and "/" not in text
+
+
+def _vesum_lookup_key(word: str) -> str:
+    return normalize_key(word).rstrip("!?.…")
+
+
+def _resolve_vesum_unresolved(row: dict[str, Any], readers: Any) -> bool:
+    """Resolve an entryless row using VESUM clean entries, correcting POS when needed.
+
+    Returns True when VESUM matched the spelling (resolved an entry or recorded a VESUM reason).
+    """
+    key = _vesum_lookup_key(row["word"])
     analyses = readers.analyses(key)
     own = sorted(
         {
@@ -326,17 +341,17 @@ def _resolve_vesum_unresolved(row: dict[str, Any], readers: Any) -> None:
             same_pos = [item for item in own if item[1] == row["pos"]]
             if len(same_pos) == 1:
                 row["entry"], row["pos"] = same_pos[0]
-                return
+                return True
             if len(same_pos) > 1:
                 row["pos"] = None
                 row["reason"] = "several_dictionary_entries"
-                return
+                return True
         if len(own) == 1:
             row["entry"], row["pos"] = own[0]
-            return
+            return True
         row["pos"] = None
         row["reason"] = "several_dictionary_entries"
-        return
+        return True
 
     clean_forms = sorted(
         {(int(a["entry_id"]), str(a["lemma"]), str(a["pos"])) for a in analyses if is_clean(a["tags"])}
@@ -346,18 +361,20 @@ def _resolve_vesum_unresolved(row: dict[str, Any], readers: Any) -> None:
         row["entry"] = eid
         row["pos"] = pos
         row["_lemma"] = lemma
-        return
+        return True
     distinct_lemmas = {normalize_key(lem) for _, lem, _ in clean_forms}
     if len(distinct_lemmas) > 1:
         row["pos"] = None
         row["reason"] = "form_several_headwords"
-        return
+        return True
     if len(clean_forms) > 1:
         row["pos"] = None
         row["reason"] = "several_dictionary_entries"
-        return
+        return True
     if analyses:
         row["reason"] = "vesum_nonstandard_only"
+        return True
+    return False
 
 
 def _apply_form_and_vesum_rules(
@@ -379,16 +396,19 @@ def _apply_form_and_vesum_rules(
                 prior_by_cid[str(prow["card_id"])] = prow
             prior_by_key.setdefault(normalize_key(prow["word"]), prow)
 
-    # Step 1: Resolve entryless words via VESUM (or preserve prior VESUM resolutions when offline).
+    # Step 1: Resolve entryless words and single-word `phrase` rows via VESUM (or preserve prior
+    # VESUM resolutions when running offline). Slash pairs (`в/у`, `у/в`, `і/й`, `з/із/зі`) stay `phrase`.
     for row in draft_rows:
-        if row["kind"] != "word" or row["entry"] is not None:
+        single_phrase = _is_single_word_phrase(row)
+        if row["entry"] is not None or (row["kind"] != "word" and not single_phrase):
             continue
         key = normalize_key(row["word"])
         if readers is not None:
             if row["reason"] is None:
-                _resolve_vesum_unresolved(row, readers)
+                if _resolve_vesum_unresolved(row, readers) and single_phrase:
+                    row["kind"] = "word"
             elif row["reason"] == "several_dictionary_entries":
-                analyses = readers.analyses(key)
+                analyses = readers.analyses(_vesum_lookup_key(row["word"]))
                 has_own = any(normalize_key(a["lemma"]) == key and is_clean(a["tags"]) for a in analyses)
                 clean_lemmas = {normalize_key(a["lemma"]) for a in analyses if is_clean(a["tags"])}
                 if not has_own and len(clean_lemmas) >= 2:
@@ -397,6 +417,8 @@ def _apply_form_and_vesum_rules(
             prow = prior_by_key.get(key)
             if prow is None:
                 continue
+            if single_phrase and prow.get("kind") == "word":
+                row["kind"] = "word"
             if row["reason"] is None:
                 if prow.get("entry") is not None:
                     row["entry"] = int(prow["entry"])
@@ -414,9 +436,9 @@ def _apply_form_and_vesum_rules(
     # Step 2: Identify inflected form rows (`word` != lemma of its VESUM entry).
     form_targets: dict[int, tuple[str, str, int, str | None, str]] = {}
     for idx, row in enumerate(draft_rows):
-        if row["entry"] is None or row["word_id"] is not None:
+        if row["entry"] is None or row.get("_curated_vesum"):
             continue
-        key = normalize_key(row["word"])
+        key = _vesum_lookup_key(row["word"])
         entry_id = int(row["entry"])
         lemma_raw: str | None = row.get("_lemma")
         if readers is not None:
@@ -537,6 +559,7 @@ def build_word_list(
                         "lesson": lesson,
                         "word_id": item["id"],
                         "reason": None,
+                        "_curated_vesum": True,
                     }
                 )
             continue
@@ -703,6 +726,7 @@ def build_word_list(
 
     for row in draft_rows:
         row.pop("_lemma", None)
+        row.pop("_curated_vesum", None)
 
     draft_rows.sort(
         key=lambda r: (

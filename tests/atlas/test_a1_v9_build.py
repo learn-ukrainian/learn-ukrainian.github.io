@@ -2299,3 +2299,107 @@ def test_preview_opens_on_finished_view_and_omits_homonym_number_from_heading() 
     assert "var activeFilter = 'finished';" in html
     assert parsed.h2_text == "стіл"
     assert not parsed.h2_has_sup
+
+
+def test_words_single_word_phrase_rows_promote_or_link_and_keep_slash_pairs() -> None:
+    """Defect class: single-word rows marked `phrase` in `words.json` stay uncompiled phrases instead of
+    becoming ordinary word rows (when VESUM has an own entry) or `form_of` links (when they are inflected
+    forms, including formula rows like `вибачте` / `Бувай!`), or slash pairs (`в/у`) get corrupted."""
+    draft_rows: list[dict[str, Any]] = [
+        {"word": "мама", "pos": "noun", "entry": 195009, "kind": "word", "lesson": 3, "word_id": None, "reason": None},
+        {"word": "мамо", "pos": None, "entry": None, "kind": "phrase", "lesson": 52, "word_id": None, "reason": None},
+        {
+            "word": "вибачте",
+            "pos": "intj",
+            "entry": None,
+            "kind": "phrase",
+            "lesson": 2,
+            "word_id": "W-293",
+            "reason": None,
+        },
+        {
+            "word": "Бувай!",
+            "pos": None,
+            "entry": None,
+            "kind": "phrase",
+            "lesson": None,
+            "word_id": "W-294",
+            "reason": None,
+        },
+        {
+            "word": "нормально",
+            "pos": None,
+            "entry": None,
+            "kind": "phrase",
+            "lesson": 1,
+            "word_id": None,
+            "reason": None,
+        },
+        {"word": "шкода", "pos": None, "entry": None, "kind": "phrase", "lesson": 26, "word_id": None, "reason": None},
+        {"word": "сьома", "pos": None, "entry": None, "kind": "phrase", "lesson": 31, "word_id": None, "reason": None},
+        {"word": "в/у", "pos": "prep", "entry": None, "kind": "phrase", "lesson": 38, "word_id": None, "reason": None},
+    ]
+
+    class _PhraseReaders:
+        def __init__(self) -> None:
+            self._analyses: dict[str, list[dict[str, Any]]] = {
+                "мамо": [{"entry_id": 195009, "lemma": "мама", "pos": "noun", "tags": "noun:anim:f:v_kly"}],
+                "вибачте": [{"entry_id": 40876, "lemma": "вибачити", "pos": "verb", "tags": "verb:perf:impr:p:2"}],
+                "бувай": [{"entry_id": 31043, "lemma": "бувати", "pos": "verb", "tags": "verb:imperf:impr:s:2"}],
+                "нормально": [{"entry_id": 241137, "lemma": "нормально", "pos": "adv", "tags": "adv"}],
+                "шкода": [
+                    {"entry_id": 425788, "lemma": "шкода", "pos": "noninfl", "tags": "noninfl:predic"},
+                    {"entry_id": 425789, "lemma": "шкода", "pos": "noun", "tags": "noun:inanim:f:v_naz"},
+                ],
+                "сьома": [
+                    {"entry_id": 359158, "lemma": "сім", "pos": "numr", "tags": "numr:p:v_oru"},
+                    {"entry_id": 380434, "lemma": "сьомий", "pos": "adj", "tags": "adj:f:v_naz:numr"},
+                ],
+            }
+            self._forms: dict[int, list[dict[str, Any]]] = {
+                195009: [{"lemma": "мама", "form": "мамо", "tags": "noun:anim:f:v_kly"}],
+                40876: [{"lemma": "вибачити", "form": "вибачте", "tags": "verb:perf:impr:p:2"}],
+                31043: [{"lemma": "бувати", "form": "бувай", "tags": "verb:imperf:impr:s:2"}],
+                241137: [{"lemma": "нормально", "form": "нормально", "tags": "adv"}],
+            }
+
+        def analyses(self, key: str) -> list[dict[str, Any]]:
+            return list(self._analyses.get(key, []))
+
+        def entry_forms(self, eid: int) -> list[dict[str, Any]]:
+            return list(self._forms.get(eid, []))
+
+    targets = words._apply_form_and_vesum_rules(draft_rows, readers=_PhraseReaders())
+    by_word = {r["word"]: (i, r) for i, r in enumerate(draft_rows)}
+
+    # Own VESUM entries become ordinary word rows
+    assert by_word["нормально"][1]["kind"] == "word"
+    assert by_word["нормально"][1]["entry"] == 241137
+    assert by_word["нормально"][1]["pos"] == "adv"
+    assert by_word["нормально"][0] not in targets
+
+    assert by_word["шкода"][1]["kind"] == "word"
+    assert by_word["шкода"][1]["entry"] is None
+    assert by_word["шкода"][1]["reason"] == "several_dictionary_entries"
+
+    # Single-headword forms link to their headword (including formula rows with word_id / trailing '!')
+    for form, expected_lemma, expected_eid in (
+        ("мамо", "мама", 195009),
+        ("вибачте", "вибачити", 40876),
+        ("Бувай!", "бувати", 31043),
+    ):
+        idx, row = by_word[form]
+        assert row["kind"] == "word"
+        assert idx in targets
+        assert targets[idx][0] == expected_lemma
+        assert targets[idx][2] == expected_eid
+
+    # Multi-headword form stays unlinked with form_several_headwords
+    assert by_word["сьома"][1]["kind"] == "word"
+    assert by_word["сьома"][1]["entry"] is None
+    assert by_word["сьома"][1]["reason"] == "form_several_headwords"
+
+    # Slash letter pair stays untouched as phrase
+    assert by_word["в/у"][1]["kind"] == "phrase"
+    assert by_word["в/у"][1]["entry"] is None
+    assert by_word["в/у"][1]["reason"] is None
