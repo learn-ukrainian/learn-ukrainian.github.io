@@ -1,0 +1,327 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: a1lead1-opener-r1
+  attempt_id: a1lead1-opener-r1-a1
+  manifest_sha256: 2aedd9fcbc1395cf1f8e80c118c07c0c6ef0d324ba277239e0de2e23144343fc
+  previous_attempt_id: null
+reviewer:
+  resolved_model: gpt-6
+  harness: codex
+  family: openai
+  prompt_sha256: "84aa9ff471fc2ff33370349412ac36665cac7d3f1cb1e01096ff22e39a03cb1b"
+checks:
+  job:
+  - F-2
+  - F-8
+  language:
+  - F-5
+  learner_fit:
+  - F-9
+  activity:
+  - F-1
+  evidence_use:
+  - F-6
+  english:
+  - F-7
+  - F-11
+  fact:
+  - F-4
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language:
+  - F-3
+  ulp_style_benchmark: clean
+  no_filler_prose:
+  - F-12
+  teacher_review_vs_ulp:
+  - F-10
+  engine_or_gate:
+  - F-13
+findings:
+- id: F-1
+  status: active
+  dimension: activity
+  severity: BLOCKER
+  locations:
+  - tab: vpravy
+    activity: a8
+    item: 0
+    quote: кіт
+  - tab: vpravy
+    activity: a8
+    item: 1
+    quote: сік
+  - tab: vpravy
+    activity: a8
+    quote: Arrange the twelve-letter tiles to spell each Ukrainian word.
+  claim: The first two anagrams give bare tiles and no clue. The first accepts only
+    кіт, although тік uses the same tiles. The second accepts only сік, although кіс
+    uses its tiles. VESUM inspect_words lists both alternatives as CLEAN, including
+    noun entry 387112 for тік and entry 176043 for кіс, the genitive plural of коса.
+    A valid Ukrainian arrangement can be marked wrong. Give each item a meaning or
+    picture cue that selects the taught answer before submission.
+  expected: '**тік** — CLEAN (clean=3, marked=0)'
+  evidence:
+    receipt: rr-f995df87723ef988875f
+- id: F-2
+  status: active
+  dimension: job
+  severity: MAJOR
+  locations:
+  - tab: urok
+    quote: then checked how they sound and tried any tricky ones again
+  - tab: urok
+    quote: remembering softening before і
+  - tab: urok
+    quote: місто
+  - tab: resursy
+    quote: № 57
+  claim: The closing task requires learners to check their reading after the first
+    attempt. The page displays its softening reminder before the test items and renders
+    V-136 as inert text in Resources. The feedback asks learners to recall the sounds
+    they just tried. A learner who misreads the cluster or guesses the stress cannot
+    use that feedback to correct the attempt. The stress oracle verify_stress confirms
+    W-324 as мі́сто. Put the bound V-136 player and the approved syllable splits and
+    consonant cues after the unaided attempt so the learner can compare and retry.
+  expected: 'місто — ok: мі́сто'
+  evidence:
+    receipt: rr-9a5c353f1bb08ccd8d9e
+- id: F-3
+  status: active
+  dimension: activities_practise_language
+  severity: MAJOR
+  locations:
+  - tab: urok
+    activity: a1
+    item: 0
+    quote: How does Olena answer when John asks how she is?
+  - tab: urok
+    activity: a1
+    item: 2
+    quote: How do Olena and John close their introduction?
+  - tab: urok
+    activity: a3
+    item: 0
+    quote: Listen to the greeting clip
+  - tab: urok
+    activity: a3
+    item: 1
+    quote: Listen to this check-in reply
+  - tab: urok
+    activity: a3
+    item: 2
+    quote: choose the meaning of its verb
+  - tab: urok
+    activity: a3
+    item: 3
+    quote: Listen to this farewell clip
+  - tab: vpravy
+    activity: a6
+    item: 3
+    quote: Listen to this casual check-in question
+  claim: English alone answers scored items. The opening dialogue prints “Not bad.”
+    and “Nice to meet you.” followed by “Likewise.” before a1 asks for those meanings.
+    The four a3 prompts each identify the semantic or grammatical class of the only
+    possible option. The a6 check-in stem lets the learner eliminate “hi” and “goodbye”
+    with the clip silent. As a teaching comparator, search_text ulp-1-00-lesson-notes_l0003_w005
+    returns “Make a dialogue with me!” with Ukrainian turns that the learner has to
+    process. Keep the bilingual teaching and approved targets. Cue comprehension from
+    the Ukrainian dialogue and let the audio distinguish plausible listening options.
+  evidence:
+    receipt: rr-ce19f9f1408370f8c7fd
+- id: F-4
+  status: active
+  dimension: fact
+  severity: MAJOR
+  locations:
+  - tab: urok
+    quote: the 33rd letter, the soft sign
+  - tab: urok
+    quote: Яя — я́блуко (apple)
+  claim: The alphabet introduction calls the soft sign the 33rd letter while the ordered
+    display puts it before Ю and Я. An absolute beginner receives two different orders
+    for the final letters. The alphabet source search_text 2-klas-ukrmova-vashulenko-2019-1_s0024
+    describes the 33 letters as running “від А до Я”. Describe the soft sign through
+    the sound of the preceding consonant and keep its place in the displayed order.
+  expected: їх 33 — від А до Я.
+  evidence:
+    receipt: rr-db70d35e387e661734ba
+- id: F-5
+  status: active
+  dimension: language
+  sub_dimension: stress
+  severity: MAJOR
+  locations:
+  - tab: urok
+    quote: Say three even open beats in a row
+  claim: The worked three-syllable read asks for even beats in молоко́. The beginner
+    must reconcile equal prominence with the marked final stress and the earlier instruction
+    to give the stressed syllable more force. The stress oracle verify_stress confirms
+    final stress in W-325. Make the worked reading cue carry that stress through from
+    the syllables to the whole word.
+  expected: 'молоко — ok: молоко́'
+  evidence:
+    receipt: rr-0ce716cf9103ff3272ce
+- id: F-6
+  status: active
+  dimension: evidence_use
+  severity: MAJOR
+  locations:
+  - tab: urok
+    quote: combining як (how) and спра́ва (matter)
+  - tab: urok
+    quote: using а (and) and formal ви (you)
+  - tab: urok
+    quote: from я (I) and зва́ти (to call)
+  - tab: urok
+    quote: весь (all) plus до́бре
+  - tab: urok
+    quote: весь (all) and до́бре (well)
+  - tab: urok
+    quote: using спра́ва (matter)
+  claim: The breakdowns present dictionary headwords as pieces of the spoken chunks.
+    They give a beginner я, ви, справа and весь where the models contain мене, вас,
+    справи and все. VESUM inspect_words lists the actual forms, including CLEAN мене,
+    вас, справи and все. Teach what each complete turn accomplishes and remove component
+    descriptions that leave the learner to infer changes of form.
+  evidence:
+    receipt: rr-f995df87723ef988875f
+- id: F-7
+  status: active
+  dimension: english
+  severity: MAJOR
+  locations:
+  - tab: urok
+    activity: a5
+    quote: Count the syllables in each twelve-letter Ukrainian word
+  - tab: vpravy
+    activity: a7
+    item: 0
+    quote: Which twelve-letter word means cat?
+  - tab: vpravy
+    activity: a7
+    quote: Read the twelve-letter words on your own
+  - tab: vpravy
+    activity: a8
+    quote: Arrange the twelve-letter tiles
+  - tab: vpravy
+    activity: a9
+    quote: Match each twelve-letter Ukrainian word
+  claim: “Twelve-letter word” tells an English-speaking learner to look for a word
+    of length twelve. In the scored cat item every option is shorter, so the learner
+    cannot satisfy the stated instruction. VESUM verify_words supplies the actual
+    forms under W-203, W-328 and W-323. Name the twelve letters as the available alphabet
+    subset, or refer simply to each word or its tiles. Apply the same fix to the other
+    a7 stems.
+  evidence:
+    receipt: rr-d4c9755e580263b15b04
+- id: F-8
+  status: active
+  dimension: job
+  severity: MAJOR
+  locations:
+  - tab: urok
+    quote: м + а, т + о, л + у
+  - tab: urok
+    quote: Join consonant + vowel і (softening or semi-softening the consonant) +
+      final consonant.
+  claim: The open-syllable worked row stops at separated letters, and the closed-syllable
+    row gives whole words and an abstract formula. A learner starting from the hard-consonant
+    recordings has no completed before-і blend to imitate and check before the held-out
+    reading. The lesson's whole-word checks are for later rows. As a presentation
+    comparator, search_text 1-klas-bukvar-zaharijchuk-2025-1_s0026 models segmented
+    reading with “ма-ма”, while 1-klas-bukvar-zaharijchuk-2025-1_s0058 prints complete
+    short syllables for practice. Show the joined outcome of the taught patterns and
+    give a supported attempt using the existing cues before the closing check.
+  evidence:
+    receipt: rr-14faffcf9e3054168805
+- id: F-9
+  status: active
+  dimension: learner_fit
+  severity: MAJOR
+  locations:
+  - tab: urok
+    activity: a4
+    item: 0
+    quote: Е is a front mid vowel sound.
+  - tab: urok
+    activity: a4
+    item: 5
+    quote: Л is a lateral sound, not a nasal lip sound.
+  - tab: urok
+    activity: a4
+    item: 8
+    quote: Listen to the initial back-of-mouth stop of the example word.
+  claim: The letter quiz uses vowel height and technical consonant categories as feedback
+    even though the teaching asks beginners to copy the sounds they hear. A learner
+    who picked the wrong letter gets unfamiliar classification terms with no model
+    or replay cue for the alternative. search_text uni-ukrmova-sulm-attestation-vspu-2021_p0012
+    uses these categories in university-level phonetics. Use short replay instructions
+    that tell the learner where to listen and what audible difference to compare.
+  evidence:
+    receipt: rr-41f06333a26f03c7c0b5
+- id: F-10
+  status: active
+  dimension: teacher_review_vs_ulp
+  severity: MAJOR
+  locations:
+  - tab: urok
+    quote: say the first and third lines aloud
+  - tab: urok
+    quote: your partner starts the casual chat
+  claim: ULP 1-03 makes its recording approachable with named turns in ulp-1-00-lesson-notes_l0003_w002
+    and clearly marked response slots in ulp-1-00-lesson-notes_l0003_w005, where search_text
+    returns “Make a dialogue with me!” The opener retains the warmth and useful spoken
+    Ukrainian of that example. Rehearsal A makes partners count anonymous rows, and
+    B leaves its roles implicit. A beginner can read the entire table aloud without
+    practising when to come in or hearing the other role. Mark the learner and partner
+    turns in both rehearsals, cue each partner response, and mark where the learner
+    substitutes their own name.
+  evidence:
+    receipt: rr-ce19f9f1408370f8c7fd
+- id: F-11
+  status: active
+  dimension: english
+  severity: MINOR
+  locations:
+  - tab: urok
+    quote: share your own name on the model of Джон
+  claim: The rehearsal instruction uses Джон as the name of the person the learner
+    imitates, so the Ukrainian name occupies a slot for English. The side-by-side
+    ULP 1-03 dialogue at ulp-1-00-lesson-notes_l0003_w002 uses “My name is John.”
+    for the complete model. Refer to John in the English direction or point to the
+    whole Ukrainian phrase as the model.
+  evidence:
+    receipt: rr-ce19f9f1408370f8c7fd
+- id: F-12
+  status: active
+  dimension: no_filler_prose
+  severity: MINOR
+  locations:
+  - tab: urok
+    quote: Each turn in the opening exchange does one clear job.
+  claim: The sentence previews the breakdown without identifying any turn or giving
+    the learner an action. The contextual comparator search_text ulp-1-00-lesson-notes_l0003_w002
+    identifies the concrete turns. Start the paragraph with the function of the greeting
+    already given in the next sentence.
+  evidence:
+    receipt: rr-ce19f9f1408370f8c7fd
+- id: F-13
+  status: active
+  dimension: engine_or_gate
+  severity: MAJOR
+  locations:
+  - tab: urok
+    activity: a2
+    quote: Review the first-contact phrases grouped by who you are speaking with.
+  claim: The supported PhraseTable prints its phrase strings bare, including Мене
+    звати Джон and Як тебе звати, although the learner has just been taught to use
+    stress marks when practising these multisyllabic chunks. The primary models carry
+    those marks. ULP 1-03 shows both patterns with marked stress in search_text ulp-1-00-lesson-notes_l0003_w002.
+    Carry verified stress into the visible review table so the beginner can use it
+    as an oral reference.
+  expected: Мене́ зва́ти Джон.
+  evidence:
+    receipt: rr-ce19f9f1408370f8c7fd

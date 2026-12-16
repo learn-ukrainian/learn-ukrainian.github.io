@@ -194,7 +194,7 @@ activities:
     target_record: Р
   placement: inline
   type: quiz
-- focus: Count syllables in taught twelve-letter words (one syllable per vowel).
+- focus: Count syllables in taught Ukrainian words (one syllable per vowel).
   id: a5
   placement: inline
   targets:
@@ -257,7 +257,7 @@ activities:
   - W-206
   - W-279
   type: quiz
-- focus: Read taught twelve-letter words unaided and match each English meaning to the right word.
+- focus: Read taught Ukrainian words unaided and match each English meaning to the right word.
   id: a7
   item_kinds:
   - kind: vocabulary
@@ -295,7 +295,7 @@ activities:
   - W-323
   - W-325
   type: quiz
-- focus: Assemble taught twelve-letter words from scrambled letters.
+- focus: Assemble taught Ukrainian words from scrambled letters using English meaning cues.
   id: a8
   placement: workbook
   targets:
@@ -306,7 +306,7 @@ activities:
   - W-001
   - W-323
   type: anagram
-- focus: Match taught twelve-letter words to their English meanings.
+- focus: Match taught Ukrainian words to their English meanings.
   id: a9
   placement: workbook
   targets:
@@ -318,6 +318,21 @@ activities:
   - W-203
   - W-328
   type: match-up
+- focus: Reveal the bound closing-read comparison recording and syllable-split and consonant cues after the unaided reading attempt.
+  id: a10
+  placement: inline
+  practice:
+  - {}
+  - guided: true
+    host:
+      kind: video
+      ref: V-102
+  - guided: true
+    host:
+      kind: video
+      ref: V-160
+  - {}
+  type: observe
 consolidation:
 - a6
 - a7
@@ -486,6 +501,8 @@ steps:
   - T-115
   id: s5
   kind: recap
+  practice:
+  - a10
   task:
     action: respond
     context_en: You are meeting two new friends for the first time in a casual setting. You also have a short set of new Ukrainian

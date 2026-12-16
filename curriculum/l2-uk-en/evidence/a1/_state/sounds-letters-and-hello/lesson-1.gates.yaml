@@ -32,6 +32,7 @@ checks:
             anagram: 6
             count-syllables: 8
             match-up: 7
+            observe: 0
             phrase-table: 0
             quiz: 27
           total: 48
@@ -39,7 +40,7 @@ checks:
         explanation_coverage:
           explained: 48
           total: 48
-        inline_activities: 5
+        inline_activities: 6
         inline_response_opportunities_total: 27
         planned_workbook_total: 4
         rendered_and_playable_total: not_available_at_this_stage
@@ -47,6 +48,7 @@ checks:
           anagram: 6
           count-syllables: 8
           match-up: 7
+          observe: 0
           phrase-table: 0
           quiz: 27
         response_opportunities_total: 48
@@ -62,20 +64,20 @@ checks:
   details:
     not_checked:
     - lesson_structural_minimums_not_calibrated
-    ukrainian_share: 0.167208
-    ukrainian_tokens: 515
-    urok_tokens: 3080
+    ukrainian_share: 0.174116
+    ukrainian_tokens: 670
+    urok_tokens: 3848
   status: passed
 - check: 7
   details:
-    open_questions: 14
+    open_questions: 20
     requirement_receipts: []
-    tokens: 3829
+    tokens: 4591
   status: passed
 - check: 8
   details:
-    answered: 14
-    questions: 14
+    answered: 20
+    questions: 20
   status: passed
 - check: 9
   status: passed
@@ -107,7 +109,7 @@ checks:
         passed: true
         reason: lesson_tabs_present
         step: fresh_tabs.1
-      - detail: page compiled with Astro MDX; all 11 JSON.parse(`…`) island prop(s) evaluate
+      - detail: page compiled with Astro MDX; all 13 JSON.parse(`…`) island prop(s) evaluate
         layer: null
         passed: true
         step: mdx_compile.1

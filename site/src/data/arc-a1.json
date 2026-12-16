@@ -24,10 +24,10 @@
       "position": 2,
       "slug": "sounds-letters-and-hello",
       "phase": "A1.1",
-      "title_uk": null,
+      "title_uk": "Перші літери, перші слова",
       "title_en": "Sounds, letters and hello",
       "job": "Greet and take a first spoken turn; connect useful words with letters and supported writing",
-      "overview_en": null,
+      "overview_en": "Practise everyday greeting, check-in, and name phrases with Anna Ohoiko recordings, stress marks, and English meanings: casual «Привіт» (hi), plus «Як справи?» (how are you?), «Все добре» (all good), «Дуже добре» (very good), «Непогано» (not bad), and «Мене звати…» (my name is…). Recognise polite formal ви greetings («Добрий день», hello) and the formal goodbye «До побачення» (goodbye) when you hear them. See and hear all 33 Ukrainian letters (including soft sign ь in «день») with example words, then blend twelve letters (А, О, У, Е, І, М, Н, Т, К, Л, С, Р) into short syllables and words.",
       "skills": [
         "Li",
         "S",
@@ -35,12 +35,22 @@
       ],
       "is_checkpoint": false,
       "est_lessons": 5,
-      "lessons": null,
-      "built_lessons": [],
-      "lesson_numbers": [],
-      "lesson_titles": [],
-      "scope": null,
-      "state": "planned",
+      "lessons": 1,
+      "built_lessons": [
+        1
+      ],
+      "lesson_numbers": [
+        1
+      ],
+      "lesson_titles": [
+        "Перші літери, перші слова"
+      ],
+      "scope": {
+        "letters": 12,
+        "grammar_points": 1,
+        "core_lemmas": 6
+      },
+      "state": "built",
       "previous_edition_href": "/a1-v1/sounds-letters-and-hello/"
     },
     {

@@ -57,6 +57,7 @@ Closing-check evaluator and writer protocol (not printed on the learner page): s
 - evidence: T-101, T-102, T-106, T-107, T-109, T-110, T-114, T-115, T-116, T-117, T-118, X-101, S-101, S-102, S-103, V-101, V-102, V-103, V-104, V-105, V-107, V-108, V-109, V-110, V-111, V-112, V-113, V-114, V-115, V-116, V-117, V-118, V-119, V-120, V-121, V-122, V-123, V-124, V-125, V-126, V-127, V-128, V-129, V-130, V-131, V-132, V-133, V-134, V-135, V-137, V-138, V-141, V-142, V-143, V-144, V-145, V-146, V-147, V-148, V-149, V-150, V-151, V-152, V-153, V-154, V-155, V-156, V-157, V-158, V-159, V-160
 
 
+- introduces: {"letters": ["А", "О", "У", "Е", "І", "М", "Н", "Т", "К", "Л", "С", "Р"], "grammar": ["G-a1-032"], "vocabulary": ["W-074", "W-001", "W-270", "W-279", "W-322", "W-236"]}
 
 #### Step `s2`
 - kind: recap
@@ -67,6 +68,7 @@ Closing-check evaluator and writer protocol (not printed on the learner page): s
 - evidence: T-101, T-102, T-106, T-110, T-111, T-112, T-113, T-114, T-115, V-101, V-102, V-103, V-105, V-107, V-109, V-110, V-111, V-118, V-119, V-121, V-122, V-123, V-124, V-125, V-126, V-127, V-128, V-129, V-131, V-132, V-136, V-160
 
 
+- task: {"id": "t1", "action": "respond", "context_en": "You are meeting two new friends for the first time in a casual setting. You also have a short set of new Ukrainian syllables and words built from the twelve letters you just learned.", "instruction_en": "First, have two short chats with your partner: in the first chat, say hello and ask how they are; in the second, answer how you are, ask back, share your name, and find out theirs. Then read aloud the short syllables and words below on your own before checking how they sound.", "response_mode": "spoken", "success_criteria_en": ["You greeted your partner, asked how they were, answered, asked back, and exchanged names without looking back at the phrases.", "You caught your partner's name when they said it.", "You sounded out the syllables and words below on your own, then checked how they sound and tried any tricky ones again."], "learner_reads": [{"ref": "T-110", "words": ["ну", "ні", "на", "нан", "нун"]}, {"ref": "T-111", "words": ["ніс", "ла"]}, {"ref": "T-112", "words": ["море"]}, {"ref": "T-113", "words": ["місто"]}]}
 
 
 
@@ -2186,6 +2188,7 @@ a formal situation (to your colleague, teacher, or in
 Прощання: До побачення! Бувайте! Щасливо! На все добре!
 ```
 <!-- END CITED_RECORDS -->
+
 
 ---
 

@@ -7,12 +7,6 @@ records:
 - forms:
   - count_by_tab:
       resursy: 0
-      slovnyk: 0
-      urok: 1
-      vpravy: 0
-    tags: base
-  - count_by_tab:
-      resursy: 0
       slovnyk: 1
       urok: 0
       vpravy: 0
@@ -20,14 +14,14 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 0
-      urok: 6
-      vpravy: 1
+      urok: 10
+      vpravy: 2
     tags: noun:anim:s:v_rod:pron:pers:1
   - count_by_tab:
       resursy: 1
       slovnyk: 0
-      urok: 6
-      vpravy: 1
+      urok: 10
+      vpravy: 2
     tags: noun:anim:s:v_zna:pron:pers:1
   id: W-001
   role: taught
@@ -41,25 +35,25 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 12
-      vpravy: 0
+      urok: 11
+      vpravy: 2
     tags: noun:anim:s:v_kly:pron:pers:2
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 12
-      vpravy: 0
+      urok: 11
+      vpravy: 2
     tags: noun:anim:s:v_naz:pron:pers:2
   - count_by_tab:
       resursy: 2
       slovnyk: 0
-      urok: 10
+      urok: 12
       vpravy: 0
     tags: noun:anim:s:v_rod:pron:pers:2
   - count_by_tab:
       resursy: 2
       slovnyk: 0
-      urok: 10
+      urok: 12
       vpravy: 0
     tags: noun:anim:s:v_zna:pron:pers:2
   id: W-002
@@ -80,7 +74,7 @@ records:
   - count_by_tab:
       resursy: 3
       slovnyk: 0
-      urok: 16
+      urok: 20
       vpravy: 0
     tags: noun:anim:p:v_mis:pron:pers:2
   - count_by_tab:
@@ -92,13 +86,13 @@ records:
   - count_by_tab:
       resursy: 3
       slovnyk: 0
-      urok: 16
+      urok: 20
       vpravy: 0
     tags: noun:anim:p:v_rod:pron:pers:2
   - count_by_tab:
       resursy: 3
       slovnyk: 0
-      urok: 16
+      urok: 20
       vpravy: 0
     tags: noun:anim:p:v_zna:pron:pers:2
   id: W-007
@@ -107,7 +101,7 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 0
-      urok: 5
+      urok: 6
       vpravy: 0
     tags: prep
   id: W-018
@@ -122,7 +116,7 @@ records:
   - count_by_tab:
       resursy: 3
       slovnyk: 1
-      urok: 16
+      urok: 19
       vpravy: 0
     tags: conj:coord
   id: W-053
@@ -137,14 +131,14 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 5
-      vpravy: 0
+      urok: 11
+      vpravy: 1
     tags: noun:inanim:m:v_naz
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 5
-      vpravy: 0
+      urok: 11
+      vpravy: 1
     tags: noun:inanim:m:v_zna
   id: W-074
   role: taught
@@ -152,25 +146,25 @@ records:
   - count_by_tab:
       resursy: 2
       slovnyk: 1
-      urok: 9
+      urok: 11
       vpravy: 0
     tags: adj:m:v_kly:compb
   - count_by_tab:
       resursy: 2
       slovnyk: 1
-      urok: 9
+      urok: 11
       vpravy: 0
     tags: adj:m:v_naz:compb
   - count_by_tab:
       resursy: 2
       slovnyk: 1
-      urok: 9
+      urok: 11
       vpravy: 0
     tags: adj:m:v_zna:rinanim:compb
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 4
+      urok: 5
       vpravy: 0
     tags: base
   id: W-075
@@ -179,19 +173,19 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 4
+      urok: 5
       vpravy: 0
     tags: base
   - count_by_tab:
       resursy: 2
       slovnyk: 1
-      urok: 12
+      urok: 15
       vpravy: 0
     tags: noun:inanim:m:v_naz
   - count_by_tab:
       resursy: 2
       slovnyk: 1
-      urok: 12
+      urok: 15
       vpravy: 0
     tags: noun:inanim:m:v_zna
   id: W-076
@@ -446,7 +440,7 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 12
+      urok: 18
       vpravy: 0
     tags: adv:compb:predic
   - count_by_tab:
@@ -459,15 +453,9 @@ records:
   role: taught
 - forms:
   - count_by_tab:
-      resursy: 0
-      slovnyk: 0
-      urok: 1
-      vpravy: 0
-    tags: base
-  - count_by_tab:
       resursy: 3
       slovnyk: 1
-      urok: 16
+      urok: 24
       vpravy: 0
     tags: verb:imperf:inf
   id: W-270
@@ -476,7 +464,7 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 5
+      urok: 6
       vpravy: 0
     tags: adv:compb
   - count_by_tab:
@@ -491,8 +479,8 @@ records:
   - count_by_tab:
       resursy: 4
       slovnyk: 1
-      urok: 31
-      vpravy: 0
+      urok: 36
+      vpravy: 4
     tags: adv:pron:int:rel
   - count_by_tab:
       resursy: 0
@@ -512,50 +500,50 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 2
-      vpravy: 0
+      urok: 8
+      vpravy: 1
     tags: noun:inanim:n:v_kly
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 2
-      vpravy: 0
+      urok: 8
+      vpravy: 1
     tags: noun:inanim:n:v_naz
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 2
-      vpravy: 0
+      urok: 8
+      vpravy: 1
     tags: noun:inanim:n:v_rod
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 2
-      vpravy: 0
+      urok: 8
+      vpravy: 1
     tags: noun:inanim:n:v_zna
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 2
-      vpravy: 0
+      urok: 8
+      vpravy: 1
     tags: noun:inanim:p:v_kly
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 2
-      vpravy: 0
+      urok: 8
+      vpravy: 1
     tags: noun:inanim:p:v_naz
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 2
-      vpravy: 0
+      urok: 8
+      vpravy: 1
     tags: noun:inanim:p:v_zna
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 2
-      vpravy: 0
+      urok: 8
+      vpravy: 1
     tags: prep
   id: W-290
   role: incidental
@@ -563,13 +551,13 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 3
+      urok: 4
       vpravy: 0
     tags: adv:compb
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 3
+      urok: 4
       vpravy: 0
     tags: adv:compb:predic
   - count_by_tab:
@@ -596,25 +584,25 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 0
-      urok: 8
+      urok: 11
       vpravy: 0
     tags: noun:inanim:f:v_rod
   - count_by_tab:
       resursy: 1
       slovnyk: 0
-      urok: 8
+      urok: 11
       vpravy: 0
     tags: noun:inanim:p:v_kly
   - count_by_tab:
       resursy: 1
       slovnyk: 0
-      urok: 8
+      urok: 11
       vpravy: 0
     tags: noun:inanim:p:v_naz
   - count_by_tab:
       resursy: 1
       slovnyk: 0
-      urok: 8
+      urok: 11
       vpravy: 0
     tags: noun:inanim:p:v_zna
   id: W-322
@@ -719,25 +707,52 @@ records:
       urok: 1
       vpravy: 0
     tags: base
+  id: W-324
+  role: incidental
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 0
+      urok: 1
       vpravy: 5
     tags: noun:inanim:n:v_kly
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 0
+      urok: 1
       vpravy: 5
     tags: noun:inanim:n:v_naz
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 0
+      urok: 1
       vpravy: 5
     tags: noun:inanim:n:v_zna
   id: W-325
+  role: incidental
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
+  id: W-326
+  role: incidental
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
+  id: W-327
   role: incidental
 - forms:
   - count_by_tab:
@@ -764,7 +779,7 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 3
+      urok: 4
       vpravy: 0
     tags: adv:predic
   - count_by_tab:
@@ -779,7 +794,7 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 3
+      urok: 4
       vpravy: 0
     tags: adv
   - count_by_tab:
@@ -806,13 +821,13 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 5
+      urok: 10
       vpravy: 0
     tags: adj:n:v_naz:pron:gen
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 5
+      urok: 10
       vpravy: 0
     tags: adj:n:v_zna:pron:gen
   - count_by_tab:
@@ -1031,13 +1046,13 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 1
+      urok: 2
       vpravy: 0
     tags: noun:inanim:m:v_naz
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 1
+      urok: 2
       vpravy: 0
     tags: noun:inanim:m:v_zna
   id: W-359
@@ -1226,7 +1241,7 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 0
-      urok: 2
+      urok: 3
       vpravy: 0
     tags: base
   - count_by_tab:
@@ -1250,7 +1265,7 @@ records:
   id: W-370
   role: incidental
 untaught_forms:
-  count: 6
+  count: 7
   forms:
   - category: prep
     record: W-018

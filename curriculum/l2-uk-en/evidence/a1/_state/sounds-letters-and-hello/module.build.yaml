@@ -1,12 +1,12 @@
 complete: true
 lessons:
 - layer: null
-  manifest_sha256: 2aedd9fcbc1395cf1f8e80c118c07c0c6ef0d324ba277239e0de2e23144343fc
+  manifest_sha256: 486df59cce80b839a32b70f7dc72e6026b796e431468277a29eccfe3b10b23a1
   n: 1
   passed: true
   passed_through: 12
   reason: null
-  regenerations: 1
+  regenerations: 0
   stopping_check: null
   terminal_layer: null
 level: a1
