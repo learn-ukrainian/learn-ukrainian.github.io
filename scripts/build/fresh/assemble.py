@@ -3564,13 +3564,13 @@ def check_9_stress_and_render(
         return CheckResult(check=9, passed=False, reason=f"lesson {lesson_n} not found in plan", layer="plan")
     adapt = INPUT_HASH in draft.get("inputs", {})
     recap_print = _trial_recap_print(trial, expanded_doc.get("units", []))
-    reading = closing_reading(lesson_entry, pack, words_store, [unit["text"] for unit in recap_print])
+    closing_answers = closing_reading(lesson_entry, pack, words_store, [unit["text"] for unit in recap_print])
 
     slovnyk_entries = build_slovnyk_entries(
         lesson_entry,
         words_store,
         stream,
-        ear_only_words=ear_only_words | reading.word_ids,
+        ear_only_words=ear_only_words | closing_answers.word_ids,
         formula_prints=stressed_formula_prints(stressed_doc),
     )
     vocab_items = [item for _wid, item in slovnyk_entries]
@@ -3684,7 +3684,7 @@ def check_9_stress_and_render(
         lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root,
         adapt_letters=cumulative if (adapt and not trial_print) else None, adapt_word_ids=adapt_word_ids, words_store=words_store,
         scored_urls=scored_urls,
-        held_out_urls=reading.urls,
+        held_out_urls=closing_answers.urls,
     )
     external_resources: dict[str, list[dict[str, Any]]] = {}
     for rid, section, entry in resursy_entries:
@@ -3965,7 +3965,7 @@ def check_9_stress_and_render(
     for key, text in page_units.items():
         if isinstance(key, tuple) and key[0] == "activity":
             page_jsx.setdefault(str(key[1]), []).append(text)
-    if reading.words or reading.urls:
+    if closing_answers.words or closing_answers.urls:
         # Mask only the mapped learner print and its source credit. An identical
         # word printed anywhere else remains visible to the answer check.
         reading_check_mdx = mdx_content
@@ -3975,7 +3975,7 @@ def check_9_stress_and_render(
         for start, end in reversed(ranges):
             replacement = re.sub(r"[^\n]", " ", reading_check_mdx[start:end])
             reading_check_mdx = reading_check_mdx[:start] + replacement + reading_check_mdx[end:]
-        if reading_leak := printed_closing_reading_answer(reading_check_mdx, reading):
+        if reading_leak := printed_closing_reading_answer(reading_check_mdx, closing_answers):
             return CheckResult(
                 check=9, passed=False, reason=reading_leak.reason(f"{level}/{slug} lesson {lesson_n}"),
                 layer=reading_leak.layer, code=READING_ANSWER_EXPOSED, token=reading_leak.target,
@@ -3986,7 +3986,7 @@ def check_9_stress_and_render(
             mdx_content,
             lesson_entry,
             page_jsx,
-            scored_urls=scored_urls | reading.urls,
+            scored_urls=scored_urls | closing_answers.urls,
             all_tabs=(trial is not None),
             include_unlisted=(trial is not None),
             draft=draft if trial is not None else None,
