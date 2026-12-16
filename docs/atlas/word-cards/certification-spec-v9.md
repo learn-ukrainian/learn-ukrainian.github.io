@@ -14,7 +14,7 @@ implements the design, and how it fixes those two defects.
 .venv/bin/python -m scripts.atlas.a1_v9 words               # build registry/atlas/a1-v9/words.json from Git inputs
 .venv/bin/python -m scripts.atlas.a1_v9 words --check       # verify words.json matches Git inputs without rewriting
 .venv/bin/python -m scripts.atlas.a1_v9 build --out DIR     # compile every A1 word independently + browse index.html
-.venv/bin/python -m scripts.atlas.a1_v9 decide --picks P --review R --out registry/atlas/a1-v9/decisions/NAME.json
+.venv/bin/python -m scripts.atlas.a1_v9 decide --picks P --review R --picked-by-model M1 --approved-by-model M2 --picks-sha256 SHA --out registry/atlas/a1-v9/decisions/NAME.json
 .venv/bin/python -m scripts.atlas.a1_v9 certify             # replay twice and compare with the committed pilot records
 .venv/bin/python -m scripts.atlas.a1_v9 certify --write     # rewrite pilot records.jsonl and receipt.json
 .venv/bin/python -m scripts.atlas.a1_v9 preview --out PATH  # Ukrainian browse HTML from the committed pilot records
@@ -206,13 +206,15 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
   `selection.json`, `pilot.json` and `registry/atlas/identity/` are kept read-only; new opaque `wc_` IDs
   are minted once and preserved on rerun.
 - **Decisions (`registry/atlas/a1-v9/decisions/*.json`, schema `a1-v9-decisions.v1`):**
-  `python -m scripts.atlas.a1_v9 decide --picks P --review R --out registry/atlas/a1-v9/decisions/NAME.json`
-  keeps only cross-family approved rows and examples (deriving family solely from the closed
-  model-to-family map, refusing unknown models, ignoring declared `family` labels, and letting CLI
-  attestation win over row identity), re-reads each chosen sense definition and approved example
-  substring from the store, verifies the review's `sense_id` (allowing missing `sense_id` on 2026-12-16
-  answers only when `--picks-sha256` matches the picks file), pins any resolved cross-reference target's
-  locator and digest, and records `picks_sha256`, `review_sha256`, `chunk_sha256` and `value_sha256`.
+  `python -m scripts.atlas.a1_v9 decide --picks P --review R --picked-by-model M1 --approved-by-model M2 --picks-sha256 SHA [--reviewed-targets FILE] --out registry/atlas/a1-v9/decisions/NAME.json`
+  requires `--picked-by-model`, `--approved-by-model` and `--picks-sha256` before reading any answer file
+  (deriving family solely from the closed model-to-family map, refusing unknown models or same-family runs,
+  and skipping any row whose answer-file model disagrees), verifies that the picks file matches `--picks-sha256`,
+  re-reads each chosen sense definition and approved example substring from the store, skips any review row
+  whose `sense_id` or `definition_sha256` disagrees with the pick, requires a reviewed target locator and
+  digest (`cross_reference: {locator, definition_sha256}` in the pick row or via `--reviewed-targets FILE`,
+  else skipped with `cross_reference_target_not_reviewed`) before pinning a cross-reference target, and
+  records `picks_sha256`, `review_sha256`, `chunk_sha256` and `value_sha256`.
   Failing rows or examples are printed with their reason and omitted without stopping the batch.
 - **Isolated build (`python -m scripts.atlas.a1_v9 build --out DIR`):** compiles each row of `words.json`
   on its own (`--lessons 1-8` and `--word X` filter the run). A `Refusal`, hold, blocker or exception
