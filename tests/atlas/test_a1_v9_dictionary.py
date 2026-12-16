@@ -735,3 +735,34 @@ def test_secondary_meanings_after_sum20_slashes_and_vts_bars():
         ("s2", 2, "", "Вислів, думка, прохання, спрямовані до кого-небудь."),
         ("s2.1", "2.1", "лінгв.", "Слово або сполучення слів, що називають особу, до якої звертається мовець."),
     ]
+
+
+def test_plural_headword_header_substantivized_senses_and_official_dual_stress_head():
+    """Defect class: plural-headword header undetected, «у знач. ім.» missed, or official dual-stress head dropped."""
+    assert dic.is_plural_headword_header("УКРАЇ́НЦІ (ВКРАЇ́НЦІ), ів, мн. (одн. украї́нець, нця, ч.).")
+    assert dic.is_plural_headword_header("ЧО́БОТИ, бі́т, мн. (одн. чо́біт, бота, ч.).")
+    assert not dic.is_plural_headword_header("УЧИ́ТЕЛЬ (ВЧИ́ТЕЛЬ), я, ч.")
+    assert not dic.is_plural_headword_header("зуб -а, ч.")
+
+    apostrof = _sum20(
+        1564,
+        "АПОСТРОФ",
+        "АПО́СТРО́Ф , а, ч. Знак у вигляді коми, який ставиться вгорі після приголосного .",
+    )
+    a_parts = dic.partitions(apostrof, "апостроф")
+    assert len(a_parts) == 1 and a_parts[0]["head"] == "апо́стро́ф"
+    assert dic.split_stress_readings(a_parts[0]["head"]) == ["апо́строф", "апостро́ф"]
+
+    pryholosnyi = _mirror(
+        100581,
+        "приголосний",
+        "приголосний ПРИ́ГОЛОСНИЙ, а, е, лінгв. Який утворюється внаслідок проходження струменя повітря. "
+        "// у знач. ім. при́голосний, ного, ч. Звук, основою якого є шум. Джерело: СУМ-20",
+    )
+    p_part = dic.partitions(pryholosnyi, "приголосний")[0]
+    subst = dic.substantivized_noun_senses(pryholosnyi, p_part)
+    assert [(s["sense_id"], s["definition"]) for s in subst] == [("s1.1", "Звук, основою якого є шум.")]
+
+    lysh = _mirror(49760, "лиш", "лиш ЛИШ¹ див. лише́1. ЛИШ² див. лише́2. Джерело: СУМ-20")
+    lysh_parts = dic.partitions(lysh, "лиш")
+    assert dic.part_redirect_readings(lysh, lysh_parts[0]) == ["лише́"]

@@ -81,6 +81,8 @@ PRON_TYPES = {
     "ind": "неозначений",
 }
 EXAMPLE_MAX = 140
+ULIF_NO_PLURAL_NOTE = "УЛІФ не подає форм множини"
+ULIF_SEVEN_CASES = frozenset({"називний", "родовий", "давальний", "знахідний", "орудний", "місцевий", "кличний"})
 
 
 # ---------------------------------------------------------------------- identity
@@ -211,6 +213,8 @@ def ulif_binding(
     if not entries:
         return {"state": "unresolved:ulif_entry_missing", "candidates": [[e["id"], e["headword"]] for e in parsed]}
     by_pos = [e for e in entries if e["label"].startswith(ULIF_POS[teaching])]
+    if not by_pos and teaching == "adj" and citation_tags and "adjp" in tag_parts(citation_tags):
+        by_pos = [e for e in entries if e["label"].startswith("дієприкметник")]
     if not by_pos:
         return {
             "state": "unresolved:pos_label_conflict",
@@ -367,50 +371,253 @@ def decided_dictionary_block(
 # ---------------------------------------------------------------------- dictionary
 
 
+_SUP_TO_INT = {ch: idx for idx, ch in enumerate("¹²³⁴⁵⁶⁷⁸⁹", start=1)}
+_ROMAN_TO_INT = {label: idx for idx, label in enumerate(dic.ROMAN_ORDER, start=1)}
+_SENSE_PART_RE = re.compile(r"^(?:.+:)?s\d+$")
+
+
 def _pos_fits(teaching: str, printed: set[str | None]) -> bool:
     """A partition fits when it prints no grammar label, or one label is this lexeme's POS."""
     labels = printed - {None}
+    if "redirect" in labels:
+        return False
     return not labels or teaching in labels or (teaching == "pron" and "adj" in labels)
 
 
+def _head_matches(head: str | None, head_readings: list[str]) -> bool:
+    """True when `head` prints no acute or at least one of its stress readings is in `head_readings`."""
+    if not head_readings or not head or ACUTE not in head:
+        return True
+    readings = dic.split_stress_readings(head) or [head]
+    return any(reading in head_readings for reading in readings)
+
+
+def _homonym_index(marker: str | None) -> int | None:
+    if not marker:
+        return None
+    token = marker.strip()
+    if token in _SUP_TO_INT:
+        return _SUP_TO_INT[token]
+    if token in _ROMAN_TO_INT:
+        return _ROMAN_TO_INT[token]
+    if token.isdigit():
+        return int(token)
+    return None
+
+
+def _partition_homonym_index(source: dict[str, Any], part: dict[str, Any]) -> int | None:
+    label = part.get("partition") or ""
+    if label in _ROMAN_TO_INT:
+        return _ROMAN_TO_INT[label]
+    if label and label[-1] in _SUP_TO_INT:
+        return _SUP_TO_INT[label[-1]]
+    start, end = part["span"]
+    match = re.match(r"\s*[А-ЯІЇЄҐа-яіїєґ'’ʼ`́-]+([¹²³⁴⁵⁶⁷⁸⁹])", source["article_text"][start:end])
+    if match:
+        return _SUP_TO_INT[match.group(1)]
+    return None
+
+
+def _pron_adverb_partition(
+    source: dict[str, Any],
+    parts: list[dict[str, Any]],
+    teaching: str,
+    head_readings: list[str],
+) -> dict[str, Any] | None:
+    """Keep real-definition `pron` senses alongside `teaching` senses on one unified sense-split article.
+
+    Recovers pronominal quantifiers (`скільки`, `стільки`, `ніскільки`) whose `s1` is labeled `займ.`
+    while keeping bare case-form cross-references (`чому` 1. «займ., дав. відм. від що 1.») excluded.
+    """
+    if not parts or not all(_SENSE_PART_RE.match(p["partition"]) for p in parts):
+        return None
+    kept: list[dict[str, Any]] = []
+    has_pron = False
+    for part in parts:
+        if not _head_matches(part.get("head"), head_readings):
+            continue
+        pos_set = dic.partition_pos(source, part)
+        if _pos_fits(teaching, pos_set):
+            kept.append(part)
+        elif "pron" in pos_set:
+            extracted = dic.senses(source, part)["senses"]
+            if extracted and all(item.get("definition") for item in extracted):
+                kept.append(part)
+                has_pron = True
+    if not has_pron or len(kept) <= 1:
+        return None
+    return {
+        "partition": "+".join(p["partition"] for p in kept),
+        "parts": kept,
+        "pos": teaching,
+        "aspect": None,
+        "head": kept[0].get("head") or "",
+        "span": [kept[0]["span"][0], kept[-1]["span"][1]],
+    }
+
+
 def choose_partition(
-    readers: SourceReaders, lemma: str, teaching: str, head_readings: list[str]
+    readers: SourceReaders,
+    lemma: str,
+    teaching: str,
+    head_readings: list[str],
+    *,
+    aspect: str | None = None,
+    homonym: str | None = None,
+    allow_pron: bool = False,
+    allow_redirects: bool = True,
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str | None]:
-    """Allowlist precedence; one partition per lexeme or a typed hold."""
+    """Allowlist precedence; inspect every row in a group, return one partition or a typed hold."""
+    wanted_hom = _homonym_index(homonym)
+    fallback_reason: str | None = None
     for group in (readers.sum20_official(lemma), readers.sum20_mirror(lemma), readers.vts(lemma)):
-        reason = None
+        if not group:
+            continue
+        matches: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        redir_candidates: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        subst_matches: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        saw_unresolved = False
+        saw_stress_mismatch = False
+        saw_pos_mismatch = False
+        saw_homonym_miss = False
         for source in group:
             if dic.redirect_target(source):
-                return source, {"partition": "redirect", "span": [0, len(source["article_text"])]}, None
+                if allow_redirects:
+                    matches.append((source, {"partition": "redirect", "span": [0, len(source["article_text"])]}))
+                continue
             parts = dic.partitions(source, lemma)
             if not parts:
-                reason = "dictionary_partition_unresolved"
+                saw_unresolved = True
                 continue
-            fitting = [p for p in parts if _pos_fits(teaching, dic.partition_pos(source, p))]
-            if head_readings:
-                # A partition printing a stressed head must print this lexeme's stress: a
-                # stress-distinct homonym (за́мок / замо́к) is never bound by spelling alone.
-                fitting = [p for p in fitting if ACUTE not in (p.get("head") or "") or p["head"] in head_readings]
-            if len(fitting) == 1:
-                return source, fitting[0], None
-            reason = "dictionary_homonym_unbound" if fitting else "dictionary_pos_mismatch"
-        if reason:
-            return None, None, reason
-    return None, None, "dictionary_entry_missing"
+            if wanted_hom is not None:
+                hom_parts = [p for p in parts if _partition_homonym_index(source, p) == wanted_hom]
+                if not hom_parts:
+                    saw_homonym_miss = True
+                    continue
+                parts = hom_parts
+            if allow_pron and teaching in ("adv", "numr"):
+                merged = _pron_adverb_partition(source, parts, teaching, head_readings)
+                if merged is not None:
+                    matches.append((source, merged))
+                    continue
+            pos_fitting = [p for p in parts if _pos_fits(teaching, dic.partition_pos(source, p))]
+            if aspect and teaching == "verb":
+                pos_fitting = [p for p in pos_fitting if not p.get("aspect") or p["aspect"] == aspect]
+            if pos_fitting:
+                stress_fitting = [p for p in pos_fitting if _head_matches(p.get("head"), head_readings)]
+                if stress_fitting:
+                    for part in stress_fitting:
+                        matches.append((source, part))
+                else:
+                    saw_stress_mismatch = True
+                continue
+            row_redirects = [p for p in parts if p.get("pos") == "redirect" and p.get("redirect_to")]
+            if row_redirects and allow_redirects:
+                for rpart in row_redirects:
+                    if _head_matches(rpart.get("head"), head_readings):
+                        redir_candidates.append((source, rpart))
+            if teaching == "noun":
+                for part in parts:
+                    if not _head_matches(part.get("head"), head_readings):
+                        continue
+                    if dic.substantivized_noun_senses(source, part):
+                        subst_matches.append((source, {**part, "substantivized_noun": True}))
+            saw_pos_mismatch = True
+        if len(matches) == 1:
+            return matches[0][0], matches[0][1], None
+        if len(matches) > 1:
+            return None, None, "dictionary_homonym_unbound"
+        if redir_candidates:
+            resolved_redirects: list[tuple[dict[str, Any], dict[str, Any]]] = []
+            for r_src, r_part in redir_candidates:
+                target = r_part["redirect_to"]
+                t_readings = dic.part_redirect_readings(r_src, r_part)
+                t_hom = r_part.get("redirect_homonym")
+                t_src, t_part, _ = choose_partition(
+                    readers,
+                    target,
+                    teaching,
+                    t_readings,
+                    homonym=t_hom,
+                    allow_pron=allow_pron,
+                    allow_redirects=False,
+                )
+                if t_src is not None and t_part is not None and not dic.redirect_target(t_src):
+                    redir_meta = {"from": dic._locator(r_src, *r_part["span"]), "to": target}
+                    resolved_redirects.append((t_src, {**t_part, "_part_redirect": redir_meta}))
+            if len(resolved_redirects) == 1:
+                return resolved_redirects[0][0], resolved_redirects[0][1], None
+            if len(resolved_redirects) > 1:
+                return None, None, "dictionary_homonym_unbound"
+        if len(subst_matches) == 1:
+            return subst_matches[0][0], subst_matches[0][1], None
+        if len(subst_matches) > 1:
+            return None, None, "dictionary_homonym_unbound"
+        if saw_stress_mismatch:
+            fallback_reason = fallback_reason or "dictionary_head_stress_mismatch"
+            continue
+        if saw_homonym_miss and not (saw_pos_mismatch or saw_unresolved):
+            fallback_reason = fallback_reason or "dictionary_homonym_unbound"
+            continue
+        if saw_pos_mismatch:
+            return None, None, "dictionary_pos_mismatch"
+        if saw_unresolved:
+            return None, None, "dictionary_partition_unresolved"
+    return None, None, fallback_reason or "dictionary_entry_missing"
 
 
-def dictionary_block(readers: SourceReaders, lemma: str, teaching: str, head_readings: list[str]) -> dict[str, Any]:
-    source, part, reason = choose_partition(readers, lemma, teaching, head_readings)
+def dictionary_block(
+    readers: SourceReaders,
+    lemma: str,
+    teaching: str,
+    head_readings: list[str],
+    *,
+    aspect: str | None = None,
+    allow_pron: bool = False,
+    is_plural_only: bool = False,
+) -> dict[str, Any]:
+    source, part, reason = choose_partition(
+        readers, lemma, teaching, head_readings, aspect=aspect, allow_pron=allow_pron
+    )
     if source is None or part is None:
         return {"state": "unresolved:" + (reason or "dictionary_entry_missing"), "senses": []}
-    redirect = None
+    redirect = part.get("_part_redirect")
     target = dic.redirect_target(source)
     if target:
         redirect = {"from": dic._locator(source, 0, len(source["article_text"])), "to": target}
-        source, part, t_reason = choose_partition(readers, target, teaching, [])
+        target_readings = dic.redirect_target_readings(source)
+        target_hom = dic.redirect_homonym(source)
+        source, part, t_reason = choose_partition(
+            readers,
+            target,
+            teaching,
+            target_readings,
+            homonym=target_hom,
+            allow_pron=allow_pron,
+            allow_redirects=False,
+        )
         if source is None or part is None or dic.redirect_target(source):
             return {"state": "unresolved:redirect_" + (t_reason or "chain"), "senses": [], "redirect": redirect}
-    block = dic.senses(source, part)
+        if teaching == "noun" and not is_plural_only:
+            (th_start, th_end), _ = dic.split_senses(source, part["span"])
+            if dic.is_plural_headword_header(source["article_text"][th_start:th_end]):
+                return {
+                    "state": "unresolved:redirect_plural_headword_definition",
+                    "senses": [],
+                    "redirect": redirect,
+                }
+    if part.get("parts"):
+        sub_blocks = [dic.senses(source, sub) for sub in part["parts"]]
+        block = dict(sub_blocks[0])
+        block["partition"] = part["partition"]
+        block["senses"] = [item for sub_block in sub_blocks for item in sub_block["senses"]]
+    elif part.get("substantivized_noun"):
+        block = dic.senses(source, part)
+        block["senses"] = dic.substantivized_noun_senses(source, part)
+        block["substantivized_noun"] = True
+        block["head"] = part.get("head") or ""
+    else:
+        block = dic.senses(source, part)
     (h_start, h_end), _ = dic.split_senses(source, part["span"])
     block["aspect_heads"] = dic.aspect_heads(source, (h_start, h_end))
     block["aspect_references"] = dic.aspect_references(source, part["span"])
@@ -532,8 +739,147 @@ def number_restriction(block: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _read_ulif_paradigm_page(readers: Any, entry_id: int) -> tuple[dict[str, Any] | None, str | None]:
+    """Read the stored ULIF paradigm section and any parser failure for one entry_id."""
+    getter = getattr(readers, "ulif_paradigm_page", None)
+    if getter is not None:
+        page, fail = getter(entry_id)
+        return (page if isinstance(page, dict) else None), (str(fail) if fail is not None else None)
+    conn = getattr(readers, "sources", None)
+    if conn is None:
+        return None, None
+    fail_row = conn.execute("SELECT reason FROM ulif_forms_failures WHERE entry_id=?", (entry_id,)).fetchone()
+    if fail_row is not None:
+        return None, str(fail_row[0])
+    sec_row = conn.execute(
+        "SELECT payload_json FROM ulif_dictua_sections WHERE entry_id=? AND kind='paradigm' ORDER BY source_order, id",
+        (entry_id,),
+    ).fetchone()
+    if sec_row is None or not sec_row[0]:
+        return None, None
+    try:
+        payload = json.loads(sec_row[0])
+    except TypeError, ValueError:
+        return None, "malformed_paradigm_json"
+    return (payload if isinstance(payload, dict) else None), None
+
+
+def _page_has_complete_sg_and_no_pl(page: dict[str, Any] | None, failure: str | None) -> bool:
+    """True iff the stored ULIF paradigm page is readable, complete in all 7 singular cases, and has no plural."""
+    if failure or not isinstance(page, dict):
+        return False
+    raw_html = page.get("raw_html")
+    if raw_html is not None:
+        if not isinstance(raw_html, str):
+            return False
+        low = raw_html.casefold()
+        if "<table" not in low or "</table>" not in low:
+            return False
+    rows = page.get("rows")
+    if not isinstance(rows, list) or len(rows) < 8:
+        return False
+    header = [str(cell).replace("\xa0", " ").strip().casefold() for cell in rows[0]]
+    if "відмінок" not in header or "однина" not in header:
+        return False
+    sg_idx = header.index("однина")
+    pl_idx = header.index("множина") if "множина" in header else None
+    seen_cases: set[str] = set()
+    for row in rows[1:]:
+        if not isinstance(row, list) or len(row) <= sg_idx:
+            return False
+        if pl_idx is None and len(row) > sg_idx + 1:
+            return False
+        case_label = str(row[0]).replace("\xa0", " ").strip().casefold()
+        sg_val = str(row[sg_idx]).replace("\xa0", " ").strip()
+        if case_label in ULIF_SEVEN_CASES:
+            if not sg_val or sg_val in ("-", "—", "–"):
+                return False
+            seen_cases.add(case_label)
+        if pl_idx is not None and len(row) > pl_idx:
+            pl_val = str(row[pl_idx]).replace("\xa0", " ").strip()
+            if pl_val:
+                return False
+    return seen_cases == ULIF_SEVEN_CASES
+
+
+def ulif_page_has_no_plural(readers: Any, binding: dict[str, Any], lemma: str) -> bool:
+    """True only when every bound ULIF entry's stored page is complete in all 7 singular cases and has no plural."""
+    if readers is None or binding.get("state") != "bound":
+        return False
+    if binding.get("label", "").startswith("множинний іменник"):
+        return False
+    entry_ids = list(
+        binding.get("ulif_entry_ids") or ([binding["ulif_entry_id"]] if binding.get("ulif_entry_id") else [])
+    )
+    if not entry_ids:
+        return False
+    for entry_id in entry_ids:
+        page, failure = _read_ulif_paradigm_page(readers, entry_id)
+        if not _page_has_complete_sg_and_no_pl(page, failure):
+            return False
+        forms_fn = getattr(readers, "ulif_forms", None)
+        if forms_fn is not None and any("p" in f["tags"] for f in forms_fn(entry_id)):
+            return False
+    # If the binding was not explicitly decided by a homonym sense decision, verify no same-grammar-class
+    # sibling ULIF homonym for this lemma prints a plural (or fails to parse).
+    if not binding.get("decided_by"):
+        entries_fn = getattr(readers, "ulif_entries", None)
+        if entries_fn is not None:
+            bound_facts = label_facts(binding.get("label") or "")
+            for other in entries_fn(lemma):
+                if other["id"] in entry_ids or other.get("status") != "ok":
+                    continue
+                if other["headword"][:1].isupper():
+                    continue
+                if not other["label"].startswith(ULIF_POS["noun"]):
+                    continue
+                if label_facts(other["label"]) != bound_facts:
+                    continue
+                other_page, other_fail = _read_ulif_paradigm_page(readers, other["id"])
+                if not _page_has_complete_sg_and_no_pl(other_page, other_fail):
+                    return False
+                forms_fn = getattr(readers, "ulif_forms", None)
+                if forms_fn is not None and any("p" in f["tags"] for f in forms_fn(other["id"])):
+                    return False
+    return True
+
+
+def _vesum_plural_record(forms: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Preserve clean VESUM plural forms with their source when ULIF omits plural."""
+    out: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    for form in forms:
+        if not is_clean(form["tags"]):
+            continue
+        parts = tag_parts(form["tags"])
+        if "p" not in parts:
+            continue
+        case = next((tag for tag in parts if tag.startswith("v_")), None)
+        if case is None:
+            continue
+        key = (case, form["form"])
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(
+            {
+                "case": case,
+                "plain": form["form"],
+                "vesum_form_id": form["id"],
+                "tags": form["tags"],
+                "source": "vesum",
+            }
+        )
+    return out
+
+
 def noun_number(
-    table: dict[str, Any], forms: list[dict[str, Any]], binding: dict[str, Any], block: dict[str, Any]
+    table: dict[str, Any],
+    forms: list[dict[str, Any]],
+    binding: dict[str, Any],
+    block: dict[str, Any],
+    readers: Any = None,
+    lemma: str | None = None,
 ) -> tuple[str, list[dict[str, Any]]]:
     keys = [c["key"] for c in table["columns"]]
     clean = [f for f in forms if is_clean(f["tags"])]
@@ -553,30 +899,48 @@ def noun_number(
             for row in table["cells"]["p"]
         ]
         return "pluralia_tantum", restrictions
+    ulif_no_plural = bool(
+        readers is not None and lemma is not None and ulif_page_has_no_plural(readers, binding, lemma)
+    )
     if "p" in keys:
+        if ulif_no_plural and "s" in keys:
+            table["columns"] = [c for c in table["columns"] if c["key"] != "p"]
+            table["cells"].pop("p", None)
+            table["plural_note"] = ULIF_NO_PLURAL_NOTE
+            table["unshown_plural"] = _vesum_plural_record(forms)
+            return "ulif_no_plural", restrictions
         return "both", restrictions
     rule = number_restriction(block)
     restrictions = rule["restrictions"]
+    if rule["card_wide"]:
+        table["columns"].append({"key": "p", "label": "множина"})
+        table["cells"]["p"] = [
+            make_cell(
+                f"noun_plural:{row['slot'].split(':')[1]}",
+                row["label"],
+                "conditional_required",
+                [],
+                absent="singularia_tantum",
+            )
+            for row in table["cells"]["s"]
+        ]
+        return "singularia_tantum", restrictions
+    if ulif_no_plural and "s" in keys:
+        table["plural_note"] = ULIF_NO_PLURAL_NOTE
+        table["unshown_plural"] = []
+        return "ulif_no_plural", restrictions
     table["columns"].append({"key": "p", "label": "множина"})
-    rows = []
-    for row in table["cells"]["s"]:
-        case = row["slot"].split(":")[1]
-        if rule["card_wide"]:
-            rows.append(
-                make_cell(f"noun_plural:{case}", row["label"], "conditional_required", [], absent="singularia_tantum")
-            )
-        else:
-            rows.append(
-                make_cell(
-                    f"noun_plural:{case}",
-                    row["label"],
-                    "conditional_required",
-                    [],
-                    unresolved="plural_unattested_unverified",
-                )
-            )
-    table["cells"]["p"] = rows
-    return ("singularia_tantum" if rule["card_wide"] else "plural_unverified"), restrictions
+    table["cells"]["p"] = [
+        make_cell(
+            f"noun_plural:{row['slot'].split(':')[1]}",
+            row["label"],
+            "conditional_required",
+            [],
+            unresolved="plural_unattested_unverified",
+        )
+        for row in table["cells"]["s"]
+    ]
+    return "plural_unverified", restrictions
 
 
 # ---------------------------------------------------------------------- examples and reviews
@@ -804,7 +1168,43 @@ def compile_card(
             # «-зка» against зв'язку): forms are never borrowed across the conflict.
             holds.append("held:meaning_form_link_unresolved")
     else:
-        block = dictionary_block(readers, lemma, teaching, head_readings)
+        cite_parts = tag_parts(cite["tags"])
+        block = dictionary_block(
+            readers,
+            lemma,
+            teaching,
+            head_readings,
+            aspect=aspect if grammar.get("aspect") != "biaspectual" else None,
+            allow_pron=("pron" in cite_parts),
+            is_plural_only=("ns" in cite_parts),
+        )
+        if (
+            teaching == "noun"
+            and binding["state"] == "unresolved:pos_label_conflict"
+            and block.get("substantivized_noun")
+        ):
+            head_str = block.get("head") or ""
+            wanted_readings = dic.split_stress_readings(head_str) if ACUTE in head_str else []
+            adj_entries = [
+                e
+                for e in readers.ulif_entries(lemma)
+                if e["status"] == "ok"
+                and not e["headword"][:1].isupper()
+                and e["label"].startswith("прикметник")
+                and _head_matches(e["headword"].lower(), wanted_readings)
+            ]
+            if len(adj_entries) == 1:
+                adj_entry = adj_entries[0]
+                binding = {
+                    "decided_by": f"substantivized_adj_dict:{block['source']}:{block['id']}",
+                    "state": "bound",
+                    "ulif_entry_id": adj_entry["id"],
+                    "headword": adj_entry["headword"],
+                    "label": adj_entry["label"],
+                    "sha256": adj_entry["sha256"],
+                }
+                stress = StressContext(readers, lemma, binding)
+                headword_stress = stress.helper(lemma, cite["tags"])
     if block["state"] not in ("bound", "held_identity"):
         holds.append("held:" + block["state"].removeprefix("unresolved:"))
     elif any(not sense["definition"] for sense in block["senses"]):
@@ -883,8 +1283,14 @@ def compile_card(
         withheld = table.pop("withheld")
         number = None
         if teaching == "noun":
-            number, restrictions = noun_number(table, forms, binding, block)
+            number, restrictions = noun_number(table, forms, binding, block, readers, lemma)
+        plural_note = table.pop("plural_note", None)
+        unshown_plural = table.pop("unshown_plural", [])
         paradigm = {"profile": "nominal", "table": table, "number": number}
+        if plural_note:
+            paradigm["plural_note"] = plural_note
+        if unshown_plural:
+            paradigm["unshown_plural"] = unshown_plural
     withheld_reason = next((h for h in holds if h in HOMONYM_FORM_HOLDS), None) if homonym else None
     if withheld_reason:
         # The dictionary homonym and the shared VESUM entry disagree, or ULIF has no entry for this
@@ -920,8 +1326,8 @@ def compile_card(
             # Homonyms with different stress (дя́кувати / дякува́ти) that СУМ-20 does not separate.
             holds.append("held:ulif_homonyms_unseparated")
     bound = all(b["state"] == "bound" for b in binding.get("by_aspect", [binding]))
-    # Only a decided single-lexeme binding lists forms to compare with (стіл: ULIF 179748).
-    listing = stress if teaching != "verb" and binding.get("decided_by") else None
+    # A bound non-verb ULIF entry lists forms to compare with (стіл, день, цвях, сонце).
+    listing = stress if teaching != "verb" and bound else None
     omitted_variants = omit_unverified_variants(paradigm, bound, listing, block.get("header"))
     cells = _all_cells(paradigm)
     blocking = sorted({code for cell in cells for code in blockers(cell)})
@@ -996,6 +1402,7 @@ def compile_card(
         "dictionary_header": block.get("header"),
         "aspect_partners": partners,
         "paradigm": paradigm,
+        "plural_note": paradigm.get("plural_note"),
         "restrictions": restrictions,
         "withheld": withheld,
         "omitted_variants": omitted_variants,

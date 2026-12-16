@@ -705,10 +705,7 @@ def partitions(source: dict[str, Any], spelling: str) -> list[dict[str, Any]]:
         lead = re.match(r"\s*(" + MIRROR_HEAD_CAPS + r")", hdr_text)
         if lead and _head_key(lead.group(1)) == spelling:
             raw_head = lead.group(1)
-            if raw_head.count(ACUTE) == 1:
-                head = raw_head.replace("’", "'").lower()
-            elif ACUTE not in raw_head:
-                head = plain(raw_head.lower())
+            head = raw_head.replace("’", "'").lower() if ACUTE in raw_head else plain(raw_head.lower())
         pos = _grammar_pos(hdr_text)
         aspect: str | None = None
         if not re.search(r"(?<![\w-])(?:недок\.\s+і\s+док\.|док\.\s+і\s+недок\.)", hdr_text.casefold()):
@@ -1312,3 +1309,36 @@ def redirect_homonym(source: dict[str, Any]) -> str | None:
     if not match:
         return None
     return match.group(2) or match.group(3) or match.group(4)
+
+
+PLURAL_HEADWORD_LABEL = re.compile(r"(?:^|[ ,;])мн\.(?=[,;\s]|$)")
+PART_REDIRECT_TARGET = re.compile(r"(?:див\.|те\s+саме,\s*що)\s+(" + HEAD_WORD + r")", re.IGNORECASE)
+
+
+def is_plural_headword_header(header_text: str) -> bool:
+    """True when the article header (outside parentheses) declares a plural headword («мн.»)."""
+    return bool(PLURAL_HEADWORD_LABEL.search(plain(_strip_parens(header_text)).casefold()))
+
+
+def part_redirect_readings(source: dict[str, Any], part: dict[str, Any]) -> list[str]:
+    """Stressed target readings printed by a redirect partition («ЛИШ¹ див. лише́1.» → ['лише́'])."""
+    start, end = part["span"]
+    match = PART_REDIRECT_TARGET.search(source["article_text"][start:end])
+    if not match:
+        return []
+    norm = _normalize_stressed_token(match.group(1), source["table"])
+    return split_stress_readings(norm) if norm else []
+
+
+def substantivized_noun_senses(source: dict[str, Any], part: dict[str, Any]) -> list[dict[str, Any]]:
+    """Senses/subsenses inside an adjective partition explicitly marked «у знач. ім.» with a definition."""
+    if "adj" not in partition_pos(source, part):
+        return []
+    extracted = senses(source, part)["senses"]
+    out: list[dict[str, Any]] = []
+    for item in extracted:
+        qual = plain(item.get("qualifier") or "").casefold()
+        match = IN_MEANING_POS.search(qual)
+        if match and match.group(1) == "ім" and item.get("definition"):
+            out.append(item)
+    return out
