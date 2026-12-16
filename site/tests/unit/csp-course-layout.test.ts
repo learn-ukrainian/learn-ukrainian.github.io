@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, test } from 'vitest';
 
 const EXPECTED_MEDIA_SRC =
-  "media-src 'self' https://www.buzzsprout.com https://audio.buzzsprout.com https://storage.buzzsprout.com";
+  "media-src 'self' https://www.buzzsprout.com https://audio.buzzsprout.com https://storage.buzzsprout.com https://e786f826.delivery.rocketcdn.me";
 
 function extractCspDirective(cspContent: string, directive: string): string {
   const part = cspContent
@@ -56,11 +56,11 @@ describe('CourseLayout CSP & Clickjacking Hardening', () => {
     // Connect sources (GoatCounter, Google APIs for Drive AppData sync)
     expect(cspContent).toContain("connect-src 'self' https://learn-ukrainian.goatcounter.com https://accounts.google.com https://www.googleapis.com");
 
-    // Media sources: self plus named Buzzsprout podcast playback and redirect hosts only (AC-02)
+    // Media sources: self plus the named recording and redirect hosts (AC-02)
     expect(extractCspDirective(cspContent, 'media-src')).toBe(EXPECTED_MEDIA_SRC);
   });
 
-  test('defect class: csp_media_src_wildcard_or_frame_drift allows only named Buzzsprout hosts in both layouts (AC-02)', () => {
+  test('defect class: csp_media_src_wildcard_or_frame_drift admits the pinned recording hosts in both layouts (AC-02)', () => {
     for (const [label, source] of [
       ['CourseLayout.astro', layoutSource],
       ['TrailPostA1Frame.astro', trailPostFrameSource],
@@ -75,6 +75,7 @@ describe('CourseLayout CSP & Clickjacking Hardening', () => {
         'https://www.buzzsprout.com',
         'https://audio.buzzsprout.com',
         'https://storage.buzzsprout.com',
+        'https://e786f826.delivery.rocketcdn.me',
       ]);
       for (const token of tokens) {
         expect(token, `${label}: wildcard media-src forbidden`).not.toContain('*');

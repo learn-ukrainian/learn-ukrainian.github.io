@@ -2,6 +2,7 @@ import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Quiz, { QuizQuestion } from '@site/src/components/Quiz';
+import { getPageClipPlayer, resetPageClipPlayerForTest } from '@site/src/lib/audio/clip-playback';
 
 // Quiz shuffles its options on mount via useMemo, so tests find
 // option buttons by text content rather than by index. Everything
@@ -287,7 +288,7 @@ describe('Quiz wrapper', () => {
     expect(screen.getAllByText('Тест').length).toBeGreaterThan(0);
   });
 
-  test('keeps credits with their players and scores the selected option', async () => {
+  test('keeps legacy local audio credits with their players and scores the selected option', async () => {
     const user = userEvent.setup();
     const { container } = render(<Quiz questions={[
       {
@@ -295,6 +296,7 @@ describe('Quiz wrapper', () => {
         host: {
           kind: 'video',
           url: '/audio/host.mp3',
+          label: 'Host recording',
           credit: { text: 'Audio: Host Author, Host Publisher', url: 'https://example.test/host' },
         },
         option_media: [
@@ -313,16 +315,50 @@ describe('Quiz wrapper', () => {
     const bBtn = within(firstQuestion).getByRole('button', { name: 'b' });
     const hostLink = within(firstQuestion).getByRole('link', { name: 'Audio: Host Author, Host Publisher' });
     expect(hostLink).toHaveAttribute('href', 'https://example.test/host');
-    expect(hostLink.parentElement?.previousElementSibling).toHaveAttribute('src', '/audio/host.mp3');
     const optionLink = within(firstQuestion).getByRole('link', { name: 'Audio: Option Author, Option Publisher' });
     expect(optionLink).toHaveAttribute('href', 'https://example.test/option');
-    expect(optionLink.parentElement?.previousElementSibling).toHaveAttribute('src', '/audio/option.mp3');
-    expect(optionLink.parentElement?.parentElement).toBe(bBtn.parentElement);
+    expect(within(firstQuestion).getByRole('button', { name: 'Play clip: Host recording' })).toBeVisible();
+    expect(within(bBtn.parentElement!).getByRole('button', { name: 'Play clip: b' })).toBeVisible();
+    expect(bBtn.parentElement).toContainElement(optionLink);
+    expect(container.querySelector('audio')).toBeNull();
     await user.click(bBtn);
 
     const fb = firstQuestion.querySelector('[data-activity="quiz-feedback"]');
     expect(fb).toBeInTheDocument();
     expect(fb!.getAttribute('data-correct')).toBe('true');
+  });
+
+  test('defect class: a bounded audio host opens a video or starts before play', async () => {
+    const user = userEvent.setup();
+    const url = 'https://e786f826.delivery.rocketcdn.me/fixture.mp3';
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+    const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
+    try {
+      const { container } = render(<QuizQuestion
+        question="Listen and choose."
+        options={['a', 'b']}
+        correctIndex={1}
+        host={{
+          kind: 'audio', url, label: 'Recording', audioStart: 2, audioEnd: 3.5,
+          credit: { text: 'Audio: Anna Ohoiko, Ukrainian Lessons', url: 'https://example.test/episode' },
+        }}
+      />);
+      expect(getPageClipPlayer().getAudioElement()).toBeNull();
+      expect(feedbackBox(container)).toBeNull();
+      expect(play).not.toHaveBeenCalled();
+      expect(screen.getByRole('link', { name: /Anna Ohoiko/ })).toHaveAttribute(
+        'href', 'https://example.test/episode#t=2,3.5',
+      );
+      await user.click(screen.getByRole('button', { name: 'Play clip: Recording' }));
+      expect(getPageClipPlayer().getAudioElement()?.getAttribute('src')).toBe(url + '#t=2');
+      expect(play).toHaveBeenCalledOnce();
+      expect(container.querySelector('iframe')).toBeNull();
+      expect(feedbackBox(container)).toBeNull();
+    } finally {
+      resetPageClipPlayerForTest();
+      play.mockRestore();
+      pause.mockRestore();
+    }
   });
 
   test('passes per-question explanations through to QuizQuestion', async () => {

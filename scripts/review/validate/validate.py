@@ -237,6 +237,10 @@ _ACTIVITY_AUDIO_CREDIT = re.compile(
     r"(?P<label>[^\n]+), line \d+, (?:<Observe>\.practice\[\d+\]\.audio"
     r"|<Quiz>\.questions\[\d+\]\.(?:host|option_media\[\d+\]))\.credit\.text"
 )
+_LESSON_AUDIO_CREDIT = re.compile(
+    r"(?P<label>[^\n]+), line \d+, (?:<ClipPlayer>\.sourceEpisode"
+    r"|<DialogueBox>\.exchanges\[\d+\]\.audioEpisode)"
+)
 # Lesson, Vocabulary and Resources print text the expanded units do not hold verbatim: a gloss
 # reference prints as "word (gloss)", and a Resources row joins its title, its credit and the
 # section labels. Every Markdown line of those tabs is visible. Of the vocabulary components' props,
@@ -344,7 +348,9 @@ def _rendered_tab_text(root: Path, manifest: dict[str, Any]) -> dict[str, list[s
         if _PAGE_HEADER_FIELD.fullmatch(location):
             rendered.setdefault(PAGE_HEADER, []).append(fold_quote(text))
             continue
-        if match := _ACTIVITY_AUDIO_CREDIT.fullmatch(location):
+        if match := _LESSON_AUDIO_CREDIT.fullmatch(location):
+            tabs_allowed = {"urok"}
+        elif match := _ACTIVITY_AUDIO_CREDIT.fullmatch(location):
             tabs_allowed = {"urok", "vpravy"}
         elif match := _VOCABULARY_FIELD.fullmatch(location) or _TAB_MARKDOWN_LINE.fullmatch(location):
             tabs_allowed = {"urok", "slovnyk", "resursy"}

@@ -1811,6 +1811,50 @@ def test_ulif_good_word_cannot_launder_an_unverified_quote():
     assert facts == {"call_status": "ok", "hits": 0, "status": "unavailable", "unavailable": True}
 
 
+@pytest.mark.parametrize(
+    ("quote", "accepted"),
+    [
+        ("Audio: Teaching credit", True),
+        ("Audio: Dialogue credit", True),
+        ("https://example.test/recording", False),
+        ("Hidden playback label", False),
+    ],
+)
+def test_lesson_review_accepts_visible_player_credits_as_quote_evidence(tmp_path, quote, accepted):
+    """Defect class: rejecting visible audio credits or accepting adjacent media metadata as quotes."""
+    paths = _layout(tmp_path)
+    mdx = tmp_path / "lesson.mdx"
+    mdx.write_text(
+        '---\ntitle: "Audio credit fixture"\n---\n\n'
+        '<TabItem label="Урок — Lesson">\n'
+        '<ClipPlayer audioUrl={"/audio/teach.wav"} sourceEpisode={"Audio: Teaching credit"} '
+        'sourceUrl={"https://example.test/recording"} label={"Hidden playback label"} />\n'
+        "<DialogueBox exchanges={JSON.parse('[{\"speaker\":\"Speaker\",\"text\":\"Hello\","
+        "\"audioUrl\":\"/audio/dialogue.wav\",\"audioEpisode\":\"Audio: Dialogue credit\","
+        "\"audioSourceUrl\":\"https://example.test/dialogue\"}]')} />\n"
+        "</TabItem>\n",
+        encoding="utf-8",
+    )
+    _dump(paths["manifest"], {"kind": "lesson", "recap": False,
+                             "inputs": {"lesson": {"path": mdx.name, "sha256": _sha(mdx)}}})
+    digest = _sha(paths["manifest"])
+    receipt = _record(paths["ledger"], manifest=digest, result="Recording credit is attested")
+    _dump(
+        paths["review"],
+        _review(
+            kind="lesson",
+            manifest_hash=digest,
+            checks=_lesson_checks(["F-01"]),
+            findings=[_finding(locations=[{"tab": "urok", "quote": quote}], evidence={"receipt": receipt})],
+        ),
+    )
+    result = _validate(paths)
+    if accepted:
+        assert result.ok, result.rejections
+    else:
+        assert _codes(result) == {codes.QUOTE_NOT_IN_UNIT}
+
+
 @pytest.mark.parametrize(("narration_block", "accepted"), [(3, True), (4, False)])
 def test_a_quote_across_inline_spans_of_one_block_is_accepted_but_not_across_blocks(
     tmp_path: Path, narration_block: int, accepted: bool

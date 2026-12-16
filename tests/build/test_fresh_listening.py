@@ -326,6 +326,35 @@ def test_listening_renderer_keeps_host_beside_options_and_is_shippable(tmp_path:
     assert "[№ 1](https://www.youtube.com/watch?v=g4Bh-lqzd48)" in mdx
 
 
+def test_hosted_audio_bounds_reach_the_teaching_block_and_listening_quiz(tmp_path, monkeypatch):
+    """Defect class: losing pack bounds or credit when a hosted quiz resolves its media."""
+    draft, plan, pack, words = _listening_fixture()
+    clip = pack["videos"][0]
+    clip["url"] = "https://e786f826.delivery.rocketcdn.me/fixture.mp3"
+    clip["checked"] = {
+        "http_status": 200, "final_url": clip["url"], "content_type": "audio/mpeg", "date": "2026-12-15",
+    }
+    clip["models"]["segment"] = "0.12–0.27"
+    clip["audio_source"] = {"author": "Anna Ohoiko", "url": "https://www.ukrainianlessons.com/ph-essential/"}
+    clip["title"] = "A title that gives away the answer"
+    report, _, _ = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)
+    assert report["passed"] is True, report
+    mdx = (tmp_path / "site" / "1.mdx").read_text()
+    teach = next(line for line in mdx.splitlines() if line.startswith("<ClipPlayer "))
+    quiz = next(line for line in mdx.splitlines() if line.startswith("<Quiz "))
+    quiz_host = assemble.component_props_from_jsx(quiz)["questions"][0]["host"]
+    assert quiz_host == {
+        "kind": "audio", "ref": "V-1", "url": clip["url"], "label": clip["channel"],
+        "audioStart": 0.12, "audioEnd": 0.27,
+        "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons Podcast", "url": clip["audio_source"]["url"]},
+    }
+    assert f'audioUrl={{"{clip["url"]}"}} audioStart={{0.12}} audioEnd={{0.27}}' in teach
+    teach_props = assemble.component_props_from_jsx(teach)
+    assert teach_props["sourceEpisode"] == quiz_host["credit"]["text"]
+    assert teach_props["sourceUrl"] == quiz_host["credit"]["url"]
+    assert clip["title"] not in mdx
+
+
 def test_scored_clip_title_hidden_on_resources():
     """A learner cannot read a scored answer in a Resources link, whichever route binds its clip.
 
@@ -655,7 +684,7 @@ def test_dialogue_audio_obeys_listening_leak_checks():
     quiz_listening = (
         '<Quiz client:only="react" questions={JSON.parse(`[{"question":"Listen.","options":'
         '[{"text":"Привіт","correct":true},{"text":"Бувай","correct":false}],'
-        '"host":{"kind":"video","ref":"V-1","url":"/audio/a1/q1.mp3"}}]`)} />'
+        '"host":{"kind":"audio","ref":"V-1","url":"/audio/a1/q1.mp3","audioStart":1,"audioEnd":2}}]`)} />'
     )
     lesson_quiz = {"activities": [{"id": "a1", "type": "quiz"}]}
     leak = printed_listening_target(
