@@ -555,6 +555,43 @@ def _word_compile_inputs(
     return selection, display_word, ctx["homonym"], ctx["h_decisions"]
 
 
+def make_aux_loader(readers: Any) -> Any:
+    """Return a lazy `AuxForms` loader that caches both success and failure as `Refusal`."""
+    aux: Any = None
+    aux_checked = False
+    aux_error: str | None = None
+
+    def get_aux() -> Any:
+        nonlocal aux, aux_checked, aux_error
+        if not aux_checked:
+            aux_checked = True
+            try:
+                aux = AuxForms(readers)
+            except Exception as exc:  # isolated so non-verb words still compile
+                aux_error = f"{type(exc).__name__}:{exc}"
+        if aux is None:
+            raise Refusal(f"aux_unavailable:{aux_error or 'unknown'}")
+        return aux
+
+    return get_aux
+
+
+def _entry_is_verb(readers: Any, entry_id: int, lemma: str) -> bool:
+    """Decide from the compiled VESUM entry whether `compile_card` needs `AuxForms`."""
+    if not hasattr(readers, "entry_forms"):
+        return False
+    forms = readers.entry_forms(entry_id)
+    if not forms:
+        return False
+    from . import compiler
+
+    try:
+        cite = compiler.citation(forms, lemma)
+    except Refusal:
+        return False
+    return compiler.teaching_pos(cite["tags"]) == "verb"
+
+
 def compile_word_card(
     readers: Any,
     row: dict[str, Any],
@@ -566,7 +603,6 @@ def compile_word_card(
     selection_ids: dict[str, str] | None = None,
     get_aux: Any = None,
     compile_fn: Any = None,
-    needs_aux: bool | None = None,
 ) -> dict[str, Any] | None:
     """Compile one word card through the single shared path used by both `build_course` and `decide`."""
     selection, display_word, homonym, h_decisions = _word_compile_inputs(
@@ -584,8 +620,10 @@ def compile_word_card(
         from .compiler import compile_card
 
         compile_fn = compile_card
-    want_aux = (row.get("pos") in (None, "verb")) if needs_aux is None else needs_aux
-    card_aux = get_aux() if (using_default and want_aux and get_aux is not None) else None
+    effective_entry = int(selection["entry"]["entry_id"])
+    lemma = str(selection["text"])
+    want_aux = using_default and get_aux is not None and _entry_is_verb(readers, effective_entry, lemma)
+    card_aux = get_aux() if want_aux else None
     record: dict[str, Any] = compile_fn(
         selection,
         readers,
@@ -647,27 +685,29 @@ def resolve_bound_sense_block(
         and all(hasattr(readers, attr) for attr in _COMPILE_CARD_ATTRS)
         and (teaching != "verb" or all(hasattr(readers, attr) for attr in _VERB_COMPILE_ATTRS))
     ):
-        aux_loader = get_aux if get_aux is not None else (lambda: AuxForms(readers))
-        try:
-            record = compile_word_card(
-                readers,
-                word_row,
-                resolved_binding,
-                a1_homonyms or {},
-                homonym_decisions or {},
-                entry_override=entry,
-                get_aux=aux_loader,
-                needs_aux=(teaching == "verb"),
-            )
-        except Refusal:
-            return None, teaching
+        aux_loader = get_aux if get_aux is not None else make_aux_loader(readers)
+        record = compile_word_card(
+            readers,
+            word_row,
+            resolved_binding,
+            a1_homonyms or {},
+            homonym_decisions or {},
+            entry_override=entry,
+            get_aux=aux_loader,
+        )
         if record is None:
             return None, teaching
         senses = record.get("senses") or []
         if not senses:
             return None, teaching
         link = meaning_form_link(record["identity"])
-        return {"state": "bound", "senses": senses, "meaning_form_link_sha256": link}, teaching
+        vesum_ids = list(record.get("identity", {}).get("vesum_entry_ids") or [])
+        return {
+            "state": "bound",
+            "senses": senses,
+            "meaning_form_link_sha256": link,
+            "vesum_entry_ids": vesum_ids,
+        }, teaching
 
     hold_identity = False
     is_biaspectual = False
@@ -760,6 +800,7 @@ def resolve_bound_sense_block(
                     "dictionary": dict_identity,
                 }
             ),
+            "vesum_entry_ids": [effective_entry],
         }
     return block, teaching
 
@@ -950,21 +991,7 @@ def build_course(
         if row.get("entry") is not None:
             selection_ids.setdefault(row["word"], row["card_id"])
 
-    aux: Any = None
-    aux_checked = False
-    aux_error: str | None = None
-
-    def get_aux() -> Any:
-        nonlocal aux, aux_checked, aux_error
-        if not aux_checked:
-            aux_checked = True
-            try:
-                aux = AuxForms(readers)
-            except Exception as exc:  # isolated so non-verb words still compile
-                aux_error = f"{type(exc).__name__}:{exc}"
-        if aux is None and aux_error:
-            raise Refusal(f"aux_unavailable:{aux_error}")
-        return aux
+    get_aux = make_aux_loader(readers)
 
     compiled_cards: list[dict[str, Any]] = []
     waiting_rows: list[dict[str, Any]] = []
@@ -1056,6 +1083,7 @@ def build_course(
             )
             require(record is not None, "compile_word_card_missing_entry")
             assert record is not None
+            record["meaning_form_link_sha256"] = meaning_form_link(record["identity"])
             record.setdefault("views", {}).setdefault("a1", {"sense_id": None})["lesson"] = lesson
             resolve_cross_references(record, readers)
             own_forms = {

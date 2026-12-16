@@ -500,6 +500,10 @@ def _verify_binding_digests(
     return None
 
 
+def _exc_reason(exc: Exception) -> str:
+    return f"refusal:{exc}" if isinstance(exc, Refusal) else f"error:{type(exc).__name__}:{exc}"
+
+
 def _read_store_sense(
     readers: Any,
     word_row: dict[str, Any],
@@ -510,8 +514,8 @@ def _read_store_sense(
     a1_homonyms: dict[str, dict[str, Any]] | None = None,
     homonym_decisions: dict[str, dict[str, Any]] | None = None,
     get_aux: Any = None,
-) -> tuple[dict[str, Any] | None, str | None, str | None]:
-    """Re-read one sense and its meaning-form link directly through the same compile path as `build`."""
+) -> tuple[dict[str, Any] | None, str | None, str | None, list[int]]:
+    """Re-read one sense, its meaning-form link, and compiled VESUM entry IDs through the `build` path."""
     from . import build as build_mod
 
     block, teaching = build_mod.resolve_bound_sense_block(
@@ -524,12 +528,14 @@ def _read_store_sense(
         get_aux=get_aux,
     )
     if block is None or block.get("state") != "bound":
-        return None, teaching, None
+        return None, teaching, None, []
     link_sha = block.get("meaning_form_link_sha256")
     if not isinstance(link_sha, str) or not link_sha:
-        return None, teaching, None
+        return None, teaching, None, []
+    raw_entries = block.get("vesum_entry_ids")
+    compiled_entries = [int(e) for e in raw_entries] if isinstance(raw_entries, list) else []
     sense = next((s for s in block.get("senses") or [] if s.get("sense_id") == sense_id), None)
-    return sense, teaching, link_sha
+    return sense, teaching, link_sha, compiled_entries
 
 
 def _word_index(
@@ -681,15 +687,7 @@ def decide(
         else:
             bound_by_entry_word.pop(b_key, None)
     minted_ids: dict[tuple[int, str], str] = {}
-    aux_cache: Any = None
-    aux_loaded = False
-
-    def _get_aux() -> Any:
-        nonlocal aux_cache, aux_loaded
-        if not aux_loaded:
-            aux_loaded = True
-            aux_cache = build_mod.AuxForms(readers)
-        return aux_cache
+    get_aux = build_mod.make_aux_loader(readers)
 
     cli_binding_deciders = [
         {"model": cli_picked_model, "family": MODEL_FAMILIES[cli_picked_model], "task": cli_picked_task},
@@ -833,17 +831,21 @@ def decide(
                     {"err": "missing_entry_or_word", "card_id": None, "entry": parsed_entry, "word": word or ""}
                 )
                 continue
-            word_row = _resolve_word_row(
-                parsed_entry,
-                word,
-                by_entry_word,
-                by_entry,
-                by_word,
-                reserved_ids,
-                minted_ids,
-                readers,
-                bound_by_entry_word,
-            )
+            try:
+                word_row = _resolve_word_row(
+                    parsed_entry,
+                    word,
+                    by_entry_word,
+                    by_entry,
+                    by_word,
+                    reserved_ids,
+                    minted_ids,
+                    readers,
+                    bound_by_entry_word,
+                )
+            except Exception as exc:
+                pre_picks.append({"err": _exc_reason(exc), "card_id": None, "entry": parsed_entry, "word": word})
+                continue
             if word_row is None:
                 pre_picks.append({"err": "unknown_word_entry", "card_id": None, "entry": parsed_entry, "word": word})
                 continue
@@ -975,345 +977,443 @@ def decide(
         raw_rev_binding = review.get("binding")
         has_rev_binding = raw_rev_binding is not None
         resolved_binding: dict[str, Any] | None = None
-        if has_pick_binding or has_rev_binding:
-            pick_b: dict[str, Any] | None = None
-            rev_b: dict[str, Any] | None = None
-            if has_pick_binding:
-                pick_b, pb_err = _normalize_binding_input(raw_pick_binding)
-                if pb_err or pick_b is None:
+        pending_binding_record: dict[str, Any] | None = None
+        try:
+            if has_pick_binding or has_rev_binding:
+                pick_b: dict[str, Any] | None = None
+                rev_b: dict[str, Any] | None = None
+                if has_pick_binding:
+                    pick_b, pb_err = _normalize_binding_input(raw_pick_binding)
+                    if pb_err or pick_b is None:
+                        skipped.append(
+                            {
+                                "card_id": card_id,
+                                "entry": entry,
+                                "word": word,
+                                "reason": pb_err or "binding_malformed",
+                            }
+                        )
+                        continue
+                if has_rev_binding:
+                    rev_b, rb_err = _normalize_binding_input(raw_rev_binding)
+                    if rb_err or rev_b is None:
+                        skipped.append(
+                            {
+                                "card_id": card_id,
+                                "entry": entry,
+                                "word": word,
+                                "reason": rb_err or "binding_malformed",
+                            }
+                        )
+                        continue
+                if not (has_pick_binding and has_rev_binding) or pick_b is None or rev_b is None:
+                    reason = "binding_review_missing" if has_pick_binding else "binding_mismatch"
+                    skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": reason})
+                    continue
+                if parsed_entry is not None and pick_b["entry"] is not None and parsed_entry != pick_b["entry"]:
                     skipped.append(
-                        {"card_id": card_id, "entry": entry, "word": word, "reason": pb_err or "binding_malformed"}
+                        {"card_id": card_id, "entry": entry, "word": word, "reason": "binding_entry_mismatch"}
                     )
                     continue
-            if has_rev_binding:
-                rev_b, rb_err = _normalize_binding_input(raw_rev_binding)
-                if rb_err or rev_b is None:
+                if rev_entry is not None and rev_b["entry"] is not None and rev_entry != rev_b["entry"]:
                     skipped.append(
-                        {"card_id": card_id, "entry": entry, "word": word, "reason": rb_err or "binding_malformed"}
+                        {"card_id": card_id, "entry": entry, "word": word, "reason": "binding_entry_mismatch"}
                     )
                     continue
-            if not (has_pick_binding and has_rev_binding) or pick_b is None or rev_b is None:
-                reason = "binding_review_missing" if has_pick_binding else "binding_mismatch"
-                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": reason})
-                continue
-            if parsed_entry is not None and pick_b["entry"] is not None and parsed_entry != pick_b["entry"]:
-                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "binding_entry_mismatch"})
-                continue
-            if rev_entry is not None and rev_b["entry"] is not None and rev_entry != rev_b["entry"]:
-                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "binding_entry_mismatch"})
-                continue
-            if not _bindings_agree(pick_b, rev_b):
-                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "binding_mismatch"})
-                continue
-            candidate_ulif = [{k: v for k, v in u.items() if k != "sha256"} for u in pick_b["ulif"]]
-            candidate_binding: dict[str, Any] = {
-                "entry": pick_b["entry"],
-                "ulif": candidate_ulif,
-                "partition": pick_b["partition"],
-                "decided_by": cli_binding_deciders,
-            }
-            raw_dict_spec = pick_b["dictionary"] or rev_b["dictionary"]
-            if raw_dict_spec is not None:
-                candidate_binding["dictionary"] = {k: v for k, v in raw_dict_spec.items() if k != "sha256"}
-            hom_key = pick_b.get("homonym_key") or rev_b.get("homonym_key")
-            if hom_key:
-                candidate_binding["homonym_key"] = hom_key
-            resolved_binding, bind_err = build_mod._resolve_verified_binding(
-                candidate_binding, card_id, word_key, word_row["word"], word_row.get("entry"), readers
-            )
-            if bind_err is not None or resolved_binding is None:
-                skipped.append(
-                    {"card_id": card_id, "entry": entry, "word": word, "reason": bind_err or "binding_invalid"}
-                )
-                continue
-            digest_err = _verify_binding_digests(pick_b, rev_b, resolved_binding, readers)
-            if digest_err is not None:
-                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": digest_err})
-                continue
-            binding_record: dict[str, Any] = {
-                "entry": resolved_binding["bound_entry"],
-                "ulif": resolved_binding["verified_ulif"],
-                "partition": resolved_binding["partition"],
-                "decided_by": cli_binding_deciders,
-            }
-            if resolved_binding["homonym"] is not None:
-                binding_record["dictionary"] = resolved_binding["homonym"]["dictionary"]
-            if resolved_binding.get("vesum_entry_sha256"):
-                binding_record["vesum_entry_sha256"] = resolved_binding["vesum_entry_sha256"]
-            supplied_build_sha = pick_b.get("vesum_build_sha256") or rev_b.get("vesum_build_sha256")
-            if supplied_build_sha:
-                binding_record["vesum_build_sha256"] = supplied_build_sha
-            if hom_key:
-                binding_record["homonym_key"] = hom_key
-            bindings[card_id] = binding_record
-            if resolved_binding["effective_entry"] is not None:
-                entry = int(resolved_binding["effective_entry"])
-        else:
-            if rev_entry is not None and entry is not None and rev_entry != entry:
-                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "review_entry_mismatch"})
-                continue
-            existing_b = existing_bindings.get(card_id)
-            if existing_b is not None:
+                if not _bindings_agree(pick_b, rev_b):
+                    skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "binding_mismatch"})
+                    continue
+                candidate_ulif = [{k: v for k, v in u.items() if k != "sha256"} for u in pick_b["ulif"]]
+                candidate_binding: dict[str, Any] = {
+                    "entry": pick_b["entry"],
+                    "ulif": candidate_ulif,
+                    "partition": pick_b["partition"],
+                    "decided_by": cli_binding_deciders,
+                }
+                raw_dict_spec = pick_b["dictionary"] or rev_b["dictionary"]
+                if raw_dict_spec is not None:
+                    candidate_binding["dictionary"] = {k: v for k, v in raw_dict_spec.items() if k != "sha256"}
+                hom_key = pick_b.get("homonym_key") or rev_b.get("homonym_key")
+                if hom_key:
+                    candidate_binding["homonym_key"] = hom_key
                 resolved_binding, bind_err = build_mod._resolve_verified_binding(
-                    existing_b, card_id, word_key, word_row["word"], word_row.get("entry"), readers
+                    candidate_binding, card_id, word_key, word_row["word"], word_row.get("entry"), readers
                 )
                 if bind_err is not None or resolved_binding is None:
                     skipped.append(
                         {"card_id": card_id, "entry": entry, "word": word, "reason": bind_err or "binding_invalid"}
                     )
                     continue
-                if entry is None and resolved_binding["effective_entry"] is not None:
-                    entry = int(resolved_binding["effective_entry"])
-
-        sense_id_opt, pick_sense_ok = _opt_str(pick.get("sense_id"))
-        def_sha_opt, pick_def_ok = _opt_str(pick.get("definition_sha256"))
-        raw_pick_examples = pick.get("examples")
-        pick_ex_ok = raw_pick_examples is None or isinstance(raw_pick_examples, list)
-        rev_sense_opt, rev_sense_ok = _opt_str(review.get("sense_id"))
-        rev_def_opt, rev_def_ok = _opt_str(review.get("definition_sha256"))
-        raw_rev_examples = review.get("examples")
-        rev_ex_ok = raw_rev_examples is None or isinstance(raw_rev_examples, list)
-
-        if not pick_sense_ok or not rev_sense_ok:
-            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "sense_id_malformed"})
-            continue
-        if not pick_def_ok or not rev_def_ok:
-            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "definition_sha256_malformed"})
-            continue
-        if not pick_ex_ok or not rev_ex_ok:
-            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "examples_malformed"})
-            continue
-
-        sense_id = sense_id_opt or ""
-        def_sha = def_sha_opt or ""
-        pick_examples: list[Any] = raw_pick_examples or []
-        rev_examples: list[Any] = raw_rev_examples or []
-
-        if (
-            has_pick_binding
-            and not sense_id
-            and not def_sha
-            and not pick_examples
-            and pick.get("cross_reference") is None
-            and review.get("cross_reference") is None
-        ):
-            continue
-
-        sense_verdict = review.get("sense")
-        if sense_verdict != "approve":
-            label = (
-                sense_verdict
-                if isinstance(sense_verdict, str) and sense_verdict
-                else ("missing" if sense_verdict is None else "invalid")
-            )
-            skipped.append(
-                {
-                    "card_id": card_id,
-                    "entry": entry,
-                    "word": word,
-                    "reason": f"sense_not_approved:{label}",
-                }
-            )
-            continue
-        if not _is_independent(picked_by, approved_by):
-            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "review_not_independent"})
-            continue
-
-        if not sense_id or not SHA256_RE.fullmatch(def_sha):
-            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "missing_sense_or_digest"})
-            continue
-        if entry is None:
-            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "missing_entry_or_word"})
-            continue
-
-        if rev_sense_opt and rev_sense_opt != sense_id:
-            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "review_sense_mismatch"})
-            continue
-        if rev_def_opt and rev_def_opt != def_sha:
-            skipped.append(
-                {"card_id": card_id, "entry": entry, "word": word, "reason": "review_definition_digest_mismatch"}
-            )
-            continue
-
-        store_sense, store_pos, link_sha = _read_store_sense(
-            readers,
-            word_row,
-            entry,
-            sense_id,
-            resolved_binding=resolved_binding,
-            a1_homonyms=a1_homonyms,
-            homonym_decisions=homonym_decisions,
-            get_aux=_get_aux,
-        )
-        if store_sense is None or not store_sense.get("definition") or not link_sha:
-            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "store_sense_missing"})
-            continue
-        if text_sha256(store_sense["definition"]) != def_sha:
-            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "definition_digest_mismatch"})
-            continue
-
-        cross_reference: dict[str, Any] | None = None
-        parsed_ref = build_mod.parse_cross_reference(store_sense["definition"], store_pos)
-        if parsed_ref is not None and parsed_ref[0] != normalize_key(word_row["word"]):
-            target, preferred_pos, sense_num = parsed_ref
-            resolved = build_mod._lookup_reference_sense(readers, target, preferred_pos, sense_num)
-            if resolved is None:
-                skipped.append(
-                    {"card_id": card_id, "entry": entry, "word": word, "reason": "cross_reference_target_missing"}
-                )
-                continue
-            cross_reference = {
-                "target": resolved["target"],
-                "source": resolved["source"],
-                "id": int(resolved["id"]),
-                "sense_number": int(resolved["sense_number"]),
-                "locator": str(resolved.get("definition_locator") or ""),
-                "definition_sha256": text_sha256(resolved["definition"]),
-            }
-            ref_mismatch_reason: str | None = None
-            target_reviewed = False
-            for side_name, declared_ref, satisfies_review in (
-                ("pick", pick.get("cross_reference"), True),
-                ("review", review.get("cross_reference"), False),
-            ):
-                if declared_ref is None:
+                digest_err = _verify_binding_digests(pick_b, rev_b, resolved_binding, readers)
+                if digest_err is not None:
+                    skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": digest_err})
                     continue
-                if not isinstance(declared_ref, dict):
-                    ref_mismatch_reason = f"{side_name}_cross_reference_mismatch"
-                    break
-                decl_sha, sha_ok = _opt_str(declared_ref.get("definition_sha256"))
-                decl_loc, loc_ok = _opt_str(declared_ref.get("locator"))
-                decl_target, target_ok = _opt_str(declared_ref.get("target"))
-                if not (sha_ok and loc_ok and target_ok):
-                    ref_mismatch_reason = f"{side_name}_cross_reference_mismatch"
-                    break
-                if (
-                    (decl_sha and decl_sha != cross_reference["definition_sha256"])
-                    or (decl_loc and decl_loc != cross_reference["locator"])
-                    or (decl_target and normalize_key(decl_target) != normalize_key(cross_reference["target"]))
-                ):
-                    ref_mismatch_reason = f"{side_name}_cross_reference_mismatch"
-                    break
-                if (
-                    satisfies_review
-                    and decl_sha == cross_reference["definition_sha256"]
-                    and bool(decl_loc)
-                    and decl_loc == cross_reference["locator"]
-                ):
-                    target_reviewed = True
-            if ref_mismatch_reason is not None:
-                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": ref_mismatch_reason})
-                continue
-            if not target_reviewed:
-                skipped.append(
-                    {"card_id": card_id, "entry": entry, "word": word, "reason": "cross_reference_target_not_reviewed"}
-                )
-                continue
-        else:
-            if pick.get("cross_reference") is not None:
-                skipped.append(
-                    {"card_id": card_id, "entry": entry, "word": word, "reason": "pick_cross_reference_mismatch"}
-                )
-                continue
-            if review.get("cross_reference") is not None:
-                skipped.append(
-                    {"card_id": card_id, "entry": entry, "word": word, "reason": "review_cross_reference_mismatch"}
-                )
-                continue
-
-        review_ex_by_at: dict[str, dict[str, Any]] = {}
-        duplicate_rev_ex_at: set[str] = set()
-        for rex in rev_examples:
-            if not isinstance(rex, dict):
-                continue
-            rat = rex.get("at")
-            if not isinstance(rat, str) or not rat.strip():
-                continue
-            rat_key = rat.strip()
-            if rat_key in duplicate_rev_ex_at:
-                continue
-            if rat_key in review_ex_by_at:
-                del review_ex_by_at[rat_key]
-                duplicate_rev_ex_at.add(rat_key)
+                if resolved_binding["effective_entry"] is not None:
+                    bound_eff = int(resolved_binding["effective_entry"])
+                    if (parsed_entry is not None and parsed_entry != bound_eff) or (
+                        rev_entry is not None and rev_entry != bound_eff
+                    ):
+                        skipped.append(
+                            {"card_id": card_id, "entry": entry, "word": word, "reason": "binding_entry_mismatch"}
+                        )
+                        continue
+                    entry = bound_eff
+                binding_record: dict[str, Any] = {
+                    "entry": resolved_binding["bound_entry"],
+                    "ulif": resolved_binding["verified_ulif"],
+                    "partition": resolved_binding["partition"],
+                    "decided_by": cli_binding_deciders,
+                }
+                if resolved_binding["homonym"] is not None:
+                    binding_record["dictionary"] = resolved_binding["homonym"]["dictionary"]
+                if resolved_binding.get("vesum_entry_sha256"):
+                    binding_record["vesum_entry_sha256"] = resolved_binding["vesum_entry_sha256"]
+                supplied_build_sha = pick_b.get("vesum_build_sha256") or rev_b.get("vesum_build_sha256")
+                if supplied_build_sha:
+                    binding_record["vesum_build_sha256"] = supplied_build_sha
+                if hom_key:
+                    binding_record["homonym_key"] = hom_key
+                pending_binding_record = binding_record
             else:
-                review_ex_by_at[rat_key] = rex
+                existing_b = existing_bindings.get(card_id)
+                if existing_b is not None:
+                    resolved_binding, bind_err = build_mod._resolve_verified_binding(
+                        existing_b, card_id, word_key, word_row["word"], word_row.get("entry"), readers
+                    )
+                    if bind_err is not None or resolved_binding is None:
+                        skipped.append(
+                            {
+                                "card_id": card_id,
+                                "entry": entry,
+                                "word": word,
+                                "reason": bind_err or "binding_invalid",
+                            }
+                        )
+                        continue
+                    if entry is None and resolved_binding["effective_entry"] is not None:
+                        entry = int(resolved_binding["effective_entry"])
+                if rev_entry is not None and entry is not None and rev_entry != entry:
+                    skipped.append(
+                        {"card_id": card_id, "entry": entry, "word": word, "reason": "review_entry_mismatch"}
+                    )
+                    continue
 
-        verified_examples: list[dict[str, Any]] = []
-        for ex in pick_examples:
-            if not isinstance(ex, dict):
-                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "example_malformed"})
+            sense_id_opt, pick_sense_ok = _opt_str(pick.get("sense_id"))
+            def_sha_opt, pick_def_ok = _opt_str(pick.get("definition_sha256"))
+            pick_link_opt, pick_link_ok = _opt_str(pick.get("meaning_form_link_sha256"))
+            raw_pick_examples = pick.get("examples")
+            pick_ex_ok = raw_pick_examples is None or isinstance(raw_pick_examples, list)
+            rev_sense_opt, rev_sense_ok = _opt_str(review.get("sense_id"))
+            rev_def_opt, rev_def_ok = _opt_str(review.get("definition_sha256"))
+            rev_link_opt, rev_link_ok = _opt_str(review.get("meaning_form_link_sha256"))
+            raw_rev_examples = review.get("examples")
+            rev_ex_ok = raw_rev_examples is None or isinstance(raw_rev_examples, list)
+
+            if not pick_sense_ok or not rev_sense_ok:
+                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "sense_id_malformed"})
                 continue
-            raw_at = ex.get("at")
-            raw_text = ex.get("text")
-            if not isinstance(raw_at, str) or not raw_at.strip() or not isinstance(raw_text, str) or not raw_text:
-                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "example_malformed"})
-                continue
-            at = raw_at.strip()
-            text = raw_text
-            parsed = parse_at(at)
-            if parsed is None:
+            if not pick_def_ok or not rev_def_ok:
                 skipped.append(
-                    {"card_id": card_id, "entry": entry, "word": word, "at": at, "reason": "invalid_locator"}
+                    {"card_id": card_id, "entry": entry, "word": word, "reason": "definition_sha256_malformed"}
                 )
                 continue
-            if at in duplicate_rev_ex_at:
-                skipped.append({"card_id": card_id, "entry": entry, "word": word, "at": at, "reason": "duplicate_row"})
+            if not pick_ex_ok or not rev_ex_ok:
+                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "examples_malformed"})
                 continue
-            verdict_row = review_ex_by_at.get(at)
-            if verdict_row is None or verdict_row.get("verdict") != "approve":
+
+            sense_id = sense_id_opt or ""
+            def_sha = def_sha_opt or ""
+            pick_link_sha = pick_link_opt or ""
+            pick_examples: list[Any] = raw_pick_examples or []
+            rev_examples: list[Any] = raw_rev_examples or []
+
+            if (
+                has_pick_binding
+                and not sense_id
+                and not def_sha
+                and not pick_link_sha
+                and not pick_examples
+                and pick.get("cross_reference") is None
+                and review.get("cross_reference") is None
+            ):
+                if pending_binding_record is not None:
+                    bindings[card_id] = pending_binding_record
+                continue
+
+            sense_verdict = review.get("sense")
+            if sense_verdict != "approve":
+                if pending_binding_record is not None:
+                    bindings[card_id] = pending_binding_record
+                label = (
+                    sense_verdict
+                    if isinstance(sense_verdict, str) and sense_verdict
+                    else ("missing" if sense_verdict is None else "invalid")
+                )
                 skipped.append(
                     {
                         "card_id": card_id,
                         "entry": entry,
                         "word": word,
-                        "at": at,
-                        "reason": "example_not_approved",
+                        "reason": f"sense_not_approved:{label}",
                     }
                 )
                 continue
-            table, row_id, span = parsed
-            passage_data = _read_passage(readers, table, row_id)
-            if passage_data is None:
-                skipped.append(
-                    {"card_id": card_id, "entry": entry, "word": word, "at": at, "reason": "passage_missing"}
-                )
+            if not _is_independent(picked_by, approved_by):
+                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "review_not_independent"})
                 continue
-            chunk_text = passage_data["text"]
-            start, end = span
-            if end > len(chunk_text):
-                skipped.append(
-                    {"card_id": card_id, "entry": entry, "word": word, "at": at, "reason": "span_out_of_bounds"}
-                )
-                continue
-            if chunk_text[start:end] != text:
-                skipped.append(
-                    {"card_id": card_id, "entry": entry, "word": word, "at": at, "reason": "text_not_verbatim"}
-                )
-                continue
-            passage = {
-                "table": table,
-                "id": row_id,
-                "span": span,
-                "chunk_sha256": text_sha256(chunk_text),
-            }
-            val_sha = decision_example_digest(card_id, entry, sense_id, def_sha, text, passage, link_sha)
-            verified_examples.append({"text": text, "passage": passage, "value_sha256": val_sha})
 
-        card_entry: dict[str, Any] = {
-            "word": word_row["word"],
-            "entry": entry,
-            "sense_id": sense_id,
-            "definition_sha256": def_sha,
-            "meaning_form_link_sha256": link_sha,
-            "picked_by": picked_by,
-            "approved_by": approved_by,
-            "examples": verified_examples,
-        }
-        if word_row.get("pos"):
-            card_entry["pos"] = word_row["pos"]
-        if cross_reference is not None:
-            card_entry["cross_reference"] = cross_reference
-        cards[card_id] = card_entry
+            if not sense_id or not SHA256_RE.fullmatch(def_sha):
+                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "missing_sense_or_digest"})
+                continue
+            if not pick_link_ok or not SHA256_RE.fullmatch(pick_link_sha):
+                skipped.append(
+                    {"card_id": card_id, "entry": entry, "word": word, "reason": "meaning_form_link_missing"}
+                )
+                continue
+            if entry is None:
+                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "missing_entry_or_word"})
+                continue
+
+            if rev_sense_opt and rev_sense_opt != sense_id:
+                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "review_sense_mismatch"})
+                continue
+            if rev_def_opt and rev_def_opt != def_sha:
+                skipped.append(
+                    {"card_id": card_id, "entry": entry, "word": word, "reason": "review_definition_digest_mismatch"}
+                )
+                continue
+            if not rev_link_ok or (rev_link_opt and rev_link_opt != pick_link_sha):
+                skipped.append(
+                    {"card_id": card_id, "entry": entry, "word": word, "reason": "review_meaning_form_link_mismatch"}
+                )
+                continue
+
+            store_sense, store_pos, link_sha, compiled_entries = _read_store_sense(
+                readers,
+                word_row,
+                entry,
+                sense_id,
+                resolved_binding=resolved_binding,
+                a1_homonyms=a1_homonyms,
+                homonym_decisions=homonym_decisions,
+                get_aux=get_aux,
+            )
+            if store_sense is None or not store_sense.get("definition") or not link_sha:
+                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "store_sense_missing"})
+                continue
+            if entry not in compiled_entries:
+                skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "entry_mismatch"})
+                continue
+            if link_sha != pick_link_sha:
+                skipped.append(
+                    {"card_id": card_id, "entry": entry, "word": word, "reason": "meaning_form_link_mismatch"}
+                )
+                continue
+            if text_sha256(store_sense["definition"]) != def_sha:
+                skipped.append(
+                    {"card_id": card_id, "entry": entry, "word": word, "reason": "definition_digest_mismatch"}
+                )
+                continue
+
+            cross_reference: dict[str, Any] | None = None
+            parsed_ref = build_mod.parse_cross_reference(store_sense["definition"], store_pos)
+            if parsed_ref is not None and parsed_ref[0] != normalize_key(word_row["word"]):
+                target, preferred_pos, sense_num = parsed_ref
+                resolved = build_mod._lookup_reference_sense(readers, target, preferred_pos, sense_num)
+                if resolved is None:
+                    skipped.append(
+                        {"card_id": card_id, "entry": entry, "word": word, "reason": "cross_reference_target_missing"}
+                    )
+                    continue
+                cross_reference = {
+                    "target": resolved["target"],
+                    "source": resolved["source"],
+                    "id": int(resolved["id"]),
+                    "sense_number": int(resolved["sense_number"]),
+                    "locator": str(resolved.get("definition_locator") or ""),
+                    "definition_sha256": text_sha256(resolved["definition"]),
+                }
+                ref_mismatch_reason: str | None = None
+                target_reviewed = False
+                for side_name, declared_ref, satisfies_review in (
+                    ("pick", pick.get("cross_reference"), True),
+                    ("review", review.get("cross_reference"), False),
+                ):
+                    if declared_ref is None:
+                        continue
+                    if not isinstance(declared_ref, dict):
+                        ref_mismatch_reason = f"{side_name}_cross_reference_mismatch"
+                        break
+                    decl_sha, sha_ok = _opt_str(declared_ref.get("definition_sha256"))
+                    decl_loc, loc_ok = _opt_str(declared_ref.get("locator"))
+                    decl_target, target_ok = _opt_str(declared_ref.get("target"))
+                    if not (sha_ok and loc_ok and target_ok):
+                        ref_mismatch_reason = f"{side_name}_cross_reference_mismatch"
+                        break
+                    if (
+                        (decl_sha and decl_sha != cross_reference["definition_sha256"])
+                        or (decl_loc and decl_loc != cross_reference["locator"])
+                        or (decl_target and normalize_key(decl_target) != normalize_key(cross_reference["target"]))
+                    ):
+                        ref_mismatch_reason = f"{side_name}_cross_reference_mismatch"
+                        break
+                    if (
+                        satisfies_review
+                        and decl_sha == cross_reference["definition_sha256"]
+                        and bool(decl_loc)
+                        and decl_loc == cross_reference["locator"]
+                    ):
+                        target_reviewed = True
+                if ref_mismatch_reason is not None:
+                    skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": ref_mismatch_reason})
+                    continue
+                if not target_reviewed:
+                    skipped.append(
+                        {
+                            "card_id": card_id,
+                            "entry": entry,
+                            "word": word,
+                            "reason": "cross_reference_target_not_reviewed",
+                        }
+                    )
+                    continue
+            else:
+                if pick.get("cross_reference") is not None:
+                    skipped.append(
+                        {"card_id": card_id, "entry": entry, "word": word, "reason": "pick_cross_reference_mismatch"}
+                    )
+                    continue
+                if review.get("cross_reference") is not None:
+                    skipped.append(
+                        {"card_id": card_id, "entry": entry, "word": word, "reason": "review_cross_reference_mismatch"}
+                    )
+                    continue
+
+            review_ex_by_at: dict[str, dict[str, Any]] = {}
+            duplicate_rev_ex_at: set[str] = set()
+            for rex in rev_examples:
+                if not isinstance(rex, dict):
+                    continue
+                rat = rex.get("at")
+                if not isinstance(rat, str) or not rat.strip():
+                    continue
+                rat_key = rat.strip()
+                if rat_key in duplicate_rev_ex_at:
+                    continue
+                if rat_key in review_ex_by_at:
+                    del review_ex_by_at[rat_key]
+                    duplicate_rev_ex_at.add(rat_key)
+                else:
+                    review_ex_by_at[rat_key] = rex
+
+            verified_examples: list[dict[str, Any]] = []
+            seen_verified_at: set[str] = set()
+            for ex in pick_examples:
+                if not isinstance(ex, dict):
+                    skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "example_malformed"})
+                    continue
+                raw_at = ex.get("at")
+                raw_text = ex.get("text")
+                if not isinstance(raw_at, str) or not raw_at.strip() or not isinstance(raw_text, str) or not raw_text:
+                    skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "example_malformed"})
+                    continue
+                at = raw_at.strip()
+                text = raw_text
+                parsed = parse_at(at)
+                if parsed is None:
+                    skipped.append(
+                        {"card_id": card_id, "entry": entry, "word": word, "at": at, "reason": "invalid_locator"}
+                    )
+                    continue
+                if at in duplicate_rev_ex_at:
+                    skipped.append(
+                        {"card_id": card_id, "entry": entry, "word": word, "at": at, "reason": "duplicate_row"}
+                    )
+                    continue
+                verdict_row = review_ex_by_at.get(at)
+                if verdict_row is None or verdict_row.get("verdict") != "approve":
+                    skipped.append(
+                        {
+                            "card_id": card_id,
+                            "entry": entry,
+                            "word": word,
+                            "at": at,
+                            "reason": "example_not_approved",
+                        }
+                    )
+                    continue
+                rev_ex_text = verdict_row.get("text")
+                if rev_ex_text is not None and (not isinstance(rev_ex_text, str) or rev_ex_text != text):
+                    skipped.append(
+                        {
+                            "card_id": card_id,
+                            "entry": entry,
+                            "word": word,
+                            "at": at,
+                            "reason": "review_example_text_mismatch",
+                        }
+                    )
+                    continue
+                table, row_id, span = parsed
+                try:
+                    passage_data = _read_passage(readers, table, row_id)
+                except Exception as exc:
+                    skipped.append(
+                        {"card_id": card_id, "entry": entry, "word": word, "at": at, "reason": _exc_reason(exc)}
+                    )
+                    continue
+                if not isinstance(passage_data, dict) or not isinstance(passage_data.get("text"), str):
+                    skipped.append(
+                        {"card_id": card_id, "entry": entry, "word": word, "at": at, "reason": "passage_missing"}
+                    )
+                    continue
+                chunk_text = passage_data["text"]
+                start, end = span
+                if end > len(chunk_text):
+                    skipped.append(
+                        {"card_id": card_id, "entry": entry, "word": word, "at": at, "reason": "span_out_of_bounds"}
+                    )
+                    continue
+                if chunk_text[start:end] != text:
+                    skipped.append(
+                        {"card_id": card_id, "entry": entry, "word": word, "at": at, "reason": "text_not_verbatim"}
+                    )
+                    continue
+                if at in seen_verified_at:
+                    skipped.append(
+                        {"card_id": card_id, "entry": entry, "word": word, "at": at, "reason": "duplicate_row"}
+                    )
+                    continue
+                seen_verified_at.add(at)
+                passage = {
+                    "table": table,
+                    "id": row_id,
+                    "span": span,
+                    "chunk_sha256": text_sha256(chunk_text),
+                }
+                val_sha = decision_example_digest(card_id, entry, sense_id, def_sha, text, passage, pick_link_sha)
+                verified_examples.append({"text": text, "passage": passage, "value_sha256": val_sha})
+
+            card_entry: dict[str, Any] = {
+                "word": word_row["word"],
+                "entry": entry,
+                "sense_id": sense_id,
+                "definition_sha256": def_sha,
+                "meaning_form_link_sha256": pick_link_sha,
+                "picked_by": picked_by,
+                "approved_by": approved_by,
+                "examples": verified_examples,
+            }
+            if word_row.get("pos"):
+                card_entry["pos"] = word_row["pos"]
+            if cross_reference is not None:
+                card_entry["cross_reference"] = cross_reference
+            if pending_binding_record is not None:
+                bindings[card_id] = pending_binding_record
+            cards[card_id] = card_entry
+        except Exception as exc:
+            skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": _exc_reason(exc)})
+            continue
 
     doc: dict[str, Any] = {
         "schema": SCHEMA,

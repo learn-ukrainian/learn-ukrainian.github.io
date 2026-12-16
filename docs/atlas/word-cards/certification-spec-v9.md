@@ -243,10 +243,17 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
   the CLI-attested models and tasks (binding-only rows without a sense are accepted so article choice can be
   approved before meaning), reads existing bindings only from `--decisions-dir` or the declared default
   `registry/atlas/a1-v9/decisions` (excluding `--out` itself when it lies there, never scanning `--out`'s
-  parent directory), compiles each card through the same shared path as `build` to re-read the chosen sense
-  definition and record its `meaning_form_link_sha256` (also bound into each example's `value_sha256`),
-  re-reads each approved example substring from the store, skips any review row
-  whose `sense_id` or `definition_sha256` disagrees with the pick, requires a reviewed target locator and
+  parent directory), shares `make_aux_loader` and `compile_word_card` (choosing `AuxForms` from the compiled
+  entry's POS, binding included) with `build`, isolates per-row compile or lookup refusals/exceptions with
+  typed reasons (`refusal:...` / `error:<Type>:...`) so one failing row never stops the batch, skips any row
+  whose pick or review entry disagrees with the bound or compiled entry (`entry_mismatch` /
+  `binding_entry_mismatch` / `review_entry_mismatch`), requires every sense pick row (not binding-only rows)
+  to carry `meaning_form_link_sha256` and compares it against the live compiled card's link (skipping missing
+  or differing links without writing and recording the pick's value in `cards` and each example's
+  `value_sha256`),
+  re-reads each approved example substring from the store (skipping duplicate pick locators or disagreeing
+  review example text), skips any review row
+  whose `sense_id`, `definition_sha256` or `meaning_form_link_sha256` disagrees with the pick, requires a reviewed target locator and
   digest (`cross_reference: {locator, definition_sha256}` in the pick row,
   else skipped with `cross_reference_target_not_reviewed`) before pinning a cross-reference target, and
   records `picks_sha256`, `review_sha256`, `chunk_sha256` and `value_sha256`.
@@ -254,7 +261,8 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
 - **Isolated build (`python -m scripts.atlas.a1_v9 build --out DIR`):** compiles each row of `words.json`
   on its own (`--lessons 1-8` and `--word X` filter the run, pulling in the headword of every selected linked
   form — both `form_of` and binding-linked — counting each selected form once, and enforcing
-  `selected_rows == finished + linked_forms + waiting`). A `Refusal`, hold, blocker or exception
+  `selected_rows == finished + linked_forms + waiting`) and writes `meaning_form_link_sha256` (from
+  `meaning_form_link(record["identity"])`) next to `identity` on every line of `cards.jsonl`. A `Refusal`, hold, blocker or exception
   during compile, cross-reference resolution or decision application affects that word alone. Approved
   decisions fill `views.a1.sense_id` and pass examples through `examples.admit`; a missing or changed
   `meaning_form_link_sha256` (`decision_meaning_form_link_changed`), or a stale definition,
