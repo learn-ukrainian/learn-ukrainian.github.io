@@ -647,7 +647,7 @@ def _check_activities(
 
 
 def _check_workbook_presence(
-    report: Report, plan: dict, *, trial_lessons: Mapping[int, A1TrialLesson],
+    report: Report, plan: dict, *, trial_lessons: Mapping[int, A1TrialLesson] | None = None,
 ) -> None:
     """Every lesson that is neither recap nor about has a workbook activity (issue #8889 r5 §A1).
 
@@ -662,7 +662,7 @@ def _check_workbook_presence(
     for lesson in plan["lessons"]:
         if lesson["kind"] in {"recap", "about"}:
             continue
-        trial = trial_lessons.get(lesson["n"])
+        trial = trial_lessons.get(lesson["n"]) if trial_lessons is not None else None
         if trial is not None and trial.writer_step_freedom:
             continue
         activities = lesson.get("activities") or []
