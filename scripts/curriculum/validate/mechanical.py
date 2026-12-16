@@ -196,7 +196,7 @@ class Gates:
         ids = set(self.prior_history.word_positions) if self.prior_history is not None else set()
         for prior, (_, plan, _) in self.level_plans.by_position.items():
             if prior < position:
-                ids |= collect_introductions(plan)["vocabulary"]
+                ids |= collect_introductions(plan, use_alone_only=self.prior_history is not None)["vocabulary"]
         return ids, ""
 
     def allowed_ids(self, lesson_index: int, rule: str) -> set[str] | None:

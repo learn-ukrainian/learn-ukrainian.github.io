@@ -33,6 +33,8 @@ from pathlib import Path
 
 import yaml
 
+from scripts.build.fresh.a1_trial import WORD_TIER_USE_ALONE
+
 from ..arc.loader import ArcPosition, ArcStaleError, cumulative_arc_history, load_arc
 from . import codes
 from .loader import PlanError, active_plan_paths, evidence_root
@@ -112,18 +114,28 @@ def load_level_plans(level_dir: Path) -> LevelPlans:
     return result
 
 
-def collect_introductions(plan: dict) -> dict[str, set[str]]:
-    """The ids a plan introduces, from its steps' introduces (incidental never counts)."""
+def collect_introductions(plan: dict, *, use_alone_only: bool = False) -> dict[str, set[str]]:
+    """Collect step introductions, using only independently taught core words for trial prior state."""
     introduced: dict[str, set[str]] = {kind: set() for kind in _INTRO_KINDS}
     for lesson in plan.get("lessons") or []:
         if not isinstance(lesson, dict):
             continue
+        if use_alone_only:
+            inventory = (lesson.get("inventory") or {}).get("vocabulary") or {}
+            introduced["vocabulary"].update(
+                item["evidence"]
+                for item in inventory.get("core") or []
+                if isinstance(item, dict)
+                and isinstance(item.get("evidence"), str)
+                and item.get("tier") in (None, WORD_TIER_USE_ALONE)
+            )
         for step in lesson.get("steps") or []:
             if not isinstance(step, dict):
                 continue
             introduces = step.get("introduces") or {}
             for kind in _INTRO_KINDS:
-                introduced[kind].update(introduces.get(kind) or [])
+                if kind != "vocabulary" or not use_alone_only:
+                    introduced[kind].update(introduces.get(kind) or [])
     return introduced
 
 
@@ -190,6 +202,7 @@ def check_rule4(
     allow_missing_prior: bool,
     level_plans: LevelPlans | None = None,
     history: PriorHistory | None = None,
+    use_alone_only: bool = False,
 ) -> None:
     """Rule 4: every used or recycled id was introduced in an earlier lesson of this
     plan or in the plan of an earlier arc position (§2a)."""
@@ -218,7 +231,7 @@ def check_rule4(
     prior_introduced = {"letters": set(history.letters), "grammar": set(), "vocabulary": set(history.word_positions)}
     for prior_position in present_prior:
         _slug, prior_plan, _path = level_plans.by_position[prior_position]
-        for kind, ids in collect_introductions(prior_plan).items():
+        for kind, ids in collect_introductions(prior_plan, use_alone_only=use_alone_only).items():
             prior_introduced[kind].update(ids)
 
     def unverifiable(item: str, lesson_n: int, step_id: str | None, what: str) -> None:

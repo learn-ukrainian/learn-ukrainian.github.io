@@ -239,7 +239,7 @@ from scripts.practice.euphony_stem_engine import VOWELS as VOWEL_LETTERS
 
 from ..arc.loader import ArcPosition
 from . import a1_reference, codes, config, quote_bytes
-from .cross import LevelPlans, PriorHistory
+from .cross import LevelPlans, PriorHistory, collect_introductions
 from .mechanical import Gates, _names_letter, tokens_of
 from .pack import Pack, WordStore
 from .report import Outcome, Report
@@ -881,6 +881,10 @@ class ReviewGates(Gates):
         for prior, (_, plan, _) in sorted(self.level_plans.by_position.items()):
             if prior >= position:
                 break
+            if self.prior_history is not None:
+                for word_id in collect_introductions(plan, use_alone_only=True)["vocabulary"]:
+                    earlier[word_id] = min(prior, earlier.get(word_id, prior))
+                continue
             for lesson in plan.get("lessons") or []:
                 vocabulary = ((lesson or {}).get("inventory") or {}).get("vocabulary") or {}
                 for entry in vocabulary.get("core") or []:
@@ -935,8 +939,6 @@ class ReviewGates(Gates):
         from scripts.build.fresh.immersion import get_immersion_table
         from scripts.curriculum import pedagogy_config as immersion_config
 
-        from .cross import collect_introductions
-
         if self.level != "a1":
             return
         orientation = any(p.position == self.plan["arc_ref"]["position"] and p.band_key == "a1-orientation"
@@ -956,9 +958,13 @@ class ReviewGates(Gates):
         grammar: set[str] = set()
         for pos, (_, prior, _path) in self.level_plans.by_position.items():
             if pos < self.plan["arc_ref"]["position"]:
-                grammar |= collect_introductions(prior)["grammar"]
-                core |= {entry["evidence"] for lesson in prior["lessons"]
-                         for entry in lesson["inventory"]["vocabulary"]["core"]}
+                introductions = collect_introductions(prior, use_alone_only=self.prior_history is not None)
+                grammar |= introductions["grammar"]
+                if self.prior_history is not None:
+                    core |= introductions["vocabulary"]
+                else:
+                    core |= {entry["evidence"] for lesson in prior["lessons"]
+                             for entry in lesson["inventory"]["vocabulary"]["core"]}
         seen: set[str] = set()
         has_closing = False
         for lesson in self.plan["lessons"]:

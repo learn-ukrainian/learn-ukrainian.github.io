@@ -154,9 +154,9 @@ def _check_legacy_choice(records: ChoiceRecords, activity: dict, item: dict, rul
             raise ChoiceError("choice_orthography_options_unavailable")
 
 
-def _plan_inventory_taught(plan_doc: dict) -> tuple[set[str], set[str], set[str]]:
+def _plan_inventory_taught(plan_doc: dict, *, use_alone_only: bool = False) -> tuple[set[str], set[str], set[str]]:
     """Taught words (core/introduces only, never incidental), letters and grammar of one plan."""
-    intro = collect_introductions(plan_doc)
+    intro = collect_introductions(plan_doc, use_alone_only=use_alone_only)
     words = set(intro["vocabulary"])
     letters = {letter.casefold() for letter in intro["letters"]}
     grammar = set(intro["grammar"])
@@ -164,10 +164,11 @@ def _plan_inventory_taught(plan_doc: dict) -> tuple[set[str], set[str], set[str]
         if not isinstance(lesson, dict):
             continue
         inventory = lesson.get("inventory") or {}
-        vocab = inventory.get("vocabulary") or {}
-        for entry in vocab.get("core") or []:
-            if isinstance(entry, dict) and isinstance(entry.get("evidence"), str):
-                words.add(entry["evidence"])
+        if not use_alone_only:
+            vocab = inventory.get("vocabulary") or {}
+            for entry in vocab.get("core") or []:
+                if isinstance(entry, dict) and isinstance(entry.get("evidence"), str):
+                    words.add(entry["evidence"])
         phonetics = inventory.get("phonetics") or {}
         for letter in phonetics.get("letters") or []:
             if isinstance(letter, str):
@@ -192,7 +193,7 @@ def _prior_taught(
     grammar: set[str] = set()
     for prior_pos, (prior_slug, prior_plan, _path) in level_plans.by_position.items():
         if prior_pos < position or prior_slug in prereqs:
-            w, l, g = _plan_inventory_taught(prior_plan)
+            w, l, g = _plan_inventory_taught(prior_plan, use_alone_only=history is not None)
             words |= w
             letters |= l
             grammar |= g

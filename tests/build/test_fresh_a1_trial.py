@@ -870,6 +870,10 @@ def test_trial_plan_history_feeds_checks_and_manifest_with_active_plan_precedenc
     active["history"] = {
         "words": [{"form": "lemma-004", "tier": "use_alone", "source": cross_fixture.ARC_DOC_REL, "line": 1}],
     }
+    active_plan = cross_fixture.target_plan("active", 2, core=["W-005", "W-007", "W-008"])
+    active_core = active_plan["lessons"][0]["inventory"]["vocabulary"]["core"]
+    active_core[1]["tier"] = "use_with_model"
+    active_core[2]["tier"] = "recognise"
     slug = "my-family"
     plan = cross_fixture.target_plan(slug, 3)
     activity = plan["lessons"][0]["activities"][0]
@@ -880,7 +884,7 @@ def test_trial_plan_history_feeds_checks_and_manifest_with_active_plan_precedenc
         tmp_path,
         plans=[
             cross_fixture.target_plan("earlier", 1, core=["W-006"]),
-            cross_fixture.target_plan("active", 2, core=["W-005"]),
+            active_plan,
             plan,
         ],
         arc=[earlier, active, cross_fixture.arc_position(3, slug)],
@@ -891,24 +895,32 @@ def test_trial_plan_history_feeds_checks_and_manifest_with_active_plan_precedenc
         "plans": [{"slug": "earlier", "sha256": hashlib.sha256(paths["earlier"].read_bytes()).hexdigest(), "old_position": 1}],
         "routes": [],
     }))
-    config = _write_trial_yaml(tmp_path, _default_trial_doc())
+    settings = _default_trial_doc()
+    settings["lessons"].append({"slug": "active", "lesson": 1, "role": "earlier_trial"})
+    config = _write_trial_yaml(tmp_path, settings)
     report = plan_validate.validate_plan(LEVEL, slug, plan_path=paths[slug])
     assert report.ok, report.render_text()
     c6 = next(note for note in report.notes if note.code == validate_codes.EARLIER_CORE_NOT_RECYCLED)
     assert "1 of 2" in c6.message and "W-005" in c6.message
-    assert all(f"W-00{n}" not in c6.message for n in (2, 3, 4, 6))
+    assert all(f"W-00{n}" not in c6.message for n in (2, 3, 4, 6, 7, 8))
     inputs = plan_validate.provisional_input_paths(paths[slug], LEVEL, 3)
     for path in (config, retired, paths["active"], retired.with_name("_arc.yaml")):
         relative = path.relative_to(tmp_path).as_posix()
         assert relative in inputs and relative in report.inputs
     assert paths["earlier"].relative_to(tmp_path).as_posix() not in inputs
 
-    activity["targets"].extend(("W-002", "W-003", "W-004", "W-006"))
+    unavailable = {"W-002", "W-003", "W-004", "W-006", "W-007", "W-008"}
+    activity["targets"].extend(sorted(unavailable))
+    plan["lessons"][0]["inventory"]["vocabulary"]["recycled"].extend(["W-007", "W-008"])
     plan["evidence_ref"] = yaml.safe_load(paths[slug].read_bytes())["evidence_ref"]
     rejected = plan_validate.validate_plan(LEVEL, slug, plan_path=paths[slug], plan_bytes=yaml.safe_dump(plan).encode())
     untaught = [failure.message for failure in rejected.failures if failure.code == validate_codes.A1_ACTIVITY_TARGET_UNTAUGHT]
-    assert len(untaught) == 4
-    assert all(any(f"W-00{n}" in message for message in untaught) for n in (2, 3, 4, 6))
+    assert len(untaught) == len(unavailable)
+    assert all(any(word in message for message in untaught) for word in unavailable)
+    recycled = [
+        failure.message for failure in rejected.failures if failure.code == validate_codes.USED_NOT_INTRODUCED_EARLIER
+    ]
+    assert len(recycled) == 2 and all(any(word in message for message in recycled) for word in ("W-007", "W-008"))
 
     _write_trial_yaml(tmp_path, _default_trial_doc(expired=True))
     outside = plan_validate.validate_plan(LEVEL, slug, plan_path=paths[slug])

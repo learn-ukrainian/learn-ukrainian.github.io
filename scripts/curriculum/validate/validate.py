@@ -1552,7 +1552,10 @@ def _validate_plan_run(
         for position, (_slug, _plan, path) in level_plans.by_position.items()
         if position < plan["arc_ref"]["position"]
     ]
-    check_rule4(report, plan, plan_path, allow_missing_prior=allow_missing_prior, level_plans=level_plans, history=history)
+    check_rule4(
+        report, plan, plan_path, allow_missing_prior=allow_missing_prior,
+        level_plans=level_plans, history=history, use_alone_only=trial_history is not None,
+    )
     arc = check_arc(report, level, plan, plan_path)
     if store is not None:
         check_mechanical(
