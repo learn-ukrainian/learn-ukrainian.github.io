@@ -98,12 +98,6 @@ def main(argv: list[str] | None = None) -> int:
         required=True,
         help="expected SHA-256 of the picks file the reviewer was given (required)",
     )
-    d_cmd.add_argument(
-        "--reviewed-targets",
-        type=Path,
-        default=None,
-        help="optional JSON object mapping card entry to {locator, definition_sha256} for reviewed cross-references",
-    )
 
     cert = sub.add_parser(
         "certify",
@@ -186,7 +180,6 @@ def main(argv: list[str] | None = None) -> int:
                     picked_by_override=picked_override or None,
                     approved_by_override=approved_override or None,
                     picks_sha256=args.picks_sha256,
-                    reviewed_targets_path=args.reviewed_targets,
                     root=ROOT,
                 )
             for item in skipped:

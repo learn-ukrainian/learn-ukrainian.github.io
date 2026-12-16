@@ -7,6 +7,8 @@ import hashlib
 import json
 import re
 import sqlite3
+from dataclasses import dataclass, field
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
@@ -16,12 +18,146 @@ import yaml
 from scripts.atlas.a1_v9 import __main__ as cli
 from scripts.atlas.a1_v9 import build, decisions, examples, preview, sources, words
 
-_TAG_RE = re.compile(r"<[^>]+>")
 _CYRILLIC_RE = re.compile(r"[А-ЯІЇЄҐа-яіїєґ]")
+_VOID_TAGS = frozenset(
+    {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+)
+_BLOCK_TAGS = frozenset(
+    {
+        "article",
+        "blockquote",
+        "br",
+        "button",
+        "dd",
+        "details",
+        "div",
+        "dl",
+        "dt",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "li",
+        "main",
+        "ol",
+        "option",
+        "p",
+        "section",
+        "summary",
+        "table",
+        "td",
+        "th",
+        "tr",
+        "ul",
+    }
+)
 
 
-def _plain_text(html_fragment: str) -> str:
-    return " ".join(_TAG_RE.sub(" ", html_fragment).split())
+@dataclass
+class _HtmlNode:
+    tag: str
+    attrs: dict[str, str | None] = field(default_factory=dict)
+    children: list[_HtmlNode | str] = field(default_factory=list)
+    order: int = 0
+
+    @property
+    def classes(self) -> frozenset[str]:
+        return frozenset((self.attrs.get("class") or "").split())
+
+    def visible_text(self, *, exclude_classes: frozenset[str] = frozenset()) -> str:
+        parts: list[str] = []
+
+        def _walk(node: _HtmlNode) -> None:
+            if node.tag in ("script", "style"):
+                return
+            if exclude_classes and (node.classes & exclude_classes):
+                return
+            if node.tag in _BLOCK_TAGS:
+                parts.append(" ")
+            for child in node.children:
+                if isinstance(child, str):
+                    parts.append(child)
+                else:
+                    _walk(child)
+            if node.tag in _BLOCK_TAGS:
+                parts.append(" ")
+
+        _walk(self)
+        return " ".join("".join(parts).split())
+
+    def find_all(
+        self,
+        *,
+        tag: str | None = None,
+        cls: str | None = None,
+        elem_id: str | None = None,
+    ) -> list[_HtmlNode]:
+        found: list[_HtmlNode] = []
+
+        def _walk(node: _HtmlNode) -> None:
+            if (
+                node.tag != "#root"
+                and (tag is None or node.tag == tag)
+                and (cls is None or cls in node.classes)
+                and (elem_id is None or node.attrs.get("id") == elem_id)
+            ):
+                found.append(node)
+            for child in node.children:
+                if isinstance(child, _HtmlNode):
+                    _walk(child)
+
+        _walk(self)
+        return found
+
+    def find(
+        self,
+        *,
+        tag: str | None = None,
+        cls: str | None = None,
+        elem_id: str | None = None,
+    ) -> _HtmlNode | None:
+        matches = self.find_all(tag=tag, cls=cls, elem_id=elem_id)
+        return matches[0] if matches else None
+
+
+class _HtmlTreeParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.root = _HtmlNode("#root", order=0)
+        self._stack: list[_HtmlNode] = [self.root]
+        self._counter = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self._counter += 1
+        node = _HtmlNode(tag.lower(), {k.lower(): v for k, v in attrs}, order=self._counter)
+        self._stack[-1].children.append(node)
+        if node.tag not in _VOID_TAGS:
+            self._stack.append(node)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self._counter += 1
+        node = _HtmlNode(tag.lower(), {k.lower(): v for k, v in attrs}, order=self._counter)
+        self._stack[-1].children.append(node)
+
+    def handle_endtag(self, tag: str) -> None:
+        closing = tag.lower()
+        for idx in range(len(self._stack) - 1, 0, -1):
+            if self._stack[idx].tag == closing:
+                del self._stack[idx:]
+                break
+
+    def handle_data(self, data: str) -> None:
+        if data:
+            self._stack[-1].children.append(data)
+
+
+def _parse_html(markup: str) -> _HtmlNode:
+    parser = _HtmlTreeParser()
+    parser.feed(markup)
+    parser.close()
+    return parser.root
 
 
 def _is_ukrainian_text(text: str) -> bool:
@@ -682,18 +818,31 @@ def test_preview_page_orders_finished_first_lesson_sense_first_and_waiting_reaso
         finished_ids={finished_card["card_id"]},
     )
 
+    doc = _parse_html(html)
+    articles = doc.find_all(tag="article", cls="wc-entry")
+    article_ids = [a.attrs.get("id") for a in articles]
     # Finished card (lesson 10) still renders ahead of waiting cards (lesson 1) by default.
-    assert html.index(f"id='{finished_card['card_id']}'") < html.index(f"id='{waiting_card['card_id']}'")
-    assert html.index("wc-lesson-sense") < html.index("wc-other-senses")
-    assert chosen["definition"] in html
+    assert article_ids.index(finished_card["card_id"]) < article_ids.index(waiting_card["card_id"])
+    finished_el = doc.find(tag="article", elem_id=finished_card["card_id"])
+    assert finished_el is not None
+    lesson_sense = finished_el.find(cls="wc-lesson-sense")
+    other_senses = finished_el.find(cls="wc-other-senses")
+    assert lesson_sense is not None and other_senses is not None
+    assert lesson_sense.order < other_senses.order
+    assert chosen["definition"] in lesson_sense.visible_text()
+    visible_outside_audit = doc.visible_text(exclude_classes=frozenset({"wc-audit"}))
+    visible_all = doc.visible_text()
     for raw_code in ("sense_not_chosen", "example_unavailable", "phrase_no_vesum_entry"):
-        assert raw_code not in html
-    waiting_banners = re.findall(r"<p class='wc-banner [^']+'>(.*?)</p>", html)
+        assert raw_code not in visible_outside_audit
+        assert raw_code not in visible_all
+    waiting_banners = doc.find_all(tag="p", cls="wc-banner")
     assert len(waiting_banners) == 2
-    assert all(_is_ukrainian_text(_plain_text(banner)) for banner in waiting_banners)
-    assert "<details class='wc-forms'>" in html
+    assert all(_is_ukrainian_text(banner.visible_text()) for banner in waiting_banners)
+    forms_blocks = doc.find_all(tag="details", cls="wc-forms")
+    assert forms_blocks
+    assert all("open" not in block.attrs for block in forms_blocks)
     assert "http://" not in html and "https://" not in html
-    assert "<audio" not in html
+    assert not doc.find_all(tag="audio")
 
 
 def test_decide_reads_dictionary_and_literary_tables_and_creates_multi_entry_cards(tmp_path: Path) -> None:
@@ -967,12 +1116,21 @@ def test_page_hides_technical_internals_resolves_cross_ref_filters_gov_and_order
         plan_order={1: {"тато": 0, "кафе": 1}},
     )
 
+    doc = _parse_html(html)
+
     # 1. Nothing technical in view; closed audit block and credits are non-empty Ukrainian.
-    audit_blocks = re.findall(r"<details class='wc-audit'><summary>(.*?)</summary>(.*?)</details>", html)
+    audit_blocks = doc.find_all(tag="details", cls="wc-audit")
     assert len(audit_blocks) == 5
-    for summary_html, body_html in audit_blocks:
-        assert _is_ukrainian_text(_plain_text(summary_html))
-        assert _is_ukrainian_text(_plain_text(body_html))
+    for audit in audit_blocks:
+        assert "open" not in audit.attrs
+        summary = audit.find(tag="summary")
+        assert summary is not None
+        assert _is_ukrainian_text(summary.visible_text())
+        body_nodes = [c for c in audit.children if isinstance(c, _HtmlNode) and c.tag != "summary"]
+        assert body_nodes
+        assert _is_ukrainian_text(" ".join(node.visible_text() for node in body_nodes))
+    visible_outside_audit = doc.visible_text(exclude_classes=frozenset({"wc-audit"}))
+    visible_all = doc.visible_text()
     for forbidden in (
         "sum20_mirror_articles",
         "sum20_articles",
@@ -988,50 +1146,66 @@ def test_page_hides_technical_internals_resolves_cross_ref_filters_gov_and_order
         "ulp-2-00-lesson-notes",
         "#40462",
     ):
+        assert forbidden not in visible_outside_audit, f"Technical string leaked outside audit: {forbidden}"
+        assert forbidden not in visible_all, f"Technical string leaked into visible text: {forbidden}"
         assert forbidden not in html, f"Technical string leaked into HTML: {forbidden}"
-    assert "кафею" in html
-    credits_match = re.search(r"<p class='wc-credits'>(.*?)</p>", html)
-    assert credits_match is not None
-    credits_text = _plain_text(credits_match.group(1))
+    assert "кафею" in visible_all
+    assert "кафею" not in visible_outside_audit
+    credits_el = doc.find(tag="p", cls="wc-credits")
+    assert credits_el is not None
+    credits_text = credits_el.visible_text()
     assert _is_ukrainian_text(credits_text)
     assert re.findall(r"\d+", credits_text) == ["2", "45"]
 
     # 2. Cross-reference resolved definition shown under it; missing target renders Ukrainian notice.
-    assert "Невеликий заклад, де подають каву й чай." in html
-    card_b_html = html.split("id='wc_bbbbbbbbbbbb'", 1)[1].split("</article>", 1)[0]
-    missing_ref_match = re.search(r"<p class='wc-unresolved'>(.*?)</p>", card_b_html)
-    assert missing_ref_match is not None
-    missing_ref_text = _plain_text(missing_ref_match.group(1))
+    card_a = doc.find(tag="article", elem_id="wc_aaaaaaaaaaaa")
+    assert card_a is not None
+    ref_def_el = card_a.find(tag="p", cls="wc-ref-def")
+    assert ref_def_el is not None
+    assert "Невеликий заклад, де подають каву й чай." in ref_def_el.visible_text()
+    card_b = doc.find(tag="article", elem_id="wc_bbbbbbbbbbbb")
+    assert card_b is not None
+    missing_ref_el = card_b.find(tag="p", cls="wc-unresolved")
+    assert missing_ref_el is not None
+    missing_ref_text = missing_ref_el.visible_text()
     assert _is_ukrainian_text(missing_ref_text)
     assert "неіснуючеслово" in missing_ref_text
 
     # 3. Lesson meaning first and larger, other meanings in smaller print.
-    assert html.index("wc-lesson-sense") < html.index("wc-other-senses")
+    lesson_sense = card_a.find(cls="wc-lesson-sense")
+    other_senses = card_a.find(cls="wc-other-senses")
+    assert lesson_sense is not None and other_senses is not None
+    assert lesson_sense.order < other_senses.order
 
     # 4. Wrapped two-line example shown whole with one space.
-    assert "Ми п&#x27;ємо каву у новому кафе." in html
+    quote_el = card_a.find(tag="blockquote")
+    assert quote_el is not None
+    assert quote_el.visible_text() == "Ми п'ємо каву у новому кафе."
 
     # 5. Top summary shows finished/total, waiting, and top 3 waiting reasons in plain Ukrainian.
-    meta_match = re.search(r"<p class='wc-page-meta'>(.*?)</p>", html)
-    assert meta_match is not None
-    meta_text = _plain_text(meta_match.group(1))
+    meta_el = doc.find(tag="p", cls="wc-page-meta")
+    assert meta_el is not None
+    meta_text = meta_el.visible_text()
     assert _is_ukrainian_text(meta_text)
     assert re.findall(r"\d+", meta_text) == ["2", "5", "3"]
-    top_reasons_match = re.search(r"<p class='wc-top-reasons'>(.*?)</p>", html)
-    assert top_reasons_match is not None
-    top_reasons_text = _plain_text(top_reasons_match.group(1))
+    top_reasons_el = doc.find(tag="p", cls="wc-top-reasons")
+    assert top_reasons_el is not None
+    top_reasons_text = top_reasons_el.visible_text()
     assert _is_ukrainian_text(top_reasons_text)
     assert re.findall(r"\((\d+)\)", top_reasons_text) == ["2", "1", "1"]
 
     # 6. Plan order within lesson (`тато` before `кафе`), Ukrainian alphabet for others (`ґанок` before `дерево`).
-    assert html.index("id='wc_cccccccccccc'") < html.index("id='wc_aaaaaaaaaaaa'")
-    assert html.index("id='wc_bbbbbbbbbbbb'") < html.index("id='wc_dddddddddddd'")
+    articles = doc.find_all(tag="article", cls="wc-entry")
+    article_ids = [a.attrs.get("id") for a in articles]
+    assert article_ids.index("wc_cccccccccccc") < article_ids.index("wc_aaaaaaaaaaaa")
+    assert article_ids.index("wc_bbbbbbbbbbbb") < article_ids.index("wc_dddddddddddd")
 
     # 7. Government list shows only governed frame (`чого`), never `перен.`.
-    card_a_html = html.split("id='wc_aaaaaaaaaaaa'", 1)[1].split("</article>", 1)[0]
-    gov_section = card_a_html.split("<details class='wc-forms'>", 1)[0].split("<ul>", 1)[1].split("</ul>", 1)[0]
-    assert "1: чого" in gov_section
-    assert "перен" not in gov_section
+    gov_lists = [c for c in card_a.children if isinstance(c, _HtmlNode) and c.tag == "ul"]
+    assert len(gov_lists) == 1
+    gov_items = [li.visible_text() for li in gov_lists[0].find_all(tag="li")]
+    assert any("1: чого" in item for item in gov_items)
+    assert all("перен" not in item for item in gov_items)
 
 
 def test_f1_decide_requires_cli_attestation_refuses_same_family_and_skips_disagreeing_rows(tmp_path: Path) -> None:
@@ -1458,8 +1632,9 @@ def test_f3_cross_reference_target_requires_reviewed_locator_and_digest_and_is_v
     tmp_path: Path,
 ) -> None:
     """Defect class (F3): `decide` silently pins an unreviewed cross-reference target when the pick
-    row carries no target and `--reviewed-targets` is absent, accepts a mismatched target digest,
-    or a changed target article fails to put the card back on the waiting list at build time."""
+    row carries no target, accepts a mismatched target digest in the pick or review, accepts a
+    separate sidecar target flag, or a changed target article fails to put the card back on the
+    waiting list at build time."""
     ref_def = "Те саме, що кав'я́рня."
     target_def = "Невеликий заклад, де подають каву й чай."
     target_article = f"КАВ'Я́РНЯ, і, ж. 1. {target_def}"
@@ -1482,7 +1657,6 @@ def test_f3_cross_reference_target_requires_reviewed_locator_and_digest_and_is_v
     picks_path = tmp_path / "picks.json"
     review_path = tmp_path / "review.json"
     out_path = tmp_path / "dec.json"
-    targets_path = tmp_path / "reviewed_targets.json"
     cli_pick = {"model": "gemini-4-neon-high"}
     cli_rev = {"model": "gpt-6.2-sol"}
 
@@ -1496,7 +1670,7 @@ def test_f3_cross_reference_target_requires_reviewed_locator_and_digest_and_is_v
         )
     )
 
-    # 1. Pick row carrying no target and no --reviewed-targets -> skipped with cross_reference_target_not_reviewed.
+    # 1. Pick row carrying no cross_reference target -> skipped with cross_reference_target_not_reviewed.
     bare_picks_bytes = json.dumps(
         {
             "picked_by": {"model": "gemini-4-neon-high", "task": "p1"},
@@ -1528,10 +1702,47 @@ def test_f3_cross_reference_target_requires_reviewed_locator_and_digest_and_is_v
     assert doc_unreviewed["cards"] == {}
     assert [s["reason"] for s in sk_unreviewed] == ["cross_reference_target_not_reviewed"]
 
-    # 2. Same bare 2026-12-16 pick row with --reviewed-targets supplying mismatched digest -> skipped.
-    targets_path.write_text(
-        json.dumps({"200": {"locator": target_locator, "definition_sha256": "0" * 64}}, ensure_ascii=False)
-    )
+    # CLI refuses the removed --reviewed-targets flag.
+    with pytest.raises(SystemExit) as exc_info:
+        cli.main(
+            [
+                "decide",
+                "--picks",
+                str(picks_path),
+                "--review",
+                str(review_path),
+                "--out",
+                str(out_path),
+                "--picked-by-model",
+                "gemini-4-neon-high",
+                "--approved-by-model",
+                "gpt-6.2-sol",
+                "--picks-sha256",
+                bare_sha,
+                "--reviewed-targets",
+                str(tmp_path / "targets.json"),
+            ]
+        )
+    assert exc_info.value.code == 2
+
+    # 2. Pick row carrying wrong target digest -> skipped with pick_cross_reference_mismatch.
+    bad_picks_bytes = json.dumps(
+        {
+            "picked_by": {"model": "gemini-4-neon-high", "task": "p1"},
+            "rows": [
+                {
+                    "entry": 200,
+                    "word": "кафе",
+                    "sense_id": "s1",
+                    "definition_sha256": sources.text_sha256(ref_def),
+                    "cross_reference": {"locator": target_locator, "definition_sha256": "0" * 64},
+                    "examples": [],
+                }
+            ],
+        },
+        ensure_ascii=False,
+    ).encode()
+    picks_path.write_bytes(bad_picks_bytes)
     doc_bad_target, sk_bad_target = decisions.decide(
         picks_path,
         review_path,
@@ -1540,31 +1751,12 @@ def test_f3_cross_reference_target_requires_reviewed_locator_and_digest_and_is_v
         words_doc,
         picked_by_override=cli_pick,
         approved_by_override=cli_rev,
-        picks_sha256=bare_sha,
-        reviewed_targets_path=targets_path,
+        picks_sha256=hashlib.sha256(bad_picks_bytes).hexdigest(),
     )
     assert doc_bad_target["cards"] == {}
-    assert [s["reason"] for s in sk_bad_target] == ["reviewed_target_cross_reference_mismatch"]
+    assert [s["reason"] for s in sk_bad_target] == ["pick_cross_reference_mismatch"]
 
-    # 3. Same bare 2026-12-16 pick row with --reviewed-targets supplying matching {locator, definition_sha256} -> accepted.
-    targets_path.write_text(
-        json.dumps({"200": {"locator": target_locator, "definition_sha256": target_sha}}, ensure_ascii=False)
-    )
-    doc_cli_ref, sk_cli_ref = decisions.decide(
-        picks_path,
-        review_path,
-        out_path,
-        readers,
-        words_doc,
-        picked_by_override=cli_pick,
-        approved_by_override=cli_rev,
-        picks_sha256=bare_sha,
-        reviewed_targets_path=targets_path,
-    )
-    assert sk_cli_ref == []
-    assert doc_cli_ref["cards"]["wc_000000000010"]["cross_reference"]["definition_sha256"] == target_sha
-
-    # 4. Pick row itself carrying matching cross_reference {locator, definition_sha256} -> accepted without --reviewed-targets.
+    # 3. Pick row carrying matching cross_reference {locator, definition_sha256} -> accepted.
     target_picks_bytes = json.dumps(
         {
             "picked_by": {"model": "gemini-4-neon-high", "task": "p1"},
@@ -1582,6 +1774,40 @@ def test_f3_cross_reference_target_requires_reviewed_locator_and_digest_and_is_v
         ensure_ascii=False,
     ).encode()
     picks_path.write_bytes(target_picks_bytes)
+    target_picks_sha = hashlib.sha256(target_picks_bytes).hexdigest()
+
+    # A disagreeing target in the review still skips the row.
+    bad_review_path = tmp_path / "review_bad_ref.json"
+    bad_review_path.write_text(
+        json.dumps(
+            {
+                "approved_by": {"model": "gpt-6.2-sol", "task": "r1"},
+                "rows": [
+                    {
+                        "entry": 200,
+                        "sense": "approve",
+                        "sense_id": "s1",
+                        "cross_reference": {"locator": "sum20_articles:99 [0:5]", "definition_sha256": "1" * 64},
+                        "examples": [],
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        )
+    )
+    doc_rev_bad, sk_rev_bad = decisions.decide(
+        picks_path,
+        bad_review_path,
+        out_path,
+        readers,
+        words_doc,
+        picked_by_override=cli_pick,
+        approved_by_override=cli_rev,
+        picks_sha256=target_picks_sha,
+    )
+    assert doc_rev_bad["cards"] == {}
+    assert [s["reason"] for s in sk_rev_bad] == ["review_cross_reference_mismatch"]
+
     doc, skipped = decisions.decide(
         picks_path,
         review_path,
@@ -1590,7 +1816,7 @@ def test_f3_cross_reference_target_requires_reviewed_locator_and_digest_and_is_v
         words_doc,
         picked_by_override=cli_pick,
         approved_by_override=cli_rev,
-        picks_sha256=hashlib.sha256(target_picks_bytes).hexdigest(),
+        picks_sha256=target_picks_sha,
     )
     assert skipped == []
     card_dec = doc["cards"]["wc_000000000010"]
@@ -1716,10 +1942,12 @@ def test_f4_reason_text_maps_every_emitted_admit_and_decision_code_to_ukrainian(
     cell_html = preview.render_cell(
         {"form_state": "unresolved:future_cell_reason", "obligation": "required", "forms": []}
     )
+    cell_doc = _parse_html(cell_html)
+    assert "future_cell_reason" not in cell_doc.visible_text()
     assert "future_cell_reason" not in cell_html
-    small_match = re.search(r"<small>(.*?)</small>", cell_html)
-    assert small_match is not None
-    assert _is_ukrainian_text(_plain_text(small_match.group(1)))
+    small_el = cell_doc.find(tag="small")
+    assert small_el is not None
+    assert _is_ukrainian_text(small_el.visible_text())
 
 
 def test_f6_build_isolates_post_compile_cross_ref_and_decision_exceptions(tmp_path: Path) -> None:
