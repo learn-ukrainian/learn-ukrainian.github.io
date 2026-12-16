@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import copy
 import hashlib
-import inspect
 import json
 import re
 import sqlite3
@@ -5087,6 +5086,54 @@ def test_decide_reads_default_decisions_dir_never_output_dir_and_excludes_out_fi
             ("entry_mismatch", "binding_entry_mismatch"),
             True,
         ),
+        (
+            "verified_binding_kept_on_link_mismatch",
+            [
+                {
+                    "card_id": "wc_koli00000001",
+                    "word": "коли",
+                    "binding": {"entry": 170386, "ulif": [], "partition": None},
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "meaning_form_link_sha256": "0" * 64,
+                    "examples": [],
+                }
+            ],
+            [
+                {
+                    "card_id": "wc_koli00000001",
+                    "binding": {"entry": 170386, "ulif": [], "partition": None},
+                    "sense": "approve",
+                    "sense_id": "s1",
+                }
+            ],
+            "meaning_form_link_mismatch",
+            True,
+        ),
+        (
+            "verified_binding_kept_on_compile_exception",
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "word": "тато",
+                    "binding": {"entry": 101, "ulif": [], "partition": None},
+                    "sense_id": "s1",
+                    "definition_sha256": "__BAD_SHA__",
+                    "meaning_form_link_sha256": "__BAD_LINK__",
+                    "examples": [],
+                }
+            ],
+            [
+                {
+                    "card_id": "wc_bad000000001",
+                    "binding": {"entry": 101, "ulif": [], "partition": None},
+                    "sense": "approve",
+                    "sense_id": "s1",
+                }
+            ],
+            "error:ValueError:word_compile_boom",
+            True,
+        ),
     ],
 )
 def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
@@ -5125,7 +5172,11 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
     moya_link = _fake_link(200, moya_art)
     koli_link = _fake_link(170386, koli_art, ulif=no_ulif)
 
-    full_compile_case = case_name in ("aux_failure_and_compile_exception_isolated", "aux_chosen_by_compiled_entry_pos")
+    full_compile_case = case_name in (
+        "aux_failure_and_compile_exception_isolated",
+        "aux_chosen_by_compiled_entry_pos",
+        "verified_binding_kept_on_compile_exception",
+    )
     aux_attempts = 0
 
     class _FullCompileReaders(_FakeReaders):
@@ -5155,7 +5206,11 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
             return []
 
         def sum20_official(self, key: str) -> list[dict[str, Any]]:
-            if case_name == "aux_failure_and_compile_exception_isolated" and key == "тато":
+            if (
+                case_name
+                in ("aux_failure_and_compile_exception_isolated", "verified_binding_kept_on_compile_exception")
+                and key == "тато"
+            ):
                 raise ValueError("word_compile_boom")
             return super().sum20_official(key)
 
@@ -5371,7 +5426,16 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
     assert "wc_good00000009" in doc["cards"], case_name
     assert doc["cards"]["wc_good00000009"]["meaning_form_link_sha256"] == good_link, case_name
     assert len(doc["cards"]["wc_good00000009"]["examples"]) == 1, case_name
-    assert doc["bindings"] == {}, case_name
+    if case_name == "verified_binding_kept_on_link_mismatch":
+        assert set(doc["bindings"]) == {"wc_koli00000001"}
+        assert doc["bindings"]["wc_koli00000001"]["entry"] == 170386
+        assert json.loads(out_path.read_text())["bindings"] == doc["bindings"]
+    elif case_name == "verified_binding_kept_on_compile_exception":
+        assert set(doc["bindings"]) == {"wc_bad000000001"}
+        assert doc["bindings"]["wc_bad000000001"]["entry"] == 101
+        assert json.loads(out_path.read_text())["bindings"] == doc["bindings"]
+    else:
+        assert doc["bindings"] == {}, case_name
     if expect_bad_card_absent:
         assert set(doc["cards"]) == {"wc_good00000009"}, case_name
     else:
@@ -5380,7 +5444,6 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
         assert aux_attempts == 1
         assert reasons.count("refusal:aux_unavailable:RuntimeError:aux_db_down") == 2
     if case_name == "aux_chosen_by_compiled_entry_pos":
-        assert "needs_aux" not in inspect.signature(build.compile_word_card).parameters
         w_path = tmp_path / "aux_pos_words.json"
         w_path.write_text(
             json.dumps(
@@ -5557,6 +5620,7 @@ def test_build_rejects_oversized_numeric_ids_from_decision_files(tmp_path: Path)
         ("binding_changed", "change_identity_ulif", "decision_meaning_form_link_changed", False),
         ("link_field_missing", "drop_link_field", "decision_meaning_form_link_changed", False),
         ("example_digest_stale_link", "stale_example_link", "decision_example_digest_mismatch", True),
+        ("several_entries_waiting_candidates", "multi_entry_candidates", "several_dictionary_entries", False),
     ],
 )
 def test_build_invalidates_decision_when_meaning_form_link_changes_or_is_missing(
@@ -5567,7 +5631,126 @@ def test_build_invalidates_decision_when_meaning_form_link_changes_or_is_missing
     expect_sense_approved: bool,
 ) -> None:
     """Defect class: an approval recorded under an older meaning-form link (or without the link digest)
-    survives a changed ULIF/dictionary binding at `build` time instead of keeping the card waiting."""
+    survives a changed ULIF/dictionary binding at `build` time, or a `several_dictionary_entries`
+    waiting row omits candidate links needed by `decide`."""
+    if mutation == "multi_entry_candidates":
+        koli_def = "В який час."
+        koli_art = _sum20_article(30, "КОЛИ", f"КОЛИ́. 1. {koli_def}")
+
+        class _MultiCandReaders(_FakeReaders):
+            def lemma_entries(self, lemma: str, pos: str) -> list[int]:
+                return {("коли", "adv"): [170386], ("коли", "conj"): [170387], ("коли", "part"): [170388]}.get(
+                    (lemma, pos), []
+                )
+
+            def entry_forms(self, entry_id: int) -> list[dict[str, Any]]:
+                if entry_id == 170387:
+                    raise RuntimeError("cand_entry_boom")
+                return super().entry_forms(entry_id)
+
+            def ulif_forms(self, entry_id: int) -> list[dict[str, Any]]:
+                return []
+
+            def stress(self, form: str, tags: str | None, lemma: str | None) -> dict[str, Any]:
+                return {"state": "unresolved", "reason": "no_dictionary_reading", "readings": []}
+
+            def anna_pairs(self, lemma: str) -> list[dict[str, Any]]:
+                return []
+
+        cand_readers = _MultiCandReaders(
+            passages={},
+            forms_by_entry={
+                170386: [{"id": 1, "entry_id": 170386, "form": "коли", "lemma": "коли", "pos": "adv", "tags": "adv"}],
+                170388: [
+                    {"id": 2, "entry_id": 170388, "form": "коли", "lemma": "коли", "pos": "part", "tags": "part:bad"}
+                ],
+            },
+            dict_articles={"коли": [koli_art]},
+            analyses_by_form={
+                "коли": [
+                    {"entry_id": 165656, "form": "коли", "lemma": "кіл", "pos": "noun", "tags": "noun:inanim:p:v_naz"},
+                    {"entry_id": 170386, "form": "коли", "lemma": "коли", "pos": "adv", "tags": "adv:pron:int:rel"},
+                    {"entry_id": 170387, "form": "коли", "lemma": "коли", "pos": "conj", "tags": "conj:subord"},
+                    {"entry_id": 170388, "form": "коли", "lemma": "коли", "pos": "part", "tags": "part"},
+                    {"entry_id": 170389, "form": "коли", "lemma": "коли", "pos": "adv", "tags": "adv:bad"},
+                ]
+            },
+        )
+        words_doc = {
+            "schema": "a1-v9-words.v1",
+            "rows": [
+                {
+                    "card_id": "wc_koli00000001",
+                    "word": "коли",
+                    "pos": None,
+                    "entry": None,
+                    "kind": "word",
+                    "lesson": 3,
+                    "word_id": None,
+                    "reason": "several_dictionary_entries",
+                }
+            ],
+        }
+        w_path = tmp_path / "koli_words.json"
+        w_path.write_text(json.dumps(words_doc, ensure_ascii=False))
+        d_dir = tmp_path / "koli_decisions"
+        d_dir.mkdir()
+        out1 = tmp_path / "koli_out1"
+        summary1 = build.build_course(tmp_path, cand_readers, out1, words_path=w_path, decisions_dir=d_dir)
+        assert summary1["compiled"] == 0
+        assert summary1["waiting"] == 1
+        waiting1 = json.loads((out1 / "waiting.jsonl").read_text().strip())
+        assert expected_reason in waiting1["reasons"]
+        cands = waiting1["candidates"]
+        assert [c["entry"] for c in cands] == [170386, 170387, 170388]
+        assert cands[0]["pos"] == "adv"
+        assert "reason" not in cands[0]
+        assert len(cands[0]["meaning_form_link_sha256"]) == 64
+        assert cands[1] == {"entry": 170387, "pos": "conj", "reason": "error:RuntimeError:cand_entry_boom"}
+        assert cands[2] == {"entry": 170388, "pos": "part", "reason": "refusal:vesum_citation_form_missing"}
+
+        picks_bytes = json.dumps(
+            {
+                "rows": [
+                    {
+                        "entry": 170386,
+                        "word": "коли",
+                        "sense_id": "s1",
+                        "definition_sha256": sources.text_sha256(koli_def),
+                        "meaning_form_link_sha256": cands[0]["meaning_form_link_sha256"],
+                        "examples": [],
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        ).encode()
+        picks_path = tmp_path / "koli_picks.json"
+        review_path = tmp_path / "koli_review.json"
+        picks_path.write_bytes(picks_bytes)
+        review_path.write_text(
+            json.dumps({"rows": [{"entry": 170386, "sense": "approve", "sense_id": "s1"}]}, ensure_ascii=False)
+        )
+        dec_doc, skipped = decisions.decide(
+            picks_path,
+            review_path,
+            d_dir / "koli.json",
+            cand_readers,
+            words_doc,
+            picked_by_override={"model": "gemini-4-neon-high", "task": "pick-koli"},
+            approved_by_override={"model": "gpt-6.2-sol", "task": "rev-koli"},
+            picks_sha256=hashlib.sha256(picks_bytes).hexdigest(),
+            decisions_dir=d_dir,
+            root=tmp_path,
+        )
+        assert skipped == []
+        assert len(dec_doc["cards"]) == 1
+        out2 = tmp_path / "koli_out2"
+        summary2 = build.build_course(tmp_path, cand_readers, out2, words_path=w_path, decisions_dir=d_dir)
+        assert summary2["compiled"] == 1
+        card_out = json.loads((out2 / "cards.jsonl").read_text().strip())
+        assert card_out["meaning_form_link_sha256"] == cands[0]["meaning_form_link_sha256"]
+        assert card_out["views"]["a1"]["sense_id"] == "s1"
+        return
     base_rec = copy.deepcopy(next(r for r in _committed_records() if r["publication"]["status"] == "ready"))
     chosen_sense = base_rec["senses"][0]
     card_id = base_rec["card_id"]

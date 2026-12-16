@@ -268,7 +268,10 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
   `meaning_form_link_sha256` (`decision_meaning_form_link_changed`), or a stale definition,
   cross-reference target, or passage digest, is ignored and recorded as waiting reasons. Verified decisions naming
   explicit VESUM entries for `several_dictionary_entries` words (e.g. `коли` 170386 `adv` and 170387
-  `conj`) expand into separate deterministic cards at build time. Cross-reference senses («Те саме, що …»,
+  `conj`) expand into separate deterministic cards at build time. Until decided, the waiting row of such a
+  word carries `candidates` in `waiting.jsonl` — one `{entry, pos, meaning_form_link_sha256}` object per
+  clean dictionary entry of that spelling (or `reason` if compilation fails), compiled through
+  `compile_word_card` with the same row `decide` builds. Cross-reference senses («Те саме, що …»,
   «Присл. до …») resolve their target article definition once and show it underneath with its source; a
   lesson sense whose reference target is missing, unbound or changed keeps the card waiting
   (`sense_reference_missing`, `decision_cross_reference_unbound`, `decision_cross_reference_changed`).

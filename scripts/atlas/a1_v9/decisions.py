@@ -586,6 +586,28 @@ def _deterministic_card_id(entry: int, word: str, reserved: set[str], minted: di
         salt += 1
 
 
+def multi_entry_word_row(
+    ambig: dict[str, Any],
+    entry: int,
+    readers: Any,
+    reserved: set[str],
+    minted: dict[tuple[int, str], str],
+) -> dict[str, Any]:
+    """Build the synthetic word row `decide` uses for one explicit VESUM entry of a multi-entry word."""
+    pos: str | None = None
+    if readers is not None and hasattr(readers, "entry_forms"):
+        forms = readers.entry_forms(entry)
+        if forms:
+            pos = str(forms[0].get("pos") or "") or None
+    return {
+        "card_id": _deterministic_card_id(entry, ambig["word"], reserved, minted),
+        "word": ambig["word"],
+        "entry": entry,
+        "pos": pos,
+        "lesson": ambig.get("lesson"),
+    }
+
+
 def _resolve_word_row(
     entry: int,
     word: str,
@@ -614,18 +636,7 @@ def _resolve_word_row(
     ambig = next((r for r in word_rows if r.get("entry") is None), None)
     if ambig is None:
         return None
-    pos: str | None = None
-    if readers is not None and hasattr(readers, "entry_forms"):
-        forms = readers.entry_forms(entry)
-        if forms:
-            pos = str(forms[0].get("pos") or "") or None
-    return {
-        "card_id": _deterministic_card_id(entry, ambig["word"], reserved, minted),
-        "word": ambig["word"],
-        "entry": entry,
-        "pos": pos,
-        "lesson": ambig.get("lesson"),
-    }
+    return multi_entry_word_row(ambig, entry, readers, reserved, minted)
 
 
 def decide(
@@ -977,7 +988,6 @@ def decide(
         raw_rev_binding = review.get("binding")
         has_rev_binding = raw_rev_binding is not None
         resolved_binding: dict[str, Any] | None = None
-        pending_binding_record: dict[str, Any] | None = None
         try:
             if has_pick_binding or has_rev_binding:
                 pick_b: dict[str, Any] | None = None
@@ -1073,7 +1083,7 @@ def decide(
                     binding_record["vesum_build_sha256"] = supplied_build_sha
                 if hom_key:
                     binding_record["homonym_key"] = hom_key
-                pending_binding_record = binding_record
+                bindings[card_id] = binding_record
             else:
                 existing_b = existing_bindings.get(card_id)
                 if existing_b is not None:
@@ -1136,14 +1146,10 @@ def decide(
                 and pick.get("cross_reference") is None
                 and review.get("cross_reference") is None
             ):
-                if pending_binding_record is not None:
-                    bindings[card_id] = pending_binding_record
                 continue
 
             sense_verdict = review.get("sense")
             if sense_verdict != "approve":
-                if pending_binding_record is not None:
-                    bindings[card_id] = pending_binding_record
                 label = (
                     sense_verdict
                     if isinstance(sense_verdict, str) and sense_verdict
@@ -1408,8 +1414,6 @@ def decide(
                 card_entry["pos"] = word_row["pos"]
             if cross_reference is not None:
                 card_entry["cross_reference"] = cross_reference
-            if pending_binding_record is not None:
-                bindings[card_id] = pending_binding_record
             cards[card_id] = card_entry
         except Exception as exc:
             skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": _exc_reason(exc)})

@@ -20,6 +20,7 @@ from .decisions import (
     load_bindings,
     load_decisions,
     load_pilot_homonyms,
+    multi_entry_word_row,
     parse_id,
     validate_binding,
 )
@@ -805,6 +806,65 @@ def resolve_bound_sense_block(
     return block, teaching
 
 
+def _multi_entry_candidates(
+    readers: Any,
+    row: dict[str, Any],
+    a1_homonyms: dict[str, dict[str, Any]],
+    homonym_decisions: dict[str, dict[str, Any]],
+    reserved_ids: set[str],
+    minted_ids: dict[tuple[int, str], str],
+    *,
+    get_aux: Any = None,
+    compile_fn: Any = None,
+) -> list[dict[str, Any]]:
+    """Compute candidate `meaning_form_link_sha256` entries for a `several_dictionary_entries` waiting row."""
+    if not hasattr(readers, "analyses"):
+        return []
+    word = str(row["word"])
+    word_key = normalize_key(word)
+    try:
+        analyses = readers.analyses(word)
+    except Exception:
+        return []
+    entries_by_id: dict[int, str | None] = {}
+    for form_row in analyses:
+        lemma = str(form_row.get("lemma") or "")
+        form_text = str(form_row.get("form") or "")
+        tags = str(form_row.get("tags") or "")
+        if not is_clean(tags) or form_text != lemma or normalize_key(lemma) != word_key:
+            continue
+        eid = parse_id(form_row.get("entry_id"))
+        if eid is None or eid in entries_by_id:
+            continue
+        entries_by_id[eid] = str(form_row.get("pos") or "") or None
+    out: list[dict[str, Any]] = []
+    for eid in sorted(entries_by_id):
+        cand_pos = entries_by_id[eid]
+        try:
+            cand_row = multi_entry_word_row(row, eid, readers, reserved_ids, minted_ids)
+            cand_pos = cand_row.get("pos") or cand_pos
+            record = compile_word_card(
+                readers,
+                cand_row,
+                None,
+                a1_homonyms,
+                homonym_decisions,
+                get_aux=get_aux,
+                compile_fn=compile_fn,
+            )
+            require(record is not None, "compile_word_card_missing_entry")
+            assert record is not None
+            link_sha = meaning_form_link(record["identity"])
+        except Refusal as refusal:
+            out.append({"entry": eid, "pos": cand_pos, "reason": f"refusal:{refusal}"})
+            continue
+        except Exception as exc:  # isolate per-candidate compile failure so waiting build never aborts
+            out.append({"entry": eid, "pos": cand_pos, "reason": f"error:{type(exc).__name__}:{exc}"})
+            continue
+        out.append({"entry": eid, "pos": cand_pos, "meaning_form_link_sha256": link_sha})
+    return out
+
+
 def build_course(
     root: Path,
     readers: Any,
@@ -992,6 +1052,8 @@ def build_course(
             selection_ids.setdefault(row["word"], row["card_id"])
 
     get_aux = make_aux_loader(readers)
+    reserved_ids = set(known_card_ids)
+    minted_ids: dict[tuple[int, str], str] = {}
 
     compiled_cards: list[dict[str, Any]] = []
     waiting_rows: list[dict[str, Any]] = []
@@ -1055,19 +1117,29 @@ def build_course(
             reasons_uncomp = _uncompiled_reasons(row)
             if binding_ignore_reason and binding_ignore_reason not in reasons_uncomp:
                 reasons_uncomp.append(binding_ignore_reason)
-            waiting_rows.append(
-                {
-                    "card_id": card_id,
-                    "word": row["word"],
-                    "pos": row.get("pos"),
-                    "teaching_pos": _waiting_teaching_pos(readers, None, row.get("pos")),
-                    "kind": row.get("kind", "word"),
-                    "lesson": lesson,
-                    "entry": None,
-                    "status": "uncompiled",
-                    "reasons": reasons_uncomp,
-                }
-            )
+            waiting_item: dict[str, Any] = {
+                "card_id": card_id,
+                "word": row["word"],
+                "pos": row.get("pos"),
+                "teaching_pos": _waiting_teaching_pos(readers, None, row.get("pos")),
+                "kind": row.get("kind", "word"),
+                "lesson": lesson,
+                "entry": None,
+                "status": "uncompiled",
+                "reasons": reasons_uncomp,
+            }
+            if "several_dictionary_entries" in reasons_uncomp:
+                waiting_item["candidates"] = _multi_entry_candidates(
+                    readers,
+                    row,
+                    a1_homonyms,
+                    homonym_decisions,
+                    reserved_ids,
+                    minted_ids,
+                    get_aux=get_aux if using_default_compiler else None,
+                    compile_fn=None if using_default_compiler else compile_fn,
+                )
+            waiting_rows.append(waiting_item)
             continue
 
         try:
