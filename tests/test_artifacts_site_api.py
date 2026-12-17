@@ -210,15 +210,43 @@ def test_deployments_surfaces_gh_error_gracefully(monkeypatch, caplog):
 
 
 def test_deployments_returns_parsed_runs(monkeypatch):
+    captured: list[list[str]] = []
+
     class FakeProc:
         returncode = 0
         stdout = '[{"databaseId":1,"conclusion":"success","headSha":"abc","displayTitle":"deploy"}]'
         stderr = ""
 
-    monkeypatch.setattr(site_router, "_run", lambda *_a, **_kw: FakeProc())
+    def fake_run(cmd, *_a, **_kw):
+        captured.append(list(cmd))
+        return FakeProc()
+
+    monkeypatch.setattr(site_router, "_run", fake_run)
 
     body = client.get("/api/site/deployments?limit=1").json()
     assert body["runs"][0]["conclusion"] == "success"
+    assert "--workflow" in captured[0]
+    wf_idx = captured[0].index("--workflow")
+    assert captured[0][wf_idx + 1] == "deploy-pages.yml"
+
+
+def test_deployments_surfaces_typed_github_http_error_and_status(monkeypatch):
+    """Defect class: site_router hid github_http_error status (e.g. 404/502) behind an opaque error string (#13892)."""
+
+    class FakeHttpErrorProc:
+        returncode = 1
+        stdout = ""
+        stderr = '{"error": "github_http_error", "reset_at": 1797468461, "status": 404}'
+
+    monkeypatch.setattr(site_router, "_run", lambda *_a, **_kw: FakeHttpErrorProc())
+
+    resp = client.get("/api/site/deployments")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["runs"] == []
+    assert body["error"] == "Could not load recent deployments."
+    assert body["reason"] == "github_http_error"
+    assert body["status"] == 404
 
 
 # ---------------------------------------------------------------------

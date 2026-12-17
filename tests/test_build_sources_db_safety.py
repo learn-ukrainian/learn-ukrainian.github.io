@@ -771,6 +771,21 @@ class TestJournalModeAfterRebuild:
         finally:
             fresh.close()
 
+    def test_published_generation_reports_its_delete_journal_mode(self, tmp_path, capsys):
+        from lu_machinery.storage import generations
+
+        selector = tmp_path / generations.SELECTOR_NAME
+        _make_populated_db(selector)
+        bs.declare_wal(selector)
+        selector.chmod(0o444)
+        with generations.writer_lock(selector) as held:
+            previous = generations.publish_generation(selector, held, mode="bootstrap").generation
+        bs.build(selector, tmp_path, tmp_path, tmp_path, force=True)
+        published = selector.resolve(strict=True)
+        assert published != previous
+        assert published.read_bytes()[18:20] == b"\x01\x01"
+        assert f"Published generation {published.name} (journal_mode=delete)" in capsys.readouterr().out
+
     def test_declare_wal_fails_loudly_when_sqlite_declines(self, tmp_path):
         p = tmp_path / "plain.db"
         _make_populated_db(p)

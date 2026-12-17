@@ -4108,6 +4108,7 @@ def check_9_stress_and_render(
             include_activities_tab=(lesson_entry.get("kind") != "about"),
             audio_vocabulary=[entry for _, entry in audio_vocabulary],
             workbook_only=adapt,
+            vocab_deck_first=trial is not None,
         )
     except Exception as exc:
         return CheckResult(check=9, passed=False, reason=f"MDX rendering failed: {exc}", layer="writer")

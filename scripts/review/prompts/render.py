@@ -36,7 +36,7 @@ from lu_machinery.review.render_contract import (
     RENDER_RECORD_KEY,
     ReviewContractError,
     render_record,
-    trusted_core_context,
+    rules_core_context,
 )
 
 from scripts.build.fresh.cli import _load_cited_records
@@ -680,7 +680,7 @@ def render(
     if review_access not in {"full", "isolated"}:
         raise RenderError("review_access_invalid")
     try:
-        core_prefix, core_dependency = trusted_core_context() if rules_context is None else rules_context
+        core_prefix, core_dependency = rules_core_context() if rules_context is None else rules_context
     except ReviewContractError as exc:
         raise RenderError(str(exc)) from exc
     root = (repo_root or REPO_ROOT).resolve()

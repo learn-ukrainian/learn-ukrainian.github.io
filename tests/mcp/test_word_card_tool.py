@@ -491,8 +491,8 @@ def test_editing_word_card_changes_the_digest_and_refuses_the_launch(tmp_path):
         SERVER_ENTRY,
         ReviewContractError,
         check_launch_contract,
+        rules_core_context,
         server_code,
-        trusted_core_context,
     )
 
     checkout = tmp_path / "checkout"
@@ -506,7 +506,7 @@ def test_editing_word_card_changes_the_digest_and_refuses_the_launch(tmp_path):
         "server_interpreter": str(interpreter),
         "server_digest": before.digest,
         "server_components": before.components(),
-        "machinery_dependencies": {"rules_core": trusted_core_context()[1]},
+        "machinery_dependencies": {"rules_core": rules_core_context()[1]},
     }
     check_launch_contract(contract, checkout, interpreter)  # Unchanged: admitted.
 

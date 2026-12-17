@@ -7,10 +7,11 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/monitor.css">
 <style>
-body { min-height: 100vh; }
-.top-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 24px; position:sticky; top:0; z-index:10; }
+*, *::before, *::after { box-sizing: border-box; }
+body { min-height: 100vh; margin: 0; }
+.top-bar { display:flex; align-items:center; justify-content:space-between; gap:12px 16px; padding:16px 24px; position:sticky; top:0; z-index:10; }
 .top-left h1 { font-size:24px; margin:0; }
-.top-right { display:flex; align-items:center; gap:10px; color:var(--text3); font-size:12px; }
+.top-right { display:flex; align-items:center; flex-wrap:wrap; gap:8px 10px; color:var(--text3); font-size:12px; min-width:0; max-width:100%; }
 .btn { background:var(--bg2); border:1px solid var(--border); color:var(--text); border-radius:4px; padding:7px 12px; font:inherit; font-size:12px; cursor:pointer; }
 .btn:hover { border-color:var(--accent); color:var(--accent); }
 .btn:disabled { opacity:.55; cursor:default; }
@@ -28,9 +29,9 @@ body { min-height: 100vh; }
 .filters { display:grid; grid-template-columns: minmax(180px, 1.4fr) repeat(5, minmax(110px, 1fr)); gap:10px; margin-bottom: 26px; min-width:0; }
 .filters input, .filters select { background:#fffaf0; color:var(--text); border:1px solid var(--border); border-radius:4px; box-sizing:border-box; padding:9px 10px; font:inherit; font-size:13px; width:100%; min-width:0; }
 .group { margin: 26px 0 34px; }
-.group h3 { font-family: Charter, Georgia, serif; font-size:21px; border-bottom:1px solid var(--border); padding-bottom:8px; margin:0 0 14px; display:flex; justify-content:space-between; gap:12px; }
+.group h3 { font-family: Charter, Georgia, serif; font-size:21px; border-bottom:1px solid var(--border); padding-bottom:8px; margin:0 0 14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
 .group h3 span { color:var(--text3); font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size:12px; font-weight:500; }
-.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap:14px; min-width:0; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap:14px; min-width:0; }
 .artifact-card { display:block; background:var(--bg2); color:var(--text); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:4px; padding:15px 16px; text-decoration:none; min-height:158px; min-width:0; overflow:hidden; transition: box-shadow .15s ease, border-color .15s ease; }
 .artifact-card:hover { border-color:var(--accent); box-shadow:0 8px 24px rgba(122,28,32,.08); }
 .card-top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; margin-bottom:10px; min-width:0; }
@@ -40,18 +41,21 @@ body { min-height: 100vh; }
 .card-path { color:var(--text3); font-size:11px; margin-top:4px; word-break:break-all; }
 .pill { display:inline-flex; align-items:center; border:1px solid var(--border); border-radius:999px; padding:2px 8px; font-size:11px; font-weight:700; text-transform:uppercase; white-space:nowrap; }
 .pill.ok { color:var(--green); background:rgba(61,107,74,.12); }
-.pill.warn, .pill.unknown { color:var(--yellow); background:rgba(168,132,43,.13); }
+.pill.warn { color:var(--yellow); background:rgba(168,132,43,.13); }
 .pill.fail { color:var(--red); background:rgba(156,40,40,.13); }
+.pill.info { color:var(--text2); background:var(--bg3); text-transform:none; font-weight:600; }
 .pill.type { color:var(--blue); background:rgba(42,86,128,.1); text-transform:none; font-weight:600; }
-.meta { color:var(--text3); font-size:12px; margin-bottom:10px; }
+.meta { color:var(--text3); font-size:12px; margin-bottom:10px; overflow-wrap:anywhere; }
 .summary { color:var(--text2); font-size:13px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
 .badges { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
 .badge { background:var(--bg3); border:1px solid var(--border); color:var(--text2); border-radius:999px; padding:2px 8px; font-size:11px; }
+.pager { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:14px 0; color:var(--text3); font-size:12px; }
+.pager-actions { display:flex; gap:8px; }
 .empty, .loading { background:var(--bg2); border:1px solid var(--border); padding:22px; border-radius:4px; color:var(--text3); }
 .loading { display:flex; align-items:center; gap:10px; }
 .spinner { width:16px; height:16px; border:2px solid var(--border); border-top-color:var(--accent); border-radius:50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.skeleton-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap:14px; }
+.skeleton-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap:14px; }
 .skeleton-card { background:var(--bg2); border:1px solid var(--border); border-radius:4px; min-height:158px; padding:16px; }
 .skeleton-line { height:12px; background:linear-gradient(90deg, var(--bg3), var(--bg), var(--bg3)); background-size:200% 100%; animation: shimmer 1.2s infinite; border-radius:4px; margin-bottom:10px; }
 .skeleton-line.wide { width:85%; }
@@ -64,14 +68,18 @@ body { min-height: 100vh; }
   .filters { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) {
+  .top-bar { padding:12px 14px; }
+  .wrap { padding:18px 14px 48px; }
   .filters { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="top-bar">
   <div class="top-left"><h1>Artifacts</h1></div>
   <div class="top-right">
+    <div id="theme-toggle"></div>
     <span id="refresh-info">Loading…</span>
     <button class="btn" id="refresh-btn" type="button" disabled>Refresh</button>
   </div>
@@ -79,7 +87,7 @@ body { min-height: 100vh; }
   <script src="/product-nav.js"></script>
 </div>
 
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <section class="hero">
     <div>
       <h2>Documents, handoffs, reports</h2>
@@ -100,27 +108,35 @@ body { min-height: 100vh; }
   <section class="filters" aria-label="Artifact filters">
     <input id="search" placeholder="Search titles, paths, KPI summaries" autocomplete="off">
     <select id="class-filter"><option value="">All classes</option></select>
-    <select id="status-filter">
-      <option value="">All statuses</option>
-      <option value="ok">ok</option>
-      <option value="warn">warn</option>
-      <option value="fail">fail</option>
-      <option value="unknown">unknown</option>
-    </select>
+    <select id="status-filter"><option value="">All statuses</option></select>
     <select id="author-filter"><option value="">All authors</option></select>
     <select id="type-filter"><option value="">All types</option><option value="html">HTML</option><option value="md">MD</option></select>
-    <input id="date-filter" type="date" aria-label="Date from">
+    <input id="date-filter" type="text" inputmode="numeric" pattern="\d{4}-\d{2}-\d{2}" placeholder="From YYYY-MM-DD" aria-label="Date from (YYYY-MM-DD)">
   </section>
 
+  <nav class="pager" id="pager-top" aria-label="Artifact pages" hidden></nav>
   <section id="groups"></section>
+  <nav class="pager" id="pager-bottom" aria-label="Artifact pages" hidden></nav>
 </main>
 
 <script>
-const state = { artifacts: [], filtered: [], generatedAt: null, loading: true };
+const PAGE_SIZE = 100;
+const state = {
+  artifacts: [],
+  total: 0,
+  indexTotal: 0,
+  offset: 0,
+  generatedAt: null,
+  loading: true,
+  facets: { classes: [], authors: [], statuses: [] },
+  requestId: 0,
+};
 const els = {
   total: document.getElementById('total-count'),
   totalSub: document.getElementById('total-sub'),
   groups: document.getElementById('groups'),
+  pagerTop: document.getElementById('pager-top'),
+  pagerBottom: document.getElementById('pager-bottom'),
   search: document.getElementById('search'),
   classFilter: document.getElementById('class-filter'),
   statusFilter: document.getElementById('status-filter'),
@@ -134,13 +150,8 @@ const els = {
 };
 
 function escapeHtml(value) {
-  const node = document.createElement('span');
-  node.textContent = value == null ? '' : String(value);
-  return node.innerHTML;
-}
-
-function optionList(values) {
-  return values.map(value => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join('');
+  return String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 
 function artifactType(item) {
@@ -150,14 +161,30 @@ function artifactType(item) {
   return '';
 }
 
-function formatStatus(status) {
-  // Artifact statuses are free text in source metadata; the pill shows the
-  // same closed bucket (ok/warn/fail/unknown) that the status filter uses.
-  return statusClass(status);
+function statusPill(status) {
+  const label = String(status || '').trim();
+  if (!label || label.toLowerCase() === 'unknown') return '';
+  const low = label.toLowerCase();
+  let cls = 'info';
+  if (['ok', 'pass', 'green', 'accepted', 'approved', 'approved-design', 'final', 'current', 'active'].includes(low)) cls = 'ok';
+  else if (['fail', 'error', 'red'].includes(low)) cls = 'fail';
+  else if (['warn', 'draft', 'migrated'].includes(low) || low.startsWith('draft')) cls = 'warn';
+  return `<span class="pill ${cls}">${escapeHtml(label)}</span>`;
+}
+
+function formatDate(item) {
+  const utc = window.ProductChrome.formatUtc(item.modified_at);
+  if (item.date && item.modified_at && item.modified_at.startsWith(item.date)) return utc || item.date;
+  return item.date || utc || 'undated';
 }
 
 function formatAuthor(author) {
   return author && author.trim() ? author.trim() : '—';
+}
+
+function validDateFrom() {
+  const raw = els.dateFilter.value.trim();
+  return /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : '';
 }
 
 function filtersActive() {
@@ -167,43 +194,29 @@ function filtersActive() {
     || els.statusFilter.value
     || els.authorFilter.value
     || els.typeFilter.value
-    || els.dateFilter.value
+    || els.dateFilter.value.trim()
   );
 }
 
+function syncSelect(selectEl, allLabel, values) {
+  const keep = selectEl.value;
+  const items = keep && !values.includes(keep) ? [keep, ...values] : values;
+  selectEl.replaceChildren(
+    new Option(allLabel, ''),
+    ...items.map(value => new Option(value, value)),
+  );
+  selectEl.value = keep || '';
+}
+
 function initFilters() {
-  const classes = [...new Set(state.artifacts.map(item => item.class).filter(Boolean))].sort();
-  const authors = [...new Set(state.artifacts.map(item => item.author).filter(Boolean))].sort();
-  const keep = {
-    class: els.classFilter.value,
-    author: els.authorFilter.value,
-  };
-  els.classFilter.innerHTML = '<option value="">All classes</option>' + optionList(classes);
-  els.authorFilter.innerHTML = '<option value="">All authors</option>' + optionList(authors);
-  els.classFilter.value = classes.includes(keep.class) ? keep.class : '';
-  els.authorFilter.value = authors.includes(keep.author) ? keep.author : '';
-}
-
-function artifactMatches(item) {
-  const q = els.search.value.trim().toLowerCase();
-  const haystack = [item.title, item.path, item.kpi_summary, item.author, item.class].join(' ').toLowerCase();
-  if (q && !haystack.includes(q)) return false;
-  if (els.classFilter.value && item.class !== els.classFilter.value) return false;
-  if (els.statusFilter.value && statusClass(item.status) !== els.statusFilter.value) return false;
-  if (els.authorFilter.value && item.author !== els.authorFilter.value) return false;
-  if (els.typeFilter.value && artifactType(item) !== els.typeFilter.value) return false;
-  if (els.dateFilter.value && item.date < els.dateFilter.value) return false;
-  return true;
-}
-
-function statusClass(status) {
-  if (status === 'ok') return 'ok';
-  if (status === 'fail') return 'fail';
-  if (status === 'warn') return 'warn';
-  return 'unknown';
+  syncSelect(els.classFilter, 'All classes', state.facets.classes || []);
+  syncSelect(els.statusFilter, 'All statuses', state.facets.statuses || []);
+  syncSelect(els.authorFilter, 'All authors', state.facets.authors || []);
 }
 
 function renderLoading() {
+  els.pagerTop.hidden = true;
+  els.pagerBottom.hidden = true;
   els.groups.innerHTML = `
     <div class="loading"><span class="spinner" aria-hidden="true"></span> Loading artifact index…</div>
     <div class="skeleton-grid" aria-hidden="true">
@@ -224,6 +237,7 @@ function renderCard(item) {
   const agents = (item.agents || []).map(a => `<span class="badge">${escapeHtml(a)}</span>`).join('');
   const summary = item.kpi_summary || (type === 'md' ? 'Markdown document — open to view source.' : item.path);
   const showPath = item.title && item.path && item.title !== item.path.split('/').pop()?.replace(/\.(html|md)$/i, '');
+  const pill = statusPill(item.status);
   return `<a class="artifact-card" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">
     <div class="card-top">
       <div>
@@ -232,25 +246,54 @@ function renderCard(item) {
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
         ${type ? `<span class="pill type">${escapeHtml(type.toUpperCase())}</span>` : ''}
-        <span class="pill ${statusClass(item.status)}">${escapeHtml(formatStatus(item.status))}</span>
+        ${pill}
       </div>
     </div>
-    <div class="meta">${escapeHtml(item.date || 'undated')} · ${escapeHtml(item.class || 'document')} · ${escapeHtml(formatAuthor(item.author))}</div>
+    <div class="meta">${escapeHtml(formatDate(item))} · ${escapeHtml(item.class || 'document')} · ${escapeHtml(formatAuthor(item.author))}</div>
     <div class="summary">${escapeHtml(summary)}</div>
     <div class="badges">${issues}${prs}${agents}</div>
   </a>`;
 }
 
-function render() {
-  state.filtered = state.artifacts.filter(artifactMatches);
-  els.total.textContent = state.filtered.length;
-  els.totalSub.textContent = `of ${state.artifacts.length} total`;
-  els.clearFilters.hidden = !filtersActive();
-  els.filterHint.textContent = filtersActive()
-    ? `Showing ${state.filtered.length} of ${state.artifacts.length} artifacts`
-    : 'Filter by class, status, author, type, or date.';
+function renderPager(el, start, end) {
+  if (!state.total) {
+    el.hidden = true;
+    el.innerHTML = '';
+    return;
+  }
+  const hasPrev = state.offset > 0;
+  const hasNext = state.offset + state.artifacts.length < state.total;
+  el.hidden = false;
+  el.innerHTML = `
+    <span>Showing ${start}–${end} of ${state.total} (newest first)</span>
+    <div class="pager-actions">
+      <button class="btn" type="button" data-page="prev" ${hasPrev ? '' : 'disabled'}>Previous</button>
+      <button class="btn" type="button" data-page="next" ${hasNext ? '' : 'disabled'}>Next</button>
+    </div>`;
+  el.querySelector('[data-page="prev"]').addEventListener('click', () => {
+    state.offset = Math.max(0, state.offset - PAGE_SIZE);
+    loadArtifacts(false);
+  });
+  el.querySelector('[data-page="next"]').addEventListener('click', () => {
+    state.offset += PAGE_SIZE;
+    loadArtifacts(false);
+  });
+}
 
-  if (!state.filtered.length) {
+function render() {
+  const start = state.artifacts.length ? state.offset + 1 : 0;
+  const end = state.offset + state.artifacts.length;
+  els.total.textContent = state.total;
+  els.totalSub.textContent = `of ${state.indexTotal} total`;
+  els.clearFilters.hidden = !filtersActive();
+  els.filterHint.textContent = state.artifacts.length
+    ? `Showing ${start}–${end} of ${state.total} matching artifacts`
+    : (filtersActive() ? 'No artifacts match the current filters.' : 'Filter by class, status, author, type, or date.');
+
+  renderPager(els.pagerTop, start, end);
+  renderPager(els.pagerBottom, start, end);
+
+  if (!state.artifacts.length) {
     els.groups.innerHTML = filtersActive()
       ? `<div class="empty">No artifacts match the current filters. <button class="btn" type="button" id="empty-clear">Clear filters</button></div>`
       : '<div class="empty">No artifacts found in the index.</div>';
@@ -259,18 +302,7 @@ function render() {
     return;
   }
 
-  const byClass = new Map();
-  for (const item of state.filtered) {
-    const key = item.class || 'document';
-    if (!byClass.has(key)) byClass.set(key, []);
-    byClass.get(key).push(item);
-  }
-  els.groups.innerHTML = [...byClass.entries()].map(([group, items]) => `
-    <section class="group">
-      <h3>${escapeHtml(group)} <span>${items.length} artifact${items.length === 1 ? '' : 's'}</span></h3>
-      <div class="grid">${items.map(renderCard).join('')}</div>
-    </section>
-  `).join('');
+  els.groups.innerHTML = `<div class="grid">${state.artifacts.map(renderCard).join('')}</div>`;
 }
 
 function clearFilters() {
@@ -280,7 +312,7 @@ function clearFilters() {
   els.authorFilter.value = '';
   els.typeFilter.value = '';
   els.dateFilter.value = '';
-  render();
+  loadArtifacts(true);
 }
 
 function setRefreshInfo() {
@@ -288,46 +320,74 @@ function setRefreshInfo() {
     els.refreshInfo.textContent = 'Loading…';
     return;
   }
-  const when = state.generatedAt ? new Date(state.generatedAt) : new Date();
-  els.refreshInfo.textContent = `Updated ${when.toLocaleTimeString()}`;
+  const stamp = window.ProductChrome.formatUtc(state.generatedAt || new Date());
+  els.refreshInfo.textContent = `Updated ${stamp || 'unknown'}`;
 }
 
-async function loadArtifacts() {
+function buildQueryParams() {
+  const params = new URLSearchParams();
+  params.set('limit', String(PAGE_SIZE));
+  params.set('offset', String(state.offset));
+  const q = els.search.value.trim();
+  if (q) params.set('q', q);
+  if (els.classFilter.value) params.set('class', els.classFilter.value);
+  if (els.statusFilter.value) params.set('status', els.statusFilter.value);
+  if (els.authorFilter.value) params.set('author', els.authorFilter.value);
+  if (els.typeFilter.value) params.set('type', els.typeFilter.value);
+  const dateFrom = validDateFrom();
+  if (dateFrom) params.set('date_from', dateFrom);
+  return params;
+}
+
+async function loadArtifacts(resetOffset = false) {
+  if (resetOffset) state.offset = 0;
+  const reqId = ++state.requestId;
   state.loading = true;
   els.refreshBtn.disabled = true;
   renderLoading();
   setRefreshInfo();
   try {
-    const response = await fetch('/api/artifacts/html');
+    const response = await fetch('/api/artifacts/html?' + buildQueryParams().toString());
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
+    if (reqId !== state.requestId) return;
     state.artifacts = data.artifacts || [];
+    state.total = Number.isFinite(data.total) ? data.total : state.artifacts.length;
+    state.indexTotal = Number.isFinite(data.index_total) ? data.index_total : state.total;
     state.generatedAt = data.generated_at || null;
+    if (data.facets) state.facets = data.facets;
     initFilters();
     render();
   } catch (error) {
+    if (reqId !== state.requestId) return;
     els.total.textContent = '!';
     els.totalSub.textContent = 'load failed';
     els.groups.innerHTML = `<div class="empty">Failed to load artifacts: ${escapeHtml(error.message)}</div>`;
   } finally {
-    state.loading = false;
-    els.refreshBtn.disabled = false;
-    setRefreshInfo();
+    if (reqId === state.requestId) {
+      state.loading = false;
+      els.refreshBtn.disabled = false;
+      setRefreshInfo();
+    }
   }
 }
 
 let searchTimer = null;
 els.search.addEventListener('input', () => {
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(render, 180);
+  searchTimer = setTimeout(() => loadArtifacts(true), 200);
 });
-[els.classFilter, els.statusFilter, els.authorFilter, els.dateFilter, els.typeFilter].forEach(el => {
-  el.addEventListener('change', render);
+els.dateFilter.addEventListener('input', () => {
+  const raw = els.dateFilter.value.trim();
+  if (!raw || /^\d{4}-\d{2}-\d{2}$/.test(raw)) loadArtifacts(true);
+});
+[els.classFilter, els.statusFilter, els.authorFilter, els.typeFilter, els.dateFilter].forEach(el => {
+  el.addEventListener('change', () => loadArtifacts(true));
 });
 els.clearFilters.addEventListener('click', clearFilters);
-els.refreshBtn.addEventListener('click', loadArtifacts);
+els.refreshBtn.addEventListener('click', () => loadArtifacts(false));
 
-loadArtifacts();
+loadArtifacts(true);
 </script>
 </body>
 </html>

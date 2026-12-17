@@ -20,7 +20,7 @@ body { min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, 'Segoe
 .stat { background:var(--bg2); border:1px solid var(--border); border-radius:4px; padding:14px 16px; }
 .stat .value { color:var(--accent); font-family: Charter, Georgia, serif; font-size:30px; font-weight:700; line-height:1; }
 .stat .label { color:var(--text3); font-size:11px; letter-spacing:.08em; margin-top:7px; text-transform:uppercase; }
-.cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(245px, 1fr)); gap:12px; width:100%; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(245px, 100%), 1fr)); gap:12px; width:100%; }
 .card { background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--text3); border-radius:4px; color:var(--text); display:block; min-height:154px; padding:16px 17px; text-decoration:none; transition:border-color .15s, box-shadow .15s; }
 .card:hover { border-color:var(--accent); box-shadow:0 8px 24px rgba(122,28,32,.08); text-decoration:none; }
 .card .icon { color:var(--accent); font-size:24px; margin-bottom:8px; }
@@ -44,6 +44,7 @@ body { min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, 'Segoe
     <h1>Learn Ukrainian</h1>
     <span>Curriculum state and published output</span>
   </div>
+  <div id="theme-toggle"></div>
   <nav class="monitor-nav" id="product-nav" aria-label="Products"></nav>
   <script src="/product-nav.js"></script>
 </div>
@@ -98,16 +99,11 @@ async function fetchJson(path) {
 }
 
 function freshnessLine(meta) {
-  const raw = meta && meta.generated_at;
-  const when = raw ? new Date(raw) : null;
-  const known = when instanceof Date && !Number.isNaN(when.getTime());
-  const clock = known
-    ? when.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
-    : null;
+  const clock = window.ProductChrome.formatUtc(meta && meta.generated_at);
   const lead = clock ? `Updated ${clock}` : 'Updated at an unknown time';
-  const age = meta && Number.isFinite(meta.age_s) ? Math.floor(meta.age_s) : null;
+  const age = meta && Number.isFinite(meta.age_s) ? meta.age_s : null;
   const stale = age == null || meta.stale || age > meta.stale_after_s;
-  const ageLabel = age == null ? 'age unknown' : `${age}s old`;
+  const ageLabel = (age != null && window.ProductChrome.plainAge(age)) || 'age unknown';
   return `${stale ? 'Stale · ' : ''}${lead} · ${ageLabel}`;
 }
 

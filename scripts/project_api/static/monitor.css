@@ -19,6 +19,44 @@
   --accent: #7a1c20;
 }
 
+:root[data-theme="light"] { color-scheme: light; }
+
+#theme-toggle { flex: 0 0 auto; }
+
+.theme-options {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg2);
+}
+
+.theme-options button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  min-height: 28px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+
+.theme-options button:hover { text-decoration: underline; }
+
+.theme-options button[aria-pressed="true"] {
+  background: var(--bg3);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.theme-memory { display: block; font-size: 11px; color: var(--text3); }
+
 body {
   background:
     linear-gradient(rgba(26, 26, 26, 0.025) 1px, transparent 1px),
@@ -115,7 +153,7 @@ a { color: var(--accent); }
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin: -10px 24px 18px;
+  margin: 12px 24px 12px;
   font-size: 12px;
 }
 
@@ -324,6 +362,8 @@ table,
     width: 100%;
   }
 
+  .theme-options button { min-height: 24px; padding: 1px 7px; font-size: 11px; }
+
   .layout {
     flex-direction: column !important;
     min-height: 0 !important;
@@ -366,7 +406,7 @@ table,
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --bg: #1a1714;
     --bg2: #241f1b;
@@ -386,29 +426,42 @@ table,
     --accent: #f0a8a4;
   }
 
-  body {
-    background:
-      linear-gradient(rgba(247, 242, 234, 0.04) 1px, transparent 1px),
-      var(--bg);
+  :root:not([data-theme="light"]) body {
+    background: linear-gradient(rgba(247, 242, 234, 0.04) 1px, transparent 1px), var(--bg);
   }
 
-  .topbar,
-  .top-bar {
+  :root:not([data-theme="light"]) .topbar,
+  :root:not([data-theme="light"]) .top-bar {
     background: var(--bg2) !important;
     border-bottom-color: var(--border) !important;
   }
 
-  .post-textarea,
-  .compose-panel select,
-  .compose-panel input,
-  .compose-panel textarea,
-  .parent-id-container input,
-  .thread-bar select,
-  input,
-  select,
-  textarea {
+  :root:not([data-theme="light"]) :is(.post-textarea, .compose-panel select, .compose-panel input, .compose-panel textarea, .parent-id-container input, .thread-bar select, input, select, textarea) {
     background: var(--bg3) !important;
     border-color: var(--border) !important;
     color: var(--text) !important;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a1714; --bg2: #241f1b; --bg3: #312b26; --border: #514840;
+  --text: #f7f2ea; --text2: #e4d9cc; --text3: #a29a90;
+  --green: #7dcea0; --blue: #9ec0ea; --red: #f0aaa6; --yellow: #e6c56e;
+  --gray: #a29a90; --purple: #d7b6e8; --orange: #e6b48a; --cyan: #8fd0c6; --accent: #f0a8a4;
+}
+
+:root[data-theme="dark"] body {
+  background: linear-gradient(rgba(247, 242, 234, 0.04) 1px, transparent 1px), var(--bg);
+}
+
+:root[data-theme="dark"] :is(.topbar, .top-bar) {
+  background: var(--bg2) !important;
+  border-bottom-color: var(--border) !important;
+}
+
+:root[data-theme="dark"] :is(.post-textarea, .compose-panel select, .compose-panel input, .compose-panel textarea, .parent-id-container input, .thread-bar select, input, select, textarea) {
+  background: var(--bg3) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
 }
