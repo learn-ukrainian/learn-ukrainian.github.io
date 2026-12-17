@@ -148,7 +148,7 @@ jobs:
     # setup-uv saves in its post step, which runs after every step of `warm`,
     # so the entry can only be checked from a later job.
     needs: warm
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       actions: read

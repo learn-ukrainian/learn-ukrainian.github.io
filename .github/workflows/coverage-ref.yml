@@ -25,7 +25,7 @@ env:
 jobs:
   prepare:
     name: Validate commit and refresh shared pytest durations
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -333,7 +333,7 @@ jobs:
     - prepare
     - pytest
     if: ${{ always() }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     env:
       COVERAGE_CORE: ctrace

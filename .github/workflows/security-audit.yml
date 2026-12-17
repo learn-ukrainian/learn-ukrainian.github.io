@@ -29,7 +29,7 @@ on:
 jobs:
   pip-audit:
     name: pip-audit (blocking)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     # The installed release has no implicit product: name this checkout.
     env:
@@ -71,7 +71,7 @@ jobs:
 
   npm-audit:
     name: npm-audit (blocking)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     # The installed release has no implicit product: name this checkout.
     env:
