@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from scripts.build.fresh import regeneration, writer
+from scripts.build.fresh import regeneration, runner, writer
 from scripts.build.fresh.preflight import PreflightResult
 from scripts.curriculum.evidence import lock
 from tests.build.test_fresh_draft_schema import load_fixture
@@ -221,6 +221,65 @@ def test_fresh_subprocess_timeouts_do_not_spend_sticky_cap(tmp_path, monkeypatch
         assert error.value.harness_chargeable is False
     assert len(calls) == 4
     assert not (tmp_path / "lesson-1.writer-harness.yaml").exists()
+
+
+@pytest.mark.parametrize("override, expected", [(None, 180), (240, 240)])
+def test_fresh_startup_allows_slow_admission_without_extending_completion_waits(
+    tmp_path, monkeypatch, override, expected
+):
+    setting = "LU_FRESH_DISPATCH_STARTUP_TIMEOUT"
+    if override is None:
+        monkeypatch.delenv(setting, raising=False)
+    else:
+        monkeypatch.setenv(setting, str(override))
+    monkeypatch.setenv("LU_TASKS_DIR", str(tmp_path / "tasks"))
+    fake_seat = tmp_path / "fake-seat.py"
+    draft, types = load_fixture("a1")
+    draft_reply = tmp_path / "draft.yaml"
+    draft_reply.write_bytes(lock.yaml_bytes(draft))
+    answer_reply = tmp_path / "answers.yaml"
+    answer_reply.write_text("answers: []\n", encoding="utf-8")
+    calls = []
+
+    def simulate_subprocess(cmd, *, timeout, **kwargs):
+        action = "fake seat" if cmd[1] == str(fake_seat) else cmd[2]
+        calls.append((action, timeout))
+        if action != "wait" and timeout < 121:
+            raise subprocess.TimeoutExpired(cmd, timeout)
+        if action == "fake seat":
+            Path(cmd[cmd.index("--result-file") + 1]).write_bytes(draft_reply.read_bytes())
+            output = ""
+        elif action == "dispatch":
+            output = f"{cmd[cmd.index('--task-id') + 1]}\nnonce\n"
+        else:
+            task_id = cmd[3]
+            is_question = task_id.startswith("questions-")
+            assert cmd[cmd.index("--timeout") + 1] == ("1800" if is_question else "300")
+            output = json.dumps(
+                {
+                    "status": "done",
+                    "task_id": task_id,
+                    "run_nonce": "nonce",
+                    "agent": "codex",
+                    "model": "gpt-6.2-sol",
+                    "result_file": str(answer_reply if is_question else draft_reply),
+                }
+            )
+        return subprocess.CompletedProcess(cmd, 0, output, "")
+
+    monkeypatch.setattr(subprocess, "run", simulate_subprocess)
+    options = _dispatch_options(tmp_path)
+    assert writer.dispatch_writer(**options, fake_seat=fake_seat, plan_activity_types=types)["draft"] == draft
+    assert writer.dispatch_writer(**options, timeout=300, plan_activity_types=types)["draft"] == draft
+    batch = {"lesson": {"level": "a1", "slug": "sample", "n": 1}, "questions": []}
+    assert runner.dispatch_questions(batch, "codex:gpt-6.2-sol", repo_root=tmp_path) == {"answers": []}
+    assert calls == [
+        ("fake seat", expected),
+        ("dispatch", expected),
+        ("wait", 330),
+        ("dispatch", expected),
+        ("wait", 1830),
+    ]
 
 
 def test_fresh_cap_survives_changed_inputs_and_does_not_change_ledger(tmp_path):
