@@ -246,8 +246,10 @@ def get_chunk_context(chunk_id: str, window: int = 2) -> list[dict[str, Any]]:
 
 SUM11_REFUSAL = (
     "СУМ-11 is closed to agents: it was made under Soviet occupation to push Ukrainian toward Russian. "
-    "Use the Sources tools query_sum20 (СУМ-20), query_slovnyk_me dict=vts (ВТС) or query_ulif (ULIF), "
-    "or the grinchenko collection here."
+    "Use VESUM for form existence and grammar, and ULIF for forms, stress, short meanings and lexical relations. "
+    "For short meanings, check query_ulif_records first. Use official СУМ-20 via query_sum20 for gaps in ULIF, "
+    "then a named ВТС record via query_slovnyk_me dict=vts only for remaining gaps. "
+    "A miss in incomplete СУМ-20 leaves the gap open. Use the grinchenko collection for historical attestation."
 )
 
 

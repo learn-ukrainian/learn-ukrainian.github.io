@@ -32,14 +32,14 @@ domain: {DOMAIN} # grammar | phonetics | vocabulary | culture | history | etc.
 
 ### Authoritative tools available via MCP (`sources` server)
 
-You MUST use these tools to verify claims — never rely on training memory for Ukrainian linguistic or historical facts. Your pre-training is Russian-contaminated; authoritative verification is non-negotiable.
+You MUST use these tools to verify claims — never rely on training memory for Ukrainian linguistic or historical facts. Your pre-training is Russian-contaminated; authoritative verification is non-negotiable. Use only Ukrainian-language evidence. СУМ-11 is historical evidence of Soviet distortion only and is excluded from verification.
 
 | Tool | When to use |
 |---|---|
 | `mcp__sources__verify_word` / `verify_lemma` / `verify_words` | Any claim about a word's existence, POS, gender, or inflection in standard Ukrainian |
 | `mcp__sources__query_pravopys` | Any orthography claim (Правопис 2019) |
-| `mcp__sources__search_style_guide` | Any claim about calques, Russianisms, or "correct" Ukrainian usage (Антоненко-Давидович) |
-| `mcp__sources__query_sum20` / `query_slovnyk_me(dict="vts")` | Modern Ukrainian definitions for semantic claims; if neither returns an entry, leave the claim unverified |
+| `mcp__sources__search_style_guide` and `search_text` (pass `source_file="antonenko-davydovych-yak-my-hovorymo"` to `search_text`) | Claims about calques and Russianisms (Антоненко-Давидович) |
+| `mcp__sources__query_ulif_records` → `query_sum20` → `query_slovnyk_me(dict="vts")` | For meaning, use the matching ULIF `sense_gloss` first. Use official СУМ-20 for a gap, then a named ВТС record for a remaining gap. A miss in incomplete СУМ-20 says nothing about whether a word exists. Leave the claim unverified if these sources give no applicable meaning. |
 | `mcp__sources__search_grinchenko_1907` | Historical usage / pre-Soviet attestation (Грінченко 1907) |
 | `mcp__sources__search_literary` | Claims about Ukrainian literary works — chronicles, poetry, primary sources |
 | `mcp__sources__search_text` | Pedagogical/curricular claims cross-referenceable to Ukrainian textbooks (Grades 1-11) |

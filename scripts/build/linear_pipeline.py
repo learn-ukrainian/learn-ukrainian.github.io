@@ -351,6 +351,7 @@ WRITER_TOOL_NAMES = frozenset(
         # always-on -tools gate misread a real lookup as zero calls (#7994).
         "verify_word",
         "verify_lemma",
+        "query_ulif_records",
         "query_sum20",
         "query_slovnyk_me",
         "search_esum",

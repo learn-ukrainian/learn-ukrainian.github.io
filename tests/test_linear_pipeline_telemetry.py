@@ -92,6 +92,27 @@ def test_python_qg_surface_policy_scans_yaml_sidecars(tmp_path: Path) -> None:
     )
 
 
+def test_ulif_records_only_lookup_counts_as_writer_tool_use(tmp_path: Path) -> None:
+    telemetry = tmp_path / "events.jsonl"
+
+    with linear_pipeline.telemetry_event_sink(telemetry):
+        summary = linear_pipeline.emit_writer_response_telemetry(
+            output="",
+            writer="codex-tools",
+            module="a1/1",
+            sections=[],
+            tool_calls=[
+                {"tool": "mcp__sources__query_ulif_records", "args": {"words": ["вода"]}},
+            ],
+        )
+
+    assert summary["tool_calls_total"] == 1
+    events = [json.loads(line) for line in telemetry.read_text("utf-8").splitlines()]
+    assert [event["tool"] for event in events if event["event"] == "writer_tool_call"] == [
+        "query_ulif_records",
+    ]
+
+
 def test_mcp_tools_writer_runtime_gate_still_fires_for_empty_tool_calls() -> None:
     with pytest.raises(
         linear_pipeline.LinearPipelineError,

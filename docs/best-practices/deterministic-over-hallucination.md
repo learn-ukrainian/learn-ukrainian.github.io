@@ -21,7 +21,7 @@ Skipping the tool = hallucinating with confidence.
 | Ukrainian morphology | word validity, lemma, gender, case forms | `mcp__sources__verify_word(s)` / `verify_lemma` / `check_modern_form` |
 | Russianisms / surzhyk / calques | "is this a Russianism?" | `mcp__sources__search_style_guide`, `check_russian_shadow` |
 | Heritage defense | "is this archaism, dialectism, or actually a Russianism?" | `mcp__sources__search_heritage` |
-| Definitions / etymology | what a word means or where it's from | Modern meaning: `query_sum20`, then ВТС / ULIF and `search_slovnyk_me`; historical attestation: `search_grinchenko_1907`; etymology: `search_esum`. СУМ-11 is closed to agents. |
+| Definitions / etymology | what a word means or where it's from | Start with the matching ULIF `sense_gloss` via `query_ulif_records`. For gaps, use official СУМ-20 via `query_sum20`, then a named ВТС record via `query_slovnyk_me` with `dict="vts"`. СУМ-20 is incomplete, so a miss leaves the gap open. Use `search_grinchenko_1907` for historical attestation and `search_esum` for etymology. СУМ-11 is closed to agents. |
 | CEFR level | is word A1/A2/B1? | `mcp__sources__query_cefr_level` |
 | Textbook citation | does the source actually say this? | `mcp__sources__search_text` (textbooks), `search_literary` (literary), `query_pravopys` (orthography), `query_wikipedia` |
 | File contents / line counts / function signatures | "this function takes (x, y, z)" | `Read`, `grep` / `ugrep`, `wc`, `head`/`tail` |
