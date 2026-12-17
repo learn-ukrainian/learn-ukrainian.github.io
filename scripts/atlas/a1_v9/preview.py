@@ -63,9 +63,9 @@ REASONS = {
     "held:dictionary_sense_unparsed": "не вдалося розібрати одне зі значень словникової статті",
     "held:dictionary_definition_damaged": "у тлумаченні словникової статті виявлено пошкоджений або неповний текст",
     "held:dictionary_head_stress_mismatch": "наголос заголовного слова у словнику не збігається з наголосом слова в прив'язаній статті",
-    "held:perfective_sense_missing": "у словнику немає тлумачення для цього доконаного дієслова (стаття описує лише недоконаний вид)",
+    "held:perfective_sense_missing": "у словнику немає прямого тлумачення або спільної видової прив'язки для цього доконаного дієслова",
     "optional_stress_unresolved": "наголос необов'язкової форми не підтверджено",
-    "sense_not_chosen": "не вибрано значення для уроку",
+    "sense_not_chosen": "значення для уроку ще не вибрано",
     "sense_reference_missing": "словникове значення посилається на інше слово, але його статті не знайдено",
     "several_dictionary_entries": "у ВЕСУМ кілька словникових статей для цього слова, потрібне уточнення",
     "phrase_no_vesum_entry": "це вислів без окремої словникової статті ВЕСУМ",
@@ -1142,6 +1142,23 @@ def render_card(
     audit_rows: list[str] = []
     if dic_src:
         audit_rows.append(f"<li>Словник: {escape(dic_src)}.</li>")
+    partner_ref_obj = (
+        displayed_sense.get("partner_ref")
+        if isinstance(displayed_sense, dict) and isinstance(displayed_sense.get("partner_ref"), dict)
+        else next(
+            (s["partner_ref"] for s in senses if isinstance(s.get("partner_ref"), dict)),
+            None,
+        )
+    )
+    if isinstance(partner_ref_obj, dict) and partner_ref_obj.get("target"):
+        p_from_def = str(partner_ref_obj.get("from_definition") or f"Док. до {partner_ref_obj['target']}.")
+        p_origin_src = dic_src or "словник"
+        p_target_src = SOURCE_NAMES.get(str(partner_ref_obj.get("target_source") or ""), "словник")
+        audit_rows.append(
+            f"<li data-check='shared-partner-ref' data-citations='2'>"
+            f"Спільна видова прив'язка: «{escape(p_from_def)}» ({escape(p_origin_src)}) "
+            f"→ стаття «{escape(str(partner_ref_obj['target']))}» ({escape(p_target_src)}).</li>"
+        )
     if redirect_audit_row:
         audit_rows.append(redirect_audit_row)
     audit_rows.append(f"<li>Форми: ВЕСУМ; наголос: {escape(stress_src)}.</li>")

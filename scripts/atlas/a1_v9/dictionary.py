@@ -2237,6 +2237,64 @@ def shared_aspect_partner(
     return None
 
 
+_DOK_DO_REF_RE = re.compile(
+    r"^\s*док\.\s+до\s+([А-Яа-яЄєІіЇїҐґ'’ʼ`́-]+)(.*)$",
+    re.IGNORECASE,
+)
+_DOK_DO_SUP_RE = re.compile(r"([¹²³⁴⁵⁶⁷⁸⁹])$")
+_DOK_DO_TAIL_SUP_RE = re.compile(r"^([¹²³⁴⁵])")
+_DOK_DO_TAIL_ROMAN_RE = re.compile(r"^\s+([IVX]+)(?:\s+(\d{1,2})\b)?(?:\s*[,).–-]|$)")
+_DOK_DO_SENSE_NUM_RE = re.compile(r"\(\s*[ув]\s+(\d{1,2})\s+знач\.", re.IGNORECASE)
+_DOK_DO_BARE_NUM_RE = re.compile(r"^\s+(\d{1,2})(?:\s*[,).–-]|$)")
+
+
+def parse_perfective_partner_ref(definition: str) -> dict[str, Any] | None:
+    """Parse a «Док. до X» sense into target lemma, stressed readings, optional homonym, and optional sense_num."""
+    match = _DOK_DO_REF_RE.match(definition or "")
+    if not match:
+        return None
+    raw_target = match.group(1)
+    tail = match.group(2) or ""
+    homonym: str | None = None
+    sup_m = _DOK_DO_SUP_RE.search(raw_target)
+    if sup_m:
+        homonym = sup_m.group(1)
+        raw_target = raw_target[: sup_m.start()]
+    else:
+        tail_sup = _DOK_DO_TAIL_SUP_RE.match(tail)
+        if tail_sup:
+            homonym = tail_sup.group(1)
+            tail = tail[tail_sup.end() :]
+    head_readings: list[str] = []
+    if ACUTE in raw_target or "`" in raw_target:
+        norm = vts_stress(raw_target) if "`" in raw_target else raw_target.replace("’", "'").replace("ʼ", "'")
+        head_readings = split_stress_readings(norm.strip("-").lower())
+    target = _head_key(raw_target.strip("-"))
+    if not target:
+        return None
+    sense_num: int | None = None
+    num_m = _DOK_DO_SENSE_NUM_RE.search(tail)
+    if num_m:
+        sense_num = int(num_m.group(1))
+    else:
+        rom_m = _DOK_DO_TAIL_ROMAN_RE.match(tail)
+        if rom_m:
+            if homonym is None:
+                homonym = rom_m.group(1)
+            if rom_m.group(2):
+                sense_num = int(rom_m.group(2))
+        else:
+            bare_m = _DOK_DO_BARE_NUM_RE.match(tail)
+            if bare_m:
+                sense_num = int(bare_m.group(1))
+    return {
+        "target": target,
+        "head_readings": head_readings,
+        "homonym": homonym,
+        "sense_num": sense_num,
+    }
+
+
 def is_combined_aspect_article(
     aspect_heads_list: list[dict[str, Any]] | None,
     redirect: dict[str, Any] | None,

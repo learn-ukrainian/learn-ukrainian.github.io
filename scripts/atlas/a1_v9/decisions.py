@@ -553,8 +553,15 @@ def _perfective_sense_rejected(
         redir.get("to") if isinstance(redir, dict) else None
     )
     a_heads = dic.aspect_heads(fake_source, (0, len(hdr_text)), default_head=default_head) if hdr_text else []
-    is_comb = dic.is_combined_aspect_article(a_heads, redir, lemma)
-    pair_names_both = dic.shared_aspect_partner(a_heads, lemma) is not None
+    partner_ref = sense.get("partner_ref")
+    has_partner_ref = bool(
+        isinstance(partner_ref, dict)
+        and partner_ref.get("target")
+        and partner_ref.get("from_locator")
+        and partner_ref.get("target_locator")
+    )
+    is_comb = dic.is_combined_aspect_article(a_heads, redir, lemma) or has_partner_ref
+    pair_names_both = (dic.shared_aspect_partner(a_heads, lemma) is not None) or has_partner_ref
     fit = dic.classify_perfective_sense(
         sense,
         analyses=getattr(readers, "analyses", None),

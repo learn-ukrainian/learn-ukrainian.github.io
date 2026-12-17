@@ -8392,6 +8392,21 @@ def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_w
             return {"adjp": [], "advp": []}
 
         def vts(self, key: str) -> list[dict[str, Any]]:
+            if key == "дзвонити":
+                text = (
+                    "дзвонити дзвони́ти дзвоню, дзвониш, недок. "
+                    "1》 Викликати звуки, ударяючи в дзвін. "
+                    "2》 Викликати до телефону дзвінком телефонного апарата; говорити по телефону. Джерело: ВТС"
+                )
+                return [
+                    {
+                        "table": "slovnyk_me_entries",
+                        "id": 2050,
+                        "headword": "дзвонити",
+                        "article_text": text,
+                        "sha256": sources.text_sha256(text),
+                    }
+                ]
             return []
 
     class _Def12Aux:
@@ -8430,37 +8445,76 @@ def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_w
     compiled = {r["word"]: build.compile_word_card(readers, r, None, {}, {}, get_aux=lambda: aux) for r in rows}
     assert all(compiled.values())
 
-    # 1. подзвонити promotes its sourced perfective sense s2 first and clears held:perfective_sense_missing,
-    # while a stale decision picking s1 («Док. до дзвони́ти.») is still rejected with decision_sense_aspect_mismatch
-    # and a decision picking s2 («Ви́кликати дзвінком.») is accepted.
+    # 1. подзвонити expands s1 («Док. до дзвони́ти.») in exact article order before own s2 («Ви́кликати дзвінком.»).
+    # Both the shared telephone sense s1:s2 and own perfective bell sense s2 pass decision replay, while an
+    # unexpanded «Док. до ...» sense is still rejected with decision_sense_aspect_mismatch.
     podz_card = copy.deepcopy(compiled["подзвонити"])
     assert podz_card is not None
     assert "held:perfective_sense_missing" not in podz_card["publication"]["holds"]
-    assert podz_card["senses"][0]["sense_id"] == "s2"
-    podz_s1 = next(s for s in podz_card["senses"] if s["sense_id"] == "s1")
+    assert [s["sense_id"] for s in podz_card["senses"]] == ["s1:s1", "s1:s2", "s2"]
+    podz_tel = next(s for s in podz_card["senses"] if s["sense_id"] == "s1:s2")
     podz_s2 = next(s for s in podz_card["senses"] if s["sense_id"] == "s2")
     podz_link = examples.meaning_form_link(podz_card["identity"])
-    stale_perf_dec = {
+    # Before lesson approval, rendered card waits on sense_not_chosen, shows shared-pair header, and cites both sources.
+    podz_wait_html = preview.render_card(podz_card, lesson=64, finished=False, waiting_reasons=["sense_not_chosen"])
+    podz_wait_el = _parse_html(podz_wait_html)
+    podz_shared_p = podz_wait_el.find(tag="p", cls="wc-shared-sense")
+    assert podz_shared_p is not None
+    assert "дзвонити (недок.)" in podz_shared_p.visible_text() and "подзвонити (док.)" in podz_shared_p.visible_text()
+    podz_audit_ref = next(
+        (li for li in podz_wait_el.find_all(tag="li") if li.attrs.get("data-check") == "shared-partner-ref"),
+        None,
+    )
+    assert podz_audit_ref is not None and podz_audit_ref.attrs.get("data-citations") == "2"
+    assert "значення для уроку" in preview.reason_text("sense_not_chosen")
+    assert "описує лише недоконаний вид" not in preview.reason_text("held:perfective_sense_missing")
+
+    # Approved shared telephone sense s1:s2 passes replay and keeps the shared-pair banner.
+    tel_dec = {
         "word": "подзвонити",
         "entry": 101,
-        "sense_id": "s1",
-        "definition_sha256": sources.text_sha256(podz_s1["definition"]),
+        "sense_id": "s1:s2",
+        "definition_sha256": sources.text_sha256(podz_tel["definition"]),
         "meaning_form_link_sha256": podz_link,
         "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "pick-1"},
         "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-1"},
         "examples": [],
     }
-    res_bad_perf = decisions.apply_decision(podz_card, stale_perf_dec, readers, set())
-    assert res_bad_perf["sense_approved"] is False
-    assert "decision_sense_aspect_mismatch" in res_bad_perf["reasons"]
+    podz_tel_copy = copy.deepcopy(podz_card)
+    res_tel = decisions.apply_decision(podz_tel_copy, tel_dec, readers, set())
+    assert res_tel["sense_approved"] is True
+    assert "decision_sense_aspect_mismatch" not in res_tel["reasons"]
+    assert "wc-shared-sense" in preview.render_card(
+        podz_tel_copy, lesson=64, finished=False, waiting_reasons=["example_unavailable"]
+    )
+
+    # Approved own bell sense s2 passes replay without a shared-pair banner.
     good_perf_dec = {
-        **stale_perf_dec,
+        **tel_dec,
         "sense_id": "s2",
         "definition_sha256": sources.text_sha256(podz_s2["definition"]),
     }
-    res_good_perf = decisions.apply_decision(copy.deepcopy(podz_card), good_perf_dec, readers, set())
+    podz_bell_copy = copy.deepcopy(podz_card)
+    res_good_perf = decisions.apply_decision(podz_bell_copy, good_perf_dec, readers, set())
     assert res_good_perf["sense_approved"] is True
     assert "decision_sense_aspect_mismatch" not in res_good_perf["reasons"]
+    assert "wc-shared-sense" not in preview.render_card(
+        podz_bell_copy, lesson=64, finished=False, waiting_reasons=["example_unavailable"]
+    )
+
+    # An unexpanded raw «Док. до ...» sense (e.g. if target failed to resolve) is still rejected in decision replay.
+    raw_dok_card = copy.deepcopy(podz_card)
+    raw_dok_card["senses"] = [
+        {"sense_id": "s1", "number": 1, "qualifier": "", "definition": "Док. до дзвони́ти.", "government": []}
+    ]
+    stale_perf_dec = {
+        **tel_dec,
+        "sense_id": "s1",
+        "definition_sha256": sources.text_sha256("Док. до дзвони́ти."),
+    }
+    res_bad_perf = decisions.apply_decision(raw_dok_card, stale_perf_dec, readers, set())
+    assert res_bad_perf["sense_approved"] is False
+    assert "decision_sense_aspect_mismatch" in res_bad_perf["reasons"]
 
     # Shared paired sense on a certified perfective verb (`прилетіти` in paired ПРИЛІТА́ТИ ... недок., ПРИЛЕТІ́ТИ ... док.)
     # compiles as ready, passes decision replay, renders the top-of-card shared notice, and waits when approved examples are missing.

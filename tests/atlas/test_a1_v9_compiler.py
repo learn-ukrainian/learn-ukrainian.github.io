@@ -2419,7 +2419,9 @@ def test_defect1_perfective_compiler_shared_pair_priority_and_imperf_only_exclus
     assert k_prio["senses"][0].get("aspect_scope") is None
     assert "shared_aspect_pair" not in k_prio["dictionary_header"]
 
-    # 3. Imperfective-only «Док. до писа́ти.» article still holds with held:perfective_sense_missing.
+    # 3. «Док. до писа́ти.» whose target is absent from all allowlisted dictionaries holds explicitly with
+    # held:redirect_dictionary_entry_missing (not perfective_sense_missing), while an article with no own
+    # perfective sense, no paired header, and no «Док. до X» holds with held:perfective_sense_missing.
     n_card = compiler.compile_card(
         {"word_id": "W-13", "card_id": "wc_napysa000013", "text": "написати", "entry": {"entry_id": 13}},
         readers_shared,
@@ -2427,7 +2429,30 @@ def test_defect1_perfective_compiler_shared_pair_priority_and_imperf_only_exclus
         {},
     )
     assert n_card["publication"]["status"] == "held"
-    assert n_card["publication"]["holds"] == ["held:perfective_sense_missing"]
+    assert n_card["publication"]["holds"] == ["held:redirect_dictionary_entry_missing"]
+
+    readers_no_perf = _PerfReaders(
+        entry_forms_map={13: napysaty_rows},
+        ulif_entries=base_ulif_entries,
+        ulif_forms=base_ulif_forms,
+        mirror={
+            "написати": [
+                _mirror(
+                    60956,
+                    "написати",
+                    "написати НАПИСА́ТИ, ишу́, и́шеш, док. 1. Писати якийсь час. Джерело: СУМ-20",
+                )
+            ]
+        },
+    )
+    n_missing = compiler.compile_card(
+        {"word_id": "W-13", "card_id": "wc_napysa000013", "text": "написати", "entry": {"entry_id": 13}},
+        readers_no_perf,
+        _Aux(),
+        {},
+    )
+    assert n_missing["publication"]["status"] == "held"
+    assert n_missing["publication"]["holds"] == ["held:perfective_sense_missing"]
 
     # 4. поснідати leads with sourced perfective «Поїсти вранці...»: compiles as ready with no shared notice.
     p_card = compiler.compile_card(
@@ -2441,8 +2466,8 @@ def test_defect1_perfective_compiler_shared_pair_priority_and_imperf_only_exclus
     assert p_card["senses"][0].get("aspect_scope") is None
 
 
-def test_multisense_perfective_verb_promotes_sourced_sense_preserving_evidence():
-    """Defect class: perfective verb article with `Док. до ...` as s1 and a genuine sourced perfective definition as s2 (e.g. подзвонити) is falsely held as `held:perfective_sense_missing`, or loses its original sense_id/locator on promotion."""
+def test_dok_do_expansion_preserves_article_order_excludes_imperf_only_and_holds_bad_targets():
+    """Defect class: «Док. до X» perfective senses left unexpanded or reordered out of article order, wrong dictionary picked over same-dictionary partner, imperf-only target senses admitted, or redirect/homonym targets bound instead of held."""
     podzv_forms = [
         {"id": 1, "entry_id": 101, "form": "подзвонити", "lemma": "подзвонити", "pos": "verb", "tags": "verb:perf:inf"},
         {
@@ -2462,34 +2487,51 @@ def test_multisense_perfective_verb_promotes_sourced_sense_preserving_evidence()
             "tags": "verb:perf:past:m",
         },
     ]
-    ljahty_forms = [
-        {"id": 4, "entry_id": 102, "form": "лягти", "lemma": "лягти", "pos": "verb", "tags": "verb:perf:inf"},
-        {"id": 5, "entry_id": 102, "form": "ляжу", "lemma": "лягти", "pos": "verb", "tags": "verb:perf:futr:s:1"},
-        {"id": 6, "entry_id": 102, "form": "ліг", "lemma": "лягти", "pos": "verb", "tags": "verb:perf:past:m"},
+    napys_forms = [
+        {"id": 4, "entry_id": 102, "form": "написати", "lemma": "написати", "pos": "verb", "tags": "verb:perf:inf"},
+        {"id": 5, "entry_id": 102, "form": "напишу", "lemma": "написати", "pos": "verb", "tags": "verb:perf:futr:s:1"},
+        {"id": 6, "entry_id": 102, "form": "написав", "lemma": "написати", "pos": "verb", "tags": "verb:perf:past:m"},
+    ]
+    redir_forms = [
+        {"id": 7, "entry_id": 103, "form": "побігти", "lemma": "побігти", "pos": "verb", "tags": "verb:perf:inf"},
+        {"id": 8, "entry_id": 103, "form": "побіжу", "lemma": "побігти", "pos": "verb", "tags": "verb:perf:futr:s:1"},
+        {"id": 9, "entry_id": 103, "form": "побіг", "lemma": "побігти", "pos": "verb", "tags": "verb:perf:past:m"},
+    ]
+    hom_forms = [
+        {"id": 10, "entry_id": 104, "form": "побити", "lemma": "побити", "pos": "verb", "tags": "verb:perf:inf"},
+        {"id": 11, "entry_id": 104, "form": "поб'ю", "lemma": "побити", "pos": "verb", "tags": "verb:perf:futr:s:1"},
+        {"id": 12, "entry_id": 104, "form": "побив", "lemma": "побити", "pos": "verb", "tags": "verb:perf:past:m"},
     ]
     podzv_text = (
         "подзвонити ПОДЗВОНИ́ТИ, дзвоню́, дзво́ниш, док. "
-        "1. Док. до дзвони́ти. "
-        "2. Ви́кликати дзвінком. "
+        "1. без прям. дод. Док. до дзвони́ти. "
+        "2. кого. Ви́кликати дзвінком. "
         "3. Дзвонити якийсь час. Джерело: СУМ-20"
     )
-    ljahty_text = (
-        "лягати ЛЯГА́ТИ, а́ю, а́єш, недок., ЛЯГТИ́, ля́жу, ля́жеш, док. "
-        "1. Приймати горизонтальне положення. "
-        "2. Покрити поверхню. Джерело: СУМ-20"
+    dzvon_vts = (
+        "дзвонити дзвони́ти дзвоню, дзвониш, недок. "
+        "1》 Викликати звуки дзвінком. "
+        "2》 Викликати до телефону дзвінком телефонного апарата; говорити по телефону. "
+        "3》 тільки недок. Довго тривати про звук. Джерело: ВТС"
     )
+    napys_text = "написати НАПИСА́ТИ, ишу́, и́шеш, кого, що. Док. до писа́ти. Джерело: СУМ-20"
+    pys_mirror = "писати ПИСА́ТИ, пишу́, пи́шеш, недок. 1. Зображувати рукою графічні знаки. Джерело: СУМ-20"
+    pys_vts = "писати писа́ти пишу, пишеш, недок. 1》 Інший текст із ВТС. Джерело: ВТС"
 
-    class _MultiSenseReaders(_FullReaders):
+    class _DokDoReaders(_FullReaders):
         def analyses(self, word: str) -> list[dict]:
             return {
                 "дзвонити": [{"lemma": "дзвонити", "pos": "verb", "tags": "verb:imperf:inf"}],
-                "викликати": [{"lemma": "викликати", "pos": "verb", "tags": "verb:perf:inf"}],
-                "приймати": [{"lemma": "приймати", "pos": "verb", "tags": "verb:imperf:inf"}],
-                "покрити": [{"lemma": "покрити", "pos": "verb", "tags": "verb:perf:inf"}],
+                "викликати": [
+                    {"lemma": "викликати", "pos": "verb", "tags": "verb:perf:inf"},
+                    {"lemma": "викликати", "pos": "verb", "tags": "verb:imperf:inf"},
+                ],
+                "зображувати": [{"lemma": "зображувати", "pos": "verb", "tags": "verb:imperf:inf"}],
+                "тривати": [{"lemma": "тривати", "pos": "verb", "tags": "verb:imperf:inf"}],
             }.get(word, [])
 
-    readers = _MultiSenseReaders(
-        entry_forms_map={101: podzv_forms, 102: ljahty_forms},
+    readers = _DokDoReaders(
+        entry_forms_map={101: podzv_forms, 102: napys_forms, 103: redir_forms, 104: hom_forms},
         ulif_entries={
             "подзвонити": [
                 {
@@ -2500,14 +2542,48 @@ def test_multisense_perfective_verb_promotes_sourced_sense_preserving_evidence()
                     "sha256": "a" * 64,
                 }
             ],
-            "лягти": [
+            "написати": [
                 {
                     "id": 702,
-                    "headword": "лягти́",
+                    "headword": "написа́ти",
                     "label": "дієслово доконаного виду",
                     "status": "ok",
                     "sha256": "b" * 64,
                 }
+            ],
+            "побігти": [
+                {
+                    "id": 703,
+                    "headword": "побі́гти",
+                    "label": "дієслово доконаного виду",
+                    "status": "ok",
+                    "sha256": "c" * 64,
+                }
+            ],
+            "побити": [
+                {
+                    "id": 704,
+                    "headword": "поби́ти",
+                    "label": "дієслово доконаного виду",
+                    "status": "ok",
+                    "sha256": "d" * 64,
+                }
+            ],
+            "викликати": [
+                {
+                    "id": 705,
+                    "headword": "ви́кликати",
+                    "label": "дієслово доконаного виду",
+                    "status": "ok",
+                    "sha256": "e" * 64,
+                },
+                {
+                    "id": 706,
+                    "headword": "виклика́ти",
+                    "label": "дієслово недоконаного виду",
+                    "status": "ok",
+                    "sha256": "f" * 64,
+                },
             ],
         },
         ulif_forms={
@@ -2535,15 +2611,64 @@ def test_multisense_perfective_verb_promotes_sourced_sense_preserving_evidence()
                 },
             ],
             702: [
-                {"id": 4, "form": "лягти", "stressed": "лягти́", "tags": ["verb", "perf", "inf"], "variant": 1},
-                {"id": 5, "form": "ляжу", "stressed": "ля́жу", "tags": ["verb", "perf", "futr", "s", "1"], "variant": 1},
-                {"id": 6, "form": "ліг", "stressed": "ліг", "tags": ["verb", "perf", "past", "m"], "variant": 1},
+                {"id": 4, "form": "написати", "stressed": "написа́ти", "tags": ["verb", "perf", "inf"], "variant": 1},
+                {
+                    "id": 5,
+                    "form": "напишу",
+                    "stressed": "напишу́",
+                    "tags": ["verb", "perf", "futr", "s", "1"],
+                    "variant": 1,
+                },
+                {
+                    "id": 6,
+                    "form": "написав",
+                    "stressed": "написа́в",
+                    "tags": ["verb", "perf", "past", "m"],
+                    "variant": 1,
+                },
+            ],
+            703: [
+                {"id": 7, "form": "побігти", "stressed": "побі́гти", "tags": ["verb", "perf", "inf"], "variant": 1},
+                {
+                    "id": 8,
+                    "form": "побіжу",
+                    "stressed": "побіжу́",
+                    "tags": ["verb", "perf", "futr", "s", "1"],
+                    "variant": 1,
+                },
+                {"id": 9, "form": "побіг", "stressed": "побі́г", "tags": ["verb", "perf", "past", "m"], "variant": 1},
+            ],
+            704: [
+                {"id": 10, "form": "побити", "stressed": "поби́ти", "tags": ["verb", "perf", "inf"], "variant": 1},
+                {
+                    "id": 11,
+                    "form": "поб'ю",
+                    "stressed": "поб'ю́",
+                    "tags": ["verb", "perf", "futr", "s", "1"],
+                    "variant": 1,
+                },
+                {"id": 12, "form": "побив", "stressed": "поби́в", "tags": ["verb", "perf", "past", "m"], "variant": 1},
             ],
         },
         mirror={
             "подзвонити": [_mirror(88890, "подзвонити", podzv_text)],
-            "лягти": [_mirror(50573, "лягти", "лягти ЛЯГТИ́ див. ляга́ти. Джерело: СУМ-20")],
-            "лягати": [_mirror(50572, "лягати", ljahty_text)],
+            "написати": [_mirror(60956, "написати", napys_text)],
+            "писати": [_mirror(85858, "писати", pys_mirror)],
+            "побігти": [_mirror(91001, "побігти", "побігти ПОБІ́ГТИ, іжу́, іжи́ш, док. Док. до бі́гти. Джерело: СУМ-20")],
+            "бігти": [_mirror(91002, "бігти", "бігти БІ́ГТИ див. бі́гати. Джерело: СУМ-20")],
+            "побити": [_mirror(91003, "побити", "побити ПОБИ́ТИ, б'ю, б'єш, док. Док. до би́ти. Джерело: СУМ-20")],
+            "бити": [
+                _mirror(
+                    91004,
+                    "бити",
+                    "бити БИ́ТИ¹, б'ю, б'єш, недок. 1. Ударяти когось. "
+                    "БИ́ТИ², б'ю, б'єш, недок. 1. Вириватися струменем. Джерело: СУМ-20",
+                )
+            ],
+        },
+        vts={
+            "дзвонити": [_vts(2050, dzvon_vts)],
+            "писати": [_vts(8524, pys_vts)],
         },
     )
 
@@ -2554,6 +2679,8 @@ def test_multisense_perfective_verb_promotes_sourced_sense_preserving_evidence()
         def forms_for(self, _entry_id: int) -> list[dict]:
             return []
 
+    # 1. подзвонити expands s1 («Док. до дзвони́ти.») from VTS fallback in exact article order ahead of own s2/s3,
+    # excludes «тільки недок.» sense s3 from дзвонити, and preserves both source locators.
     podzv = compiler.compile_card(
         {"word_id": "W-101", "card_id": "wc_podzvo000101", "text": "подзвонити", "entry": {"entry_id": 101}},
         readers,
@@ -2561,22 +2688,47 @@ def test_multisense_perfective_verb_promotes_sourced_sense_preserving_evidence()
         {},
     )
     assert podzv["publication"]["holds"] == []
-    # Sourced perfective sense s2 comes first while keeping its exact original sense_id, number, and source span.
-    assert [s["sense_id"] for s in podzv["senses"]] == ["s2", "s1", "s3"]
-    assert podzv["senses"][0]["number"] == 2
-    assert podzv["senses"][0]["definition"] == "Ви́кликати дзвінком."
-    assert podzv["senses"][0]["definition_locator"].startswith("sum20_mirror_articles:88890 [")
+    assert [s["sense_id"] for s in podzv["senses"]] == ["s1:s1", "s1:s2", "s2", "s3"]
+    assert podzv["senses"][0]["aspect_scope"] == "shared_pair"
+    assert podzv["senses"][1]["definition"].startswith("Викликати до телефону")
+    assert podzv["senses"][1]["partner_ref"]["from_locator"].startswith("sum20_mirror_articles:88890 [")
+    assert podzv["senses"][1]["partner_ref"]["target_locator"].startswith("slovnyk_me_entries:2050 [")
+    assert podzv["senses"][2]["qualifier"] == "кого."
+    assert podzv["senses"][2]["definition"] == "Ви́кликати дзвінком."
+    assert podzv["senses"][2].get("aspect_scope") is None
+    assert any(
+        o.get("reason") == "imperfective_only_sense" and o["sense_id"] == "s1:s3"
+        for o in podzv.get("omitted_senses") or []
+    )
+    assert podzv["dictionary_header"]["shared_aspect_pair"]["imperf"] == "дзвонити"
 
-    # A paired article whose s1 is already a valid shared_pair lead keeps s1 first even when s2 is perfective.
-    ljahty = compiler.compile_card(
-        {"word_id": "W-102", "card_id": "wc_ljahty000102", "text": "лягти", "entry": {"entry_id": 102}},
+    # 2. написати prefers the same dictionary (sum20_mirror_articles:85858) over VTS for писати.
+    napys = compiler.compile_card(
+        {"word_id": "W-102", "card_id": "wc_napysa000102", "text": "написати", "entry": {"entry_id": 102}},
         readers,
         _Aux(),
         {},
     )
-    assert ljahty["publication"]["holds"] == []
-    assert [s["sense_id"] for s in ljahty["senses"]] == ["s1", "s2"]
-    assert ljahty["senses"][0].get("aspect_scope") == "shared_pair"
+    assert napys["publication"]["holds"] == []
+    assert [s["sense_id"] for s in napys["senses"]] == ["s1"]
+    assert napys["senses"][0]["partner_ref"]["target_source"] == "sum20_mirror_articles"
+    assert napys["senses"][0]["partner_ref"]["target_id"] == 85858
+
+    # 3. Redirect target («Док. до бі́гти.» -> redirect) and ambiguous homonym target («Док. до би́ти.» -> БИ́ТИ¹/²) wait explicitly.
+    redir_card = compiler.compile_card(
+        {"word_id": "W-103", "card_id": "wc_pobiht000103", "text": "побігти", "entry": {"entry_id": 103}},
+        readers,
+        _Aux(),
+        {},
+    )
+    assert redir_card["publication"]["holds"] == ["held:redirect_chain"]
+    hom_card = compiler.compile_card(
+        {"word_id": "W-104", "card_id": "wc_pobyty000104", "text": "побити", "entry": {"entry_id": 104}},
+        readers,
+        _Aux(),
+        {},
+    )
+    assert hom_card["publication"]["holds"] == ["held:redirect_dictionary_homonym_unbound"]
 
 
 def test_defect3_nominal_table_omits_fake_vocatives_keeps_noun_vocative_and_filters_generic_reflexives():
