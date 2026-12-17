@@ -31,8 +31,8 @@ import {
 import { renderWordAtlasArticle } from "../helpers/render-word-atlas-article";
 import { articleProps } from "../helpers/word-atlas-record";
 
-describe("counted stress in the Atlas example for брат", () => {
-  // Exact example from atlas-v1-90605067cb27589f, entry shard p06-36, asset 553734444.
+describe("counted stress in Atlas teaching examples", () => {
+  // Exact examples from atlas-v1-90605067cb27589f, shards p06-36 and p06-0b, asset 553734444.
   const printedExample: EnrichmentExample = Object.freeze({
     uk: "У ме́не є два моло́дші брати́.",
     en: "I have two younger brothers.",
@@ -40,6 +40,13 @@ describe("counted stress in the Atlas example for брат", () => {
     locator: "ohoiko-1000-words entry 48",
   });
   const correctedUk = "У ме́не є два моло́дші бра́ти.";
+  const sonExample: EnrichmentExample = Object.freeze({
+    uk: "У Василя́ є три сини́.",
+    en: "Vasyl has three sons.",
+    source: "Anna Ohoiko",
+    locator: "ohoiko-1000-words entry 756",
+  });
+  const correctedSonUk = "У Василя́ є три си́ни.";
   const bookUrl = "https://www.ukrainianlessons.com/1000words/";
   const morphology: NonNullable<Enrichment["morphology"]> = {
     pos: "noun",
@@ -52,11 +59,16 @@ describe("counted stress in the Atlas example for брат", () => {
 
   function exampleArticle(example = printedExample, lemma = "брат") {
     return articleProps({
-      lemma, url_slug: lemma, gloss: "brother", pos: "noun", entry_type: "lemma",
+      lemma, url_slug: lemma, gloss: lemma === "син" ? "son" : "brother", pos: "noun", entry_type: "lemma",
       primary_source: "built_vocabulary", course_usage: [],
-      enrichment: { examples: [example], morphology },
+      enrichment: { examples: [example], morphology: lemma === "брат" ? morphology : undefined },
     });
   }
+
+  const archivedExamples = [
+    { lemma: "брат", original: printedExample, corrected: correctedUk },
+    { lemma: "син", original: sonExample, corrected: correctedSonUk },
+  ];
 
   test.each([
     ["archived", printedExample],
@@ -79,6 +91,7 @@ describe("counted stress in the Atlas example for брат", () => {
     ["different text", { ...printedExample, uk: `${printedExample.uk} ` }, "брат"],
     ["already corrected", { ...printedExample, uk: correctedUk }, "брат"],
     ["different lemma", printedExample, "сестра"],
+    ["the other corrected article's locator", { ...sonExample, locator: printedExample.locator }, "син"],
   ])("%s is outside the correction's exact match", (_kind, example, lemma) => {
     const props = exampleArticle(example, lemma);
     const view = buildWordAtlasArticleView(props.record, props.generatedAt, props.manifestVersion);
@@ -88,27 +101,33 @@ describe("counted stress in the Atlas example for брат", () => {
     expect(doc.querySelector(".example-item")?.textContent).not.toContain("Наголос виправлено");
   });
 
-  test("the article renders the corrected teaching text as an adaptation with the original credit", () => {
-    const doc = new DOMParser().parseFromString(renderWordAtlasArticle(exampleArticle()), "text/html");
+  test.each(archivedExamples)("$lemma renders the correction label and keeps the original credit and English", ({ lemma, original, corrected }) => {
+    const props = exampleArticle(original, lemma);
+    const view = buildWordAtlasArticleView(props.record, props.generatedAt, props.manifestVersion);
+    expect(view.enrichment?.examples?.[0]).toBe(original);
+    const doc = new DOMParser().parseFromString(renderWordAtlasArticle(props), "text/html");
     const examples = doc.querySelectorAll(".example-item");
     expect(examples).toHaveLength(1);
     const example = examples[0];
-    expect(example.querySelector(".example-uk")?.textContent).toBe(correctedUk);
-    expect(example.querySelector(".example-en[lang=en]")?.textContent).toBe(printedExample.en);
-    expect(example.textContent).not.toContain(printedExample.uk);
+    expect(example.querySelector(".example-uk")?.textContent).toBe(corrected);
+    expect(example.querySelector(".example-en[lang=en]")?.textContent).toBe(original.en);
+    expect(example.textContent).not.toContain(original.uk);
     expect(example.textContent).toContain("Наголос виправлено");
     expect(example.querySelector("blockquote")).toBeNull();
-    expect(example.textContent).toContain("Anna Ohoiko");
-    expect(example.textContent).toContain(printedExample.locator);
+    expect(example.textContent).toContain(original.source);
+    expect(example.textContent).toContain(original.locator);
     expect(example.querySelector("cite a")?.getAttribute("href")).toBe(bookUrl);
   });
 
   test("the complete learner article shows the correction and attribution at phone and desktop widths", async () => {
-    const article = renderWordAtlasArticle(exampleArticle());
-    const html = `<!doctype html><html lang="uk"><head><meta charset="utf-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1"><style>${wordAtlasCss}</style>
-      </head><body>${article}</body></html>`;
-    const articleUrl = "http://localhost/lexicon/%D0%B1%D1%80%D0%B0%D1%82/";
+    const replays = archivedExamples.map(({ lemma, original, corrected }) => ({
+      url: `http://localhost/lexicon/${encodeURIComponent(lemma)}/`,
+      html: `<!doctype html><html lang="uk"><head><meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1"><style>${wordAtlasCss}</style>
+        </head><body>${renderWordAtlasArticle(exampleArticle(original, lemma))}</body></html>`,
+      original,
+      corrected,
+    }));
     const browser: Browser = await launchHardenedChromium();
     try {
       for (const device of [
@@ -116,19 +135,22 @@ describe("counted stress in the Atlas example for брат", () => {
         { viewport: { width: 1440, height: 900 } },
       ]) {
         const page = await browser.newPage(device);
-        await page.route("**/*", (route) => route.request().url() === articleUrl
-          ? route.fulfill({ contentType: "text/html; charset=utf-8", body: html })
-          : route.abort());
-        await page.goto(articleUrl);
-        const example = page.locator("[data-word-atlas] .example-item");
-        expect(await example.count()).toBe(1);
-        expect(await example.locator(".example-uk").isVisible()).toBe(true);
-        expect(await example.locator(".example-uk").innerText()).toBe(correctedUk);
-        expect(await example.locator(".example-en").innerText()).toBe(printedExample.en);
-        expect(await example.getByText("Наголос виправлено", { exact: false }).isVisible()).toBe(true);
-        expect(await example.getByRole("link", { name: "1000 Most Useful Ukrainian Words" }).isVisible()).toBe(true);
-        expect(await example.innerText()).toContain(printedExample.locator);
-        expect(await example.innerText()).not.toContain(printedExample.uk);
+        await page.route("**/*", (route) => {
+          const replay = replays.find(({ url }) => url === route.request().url());
+          return replay ? route.fulfill({ contentType: "text/html; charset=utf-8", body: replay.html }) : route.abort();
+        });
+        for (const { url, original, corrected } of replays) {
+          await page.goto(url);
+          const example = page.locator("[data-word-atlas] .example-item");
+          expect(await example.count()).toBe(1);
+          expect(await example.locator(".example-uk").isVisible()).toBe(true);
+          expect(await example.locator(".example-uk").innerText()).toBe(corrected);
+          expect(await example.locator(".example-en").innerText()).toBe(original.en);
+          expect(await example.getByText("Наголос виправлено", { exact: false }).isVisible()).toBe(true);
+          expect(await example.getByRole("link", { name: "1000 Most Useful Ukrainian Words" }).isVisible()).toBe(true);
+          expect(await example.innerText()).toContain(original.locator);
+          expect(await example.innerText()).not.toContain(original.uk);
+        }
         await page.close();
       }
     } finally {

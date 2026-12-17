@@ -6,5 +6,13 @@
     "locator": "ohoiko-1000-words entry 48",
     "originalUk": "У ме́не є два моло́дші брати́.",
     "correctedUk": "У ме́не є два моло́дші бра́ти."
+  },
+  {
+    "lemma": "син",
+    "source": "Anna Ohoiko",
+    "sourceFile": "anna-ohoiko-1000-words-2nd-ed",
+    "locator": "ohoiko-1000-words entry 756",
+    "originalUk": "У Василя́ є три сини́.",
+    "correctedUk": "У Василя́ є три си́ни."
   }
 ]
