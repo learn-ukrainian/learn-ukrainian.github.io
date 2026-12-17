@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { evaluate } from '@mdx-js/mdx';
 import * as runtime from 'react/jsx-runtime';
 import DialogueBox from '@site/src/components/DialogueBox';
+import directStyles from '@site/src/components/Direct.module.css';
 import {
   createClipPlaybackController,
   resetPageClipPlayerForTest,
@@ -52,6 +53,22 @@ function expectTranslationAfterDialogue(container: HTMLElement) {
 }
 
 describe('DialogueBox translations', () => {
+  test('defect class: a speaker changes side and color on consecutive lines', () => {
+    const turns = [
+      exchanges[0],
+      { ...exchanges[0], text: 'First continues' },
+      exchanges[1],
+      { ...exchanges[1], text: 'Second continues' },
+      { ...exchanges[0], text: 'First returns' },
+    ];
+    const { container } = render(<DialogueBox exchanges={turns} />);
+    const bubbles = Array.from(container.getElementsByClassName(directStyles.dialogueBubble));
+    expect(bubbles.map((bubble) => bubble.lastElementChild?.textContent)).toEqual(turns.map((turn) => turn.text));
+    expect(bubbles.map((bubble) => bubble.classList.contains(directStyles.dialogueBubbleLeft))).toEqual([
+      true, true, false, false, true,
+    ]);
+  });
+
   test('shows the complete English translation after all dialogue exchanges', () => {
     const { container } = render(<DialogueBox exchanges={exchanges} en={'English first\nEnglish second'} />);
     expectTranslationAfterDialogue(container);
@@ -253,21 +270,14 @@ describe('DialogueBox line and sequential audio playback', () => {
     expect(line4Uk).toHaveAttribute('aria-pressed', 'false');
   });
 
-  test('defect class: dialogue_clip_missing_credit_or_bounds_stop plays bounded podcast clips with credits and stops at audioEnd (AC-01/AC-04)', async () => {
+  test('defect class: a single dialogue source repeats its credit or loses each clip end bound', async () => {
     const user = userEvent.setup();
-    render(<DialogueBox exchanges={clippedExchanges} isUkrainian={false} />);
+    const { container } = render(<DialogueBox exchanges={clippedExchanges} isUkrainian={false} />);
 
-    // Credits show programme and episode links with #t=start,end.
-    expect(screen.getAllByText('Ukrainian Lessons Podcast')).toHaveLength(2);
-    const episodeLinks = screen.getAllByRole('link', { name: 'ULP 1-32' });
-    expect(episodeLinks[0]).toHaveAttribute(
-      'href',
-      'https://www.buzzsprout.com/1370836/episodes/5566246-ulp-1-32.mp3#t=102.43,104.35',
-    );
-    expect(episodeLinks[1]).toHaveAttribute(
-      'href',
-      'https://www.buzzsprout.com/1370836/episodes/5566246-ulp-1-32.mp3#t=112.29,117.75',
-    );
+    expect(screen.getAllByText('Ukrainian Lessons Podcast')).toHaveLength(1);
+    const episodeLink = screen.getByRole('link', { name: 'ULP 1-32' });
+    expect(episodeLink).toHaveAttribute('href', clippedExchanges[0].audioSourceUrl);
+    expect(container.firstElementChild?.lastElementChild).toContainElement(episodeLink);
 
     const playAllBtn = screen.getByRole('button', { name: 'Play dialogue' });
     await user.click(playAllBtn);

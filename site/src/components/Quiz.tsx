@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import styles from './Activities.module.css';
 import { parseMarkdown, useShuffledChoices } from './utils';
 import ActivityHelp from './ActivityHelp';
-import ClipPlayer from './ClipPlayer';
+import ClipPlayer, { ClipCredit, getSharedClipCredit } from './ClipPlayer';
 import YouTubeVideo from './YouTubeVideo';
 import { LOCAL_AUDIO_RE, isPlayableAudioUrl, isSafeExternalUrl } from '../lib/audio/clip-playback';
 import {
@@ -62,10 +62,16 @@ interface QuizQuestionProps {
   isUkrainian?: boolean;
   host?: QuizQuestionItem['host'];
   optionMedia?: (ChoiceMedia | null)[];
+  hideAudioCredit?: boolean;
+}
+
+function isAudioHost(host: NonNullable<QuizQuestionItem['host']>) {
+  return host.kind === 'audio' ||
+    (host.kind === 'video' && isPlayableAudioUrl(host.url) && LOCAL_AUDIO_RE.test(host.url));
 }
 
 export function QuizQuestion({
-  question, options, correctIndex, explanation, optionWhy, isUkrainian, host, optionMedia,
+  question, options, correctIndex, explanation, optionWhy, isUkrainian, host, optionMedia, hideAudioCredit,
 }: QuizQuestionProps) {
   // Fresh random order after hydration, tracking original indices
   const indexedOptions = useMemo(
@@ -97,8 +103,7 @@ export function QuizQuestion({
   const correctLabel = isUkrainian ? '✓ Правильно!' : '✓ Correct!';
   const incorrectLabel = isUkrainian ? '✗ Неправильно. Відповідь:' : '✗ Incorrect. The answer is:';
   const hostUrl = host?.url;
-  const audioHost = host?.kind === 'audio' ||
-    (host?.kind === 'video' && isPlayableAudioUrl(hostUrl) && LOCAL_AUDIO_RE.test(hostUrl));
+  const audioHost = host && isAudioHost(host);
   const videoHost = host?.kind === 'video' && isSafeExternalUrl(hostUrl);
 
   return (
@@ -109,7 +114,7 @@ export function QuizQuestion({
           {audioHost
             ? <ClipPlayer audioUrl={hostUrl} audioStart={host.audioStart} audioEnd={host.audioEnd}
                 label={host.label} sourceEpisode={host.credit?.text ?? host.label} sourceUrl={host.credit?.url}
-                isUkrainian={isUkrainian} />
+                isUkrainian={isUkrainian} hideCredit={hideAudioCredit} />
             : <YouTubeVideo url={hostUrl} label={host.label} />}
         </div>
       )}
@@ -148,7 +153,7 @@ export function QuizQuestion({
               <div key={index} className={styles.mediaChoice}>
                 <ClipPlayer audioUrl={media.src} audioStart={media.audioStart} audioEnd={media.audioEnd}
                   label={label} sourceEpisode={media.credit?.text} sourceUrl={media.credit?.url}
-                  isUkrainian={isUkrainian} />
+                  isUkrainian={isUkrainian} hideCredit={hideAudioCredit} />
                 {choice}
               </div>
             );
@@ -253,6 +258,16 @@ export default function Quiz({ questions, instruction, children, isUkrainian: ba
   const locale = useChromeLocale();
 
   const headerLabel = isUkrainian ? 'Тест' : 'Quiz';
+  const audioCredits = questions?.flatMap(({ host, option_media, options }) => [
+    ...(host?.url && isAudioHost(host) ? [host.credit] : []),
+    ...(option_media ?? []).slice(0, options.length).flatMap((media) =>
+      media?.kind === 'audio' ? [media.credit] : [],
+    ),
+  ]) ?? [];
+  const sharedCredit = getSharedClipCredit(audioCredits.map((credit) => ({
+    episode: credit?.text,
+    sourceUrl: credit?.url,
+  })));
 
   return (
     <div className={styles.activityContainer} data-activity="quiz">
@@ -292,9 +307,11 @@ export default function Quiz({ questions, instruction, children, isUkrainian: ba
               host={item.host}
               optionMedia={item.option_media}
               isUkrainian={isUkrainian}
+              hideAudioCredit={Boolean(sharedCredit)}
             />
           );
         }) : children}
+        {sharedCredit && <ClipCredit {...sharedCredit} bounds={null} />}
       </div>
     </div>
   );
