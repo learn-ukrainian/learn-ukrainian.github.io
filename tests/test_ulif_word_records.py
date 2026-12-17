@@ -475,10 +475,10 @@ def test_nested_relation_unavailable_blobs_reported_per_entry(tmp_path):
 
     # Entry 2: healthy entry
     sources_db.store_ulif_dictua_entry(
-        word="будинок",
-        canonical_headword="Буди́нок",
-        sections={"paradigm": {"rows": [["Називний", "Буди́нок"]]}},
-        raw_responses={"paradigm": par_html},
+        word="дуже",
+        canonical_headword="ду́же",
+        sections={},
+        raw_responses={"paradigm": _read_fixture("duzhe.html")},
         retrieved_at="2026-09-28T00:00:00Z",
         parser_version="ulif-dictua-v2",
         status="ok",
@@ -515,7 +515,7 @@ def test_nested_relation_unavailable_blobs_reported_per_entry(tmp_path):
 
     ulif_forms.build_ulif_forms(db_path=db_path)
 
-    records = sources_db.get_ulif_word_records(["замок", "будинок"], db_path=db_path)
+    records = sources_db.get_ulif_word_records(["замок", "дуже"], db_path=db_path)
     assert len(records) == 2
 
     # Entry 1: forms are complete, sections are intact, but unavailable relation blobs are listed

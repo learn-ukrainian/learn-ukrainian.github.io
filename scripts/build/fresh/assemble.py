@@ -2968,6 +2968,7 @@ def _render_urok_markdown(
     repo_root: Path | None = None,
     adapt: bool = False,
     require_audio_credit: bool = False,
+    pair_dialogue_english: bool = False,
     closing_feedback: Set[str] = frozenset(),
 ) -> tuple[str, LessonUnitMap]:
     """Render Tab 1 (Urok) markdown from draft and stressed units.
@@ -3175,8 +3176,17 @@ def _render_urok_markdown(
                 # The page's DialogueBox component, with each line's units inside its
                 # `exchanges` payload (the same JSX `generate_mdx` builds for legacy dialogues).
                 dial = draft.get("dialogue") or {}
+                lines = dial.get("lines", [])
+                translations = dial.get("translation_en") or []
+                if pair_dialogue_english and translations and len(translations) != len(lines):
+                    raise AssemblerError(
+                        "translation_en_length",
+                        f"dialogue.translation_en has {len(translations)} English lines for {len(lines)} dialogue turns",
+                        layer="writer",
+                    )
+                translations = translations if include_english else []
                 payload: list[str | _UnitFragment] = [DIALOGUE_BOX_PAYLOAD_PREFIX, "["]
-                for line_idx, line in enumerate(dial.get("lines", [])):
+                for line_idx, line in enumerate(lines):
                     if not isinstance(line, dict):
                         continue
                     resolved_audio = _resolve_dialogue_line_audio(
@@ -3191,6 +3201,15 @@ def _render_urok_markdown(
                         )
                     )
                     payload.append('"')
+                    if pair_dialogue_english and translations:
+                        payload.append(',"translationEn":"')
+                        payload.extend(
+                            block_fragments(
+                                step_id, f"dialogue_translation_{line_idx}", str(translations[line_idx]),
+                                codec=CODEC_JS_JSON_STRING,
+                            )
+                        )
+                        payload.append('"')
                     for attr, value in (resolved_audio or {}).items():
                         encoded = f'"{encode_js_json_string(value)}"' if isinstance(value, str) else json.dumps(value)
                         payload.append(f',"{attr}":{encoded}')
@@ -3199,8 +3218,7 @@ def _render_urok_markdown(
                 for header_line in dialogue_box_header_lines("Dialogue" if adapt else DIALOGUE_BOX_DEFAULT_TITLE):
                     w.line(header_line)
                 w.line(*payload)
-                translations = (dial.get("translation_en") or []) if include_english else []
-                if translations:
+                if translations and not pair_dialogue_english:
                     # Reuse DialogueBox's English support prop, after all Ukrainian
                     # exchanges. Each translation keeps its own unit location.
                     english_payload: list[str | _UnitFragment] = ["  en={JSON.parse('\""]
@@ -3888,7 +3906,7 @@ def check_9_stress_and_render(
         urok_md, unit_map = _render_urok_markdown(
             draft, stressed_doc, pack, words_store, include_english=include_english,
             repo_root=repo_root, adapt=(adapt and not trial_print), require_audio_credit=trial_print,
-            closing_feedback=closing_feedback,
+            pair_dialogue_english=trial is not None, closing_feedback=closing_feedback,
         )
     except AssemblerError as exc:
         return CheckResult(check=9, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer, code=exc.code)

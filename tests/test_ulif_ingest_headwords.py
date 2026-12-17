@@ -3,6 +3,7 @@
 import gzip
 import hashlib
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 import pytest
@@ -81,21 +82,29 @@ def cached_group(tmp_path):
         ledger.close()
 
 
-@pytest.mark.parametrize("walk_commit", [False, True])
-def test_relation_first_capture_ingests_paradigm_identity(cached_group, walk_commit):
+@pytest.mark.parametrize(
+    ("ledger_state", "bounded"),
+    [
+        pytest.param("stored", True, id="bounded-identity-repair"),
+        pytest.param("stored", False, id="stored-register-group"),
+        pytest.param("error", False, id="archived-printed-number-mismatch"),
+    ],
+)
+def test_relation_first_capture_ingests_paradigm_identity(cached_group, ledger_state, bounded):
     ledger, conn = cached_group
     entry_id = conn.execute("SELECT id FROM ulif_dictua_entries WHERE normalized_query='бачити'").fetchone()[0]
     provenance_sql = "SELECT retrieved_at, raw_response_ref, response_sha256 FROM ulif_dictua_entries WHERE id=?"
     provenance_before = tuple(conn.execute(provenance_sql, (entry_id,)).fetchone())
     sections_sql = "SELECT * FROM ulif_dictua_sections WHERE entry_id=? ORDER BY id"
     sections_before = [tuple(row) for row in conn.execute(sections_sql, (entry_id,))]
-    if walk_commit:
-        runner._assign_group_indexes(ledger, ulif_raw_cache.cache_path(runner._db_path(conn)), "бачити")
-        runner.parse_stored(ledger, conn)
-    else:
-        ledger.ensure("бачити")
-        ledger.mark("бачити", "stored", entry_count=1)
-        assert runner.parse_stored(ledger, conn, empty_headwords_only=True) == 1
+    ledger.ensure("бачити")
+    error = ""
+    if ledger_state == "error":
+        error = "printed_number_mismatch register=[1] printed=[2]"
+        conn.execute("UPDATE ulif_dictua_entries SET status='parse_error' WHERE id=?", (entry_id,))
+        conn.commit()
+    ledger.mark("бачити", ledger_state, entry_count=1, error=error)
+    assert runner.parse_stored(ledger, conn, empty_headwords_only=bounded) == 1
     recovered = conn.execute(
         "SELECT id, canonical_headword, grammatical_label, homonym_index, register_position, homonym_checked, status "
         "FROM ulif_dictua_entries WHERE normalized_query='бачити'"
@@ -106,13 +115,66 @@ def test_relation_first_capture_ingests_paradigm_identity(cached_group, walk_com
     ).fetchone()
     assert tuple(untouched) == ("ду́же", "untouched", "untouched")
     assert {r[0] for r in conn.execute("SELECT kind FROM ulif_dictua_sections")} == (
-        {"paradigm", "synonyms"} if walk_commit else {"synonyms"}
+        {"synonyms"} if bounded else {"paradigm", "synonyms"}
     )
-    if not walk_commit:
+    if bounded:
         assert tuple(conn.execute(provenance_sql, (entry_id,)).fetchone()) == provenance_before
         assert [tuple(row) for row in conn.execute(sections_sql, (entry_id,))] == sections_before
         assert runner.parse_stored(ledger, conn, empty_headwords_only=True) == 0
+    elif ledger_state == "error":
+        assert tuple(conn.execute(provenance_sql, (entry_id,)).fetchone()) == provenance_before
+        syn_rows = conn.execute("SELECT * FROM ulif_dictua_sections WHERE entry_id=? AND kind='synonyms'", (entry_id,))
+        assert [tuple(row) for row in syn_rows] == sections_before
     assert conn.execute("SELECT count(*) FROM ulif_dictua_entries").fetchone()[0] == 2
+
+
+@pytest.mark.parametrize(
+    ("entry_html", "paradigm_fixture", "expected_status"),
+    [
+        pytest.param(
+            '<div id="ContentPlaceHolder1_article"></div>', None, "site_has_no_table", id="empty-site-article"
+        ),
+        pytest.param("<html></html>", None, "parse_error", id="missing-article-container"),
+        pytest.param(None, None, "wrong_headword", id="wrong-entry-headword"),
+        pytest.param(None, "hovoryty-paradigm.html", "wrong_headword", id="wrong-paradigm-headword"),
+    ],
+)
+def test_archive_replay_distinguishes_empty_missing_and_wrong_articles(
+    tmp_path, entry_html, paradigm_fixture, expected_status
+):
+    word = "дуже" if paradigm_fixture else "бачити"
+    if entry_html is None:
+        entry_html = (FIXTURES / ("duzhe.html" if paradigm_fixture else "privit-paradigm.html")).read_text()
+    responses = [("entry", "", entry_html)]
+    if paradigm_fixture:
+        responses.append(("tab", "paradigm", (FIXTURES / paradigm_fixture).read_text()))
+    db_path = tmp_path / "sources.db"
+    with (
+        closing(runner.prepare_database(db_path)) as conn,
+        closing(runner.SpellingLedger(tmp_path / "state" / "ledger.sqlite")) as ledger,
+    ):
+        for role, kind, html in responses:
+            body = html.encode("utf-8")
+            sha = hashlib.sha256(body).hexdigest()
+            ulif_raw_cache.put(sha, body, path=ulif_raw_cache.cache_path(db_path))
+            ledger.record_response(
+                spelling=word,
+                role=role,
+                tab_kind=kind,
+                response_sha256=sha,
+                request_sha256="",
+                homonym_index=1,
+                register_position="0:1",
+            )
+        ledger.ensure(word)
+        ledger.mark(word, "stored", entry_count=1)
+        if expected_status == "wrong_headword":
+            with pytest.raises(ValueError, match="cached identity mismatch"):
+                runner.parse_stored(ledger, conn)
+            assert conn.execute("SELECT count(*) FROM ulif_dictua_entries").fetchone()[0] == 0
+        else:
+            runner.parse_stored(ledger, conn)
+            assert conn.execute("SELECT status FROM ulif_dictua_entries").fetchone()[0] == expected_status
 
 
 def test_bounded_replay_requires_stored_ledger_unit(cached_group):

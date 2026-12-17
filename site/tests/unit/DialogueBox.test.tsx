@@ -65,6 +65,24 @@ describe('DialogueBox translations', () => {
     expectTranslationAfterDialogue(container);
   });
 
+  test('keeps paired English inside its own turn, with or without a playback button', async () => {
+    const paired = [
+      { ...clippedExchanges[0], translationEn: 'Good afternoon! Can I help you?' },
+      { ...exchanges[1], translationEn: 'English second' },
+    ];
+    const source = `<DialogueBox exchanges={JSON.parse('${JSON.stringify(paired)}')} />`;
+    const { default: Page } = await evaluate(source, { ...runtime });
+    render(<Page components={{ DialogueBox }} />);
+
+    for (const turn of paired) {
+      const english = screen.getByText(turn.translationEn);
+      expect(english).toHaveAttribute('lang', 'en');
+      expect(english.previousElementSibling).toHaveTextContent(turn.text);
+    }
+    expect(screen.getAllByRole('button')).toHaveLength(2);
+    expect(screen.getByText(/ULP 1-32/)).toBeInTheDocument();
+  });
+
   test('omits the translation block when English support is absent', () => {
     const { container } = render(<DialogueBox exchanges={exchanges} />);
     expect(container.querySelector('[class*="dialogueTranslation"]')).toBeNull();

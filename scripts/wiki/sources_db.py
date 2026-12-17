@@ -263,7 +263,12 @@ def _ulif_has_homonym_unique(conn: sqlite3.Connection) -> bool:
 
 def _ulif_dictua_schema_current(conn: sqlite3.Connection) -> bool:
     columns = _ulif_entry_columns(conn)
-    return columns >= _ULIF_ENTRY_MIGRATION_COLUMNS and _ulif_has_homonym_unique(conn)
+    if not columns >= _ULIF_ENTRY_MIGRATION_COLUMNS or not _ulif_has_homonym_unique(conn):
+        return False
+    sql = conn.execute(
+        "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'ulif_dictua_entries'"
+    ).fetchone()[0]
+    return "'site_has_no_table'" in sql
 
 
 def migrate_ulif_dictua_entries(conn: sqlite3.Connection) -> bool:
@@ -1389,7 +1394,7 @@ def store_ulif_dictua_entry(
     """
     if status == "transient_error":
         return None
-    if status not in {"ok", "not_found", "parse_error"}:
+    if status not in {"ok", "not_found", "parse_error", "site_has_no_table"}:
         raise ValueError(f"Unsupported DictUA cache status: {status}")
     if homonym_index < 1:
         raise ValueError(f"homonym_index must be 1-based, got {homonym_index}")
@@ -1423,6 +1428,20 @@ def store_ulif_dictua_entry(
 
         manifest = json.dumps(raw_refs, ensure_ascii=False, sort_keys=True).encode("utf-8")
         response_sha256 = hashlib.sha256(manifest).hexdigest()
+        # A repaired reading of the same captured article keeps the original
+        # retrieval timestamp and every section that was already readable.
+        original_entry = None
+        if homonym_checked and status in {"ok", "site_has_no_table"}:
+            original_entry = conn.execute(
+                """
+                SELECT id, retrieved_at FROM ulif_dictua_entries
+                WHERE normalized_query = ? AND homonym_index = ? AND register_position = ?
+                  AND response_sha256 = ? AND homonym_checked = 1 AND status = 'parse_error'
+                """,
+                (normalized, homonym_index, register_position, response_sha256),
+            ).fetchone()
+            if original_entry is not None:
+                retrieved_at = original_entry["retrieved_at"]
         ulif_raw_cache.put(
             response_sha256, manifest, "application/json", retrieved_at, path=raw_cache_path
         )
@@ -1473,9 +1492,20 @@ def store_ulif_dictua_entry(
             (normalized, homonym_index),
         ).fetchone()
         assert entry is not None
-        conn.execute("DELETE FROM ulif_dictua_sections WHERE entry_id = ?", (entry["id"],))
-        if status in {"ok", "parse_error"}:
+        existing_kinds: set[str] = set()
+        if original_entry is None:
+            conn.execute("DELETE FROM ulif_dictua_sections WHERE entry_id = ?", (entry["id"],))
+        else:
+            existing_kinds = {
+                row["kind"]
+                for row in conn.execute(
+                    "SELECT DISTINCT kind FROM ulif_dictua_sections WHERE entry_id = ?", (original_entry["id"],)
+                )
+            }
+        if status in {"ok", "parse_error", "site_has_no_table"}:
             for kind in ULIF_DICTUA_SECTION_KINDS:
+                if kind in existing_kinds:
+                    continue
                 for source_order, original in enumerate(_ulif_dictua_payloads(sections.get(kind))):
                     payload = dict(original)
                     payload.setdefault("source_order", source_order)
@@ -1720,6 +1750,13 @@ def _ulif_forms_build_failure(conn: sqlite3.Connection, entry_id: int) -> dict |
     return {"reason": row["reason"], "locator": row["locator"]} if row is not None else None
 
 
+def _ulif_lookup_status(status: str, forms_failure: dict | None) -> str:
+    # Older builds recorded confirmed empty articles in the forms receipt.
+    if status == "parse_error" and (forms_failure or {}).get("reason") != "empty_visible_article":
+        return "not_read"
+    return status
+
+
 def _ulif_form_owners(conn: sqlite3.Connection, word: str) -> list[dict]:
     """Checked headwords that list *word* as one of their forms."""
     if not _ulif_table_exists(conn, "ulif_forms"):
@@ -1774,11 +1811,10 @@ def query_ulif_local(
     """Answer a ULIF lookup from the local DictUA copy only; never the network.
 
     Only register rows from the walk (``homonym_checked = 1``) count. A hit is
-    the stored entry with the requested sections, ``ambiguous`` lists the
-    homonyms, and a miss is ``not_found`` with ``authoritative`` set when the
-    forms build receipt is complete. A miss on an incomplete copy is
-    ``unavailable``. Every answer carries ``local_copy`` (the receipt) and each
-    entry its ``forms_build_failure`` (``None`` unless it is a recorded failure).
+    the stored entry with the requested sections, and ``ambiguous`` lists its
+    homonyms. A recorded unread page returns ``not_read``; an empty article
+    known from the register returns ``site_has_no_table``. A miss is
+    authoritative only when the forms build receipt is complete.
     """
     requested = tuple(dict.fromkeys(sections))
     unknown = set(requested) - set(ULIF_DICTUA_SECTION_KINDS)
@@ -1793,21 +1829,33 @@ def query_ulif_local(
         local_copy = ulif_local_copy(conn)
         # An un-migrated table has no homonym_checked column and therefore no register rows.
         checked = "homonym_checked" in _ulif_entry_columns(conn) if key else False
-        rows = [row for row in _load_ulif_dictua_rows(conn, key) if row["homonym_checked"] == 1] if checked else []
+        cached = _load_ulif_dictua_rows(conn, key) if key else []
+        rows = [row for row in cached if row["homonym_checked"] == 1] if checked else []
         if len(rows) > 1:
             entries = []
             for row in rows:
                 identity = _ulif_entry_identity(row)
-                identity["status"] = row["status"]
-                identity["forms_build_failure"] = _ulif_forms_build_failure(conn, row["id"])
+                failure = _ulif_forms_build_failure(conn, row["id"])
+                identity["status"] = _ulif_lookup_status(row["status"], failure)
+                identity["forms_build_failure"] = failure
                 entries.append(identity)
             return {**base, "status": "ambiguous", "entries": entries, "local_copy": local_copy}
         if rows:
-            entry = _materialize_ulif_dictua_entry(conn, rows[0])
-            entry["sections"] = {kind: entry["sections"][kind] for kind in requested if kind in entry["sections"]}
-            entry["forms_build_failure"] = _ulif_forms_build_failure(conn, rows[0]["id"])
-            entry["local_copy"] = local_copy
-            return entry
+            failure = _ulif_forms_build_failure(conn, rows[0]["id"])
+            if _ulif_lookup_status(rows[0]["status"], failure) != "not_read":
+                entry = _materialize_ulif_dictua_entry(conn, rows[0])
+                entry["sections"] = {kind: entry["sections"][kind] for kind in requested if kind in entry["sections"]}
+                entry["forms_build_failure"] = failure
+                entry["local_copy"] = local_copy
+                return entry
+        if any(row["status"] == "parse_error" for row in cached):
+            return {
+                **base,
+                "status": "not_read",
+                "reason": "article_unread",
+                "sections": {},
+                "local_copy": local_copy,
+            }
         if not local_copy["complete"]:
             return {
                 **base, "status": "unavailable", "reason": "local_copy_incomplete",

@@ -10,6 +10,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from scripts.curriculum.evidence.lock import atomic_write
+
 from .compiler import PILOT, RECEIPT, RECORDS, SELECTION, load_json
 from .examples import (
     UKRAINIAN_REVIEWERS,
@@ -24,9 +26,9 @@ from .examples import (
 from .paradigm import blockers
 from .sources import Refusal, canonical, require, text_sha256
 
-# Design §6.A.2 regression fixtures: an error-correction exercise with deliberate mistakes
-# (ULP lesson 184, «Виправте помилки в реченнях») and a grade-10 rule page.
-EXCLUSION_FIXTURES = {54195: "error_correction", 72422: "task"}
+# Design §6.A.1 regression fixtures: error-correction / defective-text pages
+# (ULP lesson 184, «Виправте помилки в реченнях», and grade-10 ex. 417).
+EXCLUSION_FIXTURES = {54195: "error_correction", 72422: "error_correction"}
 
 PROVEN_ABSENCES = frozenset(
     {"aspect_ineligible", "pluralia_tantum", "singularia_tantum", "pronoun_no_nominative", "vesum_nv", "invariable_pos"}
@@ -216,9 +218,8 @@ def certify(root: Path, readers: Any, compile_fn: Any, *, write: bool) -> dict[s
     audit = example_audit(first, readers)
     records_path, receipt_path = root / RECORDS, root / RECEIPT
     if write:
-        records_path.parent.mkdir(parents=True, exist_ok=True)
-        records_path.write_bytes(encode_records(first))
-        receipt_path.write_bytes(encode_receipt(receipt))
+        atomic_write(records_path, encode_records(first))
+        atomic_write(receipt_path, encode_receipt(receipt))
     else:
         if records_path.read_bytes() != encode_records(first):
             raise Refusal("committed_records_drift")
