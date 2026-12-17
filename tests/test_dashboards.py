@@ -36,6 +36,47 @@ class TestParseWordCount:
 # ── HTML validation tests ───────────────────────────────────────
 
 
+def _inline_classic_scripts(html: str) -> str:
+    """Extract inline classic JavaScript blocks using stdlib HTMLParser."""
+    from html.parser import HTMLParser
+
+    classic_types = {"", "text/javascript", "application/javascript", "application/ecmascript", "text/ecmascript"}
+
+    class _ScriptParser(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__(convert_charrefs=False)
+            self.blocks: list[str] = []
+            self._capture = False
+            self._buf: list[str] = []
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            if tag.lower() != "script":
+                return
+            attr_map = {k.lower(): (v or "") for k, v in attrs}
+            if "src" in attr_map:
+                return
+            script_type = attr_map.get("type", "").split(";", 1)[0].strip().lower()
+            if script_type in classic_types:
+                self._capture = True
+                self._buf = []
+
+        def handle_data(self, data: str) -> None:
+            if self._capture:
+                self._buf.append(data)
+
+        def handle_endtag(self, tag: str) -> None:
+            if tag.lower() == "script" and self._capture:
+                self.blocks.append("".join(self._buf))
+                self._capture = False
+                self._buf = []
+
+    parser = _ScriptParser()
+    parser.feed(html)
+    parser.close()
+    assert parser.blocks, "no inline classic <script> block found"
+    return "\n".join(parser.blocks)
+
+
 class TestHtmlValidation:
     """Validate dashboard HTML files have valid structure."""
 
@@ -61,17 +102,15 @@ class TestHtmlValidation:
         import subprocess
 
         nav_js = (PRODUCT_PAGES_DIR / "product-nav.js").read_text()
-        index_html = (PRODUCT_PAGES_DIR / "index.html").read_text()
-        match = re.search(r"<script>([\s\S]*?)</script>", index_html)
-        assert match is not None
-        script = match.group(1).replace("refreshStats();", "")
+        script = _inline_classic_scripts((PRODUCT_PAGES_DIR / "index.html").read_text())
         harness = f"""
 const vm = require('vm');
 const ctx = {{
   window: {{}},
   location: {{ protocol: 'http:', hostname: '127.0.0.1' }},
   localStorage: {{ getItem: () => null, setItem: () => {{}}, removeItem: () => {{}} }},
-  document: {{ documentElement: {{ dataset: {{}} }}, getElementById: () => null, createElement: () => ({{}}) }},
+  document: {{ hidden: true, documentElement: {{ dataset: {{}} }}, getElementById: () => null, createElement: () => ({{}}) }},
+  fetch: () => new Promise(() => {{}}),
   setTimeout: () => 0,
   clearTimeout: () => {{}},
 }};
@@ -107,9 +146,7 @@ console.log(JSON.stringify(out));
         assert 'id="dashboard-hint"' in text
 
         nav_js = (PRODUCT_PAGES_DIR / "product-nav.js").read_text()
-        match = re.search(r"<script>([\s\S]*?)</script>", text)
-        assert match is not None
-        script = match.group(1).replace("fetchOverview();", "").replace("setInterval(", "void(")
+        script = _inline_classic_scripts(text)
         harness = f"""
 const vm = require('vm');
 const leftPanel = {{ innerHTML: '' }};
@@ -122,6 +159,11 @@ const ctx = {{
     getElementById: id => (id === 'left-panel' ? leftPanel : null),
     createElement: () => ({{}}),
   }},
+  fetch: () => new Promise(() => {{}}),
+  AbortController,
+  setTimeout: () => 0,
+  clearTimeout: () => {{}},
+  setInterval: () => 0,
 }};
 vm.runInNewContext({json.dumps(nav_js)}, ctx);
 vm.runInNewContext({json.dumps(script)}, ctx);
@@ -219,17 +261,30 @@ console.log(JSON.stringify(states));
         nav_js = (PRODUCT_PAGES_DIR / "product-nav.js").read_text()
         html = (PRODUCT_PAGES_DIR / "artifacts.html").read_text()
         assert 'type="date"' not in html
-        match = re.search(r"<script>([\s\S]*?)</script>", html)
-        assert match is not None
-        script = match.group(1)
+        script = _inline_classic_scripts(html)
         harness = f"""
 const vm = require('vm');
 class FakeOption {{ constructor(text, value) {{ this.text = text; this.value = value; }} }}
+const selectIds = new Set(['class-filter', 'status-filter', 'author-filter', 'type-filter']);
 function makeEl(id) {{
   const listeners = {{}};
-  return {{
-    id, value: '', textContent: '', innerHTML: '', hidden: false, disabled: false, children: [],
-    replaceChildren(...kids) {{ this.children = kids; }},
+  let currentValue = '';
+  const el = {{
+    id, textContent: '', innerHTML: '', hidden: false, disabled: false, children: [],
+    get value() {{ return currentValue; }},
+    set value(v) {{
+      const next = String(v ?? '');
+      if (selectIds.has(id) && this.children.length > 0) {{
+        currentValue = this.children.some(o => o.value === next) ? next : '';
+      }} else {{
+        currentValue = next;
+      }}
+    }},
+    replaceChildren(...kids) {{
+      this.children = kids;
+      // Match HTMLSelectElement: replacing options resets selection to the first option.
+      currentValue = kids.length ? String(kids[0].value ?? '') : '';
+    }},
     addEventListener(ev, fn) {{ listeners[ev] = fn; }},
     querySelector(sel) {{
       const m = sel.match(/data-page="(\\w+)"/);
@@ -239,6 +294,7 @@ function makeEl(id) {{
     }},
     trigger(ev) {{ if (listeners[ev]) listeners[ev](); }},
   }};
+  return el;
 }}
 const ids = ['total-count', 'total-sub', 'groups', 'pager-top', 'pager-bottom', 'search',
   'class-filter', 'status-filter', 'author-filter', 'date-filter', 'type-filter',
