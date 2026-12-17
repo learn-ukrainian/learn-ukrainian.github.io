@@ -262,7 +262,8 @@ export function isLandingSlug(slug: string): boolean {
 }
 
 function landingKey(value: string): string {
-  return normalize(value).replace(/[’ʼ]/gu, "'");
+  // A copied sentence can include a stop, and some Atlas expressions include their own question mark.
+  return normalize(value).replace(/[’ʼ]/gu, "'").replace(/[.!?…]+$/u, "").trimEnd();
 }
 
 /** Normalize the selected population once, outside the per-keystroke scan. */

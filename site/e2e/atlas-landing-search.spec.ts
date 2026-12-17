@@ -3,7 +3,7 @@ import { expect, test } from './support/hardened-browser.mjs';
 
 const lookup = '/lexicon/landing-search.json';
 const cases = [
-  ['ВОДА', 'вода', 'вода'],
+  ['ВОДА!', 'вода', 'вода'],
   ['антигістамінні препарати, антигістаміни', 'антигістамінні препарати, антигістаміни', 'антигістамінні-препарати-антигістаміни'],
   ['khlib', 'хліб', 'хліб'],
   ['sontse', 'сонце', 'сонце'],
@@ -16,7 +16,7 @@ for (const width of [390, 1280]) {
     test.use({ viewport: { width, height: 844 }, hasTouch: true });
 
     for (const [i, [query, title, slug]] of cases.entries()) {
-      test(`opens ${slug} by ${i % 2 ? 'keyboard' : 'touch'}`, async ({ page }, info) => {
+      test(`guards against dead or misrouted ${slug} links by ${i % 2 ? 'keyboard' : 'touch'}`, async ({ page }, info) => {
         const errors: string[] = [];
         const network: string[] = [];
         page.on('pageerror', error => errors.push(error.message));

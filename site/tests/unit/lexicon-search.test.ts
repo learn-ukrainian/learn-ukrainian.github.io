@@ -178,6 +178,18 @@ describe('Atlas landing search', () => {
     expect(search('апаратне забезпечення')[0].s).toBe('апаратне-забезпечення');
   });
 
+  test('copied sentence punctuation cannot hide a headword or change a question’s canonical slug', () => {
+    const search = prepareLandingSearch([
+      ['що', 'shcho', null],
+      ['Добрий день', 'dobryi-den', null, 'добрий-день'],
+      ['Як справи?', 'yak-spravy', null, 'як-справи'],
+    ]);
+    expect(search('Що?')[0].s).toBe('що');
+    expect(search('Добрий день!')[0].s).toBe('добрий-день');
+    expect(search('Як справи?')[0].s).toBe('як-справи');
+    expect(search('...')).toEqual([]);
+  });
+
   test('never falls back to committed data for a missing pinned lookup', async () => {
     vi.stubEnv('ATLAS_SEARCH_RUNTIME_TREE', 'missing-tree');
     const cwd = vi.spyOn(process, 'cwd').mockReturnValue('/missing-atlas-fixture');
