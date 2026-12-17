@@ -2374,7 +2374,10 @@ function LexiconPracticeIsland({
     autoStart && isPracticeModeEnabled(initialMode) ? 'active' : 'idle',
   );
   const [sessionSeed, setSessionSeed] = useState(() => makePracticeSessionSeed());
-  const [mode, setMode] = useState<PracticeModeFilter>(initialMode);
+  const [mode, setMode] = useState<PracticeModeFilter>(() =>
+    initialMode === 'cloze' && dictionaryExerciseCounts(deck?.level ?? deckLevel, deck?.deckVersion)?.cloze === 0
+      ? 'mixed' : initialMode,
+  );
   const [sessionBudget, setSessionBudget] = useState<SessionBudget>(20);
   const [sessionPlan, setSessionPlan] = useState<SessionScopeStats | null>(null);
   const [plannedReviews, setPlannedReviews] = useState(0);
@@ -2840,6 +2843,12 @@ function LexiconPracticeIsland({
           ),
         ) as PracticeSessionSnapshots;
         setResumeSnapshots(resumableSnapshots);
+        const clozeLink = params.get('mode') === 'cloze' || params.get('resume') === 'cloze';
+        if (dictionaryCounts?.cloze === 0 && (clozeLink || (autoStart && initialMode === 'cloze' && !deck))) {
+          // Resume only a matching mixed session. A cloze snapshot has a different plan.
+          const mixed = resumableSnapshots.mixed;
+          void beginSession('mixed', mixed?.budget, mixed);
+        }
       }
     }
   }, []);
@@ -2853,7 +2862,8 @@ function LexiconPracticeIsland({
   }, [initialDeck]);
 
   useEffect(() => {
-    const isAutoStartTrigger = autoStart || Boolean(focusedLemmaId);
+    // A lazy cloze fallback already starts through beginSession after hydration.
+    const isAutoStartTrigger = (autoStart && (initialMode !== 'cloze' || initialDeck)) || Boolean(focusedLemmaId);
     if (!isAutoStartTrigger || !deck || plannedTotal > 0) return;
 
     if (focusedLemmaId) {
@@ -2925,6 +2935,8 @@ function LexiconPracticeIsland({
     deckLemmaKeySet,
     dailyNewCount,
     focusedLemmaId,
+    initialDeck,
+    initialMode,
     learnerLevel,
     mode,
     plannedTotal,
@@ -3361,7 +3373,9 @@ function LexiconPracticeIsland({
     return index.length === deck.index.length ? deck : { ...deck, index };
   }, [deck, deckLemmaKeySet]);
 
-  const weakChips = useMemo(() => weakCaseChips(reviewLog), [reviewLog]);
+  // Case shortcuts from earlier reviews would open cloze-only sessions.
+  const weakChips = useMemo(() => dictionaryCounts?.cloze === 0 ? [] : weakCaseChips(reviewLog),
+    [dictionaryCounts, reviewLog]);
 
   const selection = useMemo(() => {
     if (!selectionDeck || sessionPhase !== 'active') return null;
@@ -3913,6 +3927,13 @@ function LexiconPracticeIsland({
       overrides ? { level: overrides.level, deckFilter: overrides.deckFilter, force: true } : undefined,
     );
     if (!loadedDeck) return;
+    if (nextMode === 'cloze' && effectiveDeckFilter === 'all' &&
+        dictionaryExerciseCounts(effectiveLevel, loadedDeck.deckVersion)?.cloze === 0) {
+      nextMode = 'mixed';
+      resume = undefined;
+      focus = null;
+      setMode(nextMode);
+    }
     if (focusedLemmaId) {
       loadedDeck = {
         ...loadedDeck,
@@ -5155,6 +5176,7 @@ function LexiconPracticeIsland({
                   weakChips={[]}
                   onStartWeakAreaFocus={(w) => void startWeakAreaFocus(w)}
                   renderModeCard={(mode, isRecommended) => {
+                    if (mode === 'cloze' && dictionaryCounts?.cloze === 0) return null;
                     if (mode === 'paronym' && dictionaryCounts && dictionaryCounts.paronym < 20) return null;
                     const req = calculateModeLevelRequirement(
                       mode,
