@@ -10,8 +10,8 @@ files. The ВТС file is an export of our own ``slovnyk_me_entries`` rows
 
 A variant is kept when its stressed form is a headword of ULIF or СУМ-20 and
 СУМ-20 or ВТС defines that same stressed headword. Its text is cut word for word
-from that dictionary. A definition with a word that ВЕСУМ does not have is left
-out, because ВТС prints some Russianisms. A group is shown when at least two kept
+from that dictionary. A definition with a word that ВЕСУМ does not have, or with
+a wording in ``CALQUES``, is left out, because ВТС prints some Russianisms. A group is shown when at least two kept
 variants differ in meaning. Everything else goes to the held file with its reason
 and searches.
 
@@ -46,17 +46,34 @@ CASES = ("називний", "родовий", "давальний", "знахі
 # Usage labels and grammar labels that ВТС prints directly before a definition. Only usage labels are shown.
 USAGE = ("анат|арх|архіт|астр|біол|бот|бухг|вет|військ|війс|геогр|геол|гірн|грам|діал|друк|ек|етн|жарг|жарт|заст|зах|"
          "збірн|зневаж|зневажл|зоол|ірон|іст|карт|книжн|кул|лайл|лінгв|літ|мат|мед|мет|мисл|міф|мор|муз|нар\\.-поет|"
-         "нар-поет|перен|поет|політ|рел|розм|с\\. г|с-г|спец|спорт|тех|торг|уроч|фам|фіз|фізіол|філос|фін|фольк|хім|"
+         "нар-поет|перен|поет|політ|рел|розм|с\\. г|с-г|спец|спорт|тех|торг|уроч|фам|фіз|фізіол|фізл|філос|фін|фольк|хім|"
          "церк|шах|юр")
 LABEL = rf"(?:(?:{USAGE})\.|рідко\.?|рідше\.?)"
 GRAMMAR = r"(?:(?:ч|ж|с|мн|док|недок|перех|неперех|безос|прикм|присл|присудк|сл|невідм|перев)\.|без додатка|і|-)"
 LABELS_AT_END = re.compile(rf"(?:(?<![\w-])(?:{LABEL}|{GRAMMAR})[\s,]*)+$")
 # Dictionary abbreviations inside a definition; СУМ-20 cuts the last full stop of "і т. ін.".
-ABBREVIATED = re.compile(rf"(?<!\w)(?:{LABEL}|(?:абстр|вигот|дієприкм|жін|ім|ін|мин|однокр|перев|пестл|прикм|прот|теп|ч)\.|ін$)",
+ABBREVIATED = re.compile(rf"(?<!\w)(?:{LABEL}(?!\w)|(?:абстр|вигот|дієприкм|жін|ім|ін|мин|однокр|перев|пестл|прикм|прот|теп|ч)\.|ін$)",
                          re.IGNORECASE)
 POINTS_BACK = re.compile(r"\bц(?:ей|я|е|і|ього|ієї|их|ьому|ій|ю|им|ією|ими)\b", re.IGNORECASE)
+# Wordings of ВТС that a learner should not copy, with the source that says so. The text is left out, never changed.
+CALQUES = {
+    r"\bдан(?:ий|ого|ому|им|ої|ій|ою)\b": "UA-GEC F/Calque: даний → цей",
+    r"\bзустріча\w*ся\b": "Антоненко-Давидович, «Зустрічатися без зустрічі»: not for траплятися",
+    r"\bнанести удари\b": "Антоненко-Давидович, p. 162: such things are not наносять but завдають",
+    r"\bДотримуватися чого-небудь, керуватися чимсь\b": "UA-GEC F/Collocation: слідувати правилам → дотримуватися правил",
+    r"\bпри (?:переході|розробці)\b": "Антоненко-Давидович, «При чи за»: not for the time of an action",
+    r"\bдомоуправлін": "a Soviet housing office, printed without a label",
+    r"\bавангардна роль\b": "Soviet ideological wording, printed without a label",
+}
+# Both stresses have a text of their own, but the two say the same (Ukrainian review of PR 14019).
+SAME_MEANING = {"загородка", "прозірний", "романець", "повищати", "слідувати"}
+# Only the sense that ВТС prints after "||" tells these two stresses apart.
+WITH_SUBSENSES = {"хлібець"}
+# A shortened text may not end on one of these words.
+FUNCTION_WORDS = {"а", "або", "без", "від", "для", "до", "з", "за", "зі", "й", "і", "із", "на", "над", "не", "о", "об", "по",
+                  "під", "при", "про", "та", "у", "в", "чи", "час", "т", "що", "як", "який", "яка", "яке", "які"}
 MAX_SENSES = 3
-MAX_LABEL = 70
+MAX_LABEL = 120
 
 
 class LookupUnavailable(RuntimeError):
@@ -119,7 +136,7 @@ class Sources:
         return {"ulif": self.call("query_ulif_records", {"words": [lemma], "detail": "compact"}), "sum20": sum20}
 
     def missing(self, definition: str) -> list[str]:
-        """Words of a definition that ВЕСУМ does not have. A joined word may be there in parts."""
+        """Words of a definition that ВЕСУМ does not have, and its calques. A joined word may be there in parts."""
         words = checked_words(definition)
         asked = {form for word in words for part in (word, *word.split("-")) for form in (part, part.lower())}
         if new := sorted(asked - set(self.vesum)):
@@ -132,7 +149,8 @@ class Sources:
         def known(word: str) -> bool:
             return self.vesum[word] or self.vesum[word.lower()]
 
-        return [word for word in words if not known(word) and not ("-" in word and all(map(known, word.split("-"))))]
+        unknown = [word for word in words if not known(word) and not ("-" in word and all(map(known, word.split("-"))))]
+        return unknown + calques(definition)
 
 
 def read_vts(path: Path) -> dict[str, dict[str, str]]:
@@ -172,21 +190,30 @@ def parse_sum20(reply: str) -> list[dict[str, Any]]:
     """Return the official СУМ-20 articles. Mirror copies are not used.
 
     The server prints the labels of a sense and of its sub-senses together, so a
-    labelled sense cannot be quoted faithfully: such an article only gives its stress.
+    labelled sense cannot be quoted faithfully. ``partial`` holds the senses without one;
+    it is used when neither dictionary has a whole article for the stress.
     """
     if not reply.startswith(("**Official СУМ-20 ", "**СУМ-20 mirror ", "No official ")):
         raise LookupUnavailable(f"СУМ-20 gave an unknown answer: {reply[:80]!r}")
     articles = []
     for block in re.split(r"\n\n(?=\*\*)", reply)[1:]:
-        head = re.match(r"\*\*([^*]+)\*\* \(", block)
+        head = re.match(r"\*\*([^*]+)\*\* \(([^)\n]*)", block)
         url = re.search(r"^\*\*URL\*\*: (https://sum20ua\.com/\S+)$", block, re.MULTILINE)
         senses = re.findall(r"^\d+\. (.+)$", block, re.MULTILINE)
         if head and url:
-            senses = [re.sub(r"\s*;$", "", sense) for sense in senses]
-            clean = bool(senses) and all(re.match("[А-ЯІЇЄҐ]", sense) for sense in senses[:MAX_SENSES])
+            labels = [label.rstrip(".") for label in re.findall(rf"(?<![\w-]){LABEL}", head[2])]
+            clean = [_labelled(labels, re.sub(r"\s*;$", "", sense)) for sense in senses[:MAX_SENSES]
+                     if re.match("[А-ЯІЇЄҐ]", sense)]
             name = unicodedata.normalize("NFC", re.sub(r"[\s\d]+$", "", head[1]).lower())
-            articles.append({"head": name, "url": url[1], "definitions": senses[:MAX_SENSES] if clean else []})
+            articles.append({"head": name, "url": url[1], "aspect": _aspect(head[2]), "partial": clean,
+                             "definitions": clean if len(clean) == len(senses[:MAX_SENSES]) else []})
     return articles
+
+
+def _aspect(grammar: str) -> set[str]:
+    """Aspect that a dictionary prints for the headword itself: the first one, or both joined by "і"."""
+    found = re.search(r"(?<!\w)(недок|док)\.(?: і (недок|док)\.)?", grammar)
+    return set(filter(None, found.groups())) if found else set()
 
 
 def _labels(prefix: str) -> list[str]:
@@ -204,6 +231,11 @@ def _headword(token: str, lemma: str) -> str:
     """The stressed headword at the start of a token; its ending may be joined to it."""
     return next((token[:cut] for cut in range(len(lemma) + 1, len(token) + 1)
                  if plain(token[:cut]) == lemma), "")
+
+
+def _stressed(name: str) -> str:
+    """ВТС prints a backtick before the stressed vowel; the page needs the accent after it."""
+    return unicodedata.normalize("NFC", re.sub(r"`(.)", rf"\1{ACUTE}", name).lower())
 
 
 def _definition(sense: str) -> tuple[str, str]:
@@ -225,20 +257,25 @@ def parse_vts(row: dict[str, str] | None, lemma: str) -> list[dict[str, Any]]:
     entry = row["text"].partition(" Джерело:")[0]
     heads = [(m, name) for m in re.finditer(r"(?<!\S)(?:([IVX]+)\s+)?([А-ЯІЇЄҐа-яіїєґ'’`\u0301-]+)", entry)
              if (name := _headword(m[2], lemma))]
+    if not heads:
+        return []
     numbers = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
-    if len(heads) > 1 or (heads and heads[0][0][1]):
+    unclear = [{"head": _stressed(heads[0][1]), "url": row["source_url"], "aspect": set(), "definitions": [],
+                "unclear": True}]
+    if len(heads) > 1 or heads[0][0][1]:
         heads = [(m, name) for m, name in heads if m[1]]
-        if [m[1] for m, _ in heads] != numbers[:len(heads)]:
-            return []
-    if heads and re.search(rf"(?<!\S){numbers[len(heads)]}\s+(?!\d)", entry):
-        return []  # One more numbered homonym has no readable headword: its meaning would join the one before it.
+        if not heads or [m[1] for m, _ in heads] != numbers[:len(heads)]:
+            return unclear
+    if re.search(rf"(?<!\S){numbers[len(heads)]}\s+(?!\d)", entry):
+        return unclear  # One more numbered homonym has no readable headword: its meaning would join the one before it.
     homonyms = []
     for number, (head, name) in enumerate(heads):
         end = heads[number + 1][0].start() if number + 1 < len(heads) else None
-        senses = re.split(r"\d+》", entry[head.start(2) + len(name):end])
+        senses = re.split(r"\d+》|\|\|" if lemma in WITH_SUBSENSES else r"\d+》", entry[head.start(2) + len(name):end])
         shared = _labels(senses[0]) if len(senses) > 1 else []
         definitions: list[str] = []
-        for sense in senses[1:] or senses:
+        aspect = _aspect(senses[0] if len(senses) > 1 else _definition(senses[0])[0])
+        for sense in (senses if lemma in WITH_SUBSENSES else senses[1:] or senses):
             prefix, text = _definition(sense)
             if text and not re.search(r"(?<!також )у сполуч", prefix):
                 used_as = re.search(r"у знач\. (\w+)\.", prefix)
@@ -246,8 +283,8 @@ def parse_vts(row: dict[str, str] | None, lemma: str) -> list[dict[str, Any]]:
                     continue  # Printed for one form of the word, e.g. its instrumental used as an adverb.
                 text = _labelled(shared + _labels(prefix), f"{used_as[0]} {text}" if used_as else text)
                 definitions += [text] if text not in definitions else []
-        stressed = unicodedata.normalize("NFC", re.sub(r"`(.)", rf"\1{ACUTE}", name).lower())
-        homonyms.append({"head": stressed, "url": row["source_url"], "definitions": definitions[:MAX_SENSES]})
+        homonyms.append({"head": _stressed(name), "url": row["source_url"], "aspect": aspect,
+                         "definitions": definitions[:MAX_SENSES]})
     return homonyms
 
 
@@ -266,12 +303,23 @@ def _morphology(records: list[dict[str, Any]]) -> dict[str, Any]:
 
 def _short(text: str) -> str:
     """First definition for the tab, cut at a word and marked when it is long."""
-    return text if len(text) <= MAX_LABEL else text[:MAX_LABEL].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    if len(text) <= MAX_LABEL:
+        return text
+    words = text[:MAX_LABEL].split(" ")[:-1]
+    while (cut := " ".join(words)).count("(") > cut.count(")") or plain(words[-1]).strip(".,;:–") in {*FUNCTION_WORDS, ""}:
+        words.pop()
+    return cut.rstrip(",;:") + "…"
 
 
 def _words(definition: str) -> list[str]:
-    """Words of a definition without its usage labels."""
-    return re.findall(r"[\w\u0301]+", re.sub(rf"^(?:{LABEL},?\s*)+", "", definition))
+    """Words of a definition without its usage labels and numbers: "вугор I" alone does not tell a learner which one."""
+    words = re.findall(r"[\w\u0301]+", re.sub(rf"^(?:{LABEL},?\s*)+", "", definition))
+    return [word for word in words if not re.fullmatch(r"[IVX]+|\d+", word)]
+
+
+def calques(definition: str) -> list[str]:
+    """Wordings of a definition that are on the calque list."""
+    return [found[0] for pattern in CALQUES if (found := re.search(pattern, definition, re.IGNORECASE))]
 
 
 def checked_words(definition: str) -> list[str]:
@@ -291,24 +339,42 @@ def is_distinct(entry: dict[str, Any], others: list[dict[str, Any]]) -> bool:
 
 def has_stress(head: str, found: dict[str, list[dict[str, Any]]]) -> bool:
     """True when ULIF or СУМ-20 prints exactly this stressed headword."""
-    return any(part["head"] == head for name in ("ulif", "sum20") for part in found[name])
+    return any(part["head"].lower() == head for name in ("ulif", "sum20") for part in found[name])
+
+
+def single_reading(head: str, heads: list[str], found: dict[str, list[dict[str, Any]]]) -> str:
+    """An old variant with two stress marks stands for the one confirmed stress that its group does not have yet."""
+    if head.count(ACUTE) < 2 or has_stress(head, found):
+        return head
+    parts = head.split(ACUTE)
+    readings = ["".join(part + ACUTE * (number == kept) for number, part in enumerate(parts)) for kept in range(len(parts) - 1)]
+    fits = [reading for reading in readings if reading not in heads and has_stress(reading, found)]
+    return fits[0] if len(fits) == 1 else head
 
 
 def check_variant(head: str, found: dict[str, list[dict[str, Any]]],
                   missing: Callable[[str], list[str]]) -> tuple[dict[str, Any] | None, str]:
     """Return the sourced entry of one stressed headword, or the reason it is held."""
-    records = [record for record in found["ulif"] if record["head"] == head]
+    records = ([record for record in found["ulif"] if record["head"] == head]
+               or [record for record in found["ulif"] if record["head"].lower() == head])  # ULIF prints Ма́сниця.
     stress = ULIF_LABEL if records else SOURCE_LABELS["sum20"]
-    if not has_stress(head, found):
+    if head.count(ACUTE) > 1 or not has_stress(head, found):
         both = any(record["head"].count(ACUTE) > 1 for record in found["ulif"])
         return None, ("ULIF prints two stresses in one headword" if both
                       else "stressed form is not a headword in ULIF or СУМ-20")
+    if missing(head.replace(ACUTE, "")):
+        return None, "ВЕСУМ does not have the word"
+    aspect = {name for record in records for name in re.findall(r"(недок|док)онаного", record["label"])}
     unknown: list[str] = []
-    for name in ("sum20", "vts"):
+    swapped = False
+    for name, field in (("sum20", "definitions"), ("vts", "definitions"), ("sum20", "partial")):
         parts = []
         for part in (part for part in found[name] if part["head"] == head):
+            if aspect and part["aspect"] and not aspect & part["aspect"]:
+                swapped = True  # The article belongs to the other stress, or one of the two dictionaries is wrong.
+                continue
             texts, left_out = [], False
-            for text in part["definitions"]:
+            for text in part[field]:
                 faults = missing(text)
                 unknown, left_out = unknown + faults, left_out or bool(faults)
                 # "Fruit of this plant" says nothing once the definition of the plant is left out.
@@ -326,8 +392,13 @@ def check_variant(head: str, found: dict[str, list[dict[str, Any]]],
                     "stress": {"form": head, "source": stress}, "morphology": _morphology(records),
                     "definition_cards": cards, "examples": [],
                     "sections": {"synonyms": None, "antonyms": None}}, ""
+    if swapped:
+        return None, "the dictionaries disagree on which stress has which aspect"
     if unknown:
-        return None, f"every definition has a word that ВЕСУМ does not have: {', '.join(dict.fromkeys(unknown))}"
+        return None, ("every definition has a word that ВЕСУМ does not have or a listed calque: "
+                      + ", ".join(dict.fromkeys(unknown)))
+    if any(part.get("unclear") for part in found["vts"]):
+        return None, "ВТС has the word, but does not say which of its meanings belongs to which stress"
     return None, "СУМ-20 and ВТС give no definition under this stressed form"
 
 
@@ -336,8 +407,10 @@ def check_group(lemma: str, heads: list[str], replies: dict[str, str], vts: dict
     """Return the shown entries and the held record of one group. Either may be empty."""
     found = {"ulif": parse_ulif(replies["ulif"]), "sum20": parse_sum20(replies["sum20"]),
              "vts": parse_vts(vts, lemma)}
+    heads = [single_reading(head, heads, found) for head in heads]
     # One request for all words of the group; the single questions below are then answered from memory.
-    missing("\n".join(text for name in ("sum20", "vts") for part in found[name] for text in part["definitions"]))
+    missing("\n".join(text for part in [{"definitions": [lemma]}] + found["sum20"] + found["vts"]
+                      for text in part["definitions"] or part.get("partial", [])))
     checked = [(head, *(check_variant(head, found, missing) if head not in heads[:number] else
                         (None, "the group already has this stressed headword")))
                for number, head in enumerate(heads)]
@@ -348,7 +421,7 @@ def check_group(lemma: str, heads: list[str], replies: dict[str, str], vts: dict
     group_reason = ""
     if len(kept) < 2:
         group_reason = "fewer than two variants confirmed"
-    elif not all(is_distinct(entry, [other for other in kept if other is not entry]) for entry in kept):
+    elif lemma in SAME_MEANING or not all(is_distinct(entry, [other for other in kept if other is not entry]) for entry in kept):
         group_reason = "the dictionary text does not tell the stresses apart"
     if group_reason:
         reasons += [{"headword": entry["headword"], "reason": "confirmed, but the group is held"} for entry in kept]

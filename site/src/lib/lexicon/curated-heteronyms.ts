@@ -91,7 +91,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "город",
       "url_slug": "город",
       "headword": "го́род",
-      "short_label": "спорт. Місце кожної команди в різних масових іграх, яке звичайно…",
+      "short_label": "спорт. Місце кожної команди в різних масових іграх, яке звичайно окреслюється лініями на землі.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -160,7 +160,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "замок",
       "url_slug": "замок",
       "headword": "за́мок",
-      "short_label": "Укріплене житло феодала доби середньовіччя з оборонними…",
+      "short_label": "Укріплене житло феодала доби середньовіччя з оборонними, господарськими, культовими і т. ін. будівлями, зазвичай…",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -228,7 +228,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "замок",
       "url_slug": "замок",
       "headword": "замо́к",
-      "short_label": "Пристрій для замикання дверей у приміщеннях, дверцят шафи, скринь…",
+      "short_label": "Пристрій для замикання дверей у приміщеннях, дверцят шафи, скринь, шухляд і т. ін.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -299,7 +299,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "атлас",
       "url_slug": "атлас",
       "headword": "а́тлас",
-      "short_label": "Укладений за певною системою і виданий у формі альбому або книжки…",
+      "short_label": "Укладений за певною системою і виданий у формі альбому або книжки збірник географічних, історичних та інших карт",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -367,7 +367,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "атлас",
       "url_slug": "атлас",
       "headword": "атла́с",
-      "short_label": "Шовкова або напівшовкова тканина, блискуча і гладенька з лицьового…",
+      "short_label": "Шовкова або напівшовкова тканина, блискуча і гладенька з лицьового боку",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -575,7 +575,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "орган",
       "url_slug": "орган",
       "headword": "о́рган",
-      "short_label": "Складова частина тваринного або рослинного організму, яка має певну…",
+      "short_label": "Складова частина тваринного або рослинного організму, яка має певну будову і виконує одну або кілька певних функцій.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -644,7 +644,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "орган",
       "url_slug": "орган",
       "headword": "орга́н",
-      "short_label": "Найбільший духовий клавішний музичний інструмент, що складається з…",
+      "short_label": "Найбільший духовий клавішний музичний інструмент, що складається з набору труб, у які нагнітається повітря.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -927,7 +927,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "нікуди",
       "url_slug": "нікуди",
       "headword": "ні́куди",
-      "short_label": "Нема такого місця (куди можна було б піти, дітися, помістити кого-…",
+      "short_label": "Нема такого місця (куди можна було б піти, дітися, помістити кого-, що-небудь і т. ін.).",
       "gloss": null,
       "pos": "adv",
       "cefr": null,
@@ -1140,7 +1140,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "заклад",
       "url_slug": "заклад",
       "headword": "за́клад",
-      "short_label": "Установа з певним штатом службовців і адміністрацією, що працюють в…",
+      "short_label": "Установа з певним штатом службовців і адміністрацією, що працюють в якій-небудь галузі освіти, науки, культури і т. ін.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -1207,7 +1207,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "заклад",
       "url_slug": "заклад",
       "headword": "закла́д",
-      "short_label": "Умова між сперечальниками, за якою той, хто програв, повинен виконати…",
+      "short_label": "Умова між сперечальниками, за якою той, хто програв, повинен виконати що-небудь; парі.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -1521,7 +1521,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "правило",
       "url_slug": "правило",
       "headword": "пра́вило",
-      "short_label": "Положення, яким передається якась закономірність, стале…",
+      "short_label": "Положення, яким передається якась закономірність, стале співвідношення певних явищ.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -1661,7 +1661,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "дерен",
       "url_slug": "дерен",
       "headword": "де́рен",
-      "short_label": "Поверхневий шар ґрунту, вкритий травою і трав'янистими рослинами…",
+      "short_label": "Поверхневий шар ґрунту, вкритий травою і трав'янистими рослинами, густо пронизаний їхнім корінням.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -1728,7 +1728,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "дерен",
       "url_slug": "дерен",
       "headword": "дере́н",
-      "short_label": "бот. Кущ або дерево родини кизилових з їстівними кислувато-солодкими…",
+      "short_label": "бот. Кущ або дерево родини кизилових з їстівними кислувато-солодкими ягодами; кизил.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -1903,7 +1903,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "колос",
       "url_slug": "колос",
       "headword": "ко́лос",
-      "short_label": "Суцвіття більшості злаків і деяких інших рослин, у якому квітки…",
+      "short_label": "Суцвіття більшості злаків і деяких інших рослин, у якому квітки розміщені вздовж стрижня.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -2009,7 +2009,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "бубон",
       "url_slug": "бубон",
       "headword": "бу́бон",
-      "short_label": "Ударний музичний інструмент; дерев'яний або пластиковий обруч з…",
+      "short_label": "Ударний музичний інструмент; дерев'яний або пластиковий обруч з мембраною із шкіри або пластику…",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -2250,7 +2250,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "артикул",
       "url_slug": "артикул",
       "headword": "арти́кул",
-      "short_label": "заст. Стаття, розділ або параграф якого-небудь закону, договору…",
+      "short_label": "заст. Стаття, розділ або параграф якого-небудь закону, договору, розпорядження та ін.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -2941,7 +2941,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "рудник",
       "url_slug": "рудник",
       "headword": "рудни́к",
-      "short_label": "Система підземних споруд для видобування корисних копалин, а також…",
+      "short_label": "Система підземних споруд для видобування корисних копалин, а також гірничопромислове підприємство, що здійснює це…",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -3555,7 +3555,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "пахнути",
       "url_slug": "пахнути",
       "headword": "пахну́ти",
-      "short_label": "розм. Повіяти, донестися або обдати, охопити (про вітер, запах…",
+      "short_label": "розм. Повіяти, донестися або обдати, охопити (про вітер, запах, тепло, холод і т. ін.).",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -3594,7 +3594,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "вибігати",
       "url_slug": "вибігати",
       "headword": "вибіга́ти",
-      "short_label": "Бігом залишати, покидати яке-небудь приміщення, місце або з'являтися…",
+      "short_label": "Бігом залишати, покидати яке-небудь приміщення, місце або з'являтися де-небудь.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -3753,7 +3753,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "заходити",
       "url_slug": "заходити",
       "headword": "захо́дити",
-      "short_label": "Ідучи, потрапляти куди-небудь, проникати в середину або вступати в…",
+      "short_label": "Ідучи, потрапляти куди-небудь, проникати в середину або вступати в межі чогось; входити.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -3872,7 +3872,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "переходити",
       "url_slug": "переходити",
       "headword": "переходи́ти",
-      "short_label": "Пройти, обходити все чи багато чого-небудь, все цілком, всюди або…",
+      "short_label": "Пройти, обходити все чи багато чого-небудь, все цілком, всюди або ходити (про всіх чи багатьох).",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -4065,85 +4065,6 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       }
     }
   ],
-  "відкидати": [
-    {
-      "lemma": "відкидати",
-      "url_slug": "відкидати",
-      "headword": "відкида́ти",
-      "short_label": "Відкинути за кілька разів.",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "відкида́ти",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово недоконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%B2%D1%96%D0%B4%D0%BA%D0%B8%D0%B4%D0%B0%D1%82%D0%B8",
-          "definitions": [
-            "Відкинути за кілька разів.",
-            "Лежачи, безвладно відвести вбік ноги, руки, голову."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "відкидати",
-      "url_slug": "відкидати",
-      "headword": "відки́дати",
-      "short_label": "Кидати вбік або назад від кого-, чого-небудь.",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "відки́дати",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово доконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%B2%D1%96%D0%B4%D0%BA%D0%B8%D0%B4%D0%B0%D1%82%D0%B8",
-          "definitions": [
-            "Кидати вбік або назад від кого-, чого-небудь.",
-            "Відводити геть, піднімати вгору або опускати вниз що-небудь, прикріплене з того або іншого боку.",
-            "перен., рідко. Відстороняти, відчужувати кого-небудь від когось; відштовхувати."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
   "сунути": [
     {
       "lemma": "сунути",
@@ -4305,7 +4226,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "кредит",
       "url_slug": "кредит",
       "headword": "кре́дит",
-      "short_label": "Права сторона бухгалтерського рахунку, де записують усі витрачені…",
+      "short_label": "Права сторона бухгалтерського рахунку, де записують усі витрачені цінності, а також борги й видатки, зазначені в цьому…",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -4553,7 +4474,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "обладнання",
       "url_slug": "обладнання",
       "headword": "обла́днання",
-      "short_label": "Сукупність механізмів, приладів, пристроїв і т. ін., необхідних для…",
+      "short_label": "Сукупність механізмів, приладів, пристроїв і т. ін., необхідних для чого-небудь; спорядження.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -4685,90 +4606,12 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       }
     }
   ],
-  "послухати": [
-    {
-      "lemma": "послухати",
-      "url_slug": "послухати",
-      "headword": "послу́хати",
-      "short_label": "Сприйняти слухом чиюсь мову, розповідь і т. ін., вислухати кого-…",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "послу́хати",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово доконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D0%BE%D1%81%D0%BB%D1%83%D1%85%D0%B0%D1%82%D0%B8",
-          "definitions": [
-            "Сприйняти слухом чиюсь мову, розповідь і т. ін., вислухати кого-, що-небудь.",
-            "Слухати кого-, що-небудь якийсь час, прислухатися до чогось.",
-            "Слухаючи, визначити стан деяких внутрішніх органів (серця, легенів, бронхів); вислухати."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "послухати",
-      "url_slug": "послухати",
-      "headword": "послуха́ти",
-      "short_label": "заст. Слухати (у 4 знач.); слухатися.",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "послуха́ти",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово доконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D0%BE%D1%81%D0%BB%D1%83%D1%85%D0%B0%D1%82%D0%B8",
-          "definitions": [
-            "заст. Слухати (у 4 знач.); слухатися."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
   "речення": [
     {
       "lemma": "речення",
       "url_slug": "речення",
       "headword": "ре́чення",
-      "short_label": "Граматично та інтонаційно оформлена цілісна мовна одиниця, яка є…",
+      "short_label": "Граматично та інтонаційно оформлена цілісна мовна одиниця, яка є основним засобом формування та вираження думки.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -4821,8 +4664,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "ВТС",
           "source_url": "https://slovnyk.me/dict/vts/%D1%80%D0%B5%D1%87%D0%B5%D0%BD%D0%BD%D1%8F",
           "definitions": [
-            "Граматично та інтонаційно оформлена цілісна мовна одиниця, яка є основним засобом формування та вираження думки.",
-            "У мовах програмування – базова одиниця, що має певну для даної мови синтаксичну та змістовну завершеність."
+            "Граматично та інтонаційно оформлена цілісна мовна одиниця, яка є основним засобом формування та вираження думки."
           ]
         }
       ],
@@ -4974,7 +4816,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "розмір",
       "url_slug": "розмір",
       "headword": "розмі́р",
-      "short_label": "заст. Частина зернового хліба, яку залишали мірошникові за помел…",
+      "short_label": "заст. Частина зернового хліба, яку залишали мірошникові за помел; мірчук.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -5043,7 +4885,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "транспорт",
       "url_slug": "транспорт",
       "headword": "тра́нспорт",
-      "short_label": "Галузь господарства, що різними видами засобів здійснює перевезення…",
+      "short_label": "Галузь господарства, що різними видами засобів здійснює перевезення пасажирів, доставляння, переміщення вантажів…",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -5148,7 +4990,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "тікати",
       "url_slug": "тікати",
       "headword": "ті́кати",
-      "short_label": "розм. Рівномірно, розмірено постукувати (перев. про годинник…",
+      "short_label": "розм. Рівномірно, розмірено постукувати (перев. про годинник, годинниковий механізм).",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -5185,7 +5027,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "тікати",
       "url_slug": "тікати",
       "headword": "тіка́ти",
-      "short_label": "Бігти, намагаючись уникнути якоїсь небезпеки, врятуватися від…",
+      "short_label": "Бігти, намагаючись уникнути якоїсь небезпеки, врятуватися від переслідування і т. ін.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -5735,7 +5577,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "пробувати",
       "url_slug": "пробувати",
       "headword": "про́бувати",
-      "short_label": "Випробовувати кого-, що-небудь на якість, придатність до чогось…",
+      "short_label": "Випробовувати кого-, що-небудь на якість, придатність до чогось, перевіряти стан чогось і т. ін.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -6258,7 +6100,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "відділ",
       "url_slug": "відділ",
       "headword": "ві́дділ",
-      "short_label": "Одна з частин чого-небудь цілого, на які воно поділяється або його…",
+      "short_label": "Одна з частин чого-небудь цілого, на які воно поділяється або його поділяють за певними ознаками.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -6844,7 +6686,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "покликати",
       "url_slug": "покликати",
       "headword": "покли́кати",
-      "short_label": "Словом, звуком, жестом попросити, примусити кого-небудь підійти…",
+      "short_label": "Словом, звуком, жестом попросити, примусити кого-небудь підійти, наблизитися, обізватися; звернутися до когось.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -7002,7 +6844,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "характерний",
       "url_slug": "характерний",
       "headword": "хара́ктерний",
-      "short_label": "У сценічному мистецтві – властивий певному народові, епосі…",
+      "short_label": "У сценічному мистецтві – властивий певному народові, епосі, суспільному середовищу.",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -7040,7 +6882,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "характерний",
       "url_slug": "характерний",
       "headword": "характе́рний",
-      "short_label": "Властивий певній особі, предмету, явищу або ряду осіб, предметів…",
+      "short_label": "Властивий певній особі, предмету, явищу або ряду осіб, предметів, явищ; притаманний багатьом; типовий.",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -7194,7 +7036,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "замковий",
       "url_slug": "замковий",
       "headword": "замкови́й",
-      "short_label": "Один із військовослужбовців, що входять до складу обслуги…",
+      "short_label": "Один із військовослужбовців, що входять до складу обслуги артилерійської гармати.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -7339,7 +7181,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "вибухати",
       "url_slug": "вибухати",
       "headword": "вибуха́ти",
-      "short_label": "Розриватися з дуже сильним звуком і великою руйнівною силою (про…",
+      "short_label": "Розриватися з дуже сильним звуком і великою руйнівною силою (про вибухові речовини).",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -7495,7 +7337,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "виганяти",
       "url_slug": "виганяти",
       "headword": "виганя́ти",
-      "short_label": "Примушувати кого-небудь іти, виходити геть, залишати якесь…",
+      "short_label": "Примушувати кого-небудь іти, виходити геть, залишати якесь приміщення, місце, місцевість і т. ін.; проганяти.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -7573,7 +7415,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "вилітати",
       "url_slug": "вилітати",
       "headword": "виліта́ти",
-      "short_label": "Летіти, покидаючи місце свого перебування або з'являючись де-небудь…",
+      "short_label": "Летіти, покидаючи місце свого перебування або з'являючись де-небудь (про птахів, комах, літальні апарати і т. ін.).",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -7888,8 +7730,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "ВТС",
           "source_url": "https://slovnyk.me/dict/vts/%D0%B2%D1%96%D0%B4%D0%BF%D0%BE%D0%B2%D1%96%D0%B4%D0%BD%D0%B8%D0%B9",
           "definitions": [
-            "Який відповідає чому-небудь.",
-            "Який підходить, потрібний для даного випадку."
+            "Який відповідає чому-небудь."
           ]
         }
       ],
@@ -8317,7 +8158,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "діяння",
       "url_slug": "діяння",
       "headword": "дія́ння",
-      "short_label": "Відправа в церкві, під час якої читається книга про життя та дії…",
+      "short_label": "Відправа в церкві, під час якої читається книга про життя та дії святих апостолів.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -8527,7 +8368,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "забігати",
       "url_slug": "забігати",
       "headword": "забіга́ти",
-      "short_label": "Біжучи, потрапляти куди-небудь (у якесь приміщення, на якесь місце і…",
+      "short_label": "Біжучи, потрапляти куди-небудь (у якесь приміщення, на якесь місце і т. ін.).",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -8568,7 +8409,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "загорода",
       "url_slug": "загорода",
       "headword": "за́города",
-      "short_label": "Огороджена ділянка в господарстві, на випасі, у полі для літнього…",
+      "short_label": "Огороджена ділянка в господарстві, на випасі, у полі для літнього утримування або ночівлі свійських тварин і птахів.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -8635,7 +8476,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "загорода",
       "url_slug": "загорода",
       "headword": "загоро́да",
-      "short_label": "Тин, паркан, стіна і т. ін., чим огороджене, відгороджене що-небудь…",
+      "short_label": "Тин, паркан, стіна і т. ін., чим огороджене, відгороджене що-небудь; огорожа.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -9950,7 +9791,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "милувати",
       "url_slug": "милувати",
       "headword": "ми́лувати",
-      "short_label": "Не завдавати шкоди кому-, чому-небудь; позбавляти неприємностей…",
+      "short_label": "Не завдавати шкоди кому-, чому-небудь; позбавляти неприємностей; жаліти.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -9987,7 +9828,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "милувати",
       "url_slug": "милувати",
       "headword": "милува́ти",
-      "short_label": "нар.-поет., розм. Пестити кого-небудь, виявляючи свою прихильність…",
+      "short_label": "нар.-поет., розм. Пестити кого-небудь, виявляючи свою прихильність, ніжність; голубити (у 1 знач.).",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -10598,7 +10439,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "нападати",
       "url_slug": "нападати",
       "headword": "напада́ти",
-      "short_label": "Накидатися на кого-, що-небудь, щоб захопити, пограбувати, знищити і…",
+      "short_label": "Накидатися на кого-, що-небудь, щоб захопити, пограбувати, знищити і т. ін.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -10797,7 +10638,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "осад",
       "url_slug": "осад",
       "headword": "о́сад",
-      "short_label": "Дрібні частки твердих речовин, що виділяються з рідини або газуватого…",
+      "short_label": "Дрібні частки твердих речовин, що виділяються з рідини або газуватого середовища й осідають на яку-небудь поверхню.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -11093,7 +10934,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "переводити",
       "url_slug": "переводити",
       "headword": "перево́дити",
-      "short_label": "Ведучи або супроводжуючи кого-небудь, переправляти, допомагати…",
+      "short_label": "Ведучи або супроводжуючи кого-небудь, переправляти, допомагати перейти через щось, на протилежний бік чогось.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -11132,7 +10973,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "переводити",
       "url_slug": "переводити",
       "headword": "переводи́ти",
-      "short_label": "Ведучи за собою, супроводжуючи, проводжати куди-небудь усіх чи…",
+      "short_label": "Ведучи за собою, супроводжуючи, проводжати куди-небудь усіх чи багатьох.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -11156,82 +10997,6 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D0%B8",
           "definitions": [
             "Ведучи за собою, супроводжуючи, проводжати куди-небудь усіх чи багатьох."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
-  "переломний": [
-    {
-      "lemma": "переломний",
-      "url_slug": "переломний",
-      "headword": "переломни́й",
-      "short_label": "фіз. Який відхиляється, змінює напрямок при переході з одного…",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "переломни́й",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D0%B5%D1%80%D0%B5%D0%BB%D0%BE%D0%BC%D0%BD%D0%B8%D0%B9",
-          "definitions": [
-            "фіз. Який відхиляється, змінює напрямок при переході з одного середовища до іншого (про світлові, звукові хвилі або радіохвилі, промені)."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "переломний",
-      "url_slug": "переломний",
-      "headword": "перело́мний",
-      "short_label": "Який визначає перелом (у 3 знач.) у чому-небудь.",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "перело́мний",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D0%B5%D1%80%D0%B5%D0%BB%D0%BE%D0%BC%D0%BD%D0%B8%D0%B9",
-          "definitions": [
-            "Який визначає перелом (у 3 знач.) у чому-небудь."
           ]
         }
       ],
@@ -11581,7 +11346,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "пікнік",
       "url_slug": "пікнік",
       "headword": "пі́кнік",
-      "short_label": "заст. Людина з кремезною, схильною до повноти будовою тіла, відносно…",
+      "short_label": "заст. Людина з кремезною, схильною до повноти будовою тіла, відносно короткою шиєю і широким обличчям.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -11648,7 +11413,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "пікнік",
       "url_slug": "пікнік",
       "headword": "пікні́к",
-      "short_label": "Розважальна прогулянка компанією (звичайно з закускою на лоні…",
+      "short_label": "Розважальна прогулянка компанією (звичайно з закускою на лоні природи).",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -11717,7 +11482,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "копний",
       "url_slug": "копний",
       "headword": "ко́пний",
-      "short_label": "Прикм. до копа́ 4",
+      "short_label": "іст. Прикм. до копа́ 4",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -11740,7 +11505,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "СУМ-20",
           "source_url": "https://sum20ua.com/?wordid=44007",
           "definitions": [
-            "Прикм. до копа́ 4"
+            "іст. Прикм. до копа́ 4"
           ]
         }
       ],
@@ -11754,7 +11519,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "копний",
       "url_slug": "копний",
       "headword": "копни́й",
-      "short_label": "Не в'їжджений після снігопаду (про шлях)",
+      "short_label": "розм. Не в'їжджений після снігопаду (про шлях)",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -11777,7 +11542,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "СУМ-20",
           "source_url": "https://sum20ua.com/?wordid=44008",
           "definitions": [
-            "Не в'їжджений після снігопаду (про шлях)"
+            "розм. Не в'їжджений після снігопаду (про шлях)"
           ]
         }
       ],
@@ -11930,7 +11695,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "лучити",
       "url_slug": "лучити",
       "headword": "лу́чити",
-      "short_label": "Цілитися в кого-, що-небудь",
+      "short_label": "розм. Цілитися в кого-, що-небудь",
       "gloss": null,
       "pos": null,
       "cefr": null,
@@ -11951,7 +11716,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "СУМ-20",
           "source_url": "https://sum20ua.com/?wordid=48618",
           "definitions": [
-            "Цілитися в кого-, що-небудь"
+            "розм. Цілитися в кого-, що-небудь"
           ]
         }
       ],
@@ -11965,7 +11730,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "лучити",
       "url_slug": "лучити",
       "headword": "лучи́ти",
-      "short_label": "Єднати",
+      "short_label": "діал. Єднати",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -11988,7 +11753,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "СУМ-20",
           "source_url": "https://sum20ua.com/?wordid=48619",
           "definitions": [
-            "Єднати"
+            "діал. Єднати"
           ]
         }
       ],
@@ -12041,7 +11806,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "людний",
       "url_slug": "людний",
       "headword": "людни́й",
-      "short_label": "Який перебуває серед людей, в товаристві",
+      "short_label": "діал. Який перебуває серед людей, в товаристві",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -12064,7 +11829,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "СУМ-20",
           "source_url": "https://sum20ua.com/?wordid=48725",
           "definitions": [
-            "Який перебуває серед людей, в товаристві"
+            "діал. Який перебуває серед людей, в товаристві"
           ]
         }
       ],
@@ -12080,7 +11845,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "опій",
       "url_slug": "опій",
       "headword": "о́пій",
-      "short_label": "Згущений молочний сік недозрілих головок опійного маку; сильний…",
+      "short_label": "Згущений молочний сік недозрілих головок опійного маку; сильний наркотик, який використовують у медицині…",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -12147,7 +11912,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "опій",
       "url_slug": "опій",
       "headword": "опі́й",
-      "short_label": "Ревматичне запалення копит у коней, причиною якого є напування…",
+      "short_label": "Ревматичне запалення копит у коней, причиною якого є напування розгарячілих тварин",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -12216,7 +11981,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "плавний",
       "url_slug": "плавний",
       "headword": "пла́вний",
-      "short_label": "Рівний, без різких переходів, нешвидкий (про рухи, звуки, мову і т.…",
+      "short_label": "Рівний, без різких переходів, нешвидкий (про рухи, звуки, мову і т. ін.)",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -12397,7 +12162,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "платний",
       "url_slug": "платний",
       "headword": "пла́тний",
-      "short_label": "Який здійснюється, дається, надається за плату; за користування яким…",
+      "short_label": "Який здійснюється, дається, надається за плату; за користування яким стягується плата",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -12435,7 +12200,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "платний",
       "url_slug": "платний",
       "headword": "платни́й",
-      "short_label": "Який може, спроможний заплатити, розплатитися",
+      "short_label": "розм. Який може, спроможний заплатити, розплатитися",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -12458,82 +12223,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "СУМ-20",
           "source_url": "https://sum20ua.com/?wordid=78730",
           "definitions": [
-            "Який може, спроможний заплатити, розплатитися"
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
-  "плодовий": [
-    {
-      "lemma": "плодовий",
-      "url_slug": "плодовий",
-      "headword": "плодо́вий",
-      "short_label": "Прикм. до плід 1",
-      "gloss": null,
-      "pos": null,
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "плодо́вий",
-        "source": "СУМ-20"
-      },
-      "morphology": {
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "sum20-1",
-          "source": "СУМ-20",
-          "source_url": "https://sum20ua.com/?wordid=79018",
-          "definitions": [
-            "Прикм. до плід 1",
-            "Який дає їстівні плоди"
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "плодовий",
-      "url_slug": "плодовий",
-      "headword": "плодови́й",
-      "short_label": "Прикм. до плід 2",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "плодови́й",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "sum20-1",
-          "source": "СУМ-20",
-          "source_url": "https://sum20ua.com/?wordid=79019",
-          "definitions": [
-            "Прикм. до плід 2"
+            "розм. Який може, спроможний заплатити, розплатитися"
           ]
         }
       ],
@@ -12588,7 +12278,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "поворотний",
       "url_slug": "поворотний",
       "headword": "поворотни́й",
-      "short_label": "Те саме, що поворотки́й.",
+      "short_label": "рідко. Те саме, що поворотки́й.",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -12611,7 +12301,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "СУМ-20",
           "source_url": "https://sum20ua.com/?wordid=80541",
           "definitions": [
-            "Те саме, що поворотки́й."
+            "рідко. Те саме, що поворотки́й."
           ]
         }
       ],
@@ -13175,7 +12865,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "похідний",
       "url_slug": "похідний",
       "headword": "похідни́й",
-      "short_label": "Величина, форма, категорія і т. ін., утворена, виведена тощо з іншої…",
+      "short_label": "Величина, форма, категорія і т. ін., утворена, виведена тощо з іншої подібної.",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -13215,7 +12905,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "прикладний",
       "url_slug": "прикладний",
       "headword": "при́кладний",
-      "short_label": "Доладний",
+      "short_label": "діал. Доладний",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -13238,7 +12928,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "СУМ-20",
           "source_url": "https://sum20ua.com/?wordid=91203",
           "definitions": [
-            "Доладний"
+            "діал. Доладний"
           ]
         }
       ],
@@ -13291,7 +12981,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "прилавок",
       "url_slug": "прилавок",
       "headword": "при́лавок",
-      "short_label": "Частина нерухомої лави в українській хаті під стіною від дверей до…",
+      "short_label": "Частина нерухомої лави в українській хаті під стіною від дверей до кутка",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -13710,7 +13400,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "провидіння",
       "url_slug": "провидіння",
       "headword": "провиді́ння",
-      "short_label": "За релігійними уявленнями – дія надприродної істоти, Бога; найвища…",
+      "short_label": "За релігійними уявленнями – дія надприродної істоти, Бога; найвища сила, абсолют (у 1 знач.)",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -13801,8 +13491,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D1%80%D0%BE%D0%B2%D1%96%D0%B4",
           "definitions": [
             "Елемент з'єднання, зв'язку електричних пристроїв, приладів, вузлів.",
-            "Те саме, що супровід.",
-            "Організаторська діяльність кого-, чого-небудь; авангардна роль когось, чогось."
+            "Те саме, що супровід."
           ]
         }
       ],
@@ -13922,7 +13611,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "прокидатися",
       "url_slug": "прокидатися",
       "headword": "прокида́тися",
-      "short_label": "Переставати спати, дрімати; пробуджуватися від сну; будитися…",
+      "short_label": "Переставати спати, дрімати; пробуджуватися від сну; будитися, просипатися.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -14000,7 +13689,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "проклятий",
       "url_slug": "проклятий",
       "headword": "прокля́тий",
-      "short_label": "лайл. Якого сильно проклинають, жорстоко засуджують, дуже ненавидять…",
+      "short_label": "лайл. Якого сильно проклинають, жорстоко засуджують, дуже ненавидять; клятий.",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -14040,7 +13729,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "рапорт",
       "url_slug": "рапорт",
       "headword": "ра́порт",
-      "short_label": "Усне або письмове офіційне повідомлення про що-небудь вищій…",
+      "short_label": "Усне або письмове офіційне повідомлення про що-небудь вищій інстанції, керівництву.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -14213,7 +13902,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "рефлекторний",
       "url_slug": "рефлекторний",
       "headword": "рефлекто́рний",
-      "short_label": "Стос. до рефлексу (у 1 знач.)",
+      "short_label": "фізл. Стос. до рефлексу (у 1 знач.)",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -14236,7 +13925,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "СУМ-20",
           "source_url": "https://sum20ua.com/?wordid=99153",
           "definitions": [
-            "Стос. до рефлексу (у 1 знач.)"
+            "фізл. Стос. до рефлексу (у 1 знач.)"
           ]
         }
       ],
@@ -14252,7 +13941,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "розвідник",
       "url_slug": "розвідник",
       "headword": "розві́дник",
-      "short_label": "Той, хто займається розвідкою або перебуває в розвідці (див.…",
+      "short_label": "Той, хто займається розвідкою або перебуває в розвідці (див. ро́звідка 1 1, 2)",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -14545,7 +14234,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "гукнути",
       "url_slug": "гукнути",
       "headword": "гу́кнути",
-      "short_label": "Однокр. до гу́кати.",
+      "short_label": "розм. Однокр. до гу́кати.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -14568,7 +14257,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "СУМ-20",
           "source_url": "https://sum20ua.com/?wordid=20522",
           "definitions": [
-            "Однокр. до гу́кати."
+            "розм. Однокр. до гу́кати."
           ]
         }
       ],
@@ -14621,7 +14310,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "балувати",
       "url_slug": "балувати",
       "headword": "ба́лувати",
-      "short_label": "Надмірно пестити когось, потурати кому-небудь у його бажаннях і…",
+      "short_label": "Надмірно пестити когось, потурати кому-небудь у його бажаннях і примхах.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -14659,7 +14348,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "балувати",
       "url_slug": "балувати",
       "headword": "балува́ти",
-      "short_label": "Гуляти на балах; бенкетувати",
+      "short_label": "розм. Гуляти на балах; бенкетувати",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -14682,7 +14371,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "СУМ-20",
           "source_url": "https://sum20ua.com/?wordid=2481",
           "definitions": [
-            "Гуляти на балах; бенкетувати"
+            "розм. Гуляти на балах; бенкетувати"
           ]
         }
       ],
@@ -14698,7 +14387,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "ковтнути",
       "url_slug": "ковтнути",
       "headword": "ко́втнути",
-      "short_label": "Однокр. до ко́втати.",
+      "short_label": "діал. Однокр. до ко́втати.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -14721,7 +14410,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "СУМ-20",
           "source_url": "https://sum20ua.com/?wordid=42582",
           "definitions": [
-            "Однокр. до ко́втати."
+            "діал. Однокр. до ко́втати."
           ]
         }
       ],
@@ -14846,149 +14535,12 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       }
     }
   ],
-  "сіяння": [
-    {
-      "lemma": "сіяння",
-      "url_slug": "сіяння",
-      "headword": "сі́яння",
-      "short_label": "Дія за знач. сіяти 1).",
-      "gloss": null,
-      "pos": "noun",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "сі́яння",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "іменник середнього роду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "noun",
-          "cases": {
-            "називний": {
-              "singular": "сі́яння",
-              "plural": ""
-            },
-            "родовий": {
-              "singular": "сі́яння",
-              "plural": ""
-            },
-            "давальний": {
-              "singular": "сі́янню",
-              "plural": ""
-            },
-            "знахідний": {
-              "singular": "сі́яння",
-              "plural": ""
-            },
-            "орудний": {
-              "singular": "сі́янням",
-              "plural": ""
-            },
-            "місцевий": {
-              "singular": "на/у сі́янні, сі́янню",
-              "plural": ""
-            },
-            "кличний": {
-              "singular": "сі́яння",
-              "plural": ""
-            }
-          }
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D1%81%D1%96%D1%8F%D0%BD%D0%BD%D1%8F",
-          "definitions": [
-            "Дія за знач. сіяти 1)."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "сіяння",
-      "url_slug": "сіяння",
-      "headword": "сія́ння",
-      "short_label": "поет. Дія за знач. сіяти.",
-      "gloss": null,
-      "pos": "noun",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "сія́ння",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "іменник середнього роду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "noun",
-          "cases": {
-            "називний": {
-              "singular": "сія́ння",
-              "plural": "сія́ння"
-            },
-            "родовий": {
-              "singular": "сія́ння",
-              "plural": "сія́нь"
-            },
-            "давальний": {
-              "singular": "сія́нню",
-              "plural": "сія́нням"
-            },
-            "знахідний": {
-              "singular": "сія́ння",
-              "plural": "сія́ння"
-            },
-            "орудний": {
-              "singular": "сія́нням",
-              "plural": "сія́ннями"
-            },
-            "місцевий": {
-              "singular": "на/у сія́нні, сія́нню",
-              "plural": "на/у сія́ннях"
-            },
-            "кличний": {
-              "singular": "сія́ння",
-              "plural": "сія́ння"
-            }
-          }
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D1%81%D1%96%D1%8F%D0%BD%D0%BD%D1%8F",
-          "definitions": [
-            "поет. Дія за знач. сіяти.",
-            "поет. Те саме, що сяйво."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
   "сіяти": [
     {
       "lemma": "сіяти",
       "url_slug": "сіяти",
       "headword": "сі́яти",
-      "short_label": "Кидати зерно, насіння звичайно в оброблену землю, певним способом…",
+      "short_label": "Кидати зерно, насіння звичайно в оброблену землю, певним способом розтрушуючи, розсипаючи його.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -15061,90 +14613,12 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       }
     }
   ],
-  "слідувати": [
-    {
-      "lemma": "слідувати",
-      "url_slug": "слідувати",
-      "headword": "слі́дувати",
-      "short_label": "Рухатися слідом за ким-, чим-небудь.",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "слі́дувати",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово недоконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D1%81%D0%BB%D1%96%D0%B4%D1%83%D0%B2%D0%B0%D1%82%D0%B8",
-          "definitions": [
-            "Рухатися слідом за ким-, чим-небудь.",
-            "рідко. Рухатися (йти, їхати і т. ін.) куди-небудь; прямувати.",
-            "перен. Дотримуватися чого-небудь, керуватися чимсь у житті, діях, творчості."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "слідувати",
-      "url_slug": "слідувати",
-      "headword": "слідува́ти",
-      "short_label": "діал. Слідувати (у 1 знач.).",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "слідува́ти",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово недоконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D1%81%D0%BB%D1%96%D0%B4%D1%83%D0%B2%D0%B0%D1%82%D0%B8",
-          "definitions": [
-            "діал. Слідувати (у 1 знач.)."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
   "соляний": [
     {
       "lemma": "соляний",
       "url_slug": "соляний",
       "headword": "соля́ний",
-      "short_label": "Соляна кислота — розчин хлористого водню у воді; сильна одноосновна…",
+      "short_label": "Соляна кислота — розчин хлористого водню у воді; сильна одноосновна кислота; важливий компонент шлункового соку.",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -15298,7 +14772,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "старший",
       "url_slug": "старший",
       "headword": "ста́рший",
-      "short_label": "Який прожив більше років, ніж інші; більший за віком серед…",
+      "short_label": "Який прожив більше років, ніж інші; більший за віком серед кого-небудь; прот. молодший.",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -15335,7 +14809,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "старший",
       "url_slug": "старший",
       "headword": "старши́й",
-      "short_label": "розм. Той, хто стоїть вище за званням, посадою, чином, службовим…",
+      "short_label": "розм. Той, хто стоїть вище за званням, посадою, чином, службовим становищем порівняно з ким-небудь.",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -15443,7 +14917,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "стоянка",
       "url_slug": "стоянка",
       "headword": "стоя́нка",
-      "short_label": "Зупинка, тимчасове перебування на одному місці (під час переїзду…",
+      "short_label": "Зупинка, тимчасове перебування на одному місці (під час переїзду, переходу і т. ін.).",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -15591,7 +15065,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "твердити",
       "url_slug": "твердити",
       "headword": "тве́рдити",
-      "short_label": "Впевнено висловлювати що-небудь, настійливо говорити, запевняючи в…",
+      "short_label": "Впевнено висловлювати що-небудь, настійливо говорити, запевняючи в чомусь.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -15668,7 +15142,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "типовий",
       "url_slug": "типовий",
       "headword": "типо́вий",
-      "short_label": "Який відзначається ознаками, властивими якій-небудь сукупності осіб…",
+      "short_label": "Який відзначається ознаками, властивими якій-небудь сукупності осіб, явищ, предметів і т. ін.",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -15692,7 +15166,6 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source_url": "https://slovnyk.me/dict/vts/%D1%82%D0%B8%D0%BF%D0%BE%D0%B2%D0%B8%D0%B9",
           "definitions": [
             "Який відзначається ознаками, властивими якій-небудь сукупності осіб, явищ, предметів і т. ін.",
-            "Який часто зустрічається; характерний, звичайний, природний для кого-, чого-небудь.",
             "Який виявляє загальне в частковому, індивідуальному."
           ]
         }
@@ -15707,7 +15180,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "типовий",
       "url_slug": "типовий",
       "headword": "типови́й",
-      "short_label": "Який є зразком, стандартом для ряду однорідних явищ, фактів і т. ін.…",
+      "short_label": "Який є зразком, стандартом для ряду однорідних явищ, фактів і т. ін.; зразковий.",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -15877,142 +15350,6 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       }
     }
   ],
-  "хлібець": [
-    {
-      "lemma": "хлібець",
-      "url_slug": "хлібець",
-      "headword": "хлі́бець",
-      "short_label": "Невелика хлібина.",
-      "gloss": null,
-      "pos": "noun",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "хлі́бець",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "іменник чоловічого роду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "noun",
-          "cases": {
-            "називний": {
-              "singular": "хлі́бець",
-              "plural": "хлі́бці"
-            },
-            "родовий": {
-              "singular": "хлі́бця",
-              "plural": "хлі́бців"
-            },
-            "давальний": {
-              "singular": "хлі́бцю, хлі́бцеві",
-              "plural": "хлі́бцям"
-            },
-            "знахідний": {
-              "singular": "хлі́бець",
-              "plural": "хлі́бці"
-            },
-            "орудний": {
-              "singular": "хлі́бцем",
-              "plural": "хлі́бцями"
-            },
-            "місцевий": {
-              "singular": "на/у хлі́бці, хлі́бцю",
-              "plural": "на/у хлі́бцях"
-            },
-            "кличний": {
-              "singular": "хлі́бцю",
-              "plural": "хлі́бці"
-            }
-          }
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D1%85%D0%BB%D1%96%D0%B1%D0%B5%D1%86%D1%8C",
-          "definitions": [
-            "Невелика хлібина."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "хлібець",
-      "url_slug": "хлібець",
-      "headword": "хлібе́ць",
-      "short_label": "Зменш.-пестл. до хліб 1-3).",
-      "gloss": null,
-      "pos": "noun",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "хлібе́ць",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "іменник чоловічого роду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "noun",
-          "cases": {
-            "називний": {
-              "singular": "хлібе́ць",
-              "plural": ""
-            },
-            "родовий": {
-              "singular": "хлібця́",
-              "plural": ""
-            },
-            "давальний": {
-              "singular": "хлібцю́, хлібце́ві",
-              "plural": ""
-            },
-            "знахідний": {
-              "singular": "хлібе́ць",
-              "plural": ""
-            },
-            "орудний": {
-              "singular": "хлібце́м",
-              "plural": ""
-            },
-            "місцевий": {
-              "singular": "на/у хлібці́, хлібцю́",
-              "plural": ""
-            },
-            "кличний": {
-              "singular": "хлібцю́",
-              "plural": ""
-            }
-          }
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D1%85%D0%BB%D1%96%D0%B1%D0%B5%D1%86%D1%8C",
-          "definitions": [
-            "Зменш.-пестл. до хліб 1-3)."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
   "хрещений": [
     {
       "lemma": "хрещений",
@@ -16095,7 +15432,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "цілик",
       "url_slug": "цілик",
       "headword": "ці́лик",
-      "short_label": "спец. Найпростіше прицільне пристосування на стволі зброї і на…",
+      "short_label": "спец. Найпростіше прицільне пристосування на стволі зброї і на гарматних панорамах.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -16215,8 +15552,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "ВТС",
           "source_url": "https://slovnyk.me/dict/vts/%D1%86%D1%96%D0%BB%D0%B8%D0%BA",
           "definitions": [
-            "розм., заст. Цілина (у 2 знач.).",
-            "гірн. Масив ґрунту з корисними копалинами, який залишається незайманим при розробці родовища."
+            "розм., заст. Цілина (у 2 знач.)."
           ]
         }
       ],
@@ -16378,7 +15714,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "опал",
       "url_slug": "опал",
       "headword": "опа́л",
-      "short_label": "Прозорий склоподібний камінь різного забарвлення, деякі різновиди…",
+      "short_label": "Прозорий склоподібний камінь різного забарвлення, деякі різновиди якого вважаються коштовними.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -16618,7 +15954,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "замір",
       "url_slug": "замір",
       "headword": "замі́р",
-      "short_label": "Визначення величини чого-небудь відповідно до одиниці виміру із…",
+      "short_label": "Визначення величини чого-небудь відповідно до одиниці виміру із застосуванням спеціального приладу або якоїсь мірки…",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -16682,88 +16018,12 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       }
     }
   ],
-  "байковий": [
-    {
-      "lemma": "байковий",
-      "url_slug": "байковий",
-      "headword": "ба́йковий",
-      "short_label": "Прикм. до ба́йка 2",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "ба́йковий",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "sum20-1",
-          "source": "СУМ-20",
-          "source_url": "https://sum20ua.com/?wordid=2319",
-          "definitions": [
-            "Прикм. до ба́йка 2"
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "байковий",
-      "url_slug": "байковий",
-      "headword": "байко́вий",
-      "short_label": "Прикм. до ба́йка 1 1",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "байко́вий",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "sum20-1",
-          "source": "СУМ-20",
-          "source_url": "https://sum20ua.com/?wordid=2320",
-          "definitions": [
-            "Прикм. до ба́йка 1 1"
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
   "брикнути": [
     {
       "lemma": "брикнути",
       "url_slug": "брикнути",
       "headword": "бри́кнути",
-      "short_label": "Упасти, перекинутися",
+      "short_label": "розм. Упасти, перекинутися",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -16786,7 +16046,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "СУМ-20",
           "source_url": "https://sum20ua.com/?wordid=5513",
           "definitions": [
-            "Упасти, перекинутися"
+            "розм. Упасти, перекинутися"
           ]
         }
       ],
@@ -17767,82 +17027,6 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       }
     }
   ],
-  "вугровий": [
-    {
-      "lemma": "вугровий",
-      "url_slug": "вугровий",
-      "headword": "вугро́вий",
-      "short_label": "Прикм. до вугор I.",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "вугро́вий",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%B2%D1%83%D0%B3%D1%80%D0%BE%D0%B2%D0%B8%D0%B9",
-          "definitions": [
-            "Прикм. до вугор I."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "вугровий",
-      "url_slug": "вугровий",
-      "headword": "вугрови́й",
-      "short_label": "Прикм. до вугор II.",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "вугрови́й",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%B2%D1%83%D0%B3%D1%80%D0%BE%D0%B2%D0%B8%D0%B9",
-          "definitions": [
-            "Прикм. до вугор II."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
   "гаванський": [
     {
       "lemma": "гаванський",
@@ -18084,8 +17268,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source_url": "https://slovnyk.me/dict/vts/%D0%B4%D0%BE%D0%BC%D0%BE%D0%B2%D0%B8%D0%B9",
           "definitions": [
             "Стос. до дому (у 1-3 знач.).",
-            "Те саме, що домашній 2).",
-            "Організований при домоуправлінні."
+            "Те саме, що домашній 2)."
           ]
         }
       ],
@@ -18244,7 +17427,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "жабник",
       "url_slug": "жабник",
       "headword": "жа́бник",
-      "short_label": "розм. Місце на мілководді, обладнане для купання дітей; неглибокий…",
+      "short_label": "розм. Місце на мілководді, обладнане для купання дітей; неглибокий басейн такого ж призначення.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -18312,7 +17495,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "жабник",
       "url_slug": "жабник",
       "headword": "жабни́к",
-      "short_label": "Багаторічна трав'яниста рослина родини жовтцевих, що росте на берегах…",
+      "short_label": "Багаторічна трав'яниста рослина родини жовтцевих, що росте на берегах річок, луках і цвіте жовтим цвітом…",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -18366,83 +17549,6 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source_url": "https://slovnyk.me/dict/vts/%D0%B6%D0%B0%D0%B1%D0%BD%D0%B8%D0%BA",
           "definitions": [
             "Багаторічна трав'яниста рослина родини жовтцевих, що росте на берегах річок, луках і цвіте жовтим цвітом; використовується в медицині як протицинготний засіб; жовтець-пшінка."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
-  "жировий": [
-    {
-      "lemma": "жировий",
-      "url_slug": "жировий",
-      "headword": "жиро́вий",
-      "short_label": "Прикм. до жир II.",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "жиро́вий",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%B6%D0%B8%D1%80%D0%BE%D0%B2%D0%B8%D0%B9",
-          "definitions": [
-            "Прикм. до жир II."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "жировий",
-      "url_slug": "жировий",
-      "headword": "жирови́й",
-      "short_label": "Прикм. до жир I.",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "жирови́й",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%B6%D0%B8%D1%80%D0%BE%D0%B2%D0%B8%D0%B9",
-          "definitions": [
-            "Прикм. до жир I.",
-            "рідко. Який займається переробкою жиру."
           ]
         }
       ],
@@ -18596,142 +17702,6 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source_url": "https://slovnyk.me/dict/vts/%D0%B7%D0%B0%D0%B2%D1%96%D0%B7%D0%BD%D0%B8%D0%B9",
           "definitions": [
             "Завезений, привезений звідки-небудь; прот. місцевий."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
-  "загородка": [
-    {
-      "lemma": "загородка",
-      "url_slug": "загородка",
-      "headword": "за́городка",
-      "short_label": "Зменш. до загорода.",
-      "gloss": null,
-      "pos": "noun",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "за́городка",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "іменник жіночого роду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "noun",
-          "cases": {
-            "називний": {
-              "singular": "за́городка",
-              "plural": "за́городки"
-            },
-            "родовий": {
-              "singular": "за́городки",
-              "plural": "за́городок"
-            },
-            "давальний": {
-              "singular": "за́городці",
-              "plural": "за́городкам"
-            },
-            "знахідний": {
-              "singular": "за́городку",
-              "plural": "за́городки"
-            },
-            "орудний": {
-              "singular": "за́городкою",
-              "plural": "за́городками"
-            },
-            "місцевий": {
-              "singular": "на/у за́городці",
-              "plural": "на/у за́городках"
-            },
-            "кличний": {
-              "singular": "за́городко",
-              "plural": "за́городки"
-            }
-          }
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%B7%D0%B0%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BA%D0%B0",
-          "definitions": [
-            "Зменш. до загорода."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "загородка",
-      "url_slug": "загородка",
-      "headword": "загоро́дка",
-      "short_label": "Низька або невелика загорода (у 1 знач.).",
-      "gloss": null,
-      "pos": "noun",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "загоро́дка",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "іменник жіночого роду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "noun",
-          "cases": {
-            "називний": {
-              "singular": "загоро́дка",
-              "plural": "загоро́дки"
-            },
-            "родовий": {
-              "singular": "загоро́дки",
-              "plural": "загоро́док"
-            },
-            "давальний": {
-              "singular": "загоро́дці",
-              "plural": "загоро́дкам"
-            },
-            "знахідний": {
-              "singular": "загоро́дку",
-              "plural": "загоро́дки"
-            },
-            "орудний": {
-              "singular": "загоро́дкою",
-              "plural": "загоро́дками"
-            },
-            "місцевий": {
-              "singular": "на/у загоро́дці",
-              "plural": "на/у загоро́дках"
-            },
-            "кличний": {
-              "singular": "загоро́дко",
-              "plural": "загоро́дки"
-            }
-          }
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%B7%D0%B0%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BA%D0%B0",
-          "definitions": [
-            "Низька або невелика загорода (у 1 знач.)."
           ]
         }
       ],
@@ -19099,7 +18069,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "зарубка",
       "url_slug": "зарубка",
       "headword": "за́рубка",
-      "short_label": "Виїмка взагалі або спеціальна позначка на чому-небудь, зроблена…",
+      "short_label": "Виїмка взагалі або спеціальна позначка на чому-небудь, зроблена сокирою, ножем чи іншим знаряддям.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -19272,7 +18242,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "затискати",
       "url_slug": "затискати",
       "headword": "затиска́ти",
-      "short_label": "Міцно охоплюючи або тримаючи, притискати, здавлювати що-небудь…",
+      "short_label": "Міцно охоплюючи або тримаючи, притискати, здавлювати що-небудь чимось, у чомусь; стискати.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -19764,7 +18734,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "виполювати",
       "url_slug": "виполювати",
       "headword": "випо́лювати",
-      "short_label": "Очищати город, грядки, яку-небудь сільськогосподарську культуру…",
+      "short_label": "Очищати город, грядки, яку-небудь сільськогосподарську культуру, вириваючи бур'яни.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -19918,7 +18888,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "доходитися",
       "url_slug": "доходитися",
       "headword": "доходи́тися",
-      "short_label": "розм. Часто, довго ходячи, зазнати чого-небудь небажаного…",
+      "short_label": "розм. Часто, довго ходячи, зазнати чого-небудь небажаного, неприємного.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -20110,7 +19080,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "зольник",
       "url_slug": "зольник",
       "headword": "зо́льник",
-      "short_label": "арх. Особливий тип археологічних пам'яток у вигляді курганоподібних…",
+      "short_label": "арх. Особливий тип археологічних пам'яток у вигляді курганоподібних насипів.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -20177,7 +19147,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "зольник",
       "url_slug": "зольник",
       "headword": "зольни́к",
-      "short_label": "тех. Нижня частина топки, що міститься під колосниковою решіткою…",
+      "short_label": "тех. Нижня частина топки, що міститься під колосниковою решіткою; піддувало.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -20446,7 +19416,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "комірний",
       "url_slug": "комірний",
       "headword": "комірни́й",
-      "short_label": "Комірний хліб; Комірний врожай — кількість зерна, зернових культур…",
+      "short_label": "Комірний хліб; Комірний врожай — кількість зерна, зернових культур, зібраних і відправлених на склади, елеватори…",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -20674,7 +19644,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "ламповий",
       "url_slug": "ламповий",
       "headword": "лампови́й",
-      "short_label": "Робітник, який видає лампи, відповідає за лампове господарство…",
+      "short_label": "Робітник, який видає лампи, відповідає за лампове господарство (звичайно на шахті).",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -21273,8 +20243,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source": "ВТС",
           "source_url": "https://slovnyk.me/dict/vts/%D0%BD%D0%B0%D0%B1%D1%83%D1%85%D0%B0%D1%82%D0%B8",
           "definitions": [
-            "розм. Накласти, накидати, налити і т. ін. багато чого-небудь.",
-            "розм. Набити кого-небудь, нанести удари комусь."
+            "розм. Накласти, накидати, налити і т. ін. багато чого-небудь."
           ]
         }
       ],
@@ -21288,7 +20257,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "набухати",
       "url_slug": "набухати",
       "headword": "набуха́ти",
-      "short_label": "Збільшуватися в об'ємі, розпухати (від припливу крові, молока і т.…",
+      "short_label": "Збільшуватися в об'ємі, розпухати (від припливу крові, молока і т. ін.).",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -21665,7 +20634,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "настильний",
       "url_slug": "настильний",
       "headword": "насти́льний",
-      "short_label": "Який рухається паралельно до поверхні землі на незначній висоті (про…",
+      "short_label": "Який рухається паралельно до поверхні землі на незначній висоті (про політ куль, мін, снарядів і т. ін.).",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -21953,7 +20922,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "оббігати",
       "url_slug": "оббігати",
       "headword": "оббі́гати",
-      "short_label": "Бігаючи, побувати по черзі в багатьох місцях, відвідати багатьох осіб…",
+      "short_label": "Бігаючи, побувати по черзі в багатьох місцях, відвідати багатьох осіб і т. ін.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -22109,7 +21078,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "обрізання",
       "url_slug": "обрізання",
       "headword": "обрі́зання",
-      "short_label": "Релігійний обряд в іудеїв та мусульман, що полягає у відрізанні…",
+      "short_label": "Релігійний обряд в іудеїв та мусульман, що полягає у відрізанні крайньої плоті чоловічого статевого члена.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -22321,7 +21290,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "описка",
       "url_slug": "описка",
       "headword": "о́писка",
-      "short_label": "спец. Бура від оксиду феруму глина, яку ремісники-гончарі…",
+      "short_label": "спец. Бура від оксиду феруму глина, яку ремісники-гончарі використовували як фарбу.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -22632,7 +21601,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "перевозити",
       "url_slug": "перевозити",
       "headword": "перевози́ти",
-      "short_label": "Везучи, по черзі перемістити, переправити куди-небудь усіх, багатьох…",
+      "short_label": "Везучи, по черзі перемістити, переправити куди-небудь усіх, багатьох або все, багато чого-небудь.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -22945,8 +21914,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D0%BE%D0%BF%D0%B0%D0%B4%D0%B0%D1%82%D0%B8",
           "definitions": [
             "Кидаючи щось або стріляючи, досягати цілі; влучати.",
-            "Опинятися в несприятливих обставинах, скрутному становищі.",
-            "Випадково зустрічатися, знаходитися, з'являтися; попадатися."
+            "Опинятися в несприятливих обставинах, скрутному становищі."
           ]
         }
       ],
@@ -23153,7 +22121,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "розбігатися",
       "url_slug": "розбігатися",
       "headword": "розбіга́тися",
-      "short_label": "Дуже швидко рушати, розходитися з одного місця в різні боки, місця…",
+      "short_label": "Дуже швидко рушати, розходитися з одного місця в різні боки, місця (про всіх чи багатьох).",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -23581,7 +22549,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "нагніт",
       "url_slug": "нагніт",
       "headword": "нагні́т",
-      "short_label": "Патологічні процеси перев. на холці коней, що виникають від погано…",
+      "short_label": "Патологічні процеси перев. на холці коней, що виникають від погано припасованої збруї або неправильної посадки…",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -23687,7 +22655,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "накликатися",
       "url_slug": "накликатися",
       "headword": "наклика́тися",
-      "short_label": "Добровільно виражати бажання діяти в певному напрямку, домагатися…",
+      "short_label": "Добровільно виражати бажання діяти в певному напрямку, домагатися чого-небудь; напрошуватися.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -23880,7 +22848,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "натруска",
       "url_slug": "натруска",
       "headword": "на́труска",
-      "short_label": "іст. Посудина (ріг), з якої насипали порох на поличку стародавньої…",
+      "short_label": "іст. Посудина (ріг), з якої насипали порох на поличку стародавньої гвинтівки; ріг-порохівниця.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -24017,7 +22985,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "обрость",
       "url_slug": "обрость",
       "headword": "о́брость",
-      "short_label": "спец. Поселення водяних організмів на предметах, спорудах, що…",
+      "short_label": "спец. Поселення водяних організмів на предметах, спорудах, що стикаються з водою.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -24154,7 +23122,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "переплавний",
       "url_slug": "переплавний",
       "headword": "перепла́вний",
-      "short_label": "Переплавна середа — православне весняне свято, що припадає на…",
+      "short_label": "Переплавна середа — православне весняне свято, що припадає на середину між Паскою і Трійцею.",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -24668,82 +23636,6 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       }
     }
   ],
-  "повищати": [
-    {
-      "lemma": "повищати",
-      "url_slug": "повищати",
-      "headword": "пови́щати",
-      "short_label": "Док. до вищати.",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "пови́щати",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово доконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D0%BE%D0%B2%D0%B8%D1%89%D0%B0%D1%82%D0%B8",
-          "definitions": [
-            "Док. до вищати."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "повищати",
-      "url_slug": "повищати",
-      "headword": "повища́ти",
-      "short_label": "Вищати якийсь час.",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "повища́ти",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово доконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D0%BE%D0%B2%D0%B8%D1%89%D0%B0%D1%82%D0%B8",
-          "definitions": [
-            "Вищати якийсь час."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
   "пожалити": [
     {
       "lemma": "пожалити",
@@ -25040,7 +23932,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "позбігати",
       "url_slug": "позбігати",
       "headword": "позбі́гати",
-      "short_label": "розм. Швидко обходити, оббігати якусь територію, побувати скрізь або…",
+      "short_label": "розм. Швидко обходити, оббігати якусь територію, побувати скрізь або в багатьох місцях.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -25336,7 +24228,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "половник",
       "url_slug": "половник",
       "headword": "половни́к",
-      "short_label": "іст. Феодально залежний селянин, який працював на землі феодала…",
+      "short_label": "іст. Феодально залежний селянин, який працював на землі феодала, віддаючи йому половину врожаю.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -25481,7 +24373,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "помикати",
       "url_slug": "помикати",
       "headword": "поми́кати",
-      "short_label": "Розчесати льон або коноплі, пов'язавши в мички і приготувавши для…",
+      "short_label": "Розчесати льон або коноплі, пов'язавши в мички і приготувавши для прядіння.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -25545,85 +24437,6 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
             "Деспотично розпоряджатися ким-небудь; попихати.",
             "перен., розм. Приваблювати до себе.",
             "перен., розм. Дуже швидко пересуватися; поспішати."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
-  "попадатися": [
-    {
-      "lemma": "попадатися",
-      "url_slug": "попадатися",
-      "headword": "попа́датися",
-      "short_label": "діал. Розлізтися.",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "попа́датися",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово недоконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D0%BE%D0%BF%D0%B0%D0%B4%D0%B0%D1%82%D0%B8%D1%81%D1%8F",
-          "definitions": [
-            "діал. Розлізтися.",
-            "діал. Зморщившись, обвиснути."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "попадатися",
-      "url_slug": "попадатися",
-      "headword": "попада́тися",
-      "short_label": "Бути схопленим, упійманим ким-небудь.",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "попада́тися",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово недоконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D0%BE%D0%BF%D0%B0%D0%B4%D0%B0%D1%82%D0%B8%D1%81%D1%8F",
-          "definitions": [
-            "Бути схопленим, упійманим ким-небудь.",
-            "Опинятися в якому-небудь місці, в якомусь оточенні, у когось.",
-            "Зустрічатися на шляху; траплятися."
           ]
         }
       ],
@@ -25715,7 +24528,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "посвататися",
       "url_slug": "посвататися",
       "headword": "посва́татися",
-      "short_label": "Звернутися до батьків дівчини, звичайно через старостів або взагалі…",
+      "short_label": "Звернутися до батьків дівчини, звичайно через старостів або взагалі через посередників, прохаючи дати згоду…",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -25831,7 +24644,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "потикати",
       "url_slug": "потикати",
       "headword": "потика́ти",
-      "short_label": "Пхати, сунути: [Не] потикати (поткнути) носа куди, до кого — [не]…",
+      "short_label": "Пхати, сунути: [Не] потикати (поткнути) носа куди, до кого — [не] з'являтися де-небудь, [не] приходити до когось.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -25985,7 +24798,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "потіпати",
       "url_slug": "потіпати",
       "headword": "потіпа́ти",
-      "short_label": "Очистити від сторонніх домішок тіпанням усе чи багато чогось (стебла…",
+      "short_label": "Очистити від сторонніх домішок тіпанням усе чи багато чогось (стебла льону, конопель і т. ін.).",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -26233,82 +25046,6 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       }
     }
   ],
-  "продихати": [
-    {
-      "lemma": "продихати",
-      "url_slug": "продихати",
-      "headword": "проди́хати",
-      "short_label": "Проіснувати якийсь час; прожити.",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "проди́хати",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово недоконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D1%80%D0%BE%D0%B4%D0%B8%D1%85%D0%B0%D1%82%D0%B8",
-          "definitions": [
-            "Проіснувати якийсь час; прожити."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "продихати",
-      "url_slug": "продихати",
-      "headword": "продиха́ти",
-      "short_label": "розм. Те саме, що продувати.",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "продиха́ти",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово недоконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D1%80%D0%BE%D0%B4%D0%B8%D1%85%D0%B0%D1%82%D0%B8",
-          "definitions": [
-            "розм. Те саме, що продувати."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
   "продублювати": [
     {
       "lemma": "продублювати",
@@ -26375,82 +25112,6 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%B1%D0%BB%D1%8E%D0%B2%D0%B0%D1%82%D0%B8",
           "definitions": [
             "Док. до дублювати."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
-  "прозірний": [
-    {
-      "lemma": "прозірний",
-      "url_slug": "прозірний",
-      "headword": "прозі́рний",
-      "short_label": "Те саме, що прозорий 1).",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "прозі́рний",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D1%80%D0%BE%D0%B7%D1%96%D1%80%D0%BD%D0%B8%D0%B9",
-          "definitions": [
-            "Те саме, що прозорий 1)."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "прозірний",
-      "url_slug": "прозірний",
-      "headword": "прозірни́й",
-      "short_label": "В який (крізь який) можна проникнути зором.",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "прозірни́й",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D1%80%D0%BE%D0%B7%D1%96%D1%80%D0%BD%D0%B8%D0%B9",
-          "definitions": [
-            "В який (крізь який) можна проникнути зором."
           ]
         }
       ],
@@ -26542,7 +25203,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "прополювати",
       "url_slug": "прополювати",
       "headword": "пропо́лювати",
-      "short_label": "Очищати (звичайно посіви) від бур'янів, вириваючи їх руками, стинаючи…",
+      "short_label": "Очищати (звичайно посіви) від бур'янів, вириваючи їх руками, стинаючи сапою, механізмами або обробляючи хімікатами.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -26884,7 +25545,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "розповзатися",
       "url_slug": "розповзатися",
       "headword": "розповза́тися",
-      "short_label": "Відповзати в різні боки (про кількох чи багатьох людей, тварин…",
+      "short_label": "Відповзати в різні боки (про кількох чи багатьох людей, тварин, комах); розлазитися.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -27001,7 +25662,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "розсильний",
       "url_slug": "розсильний",
       "headword": "розси́льний",
-      "short_label": "Той, хто розносить за призначенням листи, пакети, виконує різні…",
+      "short_label": "Той, хто розносить за призначенням листи, пакети, виконує різні доручення і т. ін.; кур'єр.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -27068,7 +25729,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "розсильний",
       "url_slug": "розсильний",
       "headword": "розсильни́й",
-      "short_label": "Який служить для запису пакетів, що розсилаються з кур'єром (про…",
+      "short_label": "Який служить для запису пакетів, що розсилаються з кур'єром (про книгу, зошит).",
       "gloss": null,
       "pos": "adj",
       "cefr": null,
@@ -27093,142 +25754,6 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "definitions": [
             "Який служить для запису пакетів, що розсилаються з кур'єром (про книгу, зошит).",
             "Признач. для розсилання."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
-  "романець": [
-    {
-      "lemma": "романець",
-      "url_slug": "романець",
-      "headword": "рома́нець",
-      "short_label": "зневажл. Те саме, що роман I.",
-      "gloss": null,
-      "pos": "noun",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "рома́нець",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "іменник чоловічого роду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "noun",
-          "cases": {
-            "називний": {
-              "singular": "рома́нець",
-              "plural": "рома́нці"
-            },
-            "родовий": {
-              "singular": "рома́нця",
-              "plural": "рома́нців"
-            },
-            "давальний": {
-              "singular": "рома́нцю, рома́нцеві",
-              "plural": "рома́нцям"
-            },
-            "знахідний": {
-              "singular": "рома́нець",
-              "plural": "рома́нці"
-            },
-            "орудний": {
-              "singular": "рома́нцем",
-              "plural": "рома́нцями"
-            },
-            "місцевий": {
-              "singular": "на/у рома́нці, рома́нцю",
-              "plural": "на/у рома́нцях"
-            },
-            "кличний": {
-              "singular": "рома́нцю",
-              "plural": "рома́нці"
-            }
-          }
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D0%B5%D1%86%D1%8C",
-          "definitions": [
-            "зневажл. Те саме, що роман I."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "романець",
-      "url_slug": "романець",
-      "headword": "романе́ць",
-      "short_label": "рідко. Пестл. до роман II.",
-      "gloss": null,
-      "pos": "noun",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "романе́ць",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "іменник чоловічого роду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "noun",
-          "cases": {
-            "називний": {
-              "singular": "романе́ць",
-              "plural": ""
-            },
-            "родовий": {
-              "singular": "романця́",
-              "plural": ""
-            },
-            "давальний": {
-              "singular": "романцю́, романце́ві",
-              "plural": ""
-            },
-            "знахідний": {
-              "singular": "романе́ць",
-              "plural": ""
-            },
-            "орудний": {
-              "singular": "романце́м",
-              "plural": ""
-            },
-            "місцевий": {
-              "singular": "на/у романці́, романцю́",
-              "plural": ""
-            },
-            "кличний": {
-              "singular": "романцю́",
-              "plural": ""
-            }
-          }
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D0%B5%D1%86%D1%8C",
-          "definitions": [
-            "рідко. Пестл. до роман II."
           ]
         }
       ],
@@ -27458,7 +25983,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "свататися",
       "url_slug": "свататися",
       "headword": "сва́татися",
-      "short_label": "Звертатися до батьків дівчини, звичайно через старостів або взагалі…",
+      "short_label": "Звертатися до батьків дівчини, звичайно через старостів або взагалі через посередників, прохаючи дати згоду…",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -27495,7 +26020,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "свататися",
       "url_slug": "свататися",
       "headword": "свата́тися",
-      "short_label": "Ставати сватами (див. сват I 2)); підтримувати добрі стосунки зі…",
+      "short_label": "Ставати сватами (див. сват I 2)); підтримувати добрі стосунки зі сватами.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -27673,449 +26198,6 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source_url": "https://slovnyk.me/dict/vts/%D1%81%D0%BA%D0%BB%D0%B0%D0%B4%D1%83%D0%B2%D0%B0%D1%82%D0%B8",
           "definitions": [
             "спец. Поміщати у склад для зберігання."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
-  "бовтнути": [
-    {
-      "lemma": "бовтнути",
-      "url_slug": "бовтнути",
-      "headword": "бо́втну́ти",
-      "short_label": "Однокр. до бовтати 2).",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "бо́втну́ти",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово доконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%B1%D0%BE%D0%B2%D1%82%D0%BD%D1%83%D1%82%D0%B8",
-          "definitions": [
-            "Однокр. до бовтати 2).",
-            "Утворити звук, який бував від сплеску води, коли в неї щось падає.",
-            "Раптом, важко впасти."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "бовтнути",
-      "url_slug": "бовтнути",
-      "headword": "бо́втнути",
-      "short_label": "розм. Сказати що-небудь, не обдумавши, навмання; сказати дурницю…",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "бо́втнути",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово доконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%B1%D0%BE%D0%B2%D1%82%D0%BD%D1%83%D1%82%D0%B8",
-          "definitions": [
-            "розм. Сказати що-небудь, не обдумавши, навмання; сказати дурницю; бовкнути."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
-  "недіючий": [
-    {
-      "lemma": "недіючий",
-      "url_slug": "недіючий",
-      "headword": "неді́ючий",
-      "short_label": "Який не діє, не працює в даний момент.",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "неді́ючий",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BD%D0%B5%D0%B4%D1%96%D1%8E%D1%87%D0%B8%D0%B9",
-          "definitions": [
-            "Який не діє, не працює в даний момент."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "недіючий",
-      "url_slug": "недіючий",
-      "headword": "недію́чий",
-      "short_label": "Позбавлений активності; пасивний.",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "недію́чий",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BD%D0%B5%D0%B4%D1%96%D1%8E%D1%87%D0%B8%D0%B9",
-          "definitions": [
-            "Позбавлений активності; пасивний."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
-  "поливка": [
-    {
-      "lemma": "поливка",
-      "url_slug": "поливка",
-      "headword": "по́ли́вка",
-      "short_label": "Рідка приправа, яку додають у страву для поліпшення її смаку…",
-      "gloss": null,
-      "pos": "noun",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "по́ли́вка",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "іменник жіночого роду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "noun",
-          "cases": {
-            "називний": {
-              "singular": "по́ли́вка",
-              "plural": "по́ли́вки"
-            },
-            "родовий": {
-              "singular": "по́ли́вки",
-              "plural": "по́ли́вок"
-            },
-            "давальний": {
-              "singular": "по́ли́вці",
-              "plural": "по́ли́вкам"
-            },
-            "знахідний": {
-              "singular": "по́ли́вку",
-              "plural": "по́ли́вки"
-            },
-            "орудний": {
-              "singular": "по́ли́вкою",
-              "plural": "по́ли́вками"
-            },
-            "місцевий": {
-              "singular": "на/у по́ли́вці",
-              "plural": "на/у по́ли́вках"
-            },
-            "кличний": {
-              "singular": "по́ли́вко",
-              "plural": "по́ли́вки"
-            }
-          }
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D0%BE%D0%BB%D0%B8%D0%B2%D0%BA%D0%B0",
-          "definitions": [
-            "Рідка приправа, яку додають у страву для поліпшення її смаку; підлива, соус.",
-            "діал. Юшка, суп."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "поливка",
-      "url_slug": "поливка",
-      "headword": "поли́вка",
-      "short_label": "розм. Те саме, що поливання.",
-      "gloss": null,
-      "pos": "noun",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "поли́вка",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "іменник жіночого роду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "noun",
-          "cases": {
-            "називний": {
-              "singular": "поли́вка",
-              "plural": "поли́вки"
-            },
-            "родовий": {
-              "singular": "поли́вки",
-              "plural": "поли́вок"
-            },
-            "давальний": {
-              "singular": "поли́вці",
-              "plural": "поли́вкам"
-            },
-            "знахідний": {
-              "singular": "поли́вку",
-              "plural": "поли́вки"
-            },
-            "орудний": {
-              "singular": "поли́вкою",
-              "plural": "поли́вками"
-            },
-            "місцевий": {
-              "singular": "на/у поли́вці",
-              "plural": "на/у поли́вках"
-            },
-            "кличний": {
-              "singular": "поли́вко",
-              "plural": "поли́вки"
-            }
-          }
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D0%BE%D0%BB%D0%B8%D0%B2%D0%BA%D0%B0",
-          "definitions": [
-            "розм. Те саме, що поливання."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
-  "помісний": [
-    {
-      "lemma": "помісний",
-      "url_slug": "помісний",
-      "headword": "по́місни́й",
-      "short_label": "Прикм. до помісь I.",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "по́місни́й",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D0%BE%D0%BC%D1%96%D1%81%D0%BD%D0%B8%D0%B9",
-          "definitions": [
-            "Прикм. до помісь I."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "помісний",
-      "url_slug": "помісний",
-      "headword": "помі́сний",
-      "short_label": "Прикм. до помістя.",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "помі́сний",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D0%BE%D0%BC%D1%96%D1%81%D0%BD%D0%B8%D0%B9",
-          "definitions": [
-            "Прикм. до помістя."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
-  "поставляти": [
-    {
-      "lemma": "поставляти",
-      "url_slug": "поставляти",
-      "headword": "поста́вляти",
-      "short_label": "заст. Поставити (див. поставити I).",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "поста́вляти",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово доконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D1%8F%D1%82%D0%B8",
-          "definitions": [
-            "заст. Поставити (див. поставити I)."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "поставляти",
-      "url_slug": "поставляти",
-      "headword": "поставля́ти",
-      "short_label": "Доставляти, постачати що-небудь комусь.",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "поставля́ти",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово недоконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D1%8F%D1%82%D0%B8",
-          "definitions": [
-            "Доставляти, постачати що-небудь комусь."
           ]
         }
       ],
@@ -28787,7 +26869,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "стожище",
       "url_slug": "стожище",
       "headword": "сто́жище",
-      "short_label": "Підкладка, підстилка під стіг для збереження його від сирості знизу…",
+      "short_label": "Підкладка, підстилка під стіг для збереження його від сирості знизу; підстіжжя.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -29225,83 +27307,6 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       }
     }
   ],
-  "танковий": [
-    {
-      "lemma": "танковий",
-      "url_slug": "танковий",
-      "headword": "та́нковий",
-      "short_label": "Прикм. до танк I.",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "та́нковий",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D1%82%D0%B0%D0%BD%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9",
-          "definitions": [
-            "Прикм. до танк I.",
-            "Який готує танкістів."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "танковий",
-      "url_slug": "танковий",
-      "headword": "танко́ви́й",
-      "short_label": "Прикм. до танок.",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "танко́ви́й",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D1%82%D0%B0%D0%BD%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9",
-          "definitions": [
-            "Прикм. до танок."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
   "товчений": [
     {
       "lemma": "товчений",
@@ -29383,7 +27388,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "тіпати",
       "url_slug": "тіпати",
       "headword": "ті́пати",
-      "short_label": "Короткими ривками, поштовхами хитати з боку на бік або зверху вниз…",
+      "short_label": "Короткими ривками, поштовхами хитати з боку на бік або зверху вниз; трясти, стрясати.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -29422,7 +27427,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "тіпати",
       "url_slug": "тіпати",
       "headword": "тіпа́ти",
-      "short_label": "Очищати волокно конопель, льону і т. ін. від костриці, вибиваючи на…",
+      "short_label": "Очищати волокно конопель, льону і т. ін. від костриці, вибиваючи на терниці та витріпуючи.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -29525,295 +27530,6 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source_url": "https://slovnyk.me/dict/vts/%D1%82%D1%96%D0%BF%D0%B0%D1%82%D0%B8%D1%81%D1%8F",
           "definitions": [
             "Пас. до тіпати."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
-  "навидіти": [
-    {
-      "lemma": "навидіти",
-      "url_slug": "навидіти",
-      "headword": "на́видіти",
-      "short_label": "діал. Любити.",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "на́видіти",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово недоконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BD%D0%B0%D0%B2%D0%B8%D0%B4%D1%96%D1%82%D0%B8",
-          "definitions": [
-            "діал. Любити.",
-            "діал. Поважати, шанувати."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "навидіти",
-      "url_slug": "навидіти",
-      "headword": "нави́діти",
-      "short_label": "діал. Помічати, примічати.",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "нави́діти",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово недоконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BD%D0%B0%D0%B2%D0%B8%D0%B4%D1%96%D1%82%D0%B8",
-          "definitions": [
-            "діал. Помічати, примічати."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
-  "навидітися": [
-    {
-      "lemma": "навидітися",
-      "url_slug": "навидітися",
-      "headword": "на́видітися",
-      "short_label": "діал. Любитися.",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "на́видітися",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово недоконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BD%D0%B0%D0%B2%D0%B8%D0%B4%D1%96%D1%82%D0%B8%D1%81%D1%8F",
-          "definitions": [
-            "діал. Любитися."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "навидітися",
-      "url_slug": "навидітися",
-      "headword": "нави́дітися",
-      "short_label": "діал. Надивитися.",
-      "gloss": null,
-      "pos": "verb",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "нави́дітися",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "дієслово доконаного виду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D0%BD%D0%B0%D0%B2%D0%B8%D0%B4%D1%96%D1%82%D0%B8%D1%81%D1%8F",
-          "definitions": [
-            "діал. Надивитися."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
-  "світок": [
-    {
-      "lemma": "світок",
-      "url_slug": "світок",
-      "headword": "сві́то́к",
-      "short_label": "Пестл. до світ I.",
-      "gloss": null,
-      "pos": "noun",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "сві́то́к",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "іменник чоловічого роду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "noun",
-          "cases": {
-            "називний": {
-              "singular": "сві́то́к",
-              "plural": "сві́тки́"
-            },
-            "родовий": {
-              "singular": "сві́тка́",
-              "plural": "сві́ткі́в"
-            },
-            "давальний": {
-              "singular": "сві́тку́, сві́тко́ві",
-              "plural": "сві́тка́м"
-            },
-            "знахідний": {
-              "singular": "сві́то́к",
-              "plural": "сві́тки́"
-            },
-            "орудний": {
-              "singular": "сві́тко́м",
-              "plural": "сві́тка́ми"
-            },
-            "місцевий": {
-              "singular": "на/у сві́тку́, сві́тко́ві",
-              "plural": "на/у сві́тка́х"
-            },
-            "кличний": {
-              "singular": "сві́тку́",
-              "plural": "сві́тки́"
-            }
-          }
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D1%81%D0%B2%D1%96%D1%82%D0%BE%D0%BA",
-          "definitions": [
-            "Пестл. до світ I."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "світок",
-      "url_slug": "світок",
-      "headword": "світо́к",
-      "short_label": "Зменш.-пестл. до світ II.",
-      "gloss": null,
-      "pos": "noun",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "світо́к",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "іменник чоловічого роду",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "noun",
-          "cases": {
-            "називний": {
-              "singular": "світо́к",
-              "plural": "світки́"
-            },
-            "родовий": {
-              "singular": "світку́",
-              "plural": "світкі́в"
-            },
-            "давальний": {
-              "singular": "світку́, світко́ві",
-              "plural": "світка́м"
-            },
-            "знахідний": {
-              "singular": "світо́к",
-              "plural": "світки́"
-            },
-            "орудний": {
-              "singular": "світко́м",
-              "plural": "світка́ми"
-            },
-            "місцевий": {
-              "singular": "на/у світку́, світко́ві",
-              "plural": "на/у світка́х"
-            },
-            "кличний": {
-              "singular": "світку́",
-              "plural": "світки́"
-            }
-          }
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D1%81%D0%B2%D1%96%D1%82%D0%BE%D0%BA",
-          "definitions": [
-            "Зменш.-пестл. до світ II."
           ]
         }
       ],
@@ -30135,7 +27851,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "тріпати",
       "url_slug": "тріпати",
       "headword": "трі́пати",
-      "short_label": "Часто робити рвучкі, неширокі помахи чим-небудь; дрібно махати…",
+      "short_label": "Часто робити рвучкі, неширокі помахи чим-небудь; дрібно махати, трясти (у 3 знач.).",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -30174,7 +27890,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "тріпати",
       "url_slug": "тріпати",
       "headword": "тріпа́ти",
-      "short_label": "розм. Із силою смикати, шарпати, бити, кидати що-небудь (про вітер…",
+      "short_label": "розм. Із силою смикати, шарпати, бити, кидати що-небудь (про вітер, хвилі тощо).",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -30253,7 +27969,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "тріпатися",
       "url_slug": "тріпатися",
       "headword": "тріпа́тися",
-      "short_label": "Розвіватися, коливатися в повітрі, на вітрі тощо, рухатися від подуву…",
+      "short_label": "Розвіватися, коливатися в повітрі, на вітрі тощо, рухатися від подуву повітря.",
       "gloss": null,
       "pos": "verb",
       "cefr": null,
@@ -30277,83 +27993,6 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "source_url": "https://slovnyk.me/dict/vts/%D1%82%D1%80%D1%96%D0%BF%D0%B0%D1%82%D0%B8%D1%81%D1%8F",
           "definitions": [
             "Розвіватися, коливатися в повітрі, на вітрі тощо, рухатися від подуву повітря."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    }
-  ],
-  "тучний": [
-    {
-      "lemma": "тучний",
-      "url_slug": "тучний",
-      "headword": "ту́чний",
-      "short_label": "розм. Добре вгодований, гладкий (перев. про тварин).",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "ту́чний",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D1%82%D1%83%D1%87%D0%BD%D0%B8%D0%B9",
-          "definitions": [
-            "розм. Добре вгодований, гладкий (перев. про тварин).",
-            "розм. Жирний, родючий (про землю, ґрунт)."
-          ]
-        }
-      ],
-      "examples": [],
-      "sections": {
-        "synonyms": null,
-        "antonyms": null
-      }
-    },
-    {
-      "lemma": "тучний",
-      "url_slug": "тучний",
-      "headword": "тучни́й",
-      "short_label": "рідко. Великий, але короткочасний, з грозою (про дощ).",
-      "gloss": null,
-      "pos": "adj",
-      "cefr": null,
-      "heritage_status": null,
-      "pronunciation": null,
-      "stress": {
-        "form": "тучни́й",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
-      },
-      "morphology": {
-        "pos": "прикметник",
-        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
-        "paradigm": {
-          "kind": "other"
-        }
-      },
-      "definition_cards": [
-        {
-          "id": "vts-1",
-          "source": "ВТС",
-          "source_url": "https://slovnyk.me/dict/vts/%D1%82%D1%83%D1%87%D0%BD%D0%B8%D0%B9",
-          "definitions": [
-            "рідко. Великий, але короткочасний, з грозою (про дощ)."
           ]
         }
       ],
@@ -30572,7 +28211,7 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
       "lemma": "фірман",
       "url_slug": "фірман",
       "headword": "фірма́н",
-      "short_label": "У деяких мусульманських країнах – указ правителя, звернений до його…",
+      "short_label": "У деяких мусульманських країнах – указ правителя, звернений до його підданих.",
       "gloss": null,
       "pos": "noun",
       "cefr": null,
@@ -31067,6 +28706,551 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
           "definitions": [
             "заст. Підставка для підважування воза під час змащування коліс.",
             "заст., рідко. Те саме, що вага 5)."
+          ]
+        }
+      ],
+      "examples": [],
+      "sections": {
+        "synonyms": null,
+        "antonyms": null
+      }
+    }
+  ],
+  "пробування": [
+    {
+      "lemma": "пробування",
+      "url_slug": "пробування",
+      "headword": "пробува́ння",
+      "short_label": "Стан за знач. пробува́ти.",
+      "gloss": null,
+      "pos": "noun",
+      "cefr": null,
+      "heritage_status": null,
+      "pronunciation": null,
+      "stress": {
+        "form": "пробува́ння",
+        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
+      },
+      "morphology": {
+        "pos": "іменник середнього роду",
+        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
+        "paradigm": {
+          "kind": "noun",
+          "cases": {
+            "називний": {
+              "singular": "пробува́ння",
+              "plural": ""
+            },
+            "родовий": {
+              "singular": "пробува́ння",
+              "plural": ""
+            },
+            "давальний": {
+              "singular": "пробува́нню",
+              "plural": ""
+            },
+            "знахідний": {
+              "singular": "пробува́ння",
+              "plural": ""
+            },
+            "орудний": {
+              "singular": "пробува́нням",
+              "plural": ""
+            },
+            "місцевий": {
+              "singular": "на/у пробува́нні, пробува́нню",
+              "plural": ""
+            },
+            "кличний": {
+              "singular": "пробува́ння",
+              "plural": ""
+            }
+          }
+        }
+      },
+      "definition_cards": [
+        {
+          "id": "sum20-1",
+          "source": "СУМ-20",
+          "source_url": "https://sum20ua.com/?wordid=93562",
+          "definitions": [
+            "Стан за знач. пробува́ти."
+          ]
+        }
+      ],
+      "examples": [],
+      "sections": {
+        "synonyms": null,
+        "antonyms": null
+      }
+    },
+    {
+      "lemma": "пробування",
+      "url_slug": "пробування",
+      "headword": "про́бування",
+      "short_label": "Дія за знач. про́бувати.",
+      "gloss": null,
+      "pos": "noun",
+      "cefr": null,
+      "heritage_status": null,
+      "pronunciation": null,
+      "stress": {
+        "form": "про́бування",
+        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
+      },
+      "morphology": {
+        "pos": "іменник середнього роду",
+        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
+        "paradigm": {
+          "kind": "noun",
+          "cases": {
+            "називний": {
+              "singular": "про́бування",
+              "plural": "про́бування"
+            },
+            "родовий": {
+              "singular": "про́бування",
+              "plural": "про́бувань"
+            },
+            "давальний": {
+              "singular": "про́буванню",
+              "plural": "про́буванням"
+            },
+            "знахідний": {
+              "singular": "про́бування",
+              "plural": "про́бування"
+            },
+            "орудний": {
+              "singular": "про́буванням",
+              "plural": "про́буваннями"
+            },
+            "місцевий": {
+              "singular": "на/у про́буванні, про́буванню",
+              "plural": "на/у про́буваннях"
+            },
+            "кличний": {
+              "singular": "про́бування",
+              "plural": "про́бування"
+            }
+          }
+        }
+      },
+      "definition_cards": [
+        {
+          "id": "sum20-1",
+          "source": "СУМ-20",
+          "source_url": "https://sum20ua.com/?wordid=93561",
+          "definitions": [
+            "Дія за знач. про́бувати."
+          ]
+        }
+      ],
+      "examples": [],
+      "sections": {
+        "synonyms": null,
+        "antonyms": null
+      }
+    }
+  ],
+  "хлібець": [
+    {
+      "lemma": "хлібець",
+      "url_slug": "хлібець",
+      "headword": "хлі́бець",
+      "short_label": "Невелика хлібина.",
+      "gloss": null,
+      "pos": "noun",
+      "cefr": null,
+      "heritage_status": null,
+      "pronunciation": null,
+      "stress": {
+        "form": "хлі́бець",
+        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
+      },
+      "morphology": {
+        "pos": "іменник чоловічого роду",
+        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
+        "paradigm": {
+          "kind": "noun",
+          "cases": {
+            "називний": {
+              "singular": "хлі́бець",
+              "plural": "хлі́бці"
+            },
+            "родовий": {
+              "singular": "хлі́бця",
+              "plural": "хлі́бців"
+            },
+            "давальний": {
+              "singular": "хлі́бцю, хлі́бцеві",
+              "plural": "хлі́бцям"
+            },
+            "знахідний": {
+              "singular": "хлі́бець",
+              "plural": "хлі́бці"
+            },
+            "орудний": {
+              "singular": "хлі́бцем",
+              "plural": "хлі́бцями"
+            },
+            "місцевий": {
+              "singular": "на/у хлі́бці, хлі́бцю",
+              "plural": "на/у хлі́бцях"
+            },
+            "кличний": {
+              "singular": "хлі́бцю",
+              "plural": "хлі́бці"
+            }
+          }
+        }
+      },
+      "definition_cards": [
+        {
+          "id": "vts-1",
+          "source": "ВТС",
+          "source_url": "https://slovnyk.me/dict/vts/%D1%85%D0%BB%D1%96%D0%B1%D0%B5%D1%86%D1%8C",
+          "definitions": [
+            "Невелика хлібина.",
+            "Невеликий хліб із м'ясного фаршу."
+          ]
+        }
+      ],
+      "examples": [],
+      "sections": {
+        "synonyms": null,
+        "antonyms": null
+      }
+    },
+    {
+      "lemma": "хлібець",
+      "url_slug": "хлібець",
+      "headword": "хлібе́ць",
+      "short_label": "Зменш.-пестл. до хліб 1-3).",
+      "gloss": null,
+      "pos": "noun",
+      "cefr": null,
+      "heritage_status": null,
+      "pronunciation": null,
+      "stress": {
+        "form": "хлібе́ць",
+        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
+      },
+      "morphology": {
+        "pos": "іменник чоловічого роду",
+        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
+        "paradigm": {
+          "kind": "noun",
+          "cases": {
+            "називний": {
+              "singular": "хлібе́ць",
+              "plural": ""
+            },
+            "родовий": {
+              "singular": "хлібця́",
+              "plural": ""
+            },
+            "давальний": {
+              "singular": "хлібцю́, хлібце́ві",
+              "plural": ""
+            },
+            "знахідний": {
+              "singular": "хлібе́ць",
+              "plural": ""
+            },
+            "орудний": {
+              "singular": "хлібце́м",
+              "plural": ""
+            },
+            "місцевий": {
+              "singular": "на/у хлібці́, хлібцю́",
+              "plural": ""
+            },
+            "кличний": {
+              "singular": "хлібцю́",
+              "plural": ""
+            }
+          }
+        }
+      },
+      "definition_cards": [
+        {
+          "id": "vts-1",
+          "source": "ВТС",
+          "source_url": "https://slovnyk.me/dict/vts/%D1%85%D0%BB%D1%96%D0%B1%D0%B5%D1%86%D1%8C",
+          "definitions": [
+            "Зменш.-пестл. до хліб 1-3)."
+          ]
+        }
+      ],
+      "examples": [],
+      "sections": {
+        "synonyms": null,
+        "antonyms": null
+      }
+    }
+  ],
+  "масниця": [
+    {
+      "lemma": "масниця",
+      "url_slug": "масниця",
+      "headword": "ма́сниця",
+      "short_label": "церк. Давньослов'янське свято проводів зими, пристосоване християнською церквою до тижня перед великим постом…",
+      "gloss": null,
+      "pos": "noun",
+      "cefr": null,
+      "heritage_status": null,
+      "pronunciation": null,
+      "stress": {
+        "form": "ма́сниця",
+        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
+      },
+      "morphology": {
+        "pos": "іменник жіночого роду",
+        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
+        "paradigm": {
+          "kind": "noun",
+          "cases": {
+            "називний": {
+              "singular": "Ма́сниця",
+              "plural": ""
+            },
+            "родовий": {
+              "singular": "Ма́сниці",
+              "plural": ""
+            },
+            "давальний": {
+              "singular": "Ма́сниці",
+              "plural": ""
+            },
+            "знахідний": {
+              "singular": "Ма́сницю",
+              "plural": ""
+            },
+            "орудний": {
+              "singular": "Ма́сницею",
+              "plural": ""
+            },
+            "місцевий": {
+              "singular": "на/у Ма́сниці",
+              "plural": ""
+            },
+            "кличний": {
+              "singular": "Ма́снице",
+              "plural": ""
+            }
+          }
+        }
+      },
+      "definition_cards": [
+        {
+          "id": "vts-1",
+          "source": "ВТС",
+          "source_url": "https://slovnyk.me/dict/vts/%D0%BC%D0%B0%D1%81%D0%BD%D0%B8%D1%86%D1%8F",
+          "definitions": [
+            "церк. Давньослов'янське свято проводів зими, пристосоване християнською церквою до тижня перед великим постом і пов'язане зі звичаєм веселитися та готувати певні страви (млинці, вареники з сиром і т. ін.)."
+          ]
+        }
+      ],
+      "examples": [],
+      "sections": {
+        "synonyms": null,
+        "antonyms": null
+      }
+    },
+    {
+      "lemma": "масниця",
+      "url_slug": "масниця",
+      "headword": "масни́ця",
+      "short_label": "рідко. Те саме, що масничка.",
+      "gloss": null,
+      "pos": "noun",
+      "cefr": null,
+      "heritage_status": null,
+      "pronunciation": null,
+      "stress": {
+        "form": "масни́ця",
+        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
+      },
+      "morphology": {
+        "pos": "іменник жіночого роду",
+        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
+        "paradigm": {
+          "kind": "noun",
+          "cases": {
+            "називний": {
+              "singular": "масни́ця",
+              "plural": "масни́ці"
+            },
+            "родовий": {
+              "singular": "масни́ці",
+              "plural": "масни́ць"
+            },
+            "давальний": {
+              "singular": "масни́ці",
+              "plural": "масни́цям"
+            },
+            "знахідний": {
+              "singular": "масни́цю",
+              "plural": "масни́ці"
+            },
+            "орудний": {
+              "singular": "масни́цею",
+              "plural": "масни́цями"
+            },
+            "місцевий": {
+              "singular": "на/у масни́ці",
+              "plural": "на/у масни́цях"
+            },
+            "кличний": {
+              "singular": "масни́це",
+              "plural": "масни́ці"
+            }
+          }
+        }
+      },
+      "definition_cards": [
+        {
+          "id": "vts-1",
+          "source": "ВТС",
+          "source_url": "https://slovnyk.me/dict/vts/%D0%BC%D0%B0%D1%81%D0%BD%D0%B8%D1%86%D1%8F",
+          "definitions": [
+            "рідко. Те саме, що масничка."
+          ]
+        }
+      ],
+      "examples": [],
+      "sections": {
+        "synonyms": null,
+        "antonyms": null
+      }
+    }
+  ],
+  "натяжка": [
+    {
+      "lemma": "натяжка",
+      "url_slug": "натяжка",
+      "headword": "на́тяжка",
+      "short_label": "Неправомірне допущення чого-небудь, штучність.",
+      "gloss": null,
+      "pos": "noun",
+      "cefr": null,
+      "heritage_status": null,
+      "pronunciation": null,
+      "stress": {
+        "form": "на́тяжка",
+        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
+      },
+      "morphology": {
+        "pos": "іменник жіночого роду",
+        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
+        "paradigm": {
+          "kind": "noun",
+          "cases": {
+            "називний": {
+              "singular": "на́тяжка",
+              "plural": "на́тяжки"
+            },
+            "родовий": {
+              "singular": "на́тяжки",
+              "plural": "на́тяжок"
+            },
+            "давальний": {
+              "singular": "на́тяжці",
+              "plural": "на́тяжкам"
+            },
+            "знахідний": {
+              "singular": "на́тяжку",
+              "plural": "на́тяжки"
+            },
+            "орудний": {
+              "singular": "на́тяжкою",
+              "plural": "на́тяжками"
+            },
+            "місцевий": {
+              "singular": "на/у на́тяжці",
+              "plural": "на/у на́тяжках"
+            },
+            "кличний": {
+              "singular": "на́тяжко",
+              "plural": "на́тяжки"
+            }
+          }
+        }
+      },
+      "definition_cards": [
+        {
+          "id": "vts-1",
+          "source": "ВТС",
+          "source_url": "https://slovnyk.me/dict/vts/%D0%BD%D0%B0%D1%82%D1%8F%D0%B6%D0%BA%D0%B0",
+          "definitions": [
+            "Неправомірне допущення чого-небудь, штучність."
+          ]
+        }
+      ],
+      "examples": [],
+      "sections": {
+        "synonyms": null,
+        "antonyms": null
+      }
+    },
+    {
+      "lemma": "натяжка",
+      "url_slug": "натяжка",
+      "headword": "натя́жка",
+      "short_label": "Дія і стан за знач. натягати I, натягти I 1) і натягатися I, натягтися 1).",
+      "gloss": null,
+      "pos": "noun",
+      "cefr": null,
+      "heritage_status": null,
+      "pronunciation": null,
+      "stress": {
+        "form": "натя́жка",
+        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)"
+      },
+      "morphology": {
+        "pos": "іменник жіночого роду",
+        "source": "«Словники України» (Український мовно-інформаційний фонд НАН України)",
+        "paradigm": {
+          "kind": "noun",
+          "cases": {
+            "називний": {
+              "singular": "натя́жка",
+              "plural": ""
+            },
+            "родовий": {
+              "singular": "натя́жки",
+              "plural": ""
+            },
+            "давальний": {
+              "singular": "натя́жці",
+              "plural": ""
+            },
+            "знахідний": {
+              "singular": "натя́жку",
+              "plural": ""
+            },
+            "орудний": {
+              "singular": "натя́жкою",
+              "plural": ""
+            },
+            "місцевий": {
+              "singular": "на/у натя́жці",
+              "plural": ""
+            },
+            "кличний": {
+              "singular": "натя́жко",
+              "plural": ""
+            }
+          }
+        }
+      },
+      "definition_cards": [
+        {
+          "id": "vts-1",
+          "source": "ВТС",
+          "source_url": "https://slovnyk.me/dict/vts/%D0%BD%D0%B0%D1%82%D1%8F%D0%B6%D0%BA%D0%B0",
+          "definitions": [
+            "Дія і стан за знач. натягати I, натягти I 1) і натягатися I, натягтися 1)."
           ]
         }
       ],
