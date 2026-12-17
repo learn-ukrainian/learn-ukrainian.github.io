@@ -5,8 +5,8 @@
 <!-- activity_split_audit level=A1 inline_n=4 workbook_n=6 inline_range=[4,6] workbook_range=[6,9] split_valid=true -->
 
 Привіт! This module gives you **language for saying what hurts**. It does not
-teach you how to judge a medical problem. At A1, your job is small and
-practical:
+teach you how to judge a medical problem. You only need a few short, practical
+phrases:
 
 **У мене болить голова. Мені потрібен лікар.**
 
@@ -24,9 +24,9 @@ The core phrase is:
 
 Learn it as one phrase. Do not turn it into English word order.
 
-:::tip[A1 boundary]
-This is phrase practice only. Say the symptom, ask for help, and stop. Do not
-guess what the problem is or tell anyone what to do.
+:::tip[Keep it short]
+Name the symptom and ask for help. You do not need to explain what the problem
+is.
 :::
 
 ## Діалоги
@@ -63,7 +63,7 @@ Support after the Ukrainian lines:
 | **Лікар: Зрозуміло.** | Doctor: Understood. |
 | **Анна: Дякую.** | Anna: Thank you. |
 
-The learner line is short:
+Your own lines can be just as short:
 
 - **У мене болить голова.**
 - **У мене болить горло.**
@@ -71,8 +71,8 @@ The learner line is short:
 - **У мене кашель.**
 - **У мене нежить.**
 
-No extra explanation is needed. In real life, a professional asks the follow-up
-questions. Your A1 task is to make the first message clear.
+You do not need to explain more. In real life, a professional asks the follow-up
+questions. Just make your first message clear.
 
 ### В аптеці
 
@@ -100,8 +100,7 @@ Support after the Ukrainian lines:
 | **Покупець: Так, мені потрібен лікар. Я не розумію адресу.** | Customer: Yes, I need a doctor. I do not understand the address. |
 | **Фармацевт: Повторюю повільно.** | Pharmacist: I will repeat slowly. |
 
-This dialogue practices location and help language. It keeps the learner's
-message to a clear first report. The useful phrases are:
+In this dialogue, you find a pharmacy and ask for help. The useful phrases are:
 
 - **Де тут аптека?**
 - **У мене болить живіт.**
@@ -134,9 +133,9 @@ Support after the Ukrainian lines:
 | **Фармацевт: Так, ось краплі.** | Pharmacist: Yes, here are drops. |
 | **Покупець: Дякую. Скільки це коштує?** | Customer: Thank you. How much does this cost? |
 
-At A1, learn the pharmacy expressions as fixed forms:
+Learn these pharmacy expressions as fixed phrases:
 **таблетки від головного болю**, **щось від кашлю**, **щось від нежитю**.
-Do not analyze the case after **від** here.
+You do not need the case rule after **від** yet.
 
 <!-- INJECT_ACTIVITY: act-2 -->
 
@@ -237,7 +236,7 @@ Examples:
 
 **Вибачте. Де тут лікарня? Мені потрібен лікар.**
 
-If the other person speaks too fast, use repair phrases from earlier modules:
+If the other person speaks too fast, use these phrases from earlier lessons:
 
 - **Повторіть, будь ласка.**
 - **Повільніше, будь ласка.**
@@ -286,14 +285,15 @@ Support after the Ukrainian lines:
 | --- | --- |
 | **Добрий день. У мене болить горло. У мене кашель. Мені потрібен лікар.** | Good afternoon. My throat hurts. I have a cough. I need a doctor. |
 
-These scripts repeat the same safe pattern: greet, name the symptom, ask for a
-doctor, and use a repair phrase. You can say them slowly and still be clear.
+These scripts use the same simple phrases: greet, name the problem, ask for a
+doctor or a hospital, and ask the other person to repeat or slow down. You can say
+them slowly and still be clear.
 
-### Repair traps
+### Common mistakes
 
-Keep the Ukrainian phrase shape.
+Use the whole Ukrainian phrase, not a word-for-word translation.
 
-| Learner sentence | Better A1 sentence |
+| Common mistake | Better sentence |
 | --- | --- |
 | <bad>**Моя голова болить.**</bad> | **У мене болить голова.** |
 | <bad>**Я маю біль голова.**</bad> | **У мене болить голова.** |
@@ -301,8 +301,8 @@ Keep the Ukrainian phrase shape.
 | <bad>**Я потрібно лікар.**</bad> | **Мені потрібен лікар.** |
 | <bad>**У мене є нежить.**</bad> | **У мене нежить.** |
 
-These repairs are about natural Ukrainian phrases. You do not need to name the
-grammar. Memorize the safe phrases and use them.
+The right column shows natural Ukrainian phrases. You do not need to name the
+grammar. Memorize the phrases and use them.
 
 ## Підсумок
 
@@ -315,7 +315,7 @@ Your A1 health toolkit:
 | state | **Мені погано. Я хворий / хвора.** |
 | ask for help | **Мені потрібен лікар.** |
 | location | **Де тут аптека? Де тут лікарня?** |
-| repair | **Повторіть, будь ласка. Я не розумію.** |
+| ask someone to repeat | **Повторіть, будь ласка. Я не розумію.** |
 
 One complete A1 message can be this short:
 
@@ -328,9 +328,6 @@ Support after the Ukrainian lines:
 | Українська | English support |
 | --- | --- |
 | **Добрий день. У мене болить горло. У мене температура. Мені потрібен лікар. Повторіть, будь ласка.** | Good afternoon. My throat hurts. I have a fever. I need a doctor. Please repeat. |
-
-That is enough for this module: say the symptom, ask for help, and use repair
-phrases when you need them.
 
 You can now say what hurts, name a simple symptom, and ask for a doctor or
 pharmacy help in short A1 Ukrainian.

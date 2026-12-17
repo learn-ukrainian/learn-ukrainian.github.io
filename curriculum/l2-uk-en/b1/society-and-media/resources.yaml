@@ -1,23 +1,25 @@
 - title: Ворон Grade 9, p.100-102
   role: textbook
-  notes: "Локальне джерело для ознак публіцистичного стилю: інформативність, логічність, фактографічність, точність, образність, оцінність, суспільно-політична лексика, риторичні запитання, звертання та вставні слова."
+  notes: "Ознаки публіцистичного стилю: інформативність, логічність, фактографічність, точність, образність, оцінність, суспільно-політична лексика, риторичні запитання, звертання та вставні слова."
   source_ref: docs/references/textbooks-txt/9-klas-ukrajinska-mova-voron-2017.txt
   url: "https://pidruchnyk.com.ua/1027-ukrmova-voron-9klas.html"
 - title: Вашуленко Grade 3, p.28
   role: textbook
-  notes: Локальне джерело для базового визначення медіа як способів і засобів передавання інформації, різновидів медіа, масмедіа, достовірності інформації та розрізнення факту й судження.
+  notes: Базове визначення медіа як способів і засобів передавання інформації, різновиди медіа, масмедіа, достовірність інформації та розрізнення факту й судження.
   source_ref: docs/references/textbooks-txt/3-klas-ukrainska-mova-vashulenko-2020-1.txt
   url: "https://pidruchnyk.com.ua/1524-ukrmova-ta-chytannya-vashulenko-3klas-nush.html"
 - title: Литвінова Grade 6, p.29-32
   role: textbook
-  notes: Локальне джерело для видів і джерел інформації, фейків, недостовірної інформації, небезпеки фейкових повідомлень і структури короткого аргументованого висловлення.
+  notes: Види і джерела інформації, фейки, недостовірна інформація, небезпека фейкових повідомлень і структура короткого аргументованого висловлення.
   source_ref: docs/references/textbooks-txt/6-klas-ukrmova-litvinova-2023.txt
   url: "https://pidruchnyk.com.ua/2596-ukrmova-6-klas-litvinova.html"
 - title: Ворон Grade 11, p.42-43
   role: textbook
-  notes: Локальне джерело для риторичних фігур, емоційно-смислового увиразнення та прикладу з дієсловом "маніпулювати" в публічному мовленні.
+  notes: Риторичні фігури, емоційно-смислове увиразнення та приклад із дієсловом "маніпулювати" в публічному мовленні.
   source_ref: docs/references/textbooks-txt/11-klas-ukrajinska-mova-voron-2019.txt
   url: "https://pidruchnyk.com.ua/1316-ukrmova-voron-11-klas.html"
-- title: Source-index pass for plan-cited Avramenko/Zabolotnyi media sections
-  role: textbook-index
-  notes: MCP source index підтвердив планові тези про публіцистичний стиль, ЗМІ/масмедіа, медіатекст, надійні джерела, фейкову інформацію, критичне сприйняття та медіаграмотність; локальні VERIFY-коментарі в модулі прив'язані до наявних у checkout текстових джерел.
+- title: Авраменко Grade 7, p.14-15, 28, 184
+  role: textbook
+  notes: Визначення публіцистичного стилю, засобів масової інформації та медіатексту; поради, як обирати надійні джерела, розпізнавати фейкову інформацію та не піддаватися маніпуляції.
+  source_ref: docs/references/textbooks-txt/7-klas-ukrmova-avramenko-2024.txt
+  url: "https://pidruchnyk.com.ua/2876-ukrainska-mova-avramenko-7-klas-2024.html"

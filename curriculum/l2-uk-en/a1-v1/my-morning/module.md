@@ -8,8 +8,8 @@ piece **-ся** does not replace the verb ending.
 
 ## Діалоги
 
-Read the first dialogue as a morning check-in between roommates. The lines are
-short on purpose: you are hearing the sequence of a normal morning.
+In the first dialogue, two roommates talk about their morning. Notice the order
+of a normal morning.
 
 ```text
 Ліна: Коли ти прокидаєшся?
@@ -73,8 +73,7 @@ add **-ся**. Start from the Group One pattern you already know.
 
 You may see a shorter **-сь** after a vowel, especially in quick speech or
 informal writing: **прокидаюся / прокидаюсь**. For your own writing, use the
-full form **-ся** first. Recognize **-сь**, but keep your active pattern
-simple.
+full form **-ся** first. For now, you only need to recognize **-сь**.
 
 The pronunciation is not letter by letter. In **ти прокидаєшся**, the written
 ending **-шся** is pronounced like **[с':а]**: **[прокидайес':а]**. In
@@ -113,7 +112,7 @@ Here is a safe model:
 
 <!-- INJECT_ACTIVITY: act-3 -->
 
-Add concrete morning words only when they help the story. **Рушник** is a
+These words can add detail to your story. **Рушник** is a
 towel. **Мило** is soap. **Зубна паста** is toothpaste. **Сніданок** is
 breakfast as a noun, while **снідати** is the action "to have breakfast."
 **Будильник** is an alarm clock. **Готовий** means ready.
@@ -137,7 +136,7 @@ A1 answer can be direct: **Спочатку я прокидаюся о вось�
 
 ## Підсумок
 
-The active pattern is regular verb form plus **-ся**: **я прокидаюся**,
+The pattern is regular verb form plus **-ся**: **я прокидаюся**,
 **ти прокидаєшся**, **він прокидається**. The person ending still matters. Do
 not write **я прокидаєшся** or **він прокидаюся**.
 
@@ -148,7 +147,7 @@ For your own A1 story, keep the order simple:
 3. **Після цього снідаю.**
 4. **Нарешті йду на роботу / до школи / в університет.**
 
-Use this short repair table when you check your writing:
+Use this short table when you check your writing:
 
 | Avoid | Use | Why |
 | --- | --- | --- |
@@ -159,6 +158,5 @@ Use this short repair table when you check your writing:
 | **[прокидайешся]** | **[прокидайес':а]** | written **-шся** is not pronounced letter by letter |
 | **[одягайет'с'а]** | **[одягайец':а]** | written **-ться** is pronounced **[ц':а]** |
 
-Do not explain these endings through any other language. Ukrainian has its own
-clear pattern: choose the Ukrainian verb form, add **-ся / -сь**, and pronounce
-the final cluster smoothly.
+The pattern is clear: choose the verb form, add **-ся / -сь**, and pronounce the
+final cluster smoothly.

@@ -19,9 +19,7 @@ By the end, you can:
 - recognize the school term **наказовий спосіб**;
 - use common **ти** commands with one familiar person;
 - use common **ви** commands with a teacher, server, stranger, or group;
-- soften a command with **будь ласка**;
-- keep the lesson practical: commands and polite requests, not a full verb
-  paradigm.
+- soften a command with **будь ласка**.
 
 :::tip[Polite habit]
 For A1, build the whole line: **Олено, прочитай, будь ласка.** Address +
@@ -113,16 +111,16 @@ Support after the Ukrainian lines:
 | **Тренер: Маріє, поклади рушники на лавку.** | Coach: Mariia, put the towels on the bench. |
 | **Тренер: Друзі, відкрийте двері.** | Coach: Friends, open the door. |
 
-The volleyball scene from the plan is useful because every command has a
-visible action: **принеси**, **розстав**, **натягни**, **поклади**,
-**відкрийте**. Keep them as practical sports instructions.
+In this volleyball scene, every command has a visible action: **принеси**,
+**розстав**, **натягни**, **поклади**, **відкрийте**. Learn them as practical
+sports instructions.
 
 <!-- INJECT_ACTIVITY: act-2 -->
 
 ## Наказовий спосіб
 
 The school term is **наказовий спосіб**. It covers commands, requests,
-instructions, and invitations. At A1, use only two active forms:
+instructions, and invitations. For now, practice two forms:
 
 | Use | One person | Polite or plural |
 | --- | --- | --- |
@@ -150,7 +148,7 @@ and **будь ласка** do the politeness work.
 
 :::tip[Two choices]
 Before you speak, choose only two things: **ти** or **ви**, then whether to add
-**будь ласка**. That is enough for active A1 requests.
+**будь ласка**. That is enough for A1 requests.
 :::
 
 <!-- INJECT_ACTIVITY: act-3 -->
@@ -194,29 +192,29 @@ For polite speech or a group, the form often adds **-те** or **-іть**:
 | **сядь** | **сядьте** |
 | **відкрий** | **відкрийте** |
 
-Do not overbuild the rule. Many forms are short and frequent. Memorize the
-ones you need for real requests: **дайте**, **скажіть**, **відкрийте**,
+You do not need a rule for every verb. Many forms are short and frequent.
+Memorize the ones you need for real requests: **дайте**, **скажіть**, **відкрийте**,
 **пишіть**, **читайте**.
 
-### Recognition-only repairs
+### Choosing the right form
 
-:::caution[A1 boundary]
-This module does not teach every Ukrainian imperative. Keep active production
-to **ти** and **ви** request lines: **читай / читайте**, **пиши / пишіть**,
+:::caution[What to practice now]
+You do not need every Ukrainian command form yet. Practice these **ти** and **ви**
+requests: **читай / читайте**, **пиши / пишіть**,
 **дай / дайте**, **скажи / скажіть**, **іди / ідіть**.
 :::
 
-Use the repair ideas only to protect the active A1 pattern:
+Use this table when you are not sure about a request:
 
-| If the learner tries... | A1 repair |
+| In this situation | Use |
 | --- | --- |
-| an infinitive after **будь ласка** | choose **читай** or **читайте** |
-| polite address with a **ти** command | choose **дайте**, **скажіть**, or another **ви** form |
-| a copied shortcut with **давай** | use the Ukrainian request form you already know |
-| an infinitive after **хай** | recognize the finite repair **Хай він працює** |
-| a copied soft sign in a command | keep the Ukrainian spelling: **постав**, **відкрий** |
-| a mechanical command from **доповісти** | recognize the fixed repair **доповідай** |
-| a mixed inclusive ending | recognize fixed phrases like **Читаймо разом!** later; do not improvise the form |
+| after **будь ласка** | a command form, not an infinitive: **читай** or **читайте** |
+| with someone you address as **ви** | **дайте**, **скажіть**, or another **ви** form |
+| when you want to say **давай** with an infinitive | a command form you already know: **зроби** or **зробіть** |
+| after **хай** | a form that matches the person: **Хай він працює** |
+| when you write **постав** or **відкрий** | no soft sign at the end |
+| when you ask someone to report | the ready form **доповідай** |
+| when you invite someone to read with you | the ready phrase **Читаймо разом!** |
 
 <!-- INJECT_ACTIVITY: act-4 -->
 
@@ -224,7 +222,7 @@ Use the repair ideas only to protect the active A1 pattern:
 
 <span id="підсумок"></span>
 
-Use this as your active A1 request map:
+Use this map for your requests:
 
 | Situation | Say this |
 | --- | --- |
@@ -236,36 +234,33 @@ Use this as your active A1 request map:
 | class instruction | **Відкрийте підручники. Пишіть речення.** |
 | cafe request | **Дайте рахунок, будь ласка.** |
 
-Common repairs:
+Common mistakes:
 
-| Problem | A1 repair |
+| Common mistake | Use |
 | --- | --- |
-| infinitive as request | choose **читай / читайте** |
-| copied shortcut with **давай** | recognize **Робімо це зараз!** as a fixed repair; active A1 still uses **зроби / зробіть** requests |
-| infinitive after **хай** | recognize **Хай він працює** as the repair |
-| soft sign copied into a command | write **постав**, not a copied spelling |
-| mechanical form from **доповісти** | recognize **доповідай** as the repair |
-| mixed inclusive ending | use fixed **Читаймо разом!** only as a recognition repair |
+| an infinitive as a request | **читай / читайте** |
+| **давай** with an infinitive | **зроби / зробіть** to ask someone else; recognize **Робімо це зараз!** for "let's" |
+| an infinitive after **хай** | **Хай він працює.** |
+| an extra soft sign at the end of a command | **постав**, **відкрий** |
+| the wrong form for "report" | **доповідай** |
+| the wrong ending for "let's read" | **Читаймо разом!** |
 
-The active lesson remains simple: **читай / читайте**, **пиши / пишіть**,
-**дай / дайте**, **скажи / скажіть**, plus **будь ласка**. Use the wider
-repairs only to avoid common interference.
+The main forms to practice are **читай / читайте**, **пиши / пишіть**,
+**дай / дайте**, **скажи / скажіть**, plus **будь ласка**. For the other forms in
+the table, you only need to recognize them.
 
-Keep the decolonized grammar habit: Ukrainian does not need **«давай»** as a
-form-building shortcut for commands. Use the Ukrainian command form itself:
-**слухай / слухайте** here. For spelling, do not explain Ukrainian by saying
-"like another language but without a soft sign." Treat forms such as **постав**
-and **відкрий** as Ukrainian patterns in their own right. The learner builds
-Ukrainian from Ukrainian.
+To ask someone to do something, use the command form itself: **слухай /
+слухайте**. You do not need **«давай»**. Learn the spelling of forms such as
+**постав** and **відкрий** as you see them here.
 
-Next module links short ideas. You will be able to say:
+The next lesson links short ideas. You will be able to say:
 **Олено, читай і пиши, будь ласка.** For now, keep one clear action at a time.
 
 <span id="repair-please-do-this-interference"></span>
 
-### Ремонти
+### Виправляємо помилки
 
-| Problem | Use |
+| Common mistake | Use |
 | --- | --- |
 | <bad>Будь ласка, читати текст.</bad> | **Будь ласка, читай текст. / Будь ласка, читайте текст.** |
 | <bad>Давай робити це зараз.</bad> | **Робімо це зараз!** |

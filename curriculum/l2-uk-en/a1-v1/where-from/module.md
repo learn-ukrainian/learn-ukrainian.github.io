@@ -55,7 +55,7 @@ in Kyiv. Listen for that short question and answer.
 | Анна: Ти говориш українською? | Anna: Do you speak Ukrainian? |
 | Марко: Так. Я українець і говорю українською. | Marko: Yes. I am Ukrainian and I speak Ukrainian. |
 
-**Канонічні фрази ідентифікації.** Keep the first answer short. Ukrainian does
+**Коротка відповідь — short answer.** Keep the first answer short. Ukrainian does
 not need **є** in the present-tense identity line: **Я з України**, not **Я є з
 України**. The phrase works as one useful block: **Звідки ти? — Я з...** Add
 the city only after the country: **Я з України, з Києва. Я з Канади, із
@@ -132,13 +132,12 @@ phrases, say them aloud, and reuse them in short answers:
 pronounce. **З України**, **з Канади**, and **з Одеси** are light. **Із
 Торонто** is comfortable after a consonant-heavy phrase. **Зі США**, **зі
 Львова**, and **зі школи** avoid a hard cluster. This connects directly to the
-Ukrainian **милозвучність** you practiced in M28.
+Ukrainian **милозвучність** you practiced in lesson 28.
 
 **Київ -> Києва, Львів -> Львова.** Some Ukrainian city names change inside the
 word after **з/із/зі**. You do not need the full historical explanation now.
 Treat these as normal Ukrainian forms and practice the sound: **з Києва**, **зі
-Львова**. Do not explain Ukrainian city names through Russian forms; the course
-uses Ukrainian names and Ukrainian patterns.
+Львова**.
 
 <!-- INJECT_ACTIVITY: act-3 -->
 
@@ -162,9 +161,9 @@ own speech today, one country and one city are enough.
 
 **Людина з міста.** Produce only a few pairs today: **українець / українка** —
 Ukrainian man/woman, **киянин / киянка** — Kyiv man/woman,
-**львів'янин / львів'янка** — Lviv man/woman. The listening set also shows
+**львів'янин / львів'янка** — Lviv man/woman. You may also meet
 **харків'янин / харків'янка** — Kharkiv man/woman and **одесит / одеситка** —
-Odesa man/woman for recognition. Match the form to the person: **Він
+Odesa man/woman. For now, just recognize them. Match the form to the person: **Він
 киянин. Вона киянка. Вона львів'янка**, not **вона львів'янин**.
 
 You can now separate current home and origin:
@@ -185,19 +184,17 @@ four adjectives: **північний** — northern, **південний** —
 **західний** — western, **східний** — eastern. Say **західна Україна** —
 western Ukraine, **східна Україна** — eastern Ukraine, and **південне місто**
 — a southern city. This is enough to say **Львів — це місто на заході
-України** and **Харків — це місто на сході України** without adding a
-geography lecture.
+України** and **Харків — це місто на сході України**.
 
-Keep the toponyms Ukrainian. In English, use **Kyiv**, **Lviv**, **Kharkiv**,
-and **Odesa**. The Russian-imperial spellings **Kiev**, **Lvov**, **Kharkov**,
-and **Odessa** are not course forms. In Ukrainian, use **Київ**, **Львів**,
+In English, write **Kyiv**, **Lviv**, **Kharkiv**, and **Odesa**. These spellings
+follow the Ukrainian names. Avoid the Russian-imperial spellings **Kiev**,
+**Lvov**, **Kharkov**, and **Odessa**. In Ukrainian, use **Київ**, **Львів**,
 **Харків**, **Одеса**, **Дніпро**, and write them with a capital letter.
 
 :::note
-Kyiv and Lviv are Ukrainian European city names, not Russian-style spellings to
-"convert." Use modern Ukrainian address names too: **вулиця Хрещатик**,
-**Соборна площа**, **місто Дніпро**. When you write your own city in
-Ukrainian, choose the Ukrainian spelling, not a Russian transliteration habit.
+Use Ukrainian names in addresses too: **вулиця Хрещатик**, **Соборна площа**,
+**місто Дніпро**. When you write the name of your own city in Ukrainian, check
+its usual Ukrainian spelling.
 :::
 
 <span id="підсумок"></span>
@@ -212,9 +209,9 @@ Use the three-question grid as your checkpoint:
 | destination | **Куди ти йдеш/їдеш?** | **В Україну. У Київ. На роботу.** |
 | origin/source | **Звідки ти? Звідки йдеш?** | **З України. З Києва. З роботи.** |
 
-Common repairs:
+Common mistakes:
 
-| Learner line | Better line | Why |
+| Common mistake | Better line | Why |
 | --- | --- | --- |
 | Я з Київ. | **Я з Києва.** | **З** needs the from-place form. |
 | Я є з України. | **Я з України.** | Drop **є** in this present identity line. |
@@ -229,7 +226,7 @@ Self-check:
 2. Give your country and city: **Я з Канади, із Торонто.**
 3. Contrast home and origin: **Я живу в Києві, але я зі Львова.**
 4. Say a demonym pair: **українець / українка**, **киянин / киянка**.
-5. Repair one trap: **Я з Києва**, not **я з Київ**.
+5. Avoid one common mistake: **Я з Києва**, not **я з Київ**.
 
 Final introduction:
 
