@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { gunzipSync } from "node:zlib";
+import { isDeepStrictEqual } from "node:util";
 
 const RECOVERY_COMMAND = "node site/scripts/hydrate-practice-deck.mjs";
 const STALE_POINTER_HINT =
@@ -25,6 +26,7 @@ const REQUIRED_POINTER_KEYS = [
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(scriptDir, "../..");
 const pointerPath = resolve(repoRoot, "site/src/data/lexicon-practice-deck.pointer.json");
+const withdrawalsPath = resolve(repoRoot, "site/src/data/lexicon-practice-withdrawals.json");
 const practiceDir = resolve(repoRoot, "site/public/lexicon");
 const DOWNLOAD_ATTEMPTS = 3;
 const ALLOWED_RELEASE_PATH_PREFIX = "/learn-ukrainian/learn-ukrainian.github.io/releases/download/";
@@ -177,13 +179,81 @@ async function downloadGzip(pointer) {
 }
 
 async function alreadyHydrated(pointer) {
+  const files = [];
   for (const [name, metadata] of pointerFiles(pointer)) {
     const path = resolve(practiceDir, name);
     if (!existsSync(path)) return false;
     const data = await readFile(path);
     if (data.length !== metadata.bytes || sha256(data) !== metadata.sha256) return false;
+    files.push([name, data]);
   }
-  return true;
+  return files;
+}
+
+// Both callers supply the original, byte-verified files. Derive the lightweight
+// index changes independently of the projection shipped to the browser.
+export function assertPracticeWithdrawals(pointer, files, manifest) {
+  if (pointer.deck_version !== manifest.deckVersion || pointer.gz_sha256 !== manifest.gzSha256 ||
+      pointer.package_sha256 !== manifest.packageSha256 || files.length !== 55) {
+    throw new Error("practice withdrawals do not match the pinned release");
+  }
+  const shards = new Map();
+  for (const [name, bytes] of files) {
+    const [, kind, level] = SHARD_RE.exec(name);
+    const shard = JSON.parse(bytes.toString("utf8"));
+    if (shard.level !== level || shard.schema !== `atlas-practice-${kind}` ||
+        shard.deckVersion !== manifest.deckVersion) {
+      throw new Error(`practice withdrawal shard mismatch: ${name}`);
+    }
+    shards.set(name, shard);
+  }
+
+  const totals = { cloze: 0, classify: 0, heritage: 0, paronym: 0, antonym: 0 };
+  const levels = {};
+  let matched = 0;
+  for (const level of ["A1", "A2", "B1", "B2", "C1"]) {
+    const index = shards.get(`practice-index.${level}.json`).items;
+    const exerciseCounts = {};
+    const removeModes = {};
+    for (const kind of Object.keys(totals)) {
+      const exercises = shards.get(`practice-${kind}.${level}.json`)[kind];
+      const matches = new Map();
+      for (const row of manifest.rows) {
+        if (row.level !== level || row.kind !== kind) continue;
+        if (!row.id || !row.reason || matches.has(row.id)) {
+          throw new Error(`invalid or duplicate practice withdrawal: ${level}/${kind}/${row.id}`);
+        }
+        matches.set(row.id, 0);
+      }
+      const affected = new Set();
+      const retained = new Set();
+      for (const exercise of exercises) {
+        const id = exercise[kind + "Id"];
+        if (matches.has(id)) {
+          matches.set(id, matches.get(id) + 1);
+          affected.add(exercise.lemmaId);
+        } else {
+          retained.add(exercise.lemmaId);
+        }
+      }
+      for (const [id, count] of matches) {
+        if (count !== 1) throw new Error(`expected one practice exercise for ${level}/${kind}/${id}, found ${count}`);
+      }
+      matched += matches.size;
+      totals[kind] += matches.size;
+      exerciseCounts[kind] = exercises.length - matches.size;
+      removeModes[kind] = index
+        .filter(item => item.modes.includes(kind) && affected.has(item.lemmaId) && !retained.has(item.lemmaId))
+        .map(item => item.lemmaId);
+    }
+    levels[level] = { exerciseCounts, removeModes };
+  }
+  if (matched !== manifest.rows.length || !isDeepStrictEqual(totals, manifest.withdrawalCounts)) {
+    throw new Error("unexpected practice withdrawal inventory");
+  }
+  if (!isDeepStrictEqual(levels, manifest.levels)) {
+    throw new Error("practice withdrawal index projection mismatch");
+  }
 }
 
 async function assertNotClobberingRicherLocal(pointer, localDir = practiceDir) {
@@ -288,7 +358,10 @@ async function writeFiles(files) {
 async function hydrate() {
   const pointer = await readJson(pointerPath);
   assertPointerShape(pointer);
-  if (await alreadyHydrated(pointer)) {
+  const manifest = await readJson(withdrawalsPath);
+  const localFiles = await alreadyHydrated(pointer);
+  if (localFiles) {
+    assertPracticeWithdrawals(pointer, localFiles, manifest);
     console.log("✓ practice deck already hydrated");
     return;
   }
@@ -299,6 +372,7 @@ async function hydrate() {
   }
   const packageBytes = gunzipSync(gzBytes);
   const files = parsePackage(packageBytes, pointer);
+  assertPracticeWithdrawals(pointer, files, manifest);
   await assertNotClobberingRicherLocal(pointer);
   await writeFiles(files);
   console.log(`✓ hydrated practice deck ${pointer.deck_version} from ${mb(gzBytes.length)} release asset`);

@@ -1,5 +1,6 @@
 import practicePointer from '../../data/lexicon-practice-deck.pointer.json';
 import teacherPointer from '../../data/lexicon-teacher-deck.pointer.json';
+import { projectPracticeIndex } from './practice-withdrawals';
 
 export const REPORT_DESTINATION = 'https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/new';
 export const REPORT_FIELDS = ['deck', 'version', 'digest', 'item', 'type', 'interface-locale', 'public-prompt-reference-id'] as const;
@@ -50,7 +51,9 @@ function register(value: unknown, identity: Pick<Origin, 'deck' | 'version' | 'd
 /** Parses the response consumed by the UI; identity failure never prevents practice. */
 export async function parsePublicPracticeJson<T>(text: string, url: string): Promise<T> {
   const digest = await digestOf(text);
-  const parsed = JSON.parse(text);
+  // Only the index projection preserves array positions. Bind drills before filtering them.
+  let parsed = JSON.parse(text);
+  if (parsed?.schema === 'atlas-practice-index') parsed = projectPracticeIndex(parsed);
   const pointer = [practicePointer, teacherPointer].find((p) => p.files.some((f) => `/lexicon/${f.path}` === url && (!('published' in f) || f.published)));
   const file = pointer?.files.find((f) => `/lexicon/${f.path}` === url);
   if (digest && pointer && file?.sha256 === digest && file.bytes === new TextEncoder().encode(text).length) {
