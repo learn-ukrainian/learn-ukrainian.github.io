@@ -405,12 +405,14 @@ scan in place; see
 
 Per shard: checkout (shallow; full history on the history shard), the Python
 in `.python-version`, then `lu_machinery/ci/test_env.sh start` runs `npm ci` and
-`lu_machinery/ci/start_postgres.sh` (bubblewrap, PostgreSQL 16 cluster, DSN
-verification) in the background while `python-ci-env` installs the locked
-environment from main's exact-key uv cache; `test_env.sh wait` fails the job if
-either background task failed. A container image was not adopted: the checkout
-cannot be inside an image, and pulling a prebuilt environment of this size
-costs about what the cache restore does (see the measurements in the ci-v3 PR).
+`lu_machinery/ci/start_postgres.sh` in the background. The database script sets
+up bubblewrap, starts the Ubuntu 26.04 runner image's PostgreSQL 18 service, and
+verifies that the DSN reaches `18/main`. While setup runs, `python-ci-env`
+installs the locked environment from main's exact-key uv cache.
+`test_env.sh wait` fails the job if either background task failed. A container
+image was not adopted: the checkout cannot be inside an image, and pulling a
+prebuilt environment of this size costs about what the cache restore does
+(see the measurements in the ci-v3 PR).
 
 All Python workflow jobs read the repository's `.python-version` with
 `setup-python`'s `python-version-file`. The shared composite reads the same

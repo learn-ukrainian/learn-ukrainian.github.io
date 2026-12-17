@@ -246,7 +246,7 @@ describe("WordAtlasArticle heteronym support (#8022)", () => {
           stress: { form: "го́род" },
         },
         sections: {
-          synonyms: { items: ["місто"] },
+          synonyms: { items: ["BASE_SYNONYM_PROBE"] },
         },
       } as any,
       aliases: [],
@@ -274,18 +274,36 @@ describe("WordAtlasArticle heteronym support (#8022)", () => {
     expect(tabs[0].textContent).toContain("горо́д");
     expect(tabs[1].textContent).toContain("го́род");
 
-    // Must render the primary panel with modern standard (A2 vegetable garden)
+    // Each panel shows only its own sourced meaning and where it comes from.
     const panel0 = doc.querySelector("#heteronym-panel-0");
-    expect(panel0?.textContent).toContain("горо́д");
-    expect(panel0?.textContent).toContain("vegetable garden");
-    expect(panel0?.textContent).toContain("A2");
-    expect(panel0?.textContent).toContain("грядка");
+    expect(panel0?.textContent).toContain("для вирощування овочів");
+    expect(panel0?.textContent).toContain("«Словники України»");
 
-    // Must render the second panel with archaic city
     const panel1 = doc.querySelector("#heteronym-panel-1");
     expect(panel1?.textContent).toContain("го́род");
-    expect(panel1?.textContent).toContain("archaic");
-    expect(panel1?.textContent).toContain("місто");
+    expect(panel1?.textContent).not.toContain("для вирощування овочів");
+
+    // The base synonym belongs to one stress only, so neither panel may borrow it.
+    expect(panel0?.textContent).not.toContain("BASE_SYNONYM_PROBE");
+    expect(panel1?.textContent).not.toContain("BASE_SYNONYM_PROBE");
+  });
+
+  test("a word pair without a confirmed source shows no switcher, only the base article (#8964)", () => {
+    const record: EntryRecord = {
+      slug: "викидати",
+      kind: "article",
+      entry: { lemma: "викидати", url_slug: "викидати", gloss: "to throw out", pos: "verb" } as any,
+      aliases: [],
+      relations: [],
+      provenance: [],
+      renderContext: { practiceLevels: [], componentLinks: [] },
+    };
+    const html = renderWordAtlasArticle({ record, generatedAt: "2026-12-17T00:00:00Z", manifestVersion: "1.0" });
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    expect(doc.querySelector(".atlas-heteronym-nav")).toBeNull();
+    expect(doc.querySelector(".atlas-heteronym-panel")).toBeNull();
+    expect(doc.querySelector(".word-title")?.textContent).toContain("викидати");
+    expect(doc.body.textContent).toContain("to throw out");
   });
 
   test("automatically applies curated heteronyms for batch expansion lemma (live fallback for обід, #8039)", () => {
@@ -320,17 +338,16 @@ describe("WordAtlasArticle heteronym support (#8022)", () => {
     const tabs = nav!.querySelectorAll(".atlas-heteronym-tab");
     expect(tabs.length).toBe(2);
     expect(tabs[0].textContent).toContain("о́бід");
-    expect(tabs[0].textContent).toContain("у колеса");
     expect(tabs[1].textContent).toContain("обі́д");
-    expect(tabs[1].textContent).toContain("споживання їжі (A1)");
 
     const panel0 = doc.querySelector("#heteronym-panel-0");
     expect(panel0?.textContent).toContain("о́бід");
-    expect(panel0?.textContent).toContain("rim");
+    expect(panel0?.textContent).toContain("колеса тощо");
 
     const panel1 = doc.querySelector("#heteronym-panel-1");
     expect(panel1?.textContent).toContain("обі́д");
-    expect(panel1?.textContent).toContain("lunch");
+    expect(panel1?.textContent).toContain("споживання страви");
+    expect(panel1?.textContent).not.toContain("колеса тощо");
   });
 
   test("renders sense-specific definitions and prevents definition leakage across heteronym senses (опій, #8039)", () => {
@@ -379,23 +396,23 @@ describe("WordAtlasArticle heteronym support (#8022)", () => {
     expect(panel0).not.toBeNull();
     expect(panel1).not.toBeNull();
 
-    const panel0Def = panel0?.querySelector(".def-card.sum20 .def-text")?.textContent;
-    const panel1Def = panel1?.querySelector(".def-card.sum20 .def-text")?.textContent;
+    const panel0Def = panel0?.querySelector(".def-card .def-text")?.textContent;
+    const panel1Def = panel1?.querySelector(".def-card .def-text")?.textContent;
 
     // Tab 0 must render sense 1 definition (opium) and NOT horse hoof disease
     expect(panel0?.textContent).toContain("о́пій");
-    expect(panel0Def).toContain("опійного маку");
-    expect(panel0Def).not.toContain("запалення копит");
+    expect(panel0Def).toContain("наркотик");
+    expect(panel0Def).not.toContain("хвороба коней");
 
     // Tab 1 must render sense 2 definition (horse hoof inflammation) and NOT sense 1 or base probe markers
     expect(panel1?.textContent).toContain("опі́й");
-    expect(panel1Def).toContain("запалення копит");
-    expect(panel1Def).not.toContain("опійного маку");
+    expect(panel1Def).toContain("хвороба коней");
+    expect(panel1Def).not.toContain("наркотик");
     expect(panel1?.textContent).not.toContain("BASE_PROBE_MARKER_OPIUM");
     expect(panel1?.textContent).not.toContain("BASE_PROBE_CARD_MARKER");
   });
 
-  test("isolates sense definitions and preserves null Soviet colonization context (ланець, #8039)", () => {
+  test("isolates sense definitions and adds no Soviet context box (ланець, #8039, #8964)", () => {
     const lanetsRecord: EntryRecord = {
       slug: "ланець",
       kind: "article",
@@ -434,15 +451,15 @@ describe("WordAtlasArticle heteronym support (#8022)", () => {
     expect(panel0).not.toBeNull();
     expect(panel1).not.toBeNull();
 
-    // Tab 0: ragged person, СУМ-11 colonization context present
+    // Tab 0: ragged person
     expect(panel0?.textContent).toContain("ла́нець");
-    expect(panel0?.textContent).toContain("Одягнена в лахміття людина");
-    expect(panel0?.textContent).not.toContain("Ланцюг.");
+    expect(panel0?.textContent).toContain("старець");
+    expect(panel0?.textContent).not.toContain("ланцюг");
 
-    // Tab 1: chain, no ragged person meaning, NO Soviet colonization card (explicitly null)
+    // Tab 1: chain, no ragged person meaning, no Soviet context box
     expect(panel1?.textContent).toContain("лане́ць");
-    expect(panel1?.textContent).toContain("Ланцюг.");
-    expect(panel1?.textContent).not.toContain("Одягнена в лахміття людина");
+    expect(panel1?.textContent).toContain("ланцюг");
+    expect(panel1?.textContent).not.toContain("старець");
     expect(panel1?.textContent).not.toContain("BASE_RAGGED_PERSON_MEANING");
     expect(panel1?.textContent).not.toContain("Радянський окупаційний контекст");
   });
