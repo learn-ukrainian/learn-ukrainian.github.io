@@ -1315,6 +1315,10 @@ def test_tatoeba_refuses_missing_native_declaration_unknown_or_russian_hop_and_c
     assert row["trail"] == [{"id": 11105487, "lang": "ukr"}, {"id": 11105353, "lang": "eng", "original": True}]
     path.write_text(raw)
     assert sources.load_tatoeba(path)[11105487] == {"table": "tatoeba", **row}
+    # A Unicode line separator after a record is invalid JSON, not a JSONL terminator.
+    path.write_text(raw.rstrip("\n") + "\u2028")
+    with pytest.raises(sources.Refusal, match="tatoeba_file_malformed"):
+        sources.load_tatoeba(path)
     start, end = row["trail"]
     for change in (
         {"origin": "unknown"},

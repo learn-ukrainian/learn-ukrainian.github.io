@@ -80,9 +80,10 @@ def load_tatoeba(path: Path) -> dict[int, dict[str, Any]]:
         return fields
 
     try:
-        lines = path.read_text(encoding="utf-8").splitlines()
-        require(len(lines) == 1, "tatoeba_unexpected_row_count")
-        row = json.loads(lines[0], object_pairs_hook=unique_fields)
+        with path.open(encoding="utf-8", newline="\n") as stream:
+            line = stream.readline()
+            require(line and not stream.readline(), "tatoeba_unexpected_row_count")
+        row = json.loads(line, object_pairs_hook=unique_fields)
         require(isinstance(row, dict) and checked_tatoeba(row), "tatoeba_source_mismatch")
     except Refusal:
         raise
