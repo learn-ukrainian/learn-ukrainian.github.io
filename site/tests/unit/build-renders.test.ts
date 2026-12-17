@@ -100,6 +100,7 @@ const AUTHOR_PROSE_RES = [
   /\bdecoloni[sz]ed (language|grammar) habit\b/i,
   /\bdo not (explain|describe|teach)\b[^.]*\b(Russian|(an)?other language)\b/i,
   /\b(?:production target|recognition repair|learner-safe|A1-safe)\b/i,
+  /\bA1[-‑ ]фраз/i,
   /\bdecide whether (?:each|the) (?:statement|sentence) (?:fits|matches) (?:this|the) (?:A1 )?(?:lesson|module)\b/i,
   /\b(?:the active (?:A1 )?target|the planned smooth pattern)\b/i,
 ];
@@ -339,10 +340,13 @@ describe('Astro build renders all pages', () => {
     expect(authorProseIn(html)).toEqual([]);
   });
 
+  // Defect class: staff wording hidden in the serialized strings a learner sees during an exercise.
   it.each([
     ['Decide whether the sentence fits the lesson.', true],
     ['This spelling is a production target.', true],
     ['Use the planned smooth pattern here.', true],
+    ['Ти відповідаєш ні короткою A1-фразою.', true],
+    ['Відповідай короткою фразою.', false],
     ['Choose the correct Ukrainian form of the verb.', false],
     ['Mark the sentence false if the verb does not agree with the subject.', false],
     ['Use the genitive after до, as in до бібліотеки.', false],

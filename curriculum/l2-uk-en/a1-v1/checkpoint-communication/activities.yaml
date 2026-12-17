@@ -249,8 +249,8 @@ workbook:
           - 'З Великоднем!'
           - 'День Незалежності України'
   - type: true-false
-    title: Checkpoint readiness
-    instruction: Decide whether each statement is ready for this checkpoint.
+    title: "Requests, greetings and connectors"
+    instruction: "Mark each statement true or false. Think about how to greet someone, make a request or connect two parts of a sentence."
     items:
       - statement: 'Олено, допоможи, будь ласка is a good address plus request.'
         answer: true
@@ -260,16 +260,16 @@ workbook:
         explanation: 'Use Тарасе when calling him.'
       - statement: 'Я знаю, де маркери has the comma before де.'
         answer: true
-        explanation: 'That is the M45 comma habit.'
+        explanation: "The comma separates Я знаю from the part that tells where the markers are."
       - statement: 'Я хочу допомогти але я зайнятий needs no comma.'
         answer: false
         explanation: 'Add the comma before але.'
       - statement: 'З Новим роком is a fixed greeting phrase.'
         answer: true
-        explanation: 'This reviews M46.'
-      - statement: 'This checkpoint introduces new grammar.'
+        explanation: "Say З Новим роком! to wish someone a happy New Year."
+      - statement: "Я знаю, коли урок tells you where the lesson takes place."
         answer: false
-        explanation: 'It only integrates M42-M46.'
+        explanation: "Коли introduces the time. For the place, say Я знаю, де урок."
       - statement: 'Будь ласка can soften a request.'
         answer: true
         explanation: 'It keeps the tone polite.'

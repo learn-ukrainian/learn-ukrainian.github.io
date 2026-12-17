@@ -34,7 +34,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/at-the-cafe/activities.yaml",
-      "sha256": "f80cfd4176756480e92281b6c4f2ea1bfbc44e7390056875461ec1f7c40af387"
+      "sha256": "2aae3d5b7de32a2bd0d002aa5c121c3aa989a00ba968d4f85cdb80a89e525cb2"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/at-the-cafe/module.md",
@@ -66,7 +66,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-communication/activities.yaml",
-      "sha256": "cdf725314918f8e399c17940cc09596b15816ba1ab5704a1263ce740d926114b"
+      "sha256": "f3eecf2ce9333334f17f5beb39ff8c9787a499be46f5dda9b131ccb6811f755a"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-communication/module.md",
@@ -106,7 +106,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-food-shopping/resources.yaml",
-      "sha256": "c92e877e46b7ce119630968c4143573a7f84bf9d520f8babf290d5f896356b5d"
+      "sha256": "13ea477a036b17b7c73320e24621cbb8b6e128d94e4e29a7287643cda850ae5f"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-food-shopping/vocabulary.yaml",
@@ -570,7 +570,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/resources.yaml",
-      "sha256": "327272d7f80d7d561b392a240bebfb16ba4a342ec86fffbb734809872e86d6f5"
+      "sha256": "205bdbc8c3e45e335cc4d79f90cf52449de829002d11fd039d0582280e7c60f0"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/vocabulary.yaml",
@@ -626,7 +626,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/this-and-that/activities.yaml",
-      "sha256": "857418b6cb6aa086ca02e0d321edd71b09085852ee9064b60e61727323833f93"
+      "sha256": "17f9a4ae265093d075ca8d739bee212dee9f9ea8e5691247985cae2ba26660ed"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/this-and-that/module.md",
@@ -706,7 +706,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-happened/activities.yaml",
-      "sha256": "90c35d2c98c035a75556ac795463f978cb769867cf816e9afd8d9f1305eec4b7"
+      "sha256": "a29d8e8ea7104a49cac972d4bacc1a98bfa51152aeba9b89ce48d555a92415fe"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-happened/module.md",
@@ -13742,7 +13742,7 @@
     },
     {
       "path": "site/src/content/docs/a1-v1/at-the-cafe.mdx",
-      "sha256": "88b2fd76ebb2a9a78484b72f82d50287f933c8db872c587e2c1e9cab4f98318d"
+      "sha256": "ca8ac94e30f73836fe2bc88a0e861e252541428cbc66bb157439dca4bb2e0de5"
     },
     {
       "path": "site/src/content/docs/a1-v1/checkpoint-actions.mdx",
@@ -13750,7 +13750,7 @@
     },
     {
       "path": "site/src/content/docs/a1-v1/checkpoint-communication.mdx",
-      "sha256": "5557f27f5124973f7d9b4218f33b038df424b5298f9e8e3ca964f87b28f2094f"
+      "sha256": "a61a06c259e6a8d627db66386f43b06742bb95d1026f29b9abed92a17470ca21"
     },
     {
       "path": "site/src/content/docs/a1-v1/checkpoint-first-contact.mdx",
@@ -13758,7 +13758,7 @@
     },
     {
       "path": "site/src/content/docs/a1-v1/checkpoint-food-shopping.mdx",
-      "sha256": "b6cb6fb60d429332dec7d324e2caceefaae380c0f1103e8e7596d9e1b8102458"
+      "sha256": "979a91a46203f11577556740b25a335add15030391ebe9dba8ebecb8455e141b"
     },
     {
       "path": "site/src/content/docs/a1-v1/checkpoint-my-world.mdx",
@@ -13842,7 +13842,7 @@
     },
     {
       "path": "site/src/content/docs/a1-v1/my-family.mdx",
-      "sha256": "d9deac4a4d86a56a83426ef4329c4d865d5b961665860c40441aca63f0b5a2d8"
+      "sha256": "0b5e88f723e23f6dec45002a15bd84148b0a95f2a13e9e0c483d6276d963904b"
     },
     {
       "path": "site/src/content/docs/a1-v1/my-morning.mdx",
@@ -13878,7 +13878,7 @@
     },
     {
       "path": "site/src/content/docs/a1-v1/sounds-letters-and-hello.mdx",
-      "sha256": "f3e86c31a9ba5adf2f7f9b42ae83f9c508c0557f8128cdde9f4b1fbc96292fa0"
+      "sha256": "f50e10f987751073738052c6cf09240402f5544dac155f2e98c3b136828215be"
     },
     {
       "path": "site/src/content/docs/a1-v1/special-signs.mdx",
@@ -13894,7 +13894,7 @@
     },
     {
       "path": "site/src/content/docs/a1-v1/this-and-that.mdx",
-      "sha256": "95a0f41689eb1fd842e5b2460b724b7543d75b605d31abab0d590ef157d81c98"
+      "sha256": "3306de5dc263b108217f8d78510f8b166acb42b02d9716b02a0ebd82bfa07696"
     },
     {
       "path": "site/src/content/docs/a1-v1/transport.mdx",
@@ -13914,7 +13914,7 @@
     },
     {
       "path": "site/src/content/docs/a1-v1/what-happened.mdx",
-      "sha256": "93882feceaec56953e38529327f747d40722cae9cdc51fbf2b6a12e61826fc58"
+      "sha256": "7b424a6331dad83e47cd624e14b457a23ce00fd1554fbe0c419547cc6b0af3f5"
     },
     {
       "path": "site/src/content/docs/a1-v1/what-i-like.mdx",

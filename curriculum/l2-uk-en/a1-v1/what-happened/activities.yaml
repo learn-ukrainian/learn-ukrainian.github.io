@@ -136,7 +136,7 @@ inline:
 workbook:
   - type: true-false
     title: Check the past form
-    instruction: "Mark each sentence true if the past-tense verb agrees with who did the action."
+    instruction: "Mark each sentence true if the verb form fits the time and the subject. Mark it false if the verb form is wrong."
     items:
       - statement: 'Олена читала книжку.'
         answer: true
