@@ -5066,11 +5066,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/folk/bylyny-kyivskoho-tsyklu/module.md",
-      "sha256": "723f354deec1379e0c5f4575784c4cd6da1f24a639b6ebbf3a83ca5037981269"
+      "sha256": "b2b0eb7a558b76ac0f106d96d690e7d2848ebe689ea7106ee9305a433f155df6"
     },
     {
       "path": "curriculum/l2-uk-en/folk/bylyny-kyivskoho-tsyklu/resources.yaml",
-      "sha256": "fa90f6eb2b29d20f4b7840949ec6d1780dec4dd9dd90bb6ad359a8159c69e31c"
+      "sha256": "88fde5986a25d8bbcd5c232423254995b2bd27ff65e30a603bd72b14479aa1ff"
     },
     {
       "path": "curriculum/l2-uk-en/folk/bylyny-kyivskoho-tsyklu/vocabulary.yaml",
@@ -7566,7 +7566,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/plans/bio/kost-hordiyenko.yaml",
-      "sha256": "04e07ea28940a49875fbcc78f5aef8010c12a96767fdaf08a83d5a7ccf372a35"
+      "sha256": "3bf011850569c476759185155787c1de98ec6c88bd5e429b053fc30052c14c77"
     },
     {
       "path": "curriculum/l2-uk-en/plans/bio/kostiantyn-ostrozky-elder.yaml",
@@ -8494,7 +8494,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/plans/bio/vira-kholodna.yaml",
-      "sha256": "73529093cb95fac8146052b83fe7099e3ea645675962eb21079347a8f86dc3cf"
+      "sha256": "cf102741341c818f16312f85609980a574089afc1de795dc9047742276ed552f"
     },
     {
       "path": "curriculum/l2-uk-en/plans/bio/vira-vovk.yaml",
@@ -15258,7 +15258,7 @@
     },
     {
       "path": "site/src/content/docs/folk/bylyny-kyivskoho-tsyklu.mdx",
-      "sha256": "75d9f98050d24aaa589903220df5dff435df2c111a674a29d231be12b7c506f2"
+      "sha256": "911bda5e428fb369e3c32c5ba0d0366d95fccaa88be3943c665c09704e694c00"
     },
     {
       "path": "site/src/content/docs/folk/charivni-kazky.mdx",

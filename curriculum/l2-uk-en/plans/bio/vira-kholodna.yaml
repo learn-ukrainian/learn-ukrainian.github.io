@@ -85,11 +85,11 @@ references:
   note: Основна біографічна канва, фільмографія, компіляція з українських джерел.
   path: wiki/bio/vira-kholodna.md
   type: wiki
-- title: Холодна Віра Василівна
-  author: Юр М.
-  note: 'Енциклопедія історії України (Інститут історії України НАНУ, т. 10): біографічна основа, фільмографія, полтавське походження та смерть в Одесі.'
-  path: https://www.history.org.ua/?termin=Kholodna_V
-  type: encyclopedia
+- title: virakholodnaya.ru
+  author: Сайт Vira Kholodna
+  note: Хоча сайт російський, містить великий архів фотографій та матеріалів, які можна критично аналізувати.
+  type: primary
+  work: virakholodnaya.ru
 - title: Статті про ранній кінематограф
   author: Історія українського кіно (kinokolo.ua)
   note: Контекст розвитку кіно в Україні, опис епохи.
@@ -104,7 +104,7 @@ sequence: 123
 slug: vira-kholodna
 subtitle: 'Vira Kholodna: The Queen of Silent Cinema'
 title: 'Віра Холодна: Королева німого кіно'
-version: '4.2'
+version: '4.1'
 readings:
 - title: Холодна Віра Василівна
   language: uk
