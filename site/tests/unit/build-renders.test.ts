@@ -106,17 +106,21 @@ const AUTHOR_PROSE_RES = [
 ];
 
 function parsePage(html: string): Document {
-  // Strip asset loaders before parsing and keep neighbouring text blocks apart.
-  const spaced = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
-    .replace(/<link\b[^>]*>/gi, '')
-    .replace(/</g, ' <');
-  return new DOMParser().parseFromString(spaced, 'text/html');
+  // The HTML parser itself decides what is a script; this DOMParser marks parsed
+  // scripts and links as not evaluated, so nothing runs or loads.
+  return new DOMParser().parseFromString(html, 'text/html');
 }
 
-/** Text a reader sees: no comments, scripts, styles or attributes. */
+/**
+ * Text a reader sees: no comments, scripts, styles or attributes. Each text node is
+ * read separately, so the text of neighbouring blocks never runs together.
+ */
 function visibleText(doc: Document): string {
   doc.querySelectorAll('script, style, template').forEach((node) => node.remove());
-  return (doc.body.textContent ?? '').replace(/\s+/g, ' ');
+  const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+  const parts: string[] = [];
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) parts.push(node.textContent ?? '');
+  return parts.join(' ').replace(/\s+/g, ' ');
 }
 
 function propStrings(value: unknown): string[] {
@@ -327,6 +331,7 @@ describe('Astro build renders all pages', () => {
     ['a planning note', '<aside><p>Recognition-only</p><p>Read it once.</p></aside>'],
     ['a source-process note', '<li>Source index pass for two textbooks.</li>'],
     ['an exposed VERIFY marker', '<p>The stress is on the first syllable. VERIFY</p>'],
+    ['a note after a script whose end tag has a space', '<script>let a = 1;</script ><p>Here the learner should repeat the line.</p>'],
   ])('detects %s in rendered text', (_kind, html) => {
     expect(authorProseIn(html)).not.toEqual([]);
   });
@@ -336,8 +341,18 @@ describe('Astro build renders all pages', () => {
     ['a learner speaking in a dialogue', '<td>Learner: I am from Canada. I am learning Ukrainian.</td>'],
     ['advice addressed to the learner', '<p>You do not need to explain every ending. Make a plan for tomorrow.</p>'],
     ['a spelling note', '<p>Avoid the Russian-imperial spelling <b>Kiev</b>.</p>'],
+    ['staff words only inside a script', '<p>Оберіть форму.</p><script>window.note = "VERIFY the learner";</script ><p>Прочитайте речення.</p>'],
   ])('accepts %s', (_kind, html) => {
     expect(authorProseIn(html)).toEqual([]);
+  });
+
+  // Defect class: script source read as lesson text, or neighbouring blocks merged so
+  // that their words run together, including after a script end tag the parser accepts.
+  it('reads each visible block separately and skips script source', () => {
+    const doc = parsePage(
+      '<p>Recognition-only</p><p>Read it once.</p><script>const x = "VERIFY";</script ><p>Кінець</p>',
+    );
+    expect(visibleText(doc).trim()).toBe('Recognition-only Read it once. Кінець');
   });
 
   // Defect class: staff wording hidden in the serialized strings a learner sees during an exercise.
