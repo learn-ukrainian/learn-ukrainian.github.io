@@ -75,6 +75,7 @@ def _resolve_vesum_db() -> Path:
 
 CURATED_PATH = Path(__file__).resolve().parent / "curated_heteronyms.json"
 CURATED_HETERONYMS: dict[str, list[dict[str, Any]]] = json.loads(CURATED_PATH.read_text(encoding="utf-8"))
+HELD_HETERONYMS = frozenset(json.loads(CURATED_PATH.with_name("curated_heteronyms_held.json").read_text(encoding="utf-8")))
 
 
 def _clean_stressed_headword(stressed_headword: str) -> str:
@@ -84,7 +85,9 @@ def _clean_stressed_headword(stressed_headword: str) -> str:
 
 
 def build_heteronyms_for_lemma(lemma: str) -> list[dict[str, Any]] | None:
-    """Return curated or decolonized modern heteronym definitions for lemma."""
+    """Return curated or decolonized modern heteronym definitions for lemma. A held word has none."""
+    if normalize_sum20_lookup(lemma) in HELD_HETERONYMS:
+        return None
     if lemma in CURATED_HETERONYMS:
         return CURATED_HETERONYMS[lemma]
 

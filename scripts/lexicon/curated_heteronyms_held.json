@@ -174,6 +174,17 @@
   ],
   "sum20": []
  },
+ "відклад": {
+  "reason": "СУМ-20 explains ві́дклад with a numbered sense of another word: «осад (у 3 знач.)»",
+  "ulif": [
+   "ві́дклад",
+   "відкла́д"
+  ],
+  "sum20": [
+   "ві́дклад",
+   "відкла́д"
+  ]
+ },
  "відкликання": {
   "reason": "the meanings відізвання and відзивання do not tell a learner the difference",
   "ulif": [
@@ -189,6 +200,14 @@
    "гво́здик",
    "гвозди́к"
   ]
+ },
+ "гикання": {
+  "reason": "ULIF explains ги́кання with ікання, whose own meaning depends on the stress",
+  "ulif": [
+   "ги́кання (ікання)",
+   "гика́ння (крики)"
+  ],
+  "sum20": []
  },
  "гуконути": {
   "reason": "ULIF has this word with one stress only",
@@ -247,6 +266,15 @@
   ],
   "sum20": []
  },
+ "діяння": {
+  "reason": "both meanings start with the word дія, and the rest does not tell the two stresses apart",
+  "ulif": [
+   "ді́яння (дія, вплив)",
+   "дія́ння (дія, вчинок)",
+   "дія́ння (церковна відправа)"
+  ],
+  "sum20": []
+ },
  "електрик": {
   "reason": "ULIF prints no meaning for електри́к, and our copy of the official СУМ-20 does not have it",
   "ulif": [
@@ -286,6 +314,14 @@
    "за́мковий (від: за́мок)",
    "замко́вий (від: замо́к)",
    "замкови́й (артилерист)"
+  ],
+  "sum20": []
+ },
+ "запальний": {
+  "reason": "запа́льний is explained only with запа́л, which has several meanings, and запальни́й uses запал too",
+  "ulif": [
+   "запа́льний (від: запа́л)",
+   "запальни́й (запалювальний; гарячий, завзятий; пов'язаний з хворобою запалом)"
   ],
   "sum20": []
  },
@@ -338,6 +374,14 @@
   ],
   "sum20": []
  },
+ "значитися": {
+  "reason": "ULIF explains зна́читися with числитися, which ВЕСУМ does not have and Антоненко-Давидович limits to counting",
+  "ulif": [
+   "зна́читися (числитися; бути в наявності)",
+   "значи́тися (бути позначеним)"
+  ],
+  "sum20": []
+ },
  "значковий": {
   "reason": "ULIF prints no meaning for значко́вий, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for значкови́й, and our copy of the official СУМ-20 does not have it",
   "ulif": [
@@ -379,6 +423,17 @@
    "консервато́рка"
   ],
   "sum20": []
+ },
+ "копний": {
+  "reason": "СУМ-20 explains ко́пний only with a numbered sense of another word: «копа́ 4»",
+  "ulif": [
+   "ко́пний",
+   "копни́й"
+  ],
+  "sum20": [
+   "ко́пний",
+   "копни́й"
+  ]
  },
  "копнути": {
   "reason": "the printed meaning does not tell this stress from the other one: ко́пнути, копну́ти",
@@ -607,11 +662,28 @@
   ],
   "sum20": []
  },
+ "наречений": {
+  "reason": "ULIF also has наре́че́ний, which fits both stresses, and the СУМ-20 copy gives «названий» the other stress",
+  "ulif": [
+   "наре́че́ний (від: наректи́)",
+   "наре́чений (названий)",
+   "нарече́ний (майбутній чоловік)"
+  ],
+  "sum20": []
+ },
  "наривний": {
   "reason": "both meanings are explained only with the word нарив",
   "ulif": [
    "нари́вний (від: нари́в: нари́вна пове́рхня)",
    "наривни́й (призначений для лікування наривів; такий, що спричиняє нариви - про газ)"
+  ],
+  "sum20": []
+ },
+ "наслухати": {
+  "reason": "ULIF has misprints in the meaning of наслу́хати: «розмов,чуток по що-небудь»",
+  "ulif": [
+   "наслу́хати (довідатися з розмов,чуток по що-небудь; багато почути)",
+   "наслуха́ти (прислухатися; слухати)"
   ],
   "sum20": []
  },
@@ -628,6 +700,14 @@
   "ulif": [
    "на́труска",
    "натру́ска"
+  ],
+  "sum20": []
+ },
+ "находитися": {
+  "reason": "ULIF gives нахо́дитися the sense «бути в наявності»; Антоненко-Давидович warns about the related знаходитися",
+  "ulif": [
+   "нахо́дитися (бути в наявності, розм. - народитися)",
+   "находи́тися (походити багато, досхочу)"
   ],
   "sum20": []
  },
@@ -749,6 +829,22 @@
   ],
   "sum20": []
  },
+ "описка": {
+  "reason": "ULIF explains о́писка with бура alone; without the noun глина it can be read as another substance",
+  "ulif": [
+   "о́писка (бура)",
+   "опи́ска (помилка)"
+  ],
+  "sum20": []
+ },
+ "основний": {
+  "reason": "ULIF gives осно́вний only a field of use, «у хімії, ткацтві», and no meaning",
+  "ulif": [
+   "осно́вний (у хімії, ткацтві)",
+   "основни́й (головний)"
+  ],
+  "sum20": []
+ },
  "перебігати": {
   "reason": "ULIF prints no meaning for перебі́гати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for перебіга́ти, and our copy of the official СУМ-20 does not have it",
   "ulif": [
@@ -810,6 +906,14 @@
   "ulif": [
    "пере́руб (засік)",
    "пере́руб (надмірне, понад норму вирубування лісу)"
+  ],
+  "sum20": []
+ },
+ "пересічний": {
+  "reason": "ULIF explains пересічни́й with пересікається, which ВЕСУМ does not have",
+  "ulif": [
+   "пересі́чний (середній; посередній)",
+   "пересічни́й (який пересікається; перехресний)"
   ],
   "sum20": []
  },
@@ -901,6 +1005,14 @@
   ],
   "sum20": []
  },
+ "полупати": {
+  "reason": "ULIF explains полу́пати with лупати, whose own meaning depends on the stress",
+  "ulif": [
+   "полу́пати (лупати якийсь час)",
+   "полупа́ти (поколоти, порубати)"
+  ],
+  "sum20": []
+ },
  "поміж": {
   "reason": "ULIF prints no meaning for по́між, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for помі́ж, and our copy of the official СУМ-20 does not have it",
   "ulif": [
@@ -970,6 +1082,14 @@
   "ulif": [
    "пречу́дний",
    "пречудни́й"
+  ],
+  "sum20": []
+ },
+ "пригар": {
+  "reason": "ULIF explains при́гар with the disputed technical term «сивушне масло», which needs a check before teaching",
+  "ulif": [
+   "при́гар (присмак диму; сивушне масло; загар)",
+   "прига́р (пригоріле)"
   ],
   "sum20": []
  },
@@ -1121,6 +1241,16 @@
   ],
   "sum20": []
  },
+ "роздільний": {
+  "reason": "ULIF and the official СУМ-20 give the meaning «can be divided» different stresses",
+  "ulif": [
+   "розді́льний (дільчий; нарізний)",
+   "роздільни́й (подільний)"
+  ],
+  "sum20": [
+   "розді́льний"
+  ]
+ },
  "розказ": {
   "reason": "ULIF has this word with one stress only",
   "ulif": [
@@ -1255,6 +1385,16 @@
   ],
   "sum20": []
  },
+ "становий": {
+  "reason": "ULIF also has ста́нови́й, which fits both stresses, and writes «вiд» for станови́й with a Latin i",
+  "ulif": [
+   "ста́нови́й (суспільно-груповий)",
+   "ста́новий (у граматиці)",
+   "станови́й (вiд: стан - частина повіту в царській Росії)",
+   "станови́й (пристав у царській Росії)"
+  ],
+  "sum20": []
+ },
  "старший": {
   "reason": "the printed meaning does not tell this stress from the other one: старши́й",
   "ulif": [
@@ -1325,6 +1465,15 @@
   "ulif": [
    "то́чений",
    "точе́ний"
+  ],
+  "sum20": []
+ },
+ "транспорт": {
+  "reason": "ULIF gives транспо́рт only a field of use, «у бухгалтерії», and no meaning",
+  "ulif": [
+   "тра́нспорт (засоби перевезення)",
+   "тра́нспорт",
+   "транспо́рт (у бухгалтерії)"
   ],
   "sum20": []
  },

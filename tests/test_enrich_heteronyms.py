@@ -298,6 +298,17 @@ def test_homonyms_with_numeric_suffixes_and_identical_stress_not_treated_as_hete
     }
 
 
+def test_held_word_does_not_come_back_through_the_sum20_fallback(monkeypatch) -> None:
+    """Defect: a held pair returns from СУМ-20, because the fallback does not know the held words (#8964)."""
+    from scripts.lexicon import sum20_lookup
+
+    articles = [{"stressed_headword": head, "senses": [{"definition": head}]} for head in ("ТЕ́СТИ", "ТЕСТИ́")]
+    monkeypatch.setattr(sum20_lookup, "lookup_decolonized_heteronym_evidence", lambda lemma: {"modern_sum20": articles})
+    assert len(enrich_heteronyms.build_heteronyms_for_lemma("синтетичнийтест") or []) == 2
+    for word in ("копний", "відклад", "провід", "Копний", "ко́пний"):
+        assert enrich_heteronyms.build_heteronyms_for_lemma(word) is None, word
+
+
 def test_build_heteronyms_for_lemma_preserves_all_homonyms_when_stresses_differ(
     monkeypatch, capsys, canonical_sum20_store,
 ):
@@ -445,6 +456,7 @@ def test_every_group_is_either_shown_from_a_named_source_or_held_with_a_reason()
     held = json.loads(source_heteronyms.HELD_PATH.read_text(encoding="utf-8"))
     assert all(group["reason"] for group in held.values())
     assert not set(held) & set(enrich_heteronyms.CURATED_HETERONYMS)
+    assert {word: held[word]["reason"] for word in source_heteronyms.READ_AND_HELD} == source_heteronyms.READ_AND_HELD
     for word, sides in enrich_heteronyms.CURATED_HETERONYMS.items():
         heads = [side["headword"] for side in sides]
         assert len(set(heads)) == len(heads) >= 2, word

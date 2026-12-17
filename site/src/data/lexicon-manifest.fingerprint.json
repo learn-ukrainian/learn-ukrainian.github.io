@@ -127,7 +127,7 @@
       },
       {
         "path": "scripts/lexicon/enrich_heteronyms.py",
-        "sha256": "88c451947b4675609707f803e6a103a2cde3d1e3895845031971e61d9f0d665d"
+        "sha256": "d3e290036c8e92162ca892ccbcc5e4ebdaeb2137c94e08742d2614c7cfcf01e9"
       },
       {
         "path": "scripts/lexicon/enrich_manifest.py",
@@ -331,7 +331,7 @@
       },
       {
         "path": "scripts/lexicon/source_heteronyms.py",
-        "sha256": "983df6d8f34c46bc9969de9b9c2767d08f3d33e8da7fcd67d90916cbfaf8763c"
+        "sha256": "35eb775d98ee0aad8b2c868b6d29b6262763b90e9e31da1dbecb10a8d1c67817"
       },
       {
         "path": "scripts/lexicon/sum20_lookup.py",
