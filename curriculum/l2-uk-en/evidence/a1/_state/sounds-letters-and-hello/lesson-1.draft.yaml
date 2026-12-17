@@ -3,53 +3,60 @@ activities:
   instruction: Look closely at the Ukrainian lines and replay the recordings in the opening conversation to answer each question.
   items:
   - correct: 0
-    explanation: Both Ukrainian questions begin with the same two-letter question word and rise at the end, even though English
-      uses How for one and What for the other.
+    explanation: In Ukrainian, both questions begin with the same opening word even though English uses How and What, and
+      only the three-word name question includes the polite word for you.
     host:
       kind: dialogue
     kind: comprehension
     option_why:
-    - 'Correct: both the how-are-you question and the name question begin with the same Ukrainian question word and use rising
-      intonation.'
-    - 'Incorrect: both are multi-word questions with rising intonation, not single-word statements.'
-    - 'Incorrect: neither question begins with a speaker name.'
+    - 'Correct: line 3 and line 7 both start with the same opening question word, and only line 7 adds the polite word for
+      you in the middle.'
+    - 'Incorrect: English uses How and What, but both Ukrainian questions begin with the exact same opening word.'
+    - 'Incorrect: line 7 includes the polite word for you, while line 3 has only two words and leaves it out.'
     options:
-    - Both begin with the same Ukrainian question word and end with rising intonation.
-    - Both are one-word statements with falling intonation.
-    - Both begin with Olena's name.
-    question: Compare the two Ukrainian lines where John asks how Olena is and asks her name. What do both Ukrainian questions
-      have in common?
+    - Both start with the same Ukrainian question word, and only the name question includes the polite word for you.
+    - They start with two different Ukrainian question words, matching How and What in English.
+    - Both include the polite Ukrainian word for you right after the first word.
+    question: Compare John's two Ukrainian questions in the dialogue (lines 3 and 7) and replay both recordings. What is true
+      of their Ukrainian wording?
   - correct: 0
-    explanation: In the Ukrainian dialogue, both phrases begin with the same opening word meaning very (stressed on its first
-      syllable), even though the English translations look unrelated.
+    explanation: In the Ukrainian dialogue, both phrases begin with the same two-syllable opening word meaning very (stressed
+      on its first syllable), even though the English translations look unrelated.
     host:
       kind: dialogue
     kind: comprehension
     option_why:
-    - 'Correct: look at lines 6 and 11 in Ukrainian — both start with the exact same opening word stressed on its first syllable.'
-    - 'Incorrect: neither phrase includes John''s or Olena''s name.'
-    - 'Incorrect: both Ukrainian phrases have two words, not one.'
+    - 'Correct: look at lines 6 and 11 in Ukrainian — both start with the exact same two-syllable word stressed on its first
+      syllable.'
+    - 'Incorrect: look at lines 6 and 11 in Ukrainian — the shared word comes first in both phrases, while their second words
+      are different.'
+    - 'Incorrect: check the accent mark on the first word of lines 6 and 11 — the stress falls on the first syllable, not
+      the final syllable.'
     options:
-    - Both start with the exact same first Ukrainian word (stressed on its first syllable).
-    - Both end with the speaker's name.
-    - Both are one-word replies.
-    question: Compare the Ukrainian lines for 'Very good.' and 'Nice to meet you.' in the dialogue. What do the two Ukrainian
-      phrases share that the English translations do not?
+    - Both start with the same two-syllable Ukrainian word stressed on its first syllable.
+    - Both end with the same Ukrainian word, while their opening words are different.
+    - Both start with the same Ukrainian word, stressed on its final syllable.
+    question: Compare the Ukrainian lines for 'Very good.' and 'Nice to meet you.' in the dialogue (lines 6 and 11). What
+      do the two Ukrainian phrases share that the English translations do not?
   - correct: 0
-    explanation: In Ukrainian, Olena's reply is a single word with the stress mark on its third syllable, right before she
-      asks how John is doing.
+    explanation: Unlike two-word English 'Not bad.', Olena's Ukrainian reply on line 4 is a single four-syllable word with
+      the accent mark on its third syllable.
     host:
       kind: dialogue
     kind: comprehension
     option_why:
-    - 'Correct: look at Olena''s fourth line in Ukrainian — it is one word with the accent mark on the third syllable.'
-    - 'Incorrect: the English translation has two words, but the Ukrainian reply is one word, and no one says goodbye.'
-    - 'Incorrect: Olena''s greeting at the start is two words and is different from her check-in reply.'
+    - 'Correct: look at Olena''s reply for ''Not bad.'' on line 4 — it is a single Ukrainian word with the stress mark on
+      its third syllable.'
+    - 'Incorrect: English uses two words (''Not bad.''), but Olena''s Ukrainian reply on line 4 is written and spoken as one
+      word.'
+    - 'Incorrect: replay Olena''s reply on line 4 and check the accent mark — the stress falls on the third syllable, not
+      the first.'
     options:
-    - It is one Ukrainian word with the stress mark on its third syllable, followed by a return question.
-    - It is two separate Ukrainian words, followed by a goodbye.
-    - It repeats the exact same two-word greeting from line 1.
-    question: Check Olena's Ukrainian line for 'Not bad.' (and replay her clip). Which statement matches the Ukrainian dialogue?
+    - It is one Ukrainian word with the stress mark on its third syllable.
+    - It is two separate Ukrainian words, matching the two words in English.
+    - It is one Ukrainian word with the stress mark on its first syllable.
+    question: Find Olena's Ukrainian reply for 'Not bad.' (line 4) and replay her recording. Which statement matches the Ukrainian
+      word and stress mark?
 - groups:
   - label: Casual with a friend
     phrases:
@@ -65,7 +72,7 @@ activities:
     phrases:
     - context: How are you? / How are things?
       phrase: Як справи?
-    - context: All good.
+    - context: Everything is fine.
       phrase: Все добре.
     - context: Very good.
       phrase: Дуже добре.
@@ -83,7 +90,7 @@ activities:
       phrase: Добрий день.
     - context: How are you? (formal)
       phrase: Як ви?
-    - context: And with you? (formal return check-in)
+    - context: And how about you? (formal return check-in)
       phrase: А у вас?
     - context: What is your name? (formal)
       phrase: Як вас звати?
@@ -94,149 +101,167 @@ activities:
   id: a2
   instruction: Review the first-contact phrases grouped by who you are speaking with.
 - id: a3
-  instruction: Play each recording by Anna Ohoiko and choose the English meaning that matches what you hear.
+  instruction: Play each recording by Anna Ohoiko and choose the English meaning asked for in each question.
   items:
   - explanation: '{{uk:Привіт.}} (hi) is the casual greeting used with friends and peers.'
     kind: listening
     option_why:
     - 'Correct: the recording says {{uk:Привіт.}} (hi).'
-    - 'Incorrect: {{uk:До побачення.}} (goodbye) is much longer and used when parting.'
-    - 'Incorrect: {{uk:добре}} (well) is used to answer how you are doing.'
+    - 'Incorrect: listen again — this short one-word clip is an opening greeting, not a parting phrase.'
+    - 'Incorrect: listen again — this opening greeting does not answer how someone is doing.'
     options_from: glosses
-    question: Play the clip and choose the English meaning that matches what you hear.
-  - explanation: '{{uk:Все добре.}} (All good.) uses {{uk:добре}} (well) and works with both peers and newly met adults.'
+    question: Play the clip and choose the English meaning of what you hear.
+  - explanation: '{{uk:Все добре.}} (Everything is fine.) ends with {{uk:добре}} (well) and works with both peers and newly
+      met adults.'
     kind: listening
     option_why:
-    - 'Correct: you hear {{uk:добре}} (well) in {{uk:Все добре.}}.'
-    - 'Incorrect: {{uk:Привіт.}} (hi) is a short casual greeting.'
-    - 'Incorrect: {{uk:До побачення.}} (goodbye) is used when parting.'
+    - 'Correct: the second word of {{uk:Все добре.}} is {{uk:добре}} (well).'
+    - 'Incorrect: listen to the second word of this two-word reply — it is not a casual greeting.'
+    - 'Incorrect: listen to the second word of this check-in reply — it is not a parting phrase.'
     options_from: glosses
-    question: Play the clip and choose the English meaning that matches what you hear.
-  - explanation: '{{uk:Мене звати}}... (My name is...) uses {{uk:звати}} (to call) to introduce your name.'
+    question: Play the two-word clip and choose the English meaning of its second word.
+  - explanation: '{{uk:Мене звати}}... (My name is...) uses {{uk:звати}} (to call) as its second word to introduce your name.'
     kind: listening
     option_why:
-    - 'Correct: you hear {{uk:звати}} (to call) in {{uk:Мене звати}}...'
-    - 'Incorrect: {{uk:Привіт.}} (hi) is a short casual greeting.'
-    - 'Incorrect: {{uk:До побачення.}} (goodbye) is used when leaving.'
+    - 'Correct: the second word of {{uk:Мене звати}}... is {{uk:звати}} (to call).'
+    - 'Incorrect: listen to the second word of this introduction — it is not a casual greeting.'
+    - 'Incorrect: listen to the second word of this introduction — it is not a parting phrase.'
     options_from: glosses
-    question: Play the clip and choose the English meaning that matches what you hear.
+    question: Play the two-word clip and choose the English meaning of its second word.
   - explanation: '{{uk:До побачення.}} (goodbye) is the standard polite farewell and is also possible with friends.'
     kind: listening
     option_why:
     - 'Correct: the recording says {{uk:До побачення.}} (goodbye).'
-    - 'Incorrect: {{uk:Привіт.}} (hi) is a short casual greeting at the start of a chat.'
-    - 'Incorrect: {{uk:добре}} (well) answers how someone is doing.'
+    - 'Incorrect: listen again — this longer parting phrase is not a short opening greeting.'
+    - 'Incorrect: listen again — this parting phrase does not answer how someone is doing.'
     options_from: glosses
-    question: Play the clip and choose the English meaning that matches what you hear.
+    question: Play the clip and choose the English meaning of the whole phrase.
 - id: a4
   instruction: Play each sound recording and choose the matching Ukrainian letter.
   items:
-  - explanation: Replay the start of the clip to hear the wide open 'ah' sound of {{uk:А}} before the example word.
+  - explanation: Replay the standalone vowel at the start of the clip before the example word to hear the wide, low, unrounded
+      vowel {{uk:А}}.
     kind: listening
     option_why:
-    - 'Correct: the clip starts with the open ''ah'' sound of {{uk:А}}.'
-    - 'Incorrect: replay the start — {{uk:О}} has rounded lips (''oh''), not open ''ah''.'
-    - 'Incorrect: replay the start — {{uk:У}} sounds like ''oo'' with tight lips, not ''ah''.'
-    - 'Incorrect: replay the start — {{uk:Е}} sounds like ''eh'', not open ''ah''.'
+    - 'Correct: the clip starts with {{uk:А}}, made with a wide-open mouth, low tongue, and unrounded lips.'
+    - 'Incorrect: replay the start — {{uk:О}} rounds the lips with the tongue raised toward the back, while this vowel is
+      wide open and unrounded.'
+    - 'Incorrect: replay the start — {{uk:У}} pulls the lips into a tight circle with a high back tongue, not a wide-open
+      mouth.'
+    - 'Incorrect: replay the start — {{uk:Е}} raises the front of the tongue to mid height, whereas this vowel opens wide
+      with a low tongue.'
     options_from: letters
     question: Which vowel letter matches the sound at the start of this clip?
-  - explanation: Replay the standalone vowel right at the start of the clip to hear the rounded 'oh' sound of {{uk:О}}.
+  - explanation: Replay the standalone vowel right at the start of the clip to hear the rounded, mid-open back vowel {{uk:О}}.
     kind: listening
     option_why:
-    - 'Correct: the clip opens with the rounded ''oh'' sound of {{uk:О}}.'
-    - 'Incorrect: replay the start — {{uk:А}} is a wide ''ah'', not rounded ''oh''.'
-    - 'Incorrect: replay the start — {{uk:У}} is a tighter ''oo'' sound than {{uk:О}}.'
-    - 'Incorrect: replay the start — {{uk:І}} sounds like ''ee'', not ''oh''.'
+    - 'Correct: the clip opens with {{uk:О}}, made with rounded lips and the tongue at mid height toward the back.'
+    - 'Incorrect: replay the start — {{uk:А}} is unrounded with a wide-open mouth and low tongue, unlike this rounded vowel.'
+    - 'Incorrect: replay the start — {{uk:У}} raises the tongue higher and narrows the lips tighter than {{uk:О}}.'
+    - 'Incorrect: replay the start — {{uk:І}} pushes the tongue high and forward with unrounded lips, not rounded and back.'
     options_from: letters
     question: Which vowel letter matches the standalone sound at the start of this clip?
-  - explanation: Replay the start of the clip to hear the tight 'oo' sound of {{uk:У}}.
+  - explanation: Replay the standalone vowel at the start of the clip to hear the high, tightly rounded back vowel {{uk:У}}.
     kind: listening
     option_why:
-    - 'Correct: the clip starts with the ''oo'' sound of {{uk:У}}.'
-    - 'Incorrect: replay the start — {{uk:О}} sounds more open (''oh'') than {{uk:У}} (''oo'').'
-    - 'Incorrect: replay the start — {{uk:Е}} sounds like ''eh'', without rounded lips.'
-    - 'Incorrect: replay the start — {{uk:І}} sounds like ''ee'', not ''oo''.'
+    - 'Correct: the clip starts with {{uk:У}}, made with the tongue high in the back and tightly rounded lips.'
+    - 'Incorrect: replay the start — {{uk:О}} lowers the tongue and opens the lips wider than {{uk:У}}.'
+    - 'Incorrect: replay the start — {{uk:Е}} keeps the lips unrounded and moves the tongue forward, not tightly rounded in
+      the back.'
+    - 'Incorrect: replay the start — {{uk:І}} keeps the tongue high in the front with unrounded lips, unlike rounded back
+      {{uk:У}}.'
     options_from: letters
     question: Which vowel letter matches the sound at the start of this clip?
-  - explanation: Replay the standalone vowel at the start of the clip to hear the clear 'eh' sound of {{uk:Е}}.
+  - explanation: Replay the standalone vowel at the start of the clip to hear the unrounded, mid-height front vowel {{uk:Е}}.
     kind: listening
     option_why:
-    - 'Correct: the clip opens with the ''eh'' sound of {{uk:Е}}.'
-    - 'Incorrect: replay the start — {{uk:А}} is wider (''ah'') than {{uk:Е}} (''eh'').'
-    - 'Incorrect: replay the start — {{uk:І}} sounds like ''ee'', sharper than ''eh''.'
-    - 'Incorrect: replay the start — {{uk:У}} sounds like ''oo'' with rounded lips.'
+    - 'Correct: the clip opens with {{uk:Е}}, made with unrounded lips and the tongue at mid height toward the front.'
+    - 'Incorrect: replay the start — {{uk:А}} drops the tongue lower and opens the mouth wider than {{uk:Е}}.'
+    - 'Incorrect: replay the start — {{uk:І}} raises the front of the tongue much higher and tighter than {{uk:Е}}.'
+    - 'Incorrect: replay the start — {{uk:У}} pulls the tongue high in the back with tightly rounded lips, unlike unrounded
+      front {{uk:Е}}.'
     options_from: letters
     question: Which vowel letter matches the standalone sound at the start of this clip?
-  - explanation: Replay the start of the clip to hear the bright 'ee' sound of {{uk:І}}.
+  - explanation: Replay the standalone vowel at the start of the clip to hear the high, narrow, unrounded front vowel {{uk:І}}.
     kind: listening
     option_why:
-    - 'Correct: the clip opens with the ''ee'' sound of {{uk:І}}.'
-    - 'Incorrect: replay the start — {{uk:Е}} sounds like ''eh'', not ''ee''.'
-    - 'Incorrect: replay the start — {{uk:А}} sounds like wide ''ah'', not ''ee''.'
-    - 'Incorrect: replay the start — {{uk:О}} sounds like rounded ''oh'', not ''ee''.'
+    - 'Correct: the clip opens with {{uk:І}}, made with unrounded lips and the tongue raised high toward the front.'
+    - 'Incorrect: replay the start — {{uk:Е}} lowers the front of the tongue to mid height, more open than {{uk:І}}.'
+    - 'Incorrect: replay the start — {{uk:А}} drops the tongue low with a wide-open mouth, unlike high narrow {{uk:І}}.'
+    - 'Incorrect: replay the start — {{uk:О}} rounds the lips with the tongue toward the back, not unrounded and high in the
+      front.'
     options_from: letters
     question: Which vowel letter matches the sound at the start of this clip?
-  - explanation: Replay the start of the example word (skip the letter name) to hear the closed-lips 'm' sound of {{uk:М}}.
+  - explanation: Replay the start of the example word (skip the letter name) to hear {{uk:М}}, made by closing both lips with
+      a steady nasal hum.
     kind: listening
     option_why:
-    - 'Correct: the example word begins with the ''m'' sound of {{uk:М}}.'
-    - 'Incorrect: replay the example word — {{uk:Н}} starts with ''n'', not closed-lips ''m''.'
-    - 'Incorrect: replay the example word — {{uk:Л}} starts with an ''l'' sound, not closed-lips ''m''.'
-    - 'Incorrect: replay the example word — {{uk:Р}} taps the tongue (''r''), not closed-lips ''m''.'
+    - 'Correct: the example word begins with {{uk:М}}, made with both lips closed and a steady hum.'
+    - 'Incorrect: replay the example word — {{uk:Н}} presses the tongue tip behind the upper teeth instead of closing both
+      lips.'
+    - 'Incorrect: replay the example word — {{uk:Л}} lets air flow along the sides of the tongue instead of closing both lips.'
+    - 'Incorrect: replay the example word — {{uk:Р}} taps the tongue tip rapidly instead of closing both lips.'
     options_from: letters
     question: Which consonant letter matches the first sound of the example word in this clip?
-  - explanation: Replay the first sound of the example word to hear the clear hard 'n' sound of {{uk:Н}}.
+  - explanation: Replay the first sound of the example word to hear hard {{uk:Н}}, made with the tongue tip at the upper teeth
+      and a nasal hum.
     kind: listening
     option_why:
-    - 'Correct: the example word begins with hard {{uk:Н}}.'
-    - 'Incorrect: replay the example word — {{uk:М}} closes the lips (''m''), while you hear ''n''.'
-    - 'Incorrect: replay the example word — {{uk:Т}} is a quick ''t'', not a humming ''n''.'
-    - 'Incorrect: replay the example word — {{uk:К}} starts with a crisp ''k'', not ''n''.'
+    - 'Correct: the example word begins with hard {{uk:Н}}, a humming sound made with the tongue tip at the upper teeth.'
+    - 'Incorrect: replay the example word — {{uk:М}} closes both lips, whereas this sound uses the tongue tip at the teeth.'
+    - 'Incorrect: replay the example word — {{uk:Т}} is a quick crisp burst, not a humming sound.'
+    - 'Incorrect: replay the example word — {{uk:К}} is a sharp burst from the back of the tongue, not a humming sound.'
     options_from: letters
     question: Which consonant letter matches the first sound of the example word in this clip?
-  - explanation: Replay the first sound of the example word to hear the crisp 't' sound of {{uk:Т}}.
+  - explanation: Replay the first sound of the example word to hear hard {{uk:Т}}, a crisp burst with the tongue tip at the
+      upper teeth.
     kind: listening
     option_why:
-    - 'Correct: the example word begins with hard {{uk:Т}}.'
-    - 'Incorrect: replay the example word — {{uk:К}} starts with ''k'', not ''t''.'
-    - 'Incorrect: replay the example word — {{uk:С}} starts with a steady ''s'', not a crisp ''t''.'
-    - 'Incorrect: replay the example word — {{uk:Н}} starts with a humming ''n'', not ''t''.'
+    - 'Correct: the example word begins with hard {{uk:Т}}, a crisp burst from the tongue tip at the upper teeth.'
+    - 'Incorrect: replay the example word — {{uk:К}} releases from the back of the tongue, not from the tongue tip at the
+      teeth.'
+    - 'Incorrect: replay the example word — {{uk:С}} is a steady hissing airflow, not a quick burst.'
+    - 'Incorrect: replay the example word — {{uk:Н}} is a voiced hum through the nose, not a crisp burst.'
     options_from: letters
     question: Which consonant letter matches the first sound of the example word in this clip?
-  - explanation: Replay the very first sound of the example word to hear the crisp 'k' sound of {{uk:К}}.
+  - explanation: Replay the very first sound of the example word to hear {{uk:К}}, a crisp burst from the back of the tongue.
     kind: listening
     option_why:
-    - 'Correct: the example word begins with the ''k'' sound of {{uk:К}}.'
-    - 'Incorrect: replay the example word — {{uk:Т}} starts with ''t'', not ''k''.'
-    - 'Incorrect: replay the example word — {{uk:Р}} starts with a tapped ''r'', not ''k''.'
-    - 'Incorrect: replay the example word — {{uk:С}} starts with a steady ''s'', not ''k''.'
+    - 'Correct: the example word begins with {{uk:К}}, a sharp burst released from the back of the tongue.'
+    - 'Incorrect: replay the example word — {{uk:Т}} releases from the tongue tip at the upper teeth, not the back of the
+      tongue.'
+    - 'Incorrect: replay the example word — {{uk:Р}} taps the tongue tip rapidly, not a back-of-the-tongue burst.'
+    - 'Incorrect: replay the example word — {{uk:С}} is a steady hissing sound, not a sharp burst.'
     options_from: letters
     question: Which consonant letter matches the first sound of the example word in this clip?
-  - explanation: Replay the middle of the example word to hear the hard 'l' sound of {{uk:Л}} right before {{uk:у}}.
+  - explanation: Replay the middle of the example word to hear hard {{uk:Л}} right before {{uk:у}}, made with the tongue tip
+      at the teeth while air flows around its sides.
     kind: listening
     option_why:
-    - 'Correct: hard {{uk:Л}} is heard right before {{uk:у}} in this example word.'
-    - 'Incorrect: replay the middle of the word — you hear ''l'', not ''m'' ({{uk:М}}).'
-    - 'Incorrect: replay the middle of the word — you hear ''l'', not ''n'' ({{uk:Н}}).'
-    - 'Incorrect: replay the middle of the word — you hear smooth ''l'', not tapped ''r'' ({{uk:Р}}).'
+    - 'Correct: hard {{uk:Л}} is heard right before {{uk:у}}, flowing smoothly around the sides of the tongue.'
+    - 'Incorrect: replay the middle of the word — {{uk:М}} closes both lips with a hum, unlike smooth {{uk:Л}}.'
+    - 'Incorrect: replay the middle of the word — {{uk:Н}} hums through the nose, unlike smooth {{uk:Л}}.'
+    - 'Incorrect: replay the middle of the word — {{uk:Р}} taps the tongue tip rapidly, unlike smooth {{uk:Л}}.'
     options_from: letters
     question: Which consonant letter matches the hard consonant sound heard before {{uk:у}} in the example word?
-  - explanation: Replay the first sound of the example word to hear the clear hissing 's' sound of {{uk:С}}.
+  - explanation: Replay the first sound of the example word to hear {{uk:С}}, a steady hissing stream of air with the tongue
+      near the upper teeth.
     kind: listening
     option_why:
-    - 'Correct: the example word begins with the ''s'' sound of {{uk:С}}.'
-    - 'Incorrect: replay the example word — {{uk:Т}} is a quick ''t'', not a steady ''s''.'
-    - 'Incorrect: replay the example word — {{uk:К}} starts with a crisp ''k'', not ''s''.'
-    - 'Incorrect: replay the example word — {{uk:Л}} starts with an ''l'' sound, not ''s''.'
+    - 'Correct: the example word begins with {{uk:С}}, a steady narrow stream of air through the teeth.'
+    - 'Incorrect: replay the example word — {{uk:Т}} is a quick burst, not a steady hissing sound.'
+    - 'Incorrect: replay the example word — {{uk:К}} is a sharp burst from the back of the tongue, not a steady hiss.'
+    - 'Incorrect: replay the example word — {{uk:Л}} glides smoothly with voice, not as a sharp hiss.'
     options_from: letters
     question: Which consonant letter matches the first sound of the example word in this clip?
-  - explanation: Replay the first sound of the example word to hear the tapped 'r' sound of {{uk:Р}}.
+  - explanation: Replay the first sound of the example word to hear {{uk:Р}}, made with a quick tap of the tongue tip behind
+      the upper teeth.
     kind: listening
     option_why:
-    - 'Correct: the example word begins with the tapped ''r'' sound of {{uk:Р}}.'
-    - 'Incorrect: replay the example word — {{uk:Л}} is a smooth ''l'', not a tapped ''r''.'
-    - 'Incorrect: replay the example word — {{uk:М}} closes the lips (''m''), not tapped ''r''.'
-    - 'Incorrect: replay the example word — {{uk:С}} starts with a steady ''s'', not tapped ''r''.'
+    - 'Correct: the example word begins with {{uk:Р}}, with a quick tap of the tongue tip.'
+    - 'Incorrect: replay the example word — {{uk:Л}} glides smoothly without tapping the tongue tip.'
+    - 'Incorrect: replay the example word — {{uk:М}} closes both lips with a hum instead of tapping the tongue tip.'
+    - 'Incorrect: replay the example word — {{uk:С}} is a steady hissing sound instead of a tapped tongue tip.'
     options_from: letters
     question: Which consonant letter matches the first sound of the example word in this clip?
 - id: a5
@@ -296,44 +321,49 @@ activities:
   - explanation: '{{uk:Як ти?}} (How are you?) begins with {{uk:як}} (how).'
     kind: listening
     option_why:
-    - 'Correct: you hear {{uk:як}} (how) at the start of {{uk:Як ти?}}.'
-    - 'Incorrect: {{uk:Привіт.}} (hi) is a short greeting.'
-    - 'Incorrect: {{uk:До побачення.}} (goodbye) is a longer farewell.'
+    - 'Correct: the first word of {{uk:Як ти?}} is {{uk:як}} (how).'
+    - 'Incorrect: listen again to the first word of this two-word question — it is not a greeting.'
+    - 'Incorrect: listen again to the first word of this two-word question — it is not a farewell.'
     options_from: glosses
-    question: Play the clip and choose the English meaning that matches what you hear.
+    question: Play the two-word clip and choose the English meaning of its first word.
 - id: a7
   instruction: Read each Ukrainian word built from your twelve taught letters and choose the word matching the English meaning.
   items:
   - explanation: Sound out {{uk:к}}, {{uk:і}}, and {{uk:т}} together to read {{uk:кіт}}.
     kind: vocabulary
     option_why:
-    - 'Correct: {{uk:кіт}} means cat.'
-    - 'Incorrect: {{uk:сік}} means juice.'
-    - 'Incorrect: {{uk:метро}} means metro or subway.'
+    - 'Correct: blend {{uk:к}}, {{uk:і}}, and {{uk:т}} to read {{uk:кіт}} (cat).'
+    - 'Incorrect: this word starts with {{uk:с}} and ends with {{uk:к}} — look for the one-syllable word that starts with
+      {{uk:к}} and ends with {{uk:т}}.'
+    - 'Incorrect: this word has two syllables and a consonant cluster ({{uk:т}}{{uk:р}}), whereas the word for cat is a short
+      one-syllable word.'
     options_from: words
     question: Which Ukrainian word means cat?
   - explanation: Sound out {{uk:с}}, {{uk:і}}, and {{uk:к}} together to read {{uk:сік}}.
     kind: vocabulary
     option_why:
-    - 'Correct: {{uk:сік}} means juice.'
-    - 'Incorrect: {{uk:кіт}} means cat.'
-    - 'Incorrect: {{uk:молоко}} means milk.'
+    - 'Correct: blend {{uk:с}}, {{uk:і}}, and {{uk:к}} to read {{uk:сік}} (juice).'
+    - 'Incorrect: this word starts with {{uk:к}} and ends with {{uk:т}} — look for the one-syllable word that starts with
+      {{uk:с}} and ends with {{uk:к}}.'
+    - 'Incorrect: this word has three open syllables with {{uk:о}}, whereas the word for juice is a short one-syllable word.'
     options_from: words
     question: Which Ukrainian word means juice?
   - explanation: Read the first syllable and then the cluster to read {{uk:метро}}.
     kind: vocabulary
     option_why:
-    - 'Correct: {{uk:метро}} means metro or subway.'
-    - 'Incorrect: {{uk:молоко}} means milk.'
-    - 'Incorrect: {{uk:сестра}} means sister.'
+    - 'Correct: read {{uk:м}}{{uk:е}} and the cluster {{uk:т}}{{uk:р}}{{uk:о}} to get {{uk:метро}} (metro or subway).'
+    - 'Incorrect: this word has three open syllables with {{uk:о}} and no consonant cluster — look for the two-syllable word
+      starting with {{uk:м}}{{uk:е}}.'
+    - 'Incorrect: this word starts with {{uk:с}}{{uk:е}} and ends with {{uk:а}} — look for the two-syllable word starting
+      with {{uk:м}}{{uk:е}} and ending with {{uk:о}}.'
     options_from: words
     question: Which Ukrainian word means metro or subway?
   - explanation: Read all three open syllables together to read {{uk:молоко}}.
     kind: vocabulary
     option_why:
-    - 'Correct: {{uk:молоко}} means milk.'
-    - 'Incorrect: {{uk:мама}} means mom.'
-    - 'Incorrect: {{uk:тато}} means dad.'
+    - 'Correct: read all three open syllables together to get {{uk:молоко}} (milk).'
+    - 'Incorrect: this two-syllable word repeats {{uk:м}}{{uk:а}} — look for the three-syllable word with three {{uk:о}} vowels.'
+    - 'Incorrect: this two-syllable word starts with {{uk:т}}{{uk:а}} — look for the three-syllable word starting with {{uk:м}}{{uk:о}}.'
     options_from: words
     question: Which Ukrainian word means milk?
 - id: a8
@@ -424,9 +454,17 @@ activities:
   - '{{uk:м}}{{uk:і}}-{{uk:с}}{{uk:т}}{{uk:о}} and {{gloss:W-327}} ({{uk:н}}{{uk:і}}, {{uk:н}}{{uk:і}}{{uk:с}}): {{uk:н}}
     softens before {{uk:і}} — play the clip to hear soft final {{uk:н}} in {{uk:Добрий день.}} ({{gloss:W-075}} {{gloss:W-076}}).'
   - '{{uk:л}}{{uk:а}}: take the hard {{uk:л}} heard before {{uk:у}} in {{gloss:W-370}} (not soft initial {{uk:л}} before {{uk:і}}).'
-  - '{{gloss:W-326}} ({{uk:м}}{{uk:о}}-{{uk:р}}{{uk:е}}) and {{uk:н}}{{uk:у}}, {{uk:н}}{{uk:а}}, {{uk:н}}{{uk:а}}{{uk:н}},
-    {{uk:н}}{{uk:у}}{{uk:н}}: blend hard {{uk:н}} straight into {{uk:а}} or {{uk:у}}, and split two-syllable words by their
-    vowels.'
+  - '{{uk:н}}{{uk:у}}, {{uk:н}}{{uk:а}}, {{uk:н}}{{uk:а}}{{uk:н}}, {{uk:н}}{{uk:у}}{{uk:н}}: play the clip to hear hard initial
+    {{uk:н}} in {{gloss:W-361}}; blend hard {{uk:н}} straight into {{uk:а}} or {{uk:у}}, then close {{uk:н}}{{uk:а}}{{uk:н}}
+    ({{uk:н}}{{uk:а}} + {{uk:н}}) and {{uk:н}}{{uk:у}}{{uk:н}} ({{uk:н}}{{uk:у}} + {{uk:н}}) with a crisp final hard {{uk:н}}.'
+  - 'Standalone vowel {{uk:а}} for {{uk:н}}{{uk:а}}, {{uk:н}}{{uk:а}}{{uk:н}}, and {{uk:л}}{{uk:а}}: play the standalone {{uk:а}}
+    at the start of {{gloss:W-349}}.'
+  - 'Standalone vowel {{uk:у}} for {{uk:н}}{{uk:у}} and {{uk:н}}{{uk:у}}{{uk:н}}: play the standalone {{uk:у}} at the start
+    of {{gloss:W-183}}.'
+  - '{{gloss:W-326}} ({{uk:м}}{{uk:о}}-{{uk:р}}{{uk:е}}): split this two-syllable word by its vowels, and play the standalone
+    {{uk:о}} at the start of {{gloss:W-362}}.'
+  - 'Standalone vowel {{uk:е}} for the second syllable of {{uk:м}}{{uk:о}}-{{uk:р}}{{uk:е}}: play the standalone {{uk:е}}
+    at the start of {{gloss:W-354}}.'
   id: a10
   instruction: After reading every syllable and word above aloud on your own, click Check to play a comparison recording and
     review syllable splits and consonant cues.
@@ -482,7 +520,7 @@ dialogue:
   - Hello.
   - How are you?
   - Not bad.
-  - And with you? (formal)
+  - And how about you?
   - Very good.
   - What is your name? (formal)
   - Olena.
@@ -522,8 +560,8 @@ steps:
     - X-101
     kind: prose
     text: '{{uk:Добрий день.}} (Hello.) opens a polite daytime meeting between adults. {{uk:Як справи?}} (How are you?) asks
-      how things are going; {{gloss:W-329}}, {{uk:Дуже добре.}} (Very good.), and {{uk:Все добре.}} (All good.) answer it.
-      {{uk:А у вас?}} (And with you?) is a fixed polite formula for asking how a newly met adult is doing. {{uk:Як вас звати?}}
+      how things are going; {{gloss:W-329}}, {{uk:Дуже добре.}} (Very good.), and {{uk:Все добре.}} (Everything is fine.) answer it.
+      {{uk:А у вас?}} (And how about you?) is a fixed polite formula for asking how a newly met adult is doing. {{uk:Як вас звати?}}
       (What is your name?) asks an adult''s name politely, {{uk:А вас?}} (And you?) returns the name question, and {{uk:Мене
       звати}}... (My name is...) introduces your own name. {{gloss:W-305}} and {{gloss:W-330}} close the introduction warmly.'
   - kind: tip
@@ -536,20 +574,22 @@ steps:
     - S-102
     kind: pronunciation
     text: Listen and repeat the four recordings below to hear Ukrainian sentence melody. In a statement such as {{uk:Все добре.}}
-      or {{uk:Мене звати}}..., the voice falls at the end. In a question such as {{uk:Як справи?}} or {{uk:Як вас звати?}},
-      the voice rises at the end and gives extra prominence to the question word {{uk:Як}}.
+      or {{uk:Мене звати}}..., the voice falls steadily toward the end. In Ukrainian questions, intonation highlights the word
+      carrying the question — listen for strong prominence on {{uk:Як}} in {{uk:Як справи?}} and {{uk:Як вас звати?}} (in the
+      {{uk:Як вас звати?}} recording, the voice peaks early on {{uk:Як}} and drops lower by the end, while other questions can
+      rise at the end).
   - kind: video
-    lead_in: 'Falling statement melody: listen and repeat {{uk:Все добре.}} (All good.)'
+    lead_in: 'Falling statement melody: listen and repeat {{uk:Все добре.}} (Everything is fine.)'
     ref: V-109
   - kind: video
     lead_in: 'Falling statement melody: listen and repeat {{uk:Мене звати}}... (My name is...)'
     ref: V-103
   - kind: video
-    lead_in: 'Rising question melody with prominence on {{uk:Як}}: listen and repeat {{uk:Як справи?}} (How are you?)'
+    lead_in: 'Question melody with prominence on {{uk:Як}}: listen and repeat {{uk:Як справи?}} (How are you?)'
     ref: V-118
   - kind: video
-    lead_in: 'Rising question melody with prominence on {{uk:Як}}: listen and repeat {{uk:Як вас звати?}} (What is your name?
-      — formal)'
+    lead_in: 'Question melody with early prominence on {{uk:Як}} and a lower ending: listen and repeat {{uk:Як вас звати?}}
+      (What is your name? — formal)'
     ref: V-104
   - kind: video
     lead_in: Listen and repeat {{uk:Непогано.}} (Not bad.)
@@ -578,13 +618,13 @@ steps:
       newly met adults. Keep true {{uk:ти}} and {{uk:ви}} pairs on opposite sides: {{gloss:W-074}} pairs with {{uk:Добрий
       день.}} (Hello.); {{uk:Як ти?}} (How are you?) pairs with {{uk:Як ви?}} (How are you? — formal); {{uk:Як тебе звати?}}
       (What is your name? — casual) pairs with {{uk:Як вас звати?}} (What is your name? — formal); and {{uk:А тебе?}} (And
-      you? — casual, name only) pairs with {{uk:А вас?}} (And you? — formal, name only), while {{uk:А у вас?}} (And with you?)
-      returns a formal check-in. Seven phrases work in both casual and formal meetings: {{uk:Як справи?}} (How are you?),
-      {{uk:Все добре.}} (All good.), {{uk:Дуже добре.}} (Very good.), {{gloss:W-329}}, {{uk:Мене звати}}... (My name is...),
-      {{gloss:W-305}}, and {{gloss:W-330}}. {{gloss:W-290}} is the standard formal goodbye and is also possible with friends,
-      though friends usually say something shorter. Remember that {{uk:А тебе?}} asks only for a name, and {{uk:Як ти?}} is
-      one casual way to ask a friend back how they are doing (later lessons add other casual returns). Practise saying the
-      casual and neutral phrases aloud; listen to recognise the formal phrases and {{uk:До побачення.}}.'
+      you? — casual, name only) pairs with {{uk:А вас?}} (And you? — formal, name only), while {{uk:А у вас?}} (And how about
+      you?) returns a formal check-in. Seven phrases work in both casual and formal meetings: {{uk:Як справи?}} (How are you?),
+      {{uk:Все добре.}} (Everything is fine.), {{uk:Дуже добре.}} (Very good.), {{gloss:W-329}}, {{uk:Мене звати}}... (My name
+      is...), {{gloss:W-305}}, and {{gloss:W-330}}. {{gloss:W-290}} is the standard formal goodbye and is also possible with
+      friends, though friends usually say something shorter. Remember that {{uk:А тебе?}} asks only for a name, and {{uk:Як ти?}}
+      is one casual way to ask a friend back how they are doing (later lessons add other casual returns). Practise saying the
+      casual and neutral phrases aloud; listen to recognise {{uk:До побачення.}} along with the formal phrases.'
   - explains:
     - T-106
     - T-109
@@ -599,7 +639,7 @@ steps:
       - '{{uk:Добрий день.}} — Hello.'
     - - Asking how someone is
       - '{{uk:Як ти?}} — How are you?'
-      - '{{uk:Як ви?}} — How are you? / {{uk:А у вас?}} — And with you?'
+      - '{{uk:Як ви?}} — How are you? / {{uk:А у вас?}} — And how about you?'
     - - Asking a name
       - '{{uk:Як тебе звати?}} — What is your name?'
       - '{{uk:Як вас звати?}} — What is your name?'
@@ -625,7 +665,7 @@ steps:
     lead_in: 'Formal check-in (recognise): listen to {{uk:Як ви?}} (How are you?)'
     ref: V-108
   - kind: video
-    lead_in: 'Formal return check-in formula (recognise): listen to {{uk:А у вас?}} (And with you?)'
+    lead_in: 'Formal return check-in formula (recognise): listen to {{uk:А у вас?}} (And how about you?)'
     ref: V-113
   - kind: video
     lead_in: 'Formal name-only return (recognise): listen to {{uk:А вас?}} (And you?)'
@@ -657,12 +697,12 @@ steps:
       - Ask how they are.
     - - Partner
       - '{{uk:Все добре.}}'
-      - 'Partner answers: All good.'
+      - 'Partner answers: Everything is fine.'
   - kind: tip
     text: 'Rehearsal B — your partner starts the casual chat (practice exchange written by us from the recorded phrases).
       Working solo: read each Partner line as your cue, answer aloud, ask back with {{uk:Як ти?}}, say your own name in the
-      slot below (following John''s model {{uk:Мене звати Джон.}}), and ask your partner''s name with {{uk:А тебе?}} or {{uk:Як
-      тебе звати?}}.'
+      slot below (following John''s model {{uk:Мене звати Джон.}}), and use {{uk:А тебе?}} or {{uk:Як тебе звати?}} to ask
+      your partner''s name.'
   - explains:
     - T-106
     - T-109

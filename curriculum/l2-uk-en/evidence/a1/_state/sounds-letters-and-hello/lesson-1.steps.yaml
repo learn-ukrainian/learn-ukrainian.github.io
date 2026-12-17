@@ -331,7 +331,26 @@ activities:
     host:
       kind: video
       ref: V-160
-  - {}
+  - guided: true
+    host:
+      kind: video
+      ref: V-127
+  - guided: true
+    host:
+      kind: video
+      ref: V-121
+  - guided: true
+    host:
+      kind: video
+      ref: V-123
+  - guided: true
+    host:
+      kind: video
+      ref: V-122
+  - guided: true
+    host:
+      kind: video
+      ref: V-124
   type: observe
 consolidation:
 - a6

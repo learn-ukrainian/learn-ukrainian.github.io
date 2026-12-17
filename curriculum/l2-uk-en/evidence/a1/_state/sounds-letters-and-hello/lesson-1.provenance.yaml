@@ -278,7 +278,7 @@ spans:
   text: Not bad.
 - activity: null
   block: dialogue_translation_4
-  end: 22
+  end: 18
   is_key: null
   item: null
   option_origin: null
@@ -291,7 +291,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: And with you? (formal)
+  text: And how about you?
 - activity: null
   block: dialogue_translation_5
   end: 10
@@ -583,7 +583,7 @@ spans:
   text: Все до́бре.
 - activity: null
   block: 3
-  end: 212
+  end: 222
   is_key: null
   item: null
   option_origin: null
@@ -596,10 +596,10 @@ spans:
   start: 188
   step: s1
   tab: urok
-  text: ' (All good.) answer it. '
+  text: ' (Everything is fine.) answer it. '
 - activity: null
   block: 3
-  end: 220
+  end: 230
   is_key: null
   item: null
   option_origin: null
@@ -609,13 +609,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 10
-  start: 212
+  start: 222
   step: s1
   tab: urok
   text: А у вас?
 - activity: null
   block: 3
-  end: 306
+  end: 321
   is_key: null
   item: null
   option_origin: null
@@ -625,13 +625,13 @@ spans:
   role: narration
   source: writer_prose
   span: 11
-  start: 220
+  start: 230
   step: s1
   tab: urok
-  text: ' (And with you?) is a fixed polite formula for asking how a newly met adult is doing. '
+  text: ' (And how about you?) is a fixed polite formula for asking how a newly met adult is doing. '
 - activity: null
   block: 3
-  end: 320
+  end: 335
   is_key: null
   item: null
   option_origin: null
@@ -641,13 +641,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 12
-  start: 306
+  start: 321
   step: s1
   tab: urok
   text: Як вас зва́ти?
 - activity: null
   block: 3
-  end: 373
+  end: 388
   is_key: null
   item: null
   option_origin: null
@@ -657,13 +657,13 @@ spans:
   role: narration
   source: writer_prose
   span: 13
-  start: 320
+  start: 335
   step: s1
   tab: urok
   text: ' (What is your name?) asks an adult''s name politely, '
 - activity: null
   block: 3
-  end: 379
+  end: 394
   is_key: null
   item: null
   option_origin: null
@@ -673,13 +673,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 14
-  start: 373
+  start: 388
   step: s1
   tab: urok
   text: А вас?
 - activity: null
   block: 3
-  end: 422
+  end: 437
   is_key: null
   item: null
   option_origin: null
@@ -689,13 +689,13 @@ spans:
   role: narration
   source: writer_prose
   span: 15
-  start: 379
+  start: 394
   step: s1
   tab: urok
   text: ' (And you?) returns the name question, and '
 - activity: null
   block: 3
-  end: 434
+  end: 449
   is_key: null
   item: null
   option_origin: null
@@ -705,13 +705,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 16
-  start: 422
+  start: 437
   step: s1
   tab: urok
   text: Мене́ зва́ти
 - activity: null
   block: 3
-  end: 480
+  end: 495
   is_key: null
   item: null
   option_origin: null
@@ -721,13 +721,13 @@ spans:
   role: narration
   source: writer_prose
   span: 17
-  start: 434
+  start: 449
   step: s1
   tab: urok
   text: '... (My name is...) introduces your own name. '
 - activity: null
   block: 3
-  end: 514
+  end: 529
   is_key: null
   item: null
   option_origin: null
@@ -737,13 +737,13 @@ spans:
   role: gloss_ref
   source: record
   span: 18
-  start: 480
+  start: 495
   step: s1
   tab: urok
   text: Ду́же приє́мно! (nice to meet you)
 - activity: null
   block: 3
-  end: 519
+  end: 534
   is_key: null
   item: null
   option_origin: null
@@ -753,13 +753,13 @@ spans:
   role: narration
   source: writer_prose
   span: 19
-  start: 514
+  start: 529
   step: s1
   tab: urok
   text: ' and '
 - activity: null
   block: 3
-  end: 538
+  end: 553
   is_key: null
   item: null
   option_origin: null
@@ -769,13 +769,13 @@ spans:
   role: gloss_ref
   source: record
   span: 20
-  start: 519
+  start: 534
   step: s1
   tab: urok
   text: взає́мно (likewise)
 - activity: null
   block: 3
-  end: 569
+  end: 584
   is_key: null
   item: null
   option_origin: null
@@ -785,7 +785,7 @@ spans:
   role: narration
   source: writer_prose
   span: 21
-  start: 538
+  start: 553
   step: s1
   tab: urok
   text: ' close the introduction warmly.'
@@ -1256,7 +1256,7 @@ spans:
   text: Мене́ зва́ти
 - activity: null
   block: 5
-  end: 184
+  end: 286
   is_key: null
   item: null
   option_origin: null
@@ -1269,10 +1269,11 @@ spans:
   start: 129
   step: s1
   tab: urok
-  text: '..., the voice falls at the end. In a question such as '
+  text: '..., the voice falls steadily toward the end. In Ukrainian questions, intonation highlights the word carrying the
+    question — listen for strong prominence on '
 - activity: null
   block: 5
-  end: 195
+  end: 288
   is_key: null
   item: null
   option_origin: null
@@ -1282,58 +1283,10 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 5
-  start: 184
+  start: 286
   step: s1
   tab: urok
-  text: Як спра́ви?
-- activity: null
-  block: 5
-  end: 199
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 6
-  start: 195
-  step: s1
-  tab: urok
-  text: ' or '
-- activity: null
-  block: 5
-  end: 213
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 7
-  start: 199
-  step: s1
-  tab: urok
-  text: Як вас зва́ти?
-- activity: null
-  block: 5
-  end: 290
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 8
-  start: 213
-  step: s1
-  tab: urok
-  text: ', the voice rises at the end and gives extra prominence to the question word '
+  text: Як
 - activity: null
   block: 5
   end: 292
@@ -1343,16 +1296,64 @@ spans:
   record_kind: null
   record_side: null
   ref: null
+  role: narration
+  source: writer_prose
+  span: 6
+  start: 288
+  step: s1
+  tab: urok
+  text: ' in '
+- activity: null
+  block: 5
+  end: 303
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 7
+  start: 292
+  step: s1
+  tab: urok
+  text: Як спра́ви?
+- activity: null
+  block: 5
+  end: 308
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 8
+  start: 303
+  step: s1
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 5
+  end: 322
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
   role: quoted_term
   source: writer_prose
   span: 9
-  start: 290
+  start: 308
   step: s1
   tab: urok
-  text: Як
+  text: Як вас зва́ти?
 - activity: null
   block: 5
-  end: 293
+  end: 331
   is_key: null
   item: null
   option_origin: null
@@ -1362,10 +1363,74 @@ spans:
   role: narration
   source: writer_prose
   span: 10
-  start: 292
+  start: 322
   step: s1
   tab: urok
-  text: .
+  text: ' (in the '
+- activity: null
+  block: 5
+  end: 345
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 11
+  start: 331
+  step: s1
+  tab: urok
+  text: Як вас зва́ти?
+- activity: null
+  block: 5
+  end: 382
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 12
+  start: 345
+  step: s1
+  tab: urok
+  text: ' recording, the voice peaks early on '
+- activity: null
+  block: 5
+  end: 384
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 13
+  start: 382
+  step: s1
+  tab: urok
+  text: Як
+- activity: null
+  block: 5
+  end: 456
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 14
+  start: 384
+  step: s1
+  tab: urok
+  text: ' and drops lower by the end, while other questions can rise at the end).'
 - activity: null
   block: video_lead_6
   end: 44
@@ -1400,7 +1465,7 @@ spans:
   text: Все до́бре.
 - activity: null
   block: video_lead_6
-  end: 67
+  end: 77
   is_key: null
   item: null
   option_origin: null
@@ -1413,7 +1478,7 @@ spans:
   start: 55
   step: s1
   tab: urok
-  text: ' (All good.)'
+  text: ' (Everything is fine.)'
 - activity: null
   block: video_lead_7
   end: 44
@@ -1464,7 +1529,7 @@ spans:
   text: '... (My name is...)'
 - activity: null
   block: video_lead_8
-  end: 42
+  end: 35
   is_key: null
   item: null
   option_origin: null
@@ -1477,10 +1542,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Rising question melody with prominence on '
+  text: 'Question melody with prominence on '
 - activity: null
   block: video_lead_8
-  end: 44
+  end: 37
   is_key: null
   item: null
   option_origin: null
@@ -1490,13 +1555,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 1
-  start: 42
+  start: 35
   step: s1
   tab: urok
   text: Як
 - activity: null
   block: video_lead_8
-  end: 64
+  end: 57
   is_key: null
   item: null
   option_origin: null
@@ -1506,13 +1571,13 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 44
+  start: 37
   step: s1
   tab: urok
   text: ': listen and repeat '
 - activity: null
   block: video_lead_8
-  end: 75
+  end: 68
   is_key: null
   item: null
   option_origin: null
@@ -1522,13 +1587,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 3
-  start: 64
+  start: 57
   step: s1
   tab: urok
   text: Як спра́ви?
 - activity: null
   block: video_lead_8
-  end: 90
+  end: 83
   is_key: null
   item: null
   option_origin: null
@@ -1538,13 +1603,13 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 75
+  start: 68
   step: s1
   tab: urok
   text: ' (How are you?)'
 - activity: null
   block: video_lead_9
-  end: 42
+  end: 41
   is_key: null
   item: null
   option_origin: null
@@ -1557,10 +1622,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Rising question melody with prominence on '
+  text: 'Question melody with early prominence on '
 - activity: null
   block: video_lead_9
-  end: 44
+  end: 43
   is_key: null
   item: null
   option_origin: null
@@ -1570,13 +1635,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 1
-  start: 42
+  start: 41
   step: s1
   tab: urok
   text: Як
 - activity: null
   block: video_lead_9
-  end: 64
+  end: 82
   is_key: null
   item: null
   option_origin: null
@@ -1586,13 +1651,13 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 44
+  start: 43
   step: s1
   tab: urok
-  text: ': listen and repeat '
+  text: ' and a lower ending: listen and repeat '
 - activity: null
   block: video_lead_9
-  end: 78
+  end: 96
   is_key: null
   item: null
   option_origin: null
@@ -1602,13 +1667,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 3
-  start: 64
+  start: 82
   step: s1
   tab: urok
   text: Як вас зва́ти?
 - activity: null
   block: video_lead_9
-  end: 108
+  end: 126
   is_key: null
   item: null
   option_origin: null
@@ -1618,7 +1683,7 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 78
+  start: 96
   step: s1
   tab: urok
   text: ' (What is your name? — formal)'
@@ -2248,7 +2313,7 @@ spans:
   text: А у вас?
 - activity: null
   block: 0
-  end: 585
+  end: 590
   is_key: null
   item: null
   option_origin: null
@@ -2261,10 +2326,10 @@ spans:
   start: 486
   step: s2
   tab: urok
-  text: ' (And with you?) returns a formal check-in. Seven phrases work in both casual and formal meetings: '
+  text: ' (And how about you?) returns a formal check-in. Seven phrases work in both casual and formal meetings: '
 - activity: null
   block: 0
-  end: 596
+  end: 601
   is_key: null
   item: null
   option_origin: null
@@ -2274,13 +2339,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 27
-  start: 585
+  start: 590
   step: s2
   tab: urok
   text: Як спра́ви?
 - activity: null
   block: 0
-  end: 613
+  end: 618
   is_key: null
   item: null
   option_origin: null
@@ -2290,13 +2355,13 @@ spans:
   role: narration
   source: writer_prose
   span: 28
-  start: 596
+  start: 601
   step: s2
   tab: urok
   text: ' (How are you?), '
 - activity: null
   block: 0
-  end: 624
+  end: 629
   is_key: null
   item: null
   option_origin: null
@@ -2306,13 +2371,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 29
-  start: 613
+  start: 618
   step: s2
   tab: urok
   text: Все до́бре.
 - activity: null
   block: 0
-  end: 638
+  end: 653
   is_key: null
   item: null
   option_origin: null
@@ -2322,26 +2387,10 @@ spans:
   role: narration
   source: writer_prose
   span: 30
-  start: 624
+  start: 629
   step: s2
   tab: urok
-  text: ' (All good.), '
-- activity: null
-  block: 0
-  end: 651
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 31
-  start: 638
-  step: s2
-  tab: urok
-  text: Ду́же до́бре.
+  text: ' (Everything is fine.), '
 - activity: null
   block: 0
   end: 666
@@ -2351,16 +2400,32 @@ spans:
   record_kind: null
   record_side: null
   ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 31
+  start: 653
+  step: s2
+  tab: urok
+  text: Ду́же до́бре.
+- activity: null
+  block: 0
+  end: 681
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
   role: narration
   source: writer_prose
   span: 32
-  start: 651
+  start: 666
   step: s2
   tab: urok
   text: ' (Very good.), '
 - activity: null
   block: 0
-  end: 685
+  end: 700
   is_key: null
   item: null
   option_origin: null
@@ -2370,13 +2435,13 @@ spans:
   role: gloss_ref
   source: record
   span: 33
-  start: 666
+  start: 681
   step: s2
   tab: urok
   text: непога́но (not bad)
 - activity: null
   block: 0
-  end: 687
+  end: 702
   is_key: null
   item: null
   option_origin: null
@@ -2386,13 +2451,13 @@ spans:
   role: narration
   source: writer_prose
   span: 34
-  start: 685
+  start: 700
   step: s2
   tab: urok
   text: ', '
 - activity: null
   block: 0
-  end: 699
+  end: 714
   is_key: null
   item: null
   option_origin: null
@@ -2402,13 +2467,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 35
-  start: 687
+  start: 702
   step: s2
   tab: urok
   text: Мене́ зва́ти
 - activity: null
   block: 0
-  end: 720
+  end: 735
   is_key: null
   item: null
   option_origin: null
@@ -2418,13 +2483,13 @@ spans:
   role: narration
   source: writer_prose
   span: 36
-  start: 699
+  start: 714
   step: s2
   tab: urok
   text: '... (My name is...), '
 - activity: null
   block: 0
-  end: 754
+  end: 769
   is_key: null
   item: null
   option_origin: null
@@ -2434,13 +2499,13 @@ spans:
   role: gloss_ref
   source: record
   span: 37
-  start: 720
+  start: 735
   step: s2
   tab: urok
   text: Ду́же приє́мно! (nice to meet you)
 - activity: null
   block: 0
-  end: 760
+  end: 775
   is_key: null
   item: null
   option_origin: null
@@ -2450,13 +2515,13 @@ spans:
   role: narration
   source: writer_prose
   span: 38
-  start: 754
+  start: 769
   step: s2
   tab: urok
   text: ', and '
 - activity: null
   block: 0
-  end: 779
+  end: 794
   is_key: null
   item: null
   option_origin: null
@@ -2466,13 +2531,13 @@ spans:
   role: gloss_ref
   source: record
   span: 39
-  start: 760
+  start: 775
   step: s2
   tab: urok
   text: взає́мно (likewise)
 - activity: null
   block: 0
-  end: 781
+  end: 796
   is_key: null
   item: null
   option_origin: null
@@ -2482,13 +2547,13 @@ spans:
   role: narration
   source: writer_prose
   span: 40
-  start: 779
+  start: 794
   step: s2
   tab: urok
   text: '. '
 - activity: null
   block: 0
-  end: 805
+  end: 820
   is_key: null
   item: null
   option_origin: null
@@ -2498,13 +2563,13 @@ spans:
   role: gloss_ref
   source: record
   span: 41
-  start: 781
+  start: 796
   step: s2
   tab: urok
   text: До поба́чення! (goodbye)
 - activity: null
   block: 0
-  end: 932
+  end: 947
   is_key: null
   item: null
   option_origin: null
@@ -2514,14 +2579,14 @@ spans:
   role: narration
   source: writer_prose
   span: 42
-  start: 805
+  start: 820
   step: s2
   tab: urok
   text: ' is the standard formal goodbye and is also possible with friends, though friends usually say something shorter.
     Remember that '
 - activity: null
   block: 0
-  end: 940
+  end: 955
   is_key: null
   item: null
   option_origin: null
@@ -2531,13 +2596,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 43
-  start: 932
+  start: 947
   step: s2
   tab: urok
   text: А тебе́?
 - activity: null
   block: 0
-  end: 967
+  end: 982
   is_key: null
   item: null
   option_origin: null
@@ -2547,13 +2612,13 @@ spans:
   role: narration
   source: writer_prose
   span: 44
-  start: 940
+  start: 955
   step: s2
   tab: urok
   text: ' asks only for a name, and '
 - activity: null
   block: 0
-  end: 973
+  end: 988
   is_key: null
   item: null
   option_origin: null
@@ -2563,13 +2628,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 45
-  start: 967
+  start: 982
   step: s2
   tab: urok
   text: Як ти?
 - activity: null
   block: 0
-  end: 1171
+  end: 1163
   is_key: null
   item: null
   option_origin: null
@@ -2579,14 +2644,14 @@ spans:
   role: narration
   source: writer_prose
   span: 46
-  start: 973
+  start: 988
   step: s2
   tab: urok
   text: ' is one casual way to ask a friend back how they are doing (later lessons add other casual returns). Practise saying
-    the casual and neutral phrases aloud; listen to recognise the formal phrases and '
+    the casual and neutral phrases aloud; listen to recognise '
 - activity: null
   block: 0
-  end: 1185
+  end: 1177
   is_key: null
   item: null
   option_origin: null
@@ -2596,13 +2661,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 47
-  start: 1171
+  start: 1163
   step: s2
   tab: urok
   text: До поба́чення.
 - activity: null
   block: 0
-  end: 1186
+  end: 1208
   is_key: null
   item: null
   option_origin: null
@@ -2612,10 +2677,10 @@ spans:
   role: narration
   source: writer_prose
   span: 48
-  start: 1185
+  start: 1177
   step: s2
   tab: urok
-  text: .
+  text: ' along with the formal phrases.'
 - activity: null
   block: table_1_0_0
   end: 3
@@ -2906,7 +2971,7 @@ spans:
   text: А у вас?
 - activity: null
   block: table_1_2_2
-  end: 48
+  end: 53
   is_key: null
   item: null
   option_origin: null
@@ -2919,7 +2984,7 @@ spans:
   start: 32
   step: s2
   tab: urok
-  text: ' — And with you?'
+  text: ' — And how about you?'
 - activity: null
   block: table_1_3_0
   end: 13
@@ -3402,7 +3467,7 @@ spans:
   text: А у вас?
 - activity: null
   block: video_lead_8
-  end: 78
+  end: 83
   is_key: null
   item: null
   option_origin: null
@@ -3415,7 +3480,7 @@ spans:
   start: 62
   step: s2
   tab: urok
-  text: ' (And with you?)'
+  text: ' (And how about you?)'
 - activity: null
   block: video_lead_9
   end: 47
@@ -3851,7 +3916,7 @@ spans:
   text: Все до́бре.
 - activity: null
   block: table_12_4_2
-  end: 26
+  end: 36
   is_key: null
   item: null
   option_origin: null
@@ -3864,7 +3929,7 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Partner answers: All good.'
+  text: 'Partner answers: Everything is fine.'
 - activity: null
   block: 13
   end: 189
@@ -3932,7 +3997,7 @@ spans:
   text: Мене́ зва́ти Джон.
 - activity: null
   block: 13
-  end: 311
+  end: 286
   is_key: null
   item: null
   option_origin: null
@@ -3945,10 +4010,10 @@ spans:
   start: 275
   step: s2
   tab: urok
-  text: '), and ask your partner''s name with '
+  text: '), and use '
 - activity: null
   block: 13
-  end: 319
+  end: 294
   is_key: null
   item: null
   option_origin: null
@@ -3958,13 +4023,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 5
-  start: 311
+  start: 286
   step: s2
   tab: urok
   text: А тебе́?
 - activity: null
   block: 13
-  end: 323
+  end: 298
   is_key: null
   item: null
   option_origin: null
@@ -3974,13 +4039,13 @@ spans:
   role: narration
   source: writer_prose
   span: 6
-  start: 319
+  start: 294
   step: s2
   tab: urok
   text: ' or '
 - activity: null
   block: 13
-  end: 339
+  end: 314
   is_key: null
   item: null
   option_origin: null
@@ -3990,13 +4055,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 7
-  start: 323
+  start: 298
   step: s2
   tab: urok
   text: Як тебе́ зва́ти?
 - activity: null
   block: 13
-  end: 340
+  end: 342
   is_key: null
   item: null
   option_origin: null
@@ -4006,10 +4071,10 @@ spans:
   role: narration
   source: writer_prose
   span: 8
-  start: 339
+  start: 314
   step: s2
   tab: urok
-  text: .
+  text: ' to ask your partner''s name.'
 - activity: null
   block: table_14_0_0
   end: 4
@@ -11110,7 +11175,7 @@ spans:
   text: Look closely at the Ukrainian lines and replay the recordings in the opening conversation to answer each question.
 - activity: a1
   block: prompt
-  end: 128
+  end: 139
   is_key: null
   item: 0
   option_origin: null
@@ -11123,11 +11188,11 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Compare the two Ukrainian lines where John asks how Olena is and asks her name. What do both Ukrainian questions have
-    in common?
+  text: Compare John's two Ukrainian questions in the dialogue (lines 3 and 7) and replay both recordings. What is true of
+    their Ukrainian wording?
 - activity: a1
   block: opt_0
-  end: 80
+  end: 110
   is_key: true
   item: 0
   option_origin: writer_typed
@@ -11140,10 +11205,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Both begin with the same Ukrainian question word and end with rising intonation.
+  text: Both start with the same Ukrainian question word, and only the name question includes the polite word for you.
 - activity: a1
   block: opt_1
-  end: 53
+  end: 89
   is_key: false
   item: 0
   option_origin: writer_typed
@@ -11156,10 +11221,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Both are one-word statements with falling intonation.
+  text: They start with two different Ukrainian question words, matching How and What in English.
 - activity: a1
   block: opt_2
-  end: 29
+  end: 74
   is_key: false
   item: 0
   option_origin: writer_typed
@@ -11172,143 +11237,12 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Both begin with Olena's name.
-- activity: a1
-  block: explanation
-  end: 151
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: Both Ukrainian questions begin with the same two-letter question word and rise at the end, even though English uses
-    How for one and What for the other.
-- activity: a1
-  block: option_why_0
-  end: 131
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'Correct: both the how-are-you question and the name question begin with the same Ukrainian question word and use
-    rising intonation.'
-- activity: a1
-  block: option_why_1
-  end: 92
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'Incorrect: both are multi-word questions with rising intonation, not single-word statements.'
-- activity: a1
-  block: option_why_2
-  end: 55
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'Incorrect: neither question begins with a speaker name.'
-- activity: a1
-  block: prompt
-  end: 163
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: Compare the Ukrainian lines for 'Very good.' and 'Nice to meet you.' in the dialogue. What do the two Ukrainian phrases
-    share that the English translations do not?
-- activity: a1
-  block: opt_0
-  end: 85
-  is_key: true
-  item: 1
-  option_origin: writer_typed
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_option
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: Both start with the exact same first Ukrainian word (stressed on its first syllable).
-- activity: a1
-  block: opt_1
-  end: 33
-  is_key: false
-  item: 1
-  option_origin: writer_typed
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_option
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: Both end with the speaker's name.
-- activity: a1
-  block: opt_2
-  end: 26
-  is_key: false
-  item: 1
-  option_origin: writer_typed
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_option
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: Both are one-word replies.
+  text: Both include the polite Ukrainian word for you right after the first word.
 - activity: a1
   block: explanation
   end: 172
   is_key: null
-  item: 1
+  item: 0
   option_origin: null
   record_kind: null
   record_side: null
@@ -11319,11 +11253,125 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: In the Ukrainian dialogue, both phrases begin with the same opening word meaning very (stressed on its first syllable),
-    even though the English translations look unrelated.
+  text: In Ukrainian, both questions begin with the same opening word even though English uses How and What, and only the
+    three-word name question includes the polite word for you.
 - activity: a1
   block: option_why_0
-  end: 122
+  end: 134
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Correct: line 3 and line 7 both start with the same opening question word, and only line 7 adds the polite word for
+    you in the middle.'
+- activity: a1
+  block: option_why_1
+  end: 106
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Incorrect: English uses How and What, but both Ukrainian questions begin with the exact same opening word.'
+- activity: a1
+  block: option_why_2
+  end: 102
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Incorrect: line 7 includes the polite word for you, while line 3 has only two words and leaves it out.'
+- activity: a1
+  block: prompt
+  end: 180
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Compare the Ukrainian lines for 'Very good.' and 'Nice to meet you.' in the dialogue (lines 6 and 11). What do the
+    two Ukrainian phrases share that the English translations do not?
+- activity: a1
+  block: opt_0
+  end: 84
+  is_key: true
+  item: 1
+  option_origin: writer_typed
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_option
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Both start with the same two-syllable Ukrainian word stressed on its first syllable.
+- activity: a1
+  block: opt_1
+  end: 79
+  is_key: false
+  item: 1
+  option_origin: writer_typed
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_option
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Both end with the same Ukrainian word, while their opening words are different.
+- activity: a1
+  block: opt_2
+  end: 72
+  is_key: false
+  item: 1
+  option_origin: writer_typed
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_option
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Both start with the same Ukrainian word, stressed on its final syllable.
+- activity: a1
+  block: explanation
+  end: 185
   is_key: null
   item: 1
   option_origin: null
@@ -11336,11 +11384,28 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Correct: look at lines 6 and 11 in Ukrainian — both start with the exact same opening word stressed on its first
+  text: In the Ukrainian dialogue, both phrases begin with the same two-syllable opening word meaning very (stressed on its
+    first syllable), even though the English translations look unrelated.
+- activity: a1
+  block: option_why_0
+  end: 127
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Correct: look at lines 6 and 11 in Ukrainian — both start with the exact same two-syllable word stressed on its first
     syllable.'
 - activity: a1
   block: option_why_1
-  end: 58
+  end: 133
   is_key: null
   item: 1
   option_origin: null
@@ -11353,10 +11418,11 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Incorrect: neither phrase includes John''s or Olena''s name.'
+  text: 'Incorrect: look at lines 6 and 11 in Ukrainian — the shared word comes first in both phrases, while their second
+    words are different.'
 - activity: a1
   block: option_why_2
-  end: 58
+  end: 134
   is_key: null
   item: 1
   option_origin: null
@@ -11369,10 +11435,11 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Incorrect: both Ukrainian phrases have two words, not one.'
+  text: 'Incorrect: check the accent mark on the first word of lines 6 and 11 — the stress falls on the first syllable, not
+    the final syllable.'
 - activity: a1
   block: prompt
-  end: 114
+  end: 138
   is_key: null
   item: 2
   option_origin: null
@@ -11385,10 +11452,11 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Check Olena's Ukrainian line for 'Not bad.' (and replay her clip). Which statement matches the Ukrainian dialogue?
+  text: Find Olena's Ukrainian reply for 'Not bad.' (line 4) and replay her recording. Which statement matches the Ukrainian
+    word and stress mark?
 - activity: a1
   block: opt_0
-  end: 99
+  end: 68
   is_key: true
   item: 2
   option_origin: writer_typed
@@ -11401,10 +11469,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: It is one Ukrainian word with the stress mark on its third syllable, followed by a return question.
+  text: It is one Ukrainian word with the stress mark on its third syllable.
 - activity: a1
   block: opt_1
-  end: 58
+  end: 70
   is_key: false
   item: 2
   option_origin: writer_typed
@@ -11417,10 +11485,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: It is two separate Ukrainian words, followed by a goodbye.
+  text: It is two separate Ukrainian words, matching the two words in English.
 - activity: a1
   block: opt_2
-  end: 56
+  end: 68
   is_key: false
   item: 2
   option_origin: writer_typed
@@ -11433,10 +11501,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: It repeats the exact same two-word greeting from line 1.
+  text: It is one Ukrainian word with the stress mark on its first syllable.
 - activity: a1
   block: explanation
-  end: 129
+  end: 144
   is_key: null
   item: 2
   option_origin: null
@@ -11449,11 +11517,11 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: In Ukrainian, Olena's reply is a single word with the stress mark on its third syllable, right before she asks how
-    John is doing.
+  text: Unlike two-word English 'Not bad.', Olena's Ukrainian reply on line 4 is a single four-syllable word with the accent
+    mark on its third syllable.
 - activity: a1
   block: option_why_0
-  end: 110
+  end: 131
   is_key: null
   item: 2
   option_origin: null
@@ -11466,10 +11534,11 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Correct: look at Olena''s fourth line in Ukrainian — it is one word with the accent mark on the third syllable.'
+  text: 'Correct: look at Olena''s reply for ''Not bad.'' on line 4 — it is a single Ukrainian word with the stress mark on
+    its third syllable.'
 - activity: a1
   block: option_why_1
-  end: 111
+  end: 120
   is_key: null
   item: 2
   option_origin: null
@@ -11482,10 +11551,11 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Incorrect: the English translation has two words, but the Ukrainian reply is one word, and no one says goodbye.'
+  text: 'Incorrect: English uses two words (''Not bad.''), but Olena''s Ukrainian reply on line 4 is written and spoken as
+    one word.'
 - activity: a1
   block: option_why_2
-  end: 95
+  end: 124
   is_key: null
   item: 2
   option_origin: null
@@ -11498,7 +11568,8 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Incorrect: Olena''s greeting at the start is two words and is different from her check-in reply.'
+  text: 'Incorrect: replay Olena''s reply on line 4 and check the accent mark — the stress falls on the third syllable, not
+    the first.'
 - activity: a2
   block: instruction
   end: 70
@@ -11802,10 +11873,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Play each recording by Anna Ohoiko and choose the English meaning that matches what you hear.
+  text: Play each recording by Anna Ohoiko and choose the English meaning asked for in each question.
 - activity: a3
   block: prompt
-  end: 72
+  end: 62
   is_key: null
   item: 0
   option_origin: null
@@ -11818,7 +11889,7 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Play the clip and choose the English meaning that matches what you hear.
+  text: Play the clip and choose the English meaning of what you hear.
 - activity: a3
   block: opt_0
   end: 2
@@ -11949,7 +12020,7 @@ spans:
   text: ' (hi).'
 - activity: a3
   block: option_why_1
-  end: 11
+  end: 96
   is_key: null
   item: 0
   option_origin: null
@@ -11962,42 +12033,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Incorrect: '
-- activity: a3
-  block: option_why_1
-  end: 25
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 11
-  step: s2
-  tab: urok
-  text: До поба́чення.
-- activity: a3
-  block: option_why_1
-  end: 73
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 25
-  step: s2
-  tab: urok
-  text: ' (goodbye) is much longer and used when parting.'
+  text: 'Incorrect: listen again — this short one-word clip is an opening greeting, not a parting phrase.'
 - activity: a3
   block: option_why_2
-  end: 11
+  end: 85
   is_key: null
   item: 0
   option_origin: null
@@ -12010,42 +12049,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Incorrect: '
-- activity: a3
-  block: option_why_2
-  end: 17
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 11
-  step: s2
-  tab: urok
-  text: до́бре
-- activity: a3
-  block: option_why_2
-  end: 61
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 17
-  step: s2
-  tab: urok
-  text: ' (well) is used to answer how you are doing.'
+  text: 'Incorrect: listen again — this opening greeting does not answer how someone is doing.'
 - activity: a3
   block: prompt
-  end: 72
+  end: 73
   is_key: null
   item: 1
   option_origin: null
@@ -12058,7 +12065,7 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Play the clip and choose the English meaning that matches what you hear.
+  text: Play the two-word clip and choose the English meaning of its second word.
 - activity: a3
   block: opt_0
   end: 4
@@ -12125,7 +12132,7 @@ spans:
   text: Все до́бре.
 - activity: a3
   block: explanation
-  end: 29
+  end: 44
   is_key: null
   item: 1
   option_origin: null
@@ -12138,10 +12145,10 @@ spans:
   start: 11
   step: s2
   tab: urok
-  text: ' (All good.) uses '
+  text: ' (Everything is fine.) ends with '
 - activity: a3
   block: explanation
-  end: 35
+  end: 50
   is_key: null
   item: 1
   option_origin: null
@@ -12151,13 +12158,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 2
-  start: 29
+  start: 44
   step: s2
   tab: urok
   text: до́бре
 - activity: a3
   block: explanation
-  end: 90
+  end: 105
   is_key: null
   item: 1
   option_origin: null
@@ -12167,13 +12174,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 3
-  start: 35
+  start: 50
   step: s2
   tab: urok
   text: ' (well) and works with both peers and newly met adults.'
 - activity: a3
   block: option_why_0
-  end: 18
+  end: 28
   is_key: null
   item: 1
   option_origin: null
@@ -12186,10 +12193,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Correct: you hear '
+  text: 'Correct: the second word of '
 - activity: a3
   block: option_why_0
-  end: 24
+  end: 39
   is_key: null
   item: 1
   option_origin: null
@@ -12199,13 +12206,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 1
-  start: 18
+  start: 28
   step: s2
   tab: urok
-  text: до́бре
+  text: Все до́бре.
 - activity: a3
   block: option_why_0
-  end: 35
+  end: 43
   is_key: null
   item: 1
   option_origin: null
@@ -12215,13 +12222,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 24
+  start: 39
   step: s2
   tab: urok
-  text: ' (well) in '
+  text: ' is '
 - activity: a3
   block: option_why_0
-  end: 46
+  end: 49
   is_key: null
   item: 1
   option_origin: null
@@ -12231,108 +12238,12 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 3
-  start: 35
+  start: 43
   step: s2
   tab: urok
-  text: Все до́бре.
+  text: до́бре
 - activity: a3
   block: option_why_0
-  end: 47
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 4
-  start: 46
-  step: s2
-  tab: urok
-  text: .
-- activity: a3
-  block: option_why_1
-  end: 11
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: 'Incorrect: '
-- activity: a3
-  block: option_why_1
-  end: 19
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 11
-  step: s2
-  tab: urok
-  text: Приві́т.
-- activity: a3
-  block: option_why_1
-  end: 52
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 19
-  step: s2
-  tab: urok
-  text: ' (hi) is a short casual greeting.'
-- activity: a3
-  block: option_why_2
-  end: 11
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: 'Incorrect: '
-- activity: a3
-  block: option_why_2
-  end: 25
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 11
-  step: s2
-  tab: urok
-  text: До поба́чення.
-- activity: a3
-  block: option_why_2
   end: 57
   is_key: null
   item: 1
@@ -12342,14 +12253,46 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 2
-  start: 25
+  span: 4
+  start: 49
   step: s2
   tab: urok
-  text: ' (goodbye) is used when parting.'
+  text: ' (well).'
+- activity: a3
+  block: option_why_1
+  end: 90
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: 'Incorrect: listen to the second word of this two-word reply — it is not a casual greeting.'
+- activity: a3
+  block: option_why_2
+  end: 89
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: 'Incorrect: listen to the second word of this check-in reply — it is not a parting phrase.'
 - activity: a3
   block: prompt
-  end: 72
+  end: 73
   is_key: null
   item: 2
   option_origin: null
@@ -12362,7 +12305,7 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Play the clip and choose the English meaning that matches what you hear.
+  text: Play the two-word clip and choose the English meaning of its second word.
 - activity: a3
   block: opt_0
   end: 7
@@ -12461,7 +12404,7 @@ spans:
   text: зва́ти
 - activity: a3
   block: explanation
-  end: 77
+  end: 96
   is_key: null
   item: 2
   option_origin: null
@@ -12474,10 +12417,10 @@ spans:
   start: 43
   step: s2
   tab: urok
-  text: ' (to call) to introduce your name.'
+  text: ' (to call) as its second word to introduce your name.'
 - activity: a3
   block: option_why_0
-  end: 18
+  end: 28
   is_key: null
   item: 2
   option_origin: null
@@ -12490,10 +12433,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Correct: you hear '
+  text: 'Correct: the second word of '
 - activity: a3
   block: option_why_0
-  end: 24
+  end: 40
   is_key: null
   item: 2
   option_origin: null
@@ -12503,13 +12446,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 1
-  start: 18
+  start: 28
   step: s2
   tab: urok
-  text: зва́ти
+  text: Мене́ зва́ти
 - activity: a3
   block: option_why_0
-  end: 38
+  end: 47
   is_key: null
   item: 2
   option_origin: null
@@ -12519,26 +12462,10 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 24
+  start: 40
   step: s2
   tab: urok
-  text: ' (to call) in '
-- activity: a3
-  block: option_why_0
-  end: 50
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 3
-  start: 38
-  step: s2
-  tab: urok
-  text: Мене́ зва́ти
+  text: '... is '
 - activity: a3
   block: option_why_0
   end: 53
@@ -12548,16 +12475,32 @@ spans:
   record_kind: null
   record_side: null
   ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 3
+  start: 47
+  step: s2
+  tab: urok
+  text: зва́ти
+- activity: a3
+  block: option_why_0
+  end: 64
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
   role: instruction
   source: writer_prose
   span: 4
-  start: 50
+  start: 53
   step: s2
   tab: urok
-  text: '...'
+  text: ' (to call).'
 - activity: a3
   block: option_why_1
-  end: 11
+  end: 88
   is_key: null
   item: 2
   option_origin: null
@@ -12570,42 +12513,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Incorrect: '
-- activity: a3
-  block: option_why_1
-  end: 19
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 11
-  step: s2
-  tab: urok
-  text: Приві́т.
-- activity: a3
-  block: option_why_1
-  end: 52
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 19
-  step: s2
-  tab: urok
-  text: ' (hi) is a short casual greeting.'
+  text: 'Incorrect: listen to the second word of this introduction — it is not a casual greeting.'
 - activity: a3
   block: option_why_2
-  end: 11
+  end: 87
   is_key: null
   item: 2
   option_origin: null
@@ -12618,42 +12529,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Incorrect: '
-- activity: a3
-  block: option_why_2
-  end: 25
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 11
-  step: s2
-  tab: urok
-  text: До поба́чення.
-- activity: a3
-  block: option_why_2
-  end: 57
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 25
-  step: s2
-  tab: urok
-  text: ' (goodbye) is used when leaving.'
+  text: 'Incorrect: listen to the second word of this introduction — it is not a parting phrase.'
 - activity: a3
   block: prompt
-  end: 72
+  end: 65
   is_key: null
   item: 3
   option_origin: null
@@ -12666,7 +12545,7 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Play the clip and choose the English meaning that matches what you hear.
+  text: Play the clip and choose the English meaning of the whole phrase.
 - activity: a3
   block: opt_0
   end: 7
@@ -12797,7 +12676,7 @@ spans:
   text: ' (goodbye).'
 - activity: a3
   block: option_why_1
-  end: 11
+  end: 85
   is_key: null
   item: 3
   option_origin: null
@@ -12810,42 +12689,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Incorrect: '
-- activity: a3
-  block: option_why_1
-  end: 19
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 11
-  step: s2
-  tab: urok
-  text: Приві́т.
-- activity: a3
-  block: option_why_1
-  end: 75
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 19
-  step: s2
-  tab: urok
-  text: ' (hi) is a short casual greeting at the start of a chat.'
+  text: 'Incorrect: listen again — this longer parting phrase is not a short opening greeting.'
 - activity: a3
   block: option_why_2
-  end: 11
+  end: 83
   is_key: null
   item: 3
   option_origin: null
@@ -12858,39 +12705,7 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Incorrect: '
-- activity: a3
-  block: option_why_2
-  end: 17
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 11
-  step: s2
-  tab: urok
-  text: до́бре
-- activity: a3
-  block: option_why_2
-  end: 54
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 17
-  step: s2
-  tab: urok
-  text: ' (well) answers how someone is doing.'
+  text: 'Incorrect: listen again — this parting phrase does not answer how someone is doing.'
 - activity: a4
   block: instruction
   end: 67
@@ -12989,7 +12804,7 @@ spans:
   text: Е
 - activity: a4
   block: explanation
-  end: 65
+  end: 116
   is_key: null
   item: 0
   option_origin: null
@@ -13002,10 +12817,10 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Replay the start of the clip to hear the wide open ''ah'' sound of '
+  text: 'Replay the standalone vowel at the start of the clip before the example word to hear the wide, low, unrounded vowel '
 - activity: a4
   block: explanation
-  end: 66
+  end: 117
   is_key: null
   item: 0
   option_origin: null
@@ -13015,13 +12830,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 65
+  start: 116
   step: s4
   tab: urok
   text: А
 - activity: a4
   block: explanation
-  end: 91
+  end: 118
   is_key: null
   item: 0
   option_origin: null
@@ -13031,58 +12846,58 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 66
-  step: s4
-  tab: urok
-  text: ' before the example word.'
-- activity: a4
-  block: option_why_0
-  end: 53
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s4
-  tab: urok
-  text: 'Correct: the clip starts with the open ''ah'' sound of '
-- activity: a4
-  block: option_why_0
-  end: 54
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 53
-  step: s4
-  tab: urok
-  text: А
-- activity: a4
-  block: option_why_0
-  end: 55
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 54
+  start: 117
   step: s4
   tab: urok
   text: .
+- activity: a4
+  block: option_why_0
+  end: 30
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s4
+  tab: urok
+  text: 'Correct: the clip starts with '
+- activity: a4
+  block: option_why_0
+  end: 31
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 30
+  step: s4
+  tab: urok
+  text: А
+- activity: a4
+  block: option_why_0
+  end: 93
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 31
+  step: s4
+  tab: urok
+  text: ', made with a wide-open mouth, low tongue, and unrounded lips.'
 - activity: a4
   block: option_why_1
   end: 30
@@ -13117,7 +12932,7 @@ spans:
   text: О
 - activity: a4
   block: option_why_1
-  end: 71
+  end: 132
   is_key: null
   item: 0
   option_origin: null
@@ -13130,7 +12945,7 @@ spans:
   start: 31
   step: s4
   tab: urok
-  text: ' has rounded lips (''oh''), not open ''ah''.'
+  text: ' rounds the lips with the tongue raised toward the back, while this vowel is wide open and unrounded.'
 - activity: a4
   block: option_why_2
   end: 30
@@ -13165,7 +12980,7 @@ spans:
   text: У
 - activity: a4
   block: option_why_2
-  end: 75
+  end: 114
   is_key: null
   item: 0
   option_origin: null
@@ -13178,7 +12993,7 @@ spans:
   start: 31
   step: s4
   tab: urok
-  text: ' sounds like ''oo'' with tight lips, not ''ah''.'
+  text: ' pulls the lips into a tight circle with a high back tongue, not a wide-open mouth.'
 - activity: a4
   block: option_why_3
   end: 30
@@ -13213,7 +13028,7 @@ spans:
   text: Е
 - activity: a4
   block: option_why_3
-  end: 64
+  end: 126
   is_key: null
   item: 0
   option_origin: null
@@ -13226,7 +13041,7 @@ spans:
   start: 31
   step: s4
   tab: urok
-  text: ' sounds like ''eh'', not open ''ah''.'
+  text: ' raises the front of the tongue to mid height, whereas this vowel opens wide with a low tongue.'
 - activity: a4
   block: prompt
   end: 74
@@ -13309,6 +13124,214 @@ spans:
   text: І
 - activity: a4
   block: explanation
+  end: 100
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s4
+  tab: urok
+  text: 'Replay the standalone vowel right at the start of the clip to hear the rounded, mid-open back vowel '
+- activity: a4
+  block: explanation
+  end: 101
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 100
+  step: s4
+  tab: urok
+  text: О
+- activity: a4
+  block: explanation
+  end: 102
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 101
+  step: s4
+  tab: urok
+  text: .
+- activity: a4
+  block: option_why_0
+  end: 29
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s4
+  tab: urok
+  text: 'Correct: the clip opens with '
+- activity: a4
+  block: option_why_0
+  end: 30
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 29
+  step: s4
+  tab: urok
+  text: О
+- activity: a4
+  block: option_why_0
+  end: 100
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 30
+  step: s4
+  tab: urok
+  text: ', made with rounded lips and the tongue at mid height toward the back.'
+- activity: a4
+  block: option_why_1
+  end: 30
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s4
+  tab: urok
+  text: 'Incorrect: replay the start — '
+- activity: a4
+  block: option_why_1
+  end: 31
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 30
+  step: s4
+  tab: urok
+  text: А
+- activity: a4
+  block: option_why_1
+  end: 110
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 31
+  step: s4
+  tab: urok
+  text: ' is unrounded with a wide-open mouth and low tongue, unlike this rounded vowel.'
+- activity: a4
+  block: option_why_2
+  end: 30
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s4
+  tab: urok
+  text: 'Incorrect: replay the start — '
+- activity: a4
+  block: option_why_2
+  end: 31
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 30
+  step: s4
+  tab: urok
+  text: У
+- activity: a4
+  block: option_why_2
+  end: 91
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 31
+  step: s4
+  tab: urok
+  text: ' raises the tongue higher and narrows the lips tighter than '
+- activity: a4
+  block: option_why_2
+  end: 92
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 91
+  step: s4
+  tab: urok
+  text: О
+- activity: a4
+  block: option_why_2
   end: 93
   is_key: null
   item: 1
@@ -13318,216 +13341,8 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 0
-  start: 0
-  step: s4
-  tab: urok
-  text: 'Replay the standalone vowel right at the start of the clip to hear the rounded ''oh'' sound of '
-- activity: a4
-  block: explanation
-  end: 94
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 93
-  step: s4
-  tab: urok
-  text: О
-- activity: a4
-  block: explanation
-  end: 95
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 94
-  step: s4
-  tab: urok
-  text: .
-- activity: a4
-  block: option_why_0
-  end: 55
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s4
-  tab: urok
-  text: 'Correct: the clip opens with the rounded ''oh'' sound of '
-- activity: a4
-  block: option_why_0
-  end: 56
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 55
-  step: s4
-  tab: urok
-  text: О
-- activity: a4
-  block: option_why_0
-  end: 57
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 56
-  step: s4
-  tab: urok
-  text: .
-- activity: a4
-  block: option_why_1
-  end: 30
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s4
-  tab: urok
-  text: 'Incorrect: replay the start — '
-- activity: a4
-  block: option_why_1
-  end: 31
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 30
-  step: s4
-  tab: urok
-  text: А
-- activity: a4
-  block: option_why_1
-  end: 65
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 31
-  step: s4
-  tab: urok
-  text: ' is a wide ''ah'', not rounded ''oh''.'
-- activity: a4
-  block: option_why_2
-  end: 30
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s4
-  tab: urok
-  text: 'Incorrect: replay the start — '
-- activity: a4
-  block: option_why_2
-  end: 31
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 30
-  step: s4
-  tab: urok
-  text: У
-- activity: a4
-  block: option_why_2
-  end: 61
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 31
-  step: s4
-  tab: urok
-  text: ' is a tighter ''oo'' sound than '
-- activity: a4
-  block: option_why_2
-  end: 62
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 61
-  step: s4
-  tab: urok
-  text: О
-- activity: a4
-  block: option_why_2
-  end: 63
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
   span: 4
-  start: 62
+  start: 92
   step: s4
   tab: urok
   text: .
@@ -13565,7 +13380,7 @@ spans:
   text: І
 - activity: a4
   block: option_why_3
-  end: 59
+  end: 109
   is_key: null
   item: 1
   option_origin: null
@@ -13578,7 +13393,7 @@ spans:
   start: 31
   step: s4
   tab: urok
-  text: ' sounds like ''ee'', not ''oh''.'
+  text: ' pushes the tongue high and forward with unrounded lips, not rounded and back.'
 - activity: a4
   block: prompt
   end: 63
@@ -13661,7 +13476,7 @@ spans:
   text: І
 - activity: a4
   block: explanation
-  end: 61
+  end: 98
   is_key: null
   item: 2
   option_origin: null
@@ -13674,10 +13489,10 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Replay the start of the clip to hear the tight ''oo'' sound of '
+  text: 'Replay the standalone vowel at the start of the clip to hear the high, tightly rounded back vowel '
 - activity: a4
   block: explanation
-  end: 62
+  end: 99
   is_key: null
   item: 2
   option_origin: null
@@ -13687,13 +13502,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 61
+  start: 98
   step: s4
   tab: urok
   text: У
 - activity: a4
   block: explanation
-  end: 63
+  end: 100
   is_key: null
   item: 2
   option_origin: null
@@ -13703,13 +13518,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 62
+  start: 99
   step: s4
   tab: urok
   text: .
 - activity: a4
   block: option_why_0
-  end: 48
+  end: 30
   is_key: null
   item: 2
   option_origin: null
@@ -13722,10 +13537,10 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Correct: the clip starts with the ''oo'' sound of '
+  text: 'Correct: the clip starts with '
 - activity: a4
   block: option_why_0
-  end: 49
+  end: 31
   is_key: null
   item: 2
   option_origin: null
@@ -13735,13 +13550,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 48
+  start: 30
   step: s4
   tab: urok
   text: У
 - activity: a4
   block: option_why_0
-  end: 50
+  end: 96
   is_key: null
   item: 2
   option_origin: null
@@ -13751,10 +13566,10 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 49
+  start: 31
   step: s4
   tab: urok
-  text: .
+  text: ', made with the tongue high in the back and tightly rounded lips.'
 - activity: a4
   block: option_why_1
   end: 30
@@ -13789,7 +13604,7 @@ spans:
   text: О
 - activity: a4
   block: option_why_1
-  end: 61
+  end: 80
   is_key: null
   item: 2
   option_origin: null
@@ -13802,10 +13617,10 @@ spans:
   start: 31
   step: s4
   tab: urok
-  text: ' sounds more open (''oh'') than '
+  text: ' lowers the tongue and opens the lips wider than '
 - activity: a4
   block: option_why_1
-  end: 62
+  end: 81
   is_key: null
   item: 2
   option_origin: null
@@ -13815,13 +13630,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 3
-  start: 61
+  start: 80
   step: s4
   tab: urok
   text: У
 - activity: a4
   block: option_why_1
-  end: 70
+  end: 82
   is_key: null
   item: 2
   option_origin: null
@@ -13831,10 +13646,10 @@ spans:
   role: instruction
   source: writer_prose
   span: 4
-  start: 62
+  start: 81
   step: s4
   tab: urok
-  text: ' (''oo'').'
+  text: .
 - activity: a4
   block: option_why_2
   end: 30
@@ -13869,7 +13684,7 @@ spans:
   text: Е
 - activity: a4
   block: option_why_2
-  end: 71
+  end: 119
   is_key: null
   item: 2
   option_origin: null
@@ -13882,7 +13697,7 @@ spans:
   start: 31
   step: s4
   tab: urok
-  text: ' sounds like ''eh'', without rounded lips.'
+  text: ' keeps the lips unrounded and moves the tongue forward, not tightly rounded in the back.'
 - activity: a4
   block: option_why_3
   end: 30
@@ -13917,7 +13732,7 @@ spans:
   text: І
 - activity: a4
   block: option_why_3
-  end: 59
+  end: 108
   is_key: null
   item: 2
   option_origin: null
@@ -13930,7 +13745,39 @@ spans:
   start: 31
   step: s4
   tab: urok
-  text: ' sounds like ''ee'', not ''oo''.'
+  text: ' keeps the tongue high in the front with unrounded lips, unlike rounded back '
+- activity: a4
+  block: option_why_3
+  end: 109
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 108
+  step: s4
+  tab: urok
+  text: У
+- activity: a4
+  block: option_why_3
+  end: 110
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 109
+  step: s4
+  tab: urok
+  text: .
 - activity: a4
   block: prompt
   end: 74
@@ -14013,7 +13860,7 @@ spans:
   text: У
 - activity: a4
   block: explanation
-  end: 85
+  end: 99
   is_key: null
   item: 3
   option_origin: null
@@ -14026,10 +13873,10 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Replay the standalone vowel at the start of the clip to hear the clear ''eh'' sound of '
+  text: 'Replay the standalone vowel at the start of the clip to hear the unrounded, mid-height front vowel '
 - activity: a4
   block: explanation
-  end: 86
+  end: 100
   is_key: null
   item: 3
   option_origin: null
@@ -14039,13 +13886,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 85
+  start: 99
   step: s4
   tab: urok
   text: Е
 - activity: a4
   block: explanation
-  end: 87
+  end: 101
   is_key: null
   item: 3
   option_origin: null
@@ -14055,13 +13902,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 86
+  start: 100
   step: s4
   tab: urok
   text: .
 - activity: a4
   block: option_why_0
-  end: 47
+  end: 29
   is_key: null
   item: 3
   option_origin: null
@@ -14074,10 +13921,10 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Correct: the clip opens with the ''eh'' sound of '
+  text: 'Correct: the clip opens with '
 - activity: a4
   block: option_why_0
-  end: 48
+  end: 30
   is_key: null
   item: 3
   option_origin: null
@@ -14087,13 +13934,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 47
+  start: 29
   step: s4
   tab: urok
   text: Е
 - activity: a4
   block: option_why_0
-  end: 49
+  end: 103
   is_key: null
   item: 3
   option_origin: null
@@ -14103,10 +13950,10 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 48
+  start: 30
   step: s4
   tab: urok
-  text: .
+  text: ', made with unrounded lips and the tongue at mid height toward the front.'
 - activity: a4
   block: option_why_1
   end: 30
@@ -14141,7 +13988,7 @@ spans:
   text: А
 - activity: a4
   block: option_why_1
-  end: 53
+  end: 86
   is_key: null
   item: 3
   option_origin: null
@@ -14154,10 +14001,10 @@ spans:
   start: 31
   step: s4
   tab: urok
-  text: ' is wider (''ah'') than '
+  text: ' drops the tongue lower and opens the mouth wider than '
 - activity: a4
   block: option_why_1
-  end: 54
+  end: 87
   is_key: null
   item: 3
   option_origin: null
@@ -14167,13 +14014,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 3
-  start: 53
+  start: 86
   step: s4
   tab: urok
   text: Е
 - activity: a4
   block: option_why_1
-  end: 62
+  end: 88
   is_key: null
   item: 3
   option_origin: null
@@ -14183,10 +14030,10 @@ spans:
   role: instruction
   source: writer_prose
   span: 4
-  start: 54
+  start: 87
   step: s4
   tab: urok
-  text: ' (''eh'').'
+  text: .
 - activity: a4
   block: option_why_2
   end: 30
@@ -14221,7 +14068,7 @@ spans:
   text: І
 - activity: a4
   block: option_why_2
-  end: 68
+  end: 92
   is_key: null
   item: 3
   option_origin: null
@@ -14234,7 +14081,39 @@ spans:
   start: 31
   step: s4
   tab: urok
-  text: ' sounds like ''ee'', sharper than ''eh''.'
+  text: ' raises the front of the tongue much higher and tighter than '
+- activity: a4
+  block: option_why_2
+  end: 93
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 92
+  step: s4
+  tab: urok
+  text: Е
+- activity: a4
+  block: option_why_2
+  end: 94
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 93
+  step: s4
+  tab: urok
+  text: .
 - activity: a4
   block: option_why_3
   end: 30
@@ -14269,7 +14148,7 @@ spans:
   text: У
 - activity: a4
   block: option_why_3
-  end: 67
+  end: 116
   is_key: null
   item: 3
   option_origin: null
@@ -14282,7 +14161,39 @@ spans:
   start: 31
   step: s4
   tab: urok
-  text: ' sounds like ''oo'' with rounded lips.'
+  text: ' pulls the tongue high in the back with tightly rounded lips, unlike unrounded front '
+- activity: a4
+  block: option_why_3
+  end: 117
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 116
+  step: s4
+  tab: urok
+  text: Е
+- activity: a4
+  block: option_why_3
+  end: 118
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 117
+  step: s4
+  tab: urok
+  text: .
 - activity: a4
   block: prompt
   end: 63
@@ -14365,7 +14276,7 @@ spans:
   text: О
 - activity: a4
   block: explanation
-  end: 62
+  end: 101
   is_key: null
   item: 4
   option_origin: null
@@ -14378,10 +14289,10 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Replay the start of the clip to hear the bright ''ee'' sound of '
+  text: 'Replay the standalone vowel at the start of the clip to hear the high, narrow, unrounded front vowel '
 - activity: a4
   block: explanation
-  end: 63
+  end: 102
   is_key: null
   item: 4
   option_origin: null
@@ -14391,13 +14302,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 62
+  start: 101
   step: s4
   tab: urok
   text: І
 - activity: a4
   block: explanation
-  end: 64
+  end: 103
   is_key: null
   item: 4
   option_origin: null
@@ -14407,13 +14318,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 63
+  start: 102
   step: s4
   tab: urok
   text: .
 - activity: a4
   block: option_why_0
-  end: 47
+  end: 29
   is_key: null
   item: 4
   option_origin: null
@@ -14426,10 +14337,10 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Correct: the clip opens with the ''ee'' sound of '
+  text: 'Correct: the clip opens with '
 - activity: a4
   block: option_why_0
-  end: 48
+  end: 30
   is_key: null
   item: 4
   option_origin: null
@@ -14439,13 +14350,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 47
+  start: 29
   step: s4
   tab: urok
   text: І
 - activity: a4
   block: option_why_0
-  end: 49
+  end: 101
   is_key: null
   item: 4
   option_origin: null
@@ -14455,10 +14366,10 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 48
+  start: 30
   step: s4
   tab: urok
-  text: .
+  text: ', made with unrounded lips and the tongue raised high toward the front.'
 - activity: a4
   block: option_why_1
   end: 30
@@ -14493,7 +14404,7 @@ spans:
   text: Е
 - activity: a4
   block: option_why_1
-  end: 59
+  end: 93
   is_key: null
   item: 4
   option_origin: null
@@ -14506,7 +14417,39 @@ spans:
   start: 31
   step: s4
   tab: urok
-  text: ' sounds like ''eh'', not ''ee''.'
+  text: ' lowers the front of the tongue to mid height, more open than '
+- activity: a4
+  block: option_why_1
+  end: 94
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 93
+  step: s4
+  tab: urok
+  text: І
+- activity: a4
+  block: option_why_1
+  end: 95
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 94
+  step: s4
+  tab: urok
+  text: .
 - activity: a4
   block: option_why_2
   end: 30
@@ -14541,7 +14484,7 @@ spans:
   text: А
 - activity: a4
   block: option_why_2
-  end: 64
+  end: 96
   is_key: null
   item: 4
   option_origin: null
@@ -14554,7 +14497,39 @@ spans:
   start: 31
   step: s4
   tab: urok
-  text: ' sounds like wide ''ah'', not ''ee''.'
+  text: ' drops the tongue low with a wide-open mouth, unlike high narrow '
+- activity: a4
+  block: option_why_2
+  end: 97
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 96
+  step: s4
+  tab: urok
+  text: І
+- activity: a4
+  block: option_why_2
+  end: 98
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 97
+  step: s4
+  tab: urok
+  text: .
 - activity: a4
   block: option_why_3
   end: 30
@@ -14589,7 +14564,7 @@ spans:
   text: О
 - activity: a4
   block: option_why_3
-  end: 67
+  end: 117
   is_key: null
   item: 4
   option_origin: null
@@ -14602,7 +14577,7 @@ spans:
   start: 31
   step: s4
   tab: urok
-  text: ' sounds like rounded ''oh'', not ''ee''.'
+  text: ' rounds the lips with the tongue toward the back, not unrounded and high in the front.'
 - activity: a4
   block: prompt
   end: 80
@@ -14685,7 +14660,7 @@ spans:
   text: Р
 - activity: a4
   block: explanation
-  end: 97
+  end: 68
   is_key: null
   item: 5
   option_origin: null
@@ -14698,10 +14673,10 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Replay the start of the example word (skip the letter name) to hear the closed-lips ''m'' sound of '
+  text: 'Replay the start of the example word (skip the letter name) to hear '
 - activity: a4
   block: explanation
-  end: 98
+  end: 69
   is_key: null
   item: 5
   option_origin: null
@@ -14711,13 +14686,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 97
+  start: 68
   step: s4
   tab: urok
   text: М
 - activity: a4
   block: explanation
-  end: 99
+  end: 121
   is_key: null
   item: 5
   option_origin: null
@@ -14727,13 +14702,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 98
+  start: 69
   step: s4
   tab: urok
-  text: .
+  text: ', made by closing both lips with a steady nasal hum.'
 - activity: a4
   block: option_why_0
-  end: 55
+  end: 38
   is_key: null
   item: 5
   option_origin: null
@@ -14746,10 +14721,10 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Correct: the example word begins with the ''m'' sound of '
+  text: 'Correct: the example word begins with '
 - activity: a4
   block: option_why_0
-  end: 56
+  end: 39
   is_key: null
   item: 5
   option_origin: null
@@ -14759,13 +14734,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 55
+  start: 38
   step: s4
   tab: urok
   text: М
 - activity: a4
   block: option_why_0
-  end: 57
+  end: 85
   is_key: null
   item: 5
   option_origin: null
@@ -14775,10 +14750,10 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 56
+  start: 39
   step: s4
   tab: urok
-  text: .
+  text: ', made with both lips closed and a steady hum.'
 - activity: a4
   block: option_why_1
   end: 37
@@ -14813,7 +14788,7 @@ spans:
   text: Н
 - activity: a4
   block: option_why_1
-  end: 76
+  end: 114
   is_key: null
   item: 5
   option_origin: null
@@ -14826,7 +14801,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' starts with ''n'', not closed-lips ''m''.'
+  text: ' presses the tongue tip behind the upper teeth instead of closing both lips.'
 - activity: a4
   block: option_why_2
   end: 37
@@ -14861,7 +14836,7 @@ spans:
   text: Л
 - activity: a4
   block: option_why_2
-  end: 85
+  end: 112
   is_key: null
   item: 5
   option_origin: null
@@ -14874,7 +14849,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' starts with an ''l'' sound, not closed-lips ''m''.'
+  text: ' lets air flow along the sides of the tongue instead of closing both lips.'
 - activity: a4
   block: option_why_3
   end: 37
@@ -14909,7 +14884,7 @@ spans:
   text: Р
 - activity: a4
   block: option_why_3
-  end: 82
+  end: 96
   is_key: null
   item: 5
   option_origin: null
@@ -14922,7 +14897,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' taps the tongue (''r''), not closed-lips ''m''.'
+  text: ' taps the tongue tip rapidly instead of closing both lips.'
 - activity: a4
   block: prompt
   end: 80
@@ -15005,7 +14980,7 @@ spans:
   text: К
 - activity: a4
   block: explanation
-  end: 79
+  end: 56
   is_key: null
   item: 6
   option_origin: null
@@ -15018,10 +14993,10 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Replay the first sound of the example word to hear the clear hard ''n'' sound of '
+  text: 'Replay the first sound of the example word to hear hard '
 - activity: a4
   block: explanation
-  end: 80
+  end: 57
   is_key: null
   item: 6
   option_origin: null
@@ -15031,13 +15006,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 79
+  start: 56
   step: s4
   tab: urok
   text: Н
 - activity: a4
   block: explanation
-  end: 81
+  end: 119
   is_key: null
   item: 6
   option_origin: null
@@ -15047,10 +15022,10 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 80
+  start: 57
   step: s4
   tab: urok
-  text: .
+  text: ', made with the tongue tip at the upper teeth and a nasal hum.'
 - activity: a4
   block: option_why_0
   end: 43
@@ -15085,7 +15060,7 @@ spans:
   text: Н
 - activity: a4
   block: option_why_0
-  end: 45
+  end: 106
   is_key: null
   item: 6
   option_origin: null
@@ -15098,7 +15073,7 @@ spans:
   start: 44
   step: s4
   tab: urok
-  text: .
+  text: ', a humming sound made with the tongue tip at the upper teeth.'
 - activity: a4
   block: option_why_1
   end: 37
@@ -15133,7 +15108,7 @@ spans:
   text: М
 - activity: a4
   block: option_why_1
-  end: 81
+  end: 109
   is_key: null
   item: 6
   option_origin: null
@@ -15146,7 +15121,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' closes the lips (''m''), while you hear ''n''.'
+  text: ' closes both lips, whereas this sound uses the tongue tip at the teeth.'
 - activity: a4
   block: option_why_2
   end: 37
@@ -15181,7 +15156,7 @@ spans:
   text: Т
 - activity: a4
   block: option_why_2
-  end: 73
+  end: 83
   is_key: null
   item: 6
   option_origin: null
@@ -15194,7 +15169,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' is a quick ''t'', not a humming ''n''.'
+  text: ' is a quick crisp burst, not a humming sound.'
 - activity: a4
   block: option_why_3
   end: 37
@@ -15229,7 +15204,7 @@ spans:
   text: К
 - activity: a4
   block: option_why_3
-  end: 72
+  end: 105
   is_key: null
   item: 6
   option_origin: null
@@ -15242,7 +15217,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' starts with a crisp ''k'', not ''n''.'
+  text: ' is a sharp burst from the back of the tongue, not a humming sound.'
 - activity: a4
   block: prompt
   end: 80
@@ -15325,7 +15300,7 @@ spans:
   text: Н
 - activity: a4
   block: explanation
-  end: 74
+  end: 56
   is_key: null
   item: 7
   option_origin: null
@@ -15338,10 +15313,10 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Replay the first sound of the example word to hear the crisp ''t'' sound of '
+  text: 'Replay the first sound of the example word to hear hard '
 - activity: a4
   block: explanation
-  end: 75
+  end: 57
   is_key: null
   item: 7
   option_origin: null
@@ -15351,13 +15326,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 74
+  start: 56
   step: s4
   tab: urok
   text: Т
 - activity: a4
   block: explanation
-  end: 76
+  end: 112
   is_key: null
   item: 7
   option_origin: null
@@ -15367,10 +15342,10 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 75
+  start: 57
   step: s4
   tab: urok
-  text: .
+  text: ', a crisp burst with the tongue tip at the upper teeth.'
 - activity: a4
   block: option_why_0
   end: 43
@@ -15405,7 +15380,7 @@ spans:
   text: Т
 - activity: a4
   block: option_why_0
-  end: 45
+  end: 99
   is_key: null
   item: 7
   option_origin: null
@@ -15418,7 +15393,7 @@ spans:
   start: 44
   step: s4
   tab: urok
-  text: .
+  text: ', a crisp burst from the tongue tip at the upper teeth.'
 - activity: a4
   block: option_why_1
   end: 37
@@ -15453,7 +15428,7 @@ spans:
   text: К
 - activity: a4
   block: option_why_1
-  end: 64
+  end: 114
   is_key: null
   item: 7
   option_origin: null
@@ -15466,7 +15441,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' starts with ''k'', not ''t''.'
+  text: ' releases from the back of the tongue, not from the tongue tip at the teeth.'
 - activity: a4
   block: option_why_2
   end: 37
@@ -15501,7 +15476,7 @@ spans:
   text: С
 - activity: a4
   block: option_why_2
-  end: 81
+  end: 86
   is_key: null
   item: 7
   option_origin: null
@@ -15514,7 +15489,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' starts with a steady ''s'', not a crisp ''t''.'
+  text: ' is a steady hissing airflow, not a quick burst.'
 - activity: a4
   block: option_why_3
   end: 37
@@ -15549,7 +15524,7 @@ spans:
   text: Н
 - activity: a4
   block: option_why_3
-  end: 74
+  end: 91
   is_key: null
   item: 7
   option_origin: null
@@ -15562,7 +15537,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' starts with a humming ''n'', not ''t''.'
+  text: ' is a voiced hum through the nose, not a crisp burst.'
 - activity: a4
   block: prompt
   end: 80
@@ -15645,70 +15620,6 @@ spans:
   text: С
 - activity: a4
   block: explanation
-  end: 79
-  is_key: null
-  item: 8
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s4
-  tab: urok
-  text: 'Replay the very first sound of the example word to hear the crisp ''k'' sound of '
-- activity: a4
-  block: explanation
-  end: 80
-  is_key: null
-  item: 8
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 79
-  step: s4
-  tab: urok
-  text: К
-- activity: a4
-  block: explanation
-  end: 81
-  is_key: null
-  item: 8
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 80
-  step: s4
-  tab: urok
-  text: .
-- activity: a4
-  block: option_why_0
-  end: 55
-  is_key: null
-  item: 8
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s4
-  tab: urok
-  text: 'Correct: the example word begins with the ''k'' sound of '
-- activity: a4
-  block: option_why_0
   end: 56
   is_key: null
   item: 8
@@ -15716,16 +15627,32 @@ spans:
   record_kind: null
   record_side: null
   ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s4
+  tab: urok
+  text: 'Replay the very first sound of the example word to hear '
+- activity: a4
+  block: explanation
+  end: 57
+  is_key: null
+  item: 8
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
   role: phonetics
   source: writer_prose
   span: 1
-  start: 55
+  start: 56
   step: s4
   tab: urok
   text: К
 - activity: a4
-  block: option_why_0
-  end: 57
+  block: explanation
+  end: 101
   is_key: null
   item: 8
   option_origin: null
@@ -15735,10 +15662,58 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 56
+  start: 57
   step: s4
   tab: urok
-  text: .
+  text: ', a crisp burst from the back of the tongue.'
+- activity: a4
+  block: option_why_0
+  end: 38
+  is_key: null
+  item: 8
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s4
+  tab: urok
+  text: 'Correct: the example word begins with '
+- activity: a4
+  block: option_why_0
+  end: 39
+  is_key: null
+  item: 8
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 38
+  step: s4
+  tab: urok
+  text: К
+- activity: a4
+  block: option_why_0
+  end: 92
+  is_key: null
+  item: 8
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 39
+  step: s4
+  tab: urok
+  text: ', a sharp burst released from the back of the tongue.'
 - activity: a4
   block: option_why_1
   end: 37
@@ -15773,7 +15748,7 @@ spans:
   text: Т
 - activity: a4
   block: option_why_1
-  end: 64
+  end: 115
   is_key: null
   item: 8
   option_origin: null
@@ -15786,7 +15761,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' starts with ''t'', not ''k''.'
+  text: ' releases from the tongue tip at the upper teeth, not the back of the tongue.'
 - activity: a4
   block: option_why_2
   end: 37
@@ -15821,7 +15796,7 @@ spans:
   text: Р
 - activity: a4
   block: option_why_2
-  end: 73
+  end: 99
   is_key: null
   item: 8
   option_origin: null
@@ -15834,7 +15809,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' starts with a tapped ''r'', not ''k''.'
+  text: ' taps the tongue tip rapidly, not a back-of-the-tongue burst.'
 - activity: a4
   block: option_why_3
   end: 37
@@ -15869,7 +15844,7 @@ spans:
   text: С
 - activity: a4
   block: option_why_3
-  end: 73
+  end: 84
   is_key: null
   item: 8
   option_origin: null
@@ -15882,7 +15857,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' starts with a steady ''s'', not ''k''.'
+  text: ' is a steady hissing sound, not a sharp burst.'
 - activity: a4
   block: prompt
   end: 69
@@ -15997,7 +15972,7 @@ spans:
   text: Р
 - activity: a4
   block: explanation
-  end: 68
+  end: 51
   is_key: null
   item: 9
   option_origin: null
@@ -16010,10 +15985,10 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Replay the middle of the example word to hear the hard ''l'' sound of '
+  text: 'Replay the middle of the example word to hear hard '
 - activity: a4
   block: explanation
-  end: 69
+  end: 52
   is_key: null
   item: 9
   option_origin: null
@@ -16023,13 +15998,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 68
+  start: 51
   step: s4
   tab: urok
   text: Л
 - activity: a4
   block: explanation
-  end: 83
+  end: 66
   is_key: null
   item: 9
   option_origin: null
@@ -16039,13 +16014,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 69
+  start: 52
   step: s4
   tab: urok
   text: ' right before '
 - activity: a4
   block: explanation
-  end: 84
+  end: 67
   is_key: null
   item: 9
   option_origin: null
@@ -16055,13 +16030,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 3
-  start: 83
+  start: 66
   step: s4
   tab: urok
   text: у
 - activity: a4
   block: explanation
-  end: 85
+  end: 140
   is_key: null
   item: 9
   option_origin: null
@@ -16071,10 +16046,10 @@ spans:
   role: instruction
   source: writer_prose
   span: 4
-  start: 84
+  start: 67
   step: s4
   tab: urok
-  text: .
+  text: ', made with the tongue tip at the teeth while air flows around its sides.'
 - activity: a4
   block: option_why_0
   end: 14
@@ -16141,7 +16116,7 @@ spans:
   text: у
 - activity: a4
   block: option_why_0
-  end: 61
+  end: 89
   is_key: null
   item: 9
   option_origin: null
@@ -16154,10 +16129,10 @@ spans:
   start: 39
   step: s4
   tab: urok
-  text: ' in this example word.'
+  text: ', flowing smoothly around the sides of the tongue.'
 - activity: a4
   block: option_why_1
-  end: 66
+  end: 43
   is_key: null
   item: 9
   option_origin: null
@@ -16170,10 +16145,10 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Incorrect: replay the middle of the word — you hear ''l'', not ''m'' ('
+  text: 'Incorrect: replay the middle of the word — '
 - activity: a4
   block: option_why_1
-  end: 67
+  end: 44
   is_key: null
   item: 9
   option_origin: null
@@ -16183,13 +16158,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 66
+  start: 43
   step: s4
   tab: urok
   text: М
 - activity: a4
   block: option_why_1
-  end: 69
+  end: 88
   is_key: null
   item: 9
   option_origin: null
@@ -16199,13 +16174,45 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 67
+  start: 44
   step: s4
   tab: urok
-  text: ).
+  text: ' closes both lips with a hum, unlike smooth '
+- activity: a4
+  block: option_why_1
+  end: 89
+  is_key: null
+  item: 9
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 88
+  step: s4
+  tab: urok
+  text: Л
+- activity: a4
+  block: option_why_1
+  end: 90
+  is_key: null
+  item: 9
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 89
+  step: s4
+  tab: urok
+  text: .
 - activity: a4
   block: option_why_2
-  end: 66
+  end: 43
   is_key: null
   item: 9
   option_origin: null
@@ -16218,10 +16225,10 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Incorrect: replay the middle of the word — you hear ''l'', not ''n'' ('
+  text: 'Incorrect: replay the middle of the word — '
 - activity: a4
   block: option_why_2
-  end: 67
+  end: 44
   is_key: null
   item: 9
   option_origin: null
@@ -16231,13 +16238,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 66
+  start: 43
   step: s4
   tab: urok
   text: Н
 - activity: a4
   block: option_why_2
-  end: 69
+  end: 82
   is_key: null
   item: 9
   option_origin: null
@@ -16247,44 +16254,12 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 67
+  start: 44
   step: s4
   tab: urok
-  text: ).
+  text: ' hums through the nose, unlike smooth '
 - activity: a4
-  block: option_why_3
-  end: 80
-  is_key: null
-  item: 9
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s4
-  tab: urok
-  text: 'Incorrect: replay the middle of the word — you hear smooth ''l'', not tapped ''r'' ('
-- activity: a4
-  block: option_why_3
-  end: 81
-  is_key: null
-  item: 9
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 80
-  step: s4
-  tab: urok
-  text: Р
-- activity: a4
-  block: option_why_3
+  block: option_why_2
   end: 83
   is_key: null
   item: 9
@@ -16292,13 +16267,109 @@ spans:
   record_kind: null
   record_side: null
   ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 82
+  step: s4
+  tab: urok
+  text: Л
+- activity: a4
+  block: option_why_2
+  end: 84
+  is_key: null
+  item: 9
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 83
+  step: s4
+  tab: urok
+  text: .
+- activity: a4
+  block: option_why_3
+  end: 43
+  is_key: null
+  item: 9
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s4
+  tab: urok
+  text: 'Incorrect: replay the middle of the word — '
+- activity: a4
+  block: option_why_3
+  end: 44
+  is_key: null
+  item: 9
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 43
+  step: s4
+  tab: urok
+  text: Р
+- activity: a4
+  block: option_why_3
+  end: 88
+  is_key: null
+  item: 9
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
   role: instruction
   source: writer_prose
   span: 2
-  start: 81
+  start: 44
   step: s4
   tab: urok
-  text: ).
+  text: ' taps the tongue tip rapidly, unlike smooth '
+- activity: a4
+  block: option_why_3
+  end: 89
+  is_key: null
+  item: 9
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 88
+  step: s4
+  tab: urok
+  text: Л
+- activity: a4
+  block: option_why_3
+  end: 90
+  is_key: null
+  item: 9
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 89
+  step: s4
+  tab: urok
+  text: .
 - activity: a4
   block: prompt
   end: 80
@@ -16381,7 +16452,7 @@ spans:
   text: Л
 - activity: a4
   block: explanation
-  end: 82
+  end: 51
   is_key: null
   item: 10
   option_origin: null
@@ -16394,10 +16465,10 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Replay the first sound of the example word to hear the clear hissing ''s'' sound of '
+  text: 'Replay the first sound of the example word to hear '
 - activity: a4
   block: explanation
-  end: 83
+  end: 52
   is_key: null
   item: 10
   option_origin: null
@@ -16407,13 +16478,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 82
+  start: 51
   step: s4
   tab: urok
   text: С
 - activity: a4
   block: explanation
-  end: 84
+  end: 122
   is_key: null
   item: 10
   option_origin: null
@@ -16423,13 +16494,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 83
+  start: 52
   step: s4
   tab: urok
-  text: .
+  text: ', a steady hissing stream of air with the tongue near the upper teeth.'
 - activity: a4
   block: option_why_0
-  end: 55
+  end: 38
   is_key: null
   item: 10
   option_origin: null
@@ -16442,10 +16513,10 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Correct: the example word begins with the ''s'' sound of '
+  text: 'Correct: the example word begins with '
 - activity: a4
   block: option_why_0
-  end: 56
+  end: 39
   is_key: null
   item: 10
   option_origin: null
@@ -16455,13 +16526,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 55
+  start: 38
   step: s4
   tab: urok
   text: С
 - activity: a4
   block: option_why_0
-  end: 57
+  end: 89
   is_key: null
   item: 10
   option_origin: null
@@ -16471,10 +16542,10 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 56
+  start: 39
   step: s4
   tab: urok
-  text: .
+  text: ', a steady narrow stream of air through the teeth.'
 - activity: a4
   block: option_why_1
   end: 37
@@ -16509,7 +16580,7 @@ spans:
   text: Т
 - activity: a4
   block: option_why_1
-  end: 72
+  end: 84
   is_key: null
   item: 10
   option_origin: null
@@ -16522,7 +16593,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' is a quick ''t'', not a steady ''s''.'
+  text: ' is a quick burst, not a steady hissing sound.'
 - activity: a4
   block: option_why_2
   end: 37
@@ -16557,7 +16628,7 @@ spans:
   text: К
 - activity: a4
   block: option_why_2
-  end: 72
+  end: 103
   is_key: null
   item: 10
   option_origin: null
@@ -16570,7 +16641,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' starts with a crisp ''k'', not ''s''.'
+  text: ' is a sharp burst from the back of the tongue, not a steady hiss.'
 - activity: a4
   block: option_why_3
   end: 37
@@ -16605,7 +16676,7 @@ spans:
   text: Л
 - activity: a4
   block: option_why_3
-  end: 73
+  end: 87
   is_key: null
   item: 10
   option_origin: null
@@ -16618,7 +16689,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' starts with an ''l'' sound, not ''s''.'
+  text: ' glides smoothly with voice, not as a sharp hiss.'
 - activity: a4
   block: prompt
   end: 80
@@ -16701,7 +16772,7 @@ spans:
   text: С
 - activity: a4
   block: explanation
-  end: 75
+  end: 51
   is_key: null
   item: 11
   option_origin: null
@@ -16714,9 +16785,73 @@ spans:
   start: 0
   step: s4
   tab: urok
-  text: 'Replay the first sound of the example word to hear the tapped ''r'' sound of '
+  text: 'Replay the first sound of the example word to hear '
 - activity: a4
   block: explanation
+  end: 52
+  is_key: null
+  item: 11
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 51
+  step: s4
+  tab: urok
+  text: Р
+- activity: a4
+  block: explanation
+  end: 117
+  is_key: null
+  item: 11
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 52
+  step: s4
+  tab: urok
+  text: ', made with a quick tap of the tongue tip behind the upper teeth.'
+- activity: a4
+  block: option_why_0
+  end: 38
+  is_key: null
+  item: 11
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s4
+  tab: urok
+  text: 'Correct: the example word begins with '
+- activity: a4
+  block: option_why_0
+  end: 39
+  is_key: null
+  item: 11
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 38
+  step: s4
+  tab: urok
+  text: Р
+- activity: a4
+  block: option_why_0
   end: 76
   is_key: null
   item: 11
@@ -16724,77 +16859,13 @@ spans:
   record_kind: null
   record_side: null
   ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 75
-  step: s4
-  tab: urok
-  text: Р
-- activity: a4
-  block: explanation
-  end: 77
-  is_key: null
-  item: 11
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
   role: instruction
   source: writer_prose
   span: 2
-  start: 76
+  start: 39
   step: s4
   tab: urok
-  text: .
-- activity: a4
-  block: option_why_0
-  end: 62
-  is_key: null
-  item: 11
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s4
-  tab: urok
-  text: 'Correct: the example word begins with the tapped ''r'' sound of '
-- activity: a4
-  block: option_why_0
-  end: 63
-  is_key: null
-  item: 11
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 62
-  step: s4
-  tab: urok
-  text: Р
-- activity: a4
-  block: option_why_0
-  end: 64
-  is_key: null
-  item: 11
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 63
-  step: s4
-  tab: urok
-  text: .
+  text: ', with a quick tap of the tongue tip.'
 - activity: a4
   block: option_why_1
   end: 37
@@ -16829,7 +16900,7 @@ spans:
   text: Л
 - activity: a4
   block: option_why_1
-  end: 73
+  end: 86
   is_key: null
   item: 11
   option_origin: null
@@ -16842,7 +16913,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' is a smooth ''l'', not a tapped ''r''.'
+  text: ' glides smoothly without tapping the tongue tip.'
 - activity: a4
   block: option_why_2
   end: 37
@@ -16877,7 +16948,7 @@ spans:
   text: М
 - activity: a4
   block: option_why_2
-  end: 77
+  end: 101
   is_key: null
   item: 11
   option_origin: null
@@ -16890,7 +16961,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' closes the lips (''m''), not tapped ''r''.'
+  text: ' closes both lips with a hum instead of tapping the tongue tip.'
 - activity: a4
   block: option_why_3
   end: 37
@@ -16925,7 +16996,7 @@ spans:
   text: С
 - activity: a4
   block: option_why_3
-  end: 80
+  end: 96
   is_key: null
   item: 11
   option_origin: null
@@ -16938,7 +17009,7 @@ spans:
   start: 38
   step: s4
   tab: urok
-  text: ' starts with a steady ''s'', not tapped ''r''.'
+  text: ' is a steady hissing sound instead of a tapped tongue tip.'
 - activity: a5
   block: instruction
   end: 68
@@ -18266,7 +18337,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Play the clip and choose the English meaning that matches what you hear.
+  text: Play the two-word clip and choose the English meaning of its first word.
 - activity: a6
   block: opt_0
   end: 3
@@ -18381,7 +18452,7 @@ spans:
   text: ' (how).'
 - activity: a6
   block: option_why_0
-  end: 18
+  end: 27
   is_key: null
   item: 3
   option_origin: null
@@ -18394,10 +18465,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Correct: you hear '
+  text: 'Correct: the first word of '
 - activity: a6
   block: option_why_0
-  end: 20
+  end: 33
   is_key: null
   item: 3
   option_origin: null
@@ -18407,13 +18478,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 1
-  start: 18
+  start: 27
   step: null
   tab: vpravy
-  text: як
+  text: Як ти?
 - activity: a6
   block: option_why_0
-  end: 43
+  end: 37
   is_key: null
   item: 3
   option_origin: null
@@ -18423,13 +18494,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 20
+  start: 33
   step: null
   tab: vpravy
-  text: ' (how) at the start of '
+  text: ' is '
 - activity: a6
   block: option_why_0
-  end: 49
+  end: 39
   is_key: null
   item: 3
   option_origin: null
@@ -18439,13 +18510,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 3
-  start: 43
+  start: 37
   step: null
   tab: vpravy
-  text: Як ти?
+  text: як
 - activity: a6
   block: option_why_0
-  end: 50
+  end: 46
   is_key: null
   item: 3
   option_origin: null
@@ -18455,13 +18526,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 4
-  start: 49
+  start: 39
   step: null
   tab: vpravy
-  text: .
+  text: ' (how).'
 - activity: a6
   block: option_why_1
-  end: 11
+  end: 91
   is_key: null
   item: 3
   option_origin: null
@@ -18474,42 +18545,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Incorrect: '
-- activity: a6
-  block: option_why_1
-  end: 19
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 11
-  step: null
-  tab: vpravy
-  text: Приві́т.
-- activity: a6
-  block: option_why_1
-  end: 45
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 19
-  step: null
-  tab: vpravy
-  text: ' (hi) is a short greeting.'
+  text: 'Incorrect: listen again to the first word of this two-word question — it is not a greeting.'
 - activity: a6
   block: option_why_2
-  end: 11
+  end: 91
   is_key: null
   item: 3
   option_origin: null
@@ -18522,39 +18561,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Incorrect: '
-- activity: a6
-  block: option_why_2
-  end: 25
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 11
-  step: null
-  tab: vpravy
-  text: До поба́чення.
-- activity: a6
-  block: option_why_2
-  end: 57
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 25
-  step: null
-  tab: vpravy
-  text: ' (goodbye) is a longer farewell.'
+  text: 'Incorrect: listen again to the first word of this two-word question — it is not a farewell.'
 - activity: a7
   block: instruction
   end: 112
@@ -18781,7 +18788,7 @@ spans:
   text: .
 - activity: a7
   block: option_why_0
-  end: 9
+  end: 15
   is_key: null
   item: 0
   option_origin: null
@@ -18794,10 +18801,106 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Correct: '
+  text: 'Correct: blend '
 - activity: a7
   block: option_why_0
-  end: 12
+  end: 16
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 15
+  step: null
+  tab: vpravy
+  text: к
+- activity: a7
+  block: option_why_0
+  end: 18
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 16
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a7
+  block: option_why_0
+  end: 19
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 18
+  step: null
+  tab: vpravy
+  text: і
+- activity: a7
+  block: option_why_0
+  end: 25
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 19
+  step: null
+  tab: vpravy
+  text: ', and '
+- activity: a7
+  block: option_why_0
+  end: 26
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 25
+  step: null
+  tab: vpravy
+  text: т
+- activity: a7
+  block: option_why_0
+  end: 35
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 6
+  start: 26
+  step: null
+  tab: vpravy
+  text: ' to read '
+- activity: a7
+  block: option_why_0
+  end: 38
   is_key: null
   item: 0
   option_origin: null
@@ -18806,14 +18909,14 @@ spans:
   ref: null
   role: quoted_term
   source: writer_prose
-  span: 1
-  start: 9
+  span: 7
+  start: 35
   step: null
   tab: vpravy
   text: кіт
 - activity: a7
   block: option_why_0
-  end: 23
+  end: 45
   is_key: null
   item: 0
   option_origin: null
@@ -18822,14 +18925,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 2
-  start: 12
+  span: 8
+  start: 38
   step: null
   tab: vpravy
-  text: ' means cat.'
+  text: ' (cat).'
 - activity: a7
   block: option_why_1
-  end: 11
+  end: 33
   is_key: null
   item: 0
   option_origin: null
@@ -18842,26 +18945,26 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Incorrect: '
+  text: 'Incorrect: this word starts with '
 - activity: a7
   block: option_why_1
-  end: 14
+  end: 34
   is_key: null
   item: 0
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
+  role: phonetics
   source: writer_prose
   span: 1
-  start: 11
+  start: 33
   step: null
   tab: vpravy
-  text: сік
+  text: с
 - activity: a7
   block: option_why_1
-  end: 27
+  end: 49
   is_key: null
   item: 0
   option_origin: null
@@ -18871,13 +18974,109 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 14
+  start: 34
   step: null
   tab: vpravy
-  text: ' means juice.'
+  text: ' and ends with '
+- activity: a7
+  block: option_why_1
+  end: 50
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 49
+  step: null
+  tab: vpravy
+  text: к
+- activity: a7
+  block: option_why_1
+  end: 101
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 50
+  step: null
+  tab: vpravy
+  text: ' — look for the one-syllable word that starts with '
+- activity: a7
+  block: option_why_1
+  end: 102
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 101
+  step: null
+  tab: vpravy
+  text: к
+- activity: a7
+  block: option_why_1
+  end: 117
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 6
+  start: 102
+  step: null
+  tab: vpravy
+  text: ' and ends with '
+- activity: a7
+  block: option_why_1
+  end: 118
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 117
+  step: null
+  tab: vpravy
+  text: т
+- activity: a7
+  block: option_why_1
+  end: 119
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 8
+  start: 118
+  step: null
+  tab: vpravy
+  text: .
 - activity: a7
   block: option_why_2
-  end: 11
+  end: 64
   is_key: null
   item: 0
   option_origin: null
@@ -18890,26 +19089,42 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Incorrect: '
+  text: 'Incorrect: this word has two syllables and a consonant cluster ('
 - activity: a7
   block: option_why_2
-  end: 17
+  end: 65
   is_key: null
   item: 0
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
+  role: phonetics
   source: writer_prose
   span: 1
-  start: 11
+  start: 64
   step: null
   tab: vpravy
-  text: метро́
+  text: т
 - activity: a7
   block: option_why_2
-  end: 40
+  end: 66
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 65
+  step: null
+  tab: vpravy
+  text: р
+- activity: a7
+  block: option_why_2
+  end: 123
   is_key: null
   item: 0
   option_origin: null
@@ -18918,11 +19133,11 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 2
-  start: 17
+  span: 3
+  start: 66
   step: null
   tab: vpravy
-  text: ' means metro or subway.'
+  text: ), whereas the word for cat is a short one-syllable word.
 - activity: a7
   block: prompt
   end: 33
@@ -19133,7 +19348,7 @@ spans:
   text: .
 - activity: a7
   block: option_why_0
-  end: 9
+  end: 15
   is_key: null
   item: 1
   option_origin: null
@@ -19146,105 +19361,25 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Correct: '
+  text: 'Correct: blend '
 - activity: a7
   block: option_why_0
-  end: 12
+  end: 16
   is_key: null
   item: 1
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
+  role: phonetics
   source: writer_prose
   span: 1
-  start: 9
+  start: 15
   step: null
   tab: vpravy
-  text: сік
+  text: с
 - activity: a7
   block: option_why_0
-  end: 25
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 12
-  step: null
-  tab: vpravy
-  text: ' means juice.'
-- activity: a7
-  block: option_why_1
-  end: 11
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'Incorrect: '
-- activity: a7
-  block: option_why_1
-  end: 14
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 11
-  step: null
-  tab: vpravy
-  text: кіт
-- activity: a7
-  block: option_why_1
-  end: 25
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 14
-  step: null
-  tab: vpravy
-  text: ' means cat.'
-- activity: a7
-  block: option_why_2
-  end: 11
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'Incorrect: '
-- activity: a7
-  block: option_why_2
   end: 18
   is_key: null
   item: 1
@@ -19252,16 +19387,144 @@ spans:
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
+  role: instruction
   source: writer_prose
-  span: 1
-  start: 11
+  span: 2
+  start: 16
   step: null
   tab: vpravy
-  text: молоко́
+  text: ', '
 - activity: a7
-  block: option_why_2
-  end: 30
+  block: option_why_0
+  end: 19
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 18
+  step: null
+  tab: vpravy
+  text: і
+- activity: a7
+  block: option_why_0
+  end: 25
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 19
+  step: null
+  tab: vpravy
+  text: ', and '
+- activity: a7
+  block: option_why_0
+  end: 26
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 25
+  step: null
+  tab: vpravy
+  text: к
+- activity: a7
+  block: option_why_0
+  end: 35
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 6
+  start: 26
+  step: null
+  tab: vpravy
+  text: ' to read '
+- activity: a7
+  block: option_why_0
+  end: 38
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 7
+  start: 35
+  step: null
+  tab: vpravy
+  text: сік
+- activity: a7
+  block: option_why_0
+  end: 47
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 8
+  start: 38
+  step: null
+  tab: vpravy
+  text: ' (juice).'
+- activity: a7
+  block: option_why_1
+  end: 33
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: 'Incorrect: this word starts with '
+- activity: a7
+  block: option_why_1
+  end: 34
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 33
+  step: null
+  tab: vpravy
+  text: к
+- activity: a7
+  block: option_why_1
+  end: 49
   is_key: null
   item: 1
   option_origin: null
@@ -19271,10 +19534,154 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 18
+  start: 34
   step: null
   tab: vpravy
-  text: ' means milk.'
+  text: ' and ends with '
+- activity: a7
+  block: option_why_1
+  end: 50
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 49
+  step: null
+  tab: vpravy
+  text: т
+- activity: a7
+  block: option_why_1
+  end: 101
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 4
+  start: 50
+  step: null
+  tab: vpravy
+  text: ' — look for the one-syllable word that starts with '
+- activity: a7
+  block: option_why_1
+  end: 102
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 101
+  step: null
+  tab: vpravy
+  text: с
+- activity: a7
+  block: option_why_1
+  end: 117
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 6
+  start: 102
+  step: null
+  tab: vpravy
+  text: ' and ends with '
+- activity: a7
+  block: option_why_1
+  end: 118
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 117
+  step: null
+  tab: vpravy
+  text: к
+- activity: a7
+  block: option_why_1
+  end: 119
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 8
+  start: 118
+  step: null
+  tab: vpravy
+  text: .
+- activity: a7
+  block: option_why_2
+  end: 51
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: 'Incorrect: this word has three open syllables with '
+- activity: a7
+  block: option_why_2
+  end: 52
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 51
+  step: null
+  tab: vpravy
+  text: о
+- activity: a7
+  block: option_why_2
+  end: 110
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 2
+  start: 52
+  step: null
+  tab: vpravy
+  text: ', whereas the word for juice is a short one-syllable word.'
 - activity: a7
   block: prompt
   end: 43
@@ -19389,7 +19796,7 @@ spans:
   text: .
 - activity: a7
   block: option_why_0
-  end: 9
+  end: 14
   is_key: null
   item: 2
   option_origin: null
@@ -19402,7 +19809,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Correct: '
+  text: 'Correct: read '
 - activity: a7
   block: option_why_0
   end: 15
@@ -19412,32 +19819,144 @@ spans:
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
+  role: phonetics
   source: writer_prose
   span: 1
-  start: 9
+  start: 14
   step: null
   tab: vpravy
-  text: метро́
+  text: м
 - activity: a7
   block: option_why_0
-  end: 38
+  end: 16
   is_key: null
   item: 2
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: instruction
+  role: phonetics
   source: writer_prose
   span: 2
   start: 15
   step: null
   tab: vpravy
-  text: ' means metro or subway.'
+  text: е
+- activity: a7
+  block: option_why_0
+  end: 33
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 3
+  start: 16
+  step: null
+  tab: vpravy
+  text: ' and the cluster '
+- activity: a7
+  block: option_why_0
+  end: 34
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 4
+  start: 33
+  step: null
+  tab: vpravy
+  text: т
+- activity: a7
+  block: option_why_0
+  end: 35
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 34
+  step: null
+  tab: vpravy
+  text: р
+- activity: a7
+  block: option_why_0
+  end: 36
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 6
+  start: 35
+  step: null
+  tab: vpravy
+  text: о
+- activity: a7
+  block: option_why_0
+  end: 44
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 7
+  start: 36
+  step: null
+  tab: vpravy
+  text: ' to get '
+- activity: a7
+  block: option_why_0
+  end: 50
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 8
+  start: 44
+  step: null
+  tab: vpravy
+  text: метро́
+- activity: a7
+  block: option_why_0
+  end: 69
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 9
+  start: 50
+  step: null
+  tab: vpravy
+  text: ' (metro or subway).'
 - activity: a7
   block: option_why_1
-  end: 11
+  end: 51
   is_key: null
   item: 2
   option_origin: null
@@ -19450,26 +19969,26 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Incorrect: '
+  text: 'Incorrect: this word has three open syllables with '
 - activity: a7
   block: option_why_1
-  end: 18
+  end: 52
   is_key: null
   item: 2
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
+  role: phonetics
   source: writer_prose
   span: 1
-  start: 11
+  start: 51
   step: null
   tab: vpravy
-  text: молоко́
+  text: о
 - activity: a7
   block: option_why_1
-  end: 30
+  end: 125
   is_key: null
   item: 2
   option_origin: null
@@ -19479,13 +19998,61 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 18
+  start: 52
   step: null
   tab: vpravy
-  text: ' means milk.'
+  text: ' and no consonant cluster — look for the two-syllable word starting with '
+- activity: a7
+  block: option_why_1
+  end: 126
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 125
+  step: null
+  tab: vpravy
+  text: м
+- activity: a7
+  block: option_why_1
+  end: 127
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 4
+  start: 126
+  step: null
+  tab: vpravy
+  text: е
+- activity: a7
+  block: option_why_1
+  end: 128
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 5
+  start: 127
+  step: null
+  tab: vpravy
+  text: .
 - activity: a7
   block: option_why_2
-  end: 11
+  end: 33
   is_key: null
   item: 2
   option_origin: null
@@ -19498,26 +20065,42 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Incorrect: '
+  text: 'Incorrect: this word starts with '
 - activity: a7
   block: option_why_2
-  end: 18
+  end: 34
   is_key: null
   item: 2
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
+  role: phonetics
   source: writer_prose
   span: 1
-  start: 11
+  start: 33
   step: null
   tab: vpravy
-  text: сестра́
+  text: с
 - activity: a7
   block: option_why_2
-  end: 32
+  end: 35
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 34
+  step: null
+  tab: vpravy
+  text: е
+- activity: a7
+  block: option_why_2
+  end: 50
   is_key: null
   item: 2
   option_origin: null
@@ -19526,11 +20109,123 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 2
-  start: 18
+  span: 3
+  start: 35
   step: null
   tab: vpravy
-  text: ' means sister.'
+  text: ' and ends with '
+- activity: a7
+  block: option_why_2
+  end: 51
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 4
+  start: 50
+  step: null
+  tab: vpravy
+  text: а
+- activity: a7
+  block: option_why_2
+  end: 99
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 5
+  start: 51
+  step: null
+  tab: vpravy
+  text: ' — look for the two-syllable word starting with '
+- activity: a7
+  block: option_why_2
+  end: 100
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 6
+  start: 99
+  step: null
+  tab: vpravy
+  text: м
+- activity: a7
+  block: option_why_2
+  end: 101
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 100
+  step: null
+  tab: vpravy
+  text: е
+- activity: a7
+  block: option_why_2
+  end: 118
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 8
+  start: 101
+  step: null
+  tab: vpravy
+  text: ' and ending with '
+- activity: a7
+  block: option_why_2
+  end: 119
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 9
+  start: 118
+  step: null
+  tab: vpravy
+  text: о
+- activity: a7
+  block: option_why_2
+  end: 120
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 10
+  start: 119
+  step: null
+  tab: vpravy
+  text: .
 - activity: a7
   block: prompt
   end: 32
@@ -19645,7 +20340,7 @@ spans:
   text: .
 - activity: a7
   block: option_why_0
-  end: 9
+  end: 55
   is_key: null
   item: 3
   option_origin: null
@@ -19658,10 +20353,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Correct: '
+  text: 'Correct: read all three open syllables together to get '
 - activity: a7
   block: option_why_0
-  end: 16
+  end: 62
   is_key: null
   item: 3
   option_origin: null
@@ -19671,13 +20366,13 @@ spans:
   role: quoted_term
   source: writer_prose
   span: 1
-  start: 9
+  start: 55
   step: null
   tab: vpravy
   text: молоко́
 - activity: a7
   block: option_why_0
-  end: 28
+  end: 70
   is_key: null
   item: 3
   option_origin: null
@@ -19687,13 +20382,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 16
+  start: 62
   step: null
   tab: vpravy
-  text: ' means milk.'
+  text: ' (milk).'
 - activity: a7
   block: option_why_1
-  end: 11
+  end: 42
   is_key: null
   item: 3
   option_origin: null
@@ -19706,26 +20401,42 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Incorrect: '
+  text: 'Incorrect: this two-syllable word repeats '
 - activity: a7
   block: option_why_1
-  end: 16
+  end: 43
   is_key: null
   item: 3
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
+  role: phonetics
   source: writer_prose
   span: 1
-  start: 11
+  start: 42
   step: null
   tab: vpravy
-  text: ма́ма
+  text: м
 - activity: a7
   block: option_why_1
-  end: 27
+  end: 44
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 43
+  step: null
+  tab: vpravy
+  text: а
+- activity: a7
+  block: option_why_1
+  end: 91
   is_key: null
   item: 3
   option_origin: null
@@ -19734,14 +20445,46 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 2
-  start: 16
+  span: 3
+  start: 44
   step: null
   tab: vpravy
-  text: ' means mom.'
+  text: ' — look for the three-syllable word with three '
+- activity: a7
+  block: option_why_1
+  end: 92
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 4
+  start: 91
+  step: null
+  tab: vpravy
+  text: о
+- activity: a7
+  block: option_why_1
+  end: 100
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 5
+  start: 92
+  step: null
+  tab: vpravy
+  text: ' vowels.'
 - activity: a7
   block: option_why_2
-  end: 11
+  end: 46
   is_key: null
   item: 3
   option_origin: null
@@ -19754,26 +20497,42 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Incorrect: '
+  text: 'Incorrect: this two-syllable word starts with '
 - activity: a7
   block: option_why_2
-  end: 16
+  end: 47
   is_key: null
   item: 3
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
+  role: phonetics
   source: writer_prose
   span: 1
-  start: 11
+  start: 46
   step: null
   tab: vpravy
-  text: та́то
+  text: т
 - activity: a7
   block: option_why_2
-  end: 27
+  end: 48
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 47
+  step: null
+  tab: vpravy
+  text: а
+- activity: a7
+  block: option_why_2
+  end: 98
   is_key: null
   item: 3
   option_origin: null
@@ -19782,11 +20541,59 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 2
-  start: 16
+  span: 3
+  start: 48
   step: null
   tab: vpravy
-  text: ' means dad.'
+  text: ' — look for the three-syllable word starting with '
+- activity: a7
+  block: option_why_2
+  end: 99
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 4
+  start: 98
+  step: null
+  tab: vpravy
+  text: м
+- activity: a7
+  block: option_why_2
+  end: 100
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 99
+  step: null
+  tab: vpravy
+  text: о
+- activity: a7
+  block: option_why_2
+  end: 101
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 6
+  start: 100
+  step: null
+  tab: vpravy
+  text: .
 - activity: a8
   block: instruction
   end: 79
@@ -21518,6 +22325,1206 @@ spans:
   text: ).
 - activity: a10
   block: opt_3
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 2
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 1
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_3
+  end: 4
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 2
+  start: 2
+  step: s5
+  tab: urok
+  text: ', '
+- activity: a10
+  block: opt_3
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 4
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 6
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 4
+  start: 5
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_3
+  end: 8
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 5
+  start: 6
+  step: s5
+  tab: urok
+  text: ', '
+- activity: a10
+  block: opt_3
+  end: 9
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 6
+  start: 8
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 10
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 9
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_3
+  end: 11
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 8
+  start: 10
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 13
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 9
+  start: 11
+  step: s5
+  tab: urok
+  text: ', '
+- activity: a10
+  block: opt_3
+  end: 14
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 10
+  start: 13
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 15
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 11
+  start: 14
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_3
+  end: 16
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 12
+  start: 15
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 53
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 13
+  start: 16
+  step: s5
+  tab: urok
+  text: ': play the clip to hear hard initial '
+- activity: a10
+  block: opt_3
+  end: 54
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 14
+  start: 53
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 58
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 15
+  start: 54
+  step: s5
+  tab: urok
+  text: ' in '
+- activity: a10
+  block: opt_3
+  end: 76
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-361
+  role: gloss_ref
+  source: record
+  span: 16
+  start: 58
+  step: s5
+  tab: urok
+  text: но́жиці (scissors)
+- activity: a10
+  block: opt_3
+  end: 89
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 17
+  start: 76
+  step: s5
+  tab: urok
+  text: '; blend hard '
+- activity: a10
+  block: opt_3
+  end: 90
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 18
+  start: 89
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 105
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 19
+  start: 90
+  step: s5
+  tab: urok
+  text: ' straight into '
+- activity: a10
+  block: opt_3
+  end: 106
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 20
+  start: 105
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_3
+  end: 110
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 21
+  start: 106
+  step: s5
+  tab: urok
+  text: ' or '
+- activity: a10
+  block: opt_3
+  end: 111
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 22
+  start: 110
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_3
+  end: 124
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 23
+  start: 111
+  step: s5
+  tab: urok
+  text: ', then close '
+- activity: a10
+  block: opt_3
+  end: 125
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 24
+  start: 124
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 126
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 25
+  start: 125
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_3
+  end: 127
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 26
+  start: 126
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 129
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 27
+  start: 127
+  step: s5
+  tab: urok
+  text: ' ('
+- activity: a10
+  block: opt_3
+  end: 130
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 28
+  start: 129
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 131
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 29
+  start: 130
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_3
+  end: 134
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 30
+  start: 131
+  step: s5
+  tab: urok
+  text: ' + '
+- activity: a10
+  block: opt_3
+  end: 135
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 31
+  start: 134
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 141
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 32
+  start: 135
+  step: s5
+  tab: urok
+  text: ') and '
+- activity: a10
+  block: opt_3
+  end: 142
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 33
+  start: 141
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 143
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 34
+  start: 142
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_3
+  end: 144
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 35
+  start: 143
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 146
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 36
+  start: 144
+  step: s5
+  tab: urok
+  text: ' ('
+- activity: a10
+  block: opt_3
+  end: 147
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 37
+  start: 146
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 148
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 38
+  start: 147
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_3
+  end: 151
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 39
+  start: 148
+  step: s5
+  tab: urok
+  text: ' + '
+- activity: a10
+  block: opt_3
+  end: 152
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 40
+  start: 151
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 178
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 41
+  start: 152
+  step: s5
+  tab: urok
+  text: ') with a crisp final hard '
+- activity: a10
+  block: opt_3
+  end: 179
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 42
+  start: 178
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  end: 180
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 43
+  start: 179
+  step: s5
+  tab: urok
+  text: .
+- activity: a10
+  block: opt_4
+  end: 17
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s5
+  tab: urok
+  text: 'Standalone vowel '
+- activity: a10
+  block: opt_4
+  end: 18
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 17
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_4
+  end: 23
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 2
+  start: 18
+  step: s5
+  tab: urok
+  text: ' for '
+- activity: a10
+  block: opt_4
+  end: 24
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 23
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_4
+  end: 25
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 4
+  start: 24
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_4
+  end: 27
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 5
+  start: 25
+  step: s5
+  tab: urok
+  text: ', '
+- activity: a10
+  block: opt_4
+  end: 28
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 6
+  start: 27
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_4
+  end: 29
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 28
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_4
+  end: 30
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 8
+  start: 29
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_4
+  end: 36
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 9
+  start: 30
+  step: s5
+  tab: urok
+  text: ', and '
+- activity: a10
+  block: opt_4
+  end: 37
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 10
+  start: 36
+  step: s5
+  tab: urok
+  text: л
+- activity: a10
+  block: opt_4
+  end: 38
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 11
+  start: 37
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_4
+  end: 60
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 12
+  start: 38
+  step: s5
+  tab: urok
+  text: ': play the standalone '
+- activity: a10
+  block: opt_4
+  end: 61
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 13
+  start: 60
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_4
+  end: 78
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 14
+  start: 61
+  step: s5
+  tab: urok
+  text: ' at the start of '
+- activity: a10
+  block: opt_4
+  end: 97
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-349
+  role: gloss_ref
+  source: record
+  span: 15
+  start: 78
+  step: s5
+  tab: urok
+  text: анана́с (pineapple)
+- activity: a10
+  block: opt_4
+  end: 98
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 16
+  start: 97
+  step: s5
+  tab: urok
+  text: .
+- activity: a10
+  block: opt_5
+  end: 17
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s5
+  tab: urok
+  text: 'Standalone vowel '
+- activity: a10
+  block: opt_5
+  end: 18
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 17
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_5
+  end: 23
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 2
+  start: 18
+  step: s5
+  tab: urok
+  text: ' for '
+- activity: a10
+  block: opt_5
+  end: 24
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 23
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_5
+  end: 25
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 4
+  start: 24
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_5
+  end: 30
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 5
+  start: 25
+  step: s5
+  tab: urok
+  text: ' and '
+- activity: a10
+  block: opt_5
+  end: 31
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 6
+  start: 30
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_5
+  end: 32
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 31
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_5
+  end: 33
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 8
+  start: 32
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_5
+  end: 55
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 9
+  start: 33
+  step: s5
+  tab: urok
+  text: ': play the standalone '
+- activity: a10
+  block: opt_5
+  end: 56
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 10
+  start: 55
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_5
+  end: 73
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 11
+  start: 56
+  step: s5
+  tab: urok
+  text: ' at the start of '
+- activity: a10
+  block: opt_5
+  end: 91
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-183
+  role: gloss_ref
+  source: record
+  span: 12
+  start: 73
+  step: s5
+  tab: urok
+  text: Украї́на (Ukraine)
+- activity: a10
+  block: opt_5
+  end: 92
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 13
+  start: 91
+  step: s5
+  tab: urok
+  text: .
+- activity: a10
+  block: opt_6
   end: 11
   is_key: null
   item: null
@@ -21533,7 +23540,7 @@ spans:
   tab: urok
   text: мо́ре (sea)
 - activity: a10
-  block: opt_3
+  block: opt_6
   end: 13
   is_key: null
   item: null
@@ -21549,7 +23556,7 @@ spans:
   tab: urok
   text: ' ('
 - activity: a10
-  block: opt_3
+  block: opt_6
   end: 14
   is_key: null
   item: null
@@ -21565,7 +23572,7 @@ spans:
   tab: urok
   text: м
 - activity: a10
-  block: opt_3
+  block: opt_6
   end: 15
   is_key: null
   item: null
@@ -21581,7 +23588,7 @@ spans:
   tab: urok
   text: о
 - activity: a10
-  block: opt_3
+  block: opt_6
   end: 16
   is_key: null
   item: null
@@ -21597,7 +23604,7 @@ spans:
   tab: urok
   text: '-'
 - activity: a10
-  block: opt_3
+  block: opt_6
   end: 17
   is_key: null
   item: null
@@ -21613,7 +23620,7 @@ spans:
   tab: urok
   text: р
 - activity: a10
-  block: opt_3
+  block: opt_6
   end: 18
   is_key: null
   item: null
@@ -21629,8 +23636,8 @@ spans:
   tab: urok
   text: е
 - activity: a10
-  block: opt_3
-  end: 24
+  block: opt_6
+  end: 89
   is_key: null
   item: null
   option_origin: null
@@ -21643,10 +23650,10 @@ spans:
   start: 18
   step: s5
   tab: urok
-  text: ') and '
+  text: '): split this two-syllable word by its vowels, and play the standalone '
 - activity: a10
-  block: opt_3
-  end: 25
+  block: opt_6
+  end: 90
   is_key: null
   item: null
   option_origin: null
@@ -21656,13 +23663,205 @@ spans:
   role: phonetics
   source: writer_prose
   span: 8
-  start: 24
+  start: 89
   step: s5
   tab: urok
-  text: н
+  text: о
 - activity: a10
-  block: opt_3
-  end: 26
+  block: opt_6
+  end: 107
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 9
+  start: 90
+  step: s5
+  tab: urok
+  text: ' at the start of '
+- activity: a10
+  block: opt_6
+  end: 125
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-362
+  role: gloss_ref
+  source: record
+  span: 10
+  start: 107
+  step: s5
+  tab: urok
+  text: огіро́к (cucumber)
+- activity: a10
+  block: opt_6
+  end: 126
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 11
+  start: 125
+  step: s5
+  tab: urok
+  text: .
+- activity: a10
+  block: opt_7
+  end: 17
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s5
+  tab: urok
+  text: 'Standalone vowel '
+- activity: a10
+  block: opt_7
+  end: 18
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 17
+  step: s5
+  tab: urok
+  text: е
+- activity: a10
+  block: opt_7
+  end: 46
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 2
+  start: 18
+  step: s5
+  tab: urok
+  text: ' for the second syllable of '
+- activity: a10
+  block: opt_7
+  end: 47
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 46
+  step: s5
+  tab: urok
+  text: м
+- activity: a10
+  block: opt_7
+  end: 48
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 4
+  start: 47
+  step: s5
+  tab: urok
+  text: о
+- activity: a10
+  block: opt_7
+  end: 49
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 5
+  start: 48
+  step: s5
+  tab: urok
+  text: '-'
+- activity: a10
+  block: opt_7
+  end: 50
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 6
+  start: 49
+  step: s5
+  tab: urok
+  text: р
+- activity: a10
+  block: opt_7
+  end: 51
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 50
+  step: s5
+  tab: urok
+  text: е
+- activity: a10
+  block: opt_7
+  end: 73
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 8
+  start: 51
+  step: s5
+  tab: urok
+  text: ': play the standalone '
+- activity: a10
+  block: opt_7
+  end: 74
   is_key: null
   item: null
   option_origin: null
@@ -21672,13 +23871,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 9
-  start: 25
+  start: 73
   step: s5
   tab: urok
-  text: у
+  text: е
 - activity: a10
-  block: opt_3
-  end: 28
+  block: opt_7
+  end: 91
   is_key: null
   item: null
   option_origin: null
@@ -21688,269 +23887,29 @@ spans:
   role: item_prompt
   source: writer_prose
   span: 10
-  start: 26
-  step: s5
-  tab: urok
-  text: ', '
-- activity: a10
-  block: opt_3
-  end: 29
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 11
-  start: 28
-  step: s5
-  tab: urok
-  text: н
-- activity: a10
-  block: opt_3
-  end: 30
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 12
-  start: 29
-  step: s5
-  tab: urok
-  text: а
-- activity: a10
-  block: opt_3
-  end: 32
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 13
-  start: 30
-  step: s5
-  tab: urok
-  text: ', '
-- activity: a10
-  block: opt_3
-  end: 33
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 14
-  start: 32
-  step: s5
-  tab: urok
-  text: н
-- activity: a10
-  block: opt_3
-  end: 34
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 15
-  start: 33
-  step: s5
-  tab: urok
-  text: а
-- activity: a10
-  block: opt_3
-  end: 35
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 16
-  start: 34
-  step: s5
-  tab: urok
-  text: н
-- activity: a10
-  block: opt_3
-  end: 37
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 17
-  start: 35
-  step: s5
-  tab: urok
-  text: ', '
-- activity: a10
-  block: opt_3
-  end: 38
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 18
-  start: 37
-  step: s5
-  tab: urok
-  text: н
-- activity: a10
-  block: opt_3
-  end: 39
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 19
-  start: 38
-  step: s5
-  tab: urok
-  text: у
-- activity: a10
-  block: opt_3
-  end: 40
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 20
-  start: 39
-  step: s5
-  tab: urok
-  text: н
-- activity: a10
-  block: opt_3
-  end: 53
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 21
-  start: 40
-  step: s5
-  tab: urok
-  text: ': blend hard '
-- activity: a10
-  block: opt_3
-  end: 54
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 22
-  start: 53
-  step: s5
-  tab: urok
-  text: н
-- activity: a10
-  block: opt_3
-  end: 69
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 23
-  start: 54
-  step: s5
-  tab: urok
-  text: ' straight into '
-- activity: a10
-  block: opt_3
-  end: 70
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 24
-  start: 69
-  step: s5
-  tab: urok
-  text: а
-- activity: a10
-  block: opt_3
-  end: 74
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 25
-  start: 70
-  step: s5
-  tab: urok
-  text: ' or '
-- activity: a10
-  block: opt_3
-  end: 75
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 26
   start: 74
   step: s5
   tab: urok
-  text: у
+  text: ' at the start of '
 - activity: a10
-  block: opt_3
-  end: 122
+  block: opt_7
+  end: 108
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-354
+  role: gloss_ref
+  source: record
+  span: 11
+  start: 91
+  step: s5
+  tab: urok
+  text: ене́ргія (energy)
+- activity: a10
+  block: opt_7
+  end: 109
   is_key: null
   item: null
   option_origin: null
@@ -21959,11 +23918,11 @@ spans:
   ref: null
   role: item_prompt
   source: writer_prose
-  span: 27
-  start: 75
+  span: 12
+  start: 108
   step: s5
   tab: urok
-  text: ', and split two-syllable words by their vowels.'
+  text: .
 - activity: null
   block: core_W-074
   end: 7
@@ -23085,24 +25044,8 @@ spans:
   tab: resursy
   text: Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 28
 - activity: null
-  block: res_V-103
-  end: 3
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-103
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 1
-- activity: null
   block: res_V-104
-  end: 41
+  end: 25
   is_key: null
   item: null
   option_origin: null
@@ -23115,26 +25058,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Як вас звати? (What is your name? formal)
-- activity: null
-  block: res_V-109
-  end: 3
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-109
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 3
+  text: What is your name? formal
 - activity: null
   block: res_V-110
-  end: 20
+  end: 8
   is_key: null
   item: null
   option_origin: null
@@ -23147,10 +25074,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Непогано. (Not bad.)
+  text: Not bad.
 - activity: null
   block: res_V-114
-  end: 38
+  end: 22
   is_key: null
   item: null
   option_origin: null
@@ -23163,10 +25090,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Дуже приємно. (Very nice to meet you.)
+  text: Very nice to meet you.
 - activity: null
   block: res_V-115
-  end: 20
+  end: 9
   is_key: null
   item: null
   option_origin: null
@@ -23179,7 +25106,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Взаємно. (Likewise.)
+  text: Likewise.
 - activity: null
   block: res_V-117
   end: 48
@@ -23198,7 +25125,7 @@ spans:
   text: First greeting and introduction scene (ULP 1-03)
 - activity: null
   block: res_V-118
-  end: 25
+  end: 12
   is_key: null
   item: null
   option_origin: null
@@ -23211,10 +25138,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Як справи? (How are you?)
+  text: How are you?
 - activity: null
   block: res_V-119
-  end: 24
+  end: 10
   is_key: null
   item: null
   option_origin: null
@@ -23227,26 +25154,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Дуже добре. (Very good.)
-- activity: null
-  block: res_V-101
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-101
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 10
+  text: Very good.
 - activity: null
   block: res_V-102
-  end: 27
+  end: 13
   is_key: null
   item: null
   option_origin: null
@@ -23259,10 +25170,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Добрий день (Hello, formal)
+  text: Hello, formal
 - activity: null
   block: res_V-105
-  end: 44
+  end: 27
   is_key: null
   item: null
   option_origin: null
@@ -23275,26 +25186,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Як тебе звати? (What is your name? informal)
-- activity: null
-  block: res_V-107
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-107
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 13
+  text: What is your name? informal
 - activity: null
   block: res_V-108
-  end: 28
+  end: 19
   is_key: null
   item: null
   option_origin: null
@@ -23307,10 +25202,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Як ви? (How are you? formal)
+  text: How are you? formal
 - activity: null
   block: res_V-111
-  end: 27
+  end: 17
   is_key: null
   item: null
   option_origin: null
@@ -23323,10 +25218,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: А тебе? (And you? informal)
+  text: And you? informal
 - activity: null
   block: res_V-112
-  end: 24
+  end: 15
   is_key: null
   item: null
   option_origin: null
@@ -23339,10 +25234,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: А вас? (And you? formal)
+  text: And you? formal
 - activity: null
   block: res_V-113
-  end: 36
+  end: 25
   is_key: null
   item: null
   option_origin: null
@@ -23355,170 +25250,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: А у вас? (And how about you? formal)
-- activity: null
-  block: res_V-116
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-116
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 18
-- activity: null
-  block: res_V-121
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-121
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 19
-- activity: null
-  block: res_V-122
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-122
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 20
-- activity: null
-  block: res_V-123
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-123
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 21
-- activity: null
-  block: res_V-124
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-124
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 22
-- activity: null
-  block: res_V-125
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-125
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 23
-- activity: null
-  block: res_V-126
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-126
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 24
-- activity: null
-  block: res_V-127
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-127
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 25
-- activity: null
-  block: res_V-128
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-128
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 26
-- activity: null
-  block: res_V-129
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-129
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 27
+  text: And how about you? formal
 - activity: null
   block: res_V-130
-  end: 30
+  end: 43
   is_key: null
   item: null
   option_origin: null
@@ -23531,42 +25266,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter Л — літак (Anna Ohoiko)
-- activity: null
-  block: res_V-131
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-131
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 29
-- activity: null
-  block: res_V-132
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-132
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 30
+  text: Letter Л in the Ukrainian word for airplane
 - activity: null
   block: res_V-141
-  end: 32
+  end: 39
   is_key: null
   item: null
   option_origin: null
@@ -23579,10 +25282,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter Б — барабан (Anna Ohoiko)
+  text: Letter Б in the Ukrainian word for drum
 - activity: null
   block: res_V-142
-  end: 31
+  end: 43
   is_key: null
   item: null
   option_origin: null
@@ -23595,10 +25298,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter В — валіза (Anna Ohoiko)
+  text: Letter В in the Ukrainian word for suitcase
 - activity: null
   block: res_V-143
-  end: 30
+  end: 38
   is_key: null
   item: null
   option_origin: null
@@ -23611,10 +25314,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter Г — горіх (Anna Ohoiko)
+  text: Letter Г in the Ukrainian word for nut
 - activity: null
   block: res_V-144
-  end: 31
+  end: 41
   is_key: null
   item: null
   option_origin: null
@@ -23627,10 +25330,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter Ґ — ґудзик (Anna Ohoiko)
+  text: Letter Ґ in the Ukrainian word for button
 - activity: null
   block: res_V-145
-  end: 31
+  end: 39
   is_key: null
   item: null
   option_origin: null
@@ -23643,10 +25346,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter Д — дерево (Anna Ohoiko)
+  text: Letter Д in the Ukrainian word for tree
 - activity: null
   block: res_V-146
-  end: 29
+  end: 42
   is_key: null
   item: null
   option_origin: null
@@ -23659,10 +25362,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter Є — єнот (Anna Ohoiko)
+  text: Letter Є in the Ukrainian word for raccoon
 - activity: null
   block: res_V-147
-  end: 29
+  end: 39
   is_key: null
   item: null
   option_origin: null
@@ -23675,10 +25378,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter Ж — жаба (Anna Ohoiko)
+  text: Letter Ж in the Ukrainian word for frog
 - activity: null
   block: res_V-148
-  end: 28
+  end: 40
   is_key: null
   item: null
   option_origin: null
@@ -23691,10 +25394,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter З — зуб (Anna Ohoiko)
+  text: Letter З in the Ukrainian word for tooth
 - activity: null
   block: res_V-149
-  end: 31
+  end: 40
   is_key: null
   item: null
   option_origin: null
@@ -23707,10 +25410,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter И — дитина (Anna Ohoiko)
+  text: Letter И in the Ukrainian word for child
 - activity: null
   block: res_V-150
-  end: 29
+  end: 43
   is_key: null
   item: null
   option_origin: null
@@ -23723,10 +25426,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter Ї — їжак (Anna Ohoiko)
+  text: Letter Ї in the Ukrainian word for hedgehog
 - activity: null
   block: res_V-151
-  end: 29
+  end: 39
   is_key: null
   item: null
   option_origin: null
@@ -23739,10 +25442,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter Й — йога (Anna Ohoiko)
+  text: Letter Й in the Ukrainian word for yoga
 - activity: null
   block: res_V-152
-  end: 31
+  end: 39
   is_key: null
   item: null
   option_origin: null
@@ -23755,10 +25458,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter П — прапор (Anna Ohoiko)
+  text: Letter П in the Ukrainian word for flag
 - activity: null
   block: res_V-153
-  end: 35
+  end: 47
   is_key: null
   item: null
   option_origin: null
@@ -23771,10 +25474,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter Ф — фотоапарат (Anna Ohoiko)
+  text: Letter Ф in the Ukrainian word for still camera
 - activity: null
   block: res_V-154
-  end: 29
+  end: 40
   is_key: null
   item: null
   option_origin: null
@@ -23787,10 +25490,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter Х — хліб (Anna Ohoiko)
+  text: Letter Х in the Ukrainian word for bread
 - activity: null
   block: res_V-155
-  end: 32
+  end: 40
   is_key: null
   item: null
   option_origin: null
@@ -23803,10 +25506,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter Ц — цукерка (Anna Ohoiko)
+  text: Letter Ц in the Ukrainian word for sweet
 - activity: null
   block: res_V-156
-  end: 28
+  end: 38
   is_key: null
   item: null
   option_origin: null
@@ -23819,10 +25522,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter Ч — чай (Anna Ohoiko)
+  text: Letter Ч in the Ukrainian word for tea
 - activity: null
   block: res_V-157
-  end: 30
+  end: 38
   is_key: null
   item: null
   option_origin: null
@@ -23835,10 +25538,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter Ш — шапка (Anna Ohoiko)
+  text: Letter Ш in the Ukrainian word for hat
 - activity: null
   block: res_V-158
-  end: 30
+  end: 40
   is_key: null
   item: null
   option_origin: null
@@ -23851,10 +25554,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter Щ — щітка (Anna Ohoiko)
+  text: Letter Щ in the Ukrainian word for brush
 - activity: null
   block: res_V-159
-  end: 31
+  end: 42
   is_key: null
   item: null
   option_origin: null
@@ -23867,74 +25570,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter Ю — Юпітер (Anna Ohoiko)
-- activity: null
-  block: res_V-160
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-160
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 50
-- activity: null
-  block: res_V-133
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-133
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 51
-- activity: null
-  block: res_V-134
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-134
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 52
-- activity: null
-  block: res_V-135
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-135
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 53
+  text: Letter Ю in the Ukrainian word for Jupiter
 - activity: null
   block: res_V-120
-  end: 50
+  end: 35
   is_key: null
   item: null
   option_origin: null
@@ -23947,10 +25586,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Добрий день. (Olena's returned greeting, ULP 1-03)
+  text: Olena's returned greeting, ULP 1-03
 - activity: null
   block: res_V-137
-  end: 38
+  end: 29
   is_key: null
   item: null
   option_origin: null
@@ -23963,10 +25602,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Олена. (Olena's name answer, ULP 1-03)
+  text: Olena's name answer, ULP 1-03
 - activity: null
   block: res_V-138
-  end: 47
+  end: 28
   is_key: null
   item: null
   option_origin: null
@@ -23979,20 +25618,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Мене звати Джон. (John's name answer, ULP 1-03)
-- activity: null
-  block: res_V-136
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: video
-  record_side: null
-  ref: V-136
-  role: record_print
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: resursy
-  text: № 57
+  text: John's name answer, ULP 1-03

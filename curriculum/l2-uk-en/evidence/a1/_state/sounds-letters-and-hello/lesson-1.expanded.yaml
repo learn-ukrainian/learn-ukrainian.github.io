@@ -129,7 +129,7 @@ units:
   role: vesum_exempt
   step: s1
   tab: urok
-  text: And with you? (formal)
+  text: And how about you?
 - activity: null
   block: dialogue_translation_5
   item: null
@@ -263,7 +263,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' (All good.) answer it. '
+  text: ' (Everything is fine.) answer it. '
 - activity: null
   block: 3
   item: null
@@ -277,7 +277,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' (And with you?) is a fixed polite formula for asking how a newly met adult is doing. '
+  text: ' (And how about you?) is a fixed polite formula for asking how a newly met adult is doing. '
 - activity: null
   block: 3
   item: null
@@ -558,35 +558,8 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: '..., the voice falls at the end. In a question such as '
-- activity: null
-  block: 5
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: Як справи?
-- activity: null
-  block: 5
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: ' or '
-- activity: null
-  block: 5
-  item: null
-  role: quoted_term
-  step: s1
-  tab: urok
-  text: Як вас звати?
-- activity: null
-  block: 5
-  item: null
-  role: narration
-  step: s1
-  tab: urok
-  text: ', the voice rises at the end and gives extra prominence to the question word '
+  text: '..., the voice falls steadily toward the end. In Ukrainian questions, intonation highlights the word carrying the
+    question — listen for strong prominence on '
 - activity: null
   block: 5
   item: null
@@ -600,7 +573,63 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: .
+  text: ' in '
+- activity: null
+  block: 5
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Як справи?
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 5
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Як вас звати?
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' (in the '
+- activity: null
+  block: 5
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Як вас звати?
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' recording, the voice peaks early on '
+- activity: null
+  block: 5
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Як
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' and drops lower by the end, while other questions can rise at the end).'
 - activity: null
   block: video_lead_6
   item: null
@@ -621,7 +650,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' (All good.)'
+  text: ' (Everything is fine.)'
 - activity: null
   block: video_lead_7
   item: null
@@ -649,7 +678,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: 'Rising question melody with prominence on '
+  text: 'Question melody with prominence on '
 - activity: null
   block: video_lead_8
   item: null
@@ -684,7 +713,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: 'Rising question melody with prominence on '
+  text: 'Question melody with early prominence on '
 - activity: null
   block: video_lead_9
   item: null
@@ -698,7 +727,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ': listen and repeat '
+  text: ' and a lower ending: listen and repeat '
 - activity: null
   block: video_lead_9
   item: null
@@ -992,7 +1021,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' (And with you?) returns a formal check-in. Seven phrases work in both casual and formal meetings: '
+  text: ' (And how about you?) returns a formal check-in. Seven phrases work in both casual and formal meetings: '
 - activity: null
   block: 0
   item: null
@@ -1020,7 +1049,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' (All good.), '
+  text: ' (Everything is fine.), '
 - activity: null
   block: 0
   item: null
@@ -1134,7 +1163,7 @@ units:
   step: s2
   tab: urok
   text: ' is one casual way to ask a friend back how they are doing (later lessons add other casual returns). Practise saying
-    the casual and neutral phrases aloud; listen to recognise the formal phrases and '
+    the casual and neutral phrases aloud; listen to recognise '
 - activity: null
   block: 0
   item: null
@@ -1148,7 +1177,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: .
+  text: ' along with the formal phrases.'
 - activity: null
   block: table_1_0_0
   item: null
@@ -1281,7 +1310,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' — And with you?'
+  text: ' — And how about you?'
 - activity: null
   block: table_1_3_0
   item: null
@@ -1498,7 +1527,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: ' (And with you?)'
+  text: ' (And how about you?)'
 - activity: null
   block: video_lead_9
   item: null
@@ -1695,7 +1724,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: 'Partner answers: All good.'
+  text: 'Partner answers: Everything is fine.'
 - activity: null
   block: 13
   item: null
@@ -1731,7 +1760,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: '), and ask your partner''s name with '
+  text: '), and use '
 - activity: null
   block: 13
   item: null
@@ -1759,7 +1788,7 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: .
+  text: ' to ask your partner''s name.'
 - activity: null
   block: table_14_0_0
   item: null
@@ -4877,103 +4906,103 @@ units:
   role: item_prompt
   step: s1
   tab: urok
-  text: Compare the two Ukrainian lines where John asks how Olena is and asks her name. What do both Ukrainian questions have
-    in common?
+  text: Compare John's two Ukrainian questions in the dialogue (lines 3 and 7) and replay both recordings. What is true of
+    their Ukrainian wording?
 - activity: a1
   block: opt_0
   item: 0
   role: item_option
   step: s1
   tab: urok
-  text: Both begin with the same Ukrainian question word and end with rising intonation.
+  text: Both start with the same Ukrainian question word, and only the name question includes the polite word for you.
 - activity: a1
   block: opt_1
   item: 0
   role: item_option
   step: s1
   tab: urok
-  text: Both are one-word statements with falling intonation.
+  text: They start with two different Ukrainian question words, matching How and What in English.
 - activity: a1
   block: opt_2
   item: 0
   role: item_option
   step: s1
   tab: urok
-  text: Both begin with Olena's name.
+  text: Both include the polite Ukrainian word for you right after the first word.
 - activity: a1
   block: explanation
   item: 0
   role: instruction
   step: s1
   tab: urok
-  text: Both Ukrainian questions begin with the same two-letter question word and rise at the end, even though English uses
-    How for one and What for the other.
+  text: In Ukrainian, both questions begin with the same opening word even though English uses How and What, and only the
+    three-word name question includes the polite word for you.
 - activity: a1
   block: option_why_0
   item: 0
   role: instruction
   step: s1
   tab: urok
-  text: 'Correct: both the how-are-you question and the name question begin with the same Ukrainian question word and use
-    rising intonation.'
+  text: 'Correct: line 3 and line 7 both start with the same opening question word, and only line 7 adds the polite word for
+    you in the middle.'
 - activity: a1
   block: option_why_1
   item: 0
   role: instruction
   step: s1
   tab: urok
-  text: 'Incorrect: both are multi-word questions with rising intonation, not single-word statements.'
+  text: 'Incorrect: English uses How and What, but both Ukrainian questions begin with the exact same opening word.'
 - activity: a1
   block: option_why_2
   item: 0
   role: instruction
   step: s1
   tab: urok
-  text: 'Incorrect: neither question begins with a speaker name.'
+  text: 'Incorrect: line 7 includes the polite word for you, while line 3 has only two words and leaves it out.'
 - activity: a1
   block: prompt
   item: 1
   role: item_prompt
   step: s1
   tab: urok
-  text: Compare the Ukrainian lines for 'Very good.' and 'Nice to meet you.' in the dialogue. What do the two Ukrainian phrases
-    share that the English translations do not?
+  text: Compare the Ukrainian lines for 'Very good.' and 'Nice to meet you.' in the dialogue (lines 6 and 11). What do the
+    two Ukrainian phrases share that the English translations do not?
 - activity: a1
   block: opt_0
   item: 1
   role: item_option
   step: s1
   tab: urok
-  text: Both start with the exact same first Ukrainian word (stressed on its first syllable).
+  text: Both start with the same two-syllable Ukrainian word stressed on its first syllable.
 - activity: a1
   block: opt_1
   item: 1
   role: item_option
   step: s1
   tab: urok
-  text: Both end with the speaker's name.
+  text: Both end with the same Ukrainian word, while their opening words are different.
 - activity: a1
   block: opt_2
   item: 1
   role: item_option
   step: s1
   tab: urok
-  text: Both are one-word replies.
+  text: Both start with the same Ukrainian word, stressed on its final syllable.
 - activity: a1
   block: explanation
   item: 1
   role: instruction
   step: s1
   tab: urok
-  text: In the Ukrainian dialogue, both phrases begin with the same opening word meaning very (stressed on its first syllable),
-    even though the English translations look unrelated.
+  text: In the Ukrainian dialogue, both phrases begin with the same two-syllable opening word meaning very (stressed on its
+    first syllable), even though the English translations look unrelated.
 - activity: a1
   block: option_why_0
   item: 1
   role: instruction
   step: s1
   tab: urok
-  text: 'Correct: look at lines 6 and 11 in Ukrainian — both start with the exact same opening word stressed on its first
+  text: 'Correct: look at lines 6 and 11 in Ukrainian — both start with the exact same two-syllable word stressed on its first
     syllable.'
 - activity: a1
   block: option_why_1
@@ -4981,71 +5010,77 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: 'Incorrect: neither phrase includes John''s or Olena''s name.'
+  text: 'Incorrect: look at lines 6 and 11 in Ukrainian — the shared word comes first in both phrases, while their second
+    words are different.'
 - activity: a1
   block: option_why_2
   item: 1
   role: instruction
   step: s1
   tab: urok
-  text: 'Incorrect: both Ukrainian phrases have two words, not one.'
+  text: 'Incorrect: check the accent mark on the first word of lines 6 and 11 — the stress falls on the first syllable, not
+    the final syllable.'
 - activity: a1
   block: prompt
   item: 2
   role: item_prompt
   step: s1
   tab: urok
-  text: Check Olena's Ukrainian line for 'Not bad.' (and replay her clip). Which statement matches the Ukrainian dialogue?
+  text: Find Olena's Ukrainian reply for 'Not bad.' (line 4) and replay her recording. Which statement matches the Ukrainian
+    word and stress mark?
 - activity: a1
   block: opt_0
   item: 2
   role: item_option
   step: s1
   tab: urok
-  text: It is one Ukrainian word with the stress mark on its third syllable, followed by a return question.
+  text: It is one Ukrainian word with the stress mark on its third syllable.
 - activity: a1
   block: opt_1
   item: 2
   role: item_option
   step: s1
   tab: urok
-  text: It is two separate Ukrainian words, followed by a goodbye.
+  text: It is two separate Ukrainian words, matching the two words in English.
 - activity: a1
   block: opt_2
   item: 2
   role: item_option
   step: s1
   tab: urok
-  text: It repeats the exact same two-word greeting from line 1.
+  text: It is one Ukrainian word with the stress mark on its first syllable.
 - activity: a1
   block: explanation
   item: 2
   role: instruction
   step: s1
   tab: urok
-  text: In Ukrainian, Olena's reply is a single word with the stress mark on its third syllable, right before she asks how
-    John is doing.
+  text: Unlike two-word English 'Not bad.', Olena's Ukrainian reply on line 4 is a single four-syllable word with the accent
+    mark on its third syllable.
 - activity: a1
   block: option_why_0
   item: 2
   role: instruction
   step: s1
   tab: urok
-  text: 'Correct: look at Olena''s fourth line in Ukrainian — it is one word with the accent mark on the third syllable.'
+  text: 'Correct: look at Olena''s reply for ''Not bad.'' on line 4 — it is a single Ukrainian word with the stress mark on
+    its third syllable.'
 - activity: a1
   block: option_why_1
   item: 2
   role: instruction
   step: s1
   tab: urok
-  text: 'Incorrect: the English translation has two words, but the Ukrainian reply is one word, and no one says goodbye.'
+  text: 'Incorrect: English uses two words (''Not bad.''), but Olena''s Ukrainian reply on line 4 is written and spoken as
+    one word.'
 - activity: a1
   block: option_why_2
   item: 2
   role: instruction
   step: s1
   tab: urok
-  text: 'Incorrect: Olena''s greeting at the start is two words and is different from her check-in reply.'
+  text: 'Incorrect: replay Olena''s reply on line 4 and check the accent mark — the stress falls on the third syllable, not
+    the first.'
 - activity: a2
   block: instruction
   item: null
@@ -5178,14 +5213,14 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: Play each recording by Anna Ohoiko and choose the English meaning that matches what you hear.
+  text: Play each recording by Anna Ohoiko and choose the English meaning asked for in each question.
 - activity: a3
   block: prompt
   item: 0
   role: item_prompt
   step: s2
   tab: urok
-  text: Play the clip and choose the English meaning that matches what you hear.
+  text: Play the clip and choose the English meaning of what you hear.
 - activity: a3
   block: opt_0
   item: 0
@@ -5248,49 +5283,21 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: 'Incorrect: '
-- activity: a3
-  block: option_why_1
-  item: 0
-  role: quoted_term
-  step: s2
-  tab: urok
-  text: До побачення.
-- activity: a3
-  block: option_why_1
-  item: 0
-  role: instruction
-  step: s2
-  tab: urok
-  text: ' (goodbye) is much longer and used when parting.'
+  text: 'Incorrect: listen again — this short one-word clip is an opening greeting, not a parting phrase.'
 - activity: a3
   block: option_why_2
   item: 0
   role: instruction
   step: s2
   tab: urok
-  text: 'Incorrect: '
-- activity: a3
-  block: option_why_2
-  item: 0
-  role: quoted_term
-  step: s2
-  tab: urok
-  text: добре
-- activity: a3
-  block: option_why_2
-  item: 0
-  role: instruction
-  step: s2
-  tab: urok
-  text: ' (well) is used to answer how you are doing.'
+  text: 'Incorrect: listen again — this opening greeting does not answer how someone is doing.'
 - activity: a3
   block: prompt
   item: 1
   role: item_prompt
   step: s2
   tab: urok
-  text: Play the clip and choose the English meaning that matches what you hear.
+  text: Play the two-word clip and choose the English meaning of its second word.
 - activity: a3
   block: opt_0
   item: 1
@@ -5325,7 +5332,7 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: ' (All good.) uses '
+  text: ' (Everything is fine.) ends with '
 - activity: a3
   block: explanation
   item: 1
@@ -5346,21 +5353,7 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: 'Correct: you hear '
-- activity: a3
-  block: option_why_0
-  item: 1
-  role: quoted_term
-  step: s2
-  tab: urok
-  text: добре
-- activity: a3
-  block: option_why_0
-  item: 1
-  role: instruction
-  step: s2
-  tab: urok
-  text: ' (well) in '
+  text: 'Correct: the second word of '
 - activity: a3
   block: option_why_0
   item: 1
@@ -5374,56 +5367,42 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: .
+  text: ' is '
 - activity: a3
-  block: option_why_1
-  item: 1
-  role: instruction
-  step: s2
-  tab: urok
-  text: 'Incorrect: '
-- activity: a3
-  block: option_why_1
+  block: option_why_0
   item: 1
   role: quoted_term
   step: s2
   tab: urok
-  text: Привіт.
+  text: добре
+- activity: a3
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: s2
+  tab: urok
+  text: ' (well).'
 - activity: a3
   block: option_why_1
   item: 1
   role: instruction
   step: s2
   tab: urok
-  text: ' (hi) is a short casual greeting.'
+  text: 'Incorrect: listen to the second word of this two-word reply — it is not a casual greeting.'
 - activity: a3
   block: option_why_2
   item: 1
   role: instruction
   step: s2
   tab: urok
-  text: 'Incorrect: '
-- activity: a3
-  block: option_why_2
-  item: 1
-  role: quoted_term
-  step: s2
-  tab: urok
-  text: До побачення.
-- activity: a3
-  block: option_why_2
-  item: 1
-  role: instruction
-  step: s2
-  tab: urok
-  text: ' (goodbye) is used when parting.'
+  text: 'Incorrect: listen to the second word of this check-in reply — it is not a parting phrase.'
 - activity: a3
   block: prompt
   item: 2
   role: item_prompt
   step: s2
   tab: urok
-  text: Play the clip and choose the English meaning that matches what you hear.
+  text: Play the two-word clip and choose the English meaning of its second word.
 - activity: a3
   block: opt_0
   item: 2
@@ -5472,28 +5451,14 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: ' (to call) to introduce your name.'
+  text: ' (to call) as its second word to introduce your name.'
 - activity: a3
   block: option_why_0
   item: 2
   role: instruction
   step: s2
   tab: urok
-  text: 'Correct: you hear '
-- activity: a3
-  block: option_why_0
-  item: 2
-  role: quoted_term
-  step: s2
-  tab: urok
-  text: звати
-- activity: a3
-  block: option_why_0
-  item: 2
-  role: instruction
-  step: s2
-  tab: urok
-  text: ' (to call) in '
+  text: 'Correct: the second word of '
 - activity: a3
   block: option_why_0
   item: 2
@@ -5507,56 +5472,42 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: '...'
+  text: '... is '
 - activity: a3
-  block: option_why_1
-  item: 2
-  role: instruction
-  step: s2
-  tab: urok
-  text: 'Incorrect: '
-- activity: a3
-  block: option_why_1
+  block: option_why_0
   item: 2
   role: quoted_term
   step: s2
   tab: urok
-  text: Привіт.
+  text: звати
+- activity: a3
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: s2
+  tab: urok
+  text: ' (to call).'
 - activity: a3
   block: option_why_1
   item: 2
   role: instruction
   step: s2
   tab: urok
-  text: ' (hi) is a short casual greeting.'
+  text: 'Incorrect: listen to the second word of this introduction — it is not a casual greeting.'
 - activity: a3
   block: option_why_2
   item: 2
   role: instruction
   step: s2
   tab: urok
-  text: 'Incorrect: '
-- activity: a3
-  block: option_why_2
-  item: 2
-  role: quoted_term
-  step: s2
-  tab: urok
-  text: До побачення.
-- activity: a3
-  block: option_why_2
-  item: 2
-  role: instruction
-  step: s2
-  tab: urok
-  text: ' (goodbye) is used when leaving.'
+  text: 'Incorrect: listen to the second word of this introduction — it is not a parting phrase.'
 - activity: a3
   block: prompt
   item: 3
   role: item_prompt
   step: s2
   tab: urok
-  text: Play the clip and choose the English meaning that matches what you hear.
+  text: Play the clip and choose the English meaning of the whole phrase.
 - activity: a3
   block: opt_0
   item: 3
@@ -5619,42 +5570,14 @@ units:
   role: instruction
   step: s2
   tab: urok
-  text: 'Incorrect: '
-- activity: a3
-  block: option_why_1
-  item: 3
-  role: quoted_term
-  step: s2
-  tab: urok
-  text: Привіт.
-- activity: a3
-  block: option_why_1
-  item: 3
-  role: instruction
-  step: s2
-  tab: urok
-  text: ' (hi) is a short casual greeting at the start of a chat.'
+  text: 'Incorrect: listen again — this longer parting phrase is not a short opening greeting.'
 - activity: a3
   block: option_why_2
   item: 3
   role: instruction
   step: s2
   tab: urok
-  text: 'Incorrect: '
-- activity: a3
-  block: option_why_2
-  item: 3
-  role: quoted_term
-  step: s2
-  tab: urok
-  text: добре
-- activity: a3
-  block: option_why_2
-  item: 3
-  role: instruction
-  step: s2
-  tab: urok
-  text: ' (well) answers how someone is doing.'
+  text: 'Incorrect: listen again — this parting phrase does not answer how someone is doing.'
 - activity: a4
   block: instruction
   item: null
@@ -5703,7 +5626,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: 'Replay the start of the clip to hear the wide open ''ah'' sound of '
+  text: 'Replay the standalone vowel at the start of the clip before the example word to hear the wide, low, unrounded vowel '
 - activity: a4
   block: explanation
   item: 0
@@ -5713,32 +5636,32 @@ units:
   text: А
 - activity: a4
   block: explanation
-  item: 0
-  role: instruction
-  step: s4
-  tab: urok
-  text: ' before the example word.'
-- activity: a4
-  block: option_why_0
-  item: 0
-  role: instruction
-  step: s4
-  tab: urok
-  text: 'Correct: the clip starts with the open ''ah'' sound of '
-- activity: a4
-  block: option_why_0
-  item: 0
-  role: phonetics
-  step: s4
-  tab: urok
-  text: А
-- activity: a4
-  block: option_why_0
   item: 0
   role: instruction
   step: s4
   tab: urok
   text: .
+- activity: a4
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: s4
+  tab: urok
+  text: 'Correct: the clip starts with '
+- activity: a4
+  block: option_why_0
+  item: 0
+  role: phonetics
+  step: s4
+  tab: urok
+  text: А
+- activity: a4
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: s4
+  tab: urok
+  text: ', made with a wide-open mouth, low tongue, and unrounded lips.'
 - activity: a4
   block: option_why_1
   item: 0
@@ -5759,7 +5682,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' has rounded lips (''oh''), not open ''ah''.'
+  text: ' rounds the lips with the tongue raised toward the back, while this vowel is wide open and unrounded.'
 - activity: a4
   block: option_why_2
   item: 0
@@ -5780,7 +5703,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' sounds like ''oo'' with tight lips, not ''ah''.'
+  text: ' pulls the lips into a tight circle with a high back tongue, not a wide-open mouth.'
 - activity: a4
   block: option_why_3
   item: 0
@@ -5801,7 +5724,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' sounds like ''eh'', not open ''ah''.'
+  text: ' raises the front of the tongue to mid height, whereas this vowel opens wide with a low tongue.'
 - activity: a4
   block: prompt
   item: 1
@@ -5843,7 +5766,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: 'Replay the standalone vowel right at the start of the clip to hear the rounded ''oh'' sound of '
+  text: 'Replay the standalone vowel right at the start of the clip to hear the rounded, mid-open back vowel '
 - activity: a4
   block: explanation
   item: 1
@@ -5864,7 +5787,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: 'Correct: the clip opens with the rounded ''oh'' sound of '
+  text: 'Correct: the clip opens with '
 - activity: a4
   block: option_why_0
   item: 1
@@ -5878,7 +5801,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', made with rounded lips and the tongue at mid height toward the back.'
 - activity: a4
   block: option_why_1
   item: 1
@@ -5899,7 +5822,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' is a wide ''ah'', not rounded ''oh''.'
+  text: ' is unrounded with a wide-open mouth and low tongue, unlike this rounded vowel.'
 - activity: a4
   block: option_why_2
   item: 1
@@ -5920,7 +5843,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' is a tighter ''oo'' sound than '
+  text: ' raises the tongue higher and narrows the lips tighter than '
 - activity: a4
   block: option_why_2
   item: 1
@@ -5955,7 +5878,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' sounds like ''ee'', not ''oh''.'
+  text: ' pushes the tongue high and forward with unrounded lips, not rounded and back.'
 - activity: a4
   block: prompt
   item: 2
@@ -5997,7 +5920,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: 'Replay the start of the clip to hear the tight ''oo'' sound of '
+  text: 'Replay the standalone vowel at the start of the clip to hear the high, tightly rounded back vowel '
 - activity: a4
   block: explanation
   item: 2
@@ -6018,7 +5941,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: 'Correct: the clip starts with the ''oo'' sound of '
+  text: 'Correct: the clip starts with '
 - activity: a4
   block: option_why_0
   item: 2
@@ -6032,7 +5955,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', made with the tongue high in the back and tightly rounded lips.'
 - activity: a4
   block: option_why_1
   item: 2
@@ -6053,7 +5976,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' sounds more open (''oh'') than '
+  text: ' lowers the tongue and opens the lips wider than '
 - activity: a4
   block: option_why_1
   item: 2
@@ -6067,7 +5990,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' (''oo'').'
+  text: .
 - activity: a4
   block: option_why_2
   item: 2
@@ -6088,7 +6011,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' sounds like ''eh'', without rounded lips.'
+  text: ' keeps the lips unrounded and moves the tongue forward, not tightly rounded in the back.'
 - activity: a4
   block: option_why_3
   item: 2
@@ -6109,7 +6032,21 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' sounds like ''ee'', not ''oo''.'
+  text: ' keeps the tongue high in the front with unrounded lips, unlike rounded back '
+- activity: a4
+  block: option_why_3
+  item: 2
+  role: phonetics
+  step: s4
+  tab: urok
+  text: У
+- activity: a4
+  block: option_why_3
+  item: 2
+  role: instruction
+  step: s4
+  tab: urok
+  text: .
 - activity: a4
   block: prompt
   item: 3
@@ -6151,7 +6088,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: 'Replay the standalone vowel at the start of the clip to hear the clear ''eh'' sound of '
+  text: 'Replay the standalone vowel at the start of the clip to hear the unrounded, mid-height front vowel '
 - activity: a4
   block: explanation
   item: 3
@@ -6172,7 +6109,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: 'Correct: the clip opens with the ''eh'' sound of '
+  text: 'Correct: the clip opens with '
 - activity: a4
   block: option_why_0
   item: 3
@@ -6186,7 +6123,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', made with unrounded lips and the tongue at mid height toward the front.'
 - activity: a4
   block: option_why_1
   item: 3
@@ -6207,7 +6144,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' is wider (''ah'') than '
+  text: ' drops the tongue lower and opens the mouth wider than '
 - activity: a4
   block: option_why_1
   item: 3
@@ -6221,7 +6158,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' (''eh'').'
+  text: .
 - activity: a4
   block: option_why_2
   item: 3
@@ -6242,7 +6179,21 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' sounds like ''ee'', sharper than ''eh''.'
+  text: ' raises the front of the tongue much higher and tighter than '
+- activity: a4
+  block: option_why_2
+  item: 3
+  role: phonetics
+  step: s4
+  tab: urok
+  text: Е
+- activity: a4
+  block: option_why_2
+  item: 3
+  role: instruction
+  step: s4
+  tab: urok
+  text: .
 - activity: a4
   block: option_why_3
   item: 3
@@ -6263,7 +6214,21 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' sounds like ''oo'' with rounded lips.'
+  text: ' pulls the tongue high in the back with tightly rounded lips, unlike unrounded front '
+- activity: a4
+  block: option_why_3
+  item: 3
+  role: phonetics
+  step: s4
+  tab: urok
+  text: Е
+- activity: a4
+  block: option_why_3
+  item: 3
+  role: instruction
+  step: s4
+  tab: urok
+  text: .
 - activity: a4
   block: prompt
   item: 4
@@ -6305,7 +6270,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: 'Replay the start of the clip to hear the bright ''ee'' sound of '
+  text: 'Replay the standalone vowel at the start of the clip to hear the high, narrow, unrounded front vowel '
 - activity: a4
   block: explanation
   item: 4
@@ -6326,7 +6291,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: 'Correct: the clip opens with the ''ee'' sound of '
+  text: 'Correct: the clip opens with '
 - activity: a4
   block: option_why_0
   item: 4
@@ -6340,7 +6305,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', made with unrounded lips and the tongue raised high toward the front.'
 - activity: a4
   block: option_why_1
   item: 4
@@ -6361,7 +6326,21 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' sounds like ''eh'', not ''ee''.'
+  text: ' lowers the front of the tongue to mid height, more open than '
+- activity: a4
+  block: option_why_1
+  item: 4
+  role: phonetics
+  step: s4
+  tab: urok
+  text: І
+- activity: a4
+  block: option_why_1
+  item: 4
+  role: instruction
+  step: s4
+  tab: urok
+  text: .
 - activity: a4
   block: option_why_2
   item: 4
@@ -6382,7 +6361,21 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' sounds like wide ''ah'', not ''ee''.'
+  text: ' drops the tongue low with a wide-open mouth, unlike high narrow '
+- activity: a4
+  block: option_why_2
+  item: 4
+  role: phonetics
+  step: s4
+  tab: urok
+  text: І
+- activity: a4
+  block: option_why_2
+  item: 4
+  role: instruction
+  step: s4
+  tab: urok
+  text: .
 - activity: a4
   block: option_why_3
   item: 4
@@ -6403,7 +6396,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' sounds like rounded ''oh'', not ''ee''.'
+  text: ' rounds the lips with the tongue toward the back, not unrounded and high in the front.'
 - activity: a4
   block: prompt
   item: 5
@@ -6445,7 +6438,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: 'Replay the start of the example word (skip the letter name) to hear the closed-lips ''m'' sound of '
+  text: 'Replay the start of the example word (skip the letter name) to hear '
 - activity: a4
   block: explanation
   item: 5
@@ -6459,14 +6452,14 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', made by closing both lips with a steady nasal hum.'
 - activity: a4
   block: option_why_0
   item: 5
   role: instruction
   step: s4
   tab: urok
-  text: 'Correct: the example word begins with the ''m'' sound of '
+  text: 'Correct: the example word begins with '
 - activity: a4
   block: option_why_0
   item: 5
@@ -6480,7 +6473,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', made with both lips closed and a steady hum.'
 - activity: a4
   block: option_why_1
   item: 5
@@ -6501,7 +6494,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' starts with ''n'', not closed-lips ''m''.'
+  text: ' presses the tongue tip behind the upper teeth instead of closing both lips.'
 - activity: a4
   block: option_why_2
   item: 5
@@ -6522,7 +6515,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' starts with an ''l'' sound, not closed-lips ''m''.'
+  text: ' lets air flow along the sides of the tongue instead of closing both lips.'
 - activity: a4
   block: option_why_3
   item: 5
@@ -6543,7 +6536,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' taps the tongue (''r''), not closed-lips ''m''.'
+  text: ' taps the tongue tip rapidly instead of closing both lips.'
 - activity: a4
   block: prompt
   item: 6
@@ -6585,7 +6578,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: 'Replay the first sound of the example word to hear the clear hard ''n'' sound of '
+  text: 'Replay the first sound of the example word to hear hard '
 - activity: a4
   block: explanation
   item: 6
@@ -6599,7 +6592,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', made with the tongue tip at the upper teeth and a nasal hum.'
 - activity: a4
   block: option_why_0
   item: 6
@@ -6620,7 +6613,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', a humming sound made with the tongue tip at the upper teeth.'
 - activity: a4
   block: option_why_1
   item: 6
@@ -6641,7 +6634,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' closes the lips (''m''), while you hear ''n''.'
+  text: ' closes both lips, whereas this sound uses the tongue tip at the teeth.'
 - activity: a4
   block: option_why_2
   item: 6
@@ -6662,7 +6655,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' is a quick ''t'', not a humming ''n''.'
+  text: ' is a quick crisp burst, not a humming sound.'
 - activity: a4
   block: option_why_3
   item: 6
@@ -6683,7 +6676,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' starts with a crisp ''k'', not ''n''.'
+  text: ' is a sharp burst from the back of the tongue, not a humming sound.'
 - activity: a4
   block: prompt
   item: 7
@@ -6725,7 +6718,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: 'Replay the first sound of the example word to hear the crisp ''t'' sound of '
+  text: 'Replay the first sound of the example word to hear hard '
 - activity: a4
   block: explanation
   item: 7
@@ -6739,7 +6732,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', a crisp burst with the tongue tip at the upper teeth.'
 - activity: a4
   block: option_why_0
   item: 7
@@ -6760,7 +6753,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', a crisp burst from the tongue tip at the upper teeth.'
 - activity: a4
   block: option_why_1
   item: 7
@@ -6781,7 +6774,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' starts with ''k'', not ''t''.'
+  text: ' releases from the back of the tongue, not from the tongue tip at the teeth.'
 - activity: a4
   block: option_why_2
   item: 7
@@ -6802,7 +6795,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' starts with a steady ''s'', not a crisp ''t''.'
+  text: ' is a steady hissing airflow, not a quick burst.'
 - activity: a4
   block: option_why_3
   item: 7
@@ -6823,7 +6816,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' starts with a humming ''n'', not ''t''.'
+  text: ' is a voiced hum through the nose, not a crisp burst.'
 - activity: a4
   block: prompt
   item: 8
@@ -6865,7 +6858,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: 'Replay the very first sound of the example word to hear the crisp ''k'' sound of '
+  text: 'Replay the very first sound of the example word to hear '
 - activity: a4
   block: explanation
   item: 8
@@ -6879,14 +6872,14 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', a crisp burst from the back of the tongue.'
 - activity: a4
   block: option_why_0
   item: 8
   role: instruction
   step: s4
   tab: urok
-  text: 'Correct: the example word begins with the ''k'' sound of '
+  text: 'Correct: the example word begins with '
 - activity: a4
   block: option_why_0
   item: 8
@@ -6900,7 +6893,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', a sharp burst released from the back of the tongue.'
 - activity: a4
   block: option_why_1
   item: 8
@@ -6921,7 +6914,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' starts with ''t'', not ''k''.'
+  text: ' releases from the tongue tip at the upper teeth, not the back of the tongue.'
 - activity: a4
   block: option_why_2
   item: 8
@@ -6942,7 +6935,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' starts with a tapped ''r'', not ''k''.'
+  text: ' taps the tongue tip rapidly, not a back-of-the-tongue burst.'
 - activity: a4
   block: option_why_3
   item: 8
@@ -6963,7 +6956,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' starts with a steady ''s'', not ''k''.'
+  text: ' is a steady hissing sound, not a sharp burst.'
 - activity: a4
   block: prompt
   item: 9
@@ -7019,7 +7012,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: 'Replay the middle of the example word to hear the hard ''l'' sound of '
+  text: 'Replay the middle of the example word to hear hard '
 - activity: a4
   block: explanation
   item: 9
@@ -7047,7 +7040,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', made with the tongue tip at the teeth while air flows around its sides.'
 - activity: a4
   block: option_why_0
   item: 9
@@ -7082,14 +7075,14 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' in this example word.'
+  text: ', flowing smoothly around the sides of the tongue.'
 - activity: a4
   block: option_why_1
   item: 9
   role: instruction
   step: s4
   tab: urok
-  text: 'Incorrect: replay the middle of the word — you hear ''l'', not ''m'' ('
+  text: 'Incorrect: replay the middle of the word — '
 - activity: a4
   block: option_why_1
   item: 9
@@ -7103,14 +7096,28 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ).
+  text: ' closes both lips with a hum, unlike smooth '
+- activity: a4
+  block: option_why_1
+  item: 9
+  role: phonetics
+  step: s4
+  tab: urok
+  text: Л
+- activity: a4
+  block: option_why_1
+  item: 9
+  role: instruction
+  step: s4
+  tab: urok
+  text: .
 - activity: a4
   block: option_why_2
   item: 9
   role: instruction
   step: s4
   tab: urok
-  text: 'Incorrect: replay the middle of the word — you hear ''l'', not ''n'' ('
+  text: 'Incorrect: replay the middle of the word — '
 - activity: a4
   block: option_why_2
   item: 9
@@ -7124,14 +7131,28 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ).
+  text: ' hums through the nose, unlike smooth '
+- activity: a4
+  block: option_why_2
+  item: 9
+  role: phonetics
+  step: s4
+  tab: urok
+  text: Л
+- activity: a4
+  block: option_why_2
+  item: 9
+  role: instruction
+  step: s4
+  tab: urok
+  text: .
 - activity: a4
   block: option_why_3
   item: 9
   role: instruction
   step: s4
   tab: urok
-  text: 'Incorrect: replay the middle of the word — you hear smooth ''l'', not tapped ''r'' ('
+  text: 'Incorrect: replay the middle of the word — '
 - activity: a4
   block: option_why_3
   item: 9
@@ -7145,7 +7166,21 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ).
+  text: ' taps the tongue tip rapidly, unlike smooth '
+- activity: a4
+  block: option_why_3
+  item: 9
+  role: phonetics
+  step: s4
+  tab: urok
+  text: Л
+- activity: a4
+  block: option_why_3
+  item: 9
+  role: instruction
+  step: s4
+  tab: urok
+  text: .
 - activity: a4
   block: prompt
   item: 10
@@ -7187,7 +7222,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: 'Replay the first sound of the example word to hear the clear hissing ''s'' sound of '
+  text: 'Replay the first sound of the example word to hear '
 - activity: a4
   block: explanation
   item: 10
@@ -7201,14 +7236,14 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', a steady hissing stream of air with the tongue near the upper teeth.'
 - activity: a4
   block: option_why_0
   item: 10
   role: instruction
   step: s4
   tab: urok
-  text: 'Correct: the example word begins with the ''s'' sound of '
+  text: 'Correct: the example word begins with '
 - activity: a4
   block: option_why_0
   item: 10
@@ -7222,7 +7257,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', a steady narrow stream of air through the teeth.'
 - activity: a4
   block: option_why_1
   item: 10
@@ -7243,7 +7278,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' is a quick ''t'', not a steady ''s''.'
+  text: ' is a quick burst, not a steady hissing sound.'
 - activity: a4
   block: option_why_2
   item: 10
@@ -7264,7 +7299,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' starts with a crisp ''k'', not ''s''.'
+  text: ' is a sharp burst from the back of the tongue, not a steady hiss.'
 - activity: a4
   block: option_why_3
   item: 10
@@ -7285,7 +7320,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' starts with an ''l'' sound, not ''s''.'
+  text: ' glides smoothly with voice, not as a sharp hiss.'
 - activity: a4
   block: prompt
   item: 11
@@ -7327,7 +7362,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: 'Replay the first sound of the example word to hear the tapped ''r'' sound of '
+  text: 'Replay the first sound of the example word to hear '
 - activity: a4
   block: explanation
   item: 11
@@ -7341,14 +7376,14 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', made with a quick tap of the tongue tip behind the upper teeth.'
 - activity: a4
   block: option_why_0
   item: 11
   role: instruction
   step: s4
   tab: urok
-  text: 'Correct: the example word begins with the tapped ''r'' sound of '
+  text: 'Correct: the example word begins with '
 - activity: a4
   block: option_why_0
   item: 11
@@ -7362,7 +7397,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: .
+  text: ', with a quick tap of the tongue tip.'
 - activity: a4
   block: option_why_1
   item: 11
@@ -7383,7 +7418,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' is a smooth ''l'', not a tapped ''r''.'
+  text: ' glides smoothly without tapping the tongue tip.'
 - activity: a4
   block: option_why_2
   item: 11
@@ -7404,7 +7439,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' closes the lips (''m''), not tapped ''r''.'
+  text: ' closes both lips with a hum instead of tapping the tongue tip.'
 - activity: a4
   block: option_why_3
   item: 11
@@ -7425,7 +7460,7 @@ units:
   role: instruction
   step: s4
   tab: urok
-  text: ' starts with a steady ''s'', not tapped ''r''.'
+  text: ' is a steady hissing sound instead of a tapped tongue tip.'
 - activity: a5
   block: instruction
   item: null
@@ -8006,7 +8041,7 @@ units:
   role: item_prompt
   step: null
   tab: vpravy
-  text: Play the clip and choose the English meaning that matches what you hear.
+  text: Play the two-word clip and choose the English meaning of its first word.
 - activity: a6
   block: opt_0
   item: 3
@@ -8062,21 +8097,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: 'Correct: you hear '
-- activity: a6
-  block: option_why_0
-  item: 3
-  role: quoted_term
-  step: null
-  tab: vpravy
-  text: як
-- activity: a6
-  block: option_why_0
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' (how) at the start of '
+  text: 'Correct: the first word of '
 - activity: a6
   block: option_why_0
   item: 3
@@ -8090,49 +8111,35 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: .
+  text: ' is '
 - activity: a6
-  block: option_why_1
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: 'Incorrect: '
-- activity: a6
-  block: option_why_1
+  block: option_why_0
   item: 3
   role: quoted_term
   step: null
   tab: vpravy
-  text: Привіт.
+  text: як
+- activity: a6
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' (how).'
 - activity: a6
   block: option_why_1
   item: 3
   role: instruction
   step: null
   tab: vpravy
-  text: ' (hi) is a short greeting.'
+  text: 'Incorrect: listen again to the first word of this two-word question — it is not a greeting.'
 - activity: a6
   block: option_why_2
   item: 3
   role: instruction
   step: null
   tab: vpravy
-  text: 'Incorrect: '
-- activity: a6
-  block: option_why_2
-  item: 3
-  role: quoted_term
-  step: null
-  tab: vpravy
-  text: До побачення.
-- activity: a6
-  block: option_why_2
-  item: 3
-  role: instruction
-  step: null
-  tab: vpravy
-  text: ' (goodbye) is a longer farewell.'
+  text: 'Incorrect: listen again to the first word of this two-word question — it is not a farewell.'
 - activity: a7
   block: instruction
   item: null
@@ -8237,7 +8244,49 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: 'Correct: '
+  text: 'Correct: blend '
+- activity: a7
+  block: option_why_0
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: к
+- activity: a7
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a7
+  block: option_why_0
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: і
+- activity: a7
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', and '
+- activity: a7
+  block: option_why_0
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: т
+- activity: a7
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' to read '
 - activity: a7
   block: option_why_0
   item: 0
@@ -8251,49 +8300,98 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ' means cat.'
+  text: ' (cat).'
 - activity: a7
   block: option_why_1
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: 'Incorrect: '
+  text: 'Incorrect: this word starts with '
 - activity: a7
   block: option_why_1
   item: 0
-  role: quoted_term
+  role: phonetics
   step: null
   tab: vpravy
-  text: сік
+  text: с
 - activity: a7
   block: option_why_1
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: ' means juice.'
+  text: ' and ends with '
+- activity: a7
+  block: option_why_1
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: к
+- activity: a7
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' — look for the one-syllable word that starts with '
+- activity: a7
+  block: option_why_1
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: к
+- activity: a7
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' and ends with '
+- activity: a7
+  block: option_why_1
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: т
+- activity: a7
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: null
+  tab: vpravy
+  text: .
 - activity: a7
   block: option_why_2
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: 'Incorrect: '
+  text: 'Incorrect: this word has two syllables and a consonant cluster ('
 - activity: a7
   block: option_why_2
   item: 0
-  role: quoted_term
+  role: phonetics
   step: null
   tab: vpravy
-  text: метро
+  text: т
+- activity: a7
+  block: option_why_2
+  item: 0
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: р
 - activity: a7
   block: option_why_2
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: ' means metro or subway.'
+  text: ), whereas the word for cat is a short one-syllable word.
 - activity: a7
   block: prompt
   item: 1
@@ -8391,7 +8489,49 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: 'Correct: '
+  text: 'Correct: blend '
+- activity: a7
+  block: option_why_0
+  item: 1
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: с
+- activity: a7
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', '
+- activity: a7
+  block: option_why_0
+  item: 1
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: і
+- activity: a7
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ', and '
+- activity: a7
+  block: option_why_0
+  item: 1
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: к
+- activity: a7
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' to read '
 - activity: a7
   block: option_why_0
   item: 1
@@ -8405,49 +8545,91 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ' means juice.'
+  text: ' (juice).'
 - activity: a7
   block: option_why_1
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: 'Incorrect: '
+  text: 'Incorrect: this word starts with '
 - activity: a7
   block: option_why_1
   item: 1
-  role: quoted_term
+  role: phonetics
   step: null
   tab: vpravy
-  text: кіт
+  text: к
 - activity: a7
   block: option_why_1
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: ' means cat.'
+  text: ' and ends with '
+- activity: a7
+  block: option_why_1
+  item: 1
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: т
+- activity: a7
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' — look for the one-syllable word that starts with '
+- activity: a7
+  block: option_why_1
+  item: 1
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: с
+- activity: a7
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' and ends with '
+- activity: a7
+  block: option_why_1
+  item: 1
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: к
+- activity: a7
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: null
+  tab: vpravy
+  text: .
 - activity: a7
   block: option_why_2
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: 'Incorrect: '
+  text: 'Incorrect: this word has three open syllables with '
 - activity: a7
   block: option_why_2
   item: 1
-  role: quoted_term
+  role: phonetics
   step: null
   tab: vpravy
-  text: молоко
+  text: о
 - activity: a7
   block: option_why_2
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: ' means milk.'
+  text: ', whereas the word for juice is a short one-syllable word.'
 - activity: a7
   block: prompt
   item: 2
@@ -8503,7 +8685,56 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: 'Correct: '
+  text: 'Correct: read '
+- activity: a7
+  block: option_why_0
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: м
+- activity: a7
+  block: option_why_0
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: е
+- activity: a7
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' and the cluster '
+- activity: a7
+  block: option_why_0
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: т
+- activity: a7
+  block: option_why_0
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: р
+- activity: a7
+  block: option_why_0
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: о
+- activity: a7
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' to get '
 - activity: a7
   block: option_why_0
   item: 2
@@ -8517,49 +8748,126 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ' means metro or subway.'
+  text: ' (metro or subway).'
 - activity: a7
   block: option_why_1
   item: 2
   role: instruction
   step: null
   tab: vpravy
-  text: 'Incorrect: '
+  text: 'Incorrect: this word has three open syllables with '
 - activity: a7
   block: option_why_1
   item: 2
-  role: quoted_term
+  role: phonetics
   step: null
   tab: vpravy
-  text: молоко
+  text: о
 - activity: a7
   block: option_why_1
   item: 2
   role: instruction
   step: null
   tab: vpravy
-  text: ' means milk.'
+  text: ' and no consonant cluster — look for the two-syllable word starting with '
+- activity: a7
+  block: option_why_1
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: м
+- activity: a7
+  block: option_why_1
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: е
+- activity: a7
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: .
 - activity: a7
   block: option_why_2
   item: 2
   role: instruction
   step: null
   tab: vpravy
-  text: 'Incorrect: '
+  text: 'Incorrect: this word starts with '
 - activity: a7
   block: option_why_2
   item: 2
-  role: quoted_term
+  role: phonetics
   step: null
   tab: vpravy
-  text: сестра
+  text: с
+- activity: a7
+  block: option_why_2
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: е
 - activity: a7
   block: option_why_2
   item: 2
   role: instruction
   step: null
   tab: vpravy
-  text: ' means sister.'
+  text: ' and ends with '
+- activity: a7
+  block: option_why_2
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: а
+- activity: a7
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' — look for the two-syllable word starting with '
+- activity: a7
+  block: option_why_2
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: м
+- activity: a7
+  block: option_why_2
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: е
+- activity: a7
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' and ending with '
+- activity: a7
+  block: option_why_2
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: о
+- activity: a7
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: .
 - activity: a7
   block: prompt
   item: 3
@@ -8615,7 +8923,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: 'Correct: '
+  text: 'Correct: read all three open syllables together to get '
 - activity: a7
   block: option_why_0
   item: 3
@@ -8629,49 +8937,98 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ' means milk.'
+  text: ' (milk).'
 - activity: a7
   block: option_why_1
   item: 3
   role: instruction
   step: null
   tab: vpravy
-  text: 'Incorrect: '
+  text: 'Incorrect: this two-syllable word repeats '
 - activity: a7
   block: option_why_1
   item: 3
-  role: quoted_term
+  role: phonetics
   step: null
   tab: vpravy
-  text: мама
+  text: м
+- activity: a7
+  block: option_why_1
+  item: 3
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: а
 - activity: a7
   block: option_why_1
   item: 3
   role: instruction
   step: null
   tab: vpravy
-  text: ' means mom.'
+  text: ' — look for the three-syllable word with three '
+- activity: a7
+  block: option_why_1
+  item: 3
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: о
+- activity: a7
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' vowels.'
 - activity: a7
   block: option_why_2
   item: 3
   role: instruction
   step: null
   tab: vpravy
-  text: 'Incorrect: '
+  text: 'Incorrect: this two-syllable word starts with '
 - activity: a7
   block: option_why_2
   item: 3
-  role: quoted_term
+  role: phonetics
   step: null
   tab: vpravy
-  text: тато
+  text: т
+- activity: a7
+  block: option_why_2
+  item: 3
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: а
 - activity: a7
   block: option_why_2
   item: 3
   role: instruction
   step: null
   tab: vpravy
-  text: ' means dad.'
+  text: ' — look for the three-syllable word starting with '
+- activity: a7
+  block: option_why_2
+  item: 3
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: м
+- activity: a7
+  block: option_why_2
+  item: 3
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: о
+- activity: a7
+  block: option_why_2
+  item: 3
+  role: instruction
+  step: null
+  tab: vpravy
+  text: .
 - activity: a8
   block: instruction
   item: null
@@ -9432,157 +9789,129 @@ units:
 - activity: a10
   block: opt_3
   item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ', '
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ', '
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ', '
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ': play the clip to hear hard initial '
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ' in '
+- activity: a10
+  block: opt_3
+  item: null
   role: gloss_ref
   step: s5
   tab: urok
-  text: '{{gloss:W-326}}'
+  text: '{{gloss:W-361}}'
 - activity: a10
   block: opt_3
   item: null
   role: item_prompt
   step: s5
   tab: urok
-  text: ' ('
-- activity: a10
-  block: opt_3
-  item: null
-  role: phonetics
-  step: s5
-  tab: urok
-  text: м
-- activity: a10
-  block: opt_3
-  item: null
-  role: phonetics
-  step: s5
-  tab: urok
-  text: о
-- activity: a10
-  block: opt_3
-  item: null
-  role: item_prompt
-  step: s5
-  tab: urok
-  text: '-'
-- activity: a10
-  block: opt_3
-  item: null
-  role: phonetics
-  step: s5
-  tab: urok
-  text: р
-- activity: a10
-  block: opt_3
-  item: null
-  role: phonetics
-  step: s5
-  tab: urok
-  text: е
-- activity: a10
-  block: opt_3
-  item: null
-  role: item_prompt
-  step: s5
-  tab: urok
-  text: ') and '
-- activity: a10
-  block: opt_3
-  item: null
-  role: phonetics
-  step: s5
-  tab: urok
-  text: н
-- activity: a10
-  block: opt_3
-  item: null
-  role: phonetics
-  step: s5
-  tab: urok
-  text: у
-- activity: a10
-  block: opt_3
-  item: null
-  role: item_prompt
-  step: s5
-  tab: urok
-  text: ', '
-- activity: a10
-  block: opt_3
-  item: null
-  role: phonetics
-  step: s5
-  tab: urok
-  text: н
-- activity: a10
-  block: opt_3
-  item: null
-  role: phonetics
-  step: s5
-  tab: urok
-  text: а
-- activity: a10
-  block: opt_3
-  item: null
-  role: item_prompt
-  step: s5
-  tab: urok
-  text: ', '
-- activity: a10
-  block: opt_3
-  item: null
-  role: phonetics
-  step: s5
-  tab: urok
-  text: н
-- activity: a10
-  block: opt_3
-  item: null
-  role: phonetics
-  step: s5
-  tab: urok
-  text: а
-- activity: a10
-  block: opt_3
-  item: null
-  role: phonetics
-  step: s5
-  tab: urok
-  text: н
-- activity: a10
-  block: opt_3
-  item: null
-  role: item_prompt
-  step: s5
-  tab: urok
-  text: ', '
-- activity: a10
-  block: opt_3
-  item: null
-  role: phonetics
-  step: s5
-  tab: urok
-  text: н
-- activity: a10
-  block: opt_3
-  item: null
-  role: phonetics
-  step: s5
-  tab: urok
-  text: у
-- activity: a10
-  block: opt_3
-  item: null
-  role: phonetics
-  step: s5
-  tab: urok
-  text: н
-- activity: a10
-  block: opt_3
-  item: null
-  role: item_prompt
-  step: s5
-  tab: urok
-  text: ': blend hard '
+  text: '; blend hard '
 - activity: a10
   block: opt_3
   item: null
@@ -9624,7 +9953,539 @@ units:
   role: item_prompt
   step: s5
   tab: urok
-  text: ', and split two-syllable words by their vowels.'
+  text: ', then close '
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ' ('
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ' + '
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ') and '
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ' ('
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ' + '
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ') with a crisp final hard '
+- activity: a10
+  block: opt_3
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_3
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: .
+- activity: a10
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: 'Standalone vowel '
+- activity: a10
+  block: opt_4
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ' for '
+- activity: a10
+  block: opt_4
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_4
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ', '
+- activity: a10
+  block: opt_4
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_4
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_4
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ', and '
+- activity: a10
+  block: opt_4
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: л
+- activity: a10
+  block: opt_4
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ': play the standalone '
+- activity: a10
+  block: opt_4
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: а
+- activity: a10
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ' at the start of '
+- activity: a10
+  block: opt_4
+  item: null
+  role: gloss_ref
+  step: s5
+  tab: urok
+  text: '{{gloss:W-349}}'
+- activity: a10
+  block: opt_4
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: .
+- activity: a10
+  block: opt_5
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: 'Standalone vowel '
+- activity: a10
+  block: opt_5
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_5
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ' for '
+- activity: a10
+  block: opt_5
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_5
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_5
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ' and '
+- activity: a10
+  block: opt_5
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_5
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_5
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: н
+- activity: a10
+  block: opt_5
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ': play the standalone '
+- activity: a10
+  block: opt_5
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: у
+- activity: a10
+  block: opt_5
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ' at the start of '
+- activity: a10
+  block: opt_5
+  item: null
+  role: gloss_ref
+  step: s5
+  tab: urok
+  text: '{{gloss:W-183}}'
+- activity: a10
+  block: opt_5
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: .
+- activity: a10
+  block: opt_6
+  item: null
+  role: gloss_ref
+  step: s5
+  tab: urok
+  text: '{{gloss:W-326}}'
+- activity: a10
+  block: opt_6
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ' ('
+- activity: a10
+  block: opt_6
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: м
+- activity: a10
+  block: opt_6
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: о
+- activity: a10
+  block: opt_6
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: '-'
+- activity: a10
+  block: opt_6
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: р
+- activity: a10
+  block: opt_6
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: е
+- activity: a10
+  block: opt_6
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: '): split this two-syllable word by its vowels, and play the standalone '
+- activity: a10
+  block: opt_6
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: о
+- activity: a10
+  block: opt_6
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ' at the start of '
+- activity: a10
+  block: opt_6
+  item: null
+  role: gloss_ref
+  step: s5
+  tab: urok
+  text: '{{gloss:W-362}}'
+- activity: a10
+  block: opt_6
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: .
+- activity: a10
+  block: opt_7
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: 'Standalone vowel '
+- activity: a10
+  block: opt_7
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: е
+- activity: a10
+  block: opt_7
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ' for the second syllable of '
+- activity: a10
+  block: opt_7
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: м
+- activity: a10
+  block: opt_7
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: о
+- activity: a10
+  block: opt_7
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: '-'
+- activity: a10
+  block: opt_7
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: р
+- activity: a10
+  block: opt_7
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: е
+- activity: a10
+  block: opt_7
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ': play the standalone '
+- activity: a10
+  block: opt_7
+  item: null
+  role: phonetics
+  step: s5
+  tab: urok
+  text: е
+- activity: a10
+  block: opt_7
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: ' at the start of '
+- activity: a10
+  block: opt_7
+  item: null
+  role: gloss_ref
+  step: s5
+  tab: urok
+  text: '{{gloss:W-354}}'
+- activity: a10
+  block: opt_7
+  item: null
+  role: item_prompt
+  step: s5
+  tab: urok
+  text: .
 - activity: null
   block: core_W-074
   item: null
@@ -10116,47 +10977,33 @@ units:
   tab: resursy
   text: Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 28
 - activity: null
-  block: res_V-103
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 1
-- activity: null
   block: res_V-104
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Як вас звати? (What is your name? formal)
-- activity: null
-  block: res_V-109
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 3
+  text: What is your name? formal
 - activity: null
   block: res_V-110
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Непогано. (Not bad.)
+  text: Not bad.
 - activity: null
   block: res_V-114
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Дуже приємно. (Very nice to meet you.)
+  text: Very nice to meet you.
 - activity: null
   block: res_V-115
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Взаємно. (Likewise.)
+  text: Likewise.
 - activity: null
   block: res_V-117
   item: null
@@ -10170,347 +11017,214 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: Як справи? (How are you?)
+  text: How are you?
 - activity: null
   block: res_V-119
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Дуже добре. (Very good.)
-- activity: null
-  block: res_V-101
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 10
+  text: Very good.
 - activity: null
   block: res_V-102
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Добрий день (Hello, formal)
+  text: Hello, formal
 - activity: null
   block: res_V-105
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Як тебе звати? (What is your name? informal)
-- activity: null
-  block: res_V-107
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 13
+  text: What is your name? informal
 - activity: null
   block: res_V-108
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Як ви? (How are you? formal)
+  text: How are you? formal
 - activity: null
   block: res_V-111
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: А тебе? (And you? informal)
+  text: And you? informal
 - activity: null
   block: res_V-112
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: А вас? (And you? formal)
+  text: And you? formal
 - activity: null
   block: res_V-113
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: А у вас? (And how about you? formal)
-- activity: null
-  block: res_V-116
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 18
-- activity: null
-  block: res_V-121
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 19
-- activity: null
-  block: res_V-122
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 20
-- activity: null
-  block: res_V-123
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 21
-- activity: null
-  block: res_V-124
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 22
-- activity: null
-  block: res_V-125
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 23
-- activity: null
-  block: res_V-126
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 24
-- activity: null
-  block: res_V-127
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 25
-- activity: null
-  block: res_V-128
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 26
-- activity: null
-  block: res_V-129
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 27
+  text: And how about you? formal
 - activity: null
   block: res_V-130
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter Л — літак (Anna Ohoiko)
-- activity: null
-  block: res_V-131
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 29
-- activity: null
-  block: res_V-132
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 30
+  text: Letter Л in the Ukrainian word for airplane
 - activity: null
   block: res_V-141
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter Б — барабан (Anna Ohoiko)
+  text: Letter Б in the Ukrainian word for drum
 - activity: null
   block: res_V-142
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter В — валіза (Anna Ohoiko)
+  text: Letter В in the Ukrainian word for suitcase
 - activity: null
   block: res_V-143
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter Г — горіх (Anna Ohoiko)
+  text: Letter Г in the Ukrainian word for nut
 - activity: null
   block: res_V-144
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter Ґ — ґудзик (Anna Ohoiko)
+  text: Letter Ґ in the Ukrainian word for button
 - activity: null
   block: res_V-145
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter Д — дерево (Anna Ohoiko)
+  text: Letter Д in the Ukrainian word for tree
 - activity: null
   block: res_V-146
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter Є — єнот (Anna Ohoiko)
+  text: Letter Є in the Ukrainian word for raccoon
 - activity: null
   block: res_V-147
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter Ж — жаба (Anna Ohoiko)
+  text: Letter Ж in the Ukrainian word for frog
 - activity: null
   block: res_V-148
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter З — зуб (Anna Ohoiko)
+  text: Letter З in the Ukrainian word for tooth
 - activity: null
   block: res_V-149
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter И — дитина (Anna Ohoiko)
+  text: Letter И in the Ukrainian word for child
 - activity: null
   block: res_V-150
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter Ї — їжак (Anna Ohoiko)
+  text: Letter Ї in the Ukrainian word for hedgehog
 - activity: null
   block: res_V-151
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter Й — йога (Anna Ohoiko)
+  text: Letter Й in the Ukrainian word for yoga
 - activity: null
   block: res_V-152
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter П — прапор (Anna Ohoiko)
+  text: Letter П in the Ukrainian word for flag
 - activity: null
   block: res_V-153
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter Ф — фотоапарат (Anna Ohoiko)
+  text: Letter Ф in the Ukrainian word for still camera
 - activity: null
   block: res_V-154
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter Х — хліб (Anna Ohoiko)
+  text: Letter Х in the Ukrainian word for bread
 - activity: null
   block: res_V-155
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter Ц — цукерка (Anna Ohoiko)
+  text: Letter Ц in the Ukrainian word for sweet
 - activity: null
   block: res_V-156
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter Ч — чай (Anna Ohoiko)
+  text: Letter Ч in the Ukrainian word for tea
 - activity: null
   block: res_V-157
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter Ш — шапка (Anna Ohoiko)
+  text: Letter Ш in the Ukrainian word for hat
 - activity: null
   block: res_V-158
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter Щ — щітка (Anna Ohoiko)
+  text: Letter Щ in the Ukrainian word for brush
 - activity: null
   block: res_V-159
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter Ю — Юпітер (Anna Ohoiko)
-- activity: null
-  block: res_V-160
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 50
-- activity: null
-  block: res_V-133
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 51
-- activity: null
-  block: res_V-134
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 52
-- activity: null
-  block: res_V-135
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 53
+  text: Letter Ю in the Ukrainian word for Jupiter
 - activity: null
   block: res_V-120
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Добрий день. (Olena's returned greeting, ULP 1-03)
+  text: Olena's returned greeting, ULP 1-03
 - activity: null
   block: res_V-137
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Олена. (Olena's name answer, ULP 1-03)
+  text: Olena's name answer, ULP 1-03
 - activity: null
   block: res_V-138
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Мене звати Джон. (John's name answer, ULP 1-03)
-- activity: null
-  block: res_V-136
-  item: null
-  role: record_print
-  step: null
-  tab: resursy
-  text: № 57
+  text: John's name answer, ULP 1-03
