@@ -5066,7 +5066,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/folk/bylyny-kyivskoho-tsyklu/module.md",
-      "sha256": "b2b0eb7a558b76ac0f106d96d690e7d2848ebe689ea7106ee9305a433f155df6"
+      "sha256": "4b0f8d217b6acf9a50aa6282eab183f0c63d9f35582c6070592d265b70193997"
     },
     {
       "path": "curriculum/l2-uk-en/folk/bylyny-kyivskoho-tsyklu/resources.yaml",
@@ -15258,7 +15258,7 @@
     },
     {
       "path": "site/src/content/docs/folk/bylyny-kyivskoho-tsyklu.mdx",
-      "sha256": "911bda5e428fb369e3c32c5ba0d0366d95fccaa88be3943c665c09704e694c00"
+      "sha256": "243a4b37b45fa8df9343f726a96a87e6ca3f4ebb072fde797228a0b243f21cc5"
     },
     {
       "path": "site/src/content/docs/folk/charivni-kazky.mdx",
