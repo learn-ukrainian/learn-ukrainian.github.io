@@ -25,6 +25,7 @@ import { pluralizeUk } from "../i18n/plural";
 import type { EntryRecord, LexiconEntry } from "./atlas-data-source";
 import { safeHref } from "./safe-url";
 import { formatOrigin } from "./format-origin";
+import exampleStressCorrections from "./example-stress-corrections.json";
 
 export interface DefinitionCard {
   id: string;
@@ -1166,6 +1167,16 @@ export function buildWordAtlasArticleView(
       ? rawEntry
       : { ...rawEntry, wiki_reference: wikiReference };
   const enrichment = entry.enrichment ?? null;
+  const examples = (enrichment?.examples ?? []).map((example) => {
+    const correction = exampleStressCorrections.find((item) =>
+      item.lemma === entry.lemma &&
+      item.source === example.source &&
+      item.locator === example.locator &&
+      (example.source_file === undefined || item.sourceFile === example.source_file) &&
+      item.originalUk === example.uk,
+    );
+    return { example, correctedUk: correction?.correctedUk };
+  });
   const sections = entry.sections ?? null;
   const synonymSets = sections?.synonyms?.synsets ?? [];
   const heritage = entry.heritage_status ?? null;
@@ -1358,6 +1369,7 @@ export function buildWordAtlasArticleView(
   return {
     entry: resolvedEntry,
     enrichment,
+    examples,
     sections,
     synonymSets,
     heritage,

@@ -10,6 +10,18 @@ its task records and sidecar as local diagnostic evidence, and fix the underlyin
 only `lesson-N.writer-harness.yaml` and its `.lock` digest from that lesson's evidence state directory
 and retry once. Keep the regeneration ledger and `.mutex` files; removing a mutex can defeat locking.
 
+## Dispatch startup timeout (#13723)
+
+Fresh `build` and `write` default to **180 seconds** for the writer dispatch subprocess,
+the standalone fake-seat script, and question dispatch. This gives the dispatcher room
+for the observed 120-second startup. Set `LU_FRESH_DISPATCH_STARTUP_TIMEOUT=240` in the
+command's environment to allow 240 seconds. The setting accepts whole seconds from 1
+through 2147483. An invalid value fails before the launch.
+
+After admission, the writer still uses its separate completion timeout (1800 seconds by
+default), and question completion still uses 1800 seconds. Both wait subprocesses retain
+their existing 30-second margin.
+
 ## A1 requires confirmation (#9157)
 
 When check 7 needs an independent form confirmation, `build` reports
