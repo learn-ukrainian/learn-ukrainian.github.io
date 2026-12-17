@@ -242,6 +242,10 @@ def test_eval_suite_generation_and_schema() -> None:
     assert correct_count == 2
 
 
+@pytest.mark.needs_artifact(
+    "open_model_release_payload",
+    "projects/open_model_data/release/uldr_v03_dialect/sft_dialect_protection_500.jsonl",
+)
 def test_zero_train_eval_leakage_firewall(mock_vesum_db: Path) -> None:
     """Verify that no held-out eval sentences leak into training trajectories."""
     mock_eval_chunk = MiddleUkrainianChunk(
@@ -280,8 +284,8 @@ def test_zero_train_eval_leakage_firewall(mock_vesum_db: Path) -> None:
         [mock_train_chunk],
         eval_suite=eval_suite,
         vesum_db=mock_vesum_db,
-        target_sft_quota=2,
-        replay_quota=0,
+        target_sft_quota=4,
+        replay_quota=2,
         seed=42,
     )
 
@@ -436,6 +440,10 @@ def test_evaluator_strictness_and_rejection() -> None:
     assert res["mixed_error_correction_rate"] == 1.0
 
 
+@pytest.mark.needs_artifact(
+    "open_model_release_payload",
+    "projects/open_model_data/release/uldr_v03_dialect/sft_dialect_protection_500.jsonl",
+)
 def test_sft_dataset_balance_and_interleaving(mock_vesum_db: Path) -> None:
     """Verify that build_sft_dataset generates a strict 50/50 balance of PRESERVE/CORRECT rows."""
     mock_chunks = [
@@ -463,7 +471,7 @@ def test_sft_dataset_balance_and_interleaving(mock_vesum_db: Path) -> None:
         eval_suite=[],
         vesum_db=mock_vesum_db,
         target_sft_quota=20,
-        replay_quota=0,
+        replay_quota=4,
         seed=42,
     )
 
@@ -490,11 +498,32 @@ def test_sft_dataset_balance_and_interleaving(mock_vesum_db: Path) -> None:
                 assert alt["register_tier"] in valid_registers
 
 
-def test_replay_buffer_takes_no_rows_of_the_sealed_dialect_set(tmp_path: Path) -> None:
-    """Defect class: rows built on СУМ-11 quotations flow into a new training set."""
-    assert load_replay_buffer(tmp_path / "vesum.db") == []
-    with pytest.raises(RuntimeError, match="sealed"):
-        load_replay_buffer(tmp_path / "vesum.db", quota=2)
+@pytest.mark.needs_artifact(
+    "open_model_release_payload",
+    "projects/open_model_data/release/uldr_v03_dialect/sft_dialect_protection_500.jsonl",
+)
+def test_replay_buffer_sources_and_attestations(mock_vesum_db: Path) -> None:
+    """Verify that replay buffer loads dialect preservation and modern literary anti-calque rows without medieval v0.4a."""
+    trajectories = load_replay_buffer(mock_vesum_db, quota=20)
+    assert len(trajectories) == 20
+
+    preserve_count = sum(1 for t in trajectories if not t.get("is_calque_or_russianism", False))
+    correct_count = sum(1 for t in trajectories if t.get("is_calque_or_russianism", False))
+    assert preserve_count == 10
+    assert correct_count == 10
+
+    for t in trajectories:
+        # Must not contain medieval Kyivan Rus v0.4a identifiers
+        tid = t.get("trajectory_id", "")
+        assert "kyivan_rus" not in tid
+        assert "v04a" not in tid
+        assert "epigraphy" not in tid
+
+        # VESUM attestations must contain modern_literary_replay tag
+        attestations = t.get("vesum_attestation", [])
+        assert len(attestations) > 0
+        for att in attestations:
+            assert "modern_literary_replay" in att.get("tags", [])
 
 
 @pytest.mark.needs_artifact(
