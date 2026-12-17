@@ -3533,8 +3533,8 @@ def test_numeric_options_share_declared_drill_range():
 def test_dialogue_line_audio_keeps_bounds_and_credit_on_the_matching_line(
     tmp_path: Path, monkeypatch, trial_case
 ):
-    """Defect class: recorded dialogue lines drop bounds or credits, break provenance/unit-map decoding,
-    mispair English support, or publish a trial dialogue with a translation count mismatch.
+    """Defect class: dialogue lines lose audio metadata, provenance or paired English support,
+    or their trial Resources links appear under Videos or without a learner label and linked credit.
     """
     from copy import deepcopy
     from types import SimpleNamespace
@@ -3545,11 +3545,13 @@ def test_dialogue_line_audio_keeps_bounds_and_credit_on_the_matching_line(
     word = make_word_record(1, "привіт", gloss_en="hi")
     words = make_words_store(words=[word])
     clip1 = make_video_record(1, "/audio/a1/l1-line1.mp3", "Ukrainian Lessons Podcast")
+    clip1["title"] = "Привіт (Hi)"
     clip1["audio_source"] = {"author": "Anna Ohoiko", "url": "https://www.ukrainianlessons.com/episode1/"}
     clip1["models"] = {"letters": [], "words": ["W-1"], "segment": "0.12–0.27"}
     clip2 = make_video_record(2, "/audio/a1/l1-line2.mp3", "Ukrainian Lessons Podcast")
     clip2["audio_source"] = {"author": "Anna Ohoiko", "url": "https://www.ukrainianlessons.com/episode1/"}
     clip3 = make_video_record(3, "https://www.buzzsprout.com/episode.mp3#t=21.5,23", "Second Publisher")
+    clip3["title"] = "A greeting from another speaker"
     clip3["checked"] = {
         "http_status": 200,
         "final_url": clip3["url"],
@@ -3562,13 +3564,15 @@ def test_dialogue_line_audio_keeps_bounds_and_credit_on_the_matching_line(
     audio_dir.mkdir(parents=True)
     (audio_dir / "l1-line1.mp3").write_bytes(b"ID3line1")
     (audio_dir / "l1-line2.mp3").write_bytes(b"ID3line2")
-    pack = make_pack(videos=[clip1, clip2, clip3])
+    video = make_video_record(4, "https://www.youtube.com/watch?v=abcdefghijk", "Video publisher")
+    video["title"] = "A conversation on video"
+    pack = make_pack(videos=[clip1, clip2, clip3, video])
 
     lesson = make_plan_lesson(
         1,
         [{"id": "s1", "kind": "teach"}],
         core_words=[word],
-        videos=[{"evidence": "V-1", "use": "Line 1"}, {"evidence": "V-2", "use": "Line 2"}],
+        videos=[{"evidence": clip["id"], "use": "For review"} for clip in (clip1, clip2, clip3, video)],
     )
     plan = make_plan(lessons=[lesson])
     seed_publication_registry(tmp_path)
@@ -3645,6 +3649,18 @@ def test_dialogue_line_audio_keeps_bounds_and_credit_on_the_matching_line(
     ]
     if trial_case == "paired":
         assert [ex["translationEn"] for ex in exchanges] == translations
+        # A checked audio URL must render under Audio with a beginner label and linked publisher credit.
+        resources = mdx.split('<TabItem label="Ресурси — Resources">', 1)[1].split("</TabItem>", 1)[0]
+        videos, audio = resources.split("🎧 Audio", 1)
+        assert "📺 Videos" in videos and video["title"] in videos
+        assert clip1["url"] not in videos and clip3["url"] not in videos
+        assert '<a href={"/audio/a1/l1-line1.mp3"}>Hi</a>' in audio
+        assert '<a href={"https://www.ukrainianlessons.com/episode1/"}>Audio: Anna Ohoiko, Ukrainian Lessons Podcast</a>' in audio
+        assert f'<a href={{"{clip3["url"]}"}}>{clip3["title"]}</a>' in audio
+        assert clip2["url"] not in resources and "№ " not in resources
+        assert [(unit["block"], unit["text"]) for unit in exp_audio["units"] if unit["tab"] == "resursy"] == [
+            ("res_V-1", "Hi"), ("res_V-3", clip3["title"]), ("res_V-4", video["title"]),
+        ]
     else:
         assert all("translationEn" not in ex for ex in exchanges)
     assert props.get("en") == ("\n".join(translations) if trial_case == "nontrial" else None)

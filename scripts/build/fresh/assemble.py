@@ -176,7 +176,7 @@ from collections.abc import Iterable, Mapping, Set
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import urldefrag, urlsplit
 
 import yaml
 from jsonschema import Draft202012Validator
@@ -1971,7 +1971,8 @@ def assemble_expanded_document(
         lesson_entry, pack, repo_root=repo_root,
         adapt_letters=resursy_adapt_letters, adapt_word_ids=adapt_word_ids, words_store=words_store,
         scored_urls=scored_listening_urls(lesson_entry, pack, draft, words_store),
-        held_out_urls=reading.urls,
+        held_out_urls=reading.urls | reading.source_urls,
+        trial=trial is not None,
     )
     for cid, clip in ear_vocabulary_entries(
         draft, pack, resources, ear_only_words,
@@ -2564,12 +2565,12 @@ def build_resursy_entries(
     words_store: dict[str, Any] | None = None,
     scored_urls: Set[str] | None = None,
     held_out_urls: Set[str] = frozenset(),
+    trial: bool = False,
 ) -> list[tuple[str, str, dict[str, Any]]]:
     """Build Resursy entries from cited pack records only, as (record id, section, entry).
 
-    Scored recordings use numbered titles. A reading answer keeps its number without a playable link.
-    In adapt mode, other untitled audio clips use model letters and words.
-    The word store supplies headwords and glosses. The lesson scope controls which headwords print.
+    Trial Resources omit answer media and use English recording labels. Other builds
+    keep their numbered scored recordings and the adapt labels set by lesson scope.
     """
     entries: list[tuple[str, str, dict[str, Any]]] = []
 
@@ -2611,6 +2612,16 @@ def build_resursy_entries(
             if isinstance(ev, str) and ev not in cited_video_ids:
                 cited_video_ids.append(ev)
 
+    if scored_urls is None:
+        scored_urls = scored_listening_urls(lesson_plan, pack)
+    if trial:
+        blocked_urls = {urldefrag(url).url for url in scored_urls | held_out_urls}
+        # A media fragment starts playback within a file. The resource link still
+        # gives access to the whole file, including from a checked redirect alias.
+        bindings = {rid: _resource_binding_urls(record) for rid, record in videos_by_id.items()}
+        blocked_urls |= {url for urls in bindings.values() if urls & blocked_urls for url in urls}
+        words_by_id = {w["id"]: w for w in (words_store or {}).get("words", [])}
+
     for cid in cited_text_ids:
         t_rec = texts_by_id.get(cid)
         if t_rec is None:
@@ -2623,21 +2634,33 @@ def build_resursy_entries(
                 )
             continue
         resource: dict[str, Any] = {**citation, "author": "", "pages": ""}
+        if trial and urldefrag(resource.get("url") or "").url in blocked_urls:
+            continue
         if adapt_letters is not None and untaught_print(resource["title"], adapt_letters):
             resource["title"] = _latin_resource_label(resource["title"])
         entries.append((cid, "books", resource))
 
-    if scored_urls is None:
-        scored_urls = scored_listening_urls(lesson_plan, pack)
     for number, vid_id in enumerate(cited_video_ids, 1):
         vid = videos_by_id.get(vid_id)
         if vid is None:
             raise AssemblerError(VIDEO_NOT_FOUND, f"cited video record {vid_id} not found in pack")
+        if trial and bindings[vid_id] & blocked_urls:
+            continue
         if vid.get("url") in held_out_urls:
             entries.append((vid_id, "youtube", {"title": f"№ {number}"}))
             continue
         title = f"№ {number}" if vid.get("url") in scored_urls else ""
-        if adapt_letters is not None and is_adapt_audio(vid):
+        if trial and is_adapt_audio(vid):
+            title = _trial_audio_label(vid, words_by_id)
+            credit = _audio_credit(vid, warnings if warnings is not None else [])
+            if not title:
+                if warnings is not None:
+                    warnings.append({"code": "resource_citation_omitted", "record": vid_id, "reason": "audio_label_missing"})
+                continue
+            if credit is not None:
+                url = _adapt_audio_url(vid)
+                entries.append((vid_id, "audio", {"role": "audio", "title": title, "url": url, "credit": credit}))
+        elif adapt_letters is not None and is_adapt_audio(vid):
             url = _adapt_audio_url(vid)
             credit = publication.audio_attribution(vid)
             title = title or _adapt_audio_label(vid, words_store, adapt_letters, adapt_word_ids)
@@ -2658,6 +2681,32 @@ def build_resursy_entries(
             )
 
     return entries
+
+
+def _resource_binding_urls(record: dict[str, Any]) -> set[str]:
+    checked = record.get("checked") or {}
+    return {urldefrag(url).url for url in (record.get("url"), checked.get("final_url")) if url}
+
+
+def _trial_audio_label(record: dict[str, Any], words_by_id: dict[str, dict[str, Any]]) -> str:
+    """Use the checked title's English wording or the verified audio model."""
+    title = str(record.get("title") or "").strip()
+    if not untaught_print(title, set()) and title != record.get("channel") and re.search(r"[A-Za-z]", title):
+        return title
+
+    models = record.get("models") or {}
+    word_ids = models.get("words") or []
+    gloss = (words_by_id.get(word_ids[0], {}).get("gloss_en") or "").strip() if len(word_ids) == 1 else ""
+    letters = models.get("letters") or []
+    if letters:
+        label = f"{'Letter' if len(letters) == 1 else 'Letters'} {', '.join(letters)}"
+        return f"{label} in the Ukrainian word for {gloss}" if gloss else label
+    # Bilingual titles give the English phrase after the Ukrainian recording title.
+    if english := re.search(r" \(([^()]+)\)$", title):
+        label = english[1]
+        if not untaught_print(label, set()) and re.search(r"[A-Za-z]", label):
+            return label
+    return gloss[:1].upper() + gloss[1:]
 
 
 def build_resursy_tab(
@@ -3808,7 +3857,8 @@ def check_9_stress_and_render(
         lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root,
         adapt_letters=cumulative if (adapt and not trial_print) else None, adapt_word_ids=adapt_word_ids, words_store=words_store,
         scored_urls=scored_urls,
-        held_out_urls=closing_answers.urls,
+        held_out_urls=closing_answers.urls | closing_answers.source_urls,
+        trial=trial is not None,
     )
     external_resources: dict[str, list[dict[str, Any]]] = {}
     for rid, section, entry in resursy_entries:

@@ -370,7 +370,7 @@ def test_trial_recap_does_not_seed_vocabulary_or_recording_titles_from_whole_sou
     units = {unit["block"]: unit for unit in expanded["units"]}
     assert units["core_W-1"]["text"] == "село"
     assert "inc_W-2" not in units
-    assert units["res_V-1"]["text"] == "№ 1"
+    assert "res_V-1" not in units
     assert units["recap_print_0"]["role"] == "phonetics"
     assert units["recap_print_0"]["text"] == f"село {compound}"
     assert units["recap_attribution_0"]["text"]
@@ -827,7 +827,7 @@ def test_trial_check9_ships_unaided_recap_but_refuses_a_rendered_vocabulary_leak
     assert [item["lemma"] for item in built.artifacts["vocab_items"]] == [world["captured"]["pedagogical_stressed_form"]]
     mdx = built.artifacts["mdx"]
     assert "село / замок" in mdx and mdx.count("замок") == 1
-    assert "№ 1" in mdx and url not in mdx
+    assert "№ 1" not in mdx and url not in mdx
 
     original = assemble.build_slovnyk_entries
 
