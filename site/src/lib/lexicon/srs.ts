@@ -926,9 +926,9 @@ function cloneParams(params: FSRSParameters = FSRS6_DEFAULT_PARAMS): FSRSParamet
 }
 
 /**
- * The learner's FSRS parameters (the practice settings store, else the FSRS-6
- * defaults). Other practice stores — e.g. the teacher deck (#8843) — schedule with
- * the same parameters but keep their own card state.
+ * The site's FSRS-6 scheduler parameters (always site constants, never read
+ * from browser storage). Other practice stores — e.g. the teacher deck (#8843)
+ * — schedule with the same parameters while keeping their own card state.
  */
 export function practiceFsrsParams(): FSRSParameters {
   return cloneParams(currentState().settings.params);
@@ -945,21 +945,20 @@ function loadSettings(storage: StorageLike): { settings: SrsSettings; corrupt: b
   const raw = storage.getItem(SRS_SETTINGS_KEY);
   if (!raw) return { settings: defaultSettings(), corrupt: false };
   try {
-    const parsed = JSON.parse(raw) as Partial<SrsSettings>;
-    if (parsed.version !== SETTINGS_VERSION || typeof parsed.params !== 'object') {
+    const parsed = JSON.parse(raw) as Partial<SrsSettings> | null;
+    if (
+      !parsed ||
+      typeof parsed !== 'object' ||
+      parsed.version !== SETTINGS_VERSION ||
+      !parsed.params ||
+      typeof parsed.params !== 'object' ||
+      Array.isArray(parsed.params)
+    ) {
       return { settings: defaultSettings(), corrupt: true };
     }
     return {
-      settings: {
-        version: SETTINGS_VERSION,
-        // The cap is a site constant, so a stored value is not used: ts-fsrs 6.0.1 ignores
-        // a lower maximum_interval when a card graduates.
-        params: cloneParams({
-          ...FSRS6_DEFAULT_PARAMS,
-          ...parsed.params,
-          maximum_interval: FSRS6_DEFAULT_PARAMS.maximum_interval,
-        }),
-      },
+      // Scheduler parameters are site constants; stored values are ignored (#13501).
+      settings: defaultSettings(),
       corrupt: false,
     };
   } catch {

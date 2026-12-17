@@ -8,6 +8,7 @@ import {
   PRACTICE_MODES,
   PUBLISHED_PRACTICE_LEVELS,
   MAX_RAW_REVIEW_LOG_ENTRIES,
+  PRACTICE_NEW_CARDS_KEY,
   SRS_BACKUP_KEY,
   SRS_SETTINGS_KEY,
   SRS_STORAGE_KEY,
@@ -21,6 +22,7 @@ import {
   loadState,
   masteredCount,
   parseCardKey,
+  practiceFsrsParams,
   rateCard,
   readDailyPracticeDeckSnapshot,
   recentSessionHistory,
@@ -1009,6 +1011,72 @@ describe('lexicon SRS facade', () => {
     expect(state.flags.corrupt).toBe(true);
     expect(result.ok).toBe(false);
     expect(localStorage.getItem(SRS_STORAGE_KEY)).toBe('{not json');
+  });
+
+  test('ignores stored FSRS parameters so low request_retention cannot bypass the 36500-day cap or corrupt state (defect class: stored_fsrs_params_override_site_constants)', () => {
+    const existingCard = stateCard({ due: NOW.getTime() + DAY_MS, stability: 5 });
+    const storedProgress = JSON.stringify({
+      version: 4,
+      cards: { [cardKey('beta', 'flashcards')]: existingCard },
+      reviews: [],
+      lastSavedAt: NOW.getTime(),
+    });
+    const learnerDailyNew = JSON.stringify({ date: '2026-06-23', count: 3 });
+
+    localStorage.setItem(SRS_STORAGE_KEY, storedProgress);
+    localStorage.setItem(PRACTICE_NEW_CARDS_KEY, learnerDailyNew);
+    localStorage.setItem(
+      SRS_SETTINGS_KEY,
+      JSON.stringify({
+        version: 1,
+        params: {
+          request_retention: 0.05,
+          maximum_interval: 5,
+          enable_fuzz: true,
+          enable_short_term: false,
+          w: [0.1],
+          learning_steps: ['99m'],
+          relearning_steps: ['99m'],
+        },
+      }),
+    );
+
+    const loaded = loadState(localStorage, NOW);
+    expect(loaded.flags.corrupt).toBe(false);
+    expect(loaded.flags.settingsCorrupt).toBe(false);
+    const params = practiceFsrsParams();
+    expect(params.request_retention).toBe(0.9);
+    expect(params.maximum_interval).toBe(36500);
+    expect(params.enable_fuzz).toBe(false);
+    expect(params.enable_short_term).toBe(true);
+    expect(params.w).toHaveLength(21);
+    expect(params.learning_steps).toEqual(['1m', '10m']);
+    expect(params.relearning_steps).toEqual(['10m']);
+
+    const rated = rateCard('alpha', 'easy', NOW);
+    expect(Number.isFinite(rated.due)).toBe(true);
+    expect(rated.scheduled_days).toBeGreaterThan(0);
+    expect(rated.scheduled_days).toBeLessThanOrEqual(36500);
+
+    const reloaded = loadState(localStorage, NOW);
+    expect(reloaded.flags.corrupt).toBe(false);
+    expect(reloaded.cards.get(cardKey('beta', 'flashcards'))).toEqual(existingCard);
+    expect(localStorage.getItem(PRACTICE_NEW_CARDS_KEY)).toBe(learnerDailyNew);
+
+    for (const badSettings of [
+      '{bad json',
+      'null',
+      JSON.stringify({ version: 1, params: null }),
+      JSON.stringify({ version: 1, params: [] }),
+      JSON.stringify({ version: 2, params: {} }),
+    ]) {
+      localStorage.setItem(SRS_SETTINGS_KEY, badSettings);
+      const fallback = loadState(localStorage, NOW);
+      expect(fallback.flags.corrupt).toBe(false);
+      expect(fallback.flags.settingsCorrupt).toBe(true);
+      expect(practiceFsrsParams().request_retention).toBe(0.9);
+      expect(practiceFsrsParams().maximum_interval).toBe(36500);
+    }
   });
 
   test('due queue includes new cards and excludes future reviews per mode', () => {
