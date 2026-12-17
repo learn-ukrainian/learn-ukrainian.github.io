@@ -17,6 +17,7 @@ from scripts.audit.check_mdx_source_parity import (
     main,
 )
 from scripts.build.fresh import manifest
+from scripts.build.fresh.a1_trial import SETTINGS_RELATIVE_PATH
 from scripts.curriculum.evidence import lock
 
 pytestmark = pytest.mark.reads_content
@@ -78,13 +79,15 @@ def test_fresh_hook_direct_script_invocation(fresh_page):
     page, sources, _ = fresh_page
     root = sources.parents[1]
     repo = Path(__file__).resolve().parents[2]
-    shutil.copytree(repo / "scripts" / "audit", root / "scripts" / "audit", ignore=shutil.ignore_patterns("__pycache__"))
-    # The audit re-projects lesson slices through the engine's loader, so link every other scripts package.
-    for package in (path for path in (repo / "scripts").iterdir() if path.is_dir() and path.name != "audit"):
-        (root / "scripts" / package.name).symlink_to(package, target_is_directory=True)
+    # Slice projection requires the trial settings to live inside the checkout, without symlink ancestors.
+    for name in ("audit", "build"):
+        shutil.copytree(repo / "scripts" / name, root / "scripts" / name, ignore=shutil.ignore_patterns("__pycache__"))
+    for package in (repo / "scripts").iterdir():
+        if package.is_dir() and package.name not in {"audit", "build", "__pycache__"}:
+            (root / "scripts" / package.name).symlink_to(package, target_is_directory=True)
     for module in ("__init__.py", "level_config.py"):
         (root / "scripts" / module).symlink_to(repo / "scripts" / module)
-    for cmd in (["git", "init", "-q"], ["git", "add", "curriculum", "site"]):
+    for cmd in (["git", "init", "-q"], ["git", "add", "curriculum", "site", SETTINGS_RELATIVE_PATH]):
         subprocess.run(cmd, cwd=root, check=True, capture_output=True, timeout=30)
     git = shutil.which("git")
     assert git
@@ -92,6 +95,15 @@ def test_fresh_hook_direct_script_invocation(fresh_page):
                page.relative_to(root).as_posix()]
     result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=60)
     assert result.returncode == 0, result.stdout + result.stderr
+    assert "falling back to staged files only" in result.stdout
+    plan = sources / "lesson-plans/a1/demo.yaml"
+    original = plan.read_text()
+    plan.write_text(original.replace("Demo", "Changed"))
+    subprocess.run([git, "add", plan], cwd=root, check=True, capture_output=True, timeout=30)
+    plan.write_text(original)  # A clean working copy cannot vouch for a changed staged source.
+    mismatch = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=60)
+    assert mismatch.returncode == 1 and "pinned evidence" in mismatch.stdout, mismatch.stdout + mismatch.stderr
+    subprocess.run([git, "add", plan], cwd=root, check=True, capture_output=True, timeout=30)
     page.write_text(page.read_text() + "Hand edit\n")
     subprocess.run([git, "add", "site"], cwd=root, check=True, capture_output=True, timeout=30)
     refused = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=60)

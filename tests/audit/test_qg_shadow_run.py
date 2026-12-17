@@ -238,6 +238,19 @@ def test_relative_operator_paths_anchor_to_primary_root() -> None:
     assert qg_shadow_run._anchor_to_repo_root(absolute) == absolute
 
 
+def test_linked_worktree_keeps_shadow_evidence_in_primary(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    primary = tmp_path / "primary"
+    gitdir = primary / ".git/worktrees/linked"
+    gitdir.mkdir(parents=True)
+    linked = tmp_path / "linked"
+    linked.mkdir()
+    (linked / ".git").write_text(f"gitdir: {gitdir}\n")
+    monkeypatch.setenv("LU_STATE_ROOT", str(tmp_path / "state"))
+    for checkout in (primary, linked):
+        monkeypatch.setattr(qg_shadow_run, "PROJECT_ROOT", checkout)
+        assert qg_shadow_run._anchor_to_repo_root(Path("data/shadow.db")) == primary / "data/shadow.db"
+
+
 def test_main_exits_4_when_evidence_vanishes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """The survival contract holds at the CLI boundary, not just in the helper."""
 
