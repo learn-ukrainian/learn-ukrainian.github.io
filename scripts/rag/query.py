@@ -244,6 +244,13 @@ def get_chunk_context(chunk_id: str, window: int = 2) -> list[dict[str, Any]]:
     ]
 
 
+SUM11_REFUSAL = (
+    "СУМ-11 is closed to agents: it was made under Soviet occupation to push Ukrainian toward Russian. "
+    "Use the Sources tools query_sum20 (СУМ-20), query_slovnyk_me dict=vts (ВТС) or query_ulif (ULIF), "
+    "or the grinchenko collection here."
+)
+
+
 def search_dictionary(
     query: str,
     collection: str,
@@ -253,31 +260,9 @@ def search_dictionary(
     """Search dictionary/reference tables through SQLite helpers."""
     del rerank
     collection = collection.lower()
-    if collection in {"sum11", "sum", "definitions"}:
-        rows = sources_db.search_definitions(query, limit=limit)
-        # Keep dictionary prose out of the generic answer slot, even for aliases.
-        return [
-            {
-                "score": _score(row),
-                "text": "Historical Soviet colonization context only; cannot verify modern Ukrainian.",
-                "word": row.get("word", query),
-                "collection": collection,
-                "soviet_colonization_context": {
-                    "source": "СУМ-11 (1970–1980)",
-                    "source_role": "soviet_colonization_context",
-                    "red_flag": True,
-                    "historical_only": True,
-                    "contrast_only": True,
-                    "can_verify_modern_ukrainian": False,
-                    "sovietization_risk": row.get("sovietization_risk"),
-                    "sovietization_keywords": row.get("sovietization_keywords"),
-                    "ideological_markers": row.get("ideological_markers"),
-                    "entry": row,
-                },
-            }
-            for row in rows[:limit]
-        ]
-    elif collection in {"grinchenko", "grinchenko_dict", "grinchenko_1907"}:
+    if collection in {"definitions", "sum"} or collection.startswith(("sum11", "sum-11", "sum_11", "сум")):
+        raise ValueError(SUM11_REFUSAL)
+    if collection in {"grinchenko", "grinchenko_dict", "grinchenko_1907"}:
         rows = sources_db.search_grinchenko_1907(query, limit=limit)
     elif collection in {"style_guide", "style"}:
         rows = sources_db.search_style_guide(query, limit=limit)
@@ -326,10 +311,9 @@ def collection_stats() -> dict[str, dict[str, Any]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description=("Query the SQLite source corpus. Use dictionary results for their stated source role; "
-                     "SUM-11 aliases return historical contrast only, never modern Ukrainian evidence."),
+        description="Query the SQLite source corpus. Use dictionary results for their stated source role.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog=("Examples: .venv/bin/python -m scripts.rag.query dict sum11 WORD\n"
+        epilog=("Examples: .venv/bin/python -m scripts.rag.query dict grinchenko WORD\n"
                 "          .venv/bin/python -m scripts.rag.query text WORD --limit 3\n"
                 "Outputs: JSON to stdout; no database writes.\n"
                 "Exit codes: 0 for a completed query, nonzero for invalid arguments or query errors.\n"
@@ -352,7 +336,7 @@ def main() -> None:
     lit_parser.add_argument("--limit", type=int, default=5, help="Maximum hits; default: 5")
 
     dict_parser = subparsers.add_parser("dict", help="Search dictionary/reference data")
-    dict_parser.add_argument("collection", help="Dictionary name, e.g. sum11; historical contrast only for sum/sum11/definitions")
+    dict_parser.add_argument("collection", help="Dictionary name, e.g. grinchenko")
     dict_parser.add_argument("query", help="Headword, e.g. WORD")
     dict_parser.add_argument("--limit", type=int, default=5, help="Maximum hits; default: 5")
 
@@ -382,7 +366,7 @@ def main() -> None:
     elif args.command == "dict":
         try:
             result = search_dictionary(args.query, args.collection, limit=args.limit)
-        except CoreA1Refused as exc:  # a path query into retired core A1 input (#10171)
+        except (CoreA1Refused, ValueError) as exc:  # retired core A1 input (#10171) or СУМ-11 (#8964)
             print(exc, file=sys.stderr)
             raise SystemExit(2) from None
     elif args.command == "full-text":

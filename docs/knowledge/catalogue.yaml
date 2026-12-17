@@ -1696,7 +1696,7 @@ entries:
     entrypoints:
       - {topic: what is in sources.db, path: docs/corpus-inventory.md}
     query:
-      - {surface: mcp, how: "sources MCP search_sources / search_text / search_literary / search_definitions / query_sum20 / search_esum"}
+      - {surface: mcp, how: "sources MCP search_sources / search_text / search_literary / query_sum20 / search_esum"}
       - {surface: api, how: "GET /api/sources/search_text?q=<term>; GET /api/sources/stats"}
       - {surface: sqlite, how: "read-only SQL on data/sources.db (table list via sources MCP collection_stats)"}
     content_searchable: true

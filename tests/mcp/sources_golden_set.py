@@ -12,15 +12,14 @@ strictly to tools and inputs whose source tables are never written by the crawl:
 - `verify_word`, `verify_words`, `verify_lemma`, `inspect_word`, `inspect_words`:
   read-only from static `data/vesum.db` (`forms_all`, `form_markers`).
 - `query_cefr_level`: read-only from static `data/sources.db` table `puls_cefr`.
-- `search_definitions`: read-only from static `data/sources.db` table `sum11`.
 - `search_style_guide`: read-only from static `data/sources.db` table `style_guide`.
 
 Tools backed by tables modified by the crawl (e.g. `query_ulif*`) or external
 network fetches (e.g. `query_pravopys` which scrapes pravopys.online) are
 deliberately excluded.
 
-Copyrighted dictionary prose is not stored. ``sum11`` and ``style_guide``
-keep a sha256 of the entry text, its length, the headword, and the hit
+Copyrighted dictionary prose is not stored. ``style_guide``
+keeps a sha256 of the entry text, its length, the headword, and the hit
 count. PULS and VESUM-derived output stay, minus SQLite row ids and the
 VESUM ``source_version`` hash, which change on a legitimate rebuild.
 Style-guide probes are headwords, so each hit is the entry about that
@@ -214,9 +213,6 @@ async def _capture(server: Any) -> dict[str, Any]:
                     "inspect_word": _present(await server.handle_inspect_word({"word": word})),
                     "query_cefr_level": _present(
                         await server.handle_dict_search({"query": word, "limit": 1}, "puls_cefr", "PULS CEFR")
-                    ),
-                    "search_definitions": fingerprint_dictionary_result(
-                        _present(await server.handle_dict_search({"query": word, "limit": 1}, "sum11", "СУМ-11"))
                     ),
                 }
             style_guide: dict[str, dict[str, Any]] = {}

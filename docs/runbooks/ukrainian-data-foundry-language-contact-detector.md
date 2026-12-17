@@ -74,8 +74,9 @@ Evidence adapters are truthful and fail closed:
   `scripts.verification.check_ru_morph.get_ru_confidence`.
 - Heritage evidence reuses the exact-headword semantics of
   `RelationHeritageLookup`. It builds one bounded read-only index over local
-  Грінченко, ЕСУМ, and СУМ-11 tables, then records the exact dictionary identity
-  that matched.
+  Грінченко, ЕСУМ, СУМ-20 (official articles and the stored slovnyk.me copy) and
+  УЛІФ headword tables, then records the exact dictionary identity that matched.
+  СУМ-11 is not evidence here (#8964).
 - The R2U file contains only 13 bounded regression queries with
   headword-match states, result counts, and response hashes produced by
   `r2u_translate`; it contains no definitions or corpus passages. Full passes

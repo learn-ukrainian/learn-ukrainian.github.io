@@ -60,7 +60,6 @@ CONTENT_WEIGHTS: dict[str, float] = {
 
 CORE_TOOLS: tuple[str, ...] = (
     "verify_words",
-    "search_definitions",
     "search_definitions_slovnyk",
     "search_grinchenko_1907",
     "search_literary",

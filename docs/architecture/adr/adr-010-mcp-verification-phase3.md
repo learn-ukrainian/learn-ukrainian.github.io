@@ -211,7 +211,7 @@ VerificationVerdict(
 
 **Bundle**:
 
-1. For each СУМ-11-style definitional quote in content: `search_definitions(headword)` and surface `sovietization_risk`.
+1. For each quotation attributed to СУМ-11 in content: report it as not acceptable. СУМ-11 is closed to agents (#8964); the meaning comes from `query_sum20`, then ВТС.
 2. For each citation of a pre-Soviet source (Грінченко, ЕСУМ): `search_grinchenko_1907` / `search_esum` to confirm the citation exists (catches the Грінченко fabrication failure from the Сибір case study).
 3. For each `[Archaism]` / `[Historism]` / `[Dialectism]` tag: `search_heritage(form)` to validate heritage classification.
 4. Soviet-era keyword regex (already in `linear-review-dim.md` rule C) over module-narration text outside quoted definitions.

@@ -90,11 +90,9 @@ CANDIDATE_LINK_NOTICE = (
     "CANDIDATE relation: it rests on evidence from a link endpoint card that is not certified. "
     "It is not part of this certified card's accepted values; each citation names its endpoint card's version."
 )
-SOVIET_CONTEXT_NOTICE = (
-    "Soviet-occupation СУМ-11 text, shown as soviet_colonization_context only; "
-    "never a source of modern meaning, stress or validity."
-)
-_SOVIET_DICTIONARY_ID = "sum11"
+# СУМ-11 is closed to agents. The contrast check refuses it anywhere but in this field.
+_SUM11_SOURCE_ID = "sum11"
+_SUM11_FIELD = "russification_exposed"
 _FIELD_STATE_GAPS = {
     "unverified": "unverified: no assertion with an evidenced mapping",
     "conflict": "conflict: sources disagree and no value is selected",
@@ -393,6 +391,22 @@ def _certification(card: dict) -> tuple[list[str], dict[str, str]]:
     return granted, refusals
 
 
+def _without_sum11(card: dict) -> dict:
+    """The card without its СУМ-11 contrast, neither the text nor a sign that one exists."""
+    return {
+        **card,
+        "assertions": [
+            a
+            for a in _list(card.get("assertions"))
+            if _dict(a).get("source_id") != _SUM11_SOURCE_ID and _dict(a).get("field") != _SUM11_FIELD
+        ],
+        "senses": [
+            {**s, "fields": {k: v for k, v in _dict(s.get("fields")).items() if k != _SUM11_FIELD}}
+            for s in map(_dict, _list(card.get("senses")))
+        ],
+    }
+
+
 def _citation(evidence_id: str, assertion: dict | None) -> dict | None:
     """The source a retained assertion cites; ``None`` when it is missing or a tombstone with no source."""
     assertion = _dict(assertion)
@@ -415,9 +429,6 @@ def _citation(evidence_id: str, assertion: dict | None) -> dict | None:
         "mapping": assertion.get("mapping"),
         "tier": assertion.get("tier"),
     }
-    if assertion.get("source_id") == _SOVIET_DICTIONARY_ID:
-        citation["role"] = "soviet_colonization_context"
-        citation["notice"] = SOVIET_CONTEXT_NOTICE
     return {key: value for key, value in citation.items() if value is not None}
 
 
@@ -518,6 +529,8 @@ def _card_gaps(card: dict, ledger_entry: dict) -> dict[str, dict]:
     ledger_fields = _dict(ledger_entry.get("fields"))
     gaps: dict[str, dict] = {}
     for name in (*card_fields, *sense_fields):
+        if name == _SUM11_FIELD:
+            continue
         row = _dict(ledger_fields.get(name))
         disposition = row.get("disposition")
         if disposition == "not_applicable":
@@ -645,7 +658,8 @@ def _project_links(
 def _project_card(
     card: dict, matched_by: str, ledger_entry: dict, endpoint_card: Callable[[str], Endpoint | None]
 ) -> dict:
-    granted, refusals = _certification(card)
+    granted, refusals = _certification(card)  # Binds the stored bytes, so it runs before anything is withheld.
+    card = _without_sum11(card)
     accepted = bool(granted)
     assertions = {
         a["assertion_id"]: a for a in _list(card.get("assertions")) if isinstance(a, dict) and "assertion_id" in a
@@ -798,7 +812,7 @@ def _lookup_in_store(store: CardStore, normalized: str, vesum: dict, base: dict)
             except (OSError, ValueError, QuarantineError):
                 other = {}
             endpoint_cards[card_id] = (
-                Endpoint(other, tuple(_certification(other)[0])) if other.get("card_id") == card_id else None
+                Endpoint(_without_sum11(other), tuple(_certification(other)[0])) if other.get("card_id") == card_id else None
             )
         return endpoint_cards[card_id]
 

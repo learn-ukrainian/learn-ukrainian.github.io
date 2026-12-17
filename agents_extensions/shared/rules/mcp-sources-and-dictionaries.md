@@ -38,7 +38,7 @@ paths:
 - `mcp__sources__search_ua_gec_errors` — UA-GEC (Ukrainian Grammatical Error Corpus, Grammarly UA team, MIT). Returns human-annotated error→correction pairs from 8,937 rows, filtered to russianism-relevant tags (F/Calque, F/Collocation, G/Case, G/Gender). Highest-signal evidence for register/phraseological calques that aren't in Antonenko. Pair with `search_style_guide` (structured Antonenko) and `search_text source=antonenko-davydovych-yak-my-hovorymo` (full-text Antonenko prose) for the complete russianism evidence layer.
 - `mcp__sources__search_style_guide` — Антоненко-Давидович **structured entries** (342 keyed headwords). **Calques and Russianisms.** HIGH PRIORITY. **Pair with `mcp__sources__search_text` against `source_file='antonenko-davydovych-yak-my-hovorymo'`** to also search the **full-book prose corpus (169 chunks)** — the structured index misses extensive rules, examples, and discussion present in the prose. For any Russianism verification, **query BOTH**: a phrase absent from `style_guide` may still be condemned in the prose body. Failing to do so was the H1 prompt bug (`audit/2026-05-17-judge-calibration-h1/COMPARISON.md`) — F1 collapsed because retrieval only hit the structured 342.
 - `mcp__sources__query_cefr_level` — PULS CEFR vocabulary (5.9K words, A1-C1) — check level-appropriateness
-- `mcp__sources__search_definitions` — СУМ-11 (127K entries) — Soviet-era explanatory dictionary (1970–1980). **⚠️ NOT a verification authority for modern Ukrainian.** Used for detecting Soviet colonization artifacts (`sovietization_risk` 0/1/2, keywords) and surfacing contrastive Soviet occupation context. For modern meaning, use СУМ-20 / ВТС; for authentic historical Ukrainian, use Грінченко.
+- СУМ-11 is closed to agents, and no tool opens it, because it was made under Soviet occupation to push Ukrainian toward Russian. For modern meaning use `query_sum20`, then ВТС (`query_slovnyk_me`, dict `vts`) and `query_ulif`; for pre-Soviet attestation use `search_grinchenko_1907`.
 - `mcp__sources__search_grinchenko_1907` — Грінченко (67K entries) — historical Ukrainian dictionary from 1907. Use for pre-Soviet usage attestation; **NOT for word origins/etymology** — that's a separate concern handled by `search_esum` below.
 - `mcp__sources__search_esum` — ЕСУМ etymological dictionary — canonical name for ЕСУМ. Coverage: all 6 volumes (А–Я), ~36K entries (vols 1–6 fully ingested). Optional `volume` filter (1–6); omit to search all. Falls back to a goroh.pp.ua hint if word not found.
 - `mcp__sources__search_slovnyk_me` — slovnyk.me single-source aggregator. Uses curated `sources.db` rows when present and optional live direct-entry `/dict/{slug}/{word}` fallback. Returns URL, dictionary slug, bounded snippet, `is_modern`, `is_dialect`, `is_russianism`, and `sovietization_risk`. Use when slovnyk.me specifically is required; prefer `search_heritage` for archaism-vs-Russianism decisions.
@@ -81,39 +81,23 @@ Our lexicon tools do not erase historical dictionaries; they contextualize them 
 
 2. **СУМ-11 (1970–1980) — Soviet Totalitarian Occupation:**
    - Compiled under Soviet totalitarian censorship and forced lexical Russification.
-   - Not erased, but surfaced explicitly as `soviet_colonization_context` («Радянський окупаційний контекст») alongside its `sovietization_risk` and markers to teach learners how totalitarian censorship altered vocabulary and promoted Russian convergence.
+   - Closed to agents. Not erased: the Atlas build shows it to learners as `soviet_colonization_context` («Радянський окупаційний контекст») alongside its `sovietization_risk` and markers to teach learners how totalitarian censorship altered vocabulary and promoted Russian convergence.
 
 3. **СУМ-20 (2010–present) / ВТС / ULIF — Independent Ukrainian Standard:**
    - The authoritative decolonized baseline for contemporary standard Ukrainian. **ULIF and VESUM constitute the dual computational backbone of our Single Source of Truth (SSOT) and Правопис.**
 
-## Sovietization caveat & Soviet Colonization Context (СУМ-11) — issue #1659
+## СУМ-11 is closed to agents — issues #1659, #8964
 
-СУМ-11 (1970–1980) was published under Soviet occupation and late-Soviet ideological
-censorship. It contains ideologically framed definitions, Russified stress variants, and
-systematic demotions of authentic Ukrainian vocabulary to "застаріле" or "діалектне".
-Empirically: **7,152 of 127,069 entries (~5.6%) are flagged** by the sovietization
-scan (755 high-risk, 6,397 low-risk).
+СУМ-11 is closed to agents, and no tool opens it, because it was made under Soviet occupation to push Ukrainian toward Russian. Never cite it, quote it or ask for it: `verify_source_attribution` answers such a claim as not
+acceptable, and a review receipt from it is refused. When СУМ-20, ВТС, ULIF and Грінченко have no
+answer, report the meaning as unresolved.
 
-**Role of СУМ-11 in the project:**
-1. **Sovietization Detection:** Identify ideological framing, Russianisms, and Russian semantic shadow.
-2. **Contrastive Colonization Context:** In Word Atlas / lexicon tools, СУМ-11 entries are surfaced explicitly as `soviet_colonization_context` (`Радянський окупаційний контекст`), showing learners how the Soviet regime distorted meanings, forced Russian calques, or added ideological baggage.
-3. **NEVER a Verification Authority:** Do NOT verify Ukrainian headwords, stress, or definitions with СУМ-11. Modern semantic verification belongs to **СУМ-20** (`sum20ua.com`, `newsum`) and **ВТС** (Великий тлумачний словник); historical authentic grounding belongs to **Грінченко** (1907); stress belongs to **ULIF** and СУМ-20.
+The table stays in the database for programs outside the tools of agents, chiefly these two:
 
-Every `search_definitions` result row carries:
-
-- `sovietization_risk` — 0 (clean), 1 (keyword match in definition or
-  text), 2 (high — Soviet-ideology framing opener OR ≥3 distinct keyword
-  stems matched).
-- `sovietization_keywords` — comma-separated stems that triggered the
-  flag (e.g. `ленін,радянськ,соціалістичн`).
-
-**When `sovietization_risk > 0` or evaluating dictionary entries:**
-
-- Do NOT reproduce the definition verbatim as modern standard Ukrainian.
-- Show it under `soviet_colonization_context` to expose the historical distortion.
-- Prefer СУМ-20 (`query_sum20`, `newsum`) or ВТС for the modern definitional baseline.
-- Prefer Грінченко (`search_grinchenko_1907`) for pre-Soviet authentic coverage.
-- If neither alternative is available, paraphrase neutrally and flag in reviewer evidence.
+1. The scan that finds Soviet distortions: 7,152 of 127,069 entries (~5.6%) are flagged (755
+   high-risk, 6,397 low-risk).
+2. The Word Atlas build, which shows learners a red-flagged warning box
+   (`soviet_colonization_context`, «Радянський окупаційний контекст») beside the modern standard.
 
 The scan is reproducible:
 `.venv/bin/python scripts/audit/sum11_sovietization_scan.py --db data/sources.db`.
@@ -126,7 +110,7 @@ Audit report at `audit/sum11_sovietization_scan_<DATE>.md`.
 | **ULIF** | 269K entries, 336K sections, 4.74M forms | Normative morphological paradigms, canonical stress (where attested), synonyms, antonyms, phraseology (УМІФ НАН України) | `data/sources.db` (`ulif_dictua_*`, `ulif_forms`) |
 | **VESUM** | 409K lemmas, 6.7M forms | Morphological (POS, gender, inflections) | `data/vesum.db` (SQLite) |
 | **UA-GEC** | 8.9K high-signal pairs | Human-annotated errors (calques, cases, etc.) | `data/sources.db` FTS5 |
-| **СУМ-11** | 127K (7,152 flagged Sovietized — #1659) | Sovietization detection and contrastive occupation context only; never modern meaning or stress verification | `data/sources.db` FTS5 |
+| **СУМ-11** | 127K (7,152 flagged Sovietized — #1659) | Closed to agents: made under Soviet occupation to push Ukrainian toward Russian; read by the Sovietization scan and the Atlas warning box | `data/sources.db` |
 | **Грінченко** | 67K | Historical Ukrainian (1907, lexicographic) | `data/sources.db` FTS5 |
 | **ЕСУМ** | 36K entries, vols 1–6 (А–Я) | Etymological dictionary | `data/sources.db` FTS5 via `search_esum` |
 | **slovnyk.me** | bounded per-word rows + live direct lookup | Modern/regional dictionary aggregator; no bulk mirror | `data/sources.db` `slovnyk_me_entries` + live `/dict/{slug}/{word}` |

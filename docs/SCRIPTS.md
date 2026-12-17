@@ -781,9 +781,9 @@ of a second server:
 Full list: [`agents_extensions/shared/rules/mcp-sources-and-dictionaries.md`](../agents_extensions/shared/rules/mcp-sources-and-dictionaries.md). Core tools used daily:
 
 - `mcp__sources__verify_word` - VESUM morphological check
-- `mcp__sources__vet_vocabulary` - batched VESUM/CEFR/Russian-shadow vocabulary vetting (optional SUM-11 gloss)
+- `mcp__sources__vet_vocabulary` - batched VESUM/CEFR/Russian-shadow vocabulary vetting (optional meaning from SUM-20, then VTS)
 - `mcp__sources__search_text` - textbook content search
-- `mcp__sources__search_definitions` - SUM-11 explanatory dictionary
+- `mcp__sources__query_sum20` - SUM-20 explanatory dictionary (SUM-11 is closed to agents)
 - `mcp__sources__search_style_guide` - Antonenko-Davydovych style guidance
 
 ### Deterministic audit checks

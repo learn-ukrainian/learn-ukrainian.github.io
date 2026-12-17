@@ -229,7 +229,6 @@ class TestUniformEmptyEnvelopes:
     @pytest.mark.parametrize(
         ("tool", "collection", "label", "patch_target"),
         [
-            ("search_definitions", "sum11", "СУМ-11", "wiki.sources_db.search_definitions"),
             ("search_idioms", "frazeolohichnyi", "Фразеологічний", "wiki.sources_db.search_idioms"),
             ("search_synonyms", "ukrajinet", "Ukrajinet WordNet", "wiki.sources_db.search_synonyms"),
             ("search_style_guide", "style_guide", "Антоненко-Давидович", "wiki.sources_db.search_style_guide"),

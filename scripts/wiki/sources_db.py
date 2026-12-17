@@ -6,7 +6,6 @@ FTS5 tables (prose search):
 - search_literary() — literary texts (chronicles, poetry, legal)
 
 Indexed tables (dictionary headword lookup):
-- search_definitions() — СУМ-11
 - search_grinchenko_1907() — Грінченко
 - search_esum() — ЕСУМ etymological dictionary
 - search_idioms() — Фразеологічний
@@ -4253,25 +4252,6 @@ def _batch_dict_lookup(
         _close_if_temporary(conn, db_path)
 
     return results
-
-
-def search_definitions(
-    word: str,
-    limit: int = 10,
-    *,
-    db_path: str | Path | None = None,
-) -> list[dict]:
-    """Look up word in СУМ-11 (Ukrainian explanatory dictionary)."""
-    return _dict_lookup("sum11", word, limit, db_path=db_path)
-
-
-def search_definitions_batch(
-    words: list[str],
-    *,
-    db_path: str | Path | None = None,
-) -> dict[str, list[dict]]:
-    """Return the best СУМ-11 hit for each requested word in batched SQL."""
-    return _batch_dict_lookup("sum11", words, limit=1, db_path=db_path)
 
 
 def search_grinchenko_1907(

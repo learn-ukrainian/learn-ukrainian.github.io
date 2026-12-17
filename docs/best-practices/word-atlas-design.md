@@ -86,7 +86,7 @@ Each editorial signal maps to an existing PoC visual primitive — no new compon
 
 | Editorial signal | Visual treatment | PoC pattern reused | Trigger |
 | --- | --- | --- | --- |
-| **Sovietization warning** | risk badge and explanation inside the collapsed СУМ-11 context section | myth-box | `sovietization_risk` field from `search_definitions` |
+| **Sovietization warning** | risk badge and explanation inside the collapsed СУМ-11 context section | myth-box | `sovietization_risk` column of the `sum11` table, read directly by the Atlas build |
 | **Heritage-defense success** | green inverted myth-box at top of «Походження» | myth-box (green variant) | `search_heritage` returns `is_russianism=false` + pre-Soviet attestation |
 | **Calque warning** | yellow `.rule-box` with header «Можлива калька» | rule-box | Антоненко-Давидович structured OR prose entry hits this lemma |
 | **Russian morphological shadow** | internal investigation signal | none | `check_russian_shadow` returns true |

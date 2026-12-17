@@ -88,8 +88,21 @@ def evidence_root(tmp_path_factory: pytest.TempPathFactory) -> Path:
     sources.execute("CREATE TABLE grinchenko(word TEXT NOT NULL)")
     sources.execute("CREATE TABLE esum_etymology_meta(lemma TEXT NOT NULL)")
     sources.execute("CREATE TABLE sum11(word TEXT NOT NULL)")
+    sources.execute("CREATE TABLE sum20_articles(headword TEXT NOT NULL, quarantine_reason TEXT NOT NULL)")
+    sources.execute("CREATE TABLE slovnyk_me_entries(word TEXT NOT NULL, dictionary_slug TEXT NOT NULL)")
+    sources.execute("CREATE TABLE ulif_dictua_entries(canonical_headword TEXT NOT NULL, status TEXT NOT NULL)")
     sources.executemany("INSERT INTO grinchenko(word) VALUES (?)", [("шо",), ("да",)])
-    sources.executemany("INSERT INTO sum11(word) VALUES (?)", [("мой",), ("перекличка",)])
+    sources.execute("INSERT INTO sum11(word) VALUES ('лишеодинадцять')")
+    sources.executemany(
+        "INSERT INTO sum20_articles VALUES (?, ?)", [("а\u0301втор", ""), ("знятастаття", "unverified")]
+    )
+    sources.executemany(
+        "INSERT INTO slovnyk_me_entries VALUES (?, ?)", [("книга", "newsum"), ("іншийсловник", "ukreng")]
+    )
+    sources.executemany(
+        "INSERT INTO ulif_dictua_entries VALUES (?, ?)",
+        [("мой", "ok"), ("перекли\u0301чка", "ok"), ("незнайдене", "not_found")],
+    )
     sources.commit()
     sources.close()
     TEST_INPUT_ROOT = root
@@ -289,6 +302,20 @@ def test_phonetic_reconstruction_requires_context_morphology_and_r2u(config: dic
     assert all(item["transformation_path"][0].startswith("configured:") for item in reconstructions)
 
 
+def test_headword_evidence_comes_from_modern_dictionaries_and_never_from_sum11(evidence_root: Path) -> None:
+    """Defect class: СУМ-11, a withdrawn article or a failed lookup counts as proof of a Ukrainian word."""
+    adapter = detector.HeritageEvidenceAdapter(evidence_root / "data" / "sources.db", 10, 100)
+    adapter.close()
+    assert adapter.headwords == {
+        "шо": ("Грінченко",),
+        "да": ("Грінченко",),
+        "автор": ("СУМ-20",),
+        "книга": ("СУМ-20",),
+        "мой": ("УЛІФ",),
+        "перекличка": ("УЛІФ",),
+    }
+
+
 @pytest.mark.needs_artifact(
     "open_model_other_indexes",
     "projects/open_model_data/detector/r2u_evidence_cache_v1.json",
@@ -297,7 +324,7 @@ def test_phonetic_reconstruction_requires_context_morphology_and_r2u(config: dic
     "surface",
     ["перекличка", "переклички", "перекличку", "перекличці", "перекличкою"],
 )
-def test_pereklychka_inflections_are_rescued_by_actual_sum_evidence(
+def test_pereklychka_inflections_are_rescued_by_actual_ulif_evidence(
     surface: str,
     config: dict,
     runtime,
@@ -307,7 +334,7 @@ def test_pereklychka_inflections_are_rescued_by_actual_sum_evidence(
     heritage = candidates[0]["evidence"]["heritage"]
     assert heritage["status"] == "used"
     assert any(
-        hit["dictionary_identity"] == "СУМ-11" and hit["matched_headword"] == "перекличка"
+        hit["dictionary_identity"] == "УЛІФ" and hit["matched_headword"] == "перекличка"
         for lookup in heritage["lookups"]
         for hit in lookup["hits"]
     )
@@ -323,7 +350,7 @@ def test_pereklychka_inflections_are_rescued_by_actual_sum_evidence(
     [
         ("Він пояснив, шо саме сталося.", "шо", "Грінченко"),
         ("Вона да й рушила далі.", "да", "Грінченко"),
-        ("Він гукнув мой до хлопців.", "мой", "СУМ-11"),
+        ("Він гукнув мой до хлопців.", "мой", "УЛІФ"),
     ],
 )
 def test_short_russian_morphology_hits_with_heritage_evidence_are_protected(

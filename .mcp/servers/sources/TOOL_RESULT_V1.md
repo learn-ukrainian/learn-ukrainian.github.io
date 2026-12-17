@@ -130,7 +130,7 @@ in `result` / `supporting_records` and emits the empty triple on the envelope
 ### Search / dict tools
 
 `search_text`, `search_literary`, `search_sources`, `query_pravopys`,
-`get_chunk_context`, `search_definitions`, `search_idioms`, `search_synonyms`,
+`get_chunk_context`, `search_idioms`, `search_synonyms`,
 `search_style_guide` return the envelope without V4 authority keys (no
 disposition recording). Empty hits always use the empty triple above — including
 `search_sources` (no bare `[]` text-only responses).

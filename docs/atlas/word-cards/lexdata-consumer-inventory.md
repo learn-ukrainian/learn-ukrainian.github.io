@@ -248,7 +248,7 @@ git grep -lE 'scripts\.(wiki\.(sources_db|pravopys_official|slovnyk_me)|atlas\.(
 | `scripts/projects/open_model_data/v4_source_custody_access.py` | Stay | Uses `check_chunk_file_lineage`, `resolve_source_access`, `read_source_stream`. |
 | `scripts/projects/open_model_data/v4_verify_trajectory_claims.py` | Stay | Reads `forms_all`, `ulif_dictua_entries`, `sum11`, `ulif_entries`. |
 | `scripts/projects/open_model_data/v5_build_dialect_historical_protection_suite.py` | Stay | Reads `literary_texts`. |
-| `scripts/projects/open_model_data/v5_mine_dialect_corpus.py` | Stay | Reads `forms_all`, `sum11`. |
+| `scripts/projects/open_model_data/v5_mine_dialect_corpus.py` | Stay | Reads `forms_all`. Mining is closed and refuses (#8964). |
 | `scripts/projects/open_model_data/v5_mine_kyivan_rus_epigraphy.py` | Stay | Reads `forms_all`, `historical_source_records`, `literary_texts`. |
 | `scripts/projects/open_model_data/v5_mine_middle_ukrainian.py` | Stay | Reads `literary_texts`. |
 | `scripts/projects/open_model_data/v5_pretraining_contradiction_audit.py` | Stay | Reads `forms_all`, `sum20_articles`. |

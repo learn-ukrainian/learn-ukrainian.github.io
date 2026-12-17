@@ -261,14 +261,13 @@ def test_batch_dict_siblings_with_fixture_db(tmp_path: Path) -> None:
     conn.commit()
     conn.close()
 
-    assert sdb.search_definitions_batch(["слово"], db_path=db)["слово"][0]["definition"]
     assert sdb.search_grinchenko_batch(["слово"], db_path=db)["слово"]
     assert sdb.search_balla_en_uk_batch(["word"], db_path=db)["word"]
     assert sdb.query_cefr_levels(["слово"], db_path=db)["слово"][0]["level"] == "A1"
     assert sdb.search_esum_batch(["слово"], db_path=db)["слово"]
     assert sdb.search_slovnyk_me_entries_batch(["слово"], db_path=db)["слово"]
     # Missing lemmas stay empty (no KeyError).
-    assert sdb.search_definitions_batch(["відсутнє"], db_path=db)["відсутнє"] == []
+    assert sdb.search_grinchenko_batch(["відсутнє"], db_path=db)["відсутнє"] == []
 
 
 def test_run_triage_write_and_probe(tmp_path: Path) -> None:

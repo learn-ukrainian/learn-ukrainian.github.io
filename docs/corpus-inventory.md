@@ -303,7 +303,7 @@ tool returns `status: error`, `error_code: resource_catalogue_missing`.
 
 | Table | Rows | MCP tool | What it is |
 | --- | ---: | --- | --- |
-| `sum11` | 127,069 | `search_definitions` | СУМ-11 explanatory dict. ⚠ partly Sovietized (~5.6% flagged; each row carries `sovietization_risk`). |
+| `sum11` | 127,069 | none: closed to agents | СУМ-11, made under Soviet occupation to push Ukrainian toward Russian. Read by the Sovietization scan and the Atlas warning box. |
 | `esum_cognate_forms` | 134,836 | None (no MCP consumer; see decision record) | ЕСУМ cognate/related forms (historical 134k forms preserved under frozen contract; see `docs/decisions/2026-10-11-esum-cognate-forms-foreign-key-triage.md`). |
 | `esum_etymology` / `_meta` | 36,177 | `search_esum` | ЕСУМ etymology (vols 1–6, А–Я; exact lemma + FTS5 body search). |
 | `ukrajinet` | 122,441 | `search_synonyms` | Ukrajinet WordNet synsets (⚠ largely auto-translated from English WordNet). |
@@ -360,10 +360,10 @@ Which store answers each Sources tool. Counts are live `sqlite3 -readonly` resul
 | `query_ulif`, `query_ulif_synonyms`, `query_ulif_antonyms`, `query_ulif_phraseology`, `query_ulif_records` | Complete local copy | ULIF tables and build receipt above. |
 | `verify_word`, `verify_words`, `verify_lemma`, `inspect_word`, `inspect_words`, `inspect_lemma`, `check_modern_form` | Complete local copy | `data/vesum.db` 6,632,807 forms / 408,202 lemmas; receipt `vesum_build_metadata`. |
 | `verify_stress`, `verify_stresses` | Complete local copy | `ukrainian-word-stress` trie plus `ulif_forms` (receipt above); the orthoepy overlay is the partial `slovnyk_me_entries` cache. |
-| `check_text`, `vet_vocabulary`, `check_russian_shadow` | Local | VESUM, ULIF forms, `ua_gec_errors` 8,937, `puls_cefr` 5,939, `sum11`, pymorphy3. |
+| `check_text`, `vet_vocabulary`, `check_russian_shadow` | Local | VESUM, ULIF forms, `ua_gec_errors` 8,937, `puls_cefr` 5,939, `sum20_articles`, `slovnyk_me_entries` (СУМ-20 and ВТС copies), pymorphy3. |
 | `query_pravopys` | Complete local copy, live fallback | `pravopys_paragraphs` 168 of 168 (receipt `pravopys_sources`); 2019.pravopys.net only when the store is unavailable. |
 | `search_sources`, `search_text`, `search_literary`, `search_external`, `get_full_text`, `get_chunk_context`, `verify_quote` | Local curated corpora | `textbook_sections` 40,151; `textbooks` 54,127; `literary_texts` 137,723; `external_articles` 1,242; `wikipedia` 1,029; `ukrainian_wiki` 22,385. |
-| `search_definitions`, `search_grinchenko_1907`, `search_esum`, `search_idioms`, `search_synonyms`, `translate_en_uk`, `search_style_guide`, `query_cefr_level`, `search_ua_gec_errors` | Local | `sum11` 127,069; `grinchenko` 67,275; `esum_etymology` 36,177; `frazeolohichnyi` 24,683 + ULIF sections; `ukrajinet` 122,441; `balla_en_uk` 78,704; `style_guide` 342; `puls_cefr` 5,939; `ua_gec_errors` 8,937. No completeness receipts. |
+| `search_grinchenko_1907`, `search_esum`, `search_idioms`, `search_synonyms`, `translate_en_uk`, `search_style_guide`, `query_cefr_level`, `search_ua_gec_errors` | Local | `grinchenko` 67,275; `esum_etymology` 36,177; `frazeolohichnyi` 24,683 + ULIF sections; `ukrajinet` 122,441; `balla_en_uk` 78,704; `style_guide` 342; `puls_cefr` 5,939; `ua_gec_errors` 8,937. No completeness receipts. |
 | `query_sum20` | Partial local copy | `sum20_articles` 2,380 (crawl checkpoint: 2,282 ok, 72 not_found, 1 transient). |
 | `query_wikipedia_cached` | Partial local cache | `data/wiki_cache.db` 8 rows plus `wikipedia` 1,029. |
 | `search_slovnyk_me` | Partial local cache, then network | `slovnyk_me_entries` 145,191 + `slovnyk_me_lookup_misses` 245,879; live slovnyk.me when `live` is true (default). |
@@ -502,7 +502,7 @@ restart and MCP verification; rehearsal on a copy does not establish live delive
 ## How to query the corpus
 
 - **Prefer the MCP tools** (see table above). Start with `mcp__sources__search_sources` (unified) or
-  scope with `search_literary` / `search_text` / `search_definitions` / `search_esum` / etc.
+  scope with `search_literary` / `search_text` / `query_sum20` / `search_esum` / etc.
 - **Verify a quote is real:** `mcp__sources__verify_quote` (returns confidence + chunk_id).
 - **Direct SQL** (forensics / counts):
   ```bash

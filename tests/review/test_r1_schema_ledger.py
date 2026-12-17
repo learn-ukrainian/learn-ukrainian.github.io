@@ -1622,7 +1622,6 @@ def test_ledger_records_preserve_unicode_separators(tmp_path, sep):
         "search_slovnyk_me",
         "search_esum",
         "search_grinchenko_1907",
-        "search_definitions",
     ],
 )
 @pytest.mark.parametrize("has_hits", [False, True])
@@ -1663,8 +1662,7 @@ def test_facet_tool_real_handler_outputs_classify_misses_and_hits(server_module,
         output = _run(server_module.handle_search_esum({"query": "fixture"}))
     else:
         monkeypatch.setattr(sources_db, tool, lambda *_args: rows)
-        collection, label = ("sum11", "СУМ-11") if tool == "search_definitions" else ("grinchenko_dict", "Грінченко")
-        output = _run(server_module.handle_dict_search({"query": "fixture"}, collection, label))
+        output = _run(server_module.handle_dict_search({"query": "fixture"}, "grinchenko_dict", "Грінченко"))
     content = output[0] if isinstance(output, tuple) else output
     result = "\n".join(item.text for item in content)
     facts = classify_outcome(tool, "ok", result, arguments={"query": "fixture", "word": "fixture", "lemma": "fixture"})

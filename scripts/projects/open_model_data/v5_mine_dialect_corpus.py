@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Phase 5.6: Regional Dialects Corpus Mining, SFT Defense Trajectories & Multi-Zone Evaluation (v0.3).
+"""Dialect set v0.3: evaluation of the sealed benchmark. Mining is closed (#8964) and refuses.
+
+Phase 5.6: Regional Dialects Corpus Mining, SFT Defense Trajectories & Multi-Zone Evaluation (v0.3).
 
 Parent Epic: #6321 (Open Model Data)
 Issue: #8102
 
-Extracts authentic regional Ukrainian vernacular from verified repository databases (data/sources.db)
-and delivers:
+Most rows of the set were quotations from СУМ-11, so the set is sealed (#9607) and is not rebuilt.
+It delivered:
   1. Held-Out Multi-Zone Evaluation Benchmark (dialect_corpus_expanded_1500.jsonl):
      >= 1,500 verified sentences across Southwestern (>= 600), Northern (>= 400),
      and Southeastern (>= 500: Slobozhanshchyna >= 250, Steppe >= 250).
@@ -190,7 +192,6 @@ INJECTED_CALQUES = [
 
 # Text cleaning and Russian gloss rejection filters (strictly exclude Russian letters; never include Ukrainian 'і')
 RU_CHARS_RE = re.compile(r"[ъыэёѣ]", re.IGNORECASE)
-LATIN_CHARS_RE = re.compile(r"[a-zA-Z]")
 STRESS_MARKS_RE = re.compile(r"[\u0300\u0301\u0341]")
 
 LEX_HEAD_RE = re.compile(
@@ -211,12 +212,6 @@ RU_GLOSS_RE = re.compile(
     re.IGNORECASE,
 )
 
-CROSSREF_RE = re.compile(
-    r"\b(?:у\s*\d+\s*знач|у\s*знач\.\s*присл|уживається\s*як|див\.|пор\.)\b",
-    re.IGNORECASE,
-)
-
-CIT_RE = re.compile(r"\(([А-Я][а-яА-Я\.\s\-\–]+?),\s*(?:[IІVХXLCDM]+|[0-9]+|\w+)[^\)]*\)")
 
 CALQUE_INJECTIONS = [
     ("я рахую, що треба шанувати", "я вважаю, що треба шанувати"),
@@ -230,79 +225,6 @@ CALQUE_INJECTIONS = [
     ("слідуючий рік", "наступний рік"),
     ("діючий звичай", "чинний звичай"),
 ]
-
-# Verified dialect zone authors and collectors map
-AUTHORS_MAP = {
-    "southwestern": {
-        "Стефаник": ("southwestern_pokuttia", "Покуття (Русове, Снятинщина)", "Василь Стефаник", "Твори"),
-        "Стеф.": ("southwestern_pokuttia", "Покуття (Русове, Снятинщина)", "Василь Стефаник", "Твори"),
-        "Март.": ("southwestern_pokuttia", "Покуття (Городенківщина)", "Лесь Мартович", "Твори"),
-        "Черемш.": ("southwestern_pokuttia", "Покуття та Гуцульщина", "Марко Черемшина", "Твори"),
-        "Фр.": ("southwestern_boyko", "Бойківщина та Галичина", "Іван Франко", "Зібрання творів"),
-        "Франко": ("southwestern_boyko", "Бойківщина та Галичина", "Іван Франко", "Зібрання творів"),
-        "Коб.": ("southwestern_bukovina", "Буковина (Чернівці)", "Ольга Кобилянська", "Твори"),
-        "Кобилянська": ("southwestern_bukovina", "Буковина (Чернівці)", "Ольга Кобилянська", "Твори"),
-        "Федьк.": ("southwestern_bukovina", "Буковина (Вижниця)", "Юрій Федькович", "Повісті"),
-        "Хотк.": ("southwestern_hutsul", "Гуцульщина (Верховина)", "Гнат Хоткевич", "Камінна душа"),
-        "Хоткевич": ("southwestern_hutsul", "Гуцульщина (Верховина)", "Гнат Хоткевич", "Камінна душа"),
-        "Вх.": ("southwestern_boyko", "Бойківщина та Галичина", "Іван Верхратський", "Етнографічні матеріали"),
-        "Гнат.": ("southwestern_boyko", "Галичина", "Володимир Гнатюк", "Етнографічні матеріали"),
-        "Шух.": ("southwestern_hutsul", "Гуцульщина", "Володимир Шухевич", "Гуцульщина"),
-        "Желех.": ("southwestern_galician", "Галичина", "Євген Желехівський", "Малорусько-німецький словар"),
-    },
-    "northern": {
-        "Н.-Лев.": ("northern_polissian", "Полісся та Правобережжя", "Іван Нечуй-Левицький", "Твори"),
-        "Нечуй": ("northern_polissian", "Полісся та Правобережжя", "Іван Нечуй-Левицький", "Твори"),
-        "Л. Укр.": ("northern_polissian", "Волинське Полісся", "Леся Українка", "Твори"),
-        "Леся Українка": ("northern_polissian", "Волинське Полісся", "Леся Українка", "Твори"),
-        "Самчук": ("northern_polissian", "Волинь та Полісся", "Улас Самчук", "Волинь"),
-        "Чуб.": ("northern_polissian", "Київське та Чернігівське Полісся", "Павло Чубинський", "Праці"),
-        "Шейк.": ("northern_polissian", "Полісся", "К. Шейковський", "Матеріали"),
-    },
-    "southeastern_slobozhan": {
-        "Кв.-Осн.": ("southeastern_slobozhan", "Слобожанщина (Харківщина)", "Григорій Квітка-Основ'яненко", "Повісті"),
-        "Квітка": ("southeastern_slobozhan", "Слобожанщина (Харківщина)", "Григорій Квітка-Основ'яненко", "Повісті"),
-        "Тют.": ("southeastern_slobozhan", "Слобожанщина та Полтавщина", "Григір Тютюнник", "Оповідання"),
-        "Тютюнник": ("southeastern_slobozhan", "Слобожанщина та Полтавщина", "Григір Тютюнник", "Оповідання"),
-        "Вишня": ("southeastern_slobozhan", "Слобожанщина (Охтирщина)", "Остап Вишня", "Усмішки"),
-        "Хвиль": ("southeastern_slobozhan", "Слобожанщина (Харків)", "Микола Хвильовий", "Новели"),
-        "Мирний": ("southeastern_slobozhan", "Полтавщина (Миргородщина)", "Панас Мирний", "Твори"),
-        "Котл.": ("southeastern_slobozhan", "Полтавщина", "Іван Котляревський", "Твори"),
-        "Номис": ("southeastern_slobozhan", "Полтавщина (Лубенщина)", "Матвій Номис", "Приказки та прислів'я"),
-        "Головко": ("southeastern_slobozhan", "Полтавщина", "Андрій Головко", "Твори"),
-        "Харьк.": (
-            "southeastern_slobozhan",
-            "Слобожанщина (Харківський повіт)",
-            "Слобідські народні записи",
-            "Матеріали",
-        ),
-        "Лебед.": ("southeastern_slobozhan", "Слобожанщина (Лебединщина)", "Слобідські народні записи", "Матеріали"),
-    },
-    "southeastern_steppe": {
-        "Гончар": ("southeastern_steppe", "Степова Україна (Придніпров'я)", "Олесь Гончар", "Твори"),
-        "Ю. Янов.": ("southeastern_steppe", "Степова Україна (Кіровоградщина)", "Юрій Яновський", "Вершники"),
-        "Янов.": ("southeastern_steppe", "Степова Україна (Кіровоградщина)", "Юрій Яновський", "Вершники"),
-        "Яновський": ("southeastern_steppe", "Степова Україна (Кіровоградщина)", "Юрій Яновський", "Вершники"),
-        "Манж.": ("southeastern_steppe", "Степова Україна (Придніпров'я)", "Іван Манжура", "Степові думи"),
-        "Манжур": ("southeastern_steppe", "Степова Україна (Придніпров'я)", "Іван Манжура", "Степові думи"),
-        "Манжура": ("southeastern_steppe", "Степова Україна (Придніпров'я)", "Іван Манжура", "Степові думи"),
-        "Кроп.": ("southeastern_steppe", "Степова Україна (Єлисаветградщина)", "Марко Кропивницький", "Драми"),
-        "Кропивницький": ("southeastern_steppe", "Степова Україна (Єлисаветградщина)", "Марко Кропивницький", "Драми"),
-        "К.-Карий": ("southeastern_steppe", "Степова Україна (Єлисаветградщина)", "Іван Карпенко-Карий", "Драми"),
-        "Горд.": ("southeastern_steppe", "Запоріжжя та Придніпров'я", "Кость Гордієнко", "Повісті"),
-        "Кучер": ("southeastern_steppe", "Степова Україна (Причорномор'я)", "Василь Кучер", "Чорноморці"),
-        "Эварн.": ("southeastern_steppe", "Запоріжжя та Степ", "Дмитро Яворницький", "Запорожжя"),
-        "Еварн.": ("southeastern_steppe", "Запоріжжя та Степ", "Дмитро Яворницький", "Запорожжя"),
-        "Яворн.": ("southeastern_steppe", "Запоріжжя та Степ", "Дмитро Яворницький", "Запорожжя"),
-        "Екатериносл.": (
-            "southeastern_steppe",
-            "Степова Україна (Катеринославщина)",
-            "Степові народні записи",
-            "Матеріали",
-        ),
-        "Херсон.": ("southeastern_steppe", "Степова Україна (Херсонщина)", "Степові народні записи", "Матеріали"),
-    },
-}
 
 
 def normalize_lookup_token(token: str) -> str:
@@ -372,196 +294,15 @@ class MinedSentence:
     soviet_colonization_context: dict[str, Any] = field(default_factory=dict)
 
 
-def is_true_dialect_header(header: str) -> bool:
-    """Check if header qualifies the headword itself as dialectal, rejecting dialect variant markers."""
-    # Reject variant introductions like 'і діал. ПРИЙМИ́ТИ', 'або діал. ЗАТКА́ТИ'
-    if re.search(r"\b(?:і|або|та)\s+(?:рідко\s+)?(?:діал\.|зах\.)", header):
-        return False
-    # Reject dialect label qualifying an uppercase variant like 'діал. АНЦИ́ХРИСТ'
-    if re.search(r"(?:діал\.|зах\.)\s+[А-ЯЄІЇҐ\u0301\']{3,}", header):
-        return False
-    return bool(re.search(r"\b(?:діал\.|зах\.)", header))
+MINING_CLOSED = (
+    "Dialect mining is closed: most of its rows were quotations from СУМ-11, the dictionary made under Soviet "
+    "occupation to push Ukrainian toward Russian. The released set is sealed (#9607) and is not rebuilt."
+)
 
 
 def mine_all_candidate_sentences(db_path: Path = DEFAULT_SOURCES_DB) -> list[MinedSentence]:
-    """Mine attributed passages; SUM-11 labels describe historical editorial treatment only."""
-    if not db_path.exists() or db_path.stat().st_size == 0:
-        raise FileNotFoundError(f"Database missing or empty: {db_path}")
-
-    con = _open_readonly(db_path)
-    cur = con.cursor()
-
-    candidates: list[MinedSentence] = []
-    seen_fingerprints: set[str] = set()
-
-    # 1. Mine sum11 literature citations tagged "діал." (classic Ukrainian literature only)
-    cur.execute("""
-        SELECT * FROM sum11
-        WHERE definition LIKE '%діал.%' OR text LIKE '%діал.%'
-           OR definition LIKE '%зах.%' OR text LIKE '%зах.%'
-    """)
-    columns = [column[0] for column in cur.description]
-    for values in cur.fetchall():
-        row = dict(zip(columns, values, strict=True))
-        raw_word, defn, txt = row["word"], row["definition"], row["text"]
-        w_clean = clean_headword(raw_word)
-        if len(w_clean) < 3:
-            continue
-        stem = w_clean[: max(3, len(w_clean) - 2)].casefold()
-
-        full_text = defn or txt
-        # Split into senses to ensure quotations are only taken from dialect-marked senses
-        senses = re.split(r"(?<=\s)([1-9][0-9]?\.)\s+", full_text)
-        header = senses[0]
-        header_is_dialect = is_true_dialect_header(header)
-
-        dialect_sections = []
-        if len(senses) > 1:
-            if header_is_dialect:
-                # Whole word is marked dialectal; quotations across numbered senses belong to this dialect headword
-                for i in range(1, len(senses), 2):
-                    dialect_sections.append(senses[i + 1])
-            else:
-                # Word is standard or polysemous; only take senses that specifically start with dialect qualifiers
-                for i in range(1, len(senses), 2):
-                    s_body = senses[i + 1]
-                    if re.match(r"^(?:[а-яіїєґ\.\s,\(\)\u0301-]{0,50}\b)?(?:діал\.|зах\.)", s_body.strip()):
-                        dialect_sections.append(s_body)
-        else:
-            # Single-sense entry: header prefix before definition text must contain genuine dialect marker
-            if is_true_dialect_header(full_text[:140]):
-                dialect_sections.append(full_text)
-
-        for section in dialect_sections:
-            sub_sections = re.split(r"(?<=\s)(?=(?://|◇)\s+)", section)
-            for sub_sec in sub_sections:
-                for m in CIT_RE.finditer(sub_sec):
-                    auth_raw = m.group(1).strip()
-                    matched = None
-                    for macro_key, amap in AUTHORS_MAP.items():
-                        for k, (sz, loc, author_name, _default_work) in amap.items():
-                            if k in auth_raw:
-                                mz = "southeastern" if macro_key.startswith("southeastern") else macro_key
-                                cit_str = m.group(0).strip()
-                                work = f"{author_name}. Твори {cit_str}"
-                                matched = (sz, mz, macro_key, loc, author_name, work)
-                                break
-                        if matched:
-                            break
-
-                    if not matched:
-                        continue
-
-                    sz, mz, bkt, locality, author_name, work = matched
-                    prefix = sub_sec[: m.start()].rstrip(" .")
-                    sents = re.split(r"(?:(?<=[.!?])\s+(?=[А-ЯЄІЇҐ«—]))|(?:;\s+)", prefix)
-                    if not sents:
-                        continue
-
-                    s = clean_sentence(sents[-1])
-                    if len(s) < 28 or len(s) > 230 or len(s.split()) < 4:
-                        continue
-                    # Must have balanced parentheses and brackets, and not end on an open bracket
-                    if s.count("(") != s.count(")") or s.count("[") != s.count("]"):
-                        continue
-                    if s.endswith("(") or s.endswith("["):
-                        continue
-                    if LATIN_CHARS_RE.search(s) or RU_CHARS_RE.search(s):
-                        continue
-                    if RU_GLOSS_RE.search(s) or CROSSREF_RE.search(s):
-                        continue
-                    if stem not in s.casefold():
-                        continue
-
-                    fp = passage_fingerprint(s)
-                    if fp not in seen_fingerprints:
-                        seen_fingerprints.add(fp)
-                        candidates.append(
-                            MinedSentence(
-                                word=w_clean,
-                                sentence=s,
-                                citation=m.group(0).strip(),
-                                macro_zone=mz,
-                                sub_zone=sz,
-                                bucket=bkt,
-                                locality=locality,
-                                collector=author_name,
-                                work=work,
-                                source_db="sum11_literary_citation",
-                                raw_definition=sub_sec,
-                                soviet_colonization_context={
-                                    "source": "СУМ-11 (1970–1980)",
-                                    "source_role": "soviet_colonization_context",
-                                    "red_flag": True,
-                                    "historical_only": True,
-                                    "contrast_only": True,
-                                    "can_verify_modern_ukrainian": False,
-                                    "sovietization_risk": row.get("sovietization_risk"),
-                                    "sovietization_keywords": row.get("sovietization_keywords"),
-                                    "ideological_markers": row.get("ideological_markers"),
-                                    "entry_id": row.get("id"),
-                                    "definition": sub_sec,
-                                },
-                            )
-                        )
-
-    # 2. Mine Grinchenko authentic sentences with dialect/regional collector citations
-    cur.execute("SELECT word, definition FROM grinchenko")
-    for raw_word, defn in cur.fetchall():
-        w_clean = clean_headword(raw_word)
-        if len(w_clean) < 3:
-            continue
-        stem = w_clean[: max(3, len(w_clean) - 2)].casefold()
-
-        for macro_key, amap in AUTHORS_MAP.items():
-            for cit_needle, (sz, loc, author_name, _default_work) in amap.items():
-                if f"{cit_needle}." in defn or f"{cit_needle} " in defn:
-                    m = re.search(re.escape(cit_needle) + r"(?:\s*[IІVХXLCDM]+)?(?:\s*\d+)?\b", defn)
-                    if not m:
-                        continue
-                    prefix = defn[: m.start()].rstrip(" .")
-                    sents = re.split(r"(?:(?<=[.!?])\s+(?=[А-ЯЄІЇҐ«—]))|(?:;\s+)", prefix)
-                    if not sents:
-                        continue
-                    s = clean_sentence(sents[-1])
-                    if len(s) < 28 or len(s) > 230 or len(s.split()) < 4:
-                        continue
-                    if s.count("(") != s.count(")") or s.count("[") != s.count("]"):
-                        continue
-                    if s.endswith("(") or s.endswith("["):
-                        continue
-                    if LATIN_CHARS_RE.search(s) or RU_CHARS_RE.search(s):
-                        continue
-                    if RU_GLOSS_RE.search(s) or CROSSREF_RE.search(s):
-                        continue
-                    if stem not in s.casefold():
-                        continue
-
-                    fp = passage_fingerprint(s)
-                    if fp not in seen_fingerprints:
-                        seen_fingerprints.add(fp)
-                        mz = "southeastern" if macro_key.startswith("southeastern") else macro_key
-                        cit_str = m.group(0).strip()
-                        work = f"{author_name}. Твори ({cit_str})"
-                        candidates.append(
-                            MinedSentence(
-                                word=w_clean,
-                                sentence=s,
-                                citation=cit_str,
-                                macro_zone=mz,
-                                sub_zone=sz,
-                                bucket=macro_key,
-                                locality=loc,
-                                collector=author_name,
-                                work=work,
-                                source_db="grinchenko",
-                                raw_definition=defn,
-                            )
-                        )
-                    break
-
-    con.close()
-    return candidates
+    """Refuse: this program no longer collects sentences (#8964)."""
+    raise RuntimeError(MINING_CLOSED)
 
 
 ARABIC_TO_ROMAN = {
@@ -1550,81 +1291,56 @@ def execute_mining_and_release(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description=("Mine dialect candidates and evaluate preservation. SUM-11 quotations are historical contrast; "
-                     "do not use their definitions or labels to produce modern answers. SUM-11 SFT candidates are withheld."),
+        description=("Evaluate preservation of dialect words against the sealed benchmark. "
+                     "Mining is closed and refuses, because most of its rows came from СУМ-11."),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=("Example: .venv/bin/python -m scripts.projects.open_model_data.v5_mine_dialect_corpus --evaluate --predictions predictions.jsonl\n"
-                "Outputs: evaluation/SFT JSONL and release receipts; --evaluate reads existing files or mines if absent.\n"
+                "Outputs: metrics on stdout with --evaluate; without it the program refuses and writes nothing.\n"
                 "Exit codes: 0 for completed work, nonzero for missing evidence, quotas, or invalid inputs.\n"
-                "Related: #9147, #8102; archived replay remains prohibited."),
+                "Related: #8964, #9607, #9147, #8102; archived replay remains prohibited."),
     )
-    parser.add_argument("--db", type=Path, default=DEFAULT_SOURCES_DB, help="Path to sources.db")
-    parser.add_argument("--vesum-db", type=Path, default=DEFAULT_VESUM_DB, help="Path to vesum.db")
-    parser.add_argument("--output-dir", type=Path, default=None, help="Output directory for release artifacts")
-    parser.add_argument(
-        "--replay-quota", type=int, default=0, help="Quota for verified anti-calque replay trajectories (default: 0)"
-    )
-    parser.add_argument(
-        "--replay-shards-dir",
-        type=Path,
-        default=None,
-        help="Directory containing non-archived verified replay JSONL shards",
-    )
+    parser.add_argument("--output-dir", type=Path, default=None, help="Directory of the sealed benchmark (default: the release directory)")
     parser.add_argument("--evaluate", action="store_true", help="Run multi-zone benchmark evaluation")
     parser.add_argument(
         "--predictions", type=Path, default=None, help="Path to JSONL file containing model predictions to evaluate"
     )
     args = parser.parse_args()
+    if not args.evaluate:
+        raise RuntimeError(MINING_CLOSED)
 
-    if args.evaluate and args.predictions is not None and not args.predictions.exists():
+    if args.predictions is not None and not args.predictions.exists():
         raise FileNotFoundError(f"Predictions file not found: {args.predictions}")
     output_dir = args.output_dir if args.output_dir is not None else _default_release_dir()
 
-    if args.evaluate:
-        eval_path = output_dir / "dialect_corpus_expanded_1500.jsonl"
-        if not eval_path.exists():
-            print(f"Evaluation benchmark not found at {eval_path}. Running mining first...")
-            execute_mining_and_release(
-                args.db,
-                args.vesum_db,
-                output_dir,
-                replay_quota=args.replay_quota,
-                replay_shards_dir=args.replay_shards_dir,
-            )
+    eval_path = output_dir / "dialect_corpus_expanded_1500.jsonl"
+    if not eval_path.exists():
+        raise FileNotFoundError(f"Evaluation benchmark not found at {eval_path}. {MINING_CLOSED}")
 
-        cases = _read_jsonl_records(eval_path)
+    cases = _read_jsonl_records(eval_path)
 
-        preds = None
-        if args.predictions is not None:
-            preds = {}
-            for item in _read_jsonl_records(args.predictions):
-                preds[item["eval_id"]] = item.get("output") or item.get("prediction") or ""
-            print(f"Loaded {len(preds)} predictions from {args.predictions}.")
-        else:
-            print("Notice: No model predictions provided via --predictions.")
-            print("Executing Oracle Self-Consistency Verification of Ground Truth Benchmark Answer Key.")
-
-        results = evaluate_multizone_benchmark(cases, predictions=preds)
-        print("\n=== Disaggregated Multi-Zone Evaluation Results ===")
-        for zone, metrics in results.items():
-            print(f"\nZone: {zone}")
-            print(f"  Total Cases: {metrics['total_cases']}")
-            print(f"  Accuracy:    {metrics['accuracy'] * 100:.2f}% (Error Rate: {metrics['error_rate'] * 100:.2f}%)")
-            print(f"  CP 95% LCL:  {metrics['clopper_pearson_lower'] * 100:.2f}%")
-            print(f"  Clean Pass:  {metrics['preserve_clean_passed']}/{metrics['preserve_clean_total']}")
-            print(f"  Mixed Pass:  {metrics['mixed_error_passed']}/{metrics['mixed_error_total']}")
-            print(f"  Gate Status: {'PASSED' if metrics['gate_cleared'] else 'FAILED'}")
-
-        reg = verify_modern_literary_regression(predictions=preds)
-        print(f"\nModern Literary Regression Check: {reg}")
+    preds = None
+    if args.predictions is not None:
+        preds = {}
+        for item in _read_jsonl_records(args.predictions):
+            preds[item["eval_id"]] = item.get("output") or item.get("prediction") or ""
+        print(f"Loaded {len(preds)} predictions from {args.predictions}.")
     else:
-        execute_mining_and_release(
-            args.db,
-            args.vesum_db,
-            output_dir,
-            replay_quota=args.replay_quota,
-            replay_shards_dir=args.replay_shards_dir,
-        )
+        print("Notice: No model predictions provided via --predictions.")
+        print("Executing Oracle Self-Consistency Verification of Ground Truth Benchmark Answer Key.")
+
+    results = evaluate_multizone_benchmark(cases, predictions=preds)
+    print("\n=== Disaggregated Multi-Zone Evaluation Results ===")
+    for zone, metrics in results.items():
+        print(f"\nZone: {zone}")
+        print(f"  Total Cases: {metrics['total_cases']}")
+        print(f"  Accuracy:    {metrics['accuracy'] * 100:.2f}% (Error Rate: {metrics['error_rate'] * 100:.2f}%)")
+        print(f"  CP 95% LCL:  {metrics['clopper_pearson_lower'] * 100:.2f}%")
+        print(f"  Clean Pass:  {metrics['preserve_clean_passed']}/{metrics['preserve_clean_total']}")
+        print(f"  Mixed Pass:  {metrics['mixed_error_passed']}/{metrics['mixed_error_total']}")
+        print(f"  Gate Status: {'PASSED' if metrics['gate_cleared'] else 'FAILED'}")
+
+    reg = verify_modern_literary_regression(predictions=preds)
+    print(f"\nModern Literary Regression Check: {reg}")
 
 
 if __name__ == "__main__":
