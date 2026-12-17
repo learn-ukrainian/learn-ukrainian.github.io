@@ -1051,11 +1051,18 @@ CONTENTLESS_DEF_END = re.compile(
     r"|(?:у|в)\s+знач\.?|(?:у|в)живається)[\s.:;]*$",
     re.IGNORECASE,
 )
-TRUNCATED_PREP_DEF = re.compile(
-    r"^(?:У|В)живається\s+(?:при|на|для)\s+(?:позначенн[ія]|означенн[ія])\s+"
-    r"(?:(?:особи|предмета|предметів|місця|простору|маси|речовини|покриву|шару|явища|дії)"
-    r"(?:\s*,\s*|\s+(?:і|й|та)\s+т\.\s*ін\.)?)+[\s.;:]*$",
+PREP_DEF_INTRO = re.compile(
+    r"^(?:У|В)живається\s+(?:при|на|для|з|із)\s+(?:позначенн[іяю]|позначенням|означенн[іяю]|означенням)\b",
     re.IGNORECASE,
+)
+_PREP_INTRO_NORM = re.compile(
+    r"^(?:у|в)живається\s+(?:при|на|для|з|із)\s+(?:позначенн[іяю]|позначенням|означенн[іяю]|означенням)\s+",
+    re.IGNORECASE,
+)
+_VTS_SUBCLAUSE_SPLIT = re.compile(r"\s*:\s*(?:а|1)\)\s+", re.IGNORECASE)
+_LOCATOR_SPAN = re.compile(r"\[(\d+):(\d+)\]\s*$")
+_PREP_SECTION_HEAD = re.compile(
+    r"\s+(?:Просторові|Часові|Кількісн[іо](?:-[а-яіїєґ]+)?|Причинові|Цільові|Об'єктні|Означальні|Порівняльні|Умовні|Допустові|Локальні|Темпоральні)\s+відношення\b"
 )
 LIST_FIRST_POINT = re.compile(r"\s*(?:[–—]\s*)?(?:[Аа]\)|1\)|\(1\))\s+")
 LIST_SECOND_POINT = re.compile(r"[.;]?\s+(?:[–—]\s*)?(?:[Бб]\)|2\)|\(2\))\s+")
@@ -1336,6 +1343,70 @@ def _mirror_case_number_mismatch(text: str, analyses: Callable[[str], list[dict[
     return False
 
 
+def _normalize_prep_intro(text: str) -> str:
+    norm = re.sub(r"\s+", " ", text.strip()).lower()
+    norm = _PREP_INTRO_NORM.sub("prep-intro: ", norm)
+    return norm.rstrip(".;: ")
+
+
+def sense_body_tail(source: dict[str, Any], part: dict[str, Any], sense: dict[str, Any]) -> str | None:
+    """Source text remaining in `sense`'s body after its definition and before the next sense/subsense."""
+    text = source.get("article_text") or ""
+    loc = str(sense.get("definition_locator") or "")
+    match = _LOCATOR_SPAN.search(loc)
+    if not match or not text:
+        return None
+    def_end = int(match.group(2))
+    span = part.get("span")
+    limit = int(span[1]) if span and len(span) >= 2 else len(text)
+    footer = FOOTER.search(text, def_end)
+    if footer and footer.start() < limit:
+        limit = footer.start()
+    if def_end > limit:
+        return ""
+    segment = text[def_end:limit]
+    stops = [len(segment)]
+    for pat in (
+        SUB_SENSE_SEP_VTS if source.get("table") == "slovnyk_me_entries" else SUB_SENSE_SEP_SUM20,
+        IDIOM_BREAK,
+        sense_markers(source),
+        _PREP_SECTION_HEAD,
+    ):
+        found = pat.search(segment)
+        if found:
+            stops.append(found.start())
+    return segment[: min(stops)]
+
+
+def _is_truncated_mirror_preposition_definition(
+    text: str,
+    *,
+    vts_definitions: set[str] | None = None,
+    sense_tail: str | None = None,
+    multi_case: bool = False,
+    has_illustrated_sibling: bool = False,
+) -> bool:
+    """Detect a СУМ-20 mirror preposition sense whose `а)/б)` sub-clauses were stripped, using source structure."""
+    if not PREP_DEF_INTRO.match(text):
+        return False
+    # 1. Dangling punctuation at the cut point («Уживається при позначенні предмета;» or «... і т. ін.» + «;» before «//»).
+    if text.endswith((";", ":")):
+        return True
+    tail_empty = sense_tail is not None and not sense_tail.lstrip(".;: \t\n")
+    if sense_tail is not None and sense_tail.lstrip().startswith((";", ":")) and tail_empty:
+        return True
+    # 2. Cross-source structural proof: ВТС continues the same lead-in formula with lettered/numbered sub-clauses («: а) ...»).
+    if vts_definitions:
+        mirror_key = _normalize_prep_intro(text)
+        for vts_def in vts_definitions:
+            split = _VTS_SUBCLAUSE_SPLIT.search(vts_def)
+            if split and _normalize_prep_intro(vts_def[: split.start()]) == mirror_key:
+                return True
+    # 3. Intra-article structural proof: zero body/examples remain after the bare introducer before the next sense/subsense,
+    #    and either the sense governs multiple cases (requiring `а)/б)` disambiguation) or sibling senses carry illustrations.
+    return bool(tail_empty and (multi_case or has_illustrated_sibling))
+
+
 def definition_damaged(
     definition: str,
     *,
@@ -1343,6 +1414,10 @@ def definition_damaged(
     vts_definitions: set[str] | None = None,
     is_infinitive: Callable[[str], bool] | None = None,
     analyses: Callable[[str], list[dict[str, Any]]] | None = None,
+    is_preposition: bool = True,
+    sense_tail: str | None = None,
+    multi_case: bool = False,
+    has_illustrated_sibling: bool = False,
 ) -> str | None:
     """Typed damage reason when a dictionary definition is corrupted by a mirror, else None."""
     text = definition.strip()
@@ -1352,7 +1427,17 @@ def definition_damaged(
         return "repeated_word"
     if CONTENTLESS_DEF_END.search(text):
         return "contentless_definition"
-    if source_table == "sum20_mirror_articles" and TRUNCATED_PREP_DEF.match(text):
+    if (
+        source_table == "sum20_mirror_articles"
+        and is_preposition
+        and _is_truncated_mirror_preposition_definition(
+            text,
+            vts_definitions=vts_definitions,
+            sense_tail=sense_tail,
+            multi_case=multi_case,
+            has_illustrated_sibling=has_illustrated_sibling,
+        )
+    ):
         return "truncated_preposition_definition"
     if source_table == "sum20_mirror_articles" and vts_definitions and text not in vts_definitions:
         for vts_def in vts_definitions:

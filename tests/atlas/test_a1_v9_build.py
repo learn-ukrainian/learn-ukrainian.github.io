@@ -8448,6 +8448,24 @@ def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_w
     assert res_bad_perf["sense_approved"] is False
     assert "decision_sense_aspect_mismatch" in res_bad_perf["reasons"]
 
+    # Combined-article imperfective wording on a certified held perfective verb (`прилетіти` «З'являтися...») is refused.
+    pryletity_rec = copy.deepcopy(next(r for r in _committed_records() if r["headword"] == "прилетіти"))
+    assert pryletity_rec["publication"]["status"] == "held"
+    assert "held:perfective_sense_missing" in pryletity_rec["publication"]["holds"]
+    pryletity_dec = {
+        "word": pryletity_rec["headword"],
+        "entry": pryletity_rec["identity"]["vesum_entry_ids"][0],
+        "sense_id": pryletity_rec["senses"][0]["sense_id"],
+        "definition_sha256": sources.text_sha256(pryletity_rec["senses"][0]["definition"]),
+        "meaning_form_link_sha256": examples.meaning_form_link(pryletity_rec["identity"]),
+        "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "pick-1"},
+        "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-1"},
+        "examples": [],
+    }
+    res_pryl = decisions.apply_decision(pryletity_rec, pryletity_dec, readers, set())
+    assert res_pryl["sense_approved"] is False
+    assert "decision_sense_aspect_mismatch" in res_pryl["reasons"]
+
     # Approved genuine perfective s2 («Ви́кликати дзвінком.») passes and clears held:perfective_sense_missing.
     good_perf_dec = {
         **stale_perf_dec,
@@ -8634,6 +8652,24 @@ def test_defect3_5_and_6_cross_ref_foto_no_debug_text_front_partner_and_foldable
     rare_details = v_el.find(tag="details", cls="wc-rare-senses")
     assert rare_details is not None and "open" not in rare_details.attrs
     assert "Застаріле значення." in rare_details.visible_text()
+
+    # An independently chosen valid rare sense/form remains directly reachable as the lesson sense (never hidden).
+    rare_chosen_card = copy.deepcopy(verb_card)
+    rare_chosen_card["card_id"] = "wc_rarechosen1"
+    rare_chosen_card["views"] = {"a1": {"sense_id": "s3", "lesson": 2}}
+    rare_chosen_card["examples"][0]["sense_id"] = "s3"
+    rare_html = preview.render_browse_page(
+        [rare_chosen_card],
+        [],
+        {"pins": {}},
+        lessons={rare_chosen_card["card_id"]: 2},
+        finished_ids={rare_chosen_card["card_id"]},
+    )
+    rare_doc = _parse_html(rare_html)
+    rc_el = rare_doc.find(tag="article", elem_id="wc_rarechosen1")
+    assert rc_el is not None
+    rc_lesson = rc_el.find(tag="div", cls="wc-lesson-sense")
+    assert rc_lesson is not None and "Застаріле значення." in rc_lesson.visible_text()
 
     b_el = doc.find(tag="article", elem_id="wc_blockstress1")
     assert b_el is not None and b_el.attrs.get("data-state") == "waiting"

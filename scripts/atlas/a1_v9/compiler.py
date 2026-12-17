@@ -622,7 +622,13 @@ def _vts_definitions(readers: SourceReaders, lemma: str) -> set[str]:
 
 
 def _senses_damaged(
-    readers: SourceReaders, lemma: str, source_table: str, sense_list: list[dict[str, Any]]
+    readers: SourceReaders,
+    lemma: str,
+    source_table: str,
+    sense_list: list[dict[str, Any]],
+    *,
+    source: dict[str, Any] | None = None,
+    part: dict[str, Any] | None = None,
 ) -> str | None:
     """First damage reason across `sense_list`, loading ВТС definitions lazily for mirror rows."""
     vts_defs: set[str] | None = None
@@ -631,6 +637,8 @@ def _senses_damaged(
         return _vesum_is_infinitive(readers, word)
 
     analyses_fn = getattr(readers, "analyses", None)
+    is_prep = part is None or part.get("pos") == "prep"
+    has_illustrated_sibling = any(bool(s.get("illustrations")) for s in sense_list)
 
     for sense in sense_list:
         text = sense.get("definition") or ""
@@ -638,12 +646,23 @@ def _senses_damaged(
             continue
         if source_table == "sum20_mirror_articles" and vts_defs is None:
             vts_defs = _vts_definitions(readers, lemma)
+        tail = dic.sense_body_tail(source, part, sense) if source is not None and part is not None else None
+        govs = sense.get("government") or []
+        multi_case = any(
+            " і " in (str(g.get("reading") or g.get("frame") or ""))
+            or "," in (str(g.get("reading") or g.get("frame") or ""))
+            for g in govs
+        )
         reason = dic.definition_damaged(
             text,
             source_table=source_table,
             vts_definitions=vts_defs,
             is_infinitive=is_inf,
             analyses=analyses_fn,
+            is_preposition=is_prep,
+            sense_tail=tail,
+            multi_case=multi_case,
+            has_illustrated_sibling=has_illustrated_sibling,
         )
         if reason:
             return reason
@@ -663,7 +682,7 @@ def _partition_senses(source: dict[str, Any], part: dict[str, Any]) -> list[dict
 def _partition_damaged(readers: SourceReaders, lemma: str, source: dict[str, Any], part: dict[str, Any]) -> str | None:
     if part.get("partition") == "redirect":
         return None
-    return _senses_damaged(readers, lemma, source["table"], _partition_senses(source, part))
+    return _senses_damaged(readers, lemma, source["table"], _partition_senses(source, part), source=source, part=part)
 
 
 def _partition_has_perfective_sense(

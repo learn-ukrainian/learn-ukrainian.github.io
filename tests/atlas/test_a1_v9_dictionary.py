@@ -1404,11 +1404,63 @@ def test_defect5_pravopys25_preposition_case_truncated_mirror_and_allowlisted_ph
     assert pid_senses[1]["government"][0]["reading"] == "зі знахідним відмінком"
     assert all("з знахідним" not in (g.get("reading") or "") for s in pid_senses for g in s["government"])
 
-    # 2. Truncated СУМ-20 mirror preposition senses (real «під»/«на» stubs) flagged as damaged.
-    trunc_pid = "Уживається для означення особи, предмета і т. ін."
-    trunc_na = "Уживається для позначення предмета."
-    assert dic.definition_damaged(trunc_pid, source_table="sum20_mirror_articles") == "truncated_preposition_definition"
+    # 2. Truncated СУМ-20 mirror preposition senses recognized from source structure (dangling `;`,
+    #    empty sense body before sibling senses/multi-case split, or VTS `: а)` sub-clause continuation),
+    #    while a complete single-sense mirror preposition («Уживається на позначення місця.») stays undamaged.
+    trunc_pid = "Уживається при означенні особи, предмета і т. ін."
+    trunc_na = "Уживається при позначенні предмета;"
+    trunc_v = "Уживається на позначення предмета, місця, простору."
+    trunc_pry = "Уживається з позначенням предмета, місця, простору."
+    vts_v = "Уживається на означення предмета, місця, простору: а) всередину якого, куди спрямована дія (знах. в.)."
+    vts_pry = "Уживається з позначенням предмета, місця, простору: а) біля, поблизу якого щось відбувається."
+    assert (
+        dic.definition_damaged(trunc_pid, source_table="sum20_mirror_articles", sense_tail=";", multi_case=True)
+        == "truncated_preposition_definition"
+    )
     assert dic.definition_damaged(trunc_na, source_table="sum20_mirror_articles") == "truncated_preposition_definition"
+    assert (
+        dic.definition_damaged(trunc_v, source_table="sum20_mirror_articles", vts_definitions={vts_v})
+        == "truncated_preposition_definition"
+    )
+    assert (
+        dic.definition_damaged(trunc_pry, source_table="sum20_mirror_articles", vts_definitions={vts_pry})
+        == "truncated_preposition_definition"
+    )
+    assert (
+        dic.definition_damaged(
+            trunc_v, source_table="sum20_mirror_articles", sense_tail="", has_illustrated_sibling=True
+        )
+        == "truncated_preposition_definition"
+    )
+    assert (
+        dic.definition_damaged(
+            "Уживається на позначення місця.",
+            source_table="sum20_mirror_articles",
+            sense_tail="",
+            multi_case=False,
+            has_illustrated_sibling=False,
+        )
+        is None
+    )
+    assert (
+        dic.definition_damaged(
+            "Уживається на позначення великої кількості.",
+            source_table="sum20_mirror_articles",
+            is_preposition=False,
+            sense_tail="",
+            has_illustrated_sibling=True,
+        )
+        is None
+    )
+    assert (
+        dic.definition_damaged(
+            "Уживається на позначення місця; коло, близько, недалеко.",
+            source_table="sum20_mirror_articles",
+            sense_tail=" Ти знаєш.. (І. Котляревський).",
+            has_illustrated_sibling=True,
+        )
+        is None
+    )
     assert (
         dic.definition_damaged("Уживається для означення особи або предмета.", source_table="slovnyk_me_entries")
         is None
