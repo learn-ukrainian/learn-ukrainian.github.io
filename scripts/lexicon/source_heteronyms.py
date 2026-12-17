@@ -29,6 +29,11 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
+if str(HERE.parents[1]) not in sys.path:
+    sys.path.insert(0, str(HERE.parents[1]))
+
+from scripts.batch.batch_utils import atomic_write
+
 KEPT_PATH = HERE / "curated_heteronyms.json"
 HELD_PATH = HERE / "curated_heteronyms_held.json"
 SERVER_URL = "http://127.0.0.1:8766/mcp"
@@ -289,9 +294,10 @@ def main() -> int:
     except LookupUnavailable as error:
         print(f"UNAVAILABLE, nothing written: {error}", file=sys.stderr)
         return 1
-    # The next run reads its words from these two files. In this order each word is always in one of them.
+    # The next run reads its words from these two files. In this order each word is always in one of them,
+    # and a file is only ever replaced by a complete one.
     for path, data in ((HELD_PATH, old_held | held), (KEPT_PATH, kept), (HELD_PATH, held)):
-        path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        atomic_write(path, json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     print(f"checked {len(words)} groups; shown {len(kept)} groups, {sum(map(len, kept.values()))} sides; held {len(held)} groups")
     return 0
 

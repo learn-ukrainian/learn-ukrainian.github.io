@@ -331,7 +331,7 @@
       },
       {
         "path": "scripts/lexicon/source_heteronyms.py",
-        "sha256": "d32b8a6cbebfcc7e33a61ddb33e3fb4399d9edb52370039738413840f7de5ee1"
+        "sha256": "d180044293c8dbdea3a878f4216032e3408dac322b8c5cb061eeb45430b15943"
       },
       {
         "path": "scripts/lexicon/sum20_lookup.py",

@@ -545,9 +545,9 @@ def test_unavailable_dictionary_stops_the_run_and_is_never_a_miss(tmp_path: Path
     assert (kept.read_text(encoding="utf-8"), held.read_text(encoding="utf-8")) == ('{"замок": []}', "{}")
 
 
-@pytest.mark.parametrize("writes", [1, 2])
+@pytest.mark.parametrize("writes", [0, 1, 2])
 def test_interrupted_run_loses_no_word(tmp_path: Path, monkeypatch, writes: int) -> None:
-    """Defect: a run stopped between its writes drops a word that changed files, and the next run does not miss it."""
+    """Defect: a run stopped in or between its writes loses a word that changed files, or leaves a file that cannot be read."""
     kept, held = tmp_path / "kept.json", tmp_path / "held.json"
     kept.write_text('{"атлас": []}', encoding="utf-8")
     held.write_text('{"замок": {}}', encoding="utf-8")
@@ -560,11 +560,12 @@ def test_interrupted_run_loses_no_word(tmp_path: Path, monkeypatch, writes: int)
     monkeypatch.setattr("sys.argv", ["source_heteronyms.py"])
     write_text, done = Path.write_text, []
 
-    def stop_after(self, *args, **kwargs):
+    def stop_after(self, text, **kwargs):
         if len(done) == writes:
+            write_text(self, text[:5], **kwargs)
             raise KeyboardInterrupt
         done.append(self)
-        return write_text(self, *args, **kwargs)
+        return write_text(self, text, **kwargs)
 
     with monkeypatch.context() as patch:
         patch.setattr(Path, "write_text", stop_after)
