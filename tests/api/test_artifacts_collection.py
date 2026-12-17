@@ -113,3 +113,40 @@ def test_docs_resolved_containment_rejects_escape(tmp_path: Path) -> None:
     logical_root.symlink_to(root, target_is_directory=True)
     docs_router._assert_under_root(logical_root / "inside.md", logical_root)
     assert docs_router._relative_to_root(logical_root / "inside.md", logical_root) == "inside.md"
+
+
+def test_artifacts_html_pages_newest_first_and_filters_search_on_server(
+    artifact_context: MonitorContext,
+) -> None:
+    """Defect class: /api/artifacts/html ignored paging and search params, forcing a full-index page (#13446)."""
+    app = FastAPI()
+    app.include_router(artifacts_router.router, prefix="/api/artifacts")
+    app.dependency_overrides[get_ctx] = lambda: artifact_context
+    with TestClient(app) as client:
+        page1 = client.get("/api/artifacts/html?limit=2&offset=0")
+        page2 = client.get("/api/artifacts/html?limit=2&offset=2")
+        searched = client.get("/api/artifacts/html?limit=10&q=proposal")
+        filtered = client.get(
+            "/api/artifacts/html?limit=10&class=handoff&status=green&author=codex&date_from=2026-10-01"
+        )
+
+    assert page1.status_code == page2.status_code == searched.status_code == filtered.status_code == 200
+    body1, body2 = page1.json(), page2.json()
+    assert body1["total"] == body1["index_total"] == 6
+    assert len(body1["artifacts"]) == 2
+    assert len(body2["artifacts"]) == 2
+    assert {a["path"] for a in body1["artifacts"]}.isdisjoint({a["path"] for a in body2["artifacts"]})
+    assert body1["artifacts"][0]["date"] >= body1["artifacts"][1]["date"] >= body2["artifacts"][0]["date"]
+    assert "unknown" not in body1["facets"]["statuses"]
+    assert "green" in body1["facets"]["statuses"]
+    assert "handoff" in body1["facets"]["classes"]
+
+    search_body = searched.json()
+    assert search_body["total"] == 1
+    assert search_body["index_total"] == 6
+    assert search_body["artifacts"][0]["title"] == "Proposal"
+    assert "handoff" in search_body["facets"]["classes"]
+
+    filtered_body = filtered.json()
+    assert filtered_body["total"] == 1
+    assert filtered_body["artifacts"][0]["path"] == "docs/handoffs/session.md"
