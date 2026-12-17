@@ -226,6 +226,7 @@ function WordAtlasArticleBody({
   const {
     entry,
     enrichment,
+    examples,
     sections,
     synonymSets,
     definitionCards,
@@ -1409,15 +1410,16 @@ function WordAtlasArticleBody({
             </section>
           )}
 
-          {(enrichment?.examples?.length ?? 0) > 0 && enrichment?.examples && (
+          {examples.length > 0 && (
             <section className="atlas-section">
               <h2>Приклади</h2>
               <div className="examples-list">
-                {enrichment.examples.map((ex, idx) => {
+                {examples.map(({ example: ex, correctedUk }, idx) => {
                   const credit = articleAttribution(ex, true);
-                  const text = <><p className="example-uk">{ex.uk}</p><p className="example-en" lang="en">{ex.en}</p></>;
+                  const text = <><p className="example-uk">{correctedUk ?? ex.uk}</p><p className="example-en" lang="en">{ex.en}</p></>;
                   return <div key={idx} className="example-item">
-                    {credit.kind === "quotation" ? <blockquote>{text}</blockquote> : text}
+                    {credit.kind === "quotation" && correctedUk === undefined ? <blockquote>{text}</blockquote> : text}
+                    {correctedUk !== undefined && <p className="atlas-muted" lang="uk">Наголос виправлено.</p>}
                     {credit.kind === "quotation" ? <p><Attribution credit={credit} /></p>
                       : <p className="atlas-muted">Джерело: {ex.source}{ex.locator ? ` (${ex.locator})` : ""}</p>}
                   </div>;
