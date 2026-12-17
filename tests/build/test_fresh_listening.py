@@ -372,11 +372,19 @@ def test_closing_read_keeps_bounded_publisher_model_and_cues_behind_check(tmp_pa
         checked={"http_status": 200, "content_type": "audio/mpeg", "final_url": url},
         audio_source={"author": "Speaker", "url": "https://example.test/source"},
     )
-    pack = {"videos": [video], "texts": [make_text_record(1, "мама")]}
+    fragment = make_video_record(2, f"{url}#t=2,3", "Publisher")
+    alias = make_video_record(3, "https://cdn.example.test/other-path.mp3", "Publisher")
+    for duplicate in (fragment, alias):
+        duplicate.update(
+            title="Another clip", checked=video["checked"].copy(),
+            audio_source={"author": "Speaker", "url": "https://example.test/other-source"},
+        )
+    pack = {"videos": [video, fragment, alias], "texts": [make_text_record(1, "мама")]}
     closing = {**task(), "response_mode": "spoken", "learner_reads": [{"ref": "T-1", "words": ["мама"]}]}
     lesson = make_plan_lesson(
         1, [{"id": "s1", "kind": "recap", "task": closing, "evidence": ["T-1"], "practice": ["a1"]}],
-        incidental_words=[word], videos=[{"evidence": "V-1", "use": "Check the reading."}],
+        incidental_words=[word],
+        videos=[{"evidence": entry["id"], "use": "Check the reading."} for entry in pack["videos"]],
         activities=[{"id": "a1", "type": "observe", "placement": "inline", "practice": [{}, {}]}],
     )
     plan = {"arc_ref": {"position": 1}, "lessons": [lesson]}
@@ -406,6 +414,10 @@ def test_closing_read_keeps_bounded_publisher_model_and_cues_behind_check(tmp_pa
     result = render()
     assert result.passed, result.to_dict()
     mdx = result.artifacts["mdx"]
+    resources = mdx.split('<TabItem label="Ресурси — Resources">', 1)[1].split("</TabItem>", 1)[0]
+    assert "№ " not in resources and "Another clip" not in resources
+    assert all(entry["url"] not in resources for entry in pack["videos"])
+    assert not any(unit["block"].startswith("res_V-") for unit in expanded["units"])
     jsx = next(line for line in mdx.splitlines() if line.startswith("<Observe "))
     assert mdx.index("мама") < mdx.index(jsx) and mdx.count(url) == 1
     props = assemble.component_props_from_jsx(jsx)
@@ -505,6 +517,10 @@ def test_scored_clip_title_hidden_on_resources():
     for number in (4, 10, 11, 12, 13):
         assert f'<a href={{"/audio/a1/clip-{number}.mp3"}}>{titles[number - 1]}</a>' in rendered
     assert rendered.count('<a href={"https://example.test/credits"}>Audio: Speaker, Audio publisher</a>') == 14
+
+    trial_entries = assemble.build_resursy_entries(lesson, pack, scored_urls=scored, trial=True)
+    assert [rid for rid, _, _ in trial_entries] == ["V-11", "V-12", "V-13", "V-4", "V-10"]
+    assert [entry["title"] for _, _, entry in trial_entries] == [titles[n - 1] for n in (11, 12, 13, 4, 10)]
 
     # The comparison clip and the legacy item host are bound only through the draft; the plan alone cannot name them.
     assert scored_listening_urls(lesson, pack) == scored - {clips[5]["url"], clips[8]["url"]}
