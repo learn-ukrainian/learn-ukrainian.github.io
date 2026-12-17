@@ -4982,11 +4982,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/bio/andrii-malyshko/module.md",
-      "sha256": "b453f9c7e2628543ce82e1857af887980f4f38ec3122b85c73c28600f66f0260"
+      "sha256": "208d49136158e8d51041fa4a8b994c1f511086e359b5b34cd2fd88ee347385e9"
     },
     {
       "path": "curriculum/l2-uk-en/bio/andrii-malyshko/resources.yaml",
-      "sha256": "96bbf46d07847b14af5a714ff01ba68fdd79d6a796cdd429ef3277caef7fbe86"
+      "sha256": "23f6399081501bfdfcb4790334f32395be7c36a52ebbd1e1d5ab68eaf2f74a59"
     },
     {
       "path": "curriculum/l2-uk-en/bio/andrii-malyshko/vocabulary.yaml",
@@ -5062,15 +5062,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/folk/bylyny-kyivskoho-tsyklu/activities.yaml",
-      "sha256": "bb7f630fc7a4661a962a45fd77f1eff24c72a7bc3ad1773956971addc15d90f0"
+      "sha256": "d255c61e123d2fe2e7c6b5ed261fe282d3346d996b5c0888afc136c8ea431932"
     },
     {
       "path": "curriculum/l2-uk-en/folk/bylyny-kyivskoho-tsyklu/module.md",
-      "sha256": "8a3de9bbb84612f90d5c3706e6fed4e7c0446fae92aad6d24d0a9a9f6e526f61"
+      "sha256": "4b0f8d217b6acf9a50aa6282eab183f0c63d9f35582c6070592d265b70193997"
     },
     {
       "path": "curriculum/l2-uk-en/folk/bylyny-kyivskoho-tsyklu/resources.yaml",
-      "sha256": "37518f3364951244f64df3c7987513fa951e3177cf769f773a91393ef0234ce7"
+      "sha256": "88fde5986a25d8bbcd5c232423254995b2bd27ff65e30a603bd72b14479aa1ff"
     },
     {
       "path": "curriculum/l2-uk-en/folk/bylyny-kyivskoho-tsyklu/vocabulary.yaml",
@@ -15226,7 +15226,7 @@
     },
     {
       "path": "site/src/content/docs/bio/andrii-malyshko.mdx",
-      "sha256": "7129c98f90f35636a6764851e3a0c019e676fc35bbe4394edffa5d390734b82b"
+      "sha256": "2c6c8a9471be99ff7689317ef2d96fe467375ae32362bc861bc5e0babfa2c5aa"
     },
     {
       "path": "site/src/content/docs/bio/index.mdx",
@@ -15258,7 +15258,7 @@
     },
     {
       "path": "site/src/content/docs/folk/bylyny-kyivskoho-tsyklu.mdx",
-      "sha256": "2ed4d51633f1c3477d7dbc25a5bbec5911aed3147c3606b056b6a9bbf3ddd1aa"
+      "sha256": "243a4b37b45fa8df9343f726a96a87e6ca3f4ebb072fde797228a0b243f21cc5"
     },
     {
       "path": "site/src/content/docs/folk/charivni-kazky.mdx",
@@ -15471,10 +15471,6 @@
     {
       "path": "site/src/content/docs/ruth/index.mdx",
       "sha256": "8be1fe4b9c2e8d4f6e0e42e18e4646d189dc2a801ab8168185887dfe65ee5597"
-    },
-    {
-      "path": "site/src/content/readings/bylyna-diuk-stepanovych-volynets-halych-fragment.mdx",
-      "sha256": "944fc091fb2a2082ec41e430fa2d0c8c4b8e214d9e24a8970fe5b4a31fbc6777"
     },
     {
       "path": "site/src/content/readings/duma-marusia-bohuslavka.mdx",
