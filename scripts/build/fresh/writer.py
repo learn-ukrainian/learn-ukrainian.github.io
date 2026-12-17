@@ -21,6 +21,7 @@ from __future__ import annotations
 import datetime
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -65,6 +66,25 @@ from scripts.curriculum.evidence import lock
 REPO_ROOT = Path(__file__).resolve().parents[3]
 ALLOWED_WRITERS: tuple[str, ...] = ("claude", "codex", "agy")
 WRITER_EFFORTS: tuple[str, ...] = ("low", "medium", "high", "xhigh")
+DISPATCH_STARTUP_TIMEOUT_ENV = "LU_FRESH_DISPATCH_STARTUP_TIMEOUT"
+DEFAULT_DISPATCH_STARTUP_TIMEOUT = 180
+# subprocess can use poll(), whose timeout is a signed 32-bit millisecond count.
+MAX_DISPATCH_STARTUP_TIMEOUT = 2_147_483
+
+
+def dispatch_startup_timeout() -> int:
+    """Return the startup subprocess timeout in seconds for fresh-build dispatch."""
+    configured = os.environ.get(DISPATCH_STARTUP_TIMEOUT_ENV)
+    if configured is None:
+        return DEFAULT_DISPATCH_STARTUP_TIMEOUT
+    error = f"{DISPATCH_STARTUP_TIMEOUT_ENV} must be a whole number of seconds from 1 to {MAX_DISPATCH_STARTUP_TIMEOUT}"
+    try:
+        timeout = int(configured)
+    except ValueError:
+        raise ValueError(error) from None
+    if not 1 <= timeout <= MAX_DISPATCH_STARTUP_TIMEOUT:
+        raise ValueError(error)
+    return timeout
 
 
 class WriterCallError(Exception):
@@ -448,9 +468,9 @@ def dispatch_writer(
         result_dir = output_dir if task_namespace is not None else root / "batch_state/tasks"
         result_file = result_dir / f"{task_id}.result"
         result_file.parent.mkdir(parents=True, exist_ok=True)
-        if _on_dispatch is not None:
-            _on_dispatch()
         if callable(fake_seat):
+            if _on_dispatch is not None:
+                _on_dispatch()
             try:
                 fake_seat(task_id, prompt_file, result_file)
             except (OSError, subprocess.SubprocessError) as err:
@@ -472,7 +492,10 @@ def dispatch_writer(
             ]
             if effort is not None:
                 cmd.extend(("--effort", effort))
-            proc = _run_harness(cmd, timeout=60)
+            startup_timeout = dispatch_startup_timeout()
+            if _on_dispatch is not None:
+                _on_dispatch()
+            proc = _run_harness(cmd, timeout=startup_timeout)
             if proc.returncode != 0:
                 raise WriterHarnessError(f"Fake seat script failed with exit code {proc.returncode}: {proc.stderr}")
         # Fake seats may emit the same task-record sidecar as dispatch.py.
@@ -519,9 +542,10 @@ def dispatch_writer(
         if effort is not None:
             dispatch_cmd.extend(("--effort", effort))
         if not reuse:
+            startup_timeout = dispatch_startup_timeout()
             if _on_dispatch is not None:
                 _on_dispatch()
-            disp_proc = _run_harness(dispatch_cmd, timeout=60)
+            disp_proc = _run_harness(dispatch_cmd, timeout=startup_timeout)
             if disp_proc.returncode != 0:
                 raise WriterHarnessError(
                     f"dispatch.py dispatch failed with exit code {disp_proc.returncode}: {disp_proc.stderr}"

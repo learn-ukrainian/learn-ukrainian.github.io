@@ -119,7 +119,7 @@ from scripts.build.fresh.regeneration import (
     record_success,
     writer_inputs,
 )
-from scripts.build.fresh.writer import strip_markdown_fence
+from scripts.build.fresh.writer import dispatch_startup_timeout, strip_markdown_fence
 from scripts.curriculum.evidence import lock
 from scripts.curriculum.evidence import pack as pack_module
 from scripts.curriculum.evidence.tags import to_oracle
@@ -1822,6 +1822,7 @@ def dispatch_questions(
     agent, separator, model = seat.partition(":")
     if not separator or not agent or not model:
         raise ValueError("question seat must be agent:model")
+    startup_timeout = dispatch_startup_timeout()
     state = prompt_dir or repo_root / "batch_state" / "tasks"
     task_id = (
         f"questions-{batch['lesson']['level']}-{batch['lesson']['slug']}-{batch['lesson']['n']}-{uuid.uuid4().hex[:8]}"
@@ -1859,7 +1860,7 @@ def dispatch_questions(
         f"curriculum/l2-uk-en/evidence/{batch['lesson']['level']}/_state/"
         f"{batch['lesson']['slug']}/lesson-{batch['lesson']['n']}.questions.yaml",
     ]
-    sent = subprocess.run(cmd, capture_output=True, text=True, timeout=60, check=False)
+    sent = subprocess.run(cmd, capture_output=True, text=True, timeout=startup_timeout, check=False)
     if sent.returncode:
         raise RuntimeError(f"question dispatch failed: {sent.stderr.strip()}")
     lines = jsonl_lines(sent.stdout)
