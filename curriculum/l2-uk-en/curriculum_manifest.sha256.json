@@ -266,7 +266,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/health/resources.yaml",
-      "sha256": "d5ab9820c369c8faaf743e5bf28add89dbf19b56d9f68e1cc02bd440017fe516"
+      "sha256": "85979c77a616f784fd38db168ec03180c5ba7642c82f0d35e9b0ea5226ddde6e"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/health/vocabulary.yaml",
@@ -502,7 +502,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/please-do-this/module.md",
-      "sha256": "285b7c2fc0f7ce19c4d991f1adde92a7ae9ecfb7ebaa746167cf4e3dd603ea37"
+      "sha256": "3bb14c784abcace66625952bf435c3787f7813c888274b80a4d25a36764e0d59"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/please-do-this/resources.yaml",
@@ -3314,7 +3314,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b1/society-and-media/activities.yaml",
-      "sha256": "7e36b96ef1fd34b80916653d8f0d6b6e2e75b94c15226ea76eaf610d69e37bc1"
+      "sha256": "cb4ea57ac66c1c344840c400a289e3812f5e7d5278e0e4bb2ed437b968fcfc04"
     },
     {
       "path": "curriculum/l2-uk-en/b1/society-and-media/module.md",
@@ -13798,7 +13798,7 @@
     },
     {
       "path": "site/src/content/docs/a1-v1/health.mdx",
-      "sha256": "9cd8848230948a066252dd1bdf501f3f7c59310d932ddd76cce6f52a9ac2dc85"
+      "sha256": "0404c47fdd6965051a3795c807c59dea4988588932379a0d15b66a09b7829b66"
     },
     {
       "path": "site/src/content/docs/a1-v1/hey-friend.mdx",
@@ -13862,7 +13862,7 @@
     },
     {
       "path": "site/src/content/docs/a1-v1/please-do-this.mdx",
-      "sha256": "2b0e51d338707179fc7b74a796383fd627a002185efdd008b40cb4c8bd0dc5fe"
+      "sha256": "0acbc79e507131159c0c1dadbd746f119a7b9c3dd8b4fbcd6e92cbe3d60d1971"
     },
     {
       "path": "site/src/content/docs/a1-v1/questions.mdx",
@@ -14806,7 +14806,7 @@
     },
     {
       "path": "site/src/content/docs/b1/society-and-media.mdx",
-      "sha256": "a7ab31a094a4a058df645e275326309f81cbed8d17fccd7f90b951e953463d1c"
+      "sha256": "ef86ea4cae679fc33ddab429f95a0085b693d82448257fe5cf215d52b11187e0"
     },
     {
       "path": "site/src/content/docs/b1/text-compression.mdx",
