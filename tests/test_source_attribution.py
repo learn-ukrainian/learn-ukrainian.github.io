@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from scripts.lexicon.enrich_manifest import _merge_homonym_relations, _relation_source_label
 from scripts.lexicon.source_attribution import (
     BALLA_LABEL,
@@ -43,7 +45,7 @@ def test_soviet_citation_is_only_allowed_in_occupation_context() -> None:
     assert soviet_citation_learner_violation({"sections": {"synonyms": {"source": "СУМ-20"}}}) is None
 
 
-def test_legacy_withholding_counts_sections_and_preserves_marked_context() -> None:
+def test_legacy_withholding_counts_sections_and_removes_incomplete_marked_context() -> None:
     original = {
         "lemma": "слово",
         "sections": {"synonyms": {"items": ["назва"], "source": "СУМ-20 + СУМ-11"}},
@@ -53,8 +55,8 @@ def test_legacy_withholding_counts_sections_and_preserves_marked_context() -> No
     projected, report = withhold_legacy_soviet_citations(original)
     assert report == {
         "entries_touched": 1,
-        "citations_withheld": 2,
-        "by_section": {"synonyms": 1, "enrichment.sources": 1},
+        "citations_withheld": 3,
+        "by_section": {"synonyms": 1, "enrichment.sources": 1, "soviet_colonization_context": 1},
         "relation_sections_touched": 1,
         "clauses_withheld": 2,
         "items_withheld": 0,
@@ -64,8 +66,71 @@ def test_legacy_withholding_counts_sections_and_preserves_marked_context() -> No
     assert original["sections"]["synonyms"]["source"] == "СУМ-20 + СУМ-11"
     assert projected["sections"]["synonyms"] == {"items": ["назва"], "source": "СУМ-20"}
     assert projected["enrichment"]["sources"] == ["СУМ-20"]
-    assert projected["soviet_colonization_context"] == original["soviet_colonization_context"]
+    assert "soviet_colonization_context" not in projected
+    assert projected["gate_provenance"]["soviet_colonization_context"] == "source-withdrawn-unverified"
     assert projected["gate_provenance"]["enrichment.sources"] == "source-withdrawn-unverified"
+
+
+@pytest.mark.parametrize(("changes", "modern", "keeps_excerpt"), [
+    ({}, "ВТС", True),
+    ({"red_flag": True, "sovietization_risk": 0, "sovietization_keywords": []}, "СУМ-20", True),
+    ({"sovietization_risk": 0}, "ВТС", False),
+    ({"sovietization_keywords": ["радянськ"]}, "ВТС", False),
+    ({"sovietization_keywords": ["піонер"], "definitions": ["піонерський"], "excerpt": "піонерський"}, "ВТС", False),
+    ({"source": "ВТС / СУМ-11"}, "ВТС", False),
+    ({"definitions": []}, "ВТС", False),
+    ({"excerpt": "Example from another entry: ленінський."}, "ВТС", False),
+    ({"excerpt": ""}, "ВТС", False),
+    ({"distortion_note": ""}, "ВТС", False),
+    ({}, "Вікісловник", False),
+    ({}, None, False),
+])
+def test_definition_withholding_keeps_modern_cards_and_only_admits_bound_excerpts(
+    changes, modern, keeps_excerpt,
+) -> None:
+    modern_card = {"source": modern, "definitions": ["Modern meaning"]}
+    historical = {
+        "source": "СУМ-11", "definitions": ["Example with радянський. Marked excerpt: ленінський."],
+        "excerpt": "Marked excerpt: ленінський.", "distortion_note": "SYNTHETIC explanation.",
+        "sovietization_risk": 1, "sovietization_keywords": ["ленін"],
+        **changes,
+    }
+    entry = {
+        "enrichment": {"definition_cards": [modern_card, historical]},
+    }
+    projected, report = withhold_legacy_soviet_citations(entry)
+    assert projected["enrichment"]["definition_cards"] == [modern_card]
+    assert report["by_section"] == {"definition_cards": 1}
+    context = projected.get("soviet_colonization_context")
+    if keeps_excerpt:
+        assert context["definition"] == historical["excerpt"]
+        assert context["distortion_note"] == historical["distortion_note"]
+    else:
+        assert context is None
+    assert "Example with" not in str(projected)
+    assert soviet_citation_learner_violation(projected) is None
+    assert withhold_legacy_soviet_citations(projected)[0] == projected
+
+
+def test_legacy_withholding_does_not_pair_a_heteronym_with_the_parent_meaning() -> None:
+    entry = {
+        "enrichment": {"meaning": {"source": "ВТС", "definitions": ["Parent meaning"]}},
+        "heteronyms": [{
+            "headword": "variant",
+            "soviet_colonization_context": {
+                "source": "СУМ-11", "red_flag": True, "definition": "SYNTHETIC evidence", "excerpt": "SYNTHETIC evidence",
+                "distortion_note": "SYNTHETIC explanation.",
+            },
+        }],
+    }
+    projected, report = withhold_legacy_soviet_citations(entry)
+    assert projected["enrichment"] == entry["enrichment"]
+    assert projected["heteronyms"] == [{
+        "headword": "variant",
+        "gate_provenance": {"soviet_colonization_context": "source-withdrawn-unverified"},
+    }]
+    assert "gate_provenance" not in projected
+    assert report["by_section"] == {"heteronyms": 1}
 
 
 def test_relation_clauses_keep_only_items_with_allowed_support() -> None:

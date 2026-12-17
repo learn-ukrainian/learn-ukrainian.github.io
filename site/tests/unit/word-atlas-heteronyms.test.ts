@@ -136,7 +136,7 @@ describe("WordAtlasArticle heteronym support (#8022)", () => {
     expect(decodeURIComponent(jump1?.getAttribute("href") || "")).toBe("#горо́д");
   });
 
-  test("renders distinct synonyms in sections for атлас heteronyms", () => {
+  test.each(["СУМ-20", "СУМ-11"])("keeps атлас synonym lists separate and withholds legacy items from %s", (source) => {
     const atlasRecord: EntryRecord = {
       slug: "атлас",
       kind: "article",
@@ -154,7 +154,7 @@ describe("WordAtlasArticle heteronym support (#8022)", () => {
             sections: {
               synonyms: {
                 items: ["збірник карт", "географічний атлас"],
-                source: "СУМ-11",
+                source,
               },
             },
           },
@@ -166,7 +166,7 @@ describe("WordAtlasArticle heteronym support (#8022)", () => {
             sections: {
               synonyms: {
                 items: ["шовк", "сатин"],
-                source: "СУМ-11",
+                source,
               },
             },
           },
@@ -190,12 +190,18 @@ describe("WordAtlasArticle heteronym support (#8022)", () => {
     const doc = parser.parseFromString(html, "text/html");
 
     const panel0 = doc.querySelector("#heteronym-panel-0");
-    expect(panel0?.textContent).toContain("збірник карт");
+    expect(panel0?.querySelector(".word-title")?.textContent).toContain("а́тлас");
     expect(panel0?.textContent).not.toContain("сатин");
 
     const panel1 = doc.querySelector("#heteronym-panel-1");
-    expect(panel1?.textContent).toContain("сатин");
+    expect(panel1?.querySelector(".word-title")?.textContent).toContain("атла́с");
     expect(panel1?.textContent).not.toContain("географічний атлас");
+    const synonyms = (panel: Element | null) => Array.from(
+      panel!.querySelectorAll(".atlas-section .chip-row .chip"), (chip) => chip.textContent,
+    );
+    expect(synonyms(panel0)).toEqual(source === "СУМ-20" ? ["збірник карт", "географічний атлас"] : []);
+    expect(synonyms(panel1)).toEqual(source === "СУМ-20" ? ["шовк", "сатин"] : []);
+    expect(doc.body.textContent).not.toContain("СУМ-11");
   });
 
   test("standard entry without heteronyms does not render switcher nav", () => {

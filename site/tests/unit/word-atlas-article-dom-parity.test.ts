@@ -5,10 +5,8 @@
  * from main pre-port) vs React WordAtlasArticle SSR for every fixture entry type.
  */
 import Database from "better-sqlite3";
-import {
-  buildWordAtlasArticleView,
-  hasSovietColonizationContextContent,
-} from "@site/src/lib/lexicon/word-atlas-article-model";
+import { CURATED_HETERONYMS } from "@site/src/lib/lexicon/curated-heteronyms";
+import { buildWordAtlasArticleView } from "@site/src/lib/lexicon/word-atlas-article-model";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { beforeAll, describe, expect, test } from "vitest";
@@ -143,7 +141,14 @@ describe("WordAtlasArticle normalized DOM parity (PR3)", () => {
 });
 
 describe("Soviet colonization context DOM (#8327 F2)", () => {
-  test("note-only context renders the box without an empty definition paragraph", () => {
+  test("browser fallback ships no legacy Soviet context under a curated headword", () => {
+    const unsafe = Object.entries(CURATED_HETERONYMS).filter(([, variants]) =>
+      /(?:СУМ|SUM)[-_‐‑‒–— ]?11|sum\.in\.ua|slovnyk\.me\/dict\/sum\/|soviet_colonization_context/iu.test(JSON.stringify(variants)),
+    );
+    expect(unsafe.map(([slug]) => slug)).toEqual([]);
+  });
+
+  test("note-only context cannot introduce a meaning section or a citation", () => {
     const props = articleProps({
       lemma: "fixture",
       url_slug: "fixture-soviet-note-only",
@@ -163,11 +168,12 @@ describe("Soviet colonization context DOM (#8327 F2)", () => {
     });
     const model = buildWordAtlasArticleView(props.record, "test", "test");
     const doc = new DOMParser().parseFromString(renderWordAtlasArticle(props), "text/html");
-    expect(hasSovietColonizationContextContent(props.record.entry.soviet_colonization_context)).toBe(true);
+    expect(model.entry.soviet_colonization_context).toBeUndefined();
     expect(model.renderable.meaning).toBe(false);
-    expect(model.renderable.meaningSection).toBe(true);
-    expect(doc.querySelector(".soviet-colonization-box")?.textContent).toContain("SYNTHETIC_HISTORICAL_NOTE_ONLY");
-    expect(doc.querySelector(".soviet-colonization-box .def-text")).toBeNull();
+    expect(model.renderable.meaningSection).toBe(false);
+    expect(doc.querySelector(".soviet-colonization-box")).toBeNull();
+    expect(doc.body.textContent).not.toContain("СУМ-11");
+    expect(doc.body.textContent).not.toContain("SYNTHETIC_HISTORICAL_NOTE_ONLY");
   });
 });
 

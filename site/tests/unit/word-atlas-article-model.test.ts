@@ -14,7 +14,6 @@ import {
   buildFutureTenseNumbers,
   buildWordAtlasArticleView,
   classifyRenderedArticleTier,
-  hasSovietColonizationContextContent,
   formatConditionalForm,
   formatKhayImperative,
   formatPos,
@@ -1539,7 +1538,7 @@ describe("verb future, conditional, хай, impersonal, and aspect columns (#760
       expect(isModernDefinitionCard({ id: "grinchenko-1", source: "Грінченко (1907)", definitions: ["давнє значення"] })).toBe(false);
     });
 
-    test("renders Значення section and soviet-colonization-box for historical-only entries", () => {
+    test("withholds the historical-only entry from the page and its view data", () => {
       const historicalOnlyProps = articleProps({
         lemma: "ланець-історичне",
         url_slug: "ланець-історичне",
@@ -1560,12 +1559,10 @@ describe("verb future, conditional, хай, impersonal, and aspect columns (#760
       });
 
       const html = renderWordAtlasArticle(historicalOnlyProps);
-      expect(html).toContain("Значення");
-      expect(html).toContain("soviet-colonization-box");
-      expect(html).toContain("Радянський окупаційний контекст");
-      expect(html).toContain("СУМ-11 (1970–1980)");
-      expect(html).toContain("ЛАНЕ́ЦЬ, нця́, ч., заст. Ланцюг.");
-      expect(html).toContain("Зафіксовано в радянський окупаційний період");
+      expect(html).not.toContain("soviet-colonization-box");
+      expect(html).not.toContain("СУМ-11");
+      expect(JSON.stringify(buildWordAtlasArticleView(historicalOnlyProps.record, "test", "test")))
+        .not.toContain("ЛАНЕ́ЦЬ, нця́, ч., заст. Ланцюг.");
     });
 
     test("routes raw SUM-11 definition cards to soviet_colonization_context and preserves modern meaning", () => {
@@ -1587,7 +1584,9 @@ describe("verb future, conditional, хай, impersonal, and aspect columns (#760
             {
               id: "sum11-flagged-1",
               source: "СУМ-11 (1970–1980)",
-              definitions: ["Радянська стаття з ленінським контекстом"],
+              definitions: ["Neutral sentence. SYNTHETIC excerpt: ленінський контекст."],
+              excerpt: "SYNTHETIC excerpt: ленінський контекст.",
+              distortion_note: "SYNTHETIC explanation of the ideological substitution.",
               sovietization_risk: 2,
               sovietization_keywords: ["ленін"],
             },
@@ -1604,8 +1603,10 @@ describe("verb future, conditional, хай, impersonal, and aspect columns (#760
       expect(html).not.toContain("перевірено: чисто");
       // Routed into historical context box
       expect(html).toContain("soviet-colonization-box");
-      expect(html).toContain("Радянський окупаційний контекст");
-      expect(html).toContain("Радянська стаття з ленінським контекстом");
+      expect(html).toContain("Як радянський словник викривив значення слова");
+      expect(html).toContain("SYNTHETIC excerpt: ленінський контекст.");
+      expect(html).not.toContain("Neutral sentence.");
+      expect(html.indexOf("Сучасне наукове значення терміна.")).toBeLessThan(html.indexOf("soviet-colonization-box"));
     });
 
     test("renders Tsarist Russian imperial oppression note for Grinchenko cards", () => {
@@ -1695,11 +1696,11 @@ describe("verb future, conditional, хай, impersonal, and aspect columns (#760
       });
 
       const view = buildWordAtlasArticleView(props.record, "test", "test");
-      expect(view.entry.soviet_colonization_context).toBeNull();
+      expect(view.entry.soviet_colonization_context).toBeUndefined();
 
       const html = renderWordAtlasArticle(props);
       expect(html).not.toContain("soviet-colonization-box");
-      expect(html).not.toContain("Радянський окупаційний контекст");
+      expect(html).not.toContain("СУМ-11");
       expect(html).not.toContain("Стаття з іншого омографа");
       expect(html).toContain("Ланцюг.");
     });
@@ -2453,8 +2454,6 @@ describe("usage-label scope on entry pages (#9603)", () => {
 
 
 describe("thin rendered-state presentation (#8327)", () => {
-  const HISTORICAL_NOTE_FALLBACK =
-    "Подано для історичного аналізу радянського мовного втручання та ідеологічного зміщення.";
   const emptyEntry = {
     lemma: "entry", url_slug: "entry", gloss: null, entry_type: "lemma",
     pos: null, ipa: null, primary_source: "test", course_usage: [],
@@ -2564,144 +2563,54 @@ describe("thin rendered-state presentation (#8327)", () => {
     expect(doc.querySelector(".def-text")?.textContent).toBe("Available gloss");
   });
 
+  const contrast = {
+    source: "СУМ-11", red_flag: true, sovietization_risk: 0,
+    definition: "SYNTHETIC evidence", excerpt: "SYNTHETIC evidence", distortion_note: "SYNTHETIC explanation.",
+  };
+  const modernMeaning = { source: "ВТС", definitions: ["SYNTHETIC modern meaning"] };
+
   test.each([
-    { soviet_colonization_context: { source: 'СУМ-11', definition: 'Historical context', sovietization_risk: 1, keywords: [] } },
-    { enrichment: { definition_cards: [{ id: 'sum11', source: 'СУМ-11', definitions: ['Historical context'] }] } },
-  ])("historical context stays visible without satisfying modern meaning readiness: %j", (historical) => {
-    const { model, doc } = view(historical);
-    expect(model.renderable.meaningSection).toBe(true);
+    { label: "missing marker", context: { ...contrast, red_flag: false }, meaning: modernMeaning },
+    { label: "note without wording", context: { ...contrast, excerpt: "  " }, meaning: modernMeaning },
+    { label: "wording without explanation", context: { ...contrast, distortion_note: "" }, meaning: modernMeaning },
+    { label: "missing modern definition", context: contrast, meaning: { ...modernMeaning, definitions: ["  "] } },
+    { label: "unqualified source", context: contrast, meaning: { ...modernMeaning, source: "Вікісловник" } },
+    { label: "mixed Soviet citation", context: contrast, meaning: { ...modernMeaning, source: "ВТС / СУМ-11" } },
+  ])("ineligible context contributes no wording or citation when $label", ({ context, meaning }) => {
+    const { model, doc } = view({ soviet_colonization_context: context, enrichment: { meaning } });
+    expect(model.entry.soviet_colonization_context).toBeUndefined();
+    expect(doc.querySelector(".soviet-colonization-box")).toBeNull();
+    expect(doc.body.textContent).not.toContain("СУМ-11");
+    expect(JSON.stringify(model)).not.toContain("SYNTHETIC evidence");
+  });
+
+  test("historical wording alone cannot open the meaning section or establish readiness", () => {
+    const { model, doc } = view({ soviet_colonization_context: contrast });
+    expect(model.renderable.meaningSection).toBe(false);
     expect(model.renderable.meaning).toBe(false);
     expect(model.renderedTier).toEqual({ tier: 'bare', richBuckets: 0 });
     expect(model.articleOverview.find((card) => card.id === 'meaning')?.ready).toBe(false);
     expect(model.sourceWaitingLayers.map((card) => card.id)).toContain('meaning');
-    expect(doc.querySelector('.soviet-colonization-box')?.textContent).toContain('Historical context');
+    expect(doc.querySelector('.soviet-colonization-box')).toBeNull();
     expect(doc.querySelector('.atlas-source-waiting [data-i18n="atlas.layer.meaning"] [data-loc=en]')?.textContent).toBe('Meaning');
     expect(doc.querySelectorAll('.atlas-overview-card.ready')).toHaveLength(0);
   });
 
-  test("modern meaning alongside historical context satisfies only the modern readiness gate", () => {
-    const { model, doc } = view({ gloss: 'Available gloss',
-      soviet_colonization_context: { source: 'СУМ-11', definition: 'Historical context', sovietization_risk: 1, keywords: [] },
+  test("shows the recorded excerpt and note below the qualified modern meaning", () => {
+    const { model, doc } = view({
+      soviet_colonization_context: { ...contrast, definition: "Excluded text. SYNTHETIC evidence" },
+      enrichment: {
+        meaning: modernMeaning,
+        definition_cards: [{ id: "other", source: "Вікісловник", definitions: ["Other meaning"] }],
+      },
     });
-    expect(model.renderable.meaningSection).toBe(true);
-    expect(model.articleOverview.find((card) => card.id === 'meaning')?.ready).toBe(true);
-    expect(model.sourceWaitingLayers.map((card) => card.id)).not.toContain('meaning');
-    expect(doc.querySelector('.soviet-colonization-box')?.textContent).toContain('Historical context');
-    expect(doc.querySelector('.def-card.sum20 .def-text')?.textContent).toBe('Available gloss');
-  });
-
-  test.each([
-    {
-      label: "historical note only",
-      context: { source: "СУМ-11", definition: "", sovietization_risk: 0, keywords: [], historical_note: "Зафіксовано для історичного аналізу." },
-      expectInBox: "Зафіксовано для історичного аналізу.",
-    },
-    {
-      label: "keywords only",
-      context: { source: "СУМ-11", definition: "   ", sovietization_risk: 0, keywords: ["ідеологія"] },
-      expectInBox: "Маркери: ідеологія",
-    },
-    {
-      label: "positive risk only",
-      context: { source: "СУМ-11", definition: "", sovietization_risk: 2, keywords: [] },
-      expectInBox: HISTORICAL_NOTE_FALLBACK,
-    },
-  ])("blank-definition Soviet context stays visible when still informative: $label", ({ context, expectInBox }) => {
-    const { model, doc } = view({ soviet_colonization_context: context });
-    expect(hasSovietColonizationContextContent(context)).toBe(true);
-    expect(model.renderable.meaningSection).toBe(true);
-    expect(model.renderable.meaning).toBe(false);
-    expect(model.articleOverview.find((card) => card.id === "meaning")?.ready).toBe(false);
+    expect(model.articleOverview.find((card) => card.id === "meaning")?.ready).toBe(true);
+    expect(model.sourceWaitingLayers.map((card) => card.id)).not.toContain("meaning");
     const box = doc.querySelector(".soviet-colonization-box");
-    expect(box?.querySelector(".src-pill")?.textContent).toBe("Радянський окупаційний контекст");
-    expect(box?.textContent).toContain(expectInBox);
-    expect(box?.querySelector(".def-text p")).toBeNull();
-    expect(doc.querySelector(".atlas-section h2")?.textContent).toBe("Значення");
-  });
-
-  test.each([
-    { label: "missing note", note: undefined },
-    { label: "null note", note: null },
-    { label: "empty note", note: "" },
-    { label: "whitespace-only note", note: " \t\n" },
-  ])("blank historical note falls back to the default sentence, not an empty note: $label", ({ note }) => {
-    const context = {
-      source: "СУМ-11",
-      definition: "SYNTHETIC historical definition",
-      sovietization_risk: 1,
-      keywords: [],
-      historical_note: note as string | undefined,
-    };
-    const { doc } = view({ soviet_colonization_context: context });
-    const box = doc.querySelector(".soviet-colonization-box");
-    expect(box).not.toBeNull();
-    expect(box?.querySelector(".def-text p")?.textContent).toBe("SYNTHETIC historical definition");
-    expect(box?.querySelector(".def-flag-inline")?.textContent).toBe(HISTORICAL_NOTE_FALLBACK);
-  });
-
-  test("meaningful historical note text renders unchanged beside its markers", () => {
-    const { doc } = view({
-      soviet_colonization_context: {
-        source: "СУМ-11",
-        definition: "",
-        sovietization_risk: 0,
-        keywords: ["ідеологія"],
-        historical_note: "SYNTHETIC meaningful historical note.",
-      },
-    });
-    expect(doc.querySelector(".soviet-colonization-box .def-flag-inline")?.textContent)
-      .toBe("SYNTHETIC meaningful historical note. (Маркери: ідеологія)");
-    expect(doc.querySelector(".soviet-colonization-box .def-text p")).toBeNull();
-  });
-
-  test.each([
-    { label: "whitespace-only keywords", keywords: [" ", "", "\t"], marker: null },
-    { label: "mixed meaningful keywords", keywords: [" ", "ідеологія", ""], marker: " (Маркери: ідеологія)" },
-  ])("blank keyword entries never create a blank marker label: $label", ({ keywords, marker }) => {
-    const { doc } = view({
-      soviet_colonization_context: {
-        source: "СУМ-11",
-        definition: "SYNTHETIC historical definition",
-        sovietization_risk: 0,
-        keywords,
-      },
-    });
-    const inline = doc.querySelector(".soviet-colonization-box .def-flag-inline");
-    const markers = doc.querySelector(".soviet-colonization-box .soviet-keywords");
-    expect(inline?.firstChild?.textContent).toBe(HISTORICAL_NOTE_FALLBACK);
-    if (marker === null) {
-      expect(markers).toBeNull();
-    } else {
-      expect(markers?.textContent).toBe(marker);
-    }
-  });
-
-  test.each([
-    null,
-    { source: "СУМ-11", definition: "", sovietization_risk: 0, keywords: [] },
-    { source: "СУМ-11", definition: " \t\n", sovietization_risk: 0, keywords: [" ", ""] },
-  ])("empty Soviet context does not open meaning section or colonization box: %j", (context) => {
-    const { model, doc } = view(
-      context === null ? { soviet_colonization_context: null } : { soviet_colonization_context: context },
-    );
-    expect(hasSovietColonizationContextContent(context)).toBe(false);
-    expect(model.renderable.meaningSection).toBe(false);
-    expect(model.renderable.meaning).toBe(false);
-    expect(doc.querySelector(".soviet-colonization-box")).toBeNull();
-    expect(Array.from(doc.querySelectorAll(".atlas-section h2")).some((h) => h.textContent === "Значення")).toBe(false);
-  });
-
-  test("nonblank historical definition still renders the definition paragraph", () => {
-    const { doc } = view({
-      soviet_colonization_context: {
-        source: "СУМ-11",
-        definition: "ЛАНЕ́ЦЬ, нця́, ч., заст. Ланцюг.",
-        sovietization_risk: 1,
-        keywords: [],
-      },
-    });
-    expect(doc.querySelector(".soviet-colonization-box .def-text p")?.textContent)
-      .toBe("ЛАНЕ́ЦЬ, нця́, ч., заст. Ланцюг.");
+    expect(box?.previousElementSibling?.querySelector(".def-text")?.textContent).toBe("SYNTHETIC modern meaning");
+    expect(box?.querySelector("blockquote p")?.textContent).toBe("SYNTHETIC evidence");
+    expect(box?.querySelector(".def-flag-inline")?.textContent).toBe("SYNTHETIC explanation.");
+    expect(JSON.stringify(model)).not.toContain("Excluded text.");
   });
 
   test.each([
