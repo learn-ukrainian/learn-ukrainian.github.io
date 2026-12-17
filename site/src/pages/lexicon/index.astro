@@ -4,6 +4,7 @@
  */
 import CourseLayout from "../../layouts/CourseLayout.astro";
 import AtlasRuntimeStatus from "../../lexicon/AtlasRuntimeStatus.astro";
+import AtlasLandingSearch from "../../lexicon/AtlasLandingSearch.astro";
 import browseMeta from "../../data/lexicon-browse-meta.json";
 import { UKRAINIAN_ALPHABET } from "../../lib/lexicon/levels";
 
@@ -44,6 +45,7 @@ const alphabetWithEntries = UKRAINIAN_ALPHABET.filter(
         <span data-loc="en">Browse course words with sources, morphology, and where they appear in modules.</span>
         <span data-loc="uk">Переглядайте курсові слова з джерелами, морфологією та місцями появи в модулях.</span>
       </p>
+      <AtlasLandingSearch />
       <p class="lexicon-atlas-size lu-i18n-block" data-testid="atlas-dictionary-size">
         <span data-loc="en">{atlasWordsEn}</span>
         <span data-loc="uk">{atlasWordsUk}</span>

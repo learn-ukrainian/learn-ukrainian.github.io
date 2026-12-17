@@ -1,3 +1,4 @@
+import { isValidAtlasSlug } from "./atlas-data-source.ts";
 import { normalizeAtlasText } from "./normalize.ts";
 
 export interface SearchRow {
@@ -251,4 +252,51 @@ export function highlight(text: string, q: string): string {
   const match = source.slice(index, index + needle.length);
   const after = source.slice(index + needle.length);
   return `${escapeHtml(before)}<mark>${escapeHtml(match)}</mark>${escapeHtml(after)}`;
+}
+
+// A missing fourth field means the display headword is already the canonical slug.
+export type LandingEntry = [lemma: string, romanization: string, gloss: string | null, slug?: string];
+
+export function isLandingSlug(slug: string): boolean {
+  return isValidAtlasSlug(slug) && slug !== "." && slug !== ".." && slug !== "browse";
+}
+
+function landingKey(value: string): string {
+  return normalize(value).replace(/[’ʼ]/gu, "'");
+}
+
+/** Normalize the selected population once, outside the per-keystroke scan. */
+export function prepareLandingSearch(data: unknown) {
+  if (!Array.isArray(data) || !data.length) throw new Error("Missing Atlas search data");
+  const entries = data.map((item) => {
+    if (!Array.isArray(item) || (item.length !== 3 && item.length !== 4)) {
+      throw new Error("Invalid Atlas search tuple");
+    }
+    const [l, r, g, s = l] = item;
+    if (typeof l !== "string" || !l.trim() || typeof r !== "string" || !r.trim() ||
+        (g !== null && typeof g !== "string") || typeof s !== "string" || !isLandingSlug(s)) {
+      throw new Error("Invalid Atlas search fields");
+    }
+    const row: SearchRow = { l, r, g, s };
+    return { row, lemma: landingKey(l), romanized: landingKey(r), gloss: landingKey(g ?? "") };
+  });
+
+  return (query: string): SearchRow[] => {
+    const key = landingKey(query);
+    if (!key) return [];
+    const latin = LATIN_RE.test(key);
+    const matches = [];
+    for (const entry of entries) {
+      const { lemma, romanized, gloss } = entry;
+      // Exact glosses must survive the result limit even for common substrings.
+      const tier = lemma === key || (latin && romanized === key) ? 0
+        : latin && gloss === key ? 1
+        : lemma.startsWith(key) || (latin && romanized.startsWith(key)) ? 2
+        : lemma.includes(key) || (latin && romanized.includes(key)) ? 3
+        : latin && gloss.includes(key) ? 4 : null;
+      if (tier !== null) matches.push({ tier, entry });
+    }
+    return matches.sort((a, b) => a.tier - b.tier || a.entry.lemma.length - b.entry.lemma.length)
+      .slice(0, 12).map(({ entry }) => entry.row);
+  };
 }
