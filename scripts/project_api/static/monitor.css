@@ -21,9 +21,12 @@
 
 :root[data-theme="light"] { color-scheme: light; }
 
+#theme-toggle { flex: 0 0 auto; }
+
 .theme-options {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  white-space: nowrap;
   padding: 2px;
   border: 1px solid var(--border);
   border-radius: 20px;
@@ -40,6 +43,7 @@
   font-size: 12px;
   min-height: 28px;
   padding: 2px 9px;
+  white-space: nowrap;
 }
 
 .theme-options button:hover { text-decoration: underline; }
@@ -149,7 +153,7 @@ a { color: var(--accent); }
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin: -10px 24px 18px;
+  margin: 12px 24px 12px;
   font-size: 12px;
 }
 

@@ -169,6 +169,7 @@ vm.runInNewContext({json.dumps(nav_js)}, ctx);
 vm.runInNewContext({json.dumps(script)}, ctx);
 ctx.renderTreemap([
   {{ id: 'a1', name: 'A1 - Beginner', pct_complete: 90, module_count: 80, published_mdx: 55 }},
+  {{ id: 'a1-v1', name: 'A1-V1 - a1-v1', pct_complete: 100, module_count: 64, published_mdx: 64 }},
   {{ id: 'istorio', name: 'ISTORIO - History Track', pct_complete: 40, module_count: 20, published_mdx: 5 }},
 ]);
 const out = {{
@@ -181,7 +182,7 @@ console.log(JSON.stringify(out));
 """
         proc = subprocess.run(["node", "-e", harness], capture_output=True, text=True, check=True, timeout=15)
         out = json.loads(proc.stdout)
-        assert "Beginner" in out["html"] and "Historiography" in out["html"]
+        assert "Beginner" in out["html"] and "Beginner (first edition)" in out["html"] and "Historiography" in out["html"]
         assert out["warming"] == "Warming · Updated at an unknown time · age unknown"
         assert out["stale"] == "Stale · Updated 2026-12-17 00:30 UTC · 8 min old"
         assert out["fresh"] == "Updated 2026-12-17 00:30 UTC · 4 min old"
