@@ -4906,8 +4906,8 @@ units:
   role: item_prompt
   step: s1
   tab: urok
-  text: Compare John's two Ukrainian questions in the dialogue (lines 3 and 7) and replay both recordings. What is true of
-    their Ukrainian wording?
+  text: Compare John's “How are you?” and “What is your name? (formal)” in the dialogue and replay both recordings. What is
+    true of their Ukrainian wording?
 - activity: a1
   block: opt_0
   item: 0
@@ -4965,8 +4965,8 @@ units:
   role: item_prompt
   step: s1
   tab: urok
-  text: Compare the Ukrainian lines for 'Very good.' and 'Nice to meet you.' in the dialogue (lines 6 and 11). What do the
-    two Ukrainian phrases share that the English translations do not?
+  text: Compare John's “Very good.” and Olena's “Nice to meet you.” in the dialogue. What do the two Ukrainian phrases share
+    that the English translations do not?
 - activity: a1
   block: opt_0
   item: 1
@@ -5026,8 +5026,8 @@ units:
   role: item_prompt
   step: s1
   tab: urok
-  text: Find Olena's Ukrainian reply for 'Not bad.' (line 4) and replay her recording. Which statement matches the Ukrainian
-    word and stress mark?
+  text: Find Olena's “Not bad.” in the dialogue and replay her recording. Which statement matches the Ukrainian word and stress
+    mark?
 - activity: a1
   block: opt_0
   item: 2
@@ -8664,7 +8664,91 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: 'Read the first syllable and then the cluster to read '
+  text: 'Read '
+- activity: a7
+  block: explanation
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: м
+- activity: a7
+  block: explanation
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: е
+- activity: a7
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' first, then blend the two consonants '
+- activity: a7
+  block: explanation
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: т
+- activity: a7
+  block: explanation
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: р
+- activity: a7
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' together and add the vowel '
+- activity: a7
+  block: explanation
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: о
+- activity: a7
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' to form '
+- activity: a7
+  block: explanation
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: т
+- activity: a7
+  block: explanation
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: р
+- activity: a7
+  block: explanation
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: о
+- activity: a7
+  block: explanation
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' in '
 - activity: a7
   block: explanation
   item: 2
@@ -8706,7 +8790,42 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ' and the cluster '
+  text: ', then blend the two consonants '
+- activity: a7
+  block: option_why_0
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: т
+- activity: a7
+  block: option_why_0
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: р
+- activity: a7
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' together and add the vowel '
+- activity: a7
+  block: option_why_0
+  item: 2
+  role: phonetics
+  step: null
+  tab: vpravy
+  text: о
+- activity: a7
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: null
+  tab: vpravy
+  text: ' to form '
 - activity: a7
   block: option_why_0
   item: 2
@@ -8734,7 +8853,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: ' to get '
+  text: ' in '
 - activity: a7
   block: option_why_0
   item: 2

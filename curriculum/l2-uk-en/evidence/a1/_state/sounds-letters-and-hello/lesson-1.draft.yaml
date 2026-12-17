@@ -17,8 +17,8 @@ activities:
     - Both start with the same Ukrainian question word, and only the name question includes the polite word for you.
     - They start with two different Ukrainian question words, matching How and What in English.
     - Both include the polite Ukrainian word for you right after the first word.
-    question: Compare John's two Ukrainian questions in the dialogue (lines 3 and 7) and replay both recordings. What is true
-      of their Ukrainian wording?
+    question: Compare John's “How are you?” and “What is your name? (formal)” in the dialogue and replay both recordings. What
+      is true of their Ukrainian wording?
   - correct: 0
     explanation: In the Ukrainian dialogue, both phrases begin with the same two-syllable opening word meaning very (stressed
       on its first syllable), even though the English translations look unrelated.
@@ -36,8 +36,8 @@ activities:
     - Both start with the same two-syllable Ukrainian word stressed on its first syllable.
     - Both end with the same Ukrainian word, while their opening words are different.
     - Both start with the same Ukrainian word, stressed on its final syllable.
-    question: Compare the Ukrainian lines for 'Very good.' and 'Nice to meet you.' in the dialogue (lines 6 and 11). What
-      do the two Ukrainian phrases share that the English translations do not?
+    question: Compare John's “Very good.” and Olena's “Nice to meet you.” in the dialogue. What do the two Ukrainian phrases
+      share that the English translations do not?
   - correct: 0
     explanation: Unlike two-word English 'Not bad.', Olena's Ukrainian reply on line 4 is a single four-syllable word with
       the accent mark on its third syllable.
@@ -55,8 +55,8 @@ activities:
     - It is one Ukrainian word with the stress mark on its third syllable.
     - It is two separate Ukrainian words, matching the two words in English.
     - It is one Ukrainian word with the stress mark on its first syllable.
-    question: Find Olena's Ukrainian reply for 'Not bad.' (line 4) and replay her recording. Which statement matches the Ukrainian
-      word and stress mark?
+    question: Find Olena's “Not bad.” in the dialogue and replay her recording. Which statement matches the Ukrainian word and
+      stress mark?
 - groups:
   - label: Casual with a friend
     phrases:
@@ -348,10 +348,12 @@ activities:
     - 'Incorrect: this word has three open syllables with {{uk:о}}, whereas the word for juice is a short one-syllable word.'
     options_from: words
     question: Which Ukrainian word means juice?
-  - explanation: Read the first syllable and then the cluster to read {{uk:метро}}.
+  - explanation: Read {{uk:м}}{{uk:е}} first, then blend the two consonants {{uk:т}}{{uk:р}} together and add the vowel {{uk:о}}
+      to form {{uk:т}}{{uk:р}}{{uk:о}} in {{uk:метро}}.
     kind: vocabulary
     option_why:
-    - 'Correct: read {{uk:м}}{{uk:е}} and the cluster {{uk:т}}{{uk:р}}{{uk:о}} to get {{uk:метро}} (metro or subway).'
+    - 'Correct: read {{uk:м}}{{uk:е}}, then blend the two consonants {{uk:т}}{{uk:р}} together and add the vowel {{uk:о}}
+      to form {{uk:т}}{{uk:р}}{{uk:о}} in {{uk:метро}} (metro or subway).'
     - 'Incorrect: this word has three open syllables with {{uk:о}} and no consonant cluster — look for the two-syllable word
       starting with {{uk:м}}{{uk:е}}.'
     - 'Incorrect: this word starts with {{uk:с}}{{uk:е}} and ends with {{uk:а}} — look for the two-syllable word starting

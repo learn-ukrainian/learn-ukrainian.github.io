@@ -11175,7 +11175,7 @@ spans:
   text: Look closely at the Ukrainian lines and replay the recordings in the opening conversation to answer each question.
 - activity: a1
   block: prompt
-  end: 139
+  end: 148
   is_key: null
   item: 0
   option_origin: null
@@ -11188,8 +11188,8 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Compare John's two Ukrainian questions in the dialogue (lines 3 and 7) and replay both recordings. What is true of
-    their Ukrainian wording?
+  text: Compare John's “How are you?” and “What is your name? (formal)” in the dialogue and replay both recordings. What is
+    true of their Ukrainian wording?
 - activity: a1
   block: opt_0
   end: 110
@@ -11306,7 +11306,7 @@ spans:
   text: 'Incorrect: line 7 includes the polite word for you, while line 3 has only two words and leaves it out.'
 - activity: a1
   block: prompt
-  end: 180
+  end: 154
   is_key: null
   item: 1
   option_origin: null
@@ -11319,8 +11319,8 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Compare the Ukrainian lines for 'Very good.' and 'Nice to meet you.' in the dialogue (lines 6 and 11). What do the
-    two Ukrainian phrases share that the English translations do not?
+  text: Compare John's “Very good.” and Olena's “Nice to meet you.” in the dialogue. What do the two Ukrainian phrases share
+    that the English translations do not?
 - activity: a1
   block: opt_0
   end: 84
@@ -11439,7 +11439,7 @@ spans:
     the final syllable.'
 - activity: a1
   block: prompt
-  end: 138
+  end: 125
   is_key: null
   item: 2
   option_origin: null
@@ -11452,8 +11452,8 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Find Olena's Ukrainian reply for 'Not bad.' (line 4) and replay her recording. Which statement matches the Ukrainian
-    word and stress mark?
+  text: Find Olena's “Not bad.” in the dialogue and replay her recording. Which statement matches the Ukrainian word and stress
+    mark?
 - activity: a1
   block: opt_0
   end: 68
@@ -19748,7 +19748,7 @@ spans:
   text: сестра́
 - activity: a7
   block: explanation
-  end: 53
+  end: 5
   is_key: null
   item: 2
   option_origin: null
@@ -19761,26 +19761,42 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'Read the first syllable and then the cluster to read '
+  text: 'Read '
 - activity: a7
   block: explanation
-  end: 59
+  end: 6
   is_key: null
   item: 2
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
+  role: phonetics
   source: writer_prose
   span: 1
-  start: 53
+  start: 5
   step: null
   tab: vpravy
-  text: метро́
+  text: м
 - activity: a7
   block: explanation
-  end: 60
+  end: 7
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 6
+  step: null
+  tab: vpravy
+  text: е
+- activity: a7
+  block: explanation
+  end: 45
   is_key: null
   item: 2
   option_origin: null
@@ -19789,8 +19805,184 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 2
-  start: 59
+  span: 3
+  start: 7
+  step: null
+  tab: vpravy
+  text: ' first, then blend the two consonants '
+- activity: a7
+  block: explanation
+  end: 46
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 4
+  start: 45
+  step: null
+  tab: vpravy
+  text: т
+- activity: a7
+  block: explanation
+  end: 47
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 46
+  step: null
+  tab: vpravy
+  text: р
+- activity: a7
+  block: explanation
+  end: 75
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 6
+  start: 47
+  step: null
+  tab: vpravy
+  text: ' together and add the vowel '
+- activity: a7
+  block: explanation
+  end: 76
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 75
+  step: null
+  tab: vpravy
+  text: о
+- activity: a7
+  block: explanation
+  end: 85
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 8
+  start: 76
+  step: null
+  tab: vpravy
+  text: ' to form '
+- activity: a7
+  block: explanation
+  end: 86
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 9
+  start: 85
+  step: null
+  tab: vpravy
+  text: т
+- activity: a7
+  block: explanation
+  end: 87
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 10
+  start: 86
+  step: null
+  tab: vpravy
+  text: р
+- activity: a7
+  block: explanation
+  end: 88
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 11
+  start: 87
+  step: null
+  tab: vpravy
+  text: о
+- activity: a7
+  block: explanation
+  end: 92
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 12
+  start: 88
+  step: null
+  tab: vpravy
+  text: ' in '
+- activity: a7
+  block: explanation
+  end: 98
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 13
+  start: 92
+  step: null
+  tab: vpravy
+  text: метро́
+- activity: a7
+  block: explanation
+  end: 99
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 14
+  start: 98
   step: null
   tab: vpravy
   text: .
@@ -19844,7 +20036,7 @@ spans:
   text: е
 - activity: a7
   block: option_why_0
-  end: 33
+  end: 48
   is_key: null
   item: 2
   option_origin: null
@@ -19857,10 +20049,10 @@ spans:
   start: 16
   step: null
   tab: vpravy
-  text: ' and the cluster '
+  text: ', then blend the two consonants '
 - activity: a7
   block: option_why_0
-  end: 34
+  end: 49
   is_key: null
   item: 2
   option_origin: null
@@ -19870,58 +20062,10 @@ spans:
   role: phonetics
   source: writer_prose
   span: 4
-  start: 33
+  start: 48
   step: null
   tab: vpravy
   text: т
-- activity: a7
-  block: option_why_0
-  end: 35
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 5
-  start: 34
-  step: null
-  tab: vpravy
-  text: р
-- activity: a7
-  block: option_why_0
-  end: 36
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 6
-  start: 35
-  step: null
-  tab: vpravy
-  text: о
-- activity: a7
-  block: option_why_0
-  end: 44
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 7
-  start: 36
-  step: null
-  tab: vpravy
-  text: ' to get '
 - activity: a7
   block: option_why_0
   end: 50
@@ -19931,16 +20075,16 @@ spans:
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
+  role: phonetics
   source: writer_prose
-  span: 8
-  start: 44
+  span: 5
+  start: 49
   step: null
   tab: vpravy
-  text: метро́
+  text: р
 - activity: a7
   block: option_why_0
-  end: 69
+  end: 78
   is_key: null
   item: 2
   option_origin: null
@@ -19949,8 +20093,136 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 9
+  span: 6
   start: 50
+  step: null
+  tab: vpravy
+  text: ' together and add the vowel '
+- activity: a7
+  block: option_why_0
+  end: 79
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 7
+  start: 78
+  step: null
+  tab: vpravy
+  text: о
+- activity: a7
+  block: option_why_0
+  end: 88
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 8
+  start: 79
+  step: null
+  tab: vpravy
+  text: ' to form '
+- activity: a7
+  block: option_why_0
+  end: 89
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 9
+  start: 88
+  step: null
+  tab: vpravy
+  text: т
+- activity: a7
+  block: option_why_0
+  end: 90
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 10
+  start: 89
+  step: null
+  tab: vpravy
+  text: р
+- activity: a7
+  block: option_why_0
+  end: 91
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 11
+  start: 90
+  step: null
+  tab: vpravy
+  text: о
+- activity: a7
+  block: option_why_0
+  end: 95
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 12
+  start: 91
+  step: null
+  tab: vpravy
+  text: ' in '
+- activity: a7
+  block: option_why_0
+  end: 101
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 13
+  start: 95
+  step: null
+  tab: vpravy
+  text: метро́
+- activity: a7
+  block: option_why_0
+  end: 120
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 14
+  start: 101
   step: null
   tab: vpravy
   text: ' (metro or subway).'
