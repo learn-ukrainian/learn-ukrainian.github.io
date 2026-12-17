@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import sqlite3
 from pathlib import Path
@@ -400,24 +399,12 @@ def test_build_heteronyms_for_lemma_preserves_all_homonyms_when_stresses_differ(
     assert json.loads(capsys.readouterr().out)["reason"] == "sum20_articles_read_unavailable"
 
 
-ULIF_SOURCE = source_heteronyms.ULIF_LABEL
-
-
-def _ulif(*heads: str, status: str = "ok") -> str:
-    """A ``query_ulif_records`` reply with one entry per stressed headword; without any, an answered miss or an outage."""
-    entries = [{"canonical_headword": head, "grammatical_label": "іменник чоловічого роду", "status": status,
-                "verified": status == "ok", "sections": {}} for head in heads]
+def _ulif(*records: tuple[str, str], status: str = "ok", complete: bool = True) -> str:
+    """A ``query_ulif_records`` reply; without records, an answered miss or an outage."""
+    entries = [{"canonical_headword": head, "grammatical_label": "іменник чоловічого роду", "sense_gloss": meaning,
+                "status": status, "verified": status == "ok", "sections": {}} for head, meaning in records]
     return json.dumps({"records": [{"word": "fixture", "status": status, "entries": entries,
-                                    "authoritative": status == "not_found"}], "local_copy": {"complete": True}})
-
-
-def _in_vesum(definition: str) -> list[str]:
-    return []
-
-
-def _vts(text: str) -> dict[str, str]:
-    return {"word": "fixture", "source_url": "https://slovnyk.me/dict/vts/fixture", "text": text,
-            "content_sha256": hashlib.sha256(text.encode()).hexdigest()}
+                                    "authoritative": status == "not_found"}], "local_copy": {"complete": complete}})
 
 
 SUM20_REPLY = """**Official СУМ-20 entries for 'атлас'**
@@ -441,188 +428,88 @@ SUM20_REPLY = """**Official СУМ-20 entries for 'атлас'**
 """
 
 
-def test_no_group_or_variant_is_lost_between_the_shown_and_held_files() -> None:
-    """Defect: a run or a hand edit drops a checked pair without a recorded reason (#8964)."""
-    groups = source_heteronyms.read_groups()
-    assert (len(groups), sum(map(len, groups.values()))) == (420, 841)
-    held = json.loads(source_heteronyms.HELD_PATH.read_text(encoding="utf-8"))["groups"]
-    assert all(group["reason"] and all(variant["reason"] for variant in group["variants"]) for group in held.values())
+def _check(*records: tuple[str, str], word: str = "атлас", sum20: str = "No official СУМ-20 entries"):
+    """Shown meanings per stressed headword, and the reason when the group is held."""
+    sides, reason = source_heteronyms.check_group(word, source_heteronyms.parse_ulif(_ulif(*records)),
+                                                  source_heteronyms.parse_sum20(sum20))
+    return {side["headword"]: [(card["source"], card["definitions"]) for card in side["definition_cards"]]
+            for side in sides}, reason
 
 
-def test_every_shown_heteronym_has_a_modern_source() -> None:
-    """Defect: a shown meaning, example or stress rests on a Soviet or unnamed source (#8964)."""
-    hosts = {"СУМ-20": "https://sum20ua.com/", "ВТС": "https://slovnyk.me/dict/vts/"}
-    for lemma, entries in enrich_heteronyms.CURATED_HETERONYMS.items():
-        heads = [entry["headword"] for entry in entries]
-        assert len(set(heads)) == len(heads) >= 2, lemma
-        for entry in entries:
-            assert entry["headword"].replace("\u0301", "") == lemma
-            assert entry["stress"]["form"] == entry["headword"]
-            assert entry["stress"]["source"] in {ULIF_SOURCE, "СУМ-20"}
-            assert entry["definition_cards"] and entry["examples"] == []
-            for card in entry["definition_cards"]:
-                assert card["source_url"].startswith(hosts[card["source"]]), entry["headword"]
+ULIF = "«Словники України»"
+
+
+def test_every_group_is_either_shown_from_a_named_source_or_held_with_a_reason() -> None:
+    """Defect: a hand edit adds a pair without a source, with one stress twice, or both shows and holds it (#8964)."""
+    hosts = {"СУМ-20": "https://sum20ua.com/", ULIF: "https://lcorp.ulif.org.ua/"}
+    held = json.loads(source_heteronyms.HELD_PATH.read_text(encoding="utf-8"))
+    assert all(group["reason"] for group in held.values())
+    assert not set(held) & set(enrich_heteronyms.CURATED_HETERONYMS)
+    for word, sides in enrich_heteronyms.CURATED_HETERONYMS.items():
+        heads = [side["headword"] for side in sides]
+        assert len(set(heads)) == len(heads) >= 2, word
+        for side in sides:
+            assert source_heteronyms.plain(side["headword"]) == word
+            assert side["headword"].count("\u0301") == 1
+            assert side["definition_cards"] and side["examples"] == []
+            for card in side["definition_cards"]:
+                assert card["source_url"].startswith(hosts[card["source"]]), side["headword"]
                 assert card["definitions"] and all(card["definitions"])
-            assert not {"soviet_colonization_context", "distinction_note", "meaning"} & set(entry), lemma
             # Base synonyms belong to only one of the stresses, so neither may borrow them.
-            assert entry["sections"] == {"synonyms": None, "antonyms": None}
+            assert side["sections"] == {"synonyms": None, "antonyms": None}
 
 
-def test_vts_homonyms_keep_their_own_stress_and_meaning() -> None:
-    """Defect: the meaning or usage label of one stress is shown under the other."""
-    article = _vts(
-        "fixture I з`амок-мка, ч. 1》 Укріплене житло феодала. || Великий будинок; палац. "
-        "2》 заст., рідко. Тюремна будівля; тюрма. II зам`ок-мка, ч., зах. 1》 у сполуч. На замок: Фраза. "
-        "2》 Пристрій для замикання (див. двері) і т. ін. Під замком. Джерело: ВТС на Slovnyk.me"
-    )
-    parsed = source_heteronyms.parse_vts(article, "замок")
-    assert [(part["head"], part["definitions"]) for part in parsed] == [
-        ("за́мок", ["Укріплене житло феодала.", "заст., рідко. Тюремна будівля; тюрма."]),
-        ("замо́к", ["зах. Пристрій для замикання (див. двері) і т. ін."]),
-    ]
+def test_meaning_is_the_ulif_text_word_for_word_before_sum20() -> None:
+    """Defect: СУМ-20 replaces a meaning that ULIF has, or the ULIF text is changed (decision 1)."""
+    shown, _ = _check(("а́тлас", "(альбом (карт); книга - розм.)"), ("атла́с", "(тканина)"), sum20=SUM20_REPLY)
+    assert shown == {"а́тлас": [(ULIF, ["альбом (карт); книга - розм."])], "атла́с": [(ULIF, ["тканина"])]}
 
 
-def test_vts_noun_sense_keeps_its_grammar_label_and_adverb_form_is_left_out() -> None:
-    """Defect: the main noun sense of an adjective disappears, or an inflected form's sense is given to the headword."""
-    article = _vts("наречений I нареч`ений-а, -е. 1》 Те саме, що названий. 2》 у знач. ім. наречений, -ного, ч. Чоловік. "
-                   "3》 у знач. присл. нареченим. По дорозі.")
-    assert source_heteronyms.parse_vts(article, "наречений")[0]["definitions"] == [
-        "Те саме, що названий.", "у знач. ім. Чоловік."]
+def test_sum20_fills_only_a_missing_ulif_meaning() -> None:
+    """Defect: a mirror, a merged label or the article of the other stress fills a gap, or a side stays empty (decision 2)."""
+    shown, _ = _check(("а́тлас", ""), ("атла́с", ""), sum20=SUM20_REPLY)
+    assert shown == {"а́тлас": [("СУМ-20", ["іст. Збірник карт", "іст. Збірник таблиць"])],
+                     "атла́с": [("СУМ-20", ["Тканина"])]}
+    shown, reason = _check(("а́тлас", "(альбом)"), ("атла́с", ""))
+    assert shown == {} and reason.startswith("ULIF prints no meaning for атла́с, and our copy")
+    shown, reason = _check(("а́тлас", "(альбом)"), ("атла́с", ""), sum20=SUM20_REPLY.replace("1. Тканина", "1. розм. Тканина"))
+    assert shown == {} and "prints a label" in reason
 
 
-def test_vts_article_with_unreadable_homonym_numbers_gives_no_meaning() -> None:
-    """Defect: numbered homonyms that cannot be told apart are attached to a guessed stress."""
-    for text in ("замок I з`амок-мка, ч. Житло. III зам`ок-мка, ч. Пристрій.",
-                 "замок I з`амок-мка, ч. Житло. II зам`ку, присл. Пристрій.",
-                 "замок з`амок I -мка, ч. Житло. II -мка, ч. Пристрій."):
-        assert [(part["head"], part["definitions"], part["unclear"])
-                for part in source_heteronyms.parse_vts(_vts(text), "замок")] == [("за́мок", [], True)]
-    assert source_heteronyms.parse_vts(None, "замок") == []
+@pytest.mark.parametrize(("records", "reason"), [
+    ([("а́тлас", "(альбом)"), ("а́тлас", "(книга)")], "one stress only"),
+    ([("а́тла́с", "(альбом)"), ("атла́с", "(тканина)")], "ULIF allows both stresses: а́тла́с"),
+    ([("А́тлас", "(річка в Україні)"), ("атла́с", "(тканина)")], "only as a name: а́тлас"),
+    ([("а́тлас", "(тканина)"), ("атла́с", "(тканина)")], "does not tell"),
+    ([("а́тлас", "(старіший; вищий)"), ("атла́с", "(вищий)")], "does not tell"),
+    ([("а́тлас", "(від: за́города)"), ("атла́с", "(від: загоро́да)")], "does not tell"),
+    ([("а́тлас", "(альбом)"), ("атла́с", "(те ж, що 'атла́с')")], "does not tell"),
+])
+def test_group_without_two_stresses_and_two_meanings_is_held(records, reason) -> None:
+    """Defect: a learner is shown a pair whose stress or meaning does not differ (decision 4)."""
+    shown, found = _check(*records)
+    assert shown == {} and reason in found
 
 
-def test_sum20_uses_official_articles_and_never_a_merged_label() -> None:
-    """Defect: a mirror copy or a merged sub-sense label is quoted as СУМ-20, or the label of the headword is lost."""
-    both = ["іст. Збірник карт", "іст. Збірник таблиць"]
-    assert source_heteronyms.parse_sum20(SUM20_REPLY) == [
-        {"head": "а́тлас", "url": "https://sum20ua.com/?wordid=1824", "aspect": set(), "partial": both, "definitions": both},
-        {"head": "атла́с", "url": "https://sum20ua.com/?wordid=1825", "aspect": set(), "partial": ["Тканина"], "definitions": []},
-    ]
+def test_group_with_two_stresses_and_two_meanings_is_shown() -> None:
+    """Defect: a name, a second meaning or a plain pointer hides a good pair (decision 4)."""
+    shown, _ = _check(("А́тлас", "(річка в Україні)"), ("а́тлас", "(альбом)"), ("а́тлас", "(книга)"), ("атла́с", "(тканина)"))
+    assert shown == {"а́тлас": [(ULIF, ["альбом", "книга"])], "атла́с": [(ULIF, ["тканина"])]}
+    for records in ([("а́тлас", "(від: во́ло)"), ("атла́с", "(від: віл)")],
+                    [("а́тлас", "(від: жир - масть у картах)"), ("атла́с", "(від: жир - речовина)")]):
+        assert len(_check(*records)[0]) == 2
+    assert list(_check(("Ма́сниця", "(свято)"), ("масни́ця", "(посудина)"), word="масниця")[0]) == ["Ма́сниця", "масни́ця"]
 
 
-def test_group_is_shown_only_with_two_confirmed_and_different_variants() -> None:
-    """Defect: a pair is shown although one stress or one meaning has no modern source."""
-    heads = ["а́тлас", "атла́с"]
-    both = _vts("атлас I `атлас-у, ч. Збірник карт. II атл`ас-у, ч. Шовкова тканина.")
-    replies = {"ulif": _ulif(*heads), "sum20": "No official СУМ-20 entries"}
-    kept, held = source_heteronyms.check_group("атлас", heads, replies, both, _in_vesum)
-    assert [entry["definition_cards"][0]["definitions"] for entry in kept] == [["Збірник карт."], ["Шовкова тканина."]]
-    assert held == {}
-
-    kept, held = source_heteronyms.check_group("атлас", heads, {**replies, "ulif": _ulif("а́тлас")}, both, _in_vesum)
-    assert kept == []
-    assert {variant["headword"]: variant["reason"] for variant in held["variants"]} == {
-        "а́тлас": "confirmed, but the group is held",
-        "атла́с": "stressed form is not a headword in ULIF or СУМ-20",
-    }
-
-    # A usage label or a trailing sense number does not tell a learner the two words apart.
-    for text in ("атлас I `атлас-у, ч., розм. Дія за знач. атласити. II атл`ас-у, ч. Дія за знач. атласити 1-3).",
-                 "атлас I `атлас-у, ч. Прикм. до вугор I. II атл`ас-у, ч. Прикм. до вугор II."):
-        kept, held = source_heteronyms.check_group("атлас", heads, replies, _vts(text), _in_vesum)
-        assert kept == [] and "does not tell the stresses apart" in held["reason"]
-
-    # Two stress marks in one headword are two readings. A learner would read them as one word with two stresses.
-    two = ["а́тла́с", "атла́с"]
-    kept, held = source_heteronyms.check_group("атлас", two, {**replies, "ulif": _ulif(*two)}, both, _in_vesum)
-    assert kept == [] and held["variants"][0]["reason"] == "ULIF prints two stresses in one headword"
-
-    kept, held = source_heteronyms.check_group("атлас", heads, replies, None, _in_vesum)
-    assert kept == [] and held["stressed_headwords_found"]["vts"] == "no stored article"
-
-
-def test_meaning_of_the_other_aspect_is_not_shown_under_a_stress() -> None:
-    """Defect: ВТС prints the perfective meaning under the imperfective stress, as it does for відкидати."""
-    heads = ["відкида́ти", "відки́дати"]
-    entries = [{"canonical_headword": head, "grammatical_label": f"дієслово {aspect} виду", "status": "ok", "verified": True,
-                "sections": {}} for head, aspect in zip(heads, ("недоконаного", "доконаного"), strict=True)]
-    replies = {"ulif": json.dumps({"records": [{"word": "fixture", "status": "ok", "entries": entries}],
-                                   "local_copy": {"complete": True}}), "sum20": "No official СУМ-20 entries"}
-    right = ("відкидати I відкид`ати-аю, -аєш, недок., відкинути, -ну, док. 1》 Кидати вбік. 2》 Відводити геть. "
-             "II відк`идати-аю, -аєш, док. Відкинути за кілька разів.")
-    swapped = right.replace("відкид`ати", "X").replace("відк`идати", "відкид`ати").replace("X", "відк`идати")
-    kept, _ = source_heteronyms.check_group("відкидати", heads, replies, _vts(right), _in_vesum)
-    assert [entry["short_label"] for entry in kept] == ["Кидати вбік.", "Відкинути за кілька разів."]
-    kept, held = source_heteronyms.check_group("відкидати", heads, replies, _vts(swapped), _in_vesum)
-    assert kept == [] and {variant["reason"] for variant in held["variants"]} == {
-        "the dictionaries disagree on which stress has which aspect"}
-
-
-def test_old_spellings_of_a_stressed_form_find_their_dictionary_headword() -> None:
-    """Defect: a confirmed stress is called missing, because the old list has two marks or ULIF has a capital letter."""
-    found = {"ulif": source_heteronyms.parse_ulif(_ulif("на́тяжка", "натя́жка", "Ма́сниця", "бо́втну́ти")), "sum20": []}
-    assert source_heteronyms.single_reading("на́тя́жка", ["на́тя́жка", "натя́жка"], found) == "на́тяжка"
-    assert source_heteronyms.single_reading("бо́втну́ти", ["бо́втну́ти"], found) == "бо́втну́ти"
-    assert source_heteronyms.has_stress("ма́сниця", found)
-
-
-def test_short_label_is_cut_at_a_complete_word() -> None:
-    """Defect: the tab text ends on a preposition or inside an open bracket."""
-    long = "а" * 100
-    assert source_heteronyms._short(f"{long} слово для {long}") == f"{long} слово…"
-    assert source_heteronyms._short(f"{long} слово (про щось {long})") == f"{long} слово…"
-    labels = [entry["short_label"] for entries in enrich_heteronyms.CURATED_HETERONYMS.values() for entry in entries]
-    assert all(label.count("(") == label.count(")") for label in labels if label.endswith("…"))
-    assert not {label[:-1].split()[-1] for label in labels if label.endswith("…")} & source_heteronyms.FUNCTION_WORDS
-
-
-def test_definition_with_a_word_outside_vesum_is_not_shown(monkeypatch) -> None:
-    """Defect: a Russianism in the wording of a dictionary is shown to a learner as Ukrainian."""
-    server = source_heteronyms.Sources()
-    absent = {"гвоздь", "рожево-синій", "кристалічний"}
-    monkeypatch.setattr(server, "call", lambda tool, arguments: "\n".join(
-        f"- **{word}** — {'NOT FOUND' if word.lower() in absent else 'FOUND (1 analysis)'}" for word in arguments["words"]))
-    assert server.missing("Рожево-синій, у знач. ім. Зменш. до гвоздь II.") == ["гвоздь"]
-    assert server.missing("Який не працює в даний момент; рідкокристалічний.") == ["даний"]
-
-    heads = ["а́тлас", "атла́с"]
-    replies = {"ulif": _ulif(*heads), "sum20": "No official СУМ-20 entries"}
-    vts = _vts("атлас I `атлас-у, ч. 1》 Гвоздь у стіні. 2》 Частина цієї речі. 3》 Збірник карт. II атл`ас-у, ч. Шовкова тканина.")
-    kept, held = source_heteronyms.check_group("атлас", heads, replies, vts, server.missing)
-    assert [entry["definition_cards"][0]["definitions"] for entry in kept] == [["Збірник карт."], ["Шовкова тканина."]]
-
-    vts = _vts("атлас I `атлас-у, ч. Гвоздь у стіні. II атл`ас-у, ч. Шовкова тканина.")
-    kept, held = source_heteronyms.check_group("атлас", heads, replies, vts, server.missing)
-    assert kept == [] and held["variants"][0]["reason"].endswith(": Гвоздь")
-
-    monkeypatch.setattr(server, "call", lambda tool, arguments: "database is not ready")
-    with pytest.raises(source_heteronyms.LookupUnavailable):
-        server.missing("Новий текст.")
-
-
-def test_every_word_of_every_shown_definition_was_found_in_vesum() -> None:
-    """Defect: an edit or a new definition brings a word that nobody looked up in ВЕСУМ (#8964)."""
-    found = set(json.loads(source_heteronyms.HELD_PATH.read_text(encoding="utf-8"))["words_found_in_vesum"])
-    texts = [text for entries in enrich_heteronyms.CURATED_HETERONYMS.values() for entry in entries
-             for card in entry["definition_cards"] for text in card["definitions"]]
-    shown = {word for text in texts for word in source_heteronyms.checked_words(text)}
-    assert shown == found
-    assert not {"гвоздь", "захоплюючий", "розових", "зазнайство", "Судорожно"} & shown
-    assert [text for text in texts if source_heteronyms.calques(text)] == []
-    heads = [entry["headword"] for entries in enrich_heteronyms.CURATED_HETERONYMS.values() for entry in entries]
-    assert [head for head in heads if head.count("\u0301") != 1] == []
-    assert not {"недіючий", "світок", "навидіти", "тучний"} & set(enrich_heteronyms.CURATED_HETERONYMS)
-
-
-def test_unavailable_dictionary_is_an_error_not_a_miss(tmp_path: Path, monkeypatch, capsys) -> None:
-    """Defect: an outage is recorded as "not in the dictionary", so confirmed pairs vanish from the page."""
-    with pytest.raises(source_heteronyms.LookupUnavailable):
-        source_heteronyms.parse_ulif(_ulif("а́тлас", status="unavailable"))
-    with pytest.raises(source_heteronyms.LookupUnavailable):
-        source_heteronyms.parse_ulif(_ulif(status="unavailable"))
+def test_unavailable_dictionary_stops_the_run_and_is_never_a_miss(tmp_path: Path, monkeypatch, capsys) -> None:
+    """Defect: an outage is recorded as "not in the dictionary", so confirmed pairs vanish from the page (decision 6)."""
+    for reply in (_ulif(("а́тлас", ""), status="unavailable"), _ulif(status="unavailable"),
+                  _ulif(("а́тлас", "(альбом)"), complete=False)):
+        with pytest.raises(source_heteronyms.LookupUnavailable):
+            source_heteronyms.parse_ulif(reply)
     assert source_heteronyms.parse_ulif(_ulif(status="not_found")) == []
     with pytest.raises(source_heteronyms.LookupUnavailable):
         source_heteronyms.parse_sum20("")
-    assert source_heteronyms.parse_ulif(_ulif("Гвоздик", status="not_found")) == []
 
     server = source_heteronyms.Sources()
     for reply in ("No official СУМ-20 entries", "**СУМ-20 mirror entries for 'атлас'**\n\n**АТЛАС** — mirror"):
@@ -630,14 +517,17 @@ def test_unavailable_dictionary_is_an_error_not_a_miss(tmp_path: Path, monkeypat
         with pytest.raises(source_heteronyms.LookupUnavailable):
             server.lookup("замок")
 
-    kept, held, export = (tmp_path / name for name in ("kept.json", "held.json", "vts.jsonl"))
-    kept.write_text(json.dumps({"замок": [{"headword": "за́мок"}]}), encoding="utf-8")
-    held.write_text(json.dumps({"groups": {}}), encoding="utf-8")
-    export.write_text(json.dumps({**_vts("замок"), "text": "changed"}) + "\n", encoding="utf-8")
-    before = kept.read_bytes(), held.read_bytes()
+    kept, held = tmp_path / "kept.json", tmp_path / "held.json"
+    kept.write_text('{"замок": []}', encoding="utf-8")
+    held.write_text("{}", encoding="utf-8")
+
+    def outage(self, tool, arguments):
+        raise source_heteronyms.LookupUnavailable(tool)
+
+    monkeypatch.setattr(source_heteronyms.Sources, "call", outage)
     monkeypatch.setattr(source_heteronyms, "KEPT_PATH", kept)
     monkeypatch.setattr(source_heteronyms, "HELD_PATH", held)
-    monkeypatch.setattr("sys.argv", ["source_heteronyms.py", "--vts", str(export)])
+    monkeypatch.setattr("sys.argv", ["source_heteronyms.py"])
     assert source_heteronyms.main() == 1
     assert "UNAVAILABLE" in capsys.readouterr().err
-    assert (kept.read_bytes(), held.read_bytes()) == before
+    assert (kept.read_text(encoding="utf-8"), held.read_text(encoding="utf-8")) == ('{"замок": []}', "{}")

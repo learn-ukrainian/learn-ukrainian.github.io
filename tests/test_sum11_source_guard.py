@@ -455,7 +455,7 @@ LEXICON_CONTEXT_LINES = {
         'raise ValueError(f"cannot count withheld СУМ-11 citations in {name}")',
         'raise ValueError("cannot compute a safe СУМ-11 citation withholding projection")',
     }),
-    # Historical contrast row for the Atlas, always red-flagged; heteronym meanings come from СУМ-20/ВТС (#8964).
+    # Historical contrast row for the Atlas, always red-flagged; heteronym meanings come from ULIF/СУМ-20 (#8964).
     'scripts/lexicon/sum20_lookup.py': frozenset({
         '"""Decolonized dictionary evidence lookup: official СУМ-20 + Soviet colonization context (СУМ-11).',
         '- lookup_sum11_colonization_context: reads Soviet-era СУМ-11 rows, flagged with',
