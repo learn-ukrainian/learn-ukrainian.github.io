@@ -29,7 +29,7 @@ jobs:
   auto-deploy-eligibility:
     name: Determine automatic deployment eligibility
     if: github.event_name == 'push'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     outputs:
       deploy: ${{ steps.classify.outputs.deploy }}
@@ -151,7 +151,7 @@ jobs:
     if: >-
       !cancelled() && (github.event_name == 'workflow_dispatch' ||
       (needs.auto-deploy-eligibility.result == 'success' && needs.auto-deploy-eligibility.outputs.deploy == 'true'))
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     defaults:
       run:
@@ -446,7 +446,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - name: Setup Pages
