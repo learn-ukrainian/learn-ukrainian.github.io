@@ -73,21 +73,53 @@ test('browse supports category, letter, and in-letter filter entry points withou
   expect(new URL(page.url()).searchParams.get('letter')).toBe('Д');
 });
 
-test('practice cloze mode never dead-ends for a fresh learner', async ({ page }) => {
-  await page.goto('/practice/');
+async function expectPlayableMixed(page: Page, level: string) {
+  await expect(page.getByTestId('practice-session-progress')).toHaveText('0/8');
+  const stage = page.locator('.lexicon-practice-stage');
+  await expect(stage.locator('button:enabled:not(.practice-report button), input:enabled').first()).toBeVisible();
+  await expect(stage.locator('.practice-empty-state, .lexicon-cloze-wrapper')).toHaveCount(0);
+  expect(await readMixedSessionSnapshot(page)).toMatchObject({ level, deckId: 'all', plannedTotal: 8 });
+}
 
-  await page.locator('button[data-mode="cloze"]').click();
-  // Cloze is fail-closed until reviewed sentences are authored (#3797). The mode must show a
-  // real cloze card OR a clear "being prepared" message — never the ambiguous "all done"
-  // dead-end the user reported. This invariant holds before AND after cloze content lands.
-  const clozeCard = page.locator('[data-testid="practice-cloze"]');
-  const clozeEmpty = page.locator('[data-testid="practice-cloze-empty"]');
-  await expect(clozeCard.or(clozeEmpty)).toBeVisible();
-});
+for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+  for (const level of ['A1', 'A2', 'B1', 'B2', 'C1']) {
+    test(`dictionary omits cloze and starts playable mixed practice at ${level} / ${viewport.width}px`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.addInitScript(value => localStorage.setItem('lu-learner-level', value), level);
+      await page.goto('/practice/');
+      await expect(page.getByTestId('practice-dashboard-hero').getByRole('button', { name: level, exact: true }))
+        .toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('button[data-mode="stress"]')).toHaveAttribute('data-mode-count', /^[1-9]\d*$/);
+      await expect(page.locator('button[data-mode="cloze"]')).toHaveCount(0);
+      await page.getByTestId('practice-start-session').click();
+      await expectPlayableMixed(page, level);
+    });
+  }
 
+  test(`stale cloze resume opens mixed without carrying over cloze progress at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/practice/');
+    await page.locator('button[data-mode="stress"]').click();
+    await expect(page.getByTestId('practice-stress')).toBeVisible();
+    await page.evaluate(() => {
+      const session = JSON.parse(localStorage.getItem('lu-practice-session')!);
+      session.byMode = { cloze: { ...session.byMode.stress, modeFilter: 'cloze', completed: 3 } };
+      localStorage.setItem('lu-practice-session', JSON.stringify(session));
+    });
+    await page.goto('/practice/?resume=cloze');
+    await expectPlayableMixed(page, 'A1');
+  });
 
-
-
+  test(`teacher deck retains cloze inventory and playable sessions at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/practice/');
+    await page.getByTestId('practice-active-deck-chip').click();
+    await page.getByTestId('practice-deck-option-virtual_teacher_table').click();
+    await expect(page.getByTestId('teacher-deck-kind-cloze')).toBeVisible();
+    await page.getByTestId('teacher-deck-start').click();
+    await expect(page.getByTestId('teacher-deck-session')).toBeVisible();
+  });
+}
 
 test('practice mode switch starts the selected mode without inheriting the unfinished one', async ({ page }) => {
   await page.goto('/practice/');
@@ -101,9 +133,9 @@ test('practice mode switch starts the selected mode without inheriting the unfin
 
   // The K3 dashboard preserves mode snapshots but exposes only the primary mixed resume CTA.
   // Switching to a different mode starts fresh instead of inheriting the unfinished session.
-  await page.locator('button[data-mode="cloze"]').click();
+  await page.locator('button[data-mode="classify"]').click();
 
-  await expect(page.getByTestId('practice-cloze')).toBeVisible();
+  await expect(page.getByTestId('practice-classify')).toBeVisible();
   await expect(page.locator('[data-testid="practice-stress"]')).toBeHidden();
   await expect(page.locator('[data-testid="practice-session-progress"]')).toContainText('0/');
 });
@@ -345,7 +377,8 @@ test('Stress mode and ZNO decks remain available after choosing A2', async ({ pa
   await expect(page.locator('button[data-zno-deck="true"]')).toHaveCount(9);
   // A2 has 17 dictionary paronym exercises, below the 20 needed for its own card.
   await expect(page.locator('button[data-mode="paronym"]')).toHaveCount(0);
-  await expect(page.locator('button[data-mode]:not([data-mode="culture-error-correction"])')).toHaveCount(16);
+  await expect(page.locator('button[data-mode="cloze"]')).toHaveCount(0);
+  await expect(page.locator('button[data-mode]:not([data-mode="culture-error-correction"])')).toHaveCount(15);
   await expect(page.locator('button[data-mode="culture-error-correction"]')).toBeVisible();
   await page.locator('button[data-mode="zno-orthography"]').click();
   await expect(page.getByTestId('practice-zno-session')).toBeVisible();
@@ -627,11 +660,14 @@ test('A5c: choosing a deck from the custom-deck manager while a session is activ
   await page.getByTestId('practice-switch-session-accept').click();
 
   await expect(page.locator('.lexicon-practice-stage')).toBeVisible();
-  await expect(page.getByTestId('practice-session-progress')).toContainText('0/2');
+  // The single word keeps its stress drill. Dictionary cloze no longer adds a second card.
+  await expect(page.getByTestId('practice-session-progress')).toHaveText('0/1');
   await expect(page.locator('.lexicon-practice-stage')).toContainText('вода');
+  await expect(page.getByTestId('practice-stress').locator('.practice-stress-word')).toHaveAttribute('aria-label', 'вода');
 
   const snapshot = await readMixedSessionSnapshot(page);
   expect(snapshot?.deckId).toBe('e2e-custom-deck');
+  expect(snapshot?.plannedTotal).toBe(1);
 });
 
 test('A5b: declining the switch offer reverts the selection and leaves the session untouched', async ({ page, context }) => {
@@ -1874,9 +1910,10 @@ test('F1 CDN media failure plus throwing speech fallback reports error promptly 
 for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
   test(`item report keeps its public identity through grading at ${viewport.width}px (#10704)`, async ({ page }) => {
     await page.setViewportSize(viewport);
+    await page.addInitScript(() => localStorage.setItem('lu-learner-level', 'B1'));
     await page.goto('/practice/');
     await page.evaluate(() => localStorage.setItem('private-report-test-progress', 'private-answer-sentinel'));
-    await page.locator('button[data-mode="cloze"]').click();
+    await page.locator('button[data-mode="paronym"]').click();
     const report = page.locator('.lexicon-practice-stage .practice-report');
     await expect(report).toBeVisible();
     const action = report.getByRole('button');
@@ -1891,16 +1928,14 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 
     const body = url.searchParams.get('body')!;
     expect(body.split('\n').map((line) => line.split(': ')[0])).toEqual(['deck', 'version', 'digest', 'item', 'type', 'interface-locale', 'public-prompt-reference-id']);
     expect(body).not.toMatch(/private-report-test-progress|private-answer-sentinel/);
-    expect(body.split('\n')).toContain('type: cloze');
+    expect(body.split('\n')).toContain('type: paronym');
     const item = decodeURIComponent(body.split('\n').find((line) => line.startsWith('item: '))!.slice('item: '.length));
-    expect(item).toMatch(/^[^:]+:cloze:.+$/u);
-    const input = page.getByTestId('practice-cloze').locator('input');
-    await input.fill('private-answer-sentinel');
-    await input.press('Enter');
-    await expect(page.locator('.lexicon-cloze-feedback')).toBeVisible();
-    const atlasHref = await page.getByTestId('practice-cloze').locator('a[href^="/lexicon/"]').getAttribute('href');
+    expect(item).toMatch(/^[^:]+:paronym:.+$/u);
+    await page.getByTestId('practice-paronym').locator('.mc-opt').first().click();
+    await expect(page.getByTestId('practice-paronym-feedback')).toBeVisible();
+    const atlasHref = await page.getByTestId('practice-paronym').locator('a[href^="/lexicon/"]').getAttribute('href');
     const lemmaId = decodeURIComponent(new URL(atlasHref!, page.url()).pathname.split('/')[2]);
-    expect(item.split(':').slice(0, 2)).toEqual([lemmaId, 'cloze']);
+    expect(item.split(':').slice(0, 2)).toEqual([lemmaId, 'paronym']);
     await expect(link).toHaveAttribute('href', href);
     expect(await action.evaluate((element) => element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
     await page.context().route('https://github.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/plain', body: 'Navigation intercepted. No issue submitted.' }));

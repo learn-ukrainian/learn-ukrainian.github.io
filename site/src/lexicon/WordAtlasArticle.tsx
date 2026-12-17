@@ -21,7 +21,6 @@ import {
   MARKED_LEARNER_NOTE,
   PAST_ROWS,
   PERSON_ROWS,
-  hasSovietColonizationContextContent,
   sourceClass,
   sourceHost,
   TRACK_LABELS_UK,
@@ -35,6 +34,7 @@ import { morphologyFormCountLabel } from "../lib/lexicon/register-markers";
 import ChromeText from "../lib/i18n/ChromeText";
 import { CHROME_STRINGS } from "../lib/i18n/chrome";
 import styles from "./WordAtlasArticle.module.css";
+import { isModernAtlasMeaning } from "../lib/lexicon/soviet-citation-withholding";
 import PronunciationPlayer from "../components/PronunciationPlayer";
 
 export interface WordAtlasArticleProps {
@@ -57,17 +57,6 @@ function Attribution({ credit }: { credit: ArticleAttribution }) {
       : CHROME_STRINGS.uk["atlas.bookUnknown"]}</>}
     {credit.locator ? ` (${credit.locator})` : ""}
   </span>;
-}
-
-const SOVIET_HISTORICAL_NOTE_FALLBACK =
-  "Подано для історичного аналізу радянського мовного втручання та ідеологічного зміщення.";
-
-function meaningfulArticleText(value: string | null | undefined): string | null {
-  return value && value.trim() ? value : null;
-}
-
-function meaningfulArticleKeywords(keywords: string[] | null | undefined): string[] {
-  return (keywords ?? []).filter((keyword) => Boolean(keyword?.trim()));
 }
 
 /** External link: always new tab, visible ↗, SR-announced «(нова вкладка)» (W3). */
@@ -152,10 +141,7 @@ function getEffectiveHeteronymRecord(
     heritage_status: heteronym.heritage_status !== undefined ? heteronym.heritage_status : baseEntry.heritage_status,
     distinction_note: heteronym.distinction_note !== undefined ? heteronym.distinction_note : baseEntry.distinction_note,
     sections: heteronym.sections !== undefined ? { ...baseSections, ...heteronymSections } : baseEntry.sections,
-    soviet_colonization_context:
-      heteronym.soviet_colonization_context !== undefined
-        ? heteronym.soviet_colonization_context
-        : baseEntry.soviet_colonization_context,
+    soviet_colonization_context: heteronym.soviet_colonization_context,
     enrichment: {
       ...baseEnrichment,
       ...heteronymEnrichment,
@@ -230,8 +216,6 @@ function WordAtlasArticleBody({
     sections,
     synonymSets,
     definitionCards,
-    maxSovietizationRisk,
-    sovietizationKeywords,
     letter,
     headerStress,
     nounParadigm,
@@ -277,9 +261,7 @@ function WordAtlasArticleBody({
   // #9603: editorial gloss metadata outside its source scope renders as a qualified note.
   const heroGloss = glossDisplay && (glossDisplay.note ? glossDisplay.text : `«${glossDisplay.text}»`);
   const sovietContext = entry.soviet_colonization_context;
-  const sovietHistoricalNote = meaningfulArticleText(sovietContext?.historical_note)
-    ?? SOVIET_HISTORICAL_NOTE_FALLBACK;
-  const sovietKeywords = meaningfulArticleKeywords(sovietContext?.keywords);
+  const contrastNeedsMeaning = sovietContext && !definitionCards.some(isModernAtlasMeaning);
   const contentId =
     currentHeteronymIdx > 0
       ? `word-${entry.url_slug}-${currentHeteronymIdx}`
@@ -438,7 +420,6 @@ function WordAtlasArticleBody({
                 </p>
                 <p className="atlas-muted">
                   Тригер: <code>{heritageBoxes.blue.detail}</code>
-                  {sovietizationKeywords.length > 0 && <> · ключові слова: <code>{sovietizationKeywords.join(", ")}</code></>}
                 </p>
               </div>
             </section>
@@ -520,26 +501,9 @@ function WordAtlasArticleBody({
                   )}
                 </div>
               ))}
-              {hasSovietColonizationContextContent(entry.soviet_colonization_context) && (
-                <div className="def-card sum11-flagged soviet-colonization-box">
-                  <div className="def-source">
-                    <span className="src-pill">Радянський окупаційний контекст</span>
-                    <span>{entry.soviet_colonization_context!.source}</span>
-                  </div>
-                  {entry.soviet_colonization_context?.definition?.trim() && (
-                    <div className="def-text">
-                      <p>{entry.soviet_colonization_context!.definition}</p>
-                    </div>
-                  )}
-                  <div className="def-flag-inline">
-                    {sovietHistoricalNote}
-                    {sovietKeywords.length > 0 && (
-                      <span className="soviet-keywords"> (Маркери: {sovietKeywords.join(", ")})</span>
-                    )}
-                  </div>
-                </div>
-              )}
-              {!definitionCards.some(isModernDefinitionCard) && renderable.enrichedMeaning && enrichment?.meaning && (
+              {(!definitionCards.some(isModernDefinitionCard) ||
+                (contrastNeedsMeaning && isModernAtlasMeaning(enrichment?.meaning))) &&
+                renderable.enrichedMeaning && enrichment?.meaning && (
                 <div className="def-card sum20">
                   <div className="def-source">
                     <span className="src-pill">{enrichment.meaning.source || "СУМ-20"}</span>
@@ -563,6 +527,16 @@ function WordAtlasArticleBody({
                     <p>{glossDisplay?.text}</p>
                   </div>
                 </div>
+              )}
+              {sovietContext && (!contrastNeedsMeaning || isModernAtlasMeaning(enrichment?.meaning)) && (
+                <aside className="def-card soviet-colonization-box">
+                  <h3>Як радянський словник викривив значення слова</h3>
+                  <blockquote className="def-text">
+                    <p>{sovietContext.definition}</p>
+                    <cite>{sovietContext.source}</cite>
+                  </blockquote>
+                  <p className="def-flag-inline">{sovietContext.distortion_note}</p>
+                </aside>
               )}
             </section>
           )}
@@ -1479,7 +1453,6 @@ function WordAtlasArticleBody({
             <div className="meta-line">
               <span>маніфест: {manifestVersion}</span>
               <span>згенеровано: {generatedAt}</span>
-              {maxSovietizationRisk > 0 && <span>СУМ-11 із радянським ризиком приховано з тлумачень</span>}
             </div>
           </div>
         </div>

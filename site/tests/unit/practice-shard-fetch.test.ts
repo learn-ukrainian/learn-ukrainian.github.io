@@ -21,7 +21,7 @@ import {
   softSkipUnpublishedDrillShard,
   type PracticeDrillFields,
 } from "@site/src/lib/lexicon/practice-shard-fetch";
-import { combinePracticeShards, selectNextPracticeItem, type PracticeDeckData, type PracticeIndexShard, type PracticeLexemeShard } from '@site/src/lib/lexicon/srs';
+import { combinePracticeShards, selectNextPracticeItem, type PracticeClozeShard, type PracticeDeckData, type PracticeIndexShard, type PracticeLexemeShard } from '@site/src/lib/lexicon/srs';
 import { filterPracticeExercises } from '@site/src/lib/lexicon/practice-withdrawals';
 import withdrawals from '@site/src/data/lexicon-practice-withdrawals.json';
 
@@ -56,7 +56,7 @@ describe('pinned dictionary withdrawals', () => {
   test('lightweight index removes stale modes before counts without losing survivor report origins', async () => {
     const cache = publishedReader();
     const index = await getShardJson<PracticeIndexShard>('/lexicon/practice-index.A1.json', cache);
-    expect(index.counts).toMatchObject({ cloze: 1084, clozeEligibleLexemes: 1036, modeCounts: { paronym: 22, heritage: 5 } });
+    expect(index.counts).toMatchObject({ cloze: 0, clozeEligibleLexemes: 0, modeCounts: { paronym: 22, heritage: 5 } });
     expect(index.items.filter(item => item.modes.includes('paronym'))).toHaveLength(20);
     const row = index.items.find(item => item.lemmaId === 'її')!;
     expect(row.modes).not.toContain('cloze');
@@ -76,6 +76,29 @@ describe('pinned dictionary withdrawals', () => {
       modeFilter: 'mixed', poolFilter: candidate => candidate.heritage?.heritageId === 'her_da1da709367b',
     })).toBeNull();
     expect(fields.heritage).toHaveLength(5);
+  });
+
+  test.each([
+    ['A1', 1089, 1496], ['A2', 1104, 1510], ['B1', 587, 1505], ['B2', 687, 1038], ['C1', 174, 665],
+  ] as const)('%s keeps every lexeme but no dictionary cloze candidates through either asset path', async (level, exercises, lexemes) => {
+    const cache = publishedReader();
+    const original = JSON.parse(readFileSync(`public/lexicon/practice-cloze.${level}.json`, 'utf8'));
+    expect(original.cloze).toHaveLength(exercises);
+    expect(filterPracticeExercises({ ...original, deckVersion: 'independent' }).cloze).toBe(original.cloze);
+    for (const base of ['/lexicon', '/api/lexicon']) {
+      const index = await getShardJson<PracticeIndexShard>(`${base}/practice-index.${level}.json`, cache);
+      const words = await getShardJson<PracticeLexemeShard>(`${base}/practice-lexemes.${level}.json`, cache);
+      const drills = await getShardJson<PracticeClozeShard>(`${base}/practice-cloze.${level}.json`, cache);
+      expect(drills.cloze).toEqual([]);
+      expect(index.counts).toMatchObject({
+        lexemes, cloze: 0, clozeEligibleLexemes: 0, clozeCoverage: 0, modeCounts: { cloze: 0 }, modeCoverage: { cloze: 0 },
+      });
+      expect(words.lexemes).toHaveLength(lexemes);
+      expect(index.items).toHaveLength(lexemes);
+      expect(index.items.some(item => item.hasCloze || item.clozeIds.length || item.modes.includes('cloze'))).toBe(false);
+      const deck = combinePracticeShards(index, words, drills);
+      expect(selectNextPracticeItem(deck, { modeFilter: 'cloze' })).toBeNull();
+    }
   });
 
   test('withdrawn drills cannot enter fallback or combined reads, and retained reports use original offsets', async () => {

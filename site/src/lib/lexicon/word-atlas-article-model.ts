@@ -26,6 +26,7 @@ import type { EntryRecord, LexiconEntry } from "./atlas-data-source";
 import { safeHref } from "./safe-url";
 import { formatOrigin } from "./format-origin";
 import exampleStressCorrections from "./example-stress-corrections.json";
+import { withholdLegacySovietCitations, type AtlasSovietContrast } from "./soviet-citation-withholding";
 
 export interface DefinitionCard {
   id: string;
@@ -295,13 +296,7 @@ export interface LexiconEntryView {
   distinction_note?: string | null;
   short_label?: string | null;
   headword?: string | null;
-  soviet_colonization_context?: {
-    source: string;
-    definition: string;
-    sovietization_risk: number;
-    keywords?: string[];
-    historical_note?: string;
-  } | null;
+  soviet_colonization_context?: AtlasSovietContrast;
 }
 
 /** Minimal canonical article shape needed for learner-facing Atlas backlinks. */
@@ -701,13 +696,6 @@ export function isSum11DefinitionCard(card: DefinitionCard) {
   );
 }
 
-export function isSovietizedSum11DefinitionCard(card: DefinitionCard) {
-  return (
-    isSum11DefinitionCard(card) &&
-    ((card.sovietization_risk ?? 0) > 0 || card.id.includes("flagged"))
-  );
-}
-
 export function shouldRenderDefinitionCard(card: DefinitionCard) {
   // Exclude Soviet-era SUM-11 cards from modern definition cards.
   // Historical SUM-11 evidence is routed into the contextual soviet_colonization_context box.
@@ -1102,13 +1090,9 @@ export function isModernDefinitionCard(card: DefinitionCard): boolean {
 }
 
 export function sourceClass(card: DefinitionCard) {
-  if (card.id.includes("sum11") && ((card.sovietization_risk ?? 0) > 0 || card.id.includes("flagged"))) {
-    return "sum11-flagged";
-  }
   if (card.id.includes("sum20")) return "sum20";
   if (card.id.includes("vts")) return "sum20";
   if (card.id.includes("grinchenko")) return "grinchenko";
-  if (card.id.includes("sum11")) return "sum11";
   return card.id;
 }
 
@@ -1160,7 +1144,7 @@ export function buildWordAtlasArticleView(
   atlasLinkCatalog?: AtlasLinkCatalog,
   partnerCandidate?: EntryRecord | LexiconEntry | Enrichment | VerbParadigm | null,
 ) {
-  const rawEntry = record.entry as unknown as LexiconEntryView;
+  const rawEntry = withholdLegacySovietCitations(record.entry) as unknown as LexiconEntryView;
   const wikiReference = sanitizeWikiReference(rawEntry.lemma, rawEntry.wiki_reference);
   const entry =
     wikiReference === rawEntry.wiki_reference
@@ -1184,32 +1168,6 @@ export function buildWordAtlasArticleView(
   const definitionCards = rawDefinitionCards.filter(shouldRenderDefinitionCard)
     .filter((card) => card.definitions?.some(hasArticleText) ||
       hasArticleText(card.note) || hasArticleText(card.flag_note));
-  const sovietizedCards = rawDefinitionCards.filter(isSovietizedSum11DefinitionCard);
-  const sum11Cards = rawDefinitionCards.filter(isSum11DefinitionCard);
-  const maxSovietizationRisk = Math.max(
-    0,
-    ...sovietizedCards.map((card) => card.sovietization_risk ?? 1),
-  );
-  const sovietizationKeywords = Array.from(
-    new Set(sovietizedCards.flatMap((card) => card.sovietization_keywords ?? [])),
-  );
-  const derivedSovietContext =
-    entry.soviet_colonization_context !== undefined
-      ? entry.soviet_colonization_context
-      : (sum11Cards.length > 0
-        ? {
-            source: sum11Cards[0].source || "СУМ-11 (1970–1980)",
-            definition: sum11Cards.map((c) => c.definitions.join(" ")).join("\n\n"),
-            sovietization_risk: maxSovietizationRisk,
-            keywords: sovietizationKeywords,
-            historical_note:
-              "Зафіксовано в радянський окупаційний період (СУМ-11, 1970–1980). Подано для історичного аналізу радянського редакторського втручання та ідеологічного зміщення.",
-          }
-        : null);
-  const resolvedEntry =
-    entry.soviet_colonization_context !== derivedSovietContext
-      ? { ...entry, soviet_colonization_context: derivedSovietContext }
-      : entry;
   const letter = entry.lemma.charAt(0).toLocaleUpperCase("uk");
   const headerStress = enrichment?.stress?.form ?? null;
   const cefrLevel = enrichment?.cefr?.level ?? null;
@@ -1289,7 +1247,7 @@ export function buildWordAtlasArticleView(
     dominantRegisterLabel,
   });
   const renderable = renderedArticleLayers({
-    entry: resolvedEntry, enrichment, sections, definitionCards, suppressMorphology,
+    entry, enrichment, sections, definitionCards, suppressMorphology,
     styleNotes, heritageBoxes, courseUsage, externalGroups,
   });
   const renderedTier = classifyRenderedArticleTier(renderable);
@@ -1302,13 +1260,13 @@ export function buildWordAtlasArticleView(
     styleNotes,
     heritageBoxes,
     courseUsage,
-    entry: resolvedEntry,
+    entry,
     isFullyMarked,
     suppressMorphology,
     renderable,
   });
   const sourceList = buildSourceList({
-    entry: resolvedEntry,
+    entry,
     enrichment,
     definitionCards,
     sections,
@@ -1367,15 +1325,13 @@ export function buildWordAtlasArticleView(
   }
 
   return {
-    entry: resolvedEntry,
+    entry,
     enrichment,
     examples,
     sections,
     synonymSets,
     heritage,
     definitionCards,
-    maxSovietizationRisk,
-    sovietizationKeywords,
     letter,
     headerStress,
     nounParadigm,
@@ -1645,17 +1601,6 @@ function hasArticleText(value: string | null | undefined): boolean {
   return Boolean(value?.trim());
 }
 
-/** Historical Soviet context is shown only when note, markers, risk, or definition carry information. */
-export function hasSovietColonizationContextContent(
-  context: LexiconEntryView["soviet_colonization_context"],
-): boolean {
-  if (!context) return false;
-  if (hasArticleText(context.definition)) return true;
-  if (hasArticleText(context.historical_note)) return true;
-  if (context.keywords?.some((keyword) => hasArticleText(keyword))) return true;
-  return (context.sovietization_risk ?? 0) > 0;
-}
-
 function hasMorphologyContent(morphology: Enrichment["morphology"]): boolean {
   if (!morphology) return false;
   if (hasArticleText(morphology.pos) || morphology.forms?.some((item) => hasArticleText(item.form)) ||
@@ -1685,9 +1630,7 @@ function renderedArticleLayers(args: {
     hasArticleText(enrichment?.meaning?.note));
   return {
     meaning: definitionCards.length > 0 || enrichedMeaning || hasArticleText(entry.gloss),
-    // Historical context remains visible, but cannot establish meaning readiness.
-    meaningSection: definitionCards.length > 0 || enrichedMeaning || hasArticleText(entry.gloss) ||
-      hasSovietColonizationContextContent(entry.soviet_colonization_context),
+    meaningSection: definitionCards.length > 0 || enrichedMeaning || hasArticleText(entry.gloss),
     enrichedMeaning,
     etymology: hasArticleText(enrichment?.etymology?.text) ||
       Boolean(enrichment?.etymology?.stages?.some((stage) => hasArticleText(stage.word))),
