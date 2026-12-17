@@ -23,10 +23,22 @@ as `query`, and `check_russian_shadow` with this lemma as `word`. All three call
 must succeed in this attempt's Sources ledger. A missing CEFR entry is evidence
 of missing coverage, not permission to invent a level. Russian-shadow matches
 are suspicion only; verify suspected interference against heritage and normative
-sources before rejecting a word. Confirm meaning through `query_sum20` and the
-open dictionary evidence. Verify stress through `verify_stress` when relied on.
+sources before rejecting a word. Verify stress through `verify_stress` when relied on.
 Every claim needs an actual Sources receipt; never mint receipt ids or judge
 Ukrainian from memory. Missing or conflicting evidence means no approval.
+
+### Lexical source order
+
+Apply the #14028 source order for this review. Use VESUM to verify existence
+and morphology. Use `query_ulif_records` for every facet ULIF covers, including
+paradigms and stress. For meaning, use the `sense_gloss` when present in the
+verified ULIF record matching the lemma, part of speech and intended sense.
+Look up each missing meaning field or sense with `query_sum20` (СУМ-20). For a
+gap that remains, use `search_slovnyk_me` restricted to
+`dictionaries=["vts"]` and always name ВТС when citing it. ВТС fills only gaps
+and cannot override ULIF or СУМ-20. A СУМ-20 miss establishes only missing
+coverage in that lookup. Use other named Ukrainian authorities only for their
+own facets. Use Ukrainian sources for meaning, norm, stress and factual claims.
 
 On AGY, use native file readers and Sources tools. Do not invoke commands,
 shells, interpreters or scripts. Pinned inputs are already supplied below.

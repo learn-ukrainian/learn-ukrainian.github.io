@@ -1636,6 +1636,27 @@ def test_render_prints_the_given_review_and_attempt_ids(tmp_path, monkeypatch, f
     assert check_prompt(rendered, manifest_path, repo_root=tmp_path, files_read=files_read).passed
 
 
+@pytest.mark.parametrize("access", ("isolated", "full"))
+@pytest.mark.parametrize(
+    "setup",
+    (_setup_plan_fixture, _setup_lesson_fixture, _write_rereview, _setup_lexical_fixture),
+    ids=("plan", "lesson", "rereview", "lexical"),
+)
+def test_review_prompts_use_ulif_before_filling_meaning_gaps(tmp_path, monkeypatch, access, setup):
+    """Defect class: a review prompt or access mode sends the reviewer to a fallback before ULIF."""
+    manifest_path, *_ = setup(tmp_path, monkeypatch)
+    prompt, _, _ = render_prompt(manifest_path, repo_root=tmp_path, review_access=access)
+    paragraph = prompt.split("### Lexical source order\n\n", 1)[1].split("\n\n", 1)[0]
+    order = " ".join(paragraph.split())
+    assert "VESUM to verify existence and morphology" in order
+    assert (
+        order.index("`query_ulif_records`") < order.index("`sense_gloss`")
+        < order.index("`query_sum20`") < order.index("`search_slovnyk_me`")
+    )
+    assert "each missing meaning field or sense with `query_sum20`" in order
+    assert '`dictionaries=["vts"]` and always name ВТС' in order
+
+
 @pytest.mark.parametrize(
     "review_id, attempt_id, match",
     [

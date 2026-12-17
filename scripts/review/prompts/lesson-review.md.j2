@@ -126,6 +126,19 @@ below. Git history is unavailable on AGY; if unavailable context is needed for
 a judgement, report an evidence gap instead of attempting a command. This
 guidance does not broaden isolated access beyond the manifest's permitted inputs.
 
+### Lexical source order
+
+Apply the #14028 source order for this review. Use VESUM to verify existence
+and morphology. Use `query_ulif_records` for every facet ULIF covers, including
+paradigms and stress. For meaning, use the `sense_gloss` when present in the
+verified ULIF record matching the lemma, part of speech and intended sense.
+Look up each missing meaning field or sense with `query_sum20` (СУМ-20). For a
+gap that remains, use `search_slovnyk_me` restricted to
+`dictionaries=["vts"]` and always name ВТС when citing it. ВТС fills only gaps
+and cannot override ULIF or СУМ-20. A СУМ-20 miss establishes only missing
+coverage in that lookup. Use other named Ukrainian authorities only for their
+own facets. Use Ukrainian sources for meaning, norm, stress and factual claims.
+
 {% if review_access == "full" %}
 ### Full access and evidence duty
 
@@ -137,8 +150,7 @@ access; AGY does not.
 
 Verify every Ukrainian word, form, stress, gloss and factual claim you rely on,
 including approval-critical checks: use `verify_word`, `verify_words` and `verify_lemma` (VESUM) for forms,
-`verify_stress` for stress, `query_sum20` and `search_slovnyk_me` for meaning
-(respect the returned dictionary’s authority role), `search_esum` for etymology,
+`verify_stress` for stress, `search_esum` for etymology,
 `search_grinchenko_1907` for historical attestation, and `search_text` for textbook
 and corpus support, and `search_resources` for catalogue checks. For Russianism
 checks query both `search_style_guide` and `search_text` with
@@ -146,11 +158,10 @@ checks query both `search_style_guide` and `search_text` with
 rejecting an unfamiliar word.
 
 СУМ-11 is closed to agents, and no tool opens it, because it was made under Soviet
-occupation to push Ukrainian toward Russian. Use `query_ulif_records` for ULIF
-paradigms from the complete local DictUA copy and `query_wikipedia_cached` for
-factual context. Both preserve retrieval provenance. A ULIF records miss marked
-`authoritative` under a complete `local_copy` is a negative: the word is not in
-ULIF. Any other cache miss is unavailable evidence, not source absence;
+occupation to push Ukrainian toward Russian. Use `query_wikipedia_cached` for
+factual context. ULIF records and Wikipedia preserve retrieval provenance.
+A ULIF records miss marked `authoritative` under a complete `local_copy` means
+the word is absent from ULIF. Any other cache miss is unavailable evidence, not source absence;
 incomplete or unverified ULIF records and stale Wikipedia results cannot support
 a verdict. ULIF identity mismatches and payload integrity errors are unavailable
 evidence. Otherwise only a stored Wikipedia negative counts as no hits. Wikipedia
