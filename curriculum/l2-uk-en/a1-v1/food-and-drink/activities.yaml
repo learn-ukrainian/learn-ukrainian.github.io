@@ -107,15 +107,15 @@ inline:
   - id: act-4
     type: true-false
     title: Food guardrails
-    instruction: Decide whether each statement fits this module.
+    instruction: "Mark each statement about food words and expressions true or false."
     items:
-      - statement: Борщ is a Ukrainian cultural dish in this module.
+      - statement: "Борщ is the name of a Ukrainian dish."
         answer: true
-        explanation: It is named as Ukrainian family and cultural food.
-      - statement: Без цукру is practiced as a full phrase.
+        explanation: "You can use the word борщ when naming or ordering the dish."
+      - statement: "Без цукру means without sugar."
         answer: true
-        explanation: Practice the whole phrase as a service line.
-      - statement: Творог is the standard course word for cheese.
+        explanation: "Use без цукру when you want a drink without sugar."
+      - statement: "Творог is the Ukrainian word to use for cottage cheese."
         answer: false
         explanation: Use сир, or кисломолочний сир when needed.
       - statement: Смажена картопля is the clean Ukrainian form.

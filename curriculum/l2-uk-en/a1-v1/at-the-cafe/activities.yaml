@@ -209,33 +209,33 @@ inline:
         explanation: "The food is ready and will be brought now, so the short wait одну хвилинку fits. Одну годину contradicts the immediate-ready context; одну картку is not a waiting interval."
 workbook:
   - type: true-false
-    title: Cafe culture checks
-    instruction: Decide whether each statement fits the module.
+    title: "What people say in a cafe"
+    instruction: "Mark each statement true or false. Think about what you would say or hear in a cafe."
     items:
       - statement: 'Рахунок, будь ласка asks for the bill.'
         answer: true
         explanation: 'Рахунок is the bill.'
       - statement: 'Вам тут чи із собою? asks whether the order is for here or to go.'
         answer: true
-        explanation: 'Тут and із собою are the format answers.'
-      - statement: 'Велику каву is taught here as an adjective table.'
+        explanation: "Тут is for here. Із собою is for an order to go."
+      - statement: "Велику каву is an order for a small coffee."
         answer: false
-        explanation: 'It is taught as one cafe phrase.'
-      - statement: 'Кава на винос is the course form.'
+        explanation: "Велику describes a large size. Say Велику каву, будь ласка to order a large coffee."
+      - statement: "Кава із собою means coffee to drink here."
         answer: false
-        explanation: 'Use кава із собою.'
+        explanation: "Use із собою for an order to go and тут for an order you will have here."
       - statement: 'Можна карткою? asks whether card payment is possible.'
         answer: true
-        explanation: 'Карткою is the card-payment phrase.'
-      - statement: 'Дуже смачно було! is a food praise line.'
+        explanation: "Карткою means by card."
+      - statement: "Дуже смачно було! tells someone you enjoyed the food."
         answer: true
         explanation: 'Use it after the meal.'
-      - statement: 'Пірожене is the course word for pastry.'
+      - statement: "Тістечко, будь ласка asks for the bill."
         answer: false
-        explanation: 'Use тістечко.'
+        explanation: "To ask for the bill, say Рахунок, будь ласка."
       - statement: 'Перепрошую is a polite way to get attention.'
         answer: true
-        explanation: 'It is a neutral service-scene attention getter.'
+        explanation: "You can use Перепрошую to get a server’s attention before you speak."
   - type: fill-in
     title: One cafe visit
     instruction: Choose the word or phrase that completes each independent line.
@@ -322,7 +322,7 @@ workbook:
           - До побачення!
   - type: match-up
     title: Cafe repair pairs
-    instruction: Match the repair form with the course cafe form.
+    instruction: "Match each expression on the left with the one you would use in a Ukrainian cafe."
     pairs:
       - left: счет
         right: рахунок
@@ -386,7 +386,7 @@ workbook:
         explanation: Карткою expresses the payment method.
   - type: error-correction
     title: Repair cafe interference
-    instruction: Choose the clean Ukrainian repair.
+    instruction: "Choose the wording that makes each cafe exchange work."
     anchor_id: repair-at-the-cafe-interference
     items:
       - sentence: Мені кава, будь ласка.

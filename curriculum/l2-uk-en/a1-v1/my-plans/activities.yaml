@@ -57,7 +57,7 @@ inline:
   - id: act-3
     type: quiz
     title: Planning pattern
-    instruction: Choose the sentence that stays in the A1 planning pattern.
+    instruction: "Choose the reply that fits the question about future plans."
     items:
       - prompt: "— Що ти будеш робити наступної суботи? — ___"
         options:
@@ -124,7 +124,7 @@ inline:
 workbook:
   - type: true-false
     title: Check the weekly plan
-    instruction: Decide whether each line is a clear A1 plan.
+    instruction: "Mark each sentence true if it expresses a plan correctly and false if there is an error."
     items:
       - statement: 'У суботу я буду прибирати квартиру.'
         answer: true

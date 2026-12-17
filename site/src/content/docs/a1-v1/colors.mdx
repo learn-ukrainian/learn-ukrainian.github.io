@@ -81,7 +81,7 @@ You are learning to ask about color and attach one color to one familiar noun.
 
 ### Запитай про колір
 
-<Quiz client:only='react' questions={JSON.parse(`[{"question": "Ось олівець. Обери запитання про нього.", "options": [{"text": "Якого кольору олівець?", "correct": true}, {"text": "Який колір є олівець?", "correct": false}, {"text": "Якого кольори олівець?", "correct": false}], "explanation": "Use Якого кольору олівець? Якого and кольору agree. Кольори is plural, and Який колір є олівець does not form this question."}, {"question": "Якого кольору светр?", "options": [{"text": "Синій.", "correct": true}, {"text": "Синя.", "correct": false}, {"text": "Синє.", "correct": false}], "explanation": "Светр is masculine, so the short answer is синій."}, {"question": "Якого кольору ручка?", "options": [{"text": "Червона.", "correct": true}, {"text": "Червоний.", "correct": false}, {"text": "Червоне.", "correct": false}], "explanation": "Ручка is feminine."}, {"question": "Якого кольору вікно?", "options": [{"text": "Біле.", "correct": true}, {"text": "Білий.", "correct": false}, {"text": "Біла.", "correct": false}], "explanation": "Вікно is neuter."}, {"question": "Якого кольору соняшники?", "options": [{"text": "Жовті.", "correct": true}, {"text": "Жовта.", "correct": false}, {"text": "Жовте.", "correct": false}], "explanation": "Соняшники is plural."}, {"question": "Якого кольору прапор України?", "options": [{"text": "Синьо-жовтий.", "correct": true}, {"text": "Червоно-жовтий.", "correct": false}, {"text": "Сіро-жовтий.", "correct": false}], "explanation": "The standard phrase is синьо-жовтий прапор."}, {"question": "Якого кольору ваза?", "options": [{"text": "Синя.", "correct": true}, {"text": "Синій.", "correct": false}, {"text": "Синє.", "correct": false}], "explanation": "Ваза is feminine, so the short answer is синя."}, {"question": "Якого кольору листя?", "options": [{"text": "Зелене.", "correct": true}, {"text": "Зелений.", "correct": false}, {"text": "Зелена.", "correct": false}], "explanation": "Листя is neuter in this lesson, so answer зелене."}]`)} instruction={"Choose the natural question or short answer."} isUkrainian={false} />
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Ось олівець. Обери запитання про нього.", "options": [{"text": "Якого кольору олівець?", "correct": true}, {"text": "Який колір є олівець?", "correct": false}, {"text": "Якого кольори олівець?", "correct": false}], "explanation": "Use Якого кольору олівець? Якого and кольору agree. Кольори is plural, and Який колір є олівець does not form this question."}, {"question": "Якого кольору светр?", "options": [{"text": "Синій.", "correct": true}, {"text": "Синя.", "correct": false}, {"text": "Синє.", "correct": false}], "explanation": "Светр is masculine, so the short answer is синій."}, {"question": "Якого кольору ручка?", "options": [{"text": "Червона.", "correct": true}, {"text": "Червоний.", "correct": false}, {"text": "Червоне.", "correct": false}], "explanation": "Ручка is feminine."}, {"question": "Якого кольору вікно?", "options": [{"text": "Біле.", "correct": true}, {"text": "Білий.", "correct": false}, {"text": "Біла.", "correct": false}], "explanation": "Вікно is neuter."}, {"question": "Якого кольору соняшники?", "options": [{"text": "Жовті.", "correct": true}, {"text": "Жовта.", "correct": false}, {"text": "Жовте.", "correct": false}], "explanation": "Соняшники is plural."}, {"question": "Якого кольору прапор України?", "options": [{"text": "Синьо-жовтий.", "correct": true}, {"text": "Червоно-жовтий.", "correct": false}, {"text": "Сіро-жовтий.", "correct": false}], "explanation": "The standard phrase is синьо-жовтий прапор."}, {"question": "Якого кольору ваза?", "options": [{"text": "Синя.", "correct": true}, {"text": "Синій.", "correct": false}, {"text": "Синє.", "correct": false}], "explanation": "Ваза is feminine, so the short answer is синя."}, {"question": "Якого кольору листя?", "options": [{"text": "Зелене.", "correct": true}, {"text": "Зелений.", "correct": false}, {"text": "Зелена.", "correct": false}], "explanation": "Листя is neuter, so the color is зелене."}]`)} instruction={"Choose the natural question or short answer."} isUkrainian={false} />
 
 Start with the question, not with a color list. Say **Якого кольору...?** as a
 single phrase. You do not need to analyze why the form is **якого** yet.
@@ -105,7 +105,7 @@ At a small flower market, Natalka is choosing a bouquet:
 Наталка: Так, дякую. У синю стрічку.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -222,7 +222,7 @@ Liza and Dmytro are planning what to wear:
 Дмитро: Ні, білий светр сьогодні не треба.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -241,7 +241,7 @@ phrases are still **чорна сукня** and **Сукня чорна**.
 
 ### Синій чи блакитний
 
-<Quiz client:only='react' questions={JSON.parse(`[{"question": "A clear sky", "options": [{"text": "блакитне небо", "correct": true}, {"text": "синьо-жовте небо", "correct": false}, {"text": "коричневе небо", "correct": false}], "explanation": "For a clear sky, use блакитне небо."}, {"question": "The Ukrainian flag", "options": [{"text": "синьо-жовтий прапор", "correct": true}, {"text": "червоно-жовтий прапор", "correct": false}, {"text": "зелено-жовтий прапор", "correct": false}], "explanation": "The standard phrase is синьо-жовтий прапор."}, {"question": "A dark blue sweater", "options": [{"text": "синій светр", "correct": true}, {"text": "блакитна светр", "correct": false}, {"text": "синє светр", "correct": false}], "explanation": "Светр is masculine; синій also signals deep blue."}, {"question": "A light-blue postcard", "options": [{"text": "блакитна листівка", "correct": true}, {"text": "синій листівка", "correct": false}, {"text": "блакитне листівка", "correct": false}], "explanation": "Листівка is feminine."}, {"question": "A deep-blue sea", "options": [{"text": "синє море", "correct": true}, {"text": "блакитний море", "correct": false}, {"text": "синя море", "correct": false}], "explanation": "Море is neuter; синє море is a stable phrase."}, {"question": "A notebook that is dark green", "options": [{"text": "темно-зелений зошит", "correct": true}, {"text": "темна-зелена зошит", "correct": false}, {"text": "зелено-темний зошит", "correct": false}], "explanation": "Treat темно-зелений as one compound color phrase."}]`)} instruction={"Choose the better A1 color phrase."} isUkrainian={false} />
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "A clear sky", "options": [{"text": "блакитне небо", "correct": true}, {"text": "синьо-жовте небо", "correct": false}, {"text": "коричневе небо", "correct": false}], "explanation": "For a clear sky, use блакитне небо."}, {"question": "The Ukrainian flag", "options": [{"text": "синьо-жовтий прапор", "correct": true}, {"text": "червоно-жовтий прапор", "correct": false}, {"text": "зелено-жовтий прапор", "correct": false}], "explanation": "The standard phrase is синьо-жовтий прапор."}, {"question": "A dark blue sweater", "options": [{"text": "синій светр", "correct": true}, {"text": "блакитна светр", "correct": false}, {"text": "синє светр", "correct": false}], "explanation": "Светр is masculine; синій also signals deep blue."}, {"question": "A light-blue postcard", "options": [{"text": "блакитна листівка", "correct": true}, {"text": "синій листівка", "correct": false}, {"text": "блакитне листівка", "correct": false}], "explanation": "Листівка is feminine."}, {"question": "A deep-blue sea", "options": [{"text": "синє море", "correct": true}, {"text": "блакитний море", "correct": false}, {"text": "синя море", "correct": false}], "explanation": "Море is neuter; синє море is a stable phrase."}, {"question": "A notebook that is dark green", "options": [{"text": "темно-зелений зошит", "correct": true}, {"text": "темна-зелена зошит", "correct": false}, {"text": "зелено-темний зошит", "correct": false}], "explanation": "Treat темно-зелений as one compound color phrase."}]`)} instruction={"Choose the color phrase that best fits the description."} isUkrainian={false} />
 
 ## Синій ≠ блакитний
 
@@ -327,7 +327,7 @@ Try it with three things near you:
 Небо блакитне.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -408,7 +408,7 @@ sentence about it.
 
 ### Перевірка кольорів
 
-<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Якого кольору светр?", "isTrue": true, "explanation": "This is the standard color question phrase."}, {"statement": "In \\"Якого кольору є светр?\\", кольору is a genitive form.", "isTrue": true, "explanation": "Кольору is the genitive singular form of колір."}, {"statement": "Ручка синя.", "isTrue": true, "explanation": "Ручка is feminine, and синій becomes синя."}, {"statement": "Вікно синій.", "isTrue": false, "explanation": "Вікно is neuter; say Вікно синє."}, {"statement": "Синій and блакитний are both active A1 words here.", "isTrue": true, "explanation": "Синій is dark/deep blue; блакитний is light/sky blue."}, {"statement": "Голубий is a production target here.", "isTrue": false, "explanation": "It is passive recognition only here."}, {"statement": "У неї карі очі.", "isTrue": true, "explanation": "Карі очі is a natural fixed phrase."}, {"statement": "The Ukrainian flag phrase is синьо-жовтий прапор.", "isTrue": true, "explanation": "Keep this exact phrase."}]`)} instruction={"Decide if the statement is right."} isUkrainian={false} />
+<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Якого кольору светр?", "isTrue": true, "explanation": "This is the standard color question phrase."}, {"statement": "In \\"Якого кольору є светр?\\", кольору is a genitive form.", "isTrue": true, "explanation": "Кольору is the genitive singular form of колір."}, {"statement": "Ручка синя.", "isTrue": true, "explanation": "Ручка is feminine, and синій becomes синя."}, {"statement": "Вікно синій.", "isTrue": false, "explanation": "Вікно is neuter; say Вікно синє."}, {"statement": "Синій and блакитний both name shades of blue.", "isTrue": true, "explanation": "Use блакитний for a light, sky-blue shade."}, {"statement": "Голубий describes a deep blue like sapphire.", "isTrue": false, "explanation": "Голубий can describe the light blue of a clear sky. Синій can describe deeper blues, such as sapphire blue."}, {"statement": "У неї карі очі.", "isTrue": true, "explanation": "Карі очі is a natural fixed phrase."}, {"statement": "The Ukrainian flag phrase is синьо-жовтий прапор.", "isTrue": true, "explanation": "Keep this exact phrase."}]`)} instruction={"Decide if the statement is right."} isUkrainian={false} />
 
 ### Фрази з кольорами
 
@@ -420,10 +420,10 @@ sentence about it.
 :::info[🎧 🔗 External Resources]
 
 **📝 Articles:**
-- 📄 [Clothing — Ukrainian Phrasebook for Helping Refugees](https://www.ukrainianlessons.com/ph-clothing/) — Learner-safe clothing vocabulary that supports color descriptions of everyday items.
-- 📄 [Colors in Ukrainian + Pronunciation Trainer](https://www.ukrainianlessons.com/episode25/) — Ukrainian Lessons episode page with core color vocabulary and pronunciation practice, useful after the module.
-- 📄 [Dobra Forma: Adjectives (Gender and Number in Nominative)](https://opentext.ku.edu/dobraforma/chapter/16-1/) — Open textbook practice for adjective agreement in the nominative pattern reused by colors.
-- 📄 [Shopping for Clothes in Ukrainian](https://www.ukrainianlessons.com/episode32/) — Follow-up clothing context for color phrases; use for recognition, not for a full case lesson yet.
+- 📄 [Clothing — Ukrainian Phrasebook for Helping Refugees](https://www.ukrainianlessons.com/ph-clothing/) — Review the names of clothes so you can describe their colors.
+- 📄 [Colors in Ukrainian + Pronunciation Trainer](https://www.ukrainianlessons.com/episode25/) — Listen to the names of colors and practice saying them.
+- 📄 [Dobra Forma: Adjectives (Gender and Number in Nominative)](https://opentext.ku.edu/dobraforma/chapter/16-1/) — Practice matching adjective endings to the nouns they describe.
+- 📄 [Shopping for Clothes in Ukrainian](https://www.ukrainianlessons.com/episode32/) — Listen to the clothes-shopping dialogue, then try adding a color to a clothing word.
 - 📄 [Типові прикметники — Common Ukrainian Adjectives](https://www.ukrainianlessons.com/vocabulary-adjectives/) — Extra adjective repetition with audio for learners who want more color-adjective practice.
 :::
 

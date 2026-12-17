@@ -55,7 +55,7 @@ expect **-у/-ю**. Same visible ending, new job.
 Мама: Добре. Смачного!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -102,7 +102,7 @@ and **яйце** stay the same in these inanimate food lines.
 Колега: Добре, замовляй.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -162,7 +162,7 @@ Use the verbs with a direct object:
 Ми п'ємо чай.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -207,7 +207,7 @@ whole accusative case. Learn the live contrast:
 Це картопля. Я їм картоплю.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -225,7 +225,7 @@ Masculine and neuter inanimate nouns make your job easier:
 Це яблуко. Я їм яблуко.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -292,7 +292,7 @@ You can now build a small food day with correct verbs and direct objects:
 Діти п'ють молоко.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -316,7 +316,7 @@ Ukrainian. You are making food and drink lines sound clean: **Я їм кашу**
 
 <span id="repair-i-eat-i-drink-interference"></span>
 
-### Ремонти
+### Виправляємо помилки
 
 | Avoid | Use |
 | --- | --- |

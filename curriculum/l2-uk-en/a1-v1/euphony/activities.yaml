@@ -125,7 +125,7 @@ inline:
             correct: false
           - text: у
             correct: false
-        explanation: Ти й Олена is the planned smooth pattern.
+        explanation: "Between the vowel sounds in ти and Олена, use й."
       - prompt: Я ___ Максим ідемо в парк.
         options:
           - text: і
@@ -182,7 +182,7 @@ inline:
           - зі
           - з
           - на
-        explanation: Зі школи is a common smooth A1 phrase.
+        explanation: "Зі школи uses зі before the consonant group шк."
       - sentence: Софія ___ мною.
         answer: зі
         options:
@@ -352,7 +352,7 @@ workbook:
       - 5
   - type: error-correction
     title: Repair euphony interference
-    instruction: Choose the smooth Ukrainian repair for each learner sentence.
+    instruction: "Choose the wording that sounds smoother in each sentence."
     items:
       - sentence: Вона у школі.
         error: у школі

@@ -38,7 +38,7 @@ one item first, then the students name many.
 Учні: Це речі!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -63,7 +63,7 @@ At a small shop, plural forms appear because you want more than one object.
 Покупець: Дякую. Мої сумки маленькі, але ці речі легкі.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

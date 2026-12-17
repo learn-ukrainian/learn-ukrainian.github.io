@@ -299,7 +299,7 @@ workbook:
         explanation: Книги is plural.
   - type: fill-in
     title: Опис кімнати
-    instruction: Complete the room description with familiar A1.2 forms.
+    instruction: "Choose the word that completes each line about the room."
     items:
       - sentence: Це ___ кімната.
         answer: моя

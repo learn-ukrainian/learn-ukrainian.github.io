@@ -198,7 +198,7 @@ workbook:
         explanation: З takes the genitive form Києва.
   - type: true-false
     title: Toponym and identity guardrails
-    instruction: Decide whether the statement fits this lesson.
+    instruction: "Mark each statement about names and saying where you are from true or false."
     items:
       - statement: Україна, Київ, Львів, and Канада are proper names and use capital letters.
         correct: true
@@ -208,7 +208,7 @@ workbook:
         explanation: Київ changes to Києва after з.
       - statement: Я з України can state origin without є.
         correct: true
-        explanation: Є can be omitted here. Its omission is the short A1 model, rather than a ban on є.
+        explanation: "Я з України is a complete way to say where you are from."
       - statement: Вона львів'янка matches a woman from Lviv.
         correct: true
         explanation: Use the feminine demonym.

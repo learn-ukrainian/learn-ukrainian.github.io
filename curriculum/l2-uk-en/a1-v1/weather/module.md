@@ -25,7 +25,7 @@ walk today or tomorrow.
 Іванко: Добре! Тоді завтра гуляємо!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -49,7 +49,7 @@ The second scene connects weather to seasons and likes from earlier lessons.
 Галя: Мені подобається осінь. Восени красиво.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -112,7 +112,7 @@ You can also use the weather phrases with time words:
 Завтра буде тепло і сонячно.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -127,7 +127,7 @@ For a person, use **мені** with the state word:
 Мені ввечері було холодно.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -159,7 +159,7 @@ You can add months if you want a small calendar note:
 У жовтні прохолодно.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -177,7 +177,7 @@ Temperature can stay simple:
 Мінус десять - холодно.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -241,7 +241,7 @@ Now write your own five-line weather note:
 Мені подобається весна.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

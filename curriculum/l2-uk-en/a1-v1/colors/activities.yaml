@@ -76,7 +76,7 @@ inline:
             correct: false
           - text: Зелена.
             correct: false
-        explanation: Листя is neuter in this lesson, so answer зелене.
+        explanation: "Листя is neuter, so the color is зелене."
   - id: act-2
     type: fill-in
     title: Закінчення кольорів
@@ -174,7 +174,7 @@ inline:
   - id: act-4
     type: quiz
     title: Синій чи блакитний
-    instruction: Choose the better A1 color phrase.
+    instruction: "Choose the color phrase that best fits the description."
     items:
       - prompt: A clear sky
         options:
@@ -433,12 +433,12 @@ workbook:
       - statement: Вікно синій.
         answer: false
         explanation: Вікно is neuter; say Вікно синє.
-      - statement: Синій and блакитний are both active A1 words here.
+      - statement: "Синій and блакитний both name shades of blue."
         answer: true
-        explanation: Синій is dark/deep blue; блакитний is light/sky blue.
-      - statement: Голубий is a production target here.
+        explanation: "Use блакитний for a light, sky-blue shade."
+      - statement: "Голубий describes a deep blue like sapphire."
         answer: false
-        explanation: It is passive recognition only here.
+        explanation: "Голубий can describe the light blue of a clear sky. Синій can describe deeper blues, such as sapphire blue."
       - statement: У неї карі очі.
         answer: true
         explanation: Карі очі is a natural fixed phrase.

@@ -29,7 +29,7 @@ appointments happen on a specific day.
 Реєстраторка: Записано. До побачення!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -57,7 +57,7 @@ The second scene connects months, dates, and seasons.
 Марко: Це влітку!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -195,7 +195,7 @@ First: identify the day.
 Сьогодні четвер.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -209,7 +209,7 @@ Second: plan with a day phrase and a time phrase.
 В суботу я гуляю.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -224,7 +224,7 @@ Third: name the month and season.
 Влітку тепло.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -239,7 +239,7 @@ Fourth: give a date as a phrase.
 П'ятнадцятого березня.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -264,7 +264,7 @@ plan, one for a month, one for a season, and one for a birthday:
 День народження двадцять другого серпня.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

@@ -86,7 +86,7 @@ inline:
 workbook:
   - type: true-false
     title: A1 story check
-    instruction: Decide whether the sentence stays in the A1 story frame.
+    instruction: "Mark each sentence true if the words fit together and false if there is an error."
     items:
       - statement: 'Раніше я жив у Варшаві.'
         answer: true
@@ -96,10 +96,10 @@ workbook:
         explanation: 'Do not put буду before a present form. Use Зараз я живу.'
       - statement: 'Далі я буду подорожувати.'
         answer: true
-        explanation: 'Буду + infinitive is the A1 future pattern.'
+        explanation: "Буду + подорожувати tells what you will do in the future."
       - statement: 'Мене звати Софія.'
         answer: true
-        explanation: 'This is the normal A1 name phrase.'
+        explanation: "Use Мене звати and then give the name, Софія."
       - statement: "Мене звати Софію."
         answer: false
         explanation: 'With Мене звати, the name here is nominative Софія, not accusative Софію.'
@@ -177,7 +177,7 @@ workbook:
         explanation: "The subject я agrees with буду; будеш and будемо are other person/number forms. The infinitive remains unchanged."
   - type: quiz
     title: Repair the story
-    instruction: Choose the better A1 sentence.
+    instruction: "Choose the sentence that fits each prompt."
     items:
       - prompt: "— Де ти живеш? — ___"
         options:
@@ -196,7 +196,7 @@ workbook:
             correct: false
           - text: 'Далі я працюю учора.'
             correct: false
-        explanation: 'Буду + infinitive is the A1 future.'
+        explanation: "Use буду plus the infinitive to talk about what you will do later."
       - prompt: 'Which is the natural name sentence?'
         options:
           - text: 'Мене звати Данило.'

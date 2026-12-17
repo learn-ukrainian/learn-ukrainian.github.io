@@ -81,7 +81,7 @@ learn other adjective endings later.
 
 ### Яке питальне слово?
 
-<Quiz client:only='react' questions={JSON.parse(`[{"question": "стіл", "options": [{"text": "Який?", "correct": true}, {"text": "Яка?", "correct": false}, {"text": "Яке?", "correct": false}], "explanation": "Стіл is masculine, so ask Який?"}, {"question": "книга", "options": [{"text": "Яка?", "correct": true}, {"text": "Який?", "correct": false}, {"text": "Яке?", "correct": false}], "explanation": "Книга is feminine, so ask Яка?"}, {"question": "фото", "options": [{"text": "Яке?", "correct": true}, {"text": "Яка?", "correct": false}, {"text": "Який?", "correct": false}], "explanation": "Фото is neuter in this lesson, so ask Яке?"}, {"question": "кімната", "options": [{"text": "Яка?", "correct": true}, {"text": "Який?", "correct": false}, {"text": "Які?", "correct": false}], "explanation": "Кімната is feminine."}, {"question": "книги", "options": [{"text": "Які?", "correct": true}, {"text": "Яке?", "correct": false}, {"text": "Який?", "correct": false}], "explanation": "Книги is plural, so ask Які?"}, {"question": "вікно", "options": [{"text": "Яке?", "correct": true}, {"text": "Який?", "correct": false}, {"text": "Яка?", "correct": false}], "explanation": "Вікно is neuter."}]`)} instruction={"Choose the question word that fits the noun."} isUkrainian={false} />
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "стіл", "options": [{"text": "Який?", "correct": true}, {"text": "Яка?", "correct": false}, {"text": "Яке?", "correct": false}], "explanation": "Стіл is masculine, so ask Який?"}, {"question": "книга", "options": [{"text": "Яка?", "correct": true}, {"text": "Який?", "correct": false}, {"text": "Яке?", "correct": false}], "explanation": "Книга is feminine, so ask Яка?"}, {"question": "фото", "options": [{"text": "Яке?", "correct": true}, {"text": "Яка?", "correct": false}, {"text": "Який?", "correct": false}], "explanation": "Фото is neuter, so use Яке? to ask what it is like."}, {"question": "кімната", "options": [{"text": "Яка?", "correct": true}, {"text": "Який?", "correct": false}, {"text": "Які?", "correct": false}], "explanation": "Кімната is feminine."}, {"question": "книги", "options": [{"text": "Які?", "correct": true}, {"text": "Яке?", "correct": false}, {"text": "Який?", "correct": false}], "explanation": "Книги is plural, so ask Які?"}, {"question": "вікно", "options": [{"text": "Яке?", "correct": true}, {"text": "Який?", "correct": false}, {"text": "Яка?", "correct": false}], "explanation": "Вікно is neuter."}]`)} instruction={"Choose the question word that fits the noun."} isUkrainian={false} />
 
 Start with the question word. English has one easy phrase, "what kind of."
 Ukrainian asks it four ways because the noun still matters.
@@ -112,7 +112,7 @@ At a weekend book fair, Sofia and Taras are looking at a small table:
 Софія: Воно маленьке.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -129,7 +129,7 @@ not a word-for-word English sentence with "is."
 
 ### Заверши прикметник
 
-<FillIn client:only='react' items={JSON.parse(`[{"sentence": "велик__ стіл", "answer": "ий", "options": ["ий", "а", "е"]}, {"sentence": "нов__ книга", "answer": "а", "options": ["а", "ий", "е"]}, {"sentence": "чист__ вікно", "answer": "е", "options": ["е", "ий", "а"]}, {"sentence": "стар__ фото", "answer": "е", "options": ["е", "а", "ий"]}, {"sentence": "дорог__ телефон", "answer": "ий", "options": ["ий", "а", "е"]}, {"sentence": "дешев__ листівка", "answer": "а", "options": ["а", "е", "ий"]}, {"sentence": "гарн__ кімната", "answer": "а", "options": ["а", "ий", "е"]}, {"sentence": "брудн__ дзеркало", "answer": "е", "options": ["е", "а", "ий"]}, {"sentence": "світл__ плакат", "answer": "ий", "options": ["ий", "е", "а"]}, {"sentence": "нов__ книги", "answer": "і", "options": ["і", "а", "е"]}]`)} instruction={"Choose the adjective ending that matches the noun."} isUkrainian={false} />
+<FillIn client:only='react' items={JSON.parse(`[{"sentence": "велик__ стіл", "answer": "ий", "options": ["ий", "а", "е"]}, {"sentence": "нов__ книга", "answer": "а", "options": ["а", "ий", "е"]}, {"sentence": "чист__ вікно", "answer": "е", "options": ["е", "ий", "а"]}, {"sentence": "стар__ фото", "answer": "е", "options": ["е", "а", "ий"], "explanation": "Фото is neuter, so the adjective ends in -е here."}, {"sentence": "дорог__ телефон", "answer": "ий", "options": ["ий", "а", "е"]}, {"sentence": "дешев__ листівка", "answer": "а", "options": ["а", "е", "ий"]}, {"sentence": "гарн__ кімната", "answer": "а", "options": ["а", "ий", "е"]}, {"sentence": "брудн__ дзеркало", "answer": "е", "options": ["е", "а", "ий"]}, {"sentence": "світл__ плакат", "answer": "ий", "options": ["ий", "е", "а"]}, {"sentence": "нов__ книги", "answer": "і", "options": ["і", "а", "е"]}]`)} instruction={"Choose the adjective ending that matches the noun."} isUkrainian={false} />
 
 ## Який? Яка? Яке?
 
@@ -228,7 +228,7 @@ Here is the room pattern:
 Марія: Ліжко старе, але зручне.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -290,7 +290,7 @@ Now make your own three-line room description. Keep it short:
 У мене є новий стіл і стара лампа.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -344,7 +344,7 @@ common adjective mistakes.
 
 ### Модель речення
 
-<Quiz client:only='react' questions={JSON.parse(`[{"question": "Ось книга. Обери речення про неї.", "options": [{"text": "Книга нова.", "correct": true}, {"text": "Книгу нова.", "correct": false}, {"text": "Книга новий.", "correct": false}], "explanation": "Книга нова has feminine nominative agreement. Книгу is accusative; новий is masculine."}, {"question": "Ось стіл. Обери речення про нього.", "options": [{"text": "Стіл чистий.", "correct": true}, {"text": "Стіл чиста.", "correct": false}, {"text": "Столу чистий.", "correct": false}], "explanation": "Стіл is masculine nominative, so use чистий. Чиста is feminine; столу is not the subject form."}, {"question": "The window is big.", "options": [{"text": "Вікно велике.", "correct": true}, {"text": "Вікно великий.", "correct": false}, {"text": "Вікно велика.", "correct": false}], "explanation": "Вікно is neuter."}, {"question": "A nice postcard", "options": [{"text": "гарна листівка", "correct": true}, {"text": "гарний листівка", "correct": false}, {"text": "гарне листівка", "correct": false}], "explanation": "Листівка is feminine."}, {"question": "A useful atlas", "options": [{"text": "корисний атлас", "correct": true}, {"text": "корисна атлас", "correct": false}, {"text": "корисне атлас", "correct": false}], "explanation": "Атлас is masculine."}, {"question": "Interesting things", "options": [{"text": "цікаві речі", "correct": true}, {"text": "цікава речі", "correct": false}, {"text": "цікаве речі", "correct": false}], "explanation": "Plural phrases use цікаві."}]`)} instruction={"Choose the natural A1 sentence."} isUkrainian={false} />
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Ось книга. Обери речення про неї.", "options": [{"text": "Книга нова.", "correct": true}, {"text": "Книгу нова.", "correct": false}, {"text": "Книга новий.", "correct": false}], "explanation": "Книга нова has feminine nominative agreement. Книгу is accusative; новий is masculine."}, {"question": "Ось стіл. Обери речення про нього.", "options": [{"text": "Стіл чистий.", "correct": true}, {"text": "Стіл чиста.", "correct": false}, {"text": "Столу чистий.", "correct": false}], "explanation": "Стіл is masculine nominative, so use чистий. Чиста is feminine; столу is not the subject form."}, {"question": "The window is big.", "options": [{"text": "Вікно велике.", "correct": true}, {"text": "Вікно великий.", "correct": false}, {"text": "Вікно велика.", "correct": false}], "explanation": "Вікно is neuter."}, {"question": "A nice postcard", "options": [{"text": "гарна листівка", "correct": true}, {"text": "гарний листівка", "correct": false}, {"text": "гарне листівка", "correct": false}], "explanation": "Листівка is feminine."}, {"question": "A useful atlas", "options": [{"text": "корисний атлас", "correct": true}, {"text": "корисна атлас", "correct": false}, {"text": "корисне атлас", "correct": false}], "explanation": "Атлас is masculine."}, {"question": "Interesting things", "options": [{"text": "цікаві речі", "correct": true}, {"text": "цікава речі", "correct": false}, {"text": "цікаве речі", "correct": false}], "explanation": "Plural phrases use цікаві."}]`)} instruction={"Choose the description whose words match the thing named in the prompt."} isUkrainian={false} />
 
 ### Опиши кімнату
 
@@ -360,7 +360,7 @@ common adjective mistakes.
 
 ### Обери український рядок
 
-<Translate client:only='react' questions={JSON.parse(`[{"source": "My room is small but nice.", "options": [{"text": "Моя кімната маленька, але гарна.", "correct": true}, {"text": "Мій кімната маленький, але гарний.", "correct": false}, {"text": "Моє кімната маленьке, але гарне.", "correct": false}], "explanation": "Кімната is feminine."}, {"source": "The table is new and clean.", "options": [{"text": "Стіл новий і чистий.", "correct": true}, {"text": "Стіл нова і чиста.", "correct": false}, {"text": "Стіл нове і чисте.", "correct": false}], "explanation": "Стіл is masculine."}, {"source": "The photo is old.", "options": [{"text": "Фото старе.", "correct": true}, {"text": "Фото стара.", "correct": false}, {"text": "Фото старий.", "correct": false}], "explanation": "Фото is neuter in this lesson."}, {"source": "A cheap postcard", "options": [{"text": "дешева листівка", "correct": true}, {"text": "дешевий листівка", "correct": false}, {"text": "дешеве листівка", "correct": false}], "explanation": "Листівка is feminine."}, {"source": "Good afternoon.", "options": [{"text": "Добрий день.", "correct": true}, {"text": "Добра день.", "correct": false}, {"text": "Добре день.", "correct": false}], "explanation": "День is masculine, so the greeting is Добрий день."}, {"source": "The books are interesting.", "options": [{"text": "Книги цікаві.", "correct": true}, {"text": "Книги цікава.", "correct": false}, {"text": "Книги цікаве.", "correct": false}], "explanation": "Plural phrases use цікаві."}]`)} instruction={"Choose the Ukrainian sentence that matches the English cue."} isUkrainian={false} />
+<Translate client:only='react' questions={JSON.parse(`[{"source": "My room is small but nice.", "options": [{"text": "Моя кімната маленька, але гарна.", "correct": true}, {"text": "Мій кімната маленький, але гарний.", "correct": false}, {"text": "Моє кімната маленьке, але гарне.", "correct": false}], "explanation": "Кімната is feminine."}, {"source": "The table is new and clean.", "options": [{"text": "Стіл новий і чистий.", "correct": true}, {"text": "Стіл нова і чиста.", "correct": false}, {"text": "Стіл нове і чисте.", "correct": false}], "explanation": "Стіл is masculine."}, {"source": "The photo is old.", "options": [{"text": "Фото старе.", "correct": true}, {"text": "Фото стара.", "correct": false}, {"text": "Фото старий.", "correct": false}], "explanation": "Фото is neuter, so use старе to describe it."}, {"source": "A cheap postcard", "options": [{"text": "дешева листівка", "correct": true}, {"text": "дешевий листівка", "correct": false}, {"text": "дешеве листівка", "correct": false}], "explanation": "Листівка is feminine."}, {"source": "Good afternoon.", "options": [{"text": "Добрий день.", "correct": true}, {"text": "Добра день.", "correct": false}, {"text": "Добре день.", "correct": false}], "explanation": "День is masculine, so the greeting is Добрий день."}, {"source": "The books are interesting.", "options": [{"text": "Книги цікаві.", "correct": true}, {"text": "Книги цікава.", "correct": false}, {"text": "Книги цікаве.", "correct": false}], "explanation": "Plural phrases use цікаві."}]`)} instruction={"Choose the Ukrainian sentence that matches the English cue."} isUkrainian={false} />
 
 ### Швидка перевірка
 

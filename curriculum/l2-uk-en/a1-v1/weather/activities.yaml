@@ -79,7 +79,7 @@ inline:
           - погода
           - сонце
           - дощ
-        explanation: Яка сьогодні погода? is the target question.
+        explanation: "Use Яка сьогодні погода? to ask what the weather is like today."
       - sentence: — Завтра ___ сонячно. — Добре, гуляємо!
         answer: буде
         options:

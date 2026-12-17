@@ -50,7 +50,7 @@ not need the adjective endings yet.
 Офіціантка: Добре, одну хвилинку.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -90,7 +90,7 @@ You do not need to explain every ending while ordering.
 Офіціантка: Дякуємо, приходьте ще!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -118,7 +118,7 @@ is about ten percent, but it is not automatic. To praise the food, say
 Бариста: З вас сімдесят п'ять гривень.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -165,7 +165,7 @@ The blank is normally the direct object from lesson 37. This is why **кава**
 Я хочу воду.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -195,7 +195,7 @@ aloud:
 Маленьку каву із собою, будь ласка.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -232,7 +232,7 @@ Ask for a seat or menu politely:
 Перепрошую, можна рахунок?
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -250,7 +250,7 @@ If the server offers something extra, answer softly:
 Ще одну каву, будь ласка.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -308,7 +308,7 @@ A complete cafe visit can stay small:
 До побачення!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

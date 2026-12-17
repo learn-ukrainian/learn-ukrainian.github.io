@@ -241,7 +241,7 @@ inline:
             correct: false
           - text: Irregular like могти
             correct: false
-        explanation: Говорити is a Group Two review verb from the previous module.
+        explanation: "Говорити belongs to the second conjugation. With ти, use говориш."
       - prompt: допомогти
         options:
           - text: Infinitive after можу in this lesson

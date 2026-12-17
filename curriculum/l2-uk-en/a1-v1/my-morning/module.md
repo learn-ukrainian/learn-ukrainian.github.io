@@ -20,7 +20,7 @@ of a normal morning.
 Настя: О восьмій.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -40,7 +40,7 @@ The second dialogue compares a workday morning and a Saturday morning.
 Ліна: Потім гуляю.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

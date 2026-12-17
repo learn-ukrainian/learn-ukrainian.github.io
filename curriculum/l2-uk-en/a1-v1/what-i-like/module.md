@@ -42,7 +42,7 @@ The first dialogue uses **люблю + -ти** for actions.
 Віктор: Чудово!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -67,7 +67,7 @@ The second dialogue uses **мені подобається** for things.
 Анна: Мені теж.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -120,7 +120,7 @@ safe A1 habit:
 Я люблю слухати музику.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -148,7 +148,7 @@ has that form yet.
 Мені подобається Київ.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -204,7 +204,7 @@ Build a short personal answer:
 А ти?
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

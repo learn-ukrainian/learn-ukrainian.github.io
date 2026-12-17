@@ -87,7 +87,7 @@ is.
 
 ### Complete the health phrase
 
-<FillIn client:only='react' items={JSON.parse(`[{"sentence": "У мене болить ___.", "answer": "голова", "options": ["голова", "лікар", "аптека"]}, {"sentence": "Мені потрібен ___.", "answer": "лікар", "options": ["лікар", "голова", "лікарю"], "explanation": "Лікар means doctor."}, {"sentence": "У мене ___ 39 градусів.", "answer": "температура", "options": ["температура", "праворуч", "квиток"], "explanation": "Температура can be measured in degrees. Праворуч is a direction and квиток is not a temperature measurement."}, {"sentence": "___, будь ласка.", "answer": "Повторіть", "options": ["Повторіть", "Болить", "Нежить"]}]`)} instruction={"Choose the word that completes the A1 phrase."} isUkrainian={false} />
+<FillIn client:only='react' items={JSON.parse(`[{"sentence": "У мене болить ___.", "answer": "голова", "options": ["голова", "лікар", "аптека"]}, {"sentence": "Мені потрібен ___.", "answer": "лікар", "options": ["лікар", "голова", "лікарю"], "explanation": "Лікар means doctor."}, {"sentence": "У мене ___ 39 градусів.", "answer": "температура", "options": ["температура", "праворуч", "квиток"], "explanation": "Температура can be measured in degrees. Праворуч is a direction and квиток is not a temperature measurement."}, {"sentence": "___, будь ласка.", "answer": "Повторіть", "options": ["Повторіть", "Болить", "Нежить"]}]`)} instruction={"Choose the word that completes each phrase about symptoms or asking for help."} isUkrainian={false} />
 
 ### Що у вас болить?
 
@@ -104,7 +104,7 @@ is.
 Анна: Дякую.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -143,7 +143,7 @@ questions. Just make your first message clear.
 Фармацевт: Повторюю повільно.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -176,7 +176,7 @@ In this dialogue, you find a pharmacy and ask for help. The useful phrases are:
 Покупець: Дякую. Скільки це коштує?
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -317,7 +317,7 @@ Use these scripts as ready-made cards. Replace only the body word or place word.
 Добрий день. У мене болить спина. Мені потрібен лікар. Я не розумію. Повторіть, будь ласка.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -329,7 +329,7 @@ Support after the Ukrainian lines:
 Вибачте. Де тут лікарня? Мені погано. Говоріть повільніше, будь ласка.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -341,7 +341,7 @@ Support after the Ukrainian lines:
 Добрий день. У мене болить горло. У мене кашель. Мені потрібен лікар.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -385,7 +385,7 @@ One complete A1 message can be this short:
 Добрий день. У мене болить горло. У мене температура. Мені потрібен лікар. Повторіть, будь ласка.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -422,7 +422,7 @@ pharmacy help in short A1 Ukrainian.
 
 ### Phrase-level health check
 
-<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "У мене болить горло.", "isTrue": true, "explanation": "This follows У мене болить + body part."}, {"statement": "У мене болить голова.", "isTrue": true, "explanation": "This is the plain pattern У мене болить plus a body part."}, {"statement": "У мене кашель.", "isTrue": true, "explanation": "This is a fixed symptom phrase."}, {"statement": "Я хворий.", "isTrue": true, "explanation": "This is a plain A1 way for a male speaker to say he is ill."}, {"statement": "Мені потрібен лікар.", "isTrue": true, "explanation": "This is the help phrase."}]`)} instruction={"Decide whether the sentence is a clear A1 health phrase."} isUkrainian={false} />
+<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "У мене болить горло.", "isTrue": true, "explanation": "This follows У мене болить + body part."}, {"statement": "У мене болить голова.", "isTrue": true, "explanation": "This is the plain pattern У мене болить plus a body part."}, {"statement": "У мене кашель.", "isTrue": true, "explanation": "This is a fixed symptom phrase."}, {"statement": "Я хворий.", "isTrue": true, "explanation": "Хворий is the masculine form for saying you are ill."}, {"statement": "Мені потрібен лікар.", "isTrue": true, "explanation": "This is the help phrase."}]`)} instruction={"Mark each phrase true if it correctly expresses a symptom or asks for help."} isUkrainian={false} />
 
 ### Choose health lines
 
@@ -434,7 +434,7 @@ pharmacy help in short A1 Ukrainian.
 
 ### Repair health phrases
 
-<Quiz client:only='react' questions={JSON.parse(`[{"question": "Repair: У мене болить рукою.", "options": [{"text": "У мене болить рука.", "correct": true}, {"text": "У мене рука лікар.", "correct": false}, {"text": "Рука потрібен мене.", "correct": false}], "explanation": "Use У мене болить + body part."}, {"question": "Repair: Я потрібно лікар.", "options": [{"text": "Мені потрібен лікар.", "correct": true}, {"text": "Я потрібен лікар.", "correct": false}, {"text": "Лікар потрібно я.", "correct": false}], "explanation": "Use the fixed phrase Мені потрібен лікар."}, {"question": "Repair: У мене є нежитю.", "options": [{"text": "У мене нежить.", "correct": true}, {"text": "Я нежить болить.", "correct": false}, {"text": "Нежить потрібен.", "correct": false}], "explanation": "Use the simple phrase У мене нежить."}]`)} instruction={"Choose the natural Ukrainian repair."} isUkrainian={false} />
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Repair: У мене болить рукою.", "options": [{"text": "У мене болить рука.", "correct": true}, {"text": "У мене рука лікар.", "correct": false}, {"text": "Рука потрібен мене.", "correct": false}], "explanation": "Use У мене болить + body part."}, {"question": "Repair: Я потрібно лікар.", "options": [{"text": "Мені потрібен лікар.", "correct": true}, {"text": "Я потрібен лікар.", "correct": false}, {"text": "Лікар потрібно я.", "correct": false}], "explanation": "Use the fixed phrase Мені потрібен лікар."}, {"question": "Repair: У мене є нежитю.", "options": [{"text": "У мене нежить.", "correct": true}, {"text": "Я нежить болить.", "correct": false}, {"text": "Нежить потрібен.", "correct": false}], "explanation": "Use the simple phrase У мене нежить."}]`)} instruction={"Choose the wording that expresses the symptom or request correctly."} isUkrainian={false} />
 
 ### Say what hurts
 
@@ -442,7 +442,7 @@ pharmacy help in short A1 Ukrainian.
 
 ### Repair health phrases
 
-<ErrorCorrection client:only='react' instruction="Keep the speaker, the singular body part and the named illness or professional. Correct the form using a plain A1 health phrase." items={JSON.parse(`[{"sentence": "У мене болять голова.", "errorWord": "болять", "correctForm": "болить", "options": [], "explanation": "Singular голова takes singular болить."}, {"sentence": "У мене болить головою.", "errorWord": "головою", "correctForm": "голова", "options": [], "explanation": "The body part is nominative голова here, not instrumental головою."}, {"sentence": "Тарас: Я хвора.", "errorWord": "хвора", "correctForm": "хворий", "options": [], "explanation": "The stated male speaker Тарас uses хворий."}, {"sentence": "Я потрібно лікар.", "errorWord": "Я потрібно", "correctForm": "Мені потрібен", "options": [], "explanation": "Use Мені потрібен before лікар."}, {"sentence": "У мене нежитю.", "errorWord": "нежитю", "correctForm": "нежить", "options": [], "explanation": "Use nominative нежить to name the symptom."}]`)} isUkrainian={false} />
+<ErrorCorrection client:only='react' instruction="Correct the form while keeping the same speaker, body part, illness or person they need." items={JSON.parse(`[{"sentence": "У мене болять голова.", "errorWord": "болять", "correctForm": "болить", "options": [], "explanation": "Singular голова takes singular болить."}, {"sentence": "У мене болить головою.", "errorWord": "головою", "correctForm": "голова", "options": [], "explanation": "The body part is nominative голова here, not instrumental головою."}, {"sentence": "Тарас: Я хвора.", "errorWord": "хвора", "correctForm": "хворий", "options": [], "explanation": "The stated male speaker Тарас uses хворий."}, {"sentence": "Я потрібно лікар.", "errorWord": "Я потрібно", "correctForm": "Мені потрібен", "options": [], "explanation": "Use Мені потрібен before лікар."}, {"sentence": "У мене нежитю.", "errorWord": "нежитю", "correctForm": "нежить", "options": [], "explanation": "Use nominative нежить to name the symptom."}]`)} isUkrainian={false} />
 
 </TabItem>
 <TabItem label="Resources">

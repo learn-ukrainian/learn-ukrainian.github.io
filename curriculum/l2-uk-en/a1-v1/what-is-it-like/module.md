@@ -51,7 +51,7 @@ At a weekend book fair, Sofia and Taras are looking at a small table:
 Софія: Воно маленьке.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -161,7 +161,7 @@ Here is the room pattern:
 Марія: Ліжко старе, але зручне.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -223,7 +223,7 @@ Now make your own three-line room description. Keep it short:
 У мене є новий стіл і стара лампа.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

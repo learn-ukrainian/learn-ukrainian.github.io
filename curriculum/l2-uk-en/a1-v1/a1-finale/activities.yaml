@@ -77,7 +77,7 @@ inline:
   - id: act-3
     type: match-up
     title: Situation and phrase
-    instruction: Match each everyday situation with the A1 phrase.
+    instruction: "Match each situation with what you would say in Ukrainian."
     pairs:
       - left: 'introducing yourself'
         right: 'Мене звати...'
@@ -144,7 +144,7 @@ workbook:
             correct: false
           - text: 'Ми буде в кафе.'
             correct: false
-        explanation: 'Ходімо... is the A1 invitation phrase.'
+        explanation: "Use Ходімо to invite someone to go with you."
       - prompt: "— Де болить? — ___"
         options:
           - text: 'У мене болить голова.'
@@ -174,11 +174,11 @@ workbook:
         explanation: 'Завтра and буду читати mark the future.'
   - type: true-false
     title: A1 finale check
-    instruction: Decide whether the line is clear A1 Ukrainian.
+    instruction: "Mark each sentence true if the words fit together and false if there is an error."
     items:
       - statement: 'Мене звати Сара. Я з Канади.'
         answer: true
-        explanation: 'This is clear A1 identity language.'
+        explanation: "Use Мене звати to give your name and Я з to say where you are from."
       - statement: 'Вчора я снідає у кафе.'
         answer: false
         explanation: 'Я does not agree with third-person снідає.'
@@ -187,7 +187,7 @@ workbook:
         explanation: 'Зараз plus present їду is clear.'
       - statement: 'Завтра я буду читати українську.'
         answer: true
-        explanation: 'Буду + infinitive is the A1 future.'
+        explanation: "Буду followed by читати tells what you will do."
       - statement: "Мене звати Адаму."
         answer: false
         explanation: 'The name in Мене звати Адам is nominative, not dative Адаму.'

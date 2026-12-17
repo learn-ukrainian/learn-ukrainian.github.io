@@ -76,7 +76,7 @@ inline:
   - id: act-4
     type: quiz
     title: Choose the emergency phrase
-    instruction: Pick the clearest A1 phrase.
+    instruction: "Choose what you would say in each emergency or when asking for help."
     items:
       - prompt: "— Що сталося? — ___"
         options:

@@ -38,7 +38,7 @@ which version has fewer heavy sound collisions?
 Наталка: Так. А в Києві великий парк.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -62,7 +62,7 @@ The second dialogue connects people and a plan.
 Софія: Вони йдуть у театр.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -104,7 +104,7 @@ Say the pairs aloud:
 В офісі тихо.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -129,7 +129,7 @@ After a comma, pause, or colon, the same idea returns:
 Сьогодні тепло: у парку багато людей.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -171,7 +171,7 @@ Say these aloud:
 Ти й Олена йдете в театр.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -238,7 +238,7 @@ For the next places lessons, you will reuse these choices constantly:
 Я йду зі школи.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -254,7 +254,7 @@ One last practice line:
 У вівторок Іван і Яна працюють в офісі, а ввечері йдуть у театр.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

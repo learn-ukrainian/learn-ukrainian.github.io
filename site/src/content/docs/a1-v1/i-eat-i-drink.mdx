@@ -110,7 +110,7 @@ expect **-у/-ю**. Same visible ending, new job.
 Мама: Добре. Смачного!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -159,7 +159,7 @@ and **яйце** stay the same in these inanimate food lines.
 Колега: Добре, замовляй.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -180,7 +180,7 @@ form: **Я хочу воду**, **я хочу каву**, **я хочу суп**
 
 ### Choose the food line
 
-<Quiz client:only='react' questions={JSON.parse(`[{"question": "Я п'ю цю...", "options": [{"text": "каву", "correct": true}, {"text": "кава", "correct": false}, {"text": "кави", "correct": false}], "explanation": "Цю requires feminine accusative каву. Кава is nominative and кави is not the matching singular accusative."}, {"question": "Він їсть...", "options": [{"text": "рибу", "correct": true}, {"text": "риба", "correct": false}, {"text": "рибі", "correct": false}], "explanation": "Риба becomes рибу as a direct object."}, {"question": "Ми п'ємо цей...", "options": [{"text": "сік", "correct": true}, {"text": "соку", "correct": false}, {"text": "соком", "correct": false}], "explanation": "Цей selects a masculine inanimate accusative object сік. Соку and соком do not agree with цей here."}, {"question": "Вона їсть це...", "options": [{"text": "м'ясо", "correct": true}, {"text": "м'ясу", "correct": false}, {"text": "м'яса", "correct": false}], "explanation": "The specific neuter object це м’ясо agrees in accusative/nominative-shaped singular. М’ясу and м’яса do not agree with це."}, {"question": "Вони п'ють...", "options": [{"text": "воду", "correct": true}, {"text": "вода", "correct": false}, {"text": "воді", "correct": false}], "explanation": "Вода becomes воду."}, {"question": "Ти їси цю...", "options": [{"text": "кашу", "correct": true}, {"text": "каша", "correct": false}, {"text": "каші", "correct": false}], "explanation": "Цю requires feminine singular accusative кашу. Каша and каші do not agree with цю."}]`)} instruction={"Pick the natural A1 line."} isUkrainian={false} />
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Я п'ю цю...", "options": [{"text": "каву", "correct": true}, {"text": "кава", "correct": false}, {"text": "кави", "correct": false}], "explanation": "Цю requires feminine accusative каву. Кава is nominative and кави is not the matching singular accusative."}, {"question": "Він їсть...", "options": [{"text": "рибу", "correct": true}, {"text": "риба", "correct": false}, {"text": "рибі", "correct": false}], "explanation": "Риба becomes рибу as a direct object."}, {"question": "Ми п'ємо цей...", "options": [{"text": "сік", "correct": true}, {"text": "соку", "correct": false}, {"text": "соком", "correct": false}], "explanation": "Цей selects a masculine inanimate accusative object сік. Соку and соком do not agree with цей here."}, {"question": "Вона їсть це...", "options": [{"text": "м'ясо", "correct": true}, {"text": "м'ясу", "correct": false}, {"text": "м'яса", "correct": false}], "explanation": "The specific neuter object це м’ясо agrees in accusative/nominative-shaped singular. М’ясу and м’яса do not agree with це."}, {"question": "Вони п'ють...", "options": [{"text": "воду", "correct": true}, {"text": "вода", "correct": false}, {"text": "воді", "correct": false}], "explanation": "Вода becomes воду."}, {"question": "Ти їси цю...", "options": [{"text": "кашу", "correct": true}, {"text": "каша", "correct": false}, {"text": "каші", "correct": false}], "explanation": "Цю requires feminine singular accusative кашу. Каша and каші do not agree with цю."}]`)} instruction={"Choose the words that complete each line about eating or drinking."} isUkrainian={false} />
 
 ## Їсти і пити
 
@@ -221,7 +221,7 @@ Use the verbs with a direct object:
 Ми п'ємо чай.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -268,7 +268,7 @@ whole accusative case. Learn the live contrast:
 Це картопля. Я їм картоплю.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -286,7 +286,7 @@ Masculine and neuter inanimate nouns make your job easier:
 Це яблуко. Я їм яблуко.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -355,7 +355,7 @@ You can now build a small food day with correct verbs and direct objects:
 Діти п'ють молоко.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -379,7 +379,7 @@ Ukrainian. You are making food and drink lines sound clean: **Я їм кашу**
 
 <span id="repair-i-eat-i-drink-interference"></span>
 
-### Ремонти
+### Виправляємо помилки
 
 | Avoid | Use |
 | --- | --- |
@@ -425,7 +425,7 @@ Say them aloud with **я їм** and **я п'ю**.
 
 ### Direct object checks
 
-<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Я п'ю каву is correct.", "isTrue": true, "explanation": "Кава becomes каву."}, {"statement": "Я п'ю кава is correct.", "isTrue": false, "explanation": "Use каву after п'ю."}, {"statement": "Я їм хліб is correct.", "isTrue": true, "explanation": "Хліб stays хліб."}, {"statement": "Ми п'ємо молоко is correct.", "isTrue": true, "explanation": "Молоко stays молоко."}, {"statement": "Ти їсиш яблуко is correct.", "isTrue": false, "explanation": "The correct verb form is ти їси."}, {"statement": "Він їст суп is correct.", "isTrue": false, "explanation": "Use він їсть with the soft sign."}, {"statement": "Я хочу пити is a safe A1 line.", "isTrue": true, "explanation": "Хотіти can take an infinitive."}, {"statement": "Я хочу воду is also possible.", "isTrue": true, "explanation": "Вода becomes воду as the object of хочу."}]`)} instruction={"Decide whether each statement fits the A1 rule."} isUkrainian={false} />
+<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Я п'ю каву is correct.", "isTrue": true, "explanation": "Кава becomes каву."}, {"statement": "Я п'ю кава is correct.", "isTrue": false, "explanation": "Use каву after п'ю."}, {"statement": "Я їм хліб is correct.", "isTrue": true, "explanation": "Хліб stays хліб."}, {"statement": "Ми п'ємо молоко is correct.", "isTrue": true, "explanation": "Молоко stays молоко."}, {"statement": "Ти їсиш яблуко is correct.", "isTrue": false, "explanation": "The correct verb form is ти їси."}, {"statement": "Він їст суп is correct.", "isTrue": false, "explanation": "Use він їсть with the soft sign."}, {"statement": "Я хочу пити expresses a wish to drink.", "isTrue": true, "explanation": "Хотіти can take an infinitive."}, {"statement": "Я хочу воду is also possible.", "isTrue": true, "explanation": "Вода becomes воду as the object of хочу."}]`)} instruction={"Mark each statement about food and drink phrases true or false."} isUkrainian={false} />
 
 ### Lunch-box conversation
 
@@ -451,7 +451,7 @@ Say them aloud with **я їм** and **я п'ю**.
 :::info[🎧 🔗 External Resources]
 
 **🔗 Online resources:**
-- 🔗 **State Standard 2024, Topic 3** — A1-safe everyday eating and drinking lines inside the food and restaurant communicative domain.
+- 🔗 **State Standard 2024, Topic 3** — Review the topics listed for restaurant and cafe conversations.
 - 🔗 [ULP Season 1, Episode 32](https://www.ukrainianlessons.com/episode32/) — Beginner introduction to the accusative case for inanimate objects.
 :::
 

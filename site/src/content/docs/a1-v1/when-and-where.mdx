@@ -97,7 +97,7 @@ them.
 
 ### Complete the sentence
 
-<FillIn client:only='react' items={JSON.parse(`[{"sentence": "Я знаю, ___ це кафе.", "answer": "що", "options": ["що", "якого", "якому"], "explanation": "Що introduces the content clause; якого and якому cannot introduce це кафе."}, {"sentence": "Я не знаю, ___ парк.", "answer": "де", "options": ["де", "що", "коли"]}, {"sentence": "— Скажи, ___ урок. — О десятій.", "answer": "коли", "options": ["коли", "де", "що"], "explanation": "О десятій answers коли, not the location question де; що cannot introduce this time question."}, {"sentence": "Вона каже, ___ магазин близько.", "answer": "що", "options": ["що", "якого", "котрому"], "explanation": "Каже, що introduces what she says."}, {"sentence": "— Я знаю, ___ ти живеш. — Так, ти вже був у мене вдома.", "answer": "де", "options": ["де", "якому", "куди"], "explanation": "Де refers to the home already visited; якому requires a noun and куди is a destination, not the location of живеш."}, {"sentence": "— Ти знаєш, ___ зустріч? — О другій.", "answer": "коли", "options": ["коли", "що", "де"], "explanation": "О другій is a time answer, so коли fits. Що cannot introduce the question; де asks for a place."}, {"sentence": "Я думаю, ___ це правильно.", "answer": "що", "options": ["що", "якого", "якому"], "explanation": "Що introduces the thought; якого and якому cannot introduce це правильно."}, {"sentence": "Скажи, ___ нове кафе.", "answer": "де", "options": ["де", "коли", "що"]}]`)} instruction={"Complete each A1 sentence with the right connector."} isUkrainian={false} />
+<FillIn client:only='react' items={JSON.parse(`[{"sentence": "Я знаю, ___ це кафе.", "answer": "що", "options": ["що", "якого", "якому"], "explanation": "Що introduces the content clause; якого and якому cannot introduce це кафе."}, {"sentence": "Я не знаю, ___ парк.", "answer": "де", "options": ["де", "що", "коли"]}, {"sentence": "— Скажи, ___ урок. — О десятій.", "answer": "коли", "options": ["коли", "де", "що"], "explanation": "О десятій answers коли, not the location question де; що cannot introduce this time question."}, {"sentence": "Вона каже, ___ магазин близько.", "answer": "що", "options": ["що", "якого", "котрому"], "explanation": "Каже, що introduces what she says."}, {"sentence": "— Я знаю, ___ ти живеш. — Так, ти вже був у мене вдома.", "answer": "де", "options": ["де", "якому", "куди"], "explanation": "Де refers to the home already visited; якому requires a noun and куди is a destination, not the location of живеш."}, {"sentence": "— Ти знаєш, ___ зустріч? — О другій.", "answer": "коли", "options": ["коли", "що", "де"], "explanation": "О другій is a time answer, so коли fits. Що cannot introduce the question; де asks for a place."}, {"sentence": "Я думаю, ___ це правильно.", "answer": "що", "options": ["що", "якого", "якому"], "explanation": "Що introduces the thought; якого and якому cannot introduce це правильно."}, {"sentence": "Скажи, ___ нове кафе.", "answer": "де", "options": ["де", "коли", "що"]}]`)} instruction={"Choose the word that connects the two parts of each sentence."} isUkrainian={false} />
 
 ### Домовляємося про зустріч
 
@@ -110,7 +110,7 @@ them.
 Тарас: Добре. Тоді о шостій біля кафе.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -141,7 +141,7 @@ You do not need to name every grammar term. Just make one clear sentence.
 Олена: Так, це мій будинок. Заходь!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -173,7 +173,7 @@ connects a description to a noun.
 Марія: Добре. Я кажу йому, що ти хочеш зустрітися.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -388,15 +388,15 @@ Use this short checklist:
 
 ### Word job
 
-<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "що", "right": "fact or content"}, {"left": "де", "right": "place"}, {"left": "коли", "right": "time"}, {"left": "Я знаю, що...", "right": "I know that..."}, {"left": "Я знаю, де...", "right": "I know where..."}, {"left": "Скажи, коли...", "right": "Tell me when..."}]`)} instruction={"Match each connector with its A1 job."} isUkrainian={false} />
+<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "що", "right": "fact or content"}, {"left": "де", "right": "place"}, {"left": "коли", "right": "time"}, {"left": "Я знаю, що...", "right": "I know that..."}, {"left": "Я знаю, де...", "right": "I know where..."}, {"left": "Скажи, коли...", "right": "Tell me when..."}]`)} instruction={"Match each connector with the kind of information it introduces."} isUkrainian={false} />
 
 ### Guest conversation frames
 
 <FillIn client:only='react' items={JSON.parse(`[{"sentence": "Я знаю, ___ парк.", "answer": "де", "options": ["де", "що", "коли"]}, {"sentence": "— Скажи, ___ ти будеш біля фонтану. — О третій.", "answer": "коли", "options": ["коли", "що", "де"], "explanation": "О третій answers коли. Що cannot introduce this time question; де would ask for a place already supplied by біля фонтану."}, {"sentence": "Я бачу, ___ будинок близько.", "answer": "що", "options": ["що", "якого", "якому"], "explanation": "Що introduces the observed fact; якого and якому cannot introduce будинок близько."}, {"sentence": "Ти знаєш, ___ вулиця Садова?", "answer": "де", "options": ["де", "коли", "що"]}, {"sentence": "Я думаю, ___ це мій будинок.", "answer": "що", "options": ["що", "коли", "де"]}, {"sentence": "— Скажи, ___ зустріч у кафе. — О пів на шосту.", "answer": "коли", "options": ["коли", "де", "що"], "explanation": "The answer о пів на шосту selects коли. Де asks for a place, already supplied by у кафе; що cannot introduce this time question."}]`)} instruction={"Choose the word that completes each sentence."} isUkrainian={false} />
 
-### Recognition repair pairs
+### Match each sentence with its correction
 
-<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "Куди ти живеш?", "right": "Де ти живеш?"}, {"left": "Я знаю де Київ.", "right": "Я знаю, де Київ."}, {"left": "Звідки ти чекаєш?", "right": "Відколи ти чекаєш?"}, {"left": "Він спитав коли ми прийдемо.", "right": "Він спитав, коли ми прийдемо."}, {"left": "Я буду тут до того часу поки ти не прийдеш.", "right": "Я буду тут, поки ти не прийдеш."}, {"left": "Він читає з тих пір.", "right": "Він читає відтоді."}]`)} instruction={"Match each copied pattern with the Ukrainian repair."} isUkrainian={false} />
+<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "Куди ти живеш?", "right": "Де ти живеш?"}, {"left": "Я знаю де Київ.", "right": "Я знаю, де Київ."}, {"left": "Звідки ти чекаєш?", "right": "Відколи ти чекаєш?"}, {"left": "Він спитав коли ми прийдемо.", "right": "Він спитав, коли ми прийдемо."}, {"left": "Я буду тут до того часу поки ти не прийдеш.", "right": "Я буду тут, поки ти не прийдеш."}, {"left": "Він читає з тих пір.", "right": "Він читає відтоді."}]`)} instruction={"Match each sentence with the version that uses the right question word or punctuation."} isUkrainian={false} />
 
 ### Choose short complex sentences
 
@@ -404,7 +404,7 @@ Use this short checklist:
 
 ### Connector checks
 
-<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Що can ask a question and can also connect a fact.", "isTrue": true, "explanation": "Що це? and Я знаю, що це кафе both work."}, {"statement": "Де is the basic word for a static place.", "isTrue": true, "explanation": "Use де in Де кафе? and Я знаю, де кафе."}, {"statement": "Коли is useful for asking or giving a time.", "isTrue": true, "explanation": "Коли урок? and Скажи, коли урок."}, {"statement": "Ukrainian never writes a comma before що, де, or коли.", "isTrue": false, "explanation": "When these words connect two parts, write the comma before them."}, {"statement": "Куди ти живеш? is the best A1 question for a home address.", "isTrue": false, "explanation": "Use Де ти живеш? for a static place."}, {"statement": "At A1, the second part should stay short.", "isTrue": true, "explanation": "Short frames are the goal here."}, {"statement": "Що is a universal replacement for де and коли.", "isTrue": false, "explanation": "Use де for place and коли for time."}, {"statement": "Я думаю, що це добре is a useful A1 frame.", "isTrue": true, "explanation": "It is short and practical."}]`)} instruction={"Decide whether each statement fits this A1 module."} isUkrainian={false} />
+<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Що can ask a question and can also connect a fact.", "isTrue": true, "explanation": "Що це? and Я знаю, що це кафе both work."}, {"statement": "Де is the basic word for a static place.", "isTrue": true, "explanation": "Use де in Де кафе? and Я знаю, де кафе."}, {"statement": "Коли is useful for asking or giving a time.", "isTrue": true, "explanation": "Коли урок? and Скажи, коли урок."}, {"statement": "Ukrainian never writes a comma before що, де, or коли.", "isTrue": false, "explanation": "When these words connect two parts, write the comma before them."}, {"statement": "Куди ти живеш? is how you ask where someone lives.", "isTrue": false, "explanation": "Use Де ти живеш? for a static place."}, {"statement": "Коли can introduce the time in Я знаю, коли зустріч.", "isTrue": true, "explanation": "Коли introduces the time information after Я знаю."}, {"statement": "Що is a universal replacement for де and коли.", "isTrue": false, "explanation": "Use де for place and коли for time."}, {"statement": "Я думаю, що це добре uses що to introduce an opinion.", "isTrue": true, "explanation": "Що connects Я думаю to the thought це добре."}]`)} instruction={"Mark each statement about connectors true or false."} isUkrainian={false} />
 
 ### Repair what, where, when
 

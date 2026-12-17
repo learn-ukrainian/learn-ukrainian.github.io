@@ -208,20 +208,20 @@ inline:
 workbook:
   - type: true-false
     title: Food-shopping checks
-    instruction: Decide whether each statement fits A1.6.
+    instruction: "Mark each statement about food, ordering or shopping true or false."
     items:
-      - statement: 'Борщ is presented as a Ukrainian cultural food form.'
+      - statement: "Борщ is the Ukrainian word for borshch."
         answer: true
-        explanation: 'The checkpoint keeps борщ in Ukrainian cultural context.'
-      - statement: 'Вареники з картоплею is treated as a useful food phrase.'
+        explanation: "You can name the dish by itself or use it in an order."
+      - statement: "Вареники з картоплею are dumplings with potato filling."
         answer: true
-        explanation: 'Use the phrase as a memorized expression here.'
-      - statement: 'Adding -а to борщ is not the A1.6 target form.'
+        explanation: "З картоплею tells you what is inside the dumplings."
+      - statement: "In Я люблю борщ, the word борщ keeps the same form as in Це борщ."
         answer: true
         explanation: 'Use Я люблю борщ.'
       - statement: 'Мені каву з молоком, будь ласка is a cafe order.'
         answer: true
-        explanation: 'It is the ordering frame from M38.'
+        explanation: "Use Мені каву to ask for coffee and будь ласка to make the request polite."
       - statement: 'Скільки коштують помідори? asks a price for plural tomatoes.'
         answer: true
         explanation: 'Plural помідори takes коштують.'
@@ -231,9 +231,9 @@ workbook:
       - statement: 'Смачного! is a natural line when serving guests.'
         answer: true
         explanation: 'Use Смачного! before eating.'
-      - statement: 'This checkpoint starts A1.7 phone and email content.'
+      - statement: "Скільки коштують помідори? asks how many tomatoes there are."
         answer: false
-        explanation: 'A1.7 comes next; this checkpoint closes A1.6.'
+        explanation: "This question asks what the tomatoes cost. Скільки помідорів? asks how many tomatoes there are."
   - type: fill-in
     title: Build food-shopping lines
     instruction: Choose the word or phrase that completes each independent line.
@@ -392,7 +392,7 @@ workbook:
           - 'маму'
   - type: quiz
     title: Repair A1.6 interference
-    instruction: Pick the A1.6 sentence you would actually say.
+    instruction: "Choose the sentence you would use to talk about food, order or shop."
     items:
       - prompt: 'Repair: Я хочу вода.'
         options:

@@ -31,7 +31,7 @@ weekend activity. Notice the order: invitation + place + day + time.
 Вітя: Чудово!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -51,7 +51,7 @@ For a friendly short invitation, you can also use **Давай!**:
 Давай слухати музику.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -69,7 +69,7 @@ The second scene adds hobbies and frequency.
 Вітя: Іноді слухаю музику і малюю.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -118,7 +118,7 @@ For sports and games, use **грати у/в**. For musical instruments, use
 Ми граємо на піаніно.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -137,7 +137,7 @@ Culture places use **ходити в** or **ходити на** as ready phrases
 У Києві я часто ходжу в музей.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -174,7 +174,7 @@ The word **ніколи** needs **не**:
 Я ніколи не дивлюся фільми вночі.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -198,7 +198,7 @@ You can also count how often:
 Я читаю кожен день.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -220,7 +220,7 @@ A safe sentence is: **Я часто читаю цікаві книги у вих
 У Карпатах холодно, але ми часто фотографуємо.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -244,7 +244,7 @@ For free time, keep three patterns in your head:
 Ми рідко ходимо в театр.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -259,7 +259,7 @@ Support after the Ukrainian lines:
 Давай грати у футбол у четвер.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -273,7 +273,7 @@ Support after the Ukrainian lines:
 Буде дощ, тому ходімо в музей.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -290,7 +290,7 @@ Write five short lines about your free time:
 Якщо буде дощ, ходімо в музей.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

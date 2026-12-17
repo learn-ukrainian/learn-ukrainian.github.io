@@ -37,7 +37,7 @@ switch to **я поснідав** unless the speaker changes.
 Анна: Ввечері я повернулася додому, дивилася серіал і лягла спати.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -74,7 +74,7 @@ speaker. The story is easier to follow because the grammar does not jump.
 Анна: Так. Я купила продукти і повернулася додому.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -105,7 +105,7 @@ same speaker pattern.
 Свідок: Так, я бачив чоловіка в куртці та кепці.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

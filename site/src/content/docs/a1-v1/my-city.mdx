@@ -85,7 +85,7 @@ a location word, and one practical action.
 Аліна: Будь ласка!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -116,7 +116,7 @@ The second dialogue is about a neighborhood.
 Аліна: Парк близько. Він тут, біля бібліотеки.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -172,7 +172,7 @@ Build your city list in two columns:
 
 ### Place to action
 
-<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "аптека", "right": "купувати ліки"}, {"left": "бібліотека", "right": "читати книжку"}, {"left": "магазин", "right": "купувати хліб"}, {"left": "ресторан", "right": "вечеряти"}, {"left": "готель", "right": "спати"}, {"left": "вокзал", "right": "чекати поїзд"}, {"left": "музей", "right": "дивитися картини"}, {"left": "стадіон", "right": "дивитися матч"}]`)} instruction={"Match each city place with a natural A1 action."} isUkrainian={false} />
+<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "аптека", "right": "купувати ліки"}, {"left": "бібліотека", "right": "читати книжку"}, {"left": "магазин", "right": "купувати хліб"}, {"left": "ресторан", "right": "вечеряти"}, {"left": "готель", "right": "спати"}, {"left": "вокзал", "right": "чекати поїзд"}, {"left": "музей", "right": "дивитися картини"}, {"left": "стадіон", "right": "дивитися матч"}]`)} instruction={"Match each place with something you might do there."} isUkrainian={false} />
 
 **Локалізація в просторі: Місцевий відмінок.** After the object is named, answer **де?** with
 **у/в** or **на** plus the place form: **у місті**, **на вулиці**, **у центрі
@@ -220,7 +220,7 @@ The next module adds the full **куди?** direction forms.
 
 ### Куди б ви пішли?
 
-<Quiz client:only='react' questions={JSON.parse(`[{"question": "You need medicine. Which place?", "options": [{"text": "аптека", "correct": true}, {"text": "музей", "correct": false}, {"text": "стадіон", "correct": false}], "explanation": "Medicine is connected with аптека."}, {"question": "You want to read a book quietly. Which place?", "options": [{"text": "бібліотека", "correct": true}, {"text": "вокзал", "correct": false}, {"text": "банк", "correct": false}], "explanation": "Reading books fits бібліотека."}, {"question": "You need bread for dinner. Which place?", "options": [{"text": "магазин", "correct": true}, {"text": "театр", "correct": false}, {"text": "церква", "correct": false}], "explanation": "Food shopping fits магазин."}, {"question": "You want dinner with friends. Which place?", "options": [{"text": "ресторан", "correct": true}, {"text": "пошта", "correct": false}, {"text": "лікарня", "correct": false}], "explanation": "Dinner with friends fits ресторан."}, {"question": "You are waiting for a train. Which place?", "options": [{"text": "вокзал", "correct": true}, {"text": "готель", "correct": false}, {"text": "університет", "correct": false}], "explanation": "A train connects with вокзал."}, {"question": "You are a tourist and need a room. Which place?", "options": [{"text": "готель", "correct": true}, {"text": "кафе", "correct": false}, {"text": "стадіон", "correct": false}], "explanation": "A tourist room connects with готель."}]`)} instruction={"Choose the city place. Direction endings come in the next module."} isUkrainian={false} />
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "You need medicine. Which place?", "options": [{"text": "аптека", "correct": true}, {"text": "музей", "correct": false}, {"text": "стадіон", "correct": false}], "explanation": "Medicine is connected with аптека."}, {"question": "You want to read a book quietly. Which place?", "options": [{"text": "бібліотека", "correct": true}, {"text": "вокзал", "correct": false}, {"text": "банк", "correct": false}], "explanation": "Reading books fits бібліотека."}, {"question": "You need bread for dinner. Which place?", "options": [{"text": "магазин", "correct": true}, {"text": "театр", "correct": false}, {"text": "церква", "correct": false}], "explanation": "Food shopping fits магазин."}, {"question": "You want dinner with friends. Which place?", "options": [{"text": "ресторан", "correct": true}, {"text": "пошта", "correct": false}, {"text": "лікарня", "correct": false}], "explanation": "Dinner with friends fits ресторан."}, {"question": "You are waiting for a train. Which place?", "options": [{"text": "вокзал", "correct": true}, {"text": "готель", "correct": false}, {"text": "університет", "correct": false}], "explanation": "A train connects with вокзал."}, {"question": "You are a tourist and need a room. Which place?", "options": [{"text": "готель", "correct": true}, {"text": "кафе", "correct": false}, {"text": "стадіон", "correct": false}], "explanation": "A tourist room connects with готель."}]`)} instruction={"Choose the place that fits each situation."} isUkrainian={false} />
 
 Keep Ukrainian city language clean. Use **Київ** and **Kyiv**, not the
 Russian-imperial spelling. Use **Одеса / Odesa**, **Львів / Lviv**, and
@@ -302,7 +302,7 @@ imagined map.
 
 ### City language guardrails
 
-<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Use Київ and Kyiv for Ukraine's capital.", "isTrue": true, "explanation": "Kyiv is the Ukrainian English form."}, {"statement": "Площа is the Ukrainian word for square.", "isTrue": true, "explanation": "Use площа for a city square."}, {"statement": "У місті має багато парків is the best A1 model.", "isTrue": false, "explanation": "Say У місті є багато парків."}, {"statement": "Біля парку is a useful near-place phrase.", "isTrue": true, "explanation": "Біля takes a changed place form."}, {"statement": "На вулиці Шевченка is a correct street-location phrase.", "isTrue": true, "explanation": "Streets use на вулиці."}]`)} instruction={"Decide whether the statement fits the lesson."} isUkrainian={false} />
+<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Use Київ and Kyiv for Ukraine's capital.", "isTrue": true, "explanation": "Kyiv is the Ukrainian English form."}, {"statement": "Площа is the Ukrainian word for square.", "isTrue": true, "explanation": "Use площа for a city square."}, {"statement": "У місті має багато парків is how you say “There are many parks in the city.”", "isTrue": false, "explanation": "Say У місті є багато парків."}, {"statement": "Біля парку is a useful near-place phrase.", "isTrue": true, "explanation": "Біля takes a changed place form."}, {"statement": "На вулиці Шевченка is a correct street-location phrase.", "isTrue": true, "explanation": "Streets use на вулиці."}]`)} instruction={"Mark each statement about city words and phrases true or false."} isUkrainian={false} />
 
 ### Repair city interference
 
@@ -311,13 +311,7 @@ imagined map.
 </TabItem>
 <TabItem label="Resources">
 
-:::info[🎧 🔗 External Resources]
-
-**🔗 Online resources:**
-- 🔗 [Ukrainian Language: Unit 10, Page 1](https://ukrainianlanguage.uk/read/unit10/page10-1.htm) — Reachable beginner unit page for city and place reading support.
-- 🔗 [Ukrainian Language: Unit 10, Page 3](https://ukrainianlanguage.uk/read/unit10/page10-3.htm) — Follow-up page in the same city/location unit.
-- 🔗 [Ukrainian Language: Unit 10, Page 5](https://ukrainianlanguage.uk/read/unit10/page10-5.htm) — Additional reachable practice page for city and orientation vocabulary.
-:::
+*No external resources for this module.*
 
 </TabItem>
 </Tabs>
