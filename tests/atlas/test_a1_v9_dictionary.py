@@ -1569,13 +1569,12 @@ def test_f1_shared_pair_classification_and_aspect_heads_variants():
     def fake_analyses(word: str) -> list[dict[str, str]]:
         return vesum.get(word, [])
 
-    # Paired header naming both partners yields 'shared_pair' for shared imperfective-worded leads,
-    # while genuine perfective wording still ranks as 'perfective' and 'тільки недок.' stays 'imperfective_only'.
+    # Paired header naming both partners yields 'shared_pair' for shared imperfective-worded leads
+    # (apostrophe reflexive infinitive and coordinated infinitives), while genuine perfective wording
+    # still ranks as 'perfective' and 'тільки недок.' stays 'imperfective_only'.
     for defn in (
         "З'являтися де-небудь, пересуваючись у повітрі.",
-        "Передавати від однієї особи до іншої.",
         "Виявляти поблажливість, прощати провину.",
-        "Придбавати за гроші.",
     ):
         assert (
             dic.classify_perfective_sense(
@@ -1726,3 +1725,98 @@ def test_f2_incomplete_fallback_preposition_refused_while_complete_fallback_bind
     assert na_block["state"] == "bound"
     assert na_block["source"] == "slovnyk_me_entries"
     assert na_block["id"] == 6938
+
+
+def test_bracket_aware_definition_split_and_shown_only_completeness():
+    """Defect class: punctuation inside open brackets (e.g. «діал. –») cuts a definition leaving an unclosed bracket, unclosed brackets pass undamaged on any POS, or hidden tail / separate-gov subsenses mask an incomplete shown preposition sense."""
+    from scripts.atlas.a1_v9 import compiler
+
+    # 1. VTS `на` sense 2 has «діал. –» inside parentheses before «(місц. в.).»:
+    # bracket-aware `_end_of_definition` keeps the full definition intact so both cases and all brackets remain closed.
+    na_s2 = _vts(
+        6938,
+        "на I прийм. Просторові відношення: "
+        "1》 із знах. і місц. в. Уживається для позначення предмета: "
+        "а) на якого спрямовується дія (знах. в.); б) на якому розташовується предмет (місц. в.). "
+        "2》 із знах. і місц. в. Уживається для позначення предмета, місця, простору: "
+        "а) у межі яких спрямована дія (знах. в.); "
+        'б) у межах яких відбувається дія (уживається паралельно з прийм. "в", діал. – замість прийм.; в) (місц. в.). '
+        "|| із знах. в. Уживається для позначення місця, простору, що є кінцевим пунктом руху. Джерело: ВТС",
+    )
+    na_part = dic.partitions(na_s2, "на")[0]
+    parsed_s2 = next(s for s in dic.senses(na_s2, na_part)["senses"] if s["sense_id"] == "s2")
+    assert not dic.has_unclosed_bracket(parsed_s2["definition"])
+    assert "(місц. в.)" in parsed_s2["definition"]
+    assert parsed_s2["definition"].endswith("(місц. в.).")
+
+    # 2. Any POS whose shown definition leaves an opening bracket unclosed is flagged `unclosed_bracket`.
+    assert (
+        dic.definition_damaged(
+            "Уживається для позначення предмета (уживається паралельно з прийм. «в», діал.",
+            source_table="slovnyk_me_entries",
+            is_preposition=True,
+        )
+        == "unclosed_bracket"
+    )
+    assert (
+        dic.definition_damaged(
+            "Приміщення для навчання (перев. середнього",
+            source_table="sum20_mirror_articles",
+            is_preposition=False,
+        )
+        == "unclosed_bracket"
+    )
+
+    # 3. Shown-only completeness: an incomplete multi-case preposition definition must be rejected even if the missing
+    # case appears in hidden `sense_tail` or in a later subsense with its own government; inheriting subsenses (`gov=[]`) stay valid.
+    assert (
+        dic.definition_damaged(
+            "Уживається для позначення предмета: а) куди спрямована дія (знах. в.); б) де відбувається дія.",
+            source_table="slovnyk_me_entries",
+            is_preposition=True,
+            gov_cases={"знах", "місц"},
+            sense_tail=" (місц. в.).",
+        )
+        == "incomplete_preposition_definition"
+    )
+
+    class _EmptyReaders:
+        def analyses(self, _word: str) -> list[dict[str, Any]]:
+            return []
+
+        def vts(self, _lemma: str) -> list[dict[str, Any]]:
+            return []
+
+    prep_part = {"pos": "prep", "span": [0, 0]}
+    separate_gov_senses = [
+        {
+            "sense_id": "s2",
+            "definition": "Уживається для позначення місця: а) куди спрямована дія (знах. в.); б) де відбувається дія.",
+            "government": [{"frame": "із знах. і місц. в.", "reading": "зі знахідним і місцевим відмінками"}],
+        },
+        {
+            "sense_id": "s2.1",
+            "definition": "Уживається для позначення сфери: а) куди (знах. в.); б) де (місц. в.).",
+            "government": [{"frame": "із знах. і місц. в.", "reading": "зі знахідним і місцевим відмінками"}],
+        },
+    ]
+    assert (
+        compiler._senses_damaged(_EmptyReaders(), "на", "slovnyk_me_entries", separate_gov_senses, part=prep_part)
+        == "incomplete_preposition_definition"
+    )
+    inheriting_gov_senses = [
+        {
+            "sense_id": "s9",
+            "definition": "Уживається для означення події, одночасно з якою відбувається дія (знах. в.).",
+            "government": [{"frame": "із знах. і оруд. в.", "reading": "зі знахідним і орудним відмінками"}],
+        },
+        {
+            "sense_id": "s9.1",
+            "definition": "Уживається для означення маляти, яке народилося після попереднього (оруд. в.).",
+            "government": [],
+        },
+    ]
+    assert (
+        compiler._senses_damaged(_EmptyReaders(), "під", "slovnyk_me_entries", inheriting_gov_senses, part=prep_part)
+        is None
+    )

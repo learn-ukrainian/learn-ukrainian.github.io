@@ -1251,27 +1251,61 @@ def _definition_start(text: str, start: int, end: int) -> int:
     return end
 
 
+def has_unclosed_bracket(text: str) -> bool:
+    """True when `text` leaves an opening `(`, `[` or `«` unclosed (ignoring `)` list markers at depth 0)."""
+    for opener, closer in (("(", ")"), ("[", "]"), ("«", "»")):
+        depth = 0
+        for ch in text:
+            if ch == opener:
+                depth += 1
+            elif ch == closer and depth > 0:
+                depth -= 1
+        if depth > 0:
+            return True
+    return False
+
+
 def _end_of_definition(text: str, start: int, end: int) -> int:
-    # «і т. ін. (про рослини, тварин).» continues the definition: a parenthesis does not end it.
-    def_end = end
-    for match in DEF_END.finditer(text[:end]):
-        if match.start() > start:
-            def_end = match.start() + (1 if text[match.start()] in ".!?" else 0)
-            break
+    # «і т. ін. (про рослини, тварин).» continues the definition: a parenthesis does not end it,
+    # and punctuation inside open brackets (e.g. «(уживається ..., діал. – ...)») never terminates it.
+    def _inside_brackets(pos: int) -> bool:
+        p_depth = 0
+        b_depth = 0
+        g_depth = 0
+        for ch in text[start:pos]:
+            if ch == "(":
+                p_depth += 1
+            elif ch == ")" and p_depth > 0:
+                p_depth -= 1
+            elif ch == "[":
+                b_depth += 1
+            elif ch == "]" and b_depth > 0:
+                b_depth -= 1
+            elif ch == "«":
+                g_depth += 1
+            elif ch == "»" and g_depth > 0:
+                g_depth -= 1
+        return p_depth > 0 or b_depth > 0 or g_depth > 0
+
+    def _first_valid_end(from_pos: int) -> int:
+        for match in DEF_END.finditer(text[:end]):
+            if match.start() <= from_pos:
+                continue
+            token = match.group(0)
+            is_hard_sep = any(sep in token for sep in ("//", "||", "◇", "△", "○"))
+            if not is_hard_sep and _inside_brackets(match.start()):
+                continue
+            return match.start() + (1 if text[match.start()] in ".!?" else 0)
+        return end
+
+    def_end = _first_valid_end(start)
     if def_end < end and CONTENTLESS_DEF_END.search(text[start:def_end]):
         first = LIST_FIRST_POINT.match(text, def_end, end)
         if first:
             item_start = first.end()
             nxt = LIST_SECOND_POINT.search(text, item_start, end)
             nxt_stop = (nxt.start() + (1 if text[nxt.start()] == "." else 0)) if nxt else end
-            norm_stop = next(
-                (
-                    m.start() + (1 if text[m.start()] in ".!?" else 0)
-                    for m in DEF_END.finditer(text[:end])
-                    if m.start() > item_start
-                ),
-                end,
-            )
+            norm_stop = _first_valid_end(item_start)
             return min(nxt_stop, norm_stop)
     return def_end
 
@@ -1422,31 +1456,26 @@ def _is_incomplete_preposition_definition(
     *,
     gov_cases: set[str] | None = None,
     group_text: str | None = None,
-    sense_tail: str | None = None,
 ) -> bool:
-    """Detect an incomplete preposition sense in any source (primary or fallback) from source structure alone.
+    """Detect an incomplete preposition sense in any source strictly from the shown definition text.
 
-    Flags a sense when:
-      1. it introduces the first marked clause (`а)` or `1)`) of a split whose second clause (`б)` / `2)`) is missing;
-      2. its government names two or more cases while its parenthetical case explanations cover only a strict subset;
-      3. a preposition introducer formula ends with a dangling `;` or `:`.
+    Flags a sense when the shown text:
+      1. introduces the first marked clause (`а)` or `1)`) outside parens whose second clause (`б)` / `2)`) is missing;
+      2. declares two or more governed cases while parenthetical case explanations in the shown scope cover only a strict subset;
+      3. ends a preposition introducer formula with a dangling `;` or `:`.
     """
     scope = group_text if group_text is not None else text
-    if _CLAUSE_A_OPEN.search(text) and not _CLAUSE_B_OPEN.search(scope):
+    shown_outside = _mask_parens(text)
+    scope_outside = _mask_parens(scope)
+    if _CLAUSE_A_OPEN.search(shown_outside) and not _CLAUSE_B_OPEN.search(scope_outside):
         return True
-    if _CLAUSE_1_OPEN.search(text) and not _CLAUSE_2_OPEN.search(scope):
+    if _CLAUSE_1_OPEN.search(shown_outside) and not _CLAUSE_2_OPEN.search(scope_outside):
         return True
     if gov_cases and len(gov_cases) >= 2:
-        full_scope = f"{scope} {sense_tail}" if sense_tail else scope
-        explained = {m.lower() for par in _PAREN_GROUP_RE.findall(full_scope) for m in _CASE_ABBREV_RE.findall(par)}
+        explained = {m.lower() for par in _PAREN_GROUP_RE.findall(scope) for m in _CASE_ABBREV_RE.findall(par)}
         if explained and explained < gov_cases:
             return True
-    if PREP_DEF_INTRO.match(text):
-        if text.endswith((";", ":")):
-            return True
-        if sense_tail is not None and sense_tail.lstrip().startswith((";", ":")) and not sense_tail.lstrip(".;: \t\n"):
-            return True
-    return False
+    return bool(PREP_DEF_INTRO.match(text) and text.endswith((";", ":")))
 
 
 def definition_damaged(
@@ -1470,6 +1499,8 @@ def definition_damaged(
         return "repeated_word"
     if CONTENTLESS_DEF_END.search(text):
         return "contentless_definition"
+    if has_unclosed_bracket(text):
+        return "unclosed_bracket"
     if (
         source_table == "sum20_mirror_articles"
         and is_preposition
@@ -1485,7 +1516,6 @@ def definition_damaged(
         text,
         gov_cases=gov_cases,
         group_text=group_text,
-        sense_tail=sense_tail,
     ):
         return "incomplete_preposition_definition"
     if source_table == "sum20_mirror_articles" and vts_definitions and text not in vts_definitions:

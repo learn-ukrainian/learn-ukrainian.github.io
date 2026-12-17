@@ -8430,16 +8430,21 @@ def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_w
     compiled = {r["word"]: build.compile_word_card(readers, r, None, {}, {}, get_aux=lambda: aux) for r in rows}
     assert all(compiled.values())
 
-    # 1. Stale imperfective «Док. до дзвони́ти.» decision on подзвонити is rejected with decision_sense_aspect_mismatch.
+    # 1. подзвонити promotes its sourced perfective sense s2 first and clears held:perfective_sense_missing,
+    # while a stale decision picking s1 («Док. до дзвони́ти.») is still rejected with decision_sense_aspect_mismatch
+    # and a decision picking s2 («Ви́кликати дзвінком.») is accepted.
     podz_card = copy.deepcopy(compiled["подзвонити"])
     assert podz_card is not None
-    assert "held:perfective_sense_missing" in podz_card["publication"]["holds"]
+    assert "held:perfective_sense_missing" not in podz_card["publication"]["holds"]
+    assert podz_card["senses"][0]["sense_id"] == "s2"
+    podz_s1 = next(s for s in podz_card["senses"] if s["sense_id"] == "s1")
+    podz_s2 = next(s for s in podz_card["senses"] if s["sense_id"] == "s2")
     podz_link = examples.meaning_form_link(podz_card["identity"])
     stale_perf_dec = {
         "word": "подзвонити",
         "entry": 101,
         "sense_id": "s1",
-        "definition_sha256": sources.text_sha256(podz_card["senses"][0]["definition"]),
+        "definition_sha256": sources.text_sha256(podz_s1["definition"]),
         "meaning_form_link_sha256": podz_link,
         "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "pick-1"},
         "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-1"},
@@ -8448,6 +8453,14 @@ def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_w
     res_bad_perf = decisions.apply_decision(podz_card, stale_perf_dec, readers, set())
     assert res_bad_perf["sense_approved"] is False
     assert "decision_sense_aspect_mismatch" in res_bad_perf["reasons"]
+    good_perf_dec = {
+        **stale_perf_dec,
+        "sense_id": "s2",
+        "definition_sha256": sources.text_sha256(podz_s2["definition"]),
+    }
+    res_good_perf = decisions.apply_decision(copy.deepcopy(podz_card), good_perf_dec, readers, set())
+    assert res_good_perf["sense_approved"] is True
+    assert "decision_sense_aspect_mismatch" not in res_good_perf["reasons"]
 
     # Shared paired sense on a certified perfective verb (`прилетіти` in paired ПРИЛІТА́ТИ ... недок., ПРИЛЕТІ́ТИ ... док.)
     # compiles as ready, passes decision replay, renders the top-of-card shared notice, and waits when approved examples are missing.
@@ -8473,34 +8486,228 @@ def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_w
     pryl_finished, pryl_reasons = build.evaluate_card(pryletity_rec, res_pryl)
     assert pryl_finished is False
     assert "example_unavailable" in pryl_reasons
-    # Rendered card shows the exact shared-meaning notice above the meaning, linking the partner when present on the page.
-    pryl_with_partner = copy.deepcopy(pryletity_rec)
-    pryl_with_partner["aspect_partners"] = [
-        {**p, "card_id": "wc_prylit000001"} if p["lemma"] == "прилітати" else p
-        for p in pryl_with_partner["aspect_partners"]
-    ]
-    pryl_html_linked = preview.render_card(
-        pryl_with_partner,
-        finished=pryl_finished,
-        waiting_reasons=pryl_reasons,
-        rendered_ids={pryl_with_partner["card_id"], "wc_prylit000001"},
+    # Rendered browse page built through preview.render_browse_page shows the shared-meaning notice above the
+    # meaning: plain partner name when the partner card is absent from the page, and a live link when the
+    # compiled pair (partner + perfective) are both built onto the page.
+    pryl_page_html = preview.render_browse_page(
+        [pryletity_rec],
+        [{"card_id": pryletity_rec["card_id"], "word": "прилетіти", "lesson": 37, "reasons": pryl_reasons}],
+        {"pins": {}},
+        lessons={pryletity_rec["card_id"]: 37},
+        finished_ids=set(),
     )
-    pryl_el = _parse_html(pryl_html_linked)
-    shared_p = pryl_el.find(tag="p", cls="wc-shared-sense")
+    pryl_el = _parse_html(pryl_page_html).find(tag="article", elem_id=pryletity_rec["card_id"])
+    assert pryl_el is not None
+    unlinked_p = pryl_el.find(tag="p", cls="wc-shared-sense")
+    assert unlinked_p is not None
+    unlinked_txt = unlinked_p.visible_text()
+    assert "прилітати (недок.)" in unlinked_txt and "прилетіти (док.)" in unlinked_txt
+    assert unlinked_p.find(tag="a") is None
+    pryl_main = pryl_page_html.split("<main", 1)[1]
+    assert pryl_main.index("wc-shared-sense") < pryl_main.index("wc-lesson-sense")
+
+    # Build a paired browse page through compiler.compile_card + preview.render_browse_page so the partner
+    # card_id is resolved by the real pipeline rather than hand-assigned.
+    from scripts.atlas.a1_v9 import compiler
+
+    class _PairBuildReaders:
+        def __init__(self) -> None:
+            self._forms = {
+                901: [
+                    {
+                        "id": 1,
+                        "entry_id": 901,
+                        "form": "давати",
+                        "lemma": "давати",
+                        "pos": "verb",
+                        "tags": "verb:imperf:inf",
+                    },
+                    {
+                        "id": 2,
+                        "entry_id": 901,
+                        "form": "даю",
+                        "lemma": "давати",
+                        "pos": "verb",
+                        "tags": "verb:imperf:pres:s:1",
+                    },
+                    {
+                        "id": 3,
+                        "entry_id": 901,
+                        "form": "давав",
+                        "lemma": "давати",
+                        "pos": "verb",
+                        "tags": "verb:imperf:past:m",
+                    },
+                ],
+                902: [
+                    {"id": 4, "entry_id": 902, "form": "дати", "lemma": "дати", "pos": "verb", "tags": "verb:perf:inf"},
+                    {
+                        "id": 5,
+                        "entry_id": 902,
+                        "form": "дам",
+                        "lemma": "дати",
+                        "pos": "verb",
+                        "tags": "verb:perf:futr:s:1",
+                    },
+                    {
+                        "id": 6,
+                        "entry_id": 902,
+                        "form": "дав",
+                        "lemma": "дати",
+                        "pos": "verb",
+                        "tags": "verb:perf:past:m",
+                    },
+                ],
+            }
+            self._vts_text = (
+                "давати дава́ти даю́, дає́ш, недок., да́ти, дам, даси́, дасть, дамо́, дасте́, даду́ть, док., перех. "
+                "1》 Передавати від однієї особи до іншої. Джерело: ВТС"
+            )
+
+        def entry_forms(self, entry_id: int) -> list[dict[str, Any]]:
+            return self._forms[entry_id]
+
+        def lemma_entries(self, lemma: str, _pos: str) -> list[int]:
+            return {"давати": [901], "дати": [902]}.get(lemma, [])
+
+        def ulif_entries(self, lemma: str) -> list[dict[str, Any]]:
+            return {
+                "давати": [
+                    {
+                        "id": 801,
+                        "headword": "дава́ти",
+                        "label": "дієслово недоконаного виду",
+                        "status": "ok",
+                        "sha256": "1" * 64,
+                    }
+                ],
+                "дати": [
+                    {
+                        "id": 802,
+                        "headword": "да́ти",
+                        "label": "дієслово доконаного виду",
+                        "status": "ok",
+                        "sha256": "2" * 64,
+                    }
+                ],
+            }.get(lemma, [])
+
+        def ulif_forms(self, entry_id: int) -> list[dict[str, Any]]:
+            return {
+                801: [
+                    {"id": 1, "form": "давати", "stressed": "дава́ти", "tags": ["verb", "imperf", "inf"], "variant": 1},
+                    {
+                        "id": 2,
+                        "form": "даю",
+                        "stressed": "даю́",
+                        "tags": ["verb", "imperf", "pres", "s", "1"],
+                        "variant": 1,
+                    },
+                    {
+                        "id": 3,
+                        "form": "давав",
+                        "stressed": "дава́в",
+                        "tags": ["verb", "imperf", "past", "m"],
+                        "variant": 1,
+                    },
+                ],
+                802: [
+                    {"id": 4, "form": "дати", "stressed": "да́ти", "tags": ["verb", "perf", "inf"], "variant": 1},
+                    {
+                        "id": 5,
+                        "form": "дам",
+                        "stressed": "дам",
+                        "tags": ["verb", "perf", "futr", "s", "1"],
+                        "variant": 1,
+                    },
+                    {"id": 6, "form": "дав", "stressed": "дав", "tags": ["verb", "perf", "past", "m"], "variant": 1},
+                ],
+            }.get(entry_id, [])
+
+        def ulif_paradigm_page(self, _entry_id: int) -> tuple[dict[str, Any] | None, str | None]:
+            return None, None
+
+        def stress(self, form: str, _tags: str | None, _lemma: str | None) -> dict[str, Any]:
+            if paradigm.syllables(form) <= 1:
+                return {"state": "none", "reason": None, "readings": []}
+            return {
+                "state": "marked",
+                "reason": None,
+                "readings": [{"reading": form + "́", "evidence": ["ulif_forms:1"]}],
+            }
+
+        def sum20_official(self, _lemma: str) -> list[dict[str, Any]]:
+            return []
+
+        def sum20_mirror(self, _lemma: str) -> list[dict[str, Any]]:
+            return []
+
+        def vts(self, lemma: str) -> list[dict[str, Any]]:
+            if lemma == "давати":
+                return [
+                    {
+                        "table": "slovnyk_me_entries",
+                        "id": 1796,
+                        "headword": "давати",
+                        "article_text": self._vts_text,
+                        "sha256": "3" * 64,
+                    }
+                ]
+            if lemma == "дати":
+                return [
+                    {
+                        "table": "slovnyk_me_entries",
+                        "id": 1844,
+                        "headword": "дати",
+                        "article_text": "дати див. давати. Джерело: ВТС",
+                        "sha256": "4" * 64,
+                    }
+                ]
+            return []
+
+        def anna_pairs(self) -> dict[str, Any]:
+            return {}
+
+        def verb_derivatives(self, _lemma: str) -> dict[str, list[dict[str, Any]]]:
+            return {"adjp": [], "advp": []}
+
+        def analyses(self, word: str) -> list[dict[str, Any]]:
+            if word == "передавати":
+                return [{"lemma": "передавати", "pos": "verb", "tags": "verb:imperf:inf"}]
+            return []
+
+    pair_readers = _PairBuildReaders()
+    pair_ids = {"давати": "wc_davaty_real1", "дати": "wc_daty_real002"}
+    davaty_card = compiler.compile_card(
+        {"word_id": "W-901", "card_id": pair_ids["давати"], "text": "давати", "entry": {"entry_id": 901}},
+        pair_readers,
+        aux,
+        pair_ids,
+    )
+    daty_card = compiler.compile_card(
+        {"word_id": "W-902", "card_id": pair_ids["дати"], "text": "дати", "entry": {"entry_id": 902}},
+        pair_readers,
+        aux,
+        pair_ids,
+    )
+    daty_card["views"] = {"a1": {"sense_id": daty_card["senses"][0]["sense_id"], "lesson": 15}}
+    linked_page_html = preview.render_browse_page(
+        [davaty_card, daty_card],
+        [],
+        {"pins": {}},
+        lessons={davaty_card["card_id"]: 15, daty_card["card_id"]: 15},
+        finished_ids={davaty_card["card_id"], daty_card["card_id"]},
+    )
+    daty_el = _parse_html(linked_page_html).find(tag="article", elem_id=daty_card["card_id"])
+    assert daty_el is not None
+    shared_p = daty_el.find(tag="p", cls="wc-shared-sense")
     assert shared_p is not None
-    assert "Спільне значення пари: прилітати (недок.) і прилетіти (док.)" in shared_p.visible_text()
+    shared_txt = shared_p.visible_text()
+    assert "давати (недок.)" in shared_txt and "дати (док.)" in shared_txt
     partner_link = shared_p.find(tag="a", cls="wc-partner-link")
-    assert partner_link is not None and partner_link.attrs.get("href") == "#wc_prylit000001"
-    assert pryl_html_linked.index("wc-shared-sense") < pryl_html_linked.index("wc-lesson-sense")
-    # When the partner card is absent from rendered_ids, no broken anchor link is emitted.
-    pryl_html_unlinked = preview.render_card(
-        pryl_with_partner,
-        finished=pryl_finished,
-        waiting_reasons=pryl_reasons,
-        rendered_ids={pryl_with_partner["card_id"]},
-    )
-    unlinked_p = _parse_html(pryl_html_unlinked).find(tag="p", cls="wc-shared-sense")
-    assert unlinked_p is not None and unlinked_p.find(tag="a") is None
+    assert partner_link is not None and partner_link.attrs.get("href") == f"#{davaty_card['card_id']}"
+    linked_main = linked_page_html.split("<main", 1)[1]
+    assert linked_main.index("wc-shared-sense") < linked_main.index("wc-lesson-sense")
 
     # First example on a ready perfective card must use the perfective form, never only its imperfective partner.
     imperf_ex_text = "Птах прилітав до саду."
@@ -8576,16 +8783,6 @@ def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_w
     res_imp_only = decisions.apply_decision(imperf_only_rec, pryletity_dec, readers, set())
     assert res_imp_only["sense_approved"] is False
     assert "decision_sense_aspect_mismatch" in res_imp_only["reasons"]
-
-    # Approved genuine perfective s2 («Ви́кликати дзвінком.») passes and clears held:perfective_sense_missing.
-    good_perf_dec = {
-        **stale_perf_dec,
-        "sense_id": "s2",
-        "definition_sha256": sources.text_sha256(podz_card["senses"][1]["definition"]),
-    }
-    res_good_perf = decisions.apply_decision(podz_card, good_perf_dec, readers, set())
-    assert res_good_perf["sense_approved"] is True
-    assert "held:perfective_sense_missing" not in podz_card["publication"]["holds"]
 
     # 2. Pre-repair decisions on що (header «ЩО¹, чого́») and великий s1.1 («вели́ке, кого, с.») without
     # `core_government_sha256` reopen to waiting (`decision_government_reopened`), while genuine control `любити` stays approved!

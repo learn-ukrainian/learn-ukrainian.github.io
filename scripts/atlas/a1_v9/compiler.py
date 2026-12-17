@@ -638,20 +638,26 @@ def _senses_damaged(
 
     analyses_fn = getattr(readers, "analyses", None)
     is_prep = part is None or part.get("pos") == "prep"
-    group_texts: dict[str, str] = {}
+    shown_scopes: list[str | None] = []
     if is_prep:
-        by_major: dict[str, list[str]] = {}
-        for s in sense_list:
+        for idx, s in enumerate(sense_list):
             major = str(s.get("sense_id") or "").split(".")[0]
             pieces = [str(s.get("definition") or "").strip()]
-            if source is not None and part is not None:
-                s_tail = dic.sense_body_tail(source, part, s)
-                if s_tail:
-                    pieces.append(s_tail.strip())
-            by_major.setdefault(major, []).extend(p for p in pieces if p)
-        group_texts = {major: " ".join(parts) for major, parts in by_major.items()}
+            # Include only immediately following same-major subsenses that inherit this sense's
+            # government (empty `government`), never unshown `sense_body_tail` or subsenses
+            # that declare their own government.
+            for nxt in sense_list[idx + 1 :]:
+                nxt_major = str(nxt.get("sense_id") or "").split(".")[0]
+                if nxt_major != major or (nxt.get("government") or []):
+                    break
+                nxt_def = str(nxt.get("definition") or "").strip()
+                if nxt_def:
+                    pieces.append(nxt_def)
+            shown_scopes.append(" ".join(p for p in pieces if p))
+    else:
+        shown_scopes = [None] * len(sense_list)
 
-    for sense in sense_list:
+    for idx, sense in enumerate(sense_list):
         text = sense.get("definition") or ""
         if not text:
             continue
@@ -665,7 +671,6 @@ def _senses_damaged(
             or "," in (str(g.get("reading") or g.get("frame") or ""))
             for g in govs
         )
-        major = str(sense.get("sense_id") or "").split(".")[0]
         reason = dic.definition_damaged(
             text,
             source_table=source_table,
@@ -676,7 +681,7 @@ def _senses_damaged(
             sense_tail=tail,
             multi_case=multi_case,
             gov_cases=gov_cases,
-            group_text=group_texts.get(major) if is_prep else None,
+            group_text=shown_scopes[idx] if is_prep else None,
         )
         if reason:
             return reason
@@ -707,7 +712,13 @@ def _partition_perfective_rank(
     *,
     allow_pron: bool = False,
 ) -> int:
-    """Rank one verb partition for a perfective lemma: 3=perfective lead, 2=shared paired lead, 1=other."""
+    """Rank one verb partition for a perfective lemma across all its senses.
+
+    4 = lead sense is genuinely perfective;
+    3 = lead sense is a shared paired-header sense;
+    2 = another sense in the article is genuinely perfective or shared_pair;
+    1 = no sense in the article describes the perfective.
+    """
     if part.get("partition") == "redirect":
         target = dic.redirect_target(source)
         if not target:
@@ -734,16 +745,21 @@ def _partition_perfective_rank(
     senses = [s for s in _partition_senses(source, part) if s.get("definition")]
     if not senses:
         return 1
-    first_fit = dic.classify_perfective_sense(
-        senses[0],
-        analyses=analyses_fn,
-        ulif_entries=ulif_fn,
-        is_combined_article=is_comb,
-        pair_names_both=pair_names_both,
-    )
-    if first_fit == "perfective":
+    fits = [
+        dic.classify_perfective_sense(
+            s,
+            analyses=analyses_fn,
+            ulif_entries=ulif_fn,
+            is_combined_article=is_comb,
+            pair_names_both=pair_names_both,
+        )
+        for s in senses
+    ]
+    if fits[0] == "perfective":
+        return 4
+    if fits[0] == "shared_pair":
         return 3
-    if first_fit == "shared_pair":
+    if any(f in ("perfective", "shared_pair") for f in fits[1:]):
         return 2
     return 1
 
@@ -752,7 +768,7 @@ def _partition_has_perfective_sense(
     readers: SourceReaders, lemma: str, source: dict[str, Any], part: dict[str, Any]
 ) -> bool:
     """True when `(source, part)` has a genuinely perfective lead sense."""
-    return _partition_perfective_rank(readers, lemma, source, part) == 3
+    return _partition_perfective_rank(readers, lemma, source, part) == 4
 
 
 def choose_partition(
@@ -841,7 +857,7 @@ def choose_partition(
                 rank = _partition_perfective_rank(
                     readers, perf_lemma, matches[0][0], matches[0][1], allow_pron=allow_pron
                 )
-                if rank < 3:
+                if rank < 4:
                     if perf_fallback is None or rank > perf_fallback[0]:
                         perf_fallback = (rank, matches[0][0], matches[0][1])
                     continue
@@ -874,7 +890,7 @@ def choose_partition(
                     rank = _partition_perfective_rank(
                         readers, perf_lemma, resolved_redirects[0][0], resolved_redirects[0][1], allow_pron=allow_pron
                     )
-                    if rank < 3:
+                    if rank < 4:
                         if perf_fallback is None or rank > perf_fallback[0]:
                             perf_fallback = (rank, resolved_redirects[0][0], resolved_redirects[0][1])
                         continue
@@ -1804,7 +1820,7 @@ def compile_card(
         )
         shared_partner = dic.shared_aspect_partner(block.get("aspect_heads"), lemma) if is_perf_verb else None
         pair_names_both = shared_partner is not None
-        perf_lead_ok = False
+        perf_sense_fits: list[tuple[dict[str, Any], str]] = []
         has_shared_sense = False
         for sense in block.get("senses") or []:
             if sense["definition"]:
@@ -1843,8 +1859,7 @@ def compile_card(
                         if fit == "shared_pair" and shared_partner is not None:
                             sense = {**sense, "aspect_scope": "shared_pair"}
                             has_shared_sense = True
-                        if not kept_senses and fit in ("perfective", "shared_pair"):
-                            perf_lead_ok = True
+                        perf_sense_fits.append((sense, fit))
                         kept_senses.append(sense)
                 else:
                     kept_senses.append(sense)
@@ -1859,6 +1874,16 @@ def compile_card(
                 )
             else:
                 has_blank_sense = True
+        perf_has_valid_sense = False
+        if is_perf_verb and perf_sense_fits:
+            perf_has_valid_sense = any(fit in ("perfective", "shared_pair") for _, fit in perf_sense_fits)
+            if perf_has_valid_sense and perf_sense_fits[0][1] not in ("perfective", "shared_pair"):
+                # Place sourced perfective senses first while preserving each sense's exact sense_id and locators.
+                promoted = [s for s, f in perf_sense_fits if f == "perfective"]
+                if not promoted:
+                    promoted = [s for s, f in perf_sense_fits if f == "shared_pair"]
+                promoted_ids = {s["sense_id"] for s in promoted}
+                kept_senses = promoted + [s for s, _ in perf_sense_fits if s["sense_id"] not in promoted_ids]
         block["senses"] = kept_senses
         if is_perf_verb and has_shared_sense and shared_partner is not None and isinstance(block.get("header"), dict):
             block["header"]["shared_aspect_pair"] = {
@@ -1868,7 +1893,7 @@ def compile_card(
             }
         if has_blank_sense or not kept_senses:
             holds.append("held:dictionary_sense_unparsed")
-        elif is_perf_verb and not perf_lead_ok:
+        elif is_perf_verb and not perf_has_valid_sense:
             holds.append("held:perfective_sense_missing")
     paradigm: dict[str, Any]
     restrictions: list[dict[str, Any]] = []

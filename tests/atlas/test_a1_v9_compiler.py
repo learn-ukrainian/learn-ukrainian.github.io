@@ -2441,6 +2441,144 @@ def test_defect1_perfective_compiler_shared_pair_priority_and_imperf_only_exclus
     assert p_card["senses"][0].get("aspect_scope") is None
 
 
+def test_multisense_perfective_verb_promotes_sourced_sense_preserving_evidence():
+    """Defect class: perfective verb article with `Док. до ...` as s1 and a genuine sourced perfective definition as s2 (e.g. подзвонити) is falsely held as `held:perfective_sense_missing`, or loses its original sense_id/locator on promotion."""
+    podzv_forms = [
+        {"id": 1, "entry_id": 101, "form": "подзвонити", "lemma": "подзвонити", "pos": "verb", "tags": "verb:perf:inf"},
+        {
+            "id": 2,
+            "entry_id": 101,
+            "form": "подзвоню",
+            "lemma": "подзвонити",
+            "pos": "verb",
+            "tags": "verb:perf:futr:s:1",
+        },
+        {
+            "id": 3,
+            "entry_id": 101,
+            "form": "подзвонив",
+            "lemma": "подзвонити",
+            "pos": "verb",
+            "tags": "verb:perf:past:m",
+        },
+    ]
+    ljahty_forms = [
+        {"id": 4, "entry_id": 102, "form": "лягти", "lemma": "лягти", "pos": "verb", "tags": "verb:perf:inf"},
+        {"id": 5, "entry_id": 102, "form": "ляжу", "lemma": "лягти", "pos": "verb", "tags": "verb:perf:futr:s:1"},
+        {"id": 6, "entry_id": 102, "form": "ліг", "lemma": "лягти", "pos": "verb", "tags": "verb:perf:past:m"},
+    ]
+    podzv_text = (
+        "подзвонити ПОДЗВОНИ́ТИ, дзвоню́, дзво́ниш, док. "
+        "1. Док. до дзвони́ти. "
+        "2. Ви́кликати дзвінком. "
+        "3. Дзвонити якийсь час. Джерело: СУМ-20"
+    )
+    ljahty_text = (
+        "лягати ЛЯГА́ТИ, а́ю, а́єш, недок., ЛЯГТИ́, ля́жу, ля́жеш, док. "
+        "1. Приймати горизонтальне положення. "
+        "2. Покрити поверхню. Джерело: СУМ-20"
+    )
+
+    class _MultiSenseReaders(_FullReaders):
+        def analyses(self, word: str) -> list[dict]:
+            return {
+                "дзвонити": [{"lemma": "дзвонити", "pos": "verb", "tags": "verb:imperf:inf"}],
+                "викликати": [{"lemma": "викликати", "pos": "verb", "tags": "verb:perf:inf"}],
+                "приймати": [{"lemma": "приймати", "pos": "verb", "tags": "verb:imperf:inf"}],
+                "покрити": [{"lemma": "покрити", "pos": "verb", "tags": "verb:perf:inf"}],
+            }.get(word, [])
+
+    readers = _MultiSenseReaders(
+        entry_forms_map={101: podzv_forms, 102: ljahty_forms},
+        ulif_entries={
+            "подзвонити": [
+                {
+                    "id": 701,
+                    "headword": "подзвони́ти",
+                    "label": "дієслово доконаного виду",
+                    "status": "ok",
+                    "sha256": "a" * 64,
+                }
+            ],
+            "лягти": [
+                {
+                    "id": 702,
+                    "headword": "лягти́",
+                    "label": "дієслово доконаного виду",
+                    "status": "ok",
+                    "sha256": "b" * 64,
+                }
+            ],
+        },
+        ulif_forms={
+            701: [
+                {
+                    "id": 1,
+                    "form": "подзвонити",
+                    "stressed": "подзвони́ти",
+                    "tags": ["verb", "perf", "inf"],
+                    "variant": 1,
+                },
+                {
+                    "id": 2,
+                    "form": "подзвоню",
+                    "stressed": "подзвоню́",
+                    "tags": ["verb", "perf", "futr", "s", "1"],
+                    "variant": 1,
+                },
+                {
+                    "id": 3,
+                    "form": "подзвонив",
+                    "stressed": "подзвони́в",
+                    "tags": ["verb", "perf", "past", "m"],
+                    "variant": 1,
+                },
+            ],
+            702: [
+                {"id": 4, "form": "лягти", "stressed": "лягти́", "tags": ["verb", "perf", "inf"], "variant": 1},
+                {"id": 5, "form": "ляжу", "stressed": "ля́жу", "tags": ["verb", "perf", "futr", "s", "1"], "variant": 1},
+                {"id": 6, "form": "ліг", "stressed": "ліг", "tags": ["verb", "perf", "past", "m"], "variant": 1},
+            ],
+        },
+        mirror={
+            "подзвонити": [_mirror(88890, "подзвонити", podzv_text)],
+            "лягти": [_mirror(50573, "лягти", "лягти ЛЯГТИ́ див. ляга́ти. Джерело: СУМ-20")],
+            "лягати": [_mirror(50572, "лягати", ljahty_text)],
+        },
+    )
+
+    class _Aux:
+        def form(self, _key: tuple[str, str]) -> dict | None:
+            return None
+
+        def forms_for(self, _entry_id: int) -> list[dict]:
+            return []
+
+    podzv = compiler.compile_card(
+        {"word_id": "W-101", "card_id": "wc_podzvo000101", "text": "подзвонити", "entry": {"entry_id": 101}},
+        readers,
+        _Aux(),
+        {},
+    )
+    assert podzv["publication"]["holds"] == []
+    # Sourced perfective sense s2 comes first while keeping its exact original sense_id, number, and source span.
+    assert [s["sense_id"] for s in podzv["senses"]] == ["s2", "s1", "s3"]
+    assert podzv["senses"][0]["number"] == 2
+    assert podzv["senses"][0]["definition"] == "Ви́кликати дзвінком."
+    assert podzv["senses"][0]["definition_locator"].startswith("sum20_mirror_articles:88890 [")
+
+    # A paired article whose s1 is already a valid shared_pair lead keeps s1 first even when s2 is perfective.
+    ljahty = compiler.compile_card(
+        {"word_id": "W-102", "card_id": "wc_ljahty000102", "text": "лягти", "entry": {"entry_id": 102}},
+        readers,
+        _Aux(),
+        {},
+    )
+    assert ljahty["publication"]["holds"] == []
+    assert [s["sense_id"] for s in ljahty["senses"]] == ["s1", "s2"]
+    assert ljahty["senses"][0].get("aspect_scope") == "shared_pair"
+
+
 def test_defect3_nominal_table_omits_fake_vocatives_keeps_noun_vocative_and_filters_generic_reflexives():
     """Defect class (Point 3): fake vocative rows emitted on adj/ordinal/pronoun, noun vocative dropped, or passive reflexive shown."""
     # 1. Adjective, ordinal numeral, and possessive pronoun must never get `v_kly` slots; noun keeps `v_kly`.
