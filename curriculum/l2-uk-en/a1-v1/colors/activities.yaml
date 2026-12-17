@@ -436,9 +436,9 @@ workbook:
       - statement: "Синій and блакитний both name shades of blue."
         answer: true
         explanation: "Use блакитний for a light, sky-blue shade."
-      - statement: "Голубий means green."
+      - statement: "Голубий describes a deep blue like sapphire."
         answer: false
-        explanation: "Голубий means light blue. Зелений means green."
+        explanation: "Голубий can describe the light blue of a clear sky. Синій can describe deeper blues, such as sapphire blue."
       - statement: У неї карі очі.
         answer: true
         explanation: Карі очі is a natural fixed phrase.
