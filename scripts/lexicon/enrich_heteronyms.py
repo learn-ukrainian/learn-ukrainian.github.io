@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Enrich and disambiguate heteronyms/homographs in the Word Atlas (#8022).
 
-Maintains curated Atlas heteronyms and scans live official СУМ-20 rows for
-distinct stressed-headword candidates. Candidate evidence needs independent
-semantic adjudication. СУМ-11 parsing is retained for historical context only;
-it supplies no modern meaning, existence, stress, or coverage authority.
+Loads the sourced Atlas heteronyms (``curated_heteronyms.json``, written by
+``source_heteronyms.py``) and scans live official СУМ-20 rows for distinct
+stressed-headword candidates. Candidate evidence needs independent semantic
+adjudication.
 
 Usage:
     .venv/bin/python scripts/lexicon/enrich_heteronyms.py --lemma город
@@ -29,35 +29,6 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-
-try:
-    from scripts.lexicon.curated_heteronyms_batch import CURATED_HETERONYMS_BATCH
-    from scripts.lexicon.curated_heteronyms_batch2 import CURATED_HETERONYMS_BATCH_2
-    from scripts.lexicon.curated_heteronyms_batch3 import CURATED_HETERONYMS_BATCH_3
-    from scripts.lexicon.curated_heteronyms_batch4 import CURATED_HETERONYMS_BATCH_4
-    from scripts.lexicon.curated_heteronyms_batch5 import CURATED_HETERONYMS_BATCH_5
-    from scripts.lexicon.curated_heteronyms_batch6 import CURATED_HETERONYMS_BATCH_6
-    from scripts.lexicon.curated_heteronyms_batch7 import CURATED_HETERONYMS_BATCH_7
-    from scripts.lexicon.curated_heteronyms_batch8 import CURATED_HETERONYMS_BATCH_8
-    from scripts.lexicon.curated_heteronyms_batch9 import CURATED_HETERONYMS_BATCH_9
-    from scripts.lexicon.curated_heteronyms_batch10 import CURATED_HETERONYMS_BATCH_10
-    from scripts.lexicon.curated_heteronyms_batch11 import CURATED_HETERONYMS_BATCH_11
-    from scripts.lexicon.curated_heteronyms_batch12 import CURATED_HETERONYMS_BATCH_12
-    from scripts.lexicon.curated_heteronyms_batch13 import CURATED_HETERONYMS_BATCH_13
-except ModuleNotFoundError:
-    from curated_heteronyms_batch import CURATED_HETERONYMS_BATCH
-    from curated_heteronyms_batch2 import CURATED_HETERONYMS_BATCH_2
-    from curated_heteronyms_batch3 import CURATED_HETERONYMS_BATCH_3
-    from curated_heteronyms_batch4 import CURATED_HETERONYMS_BATCH_4
-    from curated_heteronyms_batch5 import CURATED_HETERONYMS_BATCH_5
-    from curated_heteronyms_batch6 import CURATED_HETERONYMS_BATCH_6
-    from curated_heteronyms_batch7 import CURATED_HETERONYMS_BATCH_7
-    from curated_heteronyms_batch8 import CURATED_HETERONYMS_BATCH_8
-    from curated_heteronyms_batch9 import CURATED_HETERONYMS_BATCH_9
-    from curated_heteronyms_batch10 import CURATED_HETERONYMS_BATCH_10
-    from curated_heteronyms_batch11 import CURATED_HETERONYMS_BATCH_11
-    from curated_heteronyms_batch12 import CURATED_HETERONYMS_BATCH_12
-    from curated_heteronyms_batch13 import CURATED_HETERONYMS_BATCH_13
 
 from scripts.lexicon.manifest_io import write_manifest
 from scripts.lexicon.sum20_store import Sum20StoreError, open_sum20
@@ -102,424 +73,8 @@ def _resolve_vesum_db() -> Path:
     return local
 
 
-# СУМ-11 OCR errata: digitized text contains pseudo-heteronyms resulting from OCR scanning
-# misrecognitions of distinct Ukrainian words.
-# - ЛОГІ́К (тока́, ч.) is an OCR misrecognition of ЛОТІ́К (лотік, chute/gutter)
-# - ПОРИВНИ́Й (а́, е́) is an OCR misrecognition of ПРОРИВНИ́Й (проривний, plosive/breakthrough)
-# Neither is a genuine Ukrainian heteronym; they are excluded from heteronym scanning.
-SUM11_OCR_PSEUDO_HETERONYMS = frozenset({"логік", "поривний"})
-
-
-def parse_sum11_heteronyms(lemma: str, definition: str) -> list[dict[str, Any]]:
-    """Extract distinct stressed heads and their definitions from a СУМ-11 block."""
-    clean_lemma = lemma.lower().replace("-", "").strip()
-    if clean_lemma in SUM11_OCR_PSEUDO_HETERONYMS:
-        return []
-    matches = list(
-        re.finditer(
-            rf"(?:^|[\n.!?]\s*)(?P<head>[А-ЯҐІЇЄ\u0300\u0301-]{{{len(clean_lemma)},}})\b\s*,\s*(?P<grammar>[^.]+)\.\s*(?P<body>.*?)(?=(?:[\n.!?]\s*[А-ЯҐІЇЄ\u0300\u0301-]{{{len(clean_lemma)},}}\b\s*,\s*[^.]+\.|$))",
-            definition,
-            flags=re.DOTALL,
-        )
-    )
-    heads: list[dict[str, Any]] = []
-    for m in matches:
-        raw_head = m.group("head").strip()
-        clean_head = raw_head.lower().replace("\u0300", "").replace("\u0301", "").replace("-", "")
-        if clean_head == clean_lemma:
-            heads.append(
-                {
-                    "head": raw_head,
-                    "grammar": m.group("grammar").strip(),
-                    "body": m.group("body").strip(),
-                }
-            )
-    return heads
-
-
-CURATED_HETERONYMS: dict[str, list[dict[str, Any]]] = {
-    "город": [
-        {
-            "headword": "горо́д",
-            "short_label": "ділянка землі (A2)",
-            "gloss": "vegetable garden, garden plot",
-            "pos": "noun",
-            "cefr": "A2",
-            "heritage_status": {
-                "classification": "standard",
-                "is_russianism": False,
-                "russian_shadow": False,
-                "vesum_attested": True,
-                "warning_severity": None,
-                "calque_warning": None,
-            },
-            "pronunciation": {
-                "ipa": "[ɦɔˈrɔd]",
-                "source": "VESUM",
-            },
-            "stress": {
-                "form": "горо́д",
-                "source": "ukrainian-word-stress",
-            },
-            "morphology": {
-                "pos": "іменник",
-                "paradigm": {
-                    "kind": "noun",
-                    "cases": {
-                        "називний": {"singular": "горо́д", "plural": "горо́ди"},
-                        "родовий": {"singular": "горо́ду", "plural": "городі́в"},
-                        "давальний": {"singular": "горо́дові / горо́ду", "plural": "горо́дам"},
-                        "знахідний": {"singular": "горо́д", "plural": "горо́ди"},
-                        "орудний": {"singular": "горо́дом", "plural": "горо́дами"},
-                        "місцевий": {"singular": "на горо́ді / горо́ду", "plural": "горо́дах"},
-                        "кличний": {"singular": "горо́де", "plural": "горо́ди"},
-                    },
-                },
-                "stress": {
-                    "source": "ukrainian-word-stress",
-                    "forms": {
-                        "городу": "горо́ду",
-                        "городом": "горо́дом",
-                        "городі": "горо́ді",
-                        "городе": "горо́де",
-                        "городи": "горо́ди",
-                        "городів": "городі́в",
-                        "городам": "горо́дам",
-                        "городами": "горо́дами",
-                        "городах": "горо́дах",
-                    },
-                },
-            },
-            "sections": {
-                "synonyms": {
-                    "source": "СУМ-20",
-                    "items": ["грядка", "городчик"],
-                },
-                "idioms": {
-                    "items": [
-                        {
-                            "phrase": "город ( рідше тин) городити",
-                            "definition": "Починати якусь копітку справу.",
-                            "source": "Фразеологічний словник української мови",
-                        },
-                        {
-                            "phrase": "камінь у чийсь город",
-                            "definition": "Недоброзичливий натяк кому-небудь.",
-                            "source": "Фразеологічний словник української мови",
-                        },
-                    ],
-                    "source": "Фразеологічний словник української мови",
-                },
-                "proverbs": {
-                    "items": [
-                        {
-                            "text": "В хаті гульки, а в городі ані цибульки",
-                            "gloss": "Глум з господині, що гуляє, а не пильнує господарства.",
-                            "source": "Приповідки або українсько-народня філософія",
-                        },
-                        {
-                            "text": "Мій город, як моя комора",
-                            "gloss": "Огородина в літі помагає багато в харчі.",
-                            "source": "Приповідки або українсько-народня філософія",
-                        },
-                        {
-                            "text": "Не лазь у городи, бо наробиш шкоди",
-                            "gloss": "До чужого діла не мішайся, бо не знаєш його.",
-                            "source": "Приповідки або українсько-народня філософія",
-                        },
-                    ],
-                    "source": "Приповідки або українсько-народня філософія",
-                },
-            },
-            "examples": [
-                {
-                    "uk": "На вихідни́х ми бу́демо працюва́ти на горо́ді.",
-                    "en": "On the weekend, we will work in the vegetable garden.",
-                    "source": "Anna Ohoiko",
-                    "locator": "ohoiko-1000-words entry 168",
-                }
-            ],
-            "distinction_note": "Не плутати з омографом «го́род» (наголос на першому складі: застаріле «місто», фортеця).",
-        },
-        {
-            "headword": "го́род",
-            "short_label": "заст. місто",
-            "gloss": "city, town, fortified settlement (archaic)",
-            "pos": "noun",
-            "cefr": None,
-            "heritage_status": {
-                "classification": "authentic-archaism",
-                "is_russianism": False,
-                "russian_shadow": False,
-                "vesum_attested": True,
-                "warning_severity": "treasured",
-                "attestations": [
-                    {
-                        "source": "esum",
-                        "ref": "город:1:570",
-                        "word": "город",
-                        "detail": "город (заст. розм.) «місто», город (< огород) «квітник біля хати»",
-                    }
-                ],
-            },
-            "pronunciation": {
-                "ipa": "[ˈɦɔrɔd]",
-                "source": "kaikki/Wiktionary (CC BY-SA 3.0)",
-            },
-            "stress": {
-                "form": "го́род",
-                "source": "kaikki/Wiktionary (CC BY-SA 3.0)",
-            },
-            "morphology": {
-                "pos": "іменник",
-                "paradigm": {
-                    "kind": "noun",
-                    "cases": {
-                        "називний": {"singular": "го́род", "plural": "городи́"},
-                        "родовий": {"singular": "го́рода (го́роду)", "plural": "городі́в"},
-                        "давальний": {"singular": "го́родові / го́роду", "plural": "города́м"},
-                        "знахідний": {"singular": "го́род", "plural": "городи́"},
-                        "орудний": {"singular": "го́родом", "plural": "города́ми"},
-                        "місцевий": {"singular": "у го́роді", "plural": "города́х"},
-                        "кличний": {"singular": "го́роде", "plural": "городи́"},
-                    },
-                },
-                "stress": {
-                    "source": "Правописний словник Голоскевича (1929)",
-                    "forms": {
-                        "города": "го́рода",
-                        "городу": "го́роду",
-                        "городом": "го́родом",
-                        "городі": "го́роді",
-                        "городи": "городи́",
-                        "городів": "городі́в",
-                        "городам": "города́м",
-                        "городами": "города́ми",
-                        "городах": "города́х",
-                    },
-                },
-            },
-            "sections": {
-                "synonyms": {
-                    "source": "СУМ-11: Те саме, що → місто",
-                    "items": ["місто"],
-                },
-            },
-            "examples": [
-                {
-                    "uk": "В тім городі жила Дидона, А город звався Карфаген.",
-                    "en": "In that city lived Dido, and the city was called Carthage.",
-                    "source": "Іван Котляревський, «Енеїда»",
-                    "locator": "Котл., І, 1952, 71",
-                }
-            ],
-            "distinction_note": "Не плутати з сучасним словом «горо́д» (наголос на другому складі: ділянка землі біля хати для вирощування овочів).",
-        },
-    ],
-    "замок": [
-        {
-            "headword": "за́мок",
-            "short_label": "палац, фортеця",
-            "gloss": "castle, fortress, palace",
-            "pos": "noun",
-            "cefr": "A2",
-            "heritage_status": {
-                "classification": "standard",
-                "is_russianism": False,
-                "russian_shadow": False,
-                "vesum_attested": True,
-            },
-            "pronunciation": {
-                "ipa": "[ˈzamɔk]",
-                "source": "kaikki/Wiktionary",
-            },
-            "stress": {
-                "form": "за́мок",
-                "source": "ukrainian-word-stress",
-            },
-            "morphology": {
-                "pos": "іменник",
-                "paradigm": {
-                    "kind": "noun",
-                    "cases": {
-                        "називний": {"singular": "за́мок", "plural": "замки́"},
-                        "родовий": {"singular": "за́мку", "plural": "замкі́в"},
-                        "давальний": {"singular": "за́мку / за́мкові", "plural": "замка́м"},
-                        "знахідний": {"singular": "за́мок", "plural": "замки́"},
-                        "орудний": {"singular": "за́мком", "plural": "замка́ми"},
-                        "місцевий": {"singular": "у за́мку", "plural": "замка́х"},
-                        "кличний": {"singular": "за́мку", "plural": "замки́"},
-                    },
-                },
-            },
-            "sections": {
-                "synonyms": {
-                    "source": "СУМ-20 / Караванський",
-                    "items": ["фортеця", "твердиня", "палац", "цитадель"],
-                },
-            },
-            "examples": [
-                {
-                    "uk": "Старовинний за́мок височів над долиною.",
-                    "en": "The ancient castle towered over the valley.",
-                    "source": "СУМ-11",
-                }
-            ],
-            "distinction_note": "Не плутати з омографом «замо́к» (наголос на другому складі: пристрій для замикання дверей).",
-        },
-        {
-            "headword": "замо́к",
-            "short_label": "пристрій для замикання",
-            "gloss": "lock (door lock, padlock)",
-            "pos": "noun",
-            "cefr": "A2",
-            "heritage_status": {
-                "classification": "standard",
-                "is_russianism": False,
-                "russian_shadow": False,
-                "vesum_attested": True,
-            },
-            "pronunciation": {
-                "ipa": "[zɐˈmɔk]",
-                "source": "kaikki/Wiktionary",
-            },
-            "stress": {
-                "form": "замо́к",
-                "source": "ukrainian-word-stress",
-            },
-            "morphology": {
-                "pos": "іменник",
-                "paradigm": {
-                    "kind": "noun",
-                    "cases": {
-                        "називний": {"singular": "замо́к", "plural": "замки́"},
-                        "родовий": {"singular": "замка́", "plural": "замкі́в"},
-                        "давальний": {"singular": "замку́ / замко́ві", "plural": "замка́м"},
-                        "знахідний": {"singular": "замо́к", "plural": "замки́"},
-                        "орудний": {"singular": "замко́м", "plural": "замка́ми"},
-                        "місцевий": {"singular": "у замку́", "plural": "замка́х"},
-                        "кличний": {"singular": "замку́", "plural": "замки́"},
-                    },
-                },
-            },
-            "sections": {
-                "synonyms": {
-                    "source": "СУМ-20",
-                    "items": ["колодка", "засув", "клямка"],
-                },
-            },
-            "examples": [
-                {
-                    "uk": "Він замкнув двері на замо́к.",
-                    "en": "He locked the door with a lock.",
-                    "source": "СУМ-11",
-                }
-            ],
-            "distinction_note": "Не плутати з омографом «за́мок» (наголос на першому складі: фортеця або середньовічний палац).",
-        },
-    ],
-    "атлас": [
-        {
-            "headword": "а́тлас",
-            "short_label": "збірник карт",
-            "gloss": "atlas (bound collection of maps)",
-            "pos": "noun",
-            "cefr": "A2",
-            "heritage_status": {
-                "classification": "standard",
-                "is_russianism": False,
-                "russian_shadow": False,
-                "vesum_attested": True,
-            },
-            "pronunciation": {
-                "ipa": "[ˈatɫɐs]",
-                "source": "VESUM",
-            },
-            "stress": {
-                "form": "а́тлас",
-                "source": "ukrainian-word-stress",
-            },
-            "morphology": {
-                "pos": "іменник",
-                "paradigm": {
-                    "kind": "noun",
-                    "cases": {
-                        "називний": {"singular": "а́тлас", "plural": "а́тласи"},
-                        "родовий": {"singular": "а́тласу", "plural": "а́тласів"},
-                        "давальний": {"singular": "а́тласу / а́тласові", "plural": "а́тласам"},
-                        "знахідний": {"singular": "а́тлас", "plural": "а́тласи"},
-                        "орудний": {"singular": "а́тласом", "plural": "а́тласами"},
-                        "місцевий": {"singular": "в а́тласі", "plural": "а́тласах"},
-                        "кличний": {"singular": "а́тласе", "plural": "а́тласи"},
-                    },
-                },
-            },
-            "sections": {
-                "synonyms": {
-                    "source": "СУМ-11",
-                    "items": ["збірник карт", "альбом карт", "географічний атлас"],
-                },
-            },
-            "distinction_note": "Не плутати з омографом «атла́с» (наголос на другому складі: шовкова тканина).",
-        },
-        {
-            "headword": "атла́с",
-            "short_label": "тканина",
-            "gloss": "satin (glossy silk fabric)",
-            "pos": "noun",
-            "cefr": "B1",
-            "heritage_status": {
-                "classification": "standard",
-                "is_russianism": False,
-                "russian_shadow": False,
-                "vesum_attested": True,
-            },
-            "pronunciation": {
-                "ipa": "[ɐtˈɫas]",
-                "source": "VESUM",
-            },
-            "stress": {
-                "form": "атла́с",
-                "source": "ukrainian-word-stress",
-            },
-            "morphology": {
-                "pos": "іменник",
-                "paradigm": {
-                    "kind": "noun",
-                    "cases": {
-                        "називний": {"singular": "атла́с", "plural": "атла́си"},
-                        "родовий": {"singular": "атла́су", "plural": "атла́сів"},
-                        "давальний": {"singular": "атла́су / атла́сові", "plural": "атла́сам"},
-                        "знахідний": {"singular": "атла́с", "plural": "атла́си"},
-                        "орудний": {"singular": "атла́сом", "plural": "атла́сами"},
-                        "місцевий": {"singular": "в атла́сі", "plural": "атла́сах"},
-                        "кличний": {"singular": "атла́се", "plural": "атла́си"},
-                    },
-                },
-            },
-            "sections": {
-                "synonyms": {
-                    "source": "СУМ-11",
-                    "items": ["шовк", "сатин", "шовкова тканина"],
-                },
-            },
-            "distinction_note": "Не плутати з омографом «а́тлас» (наголос на першому складі: збірник географічних або анатомічних карт).",
-        },
-    ],
-    **CURATED_HETERONYMS_BATCH,
-    **CURATED_HETERONYMS_BATCH_2,
-    **CURATED_HETERONYMS_BATCH_3,
-    **CURATED_HETERONYMS_BATCH_4,
-    **CURATED_HETERONYMS_BATCH_5,
-    **CURATED_HETERONYMS_BATCH_6,
-    **CURATED_HETERONYMS_BATCH_7,
-    **CURATED_HETERONYMS_BATCH_8,
-    **CURATED_HETERONYMS_BATCH_9,
-    **CURATED_HETERONYMS_BATCH_10,
-    **CURATED_HETERONYMS_BATCH_11,
-    **CURATED_HETERONYMS_BATCH_12,
-    **CURATED_HETERONYMS_BATCH_13,
-}
+CURATED_PATH = Path(__file__).resolve().parent / "curated_heteronyms.json"
+CURATED_HETERONYMS: dict[str, list[dict[str, Any]]] = json.loads(CURATED_PATH.read_text(encoding="utf-8"))
 
 
 def _clean_stressed_headword(stressed_headword: str) -> str:
@@ -608,6 +163,17 @@ def _resolve_manifest_path(custom_path: str | Path | None = None) -> Path | None
     return None
 
 
+def _stress(variant: dict[str, Any], lemma: str, stored: Any) -> dict[str, Any]:
+    """Stress of the first variant. The stored IPA stays only when it belongs to the same stressed form."""
+    form = variant.get("headword", lemma)
+    same = isinstance(stored, dict) and stored.get("form") == form
+    return {
+        "form": form,
+        "source": variant.get("stress", {}).get("source", "ukrainian-word-stress"),
+        "ipa": (variant.get("pronunciation") or {}).get("ipa") or (stored.get("ipa") if same else None),
+    }
+
+
 def apply_heteronyms(
     db_path: Path | None = None,
     manifest_path: Path | None = None,
@@ -646,18 +212,13 @@ def apply_heteronyms(
                     payload["soviet_colonization_context"] = primary_het["soviet_colonization_context"]
 
                 if "enrichment" in payload and isinstance(payload["enrichment"], dict):
-                    payload["enrichment"]["stress"] = {
-                        "form": primary_het.get("headword", lemma),
-                        "source": primary_het.get("stress", {}).get("source", "ukrainian-word-stress"),
-                        "ipa": primary_het.get("pronunciation", {}).get("ipa"),
-                    }
+                    payload["enrichment"]["stress"] = _stress(primary_het, lemma, payload["enrichment"].get("stress"))
                 if "sections" in primary_het:
                     if "sections" not in payload or not isinstance(payload["sections"], dict):
                         payload["sections"] = {}
-                    for sec_key, sec_val in primary_het["sections"].items():
-                        payload["sections"][sec_key] = sec_val
+                    payload["sections"].update({k: v for k, v in primary_het["sections"].items() if v})
 
-                heritage_cls = primary_het.get("heritage_status", {}).get("classification") or "standard"
+                heritage_cls = (payload.get("heritage_status") or {}).get("classification") or "standard"
                 cur.execute(
                     "UPDATE articles SET display_head = ?, gloss = ?, heritage_classification = ? WHERE slug = ?",
                     (primary_het.get("headword", lemma), payload.get("gloss"), heritage_cls, lemma),
@@ -699,16 +260,11 @@ def apply_heteronyms(
                             e["soviet_colonization_context"] = primary_het["soviet_colonization_context"]
 
                         if "enrichment" in e and isinstance(e["enrichment"], dict):
-                            e["enrichment"]["stress"] = {
-                                "form": primary_het.get("headword", lemma),
-                                "source": primary_het.get("stress", {}).get("source", "ukrainian-word-stress"),
-                                "ipa": primary_het.get("pronunciation", {}).get("ipa"),
-                            }
+                            e["enrichment"]["stress"] = _stress(primary_het, lemma, e["enrichment"].get("stress"))
                         if "sections" in primary_het:
                             if "sections" not in e or not isinstance(e["sections"], dict):
                                 e["sections"] = {}
-                            for sec_key, sec_val in primary_het["sections"].items():
-                                e["sections"][sec_key] = sec_val
+                            e["sections"].update({k: v for k, v in primary_het["sections"].items() if v})
                         manifest_dirty = True
                         updated_counts["manifest_entries"] += 1
             if manifest_dirty:
@@ -816,7 +372,7 @@ def main() -> int:
 Outputs:
   --scan prints JSON candidate sets, raw row locators, input digest and unresolved
   coverage. It reads only live official sum20_articles through open_sum20, never
-  mirrors or SUM-11. Unavailable stores/schema print typed UNKNOWN, not empty coverage.
+  mirrors or historical dictionaries. Unavailable stores/schema print typed UNKNOWN, not empty coverage.
   --lemma prints existing curated/modern lookup results. --apply writes Atlas DB
   and manifest updates using the existing maintenance behavior. Priority: apply,
   lemma, scan. No mode prints help. Scanning never writes data.

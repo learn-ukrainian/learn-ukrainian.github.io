@@ -1,0 +1,5754 @@
+{
+ "searches": {
+  "ulif": "query_ulif_records(lemma)",
+  "sum20": "query_sum20(lemma), official articles only",
+  "vts": "stored slovnyk_me_entries row of the lemma, dictionary_slug vts",
+  "vesum": "verify_words(words of each definition)"
+ },
+ "inputs": {
+  "ulif_source_fingerprint": [
+   "d1d1a93417fe55ec1be950956138089d98d3604c9a85b22603ff577cc594bf12"
+  ],
+  "vts_file_sha256": "839d4e18f016c62bbd920ad5f346d8a95330e25c9e05fd6dd8248294fb07bc0a"
+ },
+ "groups": {
+  "важниця": {
+   "reason": "group shown without these variants",
+   "variants": [
+    {
+     "headword": "ва́жниця",
+     "reason": "the group already has this stressed headword"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ва́жниця",
+     "важни́ця"
+    ],
+    "sum20": [],
+    "vts": [
+     "ва́жниця",
+     "важни́ця"
+    ]
+   }
+  },
+  "відкидати": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "відкида́ти",
+     "reason": "the dictionaries disagree on which stress has which aspect"
+    },
+    {
+     "headword": "відки́дати",
+     "reason": "the dictionaries disagree on which stress has which aspect"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "відки́дати",
+     "відкида́ти"
+    ],
+    "sum20": [],
+    "vts": [
+     "відки́дати",
+     "відкида́ти"
+    ]
+   }
+  },
+  "послухати": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "послуха́ти",
+     "reason": "the dictionaries disagree on which stress has which aspect"
+    },
+    {
+     "headword": "послу́хати",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "послу́хати",
+     "послуха́ти"
+    ],
+    "sum20": [],
+    "vts": [
+     "послу́хати",
+     "послуха́ти"
+    ]
+   }
+  },
+  "переломний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "переломни́й",
+     "reason": "every definition has a word that ВЕСУМ does not have or a listed calque: при переході"
+    },
+    {
+     "headword": "перело́мний",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "перело́мний",
+     "переломни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "перело́мний",
+     "переломни́й"
+    ]
+   }
+  },
+  "слідувати": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "слі́дувати",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "слідува́ти",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "слі́дувати",
+     "слідува́ти"
+    ],
+    "sum20": [],
+    "vts": [
+     "слі́дувати",
+     "слідува́ти"
+    ]
+   }
+  },
+  "повищати": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "пови́щати",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "повища́ти",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "пови́щати",
+     "повища́ти"
+    ],
+    "sum20": [],
+    "vts": [
+     "пови́щати",
+     "повища́ти"
+    ]
+   }
+  },
+  "попадатися": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "попа́датися",
+     "reason": "the dictionaries disagree on which stress has which aspect"
+    },
+    {
+     "headword": "попада́тися",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "попа́датися",
+     "попада́тися"
+    ],
+    "sum20": [],
+    "vts": [
+     "попа́датися",
+     "попада́тися"
+    ]
+   }
+  },
+  "продихати": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "проди́хати",
+     "reason": "the dictionaries disagree on which stress has which aspect"
+    },
+    {
+     "headword": "продиха́ти",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "проди́хати",
+     "продиха́ти"
+    ],
+    "sum20": [],
+    "vts": [
+     "проди́хати",
+     "продиха́ти"
+    ]
+   }
+  },
+  "романець": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "рома́нець",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "романе́ць",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "рома́нець",
+     "романе́ць"
+    ],
+    "sum20": [],
+    "vts": [
+     "рома́нець",
+     "романе́ць"
+    ]
+   }
+  },
+  "поставляти": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "поста́вляти",
+     "reason": "ВЕСУМ does not have the word"
+    },
+    {
+     "headword": "поставля́ти",
+     "reason": "ВЕСУМ does not have the word"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "поста́вляти",
+     "поставля́ти"
+    ],
+    "sum20": [],
+    "vts": [
+     "поста́вляти",
+     "поставля́ти"
+    ]
+   }
+  },
+  "навидіти": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "на́видіти",
+     "reason": "ВЕСУМ does not have the word"
+    },
+    {
+     "headword": "нави́діти",
+     "reason": "ВЕСУМ does not have the word"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "на́видіти",
+     "нави́діти"
+    ],
+    "sum20": [],
+    "vts": [
+     "на́видіти",
+     "нави́діти"
+    ]
+   }
+  },
+  "навидітися": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "на́видітися",
+     "reason": "ВЕСУМ does not have the word"
+    },
+    {
+     "headword": "нави́дітися",
+     "reason": "ВЕСУМ does not have the word"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "на́видітися",
+     "нави́дітися"
+    ],
+    "sum20": [],
+    "vts": [
+     "на́видітися",
+     "нави́дітися"
+    ]
+   }
+  },
+  "тучний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "ту́чний",
+     "reason": "ВЕСУМ does not have the word"
+    },
+    {
+     "headword": "тучни́й",
+     "reason": "ВЕСУМ does not have the word"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ту́чний",
+     "тучни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "ту́чний",
+     "тучни́й"
+    ]
+   }
+  },
+  "плодовий": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "плодо́вий",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "плодови́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "плодо́ви́й",
+     "плодови́й"
+    ],
+    "sum20": [
+     "плодо́вий",
+     "плодови́й"
+    ],
+    "vts": [
+     "плодо́вий",
+     "плодови́й"
+    ]
+   }
+  },
+  "сіяння": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "сі́яння",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "сія́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "сі́яння",
+     "сія́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "сі́яння",
+     "сія́ння"
+    ]
+   }
+  },
+  "байковий": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ба́йковий",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "байко́вий",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ба́йковий",
+     "байко́вий"
+    ],
+    "sum20": [
+     "ба́йковий",
+     "байко́вий"
+    ],
+    "vts": [
+     "ба́йковий",
+     "байко́вий"
+    ]
+   }
+  },
+  "вугровий": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "вугро́вий",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "вугрови́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "вугро́вий",
+     "вугрови́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "вугро́вий",
+     "вугрови́й"
+    ]
+   }
+  },
+  "жировий": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "жиро́вий",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "жирови́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "жиро́вий",
+     "жирови́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "жиро́вий",
+     "жирови́й"
+    ]
+   }
+  },
+  "загородка": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "за́городка",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "загоро́дка",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "Загоро́дка",
+     "за́городка",
+     "загоро́дка"
+    ],
+    "sum20": [],
+    "vts": [
+     "за́городка",
+     "загоро́дка"
+    ]
+   }
+  },
+  "прозірний": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "прозі́рний",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "прозірни́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "прозі́рний",
+     "прозірни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "прозі́рний",
+     "прозірни́й"
+    ]
+   }
+  },
+  "бовтнути": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "бо́втну́ти",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "бо́втнути",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "бо́втну́ти",
+     "бо́втнути"
+    ],
+    "sum20": [],
+    "vts": [
+     "бо́втну́ти",
+     "бо́втнути"
+    ]
+   }
+  },
+  "недіючий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "неді́ючий",
+     "reason": "ВЕСУМ does not have the word"
+    },
+    {
+     "headword": "недію́чий",
+     "reason": "ВЕСУМ does not have the word"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "неді́ючий",
+     "недію́чий"
+    ],
+    "sum20": [],
+    "vts": [
+     "неді́ючий",
+     "недію́чий"
+    ]
+   }
+  },
+  "поливка": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "по́ли́вка",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "поли́вка",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "по́ли́вка",
+     "поли́вка"
+    ],
+    "sum20": [],
+    "vts": [
+     "по́ли́вка",
+     "поли́вка"
+    ]
+   }
+  },
+  "помісний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "по́місни́й",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "помі́сний",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "по́місни́й",
+     "помі́сний"
+    ],
+    "sum20": [],
+    "vts": [
+     "по́місни́й",
+     "помі́сний"
+    ]
+   }
+  },
+  "танковий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "танко́ви́й",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "та́нковий",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "та́нковий",
+     "танко́ви́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "та́нковий",
+     "танко́ви́й"
+    ]
+   }
+  },
+  "світок": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "сві́то́к",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "світо́к",
+     "reason": "ВЕСУМ does not have the word"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "сві́то́к",
+     "світо́к"
+    ],
+    "sum20": [],
+    "vts": [
+     "сві́то́к",
+     "світо́к"
+    ]
+   }
+  },
+  "пересічний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "пересічни́й",
+     "reason": "every definition has a word that ВЕСУМ does not have or a listed calque: пересікається"
+    },
+    {
+     "headword": "пересі́чний",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "пересі́чний",
+     "пересічни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "пересі́чний",
+     "пересічни́й"
+    ]
+   }
+  },
+  "пролог": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "про́лог",
+     "reason": "every definition has a word that ВЕСУМ does not have or a listed calque: синаксар"
+    },
+    {
+     "headword": "проло́г",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "про́лог",
+     "проло́г"
+    ],
+    "sum20": [
+     "про́лог",
+     "проло́г"
+    ],
+    "vts": [
+     "про́ло́г",
+     "проло́г"
+    ]
+   }
+  },
+  "зазнаний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "зазна́ний",
+     "reason": "every definition has a word that ВЕСУМ does not have or a listed calque: зазнайство"
+    },
+    {
+     "headword": "за́знаний",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "за́знаний",
+     "зазна́ний"
+    ],
+    "sum20": [],
+    "vts": [
+     "за́знаний",
+     "зазна́ний"
+    ]
+   }
+  },
+  "захватний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "захватни́й",
+     "reason": "every definition has a word that ВЕСУМ does not have or a listed calque: хвилюючий, захоплюючий"
+    },
+    {
+     "headword": "захва́тний",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "захва́тний",
+     "захватни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "захва́тний",
+     "захватни́й"
+    ]
+   }
+  },
+  "пригар": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "при́гар",
+     "reason": "every definition has a word that ВЕСУМ does not have or a listed calque: пригара"
+    },
+    {
+     "headword": "прига́р",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "при́гар",
+     "прига́р"
+    ],
+    "sum20": [],
+    "vts": [
+     "при́гар",
+     "прига́р"
+    ]
+   }
+  },
+  "гвоздик": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "гво́здик",
+     "reason": "every definition has a word that ВЕСУМ does not have or a listed calque: гвоздь"
+    },
+    {
+     "headword": "гвозди́к",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [],
+    "sum20": [
+     "гво́здик",
+     "гвозди́к"
+    ],
+    "vts": [
+     "гвозди́к"
+    ]
+   }
+  },
+  "дихання": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ди́хання",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "диха́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ди́хання",
+     "диха́ння"
+    ],
+    "sum20": [
+     "ди́хання",
+     "диха́ння"
+    ],
+    "vts": [
+     "ди́хання",
+     "диха́ння"
+    ]
+   }
+  },
+  "випробування": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ви́пробування",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "випро́бування",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ви́пробування",
+     "випро́бування"
+    ],
+    "sum20": [],
+    "vts": [
+     "ви́пробування",
+     "випро́бування"
+    ]
+   }
+  },
+  "копнути": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ко́пнути",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "копну́ти",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ко́пнути",
+     "копну́ти"
+    ],
+    "sum20": [],
+    "vts": [
+     "ко́пнути",
+     "копну́ти"
+    ]
+   }
+  },
+  "підсумковий": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "підсу́мковий",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "підсумко́вий",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "підсу́мковий",
+     "підсумко́вий"
+    ],
+    "sum20": [],
+    "vts": [
+     "підсу́мковий",
+     "підсумко́вий"
+    ]
+   }
+  },
+  "гикання": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ги́кання",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "гика́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ги́кання",
+     "гика́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "ги́кання",
+     "гика́ння"
+    ]
+   }
+  },
+  "лупання": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "лу́пання",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "лупа́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "лу́пання",
+     "лупа́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "лу́пання",
+     "лупа́ння"
+    ]
+   }
+  },
+  "обідець": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "обі́дець",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "обіде́ць",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "обі́дець",
+     "обіде́ць"
+    ],
+    "sum20": [],
+    "vts": [
+     "обі́дець",
+     "обіде́ць"
+    ]
+   }
+  },
+  "невигідність": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "неви́гідність",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "невигі́дність",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "неви́гідність",
+     "невигі́дність"
+    ],
+    "sum20": [],
+    "vts": [
+     "неви́гідність",
+     "невигі́дність"
+    ]
+   }
+  },
+  "перекочування": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "переко́чування",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "перекочува́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "переко́чування",
+     "перекочува́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "переко́чування",
+     "перекочува́ння"
+    ]
+   }
+  },
+  "поправний": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "попра́вний",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "поправни́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "попра́вний",
+     "поправни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "попра́вний",
+     "поправни́й"
+    ]
+   }
+  },
+  "розвідниця": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "розві́дниця",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "розвідни́ця",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "розві́дниця",
+     "розвідни́ця"
+    ],
+    "sum20": [],
+    "vts": [
+     "розві́дниця",
+     "розвідни́ця"
+    ]
+   }
+  },
+  "тікання": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ті́кання",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "тіка́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ті́кання",
+     "тіка́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "ті́кання",
+     "тіка́ння"
+    ]
+   }
+  },
+  "тіпання": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ті́пання",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "тіпа́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ті́пання",
+     "тіпа́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "ті́пання",
+     "тіпа́ння"
+    ]
+   }
+  },
+  "тріпання": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "трі́пання",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "тріпа́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "трі́пання",
+     "тріпа́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "трі́пання",
+     "тріпа́ння"
+    ]
+   }
+  },
+  "тріпнути": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "трі́пнути",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "тріпну́ти",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "трі́пнути",
+     "тріпну́ти"
+    ],
+    "sum20": [],
+    "vts": [
+     "трі́пнути",
+     "тріпну́ти"
+    ]
+   }
+  },
+  "малинівка": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "малині́вка",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "мали́нівка",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "Мали́нівка",
+     "мали́ні́вка",
+     "мали́нівка"
+    ],
+    "sum20": [],
+    "vts": [
+     "мали́нівка",
+     "малині́вка"
+    ]
+   }
+  },
+  "викидати": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "викида́ти",
+     "reason": "ВТС has the word, but does not say which of its meanings belongs to which stress"
+    },
+    {
+     "headword": "ви́кидати",
+     "reason": "ВТС has the word, but does not say which of its meanings belongs to which stress"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ви́кидати",
+     "викида́ти"
+    ],
+    "sum20": [],
+    "vts": [
+     "викида́ти"
+    ]
+   }
+  },
+  "разовий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "разови́й",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "ра́зовий",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ра́зовий",
+     "разо́ви́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "ра́зовий",
+     "разо́ви́й"
+    ]
+   }
+  },
+  "перед": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "пере́д",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "пе́ред",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "пе́ре́д",
+     "пе́ред"
+    ],
+    "sum20": [],
+    "vts": [
+     "пе́ре́д",
+     "пе́ред"
+    ]
+   }
+  },
+  "підліток": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "підлі́ток",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "пі́дліток",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "пі́длі́ток",
+     "пі́дліток"
+    ],
+    "sum20": [],
+    "vts": [
+     "пі́дліток",
+     "підлі́ток"
+    ]
+   }
+  },
+  "водяний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "водя́ний",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "водяни́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "во́дяний",
+     "водя́ний",
+     "водяни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "во́дяний",
+     "водяни́й"
+    ]
+   }
+  },
+  "духовий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "духо́вий",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "духови́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "духови́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "духо́вий",
+     "духови́й"
+    ]
+   }
+  },
+  "землянин": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "земляни́н",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "земля́нин",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "земля́нин",
+     "земляни́н"
+    ],
+    "sum20": [],
+    "vts": [
+     "земля́нин"
+    ]
+   }
+  },
+  "ковтати": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "ко́втати",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "ковта́ти",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ко́втати",
+     "ковта́ти"
+    ],
+    "sum20": [],
+    "vts": [
+     "ковта́ти"
+    ]
+   }
+  },
+  "колон": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "коло́н",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "ко́лон",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "Коло́н",
+     "ко́лон",
+     "коло́н"
+    ],
+    "sum20": [],
+    "vts": [
+     "ко́лон"
+    ]
+   }
+  },
+  "вигідність": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "вигі́дність",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "ви́гідність",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ви́гідність",
+     "вигі́дність"
+    ],
+    "sum20": [],
+    "vts": [
+     "ви́гідність"
+    ]
+   }
+  },
+  "крижовий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "крижо́вий",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "крижови́й",
+     "reason": "meaning not checked: the group has no second confirmed stress"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "крижо́ви́й",
+     "крижови́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "крижо́вий"
+    ]
+   }
+  },
+  "денник": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "денни́к",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "де́нник",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "де́нник"
+    ],
+    "sum20": [],
+    "vts": [
+     "де́нник",
+     "денни́к"
+    ]
+   }
+  },
+  "націнка": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "наці́нка",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "на́цінка",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "на́цінка"
+    ],
+    "sum20": [],
+    "vts": [
+     "на́цінка"
+    ]
+   }
+  },
+  "обруч": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "обру́ч",
+     "reason": "ВТС has the word, but does not say which of its meanings belongs to which stress"
+    },
+    {
+     "headword": "о́бруч",
+     "reason": "ВТС has the word, but does not say which of its meanings belongs to which stress"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "о́бруч",
+     "обру́ч"
+    ],
+    "sum20": [],
+    "vts": [
+     "о́бруч"
+    ]
+   }
+  },
+  "поміж": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "помі́ж",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "по́між",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "по́між",
+     "помі́ж"
+    ],
+    "sum20": [],
+    "vts": [
+     "по́мі́ж",
+     "по́між"
+    ]
+   }
+  },
+  "родовий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "родо́вий",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "родови́й",
+     "reason": "meaning not checked: the group has no second confirmed stress"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "родо́ви́й",
+     "родови́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "родо́вий"
+    ]
+   }
+  },
+  "скалити": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "скали́ти",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "ска́лити",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ска́ли́ти",
+     "ска́лити"
+    ],
+    "sum20": [],
+    "vts": [
+     "ска́лити",
+     "скали́ти"
+    ]
+   }
+  },
+  "спірний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "спі́рний",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "спірни́й",
+     "reason": "ULIF prints two stresses in one headword"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "",
+     "спі́рни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "спі́рни́й",
+     "спі́рний"
+    ]
+   }
+  },
+  "україна": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "укра́їна",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "украї́на",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "Украї́на",
+     "украї́на"
+    ],
+    "sum20": [],
+    "vts": [
+     "украї́на"
+    ]
+   }
+  },
+  "розказ": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "розка́з",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "ро́зказ",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ро́зказ"
+    ],
+    "sum20": [],
+    "vts": [
+     "ро́зказ"
+    ]
+   }
+  },
+  "банник": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "банни́к",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "ба́нник",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ба́нник"
+    ],
+    "sum20": [],
+    "vts": [
+     "ба́нник"
+    ]
+   }
+  },
+  "відбірний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "відбірни́й",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "відбі́рний",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "відбі́рний",
+     "відбірни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "відбі́рний"
+    ]
+   }
+  },
+  "дозвільний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "дозвільни́й",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "дозві́льний",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "дозві́льний",
+     "дозвільни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "до́звільний",
+     "дозві́льний"
+    ]
+   }
+  },
+  "затулка": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "за́тулка",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "зату́лка",
+     "reason": "meaning not checked: the group has no second confirmed stress"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "за́ту́лка",
+     "зату́лка"
+    ],
+    "sum20": [],
+    "vts": [
+     "за́тулка",
+     "зату́лка"
+    ]
+   }
+  },
+  "ворочатися": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "воро́чатися",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "вороча́тися",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "воро́чатися",
+     "вороча́тися"
+    ],
+    "sum20": [],
+    "vts": [
+     "вороча́тися"
+    ]
+   }
+  },
+  "дякування": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "дякува́ння",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "дя́кування",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "дя́кування",
+     "дякува́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "дя́кування"
+    ]
+   }
+  },
+  "замикатися": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "замика́тися",
+     "reason": "ВТС has the word, but does not say which of its meanings belongs to which stress"
+    },
+    {
+     "headword": "зами́катися",
+     "reason": "ВТС has the word, but does not say which of its meanings belongs to which stress"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "зами́катися",
+     "замика́тися"
+    ],
+    "sum20": [],
+    "vts": [
+     "замика́тися"
+    ]
+   }
+  },
+  "заспоритися": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "заспори́тися",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "заспо́ритися",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "заспо́ритися",
+     "заспори́тися"
+    ],
+    "sum20": [],
+    "vts": [
+     "заспо́ритися"
+    ]
+   }
+  },
+  "квітчаний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "квітча́ний",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "кві́тчаний",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "кві́тчаний"
+    ],
+    "sum20": [],
+    "vts": [
+     "кві́тчаний",
+     "квітча́ний"
+    ]
+   }
+  },
+  "комірниця": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "комі́рниця",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "комірни́ця",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "комі́рниця",
+     "комірни́ця"
+    ],
+    "sum20": [],
+    "vts": "no stored article"
+   }
+  },
+  "консерваторка": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "консервато́рка",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "консерва́торка",
+     "reason": "every definition has a word that ВЕСУМ does not have or a listed calque: консерваторець"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "консерва́торка",
+     "консервато́рка"
+    ],
+    "sum20": [],
+    "vts": [
+     "консерва́торка"
+    ]
+   }
+  },
+  "копчення": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "ко́пчення",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "копче́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ко́пчення",
+     "копче́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "ко́пче́ння",
+     "копче́ння"
+    ]
+   }
+  },
+  "корівник": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "корівни́к",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "корі́вник",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "корі́вник"
+    ],
+    "sum20": [],
+    "vts": [
+     "корі́вник",
+     "корівни́к"
+    ]
+   }
+  },
+  "коровий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "ко́ровий",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "корови́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ко́рови́й",
+     "ко́ровий",
+     "корови́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "ко́рови́й",
+     "корови́й"
+    ]
+   }
+  },
+  "неповоротний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "неповоротни́й",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "неповоро́тний",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "неповоро́тний"
+    ],
+    "sum20": [],
+    "vts": [
+     "неповоро́тний",
+     "неповоротни́й"
+    ]
+   }
+  },
+  "окружний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "окру́жний",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "окружни́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "окру́жний",
+     "окружни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "окружни́й"
+    ]
+   }
+  },
+  "переруб": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "переру́б",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "пере́руб",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "пере́руб"
+    ],
+    "sum20": [],
+    "vts": [
+     "пере́руб",
+     "переру́б"
+    ]
+   }
+  },
+  "виїмковий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "виїмко́вий",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "ви́їмковий",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ви́їмковий"
+    ],
+    "sum20": [],
+    "vts": [
+     "ви́їмковий",
+     "виїмко́вий"
+    ]
+   }
+  },
+  "люковий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "лю́ковий",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "люкови́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "лю́кови́й",
+     "люкови́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "лю́кови́й",
+     "люкови́й"
+    ]
+   }
+  },
+  "масничка": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "масни́чка",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "ма́сничка",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ма́сничка"
+    ],
+    "sum20": [],
+    "vts": [
+     "ма́сничка",
+     "масни́чка"
+    ]
+   }
+  },
+  "нівідки": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ні́відки",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "ніві́дки",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ні́відки",
+     "ніві́дки"
+    ],
+    "sum20": [],
+    "vts": [
+     "ні́відки",
+     "ніві́дки"
+    ]
+   }
+  },
+  "пікірування": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "пікі́рування",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "пікірува́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "пікі́рування",
+     "пікірува́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "пікі́рування",
+     "пікірува́ння"
+    ]
+   }
+  },
+  "полик": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "поли́к",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "по́лик",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "по́лик"
+    ],
+    "sum20": [],
+    "vts": [
+     "по́лик",
+     "поли́к"
+    ]
+   }
+  },
+  "пречудний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "пречу́дний",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "пречудни́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "пречу́дний",
+     "пречудни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "пречудни́й"
+    ]
+   }
+  },
+  "припадковий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "припадко́вий",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "припа́дковий",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "припа́дковий"
+    ],
+    "sum20": [],
+    "vts": [
+     "припа́дковий",
+     "припадко́вий"
+    ]
+   }
+  },
+  "розкидання": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "розки́дання",
+     "reason": "ВТС has the word, but does not say which of its meanings belongs to which stress"
+    },
+    {
+     "headword": "розкида́ння",
+     "reason": "ВТС has the word, but does not say which of its meanings belongs to which stress"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "розки́дання",
+     "розкида́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "розкида́ння"
+    ]
+   }
+  },
+  "розсипка": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "розси́пка",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "ро́зсипка",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ро́зсипка",
+     "розси́пка"
+    ],
+    "sum20": [],
+    "vts": [
+     "ро́зсипка"
+    ]
+   }
+  },
+  "складування": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "складува́ння",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "скла́дування",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "скла́дування",
+     "складува́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "скла́дування"
+    ]
+   }
+  },
+  "скликання": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "скли́кання",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "склика́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "скли́кання",
+     "склика́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "скли́кання",
+     "склика́ння"
+    ]
+   }
+  },
+  "гуконути": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "гуко́ну́ти",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "гукону́ти",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "гукону́ти"
+    ],
+    "sum20": [],
+    "vts": [
+     "гукону́ти"
+    ]
+   }
+  },
+  "обладувати": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "обла́дува́ти",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "обла́дувати",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "обла́дува́ти",
+     "обла́дувати"
+    ],
+    "sum20": [],
+    "vts": [
+     "обла́дувати",
+     "обладува́ти"
+    ]
+   }
+  },
+  "сопуха": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "со́пу́ха",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "сопу́ха",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "сопу́ха"
+    ],
+    "sum20": [],
+    "vts": [
+     "со́пуха",
+     "сопу́ха"
+    ]
+   }
+  },
+  "співанка": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "спі́ва́нка",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "спі́ванка",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "",
+     "спі́ванка"
+    ],
+    "sum20": [],
+    "vts": [
+     "спі́ва́нка",
+     "спі́ванка"
+    ]
+   }
+  },
+  "споритися": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "спо́ритися",
+     "reason": "ВТС has the word, but does not say which of its meanings belongs to which stress"
+    },
+    {
+     "headword": "спори́тися",
+     "reason": "ВТС has the word, but does not say which of its meanings belongs to which stress"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "спо́ритися",
+     "спори́тися"
+    ],
+    "sum20": [],
+    "vts": [
+     "спо́ритися"
+    ]
+   }
+  },
+  "становий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "ста́новий",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "ста́нови́й",
+     "reason": "ULIF prints two stresses in one headword"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ста́нови́й",
+     "ста́новий",
+     "станови́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "ста́нови́й",
+     "станови́й"
+    ]
+   }
+  },
+  "тамбур": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "та́мбур",
+     "reason": "ВТС has the word, but does not say which of its meanings belongs to which stress"
+    },
+    {
+     "headword": "тамбу́р",
+     "reason": "ВТС has the word, but does not say which of its meanings belongs to which stress"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "та́мбур",
+     "тамбу́р"
+    ],
+    "sum20": [],
+    "vts": [
+     "та́мбур"
+    ]
+   }
+  },
+  "темник": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "темни́к",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "те́мник",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "те́мник"
+    ],
+    "sum20": [],
+    "vts": [
+     "те́мник",
+     "темни́к"
+    ]
+   }
+  },
+  "волохи": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "воло́хи",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "во́лохи",
+     "reason": "meaning not checked: the group has no second confirmed stress"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "во́лохи"
+    ],
+    "sum20": [],
+    "vts": [
+     "во́лохи",
+     "воло́хи"
+    ]
+   }
+  },
+  "містовий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "мі́стовий",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "містови́й",
+     "reason": "meaning not checked: the group has no second confirmed stress"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "містови́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "мі́стовий",
+     "містови́й"
+    ]
+   }
+  },
+  "совик": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "сови́к",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "со́вик",
+     "reason": "meaning not checked: the group has no second confirmed stress"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "со́вик"
+    ],
+    "sum20": [],
+    "vts": [
+     "со́вик",
+     "сови́к"
+    ]
+   }
+  },
+  "типик": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "типи́к",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "ти́пик",
+     "reason": "meaning not checked: the group has no second confirmed stress"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ти́пик"
+    ],
+    "sum20": [],
+    "vts": [
+     "ти́пик",
+     "типи́к"
+    ]
+   }
+  },
+  "тупик": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "тупи́к",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "ту́пик",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ту́пик"
+    ],
+    "sum20": [],
+    "vts": [
+     "ту́пик",
+     "тупи́к"
+    ]
+   }
+  },
+  "тупиковий": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ту́пиковий",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "тупико́вий",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ту́пиковий",
+     "тупико́вий"
+    ],
+    "sum20": [],
+    "vts": [
+     "ту́пиковий",
+     "тупико́вий"
+    ]
+   }
+  },
+  "ферула": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "фе́рула",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "феру́ла",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "феру́ла"
+    ],
+    "sum20": [],
+    "vts": [
+     "фе́рула",
+     "феру́ла"
+    ]
+   }
+  },
+  "характерність": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "хара́ктерність",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "характе́рність",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "хара́ктерність",
+     "характе́рність"
+    ],
+    "sum20": [],
+    "vts": [
+     "характе́рність"
+    ]
+   }
+  },
+  "яловий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "яло́вий",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "я́ловий",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "Я́ловий",
+     "я́ловий"
+    ],
+    "sum20": [],
+    "vts": [
+     "я́ловий",
+     "яло́вий"
+    ]
+   }
+  }
+ },
+ "words_found_in_vesum": [
+  "Єднати",
+  "Ідучи",
+  "Із",
+  "Інструментальний",
+  "Існувати",
+  "Іти",
+  "Їжа",
+  "Агент",
+  "Алегоричний",
+  "Багатий",
+  "Багато",
+  "Багаторічна",
+  "Без",
+  "Безладне",
+  "Безпомилковий",
+  "Бити",
+  "Бога",
+  "Будувати",
+  "Бура",
+  "Бути",
+  "Бюджетні",
+  "Бігати",
+  "Бігаючи",
+  "Бігом",
+  "Бігти",
+  "Біжучи",
+  "Важлива",
+  "Вважатися",
+  "Ведучи",
+  "Везти",
+  "Везучи",
+  "Величина",
+  "Верхньою",
+  "Верхній",
+  "Вибрати",
+  "Вибігати",
+  "Виготовлений",
+  "Видавати",
+  "Визначення",
+  "Викликати",
+  "Виливатися",
+  "Виліковувати",
+  "Вимагати",
+  "Вимовляючи",
+  "Випадково",
+  "Випробовувати",
+  "Випрямляти",
+  "Вирвати",
+  "Виробляти",
+  "Виростати",
+  "Вирушаючи",
+  "Вирізнення",
+  "Висловлення",
+  "Висловлювати",
+  "Виснажитися",
+  "Виступ",
+  "Виступати",
+  "Висіваючи",
+  "Витратити",
+  "Виходячи",
+  "Виявляти",
+  "Виїмка",
+  "Вкрити",
+  "Властивий",
+  "Водячи",
+  "Возити",
+  "Возитися",
+  "Возячи",
+  "Впевнено",
+  "Встромити",
+  "Втискуючи",
+  "Втратити",
+  "Відбивати",
+  "Відбуватися",
+  "Віддалятися",
+  "Відповзати",
+  "Відправа",
+  "Відрізок",
+  "Відсутність",
+  "Відігравати",
+  "Відірвавшись",
+  "Візник",
+  "Гавана",
+  "Галузь",
+  "Гармонійне",
+  "Гасаючи",
+  "Гноблення",
+  "Говорити",
+  "Голосно",
+  "Голубий",
+  "Граматично",
+  "Гроші",
+  "Гуляти",
+  "Гірська",
+  "Гірські",
+  "Давньослов'янське",
+  "Державна",
+  "Деспотично",
+  "Добре",
+  "Добровільно",
+  "Добродії",
+  "Добувати",
+  "Довга",
+  "Довге",
+  "Довго",
+  "Доведений",
+  "Довести",
+  "Довідатися",
+  "Довір'я",
+  "Додаток",
+  "Док",
+  "Докоряючи",
+  "Доладний",
+  "Домогтися",
+  "Дорослі",
+  "Дружина",
+  "Дрібні",
+  "Дуже",
+  "Душевна",
+  "Ділянка",
+  "Дія",
+  "Діяльність",
+  "Елемент",
+  "Жалити",
+  "Жалитися",
+  "З",
+  "З'являтися",
+  "За",
+  "Забезпечення",
+  "Забруднити",
+  "Забруднитися",
+  "Зав'язати",
+  "Завезений",
+  "Загинути",
+  "Задум",
+  "Закріплювати",
+  "Закінчення",
+  "Закінчити",
+  "Замучити",
+  "Запросити",
+  "Зараджувати",
+  "Заснований",
+  "Застібка",
+  "Захитатися",
+  "Заходити",
+  "Захоплюючи",
+  "Зберігатися",
+  "Збиратися",
+  "Збігти",
+  "Збільш",
+  "Збільшуватися",
+  "Збірник",
+  "Зварені",
+  "Звернутися",
+  "Звертатися",
+  "Звикнути",
+  "Зготовлений",
+  "Згущений",
+  "Здатний",
+  "Здобути",
+  "Зимове",
+  "Зменш",
+  "Змінити",
+  "Змінювати",
+  "Знаряддя",
+  "Значок",
+  "Зовнішня",
+  "Зовсім",
+  "Зорати",
+  "Зорювати",
+  "Зробити",
+  "Зручний",
+  "Зручність",
+  "Зупинка",
+  "Зібрання",
+  "Йдучи",
+  "Йти",
+  "Категоричне",
+  "Квартирант",
+  "Квартирний",
+  "Кидати",
+  "Кидатися",
+  "Кидаючи",
+  "Кинути",
+  "Кинутися",
+  "Клепаючи",
+  "Книжка",
+  "Комірний",
+  "Коробочка",
+  "Короткий",
+  "Короткими",
+  "Крадькома",
+  "Крапати",
+  "Кущ",
+  "Кількома",
+  "Кількісна",
+  "Кількість",
+  "Лазячи",
+  "Ланцюг",
+  "Ласкаво",
+  "Лаяти",
+  "Легковажний",
+  "Летіти",
+  "Лупати",
+  "Людина",
+  "Люстриновий",
+  "Лізучи",
+  "Лікар",
+  "Лісовий",
+  "Літак",
+  "Літаючи",
+  "Матеріальні",
+  "Мати",
+  "Меблі",
+  "Мерехтіти",
+  "Микати",
+  "Милувати",
+  "Мильнянка",
+  "Минати",
+  "Мистецтво",
+  "Молодь",
+  "Молоді",
+  "Містити",
+  "Місце",
+  "Місцевість",
+  "Міцно",
+  "На",
+  "Наближатися",
+  "Навіс",
+  "Над",
+  "Надання",
+  "Надзвичайно",
+  "Надмірно",
+  "Надрукувати",
+  "Назва",
+  "Найбільший",
+  "Найважливіший",
+  "Найпростіше",
+  "Накидатися",
+  "Накласти",
+  "Намагатися",
+  "Напилок",
+  "Напружуючи",
+  "Напружуючись",
+  "Напухла",
+  "Напіврідка",
+  "Насичуючись",
+  "Наскакувати",
+  "Настоянка",
+  "Наступаючи",
+  "Наявний",
+  "Не",
+  "Невелика",
+  "Невеликий",
+  "Нема",
+  "Немає",
+  "Неправомірне",
+  "Неприємне",
+  "Несучи",
+  "Нижня",
+  "Нижній",
+  "Низько",
+  "Новим",
+  "Носити",
+  "Ночувати",
+  "Ні",
+  "Обладнання",
+  "Обминати",
+  "Обмінюватись",
+  "Обоз",
+  "Оброблена",
+  "Обробляти",
+  "Обходити",
+  "Огороджена",
+  "Одержаний",
+  "Один",
+  "Одна",
+  "Одне",
+  "Однорічна",
+  "Одягнена",
+  "Окрема",
+  "Окремий",
+  "Опинятися",
+  "Орючи",
+  "Ослаблятися",
+  "Особа",
+  "Особливий",
+  "Отриманий",
+  "Отруїтися",
+  "Очистити",
+  "Очищати",
+  "Падаючи",
+  "Пас",
+  "Паскою",
+  "Патологічні",
+  "Перевірений",
+  "Переміщати",
+  "Перенесення",
+  "Перенести",
+  "Переносити",
+  "Переплавна",
+  "Пересаджувати",
+  "Переставати",
+  "Переходити",
+  "Перешкода",
+  "Пестити",
+  "Пишне",
+  "Плавно",
+  "Плазуючи",
+  "Побити",
+  "Побувати",
+  "Пов'язаний",
+  "Поведінка",
+  "Повертати",
+  "Поверх",
+  "Поверхневий",
+  "Повзати",
+  "Повзаючи",
+  "Повзучи",
+  "Повністю",
+  "Повторюваний",
+  "Повільно",
+  "Повіяти",
+  "Подружитися",
+  "Поділити",
+  "Пожалити",
+  "Пожаліти",
+  "Пожалітися",
+  "Позбавлений",
+  "Позбавлення",
+  "Позбавляти",
+  "Позначати",
+  "Показуватися",
+  "Поколоти",
+  "Покривало",
+  "Положення",
+  "Полювати",
+  "Пом'якшений",
+  "Помилка",
+  "Поміщати",
+  "Поповзом",
+  "Пора",
+  "Порвати",
+  "Пориватися",
+  "Порити",
+  "Поселення",
+  "Поспішно",
+  "Постійними",
+  "Посудина",
+  "Посунувши",
+  "Потребувати",
+  "Потіпати",
+  "Походити",
+  "Почати",
+  "Почути",
+  "Почуття",
+  "Поширюючись",
+  "Права",
+  "Працівник",
+  "Прибігати",
+  "Приваблювати",
+  "Привозити",
+  "Признач",
+  "Прийти",
+  "Прикмета",
+  "Примушувати",
+  "Приносити",
+  "Принцип",
+  "Припиняти",
+  "Прироблений",
+  "Пристрій",
+  "Про",
+  "Пробігати",
+  "Прозорий",
+  "Пройти",
+  "Пролягаючи",
+  "Проноситися",
+  "Простий",
+  "Простити",
+  "Проходити",
+  "Проявлятися",
+  "Прізвисько",
+  "Птах",
+  "Пхати",
+  "Підкладка",
+  "Підніматися",
+  "Підпушувати",
+  "Підсихати",
+  "Підставка",
+  "Піти",
+  "Райдужна",
+  "Рання",
+  "Раптово",
+  "Раптом",
+  "Ревматичне",
+  "Результат",
+  "Релігійний",
+  "Робити",
+  "Робітник",
+  "Роз'єднувати",
+  "Розважальна",
+  "Розвіватися",
+  "Розлетітися",
+  "Розмінна",
+  "Розпадатися",
+  "Розпливатися",
+  "Розпушувати",
+  "Розриватися",
+  "Розсипати",
+  "Розчесати",
+  "Рослини",
+  "Рудокоп",
+  "Рухаючи",
+  "Рухаючись",
+  "Ряд",
+  "Рівний",
+  "Рівномірно",
+  "Рід",
+  "Рідка",
+  "Рішення",
+  "Садиба",
+  "Самовільно",
+  "Світити",
+  "Сердитися",
+  "Середина",
+  "Сильно",
+  "Система",
+  "Скасувати",
+  "Складова",
+  "Скорбота",
+  "Скупчуватися",
+  "Слизький",
+  "Словом",
+  "Слуга",
+  "Служити",
+  "Служник",
+  "Служіння",
+  "Соваючи",
+  "Соваючись",
+  "Солдат-артилерист",
+  "Соляна",
+  "Спеціальний",
+  "Спеціально",
+  "Сповнений",
+  "Споживання",
+  "Сполучення",
+  "Спрямуватися",
+  "Ставати",
+  "Стан",
+  "Старі",
+  "Стати",
+  "Стаття",
+  "Статуя",
+  "Стекти",
+  "Стос",
+  "Страшний",
+  "Стрімко",
+  "Стулюючи",
+  "Стікати",
+  "Суботнє",
+  "Суворе",
+  "Сукупність",
+  "Сума",
+  "Суцвіття",
+  "Сходитися",
+  "Сіро-димчастий",
+  "Січі",
+  "Такий",
+  "Те",
+  "Темно-червоні",
+  "Тикати",
+  "Тин",
+  "Тип",
+  "Той",
+  "Тремтіти",
+  "Три",
+  "Трохи",
+  "Трясти",
+  "Трясучи",
+  "Трійцею",
+  "Тріпати",
+  "Тріпнути",
+  "Тріскаючись",
+  "Тюремна",
+  "Тягнутися",
+  "Тягнучи",
+  "Тіпати",
+  "Тісно",
+  "У",
+  "Угорщини",
+  "Ударити",
+  "Ударний",
+  "Ударяти",
+  "Уживається",
+  "Укладений",
+  "Укріплене",
+  "Умова",
+  "Упасти",
+  "Уривчастий",
+  "Усне",
+  "Установа",
+  "Утворювати",
+  "Утеплене",
+  "Фахівець",
+  "Феодально",
+  "Хвилюватися",
+  "Хитатися",
+  "Хлопчик",
+  "Ходячи",
+  "Холка",
+  "Хустка",
+  "Хімічний",
+  "Цілина",
+  "Цілитися",
+  "Чагарник",
+  "Частина",
+  "Часто",
+  "Чоловік",
+  "Чорний",
+  "Чудодійний",
+  "Швидким",
+  "Швидко",
+  "Широкий",
+  "Шовкова",
+  "Ягоди",
+  "Який",
+  "Яким",
+  "Яких",
+  "Якого",
+  "а",
+  "абзац",
+  "абияк",
+  "або",
+  "абсолют",
+  "абсолютно",
+  "автора",
+  "авторитетна",
+  "агент",
+  "адміністрацією",
+  "академічні",
+  "активним",
+  "альбому",
+  "апарати",
+  "апостолів",
+  "артилерійської",
+  "археологічних",
+  "б",
+  "багате",
+  "багато",
+  "багатолюдний",
+  "багаторічна",
+  "багатьом",
+  "багатьох",
+  "бажання",
+  "бажаннях",
+  "базарі",
+  "балах",
+  "басейн",
+  "батьків",
+  "бджіл",
+  "без",
+  "безглуздий",
+  "безперервним",
+  "бенкетувати",
+  "берегах",
+  "берегти",
+  "беруть",
+  "бити",
+  "битися",
+  "блимати",
+  "блискуча",
+  "бовтається",
+  "божу",
+  "боки",
+  "боковий",
+  "боку",
+  "боків",
+  "болезаспокійливий",
+  "болотяний",
+  "борг",
+  "борги",
+  "борошна",
+  "браслеті",
+  "брати",
+  "бризнути",
+  "брикати",
+  "брязкальцями",
+  "буває",
+  "будитися",
+  "будовою",
+  "будову",
+  "будівля",
+  "будівлями",
+  "буквальний",
+  "була",
+  "було",
+  "бур'ян",
+  "бур'яни",
+  "бур'янів",
+  "бурити",
+  "бурю",
+  "бути",
+  "буфеті",
+  "бухгалтерського",
+  "бухта",
+  "бігати",
+  "бігаючи",
+  "бігом",
+  "бік",
+  "білизна",
+  "білизну",
+  "більше",
+  "більший",
+  "більшості",
+  "біологічного",
+  "в",
+  "в'яленням",
+  "в'їжджений",
+  "вага",
+  "важко",
+  "важливий",
+  "важливим",
+  "важливого",
+  "важливістю",
+  "валки",
+  "валкою",
+  "валок",
+  "вантажем",
+  "вантажів",
+  "вареники",
+  "варити",
+  "варіння",
+  "вбік",
+  "вважаються",
+  "вгодований",
+  "вдень",
+  "вдячним",
+  "веде",
+  "ведення",
+  "ведмежатина",
+  "вежами",
+  "везучи",
+  "велика",
+  "великим",
+  "великою",
+  "великої",
+  "велику",
+  "великій",
+  "величезних",
+  "величини",
+  "величиною",
+  "вертикально",
+  "верхи",
+  "веселитися",
+  "весло",
+  "весняне",
+  "вечерею",
+  "вже",
+  "вжитку",
+  "взагалі",
+  "взаємозв'язком",
+  "взаємопов'язаних",
+  "вздовж",
+  "взуття",
+  "взяте",
+  "взяти",
+  "вибиваючи",
+  "вибиратися",
+  "вибоїн",
+  "вибухові",
+  "виведена",
+  "вивозити",
+  "виволікати",
+  "вивчити",
+  "виганяти",
+  "вигладжують",
+  "вигляді",
+  "виголошувати",
+  "виготовити",
+  "вигоювати",
+  "виграшу",
+  "вигукувати",
+  "вид",
+  "видавати",
+  "видалити",
+  "видаляти",
+  "видами",
+  "виданий",
+  "видатки",
+  "видах",
+  "видає",
+  "видним",
+  "видобування",
+  "виділеного",
+  "виділяти",
+  "виділяються",
+  "визначають",
+  "визначення",
+  "виймаючи",
+  "викласти",
+  "викликає",
+  "виконання",
+  "виконати",
+  "виконувана",
+  "виконує",
+  "викопувати",
+  "використовували",
+  "використовуваний",
+  "використовувати",
+  "використовують",
+  "використовується",
+  "вимовити",
+  "вимовляти",
+  "вимог",
+  "вимоги",
+  "виміру",
+  "вимірювальній",
+  "винагороди",
+  "винагороду",
+  "винаймач",
+  "виникати",
+  "виникають",
+  "винність",
+  "виняткове",
+  "випадати",
+  "випасі",
+  "випереджати",
+  "випивати",
+  "випилюють",
+  "випити",
+  "виполювати",
+  "виправдав",
+  "виправити",
+  "виправленню",
+  "виправлення",
+  "випробувати",
+  "випускаючи",
+  "вир",
+  "виражати",
+  "вираження",
+  "вираз",
+  "виразками",
+  "виразності",
+  "вириваючи",
+  "виробляє",
+  "виробу",
+  "вирощування",
+  "вирівнювати",
+  "вирізнення",
+  "вирізняти",
+  "висловлювати",
+  "виснаженим",
+  "виснаження",
+  "високим",
+  "висоті",
+  "виступів",
+  "висуватися",
+  "витонченої",
+  "витрати",
+  "витрачені",
+  "витриманими",
+  "витріпуючи",
+  "витягуватись",
+  "витягуватися",
+  "витікати",
+  "виходити",
+  "вище",
+  "вищий",
+  "вищим",
+  "вищій",
+  "виявити",
+  "виявляти",
+  "виявляючи",
+  "виявляє",
+  "вияву",
+  "виїжджати",
+  "виїмка",
+  "вкласти",
+  "вкритий",
+  "влади",
+  "властивий",
+  "властивими",
+  "властивості",
+  "влучати",
+  "вмонтованими",
+  "внаслідок",
+  "вниз",
+  "вночі",
+  "вогнепальної",
+  "води",
+  "водню",
+  "водойм",
+  "водоплавний",
+  "водою",
+  "воду",
+  "водяних",
+  "воді",
+  "воза",
+  "возячись",
+  "вокального",
+  "воло",
+  "вологою",
+  "вологу",
+  "волокно",
+  "вольовий",
+  "волів",
+  "воно",
+  "ворога",
+  "вперед",
+  "впихнути",
+  "вправи",
+  "врожай",
+  "врожаю",
+  "врятуватися",
+  "врізається",
+  "все",
+  "встановленим",
+  "вступати",
+  "всюди",
+  "всім",
+  "всіх",
+  "втомитися",
+  "втрачати",
+  "втрачаючи",
+  "втримавшись",
+  "вузлів",
+  "входити",
+  "входять",
+  "вченого",
+  "вчинки",
+  "вчинок",
+  "від",
+  "відбивати",
+  "відбитки",
+  "відбувається",
+  "відвалу",
+  "відвалювання",
+  "відвідати",
+  "відвідуючи",
+  "відгороджене",
+  "віддавати",
+  "віддаль",
+  "віддалятись",
+  "віддалятися",
+  "віддаючи",
+  "відзначається",
+  "відкидаючи",
+  "відкладання",
+  "відкладення",
+  "відкликати",
+  "відкочуватися",
+  "відлив",
+  "відливання",
+  "відміну",
+  "відносно",
+  "відношень",
+  "відображає",
+  "відокремлений",
+  "відокремлює",
+  "відомості",
+  "відпливний",
+  "відповідає",
+  "відповідно",
+  "відповідь",
+  "відповіді",
+  "відпочинок",
+  "відправлених",
+  "відправляти",
+  "відруб",
+  "відрубу",
+  "відрізанні",
+  "відрізка",
+  "відстань",
+  "відстояне",
+  "відстояний",
+  "відступати",
+  "відсутності",
+  "відсутність",
+  "відтворюють",
+  "відтіснивши",
+  "відчуття",
+  "відшукувати",
+  "відьом",
+  "військовим",
+  "військовослужбовців",
+  "війську",
+  "віком",
+  "віл",
+  "вільно",
+  "вітаючи",
+  "вітер",
+  "вітру",
+  "вітрі",
+  "віці",
+  "гавань",
+  "газ",
+  "газуватого",
+  "галузі",
+  "ганчірки",
+  "гармати",
+  "гарматних",
+  "гарматній",
+  "гармонійності",
+  "гарно",
+  "гарячитися",
+  "гвинтівки",
+  "географічних",
+  "гербарій",
+  "геть",
+  "гладенька",
+  "глиб",
+  "глина",
+  "говорити",
+  "години",
+  "годинник",
+  "годинниковий",
+  "годування",
+  "голова",
+  "головний",
+  "головного",
+  "головок",
+  "голову",
+  "голосно",
+  "голосом",
+  "голосу",
+  "голубити",
+  "горизонтальні",
+  "город",
+  "горою",
+  "горіти",
+  "господар",
+  "господарства",
+  "господарство",
+  "господарстві",
+  "господарськими",
+  "гострий",
+  "гостроту",
+  "готувати",
+  "гребінки",
+  "гребінці",
+  "гри",
+  "грибів-паразитів",
+  "грошей",
+  "грошової",
+  "грядки",
+  "грі",
+  "гук",
+  "гукати",
+  "густо",
+  "гучно",
+  "гіркоти",
+  "гірничопромислове",
+  "давалися",
+  "давити",
+  "давлячи",
+  "далеко",
+  "дані",
+  "дати",
+  "дає",
+  "дається",
+  "дверей",
+  "дверцят",
+  "двома",
+  "двоє",
+  "двір",
+  "де",
+  "де-небудь",
+  "дебет",
+  "депутатів",
+  "дерев'яний",
+  "дерево",
+  "держави",
+  "державного",
+  "деяких",
+  "деякі",
+  "джерелом",
+  "дзьобом",
+  "див",
+  "диким",
+  "дим",
+  "димом",
+  "диплому",
+  "дисциплін",
+  "диференціального",
+  "дихаючи",
+  "дичину",
+  "для",
+  "дня",
+  "дні",
+  "до",
+  "доби",
+  "добре",
+  "добродій",
+  "добродіяння",
+  "добрі",
+  "довгий",
+  "довгим",
+  "довгими",
+  "довго",
+  "довести",
+  "довжину",
+  "довозити",
+  "довшати",
+  "довше",
+  "довідатися",
+  "догляду",
+  "договору",
+  "додолу",
+  "дозволено",
+  "докорінно",
+  "докупи",
+  "домагатися",
+  "домашньому",
+  "домашній",
+  "домовик",
+  "дому",
+  "домішок",
+  "донестися",
+  "донизу",
+  "допомагати",
+  "допомогою",
+  "допомогу",
+  "допущення",
+  "дороги",
+  "доручення",
+  "дорівнювати",
+  "досвід",
+  "досвідчений",
+  "досвіді",
+  "досконалості",
+  "досконалої",
+  "доставляння",
+  "доставляти",
+  "досхочу",
+  "досягати",
+  "дотримання",
+  "дочкою",
+  "дошкульний",
+  "дошкуляє",
+  "дощ",
+  "дрижання",
+  "дрижати",
+  "дрожем",
+  "другий",
+  "другу",
+  "дрібне",
+  "дрібним",
+  "дрібними",
+  "дрібно",
+  "дріж",
+  "дрімати",
+  "дубленням",
+  "дублювати",
+  "дуже",
+  "думка",
+  "думками",
+  "думки",
+  "духовий",
+  "дяком",
+  "дівчини",
+  "дійсності",
+  "дійсність",
+  "ділиться",
+  "ділянка",
+  "ділянку",
+  "ділі",
+  "дістати",
+  "дітей",
+  "дітися",
+  "дію",
+  "дія",
+  "діяльним",
+  "діяльності",
+  "діяти",
+  "діє",
+  "дієслово",
+  "дією",
+  "дії",
+  "експедиції",
+  "експортувати",
+  "елеватори",
+  "електричних",
+  "електротехнік",
+  "електротехніки",
+  "елемент",
+  "елементів",
+  "енергії",
+  "епосі",
+  "етапи",
+  "ж",
+  "жаб",
+  "жалити",
+  "жаліти",
+  "жевріти",
+  "жердина",
+  "жестом",
+  "живого",
+  "жити",
+  "житла",
+  "житло",
+  "житловий",
+  "життя",
+  "життєвий",
+  "жмурки",
+  "жовтець-пшінка",
+  "жовтим",
+  "жовтцевих",
+  "жодний",
+  "жорстоко",
+  "жінка",
+  "з",
+  "з'явився",
+  "з'явитися",
+  "з'являтися",
+  "з'являючись",
+  "з'єднання",
+  "з'єднувати",
+  "з'єднуватися",
+  "з'єднує",
+  "з'їдати",
+  "за",
+  "забарвлення",
+  "завантажений",
+  "завдавати",
+  "завдання",
+  "завершення",
+  "завзяття",
+  "завідує",
+  "завіз",
+  "загальне",
+  "загальних",
+  "загальною",
+  "загинів",
+  "заглибин",
+  "заглиблення",
+  "заглядаючи",
+  "загородження",
+  "загрозу",
+  "задоволення",
+  "задовольнятися",
+  "зазвичай",
+  "зазнати",
+  "зазначені",
+  "зазублини",
+  "займати",
+  "займається",
+  "зайнятий",
+  "заклик",
+  "закликом",
+  "заколиватися",
+  "закономірність",
+  "закону",
+  "закрокувати",
+  "закружляти",
+  "закупівля",
+  "закускою",
+  "закінчення",
+  "закінчити",
+  "закінчитися",
+  "залежний",
+  "залишали",
+  "залишати",
+  "залишається",
+  "залоза",
+  "залучити",
+  "залік",
+  "замикання",
+  "замкнуте",
+  "замок",
+  "замірювання",
+  "замішання",
+  "заново",
+  "занять",
+  "западин",
+  "запал",
+  "запалення",
+  "запалу",
+  "запалювальний",
+  "запалює",
+  "запам'ятати",
+  "запареного",
+  "запах",
+  "запевняючи",
+  "заперечної",
+  "запис",
+  "запису",
+  "записують",
+  "запитання",
+  "заплатити",
+  "запорожця",
+  "заприятелювати",
+  "запрягають",
+  "зарубування",
+  "засвоєння",
+  "засмажився",
+  "засоби",
+  "засобом",
+  "засобів",
+  "засовувати",
+  "застава",
+  "застосуванням",
+  "застою",
+  "заступа",
+  "заступивши",
+  "заступом",
+  "засуджують",
+  "засунути",
+  "засіб",
+  "засівати",
+  "засік",
+  "затрат",
+  "затримка",
+  "затріпотіти",
+  "заходами",
+  "заходити",
+  "заходить",
+  "заходу",
+  "заходів",
+  "захопити",
+  "захоплювати",
+  "захід",
+  "зачадити",
+  "збереження",
+  "зберіг",
+  "зберігання",
+  "збиратися",
+  "збираються",
+  "збитки",
+  "зближений",
+  "збоку",
+  "зброї",
+  "збруї",
+  "збудження",
+  "збуджує",
+  "збудованими",
+  "збіговисько",
+  "збільшувати",
+  "збільшуватися",
+  "збірник",
+  "зв'язаний",
+  "зв'язках",
+  "зв'язку",
+  "зв'язний",
+  "зв'язок",
+  "зв'язує",
+  "званням",
+  "звареного",
+  "звернений",
+  "звернутися",
+  "зверху",
+  "звичайно",
+  "звичаєм",
+  "зворотний",
+  "звук",
+  "звука",
+  "звуки",
+  "звуком",
+  "звуків",
+  "звучання",
+  "звідки-небудь",
+  "звідкись",
+  "звідкілясь",
+  "згасати",
+  "згодом",
+  "згоду",
+  "згори",
+  "згуртований",
+  "здавлювати",
+  "здебільшого",
+  "здохнути",
+  "здібний",
+  "здійснення",
+  "здійснено",
+  "здійснює",
+  "здійснюється",
+  "землю",
+  "землі",
+  "зерна",
+  "зерно",
+  "зернових",
+  "зернового",
+  "ззаду",
+  "зими",
+  "зимування",
+  "зимувати",
+  "зиск",
+  "злагодженості",
+  "злакових",
+  "злаків",
+  "змащування",
+  "змозі",
+  "зморшки",
+  "змушеним",
+  "зміни",
+  "змінювати",
+  "змінює",
+  "зміст",
+  "знак",
+  "знань",
+  "знаряддям",
+  "знаходити",
+  "знач",
+  "значення",
+  "значенням",
+  "значенні",
+  "значити",
+  "значну",
+  "значок",
+  "знемоги",
+  "знизу",
+  "зникати",
+  "знищити",
+  "знищувати",
+  "знову",
+  "зошит",
+  "зразковий",
+  "зразком",
+  "зразок",
+  "зробити",
+  "зроблена",
+  "зручності",
+  "зрушувати",
+  "зсипають",
+  "зсовуватися",
+  "зубці",
+  "зупинки",
+  "зі",
+  "зібраних",
+  "зірки",
+  "й",
+  "його",
+  "йому",
+  "кам'яним",
+  "камінь",
+  "карт",
+  "карті",
+  "кару",
+  "категорія",
+  "катер",
+  "квітка",
+  "квітки",
+  "квіток",
+  "керувати",
+  "керуються",
+  "керівництву",
+  "кидати",
+  "кизил",
+  "кизилових",
+  "килимах",
+  "ким",
+  "ким-небудь",
+  "кимсь",
+  "кипіння",
+  "кирки",
+  "кислота",
+  "кислувато-солодкими",
+  "клавішний",
+  "кликати",
+  "клятий",
+  "кліпати",
+  "книга",
+  "книгу",
+  "книжки",
+  "ковтати",
+  "кого",
+  "кого-небудь",
+  "когось",
+  "кожної",
+  "колеса",
+  "коли",
+  "коливатися",
+  "колихатися",
+  "коло",
+  "колона",
+  "колонка",
+  "колонки",
+  "колонок",
+  "колосниковою",
+  "колосся",
+  "колоти",
+  "колотися",
+  "колу",
+  "колупати",
+  "кольорових",
+  "кольору",
+  "колють",
+  "колючка",
+  "колючої",
+  "колір",
+  "коліс",
+  "команди",
+  "комах",
+  "коморою",
+  "компанією",
+  "компонент",
+  "кому",
+  "кому-небудь",
+  "комусь",
+  "коней",
+  "конопель",
+  "коноплю",
+  "коноплі",
+  "консерватор",
+  "консерваторний",
+  "контролю",
+  "копа",
+  "копалин",
+  "копит",
+  "коптити",
+  "копченням",
+  "корабель",
+  "корені",
+  "корисних",
+  "користування",
+  "користуються",
+  "користуючись",
+  "користь",
+  "кормова",
+  "кормів",
+  "короткий",
+  "короткою",
+  "корінням",
+  "костриці",
+  "кохати",
+  "кохають",
+  "коштовними",
+  "кошторисі",
+  "коштувати",
+  "коштів",
+  "край",
+  "крайньої",
+  "крамниці",
+  "краплями",
+  "країнах",
+  "країни",
+  "кредиторові",
+  "кремезною",
+  "кресати",
+  "креслень",
+  "кригу",
+  "кричати",
+  "кровних",
+  "крові",
+  "круговий",
+  "кубиків",
+  "куди",
+  "куди-небудь",
+  "кудись",
+  "куликоподібних",
+  "куль",
+  "культовими",
+  "культур",
+  "культури",
+  "культуру",
+  "купання",
+  "куплене",
+  "куплений",
+  "кур'єр",
+  "кур'єром",
+  "курганоподібних",
+  "курсу",
+  "кутка",
+  "куштувати",
+  "кілочка",
+  "кілька",
+  "кількома",
+  "кількості",
+  "кількох",
+  "кількісним",
+  "кількість",
+  "кімната",
+  "кімнаті",
+  "кінець",
+  "лави",
+  "ламаючись",
+  "лампа",
+  "лампи",
+  "лампове",
+  "лахміття",
+  "лаяти",
+  "легко",
+  "летіти",
+  "листи",
+  "лити",
+  "литтям",
+  "лицьового",
+  "лишається",
+  "лишилось",
+  "ловити",
+  "логічної",
+  "лоні",
+  "лопатою",
+  "луках",
+  "лупцювати",
+  "льон",
+  "льону",
+  "люблять",
+  "людей",
+  "люди",
+  "людина",
+  "людини",
+  "людину",
+  "людського",
+  "люстра",
+  "лютий",
+  "лютня",
+  "ляпаса",
+  "ліжка",
+  "лізучи",
+  "лікар",
+  "лікувальний",
+  "лікувальні",
+  "лікування",
+  "лікуванням",
+  "лікуванні",
+  "лікує",
+  "ліків",
+  "лімфатична",
+  "лініями",
+  "лінії",
+  "літак",
+  "літальні",
+  "літер",
+  "літерою",
+  "літнього",
+  "м'ясного",
+  "магістер",
+  "магістр",
+  "магістра",
+  "магістрові",
+  "майже",
+  "майна",
+  "майном",
+  "маку",
+  "малюнків",
+  "маси",
+  "масничка",
+  "масових",
+  "масою",
+  "масштаб",
+  "матеріальних",
+  "мати",
+  "махати",
+  "машини",
+  "маяковий",
+  "маячення",
+  "має",
+  "медицині",
+  "меді",
+  "межами",
+  "межах",
+  "межі",
+  "мембраною",
+  "метеликів",
+  "метою",
+  "механізм",
+  "механізмами",
+  "механізми",
+  "механізмові",
+  "механізму",
+  "механізмів",
+  "миготливим",
+  "мила",
+  "милувати",
+  "милуватися",
+  "минати",
+  "мистецтва",
+  "мистецтві",
+  "мички",
+  "млинці",
+  "мнучи",
+  "мовна",
+  "мову",
+  "може",
+  "можливості",
+  "можливість",
+  "можна",
+  "молодому",
+  "молодший",
+  "молоді",
+  "молока",
+  "молоко",
+  "молочний",
+  "монета",
+  "морської",
+  "моря",
+  "музикант",
+  "музичний",
+  "муром",
+  "мусульман",
+  "мусульманських",
+  "між",
+  "мілководді",
+  "мін",
+  "мінеральних",
+  "мінливий",
+  "міра",
+  "мірки",
+  "мірошникові",
+  "мірчук",
+  "містить",
+  "міститься",
+  "місце",
+  "місцевий",
+  "місцевість",
+  "місць",
+  "місця",
+  "місцях",
+  "місці",
+  "мітити",
+  "мітки",
+  "міцний",
+  "на",
+  "набирати",
+  "наближатися",
+  "наближення",
+  "наблизитися",
+  "набору",
+  "набраних",
+  "навально",
+  "наваристий",
+  "наварювання",
+  "навколо",
+  "навкруги",
+  "навчальних",
+  "навчального",
+  "навчальному",
+  "нагадує",
+  "нагляду",
+  "нагнітається",
+  "нагору",
+  "нагромаджувати",
+  "нагінка",
+  "над",
+  "надається",
+  "надлишок",
+  "надміру",
+  "надприродної",
+  "надійний",
+  "назад",
+  "названий",
+  "назвати",
+  "назовні",
+  "найвища",
+  "найвищого",
+  "найінтенсивніше",
+  "накидати",
+  "накинути",
+  "накликати",
+  "належний",
+  "налити",
+  "налягати",
+  "намагатися",
+  "намагаючись",
+  "намисті",
+  "намір",
+  "написаному",
+  "напихаючи",
+  "наповнення",
+  "наполегливо",
+  "направлятися",
+  "напрошуватися",
+  "напрям",
+  "напрямках",
+  "напрямку",
+  "напрямі",
+  "напування",
+  "напівчагарник",
+  "напівшовкова",
+  "наректи",
+  "нарив",
+  "наривів",
+  "наркотик",
+  "наробивши",
+  "народитися",
+  "народові",
+  "нарізи",
+  "нарізування",
+  "насипали",
+  "насипів",
+  "наслідки",
+  "наспіх",
+  "настилання",
+  "настійливо",
+  "насіння",
+  "насічку",
+  "натикатися",
+  "натовп",
+  "натрапляти",
+  "натрусити",
+  "натхнення",
+  "натягати",
+  "натягатися",
+  "натягти",
+  "натягтися",
+  "натякати",
+  "науки",
+  "наявності",
+  "не",
+  "неба",
+  "небажаного",
+  "небезпеки",
+  "небезпечним",
+  "невдалий",
+  "невдоволення",
+  "невинність",
+  "неглибокий",
+  "неглибокій",
+  "недбало",
+  "недозрілих",
+  "незначній",
+  "незручність",
+  "неминучим",
+  "неможливо",
+  "ненавидять",
+  "необхідним",
+  "необхідних",
+  "непомітно",
+  "неправильної",
+  "неприємне",
+  "неприємним",
+  "неприємного",
+  "неприємностей",
+  "непропорційні",
+  "нервове",
+  "нерухомої",
+  "нерівним",
+  "нерівно",
+  "нерідний",
+  "несе",
+  "несподівано",
+  "несприятливих",
+  "неуважність",
+  "нешвидкий",
+  "неширокі",
+  "нижчих",
+  "низина",
+  "ним",
+  "ними",
+  "них",
+  "нове",
+  "ногами",
+  "ногою",
+  "ногу",
+  "ножем",
+  "нормам",
+  "носа",
+  "носити",
+  "носом",
+  "ночівлі",
+  "нього",
+  "ньому",
+  "ні",
+  "ніж",
+  "ніжність",
+  "нічне",
+  "нічних",
+  "об'єкт",
+  "об'ємі",
+  "обачний",
+  "оббігати",
+  "обв'язувати",
+  "обведена",
+  "обвинуваченого",
+  "обвинувачувати",
+  "обвід",
+  "обдати",
+  "обеліск",
+  "обережний",
+  "обертатися",
+  "обладнане",
+  "обладнати",
+  "облазити",
+  "обличчю",
+  "обличчям",
+  "обмотувати",
+  "обов'язково",
+  "обозом",
+  "оболонка",
+  "оборонними",
+  "образах",
+  "обрисами",
+  "оброблений",
+  "обробленої",
+  "оброблену",
+  "обробляючи",
+  "обруч",
+  "обряд",
+  "обряду",
+  "обрізати",
+  "обрій",
+  "обслуги",
+  "обслуговування",
+  "обслузі",
+  "обставинах",
+  "обставлено",
+  "обстановка",
+  "обтріпати",
+  "обходити",
+  "обходячи",
+  "обідають",
+  "обідня",
+  "обізватися",
+  "обіймаючи",
+  "обійти",
+  "овочів",
+  "огороджене",
+  "огорожа",
+  "од",
+  "одержати",
+  "одержувана",
+  "одержуваної",
+  "одержувати",
+  "одержує",
+  "один",
+  "одиниця",
+  "одиниці",
+  "одне",
+  "одним",
+  "одного",
+  "одному",
+  "одноосновна",
+  "однорідних",
+  "одну",
+  "одразу",
+  "одруження",
+  "одружитися",
+  "одружуватися",
+  "одяг",
+  "озера",
+  "ознайомлення",
+  "ознак",
+  "ознаками",
+  "ознаки",
+  "означає",
+  "озноб",
+  "ока",
+  "океану",
+  "окремих",
+  "окремо",
+  "окресленими",
+  "окреслюється",
+  "окриками",
+  "окропом",
+  "оксиду",
+  "окіст",
+  "окістя",
+  "опалення",
+  "описувались",
+  "описувати",
+  "оплати",
+  "опійного",
+  "органи",
+  "організацій",
+  "організму",
+  "організмів",
+  "органічних",
+  "орнаменту",
+  "осад",
+  "осадами",
+  "освячення",
+  "освіти",
+  "основа",
+  "основи",
+  "основним",
+  "основних",
+  "особливо",
+  "особі",
+  "остерігається",
+  "осіб",
+  "осідають",
+  "оточене",
+  "оточивши",
+  "оточити",
+  "отупіння",
+  "оформлена",
+  "офіційне",
+  "охопити",
+  "охопленим",
+  "охоплюючи",
+  "охрипнути",
+  "оцінка",
+  "очищати",
+  "очі",
+  "пагони",
+  "падати",
+  "пайки",
+  "пакети",
+  "пакетів",
+  "паливо",
+  "палкий",
+  "палкою",
+  "пальта",
+  "пальцем",
+  "пам'ятки",
+  "пам'яток",
+  "панорамах",
+  "пара",
+  "параграф",
+  "паралельно",
+  "паркан",
+  "паркий",
+  "пару",
+  "парі",
+  "пас",
+  "пасажирів",
+  "патоці",
+  "патронів",
+  "паї",
+  "певне",
+  "певний",
+  "певним",
+  "певними",
+  "певних",
+  "певного",
+  "певному",
+  "певною",
+  "певної",
+  "певну",
+  "певні",
+  "певній",
+  "пекти",
+  "перебування",
+  "перебувати",
+  "перебуває",
+  "перевезення",
+  "перевершує",
+  "перевізних",
+  "перевірки",
+  "перевіряти",
+  "перед",
+  "передачі",
+  "передаються",
+  "передається",
+  "передбачений",
+  "перейти",
+  "перекинутися",
+  "перекладати",
+  "перекладина",
+  "перекласти",
+  "перелив",
+  "переливами",
+  "переливанням",
+  "переломний",
+  "перелітний",
+  "перемістити",
+  "переміщати",
+  "переміщатися",
+  "переміщаючись",
+  "переміщення",
+  "переміщувати",
+  "перенесення",
+  "переносити",
+  "переплавлення",
+  "перепона",
+  "переправити",
+  "переправляти",
+  "переправлятися",
+  "перервах",
+  "перериваючи",
+  "переслідування",
+  "переставати",
+  "пересування",
+  "пересувати",
+  "пересуватися",
+  "пересуваючи",
+  "пересунути",
+  "переходить",
+  "переходу",
+  "переходів",
+  "переїжджати",
+  "переїздити",
+  "переїзду",
+  "переїздять",
+  "переїхати",
+  "період",
+  "пестити",
+  "печалі",
+  "печі",
+  "пилки",
+  "пилу",
+  "писати",
+  "пискати",
+  "письмо",
+  "письмове",
+  "письмові",
+  "плавання",
+  "плаває",
+  "плавучий",
+  "пластиковий",
+  "пластику",
+  "плата",
+  "платиноїд",
+  "плату",
+  "плаща",
+  "плисти",
+  "плотом",
+  "плоті",
+  "плугом",
+  "по",
+  "по-іншому",
+  "поблажливість",
+  "побувати",
+  "побудований",
+  "побуті",
+  "пов'язавши",
+  "пов'язане",
+  "пов'язаний",
+  "пов'язка",
+  "поведінці",
+  "повернутися",
+  "повертання",
+  "поверхнею",
+  "поверхню",
+  "поверхні",
+  "повз",
+  "повзати",
+  "повзаючи",
+  "повинен",
+  "повне",
+  "повноважень",
+  "повноти",
+  "повороткий",
+  "повторно",
+  "повторювати",
+  "повідомлення",
+  "повіки",
+  "повільно",
+  "повір'ями",
+  "повітря",
+  "повітряної",
+  "повітрі",
+  "погано",
+  "погладити",
+  "пограбувати",
+  "подолання",
+  "подрібнений",
+  "подуву",
+  "подушки",
+  "подяку",
+  "подібної",
+  "поділити",
+  "поділяти",
+  "поділятися",
+  "поділяють",
+  "поділяється",
+  "події",
+  "пожар",
+  "пожежа",
+  "пожежі",
+  "поживними",
+  "позбавляти",
+  "позбавляючи",
+  "позика",
+  "позичене",
+  "позички",
+  "позначає",
+  "позначка",
+  "позначки",
+  "позначок",
+  "позносити",
+  "показником",
+  "показуватися",
+  "покарання",
+  "покидати",
+  "покидаючи",
+  "покликати",
+  "покоління",
+  "покористувавшися",
+  "полетіти",
+  "полиском",
+  "поличку",
+  "полови",
+  "половину",
+  "полову",
+  "положення",
+  "положень",
+  "полум'я",
+  "полювання",
+  "полюванні",
+  "полягає",
+  "полі",
+  "політ",
+  "політичної",
+  "поліції",
+  "пом'якшити",
+  "помахи",
+  "помел",
+  "померлим",
+  "помістити",
+  "поміщати",
+  "поносивши",
+  "поношені",
+  "понять",
+  "поодинокий",
+  "попихати",
+  "поплескати",
+  "поплескувати",
+  "попросити",
+  "пора",
+  "поради",
+  "порати",
+  "поратися",
+  "пораючись",
+  "поривчасто",
+  "порода",
+  "породи",
+  "поросле",
+  "порох",
+  "порубати",
+  "порядок",
+  "порівняно",
+  "посадки",
+  "посадою",
+  "посередників",
+  "посиленням",
+  "посилено",
+  "посипати",
+  "посипатися",
+  "послугу",
+  "послухати",
+  "послів",
+  "послідовності",
+  "послідовні",
+  "поспішати",
+  "поставити",
+  "постом",
+  "пострілу",
+  "постукувати",
+  "посудини",
+  "посівати",
+  "посіви",
+  "потай",
+  "потикати",
+  "поткнути",
+  "поткнутися",
+  "потоком",
+  "потрапляти",
+  "потреб",
+  "потребу",
+  "потроху",
+  "потрібний",
+  "потурати",
+  "похилій",
+  "походження",
+  "походу",
+  "поході",
+  "почати",
+  "починати",
+  "починатися",
+  "почути",
+  "почуття",
+  "почуттів",
+  "пошарпаним",
+  "поштовхами",
+  "поштовху",
+  "появлятися",
+  "появу",
+  "пояс",
+  "поясна",
+  "пояснення",
+  "поясненням",
+  "поєднувати",
+  "правила",
+  "правилам",
+  "правило",
+  "правильними",
+  "правителя",
+  "правлення",
+  "православне",
+  "практичне",
+  "працював",
+  "працюють",
+  "працюючи",
+  "праці",
+  "предмета",
+  "предметах",
+  "предмети",
+  "предметом",
+  "предмету",
+  "предметів",
+  "при",
+  "прибути",
+  "привезений",
+  "привезти",
+  "приводу",
+  "приготувавши",
+  "придатний",
+  "придатність",
+  "придбати",
+  "призвичаїтися",
+  "признач",
+  "призначення",
+  "призначенням",
+  "прийняв",
+  "прийти",
+  "прикмети",
+  "прикривати",
+  "приладу",
+  "приладів",
+  "примусити",
+  "примхах",
+  "приміщення",
+  "приміщеннях",
+  "принести",
+  "припадає",
+  "припасованої",
+  "припливу",
+  "природи",
+  "прискорено",
+  "прислухатися",
+  "пристосоване",
+  "пристосований",
+  "пристосування",
+  "пристрою",
+  "пристроїв",
+  "пристрій",
+  "присуджено",
+  "присікати",
+  "присікатися",
+  "притаманний",
+  "притискати",
+  "прихильність",
+  "приходити",
+  "прицільне",
+  "причиною",
+  "приєднуватися",
+  "приємне",
+  "приємний",
+  "приємним",
+  "приємних",
+  "про",
+  "проби",
+  "пробиватися",
+  "пробувати",
+  "пробуджуватися",
+  "пробути",
+  "пробігати",
+  "проведення",
+  "провидіти",
+  "провину",
+  "проводжати",
+  "проводів",
+  "провозити",
+  "проганяти",
+  "програв",
+  "прогулянка",
+  "продукти",
+  "прожив",
+  "проживання",
+  "проклинають",
+  "проклясти",
+  "проколюють",
+  "пронизаний",
+  "пронизливі",
+  "проникати",
+  "проноситися",
+  "пропасницю",
+  "пропливати",
+  "пропорційно",
+  "пропустити",
+  "просипатися",
+  "просто",
+  "просторі",
+  "просту",
+  "простувати",
+  "простягати",
+  "простягатися",
+  "простір",
+  "противника",
+  "протилежний",
+  "протицинготний",
+  "протягом",
+  "прохаючи",
+  "проходити",
+  "процеси",
+  "процесі",
+  "процесів",
+  "прочути",
+  "прочуханка",
+  "проїжджати",
+  "проїжджають",
+  "прядіння",
+  "пряме",
+  "прямувати",
+  "птах",
+  "птахів",
+  "пунктами",
+  "пустий",
+  "півники",
+  "під",
+  "підважування",
+  "підвищенням",
+  "підданих",
+  "піддано",
+  "підданстві",
+  "піддати",
+  "піддається",
+  "піддувало",
+  "підземних",
+  "підкреслювати",
+  "підліток",
+  "підніматися",
+  "підприємств",
+  "підприємства",
+  "підприємство",
+  "підраховується",
+  "підрахунку",
+  "підстилка",
+  "підстіжжя",
+  "підсуватися",
+  "підсудного",
+  "підтоптаним",
+  "підтримувати",
+  "підійти",
+  "піки",
+  "пікірувати",
+  "після",
+  "піти",
+  "раз",
+  "разом",
+  "разі",
+  "разів",
+  "ранкова",
+  "рахунку",
+  "рватися",
+  "рвучкі",
+  "релігійними",
+  "ремісники-гончарі",
+  "рефлексу",
+  "рефлектора",
+  "речень",
+  "речовин",
+  "речовинами",
+  "речовини",
+  "речі",
+  "решіткою",
+  "риба",
+  "рибу",
+  "ривками",
+  "ринутися",
+  "риски",
+  "робити",
+  "робитися",
+  "роблять",
+  "роботи",
+  "роботою",
+  "роботу",
+  "родини",
+  "родинних",
+  "розбігу",
+  "розбірливий",
+  "розведення",
+  "розвитку",
+  "розвозити",
+  "розвідка",
+  "розвідки",
+  "розвідкою",
+  "розвідці",
+  "розгарячілих",
+  "розгляду",
+  "розгону",
+  "розгулом",
+  "розділ",
+  "розділяє",
+  "розлазитися",
+  "розмноження",
+  "розмножуються",
+  "розмови",
+  "розмірено",
+  "розмірів",
+  "розміщені",
+  "розносить",
+  "розплавляти",
+  "розплатитися",
+  "розповідей",
+  "розпоряджатися",
+  "розпорядження",
+  "розправляють",
+  "розпрямляють",
+  "розпухати",
+  "розрівнюють",
+  "розсада",
+  "розсаджування",
+  "розсилання",
+  "розсилаються",
+  "розсипатися",
+  "розсипаючи",
+  "розташована",
+  "розташованим",
+  "розташування",
+  "розтрушуючи",
+  "розтягаючи",
+  "розходитися",
+  "розчин",
+  "розширюватися",
+  "розібрати",
+  "роком",
+  "років",
+  "роль",
+  "рослин",
+  "рослина",
+  "рослинами",
+  "рослинах",
+  "рослини",
+  "рослинного",
+  "рослину",
+  "росте",
+  "росту",
+  "руйнівною",
+  "рукавів",
+  "руками",
+  "рукою",
+  "руку",
+  "рух",
+  "рухатися",
+  "рухаючись",
+  "рухається",
+  "рухи",
+  "рухом",
+  "рухому",
+  "руху",
+  "рушати",
+  "рушницею",
+  "рябчик",
+  "ряду",
+  "рівний",
+  "рівновага",
+  "ріг",
+  "ріг-порохівниця",
+  "рідини",
+  "рідину",
+  "рідке",
+  "різких",
+  "різкі",
+  "різними",
+  "різних",
+  "різновиди",
+  "різного",
+  "різні",
+  "річ",
+  "річки",
+  "річку",
+  "річок",
+  "рішення",
+  "садибі",
+  "сажка",
+  "сажки",
+  "сажок",
+  "саме",
+  "самостійної",
+  "сани",
+  "сапати",
+  "сапають",
+  "сапою",
+  "сват",
+  "сватами",
+  "свистячі",
+  "свого",
+  "свою",
+  "своєму",
+  "своєю",
+  "своєї",
+  "своїй",
+  "своїм",
+  "святити",
+  "святих",
+  "свято",
+  "свіжий",
+  "свійських",
+  "світло",
+  "світлом",
+  "себе",
+  "селянин",
+  "семестру",
+  "серед",
+  "середа",
+  "середину",
+  "середньовічними",
+  "середньовіччя",
+  "середовища",
+  "середовищу",
+  "серце",
+  "серцем",
+  "сигнал",
+  "сила",
+  "силкуватися",
+  "силою",
+  "силу",
+  "сильна",
+  "сильне",
+  "сильний",
+  "сильним",
+  "сильно",
+  "сильні",
+  "синій",
+  "сипати",
+  "сипатися",
+  "сипке",
+  "сиплим",
+  "сипом",
+  "сипіти",
+  "сиром",
+  "сиропі",
+  "сирості",
+  "системою",
+  "ситий",
+  "скарга",
+  "склад",
+  "складати",
+  "складатися",
+  "складається",
+  "складені",
+  "склади",
+  "складом",
+  "складу",
+  "складувати",
+  "скласти",
+  "склеп",
+  "склоподібний",
+  "скомпонований",
+  "скорботи",
+  "скочуватися",
+  "скринь",
+  "скрутному",
+  "скрізь",
+  "скріплювати",
+  "скріплює",
+  "скупчення",
+  "слабким",
+  "слова",
+  "словами",
+  "слово",
+  "слові",
+  "слугування",
+  "службовим",
+  "службовців",
+  "служить",
+  "служниця",
+  "слух",
+  "слухати",
+  "слухаючи",
+  "сльози",
+  "слів",
+  "смаку",
+  "смикати",
+  "смужка",
+  "снарядів",
+  "снодійний",
+  "сну",
+  "сніг",
+  "снігопаду",
+  "сніданком",
+  "собою",
+  "собі",
+  "сови",
+  "совка",
+  "совок",
+  "соками",
+  "сокирою",
+  "соку",
+  "сонце",
+  "соска",
+  "сосок",
+  "спад",
+  "спати",
+  "спаювання",
+  "сперечальниками",
+  "сперечаються",
+  "спершу",
+  "спеціальна",
+  "спеціального",
+  "сповзати",
+  "сповзають",
+  "споживання",
+  "спокою",
+  "сполучення",
+  "спорових",
+  "споруд",
+  "спорудах",
+  "спорядження",
+  "способом",
+  "спосіб",
+  "справ",
+  "справа",
+  "справи",
+  "справника",
+  "спричинитися",
+  "сприятливі",
+  "спроможний",
+  "спрямовує",
+  "спускатися",
+  "співвідношення",
+  "співжитті",
+  "спідниці",
+  "спікся",
+  "ставати",
+  "ставити",
+  "стале",
+  "стан",
+  "стандартом",
+  "становить",
+  "становищем",
+  "становищі",
+  "становлять",
+  "стану",
+  "старець",
+  "старовини",
+  "стародавньої",
+  "старостів",
+  "статевого",
+  "стаціонарний",
+  "ствол",
+  "стволі",
+  "створюють",
+  "створює",
+  "стебла",
+  "стежить",
+  "стежки",
+  "степовий",
+  "стикаються",
+  "стимулюють",
+  "стинаючи",
+  "стискати",
+  "стовп",
+  "сторож",
+  "сторона",
+  "сторонніх",
+  "сторінку",
+  "стосовно",
+  "стосунки",
+  "стосується",
+  "стояння",
+  "стоїть",
+  "страва",
+  "страви",
+  "стрижня",
+  "струснути",
+  "струсу",
+  "струхлявіти",
+  "стрясати",
+  "стріляючи",
+  "студентом",
+  "стуляти",
+  "ступеня",
+  "ступінь",
+  "стягується",
+  "стіг",
+  "стіл",
+  "стіна",
+  "стіною",
+  "суд",
+  "судити",
+  "судочинства",
+  "суду",
+  "сукні",
+  "сукупності",
+  "сукупність",
+  "сум",
+  "суми",
+  "сумка",
+  "сумнівів",
+  "сумочкою",
+  "суміш",
+  "суміщати",
+  "сунути",
+  "супроводжуючи",
+  "супроводжується",
+  "супровід",
+  "суспільному",
+  "суходіл",
+  "сушити",
+  "сушінням",
+  "схемі",
+  "схил",
+  "схильною",
+  "сходитися",
+  "схрипувати",
+  "східець",
+  "східний",
+  "сценічному",
+  "сяяти",
+  "сік",
+  "сіль",
+  "сільськогосподарську",
+  "сірим",
+  "т",
+  "та",
+  "таблиць",
+  "такого",
+  "також",
+  "такої",
+  "там",
+  "таємної",
+  "тварин",
+  "тваринного",
+  "твердий",
+  "твердих",
+  "твору",
+  "твір",
+  "те",
+  "текст",
+  "тексту",
+  "тексті",
+  "теоретичний",
+  "тепло",
+  "теплоту",
+  "територію",
+  "територія",
+  "терниці",
+  "течією",
+  "тижня",
+  "тижні",
+  "тикнути",
+  "тил",
+  "тимчасове",
+  "тимчасово",
+  "тимчасового",
+  "тип",
+  "типовий",
+  "тиша",
+  "тканина",
+  "тканини",
+  "тканині",
+  "товар",
+  "товари",
+  "товариства",
+  "товаристві",
+  "товару",
+  "товкти",
+  "товчіння",
+  "того",
+  "той",
+  "тону",
+  "топки",
+  "торгівлі",
+  "торкатися",
+  "точити",
+  "точінням",
+  "тощо",
+  "трав'яниста",
+  "трав'янистими",
+  "травами",
+  "травах",
+  "травою",
+  "транспорту",
+  "тремтіння",
+  "тремтінням",
+  "тривог",
+  "тримаючи",
+  "трояндових",
+  "труб",
+  "труснути",
+  "трухлявіти",
+  "трясти",
+  "туга",
+  "тужавіти",
+  "турбот",
+  "тюрма",
+  "тікати",
+  "тіла",
+  "тіло",
+  "тілом",
+  "тілу",
+  "тіпанням",
+  "тіпати",
+  "тіпатися",
+  "тіснити",
+  "у",
+  "увагу",
+  "увазі",
+  "узяти",
+  "указ",
+  "указує",
+  "уколу",
+  "українській",
+  "умови",
+  "унаслідок",
+  "уникати",
+  "уникнути",
+  "управління",
+  "упряжку",
+  "упустити",
+  "уривок",
+  "уривчасті",
+  "усе",
+  "усмішку",
+  "успішне",
+  "установа",
+  "установи",
+  "усього",
+  "усі",
+  "усіх",
+  "утворена",
+  "утворилися",
+  "утворювані",
+  "утримування",
+  "учасників",
+  "участь",
+  "учнем",
+  "ущипливими",
+  "ущільнення",
+  "уявленням",
+  "уявленнями",
+  "фактів",
+  "фарбу",
+  "фаршу",
+  "феодала",
+  "феруму",
+  "фланги",
+  "форма",
+  "форми",
+  "форму",
+  "формування",
+  "формі",
+  "фотографій",
+  "фрукти",
+  "функцій",
+  "функції",
+  "фігуру",
+  "характер",
+  "характеру",
+  "харчові",
+  "хатнього",
+  "хаті",
+  "хвилювання",
+  "хвилі",
+  "хвороби",
+  "хворобу",
+  "хитати",
+  "хлистати",
+  "хлористого",
+  "хліб",
+  "хліба",
+  "хлібина",
+  "хлів",
+  "ходити",
+  "ходячи",
+  "холод",
+  "холоду",
+  "холці",
+  "хрестити",
+  "хрещення",
+  "хрещенням",
+  "христити",
+  "християнство",
+  "християнською",
+  "хто",
+  "худоби",
+  "художньо-звукових",
+  "хід",
+  "хімікатами",
+  "цвіте",
+  "цвітом",
+  "це",
+  "церквою",
+  "церкві",
+  "церковний",
+  "цукерок",
+  "цукровому",
+  "цупкої",
+  "цього",
+  "цьому",
+  "ціле",
+  "цілитися",
+  "цілком",
+  "цілого",
+  "цілі",
+  "цілісна",
+  "цілість",
+  "цінностей",
+  "цінностями",
+  "цінності",
+  "цією",
+  "цієї",
+  "чадом",
+  "чаклунів",
+  "час",
+  "частин",
+  "частина",
+  "частинами",
+  "частини",
+  "частинками",
+  "частиною",
+  "частину",
+  "частки",
+  "частково",
+  "частковому",
+  "часто",
+  "часу",
+  "через",
+  "черзі",
+  "чи",
+  "чим",
+  "чим-небудь",
+  "чимось",
+  "чимсь",
+  "чином",
+  "числення",
+  "читається",
+  "чиїсь",
+  "чиїх-небудь",
+  "члена",
+  "човном",
+  "чого-небудь",
+  "чогось",
+  "чоловічого",
+  "чому-небудь",
+  "чомусь",
+  "чортів",
+  "чуток",
+  "чіпляючись",
+  "чітко",
+  "чіткості",
+  "шар",
+  "шарпати",
+  "шару",
+  "шафи",
+  "шахи",
+  "шахті",
+  "шашки",
+  "швидко",
+  "швидкості",
+  "шевський",
+  "шиною",
+  "широким",
+  "шиєю",
+  "шкалі",
+  "шкоди",
+  "шківа",
+  "шкіра",
+  "шкіри",
+  "шкіряна",
+  "шкіряний",
+  "шлункового",
+  "шлях",
+  "шляхом",
+  "шляху",
+  "шоколадного",
+  "шпалерах",
+  "шпичка",
+  "штатом",
+  "штовхати",
+  "штучність",
+  "шуліка",
+  "шум",
+  "шуми",
+  "шуму",
+  "шухляд",
+  "ще",
+  "що",
+  "що-небудь",
+  "щоб",
+  "щодо",
+  "щось",
+  "явищ",
+  "явища",
+  "явищу",
+  "ягодами",
+  "ягоди",
+  "як",
+  "як-небудь",
+  "яка",
+  "якась",
+  "яке",
+  "яке-небудь",
+  "якесь",
+  "який",
+  "який-небудь",
+  "якийсь",
+  "яким",
+  "яким-небудь",
+  "якими",
+  "яких",
+  "якихось",
+  "якого",
+  "якого-небудь",
+  "якогось",
+  "якому",
+  "якому-небудь",
+  "якомусь",
+  "якою",
+  "якоюсь",
+  "якої",
+  "якої-небудь",
+  "якоїсь",
+  "яку",
+  "яку-небудь",
+  "якусь",
+  "які",
+  "які-небудь",
+  "якій",
+  "якій-небудь",
+  "якісним",
+  "якість",
+  "ярус",
+  "є",
+  "єдиний",
+  "і",
+  "іграх",
+  "іде",
+  "із",
+  "ілюструють",
+  "інакше",
+  "індивідуальному",
+  "інстанції",
+  "інструмент",
+  "інтенсивно",
+  "інтонаційно",
+  "інше",
+  "інший",
+  "іншим",
+  "іншими",
+  "інших",
+  "іншого",
+  "іншому",
+  "іншої",
+  "інші",
+  "існує",
+  "істинний",
+  "історичних",
+  "істоти",
+  "іти",
+  "іудаїзмом",
+  "іудеїв",
+  "їдучи",
+  "їжі",
+  "їзди",
+  "їстівними",
+  "їстівні",
+  "їх",
+  "їхати",
+  "їхньою",
+  "їхнім",
+  "Ґатунок",
+  "Ґрунт",
+  "ґрунт",
+  "ґрунтовно",
+  "ґрунту"
+ ]
+}
