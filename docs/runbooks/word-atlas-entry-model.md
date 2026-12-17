@@ -54,10 +54,7 @@ planned data repairs.
 
 ## Learner-reported word errors
 
-The [source-error correction PR](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14036)
-documents the procedure for a learner-reported word. Keep the incident
-evidence in [#14028](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14028)
-and its correction PRs.
+Follow the [source-error correction procedure](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/main/docs/atlas/source-error-corrections.md).
 
 ## Word card v2 admission and release
 
@@ -75,7 +72,9 @@ Retain the frozen card IDs and versions as evidence when regenerating candidates
   literal labels. Record a refusal when capture or correspondence fails.
   Entry-scoped witnesses do not attach to a different source's senses.
 - Use facet permissions for each source. ULIF glosses disambiguate.
-  The СУМ-20 mirror is a labelled witness. Грінченко attests pre-Soviet use,
+  Label the СУМ-20 mirror as a mirror. The separate Atlas meaning restoration
+  uses it after official СУМ-20 and before named ВТС. [Atlas restoration decision](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14025)
+  Грінченко attests pre-Soviet use,
   ЕСУМ supplies etymology, and Вікісловник is an outbound reference.
   Prefer ULIF sense-grouped relations and retain authenticated secondary
   slovnyk.me groups. The separate paronym registry supplies paronyms.

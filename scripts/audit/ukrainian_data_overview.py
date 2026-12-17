@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 
 from scripts.atlas.a1_v9.sources import digest as certificate_digest
 from scripts.audit.atlas_entry_model_census import build_entry_model_census
-from scripts.lexicon.source_attribution import normalize_academic_label
+from scripts.lexicon.source_attribution import ESUM_LABEL, normalize_academic_label
 from scripts.practice.ulif_synonym_groups import plain
 from scripts.practice_deck.io import _decode_package
 
@@ -30,6 +30,7 @@ DIGESTS = {
     "manifest.json": "ca182bf5829f3ed4daa80c2394eb87e28879c3f1dc5088eef689f495b97e4f75",
     "word-cards.jsonl": "45bd9c9325a3b4221c86d1663d784e96a7edc096674415445d37113f793189e6",
     "pairs.json": "e02fcdd689a992d814f95ef4e99eb35378cde983de09e80884c8e1c71ac5f5fb",
+    "ulif-pairs.json": "f9d35456d4716f29c36bc99d57838e7fdf19c578a55eb3e3ce074c768a34e18e",
 }
 ATLAS_MANIFEST = "626906d480dd33beeab29d64d2a76796d82a6a05f3ffee241182895d2b3ca1e0"
 ULIF_FINGERPRINT = "d1d1a93417fe55ec1be950956138089d98d3604c9a85b22603ff577cc594bf12"
@@ -95,7 +96,7 @@ def source_name(label: str) -> str:
         return "Academic synonyms"
     if "горох" in folded and "есум" in folded:
         return "ESUM via Horokh"
-    if folded.startswith("есум"):
+    if folded.startswith("есум") or text.split(", т. ", 1)[0] == ESUM_LABEL:
         return "ESUM"
     if "kaikki/wiktionary" in folded:
         return "Wiktionary via Kaikki"
@@ -133,6 +134,7 @@ def atlas_counts(records: list[dict]) -> tuple[dict, list[dict]]:
     flags = []
     order: defaultdict[str, Counter] = defaultdict(Counter)
     totals: Counter[str] = Counter()
+    etymology_esum_routes = 0
     for record in records:
         routes[record["kind"]] += 1
         entry = record["entry"]
@@ -145,7 +147,10 @@ def atlas_counts(records: list[dict]) -> tuple[dict, list[dict]]:
             if value:
                 totals[key] += 1
                 items = value if isinstance(value, list) else [value]
-                fields[key].update(set().union(*(sources(item) for item in items)))
+                names = set().union(*(sources(item) for item in items))
+                fields[key].update(names)
+                if key == "etymology" and not names.isdisjoint({"ESUM", "ESUM via Horokh"}):
+                    etymology_esum_routes += 1
         for key in RELATIONS:
             if section := sections.get(key):
                 totals[key] += 1
@@ -163,6 +168,7 @@ def atlas_counts(records: list[dict]) -> tuple[dict, list[dict]]:
         "unsourced_cyrillic_majority": len(flags),
         "field_totals": totals,
         "field_sources": fields,
+        "etymology_esum_routes": etymology_esum_routes,
         "definition_order": order,
         "embedded_stress_pair_routes": sum(bool(record["entry"].get("heteronyms")) for record in records),
     }, flags
@@ -261,6 +267,16 @@ def pair_counts(groups: dict, *, fallback: bool) -> dict:
         "boxes_by_source": blocks,
         "variants_by_source": variants_by_source,
     }
+
+
+def pair_stress_counts(groups: dict) -> dict[str, int]:
+    sides = sum(map(len, groups.values()))
+    sum11_sides = sum11_groups = 0
+    for group in groups.values():
+        affected = sum("SUM-11" in sources(side.get("stress") or {}) for side in group)
+        sum11_sides += affected
+        sum11_groups += bool(affected)
+    return {"groups": len(groups), "sides": sides, "sum11_sides": sum11_sides, "sum11_groups": sum11_groups}
 
 
 def model_counts() -> dict:
@@ -550,6 +566,10 @@ def main() -> None:
         "cards": card_counts(args.inputs),
         "fallback_pairs": pair_counts(fallback, fallback=True),
         "older_candidate_pairs": pair_counts(json.loads(pinned(args.inputs, "pairs.json")), fallback=False),
+        "pair_stress": {
+            "published_fallback": pair_stress_counts(fallback),
+            "ulif_candidate": pair_stress_counts(json.loads(pinned(args.inputs, "ulif-pairs.json"))),
+        },
         "model_metadata": model_counts(),
     }
     if args.sources_url:

@@ -5,7 +5,7 @@
 **Source order.** ULIF and VESUM are the single source of truth for everything
 they have. VESUM establishes whether a form exists and its grammar. ULIF covers
 stress, forms, short meanings, synonyms, antonyms and phrases. Their records
-prevail when another source disagrees. Use SUM-20 where they have no record for
+prevail when another source disagrees. Use official SUM-20 where they have no record for
 the field. Its final letters are still unpublished, so a miss says nothing
 about the word. Use VTS only for gaps after both steps, and always name it
 because its correctness is uncertain. Use ESUM for origins, Hrinchenko as a
@@ -24,16 +24,21 @@ in model data. It has no role as a source of Ukrainian or as a check.
   reader strips those labels and links from the base relation sections.
   Before stress-pair tabs are overlaid, supported items remain on articles in
   2,480 of the flagged synonym sections and 213 of the flagged antonym sections.
-  The fallback then reintroduces labels on 55 articles, with synonym labels on
-  55, antonym labels on six and a label on the first tab on 42. These are article
-  counts after rendering. The ULIF stress-pair replacement is the mitigation.
+  The fallback then reintroduces SUM-11 relation labels on 55 articles, with
+  synonym labels on 55, antonym labels on six and a relation label on the first
+  tab on 42. These are article counts after rendering. The ULIF stress-pair
+  replacement is the mitigation.
   [Replacement proposal](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14029)
 - **Stress pairs, practice and A1.** The fallback cites SUM-11 in 123 of 569
-  Ukrainian meaning blocks. The older replacement would use VTS on 565 of 614
-  variants. Practice still sources 143 of 5,072 stress items from Wiktionary.
+  Ukrainian meaning blocks. Its stress field cites SUM-11 on 124 of 841 sides
+  across 71 of 420 groups. The unshipped #14029 candidate at
+  `449b3e1e3c479d7927283cdc3b5b99001a80a99e` cites it for stress on zero of 482
+  sides across zero of 241 groups. The older replacement from #14019 would use
+  VTS on 565 of 614 variants. Practice still sources 143 of 5,072 stress items
+  from Wiktionary.
   The A1 certificate starts its definition search at SUM-20 and contains 180
-  definitions from its mirror and 84 from VTS. Some guidance and Sources hints
-  also place SUM-20 before ULIF. [Source-order work](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14028)
+  definitions from the SUM-20 mirror and 84 from VTS. At this snapshot, some
+  guidance and Sources hints also placed SUM-20 before ULIF. [Source-order work](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14028)
 
 | Where | What supplies it at this snapshot |
 | --- | --- |
@@ -41,15 +46,19 @@ in model data. It has no role as a source of Ukrainian or as a check.
 | **Word cards** | The public pilot has 150 candidate cards with 2,978 field citations. ULIF supplies stress on 135 cards and forms on 104. VESUM supplies forms on 43, and the ULIF-derived package supplies stress on one. ULIF supplies the pilot's one cited synonym and one antonym. The pilot has zero definitions, examples, origins or translations. The newer A1 list contains 1,514 rows. Its separate 38-card certificate records 32 ready, three held and three blocked. |
 | **Stress pairs** | The shipped fallback file has 420 groups and 841 variants. VTS appears in 467 of 569 Ukrainian meaning blocks. The 841 English glosses have no named source. The current unshipped replacement starts with ULIF. |
 | **Dictionary practice** | The learner view withholds all 6,214 stored glosses. The ULIF-derived package supplies 4,929 of 5,072 stress items. VESUM supplies all 5,295 classification items. The 16,338 form prompts lack individual source labels. Of 3,641 sentence gaps, 3,576 cite textbooks and 13 Tatoeba. Synonym items total zero. The separate daily pool has 300 English glosses and 256 textbook examples. |
-| **Language-model data** | The older grammar and general assistant manifests register 35,000 and 75,000 training rows. Both releases are sealed. The six old inventories list 412 files. The coverage report for the withdrawn correction product records 99 teaching cases. Current accepted training-source counts remain unknown. |
+| **Language-model data** | The older grammar and general assistant manifests register 35,000 and 75,000 training rows. Both releases are sealed. The six old inventories list 412 files. The withdrawn correction product had 99 frozen test cases. Its receipt marks them ineligible for training. Current accepted training-source counts remain unknown. |
 
 **Repair order.** Hide the unsourced descriptions and finish the ULIF stress-pair
 replacement first. ULIF has a short meaning for 2,584 of the flagged articles.
 Another 1,971 have a potential explanation after the exact leading headword in
-a ULIF synonym group. Check those leads for sense and citation. Fill remaining gaps from SUM-20
+a ULIF synonym group. Check those leads for sense and citation. Fill remaining gaps from official SUM-20
 and then, where needed, named VTS. Apply the same checks to restore the A1 and
 practice meanings, check Wiktionary stress items against ULIF, and require source
 counts before admitting new model data.
+
+The separate Atlas meaning restoration uses the explicitly labelled
+**SUM-20 mirror** after the official SUM-20 stage and before named VTS.
+[Atlas restoration decision](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14025)
 
 ## Counting notes
 
@@ -70,12 +79,12 @@ The Git snapshot includes the A1 card correction and the exclusion of sealed
 dialect rows from training. [A1 card correction](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14016)
 [Dialect exclusion](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14027)
 
-Run from the repository root with the project interpreter available. In a dispatch
-worktree, set `PY` to the bound project interpreter.
+Run from the repository root. Set `PY` to the project interpreter if it lives
+outside `.venv/bin/python` in your checkout.
 
 ```bash
-PY=${LU_PYTHON:-.venv/bin/python}
-scratch=$(mktemp -d)
+PY=${PY:-.venv/bin/python}
+scratch=$(mktemp -d "${LU_TASK_SCRATCH:-${TMPDIR:-/tmp}}/ukrainian-overview.XXXXXX")
 release=https://github.com/learn-ukrainian/learn-ukrainian.github.io/releases/download
 snapshot=ff4a5916340daddc78aa37556ddf81c496c878ee
 shipped=dab26a4d2f235c307c3096b3fbdc234a31cd761f
@@ -86,11 +95,12 @@ curl -fsSL "$release/atlas-practice-deck/lexicon-practice-deck-atlas-practice-v1
 curl -fsSL "$release/word-cards-v0.1/manifest.json" -o "$scratch/manifest.json"
 curl -fsSL "$release/word-cards-v0.1/word-cards.jsonl" -o "$scratch/word-cards.jsonl"
 curl -fsSL "$raw/64ad440cf258550a294ae3c33ab56f5b94b226ff/scripts/lexicon/curated_heteronyms.json" -o "$scratch/pairs.json"
-sha256sum "$scratch"/{atlas.zip,practice.gz,manifest.json,word-cards.jsonl,pairs.json}
+curl -fsSL "$raw/449b3e1e3c479d7927283cdc3b5b99001a80a99e/scripts/lexicon/curated_heteronyms.json" -o "$scratch/ulif-pairs.json"
+sha256sum "$scratch"/{atlas.zip,practice.gz,manifest.json,word-cards.jsonl,pairs.json,ulif-pairs.json}
 
 mkdir -p "$scratch/reader" "$scratch/npm"
 git archive "$shipped" site/src | tar -x -C "$scratch/reader"
-git archive "$shipped" site/package.json site/package-lock.json site/vendor | tar -x -C "$scratch/npm"
+git archive "$shipped" site/package.json site/package-lock.json site/.npmrc site/vendor | tar -x -C "$scratch/npm"
 npm ci --prefix "$scratch/npm/site" --no-audit --no-fund
 
 filter="$raw/1cfe47eee8cfa5f75fd77bf3343513a5d81ea708/site/src"
@@ -102,16 +112,21 @@ done
 "$PY" -m scripts.audit.ukrainian_data_overview \
   --inputs "$scratch" --reader "$scratch/reader" --candidate "$scratch/filter" \
   --node-modules "$scratch/npm/site/node_modules" > "$scratch/counts.json"
-jq '{atlas, reader, practice, cards, fallback_pairs, older_candidate_pairs, model_metadata}' "$scratch/counts.json"
+jq '{atlas, reader, practice, cards, fallback_pairs, older_candidate_pairs, pair_stress, model_metadata}' "$scratch/counts.json"
 jq '[.reader.raw.synonyms, .reader.raw.antonyms] | add' "$scratch/counts.json"
+jq -e '.atlas.etymology_esum_routes | select(. == 1596)' "$scratch/counts.json"
+git show "$snapshot:registry/projects/open_model_data/release/correction_protection_v1/receipt.json" |
+  jq -e '{public_canaries_learning_eligible} | select(.public_canaries_learning_eligible == false)'
 ```
 
-The counter verifies the ZIP, gzip, pilot files and older stress-pair proposal
-against their SHA-256 pins. It opens `atlas/current.json` inside the ZIP and only
+The counter verifies the ZIP, gzip, pilot files and both stress-pair proposals
+against their SHA-256 pins. The npm install uses the shipped `.npmrc` alongside
+the lockfile. The audit opens `atlas/current.json` inside the ZIP and only
 opens entries named by its active manifest. The active manifest's SHA-256 is
 `626906d480dd33beeab29d64d2a76796d82a6a05f3ffee241182895d2b3ca1e0`.
 Atlas counts use the `source` on each counted field, strip citation locators and
-count each named source at most once per field per route. The initial description
+count each named source at most once per field per route. The ESUM total counts
+each route that cites ESUM directly or through Horokh once. The initial description
 count uses a majority of Cyrillic letters. The candidate retains 34 of those
 flags and newly hides one. Its pinned code is evaluated against the same archive.
 
@@ -124,7 +139,9 @@ The fallback dataset's Git blob at the snapshot is
 `e173ad1325b00076e4cbb4e9668f56cdc1277495`. The published archive contains zero
 routes with embedded stress pairs. The older proposal from #14019 had 615
 stored boxes across 614 variants. The 565 VTS and 49 SUM-20 figures count
-distinct variants by source. The ULIF-first candidate in #14029 is separate.
+distinct variants by source. `pair_stress` counts sides whose `stress.source`
+cites SUM-11 and groups with at least one such side. It reports the published
+fallback and the pinned, unshipped #14029 candidate separately.
 
 The practice gzip is the one named by
 `site/src/data/lexicon-practice-deck.pointer.json`. Its 55 files contain 956
