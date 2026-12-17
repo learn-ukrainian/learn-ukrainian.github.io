@@ -119,17 +119,45 @@ def _run(
 # /api/site/deployments
 # ---------------------------------------------------------------------
 
+_DEPLOY_WORKFLOW = "deploy-pages.yml"
+
+
+def _gh_failure_fields(proc: subprocess.CompletedProcess[str]) -> dict[str, Any]:
+    """Extract typed reason and optional HTTP status from a failed ``gh`` run."""
+    detail: dict[str, Any] = {}
+    raw = (proc.stderr or "").strip()
+    if raw.startswith("{"):
+        try:
+            parsed = json.loads(raw)
+            if isinstance(parsed, dict):
+                detail = parsed
+        except json.JSONDecodeError:
+            pass
+    reason = detail.get("reason") or detail.get("error")
+    if not reason:
+        if proc.returncode == 124:
+            reason = "timeout"
+        elif proc.returncode == 127:
+            reason = "command_unavailable"
+        else:
+            reason = "command_failed"
+    fields: dict[str, Any] = {"reason": str(reason)}
+    status = detail.get("status")
+    if isinstance(status, int) and not isinstance(status, bool):
+        fields["status"] = status
+    return fields
+
 
 def _recent_deployments(limit: int, ctx: MonitorContext | None = None) -> dict[str, Any]:
-    """Recent GitHub Actions ``pages-build-deployment`` runs via ``gh``.
+    """Recent GitHub Actions ``deploy-pages.yml`` runs via ``gh``.
 
-    Falls back to an empty list + error string if ``gh`` isn't
-    available or the caller lacks auth.
+    Falls back to an empty list + error string and typed reason/status if
+    ``gh`` isn't available or GitHub refuses the request.
     """
     proc = _run(
         [
             "gh", "run", "list",
-            "--workflow", "pages-build-deployment",
+            "--workflow", _DEPLOY_WORKFLOW,
             "--limit", str(limit),
             "--json", "databaseId,conclusion,displayTitle,createdAt,updatedAt,headSha,event,status",
         ],
@@ -137,13 +165,20 @@ def _recent_deployments(limit: int, ctx: MonitorContext | None = None) -> dict[s
         ctx=ctx,
     )
     if proc.returncode != 0:
-        logger.warning("gh run list failed (exit %d): %r", proc.returncode, proc.stderr)
-        return {"runs": [], "error": "Could not load recent deployments."}
+        failure = _gh_failure_fields(proc)
+        logger.warning(
+            "gh run list failed (exit %d, reason=%s, status=%s): %r",
+            proc.returncode,
+            failure["reason"],
+            failure.get("status"),
+            proc.stderr,
+        )
+        return {"runs": [], "error": "Could not load recent deployments.", **failure}
     try:
         runs = json.loads(proc.stdout or "[]")
     except json.JSONDecodeError:
         logger.exception("gh run list returned invalid JSON")
-        return {"runs": [], "error": "Could not load recent deployments."}
+        return {"runs": [], "error": "Could not load recent deployments.", "reason": "invalid_json"}
     return {"runs": runs}
 
 

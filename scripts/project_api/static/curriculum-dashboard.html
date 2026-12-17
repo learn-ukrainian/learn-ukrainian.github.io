@@ -32,6 +32,7 @@ a:hover { text-decoration: underline; }
 .treemap-cell { border-radius: 6px; padding: 8px 10px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 64px; overflow: hidden; }
 .treemap-cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .treemap-cell .name { font-weight: 700; font-size: 13px; hyphens: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.treemap-cell .plain-title { font-weight: 500; font-size: 12px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .treemap-cell .count { color: var(--text2); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .treemap-cell.selected { outline: 2px solid var(--blue); outline-offset: -2px; }
 
@@ -101,6 +102,7 @@ a:hover { text-decoration: underline; }
   <h1>Curriculum Dashboard</h1>
   <div class="spacer"></div>
   <span class="refresh-indicator" id="refresh-info"></span>
+  <div id="theme-toggle"></div>
   <nav class="monitor-nav" id="product-nav" aria-label="Products"></nav>
   <script src="/product-nav.js"></script>
 </div>
@@ -185,18 +187,44 @@ function showUnavailable(el, what, error) {
   el.replaceChildren(note);
 }
 
+const TRACK_TITLES = {
+  a1: 'Beginner', a2: 'Elementary', b1: 'Intermediate', b2: 'Upper Intermediate',
+  c1: 'Advanced', c2: 'Mastery', hist: 'History', istorio: 'Historiography',
+  bio: 'Biographies', lit: 'Literature', 'lit-essay': 'Essays',
+  'lit-hist-fic': 'Historical Fiction', 'lit-fantastika': 'Fantasy & Sci-Fi',
+  'lit-war': 'War Literature', 'lit-humor': 'Humor', 'lit-youth': 'Youth & YA',
+  'lit-doc': 'Fact & Testimony', 'lit-drama': 'Modern Stage',
+  'lit-crimea': 'Voices of Crimea', oes: 'Old East Slavic',
+  ruth: 'Ruthenian', folk: 'Folk Culture',
+};
+
+function escapeHtml(value) {
+  return String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+
+function trackPlainTitle(track) {
+  if (track && Object.hasOwn(TRACK_TITLES, track.id)) return TRACK_TITLES[track.id];
+  const raw = String(track?.name || '').trim();
+  const prefix = `${String(track?.id || '').toUpperCase()} - `;
+  return raw.startsWith(prefix) ? raw.slice(prefix.length) : '';
+}
+
 async function fetchOverview() {
   try {
     overviewData = await fetchJson(`${API}/overview`);
   } catch (e) {
-    document.getElementById('refresh-info').textContent = `Refresh failed at ${new Date().toLocaleTimeString()}`;
+    document.getElementById('refresh-info').textContent = `Refresh failed at ${window.ProductChrome.formatUtc(new Date())}`;
     if (!overviewData) showUnavailable(document.getElementById('left-panel'), 'Curriculum overview', e);
     return;
   }
   overviewData.tracks = operationalTracks(overviewData.tracks);
   if (selectedTrack && !overviewData.tracks.some(track => track.id === selectedTrack)) selectedTrack = null;
   renderTreemap(overviewData.tracks);
-  document.getElementById('refresh-info').textContent = `Last refresh: ${new Date().toLocaleTimeString()}`;
+  const meta = overviewData.meta || {};
+  const stamp = window.ProductChrome.formatUtc(meta.generated_at) || window.ProductChrome.formatUtc(new Date());
+  const age = Number.isFinite(meta.age_s) ? window.ProductChrome.plainAge(meta.age_s) : null;
+  document.getElementById('refresh-info').textContent = age ? `Updated ${stamp} · ${age}` : `Updated ${stamp}`;
 }
 
 function renderTreemap(tracks) {
@@ -204,10 +232,14 @@ function renderTreemap(tracks) {
 
   const treemapHtml = tracks.map(t => {
     const sel = selectedTrack === t.id ? 'selected' : '';
+    const code = t.id.toUpperCase();
+    const plain = trackPlainTitle(t);
+    const tip = plain ? `${code} — ${plain}` : code;
     return `
       <div class="treemap-cell ${sel}" style="background:${pctColor(t.pct_complete)}"
-           onclick="selectTrack('${t.id}')">
-        <span class="name">${t.id.toUpperCase()}</span>
+           title="${escapeHtml(tip)}" onclick="selectTrack('${escapeHtml(t.id)}')">
+        <span class="name">${escapeHtml(code)}</span>
+        ${plain ? `<span class="plain-title">${escapeHtml(plain)}</span>` : ''}
         <span class="count">${t.module_count} modules &middot; ${t.published_mdx ?? 0} published</span>
       </div>
     `;
@@ -392,7 +424,7 @@ async function loadModuleDetail(trackId, slug) {
         <h3>Lesson</h3>
         <div class="meta-row"><span class="label">Words</span><span>${m.lesson.word_count.toLocaleString()}</span></div>
         <div class="meta-row"><span class="label">Sections</span><span>${m.lesson.sections.length}</span></div>
-        <div class="meta-row"><span class="label">Modified</span><span>${new Date(m.lesson.last_modified).toLocaleString()}</span></div>
+        <div class="meta-row"><span class="label">Modified</span><span>${window.ProductChrome.formatUtc(m.lesson.last_modified) || 'unknown'}</span></div>
         ${m.lesson.sections.length > 0 ? `
           <ul class="section-list" style="margin-top:8px">
             ${m.lesson.sections.map(s => `<li>${s}</li>`).join('')}
@@ -463,9 +495,11 @@ async function loadModuleDetail(trackId, slug) {
   const pipelineVer = pipelineLabel(m.pipeline_version);
   const verColor = pipelineVer === 'current' ? 'var(--green)' : 'var(--text3)';
 
+  const trackObj = (overviewData?.tracks || []).find(item => item.id === trackId) || { id: trackId };
+  const trackSub = trackPlainTitle(trackObj);
   panel.innerHTML = `
     <h2 style="font-size:16px;margin-bottom:4px;">${slug}</h2>
-    <div style="color:var(--text2);font-size:12px;margin-bottom:16px;">${trackId} &middot; <span style="color:${verColor};font-weight:600">${pipelineVer} build state</span></div>
+    <div style="color:var(--text2);font-size:12px;margin-bottom:16px;">${escapeHtml(trackId.toUpperCase())}${trackSub ? ` (${escapeHtml(trackSub)})` : ''} &middot; <span style="color:${verColor};font-weight:600">${pipelineVer} build state</span></div>
     ${qaHtml}
     ${researchHtml}
     ${planHtml}

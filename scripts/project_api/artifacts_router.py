@@ -120,7 +120,10 @@ async def html_artifacts(
     date_from: str | None = Query(None),
     status: str | None = Query(None),
     author: str | None = Query(None),
+    q: str | None = Query(None),
     type_: str | None = Query(None, alias="type", pattern="^(html|md)$"),
+    limit: int | None = Query(None, ge=1, le=500),
+    offset: int = Query(0, ge=0),
     ctx: MonitorContext = Depends(get_ctx),
 ):
     """List authored artifacts (HTML + MD) with parsed report metadata.
@@ -131,6 +134,9 @@ async def html_artifacts(
         date_from: ISO date lower bound.
         status: Filter by status.
         author: Filter by author.
+        q: Case-insensitive text search over title, path, summary, author, and class.
+        limit: Optional page size (1..500); omit for the full legacy payload.
+        offset: Optional zero-based match offset (newest first).
     """
     types: tuple[str, ...]
     if type_ == "html":
@@ -141,7 +147,8 @@ async def html_artifacts(
         types = ("html", "md")
 
     resolved = resolve_context(ctx)
-    if any(value is not None for value in (class_, date_from, status, author)):
+    paged = limit is not None or offset > 0 or q is not None
+    if not paged and any(value is not None for value in (class_, date_from, status, author)):
         return await asyncio.to_thread(
             collect_html_artifacts,
             class_filter=class_,
@@ -169,7 +176,46 @@ async def html_artifacts(
         storable=lambda payload: not reports_failure(payload),
     )
     response.headers.update(snapshot_headers(age, _ARTIFACT_LIST_TTL_S, unavailable=not stored))
-    return value
+    if not paged:
+        return value
+
+    all_items: list[dict[str, Any]] = list(value.get("artifacts") or [])
+    facets = {
+        "classes": sorted({item["class"] for item in all_items if item.get("class")}),
+        "authors": sorted({item["author"] for item in all_items if item.get("author")}),
+        "statuses": sorted(
+            {
+                item["status"]
+                for item in all_items
+                if item.get("status") and str(item["status"]).lower() != "unknown"
+            }
+        ),
+    }
+    needle = (q or "").strip().lower()
+    matched = [
+        item
+        for item in all_items
+        if (not class_ or item.get("class") == class_)
+        and (not status or item.get("status") == status)
+        and (not author or item.get("author") == author)
+        and (not date_from or str(item.get("date") or "") >= date_from)
+        and (
+            not needle
+            or needle
+            in " ".join(
+                str(item.get(field) or "") for field in ("title", "path", "kpi_summary", "author", "class")
+            ).lower()
+        )
+    ]
+    return {
+        "generated_at": value.get("generated_at"),
+        "total": len(matched),
+        "index_total": int(value.get("total") if value.get("total") is not None else len(all_items)),
+        "limit": limit,
+        "offset": offset,
+        "facets": facets,
+        "artifacts": matched[offset : None if limit is None else offset + limit],
+    }
 
 
 def _level_cfg(track: str) -> dict | None:

@@ -56,24 +56,25 @@ class TestHtmlValidation:
         assert "Serving from" not in text
 
     def test_home_freshness_line_shows_age_and_stale_source(self):
-        """Defect class: stale source data appeared current on the home page."""
+        """Defect class: stale source data appeared current or used zoneless clock / raw seconds (#13447)."""
         text = (PRODUCT_PAGES_DIR / "index.html").read_text()
+        nav_js = (PRODUCT_PAGES_DIR / "product-nav.js").read_text()
         assert "cached copy older than" not in text
         assert "s limit" not in text
         assert "Computed ${meta.generated_at}" not in text
         assert "function freshnessLine" in text
-        assert "toLocaleString" in text
-        assert "s old" in text
+        assert "toLocaleString" not in text
+        assert "s old" not in text
+        assert "ProductChrome.formatUtc" in text
+        assert "ProductChrome.plainAge" in text
         assert "Stale · " in text
         assert "setTimeout(refreshStats, 30000)" in text
         assert "white-space:nowrap" in text
+        assert "UTC" in nav_js
+        assert "min old" in nav_js
 
     def test_dashboard_tiles_stay_uniform_and_do_not_break_names(self):
-        """Defect class: tile area followed module count.
-
-        BIO and LIT grew into empty blocks, ``overflow-wrap: anywhere`` broke
-        long ids mid-word, and the select-a-module hint fell below that block.
-        """
+        """Defect class: tile area followed module count, names broke mid-word, or plain track titles were missing."""
         text = (PRODUCT_PAGES_DIR / "curriculum-dashboard.html").read_text()
         assert "module_count / totalModules" not in text
         assert "overflow-wrap:anywhere" not in text
@@ -84,17 +85,43 @@ class TestHtmlValidation:
         assert ".right-panel:has(.empty)" in text
         assert "order: -1" in text
         assert 'id="dashboard-hint"' in text
+        assert "class=\"plain-title\"" in text
+        assert "function trackPlainTitle" in text
+        assert "toLocaleTimeString" not in text
+        assert "last_modified).toLocaleString()" not in text
+        assert "ProductChrome.formatUtc" in text
+        assert "ProductChrome.plainAge" in text
 
     def test_home_and_dashboard_have_skip_link_main_and_os_scheme(self):
-        """Defect class: no skip link, no dashboard main landmark, OS scheme ignored."""
+        """Defect class: missing skip link, main landmark, or machinery-compatible theme toggle (#13447)."""
         css = (PRODUCT_PAGES_DIR / "monitor.css").read_text()
+        nav_js = (PRODUCT_PAGES_DIR / "product-nav.js").read_text()
         assert "@media (prefers-color-scheme: dark)" in css
+        assert ':root[data-theme="dark"]' in css
+        assert ':root[data-theme="light"]' in css
+        assert ".theme-options" in css
         assert ".skip-link:focus" in css
-        for name in ("index.html", "curriculum-dashboard.html"):
+        assert "machinery-theme" in nav_js
+        assert "aria-pressed" in nav_js
+        for name in ("index.html", "curriculum-dashboard.html", "artifacts.html"):
             text = (PRODUCT_PAGES_DIR / name).read_text()
             assert 'class="skip-link" href="#main"' in text
             assert "<main" in text
             assert 'id="main"' in text
+            assert 'id="theme-toggle"' in text
+
+    def test_artifacts_page_pages_by_100_hides_unknown_badge_and_uses_neutral_date(self):
+        """Defect class: artifacts.html loaded all cards unpaged, badged UNKNOWN, and used US date input (#13446)."""
+        text = (PRODUCT_PAGES_DIR / "artifacts.html").read_text()
+        assert "const PAGE_SIZE = 100;" in text
+        assert "params.set('limit', String(PAGE_SIZE));" in text
+        assert "params.set('offset', String(state.offset));" in text
+        assert "type=\"date\"" not in text
+        assert "From YYYY-MM-DD" in text
+        assert "box-sizing: border-box" in text
+        assert "minmax(min(290px, 100%), 1fr)" in text
+        assert "toLocaleTimeString" not in text
+        assert "=== 'unknown') return ''" in text
 
 
 def _channel(value: float) -> float:
