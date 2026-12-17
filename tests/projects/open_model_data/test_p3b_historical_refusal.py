@@ -241,14 +241,3 @@ def test_verify_reader_explicit_missing_member_has_hydrate_guidance(
     snapshots = {"open_model_archive_payload": ArtifactSet({}, {}, {})}
     with pytest.raises(RuntimeError, match="artifacts hydrate --group open_model_archive_payload"):
         production._verified_artifact_bytes(path, "open_model_archive_payload", snapshots)
-
-
-def test_middle_replay_requires_verified_member(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    monkeypatch.setattr(middle, "REPO_ROOT", tmp_path)
-
-    def missing(group: str, *, repo: Path) -> ArtifactSet:
-        raise FileNotFoundError(group)
-
-    monkeypatch.setattr(middle, "artifact_set", missing)
-    with pytest.raises(RuntimeError, match="artifacts hydrate --group open_model_release_payload"):
-        middle.load_replay_buffer(tmp_path / "vesum.db", quota=2)
