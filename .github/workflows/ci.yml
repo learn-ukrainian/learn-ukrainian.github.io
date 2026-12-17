@@ -270,6 +270,7 @@ jobs:
             site/scripts/
             site/src/data/*.pointer.json
             site/src/data/lexicon-manifest.fingerprint.json
+            site/src/data/lexicon-practice-withdrawals.json
             site/src/data/lexicon-teacher-deck-withheld.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -286,7 +287,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/hydrated-release-assets/hydrated-release-assets.tar
-          key: hydrated-release-assets-v1-${{ steps.hydrate-list.outputs.digest }}-${{ hashFiles('.nvmrc', 'site/scripts/**', 'site/src/data/*.pointer.json', 'site/src/data/lexicon-manifest.fingerprint.json', 'site/src/data/lexicon-teacher-deck-withheld.json') }}
+          key: hydrated-release-assets-v1-${{ steps.hydrate-list.outputs.digest }}-${{ hashFiles('.nvmrc', 'site/scripts/**', 'site/src/data/*.pointer.json', 'site/src/data/lexicon-manifest.fingerprint.json', 'site/src/data/lexicon-practice-withdrawals.json', 'site/src/data/lexicon-teacher-deck-withheld.json') }}
       - name: Unpack cached release assets
         if: steps.release-asset-cache.outputs.cache-hit == 'true'
         run: tar --keep-old-files -xvf "$RUNNER_TEMP/hydrated-release-assets/hydrated-release-assets.tar"
