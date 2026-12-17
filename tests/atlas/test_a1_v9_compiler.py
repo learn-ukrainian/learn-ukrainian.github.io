@@ -1919,9 +1919,9 @@ def test_other_verb_imperative_sense_omitted_while_own_and_unknown_stay():
         vts={"давати": [shared_vts], "дати": [_vts(1843, "дати да́ти див. давати. Джерело: ВТС")]},
     )
 
-    for lemma, eid, expected_kept, expected_omitted in (
-        ("давати", 10, ["s1", "s2", "s4"], "s3"),
-        ("дати", 20, ["s1", "s3", "s4"], "s2"),
+    for lemma, eid, expected_kept, expected_omitted, expected_status in (
+        ("давати", 10, ["s1", "s2", "s4"], "s3", "ready"),
+        ("дати", 20, ["s1", "s3", "s4"], "s2", "ready"),
     ):
         card = compiler.compile_card(
             {"word_id": f"W-{eid}", "card_id": f"wc_verb000000{eid}", "text": lemma, "entry": {"entry_id": eid}},
@@ -1929,7 +1929,11 @@ def test_other_verb_imperative_sense_omitted_while_own_and_unknown_stay():
             _Aux(),
             {},
         )
-        assert card["publication"]["status"] == "ready", (lemma, card["publication"])
+        assert card["publication"]["status"] == expected_status, (lemma, card["publication"])
+        if lemma == "дати":
+            assert card["senses"][0].get("aspect_scope") == "shared_pair"
+            assert card["dictionary_header"]["shared_aspect_pair"]["imperf"] == "давати"
+            assert card["dictionary_header"]["shared_aspect_pair"]["perf"] == "дати"
         assert [s["sense_id"] for s in card["senses"]] == expected_kept
         omitted = card.get("omitted_senses") or []
         assert len(omitted) == 1 and omitted[0]["sense_id"] == expected_omitted
@@ -2048,3 +2052,976 @@ def test_meaning_form_link_unreviewed_cleared_only_by_two_family_binding():
         {},
     )
     assert "held:meaning_form_link_unreviewed" not in rec_two_fam["publication"]["holds"]
+
+
+def test_bound_ulif_dual_readings_not_erased_by_stress_override_and_compounds_stay_single():
+    """Defect class: teacher stress override erases bound ULIF dual readings; compound stress splits into two readings."""
+    from scripts.atlas.a1_v9 import paradigm, sources
+
+    class _OverrideReaders:
+        def ulif_forms(self, entry_id: int) -> list[dict]:
+            if entry_id == 230984:
+                return [{"id": 4060136, "form": "також", "stressed": "та́ко́ж", "tags": ["adv"], "variant": 1}]
+            return []
+
+        def stress(self, form: str, tags: str | None, lemma: str | None) -> dict:
+            if form == "також":
+                return {
+                    "state": "marked",
+                    "reason": None,
+                    "readings": [{"reading": "та́кож", "evidence": ["stress_overrides"]}],
+                }
+            if form == "її":
+                return {
+                    "state": "marked",
+                    "reason": None,
+                    "readings": [{"reading": "її́", "evidence": ["stress_overrides"]}],
+                }
+            return {"state": "unresolved", "reason": "no_dictionary_reading", "readings": []}
+
+    readers = _OverrideReaders()
+    bound_ctx = paradigm.StressContext(
+        readers,
+        "також",
+        {"state": "bound", "ulif_entry_id": 230984, "headword": "та́ко́ж", "label": "прислівник"},
+    )
+    res_bound = bound_ctx.helper("також", "adv")
+    assert res_bound["state"] == "marked"
+    assert [r["reading"] for r in res_bound["readings"]] == ["та́кож", "тако́ж"]
+    assert all(r["evidence"] == ["ulif_forms:4060136"] for r in res_bound["readings"])
+
+    unbound_ctx = paradigm.StressContext(readers, "її", {"state": "unresolved:ulif_entry_missing", "candidates": []})
+    res_unbound = unbound_ctx.helper("її", "pron")
+    assert res_unbound["state"] == "marked"
+    assert [r["reading"] for r in res_unbound["readings"]] == ["її́"]
+    assert res_unbound["readings"][0]["evidence"] == ["stress_overrides"]
+
+    assert sources.split_stress_readings("сві́тло-си́ній") == ["сві́тло-си́ній"]
+    assert sources.split_stress_readings("та́ко́ж") == ["та́кож", "тако́ж"]
+
+
+def test_damaged_mirror_conjunction_falls_back_to_vts_or_holds_when_vts_absent():
+    """Defect class: damaged mirror conjunction binds malformed text instead of VTS fallback or typed hold, or breaks adv."""
+    mirror_text = (
+        "проте ПРОТЕ́. 1. спол. протиставний. Виражає протиставний зв'язок між сурядними частинами "
+        "складного реченнями або однорідними членами речення; але, та, однак. "
+        "2. присл., у знач. вставн. сл. Незважаючи на це, все ж, все-таки. "
+        "Джерело: Словник української мови (СУМ-20) на Slovnyk.me"
+    )
+    vts_text = (
+        "проте проте́ 1》 спол., також у сполуч. зі спол. а, та. Виражає протиставний зв'язок між "
+        "сурядними реченнями або однорідними членами речення; але, та, однак. "
+        "2》 присл., у знач. вставн. сл. Незважаючи на це, все ж, все-таки. "
+        "Джерело: Великий тлумачний словник сучасної української мови на Slovnyk.me"
+    )
+    mirror_row = {
+        "table": "sum20_mirror_articles",
+        "id": 106735,
+        "headword": "проте",
+        "article_text": mirror_text,
+        "sha256": "1" * 64,
+    }
+    vts_row = {
+        "table": "slovnyk_me_entries",
+        "id": 9669,
+        "article_text": vts_text,
+        "sha256": "2" * 64,
+    }
+
+    class _ProteReaders(_DictReaders):
+        def analyses(self, form: str) -> list[dict]:
+            return {
+                "складного": [{"pos": "adj", "tags": "adj:n:v_rod"}],
+                "реченнями": [{"pos": "noun", "tags": "noun:inanim:p:v_oru"}],
+                "сурядними": [{"pos": "adj", "tags": "adj:p:v_oru"}],
+            }.get(form, [])
+
+    readers_with_vts = _ProteReaders(mirror={"проте": [mirror_row]}, vts={"проте": [vts_row]})
+    conj_block = compiler.dictionary_block(readers_with_vts, "проте", "conj", ["проте́"])
+    assert conj_block["state"] == "bound"
+    assert conj_block["source"] == "slovnyk_me_entries"
+    assert conj_block["id"] == 9669
+    assert conj_block["partition"] == "s1"
+    assert [s["sense_id"] for s in conj_block["senses"]] == ["s1"]
+
+    adv_block = compiler.dictionary_block(readers_with_vts, "проте", "adv", ["проте́"])
+    assert adv_block["state"] == "bound"
+    assert adv_block["source"] == "sum20_mirror_articles"
+    assert adv_block["id"] == 106735
+    assert adv_block["partition"] == "s2"
+    assert [s["sense_id"] for s in adv_block["senses"]] == ["s2"]
+
+    readers_no_vts = _ProteReaders(mirror={"проте": [mirror_row]}, vts={})
+    held_block = compiler.dictionary_block(readers_no_vts, "проте", "conj", ["проте́"])
+    assert held_block["state"] == "unresolved:dictionary_definition_damaged"
+
+
+def test_defect1_perfective_compiler_shared_pair_priority_and_imperf_only_exclusions():
+    """Defect class (Point 1 / F1): perfective verb drops shared paired lead, fails to prioritize genuine perfective fallback over shared sense, keeps «тільки недок.» sense, or admits imperfective-only «Док. до» article."""
+    kupuvaty_mirror = _mirror(
+        47182,
+        "купувати",
+        "купувати КУПУВА́ТИ, у́ю, у́єш, недок., КУПИ́ТИ, куплю́, ку́пиш; мн. ку́плять; док., перех. "
+        "1. Придбавати за гроші. 2. тільки недок. Закуповувати щодня. Джерело: СУМ-20",
+    )
+    kupyty_redir = _mirror(47169, "купити", "купити КУПИ́ТИ див. купува́ти. Джерело: СУМ-20")
+    kupuvaty_vts = _vts(
+        5964,
+        "купувати купува́ти -ую, -уєш, недок., купити, куплю, купиш; мн. куплять; док., перех. "
+        "1》 Придбати за гроші. Джерело: ВТС",
+    )
+    kupyty_vts_redir = _vts(5954, "купити купи́ти див. купувати. Джерело: ВТС")
+    napysaty_mirror = _mirror(
+        60956,
+        "написати",
+        "написати НАПИСА́ТИ, ишу́, и́шеш, кого, що. Док. до писа́ти. Джерело: СУМ-20",
+    )
+    posnidaty_mirror = _mirror(
+        96411,
+        "поснідати",
+        "поснідати ПОСНІ́ДАТИ, аю, аєш, док. 1. Поїсти вранці, з'їсти сніданок. Джерело: СУМ-20",
+    )
+
+    def _perf_rows(eid: int, lemma: str, stems: dict[str, str]) -> list[dict]:
+        rows = [
+            {"id": eid * 100, "entry_id": eid, "form": lemma, "lemma": lemma, "pos": "verb", "tags": "verb:perf:inf"}
+        ]
+        for idx, (tags, form) in enumerate(stems.items(), start=1):
+            rows.append(
+                {
+                    "id": eid * 100 + idx,
+                    "entry_id": eid,
+                    "form": form,
+                    "lemma": lemma,
+                    "pos": "verb",
+                    "tags": f"verb:perf:{tags}",
+                }
+            )
+        return rows
+
+    kupyty_rows = _perf_rows(
+        11,
+        "купити",
+        {
+            "futr:s:1": "куплю",
+            "futr:s:2": "купиш",
+            "futr:s:3": "купить",
+            "futr:p:1": "купимо",
+            "futr:p:2": "купите",
+            "futr:p:3": "куплять",
+            "past:m": "купив",
+            "past:f": "купила",
+            "past:n": "купило",
+            "past:p": "купили",
+            "impr:s:2": "купи",
+            "impr:p:1": "купімо",
+            "impr:p:2": "купіть",
+        },
+    )
+    posnidaty_rows = _perf_rows(
+        12,
+        "поснідати",
+        {
+            "futr:s:1": "поснідаю",
+            "futr:s:2": "поснідаєш",
+            "futr:s:3": "поснідає",
+            "futr:p:1": "поснідаємо",
+            "futr:p:2": "поснідаєте",
+            "futr:p:3": "поснідають",
+            "past:m": "поснідав",
+            "past:f": "поснідала",
+            "past:n": "поснідало",
+            "past:p": "поснідали",
+            "impr:s:2": "поснідай",
+            "impr:p:1": "поснідаймо",
+            "impr:p:2": "поснідайте",
+        },
+    )
+    napysaty_rows = _perf_rows(
+        13,
+        "написати",
+        {
+            "futr:s:1": "напишу",
+            "futr:s:2": "напишеш",
+            "futr:s:3": "напише",
+            "futr:p:1": "напишемо",
+            "futr:p:2": "напишете",
+            "futr:p:3": "напишуть",
+            "past:m": "написав",
+            "past:f": "написала",
+            "past:n": "написало",
+            "past:p": "написали",
+            "impr:s:2": "напиши",
+            "impr:p:1": "напишімо",
+            "impr:p:2": "напишіть",
+        },
+    )
+
+    def _ulif_map(rows: list[dict], stressed: dict[str, str]) -> list[dict]:
+        return [
+            {
+                "id": r["id"],
+                "form": r["form"],
+                "stressed": stressed[r["form"]],
+                "tags": r["tags"].split(":")[2:],
+                "variant": 1,
+            }
+            for r in rows
+        ]
+
+    class _PerfReaders(_FullReaders):
+        def analyses(self, word: str) -> list[dict]:
+            return {
+                "придбавати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+                "придбати": [{"pos": "verb", "tags": "verb:perf:inf"}],
+                "закуповувати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+                "поїсти": [{"pos": "verb", "tags": "verb:perf:inf"}],
+                "писати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+            }.get(word, [])
+
+    base_ulif_entries = {
+        "купити": [
+            {
+                "id": 110,
+                "headword": "купи́ти",
+                "label": "дієслово доконаного виду",
+                "status": "ok",
+                "sha256": "a",
+                "gloss": "",
+            }
+        ],
+        "поснідати": [
+            {
+                "id": 120,
+                "headword": "посні́дати",
+                "label": "дієслово доконаного виду",
+                "status": "ok",
+                "sha256": "b",
+                "gloss": "",
+            }
+        ],
+        "написати": [
+            {
+                "id": 130,
+                "headword": "написа́ти",
+                "label": "дієслово доконаного виду",
+                "status": "ok",
+                "sha256": "c",
+                "gloss": "",
+            }
+        ],
+    }
+    base_ulif_forms = {
+        110: _ulif_map(
+            kupyty_rows,
+            {
+                "купити": "купи́ти",
+                "куплю": "куплю́",
+                "купиш": "ку́пиш",
+                "купить": "ку́пить",
+                "купимо": "ку́пимо",
+                "купите": "ку́пите",
+                "куплять": "ку́плять",
+                "купив": "купи́в",
+                "купила": "купи́ла",
+                "купило": "купи́ло",
+                "купили": "купи́ли",
+                "купи": "купи́",
+                "купімо": "купі́мо",
+                "купіть": "купі́ть",
+            },
+        ),
+        120: _ulif_map(
+            posnidaty_rows,
+            {
+                "поснідати": "посні́дати",
+                "поснідаю": "посні́даю",
+                "поснідаєш": "посні́даєш",
+                "поснідає": "посні́дає",
+                "поснідаємо": "посні́даємо",
+                "поснідаєте": "посні́даєте",
+                "поснідають": "посні́дають",
+                "поснідав": "посні́дав",
+                "поснідала": "посні́дала",
+                "поснідало": "посні́дало",
+                "поснідали": "посні́дали",
+                "поснідай": "посні́дай",
+                "поснідаймо": "посні́даймо",
+                "поснідайте": "посні́дайте",
+            },
+        ),
+        130: _ulif_map(
+            napysaty_rows,
+            {
+                "написати": "написа́ти",
+                "напишу": "напишу́",
+                "напишеш": "напи́шеш",
+                "напише": "напи́ше",
+                "напишемо": "напи́шемо",
+                "напишете": "напи́шете",
+                "напишуть": "напи́шуть",
+                "написав": "написа́в",
+                "написала": "написа́ла",
+                "написало": "написа́ло",
+                "написали": "написа́ли",
+                "напиши": "напиши́",
+                "напишімо": "напиші́мо",
+                "напишіть": "напиші́ть",
+            },
+        ),
+    }
+
+    # 1. Paired article naming both partners with only a shared sense: ready, s1 marked shared_pair, «тільки недок.» s2 omitted.
+    readers_shared = _PerfReaders(
+        entry_forms_map={11: kupyty_rows, 12: posnidaty_rows, 13: napysaty_rows},
+        ulif_entries=base_ulif_entries,
+        ulif_forms=base_ulif_forms,
+        mirror={
+            "купити": [kupyty_redir],
+            "купувати": [kupuvaty_mirror],
+            "поснідати": [posnidaty_mirror],
+            "написати": [napysaty_mirror],
+        },
+    )
+    k_shared = compiler.compile_card(
+        {"word_id": "W-11", "card_id": "wc_kupyty000011", "text": "купити", "entry": {"entry_id": 11}},
+        readers_shared,
+        _Aux(),
+        {},
+    )
+    assert k_shared["publication"]["status"] == "ready"
+    assert k_shared["publication"]["holds"] == []
+    assert [s["sense_id"] for s in k_shared["senses"]] == ["s1"]
+    assert k_shared["senses"][0].get("aspect_scope") == "shared_pair"
+    assert k_shared["dictionary_header"]["shared_aspect_pair"]["imperf"] == "купувати"
+    assert any(
+        o.get("reason") == "imperfective_only_sense" and o["sense_id"] == "s2"
+        for o in k_shared.get("omitted_senses") or []
+    )
+
+    # 2. Genuine perfective definition in VTS («Придбати за гроші.») takes priority over mirror shared sense («Придбавати за гроші.»).
+    readers_prio = _PerfReaders(
+        entry_forms_map={11: kupyty_rows, 12: posnidaty_rows, 13: napysaty_rows},
+        ulif_entries=base_ulif_entries,
+        ulif_forms=base_ulif_forms,
+        mirror={"купити": [kupyty_redir], "купувати": [kupuvaty_mirror]},
+        vts={"купити": [kupyty_vts_redir], "купувати": [kupuvaty_vts]},
+    )
+    k_prio = compiler.compile_card(
+        {"word_id": "W-11", "card_id": "wc_kupyty000011", "text": "купити", "entry": {"entry_id": 11}},
+        readers_prio,
+        _Aux(),
+        {},
+    )
+    assert k_prio["publication"]["status"] == "ready"
+    assert k_prio["identity"]["dictionary"]["source"] == "slovnyk_me_entries"
+    assert k_prio["senses"][0]["definition"] == "Придбати за гроші."
+    assert k_prio["senses"][0].get("aspect_scope") is None
+    assert "shared_aspect_pair" not in k_prio["dictionary_header"]
+
+    # 3. «Док. до писа́ти.» whose target is absent from all allowlisted dictionaries holds explicitly with
+    # held:redirect_dictionary_entry_missing (not perfective_sense_missing), while an article with no own
+    # perfective sense, no paired header, and no «Док. до X» holds with held:perfective_sense_missing.
+    n_card = compiler.compile_card(
+        {"word_id": "W-13", "card_id": "wc_napysa000013", "text": "написати", "entry": {"entry_id": 13}},
+        readers_shared,
+        _Aux(),
+        {},
+    )
+    assert n_card["publication"]["status"] == "held"
+    assert n_card["publication"]["holds"] == ["held:redirect_dictionary_entry_missing"]
+
+    readers_no_perf = _PerfReaders(
+        entry_forms_map={13: napysaty_rows},
+        ulif_entries=base_ulif_entries,
+        ulif_forms=base_ulif_forms,
+        mirror={
+            "написати": [
+                _mirror(
+                    60956,
+                    "написати",
+                    "написати НАПИСА́ТИ, ишу́, и́шеш, док. 1. Писати якийсь час. Джерело: СУМ-20",
+                )
+            ]
+        },
+    )
+    n_missing = compiler.compile_card(
+        {"word_id": "W-13", "card_id": "wc_napysa000013", "text": "написати", "entry": {"entry_id": 13}},
+        readers_no_perf,
+        _Aux(),
+        {},
+    )
+    assert n_missing["publication"]["status"] == "held"
+    assert n_missing["publication"]["holds"] == ["held:perfective_sense_missing"]
+
+    # 4. поснідати leads with sourced perfective «Поїсти вранці...»: compiles as ready with no shared notice.
+    p_card = compiler.compile_card(
+        {"word_id": "W-12", "card_id": "wc_posnid000012", "text": "поснідати", "entry": {"entry_id": 12}},
+        readers_shared,
+        _Aux(),
+        {},
+    )
+    assert p_card["publication"]["status"] == "ready"
+    assert [s["sense_id"] for s in p_card["senses"]] == ["s1"]
+    assert p_card["senses"][0].get("aspect_scope") is None
+
+
+def test_dok_do_expansion_preserves_article_order_excludes_imperf_only_and_holds_bad_targets():
+    """Defect class: «Док. до X» perfective senses left unexpanded or reordered out of article order, wrong dictionary picked over same-dictionary partner, imperf-only target senses admitted, or redirect/homonym targets bound instead of held."""
+    podzv_forms = [
+        {"id": 1, "entry_id": 101, "form": "подзвонити", "lemma": "подзвонити", "pos": "verb", "tags": "verb:perf:inf"},
+        {
+            "id": 2,
+            "entry_id": 101,
+            "form": "подзвоню",
+            "lemma": "подзвонити",
+            "pos": "verb",
+            "tags": "verb:perf:futr:s:1",
+        },
+        {
+            "id": 3,
+            "entry_id": 101,
+            "form": "подзвонив",
+            "lemma": "подзвонити",
+            "pos": "verb",
+            "tags": "verb:perf:past:m",
+        },
+    ]
+    napys_forms = [
+        {"id": 4, "entry_id": 102, "form": "написати", "lemma": "написати", "pos": "verb", "tags": "verb:perf:inf"},
+        {"id": 5, "entry_id": 102, "form": "напишу", "lemma": "написати", "pos": "verb", "tags": "verb:perf:futr:s:1"},
+        {"id": 6, "entry_id": 102, "form": "написав", "lemma": "написати", "pos": "verb", "tags": "verb:perf:past:m"},
+    ]
+    redir_forms = [
+        {"id": 7, "entry_id": 103, "form": "побігти", "lemma": "побігти", "pos": "verb", "tags": "verb:perf:inf"},
+        {"id": 8, "entry_id": 103, "form": "побіжу", "lemma": "побігти", "pos": "verb", "tags": "verb:perf:futr:s:1"},
+        {"id": 9, "entry_id": 103, "form": "побіг", "lemma": "побігти", "pos": "verb", "tags": "verb:perf:past:m"},
+    ]
+    hom_forms = [
+        {"id": 10, "entry_id": 104, "form": "побити", "lemma": "побити", "pos": "verb", "tags": "verb:perf:inf"},
+        {"id": 11, "entry_id": 104, "form": "поб'ю", "lemma": "побити", "pos": "verb", "tags": "verb:perf:futr:s:1"},
+        {"id": 12, "entry_id": 104, "form": "побив", "lemma": "побити", "pos": "verb", "tags": "verb:perf:past:m"},
+    ]
+    podzv_text = (
+        "подзвонити ПОДЗВОНИ́ТИ, дзвоню́, дзво́ниш, док. "
+        "1. без прям. дод. Док. до дзвони́ти. "
+        "2. кого. Ви́кликати дзвінком. "
+        "3. Дзвонити якийсь час. Джерело: СУМ-20"
+    )
+    dzvon_vts = (
+        "дзвонити дзвони́ти дзвоню, дзвониш, недок. "
+        "1》 Викликати звуки дзвінком. "
+        "2》 Викликати до телефону дзвінком телефонного апарата; говорити по телефону. "
+        "3》 тільки недок. Довго тривати про звук. Джерело: ВТС"
+    )
+    napys_text = "написати НАПИСА́ТИ, ишу́, и́шеш, кого, що. Док. до писа́ти. Джерело: СУМ-20"
+    pys_mirror = "писати ПИСА́ТИ, пишу́, пи́шеш, недок. 1. Зображувати рукою графічні знаки. Джерело: СУМ-20"
+    pys_vts = "писати писа́ти пишу, пишеш, недок. 1》 Інший текст із ВТС. Джерело: ВТС"
+
+    class _DokDoReaders(_FullReaders):
+        def analyses(self, word: str) -> list[dict]:
+            return {
+                "дзвонити": [{"lemma": "дзвонити", "pos": "verb", "tags": "verb:imperf:inf"}],
+                "викликати": [
+                    {"lemma": "викликати", "pos": "verb", "tags": "verb:perf:inf"},
+                    {"lemma": "викликати", "pos": "verb", "tags": "verb:imperf:inf"},
+                ],
+                "зображувати": [{"lemma": "зображувати", "pos": "verb", "tags": "verb:imperf:inf"}],
+                "тривати": [{"lemma": "тривати", "pos": "verb", "tags": "verb:imperf:inf"}],
+            }.get(word, [])
+
+    readers = _DokDoReaders(
+        entry_forms_map={101: podzv_forms, 102: napys_forms, 103: redir_forms, 104: hom_forms},
+        ulif_entries={
+            "подзвонити": [
+                {
+                    "id": 701,
+                    "headword": "подзвони́ти",
+                    "label": "дієслово доконаного виду",
+                    "status": "ok",
+                    "sha256": "a" * 64,
+                }
+            ],
+            "написати": [
+                {
+                    "id": 702,
+                    "headword": "написа́ти",
+                    "label": "дієслово доконаного виду",
+                    "status": "ok",
+                    "sha256": "b" * 64,
+                }
+            ],
+            "побігти": [
+                {
+                    "id": 703,
+                    "headword": "побі́гти",
+                    "label": "дієслово доконаного виду",
+                    "status": "ok",
+                    "sha256": "c" * 64,
+                }
+            ],
+            "побити": [
+                {
+                    "id": 704,
+                    "headword": "поби́ти",
+                    "label": "дієслово доконаного виду",
+                    "status": "ok",
+                    "sha256": "d" * 64,
+                }
+            ],
+            "викликати": [
+                {
+                    "id": 705,
+                    "headword": "ви́кликати",
+                    "label": "дієслово доконаного виду",
+                    "status": "ok",
+                    "sha256": "e" * 64,
+                },
+                {
+                    "id": 706,
+                    "headword": "виклика́ти",
+                    "label": "дієслово недоконаного виду",
+                    "status": "ok",
+                    "sha256": "f" * 64,
+                },
+            ],
+        },
+        ulif_forms={
+            701: [
+                {
+                    "id": 1,
+                    "form": "подзвонити",
+                    "stressed": "подзвони́ти",
+                    "tags": ["verb", "perf", "inf"],
+                    "variant": 1,
+                },
+                {
+                    "id": 2,
+                    "form": "подзвоню",
+                    "stressed": "подзвоню́",
+                    "tags": ["verb", "perf", "futr", "s", "1"],
+                    "variant": 1,
+                },
+                {
+                    "id": 3,
+                    "form": "подзвонив",
+                    "stressed": "подзвони́в",
+                    "tags": ["verb", "perf", "past", "m"],
+                    "variant": 1,
+                },
+            ],
+            702: [
+                {"id": 4, "form": "написати", "stressed": "написа́ти", "tags": ["verb", "perf", "inf"], "variant": 1},
+                {
+                    "id": 5,
+                    "form": "напишу",
+                    "stressed": "напишу́",
+                    "tags": ["verb", "perf", "futr", "s", "1"],
+                    "variant": 1,
+                },
+                {
+                    "id": 6,
+                    "form": "написав",
+                    "stressed": "написа́в",
+                    "tags": ["verb", "perf", "past", "m"],
+                    "variant": 1,
+                },
+            ],
+            703: [
+                {"id": 7, "form": "побігти", "stressed": "побі́гти", "tags": ["verb", "perf", "inf"], "variant": 1},
+                {
+                    "id": 8,
+                    "form": "побіжу",
+                    "stressed": "побіжу́",
+                    "tags": ["verb", "perf", "futr", "s", "1"],
+                    "variant": 1,
+                },
+                {"id": 9, "form": "побіг", "stressed": "побі́г", "tags": ["verb", "perf", "past", "m"], "variant": 1},
+            ],
+            704: [
+                {"id": 10, "form": "побити", "stressed": "поби́ти", "tags": ["verb", "perf", "inf"], "variant": 1},
+                {
+                    "id": 11,
+                    "form": "поб'ю",
+                    "stressed": "поб'ю́",
+                    "tags": ["verb", "perf", "futr", "s", "1"],
+                    "variant": 1,
+                },
+                {"id": 12, "form": "побив", "stressed": "поби́в", "tags": ["verb", "perf", "past", "m"], "variant": 1},
+            ],
+        },
+        mirror={
+            "подзвонити": [_mirror(88890, "подзвонити", podzv_text)],
+            "написати": [_mirror(60956, "написати", napys_text)],
+            "писати": [_mirror(85858, "писати", pys_mirror)],
+            "побігти": [_mirror(91001, "побігти", "побігти ПОБІ́ГТИ, іжу́, іжи́ш, док. Док. до бі́гти. Джерело: СУМ-20")],
+            "бігти": [_mirror(91002, "бігти", "бігти БІ́ГТИ див. бі́гати. Джерело: СУМ-20")],
+            "побити": [_mirror(91003, "побити", "побити ПОБИ́ТИ, б'ю, б'єш, док. Док. до би́ти. Джерело: СУМ-20")],
+            "бити": [
+                _mirror(
+                    91004,
+                    "бити",
+                    "бити БИ́ТИ¹, б'ю, б'єш, недок. 1. Ударяти когось. "
+                    "БИ́ТИ², б'ю, б'єш, недок. 1. Вириватися струменем. Джерело: СУМ-20",
+                )
+            ],
+        },
+        vts={
+            "дзвонити": [_vts(2050, dzvon_vts)],
+            "писати": [_vts(8524, pys_vts)],
+        },
+    )
+
+    class _Aux:
+        def form(self, _key: tuple[str, str]) -> dict | None:
+            return None
+
+        def forms_for(self, _entry_id: int) -> list[dict]:
+            return []
+
+    # 1. подзвонити expands s1 («Док. до дзвони́ти.») from VTS fallback in exact article order ahead of own s2/s3,
+    # excludes «тільки недок.» sense s3 from дзвонити, and preserves both source locators.
+    podzv = compiler.compile_card(
+        {"word_id": "W-101", "card_id": "wc_podzvo000101", "text": "подзвонити", "entry": {"entry_id": 101}},
+        readers,
+        _Aux(),
+        {},
+    )
+    assert podzv["publication"]["holds"] == []
+    assert [s["sense_id"] for s in podzv["senses"]] == ["s1:s1", "s1:s2", "s2", "s3"]
+    assert podzv["senses"][0]["aspect_scope"] == "shared_pair"
+    assert podzv["senses"][0].get("candidate_only") is True
+    assert podzv["senses"][1].get("candidate_only") is True
+    assert podzv["senses"][1]["definition"].startswith("Викликати до телефону")
+    assert podzv["senses"][1]["partner_ref"]["from_locator"].startswith("sum20_mirror_articles:88890 [")
+    assert podzv["senses"][1]["partner_ref"]["target_locator"].startswith("slovnyk_me_entries:2050 [")
+    assert podzv["senses"][2]["qualifier"] == "кого."
+    assert podzv["senses"][2]["definition"] == "Ви́кликати дзвінком."
+    assert podzv["senses"][2].get("aspect_scope") is None
+    assert podzv["senses"][2].get("candidate_only") is None
+    assert any(
+        o.get("reason") == "imperfective_only_sense" and o["sense_id"] == "s1:s3"
+        for o in podzv.get("omitted_senses") or []
+    )
+    assert podzv["dictionary_header"]["shared_aspect_pair"]["imperf"] == "дзвонити"
+
+    # 2. написати prefers the same dictionary (sum20_mirror_articles:85858) over VTS for писати,
+    # and when the perfective article itself is in slovnyk_me_entries while писати exists in both
+    # dictionaries, same-dictionary preference must select slovnyk_me_entries over sum20_mirror_articles.
+    napys = compiler.compile_card(
+        {"word_id": "W-102", "card_id": "wc_napysa000102", "text": "написати", "entry": {"entry_id": 102}},
+        readers,
+        _Aux(),
+        {},
+    )
+    assert napys["publication"]["holds"] == []
+    assert [s["sense_id"] for s in napys["senses"]] == ["s1"]
+    assert napys["senses"][0]["partner_ref"]["target_source"] == "sum20_mirror_articles"
+    assert napys["senses"][0]["partner_ref"]["target_id"] == 85858
+
+    napys_vts_text = "написати написа́ти напишу, напишеш, док. Док. до писа́ти. Джерело: ВТС"
+    vts_pref_readers = _DokDoReaders(
+        entry_forms_map={102: napys_forms},
+        ulif_entries={"написати": readers._ulif_entries["написати"]},
+        ulif_forms={702: readers._ulif_forms[702]},
+        mirror={"писати": [_mirror(85858, "писати", pys_mirror)]},
+        vts={
+            "написати": [_vts(8525, napys_vts_text)],
+            "писати": [_vts(8524, pys_vts)],
+        },
+    )
+    napys_vts = compiler.compile_card(
+        {"word_id": "W-102", "card_id": "wc_napysa000102", "text": "написати", "entry": {"entry_id": 102}},
+        vts_pref_readers,
+        _Aux(),
+        {},
+    )
+    assert napys_vts["publication"]["holds"] == []
+    assert napys_vts["identity"]["dictionary"]["source"] == "slovnyk_me_entries"
+    assert [s["sense_id"] for s in napys_vts["senses"]] == ["s1"]
+    assert napys_vts["senses"][0]["partner_ref"]["target_source"] == "slovnyk_me_entries"
+    assert napys_vts["senses"][0]["partner_ref"]["target_id"] == 8524
+    assert napys_vts["senses"][0]["definition"] == "Інший текст із ВТС."
+
+    # 3. Redirect target («Док. до бі́гти.» -> redirect) and ambiguous homonym target («Док. до би́ти.» -> БИ́ТИ¹/²) wait explicitly.
+    redir_card = compiler.compile_card(
+        {"word_id": "W-103", "card_id": "wc_pobiht000103", "text": "побігти", "entry": {"entry_id": 103}},
+        readers,
+        _Aux(),
+        {},
+    )
+    assert redir_card["publication"]["holds"] == ["held:redirect_chain"]
+    hom_card = compiler.compile_card(
+        {"word_id": "W-104", "card_id": "wc_pobyty000104", "text": "побити", "entry": {"entry_id": 104}},
+        readers,
+        _Aux(),
+        {},
+    )
+    assert hom_card["publication"]["holds"] == ["held:redirect_dictionary_homonym_unbound"]
+
+
+def test_defect3_nominal_table_omits_fake_vocatives_keeps_noun_vocative_and_filters_generic_reflexives():
+    """Defect class (Point 3): fake vocative rows emitted on adj/ordinal/pronoun, noun vocative dropped, or passive reflexive shown."""
+    # 1. Adjective, ordinal numeral, and possessive pronoun must never get `v_kly` slots; noun keeps `v_kly`.
+    adj_forms = [
+        {"id": 1, "form": "новий", "lemma": "новий", "tags": "adj:m:v_naz:compb"},
+        {"id": 2, "form": "нового", "lemma": "новий", "tags": "adj:m:v_rod:compb"},
+        {"id": 3, "form": "новий", "lemma": "новий", "tags": "adj:m:v_kly:compb"},
+    ]
+    adj_table = paradigm.nominal_table(adj_forms, "adj", "adj", _Stress({"новий": "нови́й", "нового": "ново́го"}))
+    assert not any(c["slot"].endswith(":v_kly") for rows in adj_table["cells"].values() for c in rows)
+
+    ord_forms = [
+        {"id": 10, "form": "перший", "lemma": "перший", "tags": "adj:m:v_naz:numr"},
+        {"id": 11, "form": "перший", "lemma": "перший", "tags": "adj:m:v_kly:numr"},
+    ]
+    ord_table = paradigm.nominal_table(ord_forms, "adj", "numr", _Stress({"перший": "пе́рший"}))
+    assert not any(c["slot"].endswith(":v_kly") for rows in ord_table["cells"].values() for c in rows)
+
+    pron_forms = [
+        {"id": 20, "form": "мій", "lemma": "мій", "tags": "adj:m:v_naz:pron:pos"},
+        {"id": 21, "form": "мій", "lemma": "мій", "tags": "adj:m:v_kly:pron:pos"},
+    ]
+    pron_table = paradigm.nominal_table(pron_forms, "adj", "pron", _Stress({}))
+    assert not any(c["slot"].endswith(":v_kly") for rows in pron_table["cells"].values() for c in rows)
+
+    noun_forms = [
+        {"id": 30, "form": "друг", "lemma": "друг", "tags": "noun:anim:m:v_naz"},
+        {"id": 31, "form": "друже", "lemma": "друг", "tags": "noun:anim:m:v_kly"},
+    ]
+    noun_table = paradigm.nominal_table(noun_forms, "noun", "noun", _Stress({"друже": "дру́же"}))
+    kly_cells = [c for rows in noun_table["cells"].values() for c in rows if c["slot"] == "s:v_kly"]
+    assert len(kly_cells) == 1 and [f["plain"] for f in kly_cells[0]["forms"]] == ["друже"]
+
+    # 2. Meaningful reflexive link kept with source; passive-only reflexive («Пас. до писати») dropped.
+    class _ReflReaders(_FullReaders):
+        def lemma_entries(self, lemma: str, pos: str) -> list[int]:
+            return {"писатися": [501], "любитися": [502], "вчитися": [503]}.get(lemma, [])
+
+    r_readers = _ReflReaders(
+        entry_forms_map={
+            501: [
+                {
+                    "id": 1,
+                    "entry_id": 501,
+                    "form": "писатися",
+                    "lemma": "писатися",
+                    "pos": "verb",
+                    "tags": "verb:rev:imperf:inf",
+                }
+            ],
+            502: [
+                {
+                    "id": 2,
+                    "entry_id": 502,
+                    "form": "любитися",
+                    "lemma": "любитися",
+                    "pos": "verb",
+                    "tags": "verb:rev:imperf:inf",
+                }
+            ],
+            503: [
+                {
+                    "id": 3,
+                    "entry_id": 503,
+                    "form": "вчитися",
+                    "lemma": "вчитися",
+                    "pos": "verb",
+                    "tags": "verb:rev:imperf:inf",
+                }
+            ],
+        },
+        mirror={
+            "писатися": [
+                _mirror(1, "писатися", "писатися ПИСА́ТИСЯ, пи́шеться, недок. 1. Пас. до писа́ти. Джерело: СУМ-20")
+            ],
+            "любитися": [
+                _mirror(
+                    2,
+                    "любитися",
+                    "любитися ЛЮБИ́ТИСЯ, люблю́ся, лю́бишся, недок. 1. Почувати прихильність одне до одного. Джерело: СУМ-20",
+                )
+            ],
+            "вчитися": [
+                _mirror(3, "вчитися", "вчитися ВЧИ́ТИСЯ, вчу́ся, вчи́шся, недок. 1. Засвоювати знання. Джерело: СУМ-20")
+            ],
+        },
+    )
+    assert compiler._meaningful_reflexive(r_readers, "писати", "imperf", {}) is None
+    liub = compiler._meaningful_reflexive(r_readers, "любити", "imperf", {})
+    assert liub is not None and liub["lemma"] == "любитися" and liub["evidence"].startswith("sum20_mirror_articles:2")
+    vch = compiler._meaningful_reflexive(r_readers, "вчити", "imperf", {"вчитися": "wc_37ghxz5bdn9y"})
+    assert (
+        vch is not None
+        and vch["card_id"] == "wc_37ghxz5bdn9y"
+        and vch["evidence"].startswith("sum20_mirror_articles:3")
+    )
+
+
+def test_defect4_and_5_conditional_forms_source_norms_initialism_and_greeting_stress():
+    """Defect class (Points 4 & 5): ULIF conditions dropped, себе/цей norms misapplied, США marked monosyllabic, or greeting adjective unresolved."""
+    # 1. Львів locative conditions «на/у Льво́ві, по Льво́ву» preserved from ULIF paradigm page.
+    lviv_page = {
+        "rows": [
+            ["відмінок", "однина", "множина"],
+            ["називний", "Львів", ""],
+            ["місцевий", "на/у Льво́ві, по Льво́ву", ""],
+        ]
+    }
+    lviv_forms = [
+        {"id": 1, "form": "Львів", "lemma": "Львів", "tags": "noun:inanim:m:v_naz:prop:geo"},
+        {"id": 2, "form": "Львові", "lemma": "Львів", "tags": "noun:inanim:m:v_mis:prop:geo"},
+        {"id": 3, "form": "Львову", "lemma": "Львів", "tags": "noun:inanim:m:v_mis:prop:geo"},
+    ]
+    lviv_table = paradigm.nominal_table(
+        lviv_forms, "noun", "noun", _Stress({"Львові": "Льво́ві", "Львову": "Льво́ву"}), ulif_page=lviv_page
+    )
+    mis_lviv = next(c for c in lviv_table["cells"]["s"] if c["slot"] == "s:v_mis")
+    by_plain = {f["plain"]: f for f in mis_lviv["forms"]}
+    assert by_plain["Львові"]["condition"] == "з прийменниками «у», «на»"
+    assert by_plain["Львову"]["condition"] == "з прийменником «по»"
+
+    # 2. себе prepositional context: «до се́бе» (Правопис § 109 with documented УМІФ «до́ себе» disagreement) and «на се́бе» (agreed).
+    sebe_forms = [
+        {"id": 10, "form": "себе", "lemma": "себе", "tags": "noun:unanim:s:v_rod:pron:refl"},
+        {"id": 11, "form": "себе", "lemma": "себе", "tags": "noun:unanim:s:v_zna:pron:refl"},
+    ]
+    sebe_page = {
+        "rows": [
+            ["відмінок", "форма"],
+            ["родовий", "себе́, до́ себе"],
+            ["знахідний", "себе́, на се́бе"],
+        ]
+    }
+    sebe_table = paradigm.nominal_table(sebe_forms, "noun", "pron", _Stress({"себе": "себе́"}), ulif_page=sebe_page)
+    sebe_col = next(iter(sebe_table["cells"]))
+    rod_forms = {
+        f["plain"]: f for f in next(c for c in sebe_table["cells"][sebe_col] if c["slot"].endswith(":v_rod"))["forms"]
+    }
+    zna_forms = {
+        f["plain"]: f for f in next(c for c in sebe_table["cells"][sebe_col] if c["slot"].endswith(":v_zna"))["forms"]
+    }
+    assert rod_forms["до себе"]["condition"] == "з прийменником"
+    assert rod_forms["до себе"]["stress"]["readings"] == [{"reading": "до се́бе", "evidence": ["pravopys_2019_109"]}]
+    assert rod_forms["до себе"]["stress"]["source_disagreement"]["ulif_readings"] == ["до́ себе"]
+    assert zna_forms["на себе"]["condition"] == "з прийменником"
+    assert zna_forms["на себе"]["stress"]["readings"][0]["reading"] == "на се́бе"
+    assert "source_disagreement" not in zna_forms["на себе"]["stress"]
+
+    # 3. цей / оцей neuter locative: Правопис § 111 «цьо́му» / «оцьо́му» with УМІФ disagreement recorded; no blanket override on той.
+    tsei_forms = [
+        {"id": 20, "form": "цей", "lemma": "цей", "pos": "adj", "tags": "adj:m:v_naz:pron:dem"},
+        {"id": 21, "form": "ця", "lemma": "цей", "pos": "adj", "tags": "adj:f:v_naz:pron:dem"},
+        {"id": 22, "form": "це", "lemma": "цей", "pos": "adj", "tags": "adj:n:v_naz:pron:dem"},
+        {"id": 23, "form": "цьому", "lemma": "цей", "pos": "adj", "tags": "adj:n:v_mis:pron:dem"},
+        {"id": 24, "form": "ці", "lemma": "цей", "pos": "adj", "tags": "adj:p:v_naz:pron:dem"},
+    ]
+    tsei_table = paradigm.nominal_table(tsei_forms, "adj", "pron", _Stress({"цьому": "цьому́"}))
+    n_mis = next(c for c in tsei_table["cells"]["n"] if c["slot"] == "n:v_mis")["forms"][0]
+    assert n_mis["stress"]["readings"] == [{"reading": "цьо́му", "evidence": ["pravopys_2019_111"]}]
+    assert n_mis["stress"]["source_disagreement"]["ulif_readings"] == ["цьому́"]
+
+    toi_forms = [
+        {"id": 30, "form": "той", "lemma": "той", "pos": "adj", "tags": "adj:m:v_naz:pron:dem"},
+        {"id": 31, "form": "та", "lemma": "той", "pos": "adj", "tags": "adj:f:v_naz:pron:dem"},
+        {"id": 32, "form": "те", "lemma": "той", "pos": "adj", "tags": "adj:n:v_naz:pron:dem"},
+        {"id": 33, "form": "тому", "lemma": "той", "pos": "adj", "tags": "adj:n:v_mis:pron:dem"},
+        {"id": 34, "form": "ті", "lemma": "той", "pos": "adj", "tags": "adj:p:v_naz:pron:dem"},
+    ]
+    toi_table = paradigm.nominal_table(toi_forms, "adj", "pron", _Stress({"тому": "то́му"}))
+    toi_mis = next(c for c in toi_table["cells"]["n"] if c["slot"] == "n:v_mis")["forms"][0]
+    assert toi_mis["stress"]["readings"][0]["reading"] == "то́му"
+    assert "source_disagreement" not in toi_mis["stress"]
+
+    # 4. США initialism never marked monosyllabic (`none`), and greeting phrases disambiguate adjective «до́брий» via exact phrase evidence.
+    class _GreetingReaders:
+        def analyses(self, word: str) -> list[dict]:
+            return {
+                "добрий": [{"lemma": "добрий", "pos": "adj", "tags": "adj:m:v_naz:compb"}],
+                "вечір": [{"lemma": "вечір", "pos": "noun", "tags": "noun:inanim:m:v_naz"}],
+                "день": [{"lemma": "день", "pos": "noun", "tags": "noun:inanim:m:v_naz"}],
+            }.get(word, [])
+
+        def ulif_entries(self, lemma: str) -> list[dict]:
+            return []
+
+        def ulif_forms(self, entry_id: int) -> list[dict]:
+            return []
+
+        def ulif_stressed_forms(self, form: str, *, allow_capitalized_head: bool = False) -> list[dict]:
+            return {
+                "добрий": [
+                    {
+                        "id": 131,
+                        "entry_id": 10,
+                        "headword": "до́брий",
+                        "label": "прикметник",
+                        "form": "добрий",
+                        "stressed": "до́брий",
+                    },
+                    {
+                        "id": 990161,
+                        "entry_id": 62171,
+                        "headword": "добри́ти",
+                        "label": "дієслово",
+                        "form": "добрий",
+                        "stressed": "добри́й",
+                    },
+                ],
+                "вечір": [
+                    {
+                        "id": 449720,
+                        "entry_id": 33722,
+                        "headword": "ве́чір",
+                        "label": "іменник",
+                        "form": "вечір",
+                        "stressed": "ве́чір",
+                    }
+                ],
+            }.get(form, [])
+
+        def stress(self, form: str, tags: str | None, lemma: str | None) -> dict:
+            return {"state": "unresolved", "reason": "no_dictionary_reading", "readings": []}
+
+        def sum20_official(self, lemma: str) -> list[dict]:
+            return []
+
+        def sum20_mirror(self, lemma: str) -> list[dict]:
+            if lemma == "вечір":
+                return [
+                    {
+                        "table": "sum20_mirror_articles",
+                        "id": 13511,
+                        "headword": "вечір",
+                        "article_text": "вечір ВЕ́ЧІР, чора, ч. 1. Частина доби. (6) До́брий ве́чір – вітання увечері. Джерело: СУМ-20",
+                        "sha256": "a" * 64,
+                    }
+                ]
+            return []
+
+        def vts(self, lemma: str) -> list[dict]:
+            if lemma == "день":
+                return [
+                    {
+                        "table": "slovnyk_me_entries",
+                        "id": 1958,
+                        "article_text": "день дня, ч. 1》 Частина доби. До́брий день — вітання під час зустрічі. Джерело: ВТС",
+                        "sha256": "b" * 64,
+                    }
+                ]
+            return []
+
+    gr = _GreetingReaders()
+    usa_ctx = paradigm.StressContext(gr, "США", {"state": "unresolved:ulif_entry_missing", "candidates": []})
+    assert (
+        usa_ctx.helper("США", "noun:inanim:p:v_naz:nv:abbr:prop:geo")["state"]
+        == "unresolved:abbreviation_stress_unmarked"
+    )
+    usa_phrase = paradigm.resolve_phrase_stress(gr, "США")
+    assert usa_phrase["state"] == "unresolved:component_stress_unresolved"
+    assert usa_phrase["unresolved_components"][0]["reason"] == "abbreviation_stress_unmarked"
+
+    dv = paradigm.resolve_phrase_stress(gr, "добрий вечір")
+    assert dv["state"] == "marked" and dv["readings"][0]["reading"] == "до́брий ве́чір"
+    dd = paradigm.resolve_phrase_stress(gr, "добрий день")
+    assert dd["state"] == "marked" and dd["readings"][0]["reading"] == "до́брий день"

@@ -1189,3 +1189,634 @@ def test_mirror_quotations_stop_before_unmarked_set_phrases_without_dropping_rea
         block = dic.senses(src, dic.partitions(src, lemma)[0])
         sense = next(s for s in block["senses"] if s["sense_id"] == sense_id)
         assert [q["attribution"] for q in sense["illustrations"]] == expected_attrs, (lemma, src["table"])
+
+
+def test_definition_damaged_detects_mirror_case_number_mismatch_and_ignores_participles():
+    """Defect class: mirror splice case/number mismatch escapes damage check while valid participle+instrumental must pass."""
+    analyses_map = {
+        "складного": [{"pos": "adj", "tags": "adj:m:v_rod"}, {"pos": "adj", "tags": "adj:n:v_rod"}],
+        "реченнями": [{"pos": "noun", "tags": "noun:inanim:p:v_oru"}],
+        "сурядними": [{"pos": "adj", "tags": "adj:p:v_oru"}],
+        "передану": [{"pos": "adj", "tags": "adj:f:v_zna:adjp:pasv:perf"}],
+        "жестами": [{"pos": "noun", "tags": "noun:inanim:p:v_oru"}],
+    }
+
+    def fake_analyses(word: str) -> list[dict[str, str]]:
+        return analyses_map.get(word, [])
+
+    damaged = (
+        "Виражає протиставний зв'язок між сурядними частинами складного реченнями або однорідними членами речення."
+    )
+    clean_vts = "Виражає протиставний зв'язок між сурядними реченнями або однорідними членами речення."
+    participle_ok = "Сприймати інформацію, передану жестами."
+
+    assert (
+        dic.definition_damaged(damaged, source_table="sum20_mirror_articles", analyses=fake_analyses)
+        == "case_number_mismatch"
+    )
+    assert dic.definition_damaged(clean_vts, source_table="sum20_mirror_articles", analyses=fake_analyses) is None
+    assert dic.definition_damaged(clean_vts, source_table="slovnyk_me_entries", analyses=fake_analyses) is None
+    assert dic.definition_damaged(participle_ok, source_table="sum20_mirror_articles", analyses=fake_analyses) is None
+
+
+def test_vts_primary_sense_pos_splits_conj_and_adv_without_splitting_derived_adv():
+    """Defect class: VTS multi-POS entries lump distinct primary POS senses into one partition and hide the second POS."""
+    prote_vts = {
+        "table": "slovnyk_me_entries",
+        "id": 9669,
+        "sha256": "a" * 64,
+        "article_text": (
+            "проте проте́ 1》 спол., також у сполуч. зі спол. а, та. Виражає протиставний зв'язок між "
+            "сурядними реченнями; але, та, однак. || За наявності допустового сполучника – все ж. "
+            "2》 присл., у знач. вставн. сл. Незважаючи на це, все ж, все-таки. "
+            "Джерело: Великий тлумачний словник сучасної української мови на Slovnyk.me"
+        ),
+    }
+    parts = dic.partitions(prote_vts, "проте")
+    assert [(p["partition"], p["pos"]) for p in parts] == [("s1", "conj"), ("s2", "adv")]
+    assert [s["sense_id"] for s in dic.senses(prote_vts, parts[0])["senses"]] == ["s1", "s1.1"]
+    assert [s["sense_id"] for s in dic.senses(prote_vts, parts[1])["senses"]] == ["s2"]
+
+    exp_s1 = dic.explicit_partition(prote_vts, "проте", "s1")
+    exp_s2 = dic.explicit_partition(prote_vts, "проте", "s2")
+    assert exp_s1 is not None and exp_s1["pos"] == "conj"
+    assert exp_s2 is not None and exp_s2["pos"] == "adv"
+    assert dic.explicit_partition(prote_vts, "проте", "s9") is None
+
+    # Derived POS + `у знач.` shift stays one `article` partition (preserves pilot `добре`).
+    dobre_vts = {
+        "table": "slovnyk_me_entries",
+        "id": 2215,
+        "sha256": "b" * 64,
+        "article_text": (
+            "добре до́бре 1》 Присл. до добрий. 2》 присл., розм. Дуже, вельми. "
+            "3》 у знач. част. Уживається на означення згоди. "
+            "Джерело: Великий тлумачний словник сучасної української мови на Slovnyk.me"
+        ),
+    }
+    dobre_parts = dic.partitions(dobre_vts, "добре")
+    assert len(dobre_parts) == 1 and dobre_parts[0]["partition"] == "article"
+
+
+def test_defect1_perfective_sense_classification_excludes_imperf_wording_and_allows_perf_leads():
+    """Defect class (Point 1): combined-article imperfective wording, «Док. до», or «тільки недок.» passes as a perfective lead."""
+    vesum = {
+        "придбавати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "подавати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "зближатися": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "сходитися": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "з'являтися": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "знайомити": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "дзвонити": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "почати": [{"pos": "verb", "tags": "verb:perf:inf"}],
+        "пересуватися": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "поїсти": [{"pos": "verb", "tags": "verb:perf:inf"}],
+        "з'їсти": [{"pos": "verb", "tags": "verb:perf:inf"}],
+        "навчити": [{"pos": "verb", "tags": "verb:perf:inf"}],
+        "підказати": [{"pos": "verb", "tags": "verb:perf:inf"}],
+    }
+
+    def fake_analyses(word: str) -> list[dict[str, str]]:
+        return vesum.get(word, [])
+
+    # Explicitly tagged only-imperfective sense must be excluded from perfective presentation.
+    assert (
+        dic.classify_perfective_sense(
+            {"definition": "Придбавати за гроші.", "qualifier": "тільки недок."},
+            analyses=fake_analyses,
+            is_combined_article=True,
+        )
+        == "imperfective_only"
+    )
+    # Combined-article literal imperfective wordings & «Док. до» redirects cannot lead a perfective card.
+    for defn, qual in (
+        ("Придбавати за гроші.", ""),  # купити
+        ("З'являтися де-небудь, пересуваючись у повітрі.", ""),  # прилетіти
+        ("З'являтися на світ під час пологів.", ""),  # народитися
+        ("Зближатися, сходитися один з одним, рухаючись навпроти.", ""),  # зустрітися
+        ("Подавати допомогу кому-небудь.", ""),  # допомогти
+        ("Док. до знайо́мити і знако́мити.", ""),  # познайомити
+        ("Док. до дзвони́ти.", ""),  # подзвонити
+    ):
+        assert (
+            dic.classify_perfective_sense(
+                {"definition": defn, "qualifier": qual},
+                analyses=fake_analyses,
+                is_combined_article=True,
+            )
+            == "imperfective"
+        ), defn
+
+    # Particle usage («дай» у знач. спонук. част.) is non-verbal, never a perfective verb lead.
+    assert (
+        dic.classify_perfective_sense(
+            {"definition": "Виражає власну готовність.", "qualifier": "наказ. сп. дай, у знач. спонук. част."},
+            analyses=fake_analyses,
+            is_combined_article=True,
+        )
+        == "non_verbal"
+    )
+
+    # Sourced perfective leads (піти, поснідати, порадити) pass with VESUM perfective evidence.
+    for defn in (
+        "Почати пересуватися, рухатися, міняти місце в просторі.",  # піти (phase governor + imperf complement)
+        "Поїсти вранці, з'їсти сніданок.",  # поснідати
+        "Навчити, підказати, як треба діяти.",  # порадити
+    ):
+        assert (
+            dic.classify_perfective_sense(
+                {"definition": defn, "qualifier": ""},
+                analyses=fake_analyses,
+                is_combined_article=False,
+            )
+            == "perfective"
+        ), defn
+
+
+def test_defect2_inflection_endings_never_become_government_while_genuine_government_stays():
+    """Defect class (Point 2): pronoun header inflections («ЩО¹, чого́») or substantivized endings («вели́ке, кого, с.») parsed as government."""
+    # 1. Substantivized neuter ending «вели́ке, кого, с.» must not produce government.
+    velykyi = _mirror(
+        13054,
+        "великий",
+        "великий ВЕЛИ́КИЙ, а, е. 1. Значний за розмірами. "
+        "// у знач. ім. вели́ке, кого, с. Щось значуще, величне. Джерело: СУМ-20",
+    )
+    v_block = dic.senses(velykyi, _fit(velykyi, "великий", "adj")[0])
+    sub = next(s for s in v_block["senses"] if "вели́ке" in s["qualifier"])
+    assert sub["government"] == []
+    assert dic.stripped_inflection_government(sub["qualifier"], 0, len(sub["qualifier"]), is_header=False)
+
+    # 2. Pronoun header own genitive «ЩО¹, чого́» and «ХТО¹, кого́» must not produce header government.
+    shcho = _mirror(
+        161890,
+        "що",
+        "що ЩО¹, чого́, дав. чому́, оруд. чим, місц. на чо́му (на чім); після прийм. на, за, у (в), про, "
+        "через з наголосом на прийм. (на́що, за́що, уві́що), займ. пит. і віднос. 1. Питання про неістоту. Джерело: СУМ-20",
+    )
+    s_block = dic.senses(shcho, _fit(shcho, "що", "pron")[0])
+    assert s_block["header"]["government"] == []
+    assert dic.stripped_inflection_government(
+        s_block["header"]["text"], 0, len(s_block["header"]["text"]), is_header=True
+    )
+
+    # 3. Conjunction note «із спол. що» is not government.
+    dobre_adv = _mirror(
+        29412,
+        "добре",
+        "добре ДО́БРЕ. 1. Присл. до до́брий. // у знач. присудк. сл., перев. із спол. що. Гарно, вдало. Джерело: СУМ-20",
+    )
+    d_block = dic.senses(dobre_adv, _fit(dobre_adv, "добре", "adv")[0])
+    assert all(s["government"] == [] for s in d_block["senses"])
+
+    # 4. Genuine controls stay intact, including same-surface question in a governed complement («до кого, до чого»).
+    liubyty = _mirror(
+        50393,
+        "любити",
+        "любити ЛЮБИ́ТИ, люблю́, лю́биш, недок., кого, що. 1. Почувати глибоку відданість. Джерело: СУМ-20",
+    )
+    l_block = dic.senses(liubyty, _fit(liubyty, "любити", "verb")[0])
+    assert [g["frame"] for g in l_block["header"]["government"]] == ["кого, що"]
+
+    dobryi = _mirror(
+        29413,
+        "добрий",
+        "добрий ДО́БРИЙ, а, е. 1. Який доброзичливо ставиться до людей. // до кого, до чого. Прихильний. Джерело: СУМ-20",
+    )
+    dob_block = dic.senses(dobryi, _fit(dobryi, "добрий", "adj")[0])
+    assert [g["frame"] for g in dob_block["senses"][1]["government"]] == ["до кого, до чого"]
+
+
+def test_defect5_pravopys25_preposition_case_truncated_mirror_and_allowlisted_phrases():
+    """Defect class (Point 5): «з знахідним» wording violates Правопис 2019 § 25, truncated mirror preps pass undamaged, or phrases leak borrowed wording."""
+    # 1. Правопис 2019 § 25: «зі знахідним», never «з знахідним»; «з родовим / орудним / місцевим» stay «з».
+    pid_vts = _vts(
+        9787,
+        "під I -а, ч. Нижня частина печі. II піді, підо, прийм., із особ. займ. «я» підо мною. "
+        "1》 із знах. і оруд. в. Уживається для означення особи або предмета. "
+        "2》 із знах. в. Уживається при позначенні наближення. Джерело: ВТС",
+    )
+    pid_parts = _fit(pid_vts, "під", "prep")
+    assert len(pid_parts) == 1 and pid_parts[0]["partition"] == "II"
+    assert len(_fit(pid_vts, "під", "pron")) == 0
+    pid_senses = dic.senses(pid_vts, pid_parts[0])["senses"]
+    assert pid_senses[0]["government"][0]["reading"] == "зі знахідним і орудним відмінками"
+    assert pid_senses[1]["government"][0]["reading"] == "зі знахідним відмінком"
+    assert all("з знахідним" not in (g.get("reading") or "") for s in pid_senses for g in s["government"])
+
+    # 2. Truncated СУМ-20 mirror preposition senses recognized from source structure (dangling `;`,
+    #    empty sense body before sibling senses/multi-case split, or VTS `: а)` sub-clause continuation),
+    #    while a complete single-sense mirror preposition («Уживається на позначення місця.») stays undamaged.
+    trunc_pid = "Уживається при означенні особи, предмета і т. ін."
+    trunc_na = "Уживається при позначенні предмета;"
+    trunc_v = "Уживається на позначення предмета, місця, простору."
+    trunc_pry = "Уживається з позначенням предмета, місця, простору."
+    vts_v = "Уживається на означення предмета, місця, простору: а) всередину якого, куди спрямована дія (знах. в.)."
+    vts_pry = "Уживається з позначенням предмета, місця, простору: а) біля, поблизу якого щось відбувається."
+    assert (
+        dic.definition_damaged(trunc_pid, source_table="sum20_mirror_articles", sense_tail=";", multi_case=True)
+        == "truncated_preposition_definition"
+    )
+    assert dic.definition_damaged(trunc_na, source_table="sum20_mirror_articles") == "truncated_preposition_definition"
+    assert (
+        dic.definition_damaged(trunc_v, source_table="sum20_mirror_articles", vts_definitions={vts_v})
+        == "truncated_preposition_definition"
+    )
+    assert (
+        dic.definition_damaged(trunc_pry, source_table="sum20_mirror_articles", vts_definitions={vts_pry})
+        == "truncated_preposition_definition"
+    )
+    assert (
+        dic.definition_damaged(trunc_v, source_table="sum20_mirror_articles", sense_tail="", multi_case=True)
+        == "truncated_preposition_definition"
+    )
+    assert (
+        dic.definition_damaged(
+            "Уживається на позначення місця.",
+            source_table="sum20_mirror_articles",
+            sense_tail="",
+            multi_case=False,
+        )
+        is None
+    )
+    assert (
+        dic.definition_damaged(
+            "Уживається на позначення великої кількості.",
+            source_table="sum20_mirror_articles",
+            is_preposition=False,
+            sense_tail="",
+            multi_case=True,
+        )
+        is None
+    )
+    assert (
+        dic.definition_damaged(
+            "Уживається на позначення місця; коло, близько, недалеко.",
+            source_table="sum20_mirror_articles",
+            sense_tail=" Ти знаєш.. (І. Котляревський).",
+            multi_case=False,
+        )
+        is None
+    )
+    # Compiler-path negative control: a complete unillustrated single-case mirror preposition gloss («біля»)
+    # followed by an illustrated sibling must stay bound to the mirror without triggering false truncation.
+    from scripts.atlas.a1_v9 import compiler
+
+    class _BiliaReaders:
+        def sum20_official(self, _lemma: str) -> list[dict[str, Any]]:
+            return []
+
+        def sum20_mirror(self, lemma: str) -> list[dict[str, Any]]:
+            if lemma != "біля":
+                return []
+            return [
+                _mirror(
+                    10516,
+                    "біля",
+                    "біля БІ́ЛЯ, прийм., з род. в. 1. Уживається на позначення місця; коло, близько, недалеко. "
+                    "2. Уживається на позначення приблизної кількості; близько. "
+                    "Біля сотні людей зібралося на площі (О. Довженко). Джерело: СУМ-20",
+                )
+            ]
+
+        def vts(self, _lemma: str) -> list[dict[str, Any]]:
+            return []
+
+        def analyses(self, _word: str) -> list[dict[str, Any]]:
+            return []
+
+    bilia_blk = compiler.dictionary_block(_BiliaReaders(), "біля", "prep", [])
+    assert bilia_blk["state"] == "bound" and bilia_blk["source"] == "sum20_mirror_articles"
+    assert (
+        dic.definition_damaged("Уживається для означення особи або предмета.", source_table="slovnyk_me_entries")
+        is None
+    )
+
+    # 3. Allowlisted phrase lookup rejects borrowed daytime/evening wording in «доброго ранку», finds verbatim morning & «як справи», waits on unsupported.
+    class _PhraseStore:
+        def analyses(self, word: str) -> list[dict[str, Any]]:
+            return {
+                "доброго": [{"lemma": "добрий", "pos": "adj", "tags": "adj:m:v_rod"}],
+                "ранку": [{"lemma": "ранок", "pos": "noun", "tags": "noun:inanim:m:v_rod"}],
+                "справи": [{"lemma": "справа", "pos": "noun", "tags": "noun:inanim:p:v_naz"}],
+            }.get(word, [])
+
+        def sum20_official(self, lemma: str) -> list[dict[str, Any]]:
+            return []
+
+        def sum20_mirror(self, lemma: str) -> list[dict[str, Any]]:
+            if lemma == "ранок":
+                return [
+                    _mirror(
+                        113496,
+                        "ранок",
+                        "ранок РА́НОК, нку, ч. 1. Початок дня. (7) До́брого ра́нку – традиційне взаємне дружнє вітання при зустрічі вранці. Джерело: СУМ-20",
+                    )
+                ]
+            if lemma == "справа":
+                return [
+                    _mirror(
+                        131626,
+                        "справа",
+                        "справа СПРА́ВА, и, ж. 1. Робота, заняття. (33) Як спра́ви? – у якому напрямі розвиваються події, як відбувається що-небудь. Джерело: СУМ-20",
+                    )
+                ]
+            return []
+
+        def vts(self, lemma: str) -> list[dict[str, Any]]:
+            if lemma == "добрий":
+                return [
+                    _vts(
+                        171861,
+                        "добрий до́брий -а, -е. 1》 Доброзичливий. До́брого ра́нку (дня, ве́чора) — вітання вранці (удень, увечері). Джерело: ВТС",
+                    )
+                ]
+            return []
+
+    ps = _PhraseStore()
+    morning = dic.lookup_phrase_sense(ps, "доброго ранку")
+    assert morning is not None
+    assert morning["source"] == "sum20_mirror_articles"
+    assert "вранці" in morning["definition"]
+    assert "удень" not in morning["definition"] and "увечері" not in morning["definition"]
+
+    how_are_you = dic.lookup_phrase_sense(ps, "як справи")
+    assert how_are_you is not None
+    assert how_are_you["source"] == "sum20_mirror_articles"
+    assert "події" in how_are_you["definition"]
+
+    # When only conflated daytime/evening wording exists, it is rejected so the card waits instead of publishing borrowed text.
+    class _ConflatedOnlyStore(_PhraseStore):
+        def sum20_mirror(self, lemma: str) -> list[dict[str, Any]]:
+            return []
+
+    assert dic.lookup_phrase_sense(_ConflatedOnlyStore(), "доброго ранку") is None
+    assert dic.lookup_phrase_sense(ps, "невідомий вислів") is None
+
+
+def test_f1_shared_pair_classification_and_aspect_heads_variants():
+    """Defect class (F1): paired-header shared senses falsely rejected, qualified/variant paired headers missed by aspect_heads, or imperf-only senses admitted."""
+    vesum = {
+        "придбавати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "придбати": [{"pos": "verb", "tags": "verb:perf:inf"}],
+        "з'являтися": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "передавати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "виявляти": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "прощати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "писати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+    }
+
+    def fake_analyses(word: str) -> list[dict[str, str]]:
+        return vesum.get(word, [])
+
+    # Paired header naming both partners yields 'shared_pair' for shared imperfective-worded leads
+    # (apostrophe reflexive infinitive and coordinated infinitives), while genuine perfective wording
+    # still ranks as 'perfective' and 'тільки недок.' stays 'imperfective_only'.
+    for defn in (
+        "З'являтися де-небудь, пересуваючись у повітрі.",
+        "Виявляти поблажливість, прощати провину.",
+    ):
+        assert (
+            dic.classify_perfective_sense(
+                {"definition": defn, "qualifier": ""},
+                analyses=fake_analyses,
+                is_combined_article=True,
+                pair_names_both=True,
+            )
+            == "shared_pair"
+        ), defn
+    assert (
+        dic.classify_perfective_sense(
+            {"definition": "Придбати за гроші.", "qualifier": ""},
+            analyses=fake_analyses,
+            is_combined_article=True,
+            pair_names_both=True,
+        )
+        == "perfective"
+    )
+    assert (
+        dic.classify_perfective_sense(
+            {"definition": "Придбавати за гроші.", "qualifier": "тільки недок."},
+            analyses=fake_analyses,
+            is_combined_article=True,
+            pair_names_both=True,
+        )
+        == "imperfective_only"
+    )
+    # «Док. до писа́ти.» (imperfective-only article) stays 'imperfective', never 'shared_pair'.
+    assert (
+        dic.classify_perfective_sense(
+            {"definition": "Док. до писа́ти.", "qualifier": ""},
+            analyses=fake_analyses,
+            is_combined_article=True,
+            pair_names_both=True,
+        )
+        == "imperfective"
+    )
+
+    # Qualified and multi-variant VTS paired headers plus VTS Roman headers must expose both partners.
+    zahub = _vts(
+        183907,
+        "загублювати загу́блювати -юю, -юєш, недок., розм., рідко, загубити, -гублю, -губиш; мн. загублять; док., перех. "
+        "1》 Через неуважність втрачати що-небудь. Джерело: ВТС",
+    )
+    zustr = _vts(
+        4682,
+        "зустрічатися зустріча́тися і діал. зострічатися, -аюся, -аєшся, недок., зустрінутися і діал. зострінутися, "
+        "зустрітися і діал. зострітися, -інуся, -інешся, док. 1》 Зближатися. Джерело: ВТС",
+    )
+    prob = _vts(
+        103723,
+        "пробачати пробача́ти I -аю, -аєш, недок., пробачити, -чу, -чиш, док. Виявляючи поблажливість. "
+        "II -аю, -аєш, недок., діал. Пророкувати. Джерело: ВТС",
+    )
+    for src, target, expected_imperf in (
+        (zahub, "загубити", "загублювати"),
+        (zustr, "зустрітися", "зустрічатися"),
+        (prob, "пробачити", "пробачати"),
+    ):
+        part = dic.partitions(src, src["headword"])[0]
+        (hs, he), _ = dic.split_senses(src, part["span"])
+        a_heads = dic.aspect_heads(src, (hs, he), default_head=part.get("head") or src["headword"])
+        partner = dic.shared_aspect_partner(a_heads, target)
+        assert partner is not None and partner["head"] == expected_imperf, (target, a_heads)
+
+
+def test_f2_incomplete_fallback_preposition_refused_while_complete_fallback_binds():
+    """Defect class (F2): incomplete VTS fallback preposition (в/у lone а) without б) / missing locative) passes undamaged, or complete fallback (на) is falsely rejected."""
+    from scripts.atlas.a1_v9 import compiler
+
+    v_mirror = _mirror(
+        10936,
+        "в",
+        "в В¹, невідм., с. Третя літера. В² (У), прийм. Просторові відношення "
+        "1. із знах. і місц. в. Уживається на позначення предмета, місця, простору. "
+        "2. із знах. і місц. в. Уживається на позначення напряму. Джерело: СУМ-20",
+    )
+    v_vts_incomplete = _vts(
+        558,
+        "в I невідм., с. Третя літера. II (у), прийм. Просторові відношення: "
+        "1》 із знах. і місц. в. Уживається на означення предмета, місця, простору: "
+        "а) всередину якого, куди спрямована дія (знах. в.). "
+        "2》 із знах. і місц. в. Уживається на означення напряму. Джерело: ВТС",
+    )
+    u_mirror = _mirror(
+        143528,
+        "у",
+        "у У¹, невідм., с. Двадцять четверта літера. У² (В), рідко УВ, УВІ́ див. в². У³, виг. Виражає почуття. Джерело: СУМ-20",
+    )
+    u_vts = _vts(
+        11912,
+        "у I невідм., с. Двадцять четверта літера. II (в), рідко ув, уві див. в II. III у-у, виг. Виражає почуття. Джерело: ВТС",
+    )
+    na_mirror = _mirror(
+        57403,
+        "на",
+        "на НА¹, прийм. Просторові відношення 1. із знах. і місц. в. Уживається при позначенні предмета; "
+        "// із знах. в. Уживається при позначенні предмета, який служить опорою. Джерело: СУМ-20",
+    )
+    na_vts_complete = _vts(
+        6938,
+        "на I прийм. Просторові відношення: 1》 із знах. і місц. в. Уживається для позначення предмета: "
+        "а) на якого з метою розміщення спрямовується дія (знах. в.); "
+        "б) на якому розташовується, міститься хто-, що-небудь (місц. в.). Джерело: ВТС",
+    )
+
+    class _PrepReaders:
+        def sum20_official(self, _lemma: str) -> list[dict[str, Any]]:
+            return []
+
+        def sum20_mirror(self, lemma: str) -> list[dict[str, Any]]:
+            return {"в": [v_mirror], "у": [u_mirror], "на": [na_mirror]}.get(lemma, [])
+
+        def vts(self, lemma: str) -> list[dict[str, Any]]:
+            return {"в": [v_vts_incomplete], "у": [u_vts], "на": [na_vts_complete]}.get(lemma, [])
+
+        def analyses(self, _word: str) -> list[dict[str, Any]]:
+            return []
+
+    readers = _PrepReaders()
+    # Direct incomplete VTS check: lone а) clause and missing locative on multi-case sense refused.
+    assert (
+        dic.definition_damaged(
+            "Уживається на означення предмета, місця, простору: а) всередину якого, куди спрямована дія (знах. в.).",
+            source_table="slovnyk_me_entries",
+            is_preposition=True,
+            gov_cases={"знах", "місц"},
+        )
+        == "incomplete_preposition_definition"
+    )
+    assert (
+        dic.definition_damaged(
+            "Уживається для позначення предмета: 1) на якого спрямовується дія (знах. в.).",
+            source_table="slovnyk_me_entries",
+            is_preposition=True,
+            gov_cases={"знах", "місц"},
+        )
+        == "incomplete_preposition_definition"
+    )
+    # Both в and its redirect у must stay waiting (dictionary_definition_damaged), never bind incomplete VTS 558.
+    v_block = compiler.dictionary_block(readers, "в", "prep", [])
+    u_block = compiler.dictionary_block(readers, "у", "prep", [])
+    assert v_block["state"] == "unresolved:dictionary_definition_damaged"
+    assert u_block["state"] == "unresolved:dictionary_definition_damaged"
+    # Complete VTS fallback (на with both а) знах. в. and б) місц. в.) binds cleanly.
+    na_block = compiler.dictionary_block(readers, "на", "prep", [])
+    assert na_block["state"] == "bound"
+    assert na_block["source"] == "slovnyk_me_entries"
+    assert na_block["id"] == 6938
+
+
+def test_bracket_aware_definition_split_and_shown_only_completeness():
+    """Defect class: punctuation inside open brackets (e.g. «діал. –») cuts a definition leaving an unclosed bracket, unclosed brackets pass undamaged on any POS, or hidden tail / separate-gov subsenses mask an incomplete shown preposition sense."""
+    from scripts.atlas.a1_v9 import compiler
+
+    # 1. VTS `на` sense 2 has «діал. –» inside parentheses before «(місц. в.).»:
+    # bracket-aware `_end_of_definition` keeps the full definition intact so both cases and all brackets remain closed.
+    na_s2 = _vts(
+        6938,
+        "на I прийм. Просторові відношення: "
+        "1》 із знах. і місц. в. Уживається для позначення предмета: "
+        "а) на якого спрямовується дія (знах. в.); б) на якому розташовується предмет (місц. в.). "
+        "2》 із знах. і місц. в. Уживається для позначення предмета, місця, простору: "
+        "а) у межі яких спрямована дія (знах. в.); "
+        'б) у межах яких відбувається дія (уживається паралельно з прийм. "в", діал. – замість прийм.; в) (місц. в.). '
+        "|| із знах. в. Уживається для позначення місця, простору, що є кінцевим пунктом руху. Джерело: ВТС",
+    )
+    na_part = dic.partitions(na_s2, "на")[0]
+    parsed_s2 = next(s for s in dic.senses(na_s2, na_part)["senses"] if s["sense_id"] == "s2")
+    assert not dic.has_unclosed_bracket(parsed_s2["definition"])
+    assert "(місц. в.)" in parsed_s2["definition"]
+    assert parsed_s2["definition"].endswith("(місц. в.).")
+
+    # 2. Any POS whose shown definition leaves an opening bracket unclosed is flagged `unclosed_bracket`.
+    assert (
+        dic.definition_damaged(
+            "Уживається для позначення предмета (уживається паралельно з прийм. «в», діал.",
+            source_table="slovnyk_me_entries",
+            is_preposition=True,
+        )
+        == "unclosed_bracket"
+    )
+    assert (
+        dic.definition_damaged(
+            "Приміщення для навчання (перев. середнього",
+            source_table="sum20_mirror_articles",
+            is_preposition=False,
+        )
+        == "unclosed_bracket"
+    )
+
+    # 3. Shown-only completeness: an incomplete multi-case preposition definition must be rejected even if the missing
+    # case appears in hidden `sense_tail` or in a later subsense with its own government; inheriting subsenses (`gov=[]`) stay valid.
+    assert (
+        dic.definition_damaged(
+            "Уживається для позначення предмета: а) куди спрямована дія (знах. в.); б) де відбувається дія.",
+            source_table="slovnyk_me_entries",
+            is_preposition=True,
+            gov_cases={"знах", "місц"},
+            sense_tail=" (місц. в.).",
+        )
+        == "incomplete_preposition_definition"
+    )
+
+    class _EmptyReaders:
+        def analyses(self, _word: str) -> list[dict[str, Any]]:
+            return []
+
+        def vts(self, _lemma: str) -> list[dict[str, Any]]:
+            return []
+
+    prep_part = {"pos": "prep", "span": [0, 0]}
+    separate_gov_senses = [
+        {
+            "sense_id": "s2",
+            "definition": "Уживається для позначення місця: а) куди спрямована дія (знах. в.); б) де відбувається дія.",
+            "government": [{"frame": "із знах. і місц. в.", "reading": "зі знахідним і місцевим відмінками"}],
+        },
+        {
+            "sense_id": "s2.1",
+            "definition": "Уживається для позначення сфери: а) куди (знах. в.); б) де (місц. в.).",
+            "government": [{"frame": "із знах. і місц. в.", "reading": "зі знахідним і місцевим відмінками"}],
+        },
+    ]
+    assert (
+        compiler._senses_damaged(_EmptyReaders(), "на", "slovnyk_me_entries", separate_gov_senses, part=prep_part)
+        == "incomplete_preposition_definition"
+    )
+    inheriting_gov_senses = [
+        {
+            "sense_id": "s9",
+            "definition": "Уживається для означення події, одночасно з якою відбувається дія (знах. в.).",
+            "government": [{"frame": "із знах. і оруд. в.", "reading": "зі знахідним і орудним відмінками"}],
+        },
+        {
+            "sense_id": "s9.1",
+            "definition": "Уживається для означення маляти, яке народилося після попереднього (оруд. в.).",
+            "government": [],
+        },
+    ]
+    assert (
+        compiler._senses_damaged(_EmptyReaders(), "під", "slovnyk_me_entries", inheriting_gov_senses, part=prep_part)
+        is None
+    )

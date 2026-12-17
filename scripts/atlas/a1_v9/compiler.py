@@ -622,7 +622,13 @@ def _vts_definitions(readers: SourceReaders, lemma: str) -> set[str]:
 
 
 def _senses_damaged(
-    readers: SourceReaders, lemma: str, source_table: str, sense_list: list[dict[str, Any]]
+    readers: SourceReaders,
+    lemma: str,
+    source_table: str,
+    sense_list: list[dict[str, Any]],
+    *,
+    source: dict[str, Any] | None = None,
+    part: dict[str, Any] | None = None,
 ) -> str | None:
     """First damage reason across `sense_list`, loading ВТС definitions lazily for mirror rows."""
     vts_defs: set[str] | None = None
@@ -630,13 +636,53 @@ def _senses_damaged(
     def is_inf(word: str) -> bool:
         return _vesum_is_infinitive(readers, word)
 
-    for sense in sense_list:
+    analyses_fn = getattr(readers, "analyses", None)
+    is_prep = part is None or part.get("pos") == "prep"
+    shown_scopes: list[str | None] = []
+    if is_prep:
+        for idx, s in enumerate(sense_list):
+            major = str(s.get("sense_id") or "").split(".")[0]
+            pieces = [str(s.get("definition") or "").strip()]
+            # Include only immediately following same-major subsenses that inherit this sense's
+            # government (empty `government`), never unshown `sense_body_tail` or subsenses
+            # that declare their own government.
+            for nxt in sense_list[idx + 1 :]:
+                nxt_major = str(nxt.get("sense_id") or "").split(".")[0]
+                if nxt_major != major or (nxt.get("government") or []):
+                    break
+                nxt_def = str(nxt.get("definition") or "").strip()
+                if nxt_def:
+                    pieces.append(nxt_def)
+            shown_scopes.append(" ".join(p for p in pieces if p))
+    else:
+        shown_scopes = [None] * len(sense_list)
+
+    for idx, sense in enumerate(sense_list):
         text = sense.get("definition") or ""
         if not text:
             continue
         if source_table == "sum20_mirror_articles" and vts_defs is None:
             vts_defs = _vts_definitions(readers, lemma)
-        reason = dic.definition_damaged(text, source_table=source_table, vts_definitions=vts_defs, is_infinitive=is_inf)
+        tail = dic.sense_body_tail(source, part, sense) if source is not None and part is not None else None
+        govs = sense.get("government") or []
+        gov_cases = dic.extract_government_cases(sense) if is_prep else None
+        multi_case = any(
+            " і " in (str(g.get("reading") or g.get("frame") or ""))
+            or "," in (str(g.get("reading") or g.get("frame") or ""))
+            for g in govs
+        )
+        reason = dic.definition_damaged(
+            text,
+            source_table=source_table,
+            vts_definitions=vts_defs,
+            is_infinitive=is_inf,
+            analyses=analyses_fn,
+            is_preposition=is_prep,
+            sense_tail=tail,
+            multi_case=multi_case,
+            gov_cases=gov_cases,
+            group_text=shown_scopes[idx] if is_prep else None,
+        )
         if reason:
             return reason
     return None
@@ -655,7 +701,179 @@ def _partition_senses(source: dict[str, Any], part: dict[str, Any]) -> list[dict
 def _partition_damaged(readers: SourceReaders, lemma: str, source: dict[str, Any], part: dict[str, Any]) -> str | None:
     if part.get("partition") == "redirect":
         return None
-    return _senses_damaged(readers, lemma, source["table"], _partition_senses(source, part))
+    return _senses_damaged(readers, lemma, source["table"], _partition_senses(source, part), source=source, part=part)
+
+
+def _resolve_dok_do_target(
+    readers: SourceReaders,
+    target: str,
+    head_readings: list[str],
+    *,
+    preferred_source: str | None = None,
+    homonym: str | None = None,
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str | None]:
+    """Resolve the imperfective partner article X named by «Док. до X», same dictionary first.
+
+    Returns `(source, partition, None)` on an unambiguous non-redirect verb partition, or
+    `(None, None, reason)` when X is a redirect (`redirect_chain`), has unresolved homonyms
+    (`redirect_dictionary_homonym_unbound`), is damaged, or is missing.
+    """
+    wanted_hom = _homonym_index(homonym)
+    ordered_tables = ["sum20_articles", "sum20_mirror_articles", "slovnyk_me_entries"]
+    if preferred_source in ordered_tables:
+        ordered_tables = [preferred_source, *(t for t in ordered_tables if t != preferred_source)]
+    fetchers = {
+        "sum20_articles": readers.sum20_official,
+        "sum20_mirror_articles": readers.sum20_mirror,
+        "slovnyk_me_entries": readers.vts,
+    }
+    fallback_reason: str | None = None
+    for tbl in ordered_tables:
+        group = fetchers[tbl](target)
+        if not group:
+            continue
+        matches: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        saw_redirect = False
+        saw_unresolved = False
+        saw_stress_mismatch = False
+        saw_pos_mismatch = False
+        saw_homonym_miss = False
+        for source in group:
+            if dic.is_empty_stub(source):
+                continue
+            if dic.redirect_target(source):
+                saw_redirect = True
+                continue
+            parts = dic.partitions(source, target)
+            if not parts:
+                saw_unresolved = True
+                continue
+            if wanted_hom is not None:
+                hom_parts = [p for p in parts if _partition_homonym_index(source, p) == wanted_hom]
+                if not hom_parts:
+                    saw_homonym_miss = True
+                    continue
+                parts = hom_parts
+            verb_parts = [
+                p
+                for p in parts
+                if p.get("pos") != "redirect"
+                and _pos_fits("verb", dic.partition_pos(source, p))
+                and p.get("aspect") != "perf"
+            ]
+            if verb_parts:
+                stress_fitting = [p for p in verb_parts if _head_matches(p.get("head"), head_readings)]
+                if stress_fitting:
+                    for part in stress_fitting:
+                        matches.append((source, part))
+                else:
+                    saw_stress_mismatch = True
+                continue
+            if any(p.get("pos") == "redirect" for p in parts):
+                saw_redirect = True
+                continue
+            saw_pos_mismatch = True
+        if len(matches) == 1:
+            if _partition_damaged(readers, target, matches[0][0], matches[0][1]):
+                fallback_reason = fallback_reason or "redirect_dictionary_definition_damaged"
+                continue
+            return matches[0][0], matches[0][1], None
+        if len(matches) > 1:
+            return None, None, "redirect_dictionary_homonym_unbound"
+        if saw_redirect:
+            return None, None, "redirect_chain"
+        if saw_stress_mismatch:
+            fallback_reason = fallback_reason or "redirect_dictionary_head_stress_mismatch"
+            continue
+        if saw_homonym_miss and not (saw_pos_mismatch or saw_unresolved):
+            fallback_reason = fallback_reason or "redirect_dictionary_homonym_unbound"
+            continue
+        if saw_pos_mismatch:
+            fallback_reason = fallback_reason or "redirect_dictionary_pos_mismatch"
+            continue
+        if saw_unresolved:
+            fallback_reason = fallback_reason or "redirect_dictionary_partition_unresolved"
+            continue
+    return None, None, fallback_reason or "redirect_dictionary_entry_missing"
+
+
+def _partition_perfective_rank(
+    readers: SourceReaders,
+    perf_lemma: str,
+    source: dict[str, Any],
+    part: dict[str, Any],
+    *,
+    allow_pron: bool = False,
+) -> int:
+    """Rank one verb partition across dictionaries for a perfective lemma.
+
+    4 = lead sense is genuinely perfective (dictionary-choice preference);
+    3 = lead sense is a shared paired-header sense or resolvable «Док. до X»;
+    2 = another sense in the article is genuinely perfective, shared_pair, or resolvable «Док. до X»;
+    1 = no sense in the article describes the perfective.
+    """
+    if part.get("partition") == "redirect":
+        target = dic.redirect_target(source)
+        if not target:
+            return 1
+        t_src, t_part, _ = choose_partition(
+            readers,
+            target,
+            "verb",
+            dic.redirect_target_readings(source),
+            homonym=dic.redirect_homonym(source),
+            allow_pron=allow_pron,
+            allow_redirects=False,
+            prefer_perfective_for=perf_lemma,
+        )
+        if t_src is None or t_part is None or dic.redirect_target(t_src):
+            return 1
+        return _partition_perfective_rank(readers, perf_lemma, t_src, t_part, allow_pron=allow_pron)
+    (h_start, h_end), _ = dic.split_senses(source, part["span"])
+    a_heads = dic.aspect_heads(source, (h_start, h_end), default_head=part.get("head") or source.get("headword"))
+    is_comb = dic.is_combined_aspect_article(a_heads, part.get("_part_redirect"), perf_lemma)
+    pair_names_both = dic.shared_aspect_partner(a_heads, perf_lemma) is not None
+    analyses_fn = getattr(readers, "analyses", None)
+    ulif_fn = getattr(readers, "ulif_entries", None)
+    senses = [s for s in _partition_senses(source, part) if s.get("definition")]
+    if not senses:
+        return 1
+
+    def _sense_fit(s: dict[str, Any]) -> str:
+        ref = dic.parse_perfective_partner_ref(str(s.get("definition") or ""))
+        if ref is not None:
+            t_src, t_part, _ = _resolve_dok_do_target(
+                readers,
+                ref["target"],
+                ref["head_readings"],
+                preferred_source=source.get("table"),
+                homonym=ref["homonym"],
+            )
+            if t_src is not None and t_part is not None:
+                return "shared_pair"
+        return dic.classify_perfective_sense(
+            s,
+            analyses=analyses_fn,
+            ulif_entries=ulif_fn,
+            is_combined_article=is_comb,
+            pair_names_both=pair_names_both,
+        )
+
+    fits = [_sense_fit(s) for s in senses]
+    if fits[0] == "perfective":
+        return 4
+    if fits[0] == "shared_pair":
+        return 3
+    if any(f in ("perfective", "shared_pair") for f in fits[1:]):
+        return 2
+    return 1
+
+
+def _partition_has_perfective_sense(
+    readers: SourceReaders, lemma: str, source: dict[str, Any], part: dict[str, Any]
+) -> bool:
+    """True when `(source, part)` has a genuinely perfective lead sense."""
+    return _partition_perfective_rank(readers, lemma, source, part) == 4
 
 
 def choose_partition(
@@ -668,10 +886,13 @@ def choose_partition(
     homonym: str | None = None,
     allow_pron: bool = False,
     allow_redirects: bool = True,
+    prefer_perfective_for: str | None = None,
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str | None]:
     """Allowlist precedence; inspect every row in a group, return one partition or a typed hold."""
     wanted_hom = _homonym_index(homonym)
     fallback_reason: str | None = None
+    perf_lemma = prefer_perfective_for or (lemma if teaching == "verb" and aspect == "perf" else None)
+    perf_fallback: tuple[int, dict[str, Any], dict[str, Any]] | None = None
     for group in (readers.sum20_official(lemma), readers.sum20_mirror(lemma), readers.vts(lemma)):
         if not group:
             continue
@@ -737,6 +958,14 @@ def choose_partition(
             if _partition_damaged(readers, lemma, matches[0][0], matches[0][1]):
                 fallback_reason = fallback_reason or "dictionary_definition_damaged"
                 continue
+            if teaching == "verb" and perf_lemma is not None:
+                rank = _partition_perfective_rank(
+                    readers, perf_lemma, matches[0][0], matches[0][1], allow_pron=allow_pron
+                )
+                if rank < 4:
+                    if perf_fallback is None or rank > perf_fallback[0]:
+                        perf_fallback = (rank, matches[0][0], matches[0][1])
+                    continue
             return matches[0][0], matches[0][1], None
         if len(matches) > 1:
             return None, None, "dictionary_homonym_unbound"
@@ -746,7 +975,7 @@ def choose_partition(
                 target = r_part["redirect_to"]
                 t_readings = dic.part_redirect_readings(r_src, r_part)
                 t_hom = r_part.get("redirect_homonym")
-                t_src, t_part, _ = choose_partition(
+                t_src, t_part, t_reason = choose_partition(
                     readers,
                     target,
                     teaching,
@@ -754,11 +983,22 @@ def choose_partition(
                     homonym=t_hom,
                     allow_pron=allow_pron,
                     allow_redirects=False,
+                    prefer_perfective_for=perf_lemma,
                 )
                 if t_src is not None and t_part is not None and not dic.redirect_target(t_src):
                     redir_meta = {"from": dic._locator(r_src, *r_part["span"]), "to": target}
                     resolved_redirects.append((t_src, {**t_part, "_part_redirect": redir_meta}))
+                elif t_reason == "dictionary_definition_damaged":
+                    fallback_reason = fallback_reason or t_reason
             if len(resolved_redirects) == 1:
+                if teaching == "verb" and perf_lemma is not None:
+                    rank = _partition_perfective_rank(
+                        readers, perf_lemma, resolved_redirects[0][0], resolved_redirects[0][1], allow_pron=allow_pron
+                    )
+                    if rank < 4:
+                        if perf_fallback is None or rank > perf_fallback[0]:
+                            perf_fallback = (rank, resolved_redirects[0][0], resolved_redirects[0][1])
+                        continue
                 return resolved_redirects[0][0], resolved_redirects[0][1], None
             if len(resolved_redirects) > 1:
                 return None, None, "dictionary_homonym_unbound"
@@ -776,13 +1016,15 @@ def choose_partition(
             fallback_reason = fallback_reason or "dictionary_homonym_unbound"
             continue
         if saw_pos_mismatch:
-            if fallback_reason == "dictionary_definition_damaged":
+            if fallback_reason == "dictionary_definition_damaged" or perf_fallback is not None:
                 continue
             return None, None, "dictionary_pos_mismatch"
         if saw_unresolved:
-            if fallback_reason == "dictionary_definition_damaged":
+            if fallback_reason == "dictionary_definition_damaged" or perf_fallback is not None:
                 continue
             return None, None, "dictionary_partition_unresolved"
+    if perf_fallback is not None:
+        return perf_fallback[1], perf_fallback[2], None
     return None, None, fallback_reason or "dictionary_entry_missing"
 
 
@@ -861,6 +1103,7 @@ def dictionary_block(
             homonym=target_hom,
             allow_pron=allow_pron,
             allow_redirects=False,
+            prefer_perfective_for=lemma if (teaching == "verb" and aspect == "perf") else None,
         )
         if source is None or part is None or dic.redirect_target(source):
             return {"state": "unresolved:redirect_" + (t_reason or "chain"), "senses": [], "redirect": redirect}
@@ -897,7 +1140,9 @@ def dictionary_block(
         block["source_label"] = f"{block['source_label']} ({source_note})"
         block["header"]["source_note"] = source_note
     (h_start, h_end), _ = dic.split_senses(source, part["span"])
-    block["aspect_heads"] = dic.aspect_heads(source, (h_start, h_end))
+    block["aspect_heads"] = dic.aspect_heads(
+        source, (h_start, h_end), default_head=part.get("head") or source.get("headword")
+    )
     block["aspect_references"] = dic.aspect_references(source, part["span"])
     block["state"] = "bound"
     block["redirect"] = redirect
@@ -1330,7 +1575,9 @@ def _ulif_confirmed(form: dict[str, Any], stress: StressContext | None = None) -
         # A one-syllable form carries no stress mark; the bound ULIF entry must list it (стіл).
         return stress is not None and stress.lists(form["plain"], form["tags"])
     return form["stress"]["state"] == "marked" and any(
-        ev.startswith("ulif_forms:") for reading in form["stress"]["readings"] for ev in reading["evidence"]
+        ev.startswith(("ulif_forms:", "pravopys_2019_"))
+        for reading in form["stress"]["readings"]
+        for ev in reading["evidence"]
     )
 
 
@@ -1404,6 +1651,73 @@ def omit_unverified_variants(
         cell["forms"] = keep
         cell["stress_state"] = cell_stress(keep)
     return omitted
+
+
+_REFL_PASSIVE_OR_IMPERS_QUAL = re.compile(
+    r"(?<![\w-])(?:безос|заст|арх|діал|рідко)\.|\bтільки\s+3\s+ос\.",
+    re.IGNORECASE,
+)
+_REFL_PASSIVE_OR_IMPERS_DEF = re.compile(
+    r"^(?:пас\.\s+до\b|те\s+саме,\s*що\s+|бути\s+[а-яіїєґ'’]+(?:ним|тим)\b|"
+    r"про\s+(?:наявність|певні\s+умови|обставини|можливість)\b|"
+    r"виконуватися|сприйматися|визнаватися|піддаватися|відзначатися)",
+    re.IGNORECASE,
+)
+_REFL_ACTIVE_MARKER = re.compile(
+    r"(?<![\w-])(?:себе|собі|собою|свій|сво[єєїю]|один\s+(?:з\s+)?одн|одне\s+(?:до\s+|з\s+)?одн)",
+    re.IGNORECASE,
+)
+
+
+def _meaningful_reflexive(
+    readers: SourceReaders,
+    lemma: str,
+    aspect: str | None,
+    selection_ids: dict[str, str],
+) -> dict[str, Any] | None:
+    """Return a source-verified reflexive link only when `lemma + 'ся'` is a real reflexive counterpart.
+
+    Excludes passive-only («Пас. до …»), impersonal mood/desire («працюватися», «хотітися», «пітися»),
+    archaic/dialectal/rare, and unattested `-ся` forms. Keeps A1-linked reflexive pairs (`вчити` → `вчитися`,
+    `познайомити` → `познайомитися`, `зустріти` → `зустрітися`) and dictionary-verified reflexive/reciprocal
+    counterparts with their exact dictionary locator.
+    """
+    if lemma.endswith(("ся", "сь")):
+        return None
+    refl_lemma = lemma + "ся"
+    entries = clean_entries(readers, refl_lemma, "verb")
+    if aspect in ("imperf", "perf"):
+        entries = [e for e in entries if verb_aspect(citation(readers.entry_forms(e), refl_lemma)["tags"]) == aspect]
+    if not entries:
+        return None
+    card_id = selection_ids.get(refl_lemma)
+    block = dictionary_block(
+        readers,
+        refl_lemma,
+        "verb",
+        [],
+        aspect=aspect if aspect in ("imperf", "perf") else None,
+    )
+    if block.get("state") != "bound":
+        return None
+    senses = block.get("senses") or []
+    if not senses:
+        return None
+    lead = senses[0]
+    qual = plain(str(lead.get("qualifier") or "")).casefold()
+    defn = plain(str(lead.get("definition") or "")).strip()
+    if not defn or _REFL_PASSIVE_OR_IMPERS_QUAL.search(qual) or _REFL_PASSIVE_OR_IMPERS_DEF.match(defn):
+        return None
+    # Require either an A1 course card link or explicit reflexive/reciprocal semantics in the dictionary definition.
+    if card_id is None and not _REFL_ACTIVE_MARKER.search(defn):
+        return None
+    return {
+        "lemma": refl_lemma,
+        "vesum_entry_ids": entries,
+        "card_id": card_id,
+        "evidence": lead.get("definition_locator") or f"{block['source']}:{block['id']}",
+        "source": block.get("source"),
+    }
 
 
 def _other_entry_imperative(readers: SourceReaders, qualifier: str, own_entries: set[int]) -> bool:
@@ -1603,7 +1917,21 @@ def compile_card(
     elif block["state"] == "bound":
         kept_senses: list[dict[str, Any]] = []
         has_blank_sense = False
-        for sense in block.get("senses") or []:
+        is_perf_verb = teaching == "verb" and aspect == "perf" and grammar.get("aspect") != "biaspectual"
+        is_combined = (
+            dic.is_combined_aspect_article(block.get("aspect_heads"), block.get("redirect"), lemma)
+            if is_perf_verb
+            else False
+        )
+        shared_partner = dic.shared_aspect_partner(block.get("aspect_heads"), lemma) if is_perf_verb else None
+        pair_names_both = shared_partner is not None
+        raw_senses = list(block.get("senses") or [])
+        multi_own_senses = sum(1 for s in raw_senses if s.get("definition")) > 1
+        perf_has_valid_sense = False
+        has_shared_sense = False
+        dok_shared_pair: dict[str, Any] | None = None
+        dok_ref_holds: list[str] = []
+        for sense in raw_senses:
             if sense["definition"]:
                 if teaching == "verb" and _other_entry_imperative(
                     readers, sense.get("qualifier") or "", set(own_entries)
@@ -1617,6 +1945,115 @@ def compile_card(
                             "reason": "other_entry_imperative",
                         }
                     )
+                elif is_perf_verb:
+                    dok_ref = dic.parse_perfective_partner_ref(str(sense["definition"]))
+                    if dok_ref is not None:
+                        t_src, t_part, t_reason = _resolve_dok_do_target(
+                            readers,
+                            dok_ref["target"],
+                            dok_ref["head_readings"],
+                            preferred_source=block.get("source"),
+                            homonym=dok_ref["homonym"],
+                        )
+                        if t_src is not None and t_part is not None:
+                            t_parsed = dic.senses(t_src, t_part)
+                            t_senses = [ts for ts in (t_parsed.get("senses") or []) if ts.get("definition")]
+                            if dok_ref["sense_num"] is not None:
+                                t_senses = [ts for ts in t_senses if ts.get("number") == dok_ref["sense_num"]]
+                            expanded_any = False
+                            for ts in t_senses:
+                                t_fit = dic.classify_perfective_sense(
+                                    ts,
+                                    analyses=getattr(readers, "analyses", None),
+                                    ulif_entries=getattr(readers, "ulif_entries", None),
+                                    is_combined_article=True,
+                                    pair_names_both=True,
+                                )
+                                if t_fit == "imperfective_only":
+                                    omitted_senses.append(
+                                        {
+                                            "sense_id": f"{sense['sense_id']}:{ts['sense_id']}"
+                                            if multi_own_senses
+                                            else ts["sense_id"],
+                                            "number": ts["number"],
+                                            "qualifier": ts.get("qualifier") or "",
+                                            "locator": ts.get("qualifier_locator") or ts.get("definition_locator"),
+                                            "reason": "imperfective_only_sense",
+                                        }
+                                    )
+                                    continue
+                                exp_sid = (
+                                    f"{sense['sense_id']}:{ts['sense_id']}" if multi_own_senses else ts["sense_id"]
+                                )
+                                kept_senses.append(
+                                    {
+                                        **ts,
+                                        "sense_id": exp_sid,
+                                        "aspect_scope": "shared_pair",
+                                        "candidate_only": True,
+                                        "partner_ref": {
+                                            "target": dok_ref["target"],
+                                            "from_sense_id": sense["sense_id"],
+                                            "from_definition": sense["definition"],
+                                            "from_locator": sense["definition_locator"],
+                                            "target_source": t_src["table"],
+                                            "target_id": t_src["id"],
+                                            "target_partition": t_part["partition"],
+                                            "target_sense_id": ts["sense_id"],
+                                            "target_locator": ts["definition_locator"],
+                                            "target_sha256": t_src["sha256"],
+                                        },
+                                    }
+                                )
+                                expanded_any = True
+                            if expanded_any:
+                                has_shared_sense = True
+                                perf_has_valid_sense = True
+                                if dok_shared_pair is None:
+                                    t_hdr = t_parsed.get("header") or {}
+                                    dok_shared_pair = {
+                                        "imperf": dok_ref["target"],
+                                        "perf": dic._head_key(lemma),
+                                        "locator": sense["definition_locator"],
+                                        "target_locator": t_hdr.get("locator") or f"{t_src['table']}:{t_src['id']}",
+                                        "target_source": t_src["table"],
+                                        "target_id": t_src["id"],
+                                        "target_sha256": t_src["sha256"],
+                                    }
+                            else:
+                                dok_ref_holds.append("held:redirect_dictionary_sense_unparsed")
+                                kept_senses.append(sense)
+                        else:
+                            hold_code = f"held:{t_reason or 'redirect_dictionary_entry_missing'}"
+                            if hold_code not in dok_ref_holds:
+                                dok_ref_holds.append(hold_code)
+                            kept_senses.append(sense)
+                    else:
+                        fit = dic.classify_perfective_sense(
+                            sense,
+                            analyses=getattr(readers, "analyses", None),
+                            ulif_entries=getattr(readers, "ulif_entries", None),
+                            is_combined_article=is_combined,
+                            pair_names_both=pair_names_both,
+                            own_entries=set(own_entries),
+                        )
+                        if fit == "imperfective_only":
+                            omitted_senses.append(
+                                {
+                                    "sense_id": sense["sense_id"],
+                                    "number": sense["number"],
+                                    "qualifier": sense["qualifier"],
+                                    "locator": sense["qualifier_locator"],
+                                    "reason": "imperfective_only_sense",
+                                }
+                            )
+                        else:
+                            if fit == "shared_pair" and shared_partner is not None:
+                                sense = {**sense, "aspect_scope": "shared_pair"}
+                                has_shared_sense = True
+                            if fit in ("perfective", "shared_pair"):
+                                perf_has_valid_sense = True
+                            kept_senses.append(sense)
                 else:
                     kept_senses.append(sense)
             elif sense.get("qualifier"):
@@ -1631,8 +2068,23 @@ def compile_card(
             else:
                 has_blank_sense = True
         block["senses"] = kept_senses
+        if is_perf_verb and has_shared_sense and isinstance(block.get("header"), dict):
+            if shared_partner is not None:
+                block["header"]["shared_aspect_pair"] = {
+                    "imperf": shared_partner["head"],
+                    "perf": dic._head_key(lemma),
+                    "locator": shared_partner["locator"],
+                }
+            elif dok_shared_pair is not None:
+                block["header"]["shared_aspect_pair"] = dok_shared_pair
         if has_blank_sense or not kept_senses:
             holds.append("held:dictionary_sense_unparsed")
+        elif dok_ref_holds:
+            for code in dok_ref_holds:
+                if code not in holds:
+                    holds.append(code)
+        elif is_perf_verb and not perf_has_valid_sense:
+            holds.append("held:perfective_sense_missing")
     paradigm: dict[str, Any]
     restrictions: list[dict[str, Any]] = []
     partners: list[dict[str, Any]] = []
@@ -1653,8 +2105,12 @@ def compile_card(
                     p_lexeme = verb_lexeme(readers, aux, partner["lemma"], partner["vesum_entry_ids"])
                     paradigm["partner_columns"] += p_lexeme["columns"]
                     break
-        reflexive = clean_entries(readers, lemma + "ся", "verb")
-        grammar["reflexive"] = {"lemma": lemma + "ся", "vesum_entry_ids": reflexive} if reflexive else None
+        grammar["reflexive"] = _meaningful_reflexive(
+            readers,
+            lemma,
+            aspect if grammar.get("aspect") != "biaspectual" else None,
+            selection_ids,
+        )
     elif teaching in INVARIABLE:
         paradigm = {
             "profile": "invariable",
@@ -1704,7 +2160,12 @@ def compile_card(
             ],
         }
     else:
-        table = nominal_table(forms, stored, teaching, stress)
+        ulif_page = (
+            _read_ulif_paradigm_page(readers, binding["ulif_entry_id"])[0]
+            if binding.get("state") == "bound" and binding.get("ulif_entry_id")
+            else None
+        )
+        table = nominal_table(forms, stored, teaching, stress, ulif_page=ulif_page)
         withheld = table.pop("withheld")
         number = None
         if teaching == "noun":
