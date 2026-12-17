@@ -17455,11 +17455,6 @@
     {
       "path": "scripts/projects/open_model_data/v5_mine_dialect_corpus.py",
       "code": "assignment",
-      "message": "Incompatible types in assignment (expression has type \"Match[str] | None\", variable has type \"Match[str]\")"
-    },
-    {
-      "path": "scripts/projects/open_model_data/v5_mine_dialect_corpus.py",
-      "code": "assignment",
       "message": "Incompatible types in assignment (expression has type \"dict[str, Any]\", target has type \"str\")"
     },
     {

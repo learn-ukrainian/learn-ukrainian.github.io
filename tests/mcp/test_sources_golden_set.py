@@ -54,16 +54,11 @@ def test_committed_golden_set_stores_hashes_not_dictionary_text() -> None:
     assert "Прозора, безбарвна рідина" not in raw
     assert "втратив свідомість" not in raw
     _assert_compared_payload(payload)
-    for word, tools in payload["per_word"].items():
-        fingerprint = tools["search_definitions"]
-        assert set(fingerprint) == _FINGERPRINT_KEYS
-        assert len(fingerprint["text_sha256"]) == 64
-        assert isinstance(fingerprint["text_length"], int)
+    for tools in payload["per_word"].values():
+        assert "search_definitions" not in tools
         assert "search_style_guide" not in tools
         assert "query_cefr_level" in tools
         assert "verify_word" in tools
-        if fingerprint["hit_count"]:
-            assert _fold_dict_key(fingerprint["headword"]) == _fold_dict_key(word)
     assert set(payload["style_guide"]) == set(_GOLDEN.STYLE_GUIDE_PROBES)
     for probe, fingerprint in payload["style_guide"].items():
         assert set(fingerprint) == _FINGERPRINT_KEYS

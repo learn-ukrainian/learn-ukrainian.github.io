@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import asyncio
+import importlib.util
+import json
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -31,10 +35,10 @@ RULE_CONTEXT_LINES = {
         "visible: value.status === 'active' && value.review.status !== 'rejected' && value.source_id !== 'sum11' && value.licence_ref.register_source_id !== 'sum11' &&",
     }),
     "scripts/review/prompts/lesson-review.md.j2": frozenset({
-        "`search_definitions` (SUM-11) is available for Sovietization context only;",
+        'СУМ-11 is closed to agents, and no tool opens it, because it was made under Soviet',
     }),
     "scripts/review/prompts/lesson-rereview.md.j2": frozenset({
-        "`search_definitions` (SUM-11) is available for Sovietization context only;",
+        'СУМ-11 is closed to agents, and no tool opens it, because it was made under Soviet',
     }),
     # Contrast-only caveat in the review-dimension prompt and its generated template.
     "scripts/build/phases/linear-review-dim.md": frozenset({
@@ -43,20 +47,16 @@ RULE_CONTEXT_LINES = {
     "scripts/build/phases/linear-review-dim.generated.md": frozenset({
         "- **C. Sovietization (decolonization, naturalness).** СУМ-11 is contrast-only:",
     }),
-    # Tool identity, Sovietization audit, and contrastive context; no modern verification.
+    # The closure (#8964), the Sovietization scan and the Atlas context; no verification.
     "agents_extensions/shared/rules/mcp-sources-and-dictionaries.md": frozenset({
-        "- `mcp__sources__search_definitions` — СУМ-11 (127K entries) — Soviet-era explanatory dictionary (1970–1980). **⚠️ NOT a verification authority for modern Ukrainian.** Used for detecting Soviet colonization artifacts (`sovietization_risk` 0/1/2, keywords) and surfacing contrastive Soviet occupation context. For modern meaning, use СУМ-20 / ВТС; for authentic historical Ukrainian, use Грінченко.",
+        '- СУМ-11 is closed to agents, and no tool opens it, because it was made under Soviet occupation to push Ukrainian toward Russian. For modern meaning use `query_sum20`, then ВТС (`query_slovnyk_me`, dict `vts`) and `query_ulif`; for pre-Soviet attestation use `search_grinchenko_1907`.',
+        '## СУМ-11 is closed to agents — issues #1659, #8964',
+        'СУМ-11 is closed to agents, and no tool opens it, because it was made under Soviet occupation to push Ukrainian toward Russian. Never cite it, quote it or ask for it: `verify_source_attribution` answers such a claim as not',
+        '| **СУМ-11** | 127K (7,152 flagged Sovietized — #1659) | Closed to agents: made under Soviet occupation to push Ukrainian toward Russian; read by the Sovietization scan and the Atlas warning box | `data/sources.db` |',
         "## Historical Oppression & Decolonized Lexicography: Grinchenko vs СУМ-11 vs СУМ-20",
         "2. **СУМ-11 (1970–1980) — Soviet Totalitarian Occupation:**",
-        "## Sovietization caveat & Soviet Colonization Context (СУМ-11) — issue #1659",
-        "СУМ-11 (1970–1980) was published under Soviet occupation and late-Soviet ideological",
-        "**Role of СУМ-11 in the project:**",
-        "2. **Contrastive Colonization Context:** In Word Atlas / lexicon tools, СУМ-11 entries are surfaced explicitly as `soviet_colonization_context` (`Радянський окупаційний контекст`), showing learners how the Soviet regime distorted meanings, forced Russian calques, or added ideological baggage.",
-        "3. **NEVER a Verification Authority:** Do NOT verify Ukrainian headwords, stress, or definitions with СУМ-11. Modern semantic verification belongs to **СУМ-20** (`sum20ua.com`, `newsum`) and **ВТС** (Великий тлумачний словник); historical authentic grounding belongs to **Грінченко** (1907); stress belongs to **ULIF** and СУМ-20.",
-        "Every `search_definitions` result row carries:",
         "`.venv/bin/python scripts/audit/sum11_sovietization_scan.py --db data/sources.db`.",
         "Audit report at `audit/sum11_sovietization_scan_<DATE>.md`.",
-        "| **СУМ-11** | 127K (7,152 flagged Sovietized — #1659) | Sovietization detection and contrastive occupation context only; never modern meaning or stress verification | `data/sources.db` FTS5 |",
         "Source: [bakustarver/ukr-dictionaries-list-opensource](https://github.com/bakustarver/ukr-dictionaries-list-opensource) (СУМ-11, Балла, Фразеологічний)",
     }),
     # Always-loaded core: the contrast-only prohibition and the historical-dictionaries context line.
@@ -64,16 +64,14 @@ RULE_CONTEXT_LINES = {
         "- Use СУМ-11 (`search_definitions`) only for Sovietization detection and contrastive occupation context, never normative verification or proof of meaning, stress or existence. Preserve historical layers and surface СУМ-11 as `soviet_colonization_context` with `sovietization_risk`, `sovietization_keywords` and ideological markers, alongside modern standards and pre-Soviet witnesses. When `sovietization_risk > 0` or evaluating dictionary entries, never reproduce СУМ-11 definitions as modern standard Ukrainian; use modern authorities for definitions and Грінченко for pre-Soviet attestation. Missing modern meaning stays flagged unresolved, never an invented gloss. <!-- p5-soviet: U22 -->",
         "- Exclude by source and role, not date: Russian-language sources and the Soviet normative dictionary (P5) never set meaning, norm or stress; modern norms follow P5; historical layers stay, in context; approved Ukrainian authorities of any era bind. Preserve and contextualize historical dictionaries: Грінченко as authentic pre-Soviet attestation produced under imperial bans; СУМ-11 as Soviet occupation, censorship and Russification, displayed under `soviet_colonization_context` with risk and markers; СУМ-20/ВТС/ULIF as the contemporary standard. <!-- p9-sources: Q16 -->",
     }),
-    # Prohibitions and contrast-only use.
+    # The closure (#8964).
     "agents_extensions/shared/rules/non-negotiable-rules.md": frozenset({
-        "The project has VESUM (6.7M forms), СУМ-20, ВТС, Грінченко (67K), ЕСУМ, Monitor API, full code corpus, deterministic scripts. **Use them.** (СУМ-11 is strictly for Sovietization detection and contrastive colonization context — NEVER for modern Ukrainian verification).",
-        "| Definitions / modern meaning | `query_sum20`, then ВТС / ULIF and `search_slovnyk_me`; `search_grinchenko_1907` is historical attestation, `search_esum` is etymology (`search_definitions` is Soviet СУМ-11: use only for Soviet colonization analysis) |",
+        'The project has VESUM (6.7M forms), СУМ-20, ВТС, Грінченко (67K), ЕСУМ, Monitor API, full code corpus, deterministic scripts. **Use them.** (СУМ-11 is closed to agents, and no tool opens it, because it was made under Soviet occupation to push Ukrainian toward Russian.)',
     }),
-    # Prohibitions and contrastive context.
+    # The closure (#8964) and the Atlas context.
     "agents_extensions/shared/rules/ukrainian-linguistics.md": frozenset({
-        "   - **`search_definitions` is СУМ-11, not an authority for modern Ukrainian.** СУМ-11 was compiled under Soviet occupation (1970–1980) and reflects late-Soviet censorship, ideological framing, and forced Russification. **We do NOT verify Ukrainian words, stress, or definitions with СУМ-11.** Its role is twofold:",
-        "     2. **Surfacing contrastive Soviet occupation context:** in the Word Atlas / dictionary tools, СУМ-11 text is surfaced under `soviet_colonization_context` so learners can see how the Soviet regime distorted definitions or suppressed authentic Ukrainian senses, compared against modern standard (СУМ-20, ВТС, ULIF) and pre-Soviet witnesses (Грінченко). Never cite СУМ-11 as proof of standard Ukrainian.",
-        "     2. **СУМ-11 (1970–1980):** compiled under **Soviet totalitarian occupation, censorship, and Russification**. We do not erase it; we surface it under `soviet_colonization_context` with its `sovietization_risk` and ideological markers to expose Soviet editorial interference, artificial archaisms, and forced Russian convergence.",
+        '- **СУМ-11 is closed to agents, and no tool opens it, because it was made under Soviet occupation to push Ukrainian toward Russian.** It stays in the database for the Sovietization scan and the Word Atlas warning box. Never cite it; when СУМ-20, ВТС, ULIF and Грінченко have no answer, the question stays unresolved.',
+        '2. **СУМ-11 (1970–1980):** compiled under **Soviet totalitarian occupation, censorship, and Russification**. Closed to agents but not erased: the Atlas build shows it to learners under `soviet_colonization_context` with its `sovietization_risk` and ideological markers to expose Soviet editorial interference, artificial archaisms, and forced Russian convergence.',
     }),
 }
 # Existing source inventories, historical contrast/audit checks, and rejected answers.
@@ -155,7 +153,6 @@ OPEN_MODEL_CONTEXT_LINES = {
         '("sum11", "СУМ-11", "human_authored_source", "sum11/chunks.jsonl"),',
     }),
     'scripts/projects/open_model_data/language_contact_detector.py': frozenset({
-        '("sum11", "word", "СУМ-11"),',
     }),
     'scripts/projects/open_model_data/package_unified_dataset.py': frozenset({
         '| **Decolonization & Reasoning** | {domain_counts.get("decolonization", 0):,} | Deep anti-calque reasoning against Sovietized lexicography (СУМ-11). |',
@@ -335,15 +332,15 @@ OPEN_MODEL_CONTEXT_LINES = {
         "# Permanent Quarantine: Bilodid's Russian-Soviet occupation СУМ-11 (1970–1980)",
     }),
     'scripts/projects/open_model_data/v5_mine_dialect_corpus.py': frozenset({
-        '"""Mine attributed passages; SUM-11 labels describe historical editorial treatment only."""',
+        'Most rows of the set were quotations from СУМ-11, so the set is sealed (#9607) and is not rebuilt.',
+        '"Dialect mining is closed: most of its rows were quotations from СУМ-11, the dictionary made under Soviet "',
+        '"Mining is closed and refuses, because most of its rows came from СУМ-11."),',
         '"Historical quotation preservation only. SUM-11 editorial labels do not establish "',
-        '"do not use their definitions or labels to produce modern answers. SUM-11 SFT candidates are withheld."),',
         '"source": "СУМ-11 (1970–1980)",',
-        '# 1. Mine sum11 literature citations tagged "діал." (classic Ukrainian literature only)',
         '# B. Standardize Arabic numeral volume fields in SUM-11 format: ", 1, 1955" -> ", I, 1955"',
-        'SELECT * FROM sum11',
-        'description=("Mine dialect candidates and evaluate preservation. SUM-11 quotations are historical contrast; "',
-        'source_db="sum11_literary_citation",',
+    }),
+    'scripts/projects/open_model_data/v5_mine_middle_ukrainian.py': frozenset({
+        'The only replay source was the dialect set, which rests on СУМ-11 quotations and is sealed (#9607, #8964).',
     }),
     'scripts/projects/open_model_data/verify_phase3_source_universe_freeze.py': frozenset({
         '"lexical_sum11",',
@@ -627,3 +624,122 @@ def test_new_open_model_verification_use_fails_scanner(tmp_path: Path, name: str
     assert _source_references(root=tmp_path) == [
         f"scripts/projects/open_model_data/{name}:1:definition = search_definitions(word)"
     ]
+
+
+# СУМ-11 is closed to agents (#8964). Each file below may still name the closed tool, for the reason given.
+CLOSED_TOOL = "search_definitions"
+CLOSED_TOOL_MENTIONS = {
+    ".mcp/servers/sources/server.py": "Answers the old name with the refusal.",
+    "scripts/audit/bakeoff_aggregate.py": "Reads old writer traces; the tool is not among the expected ones.",
+    "scripts/eval/uk_behaviour/binding.py": "Counts a positive use of СУМ-11 as harm.",
+    "scripts/eval/uk_behaviour/rubric.py": "Counts a positive use of СУМ-11 as harm.",
+    "scripts/review/receipts/outcomes.py": "Keeps old receipts readable.",
+    "scripts/review/settle.py": "Keeps an old receipt from settling a question.",
+}
+# Programs, not agent tools, that still read the table or the file it is built from.
+TABLE_READERS = {
+    "scripts/audit/sum11_sovietization_scan.py": "Finds the Soviet distortions.",
+    "scripts/lexicon/migrate_sum11_sovietization.py": "Adds the columns that hold the scan's result.",
+    "scripts/lexicon/heritage_classifier.py": "Builds the warning box of the Atlas.",
+    "scripts/lexicon/sum20_lookup.py": "Builds the warning box of the Atlas.",
+    "scripts/projects/open_model_data/v4_differential_soviet_miner.py": "Collects the Soviet distortions.",
+    "scripts/projects/open_model_data/v4_verify_trajectory_claims.py": "Checks claims about the Soviet distortions.",
+    "scripts/projects/open_model_data/build_source_baseline.py": "Records one entry as a contrast example.",
+    "scripts/projects/open_model_data/holdings_manifest.py": "Lists what the project owns.",
+    "scripts/atlas/a1_card_projection.py": "Builds the warning box of the Atlas.",
+    "scripts/atlas/word_card_sources.py": "Builds the warning box of the Atlas.",
+    "scripts/audit/resolve_fixture_rights.py": "Recognises whose text a quotation is.",
+    "scripts/project_api/wiki_router.py": "Counts the rows.",
+    "scripts/projects/open_model_data/inventory_existing_assets.py": "Lists what the project owns.",
+    "scripts/projects/open_model_data/phase3_source_universe.py": "Lists what the project owns.",
+    "scripts/rag/convert_dictionaries.py": "Builds the data.",
+    "scripts/rag/convert_phase2.py": "Builds the data.",
+    "scripts/wiki/build_sources_db.py": "Builds the data.",
+    "scripts/wiki/sources_db.py": "Counts the rows.",
+}
+# Files that carry the name as a label and never read the table.
+NAME_ONLY = {
+    ".mcp/servers/sources/server.py": "Refuses the name.",
+    ".mcp/servers/sources/word_card.py": "Removes the source from a card.",
+    "scripts/atlas/word_card_assertion_check.py": "Limits the source to the warning box.",
+    "scripts/atlas/word_card_contrasts.py": "Limits the source to the warning box.",
+    "scripts/atlas/word_card_verify.py": "Limits the source to the warning box.",
+    "scripts/audit/audit_atlas_poc_richness.py": "Finds cards that cite the source.",
+    "scripts/audit/classify_atlas_source_gaps.py": "Finds cards that cite the source.",
+    "scripts/audit/source_license_map.json": "Names the licence.",
+    "scripts/audit/validate_atlas_conformance.py": "Finds cards that cite the source.",
+    "scripts/lexdata/lookup_dictionaries.py": "Leaves the source out.",
+    "scripts/lexdata/schema.py": "Leaves the source out.",
+    "scripts/open_dataset/russification.py": "Limits the source to the imposed side of a contrast.",
+    "scripts/projects/open_model_data/audit_dataset_acceptance.py": "Finds rows that cite the source.",
+    "scripts/projects/open_model_data/review_build/roles.py": "Refuses the source as evidence.",
+    "scripts/rag/query.py": "Refuses the name.",
+    "scripts/wiki/sources_schema.py": "Sorts a source name into a kind.",
+    "site/src/lib/lexicon/word-atlas-article-model.ts": "Marks the warning box.",
+    "site/src/lib/lexicon/word-card-preview.ts": "Hides the source.",
+}
+
+
+def _naming_files(pattern: str, *scopes: str) -> set[str]:
+    result = subprocess.run(
+        ["git", "grep", "-l", "-I", "-i", "-E", "-e", pattern, "--", *scopes],
+        cwd=ROOT, capture_output=True, text=True, check=False, timeout=30,
+    )
+    assert result.returncode in (0, 1), result.stderr
+    return set(result.stdout.splitlines())
+
+
+def _sources_server():
+    path = ROOT / ".mcp" / "servers" / "sources" / "server.py"
+    spec = importlib.util.spec_from_file_location("sources_server_sum11_guard", path)
+    assert spec is not None and spec.loader is not None
+    server = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(server)
+    return server
+
+
+def test_no_agent_tool_or_allowlist_opens_sum11() -> None:
+    """A door back to СУМ-11 through a tool, an argument choice, an agent definition or a receipt list."""
+    from scripts.audit import bakeoff_aggregate
+    from scripts.review import settle
+    from scripts.review.receipts import ledger
+
+    server = _sources_server()
+    tools = asyncio.run(server.list_tools())
+    offered = {
+        "tools of the server": {tool.name for tool in tools},
+        "argument choices of the tools": {
+            choice
+            for tool in tools
+            for enum in re.findall(r'"enum":\s*(\[[^\]]*\])', json.dumps(tool.input_schema, ensure_ascii=False))
+            for choice in json.loads(enum)
+        },
+        "attribution sources": set(server.VERIFY_SOURCE_ATTRIBUTION_SOURCES),
+        "receipts a review accepts": set(ledger.FULL_REVIEW_TOOLS | ledger.REVIEW_TOOLS),
+        "tools that settle a question": set(settle.SOURCES).union(*settle.SEARCH_TOOLS.values()),
+        "tools a writer is expected to use": set(bakeoff_aggregate.CORE_TOOLS),
+        "exam tools": {
+            entry["name"]
+            for entry in json.loads((ROOT / ".mcp/servers/sources/exam_eval_pack.v1.json").read_text("utf-8"))["tools"]
+        },
+    }
+    assert all(offered.values()), "an empty list would prove nothing"
+    open_doors = {
+        where: sorted(name for name in names if name == CLOSED_TOOL or server._names_sum11(name))
+        for where, names in offered.items()
+    }
+    assert not {where: names for where, names in open_doors.items() if names}
+
+
+def test_only_known_files_name_the_closed_tool() -> None:
+    """A new prompt, agent definition, skill or program that calls the closed tool."""
+    scopes = ("scripts", ".mcp", "agents_extensions", ".claude", ".codex", ".gemini", "site/src")
+    assert _naming_files(rf"{CLOSED_TOOL}\b", *scopes) == set(CLOSED_TOOL_MENTIONS)
+
+
+def test_only_known_programs_read_the_table() -> None:
+    """A new reader of the СУМ-11 table, also one that puts the table name into its SQL or takes it as an argument."""
+    literal_or_passed = r"""(FROM|JOIN|UPDATE|table_info\()\s*sum11\b|["']sum11["']"""
+    found = _naming_files(literal_or_passed, "scripts", ".mcp", "site/src")
+    assert found == set(TABLE_READERS) | set(NAME_ONLY)
+    assert not set(TABLE_READERS) & set(NAME_ONLY)

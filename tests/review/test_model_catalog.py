@@ -384,10 +384,11 @@ ULIF_LOCAL_TOOLS = ("query_ulif", "query_ulif_antonyms", "query_ulif_phraseology
 
 
 def approved_sources_tool_baseline(baseline):
-    """Apply approved #11084 word-card, #9628 cached Wikipedia and #11918 local ULIF grants.
+    """Apply approved #11084 word-card, #9628 cached Wikipedia and #11918 local ULIF grants,
+    and the #8964 removal of ``search_definitions`` (СУМ-11).
 
     Historical captures stay byte-pinned. Only the two Codex reader rows gain
-    the explicitly approved tools; every other field and surface stays.
+    the explicitly approved tools and lose the closed one; every other field and surface stays.
     """
     assert hashlib.sha256(WORD_CARD_TOOL_PATH.read_bytes()).hexdigest() == (
         "d0a1a006af2440f0d823508c8d59228cd7fda6a0dc51eaa894fecf8a47598fb4"
@@ -407,6 +408,7 @@ def approved_sources_tool_baseline(baseline):
         names = json.loads(cmd[enabled].split("=", 1)[1])
         assert not {"get_verify_ukrainian_skill", "query_wikipedia_cached", *ULIF_LOCAL_TOOLS} & set(names)
         assert cmd[approvals] == "mcp_servers.sources.tools={" + ",".join(f'{name}={{approval_mode="approve"}}' for name in names) + "}"
+        names.remove("search_definitions")
         names = sorted([*names, "get_verify_ukrainian_skill", "query_wikipedia_cached", *ULIF_LOCAL_TOOLS])
         cmd[enabled] = "mcp_servers.sources.enabled_tools=" + json.dumps(names)
         cmd[approvals] = "mcp_servers.sources.tools={" + ",".join(f'{name}={{approval_mode="approve"}}' for name in names) + "}"
@@ -885,7 +887,7 @@ def test_sources_tool_overlay_adds_only_approved_read_only_grants(configuration)
         assert json.loads(enabled) == read_only
         assert json.loads(enabled) == sorted(
             [
-                *json.loads(old_cmd[tokens[0]].split("=", 1)[1]),
+                *(set(json.loads(old_cmd[tokens[0]].split("=", 1)[1])) - {"search_definitions"}),
                 "word_card",
                 "get_verify_ukrainian_skill",
                 "query_wikipedia_cached",

@@ -8,7 +8,7 @@
 
 **Every verifiable claim must be backed by a tool call.**
 
-The pre-trained guess feels right; it's wrong often enough to break Ukrainian curriculum, code, and orchestration. We have the tools — VESUM (6.7M forms), СУМ-11 (127K entries), Грінченко (67K), ЕСУМ etymology, full code corpus, deterministic Monitor API, project-local scripts. Pretending we don't have them and inferring from training is malpractice.
+The pre-trained guess feels right; it's wrong often enough to break Ukrainian curriculum, code, and orchestration. We have the tools — VESUM (6.7M forms), СУМ-20, ВТС, Грінченко (67K), ЕСУМ etymology, full code corpus, deterministic Monitor API, project-local scripts. Pretending we don't have them and inferring from training is malpractice.
 
 Skipping the tool = hallucinating with confidence.
 
@@ -21,7 +21,7 @@ Skipping the tool = hallucinating with confidence.
 | Ukrainian morphology | word validity, lemma, gender, case forms | `mcp__sources__verify_word(s)` / `verify_lemma` / `check_modern_form` |
 | Russianisms / surzhyk / calques | "is this a Russianism?" | `mcp__sources__search_style_guide`, `check_russian_shadow` |
 | Heritage defense | "is this archaism, dialectism, or actually a Russianism?" | `mcp__sources__search_heritage` |
-| Definitions / etymology | what a word means or where it's from | Modern meaning: `query_sum20`, then ВТС / ULIF and `search_slovnyk_me`; historical attestation: `search_grinchenko_1907`; etymology: `search_esum`. СУМ-11 / `search_definitions` is contrastive Sovietization context only. |
+| Definitions / etymology | what a word means or where it's from | Modern meaning: `query_sum20`, then ВТС / ULIF and `search_slovnyk_me`; historical attestation: `search_grinchenko_1907`; etymology: `search_esum`. СУМ-11 is closed to agents. |
 | CEFR level | is word A1/A2/B1? | `mcp__sources__query_cefr_level` |
 | Textbook citation | does the source actually say this? | `mcp__sources__search_text` (textbooks), `search_literary` (literary), `query_pravopys` (orthography), `query_wikipedia` |
 | File contents / line counts / function signatures | "this function takes (x, y, z)" | `Read`, `grep` / `ugrep`, `wc`, `head`/`tail` |

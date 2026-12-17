@@ -60,7 +60,6 @@ REVIEW_TOOLS = frozenset(
         "search_slovnyk_me",
         "search_esum",
         "search_grinchenko_1907",
-        "search_definitions",
         "query_pravopys",
         "search_style_guide",
         "search_text",

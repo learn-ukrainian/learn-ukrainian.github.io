@@ -500,13 +500,6 @@ class TestSourcesDb:
         results = search_literary({"козак"}, max_total=5)
         assert len(results) >= 1
 
-    def test_search_definitions(self, sample_data, monkeypatch):
-        self._build_and_patch(sample_data, monkeypatch)
-        from wiki.sources_db import search_definitions
-        results = search_definitions("слово")
-        assert len(results) == 1
-        assert "Одиниця мови" in results[0]["definition"]
-
     def test_search_grinchenko_1907(self, sample_data, monkeypatch):
         self._build_and_patch(sample_data, monkeypatch)
         from wiki.sources_db import search_grinchenko_1907
@@ -597,15 +590,15 @@ class TestSourcesDb:
 
     def test_batch_vocabulary_lookups(self, sample_data, monkeypatch):
         self._build_and_patch(sample_data, monkeypatch)
-        from wiki.sources_db import query_cefr_levels, search_definitions_batch
+        from wiki.sources_db import query_cefr_levels, search_grinchenko_batch
 
         cefr = query_cefr_levels(["добре", "відсутнє"])
-        definitions = search_definitions_batch(["слово", "слов", "відсутнє"])
+        definitions = search_grinchenko_batch(["хата", "хат", "відсутнє"])
 
         assert cefr["добре"][0]["level"] == "A1"
         assert cefr["відсутнє"] == []
-        assert "Одиниця мови" in definitions["слово"][0]["definition"]
-        assert "Одиниця мови" in definitions["слов"][0]["definition"]
+        assert definitions["хата"][0]["word"] == "хата"
+        assert definitions["хат"][0]["word"] == "хата"
         assert definitions["відсутнє"] == []
 
     def test_search_style_guide(self, sample_data, monkeypatch):
@@ -670,7 +663,7 @@ class TestSourcesDb:
         monkeypatch.setattr(sdb, "SOURCES_DB_PATH", tmp_path / "nope.db")
         monkeypatch.setattr(sdb, "_conn", None)
         assert sdb.search_textbooks({"test"}) == []
-        assert sdb.search_definitions("test") == []
+        assert sdb.search_grinchenko_1907("test") == []
         assert sdb.lookup_by_url("https://x.com") is None
         assert sdb.source_count() == 0
 
@@ -1387,10 +1380,10 @@ class TestHeadwordFirstRanking:
         assert len(hits_uchast) >= 1
         assert "приймати участь" in hits_uchast[0]["word"].lower()
 
-    def test_search_definitions_quoted_and_case_variants(self, esum_heritage_rank_db):
-        from wiki.sources_db import search_definitions
+    def test_search_grinchenko_1907_quoted_and_case_variants(self, esum_heritage_rank_db):
+        from wiki.sources_db import search_grinchenko_1907
 
         for query in ("книга", "Книга", "«книга»", "«Книга»", "кни́га"):
-            hits = search_definitions(query, db_path=esum_heritage_rank_db)
+            hits = search_grinchenko_1907(query, db_path=esum_heritage_rank_db)
             assert len(hits) == 1, f"Failed for query {query!r}"
             assert hits[0]["word"] == "книга"

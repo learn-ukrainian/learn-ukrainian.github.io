@@ -117,7 +117,7 @@ RUSSIANISM_GUIDE_DICTS: frozenset[str] = frozenset({"davydov", "linguistic_norm"
 DICTIONARY_USE_ROLES: dict[str, str] = {"newsum": "candidate-discovery", "sum": "contrast"}
 DEFAULT_USE_ROLE = "reference"
 OVERLAP_BLOCKED_DICTS: dict[str, str] = {
-    "sum": "search_definitions",
+    "sum": "query_sum20",  # СУМ-11 is closed to agents; the modern dictionary answers instead.
     "hrinchenko": "search_grinchenko_1907",
     "davydov": "search_style_guide",
     "phraseology": "search_idioms",

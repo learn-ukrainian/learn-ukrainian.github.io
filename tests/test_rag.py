@@ -87,29 +87,11 @@ def test_search_literary_maps_and_filters(monkeypatch):
 def test_search_dictionary_uses_sqlite_dictionary_helpers(monkeypatch):
     monkeypatch.setattr(
         query.sources_db,
-        "search_definitions",
-        lambda word, limit: [{"word": word, "definition": "пояснення", "source": "sum11"}],
+        "search_idioms",
+        lambda word, limit: [{"word": word, "definition": "пояснення", "source": "frazeolohichnyi"}],
     )
 
-    hits = query.search_dictionary("мова", "sum11", limit=1)
+    [hit] = query.search_dictionary("мова", "idioms", limit=1)
 
-    assert hits == [
-        {
-            "score": 0.0,
-            "text": "Historical Soviet colonization context only; cannot verify modern Ukrainian.",
-            "word": "мова",
-            "collection": "sum11",
-            "soviet_colonization_context": {
-                "source": "СУМ-11 (1970–1980)",
-                "source_role": "soviet_colonization_context",
-                "red_flag": True,
-                "historical_only": True,
-                "contrast_only": True,
-                "can_verify_modern_ukrainian": False,
-                "sovietization_risk": None,
-                "sovietization_keywords": None,
-                "ideological_markers": None,
-                "entry": {"word": "мова", "definition": "пояснення", "source": "sum11"},
-            },
-        }
-    ]
+    assert hit["word"] == "мова"
+    assert hit["text"] == "пояснення"

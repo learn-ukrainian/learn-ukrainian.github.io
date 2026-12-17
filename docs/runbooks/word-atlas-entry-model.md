@@ -44,8 +44,8 @@ the leaks were elsewhere — curated inventory gloss-fill scripts still read
   mining) build headword inventories. A `sum11` SQL query must never feed a
   public `gloss`, `definition_cards` entry, or modern meaning text. The
   offline `sum11` table and its sovietization-risk tooling
-  (`scripts/audit/sum11_sovietization_scan.py`, the MCP `search_definitions`
-  research tool) may still exist for occupation analysis. A public citation is
+  (`scripts/audit/sum11_sovietization_scan.py`) stay for occupation analysis;
+  no agent tool opens the table. A public citation is
   allowed only in a direct `soviet_colonization_context` object with its explicit
   `red_flag: true` marker; it must never feed a modern card or gloss-fill path.
 - **If СУМ-20 has no row** (volumes 17–20, С–Я, are not yet published), fall

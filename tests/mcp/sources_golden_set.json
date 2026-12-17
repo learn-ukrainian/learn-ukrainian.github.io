@@ -669,12 +669,6 @@
         },
         "text": "Found 1 results in **PULS CEFR** for: \"вода\"\n\n### Result 1\n- **Headword**: вода\n- **Source**: PULS (puls.peremova.org)\n- **Text**: вода (A1, іменник): напій\n"
       },
-      "search_definitions": {
-        "headword": "вода",
-        "hit_count": 1,
-        "text_length": 6380,
-        "text_sha256": "49fc43e1babcd9be70f321a4f6871e95e98d4b2f43d9575829607dfe5ee742eb"
-      },
       "verify_lemma": {
         "outcome": {
           "disposition": "supported",
@@ -962,12 +956,6 @@
           "tool": "dict:puls_cefr"
         },
         "text": "Found 1 results in **PULS CEFR** for: \"вікно\"\n\n### Result 1\n- **Headword**: вікно\n- **Source**: PULS (puls.peremova.org)\n- **Text**: вікно (A1, іменник)\n"
-      },
-      "search_definitions": {
-        "headword": "вікно",
-        "hit_count": 1,
-        "text_length": 1493,
-        "text_sha256": "6c4903d6706d5d5af9147effdce4653382440f0a6022b8c399c54ebcbd3bca17"
       },
       "verify_lemma": {
         "outcome": {
@@ -1294,12 +1282,6 @@
           "tool": "dict:puls_cefr"
         },
         "text": "Found 1 results in **PULS CEFR** for: \"день\"\n\n### Result 1\n- **Headword**: день\n- **Source**: PULS (puls.peremova.org)\n- **Text**: день (A1, іменник)\n"
-      },
-      "search_definitions": {
-        "headword": "день",
-        "hit_count": 1,
-        "text_length": 5460,
-        "text_sha256": "1346d2d383930d8c1629cc29dc36b1b4a9a26423740e4d07105de47c1174adc5"
       },
       "verify_lemma": {
         "outcome": {
@@ -1642,12 +1624,6 @@
           "tool": "dict:puls_cefr"
         },
         "text": "Found 1 results in **PULS CEFR** for: \"друг\"\n\n### Result 1\n- **Headword**: друг\n- **Source**: PULS (puls.peremova.org)\n- **Text**: друг (A1, іменник)\n"
-      },
-      "search_definitions": {
-        "headword": "друг",
-        "hit_count": 1,
-        "text_length": 1596,
-        "text_sha256": "b473a48e9a1d9a3558c82dc116ab10244aef6736155cec011eb9f7bca36420e2"
       },
       "verify_lemma": {
         "outcome": {
@@ -1993,12 +1969,6 @@
         },
         "text": "Found 1 results in **PULS CEFR** for: \"дім\"\n\n### Result 1\n- **Headword**: дім\n- **Source**: PULS (puls.peremova.org)\n- **Text**: дім (A1, іменник)\n"
       },
-      "search_definitions": {
-        "headword": "дім",
-        "hit_count": 1,
-        "text_length": 2691,
-        "text_sha256": "cb4df222891da612e088ff46c3e12be7d1630dfa3ad6ad984cb18f871395bee6"
-      },
       "verify_lemma": {
         "outcome": {
           "disposition": "supported",
@@ -2341,12 +2311,6 @@
         },
         "text": "Found 1 results in **PULS CEFR** for: \"земля\"\n\n### Result 1\n- **Headword**: Земля\n- **Source**: PULS (puls.peremova.org)\n- **Text**: Земля (B1, іменник)\n"
       },
-      "search_definitions": {
-        "headword": "земля",
-        "hit_count": 1,
-        "text_length": 7022,
-        "text_sha256": "a5dbb30e2bafc25d19248f388673b1670fc80bf00533c06bf0384211b294cc59"
-      },
       "verify_lemma": {
         "outcome": {
           "disposition": "supported",
@@ -2634,12 +2598,6 @@
           "tool": "dict:puls_cefr"
         },
         "text": "Found 1 results in **PULS CEFR** for: \"книга\"\n\n### Result 1\n- **Headword**: книга\n- **Source**: PULS (puls.peremova.org)\n- **Text**: книга (A2, іменник)\n"
-      },
-      "search_definitions": {
-        "headword": "книга",
-        "hit_count": 1,
-        "text_length": 945,
-        "text_sha256": "aebe85ac3105a4970c6b511effcd3fa90c582a53b9fa7388779f1b850a64c4ff"
       },
       "verify_lemma": {
         "outcome": {
@@ -2929,12 +2887,6 @@
         },
         "text": "Found 1 results in **PULS CEFR** for: \"мова\"\n\n### Result 1\n- **Headword**: мова\n- **Source**: PULS (puls.peremova.org)\n- **Text**: мова (A1, іменник)\n"
       },
-      "search_definitions": {
-        "headword": "мова",
-        "hit_count": 1,
-        "text_length": 8862,
-        "text_sha256": "834a08d38ac368d34efa1ea2f71d80f84c7b9170795453dc66b484bb83dd34f6"
-      },
       "verify_lemma": {
         "outcome": {
           "disposition": "supported",
@@ -3223,12 +3175,6 @@
         },
         "text": "Found 1 results in **PULS CEFR** for: \"молоко\"\n\n### Result 1\n- **Headword**: молоко\n- **Source**: PULS (puls.peremova.org)\n- **Text**: молоко (A1, іменник): напій\n"
       },
-      "search_definitions": {
-        "headword": "молоко",
-        "hit_count": 1,
-        "text_length": 4526,
-        "text_sha256": "59cc21ee99d81d899611a1fb648ed241f4ba67b51fdc785dc0df45ddc4fa1b7d"
-      },
       "verify_lemma": {
         "outcome": {
           "disposition": "supported",
@@ -3456,12 +3402,6 @@
           "tool": "dict:puls_cefr"
         },
         "text": "Found 1 results in **PULS CEFR** for: \"місто\"\n\n### Result 1\n- **Headword**: місто\n- **Source**: PULS (puls.peremova.org)\n- **Text**: місто (A1, іменник)\n"
-      },
-      "search_definitions": {
-        "headword": "місто",
-        "hit_count": 1,
-        "text_length": 1191,
-        "text_sha256": "cff3b2be2849d6750e931b1599579b830eacaf70879c5bce84230863460e7761"
       },
       "verify_lemma": {
         "outcome": {
@@ -3817,12 +3757,6 @@
         },
         "text": "Found 1 results in **PULS CEFR** for: \"ніч\"\n\n### Result 1\n- **Headword**: ніч\n- **Source**: PULS (puls.peremova.org)\n- **Text**: ніч (A1, іменник)\n"
       },
-      "search_definitions": {
-        "headword": "ніч",
-        "hit_count": 1,
-        "text_length": 2750,
-        "text_sha256": "f814410c421856ad1a1bad3d0ede9db5299a308d19a555a7d65f35aaf5f26360"
-      },
       "verify_lemma": {
         "outcome": {
           "disposition": "supported",
@@ -4122,12 +4056,6 @@
           "tool": "dict:puls_cefr"
         },
         "text": "Found 1 results in **PULS CEFR** for: \"робота\"\n\n### Result 1\n- **Headword**: робота\n- **Source**: PULS (puls.peremova.org)\n- **Text**: робота (A1, іменник)\n"
-      },
-      "search_definitions": {
-        "headword": "робота",
-        "hit_count": 1,
-        "text_length": 6462,
-        "text_sha256": "7bff439a732ade0d0ef0046a8a4653f3c85ee034b265f073f8728dcab08e7fbc"
       },
       "verify_lemma": {
         "outcome": {
@@ -4441,12 +4369,6 @@
         },
         "text": "Found 1 results in **PULS CEFR** for: \"рука\"\n\n### Result 1\n- **Headword**: рука\n- **Source**: PULS (puls.peremova.org)\n- **Text**: рука (A1, іменник): частина тіла\n"
       },
-      "search_definitions": {
-        "headword": "рука",
-        "hit_count": 1,
-        "text_length": 42219,
-        "text_sha256": "8b2ef25d344ddf0548333f1b49ee24e4ebaadb464ae105aa2d1bad2143a88939"
-      },
       "verify_lemma": {
         "outcome": {
           "disposition": "supported",
@@ -4734,12 +4656,6 @@
           "tool": "dict:puls_cefr"
         },
         "text": "Found 1 results in **PULS CEFR** for: \"село\"\n\n### Result 1\n- **Headword**: село\n- **Source**: PULS (puls.peremova.org)\n- **Text**: село (A1, іменник)\n"
-      },
-      "search_definitions": {
-        "headword": "село",
-        "hit_count": 1,
-        "text_length": 1767,
-        "text_sha256": "3b8e1a09283b1701ca8c38d2cf488e631b9c9234a9d0c180a5ffc9fa76b23635"
       },
       "verify_lemma": {
         "outcome": {
@@ -5066,12 +4982,6 @@
           "tool": "dict:puls_cefr"
         },
         "text": "Found 1 results in **PULS CEFR** for: \"сонце\"\n\n### Result 1\n- **Headword**: сонце\n- **Source**: PULS (puls.peremova.org)\n- **Text**: сонце (A1, іменник)\n"
-      },
-      "search_definitions": {
-        "headword": "сонце",
-        "hit_count": 1,
-        "text_length": 8503,
-        "text_sha256": "98a5dffe2375f225898e9ce75fef81a1445bbadf1c73f31aef4b1cce04005b69"
       },
       "verify_lemma": {
         "outcome": {
@@ -5440,12 +5350,6 @@
           "tool": "dict:puls_cefr"
         },
         "text": "Found 1 results in **PULS CEFR** for: \"стіл\"\n\n### Result 1\n- **Headword**: стіл\n- **Source**: PULS (puls.peremova.org)\n- **Text**: стіл (A1, іменник)\n"
-      },
-      "search_definitions": {
-        "headword": "стіл",
-        "hit_count": 1,
-        "text_length": 7355,
-        "text_sha256": "aed7a13d10b61a14816d7ea46d7254190f52f8fe8c1cebb8d36f4f00973208b0"
       },
       "verify_lemma": {
         "outcome": {
@@ -5817,12 +5721,6 @@
         },
         "text": "Found 1 results in **PULS CEFR** for: \"учень\"\n\n### Result 1\n- **Headword**: учень\n- **Source**: PULS (puls.peremova.org)\n- **Text**: учень (A1, іменник)\n"
       },
-      "search_definitions": {
-        "headword": "учень",
-        "hit_count": 1,
-        "text_length": 1372,
-        "text_sha256": "ac4917ecf75171a301bdb5e217b644d1f83d7e6e88fe13de30e162e4acf4ef7d"
-      },
       "verify_lemma": {
         "outcome": {
           "disposition": "supported",
@@ -6169,12 +6067,6 @@
         },
         "text": "No results in PULS CEFR for: \"учитель\""
       },
-      "search_definitions": {
-        "headword": "учитель",
-        "hit_count": 1,
-        "text_length": 1235,
-        "text_sha256": "b5e6ae4158e8580ae0e0f53fb649099148aaff144c2ff2cbe5a260fe0e39ad72"
-      },
       "verify_lemma": {
         "outcome": {
           "disposition": "supported",
@@ -6518,12 +6410,6 @@
           "tool": "dict:puls_cefr"
         },
         "text": "Found 1 results in **PULS CEFR** for: \"хліб\"\n\n### Result 1\n- **Headword**: хліб\n- **Source**: PULS (puls.peremova.org)\n- **Text**: хліб (A1, іменник): хлібні вироби\n"
-      },
-      "search_definitions": {
-        "headword": "хліб",
-        "hit_count": 1,
-        "text_length": 15918,
-        "text_sha256": "71a02489b7cf30250ed17c1a8e1dba931b2bebb7e47af45a018901e05e58af2e"
       },
       "verify_lemma": {
         "outcome": {
@@ -6895,12 +6781,6 @@
         },
         "text": "Found 1 results in **PULS CEFR** for: \"час\"\n\n### Result 1\n- **Headword**: час\n- **Source**: PULS (puls.peremova.org)\n- **Text**: час (A1, іменник)\n"
       },
-      "search_definitions": {
-        "headword": "час",
-        "hit_count": 1,
-        "text_length": 16822,
-        "text_sha256": "80cfc15ec09b46db7e46308f1dbeb8252afa717731346ccc9b89bc95b24e4b27"
-      },
       "verify_lemma": {
         "outcome": {
           "disposition": "supported",
@@ -7242,12 +7122,6 @@
           "tool": "dict:puls_cefr"
         },
         "text": "Found 1 results in **PULS CEFR** for: \"школа\"\n\n### Result 1\n- **Headword**: школа\n- **Source**: PULS (puls.peremova.org)\n- **Text**: школа (A1, іменник): навчальний заклад\n"
-      },
-      "search_definitions": {
-        "headword": "школа",
-        "hit_count": 1,
-        "text_length": 9190,
-        "text_sha256": "f98c94085ad026479bddfef9c25e5517af673ae2f8f6ae4ba4baae8e34942516"
       },
       "verify_lemma": {
         "outcome": {

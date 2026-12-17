@@ -4,7 +4,7 @@ MCP Sources Server — Ukrainian curriculum knowledge base
 
 Serves SQLite FTS5 search over textbook chunks, literary sources
 (chronicles / poetry / legal texts), Ukrainian Wikipedia articles, and
-a stack of dictionaries (VESUM, СУМ, Грінченко, Балла, Антоненко-Давидович,
+a stack of dictionaries (VESUM, СУМ-20, Грінченко, Балла, Антоненко-Давидович,
 Фразеологічний, Правопис 2019). Used by the build pipeline for knowledge
 packet assembly and by agents during writing / review.
 
@@ -19,7 +19,7 @@ Tools:
     - verify_stress, verify_stresses (stress oracle: checked ULIF forms + labelled trie fallback + overrides)
     - check_text (single-call verification of text or exercise items)
     - query_wikipedia, query_pravopys, query_e2u, query_r2u, query_ulif
-    - search_definitions, search_grinchenko_1907, search_esum, search_idioms, search_synonyms
+    - search_grinchenko_1907, search_esum, search_idioms, search_synonyms
     - search_slovnyk_me, search_heritage
     - search_style_guide (Антоненко-Давидович)
     - translate_en_uk (Балла)
@@ -107,11 +107,23 @@ _READ_ONLY_TOOL = ToolAnnotations(readOnlyHint=True, destructiveHint=False)
 # but not read-only (#9551). The ULIF tools read the local DictUA copy and write nothing.
 # tests/mcp/test_sources_tool_side_effects.py checks this against observed writes.
 _PERSISTING_LOOKUP_TOOL = ToolAnnotations(readOnlyHint=False, destructiveHint=False)
-SUM11_AUTHORITY_NOTICE = (
-    "Soviet-occupation СУМ-11 (1970–1980) is for Sovietization contrast only; "
-    "NEVER use it for meaning, stress, part of speech, or word validity. "
-    "Use query_sum20 / ВТС / query_ulif / VESUM / Грінченко."
+# СУМ-11 is closed to agents (#8964). A warning label was not enough: models open it out of habit.
+# The table stays in sources.db for the Sovietization scan and the Atlas warning box, which read it directly.
+SUM11_REFUSAL = (
+    "СУМ-11 is closed to agents: it was made under Soviet occupation to push Ukrainian toward Russian, "
+    "and it is not acceptable as a source. Use СУМ-20 (query_sum20), ВТС (query_slovnyk_me, dict=vts), "
+    "ULIF (query_ulif) or Грінченко (search_grinchenko_1907)."
 )
+_SUM11_TOOL_NAME = "search_definitions"
+_SOURCE_CLOSED_CODE = "source_closed"
+
+
+def _names_sum11(value: object) -> bool:
+    """True when a source name or dictionary slug means СУМ-11, in either alphabet and any punctuation."""
+    name = re.sub(r"[\W_]+", "", str(value)).casefold()
+    return name in {"sum", "сум"} or name.startswith(("sum11", "сум11"))
+
+
 GRINCHENKO_EXPLANATION_NOTICE = sources_db_short_name.GRINCHENKO_EXPLANATION_NOTICE
 RUSSIAN_LITERARY_NOTICE = sources_db_short_name.RUSSIAN_LITERARY_NOTICE
 
@@ -124,7 +136,6 @@ def _tool(**kwargs: Any) -> Tool:
 VERIFY_SOURCE_ATTRIBUTION_SOURCES = (
     "grinchenko_1907",
     "esum",
-    "sum11",
     "antonenko_davydovych",
     "literary",
     "heritage",
@@ -136,10 +147,6 @@ COMPLETENESS_NOTES = {
     "antonenko_davydovych": (
         "Антоненко-Давидович «Як ми говоримо»: 342 structured entries in style_guide; "
         "full 169-section book text in textbooks (source_file='antonenko-davydovych-yak-my-hovorymo', searchable via search_text)."
-    ),
-    "sum11": (
-        "СУМ-11: contrast only, verification_authority=false; "
-        "Soviet-era political/ideological coverage flagged via sovietization_risk metadata."
     ),
     "grinchenko_1907": (
         "Грінченко 1907: 67K entries; lexicographic snapshot circa 1907, NOT etymology. "
@@ -522,9 +529,7 @@ async def list_tools() -> list[Tool]:
             name="verify_source_attribution",
             description=(
                 "Check whether a named source discusses a given claim/topic/headword. "
-                "The `sum11` option is Sovietization contrast only and always returns "
-                "verification_authority=false and discusses=false; contrast_match reports a historical match. "
-                "Other sources return boolean verdict + supporting evidence chunks with provenance. "
+                "Returns a boolean verdict + supporting evidence chunks with provenance. "
                 "Use INSTEAD of dispatching sub-agents or composing multiple search tools manually."
             ),
             inputSchema={
@@ -583,8 +588,8 @@ async def list_tools() -> list[Tool]:
             description=(
                 "Vet up to 500 Ukrainian vocabulary items in one compact report. "
                 "Batches VESUM validity, PULS CEFR lookup, and Russian-shadow "
-                "suspicion checks; optional СУМ-11 text is contrast only, "
-                "verification_authority=false, never a verified gloss. "
+                "suspicion checks; include_definitions adds the modern meaning from СУМ-20, "
+                "or from the stored ВТС copy when СУМ-20 has none, with the source named. "
                 "A Russian-shadow result is a suspicion signal, not a verdict."
             ),
             inputSchema={
@@ -598,7 +603,7 @@ async def list_tools() -> list[Tool]:
                     "include_definitions": {
                         "type": "boolean",
                         "default": False,
-                        "description": "Include a СУМ-11 contrast-only excerpt, never a verified gloss.",
+                        "description": "Add the meaning from СУМ-20, then ВТС, with its source; says so when neither has one.",
                     },
                 },
                 "required": ["words"],
@@ -1129,36 +1134,6 @@ async def list_tools() -> list[Tool]:
             },
         ),
         _tool(
-            name="search_definitions",
-            description=(
-                "Soviet-occupation СУМ-11 (1970–1980) — for Sovietization contrast only; "
-                "NEVER a source for meaning, stress, part of speech or word validity; "
-                "use query_sum20 / ВТС / query_ulif / VESUM / Грінченко. "
-                "Search its historical entries with verification_authority=false. "
-                "Coverage: 127,069 of canonical 127K entries (~100% indexed). "
-                "**Systematic exclusion: proper nouns** — toponyms (Київ, Львів, "
-                "Дніпро, Сибір) and personal names (Шевченко) are NOT covered; "
-                "absence of those is expected, not informative. Returns definitions, "
-                "usage examples, and citations in Ukrainian. "
-                "**WARNING: partially Sovietized for ideologically loaded headwords** "
-                "(ленін*, більшовик*, радянськ*, національний, соціалістичн*, etc.). "
-                "Each result carries `sovietization_risk` (0=clean, 1=keyword-match, "
-                "2=high) and `sovietization_keywords`. When `sovietization_risk > 0`, "
-                "treat as potentially Soviet-framed: do not reproduce verbatim, prefer "
-                "СУМ-20 (#1667, license-blocked) or Грінченко for the same headword, "
-                "or omit and route to neutral phrasing. ~5.6% of corpus (7,152 "
-                "entries) is flagged. Issue: #1659."
-            ),
-            inputSchema={
-                "type": "object",
-                "properties": {
-                    "query": {"type": "string", "description": "Ukrainian word or phrase to look up"},
-                    "limit": {"type": "integer", "description": "Max results (default 3)", "default": 3},
-                },
-                "required": ["query"],
-            },
-        ),
-        _tool(
             name="search_grinchenko_1907",
             description=(
                 "Search Грінченко «Словарь української мови» (1907) — historical "
@@ -1314,7 +1289,6 @@ async def list_tools() -> list[Tool]:
                 "СУМ-20. Per-query live fetch with citation, no bulk crawl, "
                 "no DB caching.\n\n"
                 "Available `dict` values:\n"
-                "- `sum` — СУМ-11 (Sovietized, 1970–80) — contrast only; never verification\n"
                 "- `davydov` (`antonenko` alias) — Antonenko-Davydovych «Як ми говоримо»\n"
                 "- `synonyms_karavansky` (`karavansky` alias) — Karavansky synonyms\n"
                 "- `franko` — dictionary from Ivan Franko's works\n"
@@ -1337,7 +1311,7 @@ async def list_tools() -> list[Tool]:
                     "word": {"type": "string", "description": "Ukrainian word to look up"},
                     "dict": {
                         "type": "string",
-                        "description": "Dictionary slug (sum, davydov, synonyms_karavansky, franko, slang_lviv, holoskevych, phraseology, orthography, orthoepy, vts, foreign_melnychuk, ukrrus, rusukr, engukr). Backward aliases antonenko, karavansky, ukr_rus, rus_ukr, eng_ukr are accepted.",
+                        "description": "Dictionary slug (vts, davydov, synonyms_karavansky, franko, slang_lviv, holoskevych, phraseology, orthography, orthoepy, foreign_melnychuk, ukrrus, rusukr, engukr). Backward aliases antonenko, karavansky, ukr_rus, rus_ukr, eng_ukr are accepted.",
                         "default": "vts",
                     },
                 },
@@ -1355,9 +1329,9 @@ async def list_tools() -> list[Tool]:
                 "`is_russianism`, `sovietization_risk`, and ranking score. Use this "
                 "when a prompt needs a supported regional dictionary specifically. "
                 "Dictionaries already indexed locally "
-                "(СУМ-11, Грінченко, Антоненко-Давидович, phraseology, EN→UK) "
+                "(Грінченко, Антоненко-Давидович, phraseology, EN→UK) "
                 "are blocked here; use their canonical tools for their permitted roles. "
-                "СУМ-11 is contrast only. For heritage-defense "
+                "For heritage-defense "
                 "decisions, prefer `search_heritage`."
             ),
             inputSchema={
@@ -1723,6 +1697,16 @@ async def handle_verify_source_attribution(args: dict) -> list[TextContent]:
     limit = max(1, min(int(args.get("limit", 5)), 20))
     include_russian = args.get("include_russian", False) is True
 
+    if _names_sum11(source):
+        refusal = {
+            "discusses": False,
+            "acceptable": False,
+            "source": source,
+            "evidence_count": 0,
+            "evidence": [],
+            "notice": SUM11_REFUSAL,
+        }
+        return [TextContent(type="text", text=json.dumps(refusal, indent=2, ensure_ascii=False))]
     if source not in VERIFY_SOURCE_ATTRIBUTION_SOURCES:
         allowed = ", ".join(VERIFY_SOURCE_ATTRIBUTION_SOURCES)
         raise ValueError(f"Invalid source '{source}'. Expected one of: {allowed}")
@@ -1736,8 +1720,6 @@ async def handle_verify_source_attribution(args: dict) -> list[TextContent]:
         hits = await asyncio.to_thread(sdb.search_grinchenko_1907, claim, limit)
     elif source == "esum":
         hits = await asyncio.to_thread(sdb.search_esum, claim, None, limit)
-    elif source == "sum11":
-        hits = await asyncio.to_thread(sdb.search_definitions, claim, limit)
     elif source == "antonenko_davydovych":
         hits = await asyncio.to_thread(sdb.search_style_guide, claim, limit)
     elif source == "literary":
@@ -1777,9 +1759,7 @@ async def handle_verify_source_attribution(args: dict) -> list[TextContent]:
     scored = [(hit, _attribution_confidence(claim, hit)) for hit in hits]
     scored.sort(key=lambda item: item[1], reverse=True)
     evidence = [_attribution_evidence(hit, confidence) for hit, confidence in scored[:limit]]
-    if source == "sum11":
-        evidence = [{**item, "verification_authority": False, "notice": SUM11_AUTHORITY_NOTICE} for item in evidence]
-    elif source == "grinchenko_1907":
+    if source == "grinchenko_1907":
         evidence = [
             {**item, "explanation_language": "ru", "notice": GRINCHENKO_EXPLANATION_NOTICE}
             for item in evidence
@@ -1789,17 +1769,13 @@ async def handle_verify_source_attribution(args: dict) -> list[TextContent]:
         payload["russian_language_notice"] = RUSSIAN_LITERARY_NOTICE
     payload.update(
         {
-            "discusses": source != "sum11" and any(confidence >= 0.85 for _, confidence in scored),
+            "discusses": any(confidence >= 0.85 for _, confidence in scored),
             "source": source,
             "evidence_count": len(evidence),
             "evidence": evidence,
         }
     )
-    if source == "sum11":
-        payload["verification_authority"] = False
-        payload["notice"] = SUM11_AUTHORITY_NOTICE
-        payload["contrast_match"] = any(confidence >= 0.85 for _, confidence in scored)
-    elif source == "grinchenko_1907":
+    if source == "grinchenko_1907":
         payload["explanation_language"] = "ru"
         payload["notice"] = GRINCHENKO_EXPLANATION_NOTICE
     if completeness_note:
@@ -2037,7 +2013,7 @@ def _review_before_handler(
         text = f"Review receipt recording is misconfigured: {recorder.error}"
         return [TextContent(type="text", text=text)], True
     if name not in review_tools(recorder.review_access):
-        text = f"Tool {name} is not in the review tool list."
+        text = SUM11_REFUSAL if name == _SUM11_TOOL_NAME else f"Tool {name} is not in the review tool list."
         content, _rec_err, _receipt, _outcome = _review_record(
             recorder, name, arguments, [TextContent(type="text", text=text)], status="refused"
         )
@@ -2441,7 +2417,6 @@ async def _dispatch_tool_call(
             "search_ua_gec_errors": lambda: handle_search_ua_gec_errors(arguments),
             "search_style_guide": lambda: handle_dict_search(arguments, "style_guide", "Антоненко-Давидович"),
             "query_cefr_level": lambda: handle_dict_search(arguments, "puls_cefr", "PULS CEFR"),
-            "search_definitions": lambda: handle_dict_search(arguments, "sum11", "СУМ-11"),
             "search_grinchenko_1907": lambda: handle_dict_search(arguments, "grinchenko_dict", "Грінченко"),
             "search_esum": lambda: handle_search_esum(arguments),
             "search_idioms": lambda: handle_dict_search(arguments, "frazeolohichnyi", "Фразеологічний"),
@@ -2452,6 +2427,10 @@ async def _dispatch_tool_call(
         handler = _handlers.get(name)
         if handler:
             result = await _call_with_database_self_heal(handler, heal)
+        elif name == _SUM11_TOOL_NAME:
+            _log_tool_call(name, arguments, error=_SOURCE_CLOSED_CODE, privacy_mode=privacy_mode)
+            closed = {"tool": name, "status": "error", "error_code": _SOURCE_CLOSED_CODE, "error": SUM11_REFUSAL}
+            return [TextContent(type="text", text=SUM11_REFUSAL)], True, closed
         else:
             result = [TextContent(type="text", text=f"Unknown tool: {name}")]
             _log_tool_call(name, arguments, error="unknown tool", privacy_mode=privacy_mode)
@@ -2611,8 +2590,13 @@ async def _execute_tool_call(_ctx: Any, params: CallToolRequestParams) -> CallTo
         )
     except Exception:
         return CallToolResult(content=[TextContent(type="text", text="Tool call failed.")], isError=True)
-    if is_error and isinstance(typed_outcome, dict) and typed_outcome.get("error_code") == _DATABASE_UNAVAILABLE_CODE:
-        # Typed and free of paths and exception text (#11115): the caller learns which database failed.
+    if (
+        is_error
+        and isinstance(typed_outcome, dict)
+        and typed_outcome.get("error_code") in {_DATABASE_UNAVAILABLE_CODE, _SOURCE_CLOSED_CODE}
+    ):
+        # Typed and free of paths and exception text (#11115): the caller learns which database failed,
+        # or which dictionaries to use instead of the closed one (#8964).
         return CallToolResult(content=_content, structured_content=typed_outcome, isError=True)
     if is_error and not _review_env_engaged():
         return CallToolResult(
@@ -3340,6 +3324,34 @@ def _format_vocabulary_shadow(result: dict) -> str:
     )
 
 
+def _vocabulary_meanings(terms: list[str]) -> dict[str, str]:
+    """The modern meaning of each term: СУМ-20 first, then the stored ВТС copy, with the source named."""
+    import wiki.sources_db as sdb
+
+    meanings: dict[str, str] = {}
+    for term in terms:
+        articles = []
+        for record in sdb.query_sum20(term):
+            senses = "; ".join(sense["definition"] for sense in record.get("senses") or [])
+            label = "СУМ-20 mirror" if record.get("source_role") == "mirror" else "СУМ-20"
+            text = _compact_vocabulary_value(senses or record["article_text"], max_chars=240)
+            articles.append(f"{label}: {text}")
+        if articles:
+            meanings[term] = " // ".join(articles)
+    rest = [term for term in terms if term not in meanings]
+    if rest and not sdb._table_columns("slovnyk_me_entries"):
+        return meanings | dict.fromkeys(rest, "no entry in СУМ-20; the stored ВТС copy is unavailable")
+    stored = sdb.search_slovnyk_me_entries_batch(rest, dictionaries=["vts"])
+    for term in rest:
+        hits = stored.get(term)
+        meanings[term] = (
+            f"ВТС: {_compact_vocabulary_value(hits[0].get('text') or '', max_chars=240)}"
+            if hits
+            else "no entry in СУМ-20 or the stored ВТС copy"
+        )
+    return meanings
+
+
 async def handle_vet_vocabulary(args: dict) -> list[TextContent]:
     """Combine the existing vocabulary checks without per-word SQL round trips."""
     submitted_words = args["words"]
@@ -3355,9 +3367,7 @@ async def handle_vet_vocabulary(args: dict) -> list[TextContent]:
         dict.fromkeys(_preferred_vocabulary_lookup(word, vesum_results.get(word, [])) for word in words)
     )
     cefr_results = await asyncio.to_thread(sdb.query_cefr_levels, lookup_terms)
-    definition_results = (
-        await asyncio.to_thread(sdb.search_definitions_batch, lookup_terms) if include_definitions else {}
-    )
+    meanings = await asyncio.to_thread(_vocabulary_meanings, lookup_terms) if include_definitions else {}
     verified_words = {word for word in words if vesum_results.get(word)}
     shadow_results = await asyncio.to_thread(
         check_russian_patterns_batch,
@@ -3366,8 +3376,6 @@ async def handle_vet_vocabulary(args: dict) -> list[TextContent]:
     )
 
     lines = []
-    if include_definitions:
-        lines.append(f"verification_authority: false (СУМ-11 excerpts only). {SUM11_AUTHORITY_NOTICE}")
     if len(submitted_words) > len(words):
         lines.append(f"Note: received {len(submitted_words)} words; processed the first 500 (hard cap).")
 
@@ -3382,12 +3390,7 @@ async def handle_vet_vocabulary(args: dict) -> list[TextContent]:
             f"Russian-shadow: {_format_vocabulary_shadow(shadow_results.get(word, {}))}",
         ]
         if include_definitions:
-            definition_hit = (definition_results.get(lookup_term) or [{}])[0]
-            gloss = definition_hit.get("definition") or "not found"
-            fields.append(
-                "СУМ-11 contrast excerpt (verification_authority: false): "
-                f"{_compact_vocabulary_value(gloss, max_chars=240)}"
-            )
+            fields.append(f"Meaning: {meanings[lookup_term]}")
         lines.append("- " + " | ".join(fields))
 
     return [TextContent(type="text", text="\n".join(lines))]
@@ -4490,10 +4493,12 @@ async def handle_query_slovnyk_me(args: dict) -> list[TextContent]:
     from rag.source_query import SLOVNYK_ME_DICTS, resolve_slovnyk_me_dict_slug, slovnyk_me_lookup
 
     canonical_slug = resolve_slovnyk_me_dict_slug(dict_slug)
+    if _names_sum11(canonical_slug):
+        return [TextContent(type="text", text=f"invalid_input: {SUM11_REFUSAL}")]
     if canonical_slug == "newsum":
         return await handle_query_sum20(args)
     if canonical_slug not in SLOVNYK_ME_DICTS:
-        valid = ", ".join(sorted(SLOVNYK_ME_DICTS.keys()))
+        valid = ", ".join(sorted(slug for slug in SLOVNYK_ME_DICTS if not _names_sum11(slug)))
         return [
             TextContent(
                 type="text",
@@ -4542,13 +4547,11 @@ async def handle_query_slovnyk_me(args: dict) -> list[TextContent]:
             )
         ]
 
-    notice = f"verification_authority: false. {SUM11_AUTHORITY_NOTICE}\n" if canonical_slug == "sum" else ""
     return [
         TextContent(
             type="text",
             text=(
                 f"**{result['dict_label']} — entry for '{word}'**\n"
-                f"{notice}"
                 f"**URL**: {result['url']}\n"
                 f"**Source**: slovnyk.me (per-query live fetch, © Slovnyk.me)\n\n"
                 f"{result['text'][:3000]}"
@@ -4688,7 +4691,6 @@ async def handle_dict_search(args: dict, collection: str, label: str):
     limit = min(args.get("limit", 3), 10)
     tool_name = {
         "style_guide": "search_style_guide",
-        "sum11": "search_definitions",
         "frazeolohichnyi": "search_idioms",
         "ukrajinet": "search_synonyms",
     }.get(collection, f"dict:{collection}")
@@ -4700,7 +4702,6 @@ async def handle_dict_search(args: dict, collection: str, label: str):
     _LOOKUP = {
         "style_guide": sdb.search_style_guide,
         "puls_cefr": sdb.query_cefr_level,
-        "sum11": sdb.search_definitions,
         "grinchenko_dict": sdb.search_grinchenko_1907,
         "frazeolohichnyi": sdb.search_idioms,
         "ukrajinet": sdb.search_synonyms,
@@ -4734,18 +4735,13 @@ async def handle_dict_search(args: dict, collection: str, label: str):
 
     if not hits:
         prose = f'No results in {label} for: "{query}"'
-        if collection == "sum11":
-            prose = f"{SUM11_AUTHORITY_NOTICE}\n{prose}"
-        elif collection == "grinchenko_dict":
+        if collection == "grinchenko_dict":
             prose = f"{GRINCHENKO_EXPLANATION_NOTICE}\n{prose}"
         envelope = build_search_envelope(tool=tool_name, query=query_obj, hits=[], summary_prose=prose)
         return [TextContent(type="text", text=prose)], envelope
 
     lines = [f'Found {len(hits)} results in **{label}** for: "{query}"\n']
-    if collection == "sum11":
-        lines.append(f"verification_authority: false. {SUM11_AUTHORITY_NOTICE}\n")
-        hits = [{**hit, "verification_authority": False, "notice": SUM11_AUTHORITY_NOTICE} for hit in hits]
-    elif collection == "grinchenko_dict":
+    if collection == "grinchenko_dict":
         lines.append(f"{GRINCHENKO_EXPLANATION_NOTICE}\n")
         hits = [
             {**hit, "explanation_language": "ru", "notice": GRINCHENKO_EXPLANATION_NOTICE}
@@ -4753,9 +4749,7 @@ async def handle_dict_search(args: dict, collection: str, label: str):
         ]
     for i, hit in enumerate(hits, 1):
         lines.append(f"### Result {i}")
-        if collection == "sum11":
-            lines.append(f"- verification_authority: false. {SUM11_AUTHORITY_NOTICE}")
-        elif collection == "grinchenko_dict":
+        if collection == "grinchenko_dict":
             lines.append(f"- **Explanation language**: Russian — {GRINCHENKO_EXPLANATION_NOTICE}")
         word = hit.get("word", hit.get("words", ""))
         if word:
@@ -4765,25 +4759,10 @@ async def handle_dict_search(args: dict, collection: str, label: str):
             lines.append(f"- **Sense**: {gloss.strip()}")
         if hit.get("source"):
             lines.append(f"- **Source**: {hit['source']}")
-        # Sovietization flag (СУМ-11 only — issue #1659). Surfaced prominently
-        # so reviewer can decide before reading the definition.
-        risk = hit.get("sovietization_risk")
-        if risk is not None and risk > 0:
-            keywords = hit.get("sovietization_keywords", "")
-            risk_label = "HIGH" if risk == 2 else "present"
-            lines.append(
-                f"- **⚠️ Sovietization risk**: {risk_label} "
-                f"(matched: {keywords or 'unknown'}). "
-                f"Treat definition as potentially Soviet-framed — see #1659."
-            )
         definition = hit.get("definition", hit.get("definitions", ""))
         if definition:
-            if collection == "sum11":
-                field = "Contrast excerpt"
-            elif collection == "grinchenko_dict":
-                field = "Russian explanation (do not quote as meaning)"
-            else:
-                field = "Definition"
+            russian = collection == "grinchenko_dict"
+            field = "Russian explanation (do not quote as meaning)" if russian else "Definition"
             lines.append(f"- **{field}**: {_quote_balanced_clip(str(definition), 500)}")
         text = hit.get("text", "")
         if text and text != definition:
@@ -4797,7 +4776,6 @@ async def handle_dict_search(args: dict, collection: str, label: str):
 
 _SLOVNYK_USE_ROLE_NOTES = {
     "candidate-discovery": "mirror copy: use to find candidates only; confirm against the official СУМ-20 (query_sum20)",
-    "contrast": "Soviet-era contrast context only; never a norm, gloss or proof of meaning",
 }
 
 
@@ -4816,6 +4794,8 @@ async def handle_search_slovnyk_me(args: dict) -> list[TextContent]:
     dictionaries = args.get("dictionaries")
     if dictionaries is not None and not isinstance(dictionaries, list):
         dictionaries = [str(dictionaries)]
+    if any(_names_sum11(slug) for slug in dictionaries or ()):
+        return [TextContent(type="text", text=f"invalid_input: {SUM11_REFUSAL}")]
     limit = min(args.get("limit", 5), 20)
     live = bool(args.get("live", True))
 

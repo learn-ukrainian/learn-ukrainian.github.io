@@ -512,6 +512,7 @@ _RULES: dict[str, _Rule] = {
     ),
     "search_esum": _search_esum,
     "search_grinchenko_1907": _dict_rule("Грінченко"),
+    # Replay only: СУМ-11 is closed (#8964), so no new receipt carries this tool; old ones stay readable.
     "search_definitions": _dict_rule("СУМ-11", notice=True),
     "query_pravopys": _query_pravopys,
     "search_style_guide": _dict_rule("Антоненко-Давидович", "style_guide"),
@@ -531,7 +532,7 @@ _RULES: dict[str, _Rule] = {
     "verify_quote": _verify_quote,
     "search_resources": _search_resources,
 }
-"""One rule per tool the review recorder accepts (``ledger.FULL_REVIEW_TOOLS``)."""
+"""One rule per tool the review recorder accepts (``ledger.FULL_REVIEW_TOOLS``), plus the closed СУМ-11 tool."""
 
 
 def _subject(arguments: dict[str, Any], *keys: str) -> str:

@@ -62,8 +62,8 @@ _AMBIGUOUS_UNIT = "scope names more than one unit in the document"
 # Distinct authorities, rather than distinct calls, are required for a conflict.
 # Ambiguous signal tools have no authority here and cannot establish a conflict.
 # slovnyk.me supplies dictionary evidence, ESUM etymology, and Grinchenko
-# historical attestation. search_definitions supplies Sovietization context
-# only; it must never settle meaning, norm or stress, or establish a conflict.
+# historical attestation. search_definitions (СУМ-11) is closed to agents (#8964);
+# an old receipt of it never settles meaning, norm or stress, or establishes a conflict.
 SOURCES = {
     "verify_word": "vesum",
     "verify_lemma": "vesum",

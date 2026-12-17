@@ -256,7 +256,6 @@ class TestListTools:
             "query_pravopys",
             "query_cefr_level",
             "search_style_guide",
-            "search_definitions",
             "search_grinchenko_1907",
             "search_idioms",
             "search_synonyms",
@@ -636,29 +635,44 @@ class TestQueryUlifRecordsHandler:
         assert tool.input_schema["required"] == ["words"]
         assert tool.input_schema["properties"]["words"]["type"] == "array"
         assert tool.input_schema["properties"]["include_definitions"]["default"] is False
-        assert "contrast only" in tool.description
+        assert "СУМ-20" in tool.description
+        assert "СУМ-11" not in tool.description
 
-    def test_sum11_tool_description_bans_verification(self, server_module):
+    def test_no_tool_offers_sum11(self, server_module):
+        """Defect class: a door back to СУМ-11 in a tool name, an argument choice or a description."""
         tools = _run(server_module.list_tools())
-        definition = next(tool for tool in tools if tool.name == "search_definitions")
+        assert "search_definitions" not in {tool.name for tool in tools}
         attribution = next(tool for tool in tools if tool.name == "verify_source_attribution")
-        synonyms = next(tool for tool in tools if tool.name == "search_synonyms")
-        assert definition.description.startswith("Soviet-occupation СУМ-11")
-        assert "NEVER a source for meaning, stress, part of speech or word validity" in definition.description
-        assert "query_sum20 / ВТС / query_ulif / VESUM / Грінченко" in definition.description
-        assert "verification_authority=false" in attribution.description
-        assert "search_definitions" not in synonyms.description
+        assert not any(map(server_module._names_sum11, attribution.input_schema["properties"]["source"]["enum"]))
+        assert all("search_definitions" not in tool.model_dump_json() for tool in tools)
 
-    def test_live_sum11_entry_is_labelled_contrast_only(self, server_module):
-        hit = {
-            "dict_label": "СУМ-11",
-            "url": "https://slovnyk.me/dict/sum/тест",
-            "text": "historical dictionary text",
-        }
-        with patch("rag.source_query.slovnyk_me_lookup", return_value=hit):
-            result = _run(server_module.handle_query_slovnyk_me({"word": "тест", "dict": "sum"}))
-        assert "verification_authority: false" in result[0].text
-        assert "contrast only" in result[0].text
+    def test_old_tool_name_is_refused_with_the_modern_dictionaries(self, server_module):
+        """Defect class: the old name answers again, or is refused without saying what to use instead."""
+        content, is_error, outcome = _run(server_module._dispatch_tool_call("search_definitions", {"query": "мова"}))
+        assert is_error is True
+        assert outcome["error_code"] == "source_closed"
+        for name in ("СУМ-20", "ВТС", "ULIF", "Грінченко"):
+            assert name in content[0].text
+
+    def test_old_tool_name_refusal_reaches_the_caller(self, server_module):
+        """Defect class: the wire layer hides the reason behind its generic failure text."""
+        call = server_module.CallToolRequestParams(name="search_definitions", arguments={"query": "мова"})
+        result = _run(server_module._execute_tool_call(None, call))
+        assert result.is_error is True
+        assert result.content[0].text == server_module.SUM11_REFUSAL
+
+    @pytest.mark.parametrize("slug", ["sum", "СУМ-11", "sum_11"])
+    def test_slovnyk_me_tools_refuse_sum11(self, server_module, slug):
+        """Defect class: a slug spelling of СУМ-11 reaches the slovnyk.me lookup, alone or in a list."""
+        with (
+            patch("rag.source_query.slovnyk_me_lookup") as single,
+            patch("wiki.sources_db.search_slovnyk_me_with_status") as several,
+        ):
+            one = _run(server_module.handle_query_slovnyk_me({"word": "тест", "dict": slug}))
+            many = _run(server_module.handle_search_slovnyk_me({"query": "тест", "dictionaries": ["vts", slug]}))
+        single.assert_not_called()
+        several.assert_not_called()
+        assert one[0].text == many[0].text == f"invalid_input: {server_module.SUM11_REFUSAL}"
 
     def test_verify_quote_schema(self, server_module):
         tools = _run(server_module.list_tools())
@@ -673,7 +687,6 @@ class TestQueryUlifRecordsHandler:
         assert set(tool.input_schema["properties"]["source"]["enum"]) == {
             "grinchenko_1907",
             "esum",
-            "sum11",
             "antonenko_davydovych",
             "literary",
             "heritage",
@@ -1215,16 +1228,21 @@ def vocabulary_vet_fixtures():
                 "confidence": 0.91,
             },
         },
-        "definitions": {
-            "кіт": [{"definition": "КІТ, кота, ч. Свійська тварина родини котячих."}],
-            "вигадане": [],
+        "sum20": {
+            "кіт": [
+                {"source_role": "official", "senses": [{"definition": "Свійська тварина."}], "article_text": "КІТ"},
+                {"source_role": "mirror", "senses": [], "article_text": "КІТ 2, військова машина."},
+            ],
         },
+        "vts": {"хата": [{"text": "ХАТА, житлова будівля."}], "вигадане": []},
     }
 
 
 class TestVetVocabularyHandler:
     def test_reports_all_sources_and_missing_word(self, server_module, vocabulary_vet_fixtures):
+        """Defect class: a meaning without its source, a lost homonym, or a miss that reads like a meaning."""
         fixtures = vocabulary_vet_fixtures
+        words = ["кіт", "хата", "вигадане"]
         with (
             patch("scripts.verification.vesum.verify_words", return_value=fixtures["vesum"]) as verify_words,
             patch("wiki.sources_db.query_cefr_levels", return_value=fixtures["cefr"]) as query_cefr,
@@ -1232,30 +1250,36 @@ class TestVetVocabularyHandler:
                 "scripts.verification.check_ru_morph.check_russian_patterns_batch",
                 return_value=fixtures["shadow"],
             ) as check_shadow,
-            patch(
-                "wiki.sources_db.search_definitions_batch",
-                return_value=fixtures["definitions"],
-            ) as search_definitions,
+            patch("wiki.sources_db.query_sum20", side_effect=lambda word: fixtures["sum20"].get(word, [])),
+            patch("wiki.sources_db._table_columns", return_value={"word"}),
+            patch("wiki.sources_db.search_slovnyk_me_entries_batch", return_value=fixtures["vts"]) as stored_vts,
         ):
-            result = _run(
-                server_module.handle_vet_vocabulary({"words": ["кіт", "вигадане"], "include_definitions": True})
-            )
+            result = _run(server_module.handle_vet_vocabulary({"words": words, "include_definitions": True}))
 
-        text = result[0].text
-        assert text.splitlines()[0].startswith("verification_authority: false (СУМ-11 excerpts only).")
-        assert text.splitlines()[1] == (
+        lines = result[0].text.splitlines()
+        assert lines[0] == (
             "- **кіт** | VESUM: valid (lemma=кіт, pos=noun, tags=noun:anim:m:v_naz) "
             "| CEFR: A1 | Russian-shadow: not flagged (suspicion only, not a verdict) "
-            "| СУМ-11 contrast excerpt (verification_authority: false): КІТ, кота, ч. Свійська тварина родини котячих."
+            "| Meaning: СУМ-20: Свійська тварина. // СУМ-20 mirror: КІТ 2, військова машина."
         )
-        assert "**вигадане** | VESUM: not found" in text
-        assert "Russian-shadow: suspected (suspicion only, not a verdict; russian_lemma=выдуманный" in text
-        assert "СУМ-11 contrast excerpt (verification_authority: false): КІТ, кота, ч. Свійська тварина родини котячих." in text
-        assert "СУМ-11 contrast excerpt (verification_authority: false): not found" in text
-        verify_words.assert_called_once_with(["кіт", "вигадане"])
-        query_cefr.assert_called_once_with(["кіт", "вигадане"])
-        search_definitions.assert_called_once_with(["кіт", "вигадане"])
-        check_shadow.assert_called_once_with(["кіт", "вигадане"], verified_words={"кіт"})
+        assert lines[1].endswith("| Meaning: ВТС: ХАТА, житлова будівля.")
+        assert "**вигадане** | VESUM: not found" in lines[2]
+        assert "Russian-shadow: suspected (suspicion only, not a verdict; russian_lemma=выдуманный" in lines[2]
+        assert lines[2].endswith("| Meaning: no entry in СУМ-20 or the stored ВТС copy")
+        assert "СУМ-11" not in result[0].text
+        verify_words.assert_called_once_with(words)
+        query_cefr.assert_called_once_with(words)
+        stored_vts.assert_called_once_with(["хата", "вигадане"], dictionaries=["vts"])
+        check_shadow.assert_called_once_with(words, verified_words={"кіт"})
+
+    def test_missing_vts_store_is_not_reported_as_a_miss(self, server_module):
+        """Defect class: a store that cannot be read is reported as "no entry"."""
+        with (
+            patch("wiki.sources_db.query_sum20", return_value=[]),
+            patch("wiki.sources_db._table_columns", return_value=set()),
+        ):
+            meanings = server_module._vocabulary_meanings(["хата"])
+        assert meanings == {"хата": "no entry in СУМ-20; the stored ВТС copy is unavailable"}
 
     def test_omits_gloss_without_definitions_toggle(self, server_module, vocabulary_vet_fixtures):
         fixtures = vocabulary_vet_fixtures
@@ -1266,13 +1290,13 @@ class TestVetVocabularyHandler:
                 "scripts.verification.check_ru_morph.check_russian_patterns_batch",
                 return_value=fixtures["shadow"],
             ),
-            patch("wiki.sources_db.search_definitions_batch") as search_definitions,
+            patch("wiki.sources_db.query_sum20") as query_sum20,
         ):
             result = _run(server_module.handle_vet_vocabulary({"words": ["кіт"]}))
 
-        assert "Gloss:" not in result[0].text
+        assert "Meaning:" not in result[0].text
         assert "Russian-shadow: not flagged (suspicion only, not a verdict)" in result[0].text
-        search_definitions.assert_not_called()
+        query_sum20.assert_not_called()
 
     def test_honestly_truncates_after_500_words(self, server_module):
         words = [f"слово-{index}" for index in range(501)]
@@ -1400,21 +1424,15 @@ class TestVerifySourceAttributionHandler:
         assert data["discusses"] is False
         assert "completeness_note" in data
 
-    def test_sum11_leninizm_discusses_with_sovietization_note(self, server_module):
-        with patch(
-            "wiki.sources_db.search_definitions",
-            return_value=[{"headword": "ленінізм", "definition": "ленінізм — політичне вчення"}],
-        ) as mock:
-            result = _run(server_module.handle_verify_source_attribution({"source": "sum11", "claim": "ленінізм"}))
-
-        mock.assert_called_once_with("ленінізм", 5)
+    @pytest.mark.parametrize("source", ["sum11", "СУМ-11", "SUM 11", "сум", "СУМ-11 (1970–1980)"])
+    def test_sum11_claim_is_not_acceptable(self, server_module, source):
+        """Defect class: a claim that leans on СУМ-11 comes back as usable evidence."""
+        result = _run(server_module.handle_verify_source_attribution({"source": source, "claim": "ленінізм"}))
         data = json.loads(result[0].text)
         assert data["discusses"] is False
-        assert data["contrast_match"] is True
-        assert data["verification_authority"] is False
-        assert data["evidence"][0]["verification_authority"] is False
-        assert "contrast only" in data["notice"]
-        assert "sovietization_risk" in data["completeness_note"]
+        assert data["acceptable"] is False
+        assert data["evidence"] == []
+        assert data["notice"] == server_module.SUM11_REFUSAL
 
     def test_invalid_source_returns_clean_error(self, server_module):
         result = _run(
@@ -1712,20 +1730,18 @@ class TestDictSearchQuoteBalance:
             "word": "тест",
             "definition": "Початок " + "а" * 600,
         }
-        with patch("wiki.sources_db.search_definitions", return_value=[hit]):
-            content, envelope = _run(server_module.handle_dict_search({"query": "тест"}, "sum11", "СУМ-11"))
+        with patch("wiki.sources_db.search_idioms", return_value=[hit]):
+            content, envelope = _run(
+                server_module.handle_dict_search({"query": "тест"}, "frazeolohichnyi", "Фразеологічний")
+            )
             text = content[0].text
             assert "Found 1 results" in text
             assert "…" in text
-            excerpt = next(line for line in text.splitlines() if line.startswith("- **Contrast excerpt**:"))
+            excerpt = next(line for line in text.splitlines() if line.startswith("- **Definition**:"))
             assert len(excerpt) < 530
             assert envelope["schema"] == "sources.tool-result.v1"
             assert envelope["match_count"] == 1
-            assert envelope["tool"] == "search_definitions"
-            assert envelope["hits"][0]["verification_authority"] is False
-            assert "contrast only" in envelope["hits"][0]["notice"]
-            assert "verification_authority: false" in text
-            assert "**Contrast excerpt**" in text
+            assert envelope["tool"] == "search_idioms"
 
     def test_handle_dict_search_labels_each_homonym_sense(self, server_module):
         hits = [

@@ -222,18 +222,19 @@ def complete_contrast_card():
     }])
 
 
-def test_complete_soviet_contrast_is_flagged_and_keeps_its_correction(tmp_path, complete_contrast_card):
+def test_sum11_contrast_is_withheld_without_a_trace_and_the_modern_meaning_stays(tmp_path, complete_contrast_card):
+    """A card that holds a СУМ-11 quotation must not show it, name it or say that it exists."""
     store = write_store(tmp_path / "build", complete_contrast_card)
 
     [served] = lookup("мова", store)["cards"]
 
-    field = served["senses"][0]["fields"]["russification_exposed"]
-    assert field["accepted"] is False
-    [citation] = field["values"][0]["citations"]
-    assert citation["role"] == "soviet_colonization_context"
-    assert citation["notice"] == word_card.SOVIET_CONTEXT_NOTICE
-    assert citation["value"]["red_flag"] is True
-    assert citation["value"]["soviet_colonization_context"]["norm"]["text"] == "Modern correction."
+    [sense] = served["senses"]
+    assert list(sense["fields"]) == ["definition_uk"]
+    assert sense["fields"]["definition_uk"]["values"][0]["value"] == "Modern correction."
+    exposed_id = complete_contrast_card["assertions"][1]["assertion_id"]
+    wire = json.dumps(served, ensure_ascii=False).casefold()
+    for trace in ("sum11", "russification_exposed", "soviet", "synthetic imposed quotation", "pair:probe", exposed_id):
+        assert trace.casefold() not in wire
 
 
 @pytest.mark.parametrize("path,value", [

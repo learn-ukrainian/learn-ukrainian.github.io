@@ -11,9 +11,9 @@ e.g. ``ленінізм`` is defined as "ідеологія Комуністич
 Радянського Союзу", and ``більшовик`` is defined via Soviet-era
 citations from 1956.
 
-Without a flag layer, downstream reviewers reading from
-``mcp__sources__search_definitions`` cannot tell whether a definition
-is neutrally academic or ideologically framed. This script populates a
+Agents cannot open СУМ-11 (#8964); this scan and the Word Atlas warning
+box read the table directly. Without a flag layer the box could not tell
+whether a definition is neutrally academic or ideologically framed. This script populates a
 two-tier flag:
 
   - ``sovietization_risk = 0`` — no Soviet-era markers
@@ -286,14 +286,12 @@ def write_audit_report(stats: ScanStats, report_path: Path, db_path: Path) -> No
 |---|---|---|
 {chr(10).join(top_lines) or '| — | — | — |'}
 
-## Reviewer caveat (use this verbatim in V7 review prompts)
+## Who may read СУМ-11
 
-> When pulling a definition from `mcp__sources__search_definitions` for a
-> politically/ideologically loaded term, check `sovietization_risk` in the
-> result row. If `sovietization_risk > 0`, treat the definition as
-> potentially Soviet-framed: do not reproduce verbatim, prefer СУМ-20 or
-> Грінченко 1907 for the same headword, or omit the definition and route
-> to a neutral phrasing.
+СУМ-11 is closed to agents, and no tool opens it, because it was made under
+Soviet occupation to push Ukrainian toward Russian. The flags feed the Word
+Atlas warning box. For meaning use СУМ-20, then ВТС and ULIF; for pre-Soviet
+attestation use Грінченко 1907.
 
 ## How to reproduce this report
 
