@@ -3618,7 +3618,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/b2-final-exam/activities.yaml",
-      "sha256": "c77acf7197e0fb8af0a35dcd80641b65539515e6c78b65a6d6de33d6594124e4"
+      "sha256": "cd4d2c840130a6c44aded6f1c21a9080847ae650036fdde843aeade63d37e24b"
     },
     {
       "path": "curriculum/l2-uk-en/b2/b2-final-exam/module.md",
@@ -3682,7 +3682,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-communication/activities.yaml",
-      "sha256": "e6d190e9ce6a368a04b77f72c8db4d3d5dc9e375ffe53cf5ebd65cb1f67c6d11"
+      "sha256": "c1bc696f75a395dedccdaec9dd64f756d331c822d8091186e12761d5f88c4b11"
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-communication/module.md",
@@ -3714,7 +3714,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-lexicology-ii/activities.yaml",
-      "sha256": "7f4d3bca527a8adb297c5fcb9f8115211148824fe6c351d12b449cb342a44fbf"
+      "sha256": "6a6106a18eb1ba719e749c6e562467de20aa5278505bed59ecd310c6f46bb3a1"
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-lexicology-ii/module.md",
@@ -4066,7 +4066,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/kharchuvannia-i-kukhnia/activities.yaml",
-      "sha256": "c3f2bd1214420290617baa31cc76b7df2afa60ccc8c9cf462379c46290ab245c"
+      "sha256": "17247eee3cc443ebd04cb46598f49f7b13ef5c1184bbaf63b55712225ebefc87"
     },
     {
       "path": "curriculum/l2-uk-en/b2/kharchuvannia-i-kukhnia/module.md",
@@ -4178,7 +4178,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/mystetstvo-i-literatura/activities.yaml",
-      "sha256": "9a9694511481fc70ff4570cb61b7140b5049f5048c80121d33aabc865c2119a1"
+      "sha256": "9144c4fc608a3a7acb5f0477c0e135e06a127e01976324e4cf2bc43dc2b33a10"
     },
     {
       "path": "curriculum/l2-uk-en/b2/mystetstvo-i-literatura/module.md",
@@ -4194,7 +4194,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/nauka-i-doslidzhennia/activities.yaml",
-      "sha256": "5f11cb44228eb3b52c336fa4bb463e801165dc73c89175c39a35e367a3060c46"
+      "sha256": "ed0372db256e9e1376d917a8ab401312fcde486aa070278d8894837e8a8fc5c3"
     },
     {
       "path": "curriculum/l2-uk-en/b2/nauka-i-doslidzhennia/module.md",
@@ -4226,7 +4226,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/news-analysis/activities.yaml",
-      "sha256": "e611571c3354607c0c31520091699a078b89fa773a974e905bb485fb1c9435ef"
+      "sha256": "307b5b3052695b68cfdebf86cf30302d42a46416947b4325e51a2619b6452349"
     },
     {
       "path": "curriculum/l2-uk-en/b2/news-analysis/module.md",
@@ -4386,7 +4386,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/pluperfect-tense/activities.yaml",
-      "sha256": "dd8a200b6320ee6ee692d0a32638f143d693f515a67dcc7b869b0d45f0af5406"
+      "sha256": "1b84ffa36d5dd8bdfe31b1f7f4b52762492f7f1c1ad42d3416a23c0e9ed2c5c7"
     },
     {
       "path": "curriculum/l2-uk-en/b2/pluperfect-tense/module.md",
@@ -4690,7 +4690,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/religion-in-ukraine/activities.yaml",
-      "sha256": "9533b68bbcee811094dbba99ab90129e8514af507cbfbbc8935695b207571dcd"
+      "sha256": "2f274a0d7b31be3ba072cc4ddf8efdb3c1236f80b42b8d48e92e582a50b51cc5"
     },
     {
       "path": "curriculum/l2-uk-en/b2/religion-in-ukraine/module.md",
@@ -4706,7 +4706,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/secondary-sentence-members/activities.yaml",
-      "sha256": "2f5d714383184329046e02897ac9cf8e369c34f7631e4f8b7e91d931bf3d7757"
+      "sha256": "8e1b7d85de612cab0d42365d516d658e0d073c3ef69181ca12af8d4d25d781d1"
     },
     {
       "path": "curriculum/l2-uk-en/b2/secondary-sentence-members/module.md",
@@ -4738,7 +4738,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/sport-i-dozvillia/activities.yaml",
-      "sha256": "13cc3e51481fada4717abcb1a035050315dc9416c2ca954f9c2503cae57fcfd0"
+      "sha256": "2924f2860fb0f39191b533d030fc0a5217a359fd2dde7d7e6b94cfde194d272c"
     },
     {
       "path": "curriculum/l2-uk-en/b2/sport-i-dozvillia/module.md",
@@ -14882,7 +14882,7 @@
     },
     {
       "path": "site/src/content/docs/b2/b2-final-exam.mdx",
-      "sha256": "269662cf5e52374d8e56a02ae9b5b6e554e167a65d9ef71040ad6343d4ee5c55"
+      "sha256": "8791692b00f53980bc9dff2eca1b4175fe1f117230f0e58b7e4e7077359c94a9"
     },
     {
       "path": "site/src/content/docs/b2/b2-impersonal-passive.mdx",
@@ -14898,7 +14898,7 @@
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-communication.mdx",
-      "sha256": "7a9de330e077a0a3c60d70b46caba7e13a59855d8f31cd263ec9a9a68e7cf422"
+      "sha256": "aa4e1b60d6a06b36600acb961aafc17bf0f8677a3b3d7301228675e9c4bfe1ac"
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-lexicology-i.mdx",
@@ -14906,7 +14906,7 @@
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-lexicology-ii.mdx",
-      "sha256": "fbf4df2aa137e25724653464f26a971cfbab1eb4db2d17ebe6a5d93f4d836396"
+      "sha256": "5d68a448b1fa33d255630f53eda9a072cb54c35fa5533ab3646dab9160e3f0a1"
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-morphology.mdx",
@@ -14998,7 +14998,7 @@
     },
     {
       "path": "site/src/content/docs/b2/kharchuvannia-i-kukhnia.mdx",
-      "sha256": "5fd3c959379285f46f346c32f42135bac0ac3599582b0654bd703a9e48a92ece"
+      "sha256": "717f36ec34da65b4139422a5d52298d550d98de0651cf49dc394d0df9ddbdbab"
     },
     {
       "path": "site/src/content/docs/b2/kupivlia-i-servisy.mdx",
@@ -15026,11 +15026,11 @@
     },
     {
       "path": "site/src/content/docs/b2/mystetstvo-i-literatura.mdx",
-      "sha256": "b0ea5a61a9f6967edd98b78ddda33850f8ba63b4b5c901fe0986875fb19c3014"
+      "sha256": "2bfbe134ee5594c7b200d7265097ab38560866adc74347a3293398960f21b9b1"
     },
     {
       "path": "site/src/content/docs/b2/nauka-i-doslidzhennia.mdx",
-      "sha256": "75388a8c6b7d859c5a75907d56e55ad0964ddb05fe0b30118ed5693ae82674c8"
+      "sha256": "fb8f84c53021263eb7d53dad7c7612acd2653a344aa7d5720141c8e40ed87920"
     },
     {
       "path": "site/src/content/docs/b2/neologisms-borrowings.mdx",
@@ -15038,7 +15038,7 @@
     },
     {
       "path": "site/src/content/docs/b2/news-analysis.mdx",
-      "sha256": "4edd30630ae382262ac7df46e186e97b8b1fc748b17185efc3442b99734fbd48"
+      "sha256": "18c74da1599d0a35ad8e6aea5881265cafbaeba993b2bf08428ed582583cc0f7"
     },
     {
       "path": "site/src/content/docs/b2/numeral-declension-compound-numbers.mdx",
@@ -15078,7 +15078,7 @@
     },
     {
       "path": "site/src/content/docs/b2/pluperfect-tense.mdx",
-      "sha256": "5b1cf481816ba09778382a4d9da1342370e32d97e102393eb7083933a8868940"
+      "sha256": "6adb5d2043727b383eea2d771032145ebf3b994c653c243d333f1532a9b8733c"
     },
     {
       "path": "site/src/content/docs/b2/pobut-shchodenne.mdx",
@@ -15154,11 +15154,11 @@
     },
     {
       "path": "site/src/content/docs/b2/religion-in-ukraine.mdx",
-      "sha256": "4c7fa194ef385238fa9d99894f47bb28914df88b9ae648fe0a84d69033ebba0b"
+      "sha256": "17f103bac067bfede248a4f5e98ba66483ebd9fe63007fae1139f98fd1781cf5"
     },
     {
       "path": "site/src/content/docs/b2/secondary-sentence-members.mdx",
-      "sha256": "2a18ee345c9d5ef3f72ddbbb32c23344132be38fa00c9f9e01a8480278eabe0d"
+      "sha256": "7914c10bd7c9e822e78821bbe9731657ead8c4628269992c10f5f01b29079b3d"
     },
     {
       "path": "site/src/content/docs/b2/set-expressions-combined.mdx",
@@ -15166,7 +15166,7 @@
     },
     {
       "path": "site/src/content/docs/b2/sport-i-dozvillia.mdx",
-      "sha256": "dd655de32b6450695ba0da49dfd604c4f8f2e7f046a27a6f0bab2efc87db0583"
+      "sha256": "357d0e43b8675d4a6baff29390bbae6bfddcc5ea8e910580268c09700bc61628"
     },
     {
       "path": "site/src/content/docs/b2/stylistic-connectors.mdx",
