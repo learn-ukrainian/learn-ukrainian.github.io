@@ -1,0 +1,2023 @@
+{
+ "searches": {
+  "ulif": "query_ulif_records(lemma)",
+  "sum20": "query_sum20(lemma), official articles only",
+  "vts": "stored slovnyk_me_entries row of the lemma, dictionary_slug vts"
+ },
+ "inputs": {
+  "ulif_source_fingerprint": [
+   "d1d1a93417fe55ec1be950956138089d98d3604c9a85b22603ff577cc594bf12"
+  ],
+  "vts_file_sha256": "839d4e18f016c62bbd920ad5f346d8a95330e25c9e05fd6dd8248294fb07bc0a"
+ },
+ "groups": {
+  "важниця": {
+   "reason": "group shown without these variants",
+   "variants": [
+    {
+     "headword": "ва́жниця",
+     "reason": "the group already has this stressed headword"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ва́жниця",
+     "важни́ця"
+    ],
+    "sum20": [],
+    "vts": [
+     "ва́жниця",
+     "важни́ця"
+    ]
+   }
+  },
+  "дихання": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ди́хання",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "диха́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ди́хання",
+     "диха́ння"
+    ],
+    "sum20": [
+     "ди́хання",
+     "диха́ння"
+    ],
+    "vts": [
+     "ди́хання",
+     "диха́ння"
+    ]
+   }
+  },
+  "випробування": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ви́пробування",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "випро́бування",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ви́пробування",
+     "випро́бування"
+    ],
+    "sum20": [],
+    "vts": [
+     "ви́пробування",
+     "випро́бування"
+    ]
+   }
+  },
+  "копнути": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ко́пнути",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "копну́ти",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ко́пнути",
+     "копну́ти"
+    ],
+    "sum20": [],
+    "vts": [
+     "ко́пнути",
+     "копну́ти"
+    ]
+   }
+  },
+  "підсумковий": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "підсу́мковий",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "підсумко́вий",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "підсу́мковий",
+     "підсумко́вий"
+    ],
+    "sum20": [],
+    "vts": [
+     "підсу́мковий",
+     "підсумко́вий"
+    ]
+   }
+  },
+  "гикання": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ги́кання",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "гика́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ги́кання",
+     "гика́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "ги́кання",
+     "гика́ння"
+    ]
+   }
+  },
+  "лупання": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "лу́пання",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "лупа́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "лу́пання",
+     "лупа́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "лу́пання",
+     "лупа́ння"
+    ]
+   }
+  },
+  "обідець": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "обі́дець",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "обіде́ць",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "обі́дець",
+     "обіде́ць"
+    ],
+    "sum20": [],
+    "vts": [
+     "обі́дець",
+     "обіде́ць"
+    ]
+   }
+  },
+  "невигідність": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "неви́гідність",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "невигі́дність",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "неви́гідність",
+     "невигі́дність"
+    ],
+    "sum20": [],
+    "vts": [
+     "неви́гідність",
+     "невигі́дність"
+    ]
+   }
+  },
+  "перекочування": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "переко́чування",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "перекочува́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "переко́чування",
+     "перекочува́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "переко́чування",
+     "перекочува́ння"
+    ]
+   }
+  },
+  "поправний": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "попра́вний",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "поправни́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "попра́вний",
+     "поправни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "попра́вний",
+     "поправни́й"
+    ]
+   }
+  },
+  "розвідниця": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "розві́дниця",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "розвідни́ця",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "розві́дниця",
+     "розвідни́ця"
+    ],
+    "sum20": [],
+    "vts": [
+     "розві́дниця",
+     "розвідни́ця"
+    ]
+   }
+  },
+  "тікання": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ті́кання",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "тіка́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ті́кання",
+     "тіка́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "ті́кання",
+     "тіка́ння"
+    ]
+   }
+  },
+  "тіпання": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ті́пання",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "тіпа́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ті́пання",
+     "тіпа́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "ті́пання",
+     "тіпа́ння"
+    ]
+   }
+  },
+  "тріпання": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "трі́пання",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "тріпа́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "трі́пання",
+     "тріпа́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "трі́пання",
+     "тріпа́ння"
+    ]
+   }
+  },
+  "тріпнути": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "трі́пнути",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "тріпну́ти",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "трі́пнути",
+     "тріпну́ти"
+    ],
+    "sum20": [],
+    "vts": [
+     "трі́пнути",
+     "тріпну́ти"
+    ]
+   }
+  },
+  "малинівка": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "малині́вка",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "мали́нівка",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "Мали́нівка",
+     "мали́ні́вка",
+     "мали́нівка"
+    ],
+    "sum20": [],
+    "vts": [
+     "мали́нівка",
+     "малині́вка"
+    ]
+   }
+  },
+  "викидати": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "викида́ти",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "ви́кидати",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ви́кидати",
+     "викида́ти"
+    ],
+    "sum20": [],
+    "vts": []
+   }
+  },
+  "разовий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "разови́й",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "ра́зовий",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ра́зовий",
+     "разо́ви́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "ра́зовий",
+     "разо́ви́й"
+    ]
+   }
+  },
+  "перед": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "пере́д",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "пе́ред",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "пе́ре́д",
+     "пе́ред"
+    ],
+    "sum20": [],
+    "vts": [
+     "пе́ре́д",
+     "пе́ред"
+    ]
+   }
+  },
+  "підліток": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "підлі́ток",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "пі́дліток",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "пі́длі́ток",
+     "пі́дліток"
+    ],
+    "sum20": [],
+    "vts": [
+     "пі́дліток",
+     "підлі́ток"
+    ]
+   }
+  },
+  "водяний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "водя́ний",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "водяни́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "во́дяний",
+     "водя́ний",
+     "водяни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "во́дяний",
+     "водяни́й"
+    ]
+   }
+  },
+  "духовий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "духо́вий",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "духови́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "духови́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "духо́вий",
+     "духови́й"
+    ]
+   }
+  },
+  "землянин": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "земляни́н",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "земля́нин",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "земля́нин",
+     "земляни́н"
+    ],
+    "sum20": [],
+    "vts": [
+     "земля́нин"
+    ]
+   }
+  },
+  "ковтати": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "ко́втати",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "ковта́ти",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ко́втати",
+     "ковта́ти"
+    ],
+    "sum20": [],
+    "vts": [
+     "ковта́ти"
+    ]
+   }
+  },
+  "колон": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "коло́н",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "ко́лон",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "Коло́н",
+     "ко́лон",
+     "коло́н"
+    ],
+    "sum20": [],
+    "vts": [
+     "ко́лон"
+    ]
+   }
+  },
+  "вигідність": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "вигі́дність",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "ви́гідність",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ви́гідність",
+     "вигі́дність"
+    ],
+    "sum20": [],
+    "vts": [
+     "ви́гідність"
+    ]
+   }
+  },
+  "крижовий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "крижо́вий",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "крижови́й",
+     "reason": "meaning not checked: the group has no second confirmed stress"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "крижо́ви́й",
+     "крижови́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "крижо́вий"
+    ]
+   }
+  },
+  "денник": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "денни́к",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "де́нник",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "де́нник"
+    ],
+    "sum20": [],
+    "vts": [
+     "де́нник",
+     "денни́к"
+    ]
+   }
+  },
+  "масниця": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "ма́сниця",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "масни́ця",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "Ма́сниця",
+     "масни́ця"
+    ],
+    "sum20": [],
+    "vts": [
+     "ма́сниця",
+     "масни́ця"
+    ]
+   }
+  },
+  "націнка": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "наці́нка",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "на́цінка",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "на́цінка"
+    ],
+    "sum20": [],
+    "vts": [
+     "на́цінка"
+    ]
+   }
+  },
+  "обруч": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "обру́ч",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "о́бруч",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "о́бруч",
+     "обру́ч"
+    ],
+    "sum20": [],
+    "vts": [
+     "о́бруч"
+    ]
+   }
+  },
+  "поміж": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "помі́ж",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "по́між",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "по́між",
+     "помі́ж"
+    ],
+    "sum20": [],
+    "vts": [
+     "по́мі́ж",
+     "по́між"
+    ]
+   }
+  },
+  "пробування": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "пробува́ння",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "про́бування",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "про́бування",
+     "пробува́ння"
+    ],
+    "sum20": [
+     "про́бування",
+     "пробува́ння"
+    ],
+    "vts": [
+     "про́бування"
+    ]
+   }
+  },
+  "родовий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "родо́вий",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "родови́й",
+     "reason": "meaning not checked: the group has no second confirmed stress"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "родо́ви́й",
+     "родови́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "родо́вий"
+    ]
+   }
+  },
+  "скалити": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "скали́ти",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "ска́лити",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ска́ли́ти",
+     "ска́лити"
+    ],
+    "sum20": [],
+    "vts": [
+     "ска́лити",
+     "скали́ти"
+    ]
+   }
+  },
+  "спірний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "спі́рний",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "спірни́й",
+     "reason": "ULIF prints two stresses in one headword"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "",
+     "спі́рни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "спі́рни́й",
+     "спі́рний"
+    ]
+   }
+  },
+  "україна": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "укра́їна",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "украї́на",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "Украї́на",
+     "украї́на"
+    ],
+    "sum20": [],
+    "vts": [
+     "украї́на"
+    ]
+   }
+  },
+  "розказ": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "розка́з",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "ро́зказ",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ро́зказ"
+    ],
+    "sum20": [],
+    "vts": [
+     "ро́зказ"
+    ]
+   }
+  },
+  "банник": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "банни́к",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "ба́нник",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ба́нник"
+    ],
+    "sum20": [],
+    "vts": [
+     "ба́нник"
+    ]
+   }
+  },
+  "відбірний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "відбірни́й",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "відбі́рний",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "відбі́рний",
+     "відбірни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "відбі́рний"
+    ]
+   }
+  },
+  "дозвільний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "дозвільни́й",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "дозві́льний",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "дозві́льний",
+     "дозвільни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "до́звільний",
+     "дозві́льний"
+    ]
+   }
+  },
+  "затулка": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "за́тулка",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "зату́лка",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "за́ту́лка",
+     "зату́лка"
+    ],
+    "sum20": [],
+    "vts": [
+     "за́тулка",
+     "зату́лка"
+    ]
+   }
+  },
+  "ворочатися": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "воро́чатися",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "вороча́тися",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "воро́чатися",
+     "вороча́тися"
+    ],
+    "sum20": [],
+    "vts": [
+     "вороча́тися"
+    ]
+   }
+  },
+  "дякування": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "дякува́ння",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "дя́кування",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "дя́кування",
+     "дякува́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "дя́кування"
+    ]
+   }
+  },
+  "замикатися": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "замика́тися",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "зами́катися",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "зами́катися",
+     "замика́тися"
+    ],
+    "sum20": [],
+    "vts": []
+   }
+  },
+  "заспоритися": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "заспори́тися",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "заспо́ритися",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "заспо́ритися",
+     "заспори́тися"
+    ],
+    "sum20": [],
+    "vts": [
+     "заспо́ритися"
+    ]
+   }
+  },
+  "квітчаний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "квітча́ний",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "кві́тчаний",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "кві́тчаний"
+    ],
+    "sum20": [],
+    "vts": [
+     "кві́тчаний",
+     "квітча́ний"
+    ]
+   }
+  },
+  "комірниця": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "комі́рниця",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "комірни́ця",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "комі́рниця",
+     "комірни́ця"
+    ],
+    "sum20": [],
+    "vts": "no stored article"
+   }
+  },
+  "консерваторка": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "консервато́рка",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "консерва́торка",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "консерва́торка",
+     "консервато́рка"
+    ],
+    "sum20": [],
+    "vts": [
+     "консерва́торка"
+    ]
+   }
+  },
+  "копчення": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "ко́пчення",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "копче́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ко́пчення",
+     "копче́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "ко́пче́ння",
+     "копче́ння"
+    ]
+   }
+  },
+  "корівник": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "корівни́к",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "корі́вник",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "корі́вник"
+    ],
+    "sum20": [],
+    "vts": [
+     "корі́вник",
+     "корівни́к"
+    ]
+   }
+  },
+  "коровий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "ко́ровий",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "корови́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ко́рови́й",
+     "ко́ровий",
+     "корови́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "ко́рови́й",
+     "корови́й"
+    ]
+   }
+  },
+  "неповоротний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "неповоротни́й",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "неповоро́тний",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "неповоро́тний"
+    ],
+    "sum20": [],
+    "vts": [
+     "неповоро́тний",
+     "неповоротни́й"
+    ]
+   }
+  },
+  "окружний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "окру́жний",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "окружни́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "окру́жний",
+     "окружни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "окружни́й"
+    ]
+   }
+  },
+  "переруб": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "переру́б",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "пере́руб",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "пере́руб"
+    ],
+    "sum20": [],
+    "vts": [
+     "пере́руб",
+     "переру́б"
+    ]
+   }
+  },
+  "виїмковий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "виїмко́вий",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "ви́їмковий",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ви́їмковий"
+    ],
+    "sum20": [],
+    "vts": [
+     "ви́їмковий",
+     "виїмко́вий"
+    ]
+   }
+  },
+  "люковий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "лю́ковий",
+     "reason": "ULIF prints two stresses in one headword"
+    },
+    {
+     "headword": "люкови́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "лю́кови́й",
+     "люкови́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "лю́кови́й",
+     "люкови́й"
+    ]
+   }
+  },
+  "масничка": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "масни́чка",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "ма́сничка",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ма́сничка"
+    ],
+    "sum20": [],
+    "vts": [
+     "ма́сничка",
+     "масни́чка"
+    ]
+   }
+  },
+  "нівідки": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ні́відки",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "ніві́дки",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ні́відки",
+     "ніві́дки"
+    ],
+    "sum20": [],
+    "vts": [
+     "ні́відки",
+     "ніві́дки"
+    ]
+   }
+  },
+  "пікірування": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "пікі́рування",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "пікірува́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "пікі́рування",
+     "пікірува́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "пікі́рування",
+     "пікірува́ння"
+    ]
+   }
+  },
+  "полик": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "поли́к",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "по́лик",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "по́лик"
+    ],
+    "sum20": [],
+    "vts": [
+     "по́лик",
+     "поли́к"
+    ]
+   }
+  },
+  "пречудний": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "пречу́дний",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "пречудни́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "пречу́дний",
+     "пречудни́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "пречудни́й"
+    ]
+   }
+  },
+  "припадковий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "припадко́вий",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "припа́дковий",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "припа́дковий"
+    ],
+    "sum20": [],
+    "vts": [
+     "припа́дковий",
+     "припадко́вий"
+    ]
+   }
+  },
+  "розкидання": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "розки́дання",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "розкида́ння",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "розки́дання",
+     "розкида́ння"
+    ],
+    "sum20": [],
+    "vts": []
+   }
+  },
+  "розсипка": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "розси́пка",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "ро́зсипка",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ро́зсипка",
+     "розси́пка"
+    ],
+    "sum20": [],
+    "vts": [
+     "ро́зсипка"
+    ]
+   }
+  },
+  "складування": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "складува́ння",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "скла́дування",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "скла́дування",
+     "складува́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "скла́дування"
+    ]
+   }
+  },
+  "скликання": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "скли́кання",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "склика́ння",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "скли́кання",
+     "склика́ння"
+    ],
+    "sum20": [],
+    "vts": [
+     "скли́кання",
+     "склика́ння"
+    ]
+   }
+  },
+  "гуконути": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "гуко́ну́ти",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "гукону́ти",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "гукону́ти"
+    ],
+    "sum20": [],
+    "vts": [
+     "гукону́ти"
+    ]
+   }
+  },
+  "натяжка": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "на́тя́жка",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "натя́жка",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "на́тяжка",
+     "натя́жка"
+    ],
+    "sum20": [],
+    "vts": [
+     "на́тяжка",
+     "натя́жка"
+    ]
+   }
+  },
+  "обладувати": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "обла́дува́ти",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "обла́дувати",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "обла́дува́ти",
+     "обла́дувати"
+    ],
+    "sum20": [],
+    "vts": [
+     "обла́дувати",
+     "обладува́ти"
+    ]
+   }
+  },
+  "сопуха": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "со́пу́ха",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "сопу́ха",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "сопу́ха"
+    ],
+    "sum20": [],
+    "vts": [
+     "со́пуха",
+     "сопу́ха"
+    ]
+   }
+  },
+  "співанка": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "спі́ва́нка",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "спі́ванка",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "",
+     "спі́ванка"
+    ],
+    "sum20": [],
+    "vts": [
+     "спі́ва́нка",
+     "спі́ванка"
+    ]
+   }
+  },
+  "споритися": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "спо́ритися",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "спори́тися",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "спо́ритися",
+     "спори́тися"
+    ],
+    "sum20": [],
+    "vts": []
+   }
+  },
+  "становий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "ста́новий",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "ста́нови́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ста́нови́й",
+     "ста́новий",
+     "станови́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "ста́нови́й",
+     "станови́й"
+    ]
+   }
+  },
+  "тамбур": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "та́мбур",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "тамбу́р",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "та́мбур",
+     "тамбу́р"
+    ],
+    "sum20": [],
+    "vts": []
+   }
+  },
+  "темник": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "темни́к",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "те́мник",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "те́мник"
+    ],
+    "sum20": [],
+    "vts": [
+     "те́мник",
+     "темни́к"
+    ]
+   }
+  },
+  "волохи": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "воло́хи",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "во́лохи",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "во́лохи"
+    ],
+    "sum20": [],
+    "vts": [
+     "во́лохи",
+     "воло́хи"
+    ]
+   }
+  },
+  "містовий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "мі́стовий",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "містови́й",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "містови́й"
+    ],
+    "sum20": [],
+    "vts": [
+     "мі́стовий",
+     "містови́й"
+    ]
+   }
+  },
+  "совик": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "сови́к",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "со́вик",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "со́вик"
+    ],
+    "sum20": [],
+    "vts": [
+     "со́вик",
+     "сови́к"
+    ]
+   }
+  },
+  "типик": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "типи́к",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "ти́пик",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ти́пик"
+    ],
+    "sum20": [],
+    "vts": [
+     "ти́пик",
+     "типи́к"
+    ]
+   }
+  },
+  "тупик": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "тупи́к",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "ту́пик",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ту́пик"
+    ],
+    "sum20": [],
+    "vts": [
+     "ту́пик",
+     "тупи́к"
+    ]
+   }
+  },
+  "тупиковий": {
+   "reason": "the dictionary text does not tell the stresses apart",
+   "variants": [
+    {
+     "headword": "ту́пиковий",
+     "reason": "confirmed, but the group is held"
+    },
+    {
+     "headword": "тупико́вий",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "ту́пиковий",
+     "тупико́вий"
+    ],
+    "sum20": [],
+    "vts": [
+     "ту́пиковий",
+     "тупико́вий"
+    ]
+   }
+  },
+  "ферула": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "фе́рула",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "феру́ла",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "феру́ла"
+    ],
+    "sum20": [],
+    "vts": [
+     "фе́рула",
+     "феру́ла"
+    ]
+   }
+  },
+  "характерність": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "хара́ктерність",
+     "reason": "СУМ-20 and ВТС give no definition under this stressed form"
+    },
+    {
+     "headword": "характе́рність",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "хара́ктерність",
+     "характе́рність"
+    ],
+    "sum20": [],
+    "vts": [
+     "характе́рність"
+    ]
+   }
+  },
+  "яловий": {
+   "reason": "fewer than two variants confirmed",
+   "variants": [
+    {
+     "headword": "яло́вий",
+     "reason": "stressed form is not a headword in ULIF or СУМ-20"
+    },
+    {
+     "headword": "я́ловий",
+     "reason": "confirmed, but the group is held"
+    }
+   ],
+   "stressed_headwords_found": {
+    "ulif": [
+     "Я́ловий",
+     "я́ловий"
+    ],
+    "sum20": [],
+    "vts": [
+     "я́ловий",
+     "яло́вий"
+    ]
+   }
+  }
+ }
+}
