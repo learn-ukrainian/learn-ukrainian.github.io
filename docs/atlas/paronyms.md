@@ -39,8 +39,9 @@ Machine-readable source-attested paronym pairs for the Atlas word-card builder
      breaks and line-wrap hyphens included (a display may fold whitespace). Zero pairs come from
      model memory.
    - The registry publishes no gloss, example or shared-context text of its own. A source's
-     definition of a member is read only to find the pair; it stays inside `quoted_line`, and a
-     word card takes its definitions from СУМ-20 / ВТС, the authorities for meaning. Parsed
+     definition of a member is read only to find the pair and stays inside `quoted_line`.
+     For word-card meanings, follow the [Atlas source order](../runbooks/word-atlas-entry-model.md#ukrainian-source-order-14028).
+     Use ULIF for short meanings, official СУМ-20 for gaps and named ВТС for remaining gaps. Parsed
      textbook glosses carried layout repairs, misplaced senses and nonstandard wording (#13398
      review), so the registry no longer derives display text from them.
 2. **VESUM verification (`scripts/atlas/paronyms/build.py`)**
@@ -220,8 +221,8 @@ The 13 matched A1 inventory lemmas are:
    (for example, the structured paronym entries in `data/movaua.db`, ZNO/NMT worksheets, or a
    cleared paronym dictionary).
 2. **No registry glosses:** the registry carries pairs and verbatim source attestations only. A
-   word card shows each member's own СУМ-20 / ВТС definition; a source's definition is visible
-   only inside its `quoted_line`.
+   word card should follow the Atlas source order for each member's meaning. A paronym source's
+   definition is visible only inside its `quoted_line`.
 3. **19 unverified pairs withheld from `pairs`:**
    - 1 multiword expression (`на протязі | протягом`, `multiword_not_in_vesum`).
    - 1 textbook PDF typo (`мимохіть | михохідь` in `10-klas-ukrmova-glazova-2018`, caught by

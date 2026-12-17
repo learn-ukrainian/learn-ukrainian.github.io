@@ -24,38 +24,26 @@ The model has two layers:
   variants, transliterations, and rejected/noise decisions. These can support
   search or planning, but they do not count as entries.
 
-## Definitional Sources (v1 delta — #7453)
+## Ukrainian source order (#14028)
 
-- decided_at: `2026-08-30`
-- operator: public UK definitions = **СУМ-20 + ВТС only**. **СУМ-11 is
-  forbidden.**
+The [source order](../atlas/ukrainian-data-overview.md) governs new and
+corrected Atlas data. The overview records the legacy source mix and the
+planned data repairs.
 
-This closes definition-source leaks that survived the 2026-06-26 decolonization
-decision (`_definition_cards` already dropped СУМ-11 from its own output;
-the leaks were elsewhere — curated inventory gloss-fill scripts still read
-`sum11` directly).
-
-- **Public UK meaning cards**: only СУМ-20 (`newsum`) and Великий тлумачний
-  словник (ВТС, `vts`). These are the only two sources that may produce a
-  public `definition_cards` entry, an inventory `gloss`, or any other
-  learner-facing Ukrainian meaning text on an Atlas page.
-- **СУМ-11 is banned as Atlas verification evidence** — including as an inventory
-  gloss-fill fallback when curated source pipelines (Ohoiko, ULP, textbook
-  mining) build headword inventories. A `sum11` SQL query must never feed a
-  public `gloss`, `definition_cards` entry, or modern meaning text. The
-  offline `sum11` table and its sovietization-risk tooling
-  (`scripts/audit/sum11_sovietization_scan.py`) stay for occupation analysis;
-  no agent tool opens the table. A public citation is
-  allowed only in a direct `soviet_colonization_context` object with its explicit
-  `red_flag: true` marker; it must never feed a modern card or gloss-fill path.
-- **If СУМ-20 has no row** (volumes 17–20, С–Я, are not yet published), fall
-  back to **ВТС only**. Never fall back to СУМ-11, even when it is the only
-  source with a matching headword — an unfilled gloss is preferable to a
-  Soviet-era one.
-- **Грінченко (1907)** is heritage attestation last, never a definition
-  substitute: it proves pre-Soviet attestation of a headword, never
-  reproduces its (Russian-language, Ems-era) raw gloss text. It always sorts
-  after ВТС/СУМ-20 in `_definition_cards` and is optional.
+- **VESUM and ULIF** prevail within their respective facets. VESUM establishes
+  form existence and grammar. ULIF supplies forms, stress, short meanings
+  (`sense_gloss`), synonyms, antonyms and phrases.
+- **Official СУМ-20** fills gaps in those records. Its later volumes remain
+  incomplete, so a miss gives no evidence about whether a word exists.
+- **Named ВТС** (Великий тлумачний словник) fills remaining gaps only. Keep the
+  source label and leave any field without applicable evidence unresolved.
+- **Facet-specific sources** include Правопис 2019 for spelling, ЕСУМ for
+  etymology, Грінченко for historical Ukrainian attestation and
+  Антоненко-Давидович for calques and Russianisms. Use only Ukrainian-language
+  evidence.
+- **СУМ-11** is excluded as a source or check for Atlas fields, including
+  inventory glosses. Retain it solely as labelled evidence of Soviet
+  distortion in `soviet_colonization_context` with `red_flag: true`.
 - **Learner EN** may come from Anna Ohoiko's inventory/`textbooks`
   (`learner_english_gloss`) — that is pedagogy-authored English, not a
   dictionary definition. Dictionary EN (e.g. dmklinger) is extra context, not
@@ -64,13 +52,12 @@ the leaks were elsewhere — curated inventory gloss-fill scripts still read
   stress marks and a public **locator** (e.g. `ohoiko-1000-words entry N`).
   No paid lesson-note prose may be reproduced here.
 
-Implementation: `scripts/lexicon/enrich_manifest.py::_definition_cards` builds
-public cards from `_vts_definition_card` then `_sum20_definition_card`
-(dialect-tagged VTS entries sort behind a non-dialect СУМ-20 entry), with
-`_grinchenko_definition_card` always last. `curated_ohoiko_ulp_repromote.py`
-and `curated_textbook_jsonl_repromote.py` fill inventory glosses via the same
-`_sum20_definition_card` / `_vts_definition_card` helpers (`_sum20_vts_gloss`)
-— neither script queries the `sum11` table.
+## Learner-reported word errors
+
+The [source-error correction PR](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14036)
+documents the procedure for a learner-reported word. Keep the incident
+evidence in [#14028](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14028)
+and its correction PRs.
 
 ## Word card v2 admission and release
 

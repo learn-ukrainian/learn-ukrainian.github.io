@@ -57,6 +57,9 @@ asserted. This mirrors the bio "grounding > breadth" gate.
 ## Corpus tools the writer must hit (folk-specific)
 `verify_quote` (every text), `search_literary`, `search_grinchenko_1907`, `search_heritage`,
 `search_text` (textbooks/ULP), `search_images` (SigLIP — material culture), `check_russian_shadow`,
-`query_cefr_level`, `search_idioms` (paremiology), `search_esum`/`query_sum20` (etymology where
-relevant). Folk is well-sourced (textbooks 25,714 · literary_texts 137,688 · sum11 127,069 ·
-grinchenko 67,275) — a thin dossier is a writer failure, not a corpus gap.
+`query_cefr_level`, `search_idioms` (supplemental phrase evidence), and `search_esum` (etymology
+where relevant). Use `query_ulif_phraseology` for phrases and the matching `sense_gloss` from
+`query_ulif_records` for short meanings. For lexical gaps, consult official СУМ-20, then a named
+ВТС record if the gap remains. A miss in incomplete СУМ-20 leaves the gap open. Folk is
+well-sourced (textbooks 25,714 · literary_texts 137,688 · grinchenko 67,275) — a thin dossier is a
+writer failure, not a corpus gap.

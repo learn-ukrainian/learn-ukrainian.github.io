@@ -113,7 +113,7 @@ User direction 2026-05-23: *"we have a huge ukrainian corpus plus we gathered ex
 | `literary_fts` / `literary_texts` | 137.7K chunks | `mcp__sources__search_literary` | Primary literary sources, chronicles, poetry, legal — Shevchenko, Franko, Lesya Ukrainka, Stus, Zabuzhko, etc. + folk primaries (35, `ukrlib-narod-dumy`). |
 | `external_articles` / `external_fts` | (8 collections) | `mcp__sources__search_external` | Blogs, articles, podcasts, YouTube subtitles |
 | `grinchenko` | 67K entries | `mcp__sources__search_grinchenko_1907` | Historical Ukrainian (1907) pre-Soviet attestation |
-| `sum11` | 127K entries (7,152 Sovietized — #1659) | none: closed to agents | Made under Soviet occupation to push Ukrainian toward Russian; use `query_sum20`, then ВТС |
+| `sum11` | 127K entries (7,152 Sovietized — #1659) | none: closed to agents | Retained as labelled evidence of Soviet distortion. For short meanings, use ULIF via `query_ulif_records`, official СУМ-20 for gaps, and a named ВТС record only for remaining gaps. |
 | `frazeolohichnyi` | 25K entries | `mcp__sources__search_idioms` | Idioms + expressions for natural phrasing |
 | `ua_gec_errors` / `ua_gec_errors_fts` | 8,937 pairs | `mcp__sources__search_ua_gec_errors` | Human-annotated error→correction (Grammarly UA team) — calques, case, gender, collocation |
 | `balla_en_uk` | 79K entries | `mcp__sources__translate_en_uk` | EN→UK translation |
