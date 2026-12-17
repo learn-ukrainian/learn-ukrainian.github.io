@@ -126,6 +126,7 @@ import { bindDailyReport } from '../lib/lexicon/practice-report-daily';
 import { usablePracticeSentenceEnglish } from '../lib/lexicon/practice-sentence-en';
 import { heritageMatchPairSource, selectHeritagePracticePresentation, type HeritagePracticeContext } from '../lib/lexicon/practice-activity-adapters';
 import { type SearchRow } from '../lib/lexicon/search';
+import { withholdUnsourcedDescription } from '../lib/lexicon/unsourced-description';
 import {
   appendDrillFields,
   concatDrillFields,
@@ -274,7 +275,7 @@ async function resolveDeckKeyMetadata(
       .map((variant) => atlasByKey.get(variant))
       .find((entry): entry is SearchRow => Boolean(entry));
     if (!atlasRow) continue;
-    const gloss = atlasRow.g ? cleanGloss(atlasRow.g) : '';
+    const gloss = cleanGloss(withholdUnsourcedDescription(atlasRow.g) ?? '');
     resolutions.set(key, {
       practice: null,
       atlas: {

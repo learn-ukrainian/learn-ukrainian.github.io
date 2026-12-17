@@ -14,6 +14,8 @@ import {
   type UsageLabel,
   type UsageSourceProof,
 } from '@site/src/lib/lexicon/heritage-severity';
+import { projectEntryDescription } from '@site/src/lib/lexicon/unsourced-description';
+import { buildWordAtlasArticleView } from '@site/src/lib/lexicon/word-atlas-article-model';
 import { articleProps } from '../helpers/word-atlas-record';
 
 const SUM20_VOZNYI = 'ВО́ЗНИЙ, ного, ч., іст. Судовий урядовець у Польщі (до XIX ст.).';
@@ -648,8 +650,9 @@ describe('resolveUsageLabel', () => {
       classification: 'authentic-archaism',
       attestations: [{ source: 'esum', ref: 'платівка:4:431', word: 'платівка', detail: 'платівка (заст.) «пластинка»; утворено від' }],
     };
-    const definitionCards = [{ id: 'sum20', definitions: ['ПЛАТІ́ВКА, и, ж. Те саме, що пласти́нка 1–3. Патефонна платівка.'] }];
-    const label = resolveUsageLabel(status, { headword: 'платівка', gloss: 'Те саме, що пласти́нка 1-3.', definitionCards });
+    const definitionCards = [{ id: 'sum20', source: 'СУМ-20', definitions: ['ПЛАТІ́ВКА, и, ж. Те саме, що пласти́нка 1–3. Патефонна платівка.'] }];
+    const gloss = 'Те саме, що пласти́нка 1-3.';
+    const label = resolveUsageLabel(status, { headword: 'платівка', gloss, definitionCards });
     expect(label).toEqual({
       code: null,
       scope: 'unresolved',
@@ -657,6 +660,31 @@ describe('resolveUsageLabel', () => {
       evidence: 'платівка (заст.) «пластинка»',
       reason: 'source_marker_not_whole_word',
     });
+    const projected = projectEntryDescription({
+      lemma: 'платівка', url_slug: 'платівка', entry_type: 'lemma', gloss,
+      heritage_status: status, enrichment: { definition_cards: definitionCards },
+    });
+    const { record } = articleProps(projected);
+    const view = buildWordAtlasArticleView(record, 'test', 'test');
+    expect(projected.gloss).toBeNull();
+    expect(view.heritageBoxes.usageLabel).toEqual(label);
+    expect(view.styleNotes.join(' ')).toContain('ЕСУМ, т. 4, с. 431');
+  });
+
+  test.each([
+    { witness: ESUM_TIUN, gloss: TIUN_GLOSS, source: 'ЕСУМ, т. 5, с. 580' },
+    { witness: ESUM_HRYD, gloss: HRYD_GLOSS, source: 'ЕСУМ, т. 1, с. 592' },
+  ])('withholding the description preserves the sourced historism badge for $witness.word', ({ witness, gloss, source }) => {
+    const projected = projectEntryDescription({
+      lemma: witness.word, url_slug: witness.word, entry_type: 'lemma', gloss,
+      heritage_status: { classification: 'historism', attestations: [witness] },
+    });
+    const { record } = articleProps(projected);
+    const view = buildWordAtlasArticleView(record, 'test', 'test');
+    expect(projected.gloss).toBeNull();
+    expect(JSON.stringify(projected)).not.toContain(gloss);
+    expect(view.statusBadges).toContainEqual({ className: 'archaic', label: `Історизм · ${source}`, title: source });
+    expect(resolveHeritageBoxes({ ...projected, lemma: 'інший' } as LexiconEntryForSeverity).usageLabel.code).toBeNull();
   });
 
   test('borrowing binds only through ЕСУМ etymology of the headword', () => {
