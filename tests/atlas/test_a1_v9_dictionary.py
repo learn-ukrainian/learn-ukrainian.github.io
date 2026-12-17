@@ -1441,15 +1441,6 @@ def test_defect5_pravopys25_preposition_case_truncated_mirror_and_allowlisted_ph
     )
     assert (
         dic.definition_damaged(
-            "Уживається на позначення місця; коло, близько, недалеко.",
-            source_table="sum20_mirror_articles",
-            sense_tail="",
-            multi_case=False,
-        )
-        is None
-    )
-    assert (
-        dic.definition_damaged(
             "Уживається на позначення великої кількості.",
             source_table="sum20_mirror_articles",
             is_preposition=False,
@@ -1467,6 +1458,35 @@ def test_defect5_pravopys25_preposition_case_truncated_mirror_and_allowlisted_ph
         )
         is None
     )
+    # Compiler-path negative control: a complete unillustrated single-case mirror preposition gloss («біля»)
+    # followed by an illustrated sibling must stay bound to the mirror without triggering false truncation.
+    from scripts.atlas.a1_v9 import compiler
+
+    class _BiliaReaders:
+        def sum20_official(self, _lemma: str) -> list[dict[str, Any]]:
+            return []
+
+        def sum20_mirror(self, lemma: str) -> list[dict[str, Any]]:
+            if lemma != "біля":
+                return []
+            return [
+                _mirror(
+                    10516,
+                    "біля",
+                    "біля БІ́ЛЯ, прийм., з род. в. 1. Уживається на позначення місця; коло, близько, недалеко. "
+                    "2. Уживається на позначення приблизної кількості; близько. "
+                    "Біля сотні людей зібралося на площі (О. Довженко). Джерело: СУМ-20",
+                )
+            ]
+
+        def vts(self, _lemma: str) -> list[dict[str, Any]]:
+            return []
+
+        def analyses(self, _word: str) -> list[dict[str, Any]]:
+            return []
+
+    bilia_blk = compiler.dictionary_block(_BiliaReaders(), "біля", "prep", [])
+    assert bilia_blk["state"] == "bound" and bilia_blk["source"] == "sum20_mirror_articles"
     assert (
         dic.definition_damaged("Уживається для означення особи або предмета.", source_table="slovnyk_me_entries")
         is None

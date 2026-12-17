@@ -8538,11 +8538,9 @@ def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_w
     assert diak_res["sense_approved"] is True
 
     # Replaying an old pre-repair pick+review on «добре» s3.1 without `government_sha256` through `decide`
-    # must stay reopened (`decision_government_reopened`), while a fresh pick+review binding `government_sha256` passes.
+    # must stay reopened (`decision_government_reopened`), while a fresh pick+review reading `government_sha256`
+    # exposed by `build_course` in `cards.jsonl` passes both `decide` and `apply_decision`.
     dobre_card = copy.deepcopy(next(r for r in _committed_records() if r["headword"] == "добре"))
-    dobre_s31 = next(s for s in dobre_card["senses"] if s["sense_id"] == "s3.1")
-    dobre_link = examples.meaning_form_link(dobre_card["identity"])
-    dobre_gov_sha = decisions._core_government_digest(dobre_card["dictionary_header"], dobre_s31)
     dobre_words_doc = {
         "rows": [
             {
@@ -8555,6 +8553,29 @@ def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_w
             }
         ]
     }
+    dobre_words_path = tmp_path / "dobre-words.json"
+    dobre_words_path.write_text(json.dumps(dobre_words_doc, ensure_ascii=False))
+    dobre_build_out = tmp_path / "dobre-build"
+
+    class _DobreBuildReaders(_Def12Readers):
+        def entry_forms(self, entry_id: int) -> list[dict[str, Any]]:
+            if entry_id == dobre_card["identity"]["vesum_entry_ids"][0]:
+                return [{"id": 1, "form": "добре", "tags": "adv"}]
+            return super().entry_forms(entry_id)
+
+    build.build_course(
+        words.ROOT,
+        _DobreBuildReaders(),
+        dobre_build_out,
+        words_path=dobre_words_path,
+        decisions_dir=tmp_path / "no-decisions",
+        compile_fn=lambda *_a, **_kw: copy.deepcopy(dobre_card),
+    )
+    built_dobre = json.loads((dobre_build_out / "cards.jsonl").read_text().strip())
+    dobre_s31 = next(s for s in built_dobre["senses"] if s["sense_id"] == "s3.1")
+    dobre_link = built_dobre["meaning_form_link_sha256"]
+    dobre_gov_sha = dobre_s31["government_sha256"]
+    assert isinstance(dobre_gov_sha, str) and len(dobre_gov_sha) == 64
 
     class _DobreStoreReaders(_Def12Readers):
         pass

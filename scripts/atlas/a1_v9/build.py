@@ -19,6 +19,7 @@ from scripts.curriculum.evidence.lock import atomic_write
 from .decisions import (
     DECISIONS_DIR,
     apply_decision,
+    core_government_digest,
     load_bindings,
     load_decisions,
     load_pilot_homonyms,
@@ -1391,6 +1392,8 @@ def build_course(
             require(record is not None, "compile_word_card_missing_entry")
             assert record is not None
             record["meaning_form_link_sha256"] = meaning_form_link(record["identity"])
+            for sense in record.get("senses") or []:
+                sense["government_sha256"] = core_government_digest(record.get("dictionary_header"), sense)
             record.setdefault("views", {}).setdefault("a1", {"sense_id": None})["lesson"] = lesson
             resolve_cross_references(record, readers)
             own_forms = {

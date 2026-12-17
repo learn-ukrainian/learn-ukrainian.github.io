@@ -506,11 +506,14 @@ def _exc_reason(exc: Exception) -> str:
     return f"refusal:{exc}" if isinstance(exc, Refusal) else f"error:{type(exc).__name__}:{exc}"
 
 
-def _core_government_digest(header: dict[str, Any] | None, sense: dict[str, Any]) -> str:
+def core_government_digest(header: dict[str, Any] | None, sense: dict[str, Any]) -> str:
     """Stable digest of a card's core government (header + selected sense)."""
     h_gov = [{"frame": g.get("frame"), "reading": g.get("reading")} for g in ((header or {}).get("government") or [])]
     s_gov = [{"frame": g.get("frame"), "reading": g.get("reading")} for g in (sense.get("government") or [])]
     return digest({"header": h_gov, "sense": s_gov})
+
+
+_core_government_digest = core_government_digest
 
 
 def _core_government_was_inflection_repaired(header: dict[str, Any] | None, sense: dict[str, Any]) -> bool:
