@@ -1442,11 +1442,16 @@ def test_page_hides_technical_internals_resolves_cross_ref_filters_gov_and_order
     assert "Невеликий заклад, де подають каву й чай." in ref_def_el.visible_text()
     card_b_el = doc.find(tag="article", elem_id="wc_bbbbbbbbbbbb")
     assert card_b_el is not None
-    missing_ref_el = card_b_el.find(cls="wc-unresolved")
-    assert missing_ref_el is not None
-    missing_ref_text = missing_ref_el.visible_text()
-    assert _is_ukrainian_text(missing_ref_text)
-    assert "неіснуючеслово" in missing_ref_text
+    assert card_b_el.attrs.get("data-state") == "waiting"
+    assert "Статтю для" not in card_b_el.visible_text(exclude_classes=frozenset({"wc-audit"}))
+    card_b_audit = card_b_el.find(tag="details", cls="wc-audit")
+    assert card_b_audit is not None
+    missing_ref_lis = [
+        li for li in card_b_audit.find_all(tag="li") if li.attrs.get("data-check") == "missing-cross-ref"
+    ]
+    assert len(missing_ref_lis) == 1
+    assert _is_ukrainian_text(missing_ref_lis[0].visible_text())
+    assert "неіснуючеслово" in missing_ref_lis[0].visible_text()
 
     # 3. Lesson meaning first and larger, other meanings in smaller print.
     lesson_sense = card_a_el.find(cls="wc-lesson-sense")
@@ -2221,11 +2226,15 @@ def test_f4_reason_text_maps_every_emitted_admit_and_decision_code_to_ukrainian(
         "decision_passage_malformed",
         "decision_passage_missing",
         "decision_review_not_independent",
+        "decision_sense_aspect_mismatch",
         "decision_sense_missing",
+        "decision_government_reopened",
+        "decision_government_changed",
         "example_admission_failed",
         "example_card_not_ready",
         "example_unavailable",
         "held:aspect_pair_unreviewed",
+        "held:perfective_sense_missing",
         "held:dictionary_definition_damaged",
         "held:dictionary_head_stress_mismatch",
         "held:redirect_chain",
@@ -2254,7 +2263,7 @@ def test_f4_reason_text_maps_every_emitted_admit_and_decision_code_to_ukrainian(
         assert any("а" <= ch.lower() <= "я" or ch.lower() in "іїєґ" for ch in text), (code, text)
 
     # Every merged compiler/paradigm cell reason and noninfl POS label has explicit Ukrainian text.
-    for cell_code in ("dictionary_stress_conflict", "cross_lemma_ulif_form"):
+    for cell_code in ("dictionary_stress_conflict", "cross_lemma_ulif_form", "abbreviation_stress_unmarked"):
         assert cell_code in preview.CELL_REASONS and _is_ukrainian_text(preview.CELL_REASONS[cell_code])
     assert "noninfl" in preview.POS_LABELS_UK and _is_ukrainian_text(preview.POS_LABELS_UK["noninfl"])
 
@@ -8090,3 +8099,544 @@ def test_damaged_mirror_conjunction_decide_and_build_replay_binds_vts_and_reject
     assert built["wc_zrpwz8c4j8t8"]["identity"]["dictionary"]["id"] == 9669
     assert built["wc_proteadv0001"]["identity"]["dictionary"]["source"] == "sum20_mirror_articles"
     assert built["wc_proteadv0001"]["identity"]["dictionary"]["partition"] == "s2"
+
+
+def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_wrong_government(tmp_path: Path) -> None:
+    """Defect class (Points 1 & 2): stale imperfective sense accepted on perfective verb, or card with repaired inflection-as-government stays finished without re-verification."""
+    from scripts.atlas.a1_v9 import paradigm
+
+    podzvonyty_mirror = (
+        "подзвонити ПОДЗВОНИ́ТИ, ню́, ниш, док. 1. без прям. дод. Док. до дзвони́ти. "
+        "2. кого. Ви́кликати дзвінком. Джерело: СУМ-20"
+    )
+    shcho_mirror = "що ЩО¹, чого́, дав. чому́, займ. пит. і віднос. 1. Питання про неістоту. Джерело: СУМ-20"
+    velykyi_mirror = (
+        "великий ВЕЛИ́КИЙ, а, е. 1. Значний за розмірами. "
+        "// у знач. ім. вели́ке, кого, с. Щось значуще, величне. Джерело: СУМ-20"
+    )
+    liubyty_mirror = "любити ЛЮБИ́ТИ, люблю́, лю́биш, недок., кого, що. 1. Почувати глибоку відданість. Джерело: СУМ-20"
+
+    class _Def12Readers:
+        def pins(self) -> dict[str, str]:
+            return {"sources_generation": "test", "vesum_build_sha256": "0" * 64, "stress_oracle_sha256": "0" * 64}
+
+        def entry_forms(self, entry_id: int) -> list[dict[str, Any]]:
+            return {
+                101: [
+                    {
+                        "id": 1,
+                        "entry_id": 101,
+                        "form": "подзвонити",
+                        "lemma": "подзвонити",
+                        "pos": "verb",
+                        "tags": "verb:perf:inf",
+                    },
+                    {
+                        "id": 2,
+                        "entry_id": 101,
+                        "form": "подзвоню",
+                        "lemma": "подзвонити",
+                        "pos": "verb",
+                        "tags": "verb:perf:futr:s:1",
+                    },
+                    {
+                        "id": 3,
+                        "entry_id": 101,
+                        "form": "подзвонив",
+                        "lemma": "подзвонити",
+                        "pos": "verb",
+                        "tags": "verb:perf:past:m",
+                    },
+                    {
+                        "id": 4,
+                        "entry_id": 101,
+                        "form": "подзвони",
+                        "lemma": "подзвонити",
+                        "pos": "verb",
+                        "tags": "verb:perf:impr:s:2",
+                    },
+                ],
+                102: [
+                    {
+                        "id": 10,
+                        "entry_id": 102,
+                        "form": "що",
+                        "lemma": "що",
+                        "pos": "pron",
+                        "tags": "noun:inanim:n:v_naz:pron:int:rel",
+                    },
+                    {
+                        "id": 11,
+                        "entry_id": 102,
+                        "form": "чого",
+                        "lemma": "що",
+                        "pos": "pron",
+                        "tags": "noun:inanim:n:v_rod:pron:int:rel",
+                    },
+                ],
+                103: [
+                    {
+                        "id": 20,
+                        "entry_id": 103,
+                        "form": "великий",
+                        "lemma": "великий",
+                        "pos": "adj",
+                        "tags": "adj:m:v_naz:compb",
+                    },
+                    {
+                        "id": 21,
+                        "entry_id": 103,
+                        "form": "великого",
+                        "lemma": "великий",
+                        "pos": "adj",
+                        "tags": "adj:m:v_rod:compb",
+                    },
+                ],
+                104: [
+                    {
+                        "id": 30,
+                        "entry_id": 104,
+                        "form": "любити",
+                        "lemma": "любити",
+                        "pos": "verb",
+                        "tags": "verb:imperf:inf",
+                    },
+                    {
+                        "id": 31,
+                        "entry_id": 104,
+                        "form": "люблю",
+                        "lemma": "любити",
+                        "pos": "verb",
+                        "tags": "verb:imperf:pres:s:1",
+                    },
+                    {
+                        "id": 32,
+                        "entry_id": 104,
+                        "form": "любив",
+                        "lemma": "любити",
+                        "pos": "verb",
+                        "tags": "verb:imperf:past:m",
+                    },
+                    {
+                        "id": 33,
+                        "entry_id": 104,
+                        "form": "люби",
+                        "lemma": "любити",
+                        "pos": "verb",
+                        "tags": "verb:imperf:impr:s:2",
+                    },
+                ],
+            }.get(entry_id, [])
+
+        def lemma_entries(self, lemma: str, pos: str) -> list[int]:
+            return {
+                ("подзвонити", "verb"): [101],
+                ("що", "pron"): [102],
+                ("великий", "adj"): [103],
+                ("любити", "verb"): [104],
+            }.get((lemma, pos), [])
+
+        def analyses(self, form: str) -> list[dict[str, Any]]:
+            return {
+                "дзвонити": [
+                    {
+                        "id": 901,
+                        "entry_id": 901,
+                        "form": "дзвонити",
+                        "lemma": "дзвонити",
+                        "pos": "verb",
+                        "tags": "verb:imperf:inf",
+                    }
+                ],
+                "викликати": [
+                    {
+                        "id": 902,
+                        "entry_id": 902,
+                        "form": "викликати",
+                        "lemma": "викликати",
+                        "pos": "verb",
+                        "tags": "verb:perf:inf",
+                    }
+                ],
+            }.get(form, [])
+
+        def ulif_entries(self, lemma: str) -> list[dict[str, Any]]:
+            return {
+                "подзвонити": [
+                    {
+                        "id": 1010,
+                        "headword": "подзвони́ти",
+                        "label": "дієслово доконаного виду",
+                        "sha256": "a" * 64,
+                        "status": "ok",
+                        "gloss": "",
+                    }
+                ],
+                "що": [
+                    {
+                        "id": 1020,
+                        "headword": "що",
+                        "label": "займенник",
+                        "sha256": "b" * 64,
+                        "status": "ok",
+                        "gloss": "",
+                    }
+                ],
+                "великий": [
+                    {
+                        "id": 1030,
+                        "headword": "вели́кий",
+                        "label": "прикметник",
+                        "sha256": "c" * 64,
+                        "status": "ok",
+                        "gloss": "",
+                    }
+                ],
+                "любити": [
+                    {
+                        "id": 1040,
+                        "headword": "люби́ти",
+                        "label": "дієслово недоконаного виду",
+                        "sha256": "d" * 64,
+                        "status": "ok",
+                        "gloss": "",
+                    }
+                ],
+                "викликати": [
+                    {
+                        "id": 1050,
+                        "headword": "ви́кликати",
+                        "label": "дієслово доконаного виду",
+                        "sha256": "e" * 64,
+                        "status": "ok",
+                        "gloss": "",
+                    }
+                ],
+            }.get(lemma, [])
+
+        def ulif_forms(self, entry_id: int) -> list[dict[str, Any]]:
+            stressed = {
+                "подзвонити": "подзвони́ти",
+                "подзвоню": "подзвоню́",
+                "подзвонив": "подзвони́в",
+                "подзвони": "подзвони́",
+                "чого": "чого́",
+                "великий": "вели́кий",
+                "великого": "вели́кого",
+                "любити": "люби́ти",
+                "люблю": "люблю́",
+                "любив": "люби́в",
+                "люби": "люби́",
+            }
+            eid_map = {1010: 101, 1020: 102, 1030: 103, 1040: 104}
+            if entry_id not in eid_map:
+                return []
+            return [
+                {
+                    "id": r["id"],
+                    "form": r["form"],
+                    "stressed": stressed.get(r["form"], r["form"]),
+                    "tags": r["tags"].split(":")[2:],
+                    "variant": 1,
+                }
+                for r in self.entry_forms(eid_map[entry_id])
+            ]
+
+        def stress(self, form: str, tags: str | None, lemma: str | None) -> dict[str, Any]:
+            if paradigm.syllables(form) <= 1:
+                return {"state": "none", "reason": None, "readings": []}
+            stressed = {
+                "подзвонити": "подзвони́ти",
+                "подзвоню": "подзвоню́",
+                "подзвонив": "подзвони́в",
+                "подзвони": "подзвони́",
+                "чого": "чого́",
+                "великий": "вели́кий",
+                "великого": "вели́кого",
+                "любити": "люби́ти",
+                "люблю": "люблю́",
+                "любив": "люби́в",
+                "люби": "люби́",
+            }
+            reading = stressed.get(form, form + "́")
+            return {"state": "marked", "reason": None, "readings": [{"reading": reading, "evidence": ["ulif_forms:1"]}]}
+
+        def sum20_official(self, key: str) -> list[dict[str, Any]]:
+            return []
+
+        def sum20_mirror(self, key: str) -> list[dict[str, Any]]:
+            data = {
+                "подзвонити": (88890, podzvonyty_mirror),
+                "що": (161890, shcho_mirror),
+                "великий": (13054, velykyi_mirror),
+                "любити": (50393, liubyty_mirror),
+            }
+            if key not in data:
+                return []
+            aid, text = data[key]
+            return [
+                {
+                    "table": "sum20_mirror_articles",
+                    "id": aid,
+                    "headword": key,
+                    "article_text": text,
+                    "sha256": sources.text_sha256(text),
+                }
+            ]
+
+        def anna_pairs(self) -> dict[str, Any]:
+            return {}
+
+        def verb_derivatives(self, lemma: str) -> dict[str, list[dict[str, Any]]]:
+            return {"adjp": [], "advp": []}
+
+        def vts(self, key: str) -> list[dict[str, Any]]:
+            return []
+
+    class _Def12Aux:
+        class _AuxStress:
+            def helper(self, form: str, tags: str | None, lemma: str | None = None) -> dict[str, Any]:
+                if paradigm.syllables(form) <= 1:
+                    return {"state": "none", "readings": []}
+                return {"state": "marked", "readings": [{"reading": form + "́", "evidence": ["ulif_forms:1"]}]}
+
+        def __init__(self) -> None:
+            self.stress = self._AuxStress()
+            self.forms = {
+                ("futr", "s:1"): "буду",
+                ("futr", "s:2"): "будеш",
+                ("futr", "s:3"): "буде",
+                ("futr", "p:1"): "будемо",
+                ("futr", "p:2"): "будете",
+                ("futr", "p:3"): "будуть",
+                ("past", "m"): "був",
+                ("past", "f"): "була",
+                ("past", "n"): "було",
+                ("past", "p"): "були",
+            }
+
+        def form(self, key: tuple[str, str]) -> dict[str, str] | None:
+            return {"form": self.forms[key], "tags": "verb:imperf"} if key in self.forms else None
+
+    readers = _Def12Readers()
+    aux = _Def12Aux()
+    rows = [
+        {"card_id": "wc_podzv0000101", "word": "подзвонити", "pos": "verb", "entry": 101, "kind": "word", "lesson": 10},
+        {"card_id": "wc_shcho0000102", "word": "що", "pos": "pron", "entry": 102, "kind": "word", "lesson": 1},
+        {"card_id": "wc_velyk0000103", "word": "великий", "pos": "adj", "entry": 103, "kind": "word", "lesson": 3},
+        {"card_id": "wc_liuby0000104", "word": "любити", "pos": "verb", "entry": 104, "kind": "word", "lesson": 5},
+    ]
+    compiled = {r["word"]: build.compile_word_card(readers, r, None, {}, {}, get_aux=lambda: aux) for r in rows}
+    assert all(compiled.values())
+
+    # 1. Stale imperfective «Док. до дзвони́ти.» decision on подзвонити is rejected with decision_sense_aspect_mismatch.
+    podz_card = copy.deepcopy(compiled["подзвонити"])
+    assert podz_card is not None
+    assert "held:perfective_sense_missing" in podz_card["publication"]["holds"]
+    podz_link = examples.meaning_form_link(podz_card["identity"])
+    stale_perf_dec = {
+        "word": "подзвонити",
+        "entry": 101,
+        "sense_id": "s1",
+        "definition_sha256": sources.text_sha256(podz_card["senses"][0]["definition"]),
+        "meaning_form_link_sha256": podz_link,
+        "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "pick-1"},
+        "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-1"},
+        "examples": [],
+    }
+    res_bad_perf = decisions.apply_decision(podz_card, stale_perf_dec, readers, set())
+    assert res_bad_perf["sense_approved"] is False
+    assert "decision_sense_aspect_mismatch" in res_bad_perf["reasons"]
+
+    # Approved genuine perfective s2 («Ви́кликати дзвінком.») passes and clears held:perfective_sense_missing.
+    good_perf_dec = {
+        **stale_perf_dec,
+        "sense_id": "s2",
+        "definition_sha256": sources.text_sha256(podz_card["senses"][1]["definition"]),
+    }
+    res_good_perf = decisions.apply_decision(podz_card, good_perf_dec, readers, set())
+    assert res_good_perf["sense_approved"] is True
+    assert "held:perfective_sense_missing" not in podz_card["publication"]["holds"]
+
+    # 2. Pre-repair decisions on що (header «ЩО¹, чого́») and великий s1.1 («вели́ке, кого, с.») without
+    # `core_government_sha256` reopen to waiting (`decision_government_reopened`), while genuine control `любити` stays approved!
+    for word, sid in (("що", "s1"), ("великий", "s1.1")):
+        card = copy.deepcopy(compiled[word])
+        assert card is not None
+        sense = next(s for s in card["senses"] if s["sense_id"] == sid)
+        pre_repair = {
+            "word": word,
+            "entry": card["identity"]["vesum_entry_ids"][0],
+            "sense_id": sid,
+            "definition_sha256": sources.text_sha256(sense["definition"]),
+            "meaning_form_link_sha256": examples.meaning_form_link(card["identity"]),
+            "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "pick-1"},
+            "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-1"},
+            "examples": [],
+        }
+        reopened = decisions.apply_decision(card, pre_repair, readers, set())
+        assert reopened["sense_approved"] is False
+        assert "decision_government_reopened" in reopened["reasons"]
+
+        # Once re-verified with the repaired `government_sha256`, the decision is accepted.
+        repaired_dec = {
+            **pre_repair,
+            "government_sha256": decisions._core_government_digest(card["dictionary_header"], sense),
+        }
+        accepted = decisions.apply_decision(card, repaired_dec, readers, set())
+        assert accepted["sense_approved"] is True
+
+    # Genuine control «любити» (header government `кого, що` untouched) stays approved even on pre-repair decision.
+    liub_card = copy.deepcopy(compiled["любити"])
+    assert liub_card is not None
+    assert [g["frame"] for g in liub_card["dictionary_header"]["government"]] == ["кого, що"]
+    liub_dec = {
+        "word": "любити",
+        "entry": 104,
+        "sense_id": "s1",
+        "definition_sha256": sources.text_sha256(liub_card["senses"][0]["definition"]),
+        "meaning_form_link_sha256": examples.meaning_form_link(liub_card["identity"]),
+        "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "pick-1"},
+        "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-1"},
+        "examples": [],
+    }
+    liub_res = decisions.apply_decision(liub_card, liub_dec, readers, set())
+    assert liub_res["sense_approved"] is True
+
+
+def test_defect3_5_and_6_cross_ref_foto_no_debug_text_front_partner_and_foldable_disclosure() -> None:
+    """Defect class (Points 3, 5 & 6): фото resolves unrelated sense 1, debug text leaks outside audit, aspect partner hidden, or advanced/rare blocks stay unfolded or alter eligibility."""
+
+    # 1. Cross-reference resolution: «фото» («Те саме, що фотогра́фія 2.») resolves sense 2 (picture), never unrelated sense 1 (method).
+    class _FotoReaders:
+        def sum20_official(self, key: str) -> list[dict[str, Any]]:
+            return []
+
+        def sum20_mirror(self, key: str) -> list[dict[str, Any]]:
+            if key == "фотографія":
+                text = (
+                    "фотографія ФОТОГРА́ФІЯ, ї, ж. "
+                    "1. Спосіб одержання зображення на світлочутливому матеріалі. "
+                    "2. Знімок, зроблений таким способом; фотознімок. Джерело: СУМ-20"
+                )
+                return [
+                    {
+                        "table": "sum20_mirror_articles",
+                        "id": 149984,
+                        "headword": key,
+                        "article_text": text,
+                        "sha256": "a" * 64,
+                    }
+                ]
+            if key == "обробляти":
+                text = (
+                    "обробляти ОБРОБЛЯ́ТИ¹, я́ю, я́єш, недок. 1. Піддавати обробці. 2. Упорядковувати дані. "
+                    "ОБРОБЛЯ́ТИ², я́ю, я́єш, недок. 1. Інший омонім. Джерело: СУМ-20"
+                )
+                return [
+                    {
+                        "table": "sum20_mirror_articles",
+                        "id": 71793,
+                        "headword": key,
+                        "article_text": text,
+                        "sha256": "b" * 64,
+                    }
+                ]
+            return []
+
+        def vts(self, key: str) -> list[dict[str, Any]]:
+            return []
+
+    foto_rec: dict[str, Any] = {
+        "headword": "фото",
+        "grammar": {"pos": "noun"},
+        "senses": [{"sense_id": "s1", "number": 1, "definition": "Те саме, що фотогра́фія 2.", "qualifier": ""}],
+    }
+    build.resolve_cross_references(foto_rec, _FotoReaders())
+    ref = foto_rec["senses"][0]["cross_reference"]
+    assert ref["status"] == "resolved"
+    assert ref["sense_number"] == 2
+    assert "Знімок" in ref["definition"] and "Спосіб" not in ref["definition"]
+
+    sup_rec: dict[str, Any] = {
+        "headword": "ходити",
+        "grammar": {"pos": "verb"},
+        "senses": [{"sense_id": "s1", "number": 1, "definition": "Те саме, що обробля́ти¹ 2.", "qualifier": ""}],
+    }
+    build.resolve_cross_references(sup_rec, _FotoReaders())
+    assert sup_rec["senses"][0]["cross_reference"]["status"] == "resolved"
+    assert "Упорядковувати" in sup_rec["senses"][0]["cross_reference"]["definition"]
+
+    # 2. Front aspect partner, folded advanced forms & rare senses, zero debug text, eligibility kept independent of disclosure.
+    committed = _committed_records()
+    verb_card = copy.deepcopy(
+        next(r for r in committed if r["card_id"] == "wc_mksarbeeytde")
+    )  # писати (paired with написати)
+    verb_card["senses"] = [
+        {"sense_id": "s1", "number": 1, "definition": "Зображати графічні знаки.", "qualifier": "", "government": []},
+        {"sense_id": "s2", "number": 2, "definition": "Створювати текст.", "qualifier": "", "government": []},
+        {"sense_id": "s3", "number": 3, "definition": "Застаріле значення.", "qualifier": "заст.", "government": []},
+    ]
+    verb_card["views"] = {"a1": {"sense_id": "s1", "lesson": 2}}
+    verb_card["examples"] = [
+        {
+            "state": "admitted",
+            "text": "Я пишу лист.",
+            "sense_id": "s1",
+            "attribution": "Підручник",
+            "passage": {"table": "textbooks", "id": 1, "span": [0, 12], "source_file": "1-klas-ukrmova-2023"},
+            "review": {"id": "rev-1", "reviewer_model": "gpt-6.2-sol"},
+        }
+    ]
+    # Required unfinished card with unresolved cell stress must stay waiting AND hide raw debug text from learner view.
+    blocked_card = copy.deepcopy(verb_card)
+    blocked_card["card_id"] = "wc_blockstress1"
+    blocked_card["headword"] = "настати"
+    blocked_card["publication"] = {
+        "status": "blocked",
+        "blockers": ["required_stress_unresolved"],
+        "blocked_cells": ["past:m"],
+        "holds": [],
+        "notices": [],
+    }
+    blocked_card["paradigm"]["own_columns"][0]["sections"]["past"][0]["stress_state"] = "unresolved:ulif_slot_omitted"
+    blocked_card["paradigm"]["own_columns"][0]["sections"]["past"][0]["forms"][0]["stress"] = {
+        "state": "unresolved:ulif_slot_omitted",
+        "readings": [],
+    }
+    fin_ok, reasons_ok = build.evaluate_card(verb_card, {"sense_approved": True, "admitted_examples": 1, "reasons": []})
+    fin_blk, reasons_blk = build.evaluate_card(
+        blocked_card, {"sense_approved": True, "admitted_examples": 1, "reasons": []}
+    )
+    assert fin_ok is True and reasons_ok == []
+    assert fin_blk is False and "required_stress_unresolved" in reasons_blk
+
+    html = preview.render_browse_page(
+        [verb_card, blocked_card],
+        [{"card_id": blocked_card["card_id"], "word": "настати", "lesson": 2, "reasons": reasons_blk}],
+        {"pins": {}},
+        lessons={verb_card["card_id"]: 2, blocked_card["card_id"]: 2},
+        finished_ids={verb_card["card_id"]},
+    )
+    doc = _parse_html(html)
+    assert "наголос не підтверджено" not in html
+    assert "Статтю для" not in html
+
+    v_el = doc.find(tag="article", elem_id=verb_card["card_id"])
+    assert v_el is not None and v_el.attrs.get("data-state") == "finished"
+    # Aspect partner appears prominently on the front outside collapsed details.
+    partner_front = v_el.find(tag="p", cls="wc-partner-front")
+    assert partner_front is not None and "написа́ти" in partner_front.visible_text()
+    # Advanced verb forms & rare/historical senses are folded in closed <details>, keeping valid content reachable.
+    adv_details = v_el.find(tag="details", cls="wc-advanced-forms")
+    assert adv_details is not None and "open" not in adv_details.attrs
+    assert "Умовний спосіб" in adv_details.visible_text()
+    rare_details = v_el.find(tag="details", cls="wc-rare-senses")
+    assert rare_details is not None and "open" not in rare_details.attrs
+    assert "Застаріле значення." in rare_details.visible_text()
+
+    b_el = doc.find(tag="article", elem_id="wc_blockstress1")
+    assert b_el is not None and b_el.attrs.get("data-state") == "waiting"
+    b_audit = b_el.find(tag="details", cls="wc-audit")
+    assert b_audit is not None
+    assert any(li.attrs.get("data-check") == "form-stress" for li in b_audit.find_all(tag="li"))

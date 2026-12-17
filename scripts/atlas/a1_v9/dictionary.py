@@ -88,10 +88,70 @@ FRAME_PREPS = (
     "для",
 )
 GOV_START = re.compile(
-    r"(?<![\w-])(?:(?:" + "|".join(FRAME_PREPS) + r")\s+)?(?:" + "|".join(sorted(CASE_WORDS)) + r")(?![\w])"
+    r"(?<![\w\u0301-])(?:(?:" + "|".join(FRAME_PREPS) + r")\s+)?(?:" + "|".join(sorted(CASE_WORDS)) + r")(?![\w\u0301])"
 )
 PREP_CASES = {"род": "родовим", "дав": "давальним", "знах": "знахідним", "оруд": "орудним", "місц": "місцевим"}
-PREP_GOV = re.compile(r"з (род|дав|знах|оруд|місц)\. в\.")
+PREP_GOV = re.compile(r"(?<![\w-])(?:з|із|зі)\s+(род|дав|знах|оруд|місц)\.\s*в\.")
+PREP_GOV_COMBO = re.compile(
+    r"(?<![\w-])(?:з|із|зі)\s+(род|дав|знах|оруд|місц)\.(?:\s*,\s*(род|дав|знах|оруд|місц)\.)?"
+    r"\s+і\s+(род|дав|знах|оруд|місц)\.\s*(?:в\.|відмінками)"
+)
+# Inflectional endings / notes that must never be mistaken for government frames.
+INFLECTION_GENDER_AFTER = re.compile(r"^\s*,\s*(?:ч|ж|с|мн)\.")
+INFLECTION_HEADER_POS = re.compile(
+    r"(?<![\w-])(?:займ|прикм|числ|прийм|спол|част|виг|присл|невідм|недок|док)\."
+    r"|(?:^|[ ,;])(?:ч|ж|с|мн)\.(?=[,;\s]|$)"
+)
+INFLECTION_PREP_NOTE_IN_HDR = re.compile(r"(?<![\w-])(?:після|з|із|зі)\s+прийм\.", re.IGNORECASE)
+INFLECTION_PREP_PAREN = re.compile(r"\(\s*з\s+прийм\.[^)]*\)", re.IGNORECASE)
+CONJ_WORD_BEFORE = re.compile(r"(?<![\w-])(?:з|із|зі)\s+спол\.\s*(?:[а-яіїєґ'’ʼ-]+,\s*)*$", re.IGNORECASE)
+IMPERF_ONLY_QUAL = re.compile(
+    r"(?<![\w-])(?:(?:тільки|лише|перев\.)\s+недок\.|недок\.(?!\s+і\s+док\.))",
+    re.IGNORECASE,
+)
+PERF_EXPLICIT_QUAL = re.compile(
+    r"(?<![\w-])(?:(?:тільки|лише)\s+док\.|док\.(?!\s+і\s+недок\.))",
+    re.IGNORECASE,
+)
+DOK_DO_REF = re.compile(r"^\s*док\.\s+до\s+([А-ЯІЇЄҐа-яіїєґ'’`\u0301-]+)", re.IGNORECASE)
+SUBORD_CLAUSE_STOP = re.compile(
+    r"(?:;\s*|\(\s*|(?<![\w-])(?:як|що|щоб|коли|де|куди|звідки|хто|який|яка|яке|які|котрий|чи|"
+    r"прот\.|протилежне|див\.)(?![\w'-]))",
+    re.IGNORECASE,
+)
+PREPOSITION_TOKENS = frozenset(
+    {
+        "в",
+        "у",
+        "на",
+        "до",
+        "від",
+        "од",
+        "з",
+        "із",
+        "зі",
+        "зо",
+        "за",
+        "під",
+        "над",
+        "перед",
+        "між",
+        "через",
+        "без",
+        "для",
+        "про",
+        "по",
+        "при",
+        "біля",
+        "коло",
+        "після",
+        "крім",
+        "окрім",
+        "проти",
+        "серед",
+        "навколо",
+    }
+)
 SG_ONLY = re.compile(r"(?:тільки|лише) одн\.")
 PL_ONLY = re.compile(r"(?:тільки|лише) мн\.")
 # Usage labels of the СУМ-20 and ВТС abbreviation lists that a header may print for the whole homonym
@@ -115,9 +175,11 @@ _HEADER_LABEL_TAIL_OK = re.compile(
 )
 ATTRIBUTION = re.compile(r"\(([А-ЯІЇЄҐ][^()]{0,70})\)(?=\s*(?:;|\.|//|$))")
 WORD = re.compile(r"[А-Яа-яЄєІіЇїҐґ'ʼ’]+")
-# Usage notes inside a header/sense that mention another POS («у сполуч. із займ. “я”», «з підсил. част. ж»).
+# Usage notes inside a header/sense that mention another POS («у сполуч. із займ. “я”», «із особ. займ.», «з підсил. част. ж»).
 COMBINED_POS_NOTE = re.compile(
-    r"(?:(?:також\s+)?(?:у\s+сполуч\.\s+)?)?(?:з|із|зі)\s+(?:підсил\.\s+)?(?:займ|спол|числ|прийм|част|присл|ім|прикм)\."
+    r"(?:(?:також\s+)?(?:у\s+сполуч\.\s+)?)?(?:з|із|зі)\s+"
+    r"(?:(?:підсил|особ|присв|вказ|пит|відносн|запереч|означ|неознач|зворот)\.\s+)?"
+    r"(?:займ|спол|числ|прийм|част|присл|ім|прикм)\."
 )
 IN_MEANING_POS = re.compile(r"\bу\s+знач\.\s+(?:[а-яіїєґ'’]+\s+){0,2}(присл|прийм|спол|част|виг|займ|числ|прикм|ім)\.")
 IN_MEANING_PREDIC = re.compile(r"\b(?:у\s+знач\.\s+)?(?:присудк\.\s*сл\.|пред\.)")
@@ -909,7 +971,10 @@ def partition_pos(source: dict[str, Any], part: dict[str, Any]) -> set[str | Non
         derived = DERIVED_POS_OPEN.match(body_open)
         if derived and derived.group(1).casefold() in ("док", "недок"):
             inferred = "verb"
-    return {part.get("pos"), inferred}
+    part_pos = part.get("pos")
+    if part_pos == "pron" and inferred == "prep" and COMBINED_POS_NOTE.search(plain(header_text).casefold()):
+        part_pos = "prep"
+    return {part_pos, inferred}
 
 
 def partition_aspect(source: dict[str, Any], part: dict[str, Any], spelling: str) -> str | None:
@@ -984,6 +1049,12 @@ DAMAGED_ANTONYM_TAIL = re.compile(r"\s*;\s*[ІI]прот\..*$")
 CONTENTLESS_DEF_END = re.compile(
     r"(?:(?:при|на|для|з)\s+(?:позначенн[іяю]|позначенням|означенн[іяю]|означенням)"
     r"|(?:у|в)\s+знач\.?|(?:у|в)живається)[\s.:;]*$",
+    re.IGNORECASE,
+)
+TRUNCATED_PREP_DEF = re.compile(
+    r"^(?:У|В)живається\s+(?:при|на|для)\s+(?:позначенн[ія]|означенн[ія])\s+"
+    r"(?:(?:особи|предмета|предметів|місця|простору|маси|речовини|покриву|шару|явища|дії)"
+    r"(?:\s*,\s*|\s+(?:і|й|та)\s+т\.\s*ін\.)?)+[\s.;:]*$",
     re.IGNORECASE,
 )
 LIST_FIRST_POINT = re.compile(r"\s*(?:[–—]\s*)?(?:[Аа]\)|1\)|\(1\))\s+")
@@ -1281,6 +1352,8 @@ def definition_damaged(
         return "repeated_word"
     if CONTENTLESS_DEF_END.search(text):
         return "contentless_definition"
+    if source_table == "sum20_mirror_articles" and TRUNCATED_PREP_DEF.match(text):
+        return "truncated_preposition_definition"
     if source_table == "sum20_mirror_articles" and vts_definitions and text not in vts_definitions:
         for vts_def in vts_definitions:
             stem = vts_def.rstrip(".")
@@ -1302,27 +1375,104 @@ def definition_damaged(
     return None
 
 
-def government(text: str, start: int, end: int, locator_of) -> list[dict[str, Any]]:
+def _prep_case_prefix(case_abbrev: str) -> str:
+    """Правопис 2019 § 25: «зі» before initial consonant cluster «зн-» («зі знахідним»), «з» elsewhere."""
+    return "зі" if case_abbrev == "знах" else "з"
+
+
+def _prep_case_reading(cases: list[str]) -> str:
+    prefix = _prep_case_prefix(cases[0])
+    names = [PREP_CASES[c] for c in cases]
+    if len(names) == 1:
+        return f"{prefix} {names[0]} відмінком"
+    if len(names) == 2:
+        return f"{prefix} {names[0]} і {names[1]} відмінками"
+    return f"{prefix} {', '.join(names[:-1])} і {names[-1]} відмінками"
+
+
+def _mask_inflection_notes(segment: str, *, is_header: bool) -> str:
+    """Replace inflectional endings/notes with equal-length spaces so character offsets stay exact."""
+    chars = list(segment)
+
+    def _blank(a: int, b: int) -> None:
+        for idx in range(max(0, a), min(len(chars), b)):
+            chars[idx] = " "
+
+    # Parenthetical preposition inflection notes on pronouns: «(з прийм. ні з ким, ні до кого...)».
+    for match in INFLECTION_PREP_PAREN.finditer(segment):
+        _blank(match.start(), match.end())
+
+    if is_header:
+        # In a dictionary header, anything before the explicit POS label («ХТО¹, кого́, займ.»,
+        # «ЩО¹, чого́, знах. в. що, ... займ.») is own-lemma inflection, never government.
+        # Ignore «після прийм.» / «з прийм.» notes that appear inside pronoun inflection text.
+        scan = INFLECTION_PREP_NOTE_IN_HDR.sub(lambda m: " " * (m.end() - m.start()), "".join(chars))
+        pos_match = INFLECTION_HEADER_POS.search(scan)
+        if pos_match:
+            _blank(0, pos_match.end())
+    return "".join(chars)
+
+
+def _is_inflection_candidate(segment: str, match: re.Match[str]) -> bool:
+    """True when a GOV_START candidate is a dictionary inflection ending or conjunction word."""
+    before = segment[: match.start()]
+    after = segment[match.end() :]
+    # «у знач. ім. вели́ке, кого, с.» / «мале́нький, кого, ч.» / «гаря́че, чого, с.»:
+    # genitive ending right before a gender/number abbreviation.
+    if INFLECTION_GENDER_AFTER.match(after):
+        return True
+    # «зі спол. що, коли», «перев. із спол. що»: «що» names the conjunction, not a governed case.
+    return bool(CONJ_WORD_BEFORE.search(before))
+
+
+def stripped_inflection_government(text: str, start: int, end: int, *, is_header: bool = False) -> bool:
+    """True when the legacy government scanner would have falsely extracted an inflection ending here."""
+    segment = text[start:end].replace(ACUTE, "")
+    masked = _mask_inflection_notes(segment, is_header=is_header)
+    for candidate in GOV_START.finditer(segment):
+        if re.search(r"(?:те саме|те ж),\s*$", segment[: candidate.start()]):
+            continue
+        if masked[candidate.start() : candidate.end()].strip() == "":
+            return True
+        if _is_inflection_candidate(segment, candidate):
+            return True
+    return False
+
+
+def government(text: str, start: int, end: int, locator_of, *, is_header: bool = False) -> list[dict[str, Any]]:
     """Frames printed before a definition (`кого, що`; `з род. в.`), quoted exactly."""
     out = []
     segment = text[start:end]
-    for match in PREP_GOV.finditer(segment):
+    covered_spans: list[tuple[int, int]] = []
+    for match in PREP_GOV_COMBO.finditer(segment):
         a, b = start + match.start(), start + match.end()
-        out.append(
-            {"frame": text[a:b], "reading": f"з {PREP_CASES[match.group(1)]} відмінком", "locator": locator_of(a, b)}
-        )
+        cases = [g for g in match.groups() if g]
+        out.append({"frame": text[a:b], "reading": _prep_case_reading(cases), "locator": locator_of(a, b)})
+        covered_spans.append((match.start(), match.end()))
+    for match in PREP_GOV.finditer(segment):
+        if any(cs <= match.start() and match.end() <= ce for cs, ce in covered_spans):
+            continue
+        a, b = start + match.start(), start + match.end()
+        out.append({"frame": text[a:b], "reading": _prep_case_reading([match.group(1)]), "locator": locator_of(a, b)})
+    masked = _mask_inflection_notes(segment, is_header=is_header)
     # A frame may open with its preposition («на кого, що»); «що» closing «те саме, що» is a
-    # cross-reference, not a frame.
+    # cross-reference, not a frame. Inflection endings («вели́ке, кого, с.», «ЩО¹, чого́») and
+    # conjunction words after «із спол.» are excluded at this parsing boundary.
     first = None
-    for candidate in GOV_START.finditer(segment):
-        if not re.search(r"(?:те саме|те ж),\s*$", segment[: candidate.start()]):
-            first = candidate
-            break
+    for candidate in GOV_START.finditer(masked):
+        if re.search(r"(?:те саме|те ж),\s*$", masked[: candidate.start()]):
+            continue
+        if _is_inflection_candidate(masked, candidate):
+            continue
+        first = candidate
+        break
     if first is None:
         return out
-    stops = [m.start() for m in re.finditer(r"[.;,](?=\s|$)", segment) if m.start() > first.start()]
-    for stop in sorted([*stops, len(segment)], reverse=True):
-        frame = segment[first.start() : stop].rstrip(" ,.;")
+    stops = [m.start() for m in re.finditer(r"[.;,](?=\s|$)", masked) if m.start() > first.start()]
+    for stop in sorted([*stops, len(masked)], reverse=True):
+        frame = masked[first.start() : stop].rstrip(" ,.;")
+        if not frame or frame != segment[first.start() : first.start() + len(frame)]:
+            continue
         words = [w.lower() for w in WORD.findall(frame)]
         if words and all(word in GOV_TOKENS for word in words):
             a = start + first.start()
@@ -1438,7 +1588,7 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
     header = {
         "text": text[h_start:h_end].strip(),
         "locator": locator_of(h_start, h_end),
-        "government": government(text, h_start, h_end, locator_of),
+        "government": government(text, h_start, h_end, locator_of, is_header=True),
         "singular_only": [
             locator_of(h_start + m.start(), h_start + m.end()) for m in SG_ONLY.finditer(text[h_start:h_end])
         ],
@@ -1831,3 +1981,280 @@ def noninfl_senses(source: dict[str, Any], part: dict[str, Any]) -> list[dict[st
         for item in extracted
         if item.get("definition") and NONINFL_QUALIFIER.search(plain(item.get("qualifier") or "").casefold())
     ]
+
+
+def is_combined_aspect_article(
+    aspect_heads_list: list[dict[str, Any]] | None,
+    redirect: dict[str, Any] | None,
+    lemma: str,
+) -> bool:
+    """True when the bound article is a combined `недок., ... док.` pair or redirects a perfective to another lemma."""
+    aspects = {str(ah.get("aspect") or "") for ah in (aspect_heads_list or []) if ah.get("aspect")}
+    if {"imperf", "perf"} <= aspects:
+        return True
+    return bool(redirect and redirect.get("to") and _head_key(str(redirect["to"])) != _head_key(lemma))
+
+
+def _verb_infinitive_aspects(
+    raw_token: str,
+    analyses: Callable[[str], list[dict[str, Any]]] | None,
+    ulif_entries: Callable[[str], list[dict[str, Any]]] | None,
+) -> set[str]:
+    """VESUM aspect set (`{'perf'}`, `{'imperf'}`, `{'imperf', 'perf'}`, or empty) for a verb infinitive token."""
+    bare = plain(raw_token).replace("’", "'").replace("ʼ", "'").lower()
+    if analyses is None:
+        return set()
+    rows = [
+        row
+        for row in analyses(bare)
+        if row.get("pos") == "verb"
+        and "inf" in str(row.get("tags") or "").split(":")
+        and not (set(str(row.get("tags") or "").split(":")) & _VESUM_NONCLEAN)
+    ]
+    if not rows:
+        return set()
+    aspects = {"perf" if "perf" in str(r.get("tags") or "").split(":") else "imperf" for r in rows}
+    if len(aspects) > 1 and ACUTE in raw_token and ulif_entries is not None:
+        stressed = raw_token.replace("’", "'").replace("ʼ", "'").lower()
+        ul_aspects: set[str] = set()
+        for entry in ulif_entries(bare):
+            if entry.get("status") != "ok":
+                continue
+            head = str(entry.get("headword") or "").replace("’", "'").replace("ʼ", "'").lower()
+            if head != stressed:
+                continue
+            label = str(entry.get("label") or "")
+            if re.search(r"(?<![\w])недоконаного", label):
+                ul_aspects.add("imperf")
+            if re.search(r"(?<![\wе])доконаного", label) or "і доконаного" in label:
+                ul_aspects.add("perf")
+        if len(ul_aspects) == 1:
+            return ul_aspects
+    return aspects
+
+
+def classify_perfective_sense(
+    sense: dict[str, Any],
+    *,
+    analyses: Callable[[str], list[dict[str, Any]]] | None = None,
+    ulif_entries: Callable[[str], list[dict[str, Any]]] | None = None,
+    is_combined_article: bool = False,
+    own_entries: set[int] | None = None,
+) -> str:
+    """Classify one dictionary sense for a perfective verb using verified aspect evidence and VESUM.
+
+    Returns:
+      - `'imperfective_only'`: explicitly tagged only imperfective (`тільки недок.` / `недок.`)
+      - `'perfective'`: attested perfective verbal lead or explicit perfective sense
+      - `'imperfective'`: literal imperfective wording or cross-reference to an imperfective verb
+      - `'unresolved'`: combined-article sense whose wording cannot be attested as perfective
+    """
+    qual_raw = str(sense.get("qualifier") or "")
+    qual = plain(qual_raw).casefold()
+    if re.search(r"у\s+знач\.\s+(?:[а-яіїєґ'’ʼ-]+\.\s+)*(?:част\.|виг\.|вставн\.|спол\.|прийм\.)", qual):
+        return "non_verbal"
+    has_imperf_qual = bool(IMPERF_ONLY_QUAL.search(qual))
+    has_perf_qual = bool(PERF_EXPLICIT_QUAL.search(qual))
+    if has_imperf_qual and not has_perf_qual:
+        return "imperfective_only"
+    if has_perf_qual and not has_imperf_qual:
+        return "perfective"
+
+    # A sense restricted via «наказ. сп. <form>» exclusively to this perfective verb's own imperative
+    # (e.g. «дай» on дати) is explicitly perfective-scoped.
+    if own_entries and analyses is not None:
+        impr_forms = imperative_qualifier_forms(qual_raw)
+        if impr_forms:
+            matched_own = False
+            for word in impr_forms:
+                entries = {
+                    int(row["entry_id"])
+                    for row in analyses(word)
+                    if row.get("pos") == "verb" and "impr" in str(row.get("tags") or "").split(":")
+                }
+                if entries and (entries & own_entries):
+                    matched_own = True
+            if matched_own:
+                return "perfective"
+
+    defn = str(sense.get("definition") or "").strip()
+    if not defn:
+        return "unresolved"
+
+    # «Док. до <verb>» points to an imperfective verb article and is not itself a perfective wording.
+    dok_m = DOK_DO_REF.match(defn)
+    if dok_m:
+        ref = sense.get("cross_reference")
+        if isinstance(ref, dict) and ref.get("status") == "resolved" and ref.get("definition"):
+            return classify_perfective_sense(
+                {"definition": ref["definition"], "qualifier": ""},
+                analyses=analyses,
+                ulif_entries=ulif_entries,
+                is_combined_article=True,
+            )
+        target = _head_key(dok_m.group(1))
+        t_aspects = _verb_infinitive_aspects(target, analyses, ulif_entries)
+        if not t_aspects or "imperf" in t_aspects:
+            return "imperfective"
+        return "perfective"
+
+    # Extract matrix predicate infinitive(s) from the opening definition clause (before ';', '(',
+    # or subordinate/contrast markers).
+    stop_m = SUBORD_CLAUSE_STOP.search(defn)
+    opening = defn[: stop_m.start()] if stop_m else defn
+    raw_tokens = STRESSED_TOKEN.findall(opening)
+    matrix_aspects: list[set[str]] = []
+    prev_bare = ""
+    for raw_tok in raw_tokens:
+        bare = plain(raw_tok).replace("’", "'").replace("ʼ", "'").lower()
+        if prev_bare in PREPOSITION_TOKENS:
+            prev_bare = bare
+            continue
+        aspects = _verb_infinitive_aspects(raw_tok, analyses, ulif_entries)
+        prev_bare = bare
+        if not aspects:
+            continue
+        matrix_aspects.append(aspects)
+        # Once a phase/modal governor (e.g. «Почати пересуватися») opens the definition, its
+        # governed complement infinitive does not alter the matrix aspect.
+        if bare in INFINITIVE_GOVERNORS:
+            break
+
+    if matrix_aspects:
+        if any(a == {"imperf"} for a in matrix_aspects):
+            return "imperfective"
+        if all(a == {"perf"} for a in matrix_aspects):
+            return "perfective"
+        # Ambiguous matrix infinitive (e.g. «Подавати допомогу» where подавати has both imperf/perf
+        # entries in VESUM): a combined imperfective-led article cannot certify a perfective lead.
+        return "imperfective" if is_combined_article else "perfective"
+
+    return "unresolved" if is_combined_article else "perfective"
+
+
+# ------------------------------------------------------------------ allowlisted phraseology
+
+
+_SUM20_PHRASE_HEAD = re.compile(r"\((\d{1,3})\)\s+([^–—\n]{2,180}?)\s+[–—]\s+")
+_VTS_PHRASE_HEAD = re.compile(r"(?:^|[.?!]\s+)([А-ЯІЇЄҐ][А-Яа-яЄєІіЇїҐґ'’ʼ`\u0301\s(),!;/-]{2,100}?)\s+—\s+")
+_PHRASE_OPTIONAL_BRACKET = re.compile(r"\[[^\]]*\]")
+_PHRASE_ANGLE_VARIANT = re.compile(r"<([^<>]{2,120})>")
+_PHRASE_MULTI_TIME_CONFLATION = re.compile(
+    r"\(\s*(?:дня|вечора|удень|увечері|ввечері)\s*(?:,\s*(?:дня|вечора|удень|увечері|ввечері))*\s*\)",
+    re.IGNORECASE,
+)
+
+
+def _norm_phrase_key(text: str) -> str:
+    cleaned = plain(text).replace("`", "").replace("’", "'").replace("ʼ", "'").replace("\ufffd", "")
+    cleaned = re.sub(r"[^А-Яа-яЄєІіЇїҐґ' -]+", " ", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip().lower()
+
+
+def _phrase_head_variants(raw_head: str) -> list[str]:
+    """Expand СУМ-20/ВТС phrase head variants (`До́брий ра́нок! <До́брого ра́нку!>`, `Як [ідуть ...] спра́ви`)."""
+    cleaned = raw_head.replace("\ufffd", "")
+    variants: list[str] = []
+    for angle in _PHRASE_ANGLE_VARIANT.findall(cleaned):
+        # Strip leading qualifiers like «рідше» inside angle brackets.
+        body = re.sub(r"^\s*(?:рідше|розм\.|заст\.|діал\.)\s+", "", angle, flags=re.IGNORECASE)
+        variants.append(body)
+    main = _PHRASE_ANGLE_VARIANT.sub("", cleaned)
+    for part in re.split(r";", main):
+        variants.append(part)
+        if "[" in part:
+            variants.append(_PHRASE_OPTIONAL_BRACKET.sub(" ", part))
+    out: list[str] = []
+    for v in variants:
+        key = _norm_phrase_key(v)
+        if key and key not in out:
+            out.append(key)
+    return out
+
+
+def phrase_entries(source: dict[str, Any], phrase: str) -> list[dict[str, Any]]:
+    """Extract exact verbatim phraseology definitions for `phrase` from one allowlisted dictionary article.
+
+    Rejects multi-time conflated entries like «Доброго ранку (дня, вечора) — ... вранці (удень, увечері)»
+    and never falls back to a single component's unrelated sense 1.
+    """
+    target_key = _norm_phrase_key(phrase)
+    if not target_key:
+        return []
+    text = source["article_text"]
+    footer = FOOTER.search(text)
+    end = footer.start() if footer else len(text)
+    body = text[:end]
+    table = source["table"]
+    pattern = _VTS_PHRASE_HEAD if table == "slovnyk_me_entries" else _SUM20_PHRASE_HEAD
+    out: list[dict[str, Any]] = []
+    for match in pattern.finditer(body):
+        if table == "slovnyk_me_entries":
+            raw_head = match.group(1)
+            head_start, head_end = match.start(1), match.end(1)
+        else:
+            raw_head = match.group(2)
+            head_start, head_end = match.start(2), match.end(2)
+        def_start = match.end()
+        # End at the first sentence stop not inside abbreviations like «і т. ін.».
+        def_end = _end_of_definition(body, def_start, min(end, def_start + 360))
+        raw_def = body[def_start:def_end]
+        # Skip cross-reference stubs like «... див. ранок» inside phraseology.
+        if re.search(r"(?<![\w-])див\.\s+", raw_head, re.IGNORECASE):
+            continue
+        if _PHRASE_MULTI_TIME_CONFLATION.search(raw_head) or _PHRASE_MULTI_TIME_CONFLATION.search(raw_def):
+            continue
+        if target_key not in _phrase_head_variants(raw_head):
+            continue
+        definition = raw_def.strip()
+        if not definition:
+            continue
+        out.append(
+            {
+                "phrase": target_key,
+                "head_text": raw_head.replace("\ufffd", "").strip(),
+                "head_locator": _locator(source, head_start, head_end),
+                "definition": definition,
+                "definition_locator": _locator(source, def_start, def_end),
+                "source": table,
+                "source_label": SOURCE_LABELS[table],
+                "id": source["id"],
+                "sha256": source["sha256"],
+            }
+        )
+    return out
+
+
+def lookup_phrase_sense(readers: Any, phrase: str) -> dict[str, Any] | None:
+    """Resolve one exact phraseology definition under allowlist precedence (СУМ-20 → mirror → ВТС; never СУМ-11)."""
+    if not all(hasattr(readers, attr) for attr in ("sum20_official", "sum20_mirror", "vts")):
+        return None
+    tokens = [t.lower().replace("’", "'").replace("ʼ", "'") for t in WORD.findall(plain(phrase))]
+    if len(tokens) < 2:
+        return None
+    # Collect candidate dictionary headwords (content lemmas first, via VESUM when available, plus surface tokens).
+    lookup_keys: list[str] = []
+    analyses_fn = getattr(readers, "analyses", None)
+    for tok in reversed(tokens):
+        if len(tok) <= 2 and tok in PREPOSITION_TOKENS:
+            continue
+        if analyses_fn is not None:
+            for row in analyses_fn(tok):
+                if set(str(row.get("tags") or "").split(":")) & _VESUM_NONCLEAN:
+                    continue
+                lem = str(row.get("lemma") or "").lower().replace("’", "'").replace("ʼ", "'")
+                if lem and lem not in lookup_keys:
+                    lookup_keys.append(lem)
+        if tok not in lookup_keys:
+            lookup_keys.append(tok)
+
+    for method in ("sum20_official", "sum20_mirror", "vts"):
+        reader = getattr(readers, method)
+        for key in lookup_keys:
+            for source in reader(key):
+                if is_empty_stub(source) or redirect_target(source):
+                    continue
+                hits = phrase_entries(source, phrase)
+                if hits:
+                    return hits[0]
+    return None

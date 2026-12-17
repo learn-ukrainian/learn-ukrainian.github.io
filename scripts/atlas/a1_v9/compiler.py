@@ -666,6 +666,29 @@ def _partition_damaged(readers: SourceReaders, lemma: str, source: dict[str, Any
     return _senses_damaged(readers, lemma, source["table"], _partition_senses(source, part))
 
 
+def _partition_has_perfective_sense(
+    readers: SourceReaders, lemma: str, source: dict[str, Any], part: dict[str, Any]
+) -> bool:
+    """True when at least one sense in `(source, part)` is attested as a perfective verbal lead."""
+    if part.get("partition") == "redirect":
+        return False
+    (h_start, h_end), _ = dic.split_senses(source, part["span"])
+    a_heads = dic.aspect_heads(source, (h_start, h_end))
+    is_comb = dic.is_combined_aspect_article(a_heads, part.get("_part_redirect"), lemma)
+    analyses_fn = getattr(readers, "analyses", None)
+    ulif_fn = getattr(readers, "ulif_entries", None)
+    senses = [s for s in _partition_senses(source, part) if s.get("definition")]
+    if not senses:
+        return False
+    first_fit = dic.classify_perfective_sense(
+        senses[0],
+        analyses=analyses_fn,
+        ulif_entries=ulif_fn,
+        is_combined_article=is_comb,
+    )
+    return first_fit == "perfective"
+
+
 def choose_partition(
     readers: SourceReaders,
     lemma: str,
@@ -680,6 +703,7 @@ def choose_partition(
     """Allowlist precedence; inspect every row in a group, return one partition or a typed hold."""
     wanted_hom = _homonym_index(homonym)
     fallback_reason: str | None = None
+    perf_fallback: tuple[dict[str, Any], dict[str, Any]] | None = None
     for group in (readers.sum20_official(lemma), readers.sum20_mirror(lemma), readers.vts(lemma)):
         if not group:
             continue
@@ -745,6 +769,14 @@ def choose_partition(
             if _partition_damaged(readers, lemma, matches[0][0], matches[0][1]):
                 fallback_reason = fallback_reason or "dictionary_definition_damaged"
                 continue
+            if (
+                teaching == "verb"
+                and aspect == "perf"
+                and not _partition_has_perfective_sense(readers, lemma, matches[0][0], matches[0][1])
+            ):
+                if perf_fallback is None:
+                    perf_fallback = matches[0]
+                continue
             return matches[0][0], matches[0][1], None
         if len(matches) > 1:
             return None, None, "dictionary_homonym_unbound"
@@ -767,6 +799,16 @@ def choose_partition(
                     redir_meta = {"from": dic._locator(r_src, *r_part["span"]), "to": target}
                     resolved_redirects.append((t_src, {**t_part, "_part_redirect": redir_meta}))
             if len(resolved_redirects) == 1:
+                if (
+                    teaching == "verb"
+                    and aspect == "perf"
+                    and not _partition_has_perfective_sense(
+                        readers, lemma, resolved_redirects[0][0], resolved_redirects[0][1]
+                    )
+                ):
+                    if perf_fallback is None:
+                        perf_fallback = resolved_redirects[0]
+                    continue
                 return resolved_redirects[0][0], resolved_redirects[0][1], None
             if len(resolved_redirects) > 1:
                 return None, None, "dictionary_homonym_unbound"
@@ -784,13 +826,15 @@ def choose_partition(
             fallback_reason = fallback_reason or "dictionary_homonym_unbound"
             continue
         if saw_pos_mismatch:
-            if fallback_reason == "dictionary_definition_damaged":
+            if fallback_reason == "dictionary_definition_damaged" or perf_fallback is not None:
                 continue
             return None, None, "dictionary_pos_mismatch"
         if saw_unresolved:
-            if fallback_reason == "dictionary_definition_damaged":
+            if fallback_reason == "dictionary_definition_damaged" or perf_fallback is not None:
                 continue
             return None, None, "dictionary_partition_unresolved"
+    if perf_fallback is not None:
+        return perf_fallback[0], perf_fallback[1], None
     return None, None, fallback_reason or "dictionary_entry_missing"
 
 
@@ -1338,7 +1382,9 @@ def _ulif_confirmed(form: dict[str, Any], stress: StressContext | None = None) -
         # A one-syllable form carries no stress mark; the bound ULIF entry must list it (стіл).
         return stress is not None and stress.lists(form["plain"], form["tags"])
     return form["stress"]["state"] == "marked" and any(
-        ev.startswith("ulif_forms:") for reading in form["stress"]["readings"] for ev in reading["evidence"]
+        ev.startswith(("ulif_forms:", "pravopys_2019_"))
+        for reading in form["stress"]["readings"]
+        for ev in reading["evidence"]
     )
 
 
@@ -1412,6 +1458,73 @@ def omit_unverified_variants(
         cell["forms"] = keep
         cell["stress_state"] = cell_stress(keep)
     return omitted
+
+
+_REFL_PASSIVE_OR_IMPERS_QUAL = re.compile(
+    r"(?<![\w-])(?:безос|заст|арх|діал|рідко)\.|\bтільки\s+3\s+ос\.",
+    re.IGNORECASE,
+)
+_REFL_PASSIVE_OR_IMPERS_DEF = re.compile(
+    r"^(?:пас\.\s+до\b|те\s+саме,\s*що\s+|бути\s+[а-яіїєґ'’]+(?:ним|тим)\b|"
+    r"про\s+(?:наявність|певні\s+умови|обставини|можливість)\b|"
+    r"виконуватися|сприйматися|визнаватися|піддаватися|відзначатися)",
+    re.IGNORECASE,
+)
+_REFL_ACTIVE_MARKER = re.compile(
+    r"(?<![\w-])(?:себе|собі|собою|свій|сво[єєїю]|один\s+(?:з\s+)?одн|одне\s+(?:до\s+|з\s+)?одн)",
+    re.IGNORECASE,
+)
+
+
+def _meaningful_reflexive(
+    readers: SourceReaders,
+    lemma: str,
+    aspect: str | None,
+    selection_ids: dict[str, str],
+) -> dict[str, Any] | None:
+    """Return a source-verified reflexive link only when `lemma + 'ся'` is a real reflexive counterpart.
+
+    Excludes passive-only («Пас. до …»), impersonal mood/desire («працюватися», «хотітися», «пітися»),
+    archaic/dialectal/rare, and unattested `-ся` forms. Keeps A1-linked reflexive pairs (`вчити` → `вчитися`,
+    `познайомити` → `познайомитися`, `зустріти` → `зустрітися`) and dictionary-verified reflexive/reciprocal
+    counterparts with their exact dictionary locator.
+    """
+    if lemma.endswith(("ся", "сь")):
+        return None
+    refl_lemma = lemma + "ся"
+    entries = clean_entries(readers, refl_lemma, "verb")
+    if aspect in ("imperf", "perf"):
+        entries = [e for e in entries if verb_aspect(citation(readers.entry_forms(e), refl_lemma)["tags"]) == aspect]
+    if not entries:
+        return None
+    card_id = selection_ids.get(refl_lemma)
+    block = dictionary_block(
+        readers,
+        refl_lemma,
+        "verb",
+        [],
+        aspect=aspect if aspect in ("imperf", "perf") else None,
+    )
+    if block.get("state") != "bound":
+        return None
+    senses = block.get("senses") or []
+    if not senses:
+        return None
+    lead = senses[0]
+    qual = plain(str(lead.get("qualifier") or "")).casefold()
+    defn = plain(str(lead.get("definition") or "")).strip()
+    if not defn or _REFL_PASSIVE_OR_IMPERS_QUAL.search(qual) or _REFL_PASSIVE_OR_IMPERS_DEF.match(defn):
+        return None
+    # Require either an A1 course card link or explicit reflexive/reciprocal semantics in the dictionary definition.
+    if card_id is None and not _REFL_ACTIVE_MARKER.search(defn):
+        return None
+    return {
+        "lemma": refl_lemma,
+        "vesum_entry_ids": entries,
+        "card_id": card_id,
+        "evidence": lead.get("definition_locator") or f"{block['source']}:{block['id']}",
+        "source": block.get("source"),
+    }
 
 
 def _other_entry_imperative(readers: SourceReaders, qualifier: str, own_entries: set[int]) -> bool:
@@ -1611,6 +1724,13 @@ def compile_card(
     elif block["state"] == "bound":
         kept_senses: list[dict[str, Any]] = []
         has_blank_sense = False
+        is_perf_verb = teaching == "verb" and aspect == "perf" and grammar.get("aspect") != "biaspectual"
+        is_combined = (
+            dic.is_combined_aspect_article(block.get("aspect_heads"), block.get("redirect"), lemma)
+            if is_perf_verb
+            else False
+        )
+        perf_lead_ok = False
         for sense in block.get("senses") or []:
             if sense["definition"]:
                 if teaching == "verb" and _other_entry_imperative(
@@ -1625,6 +1745,28 @@ def compile_card(
                             "reason": "other_entry_imperative",
                         }
                     )
+                elif is_perf_verb:
+                    fit = dic.classify_perfective_sense(
+                        sense,
+                        analyses=getattr(readers, "analyses", None),
+                        ulif_entries=getattr(readers, "ulif_entries", None),
+                        is_combined_article=is_combined,
+                        own_entries=set(own_entries),
+                    )
+                    if fit == "imperfective_only":
+                        omitted_senses.append(
+                            {
+                                "sense_id": sense["sense_id"],
+                                "number": sense["number"],
+                                "qualifier": sense["qualifier"],
+                                "locator": sense["qualifier_locator"],
+                                "reason": "imperfective_only_sense",
+                            }
+                        )
+                    else:
+                        if not kept_senses and fit == "perfective":
+                            perf_lead_ok = True
+                        kept_senses.append(sense)
                 else:
                     kept_senses.append(sense)
             elif sense.get("qualifier"):
@@ -1641,6 +1783,8 @@ def compile_card(
         block["senses"] = kept_senses
         if has_blank_sense or not kept_senses:
             holds.append("held:dictionary_sense_unparsed")
+        elif is_perf_verb and not perf_lead_ok:
+            holds.append("held:perfective_sense_missing")
     paradigm: dict[str, Any]
     restrictions: list[dict[str, Any]] = []
     partners: list[dict[str, Any]] = []
@@ -1661,8 +1805,12 @@ def compile_card(
                     p_lexeme = verb_lexeme(readers, aux, partner["lemma"], partner["vesum_entry_ids"])
                     paradigm["partner_columns"] += p_lexeme["columns"]
                     break
-        reflexive = clean_entries(readers, lemma + "ся", "verb")
-        grammar["reflexive"] = {"lemma": lemma + "ся", "vesum_entry_ids": reflexive} if reflexive else None
+        grammar["reflexive"] = _meaningful_reflexive(
+            readers,
+            lemma,
+            aspect if grammar.get("aspect") != "biaspectual" else None,
+            selection_ids,
+        )
     elif teaching in INVARIABLE:
         paradigm = {
             "profile": "invariable",
@@ -1712,7 +1860,12 @@ def compile_card(
             ],
         }
     else:
-        table = nominal_table(forms, stored, teaching, stress)
+        ulif_page = (
+            _read_ulif_paradigm_page(readers, binding["ulif_entry_id"])[0]
+            if binding.get("state") == "bound" and binding.get("ulif_entry_id")
+            else None
+        )
+        table = nominal_table(forms, stored, teaching, stress, ulif_page=ulif_page)
         withheld = table.pop("withheld")
         number = None
         if teaching == "noun":

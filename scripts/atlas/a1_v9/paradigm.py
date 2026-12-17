@@ -69,6 +69,30 @@ RULE_FUTR_ANALYTIC = "pravopys_2019_115_8_1a"
 RULE_PLUPERFECT = "pravopys_2019_115_9"
 RULE_CONDITIONAL = "pravopys_2019_117"
 RULE_IMPR_ANALYTICAL = "analytical_3p_nekhai"
+RULE_REFL_PREP = "pravopys_2019_109"
+RULE_DEM_NEUT_LOC = "pravopys_2019_111"
+INITIALISM_RE = re.compile(r"^[А-ЯІЇЄҐA-Z]{2,}$")
+ULIF_CASE_MAP = {
+    "називний": "v_naz",
+    "родовий": "v_rod",
+    "давальний": "v_dav",
+    "знахідний": "v_zna",
+    "орудний": "v_oru",
+    "місцевий": "v_mis",
+    "кличний": "v_kly",
+}
+ULIF_COL_MAP = {
+    "однина": "s",
+    "множина": "p",
+    "чол. р.": "m",
+    "жін. р.": "f",
+    "сер. р.": "n",
+    "": "x",
+}
+DEM_NEUT_LOC_NORM = {
+    ("цей", "цьому"): "цьо́му",
+    ("оцей", "оцьому"): "оцьо́му",
+}
 BLOCKING = {
     # (obligation, failure) -> blocker code; v9 §3.B matrix.
     ("required", "form"): "required_form_unresolved",
@@ -92,6 +116,14 @@ def nonstandard(tags: str) -> str | None:
 
 def syllables(word: str) -> int:
     return sum(1 for char in word if char in VOWELS)
+
+
+def is_initialism(word: str, tags: str | None = None) -> bool:
+    """True for all-caps initialisms/abbreviations (e.g. США) whose written vowel count is not syllable count."""
+    bare = plain(word).strip()
+    if INITIALISM_RE.fullmatch(bare):
+        return True
+    return bool(tags and "abbr" in tag_parts(tags))
 
 
 def transfer_marks(marked: str, written: str) -> str:
@@ -368,7 +400,8 @@ class StressContext:
         }
 
     def helper(self, form: str, tags: str | None, lemma: str | None = None) -> dict[str, Any]:
-        if syllables(form) <= 1:
+        initialism = is_initialism(form, tags)
+        if not initialism and syllables(form) <= 1:
             return {"state": "none", "readings": []}
         target_lemma = lemma or self.lemma
         binding_state = self.binding.get("state") or ""
@@ -421,6 +454,8 @@ class StressContext:
         if fallback is not None:
             return fallback
         if reason == "no_dictionary_reading":
+            if initialism:
+                return {"state": "unresolved:abbreviation_stress_unmarked", "readings": []}
             state = self.binding.get("state") or "unresolved:ulif_entry_missing"
             reason = "ulif_slot_omitted" if state == "bound" else state.removeprefix("unresolved:")
         return {"state": "unresolved:" + reason, "readings": []}
@@ -428,7 +463,7 @@ class StressContext:
 
 def ulif_row_stress(form: str, ulif: dict[str, Any]) -> dict[str, Any]:
     """Stress printed on the joined ULIF row itself (verb derivatives, v9 §3.A items 7-8)."""
-    if syllables(form) <= 1:
+    if not is_initialism(form) and syllables(form) <= 1:
         return {"state": "none", "readings": []}
     if ACUTE not in (ulif.get("stressed") or ""):
         return {"state": "unresolved:ulif_slot_omitted", "readings": []}
@@ -832,7 +867,240 @@ def condition(form: dict[str, Any], siblings: list[dict[str, Any]]) -> str | Non
     return None
 
 
-def nominal_table(forms: list[dict[str, Any]], stored: str, teaching: str, stress: StressContext) -> dict[str, Any]:
+def parse_ulif_paradigm_conditions(page: dict[str, Any] | None) -> dict[tuple[str, str], dict[str, Any]]:
+    """Extract source-attested prepositional conditions from a ULIF paradigm table.
+
+    Returns `{(case, col): {"loc_main": set[str], "loc_po": set[str], "prep_phrases": [(prep, stressed_phrase, bare_word)]}}`.
+    Covers locative «на/у Льво́ві, по Льво́ву» / «на/у мо́рі, по мо́рю» and oblique pronoun pairs
+    «себе́, до́ себе», «себе́, на се́бе», «мене́, до ме́не», «тебе́, до те́бе».
+    """
+    if not isinstance(page, dict):
+        return {}
+    rows = page.get("rows")
+    if not isinstance(rows, list) or len(rows) < 2:
+        return {}
+    # Resolve column keys from 1-row («відмінок | однина | множина» or «відмінок | ») or 2-row
+    # gender header («відмінок | однина | множина» + «чол. р. | жін. р. | сер. р.»).
+    hdr0 = [str(c).replace("\xa0", " ").strip().casefold() for c in rows[0]]
+    col_keys: list[str] = []
+    data_start = 1
+    if (
+        len(rows) >= 3
+        and isinstance(rows[1], list)
+        and any(str(c).replace("\xa0", " ").strip().casefold() in ("чол. р.", "жін. р.", "сер. р.") for c in rows[1])
+    ):
+        genders = [str(c).replace("\xa0", " ").strip().casefold() for c in rows[1]]
+        col_keys = [ULIF_COL_MAP.get(g, "x") for g in genders]
+        if "множина" in hdr0:
+            col_keys.append("p")
+        data_start = 2
+    else:
+        col_keys = [ULIF_COL_MAP.get(h, "x") for h in hdr0[1:]]
+
+    out: dict[tuple[str, str], dict[str, Any]] = {}
+    for row in rows[data_start:]:
+        if not isinstance(row, list) or len(row) < 2:
+            continue
+        case_code = ULIF_CASE_MAP.get(str(row[0]).replace("\xa0", " ").strip().casefold())
+        if case_code is None:
+            continue
+        for idx, raw_cell in enumerate(row[1:]):
+            col = col_keys[idx] if idx < len(col_keys) else "x"
+            cell_txt = str(raw_cell).replace("\xa0", " ").strip()
+            if not cell_txt:
+                continue
+            parts = [p.strip() for p in cell_txt.split(",") if p.strip()]
+            loc_main: set[str] = set()
+            loc_po: set[str] = set()
+            prep_phrases: list[tuple[str, str, str]] = []
+            bare_readings: list[str] = []
+            if case_code == "v_mis":
+                active_group = "main"
+                for piece in parts:
+                    cleaned = piece.rstrip("*")
+                    if cleaned.startswith(("на/у ", "на/в ", "у ", "в ", "на ")):
+                        active_group = "main"
+                        word_part = cleaned.split(" ", 1)[1].strip()
+                    elif cleaned.startswith("по "):
+                        active_group = "po"
+                        word_part = cleaned.split(" ", 1)[1].strip()
+                    else:
+                        word_part = cleaned
+                    bare_w = plain(word_part).lower()
+                    if not bare_w or " " in bare_w:
+                        continue
+                    if active_group == "po":
+                        loc_po.add(bare_w)
+                    else:
+                        loc_main.add(bare_w)
+            else:
+                for piece in parts:
+                    cleaned = piece.rstrip("*").strip()
+                    m = re.match(r"^(до́?|на|у|в|від|од|при|по)\s+([А-Яа-яЄєІіЇїҐґ'’ʼ\u0301-]+)$", cleaned)
+                    if m:
+                        prep_phrases.append((m.group(1), cleaned, plain(m.group(2)).lower()))
+                    elif " " not in cleaned:
+                        bare_readings.append(cleaned)
+            if loc_po or prep_phrases:
+                out[(case_code, col)] = {
+                    "loc_main": loc_main,
+                    "loc_po": loc_po,
+                    "prep_phrases": prep_phrases,
+                    "bare_readings": bare_readings,
+                }
+    return out
+
+
+def _apply_source_conditions_and_norms(
+    lemma: str,
+    teaching: str,
+    column: str,
+    case: str,
+    items: list[dict[str, Any]],
+    cond_info: dict[str, Any] | None,
+    stress: StressContext,
+) -> list[dict[str, Any]]:
+    """Apply ULIF prepositional conditions and narrow documented Правопис 2019 §§ 109, 111 resolutions."""
+    # 1. Правопис 2019 § 111 vs УЛІФ on neuter locative of цей / оцей (цьо́му / оцьо́му).
+    if teaching == "pron" and column == "n" and case == "v_mis":
+        norm_reading = DEM_NEUT_LOC_NORM.get((lemma.lower(), ""))
+        for item in items:
+            expected = DEM_NEUT_LOC_NORM.get((lemma.lower(), item["plain"].lower()))
+            if not expected:
+                continue
+            current_readings = [r["reading"] for r in (item["stress"].get("readings") or [])]
+            if current_readings and current_readings != [expected]:
+                ulif_ev = [ev for r in (item["stress"].get("readings") or []) for ev in (r.get("evidence") or [])]
+                item["stress"] = {
+                    "state": "marked",
+                    "readings": [{"reading": expected, "evidence": [RULE_DEM_NEUT_LOC]}],
+                    "source_disagreement": {
+                        "norm": RULE_DEM_NEUT_LOC,
+                        "norm_reading": expected,
+                        "ulif_readings": current_readings,
+                        "ulif_evidence": ulif_ev,
+                        "note": (
+                            f"Правопис 2019 § 111 і шкільна граматика (6 кл. Авраменко § 102) "
+                            f"подають «{expected}» для чоловічого й середнього роду; "
+                            f"УМІФ у середньому роді подає «{' / '.join(current_readings)}»."
+                        ),
+                    },
+                }
+        _ = norm_reading
+
+    if not cond_info:
+        return items
+
+    # 2. Locative «на/у X, по Y» conditions (Львів: у Льво́ві / по Льво́ву; море: у мо́рі / по мо́рю, etc.).
+    loc_po: set[str] = cond_info.get("loc_po") or set()
+    loc_main: set[str] = cond_info.get("loc_main") or set()
+    if case == "v_mis" and loc_po:
+        for item in items:
+            low = item["plain"].lower()
+            if low in loc_po and low not in loc_main:
+                item["condition"] = "з прийменником «по»"
+            elif low in loc_main and low not in loc_po:
+                item["condition"] = "з прийменниками «у», «на»"
+
+    # 3. Oblique pronoun prepositional variants («себе́, до се́бе», «себе́, на се́бе», «мене́, до ме́не»).
+    prep_phrases: list[tuple[str, str, str]] = cond_info.get("prep_phrases") or []
+    bare_readings: list[str] = cond_info.get("bare_readings") or []
+    if prep_phrases and items:
+        out: list[dict[str, Any]] = []
+        for item in items:
+            low = item["plain"].lower()
+            matching_preps = [p for p in prep_phrases if p[2] == low]
+            if not matching_preps:
+                out.append(item)
+                continue
+            # Keep only the unconditioned bare stress reading(s) on the base item (e.g. себе́),
+            # not the prepositional stress variant (се́бе) which belongs on «на се́бе».
+            bare_norm = {r.lower() for r in bare_readings if plain(r).lower() == low}
+            if bare_norm and item["stress"]["state"] == "marked":
+                filtered = [r for r in item["stress"]["readings"] if r["reading"].lower() in bare_norm]
+                if filtered:
+                    item["stress"] = {"state": "marked", "readings": filtered}
+            out.append(item)
+            for prep_raw, ulif_phrase, _bare_word in matching_preps:
+                prep_plain = plain(prep_raw).lower()
+                plain_phrase = plain(ulif_phrase)
+                # Look up any exact ULIF form row id for attribution.
+                ulif_evs: list[str] = []
+                binding = getattr(stress, "binding", None)
+                if isinstance(binding, dict) and binding.get("state") == "bound" and hasattr(stress, "_load_entries"):
+                    for _, entry_rows in stress._load_entries():
+                        for row in entry_rows:
+                            if (
+                                str(row.get("form") or "").lower() in (plain_phrase.lower(), low)
+                                and case in (row.get("tags") or [])
+                                and (
+                                    str(row.get("stressed") or "").lower() == ulif_phrase.lower()
+                                    or (
+                                        " " in ulif_phrase
+                                        and str(row.get("stressed") or "").lower()
+                                        == ulif_phrase.split(" ", 1)[1].lower()
+                                    )
+                                )
+                            ):
+                                ev = f"ulif_forms:{row['id']}"
+                                if ev not in ulif_evs:
+                                    ulif_evs.append(ev)
+                if lemma.lower() == "себе" and case == "v_rod" and prep_plain == "до":
+                    # Правопис 2019 § 109 (с. 141) prints «до се́бе» (corroborated by 6 кл. Авраменко § 102);
+                    # УЛІФ prints «до́ себе». Resolve to Правопис § 109 and preserve exact ULIF attribution.
+                    resolved_reading = "до се́бе"
+                    stress_payload: dict[str, Any] = {
+                        "state": "marked",
+                        "readings": [{"reading": resolved_reading, "evidence": [RULE_REFL_PREP]}],
+                        "source_disagreement": {
+                            "norm": RULE_REFL_PREP,
+                            "norm_reading": resolved_reading,
+                            "ulif_readings": [ulif_phrase],
+                            "ulif_evidence": ulif_evs,
+                            "note": (
+                                "Правопис 2019 § 109 (с. 141) і шкільна граматика (6 кл. Авраменко § 102) "
+                                f"подають «{resolved_reading}»; УМІФ подає «{ulif_phrase}»."
+                            ),
+                        },
+                    }
+                    rule_id = RULE_REFL_PREP
+                else:
+                    evidence = list(ulif_evs)
+                    if lemma.lower() == "себе" and case == "v_zna" and prep_plain == "на":
+                        evidence.append(RULE_REFL_PREP)
+                        rule_id = RULE_REFL_PREP
+                    else:
+                        rule_id = "ulif_prepositional_variant"
+                    if not evidence:
+                        evidence = ["ulif_paradigm"]
+                    stress_payload = {
+                        "state": "marked",
+                        "readings": [{"reading": ulif_phrase, "evidence": evidence}],
+                    }
+                out.append(
+                    {
+                        "plain": plain_phrase,
+                        "origin": "synthesized",
+                        "vesum_form_id": None,
+                        "rule": rule_id,
+                        "tags": item["tags"],
+                        "condition": "з прийменником",
+                        "components": plain_phrase.split(),
+                        "stress": stress_payload,
+                    }
+                )
+        return out
+    return items
+
+
+def nominal_table(
+    forms: list[dict[str, Any]],
+    stored: str,
+    teaching: str,
+    stress: StressContext,
+    *,
+    ulif_page: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     cells: dict[tuple[str, str], list[dict[str, Any]]] = {}
     withheld = []
     for form in forms:
@@ -852,16 +1120,29 @@ def nominal_table(forms: list[dict[str, Any]], stored: str, teaching: str, stres
         # A cardinal such as п'ять has no gender or number columns: one column of forms.
         cells = {(case, "x"): forms_ for (case, _), forms_ in cells.items()}
     columns = [key for key in ("s", "m", "f", "n", "p", "x") if any(column == key for _, column in cells)]
+    # Only nouns have genuine Ukrainian vocative forms; adjectives, ordinals, and pronouns do not.
+    cases_for_pos = CASES if teaching == "noun" else tuple(c for c in CASES if c[0] != "v_kly")
+    ulif_conds = parse_ulif_paradigm_conditions(ulif_page)
     table: dict[str, list[dict[str, Any]]] = {}
     for column in columns:
         rows = []
-        for case, label in CASES:
+        for case, label in cases_for_pos:
             raw = cells.get((case, column)) or []
             items: list[dict[str, Any]] = []
             for form in raw:
                 if any(item["plain"] == form["form"] and item["condition"] == condition(form, raw) for item in items):
                     continue
                 items.append(form_item(form, stress, condition=condition(form, raw)))
+            lemma_key = str(getattr(stress, "lemma", None) or (forms[0].get("lemma") if forms else "") or "")
+            items = _apply_source_conditions_and_norms(
+                lemma_key,
+                teaching,
+                column,
+                case,
+                items,
+                ulif_conds.get((case, column)) or (ulif_conds.get((case, "x")) if len(columns) == 1 else None),
+                stress,
+            )
             obligation = "optional" if case == "v_kly" else "required"
             absent = (
                 "pronoun_no_nominative"
@@ -897,11 +1178,95 @@ def nominal_table(forms: list[dict[str, Any]], stored: str, teaching: str, stres
 PHRASE_TOKEN_RE = re.compile(r"([А-Яа-яЄєІіЇїҐґ'’ʼ-]+)")
 
 
+def _disambiguate_phrase_adjective(
+    readers: Any,
+    phrase: str,
+    part: str,
+    next_word: str | None,
+    rows: list[dict[str, Any]],
+    by_reading: dict[str, list[str]],
+) -> tuple[str, list[str]] | None:
+    """Resolve an adjective-vs-non-adjective homograph in an attested `[adj, noun]` phrase (e.g. добрий день/вечір).
+
+    Requires:
+      1. Exact phrase evidence in an allowlisted dictionary (`dic.lookup_phrase_sense`),
+      2. Exactly one adjective reading among `rows` (vs non-adjective competitors like verb «добри́ти»),
+      3. The following word is a noun agreeing in gender/number/case (or unique noun in ULIF).
+    Never guesses without exact phrase evidence.
+    """
+    if not next_word:
+        return None
+    phrase_hit = dic.lookup_phrase_sense(readers, phrase)
+    if phrase_hit is None:
+        return None
+    adj_rows = [r for r in rows if str(r.get("label") or "").startswith("прикметник")]
+    non_adj_rows = [r for r in rows if not str(r.get("label") or "").startswith("прикметник")]
+    if not adj_rows or not non_adj_rows:
+        return None
+    adj_readings: dict[str, list[str]] = {}
+    for row in adj_rows:
+        ev = f"ulif_forms:{row['id']}"
+        for reading in split_stress_readings(str(row["stressed"]).lower()):
+            bucket = adj_readings.setdefault(reading, [])
+            if ev not in bucket:
+                bucket.append(ev)
+    if len(adj_readings) != 1:
+        return None
+    # Verify the following word is a noun (via ULIF or VESUM) agreeing with the adjective.
+    next_low = next_word.replace("’", "'").replace("ʼ", "'").lower()
+    next_is_noun = False
+    if hasattr(readers, "analyses"):
+        part_low = part.replace("’", "'").replace("ʼ", "'").lower()
+        adj_feats = {
+            (
+                next((g for g in ("m", "f", "n", "p") if g in tag_parts(a["tags"])), None),
+                next(
+                    (c for c in ("v_naz", "v_rod", "v_dav", "v_zna", "v_oru", "v_mis") if c in tag_parts(a["tags"])),
+                    None,
+                ),
+            )
+            for a in readers.analyses(part_low)
+            if a.get("pos") == "adj" and is_clean(a.get("tags") or "")
+        }
+        noun_feats = {
+            (
+                next((g for g in ("m", "f", "n", "p") if g in tag_parts(a["tags"])), None),
+                next(
+                    (c for c in ("v_naz", "v_rod", "v_dav", "v_zna", "v_oru", "v_mis") if c in tag_parts(a["tags"])),
+                    None,
+                ),
+            )
+            for a in readers.analyses(next_low)
+            if a.get("pos") == "noun" and is_clean(a.get("tags") or "")
+        }
+        next_is_noun = bool(adj_feats & noun_feats)
+    elif hasattr(readers, "ulif_stressed_forms"):
+        next_rows = readers.ulif_stressed_forms(next_low, allow_capitalized_head=False)
+        next_is_noun = bool(next_rows) and all(str(r.get("label") or "").startswith("іменник") for r in next_rows)
+    if not next_is_noun:
+        return None
+    only_reading, evs = next(iter(adj_readings.items()))
+    # If the exact dictionary phrase head itself prints a stressed form for this word, it must agree.
+    head_text = str(phrase_hit.get("head_text") or "")
+    for raw_tok in dic.STRESSED_TOKEN.findall(head_text):
+        if (
+            ACUTE in raw_tok
+            and plain(raw_tok).replace("’", "'").replace("ʼ", "'").lower() == part.lower()
+            and raw_tok.replace("’", "'").replace("ʼ", "'").lower() != only_reading
+        ):
+            return None
+    phrase_ev = (
+        f"{dic.SOURCE_NAMES.get(phrase_hit['source'], phrase_hit['source'])}_phrase:{phrase_hit['head_locator']}"
+    )
+    return only_reading, [*evs, phrase_ev]
+
+
 def resolve_phrase_stress(readers: Any, phrase: str) -> dict[str, Any]:
     """Resolve verified stress for a phrase: exact ULIF headword first, then unique ULIF component forms.
 
-    Monosyllabic words do not need marks. Ambiguous or unattested multisyllabic components stay
-    unmarked and are recorded in `unresolved_components` so card checks flag the phrase for reading.
+    Monosyllabic words (excluding all-caps initialisms like США) do not need marks. Ambiguous or
+    unattested multisyllabic components stay unmarked and are recorded in `unresolved_components`
+    unless exact allowlisted phrase evidence disambiguates an adjective-vs-non-adjective homograph.
     """
     norm_phrase = phrase.replace("’", "'").replace("ʼ", "'").lower()
     if hasattr(readers, "ulif_entries"):
@@ -927,7 +1292,7 @@ def resolve_phrase_stress(readers: Any, phrase: str) -> dict[str, Any]:
 
     parts = PHRASE_TOKEN_RE.split(phrase)
     if not hasattr(readers, "ulif_stressed_forms"):
-        has_multi = any(syllables(parts[i]) > 1 for i in range(1, len(parts), 2))
+        has_multi = any(syllables(parts[i]) > 1 or is_initialism(parts[i]) for i in range(1, len(parts), 2))
         if not has_multi:
             return {"state": "none", "readings": [], "unresolved_components": []}
         return {
@@ -937,9 +1302,14 @@ def resolve_phrase_stress(readers: Any, phrase: str) -> dict[str, Any]:
             "readings": [],
             "evidence": [],
             "unresolved_components": [
-                {"token": parts[i], "reason": "no_dictionary_reading", "readings": [], "evidence": []}
+                {
+                    "token": parts[i],
+                    "reason": "abbreviation_stress_unmarked" if is_initialism(parts[i]) else "no_dictionary_reading",
+                    "readings": [],
+                    "evidence": [],
+                }
                 for i in range(1, len(parts), 2)
-                if syllables(parts[i]) > 1
+                if syllables(parts[i]) > 1 or is_initialism(parts[i])
             ],
         }
 
@@ -949,7 +1319,7 @@ def resolve_phrase_stress(readers: Any, phrase: str) -> dict[str, Any]:
     multisyllabic = 0
     marked_count = 0
     for idx, part in enumerate(parts):
-        if idx % 2 == 0 or syllables(part) <= 1:
+        if idx % 2 == 0 or (syllables(part) <= 1 and not is_initialism(part)):
             rendered.append(part)
             continue
         multisyllabic += 1
@@ -965,6 +1335,17 @@ def resolve_phrase_stress(readers: Any, phrase: str) -> dict[str, Any]:
                 bucket = by_reading.setdefault(reading, [])
                 if ev not in bucket:
                     bucket.append(ev)
+        if len(by_reading) > 1:
+            next_word = parts[idx + 2] if idx + 2 < len(parts) else None
+            resolved_adj = _disambiguate_phrase_adjective(readers, phrase, part, next_word, rows, by_reading)
+            if resolved_adj is not None:
+                only_reading, evs = resolved_adj
+                rendered.append(transfer_marks(only_reading, part))
+                marked_count += 1
+                for ev in evs:
+                    if ev not in component_evidence:
+                        component_evidence.append(ev)
+                continue
         if len(by_reading) == 1:
             only_reading, evs = next(iter(by_reading.items()))
             rendered.append(transfer_marks(only_reading, part))
@@ -992,7 +1373,7 @@ def resolve_phrase_stress(readers: Any, phrase: str) -> dict[str, Any]:
             unresolved.append(
                 {
                     "token": part,
-                    "reason": "no_dictionary_reading",
+                    "reason": "abbreviation_stress_unmarked" if is_initialism(part) else "no_dictionary_reading",
                     "readings": [],
                     "evidence": [],
                 }

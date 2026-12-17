@@ -63,6 +63,7 @@ REASONS = {
     "held:dictionary_sense_unparsed": "не вдалося розібрати одне зі значень словникової статті",
     "held:dictionary_definition_damaged": "у тлумаченні словникової статті виявлено пошкоджений текст",
     "held:dictionary_head_stress_mismatch": "наголос заголовного слова у словнику не збігається з наголосом слова в прив'язаній статті",
+    "held:perfective_sense_missing": "у словнику немає окремого доконаного тлумачення для цього дієслова",
     "optional_stress_unresolved": "наголос необов'язкової форми не підтверджено",
     "sense_not_chosen": "не вибрано значення для уроку",
     "sense_reference_missing": "словникове значення посилається на інше слово, але його статті не знайдено",
@@ -72,6 +73,9 @@ REASONS = {
     "proper_name_excluded": "власна назва не входить до загальномовного набору карток",
     "no_vesum_entry": "слово не прив'язано до статті ВЕСУМ",
     "decision_definition_digest_mismatch": "текст значення у словнику змінився після затвердження рішення",
+    "decision_sense_aspect_mismatch": "вибране значення має недоконане формулювання і не підходить для дієслова доконаного виду",
+    "decision_government_reopened": "керування на картці виправлено (прибрано закінчення відмінювання), потрібна повторна перевірка",
+    "decision_government_changed": "керування на картці змінилося після перевірки",
     "decision_meaning_form_link_changed": "зв'язок значення і форм змінився після перевірки",
     "decision_sense_missing": "вибраного значення більше немає у словниковій статті",
     "decision_review_not_independent": "вибір значення або прикладу має схвалити незалежна модель іншої родини",
@@ -213,6 +217,7 @@ CELL_REASONS = {
     "same_label_homonyms": "кілька омонімів в УМІФ з однаковою позначкою",
     "dictionary_stress_conflict": "словники подають різні наголоси для цієї форми",
     "cross_lemma_ulif_form": "УМІФ подає форму іншого дієслова",
+    "abbreviation_stress_unmarked": "абревіатура без позначеного наголосу в словнику",
 }
 SOURCE_NAMES = {
     "sum20_articles": "СУМ-20",
@@ -224,18 +229,23 @@ SOURCE_NAMES = {
 }
 DIV_REDIRECT_OPEN_RE = re.compile(r"^\s*див\.\s+([А-ЯІЇЄҐа-яіїєґ'’`\u0301-]+)(.*)$", re.IGNORECASE)
 INTRA_ARTICLE_DIV_RE = re.compile(r"^\s*див\.\s+(?:[ув]\s+)?(?:\d+\s+)?знач\.", re.IGNORECASE)
-VERB_SECTIONS = (
+RARE_HISTORICAL_SENSE_RE = re.compile(r"(?<![\w-])(?:заст|арх|іст|діал|рідко)(?:\.|(?=\s|,|;|$))", re.IGNORECASE)
+VERB_CORE_SECTIONS = (
     ("inf", "Інфінітив"),
     ("pres", "Теперішній час"),
     ("past", "Минулий час"),
     ("future", "Майбутній час"),
-    ("pluperfect", "Давноминулий час"),
-    ("conditional", "Умовний спосіб"),
     ("impr", "Наказовий спосіб"),
+)
+VERB_ADVANCED_SECTIONS = (
+    ("conditional", "Умовний спосіб"),
+    ("pluperfect", "Давноминулий час"),
+    ("impr_analytical", "Наказовий спосіб (3-тя особа)"),
     ("adjp", "Дієприкметник"),
     ("advp", "Дієприслівник"),
     ("impers", "Безособова форма"),
 )
+VERB_SECTIONS = VERB_CORE_SECTIONS + VERB_ADVANCED_SECTIONS
 GOVERNMENT_MARK = re.compile(r"(?<![\w-])(?:інфін\.|спол\.|дієсл\.)")
 PERSON_ROWS = ("я", "ти", "він, вона, воно", "ми", "ви", "вони")
 CASE_LABELS = dict(CASES)
@@ -287,11 +297,13 @@ def _stress_source_label(stress: dict[str, Any]) -> str:
                     label = "УМІФ"
                 elif ev == "stress_overrides":
                     label = "перевірений наголос"
-                elif ev.startswith("sum20_head:"):
+                elif ev.startswith("pravopys_2019_"):
+                    label = "Український правопис (2019)"
+                elif ev.startswith("sum20_head:") or ev.startswith("sum20_phrase:"):
                     label = "СУМ-20"
-                elif ev.startswith("sum20_mirror_head:"):
+                elif ev.startswith("sum20_mirror_head:") or ev.startswith("sum20_mirror_phrase:"):
                     label = "СУМ-20 (дзеркало)"
-                elif ev.startswith("vts_head:"):
+                elif ev.startswith("vts_head:") or ev.startswith("vts_phrase:"):
                     label = "Великий тлумачний словник (ВТС)"
                 else:
                     label = "словник"
@@ -527,6 +539,14 @@ def _uk_sort_key(word: str) -> tuple[Any, ...]:
     return tuple((0, UK_CHAR_RANK[ch]) if ch in UK_CHAR_RANK else (1, ord(ch)) for ch in folded)
 
 
+def _cell_is_empty(cell: dict[str, Any] | None) -> bool:
+    if cell is None:
+        return True
+    if cell["form_state"].startswith("unresolved:") and cell["obligation"] == "optional":
+        return True
+    return bool(cell["form_state"] == "attested" and not cell.get("forms"))
+
+
 def render_cell(cell: dict[str, Any] | None) -> str:
     if cell is None:
         return "<td></td>"
@@ -538,18 +558,14 @@ def render_cell(cell: dict[str, Any] | None) -> str:
             return "<td></td>"
         reason = state.split(":", 1)[1]
         return (
-            f'<td class="wc-unresolved"><span class="wc-flag">не підтверджено</span>'
-            f"<small> {escape(CELL_REASONS.get(reason, 'потребує перевірки'))}</small></td>"
+            '<td class="wc-unresolved"><span class="wc-flag">не підтверджено</span>'
+            f"<small>{escape(CELL_REASONS.get(reason, 'потребує перевірки'))}</small></td>"
         )
     parts = []
     for index, form in enumerate(cell["forms"]):
         text = stress_text(form)
         if form["stress"]["state"].startswith("unresolved:"):
-            reason = form["stress"]["state"].split(":", 1)[1]
-            text += (
-                f" <small class='wc-flag'>наголос не підтверджено: "
-                f"{escape(CELL_REASONS.get(reason, 'потребує перевірки'))}</small>"
-            )
+            text = f"<span data-stress-unresolved='1'>{text}</span>"
         if form.get("condition"):
             text += f" <small>({escape(form['condition'])})</small>"
         if index:
@@ -559,18 +575,26 @@ def render_cell(cell: dict[str, Any] | None) -> str:
 
 
 def _table(caption: str, head: list[str], rows: list[tuple[str, list[dict[str, Any] | None]]]) -> str:
-    if not any(
-        any(
-            c is not None and not (c["obligation"] == "optional" and c["form_state"].startswith("unresolved:"))
-            for c in cells
-        )
-        for _, cells in rows
-    ):
+    if not rows or not head:
         return ""
-    th = "".join(f"<th scope='col'>{escape(h)}</th>" for h in head)
+    # Omit columns that are empty across every row (e.g. optional synthetic future when analytic is complete).
+    active_cols = [
+        idx for idx in range(len(head)) if any(idx < len(cells) and not _cell_is_empty(cells[idx]) for _, cells in rows)
+    ]
+    if not active_cols:
+        return ""
+    filtered_head = [head[idx] for idx in active_cols]
+    filtered_rows: list[tuple[str, list[dict[str, Any] | None]]] = []
+    for label, cells in rows:
+        projected = [cells[idx] if idx < len(cells) else None for idx in active_cols]
+        if any(not _cell_is_empty(c) for c in projected):
+            filtered_rows.append((label, projected))
+    if not filtered_rows:
+        return ""
+    th = "".join(f"<th scope='col'>{escape(h)}</th>" for h in filtered_head)
     body = "".join(
         f"<tr><th scope='row'>{escape(label)}</th>{''.join(render_cell(c) for c in cells)}</tr>"
-        for label, cells in rows
+        for label, cells in filtered_rows
     )
     return (
         f"<h4>{escape(caption)}</h4><div class='wc-table' tabindex='0'><table>"
@@ -593,8 +617,7 @@ def render_verb(paradigm: dict[str, Any]) -> str:
     def by_label(cells: list[dict[str, Any]], label: str) -> dict[str, Any] | None:
         return next((c for c in cells if c["label"] == label), None)
 
-    html = []
-    for key, title in VERB_SECTIONS:
+    def render_section(key: str, title: str) -> str:
         if key == "future":
             sources = []
             if imperf:
@@ -606,26 +629,34 @@ def render_verb(paradigm: dict[str, Any]) -> str:
                 sources.append(("Доконаний вид, проста форма", section(perf, "futr_simple")))
             head = [name for name, _ in sources]
             rows = [(label, [by_label(cells, label) for _, cells in sources]) for label in PERSON_ROWS]
-            html.append(_table(title, head, rows))
-            continue
+            return _table(title, head, rows)
         if key == "impr":
             rows = [
                 (label, [by_label(section(c, "impr_synthetic"), label) for c in pair]) for label in ("ти", "ми", "ви")
             ]
-            rows += [
+            return _table(title, heads, rows)
+        if key == "impr_analytical":
+            rows = [
                 (label, [by_label(section(c, "impr_analytical"), label) for c in pair])
                 for label in ("він, вона, воно", "вони")
             ]
-            html.append(_table(title, heads, rows))
-            continue
+            return _table(title, heads, rows)
         labels: list[str] = []
         for column in pair:
             for cell in section(column, key):
                 if cell["label"] not in labels:
                     labels.append(cell["label"])
         rows = [(label, [by_label(section(c, key), label) for c in pair]) for label in labels]
-        html.append(_table(title, heads, rows))
-    return "".join(html)
+        return _table(title, heads, rows)
+
+    core_html = "".join(render_section(key, title) for key, title in VERB_CORE_SECTIONS)
+    adv_parts = [part for key, title in VERB_ADVANCED_SECTIONS if (part := render_section(key, title))]
+    if adv_parts:
+        core_html += (
+            "<details class='wc-advanced-forms'><summary>Складніші та додаткові форми</summary>"
+            f"{''.join(adv_parts)}</details>"
+        )
+    return core_html
 
 
 def render_nominal(paradigm: dict[str, Any]) -> str:
@@ -699,9 +730,72 @@ def _cross_ref_html(sense: dict[str, Any]) -> str:
             f"<p class='wc-ref-def'><strong>{escape(str(ref['target']))}</strong> — "
             f"{escape(str(ref['definition']))}{src_html}</p>"
         )
-    if ref.get("status") == "missing" and ref.get("target"):
-        return f"<p class='wc-unresolved'>Статтю для «{escape(str(ref['target']))}» не знайдено.</p>"
     return ""
+
+
+def _is_rare_or_historical_sense(sense: dict[str, Any]) -> bool:
+    return bool(RARE_HISTORICAL_SENSE_RE.search(str(sense.get("qualifier") or "")))
+
+
+def _partner_front_html(card: dict[str, Any], bound_partners: list[dict[str, Any]]) -> str:
+    """Render aspect partner prominently on the front of a verb card (linked when in the course)."""
+    if not bound_partners:
+        return ""
+    partner_stress: dict[str, str] = {}
+    for col in card.get("paradigm", {}).get("partner_columns") or []:
+        inf_cells = (col.get("sections") or {}).get("inf") or []
+        if inf_cells and inf_cells[0].get("forms"):
+            partner_stress[col["lemma"]] = stress_text(inf_cells[0]["forms"][0])
+    rendered: list[str] = []
+    for partner in bound_partners:
+        lemma = str(partner.get("lemma") or "")
+        if not lemma:
+            continue
+        label_html = partner_stress.get(lemma) or escape(lemma)
+        cid = partner.get("card_id")
+        asp = partner.get("aspect")
+        asp_note = (
+            " <small>(доконаний вид)</small>"
+            if asp == "perf"
+            else " <small>(недоконаний вид)</small>"
+            if asp == "imperf"
+            else ""
+        )
+        if cid:
+            rendered.append(f"<a class='wc-partner-link' href='#{escape(str(cid))}'>{label_html}</a>{asp_note}")
+        else:
+            rendered.append(f"<span>{label_html}</span>{asp_note}")
+    if not rendered:
+        return ""
+    return f"<p class='wc-partner-front'><strong>Видова пара:</strong> {', '.join(rendered)}</p>"
+
+
+def _collect_cell_audit_notes(paradigm: dict[str, Any]) -> tuple[list[str], list[str]]:
+    """Collect traceable cell-level unresolved stress notes and source-disagreement notes for `wc-audit`."""
+    unresolved_notes: list[str] = []
+    disagreement_notes: list[str] = []
+    cells: list[dict[str, Any]] = []
+    for col in paradigm.get("own_columns") or []:
+        for rows in (col.get("sections") or {}).values():
+            cells.extend(rows)
+    for rows in ((paradigm.get("table") or {}).get("cells") or {}).values():
+        cells.extend(rows)
+    cells.extend(paradigm.get("cells") or [])
+    for cell in cells:
+        for form in cell.get("forms") or []:
+            st = form.get("stress") or {}
+            state = str(st.get("state") or "")
+            if state.startswith("unresolved:"):
+                reason = state.split(":", 1)[1]
+                note = f"{form['plain']} ({CELL_REASONS.get(reason, 'потребує перевірки')})"
+                if note not in unresolved_notes:
+                    unresolved_notes.append(note)
+            dis = st.get("source_disagreement")
+            if isinstance(dis, dict) and dis.get("note"):
+                d_note = str(dis["note"])
+                if d_note not in disagreement_notes:
+                    disagreement_notes.append(d_note)
+    return unresolved_notes, disagreement_notes
 
 
 def _sense_item_html(sense: dict[str, Any]) -> str:
@@ -777,10 +871,13 @@ def render_card(
     if profile in ("invariable", "indeclinable"):
         facts.append(("Словозміна", card["paradigm"]["label"]))
     bound_partners = [p for p in card["aspect_partners"] if p["state"] == "bound"]
-    if bound_partners:
-        facts.append(("Видова пара", ", ".join(p["lemma"] for p in bound_partners)))
-    if grammar.get("reflexive"):
-        facts.append(("Зворотна форма", grammar["reflexive"]["lemma"]))
+    partner_front_html = _partner_front_html(card, bound_partners)
+    refl_obj = grammar.get("reflexive")
+    refl_html_fact: str | None = None
+    if isinstance(refl_obj, dict) and refl_obj.get("lemma") and (refl_obj.get("evidence") or refl_obj.get("card_id")):
+        r_lemma = str(refl_obj["lemma"])
+        r_cid = refl_obj.get("card_id")
+        refl_html_fact = f"<a href='#{escape(str(r_cid))}'>{escape(r_lemma)}</a>" if r_cid else escape(r_lemma)
 
     anchors_html, forms_display, data_forms, data_form_ids, extra_search, data_lessons = _linked_forms_meta(
         card["headword"], lesson, linked_forms
@@ -842,6 +939,8 @@ def render_card(
         banner = f"<p class='wc-banner {banner_cls}'><strong>Очікує</strong> ({STATUS[status]}){detail}</p>"
 
     fact_html = "".join(f"<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>" for k, v in facts)
+    if refl_html_fact:
+        fact_html += f"<div><dt>Зворотна форма</dt><dd>{refl_html_fact}</dd></div>"
 
     senses = card["senses"]
     gov_all = (card.get("dictionary_header") or {}).get("government", [])
@@ -878,7 +977,6 @@ def render_card(
                     sense_html = (
                         f"<h3>Значення для уроку</h3>{label_html}"
                         f"<div class='wc-lesson-sense' data-redirect-lead='unresolved'>"
-                        f"<p class='wc-unresolved'>Статтю для «{escape(missing_target)}» не знайдено.</p>"
                         f"<p class='wc-ref-def'>{qualifier}{escape(chosen['definition'])}</p>"
                         f"</div>"
                     )
@@ -895,14 +993,35 @@ def render_card(
                     f"{_cross_ref_html(chosen)}</div>"
                 )
             if others:
-                other_items = "".join(_sense_item_html(s) for s in others)
-                sense_html += (
-                    f"<h4 class='wc-other-head'>Інші словникові значення</h4>"
-                    f"<ol class='wc-senses wc-other-senses'>{other_items}</ol>"
-                )
+                common_others = [s for s in others if not _is_rare_or_historical_sense(s)]
+                rare_others = [s for s in others if _is_rare_or_historical_sense(s)]
+                if common_others:
+                    other_items = "".join(_sense_item_html(s) for s in common_others)
+                    sense_html += (
+                        f"<h4 class='wc-other-head'>Інші словникові значення</h4>"
+                        f"<ol class='wc-senses wc-other-senses'>{other_items}</ol>"
+                    )
+                if rare_others:
+                    rare_items = "".join(_sense_item_html(s) for s in rare_others)
+                    sense_html += (
+                        f"<details class='wc-rare-senses'>"
+                        f"<summary>Рідкісні та історичні значення ({len(rare_others)})</summary>"
+                        f"<ol class='wc-senses wc-other-senses'>{rare_items}</ol></details>"
+                    )
         else:
-            items = "".join(_sense_item_html(s) for s in senses)
-            sense_html = f"<h3>Словникові значення</h3>{label_html}<ol class='wc-senses'>{items}</ol>"
+            common_senses = [s for s in senses if not _is_rare_or_historical_sense(s)]
+            rare_senses = [s for s in senses if _is_rare_or_historical_sense(s)]
+            sense_html = f"<h3>Словникові значення</h3>{label_html}"
+            if common_senses:
+                items = "".join(_sense_item_html(s) for s in common_senses)
+                sense_html += f"<ol class='wc-senses'>{items}</ol>"
+            if rare_senses:
+                rare_items = "".join(_sense_item_html(s) for s in rare_senses)
+                sense_html += (
+                    f"<details class='wc-rare-senses'>"
+                    f"<summary>Рідкісні та історичні значення ({len(rare_senses)})</summary>"
+                    f"<ol class='wc-senses wc-other-senses'>{rare_items}</ol></details>"
+                )
     else:
         sense_html = "<h3>Значення</h3><p class='wc-unresolved'>Значення не прив'язано до словникової статті.</p>"
 
@@ -980,6 +1099,32 @@ def render_card(
     audit_rows.append(f"<li>Форми: ВЕСУМ; наголос: {escape(stress_src)}.</li>")
     if head_stress_note:
         audit_rows.append(f"<li data-check='headword-stress'>{escape(head_stress_note)}</li>")
+    cell_unres_notes, source_disagreements = _collect_cell_audit_notes(card["paradigm"])
+    if cell_unres_notes:
+        audit_rows.append(
+            f"<li data-check='form-stress'>Форми без підтвердженого наголосу: "
+            f"{escape('; '.join(cell_unres_notes))}.</li>"
+        )
+    for d_note in source_disagreements:
+        audit_rows.append(f"<li data-check='source-norm'>{escape(d_note)}</li>")
+    missing_refs = [
+        str(s["cross_reference"]["target"])
+        for s in senses
+        if isinstance(s.get("cross_reference"), dict)
+        and s["cross_reference"].get("status") == "missing"
+        and s["cross_reference"].get("target")
+    ]
+    if missing_refs:
+        audit_rows.append(
+            f"<li data-check='missing-cross-ref'>Нерозв'язані перехресні посилання: "
+            f"{escape(', '.join(dict.fromkeys(missing_refs)))}.</li>"
+        )
+    if isinstance(refl_obj, dict) and refl_obj.get("evidence"):
+        r_src = _human_source_label(str(refl_obj.get("source") or ""))
+        audit_rows.append(
+            f"<li data-check='reflexive-link'>Зворотна форма «{escape(str(refl_obj['lemma']))}»: "
+            f"підтверджено за джерелом ({escape(r_src or 'словник')}).</li>"
+        )
     if a1_view.get("decision") or chosen_sense_id:
         audit_rows.append("<li>Значення для уроку: перевірив другий читач.</li>")
     audit_rows.extend(audit_examples)
@@ -1011,7 +1156,7 @@ def render_card(
         f"<div class='wc-head'><h2 data-stress-state='{head_stress_state}'>{escape(display_headword)}</h2>"
         f"<span class='wc-pills'><span class='wc-pill'>{escape(_lesson_label(lesson))}</span>"
         f"<span class='wc-pill {badge_cls}'>{state_badge}</span></span></div>"
-        f"<p class='wc-kind'>Наголос: {stress_line}</p>{banner}"
+        f"<p class='wc-kind'>Наголос: {stress_line}</p>{partner_front_html}{banner}"
         f"<dl class='wc-facts'>{fact_html}</dl>{sense_html}{gov_html}"
         f"{forms_block}{examples_html}{audit}</article>"
     )
@@ -1094,6 +1239,10 @@ thead th { background: #f2f2f2; } .wc-absent { text-align: center; }
 .wc-top-reasons { font-size: .95rem; color: #333; margin: .25rem 0 .6rem; }
 .wc-forms { margin: .6rem 0; border: 1px solid #ccc; border-radius: .25rem; padding: .3rem .7rem; }
 .wc-forms > summary { cursor: pointer; font-weight: 600; padding: .2rem 0; }
+.wc-partner-front { margin: .25rem 0 .5rem; padding: .3rem .6rem; background: #eef4ff; border-left: 3px solid #1d4ed8; border-radius: .2rem; font-size: .95rem; overflow-wrap: anywhere; }
+.wc-partner-link { font-weight: 600; color: #1d4ed8; text-decoration: underline; }
+.wc-advanced-forms, .wc-rare-senses { margin: .5rem 0; border: 1px dashed #aaa; border-radius: .25rem; padding: .25rem .6rem; background: #fafafa; }
+.wc-advanced-forms > summary, .wc-rare-senses > summary { cursor: pointer; font-weight: 600; font-size: .92rem; color: #444; padding: .2rem 0; }
 .wc-controls { position: sticky; top: 0; background: #fff; padding: .6rem 0; border-bottom: 1px solid #ccc; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; z-index: 2; }
 .wc-controls input[type='search'] { flex: 1 1 14rem; padding: .35rem .55rem; font-size: 1rem; border: 1px solid #888; border-radius: .25rem; }
 .wc-controls select { padding: .35rem .45rem; font-size: .95rem; border: 1px solid #888; border-radius: .25rem; background: #fff; }

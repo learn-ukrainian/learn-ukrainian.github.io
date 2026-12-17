@@ -36,18 +36,23 @@ SUMMARY_SCHEMA = "a1-v9-build-summary.v1"
 LESSON_PART_RE = re.compile(r"^(\d+)(?:-(\d+))?$")
 CROSS_REF_RE = re.compile(
     r"^\s*(?:(?:те\s+саме|те\s+ж(?:\s+саме)?),\s*що|"
-    r"(присл|зменш(?:-пестл)?|пестл|збірн|жін|док|недок|пас|див)\.\s*(?:до\s+)?)"
+    r"(присл|зменш(?:\.-пестл|-пестл)?|пестл|збірн|жін|док|недок|пас|див)\.\s*(?:до\s+)?)"
     r"\s*([А-ЯІЇЄҐа-яіїєґ'’`\u0301-]+)(.*)$",
     re.IGNORECASE,
 )
 REF_SENSE_NUM_RE = re.compile(r"\(\s*[ув]\s+(\d{1,2})\s+знач\.", re.IGNORECASE)
+REF_HOM_SUP_RE = re.compile(r"([¹²³⁴⁵⁶⁷⁸⁹])$")
+REF_TAIL_ROMAN_RE = re.compile(r"^\s+([IVX]+)(?:\s+(\d{1,2})\b)?(?:\s*[,).–-]|$)")
+REF_TAIL_TWO_NUMS_RE = re.compile(r"^\s+(\d)\s+(\d{1,2})(?:\s*[,).–-]|$)")
+REF_TAIL_SENSE_NUM_RE = re.compile(r"^\s+(\d{1,2})(?:\s*[,).–-]|$)")
+REF_MULTIWORD_PHRASE_RE = re.compile(r"^\s+[а-яіїєґ'’`\u0301-]+\b.*\(\s*див\.", re.IGNORECASE)
 INTRA_ARTICLE_DIV_RE = re.compile(r"^\s*див\.\s+(?:[ув]\s+)?(?:\d+\s+)?знач\.", re.IGNORECASE)
 DIV_OPEN_RE = re.compile(r"^\s*див\.\s+", re.IGNORECASE)
 
 
-def parse_cross_reference(definition: str, own_pos: str | None) -> tuple[str, str | None, int | None] | None:
-    """If `definition` only points to another article («Те саме, що кав'ярня», «Присл. до добрий»),
-    return `(target_lemma, preferred_pos, optional_sense_number)`; else None."""
+def parse_cross_reference_detail(definition: str, own_pos: str | None) -> dict[str, Any] | None:
+    """Parse a cross-reference definition («Те саме, що фотогра́фія 2.», «Зменш.-пестл. до дід 1), 2).»,
+    «Те саме, що гриф².», «Зменш. до гурт I.») into target, POS, sense_num, homonym, and stressed readings."""
     if INTRA_ARTICLE_DIV_RE.match(definition or ""):
         return None
     match = CROSS_REF_RE.match(definition or "")
@@ -56,6 +61,29 @@ def parse_cross_reference(definition: str, own_pos: str | None) -> tuple[str, st
     prefix = (match.group(1) or "").lower()
     raw_target = match.group(2)
     tail = match.group(3) or ""
+    # Skip multi-word explanatory phrase definitions like «Те саме, що Маршру́тне таксі́ (див. таксі́).»
+    # where the phrase itself is already explained and only has a parenthetical «(див. ...)».
+    if not prefix and raw_target[:1].isupper() and REF_MULTIWORD_PHRASE_RE.match(tail):
+        return None
+
+    homonym: str | None = None
+    sup_m = REF_HOM_SUP_RE.search(raw_target)
+    if sup_m:
+        homonym = sup_m.group(1)
+        raw_target = raw_target[: sup_m.start()]
+    else:
+        tail_sup = re.match(r"^([¹²³⁴⁵])", tail)
+        if tail_sup:
+            homonym = tail_sup.group(1)
+            tail = tail[tail_sup.end() :]
+
+    head_readings: list[str] = []
+    if ACUTE in raw_target:
+        from . import dictionary as dic
+
+        norm = raw_target.replace("’", "'").replace("ʼ", "'").strip("-").lower()
+        head_readings = dic.split_stress_readings(norm)
+
     target = raw_target.replace(ACUTE, "").replace("`", "").replace("’", "'").replace("ʼ", "'").strip("-").lower()
     if not target:
         return None
@@ -63,13 +91,47 @@ def parse_cross_reference(definition: str, own_pos: str | None) -> tuple[str, st
         preferred_pos: str | None = "adj"
     elif prefix in ("док", "недок", "пас"):
         preferred_pos = "verb"
-    elif prefix in ("зменш", "зменш-пестл", "пестл", "збірн", "жін"):
+    elif prefix in ("зменш", "зменш.-пестл", "зменш-пестл", "пестл", "збірн", "жін"):
         preferred_pos = "noun"
     else:
         preferred_pos = own_pos
+
+    sense_num: int | None = None
     num_match = REF_SENSE_NUM_RE.search(tail)
-    sense_num = int(num_match.group(1)) if num_match else None
-    return target, preferred_pos, sense_num
+    if num_match:
+        sense_num = int(num_match.group(1))
+    else:
+        rom_m = REF_TAIL_ROMAN_RE.match(tail)
+        if rom_m:
+            if homonym is None:
+                homonym = rom_m.group(1)
+            if rom_m.group(2):
+                sense_num = int(rom_m.group(2))
+        else:
+            two_m = REF_TAIL_TWO_NUMS_RE.match(tail)
+            if two_m and homonym is None:
+                homonym = two_m.group(1)
+                sense_num = int(two_m.group(2))
+            else:
+                bare_m = REF_TAIL_SENSE_NUM_RE.match(tail)
+                if bare_m:
+                    sense_num = int(bare_m.group(1))
+    return {
+        "target": target,
+        "preferred_pos": preferred_pos,
+        "sense_num": sense_num,
+        "homonym": homonym,
+        "head_readings": head_readings,
+    }
+
+
+def parse_cross_reference(definition: str, own_pos: str | None) -> tuple[str, str | None, int | None] | None:
+    """If `definition` only points to another article («Те саме, що кав'ярня», «Присл. до добрий»),
+    return `(target_lemma, preferred_pos, optional_sense_number)`; else None."""
+    detail = parse_cross_reference_detail(definition, own_pos)
+    if detail is None:
+        return None
+    return detail["target"], detail["preferred_pos"], detail["sense_num"]
 
 
 def _lookup_reference_sense(
@@ -77,19 +139,46 @@ def _lookup_reference_sense(
     target: str,
     preferred_pos: str | None,
     sense_num: int | None,
+    *,
+    homonym: str | None = None,
+    head_readings: list[str] | None = None,
+    _depth: int = 0,
+    _visited: set[str] | None = None,
 ) -> dict[str, Any] | None:
-    """Resolve one cross-reference target (single hop) using the existing allowlisted dictionary readers."""
+    """Resolve one cross-reference target (up to 2 bounded hops) using allowlisted dictionary readers."""
     if not all(hasattr(readers, attr) for attr in ("sum20_official", "sum20_mirror", "vts")):
         return None
-    from . import compiler
+    if _depth > 1:
+        return None
+    seen = set(_visited or set())
+    if target in seen:
+        return None
+    seen.add(target)
 
+    from . import compiler
+    from . import dictionary as dic
+
+    readings = list(head_readings or [])
     tried: list[str] = []
     pos_order = [p for p in (preferred_pos, "noun", "adj", "verb", "adv", "pron", "numr") if p]
     for pos in pos_order:
         if pos in tried:
             continue
         tried.append(pos)
-        block = compiler.dictionary_block(readers, target, pos, [])
+        if homonym is not None:
+            src, part, _reason = compiler.choose_partition(
+                readers,
+                target,
+                pos,
+                readings,
+                homonym=homonym,
+            )
+            if src is None or part is None or dic.redirect_target(src):
+                continue
+            block = dic.senses(src, part)
+            block["state"] = "bound"
+        else:
+            block = compiler.dictionary_block(readers, target, pos, readings)
         if block.get("state") != "bound":
             continue
         senses = block.get("senses") or []
@@ -98,8 +187,24 @@ def _lookup_reference_sense(
         chosen = next((s for s in senses if s.get("number") == sense_num), None) if sense_num is not None else senses[0]
         if chosen is None or not chosen.get("definition"):
             continue
-        # Do not accept a circular reference back to another bare cross-reference with no real definition.
-        if parse_cross_reference(chosen["definition"], pos) is not None:
+        # Follow one bounded extra hop when the target sense itself is a bare cross-reference
+        # (e.g. спекотно → спекотний → спекотливий; часто → нерідко → нерідкий).
+        nested = parse_cross_reference_detail(chosen["definition"], pos)
+        if nested is not None:
+            if nested["target"] == target or nested["target"] in seen:
+                continue
+            hopped = _lookup_reference_sense(
+                readers,
+                nested["target"],
+                nested["preferred_pos"],
+                nested["sense_num"],
+                homonym=nested["homonym"],
+                head_readings=nested["head_readings"],
+                _depth=_depth + 1,
+                _visited=seen,
+            )
+            if hopped is not None:
+                return hopped
             continue
         return {
             "status": "resolved",
@@ -122,13 +227,21 @@ def resolve_cross_references(record: dict[str, Any], readers: Any) -> None:
     own_pos = (record.get("grammar") or {}).get("pos")
     own_lemma = normalize_key(record.get("headword") or "")
     for sense in record.get("senses") or []:
-        parsed = parse_cross_reference(sense.get("definition") or "", own_pos)
+        parsed = parse_cross_reference_detail(sense.get("definition") or "", own_pos)
         if parsed is None:
             continue
-        target, preferred_pos, sense_num = parsed
+        target = parsed["target"]
         if target == own_lemma:
             continue
-        resolved = _lookup_reference_sense(readers, target, preferred_pos, sense_num)
+        resolved = _lookup_reference_sense(
+            readers,
+            target,
+            parsed["preferred_pos"],
+            parsed["sense_num"],
+            homonym=parsed["homonym"],
+            head_readings=parsed["head_readings"],
+            _visited={own_lemma},
+        )
         if resolved is not None:
             sense["cross_reference"] = resolved
         else:
@@ -751,6 +864,9 @@ def resolve_bound_sense_block(
         return {
             "state": "bound",
             "senses": senses,
+            "header": record.get("dictionary_header"),
+            "grammar": record.get("grammar"),
+            "dictionary": (record.get("identity") or {}).get("dictionary"),
             "meaning_form_link_sha256": link,
             "vesum_entry_ids": vesum_ids,
         }, teaching

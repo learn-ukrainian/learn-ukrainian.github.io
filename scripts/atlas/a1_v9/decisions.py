@@ -506,6 +506,56 @@ def _exc_reason(exc: Exception) -> str:
     return f"refusal:{exc}" if isinstance(exc, Refusal) else f"error:{type(exc).__name__}:{exc}"
 
 
+def _core_government_digest(header: dict[str, Any] | None, sense: dict[str, Any]) -> str:
+    """Stable digest of a card's core government (header + selected sense)."""
+    h_gov = [{"frame": g.get("frame"), "reading": g.get("reading")} for g in ((header or {}).get("government") or [])]
+    s_gov = [{"frame": g.get("frame"), "reading": g.get("reading")} for g in (sense.get("government") or [])]
+    return digest({"header": h_gov, "sense": s_gov})
+
+
+def _core_government_was_inflection_repaired(header: dict[str, Any] | None, sense: dict[str, Any]) -> bool:
+    """True when the legacy government parser would have falsely extracted an inflection ending on this card."""
+    from . import dictionary as dic
+
+    hdr_text = str((header or {}).get("text") or "")
+    if hdr_text and dic.stripped_inflection_government(hdr_text, 0, len(hdr_text), is_header=True):
+        return True
+    qual_text = str(sense.get("qualifier") or "")
+    return bool(qual_text and dic.stripped_inflection_government(qual_text, 0, len(qual_text), is_header=False))
+
+
+def _perfective_sense_rejected(
+    readers: Any,
+    lemma: str,
+    grammar: dict[str, Any] | None,
+    header: dict[str, Any] | None,
+    dict_info: dict[str, Any] | None,
+    vesum_ids: list[int],
+    sense: dict[str, Any],
+) -> bool:
+    """True when `sense` cannot serve as a perfective lesson meaning for a perfective verb card."""
+    if (grammar or {}).get("pos") != "verb" or (grammar or {}).get("aspect") != "perf":
+        return False
+    from . import dictionary as dic
+
+    hdr_text = str((header or {}).get("text") or "")
+    fake_source = {
+        "table": str((dict_info or {}).get("source") or "sum20_mirror_articles"),
+        "id": (dict_info or {}).get("id") or 0,
+        "article_text": hdr_text,
+    }
+    a_heads = dic.aspect_heads(fake_source, (0, len(hdr_text))) if hdr_text else []
+    is_comb = dic.is_combined_aspect_article(a_heads, (dict_info or {}).get("redirect"), lemma)
+    fit = dic.classify_perfective_sense(
+        sense,
+        analyses=getattr(readers, "analyses", None),
+        ulif_entries=getattr(readers, "ulif_entries", None),
+        is_combined_article=is_comb,
+        own_entries={int(e) for e in vesum_ids},
+    )
+    return fit != "perfective"
+
+
 def _read_store_sense(
     readers: Any,
     word_row: dict[str, Any],
@@ -516,8 +566,8 @@ def _read_store_sense(
     a1_homonyms: dict[str, dict[str, Any]] | None = None,
     homonym_decisions: dict[str, dict[str, Any]] | None = None,
     get_aux: Any = None,
-) -> tuple[dict[str, Any] | None, str | None, str | None, list[int]]:
-    """Re-read one sense, its meaning-form link, and compiled VESUM entry IDs through the `build` path."""
+) -> tuple[dict[str, Any] | None, str | None, str | None, list[int], dict[str, Any] | None]:
+    """Re-read one sense, its meaning-form link, compiled VESUM entry IDs, and block metadata through `build`."""
     from . import build as build_mod
 
     block, teaching = build_mod.resolve_bound_sense_block(
@@ -530,14 +580,14 @@ def _read_store_sense(
         get_aux=get_aux,
     )
     if block is None or block.get("state") != "bound":
-        return None, teaching, None, []
+        return None, teaching, None, [], None
     link_sha = block.get("meaning_form_link_sha256")
     if not isinstance(link_sha, str) or not link_sha:
-        return None, teaching, None, []
+        return None, teaching, None, [], None
     raw_entries = block.get("vesum_entry_ids")
     compiled_entries = [int(e) for e in raw_entries] if isinstance(raw_entries, list) else []
     sense = next((s for s in block.get("senses") or [] if s.get("sense_id") == sense_id), None)
-    return sense, teaching, link_sha, compiled_entries
+    return sense, teaching, link_sha, compiled_entries, block
 
 
 def _word_index(
@@ -1252,7 +1302,7 @@ def decide(
                 )
                 continue
 
-            store_sense, store_pos, link_sha, compiled_entries = _read_store_sense(
+            store_sense, store_pos, link_sha, compiled_entries, store_block = _read_store_sense(
                 readers,
                 word_row,
                 entry,
@@ -1280,10 +1330,16 @@ def decide(
                 continue
 
             cross_reference: dict[str, Any] | None = None
-            parsed_ref = build_mod.parse_cross_reference(store_sense["definition"], store_pos)
-            if parsed_ref is not None and parsed_ref[0] != normalize_key(word_row["word"]):
-                target, preferred_pos, sense_num = parsed_ref
-                resolved = build_mod._lookup_reference_sense(readers, target, preferred_pos, sense_num)
+            parsed_ref = build_mod.parse_cross_reference_detail(store_sense["definition"], store_pos)
+            if parsed_ref is not None and parsed_ref["target"] != normalize_key(word_row["word"]):
+                resolved = build_mod._lookup_reference_sense(
+                    readers,
+                    parsed_ref["target"],
+                    parsed_ref["preferred_pos"],
+                    parsed_ref["sense_num"],
+                    homonym=parsed_ref["homonym"],
+                    head_readings=parsed_ref["head_readings"],
+                )
                 if resolved is None:
                     skipped.append(
                         {"card_id": card_id, "entry": entry, "word": word, "reason": "cross_reference_target_missing"}
@@ -1498,6 +1554,26 @@ def decide(
                 val_sha = decision_example_digest(card_id, entry, sense_id, def_sha, text, passage, pick_link_sha)
                 verified_examples.append({"text": text, "passage": passage, "value_sha256": val_sha})
 
+            resolved_ref_def = resolved["definition"] if cross_reference is not None and resolved is not None else None
+            if _perfective_sense_rejected(
+                readers,
+                word_row["word"],
+                (store_block or {}).get("grammar"),
+                (store_block or {}).get("header"),
+                (store_block or {}).get("dictionary"),
+                compiled_entries,
+                {
+                    **store_sense,
+                    "cross_reference": {"status": "resolved", "definition": resolved_ref_def, **cross_reference},
+                }
+                if cross_reference is not None
+                else store_sense,
+            ):
+                skipped.append(
+                    {"card_id": card_id, "entry": entry, "word": word, "reason": "decision_sense_aspect_mismatch"}
+                )
+                continue
+
             card_entry: dict[str, Any] = {
                 "word": word_row["word"],
                 "entry": entry,
@@ -1508,6 +1584,10 @@ def decide(
                 "approved_by": approved_by,
                 "examples": verified_examples,
             }
+            if _core_government_was_inflection_repaired((store_block or {}).get("header"), store_sense):
+                card_entry["government_sha256"] = _core_government_digest(
+                    (store_block or {}).get("header"), store_sense
+                )
             if word_row.get("pos"):
                 card_entry["pos"] = word_row["pos"]
             if cross_reference is not None:
@@ -1652,6 +1732,25 @@ def apply_decision(
     if text_sha256(sense["definition"]) != def_sha:
         return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_definition_digest_mismatch"]}
 
+    if _perfective_sense_rejected(
+        readers,
+        str(record.get("headword") or ""),
+        record.get("grammar"),
+        record.get("dictionary_header"),
+        (record.get("identity") or {}).get("dictionary"),
+        vesum_ids,
+        sense,
+    ):
+        return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_sense_aspect_mismatch"]}
+
+    live_gov_sha = _core_government_digest(record.get("dictionary_header"), sense)
+    dec_gov_sha = decision.get("government_sha256")
+    if dec_gov_sha is not None:
+        if not isinstance(dec_gov_sha, str) or dec_gov_sha != live_gov_sha:
+            return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_government_changed"]}
+    elif _core_government_was_inflection_repaired(record.get("dictionary_header"), sense):
+        return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_government_reopened"]}
+
     live_ref = sense.get("cross_reference")
     dec_ref = decision.get("cross_reference")
     if live_ref is not None:
@@ -1674,6 +1773,14 @@ def apply_decision(
         return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_cross_reference_changed"]}
 
     # Approved cross-family sense matches the live store definition and meaning-form link.
+    # If the card was held only because its unreviewed lead sense was not perfective, an explicitly
+    # approved perfective sense (already validated by `_perfective_sense_rejected` above) clears that hold.
+    pub = record.get("publication") or {}
+    holds_list = pub.get("holds")
+    if isinstance(holds_list, list) and "held:perfective_sense_missing" in holds_list:
+        pub["holds"] = [h for h in holds_list if h != "held:perfective_sense_missing"]
+        if not pub.get("blockers") and not pub["holds"]:
+            pub["status"] = "ready"
     record.setdefault("views", {}).setdefault("a1", {})["sense_id"] = sense_id
     record["views"]["a1"]["decision"] = {
         "picked_by": picked_by,

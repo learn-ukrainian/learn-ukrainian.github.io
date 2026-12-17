@@ -1256,3 +1256,221 @@ def test_vts_primary_sense_pos_splits_conj_and_adv_without_splitting_derived_adv
     }
     dobre_parts = dic.partitions(dobre_vts, "добре")
     assert len(dobre_parts) == 1 and dobre_parts[0]["partition"] == "article"
+
+
+def test_defect1_perfective_sense_classification_excludes_imperf_wording_and_allows_perf_leads():
+    """Defect class (Point 1): combined-article imperfective wording, «Док. до», or «тільки недок.» passes as a perfective lead."""
+    vesum = {
+        "придбавати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "подавати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "зближатися": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "сходитися": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "з'являтися": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "знайомити": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "дзвонити": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "почати": [{"pos": "verb", "tags": "verb:perf:inf"}],
+        "пересуватися": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "поїсти": [{"pos": "verb", "tags": "verb:perf:inf"}],
+        "з'їсти": [{"pos": "verb", "tags": "verb:perf:inf"}],
+        "навчити": [{"pos": "verb", "tags": "verb:perf:inf"}],
+        "підказати": [{"pos": "verb", "tags": "verb:perf:inf"}],
+    }
+
+    def fake_analyses(word: str) -> list[dict[str, str]]:
+        return vesum.get(word, [])
+
+    # Explicitly tagged only-imperfective sense must be excluded from perfective presentation.
+    assert (
+        dic.classify_perfective_sense(
+            {"definition": "Придбавати за гроші.", "qualifier": "тільки недок."},
+            analyses=fake_analyses,
+            is_combined_article=True,
+        )
+        == "imperfective_only"
+    )
+    # Combined-article literal imperfective wordings & «Док. до» redirects cannot lead a perfective card.
+    for defn, qual in (
+        ("Придбавати за гроші.", ""),  # купити
+        ("З'являтися де-небудь, пересуваючись у повітрі.", ""),  # прилетіти
+        ("З'являтися на світ під час пологів.", ""),  # народитися
+        ("Зближатися, сходитися один з одним, рухаючись навпроти.", ""),  # зустрітися
+        ("Подавати допомогу кому-небудь.", ""),  # допомогти
+        ("Док. до знайо́мити і знако́мити.", ""),  # познайомити
+        ("Док. до дзвони́ти.", ""),  # подзвонити
+    ):
+        assert (
+            dic.classify_perfective_sense(
+                {"definition": defn, "qualifier": qual},
+                analyses=fake_analyses,
+                is_combined_article=True,
+            )
+            == "imperfective"
+        ), defn
+
+    # Particle usage («дай» у знач. спонук. част.) is non-verbal, never a perfective verb lead.
+    assert (
+        dic.classify_perfective_sense(
+            {"definition": "Виражає власну готовність.", "qualifier": "наказ. сп. дай, у знач. спонук. част."},
+            analyses=fake_analyses,
+            is_combined_article=True,
+        )
+        == "non_verbal"
+    )
+
+    # Sourced perfective leads (піти, поснідати, порадити) pass with VESUM perfective evidence.
+    for defn in (
+        "Почати пересуватися, рухатися, міняти місце в просторі.",  # піти (phase governor + imperf complement)
+        "Поїсти вранці, з'їсти сніданок.",  # поснідати
+        "Навчити, підказати, як треба діяти.",  # порадити
+    ):
+        assert (
+            dic.classify_perfective_sense(
+                {"definition": defn, "qualifier": ""},
+                analyses=fake_analyses,
+                is_combined_article=False,
+            )
+            == "perfective"
+        ), defn
+
+
+def test_defect2_inflection_endings_never_become_government_while_genuine_government_stays():
+    """Defect class (Point 2): pronoun header inflections («ЩО¹, чого́») or substantivized endings («вели́ке, кого, с.») parsed as government."""
+    # 1. Substantivized neuter ending «вели́ке, кого, с.» must not produce government.
+    velykyi = _mirror(
+        13054,
+        "великий",
+        "великий ВЕЛИ́КИЙ, а, е. 1. Значний за розмірами. "
+        "// у знач. ім. вели́ке, кого, с. Щось значуще, величне. Джерело: СУМ-20",
+    )
+    v_block = dic.senses(velykyi, _fit(velykyi, "великий", "adj")[0])
+    sub = next(s for s in v_block["senses"] if "вели́ке" in s["qualifier"])
+    assert sub["government"] == []
+    assert dic.stripped_inflection_government(sub["qualifier"], 0, len(sub["qualifier"]), is_header=False)
+
+    # 2. Pronoun header own genitive «ЩО¹, чого́» and «ХТО¹, кого́» must not produce header government.
+    shcho = _mirror(
+        161890,
+        "що",
+        "що ЩО¹, чого́, дав. чому́, оруд. чим, місц. на чо́му (на чім); після прийм. на, за, у (в), про, "
+        "через з наголосом на прийм. (на́що, за́що, уві́що), займ. пит. і віднос. 1. Питання про неістоту. Джерело: СУМ-20",
+    )
+    s_block = dic.senses(shcho, _fit(shcho, "що", "pron")[0])
+    assert s_block["header"]["government"] == []
+    assert dic.stripped_inflection_government(
+        s_block["header"]["text"], 0, len(s_block["header"]["text"]), is_header=True
+    )
+
+    # 3. Conjunction note «із спол. що» is not government.
+    dobre_adv = _mirror(
+        29412,
+        "добре",
+        "добре ДО́БРЕ. 1. Присл. до до́брий. // у знач. присудк. сл., перев. із спол. що. Гарно, вдало. Джерело: СУМ-20",
+    )
+    d_block = dic.senses(dobre_adv, _fit(dobre_adv, "добре", "adv")[0])
+    assert all(s["government"] == [] for s in d_block["senses"])
+
+    # 4. Genuine controls stay intact, including same-surface question in a governed complement («до кого, до чого»).
+    liubyty = _mirror(
+        50393,
+        "любити",
+        "любити ЛЮБИ́ТИ, люблю́, лю́биш, недок., кого, що. 1. Почувати глибоку відданість. Джерело: СУМ-20",
+    )
+    l_block = dic.senses(liubyty, _fit(liubyty, "любити", "verb")[0])
+    assert [g["frame"] for g in l_block["header"]["government"]] == ["кого, що"]
+
+    dobryi = _mirror(
+        29413,
+        "добрий",
+        "добрий ДО́БРИЙ, а, е. 1. Який доброзичливо ставиться до людей. // до кого, до чого. Прихильний. Джерело: СУМ-20",
+    )
+    dob_block = dic.senses(dobryi, _fit(dobryi, "добрий", "adj")[0])
+    assert [g["frame"] for g in dob_block["senses"][1]["government"]] == ["до кого, до чого"]
+
+
+def test_defect5_pravopys25_preposition_case_truncated_mirror_and_allowlisted_phrases():
+    """Defect class (Point 5): «з знахідним» wording violates Правопис 2019 § 25, truncated mirror preps pass undamaged, or phrases leak borrowed wording."""
+    # 1. Правопис 2019 § 25: «зі знахідним», never «з знахідним»; «з родовим / орудним / місцевим» stay «з».
+    pid_vts = _vts(
+        9787,
+        "під I -а, ч. Нижня частина печі. II піді, підо, прийм., із особ. займ. «я» підо мною. "
+        "1》 із знах. і оруд. в. Уживається для означення особи або предмета. "
+        "2》 із знах. в. Уживається при позначенні наближення. Джерело: ВТС",
+    )
+    pid_parts = _fit(pid_vts, "під", "prep")
+    assert len(pid_parts) == 1 and pid_parts[0]["partition"] == "II"
+    assert len(_fit(pid_vts, "під", "pron")) == 0
+    pid_senses = dic.senses(pid_vts, pid_parts[0])["senses"]
+    assert pid_senses[0]["government"][0]["reading"] == "зі знахідним і орудним відмінками"
+    assert pid_senses[1]["government"][0]["reading"] == "зі знахідним відмінком"
+    assert all("з знахідним" not in (g.get("reading") or "") for s in pid_senses for g in s["government"])
+
+    # 2. Truncated СУМ-20 mirror preposition senses (real «під»/«на» stubs) flagged as damaged.
+    trunc_pid = "Уживається для означення особи, предмета і т. ін."
+    trunc_na = "Уживається для позначення предмета."
+    assert dic.definition_damaged(trunc_pid, source_table="sum20_mirror_articles") == "truncated_preposition_definition"
+    assert dic.definition_damaged(trunc_na, source_table="sum20_mirror_articles") == "truncated_preposition_definition"
+    assert (
+        dic.definition_damaged("Уживається для означення особи або предмета.", source_table="slovnyk_me_entries")
+        is None
+    )
+
+    # 3. Allowlisted phrase lookup rejects borrowed daytime/evening wording in «доброго ранку», finds verbatim morning & «як справи», waits on unsupported.
+    class _PhraseStore:
+        def analyses(self, word: str) -> list[dict[str, Any]]:
+            return {
+                "доброго": [{"lemma": "добрий", "pos": "adj", "tags": "adj:m:v_rod"}],
+                "ранку": [{"lemma": "ранок", "pos": "noun", "tags": "noun:inanim:m:v_rod"}],
+                "справи": [{"lemma": "справа", "pos": "noun", "tags": "noun:inanim:p:v_naz"}],
+            }.get(word, [])
+
+        def sum20_official(self, lemma: str) -> list[dict[str, Any]]:
+            return []
+
+        def sum20_mirror(self, lemma: str) -> list[dict[str, Any]]:
+            if lemma == "ранок":
+                return [
+                    _mirror(
+                        113496,
+                        "ранок",
+                        "ранок РА́НОК, нку, ч. 1. Початок дня. (7) До́брого ра́нку – традиційне взаємне дружнє вітання при зустрічі вранці. Джерело: СУМ-20",
+                    )
+                ]
+            if lemma == "справа":
+                return [
+                    _mirror(
+                        131626,
+                        "справа",
+                        "справа СПРА́ВА, и, ж. 1. Робота, заняття. (33) Як спра́ви? – у якому напрямі розвиваються події, як відбувається що-небудь. Джерело: СУМ-20",
+                    )
+                ]
+            return []
+
+        def vts(self, lemma: str) -> list[dict[str, Any]]:
+            if lemma == "добрий":
+                return [
+                    _vts(
+                        171861,
+                        "добрий до́брий -а, -е. 1》 Доброзичливий. До́брого ра́нку (дня, ве́чора) — вітання вранці (удень, увечері). Джерело: ВТС",
+                    )
+                ]
+            return []
+
+    ps = _PhraseStore()
+    morning = dic.lookup_phrase_sense(ps, "доброго ранку")
+    assert morning is not None
+    assert morning["source"] == "sum20_mirror_articles"
+    assert "вранці" in morning["definition"]
+    assert "удень" not in morning["definition"] and "увечері" not in morning["definition"]
+
+    how_are_you = dic.lookup_phrase_sense(ps, "як справи")
+    assert how_are_you is not None
+    assert how_are_you["source"] == "sum20_mirror_articles"
+    assert "події" in how_are_you["definition"]
+
+    # When only conflated daytime/evening wording exists, it is rejected so the card waits instead of publishing borrowed text.
+    class _ConflatedOnlyStore(_PhraseStore):
+        def sum20_mirror(self, lemma: str) -> list[dict[str, Any]]:
+            return []
+
+    assert dic.lookup_phrase_sense(_ConflatedOnlyStore(), "доброго ранку") is None
+    assert dic.lookup_phrase_sense(ps, "невідомий вислів") is None
