@@ -343,8 +343,9 @@ test('Stress mode and ZNO decks remain available after choosing A2', async ({ pa
   // ZNO deck count tracks ZNO_PRACTICE_DECK_META (site/src/components/ZnoPractice.tsx);
   // update both counts together when decks are added/removed.
   await expect(page.locator('button[data-zno-deck="true"]')).toHaveCount(9);
-  // Meaning-based modes are withdrawn until their senses have been admitted (#11885).
-  await expect(page.locator('button[data-mode]:not([data-mode="culture-error-correction"])')).toHaveCount(17);
+  // A2 has 17 dictionary paronym exercises, below the 20 needed for its own card.
+  await expect(page.locator('button[data-mode="paronym"]')).toHaveCount(0);
+  await expect(page.locator('button[data-mode]:not([data-mode="culture-error-correction"])')).toHaveCount(16);
   await expect(page.locator('button[data-mode="culture-error-correction"]')).toBeVisible();
   await page.locator('button[data-mode="zno-orthography"]').click();
   await expect(page.getByTestId('practice-zno-session')).toBeVisible();
