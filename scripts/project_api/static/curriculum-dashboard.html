@@ -210,6 +210,16 @@ function trackPlainTitle(track) {
   return raw.startsWith(prefix) ? raw.slice(prefix.length) : '';
 }
 
+function overviewFreshnessLine(meta) {
+  const stamp = window.ProductChrome.formatUtc(meta && meta.generated_at);
+  const age = meta && Number.isFinite(meta.age_s) ? window.ProductChrome.plainAge(meta.age_s) : null;
+  const stale = !meta || Boolean(meta.stale)
+    || (Number.isFinite(meta.age_s) && Number.isFinite(meta.stale_after_s) && meta.age_s > meta.stale_after_s);
+  const prefix = meta && meta.refreshing ? 'Warming · ' : (stale ? 'Stale · ' : '');
+  const lead = stamp ? `Updated ${stamp}` : 'Updated at an unknown time';
+  return `${prefix}${lead} · ${age || 'age unknown'}`;
+}
+
 async function fetchOverview() {
   try {
     overviewData = await fetchJson(`${API}/overview`);
@@ -221,10 +231,7 @@ async function fetchOverview() {
   overviewData.tracks = operationalTracks(overviewData.tracks);
   if (selectedTrack && !overviewData.tracks.some(track => track.id === selectedTrack)) selectedTrack = null;
   renderTreemap(overviewData.tracks);
-  const meta = overviewData.meta || {};
-  const stamp = window.ProductChrome.formatUtc(meta.generated_at) || window.ProductChrome.formatUtc(new Date());
-  const age = Number.isFinite(meta.age_s) ? window.ProductChrome.plainAge(meta.age_s) : null;
-  document.getElementById('refresh-info').textContent = age ? `Updated ${stamp} · ${age}` : `Updated ${stamp}`;
+  document.getElementById('refresh-info').textContent = overviewFreshnessLine(overviewData.meta);
 }
 
 function renderTreemap(tracks) {

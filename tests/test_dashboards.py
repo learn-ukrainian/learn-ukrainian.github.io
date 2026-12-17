@@ -56,25 +56,45 @@ class TestHtmlValidation:
         assert "Serving from" not in text
 
     def test_home_freshness_line_shows_age_and_stale_source(self):
-        """Defect class: stale source data appeared current or used zoneless clock / raw seconds (#13447)."""
-        text = (PRODUCT_PAGES_DIR / "index.html").read_text()
+        """Defect class: home freshness showed zoneless clock / raw seconds or hid stale source (#13447)."""
+        import json
+        import subprocess
+
         nav_js = (PRODUCT_PAGES_DIR / "product-nav.js").read_text()
-        assert "cached copy older than" not in text
-        assert "s limit" not in text
-        assert "Computed ${meta.generated_at}" not in text
-        assert "function freshnessLine" in text
-        assert "toLocaleString" not in text
-        assert "s old" not in text
-        assert "ProductChrome.formatUtc" in text
-        assert "ProductChrome.plainAge" in text
-        assert "Stale · " in text
-        assert "setTimeout(refreshStats, 30000)" in text
-        assert "white-space:nowrap" in text
-        assert "UTC" in nav_js
-        assert "min old" in nav_js
+        index_html = (PRODUCT_PAGES_DIR / "index.html").read_text()
+        match = re.search(r"<script>([\s\S]*?)</script>", index_html)
+        assert match is not None
+        script = match.group(1).replace("refreshStats();", "")
+        harness = f"""
+const vm = require('vm');
+const ctx = {{
+  window: {{}},
+  location: {{ protocol: 'http:', hostname: '127.0.0.1' }},
+  localStorage: {{ getItem: () => null, setItem: () => {{}}, removeItem: () => {{}} }},
+  document: {{ documentElement: {{ dataset: {{}} }}, getElementById: () => null, createElement: () => ({{}}) }},
+  setTimeout: () => 0,
+  clearTimeout: () => {{}},
+}};
+vm.runInNewContext({json.dumps(nav_js)}, ctx);
+vm.runInNewContext({json.dumps(script)}, ctx);
+const out = {{
+  fresh: ctx.freshnessLine({{ generated_at: '2026-12-17T00:30:15Z', age_s: 245, stale: false, stale_after_s: 600 }}),
+  stale: ctx.freshnessLine({{ generated_at: '2026-12-17T00:30:15Z', age_s: 488, stale: true, stale_after_s: 60 }}),
+  unknown: ctx.freshnessLine({{}}),
+}};
+console.log(JSON.stringify(out));
+"""
+        proc = subprocess.run(["node", "-e", harness], capture_output=True, text=True, check=True, timeout=15)
+        out = json.loads(proc.stdout)
+        assert out["fresh"] == "Updated 2026-12-17 00:30 UTC · 4 min old"
+        assert out["stale"] == "Stale · Updated 2026-12-17 00:30 UTC · 8 min old"
+        assert out["unknown"] == "Stale · Updated at an unknown time · age unknown"
 
     def test_dashboard_tiles_stay_uniform_and_do_not_break_names(self):
-        """Defect class: tile area followed module count, names broke mid-word, or plain track titles were missing."""
+        """Defect class: tile area followed module count, names broke mid-word, or tiles lacked plain titles / honest freshness (#13447)."""
+        import json
+        import subprocess
+
         text = (PRODUCT_PAGES_DIR / "curriculum-dashboard.html").read_text()
         assert "module_count / totalModules" not in text
         assert "overflow-wrap:anywhere" not in text
@@ -85,24 +105,53 @@ class TestHtmlValidation:
         assert ".right-panel:has(.empty)" in text
         assert "order: -1" in text
         assert 'id="dashboard-hint"' in text
-        assert "class=\"plain-title\"" in text
-        assert "function trackPlainTitle" in text
-        assert "toLocaleTimeString" not in text
-        assert "last_modified).toLocaleString()" not in text
-        assert "ProductChrome.formatUtc" in text
-        assert "ProductChrome.plainAge" in text
+
+        nav_js = (PRODUCT_PAGES_DIR / "product-nav.js").read_text()
+        match = re.search(r"<script>([\s\S]*?)</script>", text)
+        assert match is not None
+        script = match.group(1).replace("fetchOverview();", "").replace("setInterval(", "void(")
+        harness = f"""
+const vm = require('vm');
+const leftPanel = {{ innerHTML: '' }};
+const ctx = {{
+  window: {{}},
+  location: {{ protocol: 'http:', hostname: '127.0.0.1' }},
+  localStorage: {{ getItem: () => null, setItem: () => {{}}, removeItem: () => {{}} }},
+  document: {{
+    documentElement: {{ dataset: {{}} }},
+    getElementById: id => (id === 'left-panel' ? leftPanel : null),
+    createElement: () => ({{}}),
+  }},
+}};
+vm.runInNewContext({json.dumps(nav_js)}, ctx);
+vm.runInNewContext({json.dumps(script)}, ctx);
+ctx.renderTreemap([
+  {{ id: 'a1', name: 'A1 - Beginner', pct_complete: 90, module_count: 80, published_mdx: 55 }},
+  {{ id: 'istorio', name: 'ISTORIO - History Track', pct_complete: 40, module_count: 20, published_mdx: 5 }},
+]);
+const out = {{
+  html: leftPanel.innerHTML,
+  warming: ctx.overviewFreshnessLine({{ generated_at: null, refreshing: true, stale: true }}),
+  stale: ctx.overviewFreshnessLine({{ generated_at: '2026-12-17T00:30:00Z', age_s: 488, stale: true, stale_after_s: 60 }}),
+  fresh: ctx.overviewFreshnessLine({{ generated_at: '2026-12-17T00:30:00Z', age_s: 245, stale: false, stale_after_s: 600 }}),
+}};
+console.log(JSON.stringify(out));
+"""
+        proc = subprocess.run(["node", "-e", harness], capture_output=True, text=True, check=True, timeout=15)
+        out = json.loads(proc.stdout)
+        assert "Beginner" in out["html"] and "Historiography" in out["html"]
+        assert out["warming"] == "Warming · Updated at an unknown time · age unknown"
+        assert out["stale"] == "Stale · Updated 2026-12-17 00:30 UTC · 8 min old"
+        assert out["fresh"] == "Updated 2026-12-17 00:30 UTC · 4 min old"
 
     def test_home_and_dashboard_have_skip_link_main_and_os_scheme(self):
-        """Defect class: missing skip link, main landmark, or machinery-compatible theme toggle (#13447)."""
+        """Defect class: missing skip link, main landmark, OS dark scheme, or machinery-compatible theme toggle (#13447)."""
+        import json
+        import subprocess
+
         css = (PRODUCT_PAGES_DIR / "monitor.css").read_text()
-        nav_js = (PRODUCT_PAGES_DIR / "product-nav.js").read_text()
         assert "@media (prefers-color-scheme: dark)" in css
-        assert ':root[data-theme="dark"]' in css
-        assert ':root[data-theme="light"]' in css
-        assert ".theme-options" in css
         assert ".skip-link:focus" in css
-        assert "machinery-theme" in nav_js
-        assert "aria-pressed" in nav_js
         for name in ("index.html", "curriculum-dashboard.html", "artifacts.html"):
             text = (PRODUCT_PAGES_DIR / name).read_text()
             assert 'class="skip-link" href="#main"' in text
@@ -110,18 +159,162 @@ class TestHtmlValidation:
             assert 'id="main"' in text
             assert 'id="theme-toggle"' in text
 
-    def test_artifacts_page_pages_by_100_hides_unknown_badge_and_uses_neutral_date(self):
-        """Defect class: artifacts.html loaded all cards unpaged, badged UNKNOWN, and used US date input (#13446)."""
-        text = (PRODUCT_PAGES_DIR / "artifacts.html").read_text()
-        assert "const PAGE_SIZE = 100;" in text
-        assert "params.set('limit', String(PAGE_SIZE));" in text
-        assert "params.set('offset', String(state.offset));" in text
-        assert "type=\"date\"" not in text
-        assert "From YYYY-MM-DD" in text
-        assert "box-sizing: border-box" in text
-        assert "minmax(min(290px, 100%), 1fr)" in text
-        assert "toLocaleTimeString" not in text
-        assert "=== 'unknown') return ''" in text
+        nav_js = (PRODUCT_PAGES_DIR / "product-nav.js").read_text()
+        harness = f"""
+const vm = require('vm');
+const store = new Map();
+const buttons = [];
+const memory = {{ textContent: '' }};
+const toggleEl = {{
+  set innerHTML(v) {{
+    buttons.length = 0;
+    for (const m of v.matchAll(/data-mode="([^"]+)"/g)) {{
+      const attrs = {{}}, listeners = {{}};
+      buttons.push({{
+        dataset: {{ mode: m[1] }},
+        setAttribute: (k, val) => {{ attrs[k] = val; }},
+        getAttribute: k => attrs[k],
+        addEventListener: (ev, fn) => {{ listeners[ev] = fn; }},
+        click: () => listeners.click(),
+      }});
+    }}
+  }},
+  querySelectorAll: sel => (sel === 'button' ? buttons : []),
+  querySelector: sel => (sel === '.theme-memory' ? memory : null),
+}};
+const docEl = {{ dataset: {{}} }};
+vm.runInNewContext({json.dumps(nav_js)}, {{
+  window: {{}},
+  location: {{ protocol: 'http:', hostname: '127.0.0.1' }},
+  localStorage: {{
+    getItem: k => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => store.set(k, v),
+    removeItem: k => store.delete(k),
+  }},
+  document: {{
+    documentElement: docEl,
+    getElementById: id => (id === 'theme-toggle' ? toggleEl : null),
+    createElement: () => ({{}}),
+  }},
+}});
+const states = [{{ theme: docEl.dataset.theme ?? null, stored: store.get('machinery-theme') ?? null }}];
+for (const idx of [2, 1, 0]) {{
+  buttons[idx].click();
+  states.push({{ theme: docEl.dataset.theme ?? null, stored: store.get('machinery-theme') ?? null, pressed: buttons[idx].getAttribute('aria-pressed') }});
+}}
+console.log(JSON.stringify(states));
+"""
+        proc = subprocess.run(["node", "-e", harness], capture_output=True, text=True, check=True, timeout=15)
+        states = json.loads(proc.stdout)
+        assert states[0] == {"theme": None, "stored": None}
+        assert states[1] == {"theme": "dark", "stored": "dark", "pressed": "true"}
+        assert states[2] == {"theme": "light", "stored": "light", "pressed": "true"}
+        assert states[3] == {"theme": None, "stored": None, "pressed": "true"}
+
+    def test_artifacts_page_pages_by_100_hides_unknown_badge_preserves_order_and_quotes(self):
+        """Defect class: artifacts.html loaded unpaged list, badged UNKNOWN, broke quoted statuses, dropped active filters, or reordered newest-first cards (#13446)."""
+        import json
+        import subprocess
+
+        nav_js = (PRODUCT_PAGES_DIR / "product-nav.js").read_text()
+        html = (PRODUCT_PAGES_DIR / "artifacts.html").read_text()
+        assert 'type="date"' not in html
+        match = re.search(r"<script>([\s\S]*?)</script>", html)
+        assert match is not None
+        script = match.group(1)
+        harness = f"""
+const vm = require('vm');
+class FakeOption {{ constructor(text, value) {{ this.text = text; this.value = value; }} }}
+function makeEl(id) {{
+  const listeners = {{}};
+  return {{
+    id, value: '', textContent: '', innerHTML: '', hidden: false, disabled: false, children: [],
+    replaceChildren(...kids) {{ this.children = kids; }},
+    addEventListener(ev, fn) {{ listeners[ev] = fn; }},
+    querySelector(sel) {{
+      const m = sel.match(/data-page="(\\w+)"/);
+      if (!m) return null;
+      const key = 'page:' + m[1];
+      return {{ addEventListener: (_ev, fn) => {{ listeners[key] = fn; }} }};
+    }},
+    trigger(ev) {{ if (listeners[ev]) listeners[ev](); }},
+  }};
+}}
+const ids = ['total-count', 'total-sub', 'groups', 'pager-top', 'pager-bottom', 'search',
+  'class-filter', 'status-filter', 'author-filter', 'date-filter', 'type-filter',
+  'refresh-info', 'refresh-btn', 'clear-filters', 'filter-hint'];
+const dom = Object.fromEntries(ids.map(id => [id, makeEl(id)]));
+const requests = [];
+const pages = [
+  {{
+    generated_at: '2026-12-17T00:30:00Z', total: 105, index_total: 105,
+    facets: {{ classes: ['document', 'handoff'], authors: [], statuses: ['a"b', 'migrated'] }},
+    artifacts: [
+      {{ path: 'docs/newest.md', url: '/artifacts/docs/newest.md', title: 'Newest', class: 'handoff', status: 'unknown', date: '2026-12-17', modified_at: '2026-12-17T00:30:00Z' }},
+      {{ path: 'docs/middle.md', url: '/artifacts/docs/middle.md', title: 'Middle', class: 'document', status: 'migrated', date: '2026-12-16', modified_at: '2026-12-16T12:00:00Z' }},
+      {{ path: 'docs/older.md', url: '/artifacts/docs/older.md', title: 'Older', class: 'handoff', status: 'a"b', date: '2026-12-15', modified_at: '2026-12-15T08:00:00Z' }},
+    ],
+  }},
+  {{
+    generated_at: '2026-12-17T00:30:00Z', total: 105, index_total: 105,
+    facets: {{ classes: ['document', 'handoff'], authors: [], statuses: ['a"b', 'migrated'] }},
+    artifacts: [
+      {{ path: 'docs/page2.md', url: '/artifacts/docs/page2.md', title: 'Page2', class: 'document', status: 'unknown', date: '2026-12-14', modified_at: '2026-12-14T08:00:00Z' }},
+    ],
+  }},
+  {{
+    generated_at: '2026-12-17T00:31:00Z', total: 0, index_total: 105,
+    facets: {{ classes: ['document'], authors: [], statuses: ['migrated'] }},
+    artifacts: [],
+  }},
+];
+let call = 0;
+const ctx = {{
+  window: {{}},
+  Option: FakeOption,
+  URLSearchParams,
+  location: {{ protocol: 'http:', hostname: '127.0.0.1' }},
+  localStorage: {{ getItem: () => null, setItem: () => {{}}, removeItem: () => {{}} }},
+  document: {{ documentElement: {{ dataset: {{}} }}, getElementById: id => dom[id] || null, createElement: () => ({{}}) }},
+  setTimeout: fn => {{ fn(); return 0; }},
+  clearTimeout: () => {{}},
+  fetch: async url => {{
+    requests.push(url);
+    const payload = pages[Math.min(call++, pages.length - 1)];
+    return {{ ok: true, status: 200, json: async () => payload }};
+  }},
+}};
+vm.runInNewContext({json.dumps(nav_js)}, ctx);
+(async () => {{
+  vm.runInNewContext({json.dumps(script)}, ctx);
+  await new Promise(r => setImmediate(r));
+  const initialHtml = dom['groups'].innerHTML;
+  const initialRefresh = dom['refresh-info'].textContent;
+  const optionValues = dom['status-filter'].children.map(o => o.value);
+  // Click Next from page 1 (total 105) to verify pager requests offset=100.
+  dom['pager-top'].trigger('page:next');
+  await new Promise(r => setImmediate(r));
+  // Select quoted status and switch type so server facets omit it; selection must stay visible.
+  dom['status-filter'].value = 'a"b';
+  dom['type-filter'].value = 'html';
+  dom['type-filter'].trigger('change');
+  await new Promise(r => setImmediate(r));
+  const keptStatus = dom['status-filter'].value;
+  const keptOptions = dom['status-filter'].children.map(o => o.value);
+  console.log(JSON.stringify({{ requests, initialHtml, initialRefresh, optionValues, keptStatus, keptOptions }}));
+}})();
+"""
+        proc = subprocess.run(["node", "-e", harness], capture_output=True, text=True, check=True, timeout=15)
+        out = json.loads(proc.stdout)
+        assert out["requests"][0] == "/api/artifacts/html?limit=100&offset=0"
+        assert "offset=100" in out["requests"][1]
+        assert "status=a%22b" in out["requests"][2] and "type=html" in out["requests"][2] and "offset=0" in out["requests"][2]
+        assert out["initialRefresh"] == "Updated 2026-12-17 00:30 UTC"
+        assert "unknown" not in out["initialHtml"].lower()
+        assert out["initialHtml"].index("Newest") < out["initialHtml"].index("Middle") < out["initialHtml"].index("Older")
+        assert 'a"b' in out["optionValues"]
+        assert out["keptStatus"] == 'a"b'
+        assert 'a"b' in out["keptOptions"]
 
 
 def _channel(value: float) -> float:

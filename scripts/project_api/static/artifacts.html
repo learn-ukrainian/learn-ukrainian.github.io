@@ -150,13 +150,8 @@ const els = {
 };
 
 function escapeHtml(value) {
-  const node = document.createElement('span');
-  node.textContent = value == null ? '' : String(value);
-  return node.innerHTML;
-}
-
-function optionList(values) {
-  return values.map(value => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join('');
+  return String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 
 function artifactType(item) {
@@ -205,8 +200,12 @@ function filtersActive() {
 
 function syncSelect(selectEl, allLabel, values) {
   const keep = selectEl.value;
-  selectEl.innerHTML = `<option value="">${allLabel}</option>` + optionList(values);
-  selectEl.value = values.includes(keep) ? keep : '';
+  const items = keep && !values.includes(keep) ? [keep, ...values] : values;
+  selectEl.replaceChildren(
+    new Option(allLabel, ''),
+    ...items.map(value => new Option(value, value)),
+  );
+  selectEl.value = keep || '';
 }
 
 function initFilters() {
@@ -303,18 +302,7 @@ function render() {
     return;
   }
 
-  const byClass = new Map();
-  for (const item of state.artifacts) {
-    const key = item.class || 'document';
-    if (!byClass.has(key)) byClass.set(key, []);
-    byClass.get(key).push(item);
-  }
-  els.groups.innerHTML = [...byClass.entries()].map(([group, items]) => `
-    <section class="group">
-      <h3>${escapeHtml(group)} <span>${items.length} artifact${items.length === 1 ? '' : 's'} on this page</span></h3>
-      <div class="grid">${items.map(renderCard).join('')}</div>
-    </section>
-  `).join('');
+  els.groups.innerHTML = `<div class="grid">${state.artifacts.map(renderCard).join('')}</div>`;
 }
 
 function clearFilters() {
