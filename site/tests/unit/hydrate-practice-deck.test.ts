@@ -1,17 +1,47 @@
 import { createHash } from 'node:crypto';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { afterEach, describe, expect, test, vi } from 'vitest';
+import practicePointer from '../../src/data/lexicon-practice-deck.pointer.json';
+import withdrawals from '../../src/data/lexicon-practice-withdrawals.json';
 import {
   assertAllowedDownloadUrl,
   assertNotClobberingRicherLocal,
+  assertPracticeWithdrawals,
   downloadGzip,
   fetchReleaseAsset,
   downloadUrl,
   parsePackage,
 } from '../../scripts/hydrate-practice-deck.mjs';
+
+describe('practice withdrawal release checks', () => {
+  function publishedFiles() {
+    return practicePointer.files.map(({ path }) => [path, readFileSync(join('public/lexicon', path))] as const);
+  }
+
+  test('refuses a stale release or an index projection that drops a surviving mode', () => {
+    const files = publishedFiles();
+    expect(() => assertPracticeWithdrawals(practicePointer, files, withdrawals)).not.toThrow();
+    expect(() => assertPracticeWithdrawals(practicePointer, files, { ...withdrawals, gzSha256: 'other' }))
+      .toThrow('pinned release');
+    const changed = structuredClone(withdrawals);
+    changed.levels.B1.removeModes.paronym.push('additional-lemma');
+    expect(() => assertPracticeWithdrawals(practicePointer, files, changed)).toThrow('index projection');
+  });
+
+  test.each([0, 2])('rejects a withdrawal matching %i published exercises within its level and kind', count => {
+    const files = publishedFiles();
+    const file = files.find(([name]) => name === 'practice-paronym.B1.json')!;
+    const shard = JSON.parse(file[1].toString());
+    const target = shard.paronym.find((row: { paronymId: string }) => row.paronymId === 'par_42a6a39064f8');
+    shard.paronym.splice(shard.paronym.indexOf(target), 1, ...Array(count).fill(target));
+    const altered = files.map(entry => entry === file ? [file[0], Buffer.from(JSON.stringify(shard))] : entry);
+    expect(() => assertPracticeWithdrawals(practicePointer, altered, withdrawals))
+      .toThrow(`B1/paronym/par_42a6a39064f8, found ${count}`);
+  });
+});
 
 const ASSET_URL =
   'https://github.com/learn-ukrainian/learn-ukrainian.github.io/releases/download/atlas-practice-deck/lexicon-practice-deck.json.gz';
@@ -67,7 +97,7 @@ function okResponse(gzBytes: Buffer) {
   };
 }
 
-function mockReleaseDownloads(binaryFetch: ReturnType<typeof vi.fn>) {
+function mockReleaseDownloads(binaryFetch: (url: string, options: RequestInit) => Promise<ReturnType<typeof okResponse>>) {
   vi.stubGlobal('fetch', (url: string, options: RequestInit) => {
     if (url.includes('/releases/tags/')) {
       return Promise.resolve({

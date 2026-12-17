@@ -5,6 +5,7 @@ import PracticeDailyDeck from './PracticeDailyDeck';
 import PracticeErrorBoundary from './PracticeErrorBoundary';
 import PracticeFlashcard from './PracticeFlashcard';
 import { practiceDisplayGloss, practiceHeritageBoxes } from '../lib/lexicon/practice-shard-fetch';
+import { dictionaryExerciseCounts, filterPracticeExercises } from '../lib/lexicon/practice-withdrawals';
 import PracticeFormRail, { type FormRailVerdict } from './PracticeFormRail';
 import PracticeSessionSummary, { type SessionMissItem, type SessionSummaryStats } from './PracticeSessionSummary';
 import PracticeStress from './PracticeStress';
@@ -1072,7 +1073,7 @@ function hasLoadedDrillShards(deck: PracticeDeckData | null): boolean {
 
 function normalizeInitialDeck(initialDeck?: PracticeDeckData | PracticeLexeme[]): PracticeDeckData | null {
   if (!initialDeck) return null;
-  if (!Array.isArray(initialDeck)) return withoutDisabledPracticeModes(initialDeck);
+  if (!Array.isArray(initialDeck)) return withoutDisabledPracticeModes(filterPracticeExercises(initialDeck));
   const lexemes = initialDeck.map((entry) => {
     const legacy = entry as PracticeLexeme & { slug?: string; example?: string | null };
     const lemmaId = legacy.lemmaId ?? legacy.slug ?? legacy.lemma;
@@ -2588,7 +2589,8 @@ function LexiconPracticeIsland({
     setNewSetLemmas('');
   }, [newSetTitle, newSetLemmas]);
 
-  const [dueIndex, setDueIndex] = useState<PracticeIndexItem[] | null>(null);
+  const [dueShards, setDueShards] = useState<PracticeIndexShard[] | null>(null);
+  const dueIndex = useMemo(() => dueShards?.flatMap(shard => shard.items ?? []) ?? null, [dueShards]);
   const [dailySnapshot, setDailySnapshot] = useState<DailyPracticeDeckSnapshot | null>(null);
   // #6723: the daily snapshot is rebuilt every time the learner re-enters idle
   // (after a session, a level switch, a re-roll). `deriveDailyPracticeRows` only
@@ -2989,7 +2991,7 @@ function LexiconPracticeIsland({
   // a stale fetch when the learner switches level before it resolves.
   useEffect(() => {
     if (deck) {
-      setDueIndex(null);
+      setDueShards(null);
       return;
     }
     let cancelled = false;
@@ -2999,16 +3001,15 @@ function LexiconPracticeIsland({
           levelsForPractice().map(async (shardLevel) => {
             const url = `${shardBaseUrl}/practice-index.${shardLevel}.json`;
             try {
-              const shard = await getShardJson<PracticeIndexShard>(url, shardJsonCacheRef.current);
-              return shard.items ?? [];
+              return await getShardJson<PracticeIndexShard>(url, shardJsonCacheRef.current);
             } catch {
-              return [];
+              return null;
             }
           }),
         );
-        if (!cancelled) setDueIndex(batches.flat());
+        if (!cancelled) setDueShards(batches.filter(shard => shard !== null));
       } catch {
-        if (!cancelled) setDueIndex(null);
+        if (!cancelled) setDueShards(null);
       }
     })();
     return () => {
@@ -3284,6 +3285,13 @@ function LexiconPracticeIsland({
   // real per-mode count for the ACTIVE deck filter before the learner ever taps a card
   // — instead of mixed silently collapsing toward whichever modes happen to have
   // content and leaving an empty tap as the only way to discover a mode has nothing.
+  // Multiple drills can share a lemma. Use verified exercise totals for the
+  // dictionary, keeping filtered sets and independent decks scoped to their index.
+  const dictionaryVersion = deck?.deckVersion ?? dueShards?.find(shard => shard.level === learnerLevel)?.deckVersion
+    ?? (Array.isArray(initialDeck) ? undefined : initialDeck?.deckVersion);
+  const dictionaryCounts = selectedDeckFilter === 'all' && !Array.isArray(initialDeck)
+    ? dictionaryExerciseCounts(learnerLevel, dictionaryVersion)
+    : undefined;
   const modeCounts = useMemo(() => {
     const filtered = filterIndexByDeckFilter(
       indexForModeCounts(indexForStats, learnerLevel),
@@ -3297,8 +3305,13 @@ function LexiconPracticeIsland({
       counts[visibleMode] = isPracticeModeEnabled(visibleMode)
         ? filtered.filter((item) => item.modes.includes(visibleMode)).length : 0;
     }
+    if (dictionaryCounts && !focusedLemmaId) {
+      for (const kind of ['cloze', 'classify', 'heritage', 'paronym'] as const) {
+        if (counts[kind]) counts[kind] = dictionaryCounts[kind];
+      }
+    }
     return counts;
-  }, [deckLemmaKeySet, indexForStats, learnerLevel]);
+  }, [deckLemmaKeySet, dictionaryCounts, focusedLemmaId, indexForStats, learnerLevel]);
   // P0-3: a mode is only disabled once the index has actually loaded and confirms
   // zero content — not during the transient pre-load tick where every count is 0.
   // A real custom deck's synthesized items (`ensureDeckCustomSetCoverage`) only exist
@@ -4083,7 +4096,7 @@ function LexiconPracticeIsland({
     setFocusLookupMiss(false);
     setFocusWeakness(null);
     setDeck(null);
-    setDueIndex(null);
+    setDueShards(null);
     committedSelectionRef.current = null;
     clearResumeSnapshots();
     setSessionPhase('idle');
@@ -5142,6 +5155,7 @@ function LexiconPracticeIsland({
                   weakChips={[]}
                   onStartWeakAreaFocus={(w) => void startWeakAreaFocus(w)}
                   renderModeCard={(mode, isRecommended) => {
+                    if (mode === 'paronym' && dictionaryCounts && dictionaryCounts.paronym < 20) return null;
                     const req = calculateModeLevelRequirement(
                       mode,
                       learnerLevel,

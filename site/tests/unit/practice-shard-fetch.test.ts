@@ -21,7 +21,9 @@ import {
   softSkipUnpublishedDrillShard,
   type PracticeDrillFields,
 } from "@site/src/lib/lexicon/practice-shard-fetch";
-import type { PracticeDeckData } from "@site/src/lib/lexicon/srs";
+import { combinePracticeShards, selectNextPracticeItem, type PracticeDeckData, type PracticeIndexShard, type PracticeLexemeShard } from '@site/src/lib/lexicon/srs';
+import { filterPracticeExercises } from '@site/src/lib/lexicon/practice-withdrawals';
+import withdrawals from '@site/src/data/lexicon-practice-withdrawals.json';
 
 function jsonResponse(status: number, body: unknown = {}): Response {
   return new Response(JSON.stringify(body), {
@@ -41,6 +43,61 @@ const emptyFields: PracticeDrillFields = {
   antonym: [],
   imperative: [],
 };
+
+describe('pinned dictionary withdrawals', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  function publishedReader() {
+    vi.stubGlobal('crypto', webcrypto);
+    vi.stubGlobal('fetch', async (url: string) => new Response(readFileSync('public' + url, 'utf8')));
+    return new Map<string, Promise<unknown>>();
+  }
+
+  test('lightweight index removes stale modes before counts without losing survivor report origins', async () => {
+    const cache = publishedReader();
+    const index = await getShardJson<PracticeIndexShard>('/lexicon/practice-index.A1.json', cache);
+    expect(index.counts).toMatchObject({ cloze: 1084, clozeEligibleLexemes: 1036, modeCounts: { paronym: 22, heritage: 5 } });
+    expect(index.items.filter(item => item.modes.includes('paronym'))).toHaveLength(20);
+    const row = index.items.find(item => item.lemmaId === 'її')!;
+    expect(row.modes).not.toContain('cloze');
+    expect(row).toMatchObject({ clozeIds: [], hasCloze: false });
+    expect(cache.size).toBe(1);
+
+    const lexemes = await getShardJson<PracticeLexemeShard>('/lexicon/practice-lexemes.A1.json', cache);
+    const fields = await fetchPracticeDrillFields('/lexicon', 'A1', cache);
+    const deck = appendDrillFields(combinePracticeShards(index, lexemes), fields);
+    const mixed = selectNextPracticeItem(deck, {
+      modeFilter: 'mixed', poolFilter: candidate => candidate.lemma.lemmaId === row.lemmaId,
+    })!;
+    expect(mixed.mode).toBe('stress');
+    const report = selectionReport(mixed);
+    expect(practiceReportUrl(report.records, report.type, 'en', report.item)).not.toBeNull();
+    expect(selectNextPracticeItem(deck, {
+      modeFilter: 'mixed', poolFilter: candidate => candidate.heritage?.heritageId === 'her_da1da709367b',
+    })).toBeNull();
+    expect(fields.heritage).toHaveLength(5);
+  });
+
+  test('withdrawn drills cannot enter fallback or combined reads, and retained reports use original offsets', async () => {
+    const cache = publishedReader();
+    const path = '/lexicon/practice-paronym.B1.json';
+    const original = JSON.parse(readFileSync('public' + path, 'utf8')) as { paronym: PracticeDrillFields['paronym'] };
+    const retained = original.paronym.filter(row => row.paronymId !== 'par_42a6a39064f8');
+    const data = await getShardJson<typeof original>(path, cache);
+    expect(data.paronym).toHaveLength(68);
+    expect(data.paronym).toEqual(retained);
+    const last = data.paronym.at(-1)!;
+    const offset = original.paronym.findIndex(row => row.paronymId === last.paronymId);
+    const href = practiceReportUrl([last], 'paronym', 'en')!;
+    expect(decodeURIComponent(new URL(href).searchParams.get('body')!)).toContain(path + '/paronym/' + offset);
+    const fallback = await getShardJson<Pick<PracticeDrillFields, 'cloze'>>('/lexicon/practice-cloze.A1.json', cache);
+    expect(fallback.cloze.some(row => row.clozeId === 'її:inventory:5134')).toBe(false);
+    const combined = { ...original, deckVersion: withdrawals.deckVersion, level: 'B1', index: [] };
+    expect(filterPracticeExercises(combined).paronym).toEqual(retained);
+    expect(filterPracticeExercises({ ...combined, deckVersion: 'other' }).paronym).toBe(original.paronym);
+    expect(filterPracticeExercises({ ...combined, level: 'A1' }).paronym).toBe(original.paronym);
+  });
+});
 
 describe("practice-shard-fetch", () => {
   afterEach(() => {

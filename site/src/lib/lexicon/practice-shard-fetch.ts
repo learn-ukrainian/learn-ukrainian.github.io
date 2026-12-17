@@ -6,6 +6,7 @@
  */
 
 import { parsePublicPracticeJson } from "./practice-report";
+import { filterPracticeExercises } from "./practice-withdrawals";
 import type {
   PracticeAntonymItem,
   PracticeClassifyItem,
@@ -121,7 +122,7 @@ export async function getShardJson<T>(url: string, cache: ShardJsonCache): Promi
         err.status = res.status;
         throw err;
       }
-      return res.text().then((text) => parsePublicPracticeJson<T>(text, url));
+      return res.text().then((text) => parsePublicPracticeJson<T>(text, url)).then(filterPracticeExercises);
     });
     // On failure allow retry next time
     p = p.catch((err) => {
