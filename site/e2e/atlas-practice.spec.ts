@@ -660,11 +660,14 @@ test('A5c: choosing a deck from the custom-deck manager while a session is activ
   await page.getByTestId('practice-switch-session-accept').click();
 
   await expect(page.locator('.lexicon-practice-stage')).toBeVisible();
-  await expect(page.getByTestId('practice-session-progress')).toContainText('0/2');
+  // The single word keeps its stress drill. Dictionary cloze no longer adds a second card.
+  await expect(page.getByTestId('practice-session-progress')).toHaveText('0/1');
   await expect(page.locator('.lexicon-practice-stage')).toContainText('вода');
+  await expect(page.getByTestId('practice-stress').locator('.practice-stress-word')).toHaveAttribute('aria-label', 'вода');
 
   const snapshot = await readMixedSessionSnapshot(page);
   expect(snapshot?.deckId).toBe('e2e-custom-deck');
+  expect(snapshot?.plannedTotal).toBe(1);
 });
 
 test('A5b: declining the switch offer reverts the selection and leaves the session untouched', async ({ page, context }) => {
