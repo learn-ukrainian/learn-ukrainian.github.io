@@ -38,6 +38,15 @@ def test_vocab_items_to_components_emits_flashcards_and_vocab_card():
     assert '"example":"Я прокидаюся о сьомій."' in mdx
 
 
+def test_trial_vocabulary_without_glosses_keeps_reference_without_an_empty_deck():
+    mdx = vocab_items_to_components([{"lemma": "Anna", "atlas_href": None}], deck_first=True)
+
+    assert "<FlashcardDeck" not in mdx
+    assert '<div className="trial-vocab-reference">' in mdx
+    assert '"word":"Anna"' in mdx
+    assert 'title="Word reference"' in mdx
+
+
 def test_format_resources_for_mdx_uses_author_description_and_role_icon():
     mdx = format_resources_for_mdx({
         "books": [
