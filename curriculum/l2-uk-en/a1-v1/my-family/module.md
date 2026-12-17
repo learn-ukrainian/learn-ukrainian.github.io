@@ -28,7 +28,7 @@ of possession. Treat **У ме́не є** and **У те́бе є** as whole phra
 ```text
 О́ля: Приві́т, Ма́рку! Це фо́то моє́ї сім'ї́.
 Марк: Кла́сно! У те́бе є брати́ чи се́стри?
-О́ля: Так, у ме́не є два брати́ і одна́ сестра́.
+О́ля: Так, у ме́не є два бра́ти і одна́ сестра́.
 Марк: Ого́! У ме́не ті́льки оди́н брат.
 О́ля: Як його́ зва́ти?
 Марк: Його́ зва́ти Ко́ля.
@@ -40,7 +40,7 @@ English support after the Ukrainian dialogue:
 | --- | --- |
 | **Це фо́то моє́ї сім'ї́.** | This is a photo of my family. |
 | **У те́бе є брати́ чи се́стри?** | Do you have brothers or sisters? |
-| **У ме́не є два брати́ і одна́ сестра́.** | I have two brothers and one sister. |
+| **У ме́не є два бра́ти і одна́ сестра́.** | I have two brothers and one sister. |
 | **Як його́ зва́ти?** | What is his name? |
 
 Now use **це** to identify people in a family photo.

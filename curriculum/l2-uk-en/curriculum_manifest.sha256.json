@@ -422,7 +422,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-family/module.md",
-      "sha256": "6698d84d640d4d7784110d9f995d3c2d7d6f392665c4ce8b7925d780fd9faf33"
+      "sha256": "ad4f863f2105db877cc212f35ef846b425859b08f78a1a75c616fc79d6fd98b5"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-family/resources.yaml",
@@ -13842,7 +13842,7 @@
     },
     {
       "path": "site/src/content/docs/a1-v1/my-family.mdx",
-      "sha256": "e4f293cd77fbaf19185a9bc26e7be6338c0723437e666f50cf117aa5cb514bcb"
+      "sha256": "c2e7ccaae11dafcdf74ecd58dac6fdd0e998b782bef41a2fa68ca84efb46ce63"
     },
     {
       "path": "site/src/content/docs/a1-v1/my-morning.mdx",
