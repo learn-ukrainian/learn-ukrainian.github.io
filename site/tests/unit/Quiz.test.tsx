@@ -328,6 +328,39 @@ describe('Quiz wrapper', () => {
     expect(fb!.getAttribute('data-correct')).toBe('true');
   });
 
+  test.each(['shared', 'different text', 'missing credit'] as const)(
+    'defect class: quiz hides a distinct credit or repeats a shared credit (%s)',
+    (attribution) => {
+      const credit = { text: 'Shared audio source', url: 'https://example.test/episode' };
+      const optionCredit = attribution === 'missing credit' ? undefined : {
+        ...credit,
+        text: attribution === 'different text' ? 'Other recording credit' : credit.text,
+      };
+      const { container } = render(<Quiz questions={[
+        {
+          ...questionsProp[0],
+          host: { kind: 'audio', url: '/audio/host.mp3', credit, audioStart: 2, audioEnd: 3 },
+        },
+        {
+          ...questionsProp[1],
+          option_media: [null, { kind: 'audio', src: '/audio/option.mp3', credit: optionCredit, audioStart: 4, audioEnd: 6 }],
+        },
+      ]} />);
+      const host = container.querySelector<HTMLElement>('[data-activity="listening-host"]')!;
+      const sources = screen.getAllByRole('link');
+      if (attribution === 'shared') {
+        expect(sources).toHaveLength(1);
+        expect(sources[0]).toHaveAttribute('href', credit.url);
+        expect(host).not.toContainElement(sources[0]);
+      } else {
+        expect(sources).toHaveLength(optionCredit ? 2 : 1);
+        expect(host).toContainElement(sources[0]);
+        expect(sources[0]).toHaveAttribute('href', `${credit.url}#t=2,3`);
+        if (optionCredit) expect(sources[1]).toHaveAttribute('href', `${credit.url}#t=4,6`);
+      }
+    },
+  );
+
   test('defect class: a bounded audio host opens a video or starts before play', async () => {
     const user = userEvent.setup();
     const url = 'https://e786f826.delivery.rocketcdn.me/fixture.mp3';

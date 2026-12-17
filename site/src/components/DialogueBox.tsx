@@ -8,6 +8,7 @@ import {
 import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import {
   ClipCredit,
+  getSharedClipCredit,
   PlaybackIcon,
   resolveFallbackEpisodeHref,
 } from './ClipPlayer';
@@ -288,6 +289,15 @@ export default function DialogueBox({
   if (normalizedExchanges.length === 0) return null;
 
   const headerLabel = title || (isUkrainian ? 'Діалог' : 'Dialogue');
+  const speakers = Array.from(new Set(normalizedExchanges.map((ex) => ex.speaker.trim())));
+  const leftSpeakers = new Set(speakers.filter((_, index) => index % 2 === 0));
+  const sharedCredit = getSharedClipCredit(normalizedExchanges.flatMap((ex, index) =>
+    playableAudio[index] ? [{
+      programme: ex.audioProgramme,
+      episode: ex.audioEpisode,
+      sourceUrl: ex.audioSourceUrl,
+    }] : [],
+  ));
 
   return (
     <div className={directStyles.dialogueContainer}>
@@ -313,7 +323,7 @@ export default function DialogueBox({
         ))}
       <div className={directStyles.dialogueExchanges}>
         {normalizedExchanges.map((ex, i) => {
-          const isEven = i % 2 === 0;
+          const isLeft = leftSpeakers.has(ex.speaker.trim());
           const lineAudio = playableAudio[i];
           const isLinePlaying = playingIndex === i;
           const detail = formatLineDetail(ex);
@@ -329,7 +339,7 @@ export default function DialogueBox({
             <div
               key={i}
               className={`${directStyles.dialogueBubble} ${
-                isEven
+                isLeft
                   ? directStyles.dialogueBubbleLeft
                   : directStyles.dialogueBubbleRight
               }${lineAudio ? ` ${directStyles.dialogueBubbleWithAudio}` : ''}${
@@ -360,7 +370,7 @@ export default function DialogueBox({
                     </div>
                     <div className={directStyles.dialogueText}>{ex.text}</div>
                     {translation}
-                    {hasCredit && (
+                    {!sharedCredit && hasCredit && (
                       <ClipCredit
                         programme={ex.audioProgramme}
                         episode={ex.audioEpisode}
@@ -417,6 +427,7 @@ export default function DialogueBox({
           {en}
         </div>
       )}
+      {sharedCredit && <ClipCredit {...sharedCredit} bounds={null} />}
     </div>
   );
 }

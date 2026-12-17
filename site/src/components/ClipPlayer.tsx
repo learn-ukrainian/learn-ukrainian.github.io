@@ -167,16 +167,33 @@ export function resolveFallbackEpisodeHref(
   return bounds ? buildMediaFragmentUrl(candidate, bounds.start, bounds.end) : candidate;
 }
 
+interface ClipCreditSource {
+  programme?: string;
+  episode?: string;
+  sourceUrl?: string;
+}
+
+export function getSharedClipCredit(credits: ClipCreditSource[]): ClipCreditSource | undefined {
+  const [first] = credits;
+  if (!first || !isSafeExternalUrl(first.sourceUrl)) return;
+  const programme = first.programme?.trim() || '';
+  const episode = first.episode?.trim() || '';
+  if (!programme && !episode) return;
+
+  if (credits.every((credit) =>
+    (credit.programme?.trim() || '') === programme &&
+    (credit.episode?.trim() || '') === episode &&
+    credit.sourceUrl === first.sourceUrl
+  )) return first;
+}
+
 export function ClipCredit({
   programme,
   episode,
   sourceUrl,
   bounds,
   showRange = false,
-}: {
-  programme?: string;
-  episode?: string;
-  sourceUrl?: string;
+}: ClipCreditSource & {
   bounds: ClipBounds | null;
   showRange?: boolean;
 }) {
@@ -235,8 +252,9 @@ export default function ClipPlayer({
   label,
   variant = 'inline',
   showRange = false,
+  hideCredit = false,
   isUkrainian: bakedIsUkrainian,
-}: ClipPlayerProps) {
+}: ClipPlayerProps & { hideCredit?: boolean }) {
   const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian, false);
   const copy = isUkrainian ? COPY.uk : COPY.en;
 
@@ -376,13 +394,15 @@ export default function ClipPlayer({
               </span>
             </div>
           )}
-          <ClipCredit
-            programme={sourceProgramme}
-            episode={sourceEpisode}
-            sourceUrl={sourceUrl ?? (isSafeExternalUrl(audioUrl) ? audioUrl : undefined)}
-            bounds={bounds}
-            showRange={showRange}
-          />
+          {!hideCredit && (
+            <ClipCredit
+              programme={sourceProgramme}
+              episode={sourceEpisode}
+              sourceUrl={sourceUrl ?? (isSafeExternalUrl(audioUrl) ? audioUrl : undefined)}
+              bounds={bounds}
+              showRange={showRange}
+            />
+          )}
           {hasError ? (
             <div
               role="status"

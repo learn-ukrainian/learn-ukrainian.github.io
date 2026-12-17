@@ -50,6 +50,26 @@ const { syncKey = 'tabs' } = Astro.props as TabsProps;
 
     const buttons = panels.map((panel, index) => {
       const label = panel.dataset.label || `Tab ${index + 1}`;
+      if (['Activities', 'Вправи', 'Вправи — Activities', 'Зошит'].includes(label)) {
+        // Generated MDX uses a bare italic paragraph for the empty-tab pointer.
+        // Titled and section-specific references still point to individual activities.
+        const emptyPointers = [
+          '(see lesson tab)',
+          '(див. вкладку «Урок»)',
+          '(див. вкладку «Урок» — see the Lesson tab)',
+        ];
+        const content = Array.from(panel.childNodes).filter((node) =>
+          node.nodeType === Node.ELEMENT_NODE ||
+          (node.nodeType === Node.TEXT_NODE && node.textContent.trim()),
+        );
+        const pointers = content.filter((node) =>
+          node instanceof HTMLParagraphElement &&
+          node.children.length === 1 && node.firstElementChild.matches('em:not(:has(*))') &&
+          !node.previousElementSibling?.matches('h3') &&
+          emptyPointers.includes(node.textContent.trim()),
+        );
+        if (content.length > pointers.length) pointers.forEach((pointer) => pointer.remove());
+      }
       const display = panel.dataset.display || label;
       const id = panel.id || `tab-panel-${index}`;
       panel.id = id;
