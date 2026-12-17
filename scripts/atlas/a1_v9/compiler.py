@@ -26,8 +26,10 @@ from .paradigm import (
     is_clean,
     make_cell,
     nominal_table,
+    nonstandard,
     notices,
     tag_parts,
+    ulif_row_stress,
     verb_aspect,
     verb_column,
     verb_derivatives,
@@ -1737,6 +1739,98 @@ def _other_entry_imperative(readers: SourceReaders, qualifier: str, own_entries:
     return bool(known) and all(not (entries & own_entries) for entries in known)
 
 
+# Only these existing A1 rows have a reviewed proper-name identity. Never infer one
+# from capitalization or from an unrelated homonym under the folded lookup key.
+NAME_BINDINGS = {
+    "wc_nfm7qegz1t3f": ("Львів", 191106, "geo", "inanim", 112657, "(місто в Україні)"),
+    "wc_abfpaaky387m": ("Максим", 193718, "fname", "anim", 114300, "(ім'я)"),
+}
+
+
+def _name_sources(
+    selection: dict[str, Any], readers: SourceReaders, forms: list[dict[str, Any]]
+) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, Any], dict[str, Any]]:
+    """Join the name to its precise ULIF sense and case/number rows before making the normal table."""
+    lemma, entry, kind, animacy, uid, gloss = NAME_BINDINGS[selection["card_id"]]
+    require(
+        selection["text"] == lemma and selection["entry"]["entry_id"] == entry and selection["pos"] == "noun",
+        "proper_name_identity_mismatch",
+    )
+    matches = [
+        e
+        for e in readers.ulif_entries(lemma.lower())
+        if e["id"] == uid
+        and e["status"] == "ok"
+        and plain(e["headword"]) == lemma
+        and e["gloss"] == gloss
+        and e["label"].startswith("іменник")
+        and e["sha256"]
+        and e["homonym_checked"]
+        and label_facts(e["label"]) == {"anim": animacy == "anim", "gender": "m", "ns": False}
+    ]
+    require(len(matches) == 1, "proper_name_ulif_unconfirmed")
+    source = matches[0]
+    binding = {
+        "state": "bound",
+        "ulif_entry_id": uid,
+        "headword": source["headword"],
+        "label": source["label"],
+        "sha256": source["sha256"],
+        "gloss": gloss,
+    }
+    block = {
+        "state": "bound",
+        "source": "ulif_dictua_entries",
+        "id": uid,
+        "sha256": source["sha256"],
+        "partition": "sense_gloss",
+        "senses": [
+            {
+                "sense_id": "gloss",
+                "number": 1,
+                "definition": "Місто в Україні." if kind == "geo" else "Чоловіче ім’я.",
+                "definition_locator": f"ulif_dictua_entries:{uid} sense_gloss",
+                "qualifier": "",
+                "government": [],
+                "singular_only": [],
+                "plural_only": [],
+                "illustrations": [],
+            }
+        ],
+    }
+    # The general stress oracle folds case. For names take only the exact, tagged source
+    # row (e.g. Максиму is printed in the dative but not the locative).
+    ulif = readers.ulif_forms(uid)
+    joined = []
+    for form in forms:
+        parts = set(tag_parts(form["tags"]))
+        if nonstandard(form["tags"]):
+            continue
+        require(
+            form["entry_id"] == entry
+            and form["lemma"] == lemma
+            and form["form"][:1].isupper()
+            and {"noun", "prop", kind, animacy} <= parts
+            and ("m" in parts or "p" in parts),
+            "proper_name_vesum_mismatch",
+        )
+        slot = {t for t in parts if t.startswith("v_")} | {"p" if "p" in parts else "s"}
+        exact = [
+            u
+            for u in ulif
+            if u["form"] == form["form"] and set(u["tags"]) == slot and plain(u["stressed"] or "") == form["form"]
+        ]
+        require(len(exact) <= 1, "proper_name_ulif_ambiguous")
+        if exact:
+            joined.append({**form, "ulif": exact[0]})
+    citations = [f for f in joined if f["form"] == lemma and "v_naz" in tag_parts(f["tags"])]
+    require(
+        len(citations) == 1 and citations[0]["ulif"]["stressed"] == source["headword"], "proper_name_citation_missing"
+    )
+    binding["forms_sha256"] = digest(joined)
+    return joined, citations[0], binding, block
+
+
 def compile_card(
     selection: dict[str, Any],
     readers: SourceReaders,
@@ -1751,14 +1845,19 @@ def compile_card(
     lemma = selection["text"]
     entry_id = selection["entry"]["entry_id"]
     forms = readers.entry_forms(entry_id)
-    cite = citation(forms, lemma)
+    name = selection.get("kind") == "name" and selection["card_id"] in NAME_BINDINGS
+    if name:
+        require(homonym is None, "proper_name_identity_mismatch")
+        forms, cite, name_binding, name_block = _name_sources(selection, readers, forms)
+    else:
+        cite = citation(forms, lemma)
     stored = tag_parts(cite["tags"])[0]
     teaching = teaching_pos(cite["tags"])
     cite_parts = tag_parts(cite["tags"])
     holds: list[str] = []
     pos_label = "присудкове слово" if teaching == "noninfl" and "predic" in cite_parts else POS_LABELS[teaching]
     grammar: dict[str, Any] = {"pos": teaching, "pos_label": pos_label, "stored_pos": stored}
-    entries = clean_entries(readers, lemma, stored)
+    entries = [entry_id] if name else clean_entries(readers, lemma, stored)
     aspect = verb_aspect(cite["tags"]) if teaching == "verb" else None
     from .decisions import two_family_decided
 
@@ -1786,7 +1885,9 @@ def compile_card(
         holds.append("held:meaning_form_link_unreviewed")
     decision = (homonym_decisions or {}).get(selection["word_id"])
     conflict = None
-    if homonym is not None:
+    if name:
+        binding = name_binding
+    elif homonym is not None:
         require(decision is None, f"homonym_card_unsupported:{selection['word_id']}")
         if homonym["ulif"]:
             binding = decided_ulif_binding(readers, lemma, teaching, homonym["ulif"], homonym["decided_by"])
@@ -1802,12 +1903,14 @@ def compile_card(
     else:
         binding = ulif_binding(readers, lemma, teaching, aspect, decision, cite["tags"])
     stress = StressContext(readers, lemma, binding)
-    headword_stress = stress.helper(lemma, cite["tags"])
+    headword_stress = ulif_row_stress(lemma, cite["ulif"]) if name else stress.helper(lemma, cite["tags"])
     head_readings = [r["reading"].lower() for r in headword_stress["readings"]]
-    if "held:meaning_form_link_unreviewed" in holds:
+    if name:
+        block = name_block
+    elif "held:meaning_form_link_unreviewed" in holds:
         # Several clean VESUM entries split this spelling (дива́н -а / -у): until a review links a
         # meaning to these forms, no dictionary homonym is bound to the card (design §4.A.3).
-        block: dict[str, Any] = {"state": "held_identity", "senses": []}
+        block = {"state": "held_identity", "senses": []}
     elif homonym is not None:
         block, conflict = decided_dictionary_block(
             readers,
@@ -2219,7 +2322,7 @@ def compile_card(
     blocking = sorted({code for cell in cells for code in blockers(cell)})
     blocked_cells = [cell["slot"] for cell in cells if blockers(cell)]
     notes = sorted({code for cell in cells for code in notices(cell)})
-    own_forms = {f["form"].lower() for f in forms if is_clean(f["tags"])}
+    own_forms = {f["form"] for f in forms} if name else {f["form"].lower() for f in forms if is_clean(f["tags"])}
     card_id = homonym["card_id"] if homonym else selection["card_id"]
     dict_identity = {k: block.get(k) for k in ("source", "id", "sha256", "partition", "redirect")}
     if block.get("source_note"):
@@ -2306,6 +2409,8 @@ def compile_card(
             "notices": sorted(set(notes)),
         },
     }
+    if name:
+        record["card_kind"] = "name"
     if omitted_senses:
         record["omitted_senses"] = omitted_senses
     return record

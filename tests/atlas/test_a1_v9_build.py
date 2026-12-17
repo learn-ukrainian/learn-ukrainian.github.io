@@ -553,11 +553,11 @@ def test_sources_vts_and_ulif_queries_use_sqlite_indexes_and_preserve_order() ->
     conn.execute(
         "CREATE TABLE ulif_dictua_entries ("
         "id INTEGER PRIMARY KEY, canonical_headword TEXT, grammatical_label TEXT, "
-        "content_sha256 TEXT, status TEXT, sense_gloss TEXT, normalized_query TEXT)"
+        "content_sha256 TEXT, status TEXT, sense_gloss TEXT, normalized_query TEXT, homonym_checked INTEGER)"
     )
     conn.execute("CREATE INDEX idx_ulif_status_query ON ulif_dictua_entries(status, normalized_query)")
-    conn.execute("INSERT INTO ulif_dictua_entries VALUES (10, 'ма́ма', 'іменник', 'h1', 'ok', '', 'мама')")
-    conn.execute("INSERT INTO ulif_dictua_entries VALUES (4, 'ма́ма', 'іменник', 'h2', 'parse_error', '', 'мама')")
+    conn.execute("INSERT INTO ulif_dictua_entries VALUES (10, 'ма́ма', 'іменник', 'h1', 'ok', '', 'мама', 1)")
+    conn.execute("INSERT INTO ulif_dictua_entries VALUES (4, 'ма́ма', 'іменник', 'h2', 'parse_error', '', 'мама', 0)")
 
     recorder = _RecordingConn(conn)
     reader = sources.SourceReaders.__new__(sources.SourceReaders)
@@ -573,6 +573,7 @@ def test_sources_vts_and_ulif_queries_use_sqlite_indexes_and_preserve_order() ->
     recorder.queries.clear()
     ulif_rows = reader.ulif_entries("мама")
     assert [r["id"] for r in ulif_rows] == [4, 10]
+    assert [r["homonym_checked"] for r in ulif_rows] == [False, True]
     assert len(recorder.queries) == 1
     ulif_sql, ulif_params = recorder.queries[0]
     ulif_plan = " ".join(str(r) for r in conn.execute(f"EXPLAIN QUERY PLAN {ulif_sql}", ulif_params))
@@ -9790,3 +9791,108 @@ def test_decide_candidate_only_strips_combining_stress_and_refuses_imperfective_
         assert any(s["reason"] == "decision_partner_sense_requires_perfective_example" for s in imp_skipped)
     finally:
         decisions._read_store_sense = orig_read_store
+
+
+def test_tatoeba_decide_replay_rejects_reused_review_and_book_wins_in_either_order(tmp_path: Path):
+    """The fallback cannot replace a prior or concurrent book, or survive a stale sense or source."""
+    cid = "wc_taa4wktn255b"
+    word = {"card_id": cid, "word": "під", "entry": 277007, "pos": "prep", "kind": "word"}
+    article = _sum20_article(1, "ПІД", "ПІД, прийм., із знах. і оруд. в. 1. Нижче якого спрямована дія.")
+
+    class Readers(_FakeReaders):
+        def puls_level(self, lemma):
+            return "A1"
+
+        def analyses(self, form):
+            return [{"lemma": form, "pos": "noun", "tags": "noun:inanim:m:v_naz"}]
+
+    readers = Readers({}, {}, {"під": [article]})
+    readers.tatoeba = sources.load_tatoeba(words.ROOT / sources.TATOEBA_FILE)
+    readers.sources = sqlite3.connect(":memory:")
+    readers.sources.execute("CREATE TABLE textbooks(id,chunk_id,source_file,grade,title,author,author_uk,text)")
+    book = "Кіт побіг під стіл."
+    readers.sources.execute("INSERT INTO textbooks VALUES(1,'first','1-klas-test','1','Книга','','',?)", (book,))
+    block, _ = build.resolve_bound_sense_block(readers, word, 277007)
+    sense = block["senses"][0]
+    link = block["meaning_form_link_sha256"]
+    source = readers.tatoeba[11105487]
+    ex = {"at": "tatoeba:11105487 [0:19]", "text": source["text"], "chunk_sha256": source["chunk_sha256"]}
+    printed = {**ex, "at": "textbooks:1 [0:19]"}
+    base = {
+        "card_id": cid,
+        "word": "під",
+        "entry": 277007,
+        "sense_id": "s1",
+        "definition_sha256": sources.text_sha256(sense["definition"]),
+        "meaning_form_link_sha256": link,
+    }
+    decision_dir = tmp_path / "decisions"
+    pick_path, review_path = tmp_path / "picks.json", tmp_path / "review.json"
+
+    def replay(items, *, review_change=None, example_change=None):
+        pick_path.write_bytes(sources.canonical({"rows": [{**base, "examples": items}]}))
+        review = {
+            **base,
+            "sense": "approve",
+            "examples": [{**e, "verdict": "approve", **(example_change or {})} for e in items],
+            **(review_change or {}),
+        }
+        review_path.write_bytes(sources.canonical({"rows": [review]}))
+        doc, skipped = decisions.decide(
+            pick_path,
+            review_path,
+            decision_dir / "trial.json",
+            readers,
+            {"rows": [word]},
+            picked_by_override={"model": "gpt-6.3-astra", "task": "test-picker"},
+            approved_by_override={"model": "gemini-4-neon-high", "task": "test-reviewer"},
+            picks_sha256=hashlib.sha256(pick_path.read_bytes()).hexdigest(),
+            root=tmp_path,
+        )
+        return doc["cards"].get(cid), [item["reason"] for item in skipped]
+
+    def apply(previous=None):
+        loaded, _ = decisions.load_decisions(decision_dir)
+        record = {
+            "card_id": cid,
+            "headword": "під",
+            "identity": {
+                "vesum_entry_ids": [277007],
+                "ulif": {"state": "unresolved:ulif_entry_missing", "decided_by": None, "candidates": []},
+                "dictionary": block,
+            },
+            "senses": [sense],
+            "publication": {"status": "ready", "notices": []},
+            "examples": previous or [],
+        }
+        outcome = decisions.apply_decision(record, loaded[cid], readers, {"під"})
+        return [e for e in record["examples"] if e["state"] == "admitted"], outcome["reasons"]
+
+    for order in ([ex, printed], [printed, ex]):
+        assert replay(order)[1] == []
+        earlier, reasons = apply()
+        assert [e["passage"]["table"] for e in earlier] == ["textbooks"]
+        assert "example_tatoeba_not_needed_approved_book" in reasons
+    assert replay([ex])[1] == []
+    assert apply(earlier)[0] == earlier
+    admitted, reasons = apply()
+    assert not reasons and admitted[0]["passage"]["table"] == "tatoeba"
+    assert admitted[0]["review"]["value_sha256"] == examples.review_value(
+        cid, book, admitted[0]["passage"], sense, link
+    )
+    source["text"] += " "
+    assert apply() == ([], ["decision_passage_changed"])
+    source["text"] = book
+    for change in (
+        {"sense_id": "s2"},
+        {"meaning_form_link_sha256": "0" * 64},
+        {"definition_sha256": "1" * 64},
+        {"doubt": True},
+    ):
+        assert replay([ex], review_change=change)[0] is None
+    for change in ({"text": None}, {"chunk_sha256": None}, {"verdict": "reject"}, {"doubt": True}, {"pair": True}):
+        card, skipped = replay([ex], example_change=change)
+        assert skipped and not card["examples"]
+    partial = {**ex, "text": book[:-1], "at": "tatoeba:11105487 [0:18]"}
+    assert replay([partial])[1] == ["tatoeba_whole_sentence_required"]
+    readers.sources.close()

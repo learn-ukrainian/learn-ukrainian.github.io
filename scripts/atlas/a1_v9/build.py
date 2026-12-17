@@ -712,6 +712,9 @@ def _word_compile_inputs(
         "pos": row.get("pos"),
         "entry": entry_payload,
     }
+    if row.get("kind") == "name":
+        selection["kind"] = "name"
+        require(row["word"] == lemma_text and row.get("entry") == effective_entry, "proper_name_identity_mismatch")
     return selection, display_word, ctx["homonym"], ctx["h_decisions"]
 
 
@@ -841,7 +844,7 @@ def resolve_bound_sense_block(
     cite_parts = tag_parts(cite["tags"]) if cite is not None else []
     teaching = compiler.teaching_pos(cite["tags"]) if cite is not None else str(word_row.get("pos") or "noun")
     if (
-        cite is not None
+        (cite is not None or selection.get("kind") == "name")
         and all(hasattr(readers, attr) for attr in _COMPILE_CARD_ATTRS)
         and (teaching != "verb" or all(hasattr(readers, attr) for attr in _VERB_COMPILE_ATTRS))
     ):
@@ -1396,12 +1399,20 @@ def build_course(
                 sense["government_sha256"] = core_government_digest(record.get("dictionary_header"), sense)
             record.setdefault("views", {}).setdefault("a1", {"sense_id": None})["lesson"] = lesson
             resolve_cross_references(record, readers)
-            own_forms = {
-                f["form"].lower()
-                for eid in record.get("identity", {}).get("vesum_entry_ids") or []
-                for f in readers.entry_forms(eid)
-                if is_clean(f["tags"])
-            }
+            if record.get("card_kind") == "name":
+                own_forms = {
+                    form["plain"]
+                    for column in record["paradigm"]["table"]["cells"].values()
+                    for cell in column
+                    for form in cell["forms"]
+                }
+            else:
+                own_forms = {
+                    f["form"].lower()
+                    for eid in record.get("identity", {}).get("vesum_entry_ids") or []
+                    for f in readers.entry_forms(eid)
+                    if is_clean(f["tags"])
+                }
             direct_decision = decisions_by_card.get(card_id)
             if direct_decision is not None:
                 card_decision: dict[str, Any] | None = direct_decision

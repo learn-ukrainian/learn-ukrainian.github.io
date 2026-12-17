@@ -39,7 +39,7 @@ import re
 from typing import Any
 
 from .paradigm import NONSTD, is_clean, tag_parts
-from .sources import digest, text_sha256
+from .sources import checked_tatoeba, digest, text_sha256
 
 ADMISSIONS = "registry/atlas/a1-v9/example-admissions.json"
 ADMISSIONS_SCHEMA = "a1-v9-example-admissions.v1"
@@ -60,7 +60,7 @@ LEARNER_BOOKS = frozenset(
 )
 PRIVATE_SOURCE_PREFIXES = ("private-teacher-", "owned-teacher-")
 DICT_TABLES = frozenset({"sum20_articles", "sum20_mirror_articles", "slovnyk_me_entries"})
-SUPPORTED_TABLES = frozenset({"textbooks", "literary_texts"}) | DICT_TABLES
+SUPPORTED_TABLES = frozenset({"textbooks", "literary_texts", "tatoeba"}) | DICT_TABLES
 LITERARY_GENRES = frozenset({"prose", "fable"})
 SOURCE_LABELS = {
     "sum20_articles": "СУМ-20",
@@ -575,6 +575,9 @@ def _has_verse_break(readers: Any, text: str) -> bool:
 
 def passage_row(readers: Any, row_id: int, table: str = "textbooks") -> dict[str, Any] | None:
     """Load one passage row from an admitted table."""
+    if table == "tatoeba":
+        selected: dict[str, Any] | None = readers.tatoeba.get(row_id)
+        return selected
     if table == "textbooks":
         row = readers.sources.execute(
             "SELECT id, chunk_id, source_file, grade, title, author, author_uk, text FROM textbooks WHERE id=?",
@@ -630,6 +633,8 @@ def passage_row(readers: Any, row_id: int, table: str = "textbooks") -> dict[str
 
 def in_example_corpus(row: dict[str, Any]) -> bool:
     table = row.get("table", "textbooks")
+    if table == "tatoeba":
+        return checked_tatoeba({k: v for k, v in row.items() if k != "table"})
     if table == "textbooks":
         sf = row.get("source_file") or ""
         if sf.startswith(PRIVATE_SOURCE_PREFIXES):
@@ -660,6 +665,8 @@ def in_example_corpus(row: dict[str, Any]) -> bool:
 
 def attribution(row: dict[str, Any], *, author: str | None = None, work: str | None = None) -> str:
     table = row.get("table", "textbooks")
+    if table == "tatoeba":
+        return f"Tatoeba, речення {row['id']}, {row['contributor']}, {row['license']}"
     if table in DICT_TABLES:
         head = f"{author}, {work}" if author and work else (author or "")
         parts = [part for part in (head, SOURCE_LABELS[table]) if part]
@@ -784,8 +791,10 @@ def at_sentence_boundaries(chunk: str, start: int, end: int, *, learner_book: bo
     return not after or after[0] == "\n" or after[0] in '—–―-«"' or after[0].isupper()
 
 
-def _words(text: str) -> list[str]:
-    return [w.lower().replace("’", "'").replace("ʼ", "'") for w in WORD.findall(text.replace("\u0301", ""))]
+def _words(text: str, forms: set[str] | None = None) -> list[str]:
+    # Proper-name targets carry their source case. Other tokens keep the ordinary vocabulary checks.
+    written = [w.replace("’", "'").replace("ʼ", "'") for w in WORD.findall(text.replace("\u0301", ""))]
+    return [w if forms and w in forms else w.lower() for w in written]
 
 
 def _wrap_problem(readers: Any, text: str) -> str | None:
@@ -836,7 +845,7 @@ def sentence_problem(
         return "sentence_incomplete"
     if not SENTENCE.fullmatch(normalized):
         return "sentence_incomplete"
-    words = _words(normalized)
+    words = _words(normalized, forms)
     if len(words) < MIN_WORDS:
         return "sentence_too_short"
     if len(words) > MAX_WORDS:
@@ -937,7 +946,7 @@ def _dictionary_check(
     if _has_verse_break(readers, normalized):
         return "dictionary_verse_line_break", author, work, False
 
-    words = _words(normalized)
+    words = _words(normalized, forms)
     if len(words) < MIN_WORDS:
         return "sentence_too_short", author, work, False
     if len(words) > MAX_WORDS:
@@ -965,8 +974,7 @@ def candidates(readers: Any, forms: set[str], limit: int = 40) -> list[dict[str,
     for (row_id,) in rows:
         row = passage_row(readers, row_id)
         assert row is not None
-        plain_text = row["text"].replace("\u0301", "").lower().replace("’", "'").replace("ʼ", "'")
-        if not set(WORD.findall(plain_text)) & forms:
+        if not set(_words(row["text"], forms)) & forms:
             continue
         if defective_page_marks(row["text"]):
             continue
@@ -1058,6 +1066,7 @@ def admit(
     link: str,
     *,
     has_readable_first: bool = False,
+    has_approved_book: bool = False,
 ) -> dict[str, Any]:
     """Check one recorded pick against the stores; `admitted` only when every gate holds."""
     text, passage = admission["text"], admission["passage"]
@@ -1075,6 +1084,10 @@ def admit(
     table = passage.get("table")
     if table not in SUPPORTED_TABLES:
         return pending("admission_passage_table_unsupported")
+    if table == "tatoeba" and (
+        type(passage.get("id")) is not int or set(passage) != {"table", "id", "span", "chunk_sha256"}
+    ):
+        return pending("admission_passage_changed")
     row = passage_row(readers, passage["id"], table)
     if row is None:
         return pending("admission_passage_missing")
@@ -1096,7 +1109,17 @@ def admit(
     dict_work: str | None = None
     literature_second = False
 
-    if table == "textbooks":
+    if table == "tatoeba":
+        if has_approved_book:
+            return pending("tatoeba_not_needed_approved_book")
+        if card_id != "wc_taa4wktn255b" or admission["sense_id"] != "s1":
+            return pending("tatoeba_wrong_sense")
+        if admission.get("pair") or span != [0, len(row["text"])] or any(type(x) is not int for x in span):
+            return pending("tatoeba_whole_sentence_required")
+        problem = sentence_problem(readers, text, forms, require_vesum_all=True)
+        if problem:
+            return pending(problem)
+    elif table == "textbooks":
         kinds = defective_page_marks(row["text"])
         if kinds:
             return pending("example_in_excluded_scope:" + ",".join(kinds), kinds)
@@ -1132,7 +1155,7 @@ def admit(
         )
         if problem:
             return pending(problem)
-        words = _words(text)
+        words = _words(text, forms)
         if not a1_readable(readers, [w for w in words if w not in forms]):
             if not has_readable_first:
                 return pending("literature_example_requires_readable_first")
@@ -1182,7 +1205,9 @@ def admit(
         "value_sha256": value,
         "review": review_out,
     }
-    if table in DICT_TABLES:
+    if table == "tatoeba":
+        out["tatoeba"] = {k: v for k, v in row.items() if k not in ("text", "table")}
+    elif table in DICT_TABLES:
         out["author"] = dict_author
         out["work"] = dict_work
         out["source_label"] = SOURCE_LABELS[table]

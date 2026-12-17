@@ -70,6 +70,9 @@ REASONS = {
     "several_dictionary_entries": "у ВЕСУМ кілька словникових статей для цього слова, потрібне уточнення",
     "phrase_no_vesum_entry": "це вислів без окремої словникової статті ВЕСУМ",
     "proper_name_no_vesum_entry": "власна назва без прив'язаної статті ВЕСУМ",
+    "example_tatoeba_not_needed_approved_book": "уже є перевірений приклад із книжки",
+    "example_tatoeba_wrong_sense": "приклад не підтверджено для цього значення",
+    "example_tatoeba_whole_sentence_required": "потрібне повне речення з Tatoeba",
     "proper_name_excluded": "власна назва не входить до загальномовного набору карток",
     "no_vesum_entry": "слово не прив'язано до статті ВЕСУМ",
     "decision_definition_digest_mismatch": "текст значення у словнику змінився після затвердження рішення",
@@ -223,6 +226,7 @@ CELL_REASONS = {
     "abbreviation_stress_unmarked": "абревіатура без позначеного наголосу в словнику",
 }
 SOURCE_NAMES = {
+    "ulif_dictua_entries": "Словники України (УМІФ НАН України)",
     "sum20_articles": "СУМ-20",
     "sum20_mirror_articles": "СУМ-20 (дзеркало)",
     "slovnyk_me_entries": "Великий тлумачний словник (ВТС)",
@@ -463,6 +467,8 @@ def _human_example_source(example: dict[str, Any], *, include_original_title: bo
     """Reader-friendly attribution for an admitted example (never raw slugs, row numbers, or offsets)."""
     passage = example.get("passage") or {}
     table = passage.get("table") or ""
+    if table == "tatoeba":
+        return str(example["attribution"])
     if table in SOURCE_NAMES:
         author = example.get("author") or ""
         work = example.get("work") or ""
@@ -1135,9 +1141,12 @@ def render_card(
             human_src = _human_example_source(example)
             audit_src = _human_example_source(example, include_original_title=True)
             lit_note = " · літературний приклад" if example.get("label") == "literature" else ""
+            credit = escape(human_src)
+            if (example.get("passage") or {}).get("table") == "tatoeba":
+                url = f"https://tatoeba.org/uk/sentences/show/{int(example['passage']['id'])}"
+                credit = f"<a href='{url}'>{credit}</a>"
             blocks.append(
-                f"<blockquote lang='uk'>{escape(shown_text)}</blockquote>"
-                f"<p class='wc-credits'>{escape(human_src)}{lit_note}</p>"
+                f"<blockquote lang='uk'>{escape(shown_text)}</blockquote><p class='wc-credits'>{credit}{lit_note}</p>"
             )
             audit_examples.append(f"<li>Приклад: {escape(audit_src)}; перевірив другий читач.</li>")
         examples_html = f"<h3>{heading}</h3>" + "".join(blocks)
