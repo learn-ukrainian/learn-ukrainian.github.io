@@ -93,7 +93,7 @@ then listen for three things: the direction, the place, and the transport.
 Жінка: Будь ласка. Гарного дня!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -125,7 +125,7 @@ there?" questions.
 Олена: Робота в офісі на площі. Потім іду пішки п'ять хвилин.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -327,11 +327,11 @@ transport, and your destination. Keep the grammar frame stable: **на вули�
 
 ### City route checks
 
-<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Я зараз у центрі answers де?", "isTrue": true, "explanation": "Зараз у центрі is a static place."}, {"statement": "Я йду в магазині is the best direction sentence.", "isTrue": false, "explanation": "Use Я йду в магазин for куди?"}, {"statement": "Ідіть прямо is a polite route command.", "isTrue": true, "explanation": "It means go straight."}, {"statement": "Їдьте на метро tells the transport method.", "isTrue": true, "explanation": "На метро is a fixed transport phrase."}, {"statement": "До міста is the A1 route phrase after до.", "isTrue": true, "explanation": "Use the whole route phrase до міста."}, {"statement": "Остановка is the course word for a transport stop.", "isTrue": false, "explanation": "Use зупинка."}]`)} instruction={"Decide whether the statement fits the city-route pattern."} isUkrainian={false} />
+<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Я зараз у центрі answers де?", "isTrue": true, "explanation": "Зараз у центрі is a static place."}, {"statement": "Я йду в магазині is the best direction sentence.", "isTrue": false, "explanation": "Use Я йду в магазин for куди?"}, {"statement": "Ідіть прямо is a polite route command.", "isTrue": true, "explanation": "It means go straight."}, {"statement": "Їдьте на метро tells the transport method.", "isTrue": true, "explanation": "На метро is a fixed transport phrase."}, {"statement": "Місто changes to міста after до.", "isTrue": true, "explanation": "До takes the genitive form міста."}, {"statement": "Остановка is the course word for a transport stop.", "isTrue": false, "explanation": "Use зупинка."}]`)} instruction={"Decide whether the statement fits the city-route pattern."} isUkrainian={false} />
 
 ### Repair city-route interference
 
-<ErrorCorrection client:only='react' instruction="Choose the natural Ukrainian city sentence." items={JSON.parse(`[{"sentence": "Я живу Київ.", "errorWord": "Київ", "correctForm": "в Києві", "options": ["в Києві", "Київ", "до Києва"], "explanation": "After живу, в Києві names where the speaker lives. Київ needs the locative form here; до Києва names a destination."}, {"sentence": "— Куди ти йдеш? — Я йду в магазині.", "errorWord": "магазині", "correctForm": "магазин", "options": ["магазин", "магазині", "— Куди ти йдеш? — Я йду магазин."], "explanation": "The question куди? requests a destination. A locative phrase can describe where movement happens, but it does not answer this destination question."}, {"sentence": "Магазин на вулицю.", "errorWord": "вулицю", "correctForm": "вулиці", "options": ["вулиці", "вулицю", "Магазин до вулиці."], "explanation": "Магазин is already there, so this answers де?"}, {"sentence": "Я їду автобус до центру.", "errorWord": "автобус", "correctForm": "автобусом", "options": ["автобусом", "автобус", "Я їду на автобус до центрі."], "explanation": "For means of travel, use автобусом."}, {"sentence": "Я живу у Одесі.", "errorWord": "у", "correctForm": "в", "options": ["в", "у", "Я живу до Одеси."], "explanation": "Use в before a vowel for милозвучність."}, {"sentence": "Я йду до місті.", "errorWord": "місті", "correctForm": "міста", "options": ["міста", "місті", "Я йду в місті."], "explanation": "До takes genitive: міста."}, {"sentence": "Як дістатися до бібліотека?", "errorWord": "бібліотека", "correctForm": "бібліотеки", "options": ["бібліотеки", "бібліотека", "Як дістатися в бібліотеці?"], "explanation": "Use the whole A1 route phrase до бібліотеки."}]`)} isUkrainian={false} />
+<ErrorCorrection client:only='react' instruction="Choose the natural Ukrainian city sentence." items={JSON.parse(`[{"sentence": "Я живу Київ.", "errorWord": "Київ", "correctForm": "в Києві", "options": ["в Києві", "Київ", "до Києва"], "explanation": "After живу, в Києві names where the speaker lives. Київ needs the locative form here; до Києва names a destination."}, {"sentence": "— Куди ти йдеш? — Я йду в магазині.", "errorWord": "магазині", "correctForm": "магазин", "options": ["магазин", "магазині", "— Куди ти йдеш? — Я йду магазин."], "explanation": "The question куди? requests a destination. A locative phrase can describe where movement happens, but it does not answer this destination question."}, {"sentence": "Магазин на вулицю.", "errorWord": "вулицю", "correctForm": "вулиці", "options": ["вулиці", "вулицю", "Магазин до вулиці."], "explanation": "Магазин is already there, so this answers де?"}, {"sentence": "Я їду автобус до центру.", "errorWord": "автобус", "correctForm": "автобусом", "options": ["автобусом", "автобус", "Я їду на автобус до центрі."], "explanation": "For means of travel, use автобусом."}, {"sentence": "Я живу у Одесі.", "errorWord": "у", "correctForm": "в", "options": ["в", "у", "Я живу до Одеси."], "explanation": "Use в before a vowel for милозвучність."}, {"sentence": "Я йду до місті.", "errorWord": "місті", "correctForm": "міста", "options": ["міста", "місті", "Я йду в місті."], "explanation": "До takes genitive: міста."}, {"sentence": "Як дістатися до бібліотека?", "errorWord": "бібліотека", "correctForm": "бібліотеки", "options": ["бібліотеки", "бібліотека", "Як дістатися в бібліотеці?"], "explanation": "After до, use бібліотеки to name the destination."}]`)} isUkrainian={false} />
 
 ### Route question pairs
 
@@ -347,10 +347,10 @@ transport, and your destination. Keep the grammar frame stable: **на вули�
 :::info[🎧 🔗 External Resources]
 
 **🔗 Online resources:**
-- 🔗 [Around Town in Ukrainian](https://www.ukrainianlessons.com/vocabulary-town/) — Mapped ULP article for A1 city-place vocabulary.
-- 🔗 [Directions in Ukrainian](https://www.ukrainianlessons.com/vocabulary-directions/) — Mapped ULP article for direction words and asking routes.
-- 🔗 [ULP 1-18 | Directions in Ukrainian](https://www.ukrainianlessons.com/episode18/) — Mapped ULP listening support for asking and understanding directions.
-- 🔗 [ULP 1-20 | My favorite city in Ukrainian](https://www.ukrainianlessons.com/episode20/) — Mapped ULP review episode for city description.
+- 🔗 [Around Town in Ukrainian](https://www.ukrainianlessons.com/vocabulary-town/) — Learn the Ukrainian names for places around town.
+- 🔗 [Directions in Ukrainian](https://www.ukrainianlessons.com/vocabulary-directions/) — Review the words you can use to ask for and give directions.
+- 🔗 [ULP 1-18 | Directions in Ukrainian](https://www.ukrainianlessons.com/episode18/) — Listen to examples of asking for and giving directions.
+- 🔗 [ULP 1-20 | My favorite city in Ukrainian](https://www.ukrainianlessons.com/episode20/) — Listen to someone describe their city, then try describing yours.
 :::
 
 </TabItem>

@@ -98,7 +98,7 @@ do not turn the page into a full declension table.
 Олена: Ходімо, я тебе познайомлю!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -129,7 +129,7 @@ First useful people question: **Кого ти бачиш?** Answer with one pers
 Ірина: Він дуже добрий. Я чекаю його зараз.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -155,7 +155,7 @@ Here the people are not only family. You can talk about **вчительку**,
 Наречена: Це наречений.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -235,7 +235,7 @@ For **Люди навколо мене**, use **бачити**, **знати**, 
 Я шукаю подругу.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -325,7 +325,7 @@ Use Ukrainian people words and greetings: **тато**, **мама**, **пріз
 
 <span id="repair-people-around-me-interference"></span>
 
-### Ремонти
+### Виправляємо помилки
 
 Repair these common learner forms:
 
@@ -372,7 +372,7 @@ Repair these common learner forms:
 
 ### Animate accusative checks
 
-<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Кого? is the question for people and animals as direct objects.", "isTrue": true, "explanation": "Use кого? for animate direct objects."}, {"statement": "Я бачу хліб keeps хліб unchanged.", "isTrue": true, "explanation": "Хліб is an inanimate masculine noun in this A1 pattern."}, {"statement": "Я бачу брата changes брат because брат is a male person.", "isTrue": true, "explanation": "Male animate nouns change in this object position."}, {"statement": "Мама becomes маму, like кава becomes каву.", "isTrue": true, "explanation": "The feminine object ending is familiar from M37."}, {"statement": "Дерево answers хто? in Ukrainian grammar.", "isTrue": false, "explanation": "Дерево answers що?"}, {"statement": "Я бачу його is a useful pronoun phrase.", "isTrue": true, "explanation": "Його is an object pronoun phrase."}, {"statement": "Я чекаю лікаря uses the object form лікаря.", "isTrue": true, "explanation": "Лікар becomes лікаря."}, {"statement": "Я знаю друга keeps друг unchanged.", "isTrue": false, "explanation": "Друг becomes друга."}]`)} instruction={"Decide whether each statement fits the lesson."} isUkrainian={false} />
+<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Кого? is the question for people and animals as direct objects.", "isTrue": true, "explanation": "Use кого? for animate direct objects."}, {"statement": "Я бачу хліб keeps хліб unchanged.", "isTrue": true, "explanation": "Хліб names a thing. In this sentence it has the same form as when you name it on its own."}, {"statement": "Я бачу брата changes брат because брат is a male person.", "isTrue": true, "explanation": "Male animate nouns change in this object position."}, {"statement": "Мама becomes маму, like кава becomes каву.", "isTrue": true, "explanation": "Мама and кава both change their final -а to -у when used as direct objects."}, {"statement": "Дерево answers хто? in Ukrainian grammar.", "isTrue": false, "explanation": "Дерево answers що?"}, {"statement": "Я бачу його is a useful pronoun phrase.", "isTrue": true, "explanation": "Його is an object pronoun phrase."}, {"statement": "Я чекаю лікаря uses the object form лікаря.", "isTrue": true, "explanation": "Лікар becomes лікаря."}, {"statement": "Я знаю друга keeps друг unchanged.", "isTrue": false, "explanation": "Друг becomes друга."}]`)} instruction={"Mark each statement about direct objects true or false."} isUkrainian={false} />
 
 ### People and things questions
 
@@ -390,7 +390,7 @@ Repair these common learner forms:
 
 ### Repair people-around-me interference
 
-<ErrorCorrection client:only='react' instruction="Choose the clean Ukrainian repair." items={JSON.parse(`[{"sentence": "Я бачу мій брат.", "errorWord": "мій брат", "correctForm": "мого брата", "options": ["мого брата", "мій брат", "моїм братом"], "explanation": "Use the object phrase мого брата."}, {"sentence": "Дерево — це хто?", "errorWord": "хто", "correctForm": "що", "options": ["що", "хто", "кого"], "explanation": "Plants answer що? in Ukrainian grammar."}, {"sentence": "Я люблю він.", "errorWord": "він", "correctForm": "його", "options": ["його", "він", "йому"], "explanation": "Use the object pronoun його."}, {"sentence": "Я чекаю лікар.", "errorWord": "лікар", "correctForm": "лікаря", "options": ["лікаря", "лікар", "лікарем"], "explanation": "Лікар becomes лікаря."}, {"sentence": "Я бачу сусідом.", "errorWord": "сусідом", "correctForm": "сусіда", "options": ["сусіда", "сусідом", "сусідові"], "explanation": "The object of бачу is accusative сусіда."}, {"sentence": "Його 20 років.", "errorWord": "Його", "correctForm": "Йому", "options": ["Йому", "Його", "Він"], "explanation": "Use the age phrase Йому 20 років."}, {"sentence": "Я студенті.", "errorWord": "студенті", "correctForm": "студент", "options": ["студент", "студенті", "студента"], "explanation": "Студент names the speaker in this identity sentence."}, {"sentence": "Який твоє прізвище?", "errorWord": "Який", "correctForm": "Яке", "options": ["Яке", "Який", "Яка"], "explanation": "Прізвище is neuter and takes яке."}]`)} isUkrainian={false} />
+<ErrorCorrection client:only='react' instruction="Choose the version with the correct form for the person you see, know or introduce." items={JSON.parse(`[{"sentence": "Я бачу мій брат.", "errorWord": "мій брат", "correctForm": "мого брата", "options": ["мого брата", "мій брат", "моїм братом"], "explanation": "Use the object phrase мого брата."}, {"sentence": "Дерево — це хто?", "errorWord": "хто", "correctForm": "що", "options": ["що", "хто", "кого"], "explanation": "Plants answer що? in Ukrainian grammar."}, {"sentence": "Я люблю він.", "errorWord": "він", "correctForm": "його", "options": ["його", "він", "йому"], "explanation": "Use the object pronoun його."}, {"sentence": "Я чекаю лікар.", "errorWord": "лікар", "correctForm": "лікаря", "options": ["лікаря", "лікар", "лікарем"], "explanation": "Лікар becomes лікаря."}, {"sentence": "Я бачу сусідом.", "errorWord": "сусідом", "correctForm": "сусіда", "options": ["сусіда", "сусідом", "сусідові"], "explanation": "The object of бачу is accusative сусіда."}, {"sentence": "Його 20 років.", "errorWord": "Його", "correctForm": "Йому", "options": ["Йому", "Його", "Він"], "explanation": "Use the age phrase Йому 20 років."}, {"sentence": "Я студенті.", "errorWord": "студенті", "correctForm": "студент", "options": ["студент", "студенті", "студента"], "explanation": "Студент names the speaker in this identity sentence."}, {"sentence": "Який твоє прізвище?", "errorWord": "Який", "correctForm": "Яке", "options": ["Яке", "Який", "Яка"], "explanation": "Прізвище is neuter and takes яке."}]`)} isUkrainian={false} />
 
 </TabItem>
 <TabItem label="Resources">
@@ -399,7 +399,7 @@ Repair these common learner forms:
 
 **🔗 Online resources:**
 - 🔗 [ULP Season 1 episode index - Episode 33](https://www.ukrainianlessons.com/season1/) — Beginner accusative practice with animate nouns.
-- 🔗 **Літвінова Grade 6, p.122** — Animate/inanimate contrast for the accusative case; adapted here as кого? / що?
+- 🔗 **Літвінова Grade 6, p. 138** — Compare the direct-object questions кого? for people and що? for things.
 :::
 
 </TabItem>

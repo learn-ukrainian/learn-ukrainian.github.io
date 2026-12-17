@@ -29,7 +29,7 @@ question: **Де?**
 Марко: Вона на дивані!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -54,7 +54,7 @@ question with practical place phrases.
 Сусід: Пошта на площі. Ми кажемо: я на пошті.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -87,7 +87,7 @@ The next dialogue connects city, street, building, and floor.
 Марко: В офісі, на другому поверсі.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -225,7 +225,7 @@ Now answer three real questions:
 Де найближча аптека?
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

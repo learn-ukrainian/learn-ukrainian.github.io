@@ -21,13 +21,56 @@ import { beforeAll, describe, it, expect } from 'vitest';
 import { execSync } from 'child_process';
 import { readdirSync, existsSync, readFileSync } from 'fs';
 import { join } from 'path';
+import { launchHardenedChromium } from '../../e2e/support/hardened-browser.mjs';
+import { createGhPages404Server } from '../../scripts/serve-gh-pages-404.mjs';
 import { verifyBuildRecord } from '../helpers/ci-build-artifact';
 
 const STARLIGHT_DIR = join(__dirname, '..', '..');
 const BUILD_RECORD = process.env.FRONTEND_BUILD_RECORD;
 const RAW_ADMONITION_RE = /:::(info|tip|caution|note|danger|warning)/g;
 
-/** Live lessons whose text once showed learners notes meant for lesson authors. */
+/** Archive pages whose exercise payloads once exposed notes meant for lesson authors. */
+const A1_ACTIVITY_PAGES = [
+  'a1-finale',
+  'around-the-city',
+  'at-the-cafe',
+  'checkpoint-communication',
+  'checkpoint-food-shopping',
+  'checkpoint-my-world',
+  'checkpoint-places',
+  'checkpoint-time-nature',
+  'colors',
+  'emergencies',
+  'euphony',
+  'food-and-drink',
+  'health',
+  'hey-friend',
+  'holidays',
+  'i-eat-i-drink',
+  'i-want-i-can',
+  'linking-ideas',
+  'many-things',
+  'my-city',
+  'my-family',
+  'my-morning',
+  'my-plans',
+  'my-story',
+  'people-around-me',
+  'please-do-this',
+  'questions',
+  'shopping',
+  'this-and-that',
+  'transport',
+  'weather',
+  'what-happened',
+  'what-is-it-like',
+  'when-and-where',
+  'where-from',
+  'where-is-it',
+  'where-to',
+].map((slug) => `a1-v1/${slug}`);
+
+/** Preserve the prose guard on the pages from the earlier prose correction. */
 const LEARNER_PROSE_PAGES = [
   'a1-v1/a1-finale',
   'a1-v1/at-the-cafe',
@@ -43,6 +86,8 @@ const LEARNER_PROSE_PAGES = [
   'b1/society-and-media',
 ];
 
+const LEARNER_COPY_PAGES = [...new Set([...LEARNER_PROSE_PAGES, ...A1_ACTIVITY_PAGES])];
+
 /** Wording that speaks to the lesson author or reports the build, never to the learner. */
 const AUTHOR_PROSE_RES = [
   /\bVERIFY\b/,
@@ -54,20 +99,50 @@ const AUTHOR_PROSE_RES = [
   /\bsource[- ](index|registry)\b|Локальне джерело/i,
   /\bdecoloni[sz]ed (language|grammar) habit\b/i,
   /\bdo not (explain|describe|teach)\b[^.]*\b(Russian|(an)?other language)\b/i,
+  /\b(?:production target|recognition repair|learner-safe|A1-safe)\b/i,
+  /\bA1[-‑ ]фраз/i,
+  /\bdecide whether (?:each|the) (?:statement|sentence) (?:fits|matches) (?:this|the) (?:A1 )?(?:lesson|module)\b/i,
+  /\b(?:the active (?:A1 )?target|the planned smooth pattern)\b/i,
 ];
 
+function parsePage(html: string): Document {
+  // Strip asset loaders before parsing and keep neighbouring text blocks apart.
+  const spaced = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<link\b[^>]*>/gi, '')
+    .replace(/</g, ' <');
+  return new DOMParser().parseFromString(spaced, 'text/html');
+}
+
 /** Text a reader sees: no comments, scripts, styles or attributes. */
-function visibleText(html: string): string {
-  // A space before each tag keeps the words of neighbouring blocks apart; <link> would load CSS.
-  const spaced = html.replace(/<link\b[^>]*>/g, '').replace(/</g, ' <');
-  const doc = new DOMParser().parseFromString(spaced, 'text/html');
+function visibleText(doc: Document): string {
   doc.querySelectorAll('script, style, template').forEach((node) => node.remove());
   return (doc.body.textContent ?? '').replace(/\s+/g, ' ');
 }
 
-function authorProseIn(html: string): string[] {
-  const text = visibleText(html);
+function propStrings(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(propStrings);
+  if (value !== null && typeof value === 'object') return Object.values(value).flatMap(propStrings);
+  return [];
+}
+
+function activityText(doc: Document): string[] {
+  // Astro serializes client-only props as tagged JSON values. String leaves are
+  // already decoded by the HTML and JSON parsers, including inline feedback.
+  return Array.from(doc.querySelectorAll('.lu-tab-panel astro-island[props]')).flatMap((island) => {
+    const props = JSON.parse(island.getAttribute('props')!);
+    if (!['instruction', 'items', 'questions', 'pairs', 'groups'].some((key) => key in props)) return [];
+    return propStrings(props);
+  });
+}
+
+function authorPhrases(text: string): string[] {
   return AUTHOR_PROSE_RES.flatMap((re) => text.match(re)?.[0] ?? []);
+}
+
+function authorProseIn(html: string): string[] {
+  const doc = parsePage(html);
+  return [visibleText(doc), ...activityText(doc)].flatMap(authorPhrases);
 }
 
 function collectHtmlFiles(dir: string): string[] {
@@ -227,15 +302,22 @@ describe('Astro build renders all pages', () => {
   });
 
   // Defect class: notes for lesson authors, or a VERIFY marker, published as lesson text.
-  it.each(LEARNER_PROSE_PAGES)('shows learners no author-only prose on /%s/', (page) => {
+  it.each(LEARNER_COPY_PAGES)('shows learners no author-only prose on /%s/', (page) => {
     const file = join(STARLIGHT_DIR, 'dist', page, 'index.html');
     expect(existsSync(file), `missing ${file}`).toBe(true);
     const html = readFileSync(file, 'utf-8');
 
     // The lesson and Resources panels must be in the text that is checked.
     expect((html.match(/class="lu-tab-panel"/g) || []).length).toBeGreaterThan(1);
-    expect(visibleText(html).length).toBeGreaterThan(2000);
-    expect(authorProseIn(html)).toEqual([]);
+    const doc = parsePage(html);
+    const prose = visibleText(doc);
+    expect(prose.length).toBeGreaterThan(2000);
+    if (LEARNER_PROSE_PAGES.includes(page)) expect(authorPhrases(prose)).toEqual([]);
+    if (A1_ACTIVITY_PAGES.includes(page)) {
+      const exercises = activityText(doc);
+      expect(exercises.length, `missing activity payloads on /${page}/`).toBeGreaterThan(0);
+      expect(exercises.flatMap(authorPhrases)).toEqual([]);
+    }
   });
 
   // Held-out wording: none of these sentences was ever on a page.
@@ -257,4 +339,64 @@ describe('Astro build renders all pages', () => {
   ])('accepts %s', (_kind, html) => {
     expect(authorProseIn(html)).toEqual([]);
   });
+
+  // Defect class: staff wording hidden in the serialized strings a learner sees during an exercise.
+  it.each([
+    ['Decide whether the sentence fits the lesson.', true],
+    ['This spelling is a production target.', true],
+    ['Use the planned smooth pattern here.', true],
+    ['Ти відповідаєш ні короткою A1-фразою.', true],
+    ['Відповідай короткою фразою.', false],
+    ['Choose the correct Ukrainian form of the verb.', false],
+    ['Mark the sentence false if the verb does not agree with the subject.', false],
+    ['Use the genitive after до, as in до бібліотеки.', false],
+  ])('checks nested client-only exercise feedback %s', (feedback, staffOnly) => {
+    const props = {
+      items: [1, [[0, { explanation: [0, feedback] }]]],
+    };
+    const attribute = JSON.stringify(props).replaceAll('"', '&quot;');
+    const html = `<div class="lu-tab-panel"><astro-island client="only" props="${attribute}"></astro-island></div>`;
+    expect(authorProseIn(html).length > 0).toBe(staffOnly);
+  });
+
+  // Defect class: rewritten true/false wording reverses the intended answer or
+  // the new feedback is inaccessible at the width where the learner answers.
+  it('keeps archive exercise feedback and scoring usable on phone and desktop', async () => {
+    const app = createGhPages404Server({ root: join(STARLIGHT_DIR, 'dist'), host: '127.0.0.1', port: 0 });
+    await app.listen();
+    try {
+      const address = app.server.address();
+      if (!address || typeof address === 'string') throw new Error('Missing local preview port');
+      const browser = await launchHardenedChromium();
+      try {
+        for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
+          const page = await browser.newPage({ viewport, locale: 'en-US' });
+          try {
+            const response = await page.goto(`http://127.0.0.1:${address.port}/a1-v1/checkpoint-food-shopping/`);
+            expect(response?.ok()).toBe(true);
+            await page.getByText('English translation:', { exact: true }).first().waitFor({ state: 'visible' });
+            await page.getByRole('tab', { name: /Activities|Зошит/ }).click();
+            const row = page.locator('[data-activity="tf-row"]').filter({
+              hasText: 'Скільки коштують помідори? asks how many tomatoes there are.',
+            });
+            await row.getByRole('button', { name: /^(False|Неправда)$/ }).click();
+            const feedback = row.locator('[data-activity="tf-row-feedback"]');
+            await feedback.waitFor({ state: 'visible' });
+            expect(await feedback.getAttribute('data-correct')).toBe('true');
+            expect(await feedback.textContent()).toContain('This question asks what the tomatoes cost.');
+            const bounds = await feedback.boundingBox();
+            expect(bounds?.width).toBeGreaterThan(0);
+            expect(bounds!.x).toBeGreaterThanOrEqual(0);
+            expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(viewport.width);
+          } finally {
+            await page.close();
+          }
+        }
+      } finally {
+        await browser.close();
+      }
+    } finally {
+      await app.close();
+    }
+  }, 60_000);
 });

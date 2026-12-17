@@ -232,7 +232,7 @@ inline:
 workbook:
   - type: true-false
     title: Movement guardrails
-    instruction: Decide whether the statement fits the lesson.
+    instruction: "Mark each statement about moving toward a place true or false."
     items:
       - statement: 'Іти usually means going on foot.'
         answer: true

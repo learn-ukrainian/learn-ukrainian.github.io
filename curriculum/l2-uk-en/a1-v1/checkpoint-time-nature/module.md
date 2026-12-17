@@ -34,7 +34,7 @@ small scene. A safe plan has four parts:
 Ввечері я часто слухаю музику.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -65,7 +65,7 @@ grammar topic.
 Мені подобається осінь.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -107,7 +107,7 @@ They answer **коли?** and can stand at the beginning of a short line:
 Восени часто йде дощ.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -129,7 +129,7 @@ For months, use **у/в** plus the month form: **у січні**, **у квіт�
 Коли день народження? — У жовтні.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -150,7 +150,7 @@ with **о/об**:
 Фільм об одинадцятій.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -171,7 +171,7 @@ For recognition, keep a few safe phrases from the time lesson:
 Зараз п'ять по восьмій.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -190,7 +190,7 @@ Connect time with actions. A small day story can be enough:
 Нарешті ввечері читаю.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -213,7 +213,7 @@ You can add a place:
 Вранці світить сонце.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -241,7 +241,7 @@ free time in one practical scene.
 Данило: Добре. До побачення!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -271,7 +271,7 @@ A1.4 is ready when you can build one connected plan:
 Ввечері я слухаю музику.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

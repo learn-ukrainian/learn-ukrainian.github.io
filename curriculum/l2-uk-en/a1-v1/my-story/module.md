@@ -43,7 +43,7 @@ Use the compound future only: **я буду жити**, **вона буде пр
 Данило: Далі я буду працювати тут і буду вчити мову.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -77,7 +77,7 @@ Notice that the dialogue does not explain new cases. It uses ready A1 phrases:
 Марія: Я буду бачити нові міста і буду писати короткі історії.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -111,7 +111,7 @@ For A1, that is enough. A good story is clear, not long.
 Онука: Чудова історія!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -265,7 +265,7 @@ One final model:
 Мене звати Марко. Я народився у Львові. Раніше я жив з родиною. Зараз я живу в Києві і працюю в школі. Я вивчаю українську, тому що люблю цю мову. Далі я буду подорожувати і буду говорити українською щодня.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

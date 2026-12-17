@@ -48,7 +48,7 @@ invitation only as a fixed phrase: **Ходімо!** or **Давай зустр�
 Тарас: З задоволенням. До зустрічі у суботу!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -85,7 +85,7 @@ day and time.
 Максим: Звичайно буду!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -122,7 +122,7 @@ plans, but they still find one shared time.
 Олена: Чудово. До зустрічі!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

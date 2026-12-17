@@ -57,7 +57,7 @@ person ending from the present tense.
 Олена: Вона працювала вдома.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -90,7 +90,7 @@ The grammar work is small but important:
 Марія: Так, ми пили каву.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -296,7 +296,7 @@ to tell a simple story about yesterday.
 
 <span id="repair-past-gender-interference"></span>
 
-### Ремонти
+### Виправляємо помилки
 
 | Problem | Use |
 | --- | --- |

@@ -136,7 +136,7 @@ inline:
 workbook:
   - type: true-false
     title: Check the past form
-    instruction: Decide whether each sentence uses the expected A1 past ending.
+    instruction: "Mark each sentence true if the verb form fits the time and the subject. Mark it false if the verb form is wrong."
     items:
       - statement: 'Олена читала книжку.'
         answer: true

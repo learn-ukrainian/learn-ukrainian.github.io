@@ -3,7 +3,7 @@ inline:
   - id: act-1
     type: fill-in
     title: Час, дні і погода
-    instruction: Обери правильний варіант для повторення A1.4.
+    instruction: "Обери слово або фразу, щоб доповнити речення."
     items:
       - sentence: Зустріч ___ годині.
         answer: о п'ятій

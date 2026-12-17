@@ -36,7 +36,7 @@ happens.
 Олексій: Так, о другій добре.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -72,7 +72,7 @@ Here is the same pattern inside a daily routine:
 Данило: Так, вечеряю о сьомій вечора.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -192,7 +192,7 @@ First card: ask for the time now.
 Зараз пів на третю.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -208,7 +208,7 @@ Second card: ask for the time of an action.
 Фільм об одинадцятій.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -243,7 +243,7 @@ and one line for a meeting:
 Зустріч о третій.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

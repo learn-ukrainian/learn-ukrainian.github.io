@@ -88,7 +88,7 @@ inline:
             correct: false
           - text: стіл
             correct: false
-        explanation: The A1 pair is стіл - столи.
+        explanation: "Столи is the plural of стіл."
       - prompt: книга
         options:
           - text: книги

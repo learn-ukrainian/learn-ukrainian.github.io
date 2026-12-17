@@ -11,7 +11,7 @@ inline:
           - ся
           - ти
           - не
-        explanation: The active full form is я вмиваюся.
+        explanation: "Add -ся to вмиваю to say that you wash yourself. The full form is я вмиваюся."
       - sentence: ти одягаєш__
         answer: ся
         options:

@@ -53,7 +53,7 @@ Practice using **і / й / та**, **а**, **але**, **або / чи**, **бо
 Тарас: Добре, тоді кава і чай.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -83,7 +83,7 @@ Notice the job of each connector:
 Марія: Добре. Я знаю кафе, і воно близько.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -109,7 +109,7 @@ In a daily story, connectors make the order of thoughts easy to follow:
 Леся: Добре. Карпати і море - це дві хороші ідеї, але зараз оберімо Карпати.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

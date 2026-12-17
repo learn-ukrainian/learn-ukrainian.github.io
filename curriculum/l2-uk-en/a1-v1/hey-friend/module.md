@@ -53,7 +53,7 @@ If the person should answer you, use the calling form: **Олено! Тарас�
 Тарас: Маріє, радий тебе бачити!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -89,7 +89,7 @@ shape: **Олено**, **Тарасе**, **Андрію**, **Маріє**.
 Бабуся: Добре, діти. Будьте обережні!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

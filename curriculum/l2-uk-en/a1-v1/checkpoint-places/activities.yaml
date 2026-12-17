@@ -232,7 +232,7 @@ workbook:
         explanation: 'З України is origin, not a route direction.'
   - type: quiz
     title: Repair checkpoint-places interference
-    instruction: Choose the natural Ukrainian repair.
+    instruction: "Choose the version that correctly tells where someone is, where they are going or where they are from."
     anchor_id: repair-checkpoint-places-interference
     items:
       - prompt: 'Repair: Я в школа.'

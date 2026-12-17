@@ -37,7 +37,7 @@ At a market stall:
 Покупець: Добре, дякую.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -206,7 +206,7 @@ Read the dialogue:
 Оля: Їй вісімнадцять.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -245,7 +245,7 @@ read them in small groups. Say **нуль**, not "oh."
 Марко: Так, усе правильно.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -332,7 +332,7 @@ A strong final routine has four lines:
 Повторіть, будь ласка.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

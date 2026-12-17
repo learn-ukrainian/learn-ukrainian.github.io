@@ -28,7 +28,7 @@ obligation.
 Денис: Завтра я можу. Хочу гуляти.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -55,7 +55,7 @@ request softer.
 Клієнт: Тоді ще борщ, будь ласка.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -110,7 +110,7 @@ Use **хотіти + інфінітив** when the desired thing is an action:
 Ми хочемо піти в парк.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -160,7 +160,7 @@ Use **могти + інфінітив**:
 Ми можемо піти завтра.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -175,7 +175,7 @@ For "I cannot," say **не можу**. The short answer is complete:
 На жаль, не можу.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

@@ -60,7 +60,7 @@ Use **на + свято** when you mean time:
 Данило: Добре. Це коротко і тепло.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -93,7 +93,7 @@ You can change only the holiday name:
 Оксана: Так. З Великоднем!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -125,7 +125,7 @@ uses **святкувати Різдво** without **на**.
 Ігор: Дякую!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -289,7 +289,7 @@ You can now do four practical things:
 
 <span id="repair-holidays-interference"></span>
 
-### Ремонти
+### Виправляємо помилки
 
 | Learner sentence | Better Ukrainian |
 | --- | --- |

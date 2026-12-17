@@ -41,7 +41,7 @@ action + **будь ласка** is clear and friendly.
 Учителька: Так, запитуйте!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -74,7 +74,7 @@ They become warmer when the teacher adds **будь ласка** or a name.
 Тарас: Я хочу каву.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -101,7 +101,7 @@ when the relationship and intonation fit.
 Тренер: Друзі, відкрийте двері.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

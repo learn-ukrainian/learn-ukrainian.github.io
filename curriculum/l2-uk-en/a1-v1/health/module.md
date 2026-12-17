@@ -48,7 +48,7 @@ is.
 Анна: Дякую.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -87,7 +87,7 @@ questions. Just make your first message clear.
 Фармацевт: Повторюю повільно.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -120,7 +120,7 @@ In this dialogue, you find a pharmacy and ask for help. The useful phrases are:
 Покупець: Дякую. Скільки це коштує?
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -255,7 +255,7 @@ Use these scripts as ready-made cards. Replace only the body word or place word.
 Добрий день. У мене болить спина. Мені потрібен лікар. Я не розумію. Повторіть, будь ласка.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -267,7 +267,7 @@ Support after the Ukrainian lines:
 Вибачте. Де тут лікарня? Мені погано. Говоріть повільніше, будь ласка.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -279,7 +279,7 @@ Support after the Ukrainian lines:
 Добрий день. У мене болить горло. У мене кашель. Мені потрібен лікар.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -323,7 +323,7 @@ One complete A1 message can be this short:
 Добрий день. У мене болить горло. У мене температура. Мені потрібен лікар. Повторіть, будь ласка.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

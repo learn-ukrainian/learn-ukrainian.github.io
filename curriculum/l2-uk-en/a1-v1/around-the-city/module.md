@@ -36,7 +36,7 @@ then listen for three things: the direction, the place, and the transport.
 Жінка: Будь ласка. Гарного дня!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -68,7 +68,7 @@ there?" questions.
 Олена: Робота в офісі на площі. Потім іду пішки п'ять хвилин.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

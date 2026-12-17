@@ -65,7 +65,7 @@ colors, prices, pointing words, and plural nouns.
 Один зошит коштує двадцять гривень.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -176,7 +176,7 @@ ask prices.
 Катя: Один зошит коштує двадцять гривень.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -236,7 +236,7 @@ One safe model:
 Один зошит коштує двадцять гривень.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

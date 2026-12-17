@@ -258,7 +258,7 @@ workbook:
         explanation: 'Use the phrase Друже.'
   - type: match-up
     title: Repair address mistakes
-    instruction: Match each learner mistake with a natural Ukrainian repair.
+    instruction: "Match each line with the version you would say when greeting or addressing someone."
     pairs:
       - left: Привіт, Антон!
         right: Привіт, Антоне!
@@ -282,17 +282,17 @@ workbook:
         right: Тітко Світлано, привіт!
   - type: true-false
     title: Calling form checks
-    instruction: Decide whether each statement fits this lesson.
+    instruction: "Mark each statement about greetings and direct address true or false."
     items:
       - statement: Олена is the form for talking about Olena; Олено is for speaking to her.
         answer: true
         explanation: Use Олено in direct address.
       - statement: Гей, друже! is a useful friend-address phrase.
         answer: true
-        explanation: Друже is the module's anchor calling form.
-      - statement: At A1, you must explain every vocative ending from a full case table.
+        explanation: "Друже is the form of друг you use when speaking directly to a friend."
+      - statement: "Use Друг! to call directly to a friend."
         answer: false
-        explanation: This lesson uses practical calling forms, not a full lecture.
+        explanation: "Use Друже! when you speak directly to your friend."
       - statement: Пане Іване is a polite address to Ivan.
         answer: true
         explanation: Both пане and Іване are address forms.
@@ -302,12 +302,12 @@ workbook:
       - statement: Мамо is the calling form of мама.
         answer: true
         explanation: Мамо is the vocative form used when speaking directly to мама. The attested short vocative ма does not make мамо incorrect.
-      - statement: Привіт, Надія! is the target A1 address form.
+      - statement: "In Привіт, Надія! the name is already in the calling form."
         answer: false
         explanation: Use Привіт, Надіє!
-      - statement: Добрий день and До побачення are the clean etiquette forms here.
+      - statement: "Добрий день greets someone and До побачення says goodbye."
         answer: true
-        explanation: The lesson keeps Ukrainian greeting and goodbye language clean.
+        explanation: "Use Добрий день when you meet someone and До побачення when you part."
   - type: group-sort
     title: Address register
     instruction: Sort each address by the situation explicitly shown in the line.

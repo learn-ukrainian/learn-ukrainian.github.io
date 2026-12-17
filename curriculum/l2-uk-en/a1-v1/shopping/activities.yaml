@@ -355,7 +355,7 @@ workbook:
         explanation: Карткою expresses the payment method.
   - type: true-false
     title: Shopping decisions
-    instruction: Decide whether each statement fits this module.
+    instruction: "Mark each statement about prices, quantities or paying true or false."
     items:
       - statement: 'Скільки коштує? asks about price.'
         answer: true
@@ -363,9 +363,9 @@ workbook:
       - statement: 'Скільки коштують яблука? is used for plural apples.'
         answer: true
         explanation: 'Use коштують with plural items.'
-      - statement: 'Кілограм яблук is taught here as a ready shopping phrase.'
+      - statement: "Кілограм яблук asks for a kilogram of apples when you give it as your order."
         answer: true
-        explanation: 'The module avoids a full case lesson.'
+        explanation: "Кілограм tells how much you want, and яблук tells what you want weighed."
       - statement: 'Карткою, будь ласка means by card, please.'
         answer: true
         explanation: 'It is the checkout payment phrase.'

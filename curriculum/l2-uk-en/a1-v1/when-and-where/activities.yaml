@@ -2,7 +2,7 @@ inline:
   - id: act-1
     type: fill-in
     title: "Complete the sentence"
-    instruction: Complete each A1 sentence with the right connector.
+    instruction: "Choose the word that connects the two parts of each sentence."
     items:
       - sentence: "Я знаю, ___ це кафе."
         answer: 'що'
@@ -210,7 +210,7 @@ inline:
 workbook:
   - type: match-up
     title: Word job
-    instruction: Match each connector with its A1 job.
+    instruction: "Match each connector with the kind of information it introduces."
     pairs:
       - left: 'що'
         right: 'fact or content'
@@ -271,8 +271,8 @@ workbook:
           - "що"
         explanation: "The answer о пів на шосту selects коли. Де asks for a place, already supplied by у кафе; що cannot introduce this time question."
   - type: match-up
-    title: Recognition repair pairs
-    instruction: Match each copied pattern with the Ukrainian repair.
+    title: "Match each sentence with its correction"
+    instruction: "Match each sentence with the version that uses the right question word or punctuation."
     pairs:
       - left: 'Куди ти живеш?'
         right: 'Де ти живеш?'
@@ -346,7 +346,7 @@ workbook:
         explanation: The key places commas at clause boundaries and does not separate a subject from its predicate or a connector from its clause.
   - type: true-false
     title: Connector checks
-    instruction: Decide whether each statement fits this A1 module.
+    instruction: "Mark each statement about connectors true or false."
     items:
       - statement: 'Що can ask a question and can also connect a fact.'
         answer: true
@@ -360,18 +360,18 @@ workbook:
       - statement: 'Ukrainian never writes a comma before що, де, or коли.'
         answer: false
         explanation: 'When these words connect two parts, write the comma before them.'
-      - statement: 'Куди ти живеш? is the best A1 question for a home address.'
+      - statement: "Куди ти живеш? is how you ask where someone lives."
         answer: false
         explanation: 'Use Де ти живеш? for a static place.'
-      - statement: 'At A1, the second part should stay short.'
+      - statement: "Коли can introduce the time in Я знаю, коли зустріч."
         answer: true
-        explanation: 'Short frames are the goal here.'
+        explanation: "Коли introduces the time information after Я знаю."
       - statement: 'Що is a universal replacement for де and коли.'
         answer: false
         explanation: 'Use де for place and коли for time.'
-      - statement: 'Я думаю, що це добре is a useful A1 frame.'
+      - statement: "Я думаю, що це добре uses що to introduce an opinion."
         answer: true
-        explanation: 'It is short and practical.'
+        explanation: "Що connects Я думаю to the thought це добре."
   - type: error-correction
     title: Repair what, where, when
     instruction: Keep the named place, event and time. Correct the connector, comma or place/time word.

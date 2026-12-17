@@ -32,7 +32,7 @@ yet.
 Автор: Після обіду гуляв. Ввечері дивився фільм і читав книгу.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -59,7 +59,7 @@ also as a ready phrase.
 Автор: Ходімо в парк! Буде тепло.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -106,7 +106,7 @@ these are regular-day actions in the first person:
 Вночі я лягаю спати.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -163,7 +163,7 @@ Here is a complete A1 day:
 Нарешті о десятій лягаю спати.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -199,7 +199,7 @@ Build a day from three parts:
 Нарешті лягаю спати.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -224,7 +224,7 @@ lunch, weather, after lunch, and the evening:
 Ввечері лягаю спати о десятій.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

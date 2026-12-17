@@ -59,7 +59,7 @@ phrases.
 Оператор: Зрозуміло. Швидка вже їде. Залишайтеся на місці.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -108,7 +108,7 @@ information:
 Перехожий: Добре, я говорю повільно.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -154,7 +154,7 @@ these as fixed commands:
 Поліцейська: Добре. Заповніть цю форму, будь ласка.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -301,7 +301,7 @@ Short help dialogue:
 Працівниця: Добре, я говорю повільно.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -346,7 +346,7 @@ One complete A1 call can be very short:
 Допоможіть! Тут пожежа. Я в Києві, на вулиці Франка, будинок десять. Мене звати Сара Браун. Мій номер телефону: нуль дев'яносто сім, триста десять, двадцять два, сорок один. Повторіть, будь ласка.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

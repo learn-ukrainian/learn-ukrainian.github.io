@@ -46,7 +46,7 @@ she is doing.
 Сашко: Вона готує вечерю.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -69,7 +69,7 @@ Now the same pattern moves to work and study.
 Сашко: Чудово!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -129,7 +129,7 @@ extra **-ва-**.
 Вони гуляють.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -208,7 +208,7 @@ Build a small conversation:
 Ми працюємо сьогодні.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

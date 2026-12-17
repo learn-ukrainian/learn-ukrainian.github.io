@@ -47,7 +47,7 @@ later.
 Мама: Смачного!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -79,7 +79,7 @@ food or drink when you need detail: **я їм суп**, **я їм борщ**, **
 Бабуся: І я люблю. У нашій родині борщ часто на обід.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -111,7 +111,7 @@ small pairs aloud.
 Олена: Я п'ю воду або компот. Увечері вечеряю вдома.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -172,7 +172,7 @@ Use small description lines:
 Сіль солона.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -219,7 +219,7 @@ Practice them as full service lines:
 Без молока, будь ласка.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -255,7 +255,7 @@ Here is a safe cafe exchange:
 Офіціантка: Смачного!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -287,7 +287,7 @@ A daily food story can stay very small:
 Я їм рибу з рисом і п'ю чай без цукру.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -312,7 +312,7 @@ You can also talk about liking food:
 Я люблю каву без молока.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -330,7 +330,7 @@ phrases you can use right away.
 
 <span id="repair-food-and-drink-interference"></span>
 
-## Ремонти
+## Виправляємо помилки
 
 Use this short repair map. Read the right column aloud.
 
@@ -361,7 +361,7 @@ Ukrainian food words clean:
 Смачного!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

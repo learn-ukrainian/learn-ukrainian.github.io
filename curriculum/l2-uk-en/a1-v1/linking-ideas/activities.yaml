@@ -2,7 +2,7 @@ inline:
   - id: act-1
     type: fill-in
     title: Pick the connector
-    instruction: Choose the connector that completes the A1 sentence.
+    instruction: "Choose the connector that completes each sentence."
     items:
       - sentence: 'Я читаю ___ пишу.'
         answer: 'і'
@@ -321,7 +321,7 @@ workbook:
         right: 'Я читаю і пишу.'
   - type: match-up
     title: Repair linking interference
-    instruction: Match each learner mistake with the Ukrainian repair.
+    instruction: "Match each sentence with the version whose words and punctuation fit together."
     pairs:
       - left: 'Я вивчаю українську, тому що я любить Україну.'
         right: 'Я вивчаю українську, тому що я люблю Україну.'
@@ -339,11 +339,11 @@ workbook:
         right: 'Я купив яблука, банани і груші.'
   - type: true-false
     title: Connector checks
-    instruction: Decide whether each statement fits this A1 module.
+    instruction: "Mark each statement about joining ideas true or false."
     items:
       - statement: 'І, й, and та can add one more item or action.'
         answer: true
-        explanation: 'They are useful A1 and-forms.'
+        explanation: "Each can mean “and” when you join items or actions."
       - statement: 'А often compares two people, facts, or choices.'
         answer: true
         explanation: 'Я працюю, а брат навчається is a comparison.'
@@ -356,12 +356,12 @@ workbook:
       - statement: 'Тому що answers чому?'
         answer: true
         explanation: 'Тому що means because.'
-      - statement: 'Use що alone to mean because in A1 Ukrainian.'
+      - statement: "Що by itself means “because” in Я залишився вдома, що захворів."
         answer: false
         explanation: 'Use бо or тому що for a reason.'
-      - statement: 'The active target is full formal syntax theory.'
+      - statement: "Use але to introduce a reason in the same way as бо."
         answer: false
-        explanation: 'The active target is practical sentence linking.'
+        explanation: "Але introduces a contrast. Бо gives a reason."
       - statement: 'In a simple list, яблука, банани і груші is a good pattern.'
         answer: true
         explanation: 'Use commas, then one final і.'

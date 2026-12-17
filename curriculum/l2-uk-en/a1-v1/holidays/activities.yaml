@@ -199,11 +199,11 @@ workbook:
           - 'синьо-жовтий прапор'
   - type: true-false
     title: Holiday checks
-    instruction: Decide whether the statement fits this module.
+    instruction: "Mark each statement about holiday greetings, words and dates true or false."
     items:
       - statement: 'З Новим роком is a fixed greeting phrase.'
         answer: true
-        explanation: 'At A1, learn the whole phrase.'
+        explanation: "Use З Новим роком to wish someone a happy New Year."
       - statement: 'Святкувати Різдво is a good Ukrainian pattern.'
         answer: true
         explanation: 'Святкувати takes the holiday name directly.'
@@ -213,18 +213,18 @@ workbook:
       - statement: 'Колядки and щедрівки are the same word.'
         answer: false
         explanation: 'They belong to different parts of the winter cycle.'
-      - statement: '25 грудня is the date used here for Різдво Христове.'
+      - statement: "25 грудня gives the date for Різдво Христове."
         answer: true
-        explanation: 'This module uses the current Ukrainian date.'
-      - statement: 'Паска and писанка belong to the Easter block.'
+        explanation: "Грудня means “of December” in the date 25 грудня."
+      - statement: "Паска and писанка are words associated with Великдень."
         answer: true
         explanation: 'They are Великдень words.'
       - statement: 'День Незалежності України is on 24 серпня.'
         answer: true
-        explanation: 'That is the active state-holiday date.'
-      - statement: 'Пасха is the preferred active A1 word in this module.'
+        explanation: "У серпні means “in August.” Use серпня after the day number in 24 серпня."
+      - statement: "Великдень is what you call Easter bread."
         answer: false
-        explanation: 'Use Великдень as the active word.'
+        explanation: "Великдень is the holiday. Паска is the Easter bread."
   - type: match-up
     title: Greeting to holiday
     instruction: Match each holiday with the greeting you can use.

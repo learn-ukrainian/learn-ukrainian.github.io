@@ -2,7 +2,7 @@ inline:
   - id: act-1
     type: match-up
     title: Place to action
-    instruction: Match each city place with a natural A1 action.
+    instruction: "Match each place with something you might do there."
     pairs:
       - left: 'аптека'
         right: 'купувати ліки'
@@ -147,7 +147,7 @@ inline:
   - id: act-4
     type: quiz
     title: Куди б ви пішли?
-    instruction: Choose the city place. Direction endings come in the next module.
+    instruction: "Choose the place that fits each situation."
     items:
       - prompt: 'You need medicine. Which place?'
         options:
@@ -274,7 +274,7 @@ workbook:
         explanation: Use the phrase у центрі міста.
   - type: true-false
     title: City language guardrails
-    instruction: Decide whether the statement fits the lesson.
+    instruction: "Mark each statement about city words and phrases true or false."
     items:
       - statement: "Use Київ and Kyiv for Ukraine's capital."
         answer: true
@@ -282,7 +282,7 @@ workbook:
       - statement: 'Площа is the Ukrainian word for square.'
         answer: true
         explanation: Use площа for a city square.
-      - statement: 'У місті має багато парків is the best A1 model.'
+      - statement: "У місті має багато парків is how you say “There are many parks in the city.”"
         answer: false
         explanation: Say У місті є багато парків.
       - statement: 'Біля парку is a useful near-place phrase.'
