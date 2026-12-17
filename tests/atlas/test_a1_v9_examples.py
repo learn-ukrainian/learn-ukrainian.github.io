@@ -1299,3 +1299,92 @@ def test_f5_broad_translator_credits_and_store_russian_authors_refused_without_b
         }
         res = examples.admit(readers, _approved_pick(quote, passage), CARD_ID, [SENSE], {"вода"}, LINK)
         assert res["state"] == "admitted", (uk_author, res)
+
+
+def test_tatoeba_refuses_missing_native_declaration_unknown_or_russian_hop_and_changed_bytes(tmp_path):
+    import json
+    from pathlib import Path
+
+    from scripts.atlas.a1_v9 import sources
+
+    path = tmp_path / "source.jsonl"
+    raw = (Path(__file__).resolve().parents[2] / sources.TATOEBA_FILE).read_text()
+    row = json.loads(raw)
+    assert row["text"] == "Кіт побіг під стіл."
+    assert row["chunk_sha256"] == "340b81f39caa29263a368d2c59988e92715f7b45288e98cedee905231d136aa3"
+    assert row["trail"] == [{"id": 11105487, "lang": "ukr"}, {"id": 11105353, "lang": "eng", "original": True}]
+    path.write_text(raw)
+    assert sources.load_tatoeba(path)[11105487] == {"table": "tatoeba", **row}
+    start, end = row["trail"]
+    for change in (
+        {"origin": "unknown"},
+        {"contributor": ""},
+        {"contributor": "another"},
+        {"license": "CC0"},
+        {"native_language": None},
+        {"trail": [start]},
+        {"trail": [start, {**end, "lang": "rus"}]},
+        {"trail": [start, {"id": 12, "lang": "rus"}, end]},
+        {"trail": [start, {"id": 12}, end]},
+        {"trail": [end, start]},
+        {"trail": [start, {**end, "id": 11105354}]},
+        {"text": row["text"] + " "},
+        {"chunk_sha256": "0" * 64},
+        {"id": True},
+    ):
+        path.write_text(json.dumps({**row, **change}))
+        with pytest.raises(sources.Refusal, match="tatoeba_source_mismatch"):
+            sources.load_tatoeba(path)
+    for malformed in (b"", b"{}", b"null", b"{", b"\xff", (raw + raw).encode(), b'{"id":1,"id":2}'):
+        path.write_bytes(malformed)
+        with pytest.raises(sources.Refusal, match="tatoeba_"):
+            sources.load_tatoeba(path)
+
+
+def test_tatoeba_whole_passage_and_independent_approval_cannot_move_to_another_sense_or_link():
+    from pathlib import Path
+
+    from scripts.atlas.a1_v9 import sources
+
+    cid = "wc_taa4wktn255b"
+    readers = _FakeReaders()
+    readers.tatoeba = sources.load_tatoeba(Path(__file__).resolve().parents[2] / sources.TATOEBA_FILE)
+    row = readers.tatoeba[11105487]
+    text = row["text"]
+    passage = examples.passage_ref(row, [0, len(text)])
+    sense = {"sense_id": "s1", "definition": "Нижче якого спрямована дія."}
+    pick = _approved_pick(text, passage, sense=sense)
+    pick["review"]["value_sha256"] = examples.review_value(cid, text, passage, sense, LINK)
+
+    def check(admission=pick, *, card=cid, selected=sense, link=LINK, book=False):
+        return examples.admit(readers, admission, card, [selected], {"під"}, link, has_approved_book=book)
+
+    approved = check()
+    assert approved["state"] == "admitted"
+    assert approved["attribution"] == "Tatoeba, речення 11105487, deniko, CC BY 2.0 FR"
+    assert approved["tatoeba"]["trail"] == row["trail"]
+    assert check(book=True)["reason"] == "tatoeba_not_needed_approved_book"
+    assert check({**pick, "pair": True})["reason"] == "tatoeba_whole_sentence_required"
+    assert (
+        check({**pick, "text": text[:-1], "passage": {**passage, "span": [0, len(text) - 1]}})["reason"]
+        == "tatoeba_whole_sentence_required"
+    )
+    assert check({**pick, "passage": {**passage, "chunk_sha256": "0" * 64}})["reason"] == "admission_passage_changed"
+    assert check({**pick, "passage": {**passage, "id": 11105353}})["reason"] == "admission_passage_missing"
+    assert check({**pick, "review": {}})["reason"] == "admission_review_missing"
+    assert check({**pick, "contributor": {"model": "gpt-6.3-astra"}})["reason"] == "admission_review_not_independent"
+    assert check(card=CARD_ID)["reason"] == "tatoeba_wrong_sense"
+    assert check({**pick, "sense_id": "s2"}, selected={**sense, "sense_id": "s2"})["reason"] == "tatoeba_wrong_sense"
+    assert check(link="f" * 64)["reason"] == "admission_review_reopened"
+    assert check(selected=SENSE)["reason"] == "admission_review_reopened"
+    row["native_language"] = None
+    assert check()["reason"] == "example_outside_corpus"
+
+
+def test_name_examples_require_the_capitalized_target_and_do_not_excuse_unknown_non_targets():
+    readers = _FakeReaders(puls={"максим": "C1", "кімнаті": "A1"})
+    for text, form in (("Макси́м у свої́й кімна́ті.", "Максим"), ("У ме́не є кварти́ра у Льво́ві.", "Львові")):
+        assert examples.sentence_problem(readers, text, {form}, require_vesum_all=True) is None
+        assert examples.sentence_problem(readers, text.lower(), {form}) is not None
+        assert examples.sentence_problem(readers, text, {"Львову"}) == "sentence_without_lexeme_form"
+    assert examples.sentence_problem(readers, "Макси́м у свої́й кімна́ті.", {"кімнаті"}) == "sentence_not_a1_readable"

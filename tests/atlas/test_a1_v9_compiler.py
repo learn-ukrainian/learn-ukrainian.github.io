@@ -3025,3 +3025,75 @@ def test_defect4_and_5_conditional_forms_source_norms_initialism_and_greeting_st
     assert dv["state"] == "marked" and dv["readings"][0]["reading"] == "до́брий ве́чір"
     dd = paradigm.resolve_phrase_stress(gr, "добрий день")
     assert dd["state"] == "marked" and dd["readings"][0]["reading"] == "до́брий день"
+
+
+def test_name_binding_never_borrows_a_common_homonym_or_unattested_case_or_stress():
+    import pytest
+
+    selection = {
+        "card_id": "wc_abfpaaky387m",
+        "word_id": "wc_abfpaaky387m",
+        "text": "Максим",
+        "kind": "name",
+        "pos": "noun",
+        "entry": {"entry_id": 193718},
+    }
+    name = {
+        "id": 114300,
+        "status": "ok",
+        "homonym_checked": True,
+        "headword": "Макси́м",
+        "label": "іменник чоловічого роду, істота",
+        "gloss": "(ім'я)",
+        "sha256": "a" * 64,
+    }
+    common = {**name, "id": 114301, "headword": "макси́м", "gloss": "(кулемет)"}
+    slots = [
+        ("v_naz", "Макси́м"),
+        ("v_rod", "Макси́ма"),
+        ("v_dav", "Макси́му"),
+        ("v_zna", "Макси́ма"),
+        ("v_oru", "Макси́мом"),
+        ("v_mis", "Макси́мові"),
+        ("v_mis", "Макси́мі"),
+        ("v_kly", "Макси́ме"),
+        ("v_mis", "Макси́му"),
+    ]
+    forms = [
+        {
+            "id": i,
+            "entry_id": 193718,
+            "lemma": "Максим",
+            "form": compiler.plain(word),
+            "pos": "noun",
+            "tags": f"noun:anim:m:{case}:prop:fname",
+        }
+        for i, (case, word) in enumerate(slots, 1)
+    ]
+    ulif = [
+        {"id": i, "form": compiler.plain(word), "stressed": word, "tags": [case, "s"]}
+        for i, (case, word) in enumerate(slots[:-1], 1)
+    ]
+    readers = _FullReaders(
+        entry_forms_map={193718: forms}, ulif_entries={"максим": [common, name]}, ulif_forms={114300: ulif}
+    )
+
+    def compile_one(**changes):
+        return compiler.compile_card({**selection, **changes}, readers, None, {})
+
+    card = compile_one()
+    assert card["identity"]["ulif"]["ulif_entry_id"] == 114300
+    assert card["senses"][0]["definition"] == "Чоловіче ім’я."
+    assert card["views"]["a1"]["sense_id"] is None and not card["examples"]
+    cells = card["paradigm"]["table"]["cells"]["s"]
+    assert {f["plain"] for f in cells[5]["forms"]} == {"Максимові", "Максимі"}
+    assert cells[2]["forms"][0]["plain"] == "Максиму"
+    assert cells[6]["forms"][0]["stress"]["readings"][0]["reading"] == "Макси́ме"
+    for change in ({"text": "максим"}, {"card_id": "wc_other"}, {"kind": "word"}, {"entry": {"entry_id": 191106}}):
+        with pytest.raises(compiler.Refusal):
+            compile_one(**change)
+    ulif[0]["stressed"] = name["headword"] = "Максим"
+    assert "required_stress_unresolved" in compile_one()["publication"]["blockers"]
+    name["gloss"] = common["gloss"]
+    with pytest.raises(compiler.Refusal, match="proper_name_ulif_unconfirmed"):
+        compile_one()

@@ -20,6 +20,7 @@ from typing import Any
 from lu_machinery.lib.readonly_sqlite import open_readonly
 from lu_machinery.storage.topology import StoreRefusal, resolve_store
 
+TATOEBA_FILE = "registry/atlas/a1-v9/tatoeba.jsonl"
 ACUTE = "́"
 DISPLAY_SOURCES = ("ulif", "override")
 ANNA_SOURCE = "anna-ohoiko-500-verbs"
@@ -47,6 +48,47 @@ def digest(value: Any) -> str:
 
 def text_sha256(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
+
+
+def checked_tatoeba(row: dict[str, Any]) -> bool:
+    """Only the reviewed direct translation. Unknown or intermediate hops are out of scope."""
+    expected = {
+        "id": 11105487,
+        "chunk_sha256": "340b81f39caa29263a368d2c59988e92715f7b45288e98cedee905231d136aa3",
+        "contributor": "deniko",
+        "native_language": "ukr",
+        "license": "CC BY 2.0 FR",
+        "origin": "translation",
+        "trail": [{"id": 11105487, "lang": "ukr"}, {"id": 11105353, "lang": "eng", "original": True}],
+    }
+    text = row.get("text")
+    return (
+        isinstance(text, str)
+        and text_sha256(text) == expected["chunk_sha256"]
+        and canonical({k: v for k, v in row.items() if k != "text"}) == canonical(expected)
+    )
+
+
+def load_tatoeba(path: Path) -> dict[int, dict[str, Any]]:
+    """Read the selected sentence offline. A missing source cannot back an approval."""
+    if not path.exists():
+        return {}
+
+    def unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        fields = dict(pairs)
+        require(len(fields) == len(pairs), "tatoeba_duplicate_field")
+        return fields
+
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+        require(len(lines) == 1, "tatoeba_unexpected_row_count")
+        row = json.loads(lines[0], object_pairs_hook=unique_fields)
+        require(isinstance(row, dict) and checked_tatoeba(row), "tatoeba_source_mismatch")
+    except Refusal:
+        raise
+    except (ValueError, RecursionError) as exc:
+        raise Refusal("tatoeba_file_malformed") from exc
+    return {row["id"]: {"table": "tatoeba", **row}}
 
 
 def plain(text: str) -> str:
@@ -108,6 +150,7 @@ class SourceReaders:
     """Bind one pinned Sources generation and the VESUM store for one compile."""
 
     def __init__(self, root: Path, stack: ExitStack) -> None:
+        self.tatoeba = load_tatoeba(root / TATOEBA_FILE)
         bindings = {}
         for name in ("sources", "vesum"):
             binding = resolve_store(name, root)
@@ -195,14 +238,22 @@ class SourceReaders:
 
     def ulif_entries(self, lemma: str) -> list[dict[str, Any]]:
         rows = self.sources.execute(
-            "SELECT id, canonical_headword, grammatical_label, content_sha256, status, sense_gloss "
+            "SELECT id, canonical_headword, grammatical_label, content_sha256, status, sense_gloss, homonym_checked "
             "FROM ulif_dictua_entries "
             "WHERE status IN ('ok', 'not_found', 'transient_error', 'parse_error') AND normalized_query=? "
             "ORDER BY id",
             (lemma,),
         )
         return [
-            {"id": r[0], "headword": r[1], "label": r[2], "sha256": r[3], "status": r[4], "gloss": r[5] or ""}
+            {
+                "id": r[0],
+                "headword": r[1],
+                "label": r[2],
+                "sha256": r[3],
+                "status": r[4],
+                "gloss": r[5] or "",
+                "homonym_checked": r[6] == 1,
+            }
             for r in rows
         ]
 

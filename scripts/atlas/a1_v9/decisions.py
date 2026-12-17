@@ -178,11 +178,11 @@ def decision_example_digest(
 
 
 def _read_passage(readers: Any, table: str, row_id: int) -> dict[str, Any] | None:
-    if hasattr(readers, "sources"):
+    if table == "tatoeba" or hasattr(readers, "sources"):
         from . import examples
 
         row = examples.passage_row(readers, row_id, table)
-        if row is not None:
+        if row is not None or table == "tatoeba":
             return row
     if hasattr(readers, "read_passage"):
         found: dict[str, Any] | None = readers.read_passage(table, row_id)
@@ -1050,6 +1050,11 @@ def decide(
         if not rev_word_ok:
             skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "word_malformed"})
             continue
+        if word_row.get("kind") == "name" and (word != word_row["word"] or review.get("word", word) != word):
+            skipped.append(
+                {"card_id": card_id, "entry": entry, "word": word, "reason": "proper_name_identity_mismatch"}
+            )
+            continue
         rev_doubt, rev_doubt_ok = _opt_bool(review.get("doubt"))
         if not rev_doubt_ok:
             skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": "doubt_malformed"})
@@ -1524,6 +1529,27 @@ def decide(
                     )
                     continue
                 table, row_id, span = parsed
+                if (table == "tatoeba" or word_row.get("kind") == "name") and (
+                    rev_ex_text != text
+                    or rev_ex_sha != pick_chunk_sha
+                    or rev_sense_opt != sense_id
+                    or rev_def_opt != def_sha
+                    or rev_link_opt != pick_link_sha
+                    or ex.get("pair")
+                    or verdict_row.get("pair")
+                    or ex.get("doubt")
+                    or verdict_row.get("doubt")
+                ):
+                    skipped.append(
+                        {
+                            "card_id": card_id,
+                            "entry": entry,
+                            "word": word,
+                            "at": at,
+                            "reason": "example_review_incomplete",
+                        }
+                    )
+                    continue
                 try:
                     passage_data = _read_passage(readers, table, row_id)
                 except Exception as exc:
@@ -1553,6 +1579,17 @@ def decide(
                         stale_example_reasons.add("decision_passage_changed")
                     continue
                 start, end = span
+                if table == "tatoeba" and span != [0, len(chunk_text)]:
+                    skipped.append(
+                        {
+                            "card_id": card_id,
+                            "entry": entry,
+                            "word": word,
+                            "at": at,
+                            "reason": "tatoeba_whole_sentence_required",
+                        }
+                    )
+                    continue
                 if end > len(chunk_text):
                     skipped.append(
                         {"card_id": card_id, "entry": entry, "word": word, "at": at, "reason": "span_out_of_bounds"}
@@ -1791,6 +1828,10 @@ def apply_decision(
     """
     if decision is None:
         return {"sense_approved": False, "admitted_examples": 0, "reasons": []}
+    if record.get("card_kind") == "name" and (
+        decision.get("word") != record["headword"] or (decision_card_id and decision_card_id != record["card_id"])
+    ):
+        return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_entry_mismatch"]}
     if decision.get("_conflict"):
         return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_duplicate_card"]}
 
@@ -1888,6 +1929,7 @@ def apply_decision(
     admitted_literature: list[dict[str, Any]] = []
     pending_list: list[dict[str, Any]] = []
     deferred_literature: list[dict[str, Any]] = []
+    fallback: list[dict[str, Any]] = []
     card_id = record["card_id"]
     digest_card_id = decision_card_id or card_id
     card_ready = record["publication"]["status"] == "ready"
@@ -1899,13 +1941,13 @@ def apply_decision(
             from . import examples
 
             fn = examples.admit
+        kwargs = {}
         if has_readable_first:
-            res: dict[str, Any] = fn(
-                readers, payload, card_id, record["senses"], own_forms, live_link, has_readable_first=True
-            )
-            return res
-        res_plain: dict[str, Any] = fn(readers, payload, card_id, record["senses"], own_forms, live_link)
-        return res_plain
+            kwargs["has_readable_first"] = True
+        if payload["passage"]["table"] == "tatoeba" and admitted_readable:
+            kwargs["has_approved_book"] = True
+        result: dict[str, Any] = fn(readers, payload, card_id, record["senses"], own_forms, live_link, **kwargs)
+        return result
 
     def _record_verdict(verdict: dict[str, Any]) -> None:
         if verdict["state"] == "admitted":
@@ -1957,6 +1999,14 @@ def apply_decision(
         ):
             reasons.append("decision_passage_malformed")
             continue
+        if passage["table"] == "tatoeba" and (
+            ex.get("pair")
+            or digest_card_id != card_id
+            or type(passage["id"]) is not int
+            or any(type(n) is not int for n in span)
+        ):
+            reasons.append("decision_passage_malformed")
+            continue
         expected_val = decision_example_digest(digest_card_id, entry, sense_id, def_sha, text, passage, dec_link)
         if ex.get("value_sha256") != expected_val:
             reasons.append("decision_example_digest_mismatch")
@@ -1992,11 +2042,30 @@ def apply_decision(
                 "recorded_at": "",
             },
         }
+        if passage["table"] == "tatoeba":
+            fallback.append(admission_payload)
+            continue
         verdict = _call_admit(admission_payload, has_readable_first=bool(admitted_readable))
         if verdict["state"] != "admitted" and verdict.get("reason") == "literature_example_requires_readable_first":
             deferred_literature.append(admission_payload)
         else:
             _record_verdict(verdict)
+
+    # Input order cannot displace an approved book, including an earlier exact admission.
+    if fallback:
+        earlier = [
+            e
+            for e in record.get("examples") or []
+            if e.get("state") == "admitted"
+            and e.get("sense_id") == sense_id
+            and (e.get("passage") or {}).get("table") != "tatoeba"
+            and e.get("label") != "literature"
+        ]
+        for previous in earlier:
+            if previous not in admitted_readable:
+                admitted_readable.append(previous)
+        for payload in fallback:
+            _record_verdict(_call_admit(payload, has_readable_first=bool(admitted_readable)))
 
     for payload in deferred_literature:
         _record_verdict(_call_admit(payload, has_readable_first=bool(admitted_readable)))
