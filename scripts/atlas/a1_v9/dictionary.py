@@ -1384,9 +1384,8 @@ def _is_truncated_mirror_preposition_definition(
     vts_definitions: set[str] | None = None,
     sense_tail: str | None = None,
     multi_case: bool = False,
-    has_illustrated_sibling: bool = False,
 ) -> bool:
-    """Detect a СУМ-20 mirror preposition sense whose `а)/б)` sub-clauses were stripped, using source structure."""
+    """Detect a СУМ-20 mirror preposition sense whose `а)/б)` sub-clauses were stripped, using positive cut evidence."""
     if not PREP_DEF_INTRO.match(text):
         return False
     # 1. Dangling punctuation at the cut point («Уживається при позначенні предмета;» or «... і т. ін.» + «;» before «//»).
@@ -1402,9 +1401,8 @@ def _is_truncated_mirror_preposition_definition(
             split = _VTS_SUBCLAUSE_SPLIT.search(vts_def)
             if split and _normalize_prep_intro(vts_def[: split.start()]) == mirror_key:
                 return True
-    # 3. Intra-article structural proof: zero body/examples remain after the bare introducer before the next sense/subsense,
-    #    and either the sense governs multiple cases (requiring `а)/б)` disambiguation) or sibling senses carry illustrations.
-    return bool(tail_empty and (multi_case or has_illustrated_sibling))
+    # 3. Intra-article structural proof: zero body remains after a bare introducer on a multi-case sense requiring `а)/б)` split.
+    return bool(tail_empty and multi_case)
 
 
 def definition_damaged(
@@ -1417,7 +1415,6 @@ def definition_damaged(
     is_preposition: bool = True,
     sense_tail: str | None = None,
     multi_case: bool = False,
-    has_illustrated_sibling: bool = False,
 ) -> str | None:
     """Typed damage reason when a dictionary definition is corrupted by a mirror, else None."""
     text = definition.strip()
@@ -1435,7 +1432,6 @@ def definition_damaged(
             vts_definitions=vts_definitions,
             sense_tail=sense_tail,
             multi_case=multi_case,
-            has_illustrated_sibling=has_illustrated_sibling,
         )
     ):
         return "truncated_preposition_definition"
@@ -1510,18 +1506,44 @@ def _is_inflection_candidate(segment: str, match: re.Match[str]) -> bool:
     return bool(CONJ_WORD_BEFORE.search(before))
 
 
-def stripped_inflection_government(text: str, start: int, end: int, *, is_header: bool = False) -> bool:
-    """True when the legacy government scanner would have falsely extracted an inflection ending here."""
-    segment = text[start:end].replace(ACUTE, "")
-    masked = _mask_inflection_notes(segment, is_header=is_header)
-    for candidate in GOV_START.finditer(segment):
-        if re.search(r"(?:те саме|те ж),\s*$", segment[: candidate.start()]):
+def _extract_gov_frame(
+    text: str, start: int, end: int, *, repair: bool, is_header: bool
+) -> tuple[int, int, str] | None:
+    """Extract the single non-prepositional government frame, optionally applying inflection/conjunction filtering."""
+    segment = text[start:end]
+    scan = _mask_inflection_notes(segment, is_header=is_header) if repair else segment
+    first = None
+    for candidate in GOV_START.finditer(scan):
+        if re.search(r"(?:те саме|те ж),\s*$", scan[: candidate.start()]):
             continue
-        if masked[candidate.start() : candidate.end()].strip() == "":
-            return True
-        if _is_inflection_candidate(segment, candidate):
-            return True
-    return False
+        if repair and _is_inflection_candidate(scan, candidate):
+            continue
+        first = candidate
+        break
+    if first is None:
+        return None
+    stops = [m.start() for m in re.finditer(r"[.;,](?=\s|$)", scan) if m.start() > first.start()]
+    for stop in sorted([*stops, len(scan)], reverse=True):
+        frame = scan[first.start() : stop].rstrip(" ,.;")
+        if not frame or frame != segment[first.start() : first.start() + len(frame)]:
+            continue
+        words = [w.lower() for w in WORD.findall(frame)]
+        if words and all(word in GOV_TOKENS for word in words):
+            a = start + first.start()
+            frame_end = a + len(frame)
+            # Close a trailing abbreviation such as «дод.» that the frame ends with.
+            if text[frame_end : frame_end + 1] == "." and re.search(r"(?:прям|дод|спол|інфін)$", frame):
+                frame_end += 1
+            return a, frame_end, text[a:frame_end]
+    return None
+
+
+def stripped_inflection_government(text: str, start: int, end: int, *, is_header: bool = False) -> bool:
+    """True only when the inflection/conjunction repair actually changed the parsed government frame here."""
+    clean = text[start:end].replace(ACUTE, "")
+    legacy = _extract_gov_frame(clean, 0, len(clean), repair=False, is_header=is_header)
+    repaired = _extract_gov_frame(clean, 0, len(clean), repair=True, is_header=is_header)
+    return (legacy[2] if legacy else None) != (repaired[2] if repaired else None)
 
 
 def government(text: str, start: int, end: int, locator_of, *, is_header: bool = False) -> list[dict[str, Any]]:
@@ -1539,34 +1561,13 @@ def government(text: str, start: int, end: int, locator_of, *, is_header: bool =
             continue
         a, b = start + match.start(), start + match.end()
         out.append({"frame": text[a:b], "reading": _prep_case_reading([match.group(1)]), "locator": locator_of(a, b)})
-    masked = _mask_inflection_notes(segment, is_header=is_header)
     # A frame may open with its preposition («на кого, що»); «що» closing «те саме, що» is a
     # cross-reference, not a frame. Inflection endings («вели́ке, кого, с.», «ЩО¹, чого́») and
     # conjunction words after «із спол.» are excluded at this parsing boundary.
-    first = None
-    for candidate in GOV_START.finditer(masked):
-        if re.search(r"(?:те саме|те ж),\s*$", masked[: candidate.start()]):
-            continue
-        if _is_inflection_candidate(masked, candidate):
-            continue
-        first = candidate
-        break
-    if first is None:
-        return out
-    stops = [m.start() for m in re.finditer(r"[.;,](?=\s|$)", masked) if m.start() > first.start()]
-    for stop in sorted([*stops, len(masked)], reverse=True):
-        frame = masked[first.start() : stop].rstrip(" ,.;")
-        if not frame or frame != segment[first.start() : first.start() + len(frame)]:
-            continue
-        words = [w.lower() for w in WORD.findall(frame)]
-        if words and all(word in GOV_TOKENS for word in words):
-            a = start + first.start()
-            frame_end = a + len(frame)
-            # Close a trailing abbreviation such as «дод.» that the frame ends with.
-            if text[frame_end : frame_end + 1] == "." and re.search(r"(?:прям|дод|спол|інфін)$", frame):
-                frame_end += 1
-            out.append({"frame": text[a:frame_end], "reading": None, "locator": locator_of(a, frame_end)})
-            break
+    extracted = _extract_gov_frame(text, start, end, repair=True, is_header=is_header)
+    if extracted is not None:
+        a, frame_end, frame_text = extracted
+        out.append({"frame": frame_text, "reading": None, "locator": locator_of(a, frame_end)})
     return out
 
 

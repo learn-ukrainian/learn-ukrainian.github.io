@@ -638,7 +638,6 @@ def _senses_damaged(
 
     analyses_fn = getattr(readers, "analyses", None)
     is_prep = part is None or part.get("pos") == "prep"
-    has_illustrated_sibling = any(bool(s.get("illustrations")) for s in sense_list)
 
     for sense in sense_list:
         text = sense.get("definition") or ""
@@ -662,7 +661,6 @@ def _senses_damaged(
             is_preposition=is_prep,
             sense_tail=tail,
             multi_case=multi_case,
-            has_illustrated_sibling=has_illustrated_sibling,
         )
         if reason:
             return reason

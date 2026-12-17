@@ -1427,9 +1427,7 @@ def test_defect5_pravopys25_preposition_case_truncated_mirror_and_allowlisted_ph
         == "truncated_preposition_definition"
     )
     assert (
-        dic.definition_damaged(
-            trunc_v, source_table="sum20_mirror_articles", sense_tail="", has_illustrated_sibling=True
-        )
+        dic.definition_damaged(trunc_v, source_table="sum20_mirror_articles", sense_tail="", multi_case=True)
         == "truncated_preposition_definition"
     )
     assert (
@@ -1438,7 +1436,15 @@ def test_defect5_pravopys25_preposition_case_truncated_mirror_and_allowlisted_ph
             source_table="sum20_mirror_articles",
             sense_tail="",
             multi_case=False,
-            has_illustrated_sibling=False,
+        )
+        is None
+    )
+    assert (
+        dic.definition_damaged(
+            "Уживається на позначення місця; коло, близько, недалеко.",
+            source_table="sum20_mirror_articles",
+            sense_tail="",
+            multi_case=False,
         )
         is None
     )
@@ -1448,7 +1454,7 @@ def test_defect5_pravopys25_preposition_case_truncated_mirror_and_allowlisted_ph
             source_table="sum20_mirror_articles",
             is_preposition=False,
             sense_tail="",
-            has_illustrated_sibling=True,
+            multi_case=True,
         )
         is None
     )
@@ -1457,7 +1463,7 @@ def test_defect5_pravopys25_preposition_case_truncated_mirror_and_allowlisted_ph
             "Уживається на позначення місця; коло, близько, недалеко.",
             source_table="sum20_mirror_articles",
             sense_tail=" Ти знаєш.. (І. Котляревський).",
-            has_illustrated_sibling=True,
+            multi_case=False,
         )
         is None
     )

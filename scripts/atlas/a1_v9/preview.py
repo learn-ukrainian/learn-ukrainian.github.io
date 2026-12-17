@@ -737,8 +737,10 @@ def _is_rare_or_historical_sense(sense: dict[str, Any]) -> bool:
     return bool(RARE_HISTORICAL_SENSE_RE.search(str(sense.get("qualifier") or "")))
 
 
-def _partner_front_html(card: dict[str, Any], bound_partners: list[dict[str, Any]]) -> str:
-    """Render aspect partner prominently on the front of a verb card (linked when in the course)."""
+def _partner_front_html(
+    card: dict[str, Any], bound_partners: list[dict[str, Any]], *, rendered_ids: set[str] | None = None
+) -> str:
+    """Render aspect partner prominently on the front of a verb card (linked when in the page)."""
     if not bound_partners:
         return ""
     partner_stress: dict[str, str] = {}
@@ -761,7 +763,7 @@ def _partner_front_html(card: dict[str, Any], bound_partners: list[dict[str, Any
             if asp == "imperf"
             else ""
         )
-        if cid:
+        if cid and (rendered_ids is None or str(cid) in rendered_ids):
             rendered.append(f"<a class='wc-partner-link' href='#{escape(str(cid))}'>{label_html}</a>{asp_note}")
         else:
             rendered.append(f"<span>{label_html}</span>{asp_note}")
@@ -845,6 +847,7 @@ def render_card(
     waiting_reasons: list[str] | None = None,
     collapsible_forms: bool = True,
     linked_forms: list[dict[str, Any]] | None = None,
+    rendered_ids: set[str] | None = None,
 ) -> str:
     grammar = card["grammar"]
     publication = card["publication"]
@@ -871,13 +874,17 @@ def render_card(
     if profile in ("invariable", "indeclinable"):
         facts.append(("Словозміна", card["paradigm"]["label"]))
     bound_partners = [p for p in card["aspect_partners"] if p["state"] == "bound"]
-    partner_front_html = _partner_front_html(card, bound_partners)
+    partner_front_html = _partner_front_html(card, bound_partners, rendered_ids=rendered_ids)
     refl_obj = grammar.get("reflexive")
     refl_html_fact: str | None = None
     if isinstance(refl_obj, dict) and refl_obj.get("lemma") and (refl_obj.get("evidence") or refl_obj.get("card_id")):
         r_lemma = str(refl_obj["lemma"])
         r_cid = refl_obj.get("card_id")
-        refl_html_fact = f"<a href='#{escape(str(r_cid))}'>{escape(r_lemma)}</a>" if r_cid else escape(r_lemma)
+        refl_html_fact = (
+            f"<a href='#{escape(str(r_cid))}'>{escape(r_lemma)}</a>"
+            if r_cid and (rendered_ids is None or str(r_cid) in rendered_ids)
+            else escape(r_lemma)
+        )
 
     anchors_html, forms_display, data_forms, data_form_ids, extra_search, data_lessons = _linked_forms_meta(
         card["headword"], lesson, linked_forms
@@ -1391,6 +1398,7 @@ def render_browse_page(
     forms_map = linked_forms or {}
     waiting_by_id = {row["card_id"]: row for row in waiting_rows}
     compiled_by_id = {card["card_id"]: card for card in compiled_cards}
+    rendered_ids = set(compiled_by_id) | set(waiting_by_id)
 
     if finished_ids is None:
         finished_ids = {card["card_id"] for card in compiled_cards if card["card_id"] not in waiting_by_id}
@@ -1413,6 +1421,7 @@ def render_browse_page(
             waiting_reasons=w_reasons,
             collapsible_forms=True,
             linked_forms=card_links,
+            rendered_ids=rendered_ids,
         )
         entries.append((_sort_key(is_fin, lesson, card["headword"], cid, plan_order), html, lesson))
 

@@ -1219,11 +1219,13 @@ def decide(
             sense_id_opt, pick_sense_ok = _opt_str(pick.get("sense_id"))
             def_sha_opt, pick_def_ok = _opt_str(pick.get("definition_sha256"))
             pick_link_opt, pick_link_ok = _opt_str(pick.get("meaning_form_link_sha256"))
+            pick_gov_opt, pick_gov_ok = _opt_str(pick.get("government_sha256"))
             raw_pick_examples = pick.get("examples")
             pick_ex_ok = raw_pick_examples is None or isinstance(raw_pick_examples, list)
             rev_sense_opt, rev_sense_ok = _opt_str(review.get("sense_id"))
             rev_def_opt, rev_def_ok = _opt_str(review.get("definition_sha256"))
             rev_link_opt, rev_link_ok = _opt_str(review.get("meaning_form_link_sha256"))
+            rev_gov_opt, rev_gov_ok = _opt_str(review.get("government_sha256"))
             raw_rev_examples = review.get("examples")
             rev_ex_ok = raw_rev_examples is None or isinstance(raw_rev_examples, list)
 
@@ -1233,6 +1235,11 @@ def decide(
             if not pick_def_ok or not rev_def_ok:
                 skipped.append(
                     {"card_id": card_id, "entry": entry, "word": word, "reason": "definition_sha256_malformed"}
+                )
+                continue
+            if not pick_gov_ok or not rev_gov_ok:
+                skipped.append(
+                    {"card_id": card_id, "entry": entry, "word": word, "reason": "government_sha256_malformed"}
                 )
                 continue
             if not pick_ex_ok or not rev_ex_ok:
@@ -1574,6 +1581,28 @@ def decide(
                 )
                 continue
 
+            live_gov_sha = _core_government_digest((store_block or {}).get("header"), store_sense)
+            if pick_gov_opt is not None and (not SHA256_RE.fullmatch(pick_gov_opt) or pick_gov_opt != live_gov_sha):
+                skipped.append(
+                    {"card_id": card_id, "entry": entry, "word": word, "reason": "government_digest_mismatch"}
+                )
+                continue
+            if rev_gov_opt is not None and (
+                not SHA256_RE.fullmatch(rev_gov_opt)
+                or rev_gov_opt != live_gov_sha
+                or (pick_gov_opt is not None and rev_gov_opt != pick_gov_opt)
+            ):
+                skipped.append(
+                    {"card_id": card_id, "entry": entry, "word": word, "reason": "review_government_digest_mismatch"}
+                )
+                continue
+            gov_repaired = _core_government_was_inflection_repaired((store_block or {}).get("header"), store_sense)
+            if gov_repaired and not (pick_gov_opt == live_gov_sha and rev_gov_opt == live_gov_sha):
+                skipped.append(
+                    {"card_id": card_id, "entry": entry, "word": word, "reason": "decision_government_reopened"}
+                )
+                continue
+
             card_entry: dict[str, Any] = {
                 "word": word_row["word"],
                 "entry": entry,
@@ -1584,10 +1613,8 @@ def decide(
                 "approved_by": approved_by,
                 "examples": verified_examples,
             }
-            if _core_government_was_inflection_repaired((store_block or {}).get("header"), store_sense):
-                card_entry["government_sha256"] = _core_government_digest(
-                    (store_block or {}).get("header"), store_sense
-                )
+            if pick_gov_opt == live_gov_sha and rev_gov_opt == live_gov_sha:
+                card_entry["government_sha256"] = live_gov_sha
             if word_row.get("pos"):
                 card_entry["pos"] = word_row["pos"]
             if cross_reference is not None:

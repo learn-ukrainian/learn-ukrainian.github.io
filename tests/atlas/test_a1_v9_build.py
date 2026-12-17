@@ -7642,44 +7642,39 @@ def test_headword_stress_display_single_dual_absent_and_phrases_keep_stable_anch
     assert verb_el is not None
     verb_h2 = verb_el.find(tag="h2")
     assert verb_h2 is not None and verb_h2.visible_text() == "писа́ти"
-    assert verb_h2.attrs.get("data-stress-state") == "single"
     assert verb_el.attrs.get("data-forms") == "писати"
     assert "писати" in (verb_el.attrs.get("data-search") or "")
     assert "\u0301" not in (verb_el.attrs.get("data-search") or "")
 
-    # Dual reading and absent reading leave heading unmarked and record a structured check entry in wc-audit.
-    for cid, plain_hw, expected_state in (
-        ("wc_dualhead0001", "також", "multi"),
-        ("wc_absenthead01", "бариста", "unresolved"),
+    # Dual reading and absent reading leave heading unmarked and record a visible audit note in closed wc-audit.
+    for cid, plain_hw, expected_audit_fragment in (
+        ("wc_dualhead0001", "також", "кілька варіантів"),
+        ("wc_absenthead01", "бариста", "Заголовок без знака наголосу:"),
     ):
         el = doc.find(tag="article", elem_id=cid)
         assert el is not None
         h2 = el.find(tag="h2")
         assert h2 is not None and h2.visible_text() == plain_hw
-        assert h2.attrs.get("data-stress-state") == expected_state
         audit = el.find(tag="details", cls="wc-audit")
-        assert audit is not None
-        checks = [li for li in audit.find_all(tag="li") if li.attrs.get("data-check") == "headword-stress"]
-        assert len(checks) == 1
+        assert audit is not None and "open" not in audit.attrs
+        assert expected_audit_fragment in audit.visible_text()
 
-    # Phrases: exact ULIF, unambiguous components, partial, and unresolved keep plain anchors/search and structured states.
-    for cid, expected_h2, expected_state, plain_search, expect_check in (
-        ("wc_pqvxdvae1sa2", "будь ла́ска", "single", "будь ласка", True),
-        ("wc_ek639ayrzphc", "на все до́бре", "single", "на все добре", True),
-        ("wc_jq3e77hy75dc", "добрий ве́чір", "partial", "добрий вечір", True),
-        ("wc_4s5z4pgnda9y", "добрий день", "unresolved", "добрий день", True),
+    # Phrases: exact ULIF, unambiguous components, partial, and unresolved keep plain anchors/search and visible audit notes.
+    for cid, expected_h2, plain_search, expected_audit_fragment in (
+        ("wc_pqvxdvae1sa2", "будь ла́ска", "будь ласка", "Наголос:"),
+        ("wc_ek639ayrzphc", "на все до́бре", "на все добре", "Наголос:"),
+        ("wc_jq3e77hy75dc", "добрий ве́чір", "добрий вечір", "Наголос вислову потребує перевірки:"),
+        ("wc_4s5z4pgnda9y", "добрий день", "добрий день", "Наголос вислову потребує перевірки:"),
     ):
         el = doc.find(tag="article", elem_id=cid)
         assert el is not None
         h2 = el.find(tag="h2")
         assert h2 is not None and h2.visible_text() == expected_h2
-        assert h2.attrs.get("data-stress-state") == expected_state
         assert plain_search in (el.attrs.get("data-search") or "")
         assert "\u0301" not in (el.attrs.get("data-search") or "")
         audit = el.find(tag="details", cls="wc-audit")
-        assert audit is not None
-        checks = [li for li in audit.find_all(tag="li") if li.attrs.get("data-check") == "phrase-stress"]
-        assert bool(checks) is expect_check
+        assert audit is not None and "open" not in audit.attrs
+        assert expected_audit_fragment in audit.visible_text()
     assert "ulif_dictua_entries:" not in html
     assert "ulif_forms:" not in html
 
@@ -7782,21 +7777,25 @@ def test_selected_div_redirect_puts_explanation_first_holds_unresolved_and_prese
     res_el = doc.find(tag="article", elem_id="wc_e4z1pzzscypr")
     assert res_el is not None and res_el.attrs.get("data-state") == "finished"
     lead = res_el.find(tag="div", cls="wc-lesson-sense")
-    assert lead is not None and lead.attrs.get("data-redirect-lead") == "resolved"
+    assert lead is not None
     def_p = lead.find(tag="p", cls="wc-lesson-def")
     ref_p = lead.find(tag="p", cls="wc-ref-def")
     assert def_p is not None and ref_p is not None and def_p.order < ref_p.order
     assert def_p.visible_text() == target_def
     assert orig_def in ref_p.visible_text()
     audit = res_el.find(tag="details", cls="wc-audit")
-    assert audit is not None
-    redir_checks = [li for li in audit.find_all(tag="li") if li.attrs.get("data-check") == "redirect-sense"]
-    assert len(redir_checks) == 1 and redir_checks[0].attrs.get("data-citations") == "2"
+    assert audit is not None and "open" not in audit.attrs
+    audit_text = audit.visible_text()
+    assert orig_def in audit_text
+    assert "СУМ-20 (дзеркало)" in audit_text
+    assert "Великий тлумачний словник (ВТС)" in audit_text
 
     unres_el = doc.find(tag="article", elem_id="wc_divmissing01")
     assert unres_el is not None and unres_el.attrs.get("data-state") == "waiting"
     unres_lead = unres_el.find(tag="div", cls="wc-lesson-sense")
-    assert unres_lead is not None and unres_lead.attrs.get("data-redirect-lead") == "unresolved"
+    assert unres_lead is not None
+    assert unres_lead.find(tag="p", cls="wc-lesson-def") is None
+    assert orig_def in unres_lead.visible_text()
 
     # Also verify standalone render_card holds an unresolved external «Див.» card without caller overrides.
     standalone_doc = _parse_html(preview.render_card(unresolved_card))
@@ -7806,7 +7805,9 @@ def test_selected_div_redirect_puts_explanation_first_holds_unresolved_and_prese
     self_el = doc.find(tag="article", elem_id="wc_divself00001")
     assert self_el is not None and self_el.attrs.get("data-state") == "finished"
     self_lead = self_el.find(tag="div", cls="wc-lesson-sense")
-    assert self_lead is not None and "data-redirect-lead" not in self_lead.attrs
+    assert self_lead is not None
+    assert "Див. канадка 2." in self_lead.visible_text()
+    assert self_lead.find(tag="p", cls="wc-ref-def") is None
 
 
 def test_damaged_mirror_conjunction_decide_and_build_replay_binds_vts_and_rejects_stale_mirror(tmp_path: Path):
@@ -8521,6 +8522,162 @@ def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_w
     liub_res = decisions.apply_decision(liub_card, liub_dec, readers, set())
     assert liub_res["sense_approved"] is True
 
+    # Control «дякувати» (header «кому, чому, без додатка і з спол. що» unchanged by the repair) keeps its legacy approval.
+    diak_card = copy.deepcopy(next(r for r in _committed_records() if r["headword"] == "дякувати"))
+    diak_dec = {
+        "word": diak_card["headword"],
+        "entry": diak_card["identity"]["vesum_entry_ids"][0],
+        "sense_id": diak_card["senses"][0]["sense_id"],
+        "definition_sha256": sources.text_sha256(diak_card["senses"][0]["definition"]),
+        "meaning_form_link_sha256": examples.meaning_form_link(diak_card["identity"]),
+        "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "pick-1"},
+        "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-1"},
+        "examples": [],
+    }
+    diak_res = decisions.apply_decision(diak_card, diak_dec, readers, set())
+    assert diak_res["sense_approved"] is True
+
+    # Replaying an old pre-repair pick+review on «добре» s3.1 without `government_sha256` through `decide`
+    # must stay reopened (`decision_government_reopened`), while a fresh pick+review binding `government_sha256` passes.
+    dobre_card = copy.deepcopy(next(r for r in _committed_records() if r["headword"] == "добре"))
+    dobre_s31 = next(s for s in dobre_card["senses"] if s["sense_id"] == "s3.1")
+    dobre_link = examples.meaning_form_link(dobre_card["identity"])
+    dobre_gov_sha = decisions._core_government_digest(dobre_card["dictionary_header"], dobre_s31)
+    dobre_words_doc = {
+        "rows": [
+            {
+                "card_id": dobre_card["card_id"],
+                "word": dobre_card["headword"],
+                "pos": "adv",
+                "entry": dobre_card["identity"]["vesum_entry_ids"][0],
+                "kind": "word",
+                "lesson": 1,
+            }
+        ]
+    }
+
+    class _DobreStoreReaders(_Def12Readers):
+        pass
+
+    orig_read_store = decisions._read_store_sense
+    try:
+        decisions._read_store_sense = lambda *_a, **_kw: (
+            dobre_s31,
+            "adv",
+            dobre_link,
+            list(dobre_card["identity"]["vesum_entry_ids"]),
+            {
+                "header": dobre_card["dictionary_header"],
+                "grammar": dobre_card["grammar"],
+                "dictionary": dobre_card["identity"]["dictionary"],
+            },
+        )
+        old_pick_path = tmp_path / "dobre-old-picks.json"
+        old_rev_path = tmp_path / "dobre-old-review.json"
+        old_out_path = tmp_path / "dobre-old-out.json"
+        old_pick_bytes = json.dumps(
+            {
+                "picks": [
+                    {
+                        "card_id": dobre_card["card_id"],
+                        "word": dobre_card["headword"],
+                        "entry": dobre_card["identity"]["vesum_entry_ids"][0],
+                        "sense_id": "s3.1",
+                        "definition_sha256": sources.text_sha256(dobre_s31["definition"]),
+                        "meaning_form_link_sha256": dobre_link,
+                        "examples": [],
+                    }
+                ]
+            }
+        ).encode("utf-8")
+        old_pick_path.write_bytes(old_pick_bytes)
+        old_pick_sha = hashlib.sha256(old_pick_bytes).hexdigest()
+        old_rev_path.write_text(
+            json.dumps(
+                {
+                    "picks_sha256": old_pick_sha,
+                    "reviews": [
+                        {
+                            "card_id": dobre_card["card_id"],
+                            "word": dobre_card["headword"],
+                            "entry": dobre_card["identity"]["vesum_entry_ids"][0],
+                            "sense": "approve",
+                            "examples": [],
+                        }
+                    ],
+                }
+            )
+        )
+        old_doc, old_skipped = decisions.decide(
+            old_pick_path,
+            old_rev_path,
+            old_out_path,
+            _DobreStoreReaders(),
+            dobre_words_doc,
+            picked_by_override={"model": "gemini-4-neon-high", "task": "pick-old"},
+            approved_by_override={"model": "gpt-6.2-sol", "task": "rev-old"},
+            picks_sha256=old_pick_sha,
+        )
+        assert dobre_card["card_id"] not in old_doc["cards"]
+        assert any(s["reason"] == "decision_government_reopened" for s in old_skipped)
+
+        fresh_pick_path = tmp_path / "dobre-fresh-picks.json"
+        fresh_rev_path = tmp_path / "dobre-fresh-review.json"
+        fresh_out_path = tmp_path / "dobre-fresh-out.json"
+        fresh_pick_bytes = json.dumps(
+            {
+                "picks": [
+                    {
+                        "card_id": dobre_card["card_id"],
+                        "word": dobre_card["headword"],
+                        "entry": dobre_card["identity"]["vesum_entry_ids"][0],
+                        "sense_id": "s3.1",
+                        "definition_sha256": sources.text_sha256(dobre_s31["definition"]),
+                        "meaning_form_link_sha256": dobre_link,
+                        "government_sha256": dobre_gov_sha,
+                        "examples": [],
+                    }
+                ]
+            }
+        ).encode("utf-8")
+        fresh_pick_path.write_bytes(fresh_pick_bytes)
+        fresh_pick_sha = hashlib.sha256(fresh_pick_bytes).hexdigest()
+        fresh_rev_path.write_text(
+            json.dumps(
+                {
+                    "picks_sha256": fresh_pick_sha,
+                    "reviews": [
+                        {
+                            "card_id": dobre_card["card_id"],
+                            "word": dobre_card["headword"],
+                            "entry": dobre_card["identity"]["vesum_entry_ids"][0],
+                            "sense": "approve",
+                            "government_sha256": dobre_gov_sha,
+                            "examples": [],
+                        }
+                    ],
+                }
+            )
+        )
+        fresh_doc, fresh_skipped = decisions.decide(
+            fresh_pick_path,
+            fresh_rev_path,
+            fresh_out_path,
+            _DobreStoreReaders(),
+            dobre_words_doc,
+            picked_by_override={"model": "gemini-4-neon-high", "task": "pick-fresh"},
+            approved_by_override={"model": "gpt-6.2-sol", "task": "rev-fresh"},
+            picks_sha256=fresh_pick_sha,
+        )
+        assert not fresh_skipped
+        assert fresh_doc["cards"][dobre_card["card_id"]]["government_sha256"] == dobre_gov_sha
+        fresh_res = decisions.apply_decision(
+            dobre_card, fresh_doc["cards"][dobre_card["card_id"]], _DobreStoreReaders(), set()
+        )
+        assert fresh_res["sense_approved"] is True
+    finally:
+        decisions._read_store_sense = orig_read_store
+
 
 def test_defect3_5_and_6_cross_ref_foto_no_debug_text_front_partner_and_foldable_disclosure() -> None:
     """Defect class (Points 3, 5 & 6): фото resolves unrelated sense 1, debug text leaks outside audit, aspect partner hidden, or advanced/rare blocks stay unfolded or alter eligibility."""
@@ -8643,8 +8800,38 @@ def test_defect3_5_and_6_cross_ref_foto_no_debug_text_front_partner_and_foldable
     v_el = doc.find(tag="article", elem_id=verb_card["card_id"])
     assert v_el is not None and v_el.attrs.get("data-state") == "finished"
     # Aspect partner appears prominently on the front outside collapsed details.
-    partner_front = v_el.find(tag="p", cls="wc-partner-front")
+    # When a course-wide partner card_id (`wc_g8ft669hekw7` for написати) is NOT present in a filtered browse page,
+    # render plain text without a broken `#wc_g8ft669hekw7` link; when it IS present on the page, render the link.
+    partner_cid = "wc_g8ft669hekw7"
+    filtered_verb = copy.deepcopy(verb_card)
+    filtered_verb["aspect_partners"][0]["card_id"] = partner_cid
+    filtered_html = preview.render_browse_page(
+        [filtered_verb],
+        [],
+        {"pins": {}},
+        lessons={filtered_verb["card_id"]: 2},
+        finished_ids={filtered_verb["card_id"]},
+    )
+    filtered_v_el = _parse_html(filtered_html).find(tag="article", elem_id=filtered_verb["card_id"])
+    assert filtered_v_el is not None
+    partner_front = filtered_v_el.find(tag="p", cls="wc-partner-front")
     assert partner_front is not None and "написа́ти" in partner_front.visible_text()
+    assert partner_front.find(tag="a", cls="wc-partner-link") is None
+
+    partner_card = copy.deepcopy(verb_card)
+    partner_card["card_id"] = partner_cid
+    partner_card["headword"] = "написати"
+    linked_html = preview.render_browse_page(
+        [filtered_verb, partner_card],
+        [],
+        {"pins": {}},
+        lessons={filtered_verb["card_id"]: 2, partner_cid: 2},
+        finished_ids={filtered_verb["card_id"], partner_cid},
+    )
+    linked_v_el = _parse_html(linked_html).find(tag="article", elem_id=filtered_verb["card_id"])
+    assert linked_v_el is not None
+    linked_partner = linked_v_el.find(tag="a", cls="wc-partner-link")
+    assert linked_partner is not None and linked_partner.attrs.get("href") == f"#{partner_cid}"
     # Advanced verb forms & rare/historical senses are folded in closed <details>, keeping valid content reachable.
     adv_details = v_el.find(tag="details", cls="wc-advanced-forms")
     assert adv_details is not None and "open" not in adv_details.attrs
