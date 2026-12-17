@@ -32,7 +32,7 @@ import { renderWordAtlasArticle } from "../helpers/render-word-atlas-article";
 import { articleProps } from "../helpers/word-atlas-record";
 
 describe("counted stress in Atlas teaching examples", () => {
-  // Exact examples from atlas-v1-90605067cb27589f, shards p06-36 and p06-0b, asset 553734444.
+  // Exact examples from atlas-v1-90605067cb27589f, shards p06-36, p06-0b and p06-12, asset 553734444.
   const printedExample: EnrichmentExample = Object.freeze({
     uk: "У ме́не є два моло́дші брати́.",
     en: "I have two younger brothers.",
@@ -47,6 +47,13 @@ describe("counted stress in Atlas teaching examples", () => {
     locator: "ohoiko-1000-words entry 756",
   });
   const correctedSonUk = "У Василя́ є три си́ни.";
+  const timeExample: EnrichmentExample = Object.freeze({
+    uk: "Миха́йло був у Пари́жі чоти́ри рази́.",
+    en: "Mykhailo has been to Paris four times.",
+    source: "Anna Ohoiko",
+    locator: "ohoiko-1000-words entry 696",
+  });
+  const correctedTimeUk = "Миха́йло був у Пари́жі чоти́ри ра́зи.";
   const bookUrl = "https://www.ukrainianlessons.com/1000words/";
   const morphology: NonNullable<Enrichment["morphology"]> = {
     pos: "noun",
@@ -56,10 +63,11 @@ describe("counted stress in Atlas teaching examples", () => {
     stress: { source: "ULIF", forms: { брати: "брати́" } },
     source: "ULIF",
   };
+  const glosses: Record<string, string> = { брат: "brother", син: "son", раз: "time (occasion)" };
 
   function exampleArticle(example = printedExample, lemma = "брат") {
     return articleProps({
-      lemma, url_slug: lemma, gloss: lemma === "син" ? "son" : "brother", pos: "noun", entry_type: "lemma",
+      lemma, url_slug: lemma, gloss: glosses[lemma] ?? null, pos: "noun", entry_type: "lemma",
       primary_source: "built_vocabulary", course_usage: [],
       enrichment: { examples: [example], morphology: lemma === "брат" ? morphology : undefined },
     });
@@ -68,6 +76,7 @@ describe("counted stress in Atlas teaching examples", () => {
   const archivedExamples = [
     { lemma: "брат", original: printedExample, corrected: correctedUk },
     { lemma: "син", original: sonExample, corrected: correctedSonUk },
+    { lemma: "раз", original: timeExample, corrected: correctedTimeUk },
   ];
 
   test.each([
