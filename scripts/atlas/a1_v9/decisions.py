@@ -1598,6 +1598,37 @@ def decide(
                 )
                 continue
 
+            if store_sense.get("candidate_only"):
+                # An imported «Док. до X» candidate sense requires at least one verified example containing
+                # a form of the perfective verb itself from an allowed source (dictionary, textbook, or library).
+                own_perf_forms: set[str] = set()
+                if hasattr(readers, "entry_forms"):
+                    for eid in compiled_entries or [entry]:
+                        for frow in readers.entry_forms(eid):
+                            f_txt = str(frow.get("form") or "").lower().replace("’", "'").replace("ʼ", "'")
+                            if f_txt:
+                                own_perf_forms.add(f_txt)
+                has_perf_ex = bool(verified_examples) and (
+                    not own_perf_forms
+                    or any(
+                        any(
+                            tok.lower().replace("’", "'").replace("ʼ", "'") in own_perf_forms
+                            for tok in re.findall(r"[А-Яа-яЄєІіЇїҐґ'’ʼ-]+", str(ex.get("text") or ""))
+                        )
+                        for ex in verified_examples
+                    )
+                )
+                if not has_perf_ex:
+                    skipped.append(
+                        {
+                            "card_id": card_id,
+                            "entry": entry,
+                            "word": word,
+                            "reason": "decision_partner_sense_requires_perfective_example",
+                        }
+                    )
+                    continue
+
             live_gov_sha = _core_government_digest((store_block or {}).get("header"), store_sense)
             if pick_gov_opt is not None and (not SHA256_RE.fullmatch(pick_gov_opt) or pick_gov_opt != live_gov_sha):
                 skipped.append(
@@ -1817,8 +1848,13 @@ def apply_decision(
         return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_cross_reference_changed"]}
 
     # Approved cross-family sense matches the live store definition and meaning-form link.
-    # If the card was held only because its unreviewed lead sense was not perfective, an explicitly
-    # approved perfective sense (already validated by `_perfective_sense_rejected` above) clears that hold.
+    # For candidate-only senses imported from «Док. до X», acceptance is deferred until at least one
+    # approved example containing a form of the perfective verb itself is admitted below.
+    prev_views_a1 = dict((record.get("views") or {}).get("a1") or {})
+    prev_pub = {
+        "status": (record.get("publication") or {}).get("status"),
+        "holds": list((record.get("publication") or {}).get("holds") or []),
+    }
     pub = record.get("publication") or {}
     holds_list = pub.get("holds")
     if isinstance(holds_list, list) and "held:perfective_sense_missing" in holds_list:
@@ -1961,6 +1997,19 @@ def apply_decision(
         if admitted_readable
         else list(admitted_literature[:1])
     )
+
+    if sense.get("candidate_only") and not admitted_list:
+        # Imported «Док. до X» candidate senses are accepted only together with an admitted example
+        # sentence in which the perfective verb itself stands in this meaning.
+        if prev_views_a1:
+            record["views"]["a1"] = prev_views_a1
+        else:
+            record.setdefault("views", {})["a1"] = {"sense_id": None}
+        if isinstance(pub, dict):
+            pub["status"] = prev_pub["status"]
+            pub["holds"] = prev_pub["holds"]
+        all_reasons = sorted(set(["decision_partner_sense_requires_perfective_example", *reasons]))
+        return {"sense_approved": False, "admitted_examples": 0, "reasons": all_reasons}
 
     if admitted_list:
         record["examples"] = admitted_list + pending_list

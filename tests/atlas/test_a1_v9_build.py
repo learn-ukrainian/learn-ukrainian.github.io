@@ -8445,32 +8445,33 @@ def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_w
     compiled = {r["word"]: build.compile_word_card(readers, r, None, {}, {}, get_aux=lambda: aux) for r in rows}
     assert all(compiled.values())
 
-    # 1. подзвонити expands s1 («Док. до дзвони́ти.») in exact article order before own s2 («Ви́кликати дзвінком.»).
-    # Both the shared telephone sense s1:s2 and own perfective bell sense s2 pass decision replay, while an
-    # unexpanded «Док. до ...» sense is still rejected with decision_sense_aspect_mismatch.
+    # 1. «Док. до X» imports partner senses as candidate_only (hidden on unapproved cards/browse pages).
+    # Acceptance requires an admitted example containing the perfective verb itself:
+    # - подзвонити hides unapproved дзвонити candidates while showing own s2 («кого. Ви́кликати дзвінком.»),
+    #   refuses telephone s1:s2 without a perfective example, and accepts s1:s2 WITH an admitted perfective example
+    #   (rendering the shared-pair line and both source citations); own s2 passes without a shared-pair line.
+    # - написати refuses «can write» (s1.5) and «is a writer» (s4) without a perfective example (or with an
+    #   imperfective-only example), and accepts «to put down in writing» (s1) WITH an admitted perfective example.
     podz_card = copy.deepcopy(compiled["подзвонити"])
     assert podz_card is not None
     assert "held:perfective_sense_missing" not in podz_card["publication"]["holds"]
     assert [s["sense_id"] for s in podz_card["senses"]] == ["s1:s1", "s1:s2", "s2"]
     podz_tel = next(s for s in podz_card["senses"] if s["sense_id"] == "s1:s2")
     podz_s2 = next(s for s in podz_card["senses"] if s["sense_id"] == "s2")
+    assert podz_tel.get("candidate_only") is True and podz_s2.get("candidate_only") is None
     podz_link = examples.meaning_form_link(podz_card["identity"])
-    # Before lesson approval, rendered card waits on sense_not_chosen, shows shared-pair header, and cites both sources.
+    # Before lesson approval, unapproved candidate_only senses of дзвонити are hidden on the rendered card,
+    # own s2 stays visible, and the card waits with «значення для уроку ще не вибрано».
     podz_wait_html = preview.render_card(podz_card, lesson=64, finished=False, waiting_reasons=["sense_not_chosen"])
     podz_wait_el = _parse_html(podz_wait_html)
-    podz_shared_p = podz_wait_el.find(tag="p", cls="wc-shared-sense")
-    assert podz_shared_p is not None
-    assert "дзвонити (недок.)" in podz_shared_p.visible_text() and "подзвонити (док.)" in podz_shared_p.visible_text()
-    podz_audit_ref = next(
-        (li for li in podz_wait_el.find_all(tag="li") if li.attrs.get("data-check") == "shared-partner-ref"),
-        None,
-    )
-    assert podz_audit_ref is not None and podz_audit_ref.attrs.get("data-citations") == "2"
+    assert podz_wait_el.find(tag="p", cls="wc-shared-sense") is None
+    assert "телефону" not in podz_wait_html
+    assert "Ви́кликати дзвінком." in podz_wait_html
     assert "значення для уроку" in preview.reason_text("sense_not_chosen")
     assert "описує лише недоконаний вид" not in preview.reason_text("held:perfective_sense_missing")
 
-    # Approved shared telephone sense s1:s2 passes replay and keeps the shared-pair banner.
-    tel_dec = {
+    # Without an admitted perfective example, candidate_only telephone sense s1:s2 is REFUSED.
+    tel_dec_no_ex = {
         "word": "подзвонити",
         "entry": 101,
         "sense_id": "s1:s2",
@@ -8480,17 +8481,326 @@ def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_w
         "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-1"},
         "examples": [],
     }
-    podz_tel_copy = copy.deepcopy(podz_card)
-    res_tel = decisions.apply_decision(podz_tel_copy, tel_dec, readers, set())
-    assert res_tel["sense_approved"] is True
-    assert "decision_sense_aspect_mismatch" not in res_tel["reasons"]
-    assert "wc-shared-sense" in preview.render_card(
-        podz_tel_copy, lesson=64, finished=False, waiting_reasons=["example_unavailable"]
+    podz_no_ex_copy = copy.deepcopy(podz_card)
+    res_tel_no_ex = decisions.apply_decision(
+        podz_no_ex_copy, tel_dec_no_ex, readers, {"подзвонити", "подзвоню", "подзвонив", "подзвони"}
     )
+    assert res_tel_no_ex["sense_approved"] is False
+    assert "decision_partner_sense_requires_perfective_example" in res_tel_no_ex["reasons"]
+    assert podz_no_ex_copy["views"]["a1"].get("sense_id") is None
+
+    # With an admitted example containing the perfective verb itself, telephone s1:s2 is ACCEPTED and renders
+    # the shared-pair line and both source citations.
+    podz_ex_text = "Він подзвонив мамі додому."
+    podz_ex_sha = sources.text_sha256(podz_ex_text)
+    podz_passage = {"table": "textbooks", "id": 99911, "span": [0, len(podz_ex_text)], "chunk_sha256": podz_ex_sha}
+
+    class _DokExReaders:
+        def __init__(self, text_map: dict[int, str], analysis_map: dict[str, list[dict[str, Any]]]) -> None:
+            self._texts = text_map
+            self._analyses = analysis_map
+            self.sources = self
+
+        def execute(self, _sql: str, params: tuple[Any, ...]) -> Any:
+            pid = int(params[0])
+            text = self._texts.get(pid)
+
+            class _Cur:
+                def fetchone(self) -> tuple[Any, ...] | None:
+                    if text is None:
+                        return None
+                    return (pid, f"tb-{pid}", "grade-3-ukrainian", "3", "Читанка", "Автор", "Автор", text)
+
+            return _Cur()
+
+        def analyses(self, word: str) -> list[dict[str, Any]]:
+            return self._analyses.get(word, [])
+
+        def puls_level(self, lemma: str) -> str | None:
+            return "A1"
+
+    podz_ex_readers = _DokExReaders(
+        {99911: podz_ex_text},
+        {
+            "він": [{"lemma": "він", "pos": "pron", "tags": "noun:anim:m:v_naz:pron:pers:3"}],
+            "подзвонив": [{"lemma": "подзвонити", "pos": "verb", "tags": "verb:perf:past:m"}],
+            "мамі": [{"lemma": "мама", "pos": "noun", "tags": "noun:anim:f:v_dav"}],
+            "додому": [{"lemma": "додому", "pos": "adv", "tags": "adv"}],
+        },
+    )
+    podz_ready_copy = copy.deepcopy(podz_card)
+    podz_ready_copy["publication"]["status"] = "ready"
+    podz_ready_copy["publication"]["blockers"] = []
+    tel_dec_with_ex = {
+        **tel_dec_no_ex,
+        "_file_sha256": "b" * 64,
+        "examples": [
+            {
+                "text": podz_ex_text,
+                "passage": podz_passage,
+                "value_sha256": decisions.decision_example_digest(
+                    podz_ready_copy["card_id"],
+                    101,
+                    "s1:s2",
+                    tel_dec_no_ex["definition_sha256"],
+                    podz_ex_text,
+                    podz_passage,
+                    podz_link,
+                ),
+            }
+        ],
+    }
+    res_tel = decisions.apply_decision(
+        podz_ready_copy, tel_dec_with_ex, podz_ex_readers, {"подзвонити", "подзвоню", "подзвонив", "подзвони"}
+    )
+    assert res_tel["sense_approved"] is True and res_tel["admitted_examples"] == 1
+    tel_html = preview.render_card(podz_ready_copy, lesson=64, finished=True, waiting_reasons=[])
+    tel_el = _parse_html(tel_html)
+    tel_shared_p = tel_el.find(tag="p", cls="wc-shared-sense")
+    assert tel_shared_p is not None
+    assert "дзвонити (недок.)" in tel_shared_p.visible_text() and "подзвонити (док.)" in tel_shared_p.visible_text()
+    tel_audit_ref = next(
+        (li for li in tel_el.find_all(tag="li") if li.attrs.get("data-check") == "shared-partner-ref"),
+        None,
+    )
+    assert tel_audit_ref is not None and tel_audit_ref.attrs.get("data-citations") == "2"
+
+    # написати: «can write» (s1.5) and «is a writer» (s4) are refused without a perfective example (or with
+    # an imperfective-only sentence «Він писав книжки.»), while «to put down in writing» (s1) is accepted
+    # together with an admitted perfective example «Він написав листа.».
+    napys_card: dict[str, Any] = {
+        "card_id": "wc_napys00001",
+        "headword": "написати",
+        "grammar": {"pos": "verb", "pos_label": "дієслово", "aspect": "perf", "aspect_label": "доконаний вид"},
+        "identity": {
+            "vesum_entry_ids": [201],
+            "ulif": {"state": "bound", "ulif_entry_id": 2010},
+            "dictionary": {"source": "sum20_mirror_articles", "id": 60956, "sha256": "c" * 64, "partition": "article"},
+        },
+        "dictionary_header": {
+            "text": "НАПИСА́ТИ, ишу́, и́шеш, кого, що.",
+            "government": [],
+            "labels": [],
+            "shared_aspect_pair": {
+                "imperf": "писати",
+                "perf": "написати",
+                "locator": "sum20_mirror_articles:60956 [43:59]",
+            },
+        },
+        "senses": [
+            {
+                "sense_id": "s1",
+                "number": 1,
+                "qualifier": "",
+                "definition": "Зображувати рукою на папері графічні знаки.",
+                "government": [],
+                "aspect_scope": "shared_pair",
+                "candidate_only": True,
+                "partner_ref": {
+                    "target": "писати",
+                    "from_sense_id": "s1",
+                    "from_definition": "Док. до писа́ти.",
+                    "from_locator": "sum20_mirror_articles:60956 [43:59]",
+                    "target_source": "sum20_mirror_articles",
+                    "target_id": 85858,
+                    "target_partition": "article",
+                    "target_sense_id": "s1",
+                    "target_locator": "sum20_mirror_articles:85858 [55:100]",
+                    "target_sha256": "d" * 64,
+                },
+            },
+            {
+                "sense_id": "s1.5",
+                "number": 1,
+                "qualifier": "",
+                "definition": "Володіти письмом якої-небудь мови.",
+                "government": [],
+                "aspect_scope": "shared_pair",
+                "candidate_only": True,
+                "partner_ref": {
+                    "target": "писати",
+                    "from_sense_id": "s1",
+                    "from_definition": "Док. до писа́ти.",
+                    "from_locator": "sum20_mirror_articles:60956 [43:59]",
+                    "target_source": "sum20_mirror_articles",
+                    "target_id": 85858,
+                    "target_partition": "article",
+                    "target_sense_id": "s1.5",
+                    "target_locator": "sum20_mirror_articles:85858 [1316:1355]",
+                    "target_sha256": "d" * 64,
+                },
+            },
+            {
+                "sense_id": "s4",
+                "number": 4,
+                "qualifier": "",
+                "definition": "Займатися літературною діяльністю, бути письменником.",
+                "government": [],
+                "aspect_scope": "shared_pair",
+                "candidate_only": True,
+                "partner_ref": {
+                    "target": "писати",
+                    "from_sense_id": "s1",
+                    "from_definition": "Док. до писа́ти.",
+                    "from_locator": "sum20_mirror_articles:60956 [43:59]",
+                    "target_source": "sum20_mirror_articles",
+                    "target_id": 85858,
+                    "target_partition": "article",
+                    "target_sense_id": "s4",
+                    "target_locator": "sum20_mirror_articles:85858 [2600:2660]",
+                    "target_sha256": "d" * 64,
+                },
+            },
+        ],
+        "aspect_partners": [{"lemma": "писати", "aspect": "imperf", "state": "bound", "card_id": "wc_pysaty001"}],
+        "stress": {"state": "marked", "readings": [{"reading": "написа́ти"}]},
+        "paradigm": {
+            "profile": "invariable",
+            "label": "дієслово",
+            "cells": [
+                {
+                    "form_state": "attested",
+                    "forms": [
+                        {
+                            "form": "написати",
+                            "stress": {"state": "marked", "readings": [{"reading": "написа́ти"}]},
+                        }
+                    ],
+                }
+            ],
+        },
+        "examples": [],
+        "publication": {"status": "ready", "blockers": [], "holds": [], "notices": ["example_unavailable"]},
+        "views": {"a1": {"sense_id": None}},
+    }
+    napys_link = examples.meaning_form_link(napys_card["identity"])
+    napys_own_forms = {"написати", "напишу", "написав", "написала"}
+    napys_imp_ex = "Він писав книжки."
+    napys_perf_ex = "Він написав листа."
+    napys_ex_readers = _DokExReaders(
+        {99921: napys_imp_ex, 99922: napys_perf_ex},
+        {
+            "він": [{"lemma": "він", "pos": "pron", "tags": "noun:anim:m:v_naz:pron:pers:3"}],
+            "писав": [{"lemma": "писати", "pos": "verb", "tags": "verb:imperf:past:m"}],
+            "написав": [{"lemma": "написати", "pos": "verb", "tags": "verb:perf:past:m"}],
+            "книжки": [{"lemma": "книжка", "pos": "noun", "tags": "noun:inanim:p:v_zna"}],
+            "листа": [{"lemma": "лист", "pos": "noun", "tags": "noun:inanim:m:v_rod"}],
+        },
+    )
+    # Unapproved написати hides all candidate_only senses (neither literacy nor writer nor writing is shown).
+    napys_unapproved_html = preview.render_card(
+        napys_card, lesson=57, finished=False, waiting_reasons=["sense_not_chosen"]
+    )
+    assert "письмом" not in napys_unapproved_html and "письменником" not in napys_unapproved_html
+    assert "Значення не прив'язано" not in napys_unapproved_html
+    # Refused: «can write» (s1.5) with no example and «is a writer» (s4) with imperfective-only sentence.
+    s15_def = napys_card["senses"][1]["definition"]
+    res_can_write = decisions.apply_decision(
+        copy.deepcopy(napys_card),
+        {
+            "word": "написати",
+            "entry": 201,
+            "sense_id": "s1.5",
+            "definition_sha256": sources.text_sha256(s15_def),
+            "meaning_form_link_sha256": napys_link,
+            "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "pick-1"},
+            "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-1"},
+            "examples": [],
+        },
+        napys_ex_readers,
+        napys_own_forms,
+    )
+    assert res_can_write["sense_approved"] is False
+    assert "decision_partner_sense_requires_perfective_example" in res_can_write["reasons"]
+
+    s4_def = napys_card["senses"][2]["definition"]
+    s4_imp_passage = {
+        "table": "textbooks",
+        "id": 99921,
+        "span": [0, len(napys_imp_ex)],
+        "chunk_sha256": sources.text_sha256(napys_imp_ex),
+    }
+    res_writer = decisions.apply_decision(
+        copy.deepcopy(napys_card),
+        {
+            "word": "написати",
+            "entry": 201,
+            "sense_id": "s4",
+            "definition_sha256": sources.text_sha256(s4_def),
+            "meaning_form_link_sha256": napys_link,
+            "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "pick-1"},
+            "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-1"},
+            "_file_sha256": "e" * 64,
+            "examples": [
+                {
+                    "text": napys_imp_ex,
+                    "passage": s4_imp_passage,
+                    "value_sha256": decisions.decision_example_digest(
+                        "wc_napys00001",
+                        201,
+                        "s4",
+                        sources.text_sha256(s4_def),
+                        napys_imp_ex,
+                        s4_imp_passage,
+                        napys_link,
+                    ),
+                }
+            ],
+        },
+        napys_ex_readers,
+        napys_own_forms,
+    )
+    assert res_writer["sense_approved"] is False
+    assert "decision_partner_sense_requires_perfective_example" in res_writer["reasons"]
+
+    # Accepted: «to put down in writing» (s1) with an admitted perfective example «Він написав листа.».
+    s1_def = napys_card["senses"][0]["definition"]
+    s1_perf_passage = {
+        "table": "textbooks",
+        "id": 99922,
+        "span": [0, len(napys_perf_ex)],
+        "chunk_sha256": sources.text_sha256(napys_perf_ex),
+    }
+    napys_accepted = copy.deepcopy(napys_card)
+    res_writing = decisions.apply_decision(
+        napys_accepted,
+        {
+            "word": "написати",
+            "entry": 201,
+            "sense_id": "s1",
+            "definition_sha256": sources.text_sha256(s1_def),
+            "meaning_form_link_sha256": napys_link,
+            "picked_by": {"model": "gemini-4-neon-high", "family": "google", "task": "pick-1"},
+            "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "rev-1"},
+            "_file_sha256": "f" * 64,
+            "examples": [
+                {
+                    "text": napys_perf_ex,
+                    "passage": s1_perf_passage,
+                    "value_sha256": decisions.decision_example_digest(
+                        "wc_napys00001",
+                        201,
+                        "s1",
+                        sources.text_sha256(s1_def),
+                        napys_perf_ex,
+                        s1_perf_passage,
+                        napys_link,
+                    ),
+                }
+            ],
+        },
+        napys_ex_readers,
+        napys_own_forms,
+    )
+    assert res_writing["sense_approved"] is True and res_writing["admitted_examples"] == 1
+    napys_done_html = preview.render_card(napys_accepted, lesson=57, finished=True, waiting_reasons=[])
+    assert "графічні знаки" in napys_done_html
+    assert "письмом" not in napys_done_html and "письменником" not in napys_done_html
+    assert "wc-shared-sense" in napys_done_html
 
     # Approved own bell sense s2 passes replay without a shared-pair banner.
     good_perf_dec = {
-        **tel_dec,
+        **tel_dec_no_ex,
         "sense_id": "s2",
         "definition_sha256": sources.text_sha256(podz_s2["definition"]),
     }
@@ -8508,7 +8818,7 @@ def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_w
         {"sense_id": "s1", "number": 1, "qualifier": "", "definition": "Док. до дзвони́ти.", "government": []}
     ]
     stale_perf_dec = {
-        **tel_dec,
+        **tel_dec_no_ex,
         "sense_id": "s1",
         "definition_sha256": sources.text_sha256("Док. до дзвони́ти."),
     }

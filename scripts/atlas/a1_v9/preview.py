@@ -74,6 +74,9 @@ REASONS = {
     "no_vesum_entry": "слово не прив'язано до статті ВЕСУМ",
     "decision_definition_digest_mismatch": "текст значення у словнику змінився після затвердження рішення",
     "decision_sense_aspect_mismatch": "вибране значення стосується лише недоконаного виду і не підходить для дієслова доконаного виду",
+    "decision_partner_sense_requires_perfective_example": (
+        "для спільного значення з парної статті потрібен схвалений приклад із формою цього доконаного дієслова"
+    ),
     "decision_government_reopened": "керування на картці виправлено (прибрано закінчення відмінювання), потрібна повторна перевірка",
     "decision_government_changed": "керування на картці змінилося після перевірки",
     "decision_meaning_form_link_changed": "зв'язок значення і форм змінився після перевірки",
@@ -989,16 +992,19 @@ def render_card(
         fact_html += f"<div><dt>Зворотна форма</dt><dd>{refl_html_fact}</dd></div>"
 
     senses = card["senses"]
-    displayed_sense = chosen_obj if chosen_obj is not None else (senses[0] if senses else None)
+    visible_senses = [s for s in senses if not s.get("candidate_only") or s["sense_id"] == chosen_sense_id]
+    displayed_sense = chosen_obj if chosen_obj is not None else (visible_senses[0] if visible_senses else None)
     shared_sense_html = _shared_sense_notice_html(card, displayed_sense, bound_partners, rendered_ids=rendered_ids)
     gov_all = (card.get("dictionary_header") or {}).get("government", [])
     labels = [item["label"] for item in (card.get("dictionary_header") or {}).get("labels") or []]
     label_html = f"<p class='wc-labels'>Позначка словника: <em>{escape(' '.join(labels))}</em></p>" if labels else ""
     redirect_audit_row = ""
-    if senses:
-        chosen = next((s for s in senses if s["sense_id"] == chosen_sense_id), None) if chosen_sense_id else None
+    if visible_senses:
+        chosen = (
+            next((s for s in visible_senses if s["sense_id"] == chosen_sense_id), None) if chosen_sense_id else None
+        )
         if chosen is not None:
-            others = [s for s in senses if s["sense_id"] != chosen_sense_id]
+            others = [s for s in visible_senses if s["sense_id"] != chosen_sense_id]
             qualifier = f"<em class='wc-gov'>{escape(chosen['qualifier'])}</em> " if chosen.get("qualifier") else ""
             if chosen_div_target is not None:
                 ref = chosen.get("cross_reference") if isinstance(chosen.get("cross_reference"), dict) else None
@@ -1057,8 +1063,8 @@ def render_card(
                         f"<ol class='wc-senses wc-other-senses'>{rare_items}</ol></details>"
                     )
         else:
-            common_senses = [s for s in senses if not _is_rare_or_historical_sense(s)]
-            rare_senses = [s for s in senses if _is_rare_or_historical_sense(s)]
+            common_senses = [s for s in visible_senses if not _is_rare_or_historical_sense(s)]
+            rare_senses = [s for s in visible_senses if _is_rare_or_historical_sense(s)]
             sense_html = f"<h3>Словникові значення</h3>{label_html}"
             if common_senses:
                 items = "".join(_sense_item_html(s) for s in common_senses)
@@ -1070,12 +1076,15 @@ def render_card(
                     f"<summary>Рідкісні та історичні значення ({len(rare_senses)})</summary>"
                     f"<ol class='wc-senses wc-other-senses'>{rare_items}</ol></details>"
                 )
+    elif senses:
+        # Bound «Док. до X» candidates stay hidden until an approved lesson decision chooses one with an example.
+        sense_html = ""
     else:
         sense_html = "<h3>Значення</h3><p class='wc-unresolved'>Значення не прив'язано до словникової статті.</p>"
 
     gov_html = ""
     gov_rows = [escape(g["reading"] or g["frame"]) for g in gov_all]
-    for sense in senses:
+    for sense in visible_senses:
         if governs(sense):
             gov_text = sense_government_text(sense)
             if gov_text:
@@ -1145,10 +1154,7 @@ def render_card(
     partner_ref_obj = (
         displayed_sense.get("partner_ref")
         if isinstance(displayed_sense, dict) and isinstance(displayed_sense.get("partner_ref"), dict)
-        else next(
-            (s["partner_ref"] for s in senses if isinstance(s.get("partner_ref"), dict)),
-            None,
-        )
+        else None
     )
     if isinstance(partner_ref_obj, dict) and partner_ref_obj.get("target"):
         p_from_def = str(partner_ref_obj.get("from_definition") or f"Док. до {partner_ref_obj['target']}.")

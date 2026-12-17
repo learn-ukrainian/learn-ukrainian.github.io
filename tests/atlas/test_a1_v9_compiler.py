@@ -2690,12 +2690,15 @@ def test_dok_do_expansion_preserves_article_order_excludes_imperf_only_and_holds
     assert podzv["publication"]["holds"] == []
     assert [s["sense_id"] for s in podzv["senses"]] == ["s1:s1", "s1:s2", "s2", "s3"]
     assert podzv["senses"][0]["aspect_scope"] == "shared_pair"
+    assert podzv["senses"][0].get("candidate_only") is True
+    assert podzv["senses"][1].get("candidate_only") is True
     assert podzv["senses"][1]["definition"].startswith("Викликати до телефону")
     assert podzv["senses"][1]["partner_ref"]["from_locator"].startswith("sum20_mirror_articles:88890 [")
     assert podzv["senses"][1]["partner_ref"]["target_locator"].startswith("slovnyk_me_entries:2050 [")
     assert podzv["senses"][2]["qualifier"] == "кого."
     assert podzv["senses"][2]["definition"] == "Ви́кликати дзвінком."
     assert podzv["senses"][2].get("aspect_scope") is None
+    assert podzv["senses"][2].get("candidate_only") is None
     assert any(
         o.get("reason") == "imperfective_only_sense" and o["sense_id"] == "s1:s3"
         for o in podzv.get("omitted_senses") or []

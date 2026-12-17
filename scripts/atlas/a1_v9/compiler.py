@@ -1990,6 +1990,7 @@ def compile_card(
                                         **ts,
                                         "sense_id": exp_sid,
                                         "aspect_scope": "shared_pair",
+                                        "candidate_only": True,
                                         "partner_ref": {
                                             "target": dok_ref["target"],
                                             "from_sense_id": sense["sense_id"],
