@@ -110,9 +110,12 @@ _PERSISTING_LOOKUP_TOOL = ToolAnnotations(readOnlyHint=False, destructiveHint=Fa
 # СУМ-11 is closed to agents (#8964). A warning label was not enough: models open it out of habit.
 # The table stays in sources.db for the Sovietization scan and the Atlas warning box, which read it directly.
 SUM11_REFUSAL = (
-    "СУМ-11 is closed to agents: it was made under Soviet occupation to push Ukrainian toward Russian, "
-    "and it is not acceptable as a source. Use СУМ-20 (query_sum20), ВТС (query_slovnyk_me, dict=vts), "
-    "ULIF (query_ulif) or Грінченко (search_grinchenko_1907)."
+    "СУМ-11 is closed to agents and excluded as evidence. It was made under Soviet occupation to push "
+    "Ukrainian toward Russian. Use VESUM (verify_word) for form existence and grammar. Use ULIF for "
+    "paradigms, stress, lexical relations and short meaning (query_ulif_records, sense_gloss). "
+    "For lexical gaps use СУМ-20 (query_sum20), then named ВТС (query_slovnyk_me, dict=vts). "
+    "A СУМ-20 miss says nothing about the word. Use Грінченко (search_grinchenko_1907) for "
+    "historical Ukrainian attestation only."
 )
 _SUM11_TOOL_NAME = "search_definitions"
 _SOURCE_CLOSED_CODE = "source_closed"
@@ -431,7 +434,8 @@ async def list_tools() -> list[Tool]:
             name="get_verify_ukrainian_skill",
             description=(
                 "Return the installed lu-machinery verify-ukrainian skill as UTF-8 Markdown "
-                "and its SHA-256. Compare the digest with the pin in your instructions before using it."
+                "and its SHA-256. Compare the digest with the pin in your instructions before using it. "
+                "Follow the product's Ukrainian source rules by facet for lexical precedence."
             ),
             inputSchema={"type": "object", "properties": {}, "additionalProperties": False},
         ),
@@ -474,8 +478,8 @@ async def list_tools() -> list[Tool]:
             description=(
                 "Check if a Ukrainian word form exists in the VESUM morphological dictionary "
                 "(415K lemmas, ~6M inflected forms). Returns lemma, POS, and morphological tags "
-                "for each match. Use this to verify that a Ukrainian word form is real "
-                "(not a hallucination). Empty result = word does not exist."
+                "for each match. VESUM decides form existence and grammar. An empty result means "
+                "VESUM has no match for that input."
             ),
             inputSchema={
                 "type": "object",
@@ -587,10 +591,11 @@ async def list_tools() -> list[Tool]:
             name="vet_vocabulary",
             description=(
                 "Vet up to 500 Ukrainian vocabulary items in one compact report. "
-                "Batches VESUM validity, PULS CEFR lookup, and Russian-shadow "
-                "suspicion checks; include_definitions adds the modern meaning from СУМ-20, "
-                "or from the stored ВТС copy when СУМ-20 has none, with the source named. "
-                "A Russian-shadow result is a suspicion signal, not a verdict."
+                "Batches VESUM validity, PULS CEFR lookup, and Russian-shadow suspicion checks. "
+                "For meaning, check the relevant ULIF sense_gloss with query_ulif_records first. "
+                "include_definitions is a supplemental lookup limited to СУМ-20 and stored ВТС. "
+                "It reports СУМ-20 articles or, when it finds none, the stored ВТС definition by name. "
+                "A miss in СУМ-20 supplies no evidence about the word."
             ),
             inputSchema={
                 "type": "object",
@@ -603,7 +608,10 @@ async def list_tools() -> list[Tool]:
                     "include_definitions": {
                         "type": "boolean",
                         "default": False,
-                        "description": "Add the meaning from СУМ-20, then ВТС, with its source; says so when neither has one.",
+                        "description": (
+                            "Check query_ulif_records first. This option only adds supplemental definitions "
+                            "from СУМ-20, then stored ВТС if no СУМ-20 article is found. The source is named."
+                        ),
                     },
                 },
                 "required": ["words"],
@@ -933,9 +941,9 @@ async def list_tools() -> list[Tool]:
             description=(
                 "Query official DictUA data from the complete local ULIF copy (never the network). "
                 "Omit sections for the legacy plain paradigm table or miss text; pass sections "
-                "explicitly for structured source-attributed JSON. A miss is an authoritative "
-                "not_found that cites the forms build receipt and lists the headwords the word "
-                "is an inflected form of."
+                "explicitly for structured source-attributed JSON. A not_found on a complete copy "
+                "cites the forms build receipt and may list the headwords whose paradigms include "
+                "the input. For short meaning (sense_gloss) use query_ulif_records."
             ),
             inputSchema={
                 "type": "object",
@@ -996,7 +1004,8 @@ async def list_tools() -> list[Tool]:
             name="query_ulif_records",
             description=(
                 "Query complete ULIF source word records for one or more Ukrainian words from the local "
-                "ULIF copy. Exposes all harvested homonyms, grammatical labels, complete sense glosses, "
+                "ULIF copy. Use the applicable homonym's sense_gloss as the first source for short meaning. "
+                "Exposes all harvested homonyms, grammatical labels, short sense glosses, "
                 "every paradigm/form/stress alternative, every synonym group, every antonym group, and every "
                 "phraseology group with its full text/examples/labels/source ordering and provenance. "
                 "Never fetches live; a miss on a complete copy is marked authoritative."
@@ -1139,8 +1148,9 @@ async def list_tools() -> list[Tool]:
                 "Search Грінченко «Словарь української мови» (1907) — historical "
                 "Ukrainian lexicographic dictionary. Coverage: 67,275 of canonical "
                 "~67K entries (~100% indexed). **Explanations are in Russian** "
-                "(pre-1918 lexicographic metalanguage): NEVER quote its explanations "
-                "as a Ukrainian meaning; use `query_sum20` / ВТС / `query_ulif` for modern meanings. "
+                "(pre-1918 lexicographic metalanguage). Use only its Ukrainian headwords and usage "
+                "citations as historical evidence. For short meaning start with `query_ulif_records` "
+                "(sense_gloss), then use `query_sum20` and named ВТС (`query_slovnyk_me`, dict=vts) for gaps. "
                 "**NOT etymology** — this is "
                 "lexicographic (headwords + Russian explanations + Ukrainian usage citations), not diachronic "
                 "word-origin analysis. True "
@@ -1185,9 +1195,8 @@ async def list_tools() -> list[Tool]:
                 "Search Ukrainian phraseological dictionary (Фразеологічний). "
                 "Coverage: 24,683 of canonical ~25K entries (~99% indexed). "
                 "Find Ukrainian idioms, set expressions, and collocations. "
-                "Use to make dialogues and examples more natural. Single-source "
-                "dictionary — for cross-validation against another phraseology "
-                "authority, fall back to corpus search via `search_literary`."
+                "Use as supplemental phrase evidence. Check `query_ulif_phraseology` first. "
+                "For usage in context, use corpus search via `search_literary`."
             ),
             inputSchema={
                 "type": "object",
@@ -1206,9 +1215,8 @@ async def list_tools() -> list[Tool]:
                 "auto-translated from Open English WordNet** — not natively curated "
                 "Ukrainian lexicography. Quality audit pending under EPIC #1657 "
                 "Tier 3. Use for vocabulary variety and rough synonym/antonym "
-                "discovery, but **DO NOT cite as authoritative**: cross-validate "
-                "against `query_sum20` (СУМ-20), ВТС, or `search_grinchenko_1907` "
-                "(Грінченко for historical usage) before treating a synonym as established Ukrainian. "
+                "discovery. Use `query_ulif_synonyms` or `query_ulif_antonyms` for authority on a relation. "
+                "For a gap use an applicable СУМ-20 record, then named ВТС if the gap remains. "
                 "The 3,360-synset version cited in older docs is the 2023 paper's "
                 "initial release; current production is the auto-MT-expanded set."
             ),
@@ -1260,6 +1268,8 @@ async def list_tools() -> list[Tool]:
             description=(
                 "Query the offline official СУМ-20 (Словник української мови у 20 томах) "
                 "collection built from sum20ua.com sequential wordid articles. "
+                "Use it for gaps in lexical coverage after checking the relevant ULIF record. "
+                "The absence of an article supplies no evidence about the word. "
                 "Coverage: volumes 1–16 (А–Р); vols 17–20 (С–Я) not yet "
                 "published online. Results are exact offline matches only: this tool never "
                 "performs a live lookup or falls back to another dictionary. Each official article "
@@ -1284,9 +1294,9 @@ async def list_tools() -> list[Tool]:
             name="query_slovnyk_me",
             description=(
                 "Live query slovnyk.me — Ukrainian dictionary aggregator with "
-                "clean per-word URLs. One tool, many dictionaries. Use this "
-                "instead of `query_sum20` when you need access beyond just "
-                "СУМ-20. Per-query live fetch with citation, no bulk crawl, "
+                "clean per-word URLs. For a modern lexical gap, check the applicable ULIF and СУМ-20 "
+                "records first and cite ВТС by name when it supplies the remaining answer. "
+                "Per-query live fetch with citation, no bulk crawl, "
                 "no DB caching.\n\n"
                 "Available `dict` values:\n"
                 "- `davydov` (`antonenko` alias) — Antonenko-Davydovych «Як ми говоримо»\n"
@@ -1297,7 +1307,7 @@ async def list_tools() -> list[Tool]:
                 "- `phraseology` — Фразеологічний словник\n"
                 "- `orthography` — Орфографічний словник\n"
                 "- `orthoepy` — Орфоепічний словник\n"
-                "- `vts` — Великий тлумачний словник сучасної мови (alternate modern)\n"
+                "- `vts` — Великий тлумачний словник сучасної мови (last fallback for a lexical gap)\n"
                 "- `foreign_melnychuk` — foreign-words dictionary (Мельничук)\n"
                 "- `ukrrus` / `rusukr` / `engukr` — bilinguals\n\n"
                 "For official СУМ-20, use `query_sum20`, not this live tool.\n\n"
@@ -1311,7 +1321,12 @@ async def list_tools() -> list[Tool]:
                     "word": {"type": "string", "description": "Ukrainian word to look up"},
                     "dict": {
                         "type": "string",
-                        "description": "Dictionary slug (vts, davydov, synonyms_karavansky, franko, slang_lviv, holoskevych, phraseology, orthography, orthoepy, foreign_melnychuk, ukrrus, rusukr, engukr). Backward aliases antonenko, karavansky, ukr_rus, rus_ukr, eng_ukr are accepted.",
+                        "description": (
+                            "Dictionary slug (vts, davydov, synonyms_karavansky, franko, slang_lviv, holoskevych, "
+                            "phraseology, orthography, orthoepy, foreign_melnychuk, ukrrus, rusukr, engukr). "
+                            "Use vts for a remaining lexical gap after checking ULIF and СУМ-20. "
+                            "Backward aliases antonenko, karavansky, ukr_rus, rus_ukr, eng_ukr are accepted."
+                        ),
                         "default": "vts",
                     },
                 },
@@ -1327,7 +1342,8 @@ async def list_tools() -> list[Tool]:
                 "slovnyk.me /search, /terms, or sitemap. Returns dictionary slug, "
                 "source URL, bounded text/snippet, `is_modern`, `is_dialect`, "
                 "`is_russianism`, `sovietization_risk`, and ranking score. Use this "
-                "when a prompt needs a supported regional dictionary specifically. "
+                "when a prompt needs a supported regional dictionary specifically. For modern lexical "
+                "gaps, filter to `vts` only after checking ULIF and СУМ-20, and cite ВТС by name. "
                 "Dictionaries already indexed locally "
                 "(Грінченко, Антоненко-Давидович, phraseology, EN→UK) "
                 "are blocked here; use their canonical tools for their permitted roles. "
@@ -1409,7 +1425,9 @@ async def list_tools() -> list[Tool]:
                 "card version. Matches the card spelling or the word's VESUM lemma; homographs return several "
                 "cards. status is recomputed on every call from the review ledger: 'certified' only for an "
                 "exact certified card version; 'candidate' cards are cited source assertions, NOT accepted "
-                "facts. 'no_card' names the per-facet tools to call instead. Reads the host card build named "
+                "facts. 'no_card' names the per-facet tools to call instead. For short meaning check "
+                "query_ulif_records (sense_gloss). When ULIF leaves a lexical gap, check query_sum20, then "
+                "query_slovnyk_me with dict=vts where applicable and cite ВТС by name. Reads the host card build named "
                 "by LU_WORD_CARDS_DIR."
             ),
             inputSchema={
@@ -3325,7 +3343,7 @@ def _format_vocabulary_shadow(result: dict) -> str:
 
 
 def _vocabulary_meanings(terms: list[str]) -> dict[str, str]:
-    """The modern meaning of each term: СУМ-20 first, then the stored ВТС copy, with the source named."""
+    """Supplemental definitions from СУМ-20 and stored ВТС only, with the source named."""
     import wiki.sources_db as sdb
 
     meanings: dict[str, str] = {}
@@ -4429,7 +4447,7 @@ async def handle_query_sum20(args: dict) -> list[TextContent]:
                 type="text",
                 text=(
                     f"No official offline СУМ-20 entry is currently ingested for '{word}'. "
-                    "This tool does not make a live request or use a fallback source."
+                    "This miss supplies no evidence about the word. The tool searches its offline collection only."
                 ),
             )
         ]
@@ -4775,7 +4793,10 @@ async def handle_dict_search(args: dict, collection: str, label: str):
 
 
 _SLOVNYK_USE_ROLE_NOTES = {
-    "candidate-discovery": "mirror copy: use to find candidates only; confirm against the official СУМ-20 (query_sum20)",
+    "candidate-discovery": (
+        "mirror copy for candidate discovery. Check the relevant ULIF record first, "
+        "then the official СУМ-20 (query_sum20) for a gap."
+    ),
 }
 
 

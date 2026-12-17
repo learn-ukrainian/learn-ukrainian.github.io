@@ -205,18 +205,18 @@ The project has VESUM (6.7M forms), СУМ-20, ВТС, Грінченко (67K),
 | Ukrainian word | `mcp__sources__verify_word(s)`, `verify_lemma`, `check_modern_form` |
 | Russianism / surzhyk | `mcp__sources__search_style_guide`, `check_russian_shadow` |
 | Heritage defense | `mcp__sources__search_heritage` |
-| Definitions / modern meaning | `query_sum20`, then ВТС / ULIF and `search_slovnyk_me`; `search_grinchenko_1907` is historical attestation, `search_esum` is etymology |
+| Definitions / short meaning | Read the matching ULIF `sense_gloss` via `query_ulif_records`. For gaps, use `query_sum20`, then named ВТС (`query_slovnyk_me`, `dict="vts"`). A СУМ-20 miss says nothing about the word. |
 | File contents / signatures | `Read`, `grep` / `ugrep`, `wc` |
 | Build status / module gates / git state | Monitor API at `localhost:8765/api/...` |
 | Word counts | `scripts/audit/audit_module.py` + `config.py` |
-| Stress marks | `verify_stress` / `verify_stresses` (ULIF-first oracle); `query_sum20` for accented headwords (NEVER hand-write or guess) |
+| Stress marks | Use the applicable ULIF reading from `verify_stress` / `verify_stresses` or `query_ulif`. Check the reading's source. Use `query_sum20` for an accented headword when ULIF has no applicable reading. |
 | Test pass / lint clean | `pytest`, `ruff check` |
 
 **Decision test:** if you introduce a number, name, path, SHA, or Ukrainian word that wasn't in your very recent tool output and you didn't run a tool to confirm — STOP, run it.
 
 **Exempt (creative output):** narrative writing, dialogue invention from textbook situation, design proposals, brainstorming. But every CLAIM about an artifact inside that creative output is still tool-backed.
 
-Full rule + anti-pattern catalog + per-agent enforcement: **`docs/best-practices/deterministic-over-hallucination.md`**. Applies to Claude · Codex · Gemini · all dispatched sub-agents.
+Apply the [Ukrainian source rules by facet](ukrainian-linguistics.md) for dictionary precedence. The [tool-grounding examples](../../../docs/best-practices/deterministic-over-hallucination.md) describe the general evidence requirement for all agents.
 
 </critical>
 

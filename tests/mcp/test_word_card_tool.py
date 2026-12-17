@@ -433,6 +433,7 @@ def server_module():
 
 
 def test_tool_is_listed_read_only_and_dispatched(server_module, tmp_path, monkeypatch):
+    """Defect class: a missing card points callers to fallback dictionaries before ULIF."""
     tools = {tool.name: tool for tool in asyncio.run(server_module.list_tools())}
     tool = tools["word_card"]
     assert tool.annotations.read_only_hint is True and tool.annotations.destructive_hint is False
@@ -446,6 +447,16 @@ def test_tool_is_listed_read_only_and_dispatched(server_module, tmp_path, monkey
     assert is_error is False
     result = json.loads(content[0].text)
     assert (result["status"], result["cards"][0]["card_id"]) == ("candidate", "wc_aaaaaaaaaaaa")
+    missing, is_error, _typed = asyncio.run(server_module._dispatch_tool_call("word_card", {"word": "хата"}))
+    assert is_error is False
+    no_card = json.loads(missing[0].text)
+    assert no_card["result"] == "no_card"
+    hints = no_card["per_facet_tools"]
+    assert hints["meaning"] == ["query_ulif_records", "query_sum20", "query_slovnyk_me"]
+    assert hints["stress"] == ["verify_stress", "query_ulif", "query_sum20", "query_slovnyk_me"]
+    assert hints["relations_and_phraseology"][:5] == [
+        "query_ulif_synonyms", "query_ulif_antonyms", "query_ulif_phraseology", "query_sum20", "query_slovnyk_me",
+    ]
     garbage, is_error, _typed = asyncio.run(server_module._dispatch_tool_call("word_card", {"word": "<b>"}))
     assert is_error is False and json.loads(garbage[0].text)["result"] == "invalid_input"
 
