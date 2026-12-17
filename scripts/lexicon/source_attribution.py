@@ -94,6 +94,59 @@ def soviet_citation_learner_violation(payload: object) -> str | None:
 
 
 _GATE_NOTE_RE = re.compile(r"\s*\[gate: [^\]]*\]")
+_SOVIET_CONTEXT = "soviet_colonization_context"
+_MODERN_MEANING_SOURCE = re.compile(
+    r"(?:СУМ-20|ВТС|Словник української мови у 20 томах|Великий тлумачний словник сучасної української мови)"
+    r"(?:\s*\([^()]*\))?",
+    re.IGNORECASE,
+)
+
+
+def _article_text(value: object) -> str:
+    return value.strip() if isinstance(value, str) else ""
+
+
+def _modern_meaning(value: object) -> bool:
+    return (
+        isinstance(value, dict)
+        and not cites_soviet_dictionary(value)
+        and all(_MODERN_MEANING_SOURCE.fullmatch(source) for source in _article_text(value.get("source")).split(" / "))
+        and isinstance(value.get("definitions"), list)
+        and any(map(_article_text, value["definitions"]))
+    )
+
+
+def _soviet_contrast(context: object) -> dict[str, Any] | None:
+    if not isinstance(context, dict):
+        return None
+    source = _article_text(context.get("source"))
+    excerpt = _article_text(context.get("excerpt"))
+    note = _article_text(context.get("distortion_note"))
+    risk_value = context.get("sovietization_risk")
+    risk = risk_value if isinstance(risk_value, (int, float)) and not isinstance(risk_value, bool) else 0
+    markers = context.get("keywords")
+    if markers is None:
+        markers = context.get("sovietization_keywords")
+    keywords = [value for marker in markers if (value := _article_text(marker))] if isinstance(markers, list) else []
+    words = re.findall(r"[^\W\d_]+", excerpt.lower().replace("\u0301", ""))
+    # The scan's ambiguous stem cannot establish an ideological use on its own.
+    marked = risk > 0 and any(
+        keyword.lower() != "піонер" and word.startswith(keyword.lower()) for word in words for keyword in keywords
+    )
+    definitions = context.get("definitions")
+    if not isinstance(definitions, list):
+        definitions = [context.get("definition")]
+    # Accept a named edition, never a mirror URL or mixed attribution.
+    label = re.sub(r" \(1970[–-]1980\)$", "", source)
+    if (
+        not label.startswith("СУМ") or not SOVIET_DICTIONARY_CITATION_RE.fullmatch(label)
+        or not excerpt or not note
+        or not any(excerpt in _article_text(item) for item in definitions)
+        or (context.get("red_flag") is not True and not marked)
+    ):
+        return None
+    return {"source": source, "definition": excerpt, "excerpt": excerpt, "distortion_note": note,
+            "red_flag": True, "sovietization_risk": risk, "keywords": keywords}
 
 
 def _relation_item_key(item: object) -> str | None:
@@ -169,13 +222,26 @@ def withhold_legacy_soviet_citations(entry: dict[str, Any]) -> tuple[dict[str, A
             raise ValueError(f"cannot count withheld СУМ-11 citations in {name}")
         by_section[name] = by_section.get(name, 0) + citations
 
+    def clean_cards(cards: list[Any]) -> list[Any]:
+        kept = []
+        for card in cards:
+            if cites_soviet_dictionary(card):
+                withdraw("definition_cards", card)
+            else:
+                kept.append(card)
+        return kept
+
     for container_name in ("sections", "enrichment"):
         container = projected.get(container_name)
         if not isinstance(container, dict):
             continue
         clean = dict(container)
         for name, value in container.items():
-            if name == "sources" and isinstance(value, list):
+            if name == _SOVIET_CONTEXT:
+                clean.pop(name)
+                if cites_soviet_dictionary(value):
+                    withdraw(name, value)
+            elif name == "sources" and isinstance(value, list):
                 kept = []
                 for source in value:
                     if isinstance(source, str):
@@ -199,6 +265,8 @@ def withhold_legacy_soviet_citations(entry: dict[str, Any]) -> tuple[dict[str, A
                     else:
                         kept.append(source)
                 clean[name] = kept
+            elif container_name == "enrichment" and name == "definition_cards" and isinstance(value, list):
+                clean[name] = clean_cards(value)
             elif name in {"synonyms", "antonyms"} and isinstance(value, dict) and isinstance(value.get("source"), str):
                 source = value["source"]
                 if cites_soviet_dictionary(source) or "[gate: " in source:
@@ -224,7 +292,30 @@ def withhold_legacy_soviet_citations(entry: dict[str, Any]) -> tuple[dict[str, A
     for name, value in entry.items():
         if name in {"sections", "enrichment", "gate_provenance"}:
             continue
-        if name == "source_provenance" and isinstance(value, list):
+        if name == _SOVIET_CONTEXT:
+            projected.pop(name, None)
+        elif name == "heteronyms" and isinstance(value, list):
+            variants = []
+            for variant in value:
+                if isinstance(variant, dict):
+                    variant, report = withhold_legacy_soviet_citations(variant)
+                    if report["citations_withheld"]:
+                        by_section[name] = by_section.get(name, 0) + report["citations_withheld"]
+                variants.append(variant)
+            projected[name] = variants
+        elif name == "definition_cards" and isinstance(value, list):
+            projected[name] = clean_cards(value)
+        elif name == "heritage_status" and isinstance(value, dict) and _SOVIET_CONTEXT in value:
+            context = value[_SOVIET_CONTEXT]
+            if cites_soviet_dictionary(context):
+                withdraw(_SOVIET_CONTEXT, context)
+            rest = {key: item for key, item in value.items() if key != _SOVIET_CONTEXT}
+            if cites_soviet_dictionary(rest):
+                withdraw(name, rest)
+                projected.pop(name, None)
+            else:
+                projected[name] = rest
+        elif name == "source_provenance" and isinstance(value, list):
             kept = []
             for source in value:
                 if soviet_citation_learner_violation({name: source}):
@@ -236,12 +327,41 @@ def withhold_legacy_soviet_citations(entry: dict[str, Any]) -> tuple[dict[str, A
             withdraw(name, value)
             projected.pop(name)
 
+    enrichment = projected.get("enrichment")
+    if not isinstance(enrichment, dict):
+        enrichment = {}
+    cards = projected.get("definition_cards")
+    if cards is None:
+        cards = enrichment.get("definition_cards")
+    meaning = projected.get("meaning")
+    if meaning is None:
+        meaning = enrichment.get("meaning")
+    contrast = None
+    if not projected.get("form_of") and (
+        _modern_meaning(meaning) or (isinstance(cards, list) and any(map(_modern_meaning, cards)))
+    ):
+        raw_enrichment = entry.get("enrichment")
+        raw_cards = entry.get("definition_cards")
+        if raw_cards is None and isinstance(raw_enrichment, dict):
+            raw_cards = raw_enrichment.get("definition_cards")
+        if _SOVIET_CONTEXT in entry:
+            contrast = _soviet_contrast(entry[_SOVIET_CONTEXT])
+        elif isinstance(raw_cards, list):
+            contrast = next(filter(None, map(_soviet_contrast, raw_cards)), None)
+    if contrast:
+        projected[_SOVIET_CONTEXT] = contrast
+    elif cites_soviet_dictionary(entry.get(_SOVIET_CONTEXT)):
+        withdraw(_SOVIET_CONTEXT, entry[_SOVIET_CONTEXT])
+
     if by_section:
         provenance = dict(projected.get("gate_provenance") or {})
         for name in by_section:
+            if name in {_SOVIET_CONTEXT, "heteronyms"}:
+                continue
             if name not in {"synonyms", "antonyms"} or name in relation_items_withheld:
                 provenance[name] = "source-withdrawn-unverified"
-        projected["gate_provenance"] = provenance
+        if provenance:
+            projected["gate_provenance"] = provenance
     if soviet_citation_learner_violation(projected):
         raise ValueError("cannot compute a safe СУМ-11 citation withholding projection")
     return projected, {

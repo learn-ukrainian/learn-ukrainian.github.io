@@ -525,15 +525,6 @@ html[data-theme='dark'] .lu-content .word-atlas .word-hero .practice-cta-hero {
   border-left-color: var(--brown);
 }
 
-.def-card.sum11 {
-  border-left-color: var(--gray-600);
-}
-
-.def-card.sum11-flagged {
-  background: var(--lu-state-wrong-bg);
-  border-left-color: var(--red);
-}
-
 .def-source {
   display: flex;
   align-items: center;
@@ -569,17 +560,6 @@ html[data-theme='dark'] .lu-content .word-atlas .word-hero .practice-cta-hero {
   color: var(--brown);
 }
 
-.def-card.sum11 .src-pill {
-  background: var(--gray-200);
-  color: var(--gray-800);
-}
-
-.def-card.sum11-flagged .src-pill {
-  background: var(--lu-state-wrong-bg);
-  color: var(--lu-state-wrong-fg);
-  border: 1px solid var(--lu-state-wrong-fg);
-}
-
 .def-text {
   font-size: 15px;
   line-height: 1.7;
@@ -602,24 +582,6 @@ html[data-theme='dark'] .lu-content .word-atlas .word-hero .practice-cta-hero {
   margin-top: 14px;
   background: var(--lu-state-wrong-bg);
   border-left: 3px solid var(--red);
-}
-
-/* The muted label falls just under 4.5:1 on the red-tinted box in light mode,
-   and --red turns pale in dark mode, where a fixed white pill label is ~2.4:1.
-   Full-strength text and the theme-aware on-fill token keep both readable. */
-.def-card.soviet-colonization-box .def-source {
-  color: var(--lu-text);
-}
-
-.def-card.soviet-colonization-box .src-pill {
-  background: var(--red);
-  color: var(--lu-on-primary-fill, #fff);
-  font-weight: 700;
-}
-
-.soviet-keywords {
-  font-weight: 600;
-  color: var(--red);
 }
 
 .def-flag-inline.grinchenko-oppression-note {
