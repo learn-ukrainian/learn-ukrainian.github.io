@@ -638,6 +638,18 @@ def _senses_damaged(
 
     analyses_fn = getattr(readers, "analyses", None)
     is_prep = part is None or part.get("pos") == "prep"
+    group_texts: dict[str, str] = {}
+    if is_prep:
+        by_major: dict[str, list[str]] = {}
+        for s in sense_list:
+            major = str(s.get("sense_id") or "").split(".")[0]
+            pieces = [str(s.get("definition") or "").strip()]
+            if source is not None and part is not None:
+                s_tail = dic.sense_body_tail(source, part, s)
+                if s_tail:
+                    pieces.append(s_tail.strip())
+            by_major.setdefault(major, []).extend(p for p in pieces if p)
+        group_texts = {major: " ".join(parts) for major, parts in by_major.items()}
 
     for sense in sense_list:
         text = sense.get("definition") or ""
@@ -647,11 +659,13 @@ def _senses_damaged(
             vts_defs = _vts_definitions(readers, lemma)
         tail = dic.sense_body_tail(source, part, sense) if source is not None and part is not None else None
         govs = sense.get("government") or []
+        gov_cases = dic.extract_government_cases(sense) if is_prep else None
         multi_case = any(
             " і " in (str(g.get("reading") or g.get("frame") or ""))
             or "," in (str(g.get("reading") or g.get("frame") or ""))
             for g in govs
         )
+        major = str(sense.get("sense_id") or "").split(".")[0]
         reason = dic.definition_damaged(
             text,
             source_table=source_table,
@@ -661,6 +675,8 @@ def _senses_damaged(
             is_preposition=is_prep,
             sense_tail=tail,
             multi_case=multi_case,
+            gov_cases=gov_cases,
+            group_text=group_texts.get(major) if is_prep else None,
         )
         if reason:
             return reason
@@ -683,27 +699,60 @@ def _partition_damaged(readers: SourceReaders, lemma: str, source: dict[str, Any
     return _senses_damaged(readers, lemma, source["table"], _partition_senses(source, part), source=source, part=part)
 
 
-def _partition_has_perfective_sense(
-    readers: SourceReaders, lemma: str, source: dict[str, Any], part: dict[str, Any]
-) -> bool:
-    """True when at least one sense in `(source, part)` is attested as a perfective verbal lead."""
+def _partition_perfective_rank(
+    readers: SourceReaders,
+    perf_lemma: str,
+    source: dict[str, Any],
+    part: dict[str, Any],
+    *,
+    allow_pron: bool = False,
+) -> int:
+    """Rank one verb partition for a perfective lemma: 3=perfective lead, 2=shared paired lead, 1=other."""
     if part.get("partition") == "redirect":
-        return False
+        target = dic.redirect_target(source)
+        if not target:
+            return 1
+        t_src, t_part, _ = choose_partition(
+            readers,
+            target,
+            "verb",
+            dic.redirect_target_readings(source),
+            homonym=dic.redirect_homonym(source),
+            allow_pron=allow_pron,
+            allow_redirects=False,
+            prefer_perfective_for=perf_lemma,
+        )
+        if t_src is None or t_part is None or dic.redirect_target(t_src):
+            return 1
+        return _partition_perfective_rank(readers, perf_lemma, t_src, t_part, allow_pron=allow_pron)
     (h_start, h_end), _ = dic.split_senses(source, part["span"])
-    a_heads = dic.aspect_heads(source, (h_start, h_end))
-    is_comb = dic.is_combined_aspect_article(a_heads, part.get("_part_redirect"), lemma)
+    a_heads = dic.aspect_heads(source, (h_start, h_end), default_head=part.get("head") or source.get("headword"))
+    is_comb = dic.is_combined_aspect_article(a_heads, part.get("_part_redirect"), perf_lemma)
+    pair_names_both = dic.shared_aspect_partner(a_heads, perf_lemma) is not None
     analyses_fn = getattr(readers, "analyses", None)
     ulif_fn = getattr(readers, "ulif_entries", None)
     senses = [s for s in _partition_senses(source, part) if s.get("definition")]
     if not senses:
-        return False
+        return 1
     first_fit = dic.classify_perfective_sense(
         senses[0],
         analyses=analyses_fn,
         ulif_entries=ulif_fn,
         is_combined_article=is_comb,
+        pair_names_both=pair_names_both,
     )
-    return first_fit == "perfective"
+    if first_fit == "perfective":
+        return 3
+    if first_fit == "shared_pair":
+        return 2
+    return 1
+
+
+def _partition_has_perfective_sense(
+    readers: SourceReaders, lemma: str, source: dict[str, Any], part: dict[str, Any]
+) -> bool:
+    """True when `(source, part)` has a genuinely perfective lead sense."""
+    return _partition_perfective_rank(readers, lemma, source, part) == 3
 
 
 def choose_partition(
@@ -716,11 +765,13 @@ def choose_partition(
     homonym: str | None = None,
     allow_pron: bool = False,
     allow_redirects: bool = True,
+    prefer_perfective_for: str | None = None,
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str | None]:
     """Allowlist precedence; inspect every row in a group, return one partition or a typed hold."""
     wanted_hom = _homonym_index(homonym)
     fallback_reason: str | None = None
-    perf_fallback: tuple[dict[str, Any], dict[str, Any]] | None = None
+    perf_lemma = prefer_perfective_for or (lemma if teaching == "verb" and aspect == "perf" else None)
+    perf_fallback: tuple[int, dict[str, Any], dict[str, Any]] | None = None
     for group in (readers.sum20_official(lemma), readers.sum20_mirror(lemma), readers.vts(lemma)):
         if not group:
             continue
@@ -786,14 +837,14 @@ def choose_partition(
             if _partition_damaged(readers, lemma, matches[0][0], matches[0][1]):
                 fallback_reason = fallback_reason or "dictionary_definition_damaged"
                 continue
-            if (
-                teaching == "verb"
-                and aspect == "perf"
-                and not _partition_has_perfective_sense(readers, lemma, matches[0][0], matches[0][1])
-            ):
-                if perf_fallback is None:
-                    perf_fallback = matches[0]
-                continue
+            if teaching == "verb" and perf_lemma is not None:
+                rank = _partition_perfective_rank(
+                    readers, perf_lemma, matches[0][0], matches[0][1], allow_pron=allow_pron
+                )
+                if rank < 3:
+                    if perf_fallback is None or rank > perf_fallback[0]:
+                        perf_fallback = (rank, matches[0][0], matches[0][1])
+                    continue
             return matches[0][0], matches[0][1], None
         if len(matches) > 1:
             return None, None, "dictionary_homonym_unbound"
@@ -803,7 +854,7 @@ def choose_partition(
                 target = r_part["redirect_to"]
                 t_readings = dic.part_redirect_readings(r_src, r_part)
                 t_hom = r_part.get("redirect_homonym")
-                t_src, t_part, _ = choose_partition(
+                t_src, t_part, t_reason = choose_partition(
                     readers,
                     target,
                     teaching,
@@ -811,21 +862,22 @@ def choose_partition(
                     homonym=t_hom,
                     allow_pron=allow_pron,
                     allow_redirects=False,
+                    prefer_perfective_for=perf_lemma,
                 )
                 if t_src is not None and t_part is not None and not dic.redirect_target(t_src):
                     redir_meta = {"from": dic._locator(r_src, *r_part["span"]), "to": target}
                     resolved_redirects.append((t_src, {**t_part, "_part_redirect": redir_meta}))
+                elif t_reason == "dictionary_definition_damaged":
+                    fallback_reason = fallback_reason or t_reason
             if len(resolved_redirects) == 1:
-                if (
-                    teaching == "verb"
-                    and aspect == "perf"
-                    and not _partition_has_perfective_sense(
-                        readers, lemma, resolved_redirects[0][0], resolved_redirects[0][1]
+                if teaching == "verb" and perf_lemma is not None:
+                    rank = _partition_perfective_rank(
+                        readers, perf_lemma, resolved_redirects[0][0], resolved_redirects[0][1], allow_pron=allow_pron
                     )
-                ):
-                    if perf_fallback is None:
-                        perf_fallback = resolved_redirects[0]
-                    continue
+                    if rank < 3:
+                        if perf_fallback is None or rank > perf_fallback[0]:
+                            perf_fallback = (rank, resolved_redirects[0][0], resolved_redirects[0][1])
+                        continue
                 return resolved_redirects[0][0], resolved_redirects[0][1], None
             if len(resolved_redirects) > 1:
                 return None, None, "dictionary_homonym_unbound"
@@ -851,7 +903,7 @@ def choose_partition(
                 continue
             return None, None, "dictionary_partition_unresolved"
     if perf_fallback is not None:
-        return perf_fallback[0], perf_fallback[1], None
+        return perf_fallback[1], perf_fallback[2], None
     return None, None, fallback_reason or "dictionary_entry_missing"
 
 
@@ -930,6 +982,7 @@ def dictionary_block(
             homonym=target_hom,
             allow_pron=allow_pron,
             allow_redirects=False,
+            prefer_perfective_for=lemma if (teaching == "verb" and aspect == "perf") else None,
         )
         if source is None or part is None or dic.redirect_target(source):
             return {"state": "unresolved:redirect_" + (t_reason or "chain"), "senses": [], "redirect": redirect}
@@ -966,7 +1019,9 @@ def dictionary_block(
         block["source_label"] = f"{block['source_label']} ({source_note})"
         block["header"]["source_note"] = source_note
     (h_start, h_end), _ = dic.split_senses(source, part["span"])
-    block["aspect_heads"] = dic.aspect_heads(source, (h_start, h_end))
+    block["aspect_heads"] = dic.aspect_heads(
+        source, (h_start, h_end), default_head=part.get("head") or source.get("headword")
+    )
     block["aspect_references"] = dic.aspect_references(source, part["span"])
     block["state"] = "bound"
     block["redirect"] = redirect
@@ -1747,7 +1802,10 @@ def compile_card(
             if is_perf_verb
             else False
         )
+        shared_partner = dic.shared_aspect_partner(block.get("aspect_heads"), lemma) if is_perf_verb else None
+        pair_names_both = shared_partner is not None
         perf_lead_ok = False
+        has_shared_sense = False
         for sense in block.get("senses") or []:
             if sense["definition"]:
                 if teaching == "verb" and _other_entry_imperative(
@@ -1768,6 +1826,7 @@ def compile_card(
                         analyses=getattr(readers, "analyses", None),
                         ulif_entries=getattr(readers, "ulif_entries", None),
                         is_combined_article=is_combined,
+                        pair_names_both=pair_names_both,
                         own_entries=set(own_entries),
                     )
                     if fit == "imperfective_only":
@@ -1781,7 +1840,10 @@ def compile_card(
                             }
                         )
                     else:
-                        if not kept_senses and fit == "perfective":
+                        if fit == "shared_pair" and shared_partner is not None:
+                            sense = {**sense, "aspect_scope": "shared_pair"}
+                            has_shared_sense = True
+                        if not kept_senses and fit in ("perfective", "shared_pair"):
                             perf_lead_ok = True
                         kept_senses.append(sense)
                 else:
@@ -1798,6 +1860,12 @@ def compile_card(
             else:
                 has_blank_sense = True
         block["senses"] = kept_senses
+        if is_perf_verb and has_shared_sense and shared_partner is not None and isinstance(block.get("header"), dict):
+            block["header"]["shared_aspect_pair"] = {
+                "imperf": shared_partner["head"],
+                "perf": dic._head_key(lemma),
+                "locator": shared_partner["locator"],
+            }
         if has_blank_sense or not kept_senses:
             holds.append("held:dictionary_sense_unparsed")
         elif is_perf_verb and not perf_lead_ok:

@@ -1921,7 +1921,7 @@ def test_other_verb_imperative_sense_omitted_while_own_and_unknown_stay():
 
     for lemma, eid, expected_kept, expected_omitted, expected_status in (
         ("давати", 10, ["s1", "s2", "s4"], "s3", "ready"),
-        ("дати", 20, ["s1", "s3", "s4"], "s2", "held"),
+        ("дати", 20, ["s1", "s3", "s4"], "s2", "ready"),
     ):
         card = compiler.compile_card(
             {"word_id": f"W-{eid}", "card_id": f"wc_verb000000{eid}", "text": lemma, "entry": {"entry_id": eid}},
@@ -1930,8 +1930,10 @@ def test_other_verb_imperative_sense_omitted_while_own_and_unknown_stay():
             {},
         )
         assert card["publication"]["status"] == expected_status, (lemma, card["publication"])
-        if expected_status == "held":
-            assert card["publication"]["holds"] == ["held:perfective_sense_missing"]
+        if lemma == "дати":
+            assert card["senses"][0].get("aspect_scope") == "shared_pair"
+            assert card["dictionary_header"]["shared_aspect_pair"]["imperf"] == "давати"
+            assert card["dictionary_header"]["shared_aspect_pair"]["perf"] == "дати"
         assert [s["sense_id"] for s in card["senses"]] == expected_kept
         omitted = card.get("omitted_senses") or []
         assert len(omitted) == 1 and omitted[0]["sense_id"] == expected_omitted
@@ -2154,8 +2156,8 @@ def test_damaged_mirror_conjunction_falls_back_to_vts_or_holds_when_vts_absent()
     assert held_block["state"] == "unresolved:dictionary_definition_damaged"
 
 
-def test_defect1_perfective_compiler_holds_imperfective_lead_and_drops_imperf_only_senses():
-    """Defect class (Point 1): perfective verb compiles as ready with combined-article imperfective lead or keeps «тільки недок.» sense."""
+def test_defect1_perfective_compiler_shared_pair_priority_and_imperf_only_exclusions():
+    """Defect class (Point 1 / F1): perfective verb drops shared paired lead, fails to prioritize genuine perfective fallback over shared sense, keeps «тільки недок.» sense, or admits imperfective-only «Док. до» article."""
     kupuvaty_mirror = _mirror(
         47182,
         "купувати",
@@ -2163,6 +2165,17 @@ def test_defect1_perfective_compiler_holds_imperfective_lead_and_drops_imperf_on
         "1. Придбавати за гроші. 2. тільки недок. Закуповувати щодня. Джерело: СУМ-20",
     )
     kupyty_redir = _mirror(47169, "купити", "купити КУПИ́ТИ див. купува́ти. Джерело: СУМ-20")
+    kupuvaty_vts = _vts(
+        5964,
+        "купувати купува́ти -ую, -уєш, недок., купити, куплю, купиш; мн. куплять; док., перех. "
+        "1》 Придбати за гроші. Джерело: ВТС",
+    )
+    kupyty_vts_redir = _vts(5954, "купити купи́ти див. купувати. Джерело: ВТС")
+    napysaty_mirror = _mirror(
+        60956,
+        "написати",
+        "написати НАПИСА́ТИ, ишу́, и́шеш, кого, що. Док. до писа́ти. Джерело: СУМ-20",
+    )
     posnidaty_mirror = _mirror(
         96411,
         "поснідати",
@@ -2224,6 +2237,25 @@ def test_defect1_perfective_compiler_holds_imperfective_lead_and_drops_imperf_on
             "impr:p:2": "поснідайте",
         },
     )
+    napysaty_rows = _perf_rows(
+        13,
+        "написати",
+        {
+            "futr:s:1": "напишу",
+            "futr:s:2": "напишеш",
+            "futr:s:3": "напише",
+            "futr:p:1": "напишемо",
+            "futr:p:2": "напишете",
+            "futr:p:3": "напишуть",
+            "past:m": "написав",
+            "past:f": "написала",
+            "past:n": "написало",
+            "past:p": "написали",
+            "impr:s:2": "напиши",
+            "impr:p:1": "напишімо",
+            "impr:p:2": "напишіть",
+        },
+    )
 
     def _ulif_map(rows: list[dict], stressed: dict[str, str]) -> list[dict]:
         return [
@@ -2241,101 +2273,172 @@ def test_defect1_perfective_compiler_holds_imperfective_lead_and_drops_imperf_on
         def analyses(self, word: str) -> list[dict]:
             return {
                 "придбавати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+                "придбати": [{"pos": "verb", "tags": "verb:perf:inf"}],
                 "закуповувати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
                 "поїсти": [{"pos": "verb", "tags": "verb:perf:inf"}],
+                "писати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
             }.get(word, [])
 
-    readers = _PerfReaders(
-        entry_forms_map={11: kupyty_rows, 12: posnidaty_rows},
-        ulif_entries={
-            "купити": [
-                {
-                    "id": 110,
-                    "headword": "купи́ти",
-                    "label": "дієслово доконаного виду",
-                    "status": "ok",
-                    "sha256": "a",
-                    "gloss": "",
-                }
-            ],
-            "поснідати": [
-                {
-                    "id": 120,
-                    "headword": "посні́дати",
-                    "label": "дієслово доконаного виду",
-                    "status": "ok",
-                    "sha256": "b",
-                    "gloss": "",
-                }
-            ],
-        },
-        ulif_forms={
-            110: _ulif_map(
-                kupyty_rows,
-                {
-                    "купити": "купи́ти",
-                    "куплю": "куплю́",
-                    "купиш": "ку́пиш",
-                    "купить": "ку́пить",
-                    "купимо": "ку́пимо",
-                    "купите": "ку́пите",
-                    "куплять": "ку́плять",
-                    "купив": "купи́в",
-                    "купила": "купи́ла",
-                    "купило": "купи́ло",
-                    "купили": "купи́ли",
-                    "купи": "купи́",
-                    "купімо": "купі́мо",
-                    "купіть": "купі́ть",
-                },
-            ),
-            120: _ulif_map(
-                posnidaty_rows,
-                {
-                    "поснідати": "посні́дати",
-                    "поснідаю": "посні́даю",
-                    "поснідаєш": "посні́даєш",
-                    "поснідає": "посні́дає",
-                    "поснідаємо": "посні́даємо",
-                    "поснідаєте": "посні́даєте",
-                    "поснідають": "посні́дають",
-                    "поснідав": "посні́дав",
-                    "поснідала": "посні́дала",
-                    "поснідало": "посні́дало",
-                    "поснідали": "посні́дали",
-                    "поснідай": "посні́дай",
-                    "поснідаймо": "посні́даймо",
-                    "поснідайте": "посні́дайте",
-                },
-            ),
-        },
-        mirror={"купити": [kupyty_redir], "купувати": [kupuvaty_mirror], "поснідати": [posnidaty_mirror]},
-    )
+    base_ulif_entries = {
+        "купити": [
+            {
+                "id": 110,
+                "headword": "купи́ти",
+                "label": "дієслово доконаного виду",
+                "status": "ok",
+                "sha256": "a",
+                "gloss": "",
+            }
+        ],
+        "поснідати": [
+            {
+                "id": 120,
+                "headword": "посні́дати",
+                "label": "дієслово доконаного виду",
+                "status": "ok",
+                "sha256": "b",
+                "gloss": "",
+            }
+        ],
+        "написати": [
+            {
+                "id": 130,
+                "headword": "написа́ти",
+                "label": "дієслово доконаного виду",
+                "status": "ok",
+                "sha256": "c",
+                "gloss": "",
+            }
+        ],
+    }
+    base_ulif_forms = {
+        110: _ulif_map(
+            kupyty_rows,
+            {
+                "купити": "купи́ти",
+                "куплю": "куплю́",
+                "купиш": "ку́пиш",
+                "купить": "ку́пить",
+                "купимо": "ку́пимо",
+                "купите": "ку́пите",
+                "куплять": "ку́плять",
+                "купив": "купи́в",
+                "купила": "купи́ла",
+                "купило": "купи́ло",
+                "купили": "купи́ли",
+                "купи": "купи́",
+                "купімо": "купі́мо",
+                "купіть": "купі́ть",
+            },
+        ),
+        120: _ulif_map(
+            posnidaty_rows,
+            {
+                "поснідати": "посні́дати",
+                "поснідаю": "посні́даю",
+                "поснідаєш": "посні́даєш",
+                "поснідає": "посні́дає",
+                "поснідаємо": "посні́даємо",
+                "поснідаєте": "посні́даєте",
+                "поснідають": "посні́дають",
+                "поснідав": "посні́дав",
+                "поснідала": "посні́дала",
+                "поснідало": "посні́дало",
+                "поснідали": "посні́дали",
+                "поснідай": "посні́дай",
+                "поснідаймо": "посні́даймо",
+                "поснідайте": "посні́дайте",
+            },
+        ),
+        130: _ulif_map(
+            napysaty_rows,
+            {
+                "написати": "написа́ти",
+                "напишу": "напишу́",
+                "напишеш": "напи́шеш",
+                "напише": "напи́ше",
+                "напишемо": "напи́шемо",
+                "напишете": "напи́шете",
+                "напишуть": "напи́шуть",
+                "написав": "написа́в",
+                "написала": "написа́ла",
+                "написало": "написа́ло",
+                "написали": "написа́ли",
+                "напиши": "напиши́",
+                "напишімо": "напиші́мо",
+                "напишіть": "напиші́ть",
+            },
+        ),
+    }
 
-    # купити redirects to combined купувати/купити: «тільки недок.» sense omitted and card waits with held:perfective_sense_missing.
-    k_card = compiler.compile_card(
+    # 1. Paired article naming both partners with only a shared sense: ready, s1 marked shared_pair, «тільки недок.» s2 omitted.
+    readers_shared = _PerfReaders(
+        entry_forms_map={11: kupyty_rows, 12: posnidaty_rows, 13: napysaty_rows},
+        ulif_entries=base_ulif_entries,
+        ulif_forms=base_ulif_forms,
+        mirror={
+            "купити": [kupyty_redir],
+            "купувати": [kupuvaty_mirror],
+            "поснідати": [posnidaty_mirror],
+            "написати": [napysaty_mirror],
+        },
+    )
+    k_shared = compiler.compile_card(
         {"word_id": "W-11", "card_id": "wc_kupyty000011", "text": "купити", "entry": {"entry_id": 11}},
-        readers,
+        readers_shared,
         _Aux(),
         {},
     )
-    assert k_card["publication"]["status"] == "held"
-    assert k_card["publication"]["holds"] == ["held:perfective_sense_missing"]
-    assert [s["sense_id"] for s in k_card["senses"]] == ["s1"]
+    assert k_shared["publication"]["status"] == "ready"
+    assert k_shared["publication"]["holds"] == []
+    assert [s["sense_id"] for s in k_shared["senses"]] == ["s1"]
+    assert k_shared["senses"][0].get("aspect_scope") == "shared_pair"
+    assert k_shared["dictionary_header"]["shared_aspect_pair"]["imperf"] == "купувати"
     assert any(
         o.get("reason") == "imperfective_only_sense" and o["sense_id"] == "s2"
-        for o in k_card.get("omitted_senses") or []
+        for o in k_shared.get("omitted_senses") or []
     )
 
-    # поснідати leads with sourced perfective «Поїсти вранці...»: compiles as ready with no perfective hold.
+    # 2. Genuine perfective definition in VTS («Придбати за гроші.») takes priority over mirror shared sense («Придбавати за гроші.»).
+    readers_prio = _PerfReaders(
+        entry_forms_map={11: kupyty_rows, 12: posnidaty_rows, 13: napysaty_rows},
+        ulif_entries=base_ulif_entries,
+        ulif_forms=base_ulif_forms,
+        mirror={"купити": [kupyty_redir], "купувати": [kupuvaty_mirror]},
+        vts={"купити": [kupyty_vts_redir], "купувати": [kupuvaty_vts]},
+    )
+    k_prio = compiler.compile_card(
+        {"word_id": "W-11", "card_id": "wc_kupyty000011", "text": "купити", "entry": {"entry_id": 11}},
+        readers_prio,
+        _Aux(),
+        {},
+    )
+    assert k_prio["publication"]["status"] == "ready"
+    assert k_prio["identity"]["dictionary"]["source"] == "slovnyk_me_entries"
+    assert k_prio["senses"][0]["definition"] == "Придбати за гроші."
+    assert k_prio["senses"][0].get("aspect_scope") is None
+    assert "shared_aspect_pair" not in k_prio["dictionary_header"]
+
+    # 3. Imperfective-only «Док. до писа́ти.» article still holds with held:perfective_sense_missing.
+    n_card = compiler.compile_card(
+        {"word_id": "W-13", "card_id": "wc_napysa000013", "text": "написати", "entry": {"entry_id": 13}},
+        readers_shared,
+        _Aux(),
+        {},
+    )
+    assert n_card["publication"]["status"] == "held"
+    assert n_card["publication"]["holds"] == ["held:perfective_sense_missing"]
+
+    # 4. поснідати leads with sourced perfective «Поїсти вранці...»: compiles as ready with no shared notice.
     p_card = compiler.compile_card(
         {"word_id": "W-12", "card_id": "wc_posnid000012", "text": "поснідати", "entry": {"entry_id": 12}},
-        readers,
+        readers_shared,
         _Aux(),
         {},
     )
     assert p_card["publication"]["status"] == "ready"
     assert [s["sense_id"] for s in p_card["senses"]] == ["s1"]
+    assert p_card["senses"][0].get("aspect_scope") is None
 
 
 def test_defect3_nominal_table_omits_fake_vocatives_keeps_noun_vocative_and_filters_generic_reflexives():

@@ -8449,10 +8449,13 @@ def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_w
     assert res_bad_perf["sense_approved"] is False
     assert "decision_sense_aspect_mismatch" in res_bad_perf["reasons"]
 
-    # Combined-article imperfective wording on a certified held perfective verb (`прилетіти` «З'являтися...») is refused.
+    # Shared paired sense on a certified perfective verb (`прилетіти` in paired ПРИЛІТА́ТИ ... недок., ПРИЛЕТІ́ТИ ... док.)
+    # compiles as ready, passes decision replay, renders the top-of-card shared notice, and waits when approved examples are missing.
     pryletity_rec = copy.deepcopy(next(r for r in _committed_records() if r["headword"] == "прилетіти"))
-    assert pryletity_rec["publication"]["status"] == "held"
-    assert "held:perfective_sense_missing" in pryletity_rec["publication"]["holds"]
+    assert pryletity_rec["publication"]["status"] == "ready"
+    assert pryletity_rec["publication"]["holds"] == []
+    assert pryletity_rec["senses"][0].get("aspect_scope") == "shared_pair"
+    assert pryletity_rec["dictionary_header"]["shared_aspect_pair"]["imperf"] == "прилітати"
     pryletity_dec = {
         "word": pryletity_rec["headword"],
         "entry": pryletity_rec["identity"]["vesum_entry_ids"][0],
@@ -8464,8 +8467,115 @@ def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_w
         "examples": [],
     }
     res_pryl = decisions.apply_decision(pryletity_rec, pryletity_dec, readers, set())
-    assert res_pryl["sense_approved"] is False
-    assert "decision_sense_aspect_mismatch" in res_pryl["reasons"]
+    assert res_pryl["sense_approved"] is True
+    assert "decision_sense_aspect_mismatch" not in res_pryl["reasons"]
+    # Without approved examples, the shared-sense perfective card stays waiting for an example.
+    pryl_finished, pryl_reasons = build.evaluate_card(pryletity_rec, res_pryl)
+    assert pryl_finished is False
+    assert "example_unavailable" in pryl_reasons
+    # Rendered card shows the exact shared-meaning notice above the meaning, linking the partner when present on the page.
+    pryl_with_partner = copy.deepcopy(pryletity_rec)
+    pryl_with_partner["aspect_partners"] = [
+        {**p, "card_id": "wc_prylit000001"} if p["lemma"] == "прилітати" else p
+        for p in pryl_with_partner["aspect_partners"]
+    ]
+    pryl_html_linked = preview.render_card(
+        pryl_with_partner,
+        finished=pryl_finished,
+        waiting_reasons=pryl_reasons,
+        rendered_ids={pryl_with_partner["card_id"], "wc_prylit000001"},
+    )
+    pryl_el = _parse_html(pryl_html_linked)
+    shared_p = pryl_el.find(tag="p", cls="wc-shared-sense")
+    assert shared_p is not None
+    assert "Спільне значення пари: прилітати (недок.) і прилетіти (док.)" in shared_p.visible_text()
+    partner_link = shared_p.find(tag="a", cls="wc-partner-link")
+    assert partner_link is not None and partner_link.attrs.get("href") == "#wc_prylit000001"
+    assert pryl_html_linked.index("wc-shared-sense") < pryl_html_linked.index("wc-lesson-sense")
+    # When the partner card is absent from rendered_ids, no broken anchor link is emitted.
+    pryl_html_unlinked = preview.render_card(
+        pryl_with_partner,
+        finished=pryl_finished,
+        waiting_reasons=pryl_reasons,
+        rendered_ids={pryl_with_partner["card_id"]},
+    )
+    unlinked_p = _parse_html(pryl_html_unlinked).find(tag="p", cls="wc-shared-sense")
+    assert unlinked_p is not None and unlinked_p.find(tag="a") is None
+
+    # First example on a ready perfective card must use the perfective form, never only its imperfective partner.
+    imperf_ex_text = "Птах прилітав до саду."
+    perf_ex_text = "Птах прилетів до саду."
+    ex_chunk = f"{imperf_ex_text} {perf_ex_text}"
+    ex_chunk_sha = sources.text_sha256(ex_chunk)
+
+    class _PerfExReaders:
+        def __init__(self) -> None:
+            self.sources = _StubRowSources(ex_chunk)
+
+        def analyses(self, word: str) -> list[dict[str, Any]]:
+            return {
+                "птах": [{"lemma": "птах", "pos": "noun", "tags": "noun:anim:m:v_naz"}],
+                "прилітав": [{"lemma": "прилітати", "pos": "verb", "tags": "verb:imperf:past:m"}],
+                "прилетів": [{"lemma": "прилетіти", "pos": "verb", "tags": "verb:perf:past:m"}],
+                "до": [{"lemma": "до", "pos": "prep", "tags": "prep"}],
+                "саду": [{"lemma": "сад", "pos": "noun", "tags": "noun:inanim:m:v_rod"}],
+            }.get(word, [])
+
+        def puls_level(self, lemma: str) -> str | None:
+            return "A1" if lemma in ("птах", "сад", "прилітати", "прилетіти") else None
+
+    class _StubRowSources:
+        def __init__(self, text: str) -> None:
+            self._text = text
+
+        def execute(self, _sql: str, _params: tuple[Any, ...]) -> Any:
+            text = self._text
+
+            class _Cur:
+                def fetchone(self) -> tuple[Any, ...]:
+                    return (99901, "tb-chunk-1", "grade-3-ukrainian", "3", "Читанка", "Автор", "Автор", text)
+
+            return _Cur()
+
+    ex_readers = _PerfExReaders()
+    pryl_own_forms = {"прилетіти", "прилетів", "прилетіла", "прилетіли"}
+    for text, expect_finished in ((imperf_ex_text, False), (perf_ex_text, True)):
+        span = [ex_chunk.index(text), ex_chunk.index(text) + len(text)]
+        passage = {"table": "textbooks", "id": 99901, "span": span, "chunk_sha256": ex_chunk_sha}
+        rec_copy = copy.deepcopy(pryletity_rec)
+        rec_copy["examples"] = []
+        rec_copy.setdefault("views", {})["a1"] = {"sense_id": None}
+        dec_with_ex = {
+            **pryletity_dec,
+            "_file_sha256": "a" * 64,
+            "examples": [
+                {
+                    "text": text,
+                    "passage": passage,
+                    "value_sha256": decisions.decision_example_digest(
+                        rec_copy["card_id"],
+                        pryletity_dec["entry"],
+                        pryletity_dec["sense_id"],
+                        pryletity_dec["definition_sha256"],
+                        text,
+                        passage,
+                        pryletity_dec["meaning_form_link_sha256"],
+                    ),
+                }
+            ],
+        }
+        out_ex = decisions.apply_decision(rec_copy, dec_with_ex, ex_readers, pryl_own_forms)
+        fin_ex, reasons_ex = build.evaluate_card(rec_copy, out_ex)
+        assert fin_ex is expect_finished, (text, out_ex, reasons_ex)
+        if not expect_finished:
+            assert "example_sentence_without_lexeme_form" in reasons_ex
+
+    # Explicitly tagged «тільки недок.» sense inside a paired article is still rejected in decision replay.
+    imperf_only_rec = copy.deepcopy(pryletity_rec)
+    imperf_only_rec["senses"][0] = {**imperf_only_rec["senses"][0], "qualifier": "тільки недок."}
+    res_imp_only = decisions.apply_decision(imperf_only_rec, pryletity_dec, readers, set())
+    assert res_imp_only["sense_approved"] is False
+    assert "decision_sense_aspect_mismatch" in res_imp_only["reasons"]
 
     # Approved genuine perfective s2 («Ви́кликати дзвінком.») passes and clears held:perfective_sense_missing.
     good_perf_dec = {

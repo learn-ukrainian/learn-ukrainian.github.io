@@ -547,16 +547,23 @@ def _perfective_sense_rejected(
         "id": (dict_info or {}).get("id") or 0,
         "article_text": hdr_text,
     }
-    a_heads = dic.aspect_heads(fake_source, (0, len(hdr_text))) if hdr_text else []
-    is_comb = dic.is_combined_aspect_article(a_heads, (dict_info or {}).get("redirect"), lemma)
+    redir = (dict_info or {}).get("redirect")
+    shared_pair = (header or {}).get("shared_aspect_pair")
+    default_head = (shared_pair.get("imperf") if isinstance(shared_pair, dict) else None) or (
+        redir.get("to") if isinstance(redir, dict) else None
+    )
+    a_heads = dic.aspect_heads(fake_source, (0, len(hdr_text)), default_head=default_head) if hdr_text else []
+    is_comb = dic.is_combined_aspect_article(a_heads, redir, lemma)
+    pair_names_both = dic.shared_aspect_partner(a_heads, lemma) is not None
     fit = dic.classify_perfective_sense(
         sense,
         analyses=getattr(readers, "analyses", None),
         ulif_entries=getattr(readers, "ulif_entries", None),
         is_combined_article=is_comb,
+        pair_names_both=pair_names_both,
         own_entries={int(e) for e in vesum_ids},
     )
-    return fit != "perfective"
+    return fit not in ("perfective", "shared_pair")
 
 
 def _read_store_sense(

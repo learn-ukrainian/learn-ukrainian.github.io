@@ -61,9 +61,9 @@ REASONS = {
     "held:dictionary_entry_missing": "немає статті в дозволених словниках",
     "held:dictionary_pos_mismatch": "частина мови у словнику не збігається з частиною мови у ВЕСУМ",
     "held:dictionary_sense_unparsed": "не вдалося розібрати одне зі значень словникової статті",
-    "held:dictionary_definition_damaged": "у тлумаченні словникової статті виявлено пошкоджений текст",
+    "held:dictionary_definition_damaged": "у тлумаченні словникової статті виявлено пошкоджений або неповний текст",
     "held:dictionary_head_stress_mismatch": "наголос заголовного слова у словнику не збігається з наголосом слова в прив'язаній статті",
-    "held:perfective_sense_missing": "у словнику немає окремого доконаного тлумачення для цього дієслова",
+    "held:perfective_sense_missing": "у словнику немає тлумачення для цього доконаного дієслова (стаття описує лише недоконаний вид)",
     "optional_stress_unresolved": "наголос необов'язкової форми не підтверджено",
     "sense_not_chosen": "не вибрано значення для уроку",
     "sense_reference_missing": "словникове значення посилається на інше слово, але його статті не знайдено",
@@ -73,7 +73,7 @@ REASONS = {
     "proper_name_excluded": "власна назва не входить до загальномовного набору карток",
     "no_vesum_entry": "слово не прив'язано до статті ВЕСУМ",
     "decision_definition_digest_mismatch": "текст значення у словнику змінився після затвердження рішення",
-    "decision_sense_aspect_mismatch": "вибране значення має недоконане формулювання і не підходить для дієслова доконаного виду",
+    "decision_sense_aspect_mismatch": "вибране значення стосується лише недоконаного виду і не підходить для дієслова доконаного виду",
     "decision_government_reopened": "керування на картці виправлено (прибрано закінчення відмінювання), потрібна повторна перевірка",
     "decision_government_changed": "керування на картці змінилося після перевірки",
     "decision_meaning_form_link_changed": "зв'язок значення і форм змінився після перевірки",
@@ -149,7 +149,7 @@ REASONS = {
     "held:redirect_dictionary_homonym_unbound": "словникова стаття посилається на омонім без прив'язки",
     "held:redirect_dictionary_pos_mismatch": "частина мови статті, на яку веде посилання, не збігається із частиною мови цього слова",
     "held:redirect_dictionary_partition_unresolved": "не вдалося визначити омонім у статті, на яку веде посилання",
-    "held:redirect_dictionary_definition_damaged": "у тлумаченні статті, на яку веде посилання, виявлено пошкоджений текст",
+    "held:redirect_dictionary_definition_damaged": "у тлумаченні статті, на яку веде посилання, виявлено пошкоджений або неповний текст",
     "held:redirect_dictionary_head_stress_mismatch": "наголос заголовного слова у статті, на яку веде посилання, не збігається з очікуваним",
     "held:redirect_plural_headword_definition": "словникова стаття веде на статтю про множину без підтвердженої форми однини",
     "held:redirect_chain": "словникове посилання веде на інше посилання без тлумачення",
@@ -772,6 +772,45 @@ def _partner_front_html(
     return f"<p class='wc-partner-front'><strong>Видова пара:</strong> {', '.join(rendered)}</p>"
 
 
+def _shared_sense_notice_html(
+    card: dict[str, Any],
+    displayed_sense: dict[str, Any] | None,
+    bound_partners: list[dict[str, Any]],
+    *,
+    rendered_ids: set[str] | None = None,
+) -> str:
+    """State at the top of a perfective card when its displayed meaning is a shared aspect-pair sense."""
+    grammar = card.get("grammar") or {}
+    if grammar.get("pos") != "verb" or grammar.get("aspect") != "perf":
+        return ""
+    if not isinstance(displayed_sense, dict) or displayed_sense.get("aspect_scope") != "shared_pair":
+        return ""
+    pair = (card.get("dictionary_header") or {}).get("shared_aspect_pair")
+    imperf_lemma = str(pair.get("imperf") or "") if isinstance(pair, dict) else ""
+    perf_lemma = (
+        str(pair.get("perf") or card.get("headword") or "")
+        if isinstance(pair, dict)
+        else str(card.get("headword") or "")
+    )
+    if not imperf_lemma and bound_partners:
+        imperf_lemma = str(bound_partners[0].get("lemma") or "")
+    if not imperf_lemma or not perf_lemma:
+        return ""
+    partner_cid: str | None = None
+    for partner in card.get("aspect_partners") or []:
+        if str(partner.get("lemma") or "") == imperf_lemma and partner.get("card_id"):
+            partner_cid = str(partner["card_id"])
+            break
+    if partner_cid and (rendered_ids is None or partner_cid in rendered_ids):
+        partner_html = f"<a class='wc-partner-link' href='#{escape(partner_cid)}'>{escape(imperf_lemma)}</a>"
+    else:
+        partner_html = f"<span>{escape(imperf_lemma)}</span>"
+    return (
+        f"<p class='wc-shared-sense'><strong>Спільне значення пари:</strong> "
+        f"{partner_html} (недок.) і {escape(perf_lemma)} (док.)</p>"
+    )
+
+
 def _collect_cell_audit_notes(paradigm: dict[str, Any]) -> tuple[list[str], list[str]]:
     """Collect traceable cell-level unresolved stress notes and source-disagreement notes for `wc-audit`."""
     unresolved_notes: list[str] = []
@@ -950,6 +989,8 @@ def render_card(
         fact_html += f"<div><dt>Зворотна форма</dt><dd>{refl_html_fact}</dd></div>"
 
     senses = card["senses"]
+    displayed_sense = chosen_obj if chosen_obj is not None else (senses[0] if senses else None)
+    shared_sense_html = _shared_sense_notice_html(card, displayed_sense, bound_partners, rendered_ids=rendered_ids)
     gov_all = (card.get("dictionary_header") or {}).get("government", [])
     labels = [item["label"] for item in (card.get("dictionary_header") or {}).get("labels") or []]
     label_html = f"<p class='wc-labels'>Позначка словника: <em>{escape(' '.join(labels))}</em></p>" if labels else ""
@@ -1163,7 +1204,7 @@ def render_card(
         f"<div class='wc-head'><h2 data-stress-state='{head_stress_state}'>{escape(display_headword)}</h2>"
         f"<span class='wc-pills'><span class='wc-pill'>{escape(_lesson_label(lesson))}</span>"
         f"<span class='wc-pill {badge_cls}'>{state_badge}</span></span></div>"
-        f"<p class='wc-kind'>Наголос: {stress_line}</p>{partner_front_html}{banner}"
+        f"<p class='wc-kind'>Наголос: {stress_line}</p>{partner_front_html}{shared_sense_html}{banner}"
         f"<dl class='wc-facts'>{fact_html}</dl>{sense_html}{gov_html}"
         f"{forms_block}{examples_html}{audit}</article>"
     )
@@ -1247,6 +1288,7 @@ thead th { background: #f2f2f2; } .wc-absent { text-align: center; }
 .wc-forms { margin: .6rem 0; border: 1px solid #ccc; border-radius: .25rem; padding: .3rem .7rem; }
 .wc-forms > summary { cursor: pointer; font-weight: 600; padding: .2rem 0; }
 .wc-partner-front { margin: .25rem 0 .5rem; padding: .3rem .6rem; background: #eef4ff; border-left: 3px solid #1d4ed8; border-radius: .2rem; font-size: .95rem; overflow-wrap: anywhere; }
+.wc-shared-sense { margin: .25rem 0 .5rem; padding: .35rem .6rem; background: #f3f6fb; border-left: 3px solid #3b6ea5; border-radius: .2rem; font-size: .95rem; overflow-wrap: anywhere; }
 .wc-partner-link { font-weight: 600; color: #1d4ed8; text-decoration: underline; }
 .wc-advanced-forms, .wc-rare-senses { margin: .5rem 0; border: 1px dashed #aaa; border-radius: .25rem; padding: .25rem .6rem; background: #fafafa; }
 .wc-advanced-forms > summary, .wc-rare-senses > summary { cursor: pointer; font-weight: 600; font-size: .92rem; color: #444; padding: .2rem 0; }

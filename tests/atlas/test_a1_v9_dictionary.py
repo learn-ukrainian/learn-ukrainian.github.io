@@ -1552,3 +1552,177 @@ def test_defect5_pravopys25_preposition_case_truncated_mirror_and_allowlisted_ph
 
     assert dic.lookup_phrase_sense(_ConflatedOnlyStore(), "доброго ранку") is None
     assert dic.lookup_phrase_sense(ps, "невідомий вислів") is None
+
+
+def test_f1_shared_pair_classification_and_aspect_heads_variants():
+    """Defect class (F1): paired-header shared senses falsely rejected, qualified/variant paired headers missed by aspect_heads, or imperf-only senses admitted."""
+    vesum = {
+        "придбавати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "придбати": [{"pos": "verb", "tags": "verb:perf:inf"}],
+        "з'являтися": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "передавати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "виявляти": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "прощати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+        "писати": [{"pos": "verb", "tags": "verb:imperf:inf"}],
+    }
+
+    def fake_analyses(word: str) -> list[dict[str, str]]:
+        return vesum.get(word, [])
+
+    # Paired header naming both partners yields 'shared_pair' for shared imperfective-worded leads,
+    # while genuine perfective wording still ranks as 'perfective' and 'тільки недок.' stays 'imperfective_only'.
+    for defn in (
+        "З'являтися де-небудь, пересуваючись у повітрі.",
+        "Передавати від однієї особи до іншої.",
+        "Виявляти поблажливість, прощати провину.",
+        "Придбавати за гроші.",
+    ):
+        assert (
+            dic.classify_perfective_sense(
+                {"definition": defn, "qualifier": ""},
+                analyses=fake_analyses,
+                is_combined_article=True,
+                pair_names_both=True,
+            )
+            == "shared_pair"
+        ), defn
+    assert (
+        dic.classify_perfective_sense(
+            {"definition": "Придбати за гроші.", "qualifier": ""},
+            analyses=fake_analyses,
+            is_combined_article=True,
+            pair_names_both=True,
+        )
+        == "perfective"
+    )
+    assert (
+        dic.classify_perfective_sense(
+            {"definition": "Придбавати за гроші.", "qualifier": "тільки недок."},
+            analyses=fake_analyses,
+            is_combined_article=True,
+            pair_names_both=True,
+        )
+        == "imperfective_only"
+    )
+    # «Док. до писа́ти.» (imperfective-only article) stays 'imperfective', never 'shared_pair'.
+    assert (
+        dic.classify_perfective_sense(
+            {"definition": "Док. до писа́ти.", "qualifier": ""},
+            analyses=fake_analyses,
+            is_combined_article=True,
+            pair_names_both=True,
+        )
+        == "imperfective"
+    )
+
+    # Qualified and multi-variant VTS paired headers plus VTS Roman headers must expose both partners.
+    zahub = _vts(
+        183907,
+        "загублювати загу́блювати -юю, -юєш, недок., розм., рідко, загубити, -гублю, -губиш; мн. загублять; док., перех. "
+        "1》 Через неуважність втрачати що-небудь. Джерело: ВТС",
+    )
+    zustr = _vts(
+        4682,
+        "зустрічатися зустріча́тися і діал. зострічатися, -аюся, -аєшся, недок., зустрінутися і діал. зострінутися, "
+        "зустрітися і діал. зострітися, -інуся, -інешся, док. 1》 Зближатися. Джерело: ВТС",
+    )
+    prob = _vts(
+        103723,
+        "пробачати пробача́ти I -аю, -аєш, недок., пробачити, -чу, -чиш, док. Виявляючи поблажливість. "
+        "II -аю, -аєш, недок., діал. Пророкувати. Джерело: ВТС",
+    )
+    for src, target, expected_imperf in (
+        (zahub, "загубити", "загублювати"),
+        (zustr, "зустрітися", "зустрічатися"),
+        (prob, "пробачити", "пробачати"),
+    ):
+        part = dic.partitions(src, src["headword"])[0]
+        (hs, he), _ = dic.split_senses(src, part["span"])
+        a_heads = dic.aspect_heads(src, (hs, he), default_head=part.get("head") or src["headword"])
+        partner = dic.shared_aspect_partner(a_heads, target)
+        assert partner is not None and partner["head"] == expected_imperf, (target, a_heads)
+
+
+def test_f2_incomplete_fallback_preposition_refused_while_complete_fallback_binds():
+    """Defect class (F2): incomplete VTS fallback preposition (в/у lone а) without б) / missing locative) passes undamaged, or complete fallback (на) is falsely rejected."""
+    from scripts.atlas.a1_v9 import compiler
+
+    v_mirror = _mirror(
+        10936,
+        "в",
+        "в В¹, невідм., с. Третя літера. В² (У), прийм. Просторові відношення "
+        "1. із знах. і місц. в. Уживається на позначення предмета, місця, простору. "
+        "2. із знах. і місц. в. Уживається на позначення напряму. Джерело: СУМ-20",
+    )
+    v_vts_incomplete = _vts(
+        558,
+        "в I невідм., с. Третя літера. II (у), прийм. Просторові відношення: "
+        "1》 із знах. і місц. в. Уживається на означення предмета, місця, простору: "
+        "а) всередину якого, куди спрямована дія (знах. в.). "
+        "2》 із знах. і місц. в. Уживається на означення напряму. Джерело: ВТС",
+    )
+    u_mirror = _mirror(
+        143528,
+        "у",
+        "у У¹, невідм., с. Двадцять четверта літера. У² (В), рідко УВ, УВІ́ див. в². У³, виг. Виражає почуття. Джерело: СУМ-20",
+    )
+    u_vts = _vts(
+        11912,
+        "у I невідм., с. Двадцять четверта літера. II (в), рідко ув, уві див. в II. III у-у, виг. Виражає почуття. Джерело: ВТС",
+    )
+    na_mirror = _mirror(
+        57403,
+        "на",
+        "на НА¹, прийм. Просторові відношення 1. із знах. і місц. в. Уживається при позначенні предмета; "
+        "// із знах. в. Уживається при позначенні предмета, який служить опорою. Джерело: СУМ-20",
+    )
+    na_vts_complete = _vts(
+        6938,
+        "на I прийм. Просторові відношення: 1》 із знах. і місц. в. Уживається для позначення предмета: "
+        "а) на якого з метою розміщення спрямовується дія (знах. в.); "
+        "б) на якому розташовується, міститься хто-, що-небудь (місц. в.). Джерело: ВТС",
+    )
+
+    class _PrepReaders:
+        def sum20_official(self, _lemma: str) -> list[dict[str, Any]]:
+            return []
+
+        def sum20_mirror(self, lemma: str) -> list[dict[str, Any]]:
+            return {"в": [v_mirror], "у": [u_mirror], "на": [na_mirror]}.get(lemma, [])
+
+        def vts(self, lemma: str) -> list[dict[str, Any]]:
+            return {"в": [v_vts_incomplete], "у": [u_vts], "на": [na_vts_complete]}.get(lemma, [])
+
+        def analyses(self, _word: str) -> list[dict[str, Any]]:
+            return []
+
+    readers = _PrepReaders()
+    # Direct incomplete VTS check: lone а) clause and missing locative on multi-case sense refused.
+    assert (
+        dic.definition_damaged(
+            "Уживається на означення предмета, місця, простору: а) всередину якого, куди спрямована дія (знах. в.).",
+            source_table="slovnyk_me_entries",
+            is_preposition=True,
+            gov_cases={"знах", "місц"},
+        )
+        == "incomplete_preposition_definition"
+    )
+    assert (
+        dic.definition_damaged(
+            "Уживається для позначення предмета: 1) на якого спрямовується дія (знах. в.).",
+            source_table="slovnyk_me_entries",
+            is_preposition=True,
+            gov_cases={"знах", "місц"},
+        )
+        == "incomplete_preposition_definition"
+    )
+    # Both в and its redirect у must stay waiting (dictionary_definition_damaged), never bind incomplete VTS 558.
+    v_block = compiler.dictionary_block(readers, "в", "prep", [])
+    u_block = compiler.dictionary_block(readers, "у", "prep", [])
+    assert v_block["state"] == "unresolved:dictionary_definition_damaged"
+    assert u_block["state"] == "unresolved:dictionary_definition_damaged"
+    # Complete VTS fallback (на with both а) знах. в. and б) місц. в.) binds cleanly.
+    na_block = compiler.dictionary_block(readers, "на", "prep", [])
+    assert na_block["state"] == "bound"
+    assert na_block["source"] == "slovnyk_me_entries"
+    assert na_block["id"] == 6938

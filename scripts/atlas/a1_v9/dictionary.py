@@ -224,8 +224,8 @@ VTS_CROSS_REF_BEFORE = re.compile(
     r"(?:(?<!\w)див\.|(?<!\w)[Тт]е\s+саме,\s*що|(?<!\w)до|(?<!\w)від)\s+[А-Яа-яІіЇїЄєҐґ'’`́-]+\s+$"
 )
 VTS_HEADER_REDIRECT = re.compile(
-    r"^(?:[IVX]+\s+)?(?:див\.|те\s+саме,\s*що)\s+([А-Яа-яІіЇїЄєҐґ'’`́-]+)(?:([¹²³⁴⁵⁶⁷⁸⁹])|\s+([IVX]+))?\.?\s*$",
-    re.IGNORECASE,
+    r"^(?:[IVX]+\s+)?(?:\([^()]{1,80}\)\s*,?\s*)?(?:(?:[а-яіїєґ'’`́-]+\.?\s*,?\s+){0,6})?"
+    r"(?:[Дд]ив\.|[Тт]е\s+саме,\s*що)\s+([А-Яа-яІіЇїЄєҐґ'’`́-]+)(?:([¹²³⁴⁵⁶⁷⁸⁹])|\s+([IVX]+))?\.?\s*$",
 )
 MIRROR_PART_REDIRECT = re.compile(
     r"^"
@@ -1060,6 +1060,12 @@ _PREP_INTRO_NORM = re.compile(
     re.IGNORECASE,
 )
 _VTS_SUBCLAUSE_SPLIT = re.compile(r"\s*:\s*(?:а|1)\)\s+", re.IGNORECASE)
+_CLAUSE_A_OPEN = re.compile(r"(?:^|[:;\s])а\)\s+", re.IGNORECASE)
+_CLAUSE_B_OPEN = re.compile(r"(?:^|[:;\s])б\)\s+", re.IGNORECASE)
+_CLAUSE_1_OPEN = re.compile(r"(?:^|[:;\s])1\)\s+")
+_CLAUSE_2_OPEN = re.compile(r"(?:^|[:;\s])2\)\s+")
+_CASE_ABBREV_RE = re.compile(r"(?<![а-яіїєґ'])(род|дав|знах|оруд|місц)\.", re.IGNORECASE)
+_PAREN_GROUP_RE = re.compile(r"\(([^()]*)\)")
 _LOCATOR_SPAN = re.compile(r"\[(\d+):(\d+)\]\s*$")
 _PREP_SECTION_HEAD = re.compile(
     r"\s+(?:Просторові|Часові|Кількісн[іо](?:-[а-яіїєґ]+)?|Причинові|Цільові|Об'єктні|Означальні|Порівняльні|Умовні|Допустові|Локальні|Темпоральні)\s+відношення\b"
@@ -1405,6 +1411,44 @@ def _is_truncated_mirror_preposition_definition(
     return bool(tail_empty and multi_case)
 
 
+def extract_government_cases(sense: dict[str, Any]) -> set[str]:
+    """Distinct grammatical case abbreviations (`род`, `дав`, `знах`, `оруд`, `місц`) named in `sense['government']`."""
+    gov_text = " ".join(str(g.get("frame") or "") for g in (sense.get("government") or []))
+    return {m.lower() for m in _CASE_ABBREV_RE.findall(gov_text)}
+
+
+def _is_incomplete_preposition_definition(
+    text: str,
+    *,
+    gov_cases: set[str] | None = None,
+    group_text: str | None = None,
+    sense_tail: str | None = None,
+) -> bool:
+    """Detect an incomplete preposition sense in any source (primary or fallback) from source structure alone.
+
+    Flags a sense when:
+      1. it introduces the first marked clause (`а)` or `1)`) of a split whose second clause (`б)` / `2)`) is missing;
+      2. its government names two or more cases while its parenthetical case explanations cover only a strict subset;
+      3. a preposition introducer formula ends with a dangling `;` or `:`.
+    """
+    scope = group_text if group_text is not None else text
+    if _CLAUSE_A_OPEN.search(text) and not _CLAUSE_B_OPEN.search(scope):
+        return True
+    if _CLAUSE_1_OPEN.search(text) and not _CLAUSE_2_OPEN.search(scope):
+        return True
+    if gov_cases and len(gov_cases) >= 2:
+        full_scope = f"{scope} {sense_tail}" if sense_tail else scope
+        explained = {m.lower() for par in _PAREN_GROUP_RE.findall(full_scope) for m in _CASE_ABBREV_RE.findall(par)}
+        if explained and explained < gov_cases:
+            return True
+    if PREP_DEF_INTRO.match(text):
+        if text.endswith((";", ":")):
+            return True
+        if sense_tail is not None and sense_tail.lstrip().startswith((";", ":")) and not sense_tail.lstrip(".;: \t\n"):
+            return True
+    return False
+
+
 def definition_damaged(
     definition: str,
     *,
@@ -1415,8 +1459,10 @@ def definition_damaged(
     is_preposition: bool = True,
     sense_tail: str | None = None,
     multi_case: bool = False,
+    gov_cases: set[str] | None = None,
+    group_text: str | None = None,
 ) -> str | None:
-    """Typed damage reason when a dictionary definition is corrupted by a mirror, else None."""
+    """Typed damage reason when a dictionary definition is corrupted or incomplete, else None."""
     text = definition.strip()
     if not text:
         return None
@@ -1435,6 +1481,13 @@ def definition_damaged(
         )
     ):
         return "truncated_preposition_definition"
+    if is_preposition and _is_incomplete_preposition_definition(
+        text,
+        gov_cases=gov_cases,
+        group_text=group_text,
+        sense_tail=sense_tail,
+    ):
+        return "incomplete_preposition_definition"
     if source_table == "sum20_mirror_articles" and vts_definitions and text not in vts_definitions:
         for vts_def in vts_definitions:
             stem = vts_def.rstrip(".")
@@ -1920,34 +1973,103 @@ def header_stress_forms(
     return result
 
 
-def aspect_heads(source: dict[str, Any], header_span: tuple[int, int]) -> list[dict[str, Any]]:
+_HEADER_SKIP_QUAL = re.compile(
+    r"(?:[\s,;]+|(?:розм|рідко|діал|заст|арх|книжн|поет|фам|жарт|зневажл|перех|неперех|безос|і|й|та|або)"
+    r"(?:\.|(?![А-Яа-яЄєІіЇїҐґ'’ʼ])))+",
+    re.IGNORECASE,
+)
+_INF_END = ("ти", "тися", "тись", "ть")
+
+
+def _header_segment_heads(segment: str, base_offset: int) -> list[tuple[str, int]]:
+    """Extract verb headwords (including variants separated by `,` / `і діал.`) from a paired-aspect header segment."""
+    out: list[tuple[str, int]] = []
+    pos = 0
+    while pos < len(segment):
+        skip = _HEADER_SKIP_QUAL.match(segment, pos)
+        if skip and skip.end() > pos:
+            pos = skip.end()
+        if pos >= len(segment):
+            break
+        # Stop at inflectional endings (`-аю`, `а́ю`, `;`) once at least one headword is collected.
+        if segment[pos] in "-;":
+            break
+        m = re.match(r"(" + HEAD_WORD + r")", segment[pos:])
+        if not m:
+            break
+        raw = m.group(1)
+        # Skip short abbreviations ending in '.' (e.g., `мн.`, `мин.`, `наказ.`, `рідш.`).
+        if pos + m.end() < len(segment) and segment[pos + m.end()] == ".":
+            pos += m.end() + 1
+            continue
+        key = _head_key(raw)
+        if out and not key.endswith(_INF_END):
+            break
+        out.append((key, base_offset + pos))
+        pos += m.end()
+        # Only continue scanning for additional variant headwords when the current head is an infinitive.
+        if not key.endswith(_INF_END):
+            break
+    return out
+
+
+def aspect_heads(
+    source: dict[str, Any], header_span: tuple[int, int], *, default_head: str | None = None
+) -> list[dict[str, Any]]:
     """Headwords printed with an aspect label in one article header.
 
     СУМ-20 prints an aspect pair as «ПРИЛІТА́ТИ, а́ю, а́єш, недок., ПРИЛЕТІ́ТИ, ечу́, ети́ш, док.» and
-    ВТС as «дава́ти даю, …; недок., дати, дам, …; док.». The first head is the article head;
-    each later head is the word printed right after the previous aspect label.
+    ВТС as «дава́ти даю, …; недок., дати, дам, …; док.», or with qualifiers / variant headwords
+    («загу́блювати ..., недок., розм., рідко, загубити, ...; док.»;
+    «зустріча́тися ..., недок., зустрінутися ..., зустрітися ..., док.»).
     """
     text = source["article_text"]
     start, end = header_span
-    first = re.match(r"\s*(" + HEAD_WORD + r")", text[start:end])
     labels = list(ASPECT_LABEL.finditer(text, start, end))
-    if not first or not labels:
+    if not labels:
         return []
-    out = [
+    head_scan_start = start
+    roman_prefix = re.match(r"\s*[IVX]+(?:\s+|$)", text[start:end])
+    if roman_prefix:
+        head_scan_start = start + roman_prefix.end()
+    first = re.match(r"\s*(" + HEAD_WORD + r")", text[head_scan_start:end])
+    first_raw = first.group(1) if first else ""
+    # In VTS Roman headers like «I -аю, -аєш, недок.» the first Cyrillic token after «I » starts with «-» (an ending).
+    if first_raw.startswith("-"):
+        first = None
+        first_raw = ""
+    # In VTS headers like «II прокид`атися-аюся», trim any glued inflection suffix after «-».
+    if first_raw and "-" in first_raw and not first_raw.endswith(_INF_END):
+        prefix_part = first_raw.split("-", 1)[0]
+        if _head_key(prefix_part).endswith(_INF_END):
+            first_raw = prefix_part
+    first_key = _head_key(first_raw) if first_raw else ""
+    first_start = head_scan_start + first.start(1) if first else start
+    # VTS Roman partitions open with «I -аю, -аєш, недок., ...» where the headword precedes the Roman numeral.
+    if not first_key:
+        fallback = default_head or str(source.get("headword") or "")
+        first_key = _head_key(fallback) if fallback else ""
+        if not first_key:
+            return []
+    out: list[dict[str, Any]] = [
         {
-            "head": _head_key(first.group(1)),
+            "head": first_key,
             "aspect": "imperf" if labels[0].group(1) == "недок" else "perf",
-            "locator": _locator(source, start + first.start(1), labels[0].end()),
+            "locator": _locator(source, first_start, labels[0].end()),
         }
     ]
+    seen: set[tuple[str, str]] = {(first_key, out[0]["aspect"])}
     for previous, label in itertools.pairwise(labels):
-        nxt = re.match(r",\s*(" + HEAD_WORD + r")\s*,", text[previous.end() : label.start()])
-        if nxt:
-            head_start = previous.end() + nxt.start(1)
+        asp = "imperf" if label.group(1) == "недок" else "perf"
+        seg = text[previous.end() : label.start()]
+        for key, head_start in _header_segment_heads(seg, previous.end()):
+            if (key, asp) in seen:
+                continue
+            seen.add((key, asp))
             out.append(
                 {
-                    "head": _head_key(nxt.group(1)),
-                    "aspect": "imperf" if label.group(1) == "недок" else "perf",
+                    "head": key,
+                    "aspect": asp,
                     "locator": _locator(source, head_start, label.end()),
                 }
             )
@@ -2069,6 +2191,22 @@ def noninfl_senses(source: dict[str, Any], part: dict[str, Any]) -> list[dict[st
     ]
 
 
+def shared_aspect_partner(
+    aspect_heads_list: list[dict[str, Any]] | None,
+    lemma: str,
+) -> dict[str, Any] | None:
+    """Return the paired imperfective header entry when an article header explicitly names both partners for `lemma`."""
+    key = _head_key(lemma)
+    heads = aspect_heads_list or []
+    names_self_perf = any(ah.get("aspect") == "perf" and ah.get("head") == key for ah in heads)
+    if not names_self_perf:
+        return None
+    for ah in heads:
+        if ah.get("aspect") == "imperf" and ah.get("head") and ah.get("head") != key:
+            return ah
+    return None
+
+
 def is_combined_aspect_article(
     aspect_heads_list: list[dict[str, Any]] | None,
     redirect: dict[str, Any] | None,
@@ -2125,15 +2263,19 @@ def classify_perfective_sense(
     analyses: Callable[[str], list[dict[str, Any]]] | None = None,
     ulif_entries: Callable[[str], list[dict[str, Any]]] | None = None,
     is_combined_article: bool = False,
+    pair_names_both: bool = False,
     own_entries: set[int] | None = None,
 ) -> str:
     """Classify one dictionary sense for a perfective verb using verified aspect evidence and VESUM.
 
     Returns:
       - `'imperfective_only'`: explicitly tagged only imperfective (`тільки недок.` / `недок.`)
-      - `'perfective'`: attested perfective verbal lead or explicit perfective sense
-      - `'imperfective'`: literal imperfective wording or cross-reference to an imperfective verb
-      - `'unresolved'`: combined-article sense whose wording cannot be attested as perfective
+      - `'perfective'`: attested perfective verbal lead or explicit perfective sense (highest priority)
+      - `'shared_pair'`: shared sense from a paired article whose header names both aspect partners
+        (excluding `imperfective_only` and `non_verbal`)
+      - `'imperfective'`: literal imperfective wording or cross-reference to an imperfective-only verb
+      - `'non_verbal'`: explicitly marked non-verbal (`у знач. част.` / `виг.` / `вставн.` / `спол.`)
+      - `'unresolved'`: combined-article sense whose wording cannot be attested as perfective or paired
     """
     qual_raw = str(sense.get("qualifier") or "")
     qual = plain(qual_raw).casefold()
@@ -2167,7 +2309,7 @@ def classify_perfective_sense(
     if not defn:
         return "unresolved"
 
-    # «Док. до <verb>» points to an imperfective verb article and is not itself a perfective wording.
+    # «Док. до <verb>» points to an imperfective verb article and is not itself a paired-header shared sense.
     dok_m = DOK_DO_REF.match(defn)
     if dok_m:
         ref = sense.get("cross_reference")
@@ -2177,6 +2319,7 @@ def classify_perfective_sense(
                 analyses=analyses,
                 ulif_entries=ulif_entries,
                 is_combined_article=True,
+                pair_names_both=False,
             )
         target = _head_key(dok_m.group(1))
         t_aspects = _verb_infinitive_aspects(target, analyses, ulif_entries)
@@ -2207,15 +2350,20 @@ def classify_perfective_sense(
             break
 
     if matrix_aspects:
-        if any(a == {"imperf"} for a in matrix_aspects):
-            return "imperfective"
         if all(a == {"perf"} for a in matrix_aspects):
             return "perfective"
+        if any(a == {"imperf"} for a in matrix_aspects):
+            return "shared_pair" if pair_names_both else "imperfective"
         # Ambiguous matrix infinitive (e.g. «Подавати допомогу» where подавати has both imperf/perf
-        # entries in VESUM): a combined imperfective-led article cannot certify a perfective lead.
-        return "imperfective" if is_combined_article else "perfective"
+        # entries in VESUM): a paired article naming both partners yields a shared sense; an
+        # unpaired combined redirect stays imperfective.
+        if is_combined_article:
+            return "shared_pair" if pair_names_both else "imperfective"
+        return "perfective"
 
-    return "unresolved" if is_combined_article else "perfective"
+    if is_combined_article:
+        return "shared_pair" if pair_names_both else "unresolved"
+    return "perfective"
 
 
 # ------------------------------------------------------------------ allowlisted phraseology
