@@ -102,6 +102,7 @@ export function withholdLegacySovietCitations<T>(entry: T): T {
       const source = object(value).source;
       if (name === CONTEXT) {
         delete clean[name];
+        if (cites(value)) provenance[CONTEXT] = "source-withdrawn-unverified";
       } else if (name === "sources" && Array.isArray(value)) {
         if (value.some((source) => cites(source) &&
             (typeof source !== "string" || CITATION.test(source.replace(GATE_NOTE, ""))))) {
@@ -145,6 +146,7 @@ export function withholdLegacySovietCitations<T>(entry: T): T {
       projected[name] = cleanCards(value);
     } else if (name === "heritage_status" && value && typeof value === "object" && CONTEXT in value) {
       const rest = { ...object(value) };
+      if (cites(rest[CONTEXT])) provenance[CONTEXT] = "source-withdrawn-unverified";
       delete rest[CONTEXT];
       if (cites(rest)) {
         delete projected[name];
@@ -172,6 +174,7 @@ export function withholdLegacySovietCitations<T>(entry: T): T {
       : sovietContrast(object(original[CONTEXT]));
   }
   if (contrast) projected[CONTEXT] = contrast;
+  else if (cites(original[CONTEXT])) provenance[CONTEXT] = "source-withdrawn-unverified";
   if (Object.keys(provenance).length) projected.gate_provenance = provenance;
   return projected as T;
 }

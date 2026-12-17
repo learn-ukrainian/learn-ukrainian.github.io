@@ -67,6 +67,7 @@ def test_legacy_withholding_counts_sections_and_removes_incomplete_marked_contex
     assert projected["sections"]["synonyms"] == {"items": ["назва"], "source": "СУМ-20"}
     assert projected["enrichment"]["sources"] == ["СУМ-20"]
     assert "soviet_colonization_context" not in projected
+    assert projected["gate_provenance"]["soviet_colonization_context"] == "source-withdrawn-unverified"
     assert projected["gate_provenance"]["enrichment.sources"] == "source-withdrawn-unverified"
 
 
@@ -124,7 +125,11 @@ def test_legacy_withholding_does_not_pair_a_heteronym_with_the_parent_meaning() 
     }
     projected, report = withhold_legacy_soviet_citations(entry)
     assert projected["enrichment"] == entry["enrichment"]
-    assert projected["heteronyms"] == [{"headword": "variant"}]
+    assert projected["heteronyms"] == [{
+        "headword": "variant",
+        "gate_provenance": {"soviet_colonization_context": "source-withdrawn-unverified"},
+    }]
+    assert "gate_provenance" not in projected
     assert report["by_section"] == {"heteronyms": 1}
 
 

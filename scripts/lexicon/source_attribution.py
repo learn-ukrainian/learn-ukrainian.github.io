@@ -356,7 +356,7 @@ def withhold_legacy_soviet_citations(entry: dict[str, Any]) -> tuple[dict[str, A
     if by_section:
         provenance = dict(projected.get("gate_provenance") or {})
         for name in by_section:
-            if name in {_SOVIET_CONTEXT, "heteronyms"}:
+            if name == "heteronyms":  # Each reading carries its own withdrawal provenance.
                 continue
             if name not in {"synonyms", "antonyms"} or name in relation_items_withheld:
                 provenance[name] = "source-withdrawn-unverified"

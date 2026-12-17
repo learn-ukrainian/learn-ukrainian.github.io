@@ -69,7 +69,11 @@ describe("legacy Soviet citation withholding", () => {
       }],
     });
     expect(projected.enrichment).toEqual(enrichment);
-    expect(projected.heteronyms).toEqual([{ headword: "variant" }]);
+    expect(projected.heteronyms).toEqual([{
+      headword: "variant",
+      gate_provenance: { soviet_colonization_context: "source-withdrawn-unverified" },
+    }]);
+    expect(projected).not.toHaveProperty("gate_provenance");
   });
 
   test.each([
