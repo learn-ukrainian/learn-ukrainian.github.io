@@ -1026,6 +1026,18 @@
   ],
   "sum20": []
  },
+ "провід": {
+  "reason": "ULIF explains про́від with the Soviet phrase «авангардна роль»",
+  "ulif": [
+   "про́від (супровід; акомпанемент; керівництво; авангардна роль)",
+   "про́від (металевий провідник, дріт, призначений для передавання електричного струму)",
+   "прові́д (проведення)"
+  ],
+  "sum20": [
+   "про́від",
+   "прові́д"
+  ]
+ },
  "продихати": {
   "reason": "ULIF prints no meaning for проди́хати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for продиха́ти, and our copy of the official СУМ-20 does not have it",
   "ulif": [
@@ -1364,7 +1376,7 @@
   "sum20": []
  },
  "тіпання": {
-  "reason": "ULIF gives hemp to ті́пання, but to the verb тіпа́ти, which has the other stress",
+  "reason": "ULIF gives ті́пання the meaning of the verb тіпа́ти (hemp), which has the other stress",
   "ulif": [
    "ті́пання (конопель)",
    "тіпа́ння (трясіння)"

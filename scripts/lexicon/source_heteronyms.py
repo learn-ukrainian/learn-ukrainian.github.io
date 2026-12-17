@@ -58,9 +58,10 @@ READ_AND_HELD = {
     "недіючий": NOT_IN_VESUM,
     "поправний": "поправни́й is explained with виправний, whose own meaning depends on the stress",
     "поставляти": NOT_IN_VESUM,
+    "провід": "ULIF explains про́від with the Soviet phrase «авангардна роль»",
     "прозірний": "the meanings прозорий and проникний для зору are the same",
     "тучний": NOT_IN_VESUM,
-    "тіпання": "ULIF gives hemp to ті́пання, but to the verb тіпа́ти, which has the other stress",
+    "тіпання": "ULIF gives ті́пання the meaning of the verb тіпа́ти (hemp), which has the other stress",
 }
 # ULIF sorts by stress. Here the everyday word opens first, as it did before.
 OPENS_FIRST = {"виганяти": "виганя́ти", "город": "горо́д", "затока": "зато́ка", "ковтати": "ковта́ти"}
