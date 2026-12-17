@@ -4982,11 +4982,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/bio/andrii-malyshko/module.md",
-      "sha256": "b453f9c7e2628543ce82e1857af887980f4f38ec3122b85c73c28600f66f0260"
+      "sha256": "208d49136158e8d51041fa4a8b994c1f511086e359b5b34cd2fd88ee347385e9"
     },
     {
       "path": "curriculum/l2-uk-en/bio/andrii-malyshko/resources.yaml",
-      "sha256": "96bbf46d07847b14af5a714ff01ba68fdd79d6a796cdd429ef3277caef7fbe86"
+      "sha256": "23f6399081501bfdfcb4790334f32395be7c36a52ebbd1e1d5ab68eaf2f74a59"
     },
     {
       "path": "curriculum/l2-uk-en/bio/andrii-malyshko/vocabulary.yaml",
@@ -5062,15 +5062,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/folk/bylyny-kyivskoho-tsyklu/activities.yaml",
-      "sha256": "bb7f630fc7a4661a962a45fd77f1eff24c72a7bc3ad1773956971addc15d90f0"
+      "sha256": "d255c61e123d2fe2e7c6b5ed261fe282d3346d996b5c0888afc136c8ea431932"
     },
     {
       "path": "curriculum/l2-uk-en/folk/bylyny-kyivskoho-tsyklu/module.md",
-      "sha256": "8a3de9bbb84612f90d5c3706e6fed4e7c0446fae92aad6d24d0a9a9f6e526f61"
+      "sha256": "723f354deec1379e0c5f4575784c4cd6da1f24a639b6ebbf3a83ca5037981269"
     },
     {
       "path": "curriculum/l2-uk-en/folk/bylyny-kyivskoho-tsyklu/resources.yaml",
-      "sha256": "37518f3364951244f64df3c7987513fa951e3177cf769f773a91393ef0234ce7"
+      "sha256": "fa90f6eb2b29d20f4b7840949ec6d1780dec4dd9dd90bb6ad359a8159c69e31c"
     },
     {
       "path": "curriculum/l2-uk-en/folk/bylyny-kyivskoho-tsyklu/vocabulary.yaml",
@@ -7566,7 +7566,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/plans/bio/kost-hordiyenko.yaml",
-      "sha256": "3bf011850569c476759185155787c1de98ec6c88bd5e429b053fc30052c14c77"
+      "sha256": "04e07ea28940a49875fbcc78f5aef8010c12a96767fdaf08a83d5a7ccf372a35"
     },
     {
       "path": "curriculum/l2-uk-en/plans/bio/kostiantyn-ostrozky-elder.yaml",
@@ -8494,7 +8494,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/plans/bio/vira-kholodna.yaml",
-      "sha256": "cf102741341c818f16312f85609980a574089afc1de795dc9047742276ed552f"
+      "sha256": "73529093cb95fac8146052b83fe7099e3ea645675962eb21079347a8f86dc3cf"
     },
     {
       "path": "curriculum/l2-uk-en/plans/bio/vira-vovk.yaml",
@@ -15226,7 +15226,7 @@
     },
     {
       "path": "site/src/content/docs/bio/andrii-malyshko.mdx",
-      "sha256": "7129c98f90f35636a6764851e3a0c019e676fc35bbe4394edffa5d390734b82b"
+      "sha256": "2c6c8a9471be99ff7689317ef2d96fe467375ae32362bc861bc5e0babfa2c5aa"
     },
     {
       "path": "site/src/content/docs/bio/index.mdx",
@@ -15258,7 +15258,7 @@
     },
     {
       "path": "site/src/content/docs/folk/bylyny-kyivskoho-tsyklu.mdx",
-      "sha256": "2ed4d51633f1c3477d7dbc25a5bbec5911aed3147c3606b056b6a9bbf3ddd1aa"
+      "sha256": "75d9f98050d24aaa589903220df5dff435df2c111a674a29d231be12b7c506f2"
     },
     {
       "path": "site/src/content/docs/folk/charivni-kazky.mdx",
@@ -15471,10 +15471,6 @@
     {
       "path": "site/src/content/docs/ruth/index.mdx",
       "sha256": "8be1fe4b9c2e8d4f6e0e42e18e4646d189dc2a801ab8168185887dfe65ee5597"
-    },
-    {
-      "path": "site/src/content/readings/bylyna-diuk-stepanovych-volynets-halych-fragment.mdx",
-      "sha256": "944fc091fb2a2082ec41e430fa2d0c8c4b8e214d9e24a8970fe5b4a31fbc6777"
     },
     {
       "path": "site/src/content/readings/duma-marusia-bohuslavka.mdx",
