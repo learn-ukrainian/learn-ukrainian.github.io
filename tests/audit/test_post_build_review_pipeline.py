@@ -6,6 +6,7 @@ import copy
 import json
 import re
 import subprocess
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -169,12 +170,14 @@ def test_bio371_provider_transport_budget_and_exact_surface(malyshko_packet: dic
     partition_ids = [entry["unit_id"] for entry in provider_semantic["claim_bearing_statements"]] + provider_semantic[
         "no_checkable_claim_statement_ids"
     ]
-    assert len(units) == 526
-    assert len(annotated_ids) == len(units)
-    assert set(annotated_ids) == {unit["id"] for unit in units}
-    assert len(partition_ids) == 526
-    assert len(set(partition_ids)) == 526
-    assert set(partition_ids) == {unit["id"] for unit in units}
+    # BIO-371 after #14018 lost three content statements and two resource notes.
+    assert Counter(unit["role"] for unit in units) == {
+        "content": 207, "activities": 260, "vocabulary": 44, "resources": 10,
+    }
+    expected_ids = Counter(f"s{n:04d}" for n in range(1, len(units) + 1))
+    assert Counter(unit["id"] for unit in units) == expected_ids
+    assert Counter(annotated_ids) == expected_ids
+    assert Counter(partition_ids) == expected_ids
     assert prompt.count(surface) == 1
     assert len(prompt) < 120_000
     assert len(json.dumps(schema, ensure_ascii=False).encode("utf-8")) < 25_000

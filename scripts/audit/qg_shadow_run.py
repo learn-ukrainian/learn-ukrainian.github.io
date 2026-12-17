@@ -30,7 +30,7 @@ if __name__ == "__main__":
             sys.path.remove(path)
     sys.path[:0] = [str(PROJECT_ROOT), str(SCRIPTS_DIR)]
 
-from lu_machinery.common.repo_root import resolve_repo_root
+from lu_machinery.common.repo_root import main_checkout_root
 
 from scripts.audit import layerb_shadow, llm_qg_shadow_store, llm_reviewer_dispatch, qg_workflow
 from scripts.audit.content_surface_gates import policy_for_level
@@ -470,17 +470,14 @@ def build_parser() -> argparse.ArgumentParser:
 def _anchor_to_repo_root(path: Path) -> Path:
     """Resolve a relative operator path against the PRIMARY checkout root.
 
-    The shadow DB default is already primary-root-anchored; resolving
-    ``--audit-dir``/``--shadow-db`` against the process cwd instead lets one
-    run split its evidence across two universes (DB row in the primary,
-    artifact tree wherever cwd happened to be — the #5171 class, suspected in
-    the #5195 vanished-artifact incident).  Absolute paths pass through
-    untouched, so operators can still target anywhere explicitly.
+    Relative ``--audit-dir`` and ``--shadow-db`` follow the product's Git
+    checkout, independent of the working directory and durable state root.
+    Absolute paths pass through untouched.
     """
 
     if path.is_absolute():
         return path
-    return resolve_repo_root(Path(__file__), 2) / path
+    return main_checkout_root(PROJECT_ROOT) / path
 
 
 def main(argv: Sequence[str] | None = None) -> int:
