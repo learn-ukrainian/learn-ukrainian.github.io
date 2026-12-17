@@ -11,6 +11,7 @@ import subprocess
 import unicodedata
 import zipfile
 from collections import Counter, defaultdict
+from io import BytesIO
 from pathlib import Path, PurePosixPath
 from urllib.request import Request, urlopen
 
@@ -201,7 +202,7 @@ def practice_counts(inputs: Path) -> tuple[dict, list[dict]]:
 def card_counts(inputs: Path) -> dict:
     manifest = json.loads(pinned(inputs, "manifest.json"))
     data = verify_digest(pinned(inputs, "word-cards.jsonl"), manifest["dataset_sha256"], "Word Cards manifest dataset")
-    cards = [json.loads(line) for line in data.splitlines()]
+    cards = [json.loads(line) for line in BytesIO(data)]
     assertions: defaultdict[str, Counter] = defaultdict(Counter)
     per_card: defaultdict[str, Counter] = defaultdict(Counter)
     for card in cards:
@@ -217,7 +218,7 @@ def card_counts(inputs: Path) -> dict:
         raise ValueError("Word Cards manifest totals disagree with JSONL")
     words = json.loads(at_snapshot(f"{A1}/words.json"))["rows"]
     receipt = json.loads(at_snapshot(f"{A1}/receipt.json"))
-    records = [json.loads(line) for line in at_snapshot(f"{A1}/records.jsonl").splitlines()]
+    records = [json.loads(line) for line in BytesIO(at_snapshot(f"{A1}/records.jsonl"))]
     statuses = Counter(record["publication"]["status"] for record in records)
     if certificate_digest(records) != receipt["records_sha256"] or statuses != receipt["status"]:
         raise ValueError("A1 certificate records disagree with receipt")
@@ -263,7 +264,7 @@ def pair_counts(groups: dict, *, fallback: bool) -> dict:
 
 
 def model_counts() -> dict:
-    names = git("ls-tree", "-r", "--name-only", SNAPSHOT, "registry/artifacts").decode().splitlines()
+    names = git("ls-tree", "-r", "--name-only", "-z", SNAPSHOT, "registry/artifacts").decode().split("\0")
     inventories = {
         Path(name).stem: len(json.loads(at_snapshot(name))["entries"])
         for name in names
@@ -283,7 +284,7 @@ def model_counts() -> dict:
         "tombstones": {
             release: next(
                 line
-                for line in at_snapshot(f"{MODEL}/{release}/TOMBSTONE.md").decode().splitlines()
+                for line in at_snapshot(f"{MODEL}/{release}/TOMBSTONE.md").decode().split("\n")
                 if line.startswith("# ")
             )
             for release in (*releases, correction)
