@@ -207,10 +207,12 @@ async def html_artifacts(
             ).lower()
         )
     ]
+    raw_total = value.get("total")
+    index_total = raw_total if isinstance(raw_total, int) and not isinstance(raw_total, bool) else len(all_items)
     return {
         "generated_at": value.get("generated_at"),
         "total": len(matched),
-        "index_total": int(value.get("total") if value.get("total") is not None else len(all_items)),
+        "index_total": index_total,
         "limit": limit,
         "offset": offset,
         "facets": facets,
