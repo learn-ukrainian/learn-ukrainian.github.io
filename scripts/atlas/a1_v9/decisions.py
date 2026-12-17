@@ -1601,21 +1601,31 @@ def decide(
             if store_sense.get("candidate_only"):
                 # An imported «Док. до X» candidate sense requires at least one verified example containing
                 # a form of the perfective verb itself from an allowed source (dictionary, textbook, or library).
+                from . import examples
+
                 own_perf_forms: set[str] = set()
                 if hasattr(readers, "entry_forms"):
                     for eid in compiled_entries or [entry]:
                         for frow in readers.entry_forms(eid):
-                            f_txt = str(frow.get("form") or "").lower().replace("’", "'").replace("ʼ", "'")
+                            f_txt = (
+                                str(frow.get("form") or "")
+                                .replace("\u0301", "")
+                                .lower()
+                                .replace("’", "'")
+                                .replace("ʼ", "'")
+                                .strip()
+                            )
                             if f_txt:
                                 own_perf_forms.add(f_txt)
                 has_perf_ex = bool(verified_examples) and (
                     not own_perf_forms
                     or any(
-                        any(
-                            tok.lower().replace("’", "'").replace("ʼ", "'") in own_perf_forms
-                            for tok in re.findall(r"[А-Яа-яЄєІіЇїҐґ'’ʼ-]+", str(ex.get("text") or ""))
+                        bool(
+                            set(examples._words(examples.display_text(raw_ex) if "\n" in raw_ex else raw_ex))
+                            & own_perf_forms
                         )
                         for ex in verified_examples
+                        for raw_ex in (str(ex.get("text") or ""),)
                     )
                 )
                 if not has_perf_ex:

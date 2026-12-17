@@ -2705,7 +2705,9 @@ def test_dok_do_expansion_preserves_article_order_excludes_imperf_only_and_holds
     )
     assert podzv["dictionary_header"]["shared_aspect_pair"]["imperf"] == "дзвонити"
 
-    # 2. написати prefers the same dictionary (sum20_mirror_articles:85858) over VTS for писати.
+    # 2. написати prefers the same dictionary (sum20_mirror_articles:85858) over VTS for писати,
+    # and when the perfective article itself is in slovnyk_me_entries while писати exists in both
+    # dictionaries, same-dictionary preference must select slovnyk_me_entries over sum20_mirror_articles.
     napys = compiler.compile_card(
         {"word_id": "W-102", "card_id": "wc_napysa000102", "text": "написати", "entry": {"entry_id": 102}},
         readers,
@@ -2716,6 +2718,30 @@ def test_dok_do_expansion_preserves_article_order_excludes_imperf_only_and_holds
     assert [s["sense_id"] for s in napys["senses"]] == ["s1"]
     assert napys["senses"][0]["partner_ref"]["target_source"] == "sum20_mirror_articles"
     assert napys["senses"][0]["partner_ref"]["target_id"] == 85858
+
+    napys_vts_text = "написати написа́ти напишу, напишеш, док. Док. до писа́ти. Джерело: ВТС"
+    vts_pref_readers = _DokDoReaders(
+        entry_forms_map={102: napys_forms},
+        ulif_entries={"написати": readers._ulif_entries["написати"]},
+        ulif_forms={702: readers._ulif_forms[702]},
+        mirror={"писати": [_mirror(85858, "писати", pys_mirror)]},
+        vts={
+            "написати": [_vts(8525, napys_vts_text)],
+            "писати": [_vts(8524, pys_vts)],
+        },
+    )
+    napys_vts = compiler.compile_card(
+        {"word_id": "W-102", "card_id": "wc_napysa000102", "text": "написати", "entry": {"entry_id": 102}},
+        vts_pref_readers,
+        _Aux(),
+        {},
+    )
+    assert napys_vts["publication"]["holds"] == []
+    assert napys_vts["identity"]["dictionary"]["source"] == "slovnyk_me_entries"
+    assert [s["sense_id"] for s in napys_vts["senses"]] == ["s1"]
+    assert napys_vts["senses"][0]["partner_ref"]["target_source"] == "slovnyk_me_entries"
+    assert napys_vts["senses"][0]["partner_ref"]["target_id"] == 8524
+    assert napys_vts["senses"][0]["definition"] == "Інший текст із ВТС."
 
     # 3. Redirect target («Док. до бі́гти.» -> redirect) and ambiguous homonym target («Док. до би́ти.» -> БИ́ТИ¹/²) wait explicitly.
     redir_card = compiler.compile_card(

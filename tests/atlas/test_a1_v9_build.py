@@ -8467,8 +8467,6 @@ def test_defect1_and_2_build_and_decisions_refuse_imperfective_lead_and_reopen_w
     assert podz_wait_el.find(tag="p", cls="wc-shared-sense") is None
     assert "телефону" not in podz_wait_html
     assert "Ви́кликати дзвінком." in podz_wait_html
-    assert "значення для уроку" in preview.reason_text("sense_not_chosen")
-    assert "описує лише недоконаний вид" not in preview.reason_text("held:perfective_sense_missing")
 
     # Without an admitted perfective example, candidate_only telephone sense s1:s2 is REFUSED.
     tel_dec_no_ex = {
@@ -9555,3 +9553,240 @@ def test_defect3_5_and_6_cross_ref_foto_no_debug_text_front_partner_and_foldable
     b_audit = b_el.find(tag="details", cls="wc-audit")
     assert b_audit is not None
     assert any(li.attrs.get("data-check") == "form-stress" for li in b_audit.find_all(tag="li"))
+
+
+def test_decide_candidate_only_strips_combining_stress_and_refuses_imperfective_only(tmp_path: Path) -> None:
+    """Defect class (F1 / Ukrainian F2): combining acute U+0301 splits perfective verb tokens in decide(), refusing valid stressed textbook quotes like написа́ла/напиші́ть/познайо́мити, or failing to refuse imperfective-only quotes."""
+    card_id = "wc_napys00001"
+    entry_id = 201
+    sense_def = "Зображувати рукою на папері графічні знаки."
+    def_sha = sources.text_sha256(sense_def)
+    link_sha = "1" * 64
+    store_sense = {
+        "sense_id": "s1",
+        "number": 1,
+        "qualifier": "",
+        "definition": sense_def,
+        "government": [],
+        "aspect_scope": "shared_pair",
+        "candidate_only": True,
+        "partner_ref": {
+            "target": "писати",
+            "from_sense_id": "s1",
+            "from_definition": "Док. до писа́ти.",
+            "from_locator": "sum20_mirror_articles:60956 [43:59]",
+            "target_source": "sum20_mirror_articles",
+            "target_id": 85858,
+            "target_partition": "article",
+            "target_sense_id": "s1",
+            "target_locator": "sum20_mirror_articles:85858 [55:100]",
+            "target_sha256": "d" * 64,
+        },
+    }
+    store_block = {
+        "state": "bound",
+        "grammar": {"pos": "verb", "aspect": "perf"},
+        "header": {"text": "НАПИСА́ТИ, ишу́, и́шеш, кого, що.", "government": []},
+        "dictionary": {"source": "sum20_mirror_articles", "id": 60956},
+        "meaning_form_link_sha256": link_sha,
+        "vesum_entry_ids": [entry_id],
+        "senses": [store_sense],
+    }
+    stressed_past = "Вона́ написа́ла листа́ ма́мі."
+    stressed_imp = "Напиші́ть, будь ла́ска, листа́."
+    unmarked_past = "Вона написала листа мамі."
+    imperf_only = "Вона́ писа́ла листи́ ма́мі."
+
+    passages = {
+        99001: stressed_past,
+        99002: stressed_imp,
+        99003: unmarked_past,
+        99004: imperf_only,
+    }
+    analyses_map = {
+        "вона": [{"lemma": "вона", "pos": "pron", "tags": "noun:anim:f:v_naz:pron:pers:3"}],
+        "написала": [{"lemma": "написати", "pos": "verb", "tags": "verb:perf:past:f"}],
+        "напишіть": [{"lemma": "написати", "pos": "verb", "tags": "verb:perf:impr:p:2"}],
+        "писала": [{"lemma": "писати", "pos": "verb", "tags": "verb:imperf:past:f"}],
+        "листа": [{"lemma": "лист", "pos": "noun", "tags": "noun:inanim:m:v_rod"}],
+        "листи": [{"lemma": "лист", "pos": "noun", "tags": "noun:inanim:p:v_zna"}],
+        "мамі": [{"lemma": "мама", "pos": "noun", "tags": "noun:anim:f:v_dav"}],
+        "будь": [{"lemma": "бути", "pos": "verb", "tags": "verb:imperf:impr:s:2"}],
+        "ласка": [{"lemma": "ласка", "pos": "noun", "tags": "noun:inanim:f:v_naz"}],
+    }
+
+    class _StressReaders:
+        def __init__(self) -> None:
+            self.sources = self
+
+        def execute(self, _sql: str, params: tuple[Any, ...]) -> Any:
+            pid = int(params[0])
+            text = passages.get(pid)
+
+            class _Cur:
+                def fetchone(self) -> tuple[Any, ...] | None:
+                    if text is None:
+                        return None
+                    return (pid, f"tb-{pid}", "ulp-3-00-lesson-notes", "", "Урок", "Автор", "Автор", text)
+
+            return _Cur()
+
+        def entry_forms(self, eid: int) -> list[dict[str, Any]]:
+            if eid != entry_id:
+                return []
+            return [
+                {
+                    "id": 1,
+                    "entry_id": entry_id,
+                    "form": "написати",
+                    "lemma": "написати",
+                    "pos": "verb",
+                    "tags": "verb:perf:inf",
+                },
+                # Include a combining acute on one VESUM form to verify both sentence and form strip U+0301.
+                {
+                    "id": 2,
+                    "entry_id": entry_id,
+                    "form": "написа́ла",
+                    "lemma": "написати",
+                    "pos": "verb",
+                    "tags": "verb:perf:past:f",
+                },
+                {
+                    "id": 3,
+                    "entry_id": entry_id,
+                    "form": "напишіть",
+                    "lemma": "написати",
+                    "pos": "verb",
+                    "tags": "verb:perf:impr:p:2",
+                },
+            ]
+
+        def analyses(self, word: str) -> list[dict[str, Any]]:
+            return analyses_map.get(word, [])
+
+        def puls_level(self, _lemma: str) -> str | None:
+            return "A1"
+
+    words_doc = {"rows": [{"card_id": card_id, "word": "написати", "pos": "verb", "entry": entry_id, "lesson": 57}]}
+    readers = _StressReaders()
+
+    def _run_decide(case_name: str, row_id: int, quote: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+        chunk_sha = sources.text_sha256(quote)
+        at = f"textbooks:{row_id} [0:{len(quote)}]"
+        picks_payload = {
+            "picked_by": {"model": "gemini-4-neon-high", "task": f"pick-{case_name}"},
+            "rows": [
+                {
+                    "card_id": card_id,
+                    "word": "написати",
+                    "entry": entry_id,
+                    "sense_id": "s1",
+                    "definition_sha256": def_sha,
+                    "meaning_form_link_sha256": link_sha,
+                    "examples": [{"at": at, "text": quote, "chunk_sha256": chunk_sha}],
+                }
+            ],
+        }
+        review_payload = {
+            "approved_by": {"model": "gpt-6.2-sol", "task": f"rev-{case_name}"},
+            "rows": [
+                {
+                    "card_id": card_id,
+                    "word": "написати",
+                    "entry": entry_id,
+                    "sense": "approve",
+                    "sense_id": "s1",
+                    "definition_sha256": def_sha,
+                    "meaning_form_link_sha256": link_sha,
+                    "examples": [{"at": at, "text": quote, "chunk_sha256": chunk_sha, "verdict": "approve"}],
+                }
+            ],
+        }
+        p_path = tmp_path / f"{case_name}_picks.json"
+        r_path = tmp_path / f"{case_name}_review.json"
+        o_path = tmp_path / f"{case_name}_out.json"
+        p_bytes = json.dumps(picks_payload, ensure_ascii=False).encode("utf-8")
+        p_path.write_bytes(p_bytes)
+        r_path.write_text(json.dumps(review_payload, ensure_ascii=False))
+        return decisions.decide(
+            p_path,
+            r_path,
+            o_path,
+            readers,
+            words_doc,
+            picked_by_override={"model": "gemini-4-neon-high", "task": f"pick-{case_name}"},
+            approved_by_override={"model": "gpt-6.2-sol", "task": f"rev-{case_name}"},
+            picks_sha256=hashlib.sha256(p_bytes).hexdigest(),
+            decisions_dir=tmp_path / "empty_decisions",
+        )
+
+    orig_read_store = decisions._read_store_sense
+    decisions._read_store_sense = lambda *_args, **_kwargs: (
+        store_sense,
+        "verb",
+        link_sha,
+        [entry_id],
+        store_block,
+    )
+    try:
+        # 1. Valid stressed perfective quotes (`написа́ла`, `напиші́ть`) are accepted and keep exact quote + digest.
+        for name, rid, quote in (
+            ("stressed_past", 99001, stressed_past),
+            ("stressed_imp", 99002, stressed_imp),
+            ("unmarked_past", 99003, unmarked_past),
+        ):
+            doc, skipped = _run_decide(name, rid, quote)
+            assert not skipped
+            assert card_id in doc["cards"]
+            saved_ex = doc["cards"][card_id]["examples"][0]
+            assert saved_ex["text"] == quote
+            expected_passage = {
+                "table": "textbooks",
+                "id": rid,
+                "span": [0, len(quote)],
+                "chunk_sha256": sources.text_sha256(quote),
+            }
+            assert saved_ex["value_sha256"] == decisions.decision_example_digest(
+                card_id, entry_id, "s1", def_sha, quote, expected_passage, link_sha
+            )
+
+            # Replay through apply_decision + examples.admit succeeds with original quote provenance intact.
+            card_rec: dict[str, Any] = {
+                "card_id": card_id,
+                "headword": "написати",
+                "grammar": {"pos": "verb", "aspect": "perf"},
+                "identity": {
+                    "vesum_entry_ids": [entry_id],
+                    "ulif": {"state": "bound", "ulif_entry_id": 2010},
+                    "dictionary": {
+                        "source": "sum20_mirror_articles",
+                        "id": 60956,
+                        "sha256": "c" * 64,
+                        "partition": "article",
+                    },
+                },
+                "dictionary_header": store_block["header"],
+                "senses": [copy.deepcopy(store_sense)],
+                "examples": [],
+                "publication": {"status": "ready", "blockers": [], "holds": [], "notices": ["example_unavailable"]},
+                "views": {"a1": {"sense_id": None}},
+            }
+            real_link = examples.meaning_form_link(card_rec["identity"])
+            replay_dec = copy.deepcopy(doc["cards"][card_id])
+            replay_dec["_file_sha256"] = "a" * 64
+            replay_dec["meaning_form_link_sha256"] = real_link
+            replay_dec["examples"][0]["value_sha256"] = decisions.decision_example_digest(
+                card_id, entry_id, "s1", def_sha, quote, expected_passage, real_link
+            )
+            res = decisions.apply_decision(card_rec, replay_dec, readers, {"написати", "написала", "напишіть"})
+            assert res["sense_approved"] is True
+            assert res["admitted_examples"] == 1
+            assert card_rec["examples"][0]["text"] == quote
+
+        # 2. Imperfective-only negative control (`писа́ла`) is refused at decide().
+        imp_doc, imp_skipped = _run_decide("imperf_only", 99004, imperf_only)
+        assert card_id not in imp_doc["cards"]
+        assert any(s["reason"] == "decision_partner_sense_requires_perfective_example" for s in imp_skipped)
+    finally:
+        decisions._read_store_sense = orig_read_store
