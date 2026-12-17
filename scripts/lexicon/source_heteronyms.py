@@ -58,7 +58,7 @@ READ_AND_HELD = {
     "гикання": "ULIF explains ги́кання with ікання, whose own meaning depends on the stress",
     "діяння": "the first meanings both start with the word дія and do not tell the two stresses apart",
     "запальний": "запа́льний is explained only with запа́л, which has several meanings, and запальни́й uses запал too",
-    "значитися": "ULIF explains зна́читися with числитися, which ВЕСУМ does not have and Антоненко-Давидович limits to counting",
+    "значитися": "ULIF explains зна́читися with числитися, which ВЕСУМ does not have",
     "квітковий": "both meanings are explained only with the word квітка",
     "копний": "СУМ-20 explains ко́пний only with a numbered sense of another word: «копа́ 4»",
     "коровий": "for the meaning «від: кір» ULIF allows both stresses: ко́рови́й",
