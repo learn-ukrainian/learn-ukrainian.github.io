@@ -13,7 +13,10 @@ export interface HeritageAttestation {
   detail?: string;
 }
 
+const VERIFIED_ESUM_WITNESS = Symbol("verified ESUM witness");
+
 export interface HeritageStatus {
+  [VERIFIED_ESUM_WITNESS]?: { headword: string; markerClass: string; label: UsageLabel };
   classification?: string;
   attestations?: HeritageAttestation[];
   is_russianism?: boolean;
@@ -295,6 +298,8 @@ function esumHeadwordMarker(
 ): UsageLabel | null {
   const head = normalizeWord(headword ?? "");
   if (!head) return null;
+  const witness = status[VERIFIED_ESUM_WITNESS];
+  if (gloss == null && witness?.headword === head && witness.markerClass === markerClass) return witness.label;
   for (const attestation of status.attestations ?? []) {
     const source = String(attestation.source ?? "").toLocaleLowerCase("uk");
     if (source !== "esum" && source !== "есум") continue;
@@ -306,6 +311,24 @@ function esumHeadwordMarker(
     return usageLabel(USAGE_LABEL_CODES[markerClass], "lemma", [esumLocator(attestation.ref)], match[0].trim());
   }
   return null;
+}
+
+function esumMarkerClass(classification: string): string {
+  return USAGE_LABEL_CODES[classification] === "arch" ? "authentic-archaism" : classification;
+}
+
+/** Retain the attributed witness after checking the referent, without the legacy gloss. */
+export function preserveEsumWitness(status: unknown, headword: string, gloss: string | null): unknown {
+  if (!status || typeof status !== "object" || !gloss) return status;
+  const heritage = status as HeritageStatus;
+  const markerClass = esumMarkerClass(heritage.classification ?? "");
+  if (!Object.hasOwn(USAGE_MARKER_RES, markerClass)) return status;
+  const label = esumHeadwordMarker(heritage, markerClass, headword, gloss);
+  if (!label) return status;
+  return {
+    ...heritage,
+    [VERIFIED_ESUM_WITNESS]: { headword: normalizeWord(headword), markerClass, label },
+  };
 }
 
 function usageLabel(
@@ -340,7 +363,7 @@ function treasuredLabel(
     return usageLabel(null, "unresolved", [], null, "no_headword_etymology");
   }
   const code = USAGE_LABEL_CODES[classification];
-  const markerClass = code === "arch" ? "authentic-archaism" : classification;
+  const markerClass = esumMarkerClass(classification);
   // A headword-slot label on the modern card for the same headword binds. An
   // ЕСУМ headword-slot marker with the same referent is a historical witness.
   // The modern card decides current register (archaism, dialect); a historism

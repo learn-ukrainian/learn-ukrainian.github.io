@@ -27,6 +27,7 @@
  */
 
 import { CEFR_LEVELS, parseCefrLevel, type CefrLevel } from './levels';
+import { withholdUnsourcedDescription } from './unsourced-description';
 import { vesumFormKey, type VesumFormResult } from './vesum-form-key';
 
 export type PasteCandidateStatus = 'atlas_attested' | 'vesum_form' | 'unverified';
@@ -80,15 +81,9 @@ export function buildAtlasAttestationIndex(
   return index;
 }
 
-function cleanGloss(gloss: string | null): string | null {
-  if (!gloss) return null;
-  const trimmed = gloss.trim();
-  return trimmed.length > 0 ? trimmed : null;
-}
-
 function attestedCandidateFromRow(text: string, row: AtlasAttestationRow): PasteCandidate {
   const cefr = parseCefrLevel(row.c);
-  const gloss = cleanGloss(row.g);
+  const gloss = withholdUnsourcedDescription(row.g)?.trim() ?? null;
   return {
     text,
     cefr,

@@ -21,6 +21,7 @@ import { normalizeAtlasText, normalizeSlugForHash } from "./normalize.ts";
 import { PRACTICE_LEVELS, type PracticeLevel } from "./runtime-contract.ts";
 import { rankSearchResults, type SearchAlias, type SearchRow } from "./search.ts";
 import { withholdLegacySovietCitations } from "./soviet-citation-withholding.ts";
+import { projectEntryDescription, withholdUnsourcedDescription } from "./unsourced-description.ts";
 import type { PracticeDeckData } from "./srs.ts";
 
 export interface AtlasFetch {
@@ -487,8 +488,9 @@ export class HttpAtlasDataSource implements AtlasDataSource {
       };
       const record = payload.records.find((item) => item.slug === slug);
       if (!record) return { kind: "missing", version: manifest.dataVersion, slug };
+      const entry = projectEntryDescription(withholdLegacySovietCitations(record.entry));
       return { kind: "entry", version: manifest.dataVersion,
-        record: { ...record, entry: withholdLegacySovietCitations(record.entry) } };
+        record: { ...record, entry } };
     });
   }
 
@@ -546,7 +548,7 @@ export class HttpAtlasDataSource implements AtlasDataSource {
       for (const payload of articlePayloads) {
         for (const row of payload.records) {
           if (admitsSearchArticle(row, normalizedQuery)) {
-            articlesBySlug.set(row.s, row);
+            articlesBySlug.set(row.s, { ...row, g: withholdUnsourcedDescription(row.g) });
           }
         }
       }

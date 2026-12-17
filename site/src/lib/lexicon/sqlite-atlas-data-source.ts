@@ -44,6 +44,7 @@ import { readPracticeIndexItems } from "./practice-index-files.ts";
 import { PRACTICE_LEVELS, type PracticeLevel } from "./runtime-contract.ts";
 import { rankSearchResults, type SearchAlias, type SearchRow } from "./search.ts";
 import { withholdLegacySovietCitations } from "./soviet-citation-withholding.ts";
+import { projectEntryDescription, withholdUnsourcedDescription } from "./unsourced-description.ts";
 import type { PracticeDeckData } from "./srs.ts";
 
 /** Shared with exporter Python + vitest vectors — letter/mark tokens only (no digits). */
@@ -257,7 +258,7 @@ export class SqliteAtlasDataSource implements AtlasDataSource {
         this.recordsBySlug.set(slug, {
           slug,
           kind,
-          entry: withholdLegacySovietCitations(entry),
+          entry: projectEntryDescription(withholdLegacySovietCitations(entry)),
           aliases: aliasesBySlug.get(slug) ?? [],
           relations: relationsBySlug.get(slug) ?? [],
           provenance: provenanceBySlug.get(slug) ?? [],
@@ -281,7 +282,8 @@ export class SqliteAtlasDataSource implements AtlasDataSource {
         );
       }
       if (existsSync(searchIndexPath) && existsSync(searchAliasesPath)) {
-        this.articleRows = JSON.parse(readFileSync(searchIndexPath, "utf-8")) as SearchRow[];
+        const rows = JSON.parse(readFileSync(searchIndexPath, "utf-8")) as SearchRow[];
+        this.articleRows = rows.map((row) => ({ ...row, g: withholdUnsourcedDescription(row.g) }));
         this.aliasRows = JSON.parse(readFileSync(searchAliasesPath, "utf-8")) as SearchAlias[];
       } else {
         this.articleRows = (
@@ -303,7 +305,7 @@ export class SqliteAtlasDataSource implements AtlasDataSource {
           const out: SearchRow = {
             l: row.display_head,
             s: row.slug,
-            g: row.gloss?.trim() || null,
+            g: withholdUnsourcedDescription(row.gloss?.trim()),
             r: row.display_head,
             t: row.entry_type,
           };

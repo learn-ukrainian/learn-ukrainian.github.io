@@ -2138,7 +2138,10 @@ describe('LexiconPractice', () => {
     expect(requested.some((url) => url.includes('search-index.json'))).toBe(false);
   });
 
-  test('enriches an Atlas-only custom-deck key in the live flashcard session via its prefix shard', async () => {
+  test.each([
+    ['cat', 'cat'],
+    ['Свійська тварина', 'кіт'],
+  ])('projects the Atlas browse gloss %s in a custom-deck flashcard session', async (gloss, expectedBack) => {
     const customSet: CustomSet = {
       id: 'session-atlas-cat',
       title: 'Коти з Атласу: сесія',
@@ -2159,7 +2162,7 @@ describe('LexiconPractice', () => {
       if (url.includes('practice-index.A1.json')) return okJson({ deckVersion: 'empty', level: 'A1', items: [] });
       if (url.includes('practice-lexemes.A1.json')) return okJson({ deckVersion: 'empty', level: 'A1', lexemes: [] });
       if (url.includes('practice-cloze.A1.json')) return okJson({ cloze: [] });
-      if (url.includes('/lexicon/browse/%D0%9A.json')) return okJson([{ l: 'кіт', s: 'кіт', g: 'cat', t: 'lemma', c: 'A1' }]);
+      if (url.includes('/lexicon/browse/%D0%9A.json')) return okJson([{ l: 'кіт', s: 'кіт', g: gloss, t: 'lemma', c: 'A1' }]);
       return notFoundResponse();
     });
 
@@ -2178,7 +2181,7 @@ describe('LexiconPractice', () => {
     await waitFor(() => expect(container.querySelector('[data-activity="flashcard"]')).toBeInTheDocument());
     const flashcard = container.querySelector<HTMLElement>('[data-activity="flashcard"]')!;
     await user.click(flashcard);
-    expect(container.querySelector('.flashcard-back .flashcard-word')).toHaveTextContent('cat');
+    expect(container.querySelector('.flashcard-back .flashcard-word')).toHaveTextContent(expectedBack);
     expect(container.querySelectorAll('.flashcard-subtitle')).toHaveLength(0);
     expect(requested.filter((url) => url.includes('/lexicon/browse/%D0%9A.json'))).toHaveLength(1);
     expect(requested.some((url) => url.includes('search-shards.json'))).toBe(false);

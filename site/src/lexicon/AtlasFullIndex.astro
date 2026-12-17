@@ -6,6 +6,7 @@
 import flaggedRows from "../data/lexicon-browse-flagged.json";
 import browseMeta from "../data/lexicon-browse-meta.json";
 import { UKRAINIAN_ALPHABET } from "../lib/lexicon/levels";
+import { withholdUnsourcedDescription } from "../lib/lexicon/unsourced-description";
 
 const clsLabels = {
   avoid: "уникати",
@@ -40,7 +41,7 @@ const totalLabelEn = `${totalCount.toLocaleString("en-US")} atlas entries · ${U
   class="atlas-index"
   data-atlas-index
   data-browse-meta={JSON.stringify(browseMeta)}
-  data-flagged-rows={JSON.stringify(flaggedRows)}
+  data-flagged-rows={JSON.stringify(flaggedRows.map((row) => ({ ...row, g: withholdUnsourcedDescription(row.g) })))}
   data-total-label-uk={totalLabelUk}
   data-total-label-en={totalLabelEn}
 >
@@ -130,6 +131,7 @@ const totalLabelEn = `${totalCount.toLocaleString("en-US")} atlas entries · ${U
 
 <script>
   import { UKRAINIAN_ALPHABET } from "../lib/lexicon/levels";
+  import { withholdUnsourcedDescription } from "../lib/lexicon/unsourced-description";
 
 type BrowseRow = {
   l: string;
@@ -446,7 +448,15 @@ type BrowseRow = {
       try {
         const response = await fetch(`/lexicon/browse/${encodeURIComponent(letter)}.json`);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const rows = (await response.json()) as BrowseRow[];
+        const publishedRows = (await response.json()) as BrowseRow[];
+        const rows = publishedRows.map((row) => {
+          const g = withholdUnsourcedDescription(row.g);
+          if (g === row.g) return row;
+          // Legacy "hay" stores the headword, gloss, then romanization.
+          const prefix = `${row.l.toLowerCase()} ${row.g?.toLowerCase() ?? ""}`;
+          const hay = row.hay?.startsWith(prefix) ? row.l + row.hay.slice(prefix.length) : undefined;
+          return { ...row, g, hay };
+        });
         cache.set(letter, rows);
         // Guard against a stale fetch: if a newer letter was selected while this
         // request was in flight, drop the result rather than clobber the active letter.

@@ -5,9 +5,15 @@ import { expect, test } from './support/hardened-browser.mjs';
 const entries = [
   ['кричачи', 'bare'], ['найактивніше', 'bare'], ['самолікуватися', 'bare'],
   ['абак', 'thin'], ['абака', 'thin'], ['аби-то', 'thin'],
-  ['а', 'rich'], ['абажур', 'rich'], ['абат', 'rich'],
+  ['абажур', 'thin'], ['абат', 'thin'],
+  ['а', 'rich'], ['вода', 'rich'], ['книга', 'rich'],
   ['виникати', 'heteronym'],
 ] as const;
+
+const withheldDescriptions = new Map([
+  ['абажур', 'Дашок різної форми і з різного матеріалу'],
+  ['абат', 'Глава католицького чоловічого монастиря'],
+]);
 
 test.describe('thin entry', () => {
   for (const [slug, tier] of entries) {
@@ -51,8 +57,16 @@ test.describe('thin entry', () => {
             await expect(page.locator('html')).toHaveAttribute('data-chrome-locale', locale);
             await page.evaluate((theme) => document.documentElement.setAttribute('data-theme', theme), theme);
             const note = article.locator('.atlas-enrichment-note');
+            const withheld = withheldDescriptions.get(slug);
+            if (withheld) {
+              await expect(article.locator('.word-pos')).not.toContainText(withheld);
+              await expect(article.getByText('курсова фраза / chunk', { exact: true })).toHaveCount(0);
+            }
             if (tier === 'rich') {
               await expect(note).toHaveCount(0);
+              if (slug === 'вода' || slug === 'книга') {
+                await expect(article.locator('.def-source .src-pill').filter({ hasText: /^(СУМ-20|ВТС)$/ }).first()).toBeVisible();
+              }
             } else if (tier !== 'heteronym') {
               await expect(note).toHaveAttribute('data-atlas-tier', tier);
               await expect(note.locator(`p [data-loc="${locale}"]`)).toBeVisible();
