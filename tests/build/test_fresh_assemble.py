@@ -3640,6 +3640,14 @@ def test_dialogue_line_audio_keeps_bounds_and_credit_on_the_matching_line(
         return
     assert res_audio.passed, res_audio.to_dict()
     mdx = (site_dir / "1.mdx").read_text(encoding="utf-8")
+    # Trial learners must reach the gloss deck before the reference cards.
+    vocabulary = mdx.split('<TabItem label="Словник — Vocabulary">', 1)[1].split("</TabItem>", 1)[0]
+    assert '"front":"привіт","back":"hi"' in vocabulary
+    if trial is not None:
+        assert vocabulary.index("<FlashcardDeck") < vocabulary.index("<VocabCard")
+        assert 'title="Word reference"' in vocabulary
+    else:
+        assert vocabulary.index("<VocabCard") < vocabulary.index("<FlashcardDeck")
     dlg_jsx = re.search(r"<DialogueBox[\s\S]*?/>", mdx)
     assert dlg_jsx is not None
     props = assemble.component_props_from_jsx(dlg_jsx.group(0))

@@ -484,6 +484,10 @@
   flex-shrink: 0;
 }
 
+:global(.trial-vocab-reference) .vocabCardVisual:empty {
+  display: none;
+}
+
 .vocabCardEmoji {
   font-size: 3.5rem;
   line-height: 1;

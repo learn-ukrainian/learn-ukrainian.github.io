@@ -444,6 +444,7 @@ def generate_mdx(
     include_activities_tab: bool = True,
     audio_vocabulary: list[dict] | None = None,
     workbook_only: bool = False,
+    vocab_deck_first: bool = False,
 ) -> str:
     """Convert markdown content to MDX.
 
@@ -467,6 +468,7 @@ def generate_mdx(
         include_activities_tab: When False (e.g. ``about`` lessons with no activities),
             omit the Activities/Вправи tab instead of rendering an empty placeholder.
         audio_vocabulary: Validated clips for vocabulary taught by ear.
+        vocab_deck_first: Show bilingual flashcards before the word reference in the A1 trial.
         workbook_only: Show just the workbook exercises when present.
     """
     def edit(text: str) -> EditLog:
@@ -653,6 +655,7 @@ sidebar:
                 word_card_link_report.extend(observations)
         vocab_content = vocab_items_to_components(
             vocab_items, vocab_header, atlas_hrefs=atlas_hrefs, include_card_title=not is_a1,
+            deck_first=vocab_deck_first,
         )
         # Strip the H2 header - the tab label serves as the header
         vocab_content = re.sub(r'^## [^\n]+\n+', '', vocab_content)

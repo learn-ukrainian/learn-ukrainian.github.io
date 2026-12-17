@@ -582,7 +582,8 @@ def vocab_items_to_markdown(items: list[dict], header_text: str = "Vocabulary") 
 
 def vocab_items_to_components(items: list[dict], header_text: str = "Vocabulary", *,
                               atlas_hrefs: dict[int, str] | None = None,
-                              include_card_title: bool = True) -> str:
+                              include_card_title: bool = True,
+                              deck_first: bool = False) -> str:
     """Render browsable vocabulary cards plus a flashcard deck of every glossed word."""
     cards = []
     words = []
@@ -638,16 +639,16 @@ def vocab_items_to_components(items: list[dict], header_text: str = "Vocabulary"
     # vocab value containing a literal " at render time (#3137).
     card_json = dump_json_for_jsx(cards, compact=True)
     word_json = dump_json_for_jsx(words, compact=True)
-    title_prop = f' title="{escape_jsx(header_text)}"' if include_card_title else ""
-    block = (
-        f"## {header_text}\n\n"
-        f"<VocabCard client:only=\"react\" words={{JSON.parse(`{word_json}`)}}{title_prop} />"
-    )
+    title = "Word reference" if deck_first else header_text
+    title_prop = f' title="{escape_jsx(title)}"' if deck_first or include_card_title else ""
+    reference = f'<VocabCard client:only="react" words={{JSON.parse(`{word_json}`)}}{title_prop} />'
+    if deck_first:
+        reference = f'<div className="trial-vocab-reference">\n\n{reference}\n\n</div>'
     # The VocabCard face shows no meaning; the deck back is where the learner finds
     # it, so even a single glossed word (A1 lesson 1.2 teaches just "мама") gets a deck.
-    if not cards:
-        return block
-    return f"{block}\n\n<FlashcardDeck client:only=\"react\" cards={{JSON.parse(`{card_json}`)}} />"
+    deck = f'<FlashcardDeck client:only="react" cards={{JSON.parse(`{card_json}`)}} />' if cards else ""
+    blocks = (deck, reference) if deck_first else (reference, deck)
+    return "\n\n".join((f"## {header_text}", *filter(None, blocks)))
 
 
 def b1_vocab_items_to_markdown(items: list[dict], header_text: str = "\u0421\u043b\u043e\u0432\u043d\u0438\u043a") -> str:
