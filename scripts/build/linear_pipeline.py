@@ -1874,7 +1874,7 @@ def _build_dictionary_context(
         ]
         definition = _sum20_definition_text(definitions)
         if definition:
-            entry.append(f"  - СУМ-20 definition: {_truncate_prompt_text(definition, definition_chars)}")
+            entry.append(f"  - Supplemental СУМ-20 definition: {_truncate_prompt_text(definition, definition_chars)}")
 
         style_note = _dictionary_hit_text(style_notes)
         if style_note:
@@ -2555,11 +2555,18 @@ def _render_wiki_knowledge_packet(
         [
             "## MCP Dictionary Verification",
             "",
-            "Use the canonical `sources` MCP tools for live dictionary checks:",
-            "- `mcp__sources__verify_lemma` for VESUM morphology and inflections.",
-            "- `mcp__sources__search_style_guide` for russianisms, surzhyk, calques, and paronym-risk phrases.",
-            "- `mcp__sources__query_sum20` for official СУМ-20 definitions when an entry is available.",
-            "- `mcp__sources__query_slovnyk_me(dict=\"vts\")` for ВТС modern meanings when СУМ-20 has no entry.",
+            "Use VESUM (`mcp__sources__verify_lemma`) for form existence and grammar. Use ULIF for "
+            "paradigms, stress, short meanings, and lexical relations where it has the relevant answer. "
+            "For short meaning, check the matching homonym's `sense_gloss` in "
+            "`mcp__sources__query_ulif_records`, then use `query_sum20` for an applicable gap "
+            "and `query_slovnyk_me` with `dict=\"vts\"` last, citing ВТС by name. "
+            "A missing СУМ-20 article says nothing about the word. If ULIF cannot be checked, "
+            "leave the meaning unresolved.",
+            "",
+            "Use Правопис 2019 for spelling, Грінченко for historical Ukrainian attestation, and ЕСУМ "
+            "for etymology. Check Russianisms and calques against both the Антоненко-Давидович "
+            "structured index (`search_style_guide`) and full text (`search_text` with "
+            "`source_file='antonenko-davydovych-yak-my-hovorymo'`). Use only Ukrainian-language evidence.",
             "",
             "Verify suspicious forms before using them in prose, vocabulary, "
             "activities, or resources. Do not call legacy `scripts.rag` or "

@@ -630,13 +630,18 @@ class TestQueryUlifRecordsHandler:
         assert props["items"]["type"] == "string"
 
     def test_vet_vocabulary_schema(self, server_module):
+        """Defect class: the supplemental definition helper presents itself as a primary source."""
         tools = _run(server_module.list_tools())
         tool = next(tool for tool in tools if tool.name == "vet_vocabulary")
         assert tool.input_schema["required"] == ["words"]
         assert tool.input_schema["properties"]["words"]["type"] == "array"
-        assert tool.input_schema["properties"]["include_definitions"]["default"] is False
-        assert "СУМ-20" in tool.description
+        definitions = tool.input_schema["properties"]["include_definitions"]
+        assert definitions["default"] is False
         assert "СУМ-11" not in tool.description
+        for hint in (tool.description, definitions["description"]):
+            assert "supplemental" in hint
+            assert "stored ВТС" in hint
+            assert hint.index("query_ulif_records") < hint.index("СУМ-20") < hint.index("ВТС")
 
     def test_no_tool_offers_sum11(self, server_module):
         """Defect class: a door back to СУМ-11 in a tool name, an argument choice or a description."""
@@ -651,8 +656,10 @@ class TestQueryUlifRecordsHandler:
         content, is_error, outcome = _run(server_module._dispatch_tool_call("search_definitions", {"query": "мова"}))
         assert is_error is True
         assert outcome["error_code"] == "source_closed"
-        for name in ("СУМ-20", "ВТС", "ULIF", "Грінченко"):
-            assert name in content[0].text
+        hint = content[0].text
+        assert "VESUM (verify_word) for form existence and grammar" in hint
+        assert hint.index("ULIF") < hint.index("СУМ-20") < hint.index("ВТС")
+        assert "Грінченко (search_grinchenko_1907) for historical Ukrainian attestation only" in hint
 
     def test_old_tool_name_refusal_reaches_the_caller(self, server_module):
         """Defect class: the wire layer hides the reason behind its generic failure text."""

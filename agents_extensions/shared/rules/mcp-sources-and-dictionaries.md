@@ -16,10 +16,10 @@ paths:
 > but is no longer the canonical name.
 
 ## Core tools (always use)
-- `mcp__sources__verify_word` / `mcp__sources__verify_words` / `mcp__sources__verify_lemma` — VESUM morphological dictionary (409K lemmas, 6.7M forms). Also surfaces `is_archaic` and `has_archaic_forms` metadata flags for forms tagged as historical.
-- `mcp__sources__query_ulif` — ULIF («Словники України on-line» УМІФ НАН України, 269K entries, 336K sections, 4.74M forms with normative stress where attested in `data/sources.db`). Serves inflectional paradigms with stress where attested, synonyms, antonyms, and phraseology from the complete local copy only (never the network). A miss is an authoritative `not_found` citing the forms build receipt: the word is not in ULIF. Core dual-backbone tool alongside VESUM.
+- `mcp__sources__verify_word` / `mcp__sources__verify_words` / `mcp__sources__verify_lemma` — VESUM decides form existence and grammar. It supplies morphological tags and historical-form markers.
+- `mcp__sources__query_ulif` — ULIF («Словники України on-line» УМІФ НАН України) serves paradigms with per-form stress, synonyms, antonyms, and phraseology from the local copy. For the matching homonym's short meaning (`sense_gloss`), use `mcp__sources__query_ulif_records`. A `not_found` with a complete forms build receipt establishes absence from ULIF's headwords. An incomplete copy leaves the result unknown.
 - `mcp__sources__check_modern_form` — VESUM metadata extraction to explicitly check if a word has modern codified forms vs only archaic forms.
-- `mcp__sources__verify_stress` / `mcp__sources__verify_stresses` — ULIF-first stress oracle. Exact-form overrides in `scripts/data/stress_overrides.yaml` take precedence, then homonym-checked ULIF readings selected by VESUM analyses and caller `lemma`/`pos`/`tags`; the offline `ukrainian-word-stress` trie is a labelled fallback for uncovered readings. No matching dictionary reading means `pending`, never a guess; unresolved stress choices remain `ambiguous`. Results identify the selected source in `stress_source` and each reading's `source`. The oracle does not consult СУМ-20; use `query_sum20` separately for accented headwords. Returns JSON.
+- `mcp__sources__verify_stress` / `mcp__sources__verify_stresses` — consult the result's provenance for the homonym-checked ULIF reading. The oracle applies exact-form overrides from `scripts/data/stress_overrides.yaml` and can return labelled offline trie readings for uncovered forms. Unresolved choices remain `ambiguous` and an uncovered form without a reading is `pending`. Use `query_ulif` for direct access to the ULIF paradigm and `query_sum20` separately for an accented headword when ULIF has no applicable reading.
 - `mcp__sources__search_sources` — **PREFERRED unified entry point** across textbooks, literary corpora, Wikipedia, external articles, and `ukrainian_wiki`
 - `mcp__sources__search_text` — textbook content search (23K chunks, Grades 1-11)
 - `mcp__sources__search_images` — textbook image search (14K images)
@@ -38,12 +38,13 @@ paths:
 - `mcp__sources__search_ua_gec_errors` — UA-GEC (Ukrainian Grammatical Error Corpus, Grammarly UA team, MIT). Returns human-annotated error→correction pairs from 8,937 rows, filtered to russianism-relevant tags (F/Calque, F/Collocation, G/Case, G/Gender). Highest-signal evidence for register/phraseological calques that aren't in Antonenko. Pair with `search_style_guide` (structured Antonenko) and `search_text source=antonenko-davydovych-yak-my-hovorymo` (full-text Antonenko prose) for the complete russianism evidence layer.
 - `mcp__sources__search_style_guide` — Антоненко-Давидович **structured entries** (342 keyed headwords). **Calques and Russianisms.** HIGH PRIORITY. **Pair with `mcp__sources__search_text` against `source_file='antonenko-davydovych-yak-my-hovorymo'`** to also search the **full-book prose corpus (169 chunks)** — the structured index misses extensive rules, examples, and discussion present in the prose. For any Russianism verification, **query BOTH**: a phrase absent from `style_guide` may still be condemned in the prose body. Failing to do so was the H1 prompt bug (`audit/2026-05-17-judge-calibration-h1/COMPARISON.md`) — F1 collapsed because retrieval only hit the structured 342.
 - `mcp__sources__query_cefr_level` — PULS CEFR vocabulary (5.9K words, A1-C1) — check level-appropriateness
-- СУМ-11 is closed to agents, and no tool opens it, because it was made under Soviet occupation to push Ukrainian toward Russian. For modern meaning use `query_sum20`, then ВТС (`query_slovnyk_me`, dict `vts`) and `query_ulif`; for pre-Soviet attestation use `search_grinchenko_1907`.
-- `mcp__sources__search_grinchenko_1907` — Грінченко (67K entries) — historical Ukrainian dictionary from 1907. Use for pre-Soviet usage attestation; **NOT for word origins/etymology** — that's a separate concern handled by `search_esum` below.
+- For modern lexical questions use [the authority for the facet](ukrainian-linguistics.md#ukrainian-linguistic-principles). VESUM and ULIF prevail within their respective facets. For a short meaning use the ULIF `sense_gloss` first. Use `query_sum20` for a gap, then a named ВТС record via `query_slovnyk_me` with `dict="vts"` if the gap remains. A СУМ-20 miss provides no evidence about the word. Keep СУМ-20 mirror records labelled as mirrors.
+- `mcp__sources__vet_vocabulary` — `include_definitions` adds supplemental definitions from СУМ-20 or, where the tool finds no article, the stored ВТС copy. The helper does not query ULIF. Check `query_ulif_records` first and keep each definition's source label.
+- `mcp__sources__search_grinchenko_1907` — use Грінченко's Ukrainian headwords and usage citations for pre-Soviet attestation. Use only Ukrainian-language evidence.
 - `mcp__sources__search_esum` — ЕСУМ etymological dictionary — canonical name for ЕСУМ. Coverage: all 6 volumes (А–Я), ~36K entries (vols 1–6 fully ingested). Optional `volume` filter (1–6); omit to search all. Falls back to a goroh.pp.ua hint if word not found.
 - `mcp__sources__search_slovnyk_me` — slovnyk.me single-source aggregator. Uses curated `sources.db` rows when present and optional live direct-entry `/dict/{slug}/{word}` fallback. Returns URL, dictionary slug, bounded snippet, `is_modern`, `is_dialect`, `is_russianism`, and `sovietization_risk`. Use when slovnyk.me specifically is required; prefer `search_heritage` for archaism-vs-Russianism decisions.
-- `mcp__sources__search_idioms` — Фразеологічний (25K entries) — Ukrainian idioms and expressions
-- `mcp__sources__search_synonyms` — Ukrajinet WordNet (122K synsets) — synonyms, antonyms. **⚠️ Synsets are largely auto-translated from Open English WordNet** per upstream README — quality audit pending (#1657 Tier 3).
+- `mcp__sources__search_idioms` — Фразеологічний provides supplemental evidence for idioms and expressions. Start with `query_ulif_phraseology`.
+- `mcp__sources__search_synonyms` — Ukrajinet WordNet supplies candidates. Start with `query_ulif_synonyms` or `query_ulif_antonyms`. Many Ukrajinet synsets are auto-translated from Open English WordNet.
 - `mcp__sources__translate_en_uk` — Балла EN→UK (79K entries) — English→Ukrainian translations. One-way only; UK→EN reverse not yet built.
 
 ## Heritage defense
@@ -61,9 +62,9 @@ The merger is intentionally conservative:
 - Антоненко-Давидович style-guide hits are included as warnings but demoted;
   a warning does not erase stronger historical or etymological evidence.
 - slovnyk.me dictionaries that duplicate canonical local tools are blocked in
-  `search_slovnyk_me`: use `query_sum20` (or ВТС for modern definitions),
-  `search_grinchenko_1907`, `search_style_guide`, `search_idioms`, or
-  `translate_en_uk` instead.
+  `search_slovnyk_me`. Use `search_grinchenko_1907`, `search_style_guide`,
+  `query_ulif_phraseology` or `search_idioms`, and `translate_en_uk` for
+  their respective lookups.
 
 For writer/reviewer prompts: call `search_heritage` before rejecting an
 unfamiliar Ukrainian-looking word as Russianism. The load-bearing example is
@@ -83,14 +84,14 @@ Our lexicon tools do not erase historical dictionaries; they contextualize them 
    - Compiled under Soviet totalitarian censorship and forced lexical Russification.
    - Closed to agents. Not erased: the Atlas build shows it to learners as `soviet_colonization_context` («Радянський окупаційний контекст») alongside its `sovietization_risk` and markers to teach learners how totalitarian censorship altered vocabulary and promoted Russian convergence.
 
-3. **СУМ-20 (2010–present) / ВТС / ULIF — Independent Ukrainian Standard:**
-   - The authoritative decolonized baseline for contemporary standard Ukrainian. **ULIF and VESUM constitute the dual computational backbone of our Single Source of Truth (SSOT) and Правопис.**
+3. **Contemporary Ukrainian:**
+   - VESUM decides form existence and grammar. ULIF supplies authoritative paradigms, stress, short meanings, and lexical relations. Use СУМ-20 for gaps and named ВТС last.
 
 ## СУМ-11 is closed to agents — issues #1659, #8964
 
 СУМ-11 is closed to agents, and no tool opens it, because it was made under Soviet occupation to push Ukrainian toward Russian. Never cite it, quote it or ask for it: `verify_source_attribution` answers such a claim as not
-acceptable, and a review receipt from it is refused. When СУМ-20, ВТС, ULIF and Грінченко have no
-answer, report the meaning as unresolved.
+acceptable, and a review receipt from it is refused. Leave a meaning unresolved when ULIF,
+СУМ-20, and named ВТС have no applicable answer.
 
 The table stays in the database for programs outside the tools of agents, chiefly these two:
 
