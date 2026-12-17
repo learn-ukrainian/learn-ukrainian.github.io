@@ -26,11 +26,14 @@ other providers retain their effort rules and explicit overrides.
 ## Execute
 
 Load the `verify-ukrainian` skill before making any Ukrainian language verdict.
-The expected SHA-256 of its `SKILL.md` is
-`5f0d7741a274849177f5cd69fe67d6011092fff0127f6d14654b758d81279b2e`.
-Check the bytes of your deployed copy against this pin. If the copy is missing or
-stale, call `mcp__sources__get_verify_ukrainian_skill` and compare its `sha256`
-with the pin before following the returned `markdown`.
+The only supported `SKILL.md` SHA-256 digests during the release transition are
+`5f0d7741a274849177f5cd69fe67d6011092fff0127f6d14654b758d81279b2e`
+(Machinery 0.1.132) and
+`552b5e8c931776736caa460f9f68cb9360b8777f42c22f5d9806558260f73b49`
+(the Machinery PR #2896 candidate).
+Check the bytes of your deployed copy against the digest for the installed Machinery
+release. If the copy is missing or stale, call `mcp__sources__get_verify_ukrainian_skill`
+and compare its `sha256` with that same digest before following the returned `markdown`.
 If no copy matches, mark the language review INCONCLUSIVE.
 
 1. **Deterministic backbone FIRST — stdout-only in a read-only review** (cheap, cite it): for a built module run `.venv/bin/python -m scripts.build.verify_shippable <track> <slug>` **without `--astro-build`**; for review coverage run `.venv/bin/python scripts/audit/module_quality_audit.py --level <track> --format json` with no `--output`; for a raw text sample run `.venv/bin/python -m scripts.audit.probe_uk_writing_score <file>`. These commands report to stdout and must not create repository artifacts in this review mode. This is NECESSARY but NOT SUFFICIENT — it cannot check facts.

@@ -1213,8 +1213,8 @@ def test_requires_prompt_bytes_preserve_quotes_markup_and_ukrainian(tmp_path: Pa
     write_questions(tmp_path, 1, batch)
 
     raw = (tmp_path / "lesson-1.requires-confirm.prompt.md").read_bytes()
-    # Pin the complete output captured before sharing the Jinja environment.
-    assert hashlib.sha256(raw).hexdigest() == "d518f521515245bea016336efb8b7d7a2e2887ccf0ccd5e8a218965e1a1b76ce"
+    # Pin the complete rendered prompt, including the skill binding instructions.
+    assert hashlib.sha256(raw).hexdigest() == "38f45116089f58ae00f422a3d468bb76276a68613f0ffcd624fae62d871b7b7c"
     rendered = raw.decode("utf-8")
     for question in batch["questions"]:
         assert f"Sentence: {question['sentence']}" in rendered
