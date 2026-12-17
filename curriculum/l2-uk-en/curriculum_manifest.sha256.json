@@ -882,7 +882,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-bridge/activities.yaml",
-      "sha256": "3acbf8d1ef0f4317eab4a7eb35dd9e48142762c7244517b70b27a2b20e88b6d5"
+      "sha256": "19358b0847159aec0a62d210a00cf3369a84a8bc5f59e133484a3cd0136cc055"
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-bridge/module.md",
@@ -898,7 +898,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-comprehensive-review/activities.yaml",
-      "sha256": "d7aa0152a1d5f3f519c77e45efc768417f7df7536abe75bba8cd6e0ba54f1444"
+      "sha256": "2863b88ea03210b09794ac44d4e9456cd78053a975275b3de816d0a4b990a7ec"
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-comprehensive-review/module.md",
@@ -914,7 +914,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-finale/activities.yaml",
-      "sha256": "4e0be55a444503d43fc92d1d533040fe45718be11ffacfcd4b9c9cd7d893a1cf"
+      "sha256": "db78a730dcdeaeef5b67e71a79eb96a94bb8e0f201efcb4e8893c69dce919294"
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-finale/module.md",
@@ -930,7 +930,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-practice-exam/activities.yaml",
-      "sha256": "4accc25d84421279adef846a5386a15884bc35f93d7b2ec20f51ecf2fed62c2f"
+      "sha256": "eab8f7ec05aa2c8516be5a77ac54d711649f81623d564e1343917a60509f235b"
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-practice-exam/module.md",
@@ -994,7 +994,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-in-vocabulary/activities.yaml",
-      "sha256": "16638b968f961e082dd52e76069a8d2605502366dbd446fa0698a3eb7cb80648"
+      "sha256": "6ac8235db5b2a34b56dd4b57aef6d8dafeefc464fec6fcea90a1c6ecebcbe1f9"
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-in-vocabulary/module.md",
@@ -1074,11 +1074,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-foundations/activities.yaml",
-      "sha256": "badcbaed52a75b2c5cb01138ba728de0aeef10846d1c807dbf654a764d0c372a"
+      "sha256": "af8be6fddbc954ddc403ae74c19eca184827dc10f0963d940e53aa6b09f8846e"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-foundations/module.md",
-      "sha256": "c5f2368eba2f357deadc5f728ffdee368e5aab70387de0dbbbe7d91ad7c0be9b"
+      "sha256": "9b9c5a3bdc73f610a5602d804a877c07cd060f1d1dfcc20d92d127e8d76bebcb"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-foundations/resources.yaml",
@@ -1110,7 +1110,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-instrumental/module.md",
-      "sha256": "b7d4e1d5cd08120d2abe57bf58b513fefdfa05490f4660d3289273244c0bd21c"
+      "sha256": "796e75c5028a41fd82b20287e8e674ac35309727232d66c750ea7b0de1b40969"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-instrumental/resources.yaml",
@@ -1122,7 +1122,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-syntax/activities.yaml",
-      "sha256": "7d3c08a70744a5d3f97b5dbf3b72a96642beeedc6209981d445825f339698252"
+      "sha256": "938e0bae7b84bb62e5bc0114f378c03f8089ecb1cc5b71b92d1f449a65a0f864"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-syntax/module.md",
@@ -1202,7 +1202,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/dative-pronouns/activities.yaml",
-      "sha256": "7f352b3293fde4b9fe492e945ba0a03a1f42193c70caf12cdcd42069664d2856"
+      "sha256": "ab18e01d25c34189cd74de242cc5b8d9040a99122e1ef68053af80514004c563"
     },
     {
       "path": "curriculum/l2-uk-en/a2/dative-pronouns/module.md",
@@ -1266,7 +1266,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/euphony-advanced/activities.yaml",
-      "sha256": "3d5cb1d1a34ae19a911eebf77cc7bc08fb83dcdb4a10c883b21917d7cf1c0657"
+      "sha256": "3088450cf20908b84426c967f33bc4bd57e95b040b17332f300c22a698a6145e"
     },
     {
       "path": "curriculum/l2-uk-en/a2/euphony-advanced/module.md",
@@ -1314,7 +1314,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/genitive-dates-numbers/activities.yaml",
-      "sha256": "1fa733382018b2d4ae89122c20d89338ac66b4df63c4351bd8e7bc85d2b8efd1"
+      "sha256": "79489723510495c76e2b19c729854cf21c86c24c6f20c655172937012aac8872"
     },
     {
       "path": "curriculum/l2-uk-en/a2/genitive-dates-numbers/module.md",
@@ -1330,7 +1330,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/genitive-intro/activities.yaml",
-      "sha256": "aaebefadc7a5aebd24782feedeceb64915545d5289fddc7c421720e49a8c22d8"
+      "sha256": "c1cdf9d9d54c9ce0d73c44e32005596918d45d57009237bc12a41068f791fbff"
     },
     {
       "path": "curriculum/l2-uk-en/a2/genitive-intro/module.md",
@@ -1538,7 +1538,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/liudyna-i-stosunky/activities.yaml",
-      "sha256": "6ad4ec0574f45b2c4442f538d699e7df934eb3037fc174c9d3224e506b005375"
+      "sha256": "03996718393e7452ffa9242c8bb6169b3f1659d8ba2baed40c764031118c979d"
     },
     {
       "path": "curriculum/l2-uk-en/a2/liudyna-i-stosunky/module.md",
@@ -1682,7 +1682,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/nature-and-traditions/activities.yaml",
-      "sha256": "a71c6cfa90e94111b00a339d961d8e6043cefc1136f1b157e6859ed82ea3e009"
+      "sha256": "d0c34d2c2226c0ce6a97de4d30472bcdf5476faae0fef3c3ba46b084ee466580"
     },
     {
       "path": "curriculum/l2-uk-en/a2/nature-and-traditions/module.md",
@@ -1794,7 +1794,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/real-conditionals/activities.yaml",
-      "sha256": "3f2f07a15c2f9e04c9d196180fe57b4572d0a65ee3ff4d544d2eab0d9fba3359"
+      "sha256": "e6d2567c7c51632c87f0a92ac1b792a5ce041def60c1db8063df3767d09ae030"
     },
     {
       "path": "curriculum/l2-uk-en/a2/real-conditionals/module.md",
@@ -1810,7 +1810,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/relative-clauses/activities.yaml",
-      "sha256": "fcd04c9e2eab0b5e3b28fc71dea5d2df23017cdeaaa6b4a660cfe0e5a8114f69"
+      "sha256": "dc6e4d256bf1441edbd1de6c6771a71ed9328287ce281deb29ebd0d18c337e40"
     },
     {
       "path": "curriculum/l2-uk-en/a2/relative-clauses/module.md",
@@ -1890,7 +1890,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/synthetic-future/activities.yaml",
-      "sha256": "08d5f6ddbc875bcb3ea04e54fa5b8f05576e605dfadf740ff552e349d3dbb8eb"
+      "sha256": "39001a58b8522166b1450349ff99bcd1481480443919621ce102d48b19926e05"
     },
     {
       "path": "curriculum/l2-uk-en/a2/synthetic-future/module.md",
@@ -14190,19 +14190,19 @@
     },
     {
       "path": "site/src/content/docs/a2/a2-bridge.mdx",
-      "sha256": "1275938da760d4488892960134a5a5a164433297d3eb073b464bd010a5c0b566"
+      "sha256": "0cefbe1e2ca974c426b808a4a2e4b6c7ed7616c271f84fa3fd5afef4382ea309"
     },
     {
       "path": "site/src/content/docs/a2/a2-comprehensive-review.mdx",
-      "sha256": "af76b324383d0b0e8363799a00fe91d0c04a9ac1ee45297e7207808496f1cc6f"
+      "sha256": "12a9aae76f0f6f6c7d6c72e618bc40e1814d99dadabf5776a566124c5354a886"
     },
     {
       "path": "site/src/content/docs/a2/a2-finale.mdx",
-      "sha256": "691bad0268173ef1c925ca0f5a3d7a3850bdc478cc7181eaefcbd52fbb83ef07"
+      "sha256": "c89222a407e19b967c221e048de20cd2803ace53f511fe2de192280780f5e433"
     },
     {
       "path": "site/src/content/docs/a2/a2-practice-exam.mdx",
-      "sha256": "005e07bfa000ec60dd285e649d018c4b1ce88f41232ad1fb2e639af236149d3e"
+      "sha256": "85b3f100c44d8078dd1102ca1cdaaee7b62cbc35d0078cf17518f1f08999ed02"
     },
     {
       "path": "site/src/content/docs/a2/all-cases-practice.mdx",
@@ -14218,7 +14218,7 @@
     },
     {
       "path": "site/src/content/docs/a2/aspect-in-vocabulary.mdx",
-      "sha256": "c0cde3fdf7dea2f9ac72c52790068298fd8bdecaf62d42714811a7feb0684543"
+      "sha256": "7e77b732025feb71ac6b446e7d46484b110e9ba8f2e8c8829fd486d57d5c10fd"
     },
     {
       "path": "site/src/content/docs/a2/aspect-mastery.mdx",
@@ -14238,7 +14238,7 @@
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-foundations.mdx",
-      "sha256": "9569d66af43189f506291e2bc5d79da3153f41797a6cf3c5d6bb6a23dd152f08"
+      "sha256": "dfa620b24dfc9194867d67e5ca45d359aecb7ca5f757d034f06039bf51ea914a"
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-genitive.mdx",
@@ -14246,11 +14246,11 @@
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-instrumental.mdx",
-      "sha256": "f76ce007902f0c83c1fba0389a8aacdc671b31c0dad3e4f130fdd0d5f4cfc757"
+      "sha256": "a8e765bdced803410d7c526552710e4747afcbaf521b2b377937b0a1f3494825"
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-syntax.mdx",
-      "sha256": "a96aaf5e7a7de4c36612137d12d724b5982cafcec8c3bfc252fcffafbfc0bf05"
+      "sha256": "948118b1ffbefbb0b71756ff42b453359c065757fd8484add5b61af3bb4cb872"
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-verbs.mdx",
@@ -14270,7 +14270,7 @@
     },
     {
       "path": "site/src/content/docs/a2/dative-pronouns.mdx",
-      "sha256": "e9142de016480a2b287b28c0d376addd84696fe96e46e3b0829133113708ea95"
+      "sha256": "d50ec931caf4a16ec68463772c5c5f574176b74812fc18ed64e6a8ad4fbd14cf"
     },
     {
       "path": "site/src/content/docs/a2/dative-verbs.mdx",
@@ -14286,7 +14286,7 @@
     },
     {
       "path": "site/src/content/docs/a2/euphony-advanced.mdx",
-      "sha256": "fecf6243779bb45935afba5c211e73adf700d2a0aa7b3e0dfc3e3ad2441362c9"
+      "sha256": "350eb6e43a8194339dbda2ea258a60315fa9b4b0212ed8131343c8de2a40a909"
     },
     {
       "path": "site/src/content/docs/a2/foundations-practice.mdx",
@@ -14298,11 +14298,11 @@
     },
     {
       "path": "site/src/content/docs/a2/genitive-dates-numbers.mdx",
-      "sha256": "9048840a4c4fb795a7c3a22a2738883eb6934237d04fcc25f08ef920bef9bdc3"
+      "sha256": "af37abcf08f1b4d0eda5a773c5d2889913328a2588364536cc2d21043e81788a"
     },
     {
       "path": "site/src/content/docs/a2/genitive-intro.mdx",
-      "sha256": "1cf9acae347c698ddc854f5af709ddb2a9f897870c8aa573a4d825e7cef24034"
+      "sha256": "7747e950750497d7ca7335aaccde7838a999901031ea18e3bde319e9cb502633"
     },
     {
       "path": "site/src/content/docs/a2/genitive-plural.mdx",
@@ -14358,7 +14358,7 @@
     },
     {
       "path": "site/src/content/docs/a2/liudyna-i-stosunky.mdx",
-      "sha256": "3967a18a77d6f62bdfd302e041896e8906b30c5e0a2a0baa6cce27a86326e554"
+      "sha256": "20e49248deb2348dfc988b52ab5068838c5a181f1e63660fa0141fa5024ee11a"
     },
     {
       "path": "site/src/content/docs/a2/locative-expanded.mdx",
@@ -14394,7 +14394,7 @@
     },
     {
       "path": "site/src/content/docs/a2/nature-and-traditions.mdx",
-      "sha256": "47e4731bc5db06d45fd60baf64b04685c87d6265e7c75ab9e113fdd8acdf0b7a"
+      "sha256": "da1834ff3961e48dc7566a42f25b47885d78ce2a6113a49382a853d1d49da54c"
     },
     {
       "path": "site/src/content/docs/a2/numerals-and-cases.mdx",
@@ -14422,11 +14422,11 @@
     },
     {
       "path": "site/src/content/docs/a2/real-conditionals.mdx",
-      "sha256": "7f3dfcba96fabaa2e8fbda4b3c209df35e4c49580454be1bad075c392319452b"
+      "sha256": "37b4bba9860080b352226a4596dd66d14fe02f04d1a624d76f7d3427fe3238dd"
     },
     {
       "path": "site/src/content/docs/a2/relative-clauses.mdx",
-      "sha256": "8cd5fda0d0b0170d84bcb53135c463ea2bdadda44c5bec23cb165cab4a518bdb"
+      "sha256": "2009df2a35cbbedd1b1b0a3708cd213c5b74e98d541b5e95e034f47629973f81"
     },
     {
       "path": "site/src/content/docs/a2/services-and-communication.mdx",
@@ -14446,7 +14446,7 @@
     },
     {
       "path": "site/src/content/docs/a2/synthetic-future.mdx",
-      "sha256": "06259e16aa2103701489e1fc5f7f3aa30c6a35b57d4b0bde4ed4f3bf9bd41ad7"
+      "sha256": "e1c7187abf620afeb5d2130c436c1e77dfc1b307ea02531f885be4b8341110a4"
     },
     {
       "path": "site/src/content/docs/a2/telling-stories-and-travel.mdx",
