@@ -139,7 +139,6 @@ git grep -lE 'scripts\.(wiki\.(sources_db|pravopys_official|slovnyk_me)|atlas\.(
 | `scripts/lexicon/build_teacher_deck_cloze.py` | Stay | Reads `textbook`, `textbooks_fts`. Also calls `verify_lemma`. |
 | `scripts/lexicon/calque_corrections.py` | Reference | Defines calque correction evidence and its source roles. |
 | `scripts/lexicon/census_atlas_6371_textbook_leftover.py` | Stay | Uses `load_atlas_lemma_keys`. |
-| `scripts/lexicon/curated_heteronyms_batch3.py` | Stay | Checks VESUM evidence for candidate heteronym identities. |
 | `scripts/lexicon/curated_membership_evidence.py` | Stay | Reads `ulif_dictua_sections`, `ulif_dictua_entries`. |
 | `scripts/lexicon/curated_seed_atlas_admission.py` | Stay | Reads `puls_cefr`. |
 | `scripts/lexicon/curated_textbook_jsonl_repromote.py` | Stay | Reads `textbooks`. Also calls `verify_word`, `verify_words`. |

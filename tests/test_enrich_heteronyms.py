@@ -6,7 +6,9 @@ import json
 import sqlite3
 from pathlib import Path
 
-from scripts.lexicon import enrich_heteronyms
+import pytest
+
+from scripts.lexicon import enrich_heteronyms, source_heteronyms
 from scripts.lexicon.sum20_lookup import lookup_sum11_colonization_context
 from tests.helpers.sum20_store import canonical_sum20_store as canonical_sum20_store
 
@@ -21,70 +23,6 @@ def test_colonization_context_builder_sets_explicit_citation_marker(tmp_path: Pa
     assert context is not None
     assert context["red_flag"] is True
     assert context["sovietization_risk"] == 0
-
-
-def test_curated_heteronyms_structure():
-    """Curated heteronyms must include all required fields for Word Atlas."""
-    for lemma, items in enrich_heteronyms.CURATED_HETERONYMS.items():
-        assert len(items) >= 2, f"Expected at least 2 heteronyms for {lemma}"
-        variant_keys = [
-            (
-                item["headword"],
-                item.get("morphology", {}).get("paradigm", {}).get("animacy"),
-                item.get("short_label"),
-            )
-            for item in items
-        ]
-        assert len(set(variant_keys)) == len(variant_keys), f"Duplicate variant entries found for {lemma}"
-        for item in items:
-            assert "headword" in item
-            assert "gloss" in item
-            assert "short_label" in item
-            assert "heritage_status" in item
-            assert "distinction_note" in item
-            assert "morphology" in item
-            assert "pronunciation" in item
-            assert "stress" in item
-
-
-def test_gorod_disambiguation():
-    """Verify город vegetable garden is distinguished from archaic город city."""
-    items = enrich_heteronyms.build_heteronyms_for_lemma("город")
-    assert items is not None
-    assert len(items) == 2
-
-    garden, city = items[0], items[1]
-
-    # Sense 0: vegetable garden (A2, modern standard)
-    assert garden["headword"] == "горо́д"
-    assert garden["cefr"] == "A2"
-    assert garden["heritage_status"]["classification"] == "standard"
-    assert garden["pronunciation"]["ipa"] == "[ɦɔˈrɔd]"
-    assert garden["morphology"]["paradigm"]["cases"]["родовий"]["singular"] == "горо́ду"
-    assert garden["morphology"]["paradigm"]["cases"]["місцевий"]["singular"] == "на горо́ді / горо́ду"
-    assert "місто" not in garden["sections"]["synonyms"]["items"]
-    assert "грядка" in garden["sections"]["synonyms"]["items"]
-
-    # Sense 1: archaic city
-    assert city["headword"] == "го́род"
-    assert city["heritage_status"]["classification"] == "authentic-archaism"
-    assert city["heritage_status"]["warning_severity"] == "treasured"
-    assert city["pronunciation"]["ipa"] == "[ˈɦɔrɔd]"
-    assert "місто" in city["sections"]["synonyms"]["items"]
-
-
-def test_sum11_parsing():
-    """Verify regex extraction of heteronyms from multi-headword СУМ-11 text."""
-    sample_text = (
-        "А́ТЛАС, у, ч. Укладений за певною системою збірник карт.\n"
-        "АТЛА́С, у, ч. Шовкова або напівшовкова тканина, блискуча з лиця."
-    )
-    parsed = enrich_heteronyms.parse_sum11_heteronyms("атлас", sample_text)
-    assert len(parsed) == 2
-    assert parsed[0]["head"] == "А́ТЛАС"
-    assert "збірник карт" in parsed[0]["body"]
-    assert parsed[1]["head"] == "АТЛА́С"
-    assert "Шовкова" in parsed[1]["body"]
 
 
 def test_apply_heteronyms_to_db(tmp_path: Path):
@@ -119,7 +57,8 @@ def test_apply_heteronyms_to_db(tmp_path: Path):
     ]
     for slug, head, gloss, heritage, syns in initial_records:
         sec = {"synonyms": syns} if syns else {}
-        p = {"lemma": slug, "url_slug": slug, "gloss": gloss, "heritage_status": {"classification": heritage}, "sections": sec}
+        p = {"lemma": slug, "url_slug": slug, "gloss": gloss, "heritage_status": {"classification": heritage}, "sections": sec,
+             "enrichment": {"stress": {"form": "за́мок", "ipa": "stored IPA of за́мок"}}}
         conn.execute("INSERT INTO article_payloads VALUES (?, 1, ?, 1)", (slug, json.dumps(p)))
         conn.execute("INSERT INTO articles VALUES (?, ?, 'noun', ?, ?)", (slug, head, gloss, heritage))
     conn.commit()
@@ -141,8 +80,9 @@ def test_apply_heteronyms_to_db(tmp_path: Path):
     assert len(g_payload["heteronyms"]) == 2
     assert g_payload["heteronyms"][0]["headword"] == "горо́д"
     assert g_payload["display_head"] == "горо́д"
-    assert g_payload["heritage_status"]["classification"] == "standard"
-    assert g_payload["sections"]["synonyms"]["items"] == ["грядка", "городчик"]
+    # The sourced entry has no gloss, heritage label or synonyms: the base values must survive.
+    assert g_payload["heritage_status"]["classification"] == "authentic-archaism"
+    assert g_payload["sections"]["synonyms"]["items"] == ["місто"]
 
     # Verify замок
     z_row = cur.execute("SELECT payload_json FROM article_payloads WHERE slug = 'замок'").fetchone()
@@ -150,9 +90,11 @@ def test_apply_heteronyms_to_db(tmp_path: Path):
     z_payload = json.loads(z_row[0])
     assert len(z_payload["heteronyms"]) == 2
     assert z_payload["display_head"] == "за́мок"
-    assert "фортеця" in z_payload["sections"]["synonyms"]["items"]
+    # The stored IPA stays with its own stressed form and is not given to another one.
+    assert z_payload["enrichment"]["stress"]["ipa"] == "stored IPA of за́мок"
+    assert g_payload["enrichment"]["stress"]["ipa"] is None
     z_art = cur.execute("SELECT display_head, gloss FROM articles WHERE slug = 'замок'").fetchone()
-    assert z_art == ("за́мок", "castle, fortress, palace")
+    assert z_art == ("за́мок", "castle / lock")
 
     # Verify атлас
     a_row = cur.execute("SELECT payload_json FROM article_payloads WHERE slug = 'атлас'").fetchone()
@@ -160,9 +102,8 @@ def test_apply_heteronyms_to_db(tmp_path: Path):
     a_payload = json.loads(a_row[0])
     assert len(a_payload["heteronyms"]) == 2
     assert a_payload["display_head"] == "а́тлас"
-    assert "збірник карт" in a_payload["sections"]["synonyms"]["items"]
     a_art = cur.execute("SELECT display_head, gloss FROM articles WHERE slug = 'атлас'").fetchone()
-    assert a_art == ("а́тлас", "atlas (bound collection of maps)")
+    assert a_art == ("а́тлас", "atlas / satin")
 
     conn.close()
 
@@ -204,13 +145,11 @@ def test_apply_heteronyms_to_manifest(tmp_path: Path):
     entries = {e["lemma"]: e for e in updated["entries"]}
 
     assert entries["город"]["display_head"] == "горо́д"
-    assert entries["город"]["sections"]["synonyms"]["items"] == ["грядка", "городчик"]
+    assert entries["город"]["gloss"] == "vegetable garden"
 
     assert entries["замок"]["display_head"] == "за́мок"
-    assert "фортеця" in entries["замок"]["sections"]["synonyms"]["items"]
 
     assert entries["атлас"]["display_head"] == "а́тлас"
-    assert "збірник карт" in entries["атлас"]["sections"]["synonyms"]["items"]
 
 
 def test_curated_heteronyms_ts_parity():
@@ -239,200 +178,6 @@ def test_curated_heteronyms_ts_parity():
             assert ts_item["url_slug"] == lemma
             ts_item_clean = {k: v for k, v in ts_item.items() if k not in ("lemma", "url_slug")}
             assert ts_item_clean == py_item, f"Drift detected for {lemma} entry #{i} ({py_item['headword']})"
-
-
-def test_batch3_lemmas_not_duplicated_from_earlier_batches():
-    """Verify batch 3's 32 lemmas are net-new (варення and бубон were dropped as dupes)."""
-    from scripts.lexicon.curated_heteronyms_batch import CURATED_HETERONYMS_BATCH
-    from scripts.lexicon.curated_heteronyms_batch2 import CURATED_HETERONYMS_BATCH_2
-    from scripts.lexicon.curated_heteronyms_batch3 import CURATED_HETERONYMS_BATCH_3
-
-    assert len(CURATED_HETERONYMS_BATCH_3) == 32
-    earlier = set(CURATED_HETERONYMS_BATCH) | set(CURATED_HETERONYMS_BATCH_2)
-    assert earlier & set(CURATED_HETERONYMS_BATCH_3) == set()
-    assert "варення" not in CURATED_HETERONYMS_BATCH_3
-    assert "бубон" not in CURATED_HETERONYMS_BATCH_3
-    assert "копати" in CURATED_HETERONYMS_BATCH_3
-    assert "коханий" in CURATED_HETERONYMS_BATCH_3
-
-
-def test_pokii_disambiguation():
-    """Verify покій peace/tranquility vs chamber/room disambiguation (batch 5)."""
-    items = enrich_heteronyms.build_heteronyms_for_lemma("покій")
-    assert items is not None
-    assert len(items) == 2
-
-    peace, chamber = items[0], items[1]
-    assert peace["headword"] == "по́кій"
-    assert "peace" in peace["gloss"].lower() or "tranquility" in peace["gloss"].lower()
-    assert chamber["headword"] == "покі́й"
-    assert "room" in chamber["gloss"].lower() or "chamber" in chamber["gloss"].lower()
-    assert "soviet_colonization_context" in peace
-    assert peace["soviet_colonization_context"]["source"] == "СУМ-11 (1970–1980)"
-
-
-def test_batch7_lemmas_not_duplicated_from_earlier_batches():
-    """Verify batch 7's 32 lemmas are net-new and mutually disjoint with batches 1-6."""
-    from scripts.lexicon.curated_heteronyms_batch import CURATED_HETERONYMS_BATCH
-    from scripts.lexicon.curated_heteronyms_batch2 import CURATED_HETERONYMS_BATCH_2
-    from scripts.lexicon.curated_heteronyms_batch3 import CURATED_HETERONYMS_BATCH_3
-    from scripts.lexicon.curated_heteronyms_batch4 import CURATED_HETERONYMS_BATCH_4
-    from scripts.lexicon.curated_heteronyms_batch5 import CURATED_HETERONYMS_BATCH_5
-    from scripts.lexicon.curated_heteronyms_batch6 import CURATED_HETERONYMS_BATCH_6
-    from scripts.lexicon.curated_heteronyms_batch7 import CURATED_HETERONYMS_BATCH_7
-
-    assert len(CURATED_HETERONYMS_BATCH_7) == 32
-    assert sum(len(v) for v in CURATED_HETERONYMS_BATCH_7.values()) == 65
-    earlier = (
-        set(CURATED_HETERONYMS_BATCH)
-        | set(CURATED_HETERONYMS_BATCH_2)
-        | set(CURATED_HETERONYMS_BATCH_3)
-        | set(CURATED_HETERONYMS_BATCH_4)
-        | set(CURATED_HETERONYMS_BATCH_5)
-        | set(CURATED_HETERONYMS_BATCH_6)
-    )
-    assert earlier & set(CURATED_HETERONYMS_BATCH_7) == set()
-    assert "банник" in CURATED_HETERONYMS_BATCH_7
-    assert "бережений" in CURATED_HETERONYMS_BATCH_7
-    assert "буритися" in CURATED_HETERONYMS_BATCH_7
-    assert "важниця" in CURATED_HETERONYMS_BATCH_7
-    assert "валковий" in CURATED_HETERONYMS_BATCH_7
-    assert "виправний" in CURATED_HETERONYMS_BATCH_7
-    assert "випробуваний" in CURATED_HETERONYMS_BATCH_7
-    assert "значковий" in CURATED_HETERONYMS_BATCH_7
-
-    # Verify accurate per-variant heritage classifications and VESUM attestations (#8039)
-    bannik = CURATED_HETERONYMS_BATCH_7["банник"]
-    assert bannik[0]["heritage_status"]["vesum_attested"] is True
-    assert bannik[1]["heritage_status"]["vesum_attested"] is False
-    assert bannik[1]["heritage_status"]["classification"] == "authentic-dialectism"
-
-    valkovyi = CURATED_HETERONYMS_BATCH_7["валковий"]
-    assert valkovyi[0]["heritage_status"]["vesum_attested"] is True
-    assert valkovyi[1]["heritage_status"]["vesum_attested"] is False
-    assert valkovyi[1]["heritage_status"]["classification"] == "authentic-historism"
-
-    domovyi = CURATED_HETERONYMS_BATCH_7["домовий"]
-    assert domovyi[0]["heritage_status"]["vesum_attested"] is True
-    assert domovyi[1]["heritage_status"]["vesum_attested"] is False
-    assert domovyi[1]["heritage_status"]["classification"] == "authentic-folklorism"
-
-    znachkovyi = CURATED_HETERONYMS_BATCH_7["значковий"]
-    assert znachkovyi[0]["heritage_status"]["classification"] == "standard"
-    assert znachkovyi[1]["heritage_status"]["classification"] == "authentic-historism"
-    assert znachkovyi[1]["heritage_status"]["vesum_attested"] is True
-
-    burytysya = CURATED_HETERONYMS_BATCH_7["буритися"]
-    assert burytysya[0]["heritage_status"]["classification"] == "authentic-dialectism"
-
-    vazhnytsya = CURATED_HETERONYMS_BATCH_7["важниця"]
-    assert vazhnytsya[2]["heritage_status"]["classification"] == "authentic-historism"
-
-    vidrubnyi = CURATED_HETERONYMS_BATCH_7["відрубний"]
-    assert vidrubnyi[1]["heritage_status"]["classification"] == "authentic-historism"
-
-    zakupka = CURATED_HETERONYMS_BATCH_7["закупка"]
-    assert zakupka[0]["heritage_status"]["classification"] == "authentic-archaism"
-
-    vyprobuvanyi = CURATED_HETERONYMS_BATCH_7["випробуваний"]
-    assert vyprobuvanyi[0]["heritage_status"]["vesum_attested"] is True
-    assert vyprobuvanyi[1]["heritage_status"]["vesum_attested"] is False
-
-    berezhenyi = CURATED_HETERONYMS_BATCH_7["бережений"]
-    assert berezhenyi[0]["heritage_status"]["vesum_attested"] is True
-    assert berezhenyi[1]["heritage_status"]["vesum_attested"] is False
-
-    zaznanyi = CURATED_HETERONYMS_BATCH_7["зазнаний"]
-    assert zaznanyi[0]["heritage_status"]["vesum_attested"] is True
-    assert zaznanyi[1]["heritage_status"]["vesum_attested"] is False
-    assert "дитинстві" in zaznanyi[0]["soviet_colonization_context"]["definition"]
-    assert "юності" not in zaznanyi[0]["soviet_colonization_context"]["definition"]
-    assert "Барв." in zaznanyi[1]["soviet_colonization_context"]["definition"]
-    assert "Геть з дороги" not in zaznanyi[1]["soviet_colonization_context"]["definition"]
-
-
-def test_batch9_lemmas_not_duplicated_from_earlier_batches():
-    """Verify batch 9's 32 lemmas are net-new and mutually disjoint with batches 1-8."""
-    from scripts.lexicon.curated_heteronyms_batch import CURATED_HETERONYMS_BATCH
-    from scripts.lexicon.curated_heteronyms_batch2 import CURATED_HETERONYMS_BATCH_2
-    from scripts.lexicon.curated_heteronyms_batch3 import CURATED_HETERONYMS_BATCH_3
-    from scripts.lexicon.curated_heteronyms_batch4 import CURATED_HETERONYMS_BATCH_4
-    from scripts.lexicon.curated_heteronyms_batch5 import CURATED_HETERONYMS_BATCH_5
-    from scripts.lexicon.curated_heteronyms_batch6 import CURATED_HETERONYMS_BATCH_6
-    from scripts.lexicon.curated_heteronyms_batch7 import CURATED_HETERONYMS_BATCH_7
-    from scripts.lexicon.curated_heteronyms_batch8 import CURATED_HETERONYMS_BATCH_8
-    from scripts.lexicon.curated_heteronyms_batch9 import CURATED_HETERONYMS_BATCH_9
-
-    assert len(CURATED_HETERONYMS_BATCH_9) == 32
-    assert sum(len(v) for v in CURATED_HETERONYMS_BATCH_9.values()) == 64
-    earlier = (
-        set(CURATED_HETERONYMS_BATCH)
-        | set(CURATED_HETERONYMS_BATCH_2)
-        | set(CURATED_HETERONYMS_BATCH_3)
-        | set(CURATED_HETERONYMS_BATCH_4)
-        | set(CURATED_HETERONYMS_BATCH_5)
-        | set(CURATED_HETERONYMS_BATCH_6)
-        | set(CURATED_HETERONYMS_BATCH_7)
-        | set(CURATED_HETERONYMS_BATCH_8)
-    )
-    assert earlier & set(CURATED_HETERONYMS_BATCH_9) == set()
-    assert "лупання" in CURATED_HETERONYMS_BATCH_9
-    assert "люстровий" in CURATED_HETERONYMS_BATCH_9
-    assert "маячний" in CURATED_HETERONYMS_BATCH_9
-    assert "набігати" in CURATED_HETERONYMS_BATCH_9
-    assert "набухати" in CURATED_HETERONYMS_BATCH_9
-    assert "наварний" in CURATED_HETERONYMS_BATCH_9
-    assert "навозити" in CURATED_HETERONYMS_BATCH_9
-    assert "назубок" in CURATED_HETERONYMS_BATCH_9
-    assert "наслухати" in CURATED_HETERONYMS_BATCH_9
-    assert "настильний" in CURATED_HETERONYMS_BATCH_9
-    assert "невигода" in CURATED_HETERONYMS_BATCH_9
-    assert "неперехідний" in CURATED_HETERONYMS_BATCH_9
-    assert "неповоротний" in CURATED_HETERONYMS_BATCH_9
-    assert "оббігати" in CURATED_HETERONYMS_BATCH_9
-    assert "обводити" in CURATED_HETERONYMS_BATCH_9
-    assert "обідець" in CURATED_HETERONYMS_BATCH_9
-    assert "обрізання" in CURATED_HETERONYMS_BATCH_9
-    assert "окісний" in CURATED_HETERONYMS_BATCH_9
-    assert "окружний" in CURATED_HETERONYMS_BATCH_9
-    assert "описка" in CURATED_HETERONYMS_BATCH_9
-    assert "пахолок" in CURATED_HETERONYMS_BATCH_9
-    assert "перевозити" in CURATED_HETERONYMS_BATCH_9
-    assert "перекладка" in CURATED_HETERONYMS_BATCH_9
-    assert "переливний" in CURATED_HETERONYMS_BATCH_9
-    assert "переруб" in CURATED_HETERONYMS_BATCH_9
-    assert "попадати" in CURATED_HETERONYMS_BATCH_9
-    assert "посипатися" in CURATED_HETERONYMS_BATCH_9
-    assert "пригар" in CURATED_HETERONYMS_BATCH_9
-    assert "провозити" in CURATED_HETERONYMS_BATCH_9
-    assert "розбігатися" in CURATED_HETERONYMS_BATCH_9
-    assert "рябець" in CURATED_HETERONYMS_BATCH_9
-    assert "травник" in CURATED_HETERONYMS_BATCH_9
-
-    # Check pre-Soviet witnesses
-    lupannya = CURATED_HETERONYMS_BATCH_9["лупання"]
-    assert "Грінченко" in lupannya[0]["pre_soviet_witness"]["witness"]
-    assert "Миганіе" in lupannya[0]["pre_soviet_witness"]["quote"]
-    assert "Откалываніе" in lupannya[1]["pre_soviet_witness"]["quote"]
-
-    obidets = CURATED_HETERONYMS_BATCH_9["обідець"]
-    assert "Грінченко" in obidets[0]["pre_soviet_witness"]["witness"]
-    assert "обід" in obidets[0]["pre_soviet_witness"]["quote"].lower()
-    assert "Ободок" in obidets[1]["pre_soviet_witness"]["quote"]
-
-    # Morphology check: лупання must be singular-only, переруб genitive must be пере́рубу, травник genitive must be травника́
-    assert "plural" not in lupannya[0]["morphology"]["paradigm"]["cases"]["називний"]
-    assert "plural" not in lupannya[1]["morphology"]["paradigm"]["cases"]["називний"]
-    pererub = CURATED_HETERONYMS_BATCH_9["переруб"]
-    assert pererub[0]["morphology"]["paradigm"]["cases"]["родовий"]["singular"] == "пере́рубу"
-    travnik = CURATED_HETERONYMS_BATCH_9["травник"]
-    assert travnik[1]["morphology"]["paradigm"]["cases"]["родовий"]["singular"] == "травника́"
-
-    # Decolonization check: no normative СУМ-11 citations outside soviet_colonization_context
-    for lemma, variants in CURATED_HETERONYMS_BATCH_9.items():
-        for v in variants:
-            assert "СУМ-11" not in v["meaning"]["source"], f"Found СУМ-11 in meaning.source for {lemma}"
-            assert "СУМ-11" not in v["stress"]["source"], f"Found СУМ-11 in stress.source for {lemma}"
 
 
 def test_homonyms_with_numeric_suffixes_and_identical_stress_not_treated_as_heteronyms(
@@ -500,8 +245,6 @@ def test_homonyms_with_numeric_suffixes_and_identical_stress_not_treated_as_hete
 
     # Scanner classification uses actual live official rows, never the mocked
     # modern_sum20 bundle, curated early returns, mirrors, or SUM-11 text.
-    assert len(enrich_heteronyms.CURATED_HETERONYMS) == 420
-    assert sum(map(len, enrich_heteronyms.CURATED_HETERONYMS.values())) == 841
     with sqlite3.connect(canonical_sum20_store) as conn:
         conn.executemany(
             "INSERT INTO sum20_articles (wordid, normalized_lookup_key, stressed_headword, official_url, "
@@ -553,6 +296,17 @@ def test_homonyms_with_numeric_suffixes_and_identical_stress_not_treated_as_hete
     assert enrich_heteronyms.scan_modern_candidates()["candidate_groups_outside_curated"] == {
         "count": 1, "keys": ["candidate"],
     }
+
+
+def test_held_word_does_not_come_back_through_the_sum20_fallback(monkeypatch) -> None:
+    """Defect: a held pair returns from СУМ-20, because the fallback does not know the held words (#8964)."""
+    from scripts.lexicon import sum20_lookup
+
+    articles = [{"stressed_headword": head, "senses": [{"definition": head}]} for head in ("ТЕ́СТИ", "ТЕСТИ́")]
+    monkeypatch.setattr(sum20_lookup, "lookup_decolonized_heteronym_evidence", lambda lemma: {"modern_sum20": articles})
+    assert len(enrich_heteronyms.build_heteronyms_for_lemma("синтетичнийтест") or []) == 2
+    for word in ("копний", "відклад", "провід", "Копний", "ко́пний"):
+        assert enrich_heteronyms.build_heteronyms_for_lemma(word) is None, word
 
 
 def test_build_heteronyms_for_lemma_preserves_all_homonyms_when_stresses_differ(
@@ -626,7 +380,7 @@ def test_build_heteronyms_for_lemma_preserves_all_homonyms_when_stresses_differ(
     empty = json.loads(capsys.readouterr().out)
     assert empty["live_rows"] == 0
     assert empty["candidate_groups"] == {"count": 0, "keys": []}
-    assert empty["curated_groups_without_candidate_evidence"]["count"] == 420
+    assert empty["curated_groups_without_candidate_evidence"]["count"] == len(enrich_heteronyms.CURATED_HETERONYMS)
     with sqlite3.connect(canonical_sum20_store) as conn:
         conn.execute("ALTER TABLE sum20_articles RENAME TO unavailable_articles")
     assert enrich_heteronyms.main() == 1
@@ -655,258 +409,167 @@ def test_build_heteronyms_for_lemma_preserves_all_homonyms_when_stresses_differ(
     assert enrich_heteronyms.main() == 1
     assert json.loads(capsys.readouterr().out)["reason"] == "sum20_articles_read_unavailable"
 
-def test_curated_heteronyms_batch_13():
-    """Verify Batch 13 curated heteronyms semantics, morphology, and witnesses (#8039)."""
 
-    # 1. волохи: во́лохи vs воло́хи
-    var_волохи = enrich_heteronyms.build_heteronyms_for_lemma("волохи")
-    assert var_волохи is not None and len(var_волохи) == 2
-    assert var_волохи[0]["headword"] == "во́лохи"
-    assert var_волохи[1]["headword"] == "воло́хи"
-    assert var_волохи[0]["pre_soviet_witness"] is not None
-    assert "Номис (1864, № 8191)" in var_волохи[0]["pre_soviet_witness"]["witness"]
-    assert var_волохи[1]["pre_soviet_witness"] is not None
-    assert "Т. Шевченко (1845/1851)" in var_волохи[1]["pre_soviet_witness"]["witness"]
-
-    # 2. гвоздик: гво́здик vs гвозди́к
-    var_гвоздик = enrich_heteronyms.build_heteronyms_for_lemma("гвоздик")
-    assert var_гвоздик is not None and len(var_гвоздик) == 2
-    assert var_гвоздик[0]["headword"] == "гво́здик"
-    assert var_гвоздик[1]["headword"] == "гвозди́к"
-    assert var_гвоздик[0]["pre_soviet_witness"] is not None
-    assert "О. Стороженко (1863)" in var_гвоздик[0]["pre_soviet_witness"]["witness"]
-    assert var_гвоздик[1]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_гвоздик[1]["pre_soviet_witness"]["witness"]
-
-    # 3. містовий: мі́стовий vs містови́й
-    var_містовий = enrich_heteronyms.build_heteronyms_for_lemma("містовий")
-    assert var_містовий is not None and len(var_містовий) == 2
-    assert var_містовий[0]["headword"] == "мі́стовий"
-    assert var_містовий[1]["headword"] == "містови́й"
-    assert var_містовий[0]["pre_soviet_witness"] is not None
-    assert "І. Франко" in var_містовий[0]["pre_soviet_witness"]["witness"]
-
-    # 4. навидіти: на́видіти vs нави́діти
-    var_навидіти = enrich_heteronyms.build_heteronyms_for_lemma("навидіти")
-    assert var_навидіти is not None and len(var_навидіти) == 2
-    assert var_навидіти[0]["headword"] == "на́видіти"
-    assert var_навидіти[1]["headword"] == "нави́діти"
-    assert var_навидіти[0]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_навидіти[0]["pre_soviet_witness"]["witness"]
-    assert var_навидіти[1]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_навидіти[1]["pre_soviet_witness"]["witness"]
-
-    # 5. навидітися: на́видітися vs нави́дітися
-    var_навидітися = enrich_heteronyms.build_heteronyms_for_lemma("навидітися")
-    assert var_навидітися is not None and len(var_навидітися) == 2
-    assert var_навидітися[0]["headword"] == "на́видітися"
-    assert var_навидітися[1]["headword"] == "нави́дітися"
-    assert var_навидітися[0]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_навидітися[0]["pre_soviet_witness"]["witness"]
-    assert var_навидітися[1]["pre_soviet_witness"] is not None
-    assert "І. Франко" in var_навидітися[1]["pre_soviet_witness"]["witness"]
-
-    # 6. світок: сві́то́к vs світо́к
-    var_світок = enrich_heteronyms.build_heteronyms_for_lemma("світок")
-    assert var_світок is not None and len(var_світок) == 2
-    assert var_світок[0]["headword"] == "сві́то́к"
-    assert var_світок[1]["headword"] == "світо́к"
-    assert var_світок[0]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_світок[0]["pre_soviet_witness"]["witness"]
-    assert var_світок[1]["pre_soviet_witness"] is not None
-    assert "М. Коцюбинський" in var_світок[1]["pre_soviet_witness"]["witness"]
-
-    # 7. совик: со́вик vs сови́к
-    var_совик = enrich_heteronyms.build_heteronyms_for_lemma("совик")
-    assert var_совик is not None and len(var_совик) == 2
-    assert var_совик[0]["headword"] == "со́вик"
-    assert var_совик[1]["headword"] == "сови́к"
-
-    # 8. типик: ти́пик vs типи́к
-    var_типик = enrich_heteronyms.build_heteronyms_for_lemma("типик")
-    assert var_типик is not None and len(var_типик) == 2
-    assert var_типик[0]["headword"] == "ти́пик"
-    assert var_типик[1]["headword"] == "типи́к"
-    assert var_типик[1]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_типик[1]["pre_soviet_witness"]["witness"]
-
-    # 9. точений: то́чений vs точе́ний
-    var_точений = enrich_heteronyms.build_heteronyms_for_lemma("точений")
-    assert var_точений is not None and len(var_точений) == 2
-    assert var_точений[0]["headword"] == "то́чений"
-    assert var_точений[1]["headword"] == "точе́ний"
-    assert var_точений[0]["pre_soviet_witness"] is not None
-    assert "М. Зеров" in var_точений[0]["pre_soviet_witness"]["witness"]
-    assert var_точений[1]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_точений[1]["pre_soviet_witness"]["witness"]
-
-    # 10. требувати: тре́бувати vs требува́ти
-    var_требувати = enrich_heteronyms.build_heteronyms_for_lemma("требувати")
-    assert var_требувати is not None and len(var_требувати) == 2
-    assert var_требувати[0]["headword"] == "тре́бувати"
-    assert var_требувати[1]["headword"] == "требува́ти"
-    assert var_требувати[0]["pre_soviet_witness"] is not None
-    assert "Панас Мирний" in var_требувати[0]["pre_soviet_witness"]["witness"]
-    assert var_требувати[1]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_требувати[1]["pre_soviet_witness"]["witness"]
-
-    # 11. трухнути: тру́хнути vs трухну́ти
-    var_трухнути = enrich_heteronyms.build_heteronyms_for_lemma("трухнути")
-    assert var_трухнути is not None and len(var_трухнути) == 2
-    assert var_трухнути[0]["headword"] == "тру́хнути"
-    assert var_трухнути[1]["headword"] == "трухну́ти"
-    assert var_трухнути[0]["pre_soviet_witness"] is not None
-    assert "Ганна Барвінок (1902)" in var_трухнути[0]["pre_soviet_witness"]["witness"]
-    assert var_трухнути[1]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_трухнути[1]["pre_soviet_witness"]["witness"]
-
-    # 12. тряхнути: тря́хнути vs тряхну́ти
-    var_тряхнути = enrich_heteronyms.build_heteronyms_for_lemma("тряхнути")
-    assert var_тряхнути is not None and len(var_тряхнути) == 2
-    assert var_тряхнути[0]["headword"] == "тря́хнути"
-    assert var_тряхнути[1]["headword"] == "тряхну́ти"
-
-    # 13. тріпання: трі́пання vs тріпа́ння
-    var_тріпання = enrich_heteronyms.build_heteronyms_for_lemma("тріпання")
-    assert var_тріпання is not None and len(var_тріпання) == 2
-    assert var_тріпання[0]["headword"] == "трі́пання"
-    assert var_тріпання[1]["headword"] == "тріпа́ння"
-    assert var_тріпання[0]["pre_soviet_witness"] is not None
-    assert "І. Нечуй-Левицький" in var_тріпання[0]["pre_soviet_witness"]["witness"]
-
-    # 14. тріпати: трі́пати vs тріпа́ти
-    var_тріпати = enrich_heteronyms.build_heteronyms_for_lemma("тріпати")
-    assert var_тріпати is not None and len(var_тріпати) == 2
-    assert var_тріпати[0]["headword"] == "трі́пати"
-    assert var_тріпати[1]["headword"] == "тріпа́ти"
-    assert var_тріпати[0]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_тріпати[0]["pre_soviet_witness"]["witness"]
-
-    # 15. тріпатися: трі́патися vs тріпа́тися
-    var_тріпатися = enrich_heteronyms.build_heteronyms_for_lemma("тріпатися")
-    assert var_тріпатися is not None and len(var_тріпатися) == 2
-    assert var_тріпатися[0]["headword"] == "трі́патися"
-    assert var_тріпатися[1]["headword"] == "тріпа́тися"
-    assert var_тріпатися[0]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_тріпатися[0]["pre_soviet_witness"]["witness"]
-    assert var_тріпатися[1]["pre_soviet_witness"] is not None
-    assert "Марко Вовчок" in var_тріпатися[1]["pre_soviet_witness"]["witness"]
-
-    # 16. тріпнути: трі́пнути vs тріпну́ти
-    var_тріпнути = enrich_heteronyms.build_heteronyms_for_lemma("тріпнути")
-    assert var_тріпнути is not None and len(var_тріпнути) == 2
-    assert var_тріпнути[0]["headword"] == "трі́пнути"
-    assert var_тріпнути[1]["headword"] == "тріпну́ти"
-    assert var_тріпнути[0]["pre_soviet_witness"] is None
-    assert var_тріпнути[1]["pre_soviet_witness"] is None
-
-    # 17. тупик: ту́пик vs тупи́к
-    var_тупик = enrich_heteronyms.build_heteronyms_for_lemma("тупик")
-    assert var_тупик is not None and len(var_тупик) == 2
-    assert var_тупик[0]["headword"] == "ту́пик"
-    assert var_тупик[1]["headword"] == "тупи́к"
-    assert var_тупик[0]["pre_soviet_witness"] is None
-    assert var_тупик[1]["pre_soviet_witness"] is None
-
-    # 18. тупиковий: ту́пиковий vs тупико́вий
-    var_тупиковий = enrich_heteronyms.build_heteronyms_for_lemma("тупиковий")
-    assert var_тупиковий is not None and len(var_тупиковий) == 2
-    assert var_тупиковий[0]["headword"] == "ту́пиковий"
-    assert var_тупиковий[1]["headword"] == "тупико́вий"
-
-    # 19. тучний: ту́чний vs тучни́й
-    var_тучний = enrich_heteronyms.build_heteronyms_for_lemma("тучний")
-    assert var_тучний is not None and len(var_тучний) == 2
-    assert var_тучний[0]["headword"] == "ту́чний"
-    assert var_тучний[1]["headword"] == "тучни́й"
-    assert var_тучний[0]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_тучний[0]["pre_soviet_witness"]["witness"]
-    assert var_тучний[1]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_тучний[1]["pre_soviet_witness"]["witness"]
-
-    # 20. ферула: фе́рула vs феру́ла
-    var_ферула = enrich_heteronyms.build_heteronyms_for_lemma("ферула")
-    assert var_ферула is not None and len(var_ферула) == 2
-    assert var_ферула[0]["headword"] == "фе́рула"
-    assert var_ферула[1]["headword"] == "феру́ла"
-
-    # 21. філер: фі́лер vs філе́р
-    var_філер = enrich_heteronyms.build_heteronyms_for_lemma("філер")
-    assert var_філер is not None and len(var_філер) == 2
-    assert var_філер[0]["headword"] == "фі́лер"
-    assert var_філер[1]["headword"] == "філе́р"
-
-    # 22. фірман: фі́рман vs фірма́н
-    var_фірман = enrich_heteronyms.build_heteronyms_for_lemma("фірман")
-    assert var_фірман is not None and len(var_фірман) == 2
-    assert var_фірман[0]["headword"] == "фі́рман"
-    assert var_фірман[1]["headword"] == "фірма́н"
-    assert var_фірман[0]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_фірман[0]["pre_soviet_witness"]["witness"]
-
-    # 23. характерність: хара́ктерність vs характе́рність
-    var_характерність = enrich_heteronyms.build_heteronyms_for_lemma("характерність")
-    assert var_характерність is not None and len(var_характерність) == 2
-    assert var_характерність[0]["headword"] == "хара́ктерність"
-    assert var_характерність[1]["headword"] == "характе́рність"
-
-    # 24. хлиснути: хли́снути vs хлисну́ти
-    var_хлиснути = enrich_heteronyms.build_heteronyms_for_lemma("хлиснути")
-    assert var_хлиснути is not None and len(var_хлиснути) == 2
-    assert var_хлиснути[0]["headword"] == "хли́снути"
-    assert var_хлиснути[1]["headword"] == "хлисну́ти"
-    assert var_хлиснути[1]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_хлиснути[1]["pre_soviet_witness"]["witness"]
-
-    # 25. шабаш: ша́баш vs шаба́ш
-    var_шабаш = enrich_heteronyms.build_heteronyms_for_lemma("шабаш")
-    assert var_шабаш is not None and len(var_шабаш) == 2
-    assert var_шабаш[0]["headword"] == "ша́баш"
-    assert var_шабаш[1]["headword"] == "шаба́ш"
-    assert var_шабаш[0]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_шабаш[0]["pre_soviet_witness"]["witness"]
-    assert var_шабаш[1]["pre_soviet_witness"] is None
-
-    # 26. шаровий: ша́ровий vs шарови́й
-    var_шаровий = enrich_heteronyms.build_heteronyms_for_lemma("шаровий")
-    assert var_шаровий is not None and len(var_шаровий) == 2
-    assert var_шаровий[0]["headword"] == "ша́ровий"
-    assert var_шаровий[1]["headword"] == "шарови́й"
-
-    # 27. явлений: я́влений vs явле́ний
-    var_явлений = enrich_heteronyms.build_heteronyms_for_lemma("явлений")
-    assert var_явлений is not None and len(var_явлений) == 2
-    assert var_явлений[0]["headword"] == "я́влений"
-    assert var_явлений[1]["headword"] == "явле́ний"
-    assert var_явлений[0]["pre_soviet_witness"] is None
-    assert var_явлений[1]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_явлений[1]["pre_soviet_witness"]["witness"]
-
-    # 28. яловий: я́ловий vs яло́вий
-    var_яловий = enrich_heteronyms.build_heteronyms_for_lemma("яловий")
-    assert var_яловий is not None and len(var_яловий) == 2
-    assert var_яловий[0]["headword"] == "я́ловий"
-    assert var_яловий[1]["headword"] == "яло́вий"
-    assert var_яловий[0]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_яловий[0]["pre_soviet_witness"]["witness"]
-    assert var_яловий[1]["pre_soviet_witness"] is not None
-    assert "Грінченко (1907–1909)" in var_яловий[1]["pre_soviet_witness"]["witness"]
+def _ulif(*records: tuple[str, str], status: str = "ok", complete: bool = True) -> str:
+    """A ``query_ulif_records`` reply; without records, an answered miss or an outage."""
+    entries = [{"canonical_headword": head, "grammatical_label": "іменник чоловічого роду", "sense_gloss": meaning,
+                "status": status, "verified": status == "ok", "sections": {}} for head, meaning in records]
+    return json.dumps({"records": [{"word": "fixture", "status": status, "entries": entries,
+                                    "authoritative": status == "not_found"}], "local_copy": {"complete": complete}})
 
 
-def test_batch13_vesum_attestation_and_witness_integrity():
-    """Ensure Batch 13 has accurate vesum_attested flags and verified Grinchenko quotes."""
-    from scripts.lexicon.curated_heteronyms_batch13 import CURATED_HETERONYMS_BATCH_13
+SUM20_REPLY = """**Official СУМ-20 entries for 'атлас'**
 
-    # Lemmas without base lemma entries in VESUM
-    unattested = {"містовий", "навидіти", "навидітися", "світок", "совик", "типик", "гвоздик"}
-    for lem in unattested:
-        for v in CURATED_HETERONYMS_BATCH_13[lem]:
-            assert v["heritage_status"]["vesum_attested"] is False, f"Expected {lem} to have vesum_attested=False"
+**А́ТЛАС** (ч., іст.)
+**Source**: Словник української мови у 20 томах
+**URL**: https://sum20ua.com/?wordid=1824
+1. Збірник карт
+2. Збірник таблиць
+— Анатомічний атлас
 
-    # волохи: воло́хи (ethnonym) is attested as plural of волох, but во́лохи (body hairs) is not
-    assert CURATED_HETERONYMS_BATCH_13["волохи"][0]["heritage_status"]["vesum_attested"] is False
-    assert CURATED_HETERONYMS_BATCH_13["волохи"][1]["heritage_status"]["vesum_attested"] is True
+**АТЛА́С 1** (ч.)
+**Source**: Словник української мови у 20 томах
+**URL**: https://sum20ua.com/?wordid=1825
+1. Тканина
+2. перен. Шовкова тканина
 
-    # тупик: тупи́к (inanim dead end) is attested in VESUM, but ту́пик (anim puffin bird) is not
-    assert CURATED_HETERONYMS_BATCH_13["тупик"][0]["heritage_status"]["vesum_attested"] is False
-    assert CURATED_HETERONYMS_BATCH_13["тупик"][1]["heritage_status"]["vesum_attested"] is True
+**АТЛАС** — mirror · differs_from_official
+**URL**: https://slovnyk.me/dict/newsum/fixture
+1. Копія
+"""
+
+
+def _check(*records: tuple[str, str], word: str = "атлас", sum20: str = "No official СУМ-20 entries"):
+    """Shown meanings per stressed headword, and the reason when the group is held."""
+    sides, reason = source_heteronyms.check_group(word, source_heteronyms.parse_ulif(_ulif(*records)),
+                                                  source_heteronyms.parse_sum20(sum20))
+    return {side["headword"]: [(card["source"], card["definitions"]) for card in side["definition_cards"]]
+            for side in sides}, reason
+
+
+ULIF = "«Словники України»"
+
+
+def test_every_group_is_either_shown_from_a_named_source_or_held_with_a_reason() -> None:
+    """Defect: a hand edit adds a pair without a source, with one stress twice, or both shows and holds it (#8964)."""
+    hosts = {"СУМ-20": "https://sum20ua.com/", ULIF: "https://lcorp.ulif.org.ua/"}
+    held = json.loads(source_heteronyms.HELD_PATH.read_text(encoding="utf-8"))
+    assert all(group["reason"] for group in held.values())
+    assert not set(held) & set(enrich_heteronyms.CURATED_HETERONYMS)
+    assert {word: held[word]["reason"] for word in source_heteronyms.READ_AND_HELD} == source_heteronyms.READ_AND_HELD
+    for word, sides in enrich_heteronyms.CURATED_HETERONYMS.items():
+        heads = [side["headword"] for side in sides]
+        assert len(set(heads)) == len(heads) >= 2, word
+        for side in sides:
+            assert source_heteronyms.plain(side["headword"]) == word
+            assert side["headword"].count("\u0301") == 1
+            assert side["definition_cards"] and side["examples"] == []
+            for card in side["definition_cards"]:
+                assert card["source_url"].startswith(hosts[card["source"]]), side["headword"]
+                assert card["definitions"] and all(card["definitions"])
+            # Base synonyms belong to only one of the stresses, so neither may borrow them.
+            assert side["sections"] == {"synonyms": None, "antonyms": None}
+
+
+def test_meaning_is_the_ulif_text_word_for_word_before_sum20() -> None:
+    """Defect: СУМ-20 replaces a meaning that ULIF has, or the ULIF text is changed (decision 1)."""
+    shown, _ = _check(("а́тлас", "(альбом (карт); книга - розм.)"), ("атла́с", "(тканина)"), sum20=SUM20_REPLY)
+    assert shown == {"а́тлас": [(ULIF, ["альбом (карт); книга - розм."])], "атла́с": [(ULIF, ["тканина"])]}
+
+
+def test_sum20_fills_only_a_missing_ulif_meaning() -> None:
+    """Defect: a mirror, a merged label or the article of the other stress fills a gap, or a side stays empty (decision 2)."""
+    shown, _ = _check(("а́тлас", ""), ("атла́с", ""), sum20=SUM20_REPLY)
+    assert shown == {"а́тлас": [("СУМ-20", ["іст. Збірник карт", "іст. Збірник таблиць"])],
+                     "атла́с": [("СУМ-20", ["Тканина"])]}
+    shown, reason = _check(("а́тлас", "(альбом)"), ("атла́с", ""))
+    assert shown == {} and reason.startswith("ULIF prints no meaning for атла́с, and our copy")
+    shown, reason = _check(("а́тлас", "(альбом)"), ("атла́с", ""), sum20=SUM20_REPLY.replace("1. Тканина", "1. розм. Тканина"))
+    assert shown == {} and "prints a label" in reason
+
+
+@pytest.mark.parametrize(("records", "reason"), [
+    ([("а́тлас", "(альбом)"), ("а́тлас", "(книга)")], "one stress only"),
+    ([("а́тла́с", "(альбом)"), ("атла́с", "(тканина)")], "ULIF allows both stresses: а́тла́с"),
+    ([("А́тлас", "(річка в Україні)"), ("атла́с", "(тканина)")], "only as a name: а́тлас"),
+    ([("а́тлас", "(тканина)"), ("атла́с", "(тканина)")], "does not tell"),
+    ([("а́тлас", "(старіший; вищий)"), ("атла́с", "(вищий)")], "does not tell"),
+    ([("а́тлас", "(від: за́города)"), ("атла́с", "(від: загоро́да)")], "does not tell"),
+    ([("а́тлас", "(альбом)"), ("атла́с", "(те ж, що 'атла́с')")], "does not tell"),
+])
+def test_group_without_two_stresses_and_two_meanings_is_held(records, reason) -> None:
+    """Defect: a learner is shown a pair whose stress or meaning does not differ (decision 4)."""
+    shown, found = _check(*records)
+    assert shown == {} and reason in found
+
+
+def test_group_with_two_stresses_and_two_meanings_is_shown() -> None:
+    """Defect: a name, a second meaning or a plain pointer hides a good pair (decision 4)."""
+    shown, _ = _check(("А́тлас", "(річка в Україні)"), ("а́тлас", "(альбом)"), ("а́тлас", "(книга)"), ("атла́с", "(тканина)"))
+    assert shown == {"а́тлас": [(ULIF, ["альбом", "книга"])], "атла́с": [(ULIF, ["тканина"])]}
+    for records in ([("а́тлас", "(від: во́ло)"), ("атла́с", "(від: віл)")],
+                    [("а́тлас", "(від: жир - масть у картах)"), ("атла́с", "(від: жир - речовина)")]):
+        assert len(_check(*records)[0]) == 2
+    assert list(_check(("Ма́сниця", "(свято)"), ("масни́ця", "(посудина)"), word="масниця")[0]) == ["Ма́сниця", "масни́ця"]
+
+
+def test_unavailable_dictionary_stops_the_run_and_is_never_a_miss(tmp_path: Path, monkeypatch, capsys) -> None:
+    """Defect: an outage is recorded as "not in the dictionary", so confirmed pairs vanish from the page (decision 6)."""
+    for reply in (_ulif(("а́тлас", ""), status="unavailable"), _ulif(status="unavailable"),
+                  _ulif(("а́тлас", "(альбом)"), complete=False)):
+        with pytest.raises(source_heteronyms.LookupUnavailable):
+            source_heteronyms.parse_ulif(reply)
+    assert source_heteronyms.parse_ulif(_ulif(status="not_found")) == []
+    with pytest.raises(source_heteronyms.LookupUnavailable):
+        source_heteronyms.parse_sum20("")
+
+    server = source_heteronyms.Sources()
+    for reply in ("No official СУМ-20 entries", "**СУМ-20 mirror entries for 'атлас'**\n\n**АТЛАС** — mirror"):
+        monkeypatch.setattr(server, "call", lambda tool, arguments, reply=reply: reply)
+        with pytest.raises(source_heteronyms.LookupUnavailable):
+            server.lookup("замок")
+
+    kept, held = tmp_path / "kept.json", tmp_path / "held.json"
+    kept.write_text('{"замок": []}', encoding="utf-8")
+    held.write_text("{}", encoding="utf-8")
+
+    def outage(self, tool, arguments):
+        raise source_heteronyms.LookupUnavailable(tool)
+
+    monkeypatch.setattr(source_heteronyms.Sources, "call", outage)
+    monkeypatch.setattr(source_heteronyms, "KEPT_PATH", kept)
+    monkeypatch.setattr(source_heteronyms, "HELD_PATH", held)
+    monkeypatch.setattr("sys.argv", ["source_heteronyms.py"])
+    assert source_heteronyms.main() == 1
+    assert "UNAVAILABLE" in capsys.readouterr().err
+    assert (kept.read_text(encoding="utf-8"), held.read_text(encoding="utf-8")) == ('{"замок": []}', "{}")
+
+
+@pytest.mark.parametrize("writes", [0, 1, 2])
+def test_interrupted_run_loses_no_word(tmp_path: Path, monkeypatch, writes: int) -> None:
+    """Defect: a run stopped in or between its writes loses a word that changed files, or leaves a file that cannot be read."""
+    kept, held = tmp_path / "kept.json", tmp_path / "held.json"
+    kept.write_text('{"атлас": []}', encoding="utf-8")
+    held.write_text('{"замок": {}}', encoding="utf-8")
+    monkeypatch.setattr(source_heteronyms, "KEPT_PATH", kept)
+    monkeypatch.setattr(source_heteronyms, "HELD_PATH", held)
+    monkeypatch.setattr(source_heteronyms.Sources, "lookup", lambda self, word: ([], []))
+    # Both words change files: атлас is held now and замок is shown.
+    monkeypatch.setattr(source_heteronyms, "check_group",
+                        lambda word, records, articles: ([{"headword": word}], "") if word == "замок" else ([], "reason"))
+    monkeypatch.setattr("sys.argv", ["source_heteronyms.py"])
+    write_text, done = Path.write_text, []
+
+    def stop_after(self, text, **kwargs):
+        if len(done) == writes:
+            write_text(self, text[:5], **kwargs)
+            raise KeyboardInterrupt
+        done.append(self)
+        return write_text(self, text, **kwargs)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "write_text", stop_after)
+        with pytest.raises(KeyboardInterrupt):
+            source_heteronyms.main()
+    assert source_heteronyms.main() == 0
+    assert (list(json.loads(kept.read_text(encoding="utf-8"))), list(json.loads(held.read_text(encoding="utf-8")))) == (["замок"], ["атлас"])

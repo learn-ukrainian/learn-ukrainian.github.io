@@ -455,6 +455,19 @@ LEXICON_CONTEXT_LINES = {
         'raise ValueError(f"cannot count withheld СУМ-11 citations in {name}")',
         'raise ValueError("cannot compute a safe СУМ-11 citation withholding projection")',
     }),
+    # Historical contrast row for the Atlas, always red-flagged; heteronym meanings come from ULIF/СУМ-20 (#8964).
+    'scripts/lexicon/sum20_lookup.py': frozenset({
+        '"""Decolonized dictionary evidence lookup: official СУМ-20 + Soviet colonization context (СУМ-11).',
+        '- lookup_sum11_colonization_context: reads Soviet-era СУМ-11 rows, flagged with',
+        'def lookup_sum11_colonization_context(lemma: str, db_path: Path | str | None = None) -> dict[str, Any] | None:',
+        '"""Retrieve Soviet-era СУМ-11 interpretation explicitly contextualized for historical analysis."""',
+        'cur.execute("SELECT 1 FROM sqlite_master WHERE type=\'table\' AND name=\'sum11\'")',
+        'FROM sum11',
+        '"source": "СУМ-11 (1970–1980)",',
+        '"Зафіксовано в радянський окупаційний період (СУМ-11, 1970–1980). "',
+        'SUM-20 from the canonical file and SUM-11 from the sources collection.',
+        'col_context = lookup_sum11_colonization_context(lemma, db_path)',
+    }),
     'scripts/lexicon/thin_page_report.py': frozenset({
         '``sum11`` is excluded (rendered pages drop SUM-11 definition cards) and',
         'exempts form stubs, excludes SUM-11 definition cards, and applies a special',
@@ -471,17 +484,6 @@ CONTEXT_ONLY_FILES = {
     "site/src/lib/lexicon/word-atlas-article-model.ts": "Routes SUM-11 cards to Soviet context, excluding modern definitions.",
 }
 
-# Tracked temporary exceptions; issue #8964 will re-source and remove both.
-TEMPORARY_EXCEPTIONS = {
-    "site/src/lib/lexicon/curated-heteronyms.ts": "#8964: re-source the generated heteronym dataset.",
-    "scripts/lexicon/enrich_heteronyms.py": "#8964: replace SUM-11 heteronym enrichment inputs.",
-    "scripts/lexicon/sum20_lookup.py": "#8964: replace SUM-11 contrast lookup inputs.",
-    **{
-        f"scripts/lexicon/curated_heteronyms_batch{suffix}.py": "#8964: re-source curated heteronym inputs."
-        for suffix in ("", *(str(n) for n in range(2, 14)))
-    },
-}
-
 
 def _is_exempt(path: str, source_line: str) -> bool:
     """True if a matched line is an approved contrast-only/context reference.
@@ -490,7 +492,7 @@ def _is_exempt(path: str, source_line: str) -> bool:
     a line that reuses approved wording plus an added verification citation must NOT
     be exempt.
     """
-    if path in CONTEXT_ONLY_FILES or path in TEMPORARY_EXCEPTIONS:
+    if path in CONTEXT_ONLY_FILES:
         return True
     return source_line.strip() in RULE_CONTEXT_LINES.get(path, frozenset())
 
@@ -522,31 +524,13 @@ def test_sum11_is_not_a_tracked_verification_source() -> None:
     assert not references, "СУМ-11 is contrast-only; remove verification inputs:\n" + "\n".join(references)
 
 
-def test_temporary_exceptions_are_limited_to_issue_8964() -> None:
-    assert set(TEMPORARY_EXCEPTIONS) == {
-        "site/src/lib/lexicon/curated-heteronyms.ts",
-        "scripts/lexicon/enrich_heteronyms.py",
-        "scripts/lexicon/sum20_lookup.py",
-        "scripts/lexicon/curated_heteronyms_batch.py",
-        "scripts/lexicon/curated_heteronyms_batch2.py",
-        "scripts/lexicon/curated_heteronyms_batch3.py",
-        "scripts/lexicon/curated_heteronyms_batch4.py",
-        "scripts/lexicon/curated_heteronyms_batch5.py",
-        "scripts/lexicon/curated_heteronyms_batch6.py",
-        "scripts/lexicon/curated_heteronyms_batch7.py",
-        "scripts/lexicon/curated_heteronyms_batch8.py",
-        "scripts/lexicon/curated_heteronyms_batch9.py",
-        "scripts/lexicon/curated_heteronyms_batch10.py",
-        "scripts/lexicon/curated_heteronyms_batch11.py",
-        "scripts/lexicon/curated_heteronyms_batch12.py",
-        "scripts/lexicon/curated_heteronyms_batch13.py",
+def test_whole_file_exemptions_are_limited_to_the_two_context_display_modules() -> None:
+    """Defect: a source file is exempted as a whole, so a СУМ-11 input in it goes unseen (#8964)."""
+    assert set(CONTEXT_ONLY_FILES) == {
+        "site/src/lib/lexicon/heritage-severity.ts",
+        "site/src/lib/lexicon/word-atlas-article-model.ts",
     }
-    assert all("#8964" in reason for reason in TEMPORARY_EXCEPTIONS.values())
-    tracked = subprocess.run(
-        ["git", "ls-files", "--", *TEMPORARY_EXCEPTIONS], cwd=ROOT,
-        capture_output=True, text=True, check=True, timeout=30,
-    ).stdout.splitlines()
-    assert set(tracked) == set(TEMPORARY_EXCEPTIONS)
+    assert not any(_is_exempt(path, '"source": "СУМ-11",') for path in RULE_CONTEXT_LINES)
 
 
 def test_approved_contrast_only_line_is_exempt() -> None:

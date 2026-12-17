@@ -1,27 +1,23 @@
-import { AxeBuilder } from '@axe-core/playwright';
-import type { Page, TestInfo } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { expect, test } from './support/hardened-browser.mjs';
 
 /**
- * #10180 — historical-context source label and warning pill stay readable.
+ * #8964 — stress pairs show no СУМ-11 text, and the `.def-source` style stays readable.
  *
- * Renders real Atlas client-shell routes in Chromium (no injected DOM) and checks
- * the two affected text styles inside `.def-card.soviet-colonization-box`:
- *   1. the source label (`.def-source` text next to the pill), and
- *   2. the warning pill (`.src-pill`).
- * Ratios are WCAG 2.2 SC 1.4.3 contrast computed unrounded from the browser's
- * computed foreground and the effective (alpha-composited) background; the
- * threshold is 4.5:1 because both styles are small, non-bold-large text.
+ * Renders real Atlas client-shell routes in Chromium (no injected DOM). `сапати` is a shown
+ * pair: two tabs, reachable by keyboard, and no historical box on either side. `спірний` is a
+ * held pair: its normal article, with no tabs and no box.
  *
- * Routes: `сапати` (the route in the R5-N1 finding) and `спірний`, picked as
- * index sha256("atlas-10180-second-route") mod 55 of the curated heteronym routes
- * that are public Atlas articles with historical context on every heteronym.
- * `вода` is the non-historical control. No axe rule is disabled or excluded; axe
- * is scoped to the affected box only.
+ * #10180 measured the contrast of the historical box (`.def-card.soviet-colonization-box`) on
+ * these two routes. Its text came only from the stress-pair data, so no public page has the box
+ * now and that measurement has no page to run on. A change that shows the box again needs it back.
+ *
+ * `вода` is the control for the shared source style. Ratios are WCAG 2.2 SC 1.4.3 contrast
+ * computed unrounded from the browser's computed foreground and the effective background.
  */
 
 const MIN_RATIO = 4.5;
-const HISTORICAL_ROUTES = ['сапати', 'спірний'];
+const PAIR_ROUTES = [{ slug: 'сапати', tabCount: 2 }, { slug: 'спірний', tabCount: 0 }];
 const CONTROL_ROUTE = 'вода';
 const THEMES = ['light', 'dark'] as const;
 const VIEWPORTS = [
@@ -117,64 +113,37 @@ async function openRoute(page: Page, slug: string, theme: string) {
   await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
 }
 
-async function auditBox(page: Page, testInfo: TestInfo, label: string, panel: string) {
-  const box = page.locator(`${panel} ${BOX}`);
-  await expect(box).toBeVisible();
-  await box.scrollIntoViewIfNeeded();
-  const shot = testInfo.outputPath(`${label}.png`);
-  await box.screenshot({ path: shot });
-  await testInfo.attach(`${label}.png`, { path: shot, contentType: 'image/png' });
-
-  const labelStyle = await readStyle(page, `${panel} ${BOX} .def-source > span:not(.src-pill)`);
-  const pillStyle = await readStyle(page, `${panel} ${BOX} .def-source .src-pill`);
-  expect(pillStyle.text, 'warning pill text is preserved').toBe('Радянський окупаційний контекст');
-  expect(labelStyle.text.length, 'source label text is preserved').toBeGreaterThan(0);
-
-  const axe = await new AxeBuilder({ page }).include(`${panel} ${BOX}`).analyze();
-  const blocking = axe.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''));
-
-  const evidence = {
-    label,
-    sourceLabel: { text: labelStyle.text, fg: labelStyle.fg, bg: labelStyle.background, ratio: labelStyle.ratio },
-    warningPill: { text: pillStyle.text, fg: pillStyle.fg, bg: pillStyle.background, ratio: pillStyle.ratio },
-    axeViolations: axe.violations.map((v) => `${v.id}[${v.impact}]x${v.nodes.length}`),
-  };
-  console.log(`evidence ${JSON.stringify(evidence)}`);
-  await testInfo.attach(`${label}.json`, { body: JSON.stringify(evidence, null, 2), contentType: 'application/json' });
-
-  expect.soft(labelStyle.ratio, `source label contrast ${labelStyle.ratio} (${label})`).toBeGreaterThanOrEqual(MIN_RATIO);
-  expect.soft(pillStyle.ratio, `warning pill contrast ${pillStyle.ratio} (${label})`).toBeGreaterThanOrEqual(MIN_RATIO);
-  expect.soft(blocking.map((v) => v.id), `axe serious/critical in ${label}`).toEqual([]);
-}
-
-for (const slug of HISTORICAL_ROUTES) {
+for (const { slug, tabCount } of PAIR_ROUTES) {
   for (const theme of THEMES) {
     for (const viewport of VIEWPORTS) {
-      test(`historical context: ${slug} [${theme}, ${viewport.name} ${viewport.width}px]`, async ({ page, baseURL }, testInfo) => {
+      test(`stress pair without СУМ-11: ${slug} [${theme}, ${viewport.name} ${viewport.width}px]`, async ({ page, baseURL }) => {
         await page.setViewportSize({ width: viewport.width, height: viewport.height });
         const routeUrl = `${baseURL}/lexicon/${encodeURIComponent(slug)}/`;
         const errors = watchErrors(page, baseURL ?? '', routeUrl);
         await openRoute(page, slug, theme);
 
+        const article = page.locator('[data-word-atlas]');
+        await expect(article).toBeVisible();
         const tabs = page.locator('[role="tab"][data-heteronym-target]');
-        await expect(tabs).toHaveCount(2);
-        const name = `${slug}-${theme}-${viewport.name}`;
+        await expect(tabs).toHaveCount(tabCount);
+        await expect(page.locator(BOX)).toHaveCount(0);
+        await expect(article).not.toContainText('СУМ-11');
 
-        await expect(page.locator('#heteronym-panel-0')).toBeVisible();
-        await auditBox(page, testInfo, `${name}-panel0`, '#heteronym-panel-0');
+        if (tabCount > 0) {
+          // Keyboard: ArrowRight moves selection + focus to the second heteronym panel, ArrowLeft returns.
+          await expect(page.locator('#heteronym-panel-0')).toBeVisible();
+          await tabs.first().focus();
+          await page.keyboard.press('ArrowRight');
+          await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+          await expect(tabs.nth(1)).toBeFocused();
+          await expect(page.locator('#heteronym-panel-1')).toBeVisible();
+          await expect(page.locator('#heteronym-panel-0')).toBeHidden();
+          await expect(article).not.toContainText('СУМ-11');
 
-        // Keyboard: ArrowRight moves selection + focus to the second heteronym panel, ArrowLeft returns.
-        await tabs.first().focus();
-        await page.keyboard.press('ArrowRight');
-        await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
-        await expect(tabs.nth(1)).toBeFocused();
-        await expect(page.locator('#heteronym-panel-1')).toBeVisible();
-        await expect(page.locator('#heteronym-panel-0')).toBeHidden();
-        await auditBox(page, testInfo, `${name}-panel1`, '#heteronym-panel-1');
-
-        await page.keyboard.press('ArrowLeft');
-        await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
-        await expect(page.locator('#heteronym-panel-0')).toBeVisible();
+          await page.keyboard.press('ArrowLeft');
+          await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+          await expect(page.locator('#heteronym-panel-0')).toBeVisible();
+        }
 
         expect(errors, 'page/console/request errors').toEqual([]);
       });

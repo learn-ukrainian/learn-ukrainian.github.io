@@ -90,58 +90,6 @@
         "sha256": "9ed205663fcfca8021f4e69a0b0dbe4382040397cde77ecad28a4dd4f82e1d5d"
       },
       {
-        "path": "scripts/lexicon/curated_heteronyms_batch.py",
-        "sha256": "923f121c83b1a3f7ec345ea49e8ffa7dc533bfbed94c67ee5276204f007e0594"
-      },
-      {
-        "path": "scripts/lexicon/curated_heteronyms_batch10.py",
-        "sha256": "26f5d950c1b10a8fc969b957922233c9436225f33db3db44c58a562f43387ad2"
-      },
-      {
-        "path": "scripts/lexicon/curated_heteronyms_batch11.py",
-        "sha256": "aeda69ef9818fa3aaeb51e6c3681d0c8d01913aa4eaa3dda5ccc8aa2dfe2dfdc"
-      },
-      {
-        "path": "scripts/lexicon/curated_heteronyms_batch12.py",
-        "sha256": "12dfd5ec7f6b83f631168cc9313f26a3a9391ea3ff6ace3911e00c478cfe83cb"
-      },
-      {
-        "path": "scripts/lexicon/curated_heteronyms_batch13.py",
-        "sha256": "c7072820df7215ad156ea55f60295436b7c7e29a4b5d22affa05cc6a3f40abdf"
-      },
-      {
-        "path": "scripts/lexicon/curated_heteronyms_batch2.py",
-        "sha256": "a4a8d18eacdda3d64c489a0fc65a218488768a28146ffd5afb62ca26f9319784"
-      },
-      {
-        "path": "scripts/lexicon/curated_heteronyms_batch3.py",
-        "sha256": "b76b75273a594eadd42e3e6681fb5576ae91d40f03e76d2466e81ed9468d0b01"
-      },
-      {
-        "path": "scripts/lexicon/curated_heteronyms_batch4.py",
-        "sha256": "5202afc2c9089b26f83d51a4a3c1110a48d2c21920df8c4eb6b23c350d10c70c"
-      },
-      {
-        "path": "scripts/lexicon/curated_heteronyms_batch5.py",
-        "sha256": "0005a3db8b73b7c884e5934ff2943eec4d49a4d7c7913c834f5d90208d025b69"
-      },
-      {
-        "path": "scripts/lexicon/curated_heteronyms_batch6.py",
-        "sha256": "e60c843ef5b5f99c67b0e0356f01ee2a38f445d0f5100131d8bbc3ef69dc514a"
-      },
-      {
-        "path": "scripts/lexicon/curated_heteronyms_batch7.py",
-        "sha256": "a73993a8c475fd162d2050a03145ab95c1801b6b75e953b4ed4a87466ed0e680"
-      },
-      {
-        "path": "scripts/lexicon/curated_heteronyms_batch8.py",
-        "sha256": "e46fa9542c978e4d8c9aa0dabc2c7a4cf4e4fe3de71ae2f9acc26542e658b465"
-      },
-      {
-        "path": "scripts/lexicon/curated_heteronyms_batch9.py",
-        "sha256": "1d29aa409594229872e94c194437e9db7a432739cb275255de147c4d5d077fd8"
-      },
-      {
         "path": "scripts/lexicon/curated_membership.py",
         "sha256": "45a81e21d503eeed19a770eb367dc794cac40f8dd60314ca51273b60a8b3f149"
       },
@@ -179,7 +127,7 @@
       },
       {
         "path": "scripts/lexicon/enrich_heteronyms.py",
-        "sha256": "13e8d785902465b47a18fd617f6baef949f356b3eb8a6e4ce56e92d43a54f64a"
+        "sha256": "d3e290036c8e92162ca892ccbcc5e4ebdaeb2137c94e08742d2614c7cfcf01e9"
       },
       {
         "path": "scripts/lexicon/enrich_manifest.py",
@@ -380,6 +328,10 @@
       {
         "path": "scripts/lexicon/source_attribution.py",
         "sha256": "63d1c8eb408fbb2b0fa04c80182018651dd8bcffc4aee9830cdb8be40eb7cc9e"
+      },
+      {
+        "path": "scripts/lexicon/source_heteronyms.py",
+        "sha256": "102ad1215868d7d457f5ec981a20ee8e2bd8f9272b2fb5e56f7709315b7a9827"
       },
       {
         "path": "scripts/lexicon/sum20_lookup.py",

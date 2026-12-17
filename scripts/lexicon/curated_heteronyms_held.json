@@ -1,0 +1,1608 @@
+{
+ "банник": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "ба́нник"
+  ],
+  "sum20": []
+ },
+ "бережений": {
+  "reason": "ULIF prints no meaning for бере́жений, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "бере́жений",
+   "береже́ний (обережний)"
+  ],
+  "sum20": []
+ },
+ "бовтнути": {
+  "reason": "ULIF allows both stresses: бо́втну́ти",
+  "ulif": [
+   "бо́втну́ти (хлюпнутися; утворити звук, як від падіння у воду; раптом, важко впасти; кинути - рідко)",
+   "бо́втнути (сказати щось, не обдумавши, навмання; бовкнути)"
+  ],
+  "sum20": []
+ },
+ "варений": {
+  "reason": "ULIF prints no meaning for ва́рений, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for варе́ний, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ва́рений",
+   "варе́ний"
+  ],
+  "sum20": []
+ },
+ "верхом": {
+  "reason": "ULIF prints no meaning for ве́рхом, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for верхо́м, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ве́рхом",
+   "верхо́м"
+  ],
+  "sum20": []
+ },
+ "вибухати": {
+  "reason": "ULIF prints no meaning for ви́бухати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for вибуха́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ви́бухати",
+   "вибуха́ти"
+  ],
+  "sum20": []
+ },
+ "вибігати": {
+  "reason": "ULIF prints no meaning for ви́бігати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for вибіга́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ви́бігати",
+   "вибіга́ти"
+  ],
+  "sum20": []
+ },
+ "вивозити": {
+  "reason": "ULIF prints no meaning for ви́возити, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for виво́зити, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ви́возити",
+   "виво́зити"
+  ],
+  "sum20": []
+ },
+ "викидати": {
+  "reason": "ULIF prints no meaning for ви́кидати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for викида́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ви́кидати",
+   "викида́ти"
+  ],
+  "sum20": []
+ },
+ "вилазити": {
+  "reason": "ULIF prints no meaning for ви́лазити, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for вила́зити, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ви́лазити",
+   "вила́зити"
+  ],
+  "sum20": []
+ },
+ "вилітати": {
+  "reason": "ULIF has a misprint in the meaning of ви́літати: «в у повітрі»",
+  "ulif": [
+   "ви́літати (літаючи, пробути певний час в у повітрі)",
+   "виліта́ти (починати політ або з'являтися під час польоту)"
+  ],
+  "sum20": []
+ },
+ "вимикати": {
+  "reason": "ULIF prints no meaning for вимика́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ви́микати (висмикнути)",
+   "вимика́ти"
+  ],
+  "sum20": []
+ },
+ "виповзати": {
+  "reason": "ULIF prints no meaning for ви́повзати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for виповза́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ви́повзати",
+   "виповза́ти"
+  ],
+  "sum20": []
+ },
+ "випробуваний": {
+  "reason": "the printed meaning does not tell this stress from the other one: ви́пробуваний, випро́буваний",
+  "ulif": [
+   "ви́пробуваний (від: ви́пробувати)",
+   "випро́буваний (від: випро́бувати)"
+  ],
+  "sum20": []
+ },
+ "випробування": {
+  "reason": "the printed meaning does not tell this stress from the other one: ви́пробування, випро́бування",
+  "ulif": [
+   "ви́пробування (від: ви́пробувати)",
+   "випро́бування (від: випро́бувати)"
+  ],
+  "sum20": []
+ },
+ "витягати": {
+  "reason": "ULIF prints no meaning for ви́тягати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for витяга́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ви́тягати",
+   "витяга́ти"
+  ],
+  "sum20": []
+ },
+ "вищати": {
+  "reason": "ULIF prints no meaning for ви́щати, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ви́щати",
+   "вища́ти (верещати, скавчати)"
+  ],
+  "sum20": []
+ },
+ "виїмковий": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "ви́їмковий"
+  ],
+  "sum20": []
+ },
+ "водяний": {
+  "reason": "the meanings of во́дяний (багатий на воду) and водя́ний (багатоводний) are the same",
+  "ulif": [
+   "во́дяний (багатий на воду)",
+   "водя́ний (водянистий; багатоводний)",
+   "водяни́й (пов'язаний з водою)",
+   "водяни́й (водяник - злий дух, що живе в річках та озерах)"
+  ],
+  "sum20": []
+ },
+ "волохи": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "во́лохи (волоски на тілі людини)"
+  ],
+  "sum20": []
+ },
+ "відбігати": {
+  "reason": "ULIF prints no meaning for відбі́гати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for відбіга́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "відбі́гати",
+   "відбіга́ти"
+  ],
+  "sum20": []
+ },
+ "відкидати": {
+  "reason": "ULIF prints no meaning for відки́дати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for відкида́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "відки́дати",
+   "відкида́ти"
+  ],
+  "sum20": []
+ },
+ "відклад": {
+  "reason": "СУМ-20 explains ві́дклад with a numbered sense of another word: «осад (у 3 знач.)»",
+  "ulif": [
+   "ві́дклад",
+   "відкла́д"
+  ],
+  "sum20": [
+   "ві́дклад",
+   "відкла́д"
+  ]
+ },
+ "відкликання": {
+  "reason": "the meanings відізвання and відзивання do not tell a learner the difference",
+  "ulif": [
+   "відкли́кання (відізвання)",
+   "відклика́ння (відзивання)"
+  ],
+  "sum20": []
+ },
+ "гвоздик": {
+  "reason": "ULIF does not have this word",
+  "ulif": [],
+  "sum20": [
+   "гво́здик",
+   "гвозди́к"
+  ]
+ },
+ "гикання": {
+  "reason": "ULIF explains ги́кання with ікання, whose own meaning depends on the stress",
+  "ulif": [
+   "ги́кання (ікання)",
+   "гика́ння (крики)"
+  ],
+  "sum20": []
+ },
+ "гуконути": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "гукону́ти (гуркнути)",
+   "гукону́ти (крикнути, покликати)"
+  ],
+  "sum20": []
+ },
+ "денник": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "де́нник (щоденник)"
+  ],
+  "sum20": []
+ },
+ "дихання": {
+  "reason": "the printed meaning does not tell this stress from the other one: диха́ння",
+  "ulif": [
+   "ди́хання",
+   "диха́ння (те ж, що 'диха́ння')"
+  ],
+  "sum20": [
+   "ди́хання",
+   "диха́ння"
+  ]
+ },
+ "доходити": {
+  "reason": "ULIF prints no meaning for доходи́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "дохо́дити (досягати певного місця; зберігатися; досягати якого-небудь стану)",
+   "доходи́ти"
+  ],
+  "sum20": []
+ },
+ "доходитися": {
+  "reason": "ULIF prints no meaning for дохо́дитися, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for доходи́тися, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "дохо́дитися",
+   "доходи́тися"
+  ],
+  "sum20": []
+ },
+ "духовий": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "духови́й"
+  ],
+  "sum20": []
+ },
+ "дякування": {
+  "reason": "the printed meaning does not tell this stress from the other one: дя́кування, дякува́ння",
+  "ulif": [
+   "дя́кування (від: дя́кувати)",
+   "дякува́ння (від: дякува́ти)"
+  ],
+  "sum20": []
+ },
+ "діяння": {
+  "reason": "the first meanings both start with the word дія and do not tell the two stresses apart",
+  "ulif": [
+   "ді́яння (дія, вплив)",
+   "дія́ння (дія, вчинок)",
+   "дія́ння (церковна відправа)"
+  ],
+  "sum20": []
+ },
+ "електрик": {
+  "reason": "ULIF prints no meaning for електри́к, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "еле́ктрик (електротехнік)",
+   "електри́к"
+  ],
+  "sum20": []
+ },
+ "завізний": {
+  "reason": "ULIF prints no meaning for заві́зний, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for завізни́й, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "заві́зний",
+   "завізни́й"
+  ],
+  "sum20": []
+ },
+ "загородка": {
+  "reason": "the printed meaning does not tell this stress from the other one: за́городка, загоро́дка",
+  "ulif": [
+   "Загоро́дка (населений пункт в Україні)",
+   "за́городка (від: за́города)",
+   "загоро́дка (від: загоро́да)"
+  ],
+  "sum20": []
+ },
+ "замикатися": {
+  "reason": "ULIF prints no meaning for зами́катися, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for замика́тися, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "зами́катися",
+   "замика́тися"
+  ],
+  "sum20": []
+ },
+ "замковий": {
+  "reason": "the printed meaning does not tell this stress from the other one: за́мковий, замко́вий",
+  "ulif": [
+   "за́мковий (від: за́мок)",
+   "замко́вий (від: замо́к)",
+   "замкови́й (артилерист)"
+  ],
+  "sum20": []
+ },
+ "запальний": {
+  "reason": "запа́льний is explained only with запа́л, which has several meanings, and запальни́й uses запал too",
+  "ulif": [
+   "запа́льний (від: запа́л)",
+   "запальни́й (запалювальний; гарячий, завзятий; пов'язаний з хворобою запалом)"
+  ],
+  "sum20": []
+ },
+ "затулка": {
+  "reason": "ULIF allows both stresses: за́ту́лка",
+  "ulif": [
+   "за́ту́лка (заслінка)",
+   "зату́лка (молюск)"
+  ],
+  "sum20": []
+ },
+ "захватний": {
+  "reason": "the printed meaning does not tell this stress from the other one: захва́тний, захватни́й",
+  "ulif": [
+   "захва́тний (від: захва́т)",
+   "захватни́й (від: за́хват)"
+  ],
+  "sum20": []
+ },
+ "заходити": {
+  "reason": "ULIF prints no meaning for захо́дити, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for заходи́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "захо́дити",
+   "заходи́ти"
+  ],
+  "sum20": []
+ },
+ "західний": {
+  "reason": "the printed meaning does not tell this stress from the other one: за́хідний, захі́дний",
+  "ulif": [
+   "За́хідний (населений пункт в Україні)",
+   "за́хідний (від: за́хід)",
+   "захі́дний (від: за́хі́д)"
+  ],
+  "sum20": []
+ },
+ "збігати": {
+  "reason": "ULIF prints no meaning for збі́гати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for збіга́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "збі́гати",
+   "збіга́ти"
+  ],
+  "sum20": []
+ },
+ "збігатися": {
+  "reason": "ULIF prints no meaning for збіга́тися, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "збі́гатися (оббігати; виснажитися від біганини)",
+   "збіга́тися"
+  ],
+  "sum20": []
+ },
+ "значитися": {
+  "reason": "ULIF explains зна́читися with числитися, which ВЕСУМ does not have",
+  "ulif": [
+   "зна́читися (числитися; бути в наявності)",
+   "значи́тися (бути позначеним)"
+  ],
+  "sum20": []
+ },
+ "значковий": {
+  "reason": "ULIF prints no meaning for значко́вий, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for значкови́й, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "значко́вий",
+   "значкови́й"
+  ],
+  "sum20": []
+ },
+ "квітковий": {
+  "reason": "both meanings are explained only with the word квітка",
+  "ulif": [
+   "квітко́вий (який має квітки як органи розмноження)",
+   "квіткови́й (від: 'квітка')"
+  ],
+  "sum20": []
+ },
+ "квітчаний": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "кві́тчаний"
+  ],
+  "sum20": []
+ },
+ "ковтнути": {
+  "reason": "the printed meaning does not tell this stress from the other one: ко́втнути",
+  "ulif": [
+   "ко́втнути (однокр. до 'ковтати')",
+   "ковтну́ти (однокр. до 'ковтати'; випити)"
+  ],
+  "sum20": [
+   "ко́втнути",
+   "ковтну́ти"
+  ]
+ },
+ "консерваторка": {
+  "reason": "ULIF prints no meaning for консерва́торка, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for консервато́рка, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "консерва́торка",
+   "консервато́рка"
+  ],
+  "sum20": []
+ },
+ "копний": {
+  "reason": "СУМ-20 explains ко́пний only with a numbered sense of another word: «копа́ 4»",
+  "ulif": [
+   "ко́пний",
+   "копни́й"
+  ],
+  "sum20": [
+   "ко́пний",
+   "копни́й"
+  ]
+ },
+ "копнути": {
+  "reason": "the printed meaning does not tell this stress from the other one: ко́пнути, копну́ти",
+  "ulif": [
+   "ко́пнути (від: ко́пати)",
+   "копну́ти (від: копа́ти)"
+  ],
+  "sum20": []
+ },
+ "копчений": {
+  "reason": "ULIF prints no meaning for ко́пчений, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for копче́ний, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ко́пчений",
+   "копче́ний"
+  ],
+  "sum20": []
+ },
+ "коровий": {
+  "reason": "for the meaning «від: кір» ULIF allows both stresses: ко́рови́й",
+  "ulif": [
+   "ко́рови́й (від: кір)",
+   "ко́ровий (від: кір)",
+   "корови́й (від: кора́)"
+  ],
+  "sum20": []
+ },
+ "корівник": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "корі́вник"
+  ],
+  "sum20": []
+ },
+ "крижовий": {
+  "reason": "ULIF allows both stresses: крижо́ви́й",
+  "ulif": [
+   "крижо́ви́й (хрестоподібний)",
+   "крижови́й (від: 'крижі')"
+  ],
+  "sum20": []
+ },
+ "ламповий": {
+  "reason": "ULIF prints no meaning for ла́мповий, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for лампови́й, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ла́мповий",
+   "лампови́й"
+  ],
+  "sum20": []
+ },
+ "лупання": {
+  "reason": "ULIF prints no meaning for лу́пання, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for лупа́ння, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "лу́пання",
+   "лупа́ння"
+  ],
+  "sum20": []
+ },
+ "лучити": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "лучи́ти (єднати)"
+  ],
+  "sum20": [
+   "лу́чити",
+   "лучи́ти"
+  ]
+ },
+ "люковий": {
+  "reason": "ULIF allows both stresses: лю́кови́й",
+  "ulif": [
+   "лю́кови́й",
+   "люкови́й"
+  ],
+  "sum20": []
+ },
+ "люстровий": {
+  "reason": "ULIF prints no meaning for лю́стровий, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for люстро́вий, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "лю́стровий",
+   "люстро́вий"
+  ],
+  "sum20": []
+ },
+ "малинівка": {
+  "reason": "ULIF allows both stresses: мали́ні́вка",
+  "ulif": [
+   "Мали́нівка (населений пункт в Україні)",
+   "Мали́нівка (річка в Україні)",
+   "мали́ні́вка (наливка)",
+   "мали́нівка (пташка)"
+  ],
+  "sum20": []
+ },
+ "масничка": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "ма́сничка"
+  ],
+  "sum20": []
+ },
+ "милування": {
+  "reason": "ULIF prints no meaning for ми́лування, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for милува́ння, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "Милува́ння (населений пункт в Україні)",
+   "ми́лування",
+   "милува́ння"
+  ],
+  "sum20": []
+ },
+ "мильниця": {
+  "reason": "ULIF prints no meaning for ми́льниця, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ми́льниця",
+   "мильни́ця (мильнянка)"
+  ],
+  "sum20": []
+ },
+ "містовий": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "містови́й"
+  ],
+  "sum20": []
+ },
+ "набухати": {
+  "reason": "ULIF prints no meaning for набу́хати, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "набу́хати",
+   "набуха́ти (набрякати)"
+  ],
+  "sum20": []
+ },
+ "набігати": {
+  "reason": "ULIF prints no meaning for набі́гати, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "набі́гати",
+   "набіга́ти (від: набі́гти)"
+  ],
+  "sum20": []
+ },
+ "набір": {
+  "reason": "ULIF prints no meaning for на́бір, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for набі́р, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "на́бір",
+   "набі́р"
+  ],
+  "sum20": []
+ },
+ "навидіти": {
+  "reason": "ВЕСУМ does not have this word",
+  "ulif": [
+   "на́видіти (любити, шанувати)",
+   "нави́діти (помітити)"
+  ],
+  "sum20": []
+ },
+ "навидітися": {
+  "reason": "ВЕСУМ does not have this word",
+  "ulif": [
+   "на́видітися (любитися)",
+   "нави́дітися (надивитися)"
+  ],
+  "sum20": []
+ },
+ "навозити": {
+  "reason": "ULIF prints no meaning for наво́зити, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for навози́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "наво́зити",
+   "навози́ти"
+  ],
+  "sum20": []
+ },
+ "наголос": {
+  "reason": "ULIF prints no meaning for на́голос, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for наго́лос, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "на́голос",
+   "наго́лос"
+  ],
+  "sum20": []
+ },
+ "надмір": {
+  "reason": "ULIF prints no meaning for надмі́р, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "на́дмір (зайва кількість)",
+   "надмі́р"
+  ],
+  "sum20": []
+ },
+ "названий": {
+  "reason": "ULIF prints no meaning for на́званий, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "на́званий",
+   "назва́ний (нерідний)"
+  ],
+  "sum20": []
+ },
+ "назубок": {
+  "reason": "ULIF prints no meaning for назу́бок, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for назубо́к, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "назу́бок",
+   "назубо́к"
+  ],
+  "sum20": []
+ },
+ "накликатися": {
+  "reason": "ULIF prints no meaning for накли́катися, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for наклика́тися, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "накли́катися",
+   "наклика́тися"
+  ],
+  "sum20": []
+ },
+ "наносити": {
+  "reason": "ULIF prints no meaning for нано́сити, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for наноси́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "нано́сити",
+   "наноси́ти"
+  ],
+  "sum20": []
+ },
+ "нападати": {
+  "reason": "ULIF prints no meaning for напа́дати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for напада́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "напа́дати",
+   "напада́ти"
+  ],
+  "sum20": []
+ },
+ "наречений": {
+  "reason": "ULIF also has наре́че́ний, which fits both stresses, and the СУМ-20 copy gives «названий» the other stress",
+  "ulif": [
+   "наре́че́ний (від: наректи́)",
+   "наре́чений (названий)",
+   "нарече́ний (майбутній чоловік)"
+  ],
+  "sum20": []
+ },
+ "наривний": {
+  "reason": "both meanings are explained only with the word нарив",
+  "ulif": [
+   "нари́вний (від: нари́в: нари́вна пове́рхня)",
+   "наривни́й (призначений для лікування наривів; такий, що спричиняє нариви - про газ)"
+  ],
+  "sum20": []
+ },
+ "наслухати": {
+  "reason": "ULIF has misprints in the meaning of наслу́хати: «розмов,чуток по що-небудь»",
+  "ulif": [
+   "наслу́хати (довідатися з розмов,чуток по що-небудь; багато почути)",
+   "наслуха́ти (прислухатися; слухати)"
+  ],
+  "sum20": []
+ },
+ "наслухатися": {
+  "reason": "ULIF prints no meaning for наслу́хатися, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for наслуха́тися, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "наслу́хатися",
+   "наслуха́тися"
+  ],
+  "sum20": []
+ },
+ "натруска": {
+  "reason": "ULIF prints no meaning for на́труска, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for натру́ска, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "на́труска",
+   "натру́ска"
+  ],
+  "sum20": []
+ },
+ "находитися": {
+  "reason": "ULIF gives нахо́дитися the sense «бути в наявності»; Антоненко-Давидович warns about the related знаходитися",
+  "ulif": [
+   "нахо́дитися (бути в наявності, розм. - народитися)",
+   "находи́тися (походити багато, досхочу)"
+  ],
+  "sum20": []
+ },
+ "націнка": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "на́цінка (набавлена сума)"
+  ],
+  "sum20": []
+ },
+ "невигідність": {
+  "reason": "both meanings are explained with вигода or невигода, whose own meaning depends on the stress",
+  "ulif": [
+   "неви́гідність (відсутність вигоди)",
+   "невигі́дність (невиго́да)"
+  ],
+  "sum20": []
+ },
+ "недіючий": {
+  "reason": "ВЕСУМ does not have this word",
+  "ulif": [
+   "неді́ючий (який не діє)",
+   "недію́чий (пасивний)"
+  ],
+  "sum20": []
+ },
+ "неповоротний": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "неповоро́тний"
+  ],
+  "sum20": []
+ },
+ "нівідки": {
+  "reason": "ULIF prints no meaning for ні́відки, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for ніві́дки, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ні́відки",
+   "ніві́дки"
+  ],
+  "sum20": []
+ },
+ "нізвідки": {
+  "reason": "ULIF prints no meaning for ні́звідки, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for нізві́дки, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ні́звідки",
+   "нізві́дки"
+  ],
+  "sum20": []
+ },
+ "ніколи": {
+  "reason": "ULIF prints no meaning for ні́коли, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for ніко́ли, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ні́коли",
+   "ніко́ли"
+  ],
+  "sum20": []
+ },
+ "нікуди": {
+  "reason": "ULIF prints no meaning for ні́куди, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for ніку́ди, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ні́куди",
+   "ніку́ди"
+  ],
+  "sum20": []
+ },
+ "ніяк": {
+  "reason": "ULIF prints no meaning for ні́як, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for нія́к, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ні́як",
+   "нія́к"
+  ],
+  "sum20": []
+ },
+ "оббігати": {
+  "reason": "ULIF prints no meaning for оббі́гати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for оббіга́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "оббі́гати",
+   "оббіга́ти"
+  ],
+  "sum20": []
+ },
+ "обводити": {
+  "reason": "ULIF prints no meaning for обво́дити, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for обводи́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "обво́дити",
+   "обводи́ти"
+  ],
+  "sum20": []
+ },
+ "обладувати": {
+  "reason": "ULIF allows both stresses: обла́дува́ти",
+  "ulif": [
+   "обла́дува́ти (обладнати)",
+   "обла́дувати (володіти)"
+  ],
+  "sum20": []
+ },
+ "обруч": {
+  "reason": "ULIF prints no meaning for о́бруч, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for обру́ч, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "о́бруч",
+   "обру́ч"
+  ],
+  "sum20": []
+ },
+ "обходити": {
+  "reason": "ULIF prints no meaning for обхо́дити, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for обходи́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "обхо́дити",
+   "обходи́ти"
+  ],
+  "sum20": []
+ },
+ "обідець": {
+  "reason": "the printed meaning does not tell this stress from the other one: обі́дець, обіде́ць",
+  "ulif": [
+   "обі́дець (від: обі́д)",
+   "обіде́ць (від: о́бід)"
+  ],
+  "sum20": []
+ },
+ "описка": {
+  "reason": "ULIF explains о́писка with бура alone; without the noun глина it can be read as another substance",
+  "ulif": [
+   "о́писка (бура)",
+   "опи́ска (помилка)"
+  ],
+  "sum20": []
+ },
+ "основний": {
+  "reason": "ULIF gives осно́вний only a field of use, «у хімії, ткацтві», and no meaning",
+  "ulif": [
+   "осно́вний (у хімії, ткацтві)",
+   "основни́й (головний)"
+  ],
+  "sum20": []
+ },
+ "перебігати": {
+  "reason": "ULIF prints no meaning for перебі́гати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for перебіга́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "перебі́гати",
+   "перебіга́ти"
+  ],
+  "sum20": []
+ },
+ "переводити": {
+  "reason": "ULIF prints no meaning for перево́дити, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "перево́дити",
+   "переводи́ти (ведучи за собою, проводжати кудись усіх або багатьох)"
+  ],
+  "sum20": []
+ },
+ "перевозити": {
+  "reason": "ULIF prints no meaning for перево́зити, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for перевози́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "перево́зити",
+   "перевози́ти"
+  ],
+  "sum20": []
+ },
+ "перед": {
+  "reason": "ULIF allows both stresses: пе́ре́д",
+  "ulif": [
+   "пе́ре́д",
+   "пе́ред"
+  ],
+  "sum20": []
+ },
+ "переломний": {
+  "reason": "ULIF prints no meaning for перело́мний, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for переломни́й, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "перело́мний",
+   "переломни́й"
+  ],
+  "sum20": []
+ },
+ "переплавний": {
+  "reason": "ULIF prints no meaning for перепла́вний, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for переплавни́й, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "перепла́вний",
+   "переплавни́й"
+  ],
+  "sum20": []
+ },
+ "переповзати": {
+  "reason": "ULIF prints no meaning for перепо́взати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for переповза́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "перепо́взати",
+   "переповза́ти"
+  ],
+  "sum20": []
+ },
+ "переруб": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "пере́руб (засік)",
+   "пере́руб (надмірне, понад норму вирубування лісу)"
+  ],
+  "sum20": []
+ },
+ "пересічний": {
+  "reason": "ULIF explains пересічни́й with пересікається, which ВЕСУМ does not have",
+  "ulif": [
+   "пересі́чний (середній; посередній)",
+   "пересічни́й (який пересікається; перехресний)"
+  ],
+  "sum20": []
+ },
+ "переходити": {
+  "reason": "ULIF prints no meaning for перехо́дити, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for переходи́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "перехо́дити",
+   "переходи́ти"
+  ],
+  "sum20": []
+ },
+ "печений": {
+  "reason": "ULIF prints no meaning for пе́чений, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for пече́ний, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "пе́чений",
+   "пече́ний"
+  ],
+  "sum20": []
+ },
+ "писнути": {
+  "reason": "ULIF prints no meaning for пи́снути, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "пи́снути",
+   "писну́ти (від: писати)"
+  ],
+  "sum20": []
+ },
+ "платина": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "пла́тина"
+  ],
+  "sum20": [
+   "пла́тина",
+   "плати́на"
+  ]
+ },
+ "плодовий": {
+  "reason": "ULIF allows both stresses: плодо́ви́й",
+  "ulif": [
+   "плодо́ви́й (від: 'плід' - фрукт, частина рослини)",
+   "плодови́й (від: 'плід' - організм ссавців та людини в утробний період розвитку)"
+  ],
+  "sum20": [
+   "плодо́вий",
+   "плодови́й"
+  ]
+ },
+ "пожалити": {
+  "reason": "ULIF prints no meaning for пожа́лити, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for пожали́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "пожа́лити",
+   "пожали́ти"
+  ],
+  "sum20": []
+ },
+ "покидати": {
+  "reason": "ULIF prints no meaning for поки́дати, and СУМ-20 prints a label or a note before each of its first senses, which our copy does not keep apart; ULIF prints no meaning for покида́ти, and СУМ-20 prints a label or a note before each of its first senses, which our copy does not keep apart",
+  "ulif": [
+   "поки́дати",
+   "покида́ти"
+  ],
+  "sum20": [
+   "поки́дати",
+   "покида́ти"
+  ]
+ },
+ "покрапати": {
+  "reason": "ULIF prints no meaning for покрапа́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "покра́пати (крапати якийсь час)",
+   "покра́пати (вкрити краплями)",
+   "покрапа́ти"
+  ],
+  "sum20": []
+ },
+ "поливка": {
+  "reason": "ULIF allows both stresses: по́ли́вка",
+  "ulif": [
+   "по́ли́вка (соус, підлива; юшка - діал.)",
+   "поли́вка (поливання)"
+  ],
+  "sum20": []
+ },
+ "полик": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "по́лик (піл, нари)"
+  ],
+  "sum20": []
+ },
+ "полупати": {
+  "reason": "ULIF explains полу́пати with лупати, whose own meaning depends on the stress",
+  "ulif": [
+   "полу́пати (лупати якийсь час)",
+   "полупа́ти (поколоти, порубати)"
+  ],
+  "sum20": []
+ },
+ "поміж": {
+  "reason": "ULIF prints no meaning for по́між, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for помі́ж, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "по́між",
+   "помі́ж"
+  ],
+  "sum20": []
+ },
+ "помісний": {
+  "reason": "ULIF allows both stresses: по́місни́й",
+  "ulif": [
+   "по́місни́й (від по́місь)",
+   "помі́сний (від помі́стя)"
+  ],
+  "sum20": []
+ },
+ "попереносити": {
+  "reason": "ULIF prints no meaning for поперено́сити, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for попереноси́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "поперено́сити",
+   "попереноси́ти"
+  ],
+  "sum20": []
+ },
+ "поправний": {
+  "reason": "поправни́й is explained with виправний, whose own meaning depends on the stress",
+  "ulif": [
+   "попра́вний (якого можна виправити; правильний)",
+   "поправни́й (виправний)"
+  ],
+  "sum20": []
+ },
+ "посипатися": {
+  "reason": "ULIF prints no meaning for поси́патися, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for посипа́тися, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "поси́патися",
+   "посипа́тися"
+  ],
+  "sum20": []
+ },
+ "поставляти": {
+  "reason": "ВЕСУМ does not have this word",
+  "ulif": [
+   "поста́вляти (поставити)",
+   "поставля́ти (постачати)"
+  ],
+  "sum20": []
+ },
+ "потикати": {
+  "reason": "ULIF prints no meaning for поти́кати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for потика́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "поти́кати",
+   "потика́ти"
+  ],
+  "sum20": []
+ },
+ "правильний": {
+  "reason": "the printed meaning does not tell this stress from the other one: пра́вильний, прави́льний",
+  "ulif": [
+   "пра́вильний (від: пра́вило)",
+   "прави́льний (від: прави́ло)"
+  ],
+  "sum20": []
+ },
+ "пречудний": {
+  "reason": "ULIF prints no meaning for пречу́дний, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for пречудни́й, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "пречу́дний",
+   "пречудни́й"
+  ],
+  "sum20": []
+ },
+ "пригар": {
+  "reason": "ULIF explains при́гар with the disputed technical term «сивушне масло», which needs a check before teaching",
+  "ulif": [
+   "при́гар (присмак диму; сивушне масло; загар)",
+   "прига́р (пригоріле)"
+  ],
+  "sum20": []
+ },
+ "припадковий": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "припа́дковий"
+  ],
+  "sum20": []
+ },
+ "присікання": {
+  "reason": "ULIF prints no meaning for присі́кання, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for присіка́ння, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "присі́кання",
+   "присіка́ння"
+  ],
+  "sum20": []
+ },
+ "пробування": {
+  "reason": "the printed meaning does not tell this stress from the other one: про́бування, пробува́ння",
+  "ulif": [
+   "про́бування (від: про́бувати)",
+   "пробува́ння (від: пробува́ти)"
+  ],
+  "sum20": [
+   "про́бування",
+   "пробува́ння"
+  ]
+ },
+ "пробувати": {
+  "reason": "ULIF prints no meaning for про́бувати, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "про́бувати",
+   "пробува́ти (перебувати)"
+  ],
+  "sum20": []
+ },
+ "пробігати": {
+  "reason": "ULIF prints no meaning for пробіга́ти, and СУМ-20 prints a label or a note before each of its first senses, which our copy does not keep apart",
+  "ulif": [
+   "пробі́гати",
+   "пробіга́ти"
+  ],
+  "sum20": [
+   "пробі́гати",
+   "пробіга́ти"
+  ]
+ },
+ "провозити": {
+  "reason": "ULIF prints no meaning for прово́зити, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for провози́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "прово́зити",
+   "провози́ти"
+  ],
+  "sum20": []
+ },
+ "провід": {
+  "reason": "ULIF explains про́від with the Soviet phrase «авангардна роль»",
+  "ulif": [
+   "про́від (супровід; акомпанемент; керівництво; авангардна роль)",
+   "про́від (металевий провідник, дріт, призначений для передавання електричного струму)",
+   "прові́д (проведення)"
+  ],
+  "sum20": [
+   "про́від",
+   "прові́д"
+  ]
+ },
+ "продихати": {
+  "reason": "ULIF prints no meaning for проди́хати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for продиха́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "проди́хати",
+   "продиха́ти"
+  ],
+  "sum20": []
+ },
+ "прозірний": {
+  "reason": "the meanings прозорий and проникний для зору are the same",
+  "ulif": [
+   "прозі́рний (прозорий)",
+   "прозірни́й (проникний для зору)"
+  ],
+  "sum20": []
+ },
+ "прокидатися": {
+  "reason": "ULIF prints no meaning for прокида́тися, and СУМ-20 prints a label or a note before each of its first senses, which our copy does not keep apart",
+  "ulif": [
+   "проки́датися (кидатися чим-небудь якийсь час)",
+   "прокида́тися"
+  ],
+  "sum20": [
+   "проки́датися",
+   "прокида́тися"
+  ]
+ },
+ "проповзати": {
+  "reason": "ULIF prints no meaning for пропо́взати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for проповза́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "пропо́взати",
+   "проповза́ти"
+  ],
+  "sum20": []
+ },
+ "підліток": {
+  "reason": "ULIF allows both stresses: пі́длі́ток",
+  "ulif": [
+   "пі́длі́ток (пташеня, що починає літати)",
+   "пі́дліток (дитина старшого віку)"
+  ],
+  "sum20": []
+ },
+ "підсумковий": {
+  "reason": "the printed meaning does not tell this stress from the other one: підсу́мковий, підсумко́вий",
+  "ulif": [
+   "підсу́мковий (від: підсу́мок)",
+   "підсумко́вий (від: пі́дсумок)"
+  ],
+  "sum20": []
+ },
+ "пікірування": {
+  "reason": "the printed meaning does not tell this stress from the other one: пікі́рування, пікірува́ння",
+  "ulif": [
+   "пікі́рування (від: пікі́рувати)",
+   "пікірува́ння (від: пікірува́ти)"
+  ],
+  "sum20": []
+ },
+ "разовий": {
+  "reason": "ULIF allows both stresses: разо́ви́й",
+  "ulif": [
+   "ра́зовий",
+   "разо́ви́й"
+  ],
+  "sum20": []
+ },
+ "родовий": {
+  "reason": "ULIF allows both stresses: родо́ви́й",
+  "ulif": [
+   "родо́ви́й (від: рід)",
+   "родови́й (від: ро́ди)"
+  ],
+  "sum20": []
+ },
+ "розбігатися": {
+  "reason": "ULIF prints no meaning for розбі́гатися, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for розбіга́тися, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "розбі́гатися",
+   "розбіга́тися"
+  ],
+  "sum20": []
+ },
+ "роздільний": {
+  "reason": "ULIF and the official СУМ-20 give the meaning «can be divided» different stresses",
+  "ulif": [
+   "розді́льний (дільчий; нарізний)",
+   "роздільни́й (подільний)"
+  ],
+  "sum20": [
+   "розді́льний"
+  ]
+ },
+ "розказ": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "ро́зказ"
+  ],
+  "sum20": []
+ },
+ "розкидання": {
+  "reason": "ULIF prints no meaning for розки́дання, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for розкида́ння, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "розки́дання",
+   "розкида́ння"
+  ],
+  "sum20": []
+ },
+ "розмір": {
+  "reason": "ULIF prints no meaning for ро́змір, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ро́змір",
+   "розмі́р (частина зернового хліба, яку залишали мірошникові за помел)"
+  ],
+  "sum20": []
+ },
+ "розповзатися": {
+  "reason": "ULIF prints no meaning for розпо́взатися, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for розповза́тися, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "розпо́взатися",
+   "розповза́тися"
+  ],
+  "sum20": []
+ },
+ "свячений": {
+  "reason": "ULIF prints no meaning for свя́чений, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for свяче́ний, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "свя́чений",
+   "свяче́ний"
+  ],
+  "sum20": []
+ },
+ "світок": {
+  "reason": "ULIF allows both stresses: сві́то́к",
+  "ulif": [
+   "сві́то́к (світло, світанок)",
+   "світо́к (світ)"
+  ],
+  "sum20": []
+ },
+ "скалити": {
+  "reason": "ULIF allows both stresses: ска́ли́ти",
+  "ulif": [
+   "ска́ли́ти (ранити шкіру скалкою, колючкою)",
+   "ска́лити (показувати зуби)"
+  ],
+  "sum20": []
+ },
+ "складування": {
+  "reason": "ULIF prints no meaning for скла́дування, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for складува́ння, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "скла́дування",
+   "складува́ння"
+  ],
+  "sum20": []
+ },
+ "складувати": {
+  "reason": "ULIF prints no meaning for скла́дувати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for складува́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "скла́дувати",
+   "складува́ти"
+  ],
+  "sum20": []
+ },
+ "склепувати": {
+  "reason": "ULIF prints no meaning for скле́пувати, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for склепува́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "скле́пувати",
+   "склепува́ти"
+  ],
+  "sum20": []
+ },
+ "скликання": {
+  "reason": "the printed meaning does not tell this stress from the other one: скли́кання, склика́ння",
+  "ulif": [
+   "скли́кання (від: скли́кати)",
+   "склика́ння (від: склика́ти)"
+  ],
+  "sum20": []
+ },
+ "слідувати": {
+  "reason": "ULIF prints no meaning for слі́дувати, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "слі́дувати",
+   "слідува́ти (рухатися слідом)"
+  ],
+  "sum20": []
+ },
+ "совик": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "со́вик"
+  ],
+  "sum20": []
+ },
+ "соляний": {
+  "reason": "ULIF prints no meaning for соля́ний, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for соляни́й, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "соля́ний",
+   "соляни́й"
+  ],
+  "sum20": []
+ },
+ "сопуха": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "сопу́ха (про жінку)",
+   "сопу́ха (сажа; сморід)"
+  ],
+  "sum20": []
+ },
+ "співанка": {
+  "reason": "ULIF allows both stresses: спі́ва́нка",
+  "ulif": [
+   "спі́ва́нка (пісня)",
+   "спі́ванка (репетиція хору)"
+  ],
+  "sum20": []
+ },
+ "спірний": {
+  "reason": "ULIF allows both stresses: спі́рни́й",
+  "ulif": [
+   "спі́рни́й (спритний, швидкий)",
+   "спі́рний (суперечний)"
+  ],
+  "sum20": []
+ },
+ "становий": {
+  "reason": "ULIF also has ста́нови́й, which fits both stresses, and writes «вiд» for станови́й with a Latin i",
+  "ulif": [
+   "ста́нови́й (суспільно-груповий)",
+   "ста́новий (у граматиці)",
+   "станови́й (вiд: стан - частина повіту в царській Росії)",
+   "станови́й (пристав у царській Росії)"
+  ],
+  "sum20": []
+ },
+ "старший": {
+  "reason": "the printed meaning does not tell this stress from the other one: старши́й",
+  "ulif": [
+   "ста́рший (старіший; який більше прожив; вищий за посадою, чином)",
+   "ста́рший (старша за віком людина; особа, що очолює яку-небудь групу людей)",
+   "старши́й (вищий за посадою, чином)"
+  ],
+  "sum20": []
+ },
+ "степний": {
+  "reason": "ULIF prints no meaning for степни́й, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "Степни́й (населений пункт в Україні)",
+   "сте́пний (здібний)",
+   "степни́й"
+  ],
+  "sum20": []
+ },
+ "стожище": {
+  "reason": "ULIF prints no meaning for сто́жище, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "сто́жище",
+   "стожи́ще (великий стіг)"
+  ],
+  "sum20": []
+ },
+ "струхнути": {
+  "reason": "ULIF prints no meaning for стру́хнути, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for струхну́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "стру́хнути",
+   "струхну́ти"
+  ],
+  "sum20": []
+ },
+ "сіяння": {
+  "reason": "the printed meaning does not tell this stress from the other one: сі́яння, сія́ння",
+  "ulif": [
+   "сі́яння (від: сіяти)",
+   "сія́ння (від: сія́ти)"
+  ],
+  "sum20": []
+ },
+ "танковий": {
+  "reason": "ULIF allows both stresses: танко́ви́й",
+  "ulif": [
+   "та́нковий (від: танк)",
+   "танко́ви́й (від: танок)"
+  ],
+  "sum20": []
+ },
+ "темник": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "те́мник (збірник, перелік тем)",
+   "те́мник (татарський воєначальник)"
+  ],
+  "sum20": []
+ },
+ "типик": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "ти́пик (людина)"
+  ],
+  "sum20": []
+ },
+ "точений": {
+  "reason": "ULIF prints no meaning for то́чений, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for точе́ний, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "то́чений",
+   "точе́ний"
+  ],
+  "sum20": []
+ },
+ "транспорт": {
+  "reason": "ULIF gives транспо́рт only a field of use, «у бухгалтерії», and no meaning",
+  "ulif": [
+   "тра́нспорт (засоби перевезення)",
+   "тра́нспорт",
+   "транспо́рт (у бухгалтерії)"
+  ],
+  "sum20": []
+ },
+ "тряхнути": {
+  "reason": "ULIF prints no meaning for тря́хнути, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for тряхну́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "тря́хнути",
+   "тряхну́ти"
+  ],
+  "sum20": []
+ },
+ "тріпання": {
+  "reason": "the printed meaning does not tell this stress from the other one: трі́пання, тріпа́ння",
+  "ulif": [
+   "трі́пання (від: трі́пати)",
+   "тріпа́ння (від: тріпа́ти)"
+  ],
+  "sum20": []
+ },
+ "тупик": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "ту́пик (птах)"
+  ],
+  "sum20": []
+ },
+ "тупиковий": {
+  "reason": "the printed meaning does not tell this stress from the other one: ту́пиковий, тупико́вий",
+  "ulif": [
+   "ту́пиковий (від: ту́пик)",
+   "тупико́вий (від: тупи́к)"
+  ],
+  "sum20": []
+ },
+ "тучний": {
+  "reason": "ВЕСУМ does not have this word",
+  "ulif": [
+   "ту́чний (вгодований)",
+   "тучни́й (дощ)"
+  ],
+  "sum20": []
+ },
+ "тікання": {
+  "reason": "the printed meaning does not tell this stress from the other one: ті́кання, тіка́ння",
+  "ulif": [
+   "ті́кання (від: ті́кати)",
+   "тіка́ння (від: тіка́ти)"
+  ],
+  "sum20": []
+ },
+ "тіпання": {
+  "reason": "ULIF gives ті́пання the meaning of the verb тіпа́ти (hemp), which has the other stress",
+  "ulif": [
+   "ті́пання (конопель)",
+   "тіпа́ння (трясіння)"
+  ],
+  "sum20": []
+ },
+ "україна": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "Украї́на (назва країни)",
+   "украї́на (край, країна)"
+  ],
+  "sum20": []
+ },
+ "уступ": {
+  "reason": "ULIF prints no meaning for усту́п, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "Усту́п (річка в Україні)",
+   "у́ступ (частина тексту)",
+   "усту́п"
+  ],
+  "sum20": []
+ },
+ "ферула": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "феру́ла"
+  ],
+  "sum20": []
+ },
+ "характерність": {
+  "reason": "the printed meaning does not tell this stress from the other one: хара́ктерність, характе́рність",
+  "ulif": [
+   "хара́ктерність (від: хара́ктерний)",
+   "характе́рність (від: характе́рний)"
+  ],
+  "sum20": []
+ },
+ "хлиснути": {
+  "reason": "ULIF prints no meaning for хли́снути, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for хлисну́ти, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "хли́снути",
+   "хлисну́ти"
+  ],
+  "sum20": []
+ },
+ "хрещений": {
+  "reason": "ULIF prints no meaning for хре́щений, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for хреще́ний, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "хре́щений",
+   "хреще́ний"
+  ],
+  "sum20": []
+ },
+ "шабаш": {
+  "reason": "ULIF prints no meaning for шаба́ш, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ша́баш (суботнє свято у юдеїв)",
+   "ша́баш (нічне збіговисько відьом, чортів, чаклунів)",
+   "шаба́ш"
+  ],
+  "sum20": []
+ },
+ "шаровий": {
+  "reason": "ULIF prints no meaning for ша́ровий, and our copy of the official СУМ-20 does not have it; ULIF prints no meaning for шарови́й, and our copy of the official СУМ-20 does not have it",
+  "ulif": [
+   "ша́ровий",
+   "шарови́й"
+  ],
+  "sum20": []
+ },
+ "яловий": {
+  "reason": "ULIF has this word with one stress only",
+  "ulif": [
+   "Я́ловий (населений пункт в Україні)",
+   "я́ловий"
+  ],
+  "sum20": []
+ }
+}
