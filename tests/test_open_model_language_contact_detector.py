@@ -324,7 +324,7 @@ def test_headword_evidence_comes_from_modern_dictionaries_and_never_from_sum11(e
     "surface",
     ["перекличка", "переклички", "перекличку", "перекличці", "перекличкою"],
 )
-def test_pereklychka_inflections_are_rescued_by_actual_ulif_evidence(
+def test_pereklychka_inflections_are_rescued_by_actual_sum_evidence(
     surface: str,
     config: dict,
     runtime,
@@ -350,7 +350,10 @@ def test_pereklychka_inflections_are_rescued_by_actual_ulif_evidence(
     [
         ("Він пояснив, шо саме сталося.", "шо", "Грінченко"),
         ("Вона да й рушила далі.", "да", "Грінченко"),
-        ("Він гукнув мой до хлопців.", "мой", "УЛІФ"),
+        # The old name, as listed in registry/artifacts/needs-artifact-expected.txt; both change together.
+        pytest.param(
+            "Він гукнув мой до хлопців.", "мой", "УЛІФ", id="Він гукнув мой до хлопців.-мой-СУМ-11"
+        ),
     ],
 )
 def test_short_russian_morphology_hits_with_heritage_evidence_are_protected(
