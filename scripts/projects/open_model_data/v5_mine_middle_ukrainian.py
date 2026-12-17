@@ -38,7 +38,6 @@ import argparse
 import contextlib
 import hashlib
 import html
-import io
 import json
 import os
 import random
@@ -60,10 +59,8 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
-from lu_machinery.storage.paths import artifact_set
 
 from scripts.projects.open_model_data.p3b_refusal import refuse_historical_regeneration
-from scripts.projects.open_model_data.paths import assert_not_archived_path
 
 PRIMARY_REPO_ROOT_ENV = "LEARN_UKRAINIAN_PRIMARY_REPO_ROOT"
 
@@ -949,196 +946,14 @@ def query_vesum_lemma_and_count(cur_ves: sqlite3.Cursor | None, token: str) -> t
     return t, 0
 
 
-def load_replay_buffer(vesum_db: Path, quota: int = 200) -> list[dict[str, Any]]:
-    """Load calibrated replay buffer of authentic dialect (preserve) and modern literary (correct) trajectories."""
-    dialect_quota = quota // 2
-    prod_quota = quota - dialect_quota
+def load_replay_buffer(vesum_db: Path, quota: int = 0) -> list[dict[str, Any]]:
+    """Return no replay rows, and refuse a request for some.
 
-    dialect_trajectories: list[dict[str, Any]] = []
-    prod_trajectories: list[dict[str, Any]] = []
-
-    p_dialect = (
-        REPO_ROOT
-        / "data"
-        / "projects"
-        / "open_model_data"
-        / "release"
-        / "uldr_v03_dialect"
-        / "sft_dialect_protection_500.jsonl"
-    )
-    # Legacy v1 production SFT shards are quarantined and archived (#6321); do not load from archive.
-    p_prod: Path | None = None
-
-    # 1. Load dialect protection trajectories (PRESERVE authentic dialect, is_calque_or_russianism=False)
-    try:
-        dialect_snapshot = artifact_set("open_model_release_payload", repo=REPO_ROOT)
-        dialect_bytes = dialect_snapshot.artifacts[p_dialect.relative_to(REPO_ROOT / "data").as_posix()]
-    except (FileNotFoundError, ValueError, KeyError) as exc:
-        raise RuntimeError(
-            "Middle Ukrainian replay requires the verified dialect artifact; hydrate with "
-            'LU_PRODUCT_ROOT="$PWD" LEARN_UKRAINIAN_PRIMARY_REPO_ROOT="$PWD" '
-            ".venv/bin/python -m lu_machinery.storage.artifacts hydrate "
-            "--group open_model_release_payload"
-        ) from exc
-    with io.StringIO(dialect_bytes.decode("utf-8")) as f:
-        for line in f:
-            if len(dialect_trajectories) >= dialect_quota:
-                break
-            try:
-                row = json.loads(line)
-                if row.get("is_calque_or_russianism", False):
-                    continue
-                row_id = f"traj.decolonize.{hashlib.sha256(('replay_dialect_' + row['trajectory_id']).encode()).hexdigest()[:16]}"
-                row["trajectory_id"] = row_id
-                attestations = row.get("vesum_attestation", [])
-                if attestations and isinstance(attestations, list):
-                    for att in attestations:
-                        tags = att.setdefault("tags", [])
-                        if "modern_literary_replay" not in tags:
-                            tags.append("modern_literary_replay")
-                else:
-                    row["vesum_attestation"] = [
-                        {
-                            "lemma": row.get("target_term", "адіт").casefold(),
-                            "vesum_forms_count": 1,
-                            "is_standard_attested": True,
-                            "tags": ["dialectal", "modern_literary_replay"],
-                        }
-                    ]
-                dialect_trajectories.append(row)
-            except Exception:
-                continue
-
-    # 2. Load modern literary anti-calque trajectories (CORRECT modern Russianisms, is_calque_or_russianism=True)
-    if p_prod is not None:
-        assert_not_archived_path(p_prod, context="middle ukrainian replay prod")
-        if p_prod.is_file():
-            with p_prod.open("r", encoding="utf-8") as f:
-                for line in f:
-                    if len(prod_trajectories) >= prod_quota:
-                        break
-                    try:
-                        row = json.loads(line)
-                        if not row.get("is_calque_or_russianism", False):
-                            continue
-                        row_id = f"traj.decolonize.{hashlib.sha256(('replay_prod_' + row['trajectory_id']).encode()).hexdigest()[:16]}"
-                        row["trajectory_id"] = row_id
-                        attestations = row.get("vesum_attestation", [])
-                        if attestations and isinstance(attestations, list):
-                            for att in attestations:
-                                tags = att.setdefault("tags", [])
-                                if "modern_literary_replay" not in tags:
-                                    tags.append("modern_literary_replay")
-                        else:
-                            row["vesum_attestation"] = [
-                                {
-                                    "lemma": row.get("target_term", "рахувати").casefold(),
-                                    "vesum_forms_count": 25,
-                                    "is_standard_attested": True,
-                                    "tags": ["standard_literary", "modern_literary_replay"],
-                                }
-                            ]
-                        prod_trajectories.append(row)
-                    except Exception:
-                        continue
-
-    # 3. Fallback if release files are absent or insufficient
-    while len(dialect_trajectories) < dialect_quota:
-        i = len(dialect_trajectories)
-        lemma = "файно"
-        tid = f"traj.decolonize.{hashlib.sha256(f'replay_buffer_dialect_fallback_{i}'.encode()).hexdigest()[:16]}"
-        dialect_trajectories.append(
-            {
-                "schema_version": "v1_decolonization_trajectory",
-                "format_type": "deep_analysis",
-                "trajectory_id": tid,
-                "query": f"Проаналізуйте автентичне діалектне слово «{lemma}». Визначте його статус в українській мові.",
-                "target_term": lemma,
-                "is_calque_or_russianism": False,
-                "morphemic_breakdown": {
-                    "source_formation": f"Діалектне слово «{lemma}».",
-                    "ukrainian_equivalent_mechanism": "Автентична південно-західна діалектна лексема.",
-                },
-                "vesum_attestation": [
-                    {
-                        "lemma": lemma,
-                        "vesum_forms_count": 4,
-                        "is_standard_attested": True,
-                        "tags": ["dialectal", "modern_literary_replay"],
-                    }
-                ],
-                "register_spectrum": {
-                    "primary_living_standard": lemma,
-                    "alternatives": [
-                        {
-                            "lemma": lemma,
-                            "register_tier": "classical_regional",
-                            "evidence_source": "СУМ-20",
-                        }
-                    ],
-                },
-                "reasoning_steps": [
-                    f"1. Досліджуване слово «{lemma}».",
-                    "2. Слово зафіксоване в українських діалектах та літературі.",
-                    "3. Це питоме слово, а не російське запозичення чи калька.",
-                ],
-                "final_response": f"Слово «{lemma}» є автентичним українським діалектизмом, що збагачує лексичний фонд мови.",
-            }
-        )
-
-    while len(prod_trajectories) < prod_quota:
-        i = len(prod_trajectories)
-        calque, correction = INJECTED_CALQUES[i % len(INJECTED_CALQUES)]
-        tid = f"traj.decolonize.{hashlib.sha256(f'replay_buffer_fallback_{i}_{calque}'.encode()).hexdigest()[:16]}"
-        prod_trajectories.append(
-            {
-                "schema_version": "v1_decolonization_trajectory",
-                "format_type": "deep_analysis",
-                "trajectory_id": tid,
-                "query": f"Виправте кальку або русизм у реченні: «Він вирішив {calque} у конференції». Поясніть причину виправлення.",
-                "target_term": calque,
-                "is_calque_or_russianism": True,
-                "morphemic_breakdown": {
-                    "source_formation": f"Канцелярська спотворена форма «{calque}».",
-                    "ukrainian_equivalent_mechanism": f"Органічна українська конструкція «{correction}».",
-                },
-                "lexicographical_context": {
-                    "historical_suppression_note": f"Калька «{calque}» виникла внаслідок радянського бюрократичного калькування російського вислову.",
-                    "restoration_era": "Сучасне мовне відродження та деколонізація",
-                },
-                "vesum_attestation": [
-                    {
-                        "lemma": correction.split()[0].casefold(),
-                        "vesum_forms_count": 25,
-                        "is_standard_attested": True,
-                        "tags": ["modern_literary_standard", "modern_literary_replay"],
-                    }
-                ],
-                "register_spectrum": {
-                    "primary_living_standard": correction,
-                    "alternatives": [
-                        {
-                            "lemma": correction,
-                            "register_tier": "living_standard",
-                            "evidence_source": "СУМ-20 / Антоненко-Давидович",
-                        }
-                    ],
-                },
-                "reasoning_steps": [
-                    f"1. Виявлено кальку «{calque}».",
-                    f"2. Нормативним українським відповідником є вислів «{correction}».",
-                    f"3. Виправлений варіант: «Він вирішив {correction} у конференції».",
-                ],
-                "final_response": f"Правильно вживати «{correction}», а не «{calque}». Речення: «Він вирішив {correction} у конференції».",
-            }
-        )
-
-    trajectories: list[dict[str, Any]] = []
-    for d, p in zip(dialect_trajectories, prod_trajectories, strict=False):
-        trajectories.append(d)
-        trajectories.append(p)
-
-    return trajectories
+    The only replay source was the dialect set, which rests on СУМ-11 quotations and is sealed (#9607, #8964).
+    """
+    if quota > 0:
+        raise RuntimeError("Replay rows are closed: the dialect set they came from is sealed (#9607). Use quota 0.")
+    return []
 
 
 def build_sft_dataset(
@@ -1146,7 +961,7 @@ def build_sft_dataset(
     eval_suite: list[dict[str, Any]],
     vesum_db: Path,
     target_sft_quota: int = 10000,
-    replay_quota: int = 200,
+    replay_quota: int = 0,
     seed: int = 42,
 ) -> list[dict[str, Any]]:
     """Build 10,000 SFT alignment trajectories balanced 50/50 between PRESERVE and CORRECT."""
@@ -1192,7 +1007,6 @@ def build_sft_dataset(
             conn_ves = None
             cur_ves = None
 
-    # Load replay buffer (100 preserve dialect + 100 correct modern anti-calque)
     replay = load_replay_buffer(vesum_db, quota=replay_quota)
     replay_preserve = [r for r in replay if not r.get("is_calque_or_russianism")]
     replay_correct = [r for r in replay if r.get("is_calque_or_russianism")]
@@ -1530,8 +1344,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--replay-quota",
         type=int,
-        default=200,
-        help="Calibrated modern literary replay quota (default: 200)",
+        default=0,
+        help="Replay rows; only 0 is accepted, because the dialect set they came from is sealed (default: 0)",
     )
     parser.add_argument(
         "--seed",
