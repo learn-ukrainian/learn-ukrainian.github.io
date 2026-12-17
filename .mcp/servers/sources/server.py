@@ -3339,9 +3339,16 @@ def _vocabulary_meanings(terms: list[str]) -> dict[str, str]:
         if articles:
             meanings[term] = " // ".join(articles)
     rest = [term for term in terms if term not in meanings]
-    for term, hits in sdb.search_slovnyk_me_entries_batch(rest, dictionaries=["vts"]).items():
-        if hits:
-            meanings[term] = f"ВТС: {_compact_vocabulary_value(hits[0].get('text') or '', max_chars=240)}"
+    if rest and not sdb._table_columns("slovnyk_me_entries"):
+        return meanings | dict.fromkeys(rest, "no entry in СУМ-20; the stored ВТС copy is unavailable")
+    stored = sdb.search_slovnyk_me_entries_batch(rest, dictionaries=["vts"])
+    for term in rest:
+        hits = stored.get(term)
+        meanings[term] = (
+            f"ВТС: {_compact_vocabulary_value(hits[0].get('text') or '', max_chars=240)}"
+            if hits
+            else "no entry in СУМ-20 or the stored ВТС copy"
+        )
     return meanings
 
 
@@ -3383,7 +3390,7 @@ async def handle_vet_vocabulary(args: dict) -> list[TextContent]:
             f"Russian-shadow: {_format_vocabulary_shadow(shadow_results.get(word, {}))}",
         ]
         if include_definitions:
-            fields.append(f"Meaning: {meanings.get(lookup_term) or 'no entry in СУМ-20 or the stored ВТС copy'}")
+            fields.append(f"Meaning: {meanings[lookup_term]}")
         lines.append("- " + " | ".join(fields))
 
     return [TextContent(type="text", text="\n".join(lines))]

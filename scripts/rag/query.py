@@ -260,7 +260,8 @@ def search_dictionary(
     """Search dictionary/reference tables through SQLite helpers."""
     del rerank
     collection = collection.lower()
-    if collection in {"definitions", "sum"} or collection.startswith(("sum11", "sum-11", "sum_11", "сум")):
+    name = re.sub(r"[\W_]+", "", collection)
+    if name in {"definitions", "sum", "сум"} or name.startswith(("sum11", "сум11")):
         raise ValueError(SUM11_REFUSAL)
     if collection in {"grinchenko", "grinchenko_dict", "grinchenko_1907"}:
         rows = sources_db.search_grinchenko_1907(query, limit=limit)

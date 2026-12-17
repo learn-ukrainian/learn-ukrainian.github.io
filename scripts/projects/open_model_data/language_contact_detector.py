@@ -48,6 +48,7 @@ from scripts.projects.open_model_data.inventory_existing_assets import WORD_RE
 from scripts.projects.open_model_data.paths import REGISTRY_OPEN_MODEL_DATA_DIR
 from scripts.verification.check_ru_morph import get_ru_confidence
 from scripts.verification.vesum import verify_words
+from scripts.wiki.sum20_official import live_article_predicate_for
 
 CONFIG_SCHEMA_PATH = ROOT / "registry/projects/open_model_data/contracts/language_contact_config_v1.schema.json"
 CANDIDATE_SCHEMA_PATH = ROOT / "registry/projects/open_model_data/contracts/language_contact_candidate_v1.schema.json"
@@ -587,7 +588,7 @@ class HeritageEvidenceAdapter(RelationHeritageLookup):
         for table, column, where, identity in (
             ("grinchenko", "word", "1", "Грінченко"),
             ("esum_etymology_meta", "lemma", "1", "ЕСУМ"),
-            ("sum20_articles", "headword", "quarantine_reason = ''", "СУМ-20"),
+            ("sum20_articles", "headword", live_article_predicate_for(self._conn), "СУМ-20"),
             ("slovnyk_me_entries", "word", "dictionary_slug = 'newsum'", "СУМ-20"),
             ("ulif_dictua_entries", "canonical_headword", "status = 'ok'", "УЛІФ"),
         ):

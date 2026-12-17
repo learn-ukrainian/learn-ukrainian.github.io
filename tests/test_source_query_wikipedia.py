@@ -203,7 +203,7 @@ def test_enrich_manifest_query_wikipedia_and_wiki_reference(monkeypatch: pytest.
     assert ref["wikisource_url"] == f"https://uk.wikisource.org/wiki/{quote('школа')}"
 
 
-@pytest.mark.parametrize("collection", ["sum11", "sum", "definitions", "СУМ-11"])
+@pytest.mark.parametrize("collection", ["sum11", "SUM 11", "sum", "definitions", "СУМ-11"])
 def test_sum11_collection_is_refused_by_the_function_and_the_command(collection, monkeypatch, capsys):
     """Defect class: the command line stays a door to СУМ-11 after the tool is gone."""
     import sys

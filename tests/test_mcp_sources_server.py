@@ -647,6 +647,7 @@ class TestQueryUlifRecordsHandler:
         assert all("search_definitions" not in tool.model_dump_json() for tool in tools)
 
     def test_old_tool_name_is_refused_with_the_modern_dictionaries(self, server_module):
+        """Defect class: the old name answers again, or is refused without saying what to use instead."""
         content, is_error, outcome = _run(server_module._dispatch_tool_call("search_definitions", {"query": "мова"}))
         assert is_error is True
         assert outcome["error_code"] == "source_closed"
@@ -662,6 +663,7 @@ class TestQueryUlifRecordsHandler:
 
     @pytest.mark.parametrize("slug", ["sum", "СУМ-11", "sum_11"])
     def test_slovnyk_me_tools_refuse_sum11(self, server_module, slug):
+        """Defect class: a slug spelling of СУМ-11 reaches the slovnyk.me lookup, alone or in a list."""
         with (
             patch("rag.source_query.slovnyk_me_lookup") as single,
             patch("wiki.sources_db.search_slovnyk_me_with_status") as several,
@@ -1249,6 +1251,7 @@ class TestVetVocabularyHandler:
                 return_value=fixtures["shadow"],
             ) as check_shadow,
             patch("wiki.sources_db.query_sum20", side_effect=lambda word: fixtures["sum20"].get(word, [])),
+            patch("wiki.sources_db._table_columns", return_value={"word"}),
             patch("wiki.sources_db.search_slovnyk_me_entries_batch", return_value=fixtures["vts"]) as stored_vts,
         ):
             result = _run(server_module.handle_vet_vocabulary({"words": words, "include_definitions": True}))
@@ -1268,6 +1271,15 @@ class TestVetVocabularyHandler:
         query_cefr.assert_called_once_with(words)
         stored_vts.assert_called_once_with(["хата", "вигадане"], dictionaries=["vts"])
         check_shadow.assert_called_once_with(words, verified_words={"кіт"})
+
+    def test_missing_vts_store_is_not_reported_as_a_miss(self, server_module):
+        """Defect class: a store that cannot be read is reported as "no entry"."""
+        with (
+            patch("wiki.sources_db.query_sum20", return_value=[]),
+            patch("wiki.sources_db._table_columns", return_value=set()),
+        ):
+            meanings = server_module._vocabulary_meanings(["хата"])
+        assert meanings == {"хата": "no entry in СУМ-20; the stored ВТС copy is unavailable"}
 
     def test_omits_gloss_without_definitions_toggle(self, server_module, vocabulary_vet_fixtures):
         fixtures = vocabulary_vet_fixtures

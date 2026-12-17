@@ -636,7 +636,7 @@ CLOSED_TOOL_MENTIONS = {
     "scripts/review/receipts/outcomes.py": "Keeps old receipts readable.",
     "scripts/review/settle.py": "Keeps an old receipt from settling a question.",
 }
-# Programs, not agent tools, that still read the table.
+# Programs, not agent tools, that still read the table or the file it is built from.
 TABLE_READERS = {
     "scripts/audit/sum11_sovietization_scan.py": "Finds the Soviet distortions.",
     "scripts/lexicon/migrate_sum11_sovietization.py": "Adds the columns that hold the scan's result.",
@@ -646,6 +646,37 @@ TABLE_READERS = {
     "scripts/projects/open_model_data/v4_verify_trajectory_claims.py": "Checks claims about the Soviet distortions.",
     "scripts/projects/open_model_data/build_source_baseline.py": "Records one entry as a contrast example.",
     "scripts/projects/open_model_data/holdings_manifest.py": "Lists what the project owns.",
+    "scripts/atlas/a1_card_projection.py": "Builds the warning box of the Atlas.",
+    "scripts/atlas/word_card_sources.py": "Builds the warning box of the Atlas.",
+    "scripts/audit/resolve_fixture_rights.py": "Recognises whose text a quotation is.",
+    "scripts/project_api/wiki_router.py": "Counts the rows.",
+    "scripts/projects/open_model_data/inventory_existing_assets.py": "Lists what the project owns.",
+    "scripts/projects/open_model_data/phase3_source_universe.py": "Lists what the project owns.",
+    "scripts/rag/convert_dictionaries.py": "Builds the data.",
+    "scripts/rag/convert_phase2.py": "Builds the data.",
+    "scripts/wiki/build_sources_db.py": "Builds the data.",
+    "scripts/wiki/sources_db.py": "Counts the rows.",
+}
+# Files that carry the name as a label and never read the table.
+NAME_ONLY = {
+    ".mcp/servers/sources/server.py": "Refuses the name.",
+    ".mcp/servers/sources/word_card.py": "Removes the source from a card.",
+    "scripts/atlas/word_card_assertion_check.py": "Limits the source to the warning box.",
+    "scripts/atlas/word_card_contrasts.py": "Limits the source to the warning box.",
+    "scripts/atlas/word_card_verify.py": "Limits the source to the warning box.",
+    "scripts/audit/audit_atlas_poc_richness.py": "Finds cards that cite the source.",
+    "scripts/audit/classify_atlas_source_gaps.py": "Finds cards that cite the source.",
+    "scripts/audit/source_license_map.json": "Names the licence.",
+    "scripts/audit/validate_atlas_conformance.py": "Finds cards that cite the source.",
+    "scripts/lexdata/lookup_dictionaries.py": "Leaves the source out.",
+    "scripts/lexdata/schema.py": "Leaves the source out.",
+    "scripts/open_dataset/russification.py": "Limits the source to the imposed side of a contrast.",
+    "scripts/projects/open_model_data/audit_dataset_acceptance.py": "Finds rows that cite the source.",
+    "scripts/projects/open_model_data/review_build/roles.py": "Refuses the source as evidence.",
+    "scripts/rag/query.py": "Refuses the name.",
+    "scripts/wiki/sources_schema.py": "Sorts a source name into a kind.",
+    "site/src/lib/lexicon/word-atlas-article-model.ts": "Marks the warning box.",
+    "site/src/lib/lexicon/word-card-preview.ts": "Hides the source.",
 }
 
 
@@ -707,6 +738,8 @@ def test_only_known_files_name_the_closed_tool() -> None:
 
 
 def test_only_known_programs_read_the_table() -> None:
-    """A new reader of the СУМ-11 table outside the scan, the Atlas box and the inventories."""
-    readers = _naming_files(r"(FROM|JOIN|UPDATE|table_info\()\s*sum11\b", "scripts", ".mcp", "site/src")
-    assert readers == set(TABLE_READERS)
+    """A new reader of the СУМ-11 table, also one that puts the table name into its SQL or takes it as an argument."""
+    literal_or_passed = r"""(FROM|JOIN|UPDATE|table_info\()\s*sum11\b|["']sum11["']"""
+    found = _naming_files(literal_or_passed, "scripts", ".mcp", "site/src")
+    assert found == set(TABLE_READERS) | set(NAME_ONLY)
+    assert not set(TABLE_READERS) & set(NAME_ONLY)

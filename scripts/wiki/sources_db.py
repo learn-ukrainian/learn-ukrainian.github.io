@@ -4515,8 +4515,6 @@ def search_slovnyk_me_entries_batch(
                 hits = by_norm.get(norm, [])
                 for original in originals:
                     results[original] = list(hits)
-    except sqlite3.OperationalError:
-        return results
     finally:
         _close_if_temporary(conn, db_path)
 
