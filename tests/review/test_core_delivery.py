@@ -91,7 +91,7 @@ def test_bound_core_provenance_admits_identical_bytes_across_machinery_checkouts
 import json, sys
 from pathlib import Path
 from lu_machinery.review.render_contract import (
-    ReviewContractError, check_launch_contract, check_render_contract, trusted_core_context,
+    ReviewContractError, check_launch_contract, check_render_contract, rules_core_context,
 )
 prompt = Path(sys.argv[1])
 try:
@@ -101,7 +101,7 @@ try:
     result = {"admission": "pass", "recorded_dependency": contract["machinery_dependencies"]["rules_core"]}
 except ReviewContractError as error:
     result = {"admission": "refused", "error": str(error)}
-result["current_dependency"] = trusted_core_context()[1]
+result["current_dependency"] = rules_core_context()[1]
 print(json.dumps(result))
 """
     outcomes = []

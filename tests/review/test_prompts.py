@@ -267,9 +267,9 @@ def _cache_repeated_exact_renders_and_template_lint():
         if key is None:
             return original_render(manifest_source, template_name, **kwargs)
         # Machinery bytes are render inputs too; a changed or missing core cannot hit an old render.
-        from lu_machinery.review.render_contract import trusted_core_context
+        from lu_machinery.review.render_contract import rules_core_context
 
-        key = (*key, kwargs.get("review_access", "full"), trusted_core_context()[0])
+        key = (*key, kwargs.get("review_access", "full"), rules_core_context()[0])
         cached = renders.get(key)
         if cached is None:
             cached = original_render(manifest_source, template_name, **kwargs)
