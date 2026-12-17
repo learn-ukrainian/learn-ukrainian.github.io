@@ -1258,7 +1258,7 @@ def build(db_path: Path | None = None,
         except BaseException:
             _cleanup_tmp()
             raise
-        print(f"  🔁 Published generation {publication.generation.name} (journal_mode=wal)")
+        print(f"  🔁 Published generation {publication.generation.name} (journal_mode=delete)")
     else:
         try:
             for sidecar in (db.parent / f"{db.name}-wal", db.parent / f"{db.name}-shm"):
