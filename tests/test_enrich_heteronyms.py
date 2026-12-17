@@ -543,3 +543,32 @@ def test_unavailable_dictionary_stops_the_run_and_is_never_a_miss(tmp_path: Path
     assert source_heteronyms.main() == 1
     assert "UNAVAILABLE" in capsys.readouterr().err
     assert (kept.read_text(encoding="utf-8"), held.read_text(encoding="utf-8")) == ('{"замок": []}', "{}")
+
+
+@pytest.mark.parametrize("writes", [1, 2])
+def test_interrupted_run_loses_no_word(tmp_path: Path, monkeypatch, writes: int) -> None:
+    """Defect: a run stopped between its writes drops a word that changed files, and the next run does not miss it."""
+    kept, held = tmp_path / "kept.json", tmp_path / "held.json"
+    kept.write_text('{"атлас": []}', encoding="utf-8")
+    held.write_text('{"замок": {}}', encoding="utf-8")
+    monkeypatch.setattr(source_heteronyms, "KEPT_PATH", kept)
+    monkeypatch.setattr(source_heteronyms, "HELD_PATH", held)
+    monkeypatch.setattr(source_heteronyms.Sources, "lookup", lambda self, word: ([], []))
+    # Both words change files: атлас is held now and замок is shown.
+    monkeypatch.setattr(source_heteronyms, "check_group",
+                        lambda word, records, articles: ([{"headword": word}], "") if word == "замок" else ([], "reason"))
+    monkeypatch.setattr("sys.argv", ["source_heteronyms.py"])
+    write_text, done = Path.write_text, []
+
+    def stop_after(self, *args, **kwargs):
+        if len(done) == writes:
+            raise KeyboardInterrupt
+        done.append(self)
+        return write_text(self, *args, **kwargs)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "write_text", stop_after)
+        with pytest.raises(KeyboardInterrupt):
+            source_heteronyms.main()
+    assert source_heteronyms.main() == 0
+    assert (list(json.loads(kept.read_text(encoding="utf-8"))), list(json.loads(held.read_text(encoding="utf-8")))) == (["замок"], ["атлас"])

@@ -51,7 +51,7 @@ READ_AND_HELD = {
     "відклад": "СУМ-20 explains ві́дклад with a numbered sense of another word: «осад (у 3 знач.)»",
     "відкликання": "the meanings відізвання and відзивання do not tell a learner the difference",
     "гикання": "ULIF explains ги́кання with ікання, whose own meaning depends on the stress",
-    "діяння": "both meanings start with the word дія, and the rest does not tell the two stresses apart",
+    "діяння": "the first meanings both start with the word дія and do not tell the two stresses apart",
     "запальний": "запа́льний is explained only with запа́л, which has several meanings, and запальни́й uses запал too",
     "значитися": "ULIF explains зна́читися with числитися, which ВЕСУМ does not have and Антоненко-Давидович limits to counting",
     "квітковий": "both meanings are explained only with the word квітка",
@@ -273,7 +273,8 @@ def main() -> int:
                             epilog="Exit codes: 0 both files written; 1 a dictionary was unavailable, nothing written. "
                                    "Next: scripts/lexicon/sync_curated_heteronyms_ts.py").parse_args()
     server = Sources()
-    words = sorted({*json.loads(KEPT_PATH.read_text(encoding="utf-8")), *json.loads(HELD_PATH.read_text(encoding="utf-8"))})
+    old_held = json.loads(HELD_PATH.read_text(encoding="utf-8"))
+    words = sorted({*json.loads(KEPT_PATH.read_text(encoding="utf-8")), *old_held})
     kept: dict[str, Any] = {}
     held: dict[str, Any] = {}
     try:
@@ -288,7 +289,8 @@ def main() -> int:
     except LookupUnavailable as error:
         print(f"UNAVAILABLE, nothing written: {error}", file=sys.stderr)
         return 1
-    for path, data in ((KEPT_PATH, kept), (HELD_PATH, held)):
+    # The next run reads its words from these two files. In this order each word is always in one of them.
+    for path, data in ((HELD_PATH, old_held | held), (KEPT_PATH, kept), (HELD_PATH, held)):
         path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"checked {len(words)} groups; shown {len(kept)} groups, {sum(map(len, kept.values()))} sides; held {len(held)} groups")
     return 0
