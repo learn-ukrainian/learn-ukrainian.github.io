@@ -21,6 +21,16 @@ describe('practice withdrawal release checks', () => {
     return practicePointer.files.map(({ path }) => [path, readFileSync(join('public/lexicon', path))] as const);
   }
 
+  test('the checked union covers every pinned cloze and rejects a missing identity', () => {
+    const files = publishedFiles();
+    const cloze = withdrawals.rows.filter(row => row.kind === 'cloze');
+    expect(cloze).toHaveLength(3641);
+    expect(withdrawals.rows).toHaveLength(4101);
+    const missing = withdrawals.rows.filter(row => row !== cloze.at(-1));
+    expect(() => assertPracticeWithdrawals(practicePointer, files, { ...withdrawals, rows: missing }))
+      .toThrow('withdrawal inventory');
+  });
+
   test('refuses a stale release or an index projection that drops a surviving mode', () => {
     const files = publishedFiles();
     expect(() => assertPracticeWithdrawals(practicePointer, files, withdrawals)).not.toThrow();
