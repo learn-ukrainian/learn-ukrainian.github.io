@@ -2,11 +2,11 @@
   "files": [
     {
       "path": "curriculum/l2-uk-en/a1-v1/a1-finale/activities.yaml",
-      "sha256": "f73f8922f5abe32f7344988c05f7fe2565fcce14306281d1850088e16daef42a"
+      "sha256": "8b21cd058af99a13558a9b8d516cdc6ee926f01f61a1378ee11d08ab9767be37"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/a1-finale/module.md",
-      "sha256": "080ffa771833b660ad96079e5704b44ec6873f09166c9ff49e8da0a030b42b79"
+      "sha256": "738ebbc262a94ea24e3800e8658a7620eab6e31519d1e2f07ed54c67145b74c4"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/a1-finale/resources.yaml",
@@ -18,15 +18,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/around-the-city/activities.yaml",
-      "sha256": "1c08ccdc754e417fdca00c08e7f6bed458bd629e39ea679afe523461eec135de"
+      "sha256": "fcfce20778815ece7bcb6410cfdb42f6337e2029ca5bdf9e38cd5e1855c503a6"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/around-the-city/module.md",
-      "sha256": "ef9f6aced208f2586e6dc0a036c93c08ca6dc122b65e72d8b042eeb8b4f72292"
+      "sha256": "dcf91ed3a93c0b7120b2925ebeb8158112f29551e8e987ee32abad86d2002b5a"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/around-the-city/resources.yaml",
-      "sha256": "828b48e351ad1deefa4480d8234a2681bd0ed0953ace049568f8821988cc294d"
+      "sha256": "b8b6a16731a191513642c6f590b4c26046e5d90a5d037824b65405e513ff440d"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/around-the-city/vocabulary.yaml",
@@ -34,11 +34,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/at-the-cafe/activities.yaml",
-      "sha256": "191cc35475d263e7adfd4544cf3e13e4e49fcb2e959fcf73fa7c13499b5ad6ef"
+      "sha256": "f80cfd4176756480e92281b6c4f2ea1bfbc44e7390056875461ec1f7c40af387"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/at-the-cafe/module.md",
-      "sha256": "a0f5289b379f34be944c7c4e8f231bf7c3cba773351c2b5102cf330c0d9d2f84"
+      "sha256": "e91f0cee3566070074a507ae6c3700a9d209872eec3679011e757f52842e7f36"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/at-the-cafe/resources.yaml",
@@ -54,7 +54,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-actions/module.md",
-      "sha256": "7f489d1b16efa2b4640436df88fa2121d74cb42b0fa1b0cdaadacec7fc8584b9"
+      "sha256": "d2dcad3414df211052c5b0441475ae444e801e7fd05462cf62ad15a7679da281"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-actions/resources.yaml",
@@ -66,11 +66,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-communication/activities.yaml",
-      "sha256": "7c8d7c44471d6b003f5b40c71388d08f1c66645da9d6432bd9c9b500cc779451"
+      "sha256": "cdf725314918f8e399c17940cc09596b15816ba1ab5704a1263ce740d926114b"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-communication/module.md",
-      "sha256": "1df4d16ef914e09237ef378a6322802101aaf083d3ad27506d74e08c2a5c8e63"
+      "sha256": "47ca1c32ac68a4f3da4b7880bb3b80560c4a44e2b008e0771c44e3db55b37bed"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-communication/resources.yaml",
@@ -90,7 +90,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/resources.yaml",
-      "sha256": "aa9fe98a8bc45b163914ab1613c9cbbe9a556e239c59e09e55bbc3760f49f49a"
+      "sha256": "8a238b5b4e01e41e05f128970472892e4792bd19567e1267e79eb1dc7c09ec58"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-first-contact/vocabulary.yaml",
@@ -98,15 +98,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-food-shopping/activities.yaml",
-      "sha256": "ff05f6ac85d6d628d5ebdd8e92a908c53bfc00e4a302ee5ef3e0986ce887906b"
+      "sha256": "a8e19e9a333c8d20d8d3c06d479953ff8c7d4961380b6acb29852fe5af2b8146"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-food-shopping/module.md",
-      "sha256": "9e71f80c0e47d489d8ce2ea846168df51bbf24eabc94c9698a0a43dc85ffcb9d"
+      "sha256": "725c3664f5a46916547495c9d96d000b17dea74eb82039c433427621f920e785"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-food-shopping/resources.yaml",
-      "sha256": "8b7c75a3b422e8b4ca8d9f1edfd51ad064431f6d67ca2eca0fd8de7108c7a7ce"
+      "sha256": "c92e877e46b7ce119630968c4143573a7f84bf9d520f8babf290d5f896356b5d"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-food-shopping/vocabulary.yaml",
@@ -114,15 +114,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-my-world/activities.yaml",
-      "sha256": "8aa695d64eea64d80d371907081145955e110ec8b8dfd19e4ddacd8280311c03"
+      "sha256": "a2996a6e73b9f38c1ec5b1390d6d08718982723265e2afeab77a6b5f4e658b82"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-my-world/module.md",
-      "sha256": "dd34276ba99f26be6162dec4d56e786251b754be165594e4d82de826db2c8922"
+      "sha256": "5213dd3e712c0e7b0eba3412053e7c5d394f7a7741f1e8b5f5a5782f29340d01"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-my-world/resources.yaml",
-      "sha256": "106b30aef94c0f23532cb41778fdb7d9a8ab134df6afca391fcf9be18c120e5a"
+      "sha256": "56c08de3053da7f4af7cf1483e3dfc364871563b18726ba05ca645dc5136fa95"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-my-world/vocabulary.yaml",
@@ -130,7 +130,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-places/activities.yaml",
-      "sha256": "6b55dfc33175fe45949827a5975c1bc2364d99aaa5ae59c1dce2a2fe76433789"
+      "sha256": "21322d359607074b36ccc595c332af6a6a84c226a1cee518d42c62a11c5f69c6"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-places/module.md",
@@ -146,15 +146,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-time-nature/activities.yaml",
-      "sha256": "958c29a1da02793b4aa7f0d3698fc3512d43099b8448838b8c504040f9737979"
+      "sha256": "5d4236abed1379fc219b279bbc92bf1966381317944ad6cd1859032929232c6a"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-time-nature/module.md",
-      "sha256": "d23f9df5e45fa1a139d87afca6185ab1eb67a954b403ab118fd8093f46079242"
+      "sha256": "ed5dba16e1eb1c3a68a70d7b314621d9986c0ad6605ea335d72dda16eb51cb9c"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-time-nature/resources.yaml",
-      "sha256": "4b0d50f190211e25b638a3889bbb140eb2186f1312526819202784a7cb1b6129"
+      "sha256": "61bd69696b090ef9e140e13f0f6378d1f55dacc27480f40948c46b7270573bd8"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/checkpoint-time-nature/vocabulary.yaml",
@@ -162,15 +162,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/colors/activities.yaml",
-      "sha256": "b7708adf160c0ecc50f917e24d21883d077a9d805b94cb90671f39e763ca3f09"
+      "sha256": "b0b503ef5ce135aa156bb1f64f0bf6e9a5a9d27ede42fed19f4d6fa4e6391bcd"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/colors/module.md",
-      "sha256": "69ae14da88a34cb7dfee2109dc3dfb5e5518bec94acf53f2b7a2bf4af72127b5"
+      "sha256": "a73f656f0703033f3752d4a252808672358ce2fcc027c0521f7d99fae75cc7bd"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/colors/resources.yaml",
-      "sha256": "e345c677a1f9431702d65cc6ce2f0d96a09583e62c08a4f5f9b6326004548ac1"
+      "sha256": "f2bd7fd0e525097d2cd309edb213eee234939a22b24b3d72989a11fc67b1e8bd"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/colors/vocabulary.yaml",
@@ -182,11 +182,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/days-and-months/module.md",
-      "sha256": "bb581a8ddbe3859921ac480d5d6757458991d1477237c2319a720f8f559e7e34"
+      "sha256": "9d373dcc1b30cb61aad91e6df5a5863f5bf77c216b12862280ac4e5f715dd36f"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/days-and-months/resources.yaml",
-      "sha256": "5f8f10f9de6cd402cde9b6545ac2c9c8c112f1d1e86fa66e74ee1a77a02b822a"
+      "sha256": "e5eeb23e0353f0ae868d3ca3d35f70686d53885f56415ddd93c54ae670499e3e"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/days-and-months/vocabulary.yaml",
@@ -194,15 +194,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/emergencies/activities.yaml",
-      "sha256": "3ad2a4077bae09f3b159347ce8052f24bfd43be355780e4c08400e009c74edb0"
+      "sha256": "d1d273f02805ef922b361d5c0966df398b59fbd4dddb9b5615d4a6d7be82c568"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/emergencies/module.md",
-      "sha256": "4ccc323f81085e99cc0659789e69e050027ee35b755604384ee460eeea56723b"
+      "sha256": "4004a9bf4cb576bb39c0d7908221ab8371ac207d23f9e8a01361095e7e32959e"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/emergencies/resources.yaml",
-      "sha256": "c8862adcdbad2121abef8cdd60fb34e69d66c1333f1f761ce8cdfc7fcd2e0769"
+      "sha256": "bde4d0d6d888aec55438b30d51c39e0063bdd9446043feec6c08cad1b874c3f9"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/emergencies/vocabulary.yaml",
@@ -210,15 +210,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/euphony/activities.yaml",
-      "sha256": "a5d3148e443b9dea8b1d247c7877747c07f4fb8a2b80794dea3f9160e72e9662"
+      "sha256": "d8e62bcbdb47ce395316e615a5ff13fac9e67065e7e8641b012f84fed995b6f0"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/euphony/module.md",
-      "sha256": "f769c0cd97fa9cb83f6a9ac987eb8eddffd5bb6b3ecfda00d913236a3d3de6f6"
+      "sha256": "77697d0335771c28be202cb7a37fe227a5ff7e89cb65ca89aed9a306d0e3bb68"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/euphony/resources.yaml",
-      "sha256": "dcd0e7c29246c5faa9ddb874d437940b8ef85cc61d9f05e44abf714319ece75e"
+      "sha256": "a3ea4e9a2c8f5ae9356ae48552bf1539c8dea38c7f15c6a4164484f6cabc1e19"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/euphony/vocabulary.yaml",
@@ -226,15 +226,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/food-and-drink/activities.yaml",
-      "sha256": "d291797899a115fedb4e2cabca16e4f3b9b9e98d624bba1a56565a2dfb4a4ad5"
+      "sha256": "36aa7076074ea3f82b8e383a5704a879b77a817b4fdd3badb3e93637f983c1c5"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/food-and-drink/module.md",
-      "sha256": "d12da4d6816e9fd04adcaf53bd12fc035cf00c9874983b9a57e490d418edc515"
+      "sha256": "bc0571da2bc10ef730ddcccc4c9bfe1608710c30f77482721b8c0a6c2498b0f2"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/food-and-drink/resources.yaml",
-      "sha256": "404719500a96d0b693d0510af504a56374a280cf61494faea9415a47aaff31f8"
+      "sha256": "3eb292cc3d67a4ea97cd885ff58c9834b6a4a5f73df3600d262b5be12598d71b"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/food-and-drink/vocabulary.yaml",
@@ -246,11 +246,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/free-time/module.md",
-      "sha256": "d4f9614a2e8ca247a4b352e89ba734766bfd112be6e902dd2e1a17a6a2200966"
+      "sha256": "020ffeb69cc38cbf086841d4379a744cc4fa7557d74e086c366f8f61c8055c0d"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/free-time/resources.yaml",
-      "sha256": "d3abef27c19c76f31a40aee29b30731fc52ef680be760a5d605206721823a978"
+      "sha256": "3cd776659d713636c98afaf82dad042b9fa40a9319fdbb2e5e48e17c928392e8"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/free-time/vocabulary.yaml",
@@ -258,11 +258,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/health/activities.yaml",
-      "sha256": "1275796194f4313cc770f52d08b65d74b15b1e35ef164a54b73a958c82050bf9"
+      "sha256": "4d853cfdf01a167c790389f12725cd5129cbe58e7ccd02047ef36c919ac9704c"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/health/module.md",
-      "sha256": "6447dd27b9fb207acd72bde9e043df56810fb72efc60344b19b5a99170a5ba0e"
+      "sha256": "69d6c2359746b7245e9dba21c8bf50e3ad2d4998588fb8af9aa4d5083c142991"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/health/resources.yaml",
@@ -274,11 +274,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/hey-friend/activities.yaml",
-      "sha256": "18761e47594ec6476e488b9c758adc2b891cbca10609391778d231a6daad8bd6"
+      "sha256": "25ec9ddaf5e56a00710820205c3364d92f737f4b38e0138e1feb9cf21fb6a094"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/hey-friend/module.md",
-      "sha256": "09444c190a98d3bf0903127750144f3c73809af158a7d69c2426a01103ee9898"
+      "sha256": "890566ec0d14cdf839165a847f49edfa472edb4e54c4e118f230a5fc101e5e76"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/hey-friend/resources.yaml",
@@ -290,15 +290,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/holidays/activities.yaml",
-      "sha256": "eeb746097433ada7e3678c5738cf140cac7693fa74511e1af01d50e13b99ee7d"
+      "sha256": "e8a2019b799d7d052b94deeadbbb55f8e09654a02bfe002e8d26ccacce924671"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/holidays/module.md",
-      "sha256": "b44e39c99331f75c8c66979b2db087c0321d5238f551ee4648307aa841f641a3"
+      "sha256": "8a00bdfc56c226c1024b02e5ad13290fcef716b40aa3fb3661726dbb49f36e26"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/holidays/resources.yaml",
-      "sha256": "f3713d87a6ff4606ca0e5831d43e1b3b90793d89967e1fb5844e1504d52016b2"
+      "sha256": "8c85b0eb693e61ae9c5a1aa046b677504d45200726f646edf8e1f6e0add311db"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/holidays/vocabulary.yaml",
@@ -310,11 +310,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/how-many/module.md",
-      "sha256": "69db472b0e8c6c6064c676e7b85a40c03d5b30f050d5e7122d6ab40c6626e100"
+      "sha256": "b14a06d1915f3a7ae7c0a5615753f53721e13f05c197d66629d4f94cf7ff656d"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/how-many/resources.yaml",
-      "sha256": "ca3b1867def8924e8d44f3380334e3b3dd75e4ce7c9fd2da7a18d16b6666bf69"
+      "sha256": "ed604edbf576fe3aefe9c1bfddaa299237560ec5396bdc9b81c3edf2fd05bcec"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/how-many/vocabulary.yaml",
@@ -322,15 +322,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/i-eat-i-drink/activities.yaml",
-      "sha256": "1c1248c3a2fde7bea74ed9d75cf0da151f04e50349e97ea77f73732828bb7fef"
+      "sha256": "ce5ac29f8a23ef474866836a85102547451f9532cfa9db8c846be95c6f87db23"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/i-eat-i-drink/module.md",
-      "sha256": "23965a0d65f752733ad47dcb0fd0443307a1e04d4d414652142e446be6d9e47c"
+      "sha256": "00e8076cac7633dd1365727618f9a39e90799afc292355593c076995c51b02ff"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/i-eat-i-drink/resources.yaml",
-      "sha256": "93641c9d5d6176516cb40c1ce0f3d5b21ce6b13c49fe3ffdd57cbd3349d1dd3c"
+      "sha256": "21efe628ea2f1e0b0d1e6ea390da7c2b853a2aead388f20fe3deb22058a23d9f"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/i-eat-i-drink/vocabulary.yaml",
@@ -338,11 +338,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/i-want-i-can/activities.yaml",
-      "sha256": "000093f0d0367d4a25c6835ec06dcaf91f9b78668aa7368449ebf942c04d7a0d"
+      "sha256": "957eabdf1b82e246269dbc9c7b82c94af6bade93bbbf978b119908d7746ad21c"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/i-want-i-can/module.md",
-      "sha256": "4eea830a8354f75ae4bc55f93daa49364ea6fd7ea2a9ba137578e954069567fd"
+      "sha256": "c4cfe7f60f30e042775be5967f617a18c58a351b94f0d7b2c6b83297c7f78af1"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/i-want-i-can/resources.yaml",
@@ -354,11 +354,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/linking-ideas/activities.yaml",
-      "sha256": "92a6a4a41ba7bb963d9ebd942d6b286e5d1f2703b50e0515c13aa64754706d45"
+      "sha256": "efc52946c5e8b9b7cebeb6c92d1a358dd9e63abe13542dc1d576fd8b0b0905ce"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/linking-ideas/module.md",
-      "sha256": "2dd2bd6e02bbc97530a2d74d34fbe4f9dd88ac85d4f75d4e794de7f4b374cbce"
+      "sha256": "64ea33afc0dd005ce23db70cb202f31421c67d8a9ec5ca03eec24a3d7b908e41"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/linking-ideas/resources.yaml",
@@ -370,15 +370,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/many-things/activities.yaml",
-      "sha256": "960472591128e26a48c338fb87e3cc193e594a2419419cac74fa02fee6af789f"
+      "sha256": "321eb2defa3d30ac2610a77fc5f19bd95138debbff261eb5f249105f1d2c040b"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/many-things/module.md",
-      "sha256": "4c762b2e409ba1db3520cb499f956c0022790b228ccf85faeba387227b919246"
+      "sha256": "8d6baba02dee1eff1324cb5d6eed6b4544e8f21568231aae487d8fce308a45c2"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/many-things/resources.yaml",
-      "sha256": "93defe66c35db27f787c1ccb0eeaa086a18548b4fcf8d5cc22b4e9b0a4e9e680"
+      "sha256": "5ec80433036a4f43b1c3874cbe658cf9a73ea56240aa4db57f4bd939d8baeffd"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/many-things/vocabulary.yaml",
@@ -386,15 +386,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-city/activities.yaml",
-      "sha256": "f340c384c94793ac3ca2739ab27fcaa47ebfe859928c7ce4251bb4fec91c2406"
+      "sha256": "83a5798f6ea389796d16102e64099d302cb769e1fc3cffc9fcc737fbc0ac2874"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-city/module.md",
-      "sha256": "66302fed79b1797429aacf0d943688039e9c46348a78979b96b3b05b97e51d23"
+      "sha256": "66d83e697b4f314d8725f471ba0f754bdc582fc26e01fe7e71bf59f3b35bd2c2"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-city/resources.yaml",
-      "sha256": "09b24ec764c0d3a5ff9429cf7b094f26fd69990f238fc160ae0f854cf612a435"
+      "sha256": "ebd4a705760800b6264963b82c756c58e4a62c2c8e9d7c06241aa989cbeb419e"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-city/vocabulary.yaml",
@@ -406,11 +406,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-day/module.md",
-      "sha256": "733f64cde0b767563447d731ee7b80e471ad7f900ce5e891070b6c47859c5e2a"
+      "sha256": "6754970b7bb255711c95bdf5d17b12d78afa771ddf7c6c51a87ef278711ef684"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-day/resources.yaml",
-      "sha256": "036fdea42496f8b543c466f94bc05c51469f6fee11a8a5fdddad0254424d2122"
+      "sha256": "5560402d4060a559cf2b1ce7c5c7666d5c352ea67c5b8a5ffbb68f90bc4b29d1"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-day/vocabulary.yaml",
@@ -418,7 +418,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
-      "sha256": "c3795b9cd1db6c601fd72fd164bd4363bd350baf498a7c263364cf1ac9b14050"
+      "sha256": "072f9336a703a4c9cceac3e2bdee6f707d71988da01ce2d791d41c8a8ca72ff9"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-family/module.md",
@@ -426,7 +426,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-family/resources.yaml",
-      "sha256": "7384872ed0f5562f714b8edd99b7630152eb5daabe46cb8a0626b55047eb7157"
+      "sha256": "abb97ac4b8ed567c4b16b71a727e4f68043c8c8da0ddae14281e62367ad8fbf3"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-family/vocabulary.yaml",
@@ -434,11 +434,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-morning/activities.yaml",
-      "sha256": "78713586e8e7135bdfdce75c0a0e231a6cdf4f76267dbea9262f9b5e4ec4c330"
+      "sha256": "1b49891740e345d88e27bfe120e00c825c02fac167848446b3357a96d72d9c84"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-morning/module.md",
-      "sha256": "8151fe141e9573d524846a2bda626aca1f0424cfe96756e3626244e631fba745"
+      "sha256": "9ec795635395bdf57514298e744be5ab8dd0510bb54d544cd9fe29bd8b8c1026"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-morning/resources.yaml",
@@ -450,15 +450,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-plans/activities.yaml",
-      "sha256": "e00e53b90f0a9bf4079fba354a5f0346ae6384c85b9942f11df5da8f76502068"
+      "sha256": "9730142121bbce746e754e280616a38a2533b1379982da5fe6d8a0a2dc3fdf2e"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-plans/module.md",
-      "sha256": "ab639a544872411d02537cb4c88abab3bfa431c7ef4a7b89fe710e6a28cfb443"
+      "sha256": "5d35c58f6102c242cbf750dc6ca9af34474f9c97c4e0eed1f1898e9a3ace2d92"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-plans/resources.yaml",
-      "sha256": "2e5e19ee1977d38cff4450333d4a8ec199c03e3ed363909d07954f6b97e517a2"
+      "sha256": "65d377e32df28d6b206fc83cbe7169065ed307952109c0c9ba2d1499b9d2b62d"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-plans/vocabulary.yaml",
@@ -466,15 +466,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-story/activities.yaml",
-      "sha256": "ddb4f62121929c2ef0ce2e3370ca16f90bb3ea215fef7541a091a42936975f93"
+      "sha256": "3f385da2997a5459677a4af2b5b7441f7f2c4dd73e19209b1b7b2a91490bf774"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-story/module.md",
-      "sha256": "855e2517bc50104b77f5c96ece092bdc664faefc8e0c8e77ac2826bedac9f721"
+      "sha256": "fce04483c6658e5eb69aac553acd7c9d9184786aef1c0bd36d9ee1bae9744911"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-story/resources.yaml",
-      "sha256": "0a2adeb2eead34b412368dc72cea9f5a781ce67cf30d2400d4230cf45a08acdb"
+      "sha256": "1ea7fb70f807b4523bdcac8bd213288878ab20e0bb39a2d57b4726e6cfff7698"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-story/vocabulary.yaml",
@@ -482,15 +482,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/people-around-me/activities.yaml",
-      "sha256": "fa21320f462d85bb48fa5f225d23ee7334ee3d3cdb08d617530af8cc0a48c7f8"
+      "sha256": "b3262e27a9eb157791d7508ab3984f54ef02a8c39928d4c67f9132c9142b496d"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/people-around-me/module.md",
-      "sha256": "ed397f1524cc0b697d1bb3e3b4935bc9a721bf5c184eedf0cd1b5769c5886f87"
+      "sha256": "40d258f210d1aa1b894a25e3ebe1c021ffe0e93724b099fa9587acd3ada74e74"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/people-around-me/resources.yaml",
-      "sha256": "4056f36d8460cbf79cf784bc896122e0354a6bde0a9c63463a52e8e47e4fbb46"
+      "sha256": "a0be21d6d7c663a134f09d3469ff4c482a8e21c6aa1e996f936111bf5a920cf0"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/people-around-me/vocabulary.yaml",
@@ -498,11 +498,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/please-do-this/activities.yaml",
-      "sha256": "24af0db50310732850be918d39de4cca0f5d8e5eca37ca5225073fded7d46719"
+      "sha256": "45d4e14779e0392dcde6cc1eae222fc7391f1b43dd965266b2954ebcb1c89a5b"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/please-do-this/module.md",
-      "sha256": "3bb14c784abcace66625952bf435c3787f7813c888274b80a4d25a36764e0d59"
+      "sha256": "223e15bd4bcd5eb953b535cadc674c217a694134ec08d0392dda330c5d04efb9"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/please-do-this/resources.yaml",
@@ -514,11 +514,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/questions/activities.yaml",
-      "sha256": "59199de20c48cf2f49056abb27e1421c2fbc6d6b54f97b6a5f4121290b076d95"
+      "sha256": "468a6ad5b2d439d06c4a08ab16bbf62bec1613397e8acae031c784786c578b07"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/questions/module.md",
-      "sha256": "9d25c0594c3e06224550b28f2b260d446d52d4e3d553f8e457712e3332aa77d8"
+      "sha256": "d925e171beb9a1e0b3ed2985751f1635c88176683b805127e51b20c24ce79d82"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/questions/resources.yaml",
@@ -538,7 +538,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/resources.yaml",
-      "sha256": "b6eed4892a791e78a48402b6db8278518026d11e08e4ac869c4c95936f9f7089"
+      "sha256": "404102eb75ef0e31d6353997e9e7059398428ebf2344787d02a4c6fb1c815240"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/reading-ukrainian/vocabulary.yaml",
@@ -546,11 +546,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/shopping/activities.yaml",
-      "sha256": "0e9f869d3236ab0007306cdf41de15d6d64cc90e6ee3f4cf0ceeb01cc52ec262"
+      "sha256": "d893b5256e0f8083a8e01a2255563ba8ef413a856e0e12457a06bd41d42a6676"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/shopping/module.md",
-      "sha256": "e67385cf3a000c318a15f588f640d24c56d42c2d3bec4e63d076800f08962ab0"
+      "sha256": "877b699daa412f3314d533c90027558e70339bd5d34f356bd22a8e3d4586ba90"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/shopping/resources.yaml",
@@ -570,7 +570,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/resources.yaml",
-      "sha256": "8c2a01a66949717df6fe2cd89255089b1eb4a7b029064b05149d2b6b3b6d9441"
+      "sha256": "327272d7f80d7d561b392a240bebfb16ba4a342ec86fffbb734809872e86d6f5"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/vocabulary.yaml",
@@ -586,7 +586,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/special-signs/resources.yaml",
-      "sha256": "482db727af234b7427e5faf9c81da7b1074acf1ed42879a336eaa3d36f1ef43b"
+      "sha256": "d48a23bb31164290c141d96af6758978b761f26ede5165cc0927e94d38b33058"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/special-signs/vocabulary.yaml",
@@ -602,7 +602,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/resources.yaml",
-      "sha256": "0f99b3fb1e397fbbb96432a24d1df908a318f6dd3f5f3e68c1e63f367852e4d2"
+      "sha256": "6c8033f1f1ba06841e6ed477a8c7d033b45521dfffae1c35caf6f1065c5f2db6"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/vocabulary.yaml",
@@ -618,7 +618,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/things-have-gender/resources.yaml",
-      "sha256": "55dd714d7183bcb86125a743d3da4b088e1a019f0f86ebe8fc0e5c4ef4fc735c"
+      "sha256": "f7fad8c60b64e6d108d5aab3edf1951d246dc8bfa58e012264257df52e745061"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/things-have-gender/vocabulary.yaml",
@@ -626,15 +626,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/this-and-that/activities.yaml",
-      "sha256": "c9d39fcd1a687d1f2c1c3f802f9768389b986ebff3b81d5835d34b7b132f6c5b"
+      "sha256": "857418b6cb6aa086ca02e0d321edd71b09085852ee9064b60e61727323833f93"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/this-and-that/module.md",
-      "sha256": "285929179cb1a1a323c7eace98ba2f75d47958ffe8637d0f929dd48e827f318b"
+      "sha256": "1ba9f9bc795b2cb6f5ee7f3f878564d49c93dcf3905272e27dcc44e6f8fd9ec5"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/this-and-that/resources.yaml",
-      "sha256": "d87a1002081d28bda7bd0866baa521c1dca61d636b7ffed5c79cfc3377692ac4"
+      "sha256": "3ee19d422c5bcaa5c92dd6996a23288f07cfdca60ba608ca8cf2ab4696035a08"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/this-and-that/vocabulary.yaml",
@@ -642,15 +642,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/transport/activities.yaml",
-      "sha256": "471e3db0bef2085173492cbc5e9e908182c2dcda66111a5de24c4e982fe0ef24"
+      "sha256": "61ba157b4a048bdeb766c7d696394772169b2bf45baef131be6cebebc153295a"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/transport/module.md",
-      "sha256": "a06bee6c17c30af9226623f607842dab0abc1655de2fba1ea329d7e314ab35d5"
+      "sha256": "7233081e8cfb1a4135f909b22ba55684a9d17f08290090e9c376d3aa3401b5df"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/transport/resources.yaml",
-      "sha256": "be57aeee3991f93af49968f32672e243d010c3db5a7578081b7beaa71ac8bf51"
+      "sha256": "7550181d64169768067ab9064aae065ed9f850903d82191ab4e234955d66868b"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/transport/vocabulary.yaml",
@@ -662,11 +662,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/verbs-group-one/module.md",
-      "sha256": "ab8e6dc80de6b067490df4365560ece41558bbb24735d57f83315ea44b01e176"
+      "sha256": "3ae8fa44eb5e8c67f946e99d53ec9bfc0a130db9a3922b5ee0652e9c6e9d6f56"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/verbs-group-one/resources.yaml",
-      "sha256": "018670faa382f88b9f0b0ca9bf914ce9845a8f85b2eda46824f5409ca18ca2d1"
+      "sha256": "41caa9dece56998c948885666387db30208f9757c3355b92aa0bddf4714644be"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/verbs-group-one/vocabulary.yaml",
@@ -682,7 +682,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/verbs-group-two/resources.yaml",
-      "sha256": "1b42a39b1f3415288f4521004a85e4bc3a20e359920ea615d7275f2d39ddd9e6"
+      "sha256": "62ff55a693d0b86d28c52e3cf42e47582e3c54c6aad45c369bf5afeee06f640d"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/verbs-group-two/vocabulary.yaml",
@@ -690,15 +690,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/weather/activities.yaml",
-      "sha256": "7af45705874dd9b6d5d64c6c6dd352fb34c701aa8e1b9b7fcef885a92845f3a3"
+      "sha256": "b4b17195e9c435b1eb34a9733a26ecb82ef9ad0352a293afd5e9dd1361ac2fd9"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/weather/module.md",
-      "sha256": "d70c520f2d3027f62378fca44ca7a0ec09c4d441d55125a0f8d0d6a692f2ed52"
+      "sha256": "ebc7fe5c3d01b2bbb835bdf79c3a233e7590204fffc187f36fae3047c31a99e3"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/weather/resources.yaml",
-      "sha256": "7f4e880bc9078eefc14055258bf49c66a634c017e17b447d6197eb035e2e6af2"
+      "sha256": "c0d060106ebfd2ecca6f0565ba25a3d9885d08a0db9722fdac9b0e9621f5a4e8"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/weather/vocabulary.yaml",
@@ -706,15 +706,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-happened/activities.yaml",
-      "sha256": "622711c71cad9e01a36552f71159a48091afd6293c6d11a7eba315c0335b4691"
+      "sha256": "90c35d2c98c035a75556ac795463f978cb769867cf816e9afd8d9f1305eec4b7"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-happened/module.md",
-      "sha256": "e051fd8c747590bb917418eb82c19185471c13a17c3907ca30c8bb121f7c471c"
+      "sha256": "34f3ad64ef6c1d76424a1b10a835050a14855aff279111e9c23569ba63cda45f"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-happened/resources.yaml",
-      "sha256": "1e237ce7ba7bc16e82c09158ad82add97de94f1e507e979fe2f283fe74a73e7f"
+      "sha256": "8706da25bc904df735eb4b53c4b7673b9a00093b81aeef85a2e7ca0f471e2b1b"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-happened/vocabulary.yaml",
@@ -726,11 +726,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-i-like/module.md",
-      "sha256": "d8bda94258adc5ae9d515c1ab583c5b2c0500e08b40af05da15ace690923ee59"
+      "sha256": "209ca281d1c6225c3ccf1d3cc9555be86781dfeeb0f7c8536bede9e96faf5cf0"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-i-like/resources.yaml",
-      "sha256": "3829dac28d99163054e1e2c0ed3e405069d839365b788f43415d3ee1dfa3d8cd"
+      "sha256": "9e7376469b016002b6591120a228c6525d233137b630ed6c60c5ee5320d3d408"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-i-like/vocabulary.yaml",
@@ -738,11 +738,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-is-it-like/activities.yaml",
-      "sha256": "9c1c4a6aea220802b3e2c9d4cd37525d736099d1fa9d1a95aee0a81ccf18229f"
+      "sha256": "aa0850c94033ac21af0164fab76e63d2188549fd673e7f05798f4a8a09909fee"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-is-it-like/module.md",
-      "sha256": "23c5136a55464c47f40052bfa28aa6954822209459853a0933bc6f83cba9a317"
+      "sha256": "78f9cc2ea32b1e42d232e13f93f6704c68dac83a372d3a7681d4c93bdaeb7f32"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-is-it-like/resources.yaml",
@@ -758,7 +758,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-time/module.md",
-      "sha256": "329edf1ec8a26a429ad8e3c30ef5e14a1613383692a49c5848fd5e87c4af28a0"
+      "sha256": "cc6825f8f46b1d021d365da26675e1d68a98d89fa9442e50b557db000a35f7c6"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-time/resources.yaml",
@@ -774,11 +774,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-will-happen/module.md",
-      "sha256": "d733592fcfb92cb85f20f91d0430fc1647f826ed4473cc9af639f3f8e725094c"
+      "sha256": "b69d3d9f009bba2be1c6048f1e01bb2dc5506f34d888e565cb45cdf11775a053"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-will-happen/resources.yaml",
-      "sha256": "a078ee72df64a768b998d1ed60dcf9920c628e6ff8729a4ab22c6dba42e1de86"
+      "sha256": "1a3605d406c30dc3825fba52b2740609f20a556aa17601b37cc8e6c3d7c62bc3"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/what-will-happen/vocabulary.yaml",
@@ -786,11 +786,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/when-and-where/activities.yaml",
-      "sha256": "6717544a332ac5d28f73a42cd8176bc6fb14cb632036f4c5ec8cc7e61b75c001"
+      "sha256": "6e5730a6db332edaf6ed2ff1ab9322ad64c003c40bff3a6db62c4be6985c1334"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/when-and-where/module.md",
-      "sha256": "7fdccbae0fc003859fea92837a64112fbf486ff6ac8ad489800da8ee179526a2"
+      "sha256": "da6e87eff711a2aaa3aa71cae32dde0ae7604915d80e2b05467cd4a3c0cc9b52"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/when-and-where/resources.yaml",
@@ -802,7 +802,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/where-from/activities.yaml",
-      "sha256": "b4162bb7835b6b4002aa8462b4bc44358e041e8ba8bea388bfce15f92431e96c"
+      "sha256": "edcfe4ede4d8b5f86af9822f6b458b087fed6d9c6cd9100664302dbfde94d410"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/where-from/module.md",
@@ -818,11 +818,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/where-is-it/activities.yaml",
-      "sha256": "b5123b3f9b5de0fea55a23f2aa5ef8183da6d4d69f39a12f29b0c16612bded13"
+      "sha256": "23100415a3edf1fa53add35e952ac0ce8dbaf7b578ed945e2fc7f9e79f636c2f"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/where-is-it/module.md",
-      "sha256": "987c80ce15eca18f8abd498790df5f56dc89c3ce3710ee251cf7ae6c266d81bd"
+      "sha256": "a34a317619609b5d12a4f75ca740f70b86c82f36b1f53d3ccaa92f8784cba435"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/where-is-it/resources.yaml",
@@ -834,15 +834,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/where-to/activities.yaml",
-      "sha256": "1edbdf9e482873fb264667e5f0e42aa7785a4de102af247659e0fe0ad21d1138"
+      "sha256": "3c82f23f70b8cd6ee561fe00b64f4438baa77e981012c146f62bf383ac68dad0"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/where-to/module.md",
-      "sha256": "f3f4f92f3e262156b48f6a0227708faa6ab90421705086b545f871705e0760b4"
+      "sha256": "8ce2fb136e2c8dfb9df85c68a945643354826229d18698c52de7fb9ca3060acf"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/where-to/resources.yaml",
-      "sha256": "b386d2e07190d88b0c2f5140d3d51b75ca016a71d3788a816f105be687a2049a"
+      "sha256": "f6fb84add1b6c9d0ac2f42a47ee4bc0c3243044dbc1abb6247a741c3f415e1d1"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/where-to/vocabulary.yaml",
@@ -858,7 +858,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/who-am-i/resources.yaml",
-      "sha256": "2d5e7bd880856b37f7a99a155e739eee91c1d1b483e4c8dcc1522bd5f7ba32f5"
+      "sha256": "98f34fc6d8d1488f9b25c8d25cbcd2ed26d7b4678fafd7e8d678c5709c3689c4"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/who-am-i/vocabulary.yaml",
@@ -870,11 +870,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/yesterday/module.md",
-      "sha256": "863526b6521bce5a98dcf01053e1a815eb9855f631a62acd1736542823e31544"
+      "sha256": "3790a4f6044a06643b24a6783d63bf9b62c95f0140c4c0ea3a630c5909b4fba2"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/yesterday/resources.yaml",
-      "sha256": "1b35ef83ea0e391d520af210ece3b3087925128a72db79e4af03614c2b044523"
+      "sha256": "513b826ff27a0718a58098d8c047c887f004f325d302b50df9e1de0d00976b4f"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/yesterday/vocabulary.yaml",
@@ -13734,91 +13734,91 @@
     },
     {
       "path": "site/src/content/docs/a1-v1/a1-finale.mdx",
-      "sha256": "89b4869361b7e070bdd302828677db7aca58a1053236268228f8afe4b0cd661a"
+      "sha256": "23c040c0607599d325929209a5fd97ea12b76570f8eb06008385b764f1c3198e"
     },
     {
       "path": "site/src/content/docs/a1-v1/around-the-city.mdx",
-      "sha256": "b145aa4d548e9b8656e61e68c1f565a64ca32c662546d2d2e6ca9296ac3eab45"
+      "sha256": "954692fa2154350068e0c4e836133c6be71d881a0f637ccdd56c6d72c1e625fd"
     },
     {
       "path": "site/src/content/docs/a1-v1/at-the-cafe.mdx",
-      "sha256": "296779d67836d4d493b5915ea7007db73d9a5f33b8819950c5998da19e9bb6ab"
+      "sha256": "88b2fd76ebb2a9a78484b72f82d50287f933c8db872c587e2c1e9cab4f98318d"
     },
     {
       "path": "site/src/content/docs/a1-v1/checkpoint-actions.mdx",
-      "sha256": "6acee988bbeaf26c197fa39f53f00a42ca4d15c3db059a3ba28691af29842dc0"
+      "sha256": "71005ef2644fa5e31ee060263c20b5abeb207a9126e7f9e0df10c3619843acdc"
     },
     {
       "path": "site/src/content/docs/a1-v1/checkpoint-communication.mdx",
-      "sha256": "77196eb98d7f40a352086cc4c389058985e9612ea6aa53b4f11f68dc830feacc"
+      "sha256": "5557f27f5124973f7d9b4218f33b038df424b5298f9e8e3ca964f87b28f2094f"
     },
     {
       "path": "site/src/content/docs/a1-v1/checkpoint-first-contact.mdx",
-      "sha256": "dd314dede5dab50a801181347dff643fdb39c1f978400e359a1a4bce5a4d3ca0"
+      "sha256": "c4b32a2f59c0f3aa65571ebb7f5aaf203553b1fd1cde414e93e613f799ec1f50"
     },
     {
       "path": "site/src/content/docs/a1-v1/checkpoint-food-shopping.mdx",
-      "sha256": "49bb868a582aab287a73fd5756db392d31c501f360d20dfbadf36f9cedfcb7a2"
+      "sha256": "b6cb6fb60d429332dec7d324e2caceefaae380c0f1103e8e7596d9e1b8102458"
     },
     {
       "path": "site/src/content/docs/a1-v1/checkpoint-my-world.mdx",
-      "sha256": "58bc2d0517e4ffd4674724bfb706a2562773b50786ab05680ca1afd7800edf50"
+      "sha256": "f90b7c0a4ebf6319080457be28e8c4be288c2cdf91f478b6f822daf9000f101d"
     },
     {
       "path": "site/src/content/docs/a1-v1/checkpoint-places.mdx",
-      "sha256": "6350426f591faa323fa177cb5269876165ec69dd174fba29bc7c4a49c16a25b7"
+      "sha256": "a651da83046ca9264e9716108def53879a876eac6cb6dbe7b595ff086100cf98"
     },
     {
       "path": "site/src/content/docs/a1-v1/checkpoint-time-nature.mdx",
-      "sha256": "f4ad24d0c070ee407a59b2a310329381d1c81823066044c7f263376c89935574"
+      "sha256": "b87c19a7807fb4f5448be1b317d93a09c216257998a0c521d8378c9024e36efe"
     },
     {
       "path": "site/src/content/docs/a1-v1/colors.mdx",
-      "sha256": "fec551dc23a78b9146db0f7c58008da5465ce320ffbe2c301117af265a645a9e"
+      "sha256": "3b0aee918797aa6eb37a8c60f2cbc0ab918aba32e39d96e8a654065eb8c9b5b1"
     },
     {
       "path": "site/src/content/docs/a1-v1/days-and-months.mdx",
-      "sha256": "5d71a7dad69385d08b900ef0d234b555fc78ad89c3a866ac142e9bae6c821666"
+      "sha256": "cda569b6c601176df5cc95d8498c77473da622c196b2994ea017c90dab16aab8"
     },
     {
       "path": "site/src/content/docs/a1-v1/emergencies.mdx",
-      "sha256": "31e67317f8978bad0eb2b97d6fdc256725b8e062fdcf4eb966c3829d2a3b192f"
+      "sha256": "e64c372b4fe6a1767c71666c6e9a652c9814e45361944eea9dfd245db08306da"
     },
     {
       "path": "site/src/content/docs/a1-v1/euphony.mdx",
-      "sha256": "adcd421e013e51d80da3a36858f8d42d64d6ac28c192f663174154d12c11caa9"
+      "sha256": "2e4498b8c1c98e5741cc174d884c20ed50e93b8c42833a37c1af7f06935eb677"
     },
     {
       "path": "site/src/content/docs/a1-v1/food-and-drink.mdx",
-      "sha256": "b55152280b4baab65bd2e8f6274d8e70fb4576c8d29f196e1698d2a630044d28"
+      "sha256": "dbdadfa40b2597039564cc6b9e3e9d66de42eba8455a18935d93a93229b5352d"
     },
     {
       "path": "site/src/content/docs/a1-v1/free-time.mdx",
-      "sha256": "f3647543410c195c76a240e7e8de1d09f8b1594a8218f3e47246cf82e6047954"
+      "sha256": "23ac5345bf1670b0ee7ab3e6d272ed9908f1fa80cfc553121de90eec8aa28f02"
     },
     {
       "path": "site/src/content/docs/a1-v1/health.mdx",
-      "sha256": "0404c47fdd6965051a3795c807c59dea4988588932379a0d15b66a09b7829b66"
+      "sha256": "0a95ead1de472f1b03ee9ffed2f5d7036b5a093801c72d0aa326a88dea4486c9"
     },
     {
       "path": "site/src/content/docs/a1-v1/hey-friend.mdx",
-      "sha256": "da7165a3afa8ae8023e950f012b78223477ac225595aa74b91b30e017e671112"
+      "sha256": "9b79a7c7f14aa3f4528b75a1c4c3a1926d15357d84df5b536c593cd69661185f"
     },
     {
       "path": "site/src/content/docs/a1-v1/holidays.mdx",
-      "sha256": "e42fb3ce95a8ff2c34bc3c8e15141005a99c6c4d1df702bffb6c354d0da504bd"
+      "sha256": "08520bd0f9509ca759160b2ee16fb419f3aff439d7132ea60e5a48bdfd91b95d"
     },
     {
       "path": "site/src/content/docs/a1-v1/how-many.mdx",
-      "sha256": "0f4ea949e15bba53257c034a398a1574b0bca44fab9c7541aa43c82ebd2bcadc"
+      "sha256": "0162dec5b4cfb1f4f70546d56cdff30a9796faac45517751d526f21e4d3fcda0"
     },
     {
       "path": "site/src/content/docs/a1-v1/i-eat-i-drink.mdx",
-      "sha256": "7414f1171e885c613cc4e5384a75f1b01d2d229de365c4b20faad3c5c03a9075"
+      "sha256": "04d44f78d9ab52b7a723db2338df76baa1ea6514e4c70963afafc43899b68c94"
     },
     {
       "path": "site/src/content/docs/a1-v1/i-want-i-can.mdx",
-      "sha256": "6a3d467948e93b30ae91ab8f3305b13ecedb5f9585af38da9b888dc05412df1b"
+      "sha256": "7be4a15f8bd1994431d75004338ea50051dc37e687deb5a2056710c70c7d4bef"
     },
     {
       "path": "site/src/content/docs/a1-v1/index.mdx",
@@ -13826,135 +13826,135 @@
     },
     {
       "path": "site/src/content/docs/a1-v1/linking-ideas.mdx",
-      "sha256": "f12849c9cd78dc95dc41b874d7e3497f76f3f12a841b49ea8a93343c8f136b45"
+      "sha256": "3af92dad5604b84e8e885eb0b6da9d602ce3bdb12085aba91312ff4c427eee86"
     },
     {
       "path": "site/src/content/docs/a1-v1/many-things.mdx",
-      "sha256": "ba6fde241a791fa2c982ca480887b626f5022c79f39380dac07307aa376d1d7c"
+      "sha256": "6e167ba0d91c56fa3698316d18edbcafc6ff7bc74d077b3453129065473c949a"
     },
     {
       "path": "site/src/content/docs/a1-v1/my-city.mdx",
-      "sha256": "a9b99bf55e666cf2590e88d2919915fff4e6db95d0056d22a28fffec4a7e2274"
+      "sha256": "4888045861ed1cb9ca0ed8979bac94a2eae197b18d0466519b5153c493240ef2"
     },
     {
       "path": "site/src/content/docs/a1-v1/my-day.mdx",
-      "sha256": "ef8ea4a77bb1eb399093ca08e47eba425231bd1f3509e2dc42e476b9e643a733"
+      "sha256": "2804a1609e270aabcbd6e0eba28c6f0d7e0db1a818d712d6786ffaa02e40d644"
     },
     {
       "path": "site/src/content/docs/a1-v1/my-family.mdx",
-      "sha256": "c2e7ccaae11dafcdf74ecd58dac6fdd0e998b782bef41a2fa68ca84efb46ce63"
+      "sha256": "d9deac4a4d86a56a83426ef4329c4d865d5b961665860c40441aca63f0b5a2d8"
     },
     {
       "path": "site/src/content/docs/a1-v1/my-morning.mdx",
-      "sha256": "fba6cd2eec884d775ad38666288ae19a2d101b182da4833f522a7222dffbb8ee"
+      "sha256": "9f086b20fa11154d792c1a6bd1d8ba11487eb52e29f284a1cad290e1f4314c95"
     },
     {
       "path": "site/src/content/docs/a1-v1/my-plans.mdx",
-      "sha256": "6e5e444c437ef6db0112bfc4fefa59592014419be2b912841aa19636407ba5c4"
+      "sha256": "87b4159812318890a1a6a6360a18bd7db2bbda3d7b55ddc3b7f5a1f225946e87"
     },
     {
       "path": "site/src/content/docs/a1-v1/my-story.mdx",
-      "sha256": "c4dc1e98eae098b474f1648e660fd5833d0cbf9f06fa8c42fadb2452f5377a64"
+      "sha256": "7c21b9b0c88c51402fb2a534528a831854a11eb97f54de0334a639ce32ca04ae"
     },
     {
       "path": "site/src/content/docs/a1-v1/people-around-me.mdx",
-      "sha256": "df87e998e30ba11f7003949029316a55914318d0a386862f5f8ad18009e88fec"
+      "sha256": "b6b6f2c82dc26ba737b1b217e2df69eb25e965d3014a0fee219f1d60d3a7d26c"
     },
     {
       "path": "site/src/content/docs/a1-v1/please-do-this.mdx",
-      "sha256": "0acbc79e507131159c0c1dadbd746f119a7b9c3dd8b4fbcd6e92cbe3d60d1971"
+      "sha256": "70347a2c1e1edd8c111df267131802239d7ab43ed4c94888aa88313be2a6c644"
     },
     {
       "path": "site/src/content/docs/a1-v1/questions.mdx",
-      "sha256": "2c9daa31bd44056f67570349d107cd24dc981b3cc6117cba325786cc0559877b"
+      "sha256": "2d66e4191fa1dd572f0e8f6be4c7743f0f0bfd56033b40df8e8975ef5e3a421d"
     },
     {
       "path": "site/src/content/docs/a1-v1/reading-ukrainian.mdx",
-      "sha256": "11543ca0993779b8e88524c0d22e822d4a9005f460dd5561857927f105042d55"
+      "sha256": "2fc188753f79d6134c65336e4e05fb4d66ff2ffc47cb6684ac93acd999fdb64f"
     },
     {
       "path": "site/src/content/docs/a1-v1/shopping.mdx",
-      "sha256": "0cd0b030cfbd06493561cbec2257410b7f3be1540b59ca674c47918107e3b6ff"
+      "sha256": "c4dcc0ddb26690950e36803ab089a37924c28578258ebd4b024b4badd88b88e6"
     },
     {
       "path": "site/src/content/docs/a1-v1/sounds-letters-and-hello.mdx",
-      "sha256": "128487e2b50b47f0d6f89a4d1aed9228df06e7b4637fa26eb0fcddd99ed52f9a"
+      "sha256": "f3e86c31a9ba5adf2f7f9b42ae83f9c508c0557f8128cdde9f4b1fbc96292fa0"
     },
     {
       "path": "site/src/content/docs/a1-v1/special-signs.mdx",
-      "sha256": "cd1eb708f7692d4fecd16d5062452bb8fbf0cc97d88d9c2684b9ffc3ede0e5e9"
+      "sha256": "ffedd448df3a67828baafd54b4592c27e63ae7fafabd0a79e76c4334582c00bc"
     },
     {
       "path": "site/src/content/docs/a1-v1/stress-and-melody.mdx",
-      "sha256": "8e4f070bdfc1f66e613f1eb9a35044f8f4043dc4da6e3f2cf6f2bb999e9b6488"
+      "sha256": "348dc0af420343fd8cc3cf608082c8a09fb528539fda053082ba5a3fe9dc0da3"
     },
     {
       "path": "site/src/content/docs/a1-v1/things-have-gender.mdx",
-      "sha256": "5bbe55e65eb071963ed5af40556ca556f04ccc0818849faa4472fa546ca7c76e"
+      "sha256": "84e33db30d22fddd1c1796cf63e96ca54abcd86b83d69288fafc105828c6880d"
     },
     {
       "path": "site/src/content/docs/a1-v1/this-and-that.mdx",
-      "sha256": "b7c8721caa6e8197a8d935e5086d3f868ff314d13a88df612bd0c59338ab12e0"
+      "sha256": "95a0f41689eb1fd842e5b2460b724b7543d75b605d31abab0d590ef157d81c98"
     },
     {
       "path": "site/src/content/docs/a1-v1/transport.mdx",
-      "sha256": "4c89d78eee48c8e98b6af2bb0098757ec686991cb02ea0d41f84b060aede878d"
+      "sha256": "5f500b1671e3415891b9cff31c83bacf4f7414e573b8c6d5b87fb3694b430165"
     },
     {
       "path": "site/src/content/docs/a1-v1/verbs-group-one.mdx",
-      "sha256": "233611b0f5651430a4afda8f900b4079d84009a93cd6d0db3bb87a2ce0b1f1d8"
+      "sha256": "92d6613c56f89448ef95c16264ad04e9cfdb7946c5373d28983d8c20fa49c8ad"
     },
     {
       "path": "site/src/content/docs/a1-v1/verbs-group-two.mdx",
-      "sha256": "592d015dfb7443e80d2c661418afcfde245022f9b49ac211a892ff5792124ff4"
+      "sha256": "9762566fe51db42e51aec31a468e965eaa8595bf1191b150d541d196d5bcba89"
     },
     {
       "path": "site/src/content/docs/a1-v1/weather.mdx",
-      "sha256": "090c2e91798c7b384ec68c7189ed9fa44af9d763eb5128fc1bfcb7b34c37d005"
+      "sha256": "176f2f72bca97f73983d3785c40a41ad1c7e4f2cd5202993a8c938a6de29f546"
     },
     {
       "path": "site/src/content/docs/a1-v1/what-happened.mdx",
-      "sha256": "3d878b514e1ce1759db3785ee4627d9a73432afe7e3bf9bcd89f8346f6a945bf"
+      "sha256": "93882feceaec56953e38529327f747d40722cae9cdc51fbf2b6a12e61826fc58"
     },
     {
       "path": "site/src/content/docs/a1-v1/what-i-like.mdx",
-      "sha256": "c12768c095f7afb78c40c94dbd85bddde62f87d9b1cb8ed58a70c35ed272d172"
+      "sha256": "9ae9cabff9199560d031b818ea693875b122283febd1d8eb59c08af3579cca73"
     },
     {
       "path": "site/src/content/docs/a1-v1/what-is-it-like.mdx",
-      "sha256": "29ce910ad6cc5680013f64595d24b05ec2340e5b3cd37f2c4e2670e935b60a67"
+      "sha256": "67ad95c03fd0307ff9db413fb335b2a917f8bd2f7556137626447dea36bfccba"
     },
     {
       "path": "site/src/content/docs/a1-v1/what-time.mdx",
-      "sha256": "6ce89990ee276a0e2768210c669c0264541128d7f96f8832140ff406a9184cd9"
+      "sha256": "1045584968494fbc616eb832ca63e6f3775ea762847761253fcd7eed47bf3826"
     },
     {
       "path": "site/src/content/docs/a1-v1/what-will-happen.mdx",
-      "sha256": "ff23167012bc9eaed381a82ce508fef0bff0658c5858376e925cfe57515204fc"
+      "sha256": "ebae35ecb6f3c66b3613ebe0af8301128d3cead612bd6be13109c49fcb974c38"
     },
     {
       "path": "site/src/content/docs/a1-v1/when-and-where.mdx",
-      "sha256": "46b83af5c7fd5be666f9345489bd2e7454f9ac66efc87abe1241ca867d117604"
+      "sha256": "be52a118ebde5ff597b0d6b772d4342f9dda0655ef2b51294008f9719bb2c241"
     },
     {
       "path": "site/src/content/docs/a1-v1/where-from.mdx",
-      "sha256": "fb687b187baa3cac9d386834f2539d3d384760e4ad036ecf68ca76ce69784217"
+      "sha256": "b24cd92cc8094ae5df1a24aa9ac0794d6057e410d5caa6145b3bb87041e113b6"
     },
     {
       "path": "site/src/content/docs/a1-v1/where-is-it.mdx",
-      "sha256": "8f889cb665200d0aa5fc89a143ec6432ca16cbfce9e7acbde34b6779fd99f4e8"
+      "sha256": "f92e4f4f6645d1cb6290047344bda06dd3b3d9eebdf2116357a21050135117f3"
     },
     {
       "path": "site/src/content/docs/a1-v1/where-to.mdx",
-      "sha256": "9bb6e016ad6e629ebaa3e73a2d566fbf532ee1d9602dda00592e962df34f9896"
+      "sha256": "2c05efc6b4e93383c77f9dfc2958952ff890da82ac7d2e9fe7c011fcbceba7ce"
     },
     {
       "path": "site/src/content/docs/a1-v1/who-am-i.mdx",
-      "sha256": "0a276deefae5671c50abce0309d414e67958c378047ac0de68260c892954ec25"
+      "sha256": "677cc001f8a764aa3b5df2da773f87b53ea5890139bc0e9b867115036669ead1"
     },
     {
       "path": "site/src/content/docs/a1-v1/yesterday.mdx",
-      "sha256": "cf51d0cd6c3f88323326f34824c9a208804e8470b6bc55f5ce8b9483ccf693fe"
+      "sha256": "163da08cd5ee81c5b7b1c2bae908e42ab84f5f0995b306d3f91012d9942a1798"
     },
     {
       "path": "site/src/content/docs/a1/a1-finale/index.mdx",
