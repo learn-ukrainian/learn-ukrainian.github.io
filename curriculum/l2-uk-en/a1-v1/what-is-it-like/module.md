@@ -12,11 +12,11 @@ By the end, you can:
   **великий стіл**, **нова книга**, **чисте вікно**, **гарні речі**;
 - describe a room or a book-fair table with short A1 sentences;
 - join two qualities with **і**, or contrast them with **а** and **але**;
-- repair common adjective traps such as **смачний**, **жовтий**,
+- avoid common mistakes with adjectives such as **смачний**, **жовтий**,
   **правильний**, and **розумний**.
 
-Keep the scope small. Today is not a full adjective-declension lesson. You are
-training the first visible pattern: noun gender plus adjective ending.
+Today you practice the first pattern: noun gender plus adjective ending. You will
+learn other adjective endings later.
 
 ## Діалоги
 
@@ -84,9 +84,8 @@ the noun is neuter, use **-е**. For plural A1 phrases, use **-і**.
 This is the **Називний відмінок**, the naming form. You are describing the noun
 as it stands on its own: **стіл новий**, **книга нова**, **вікно нове**.
 
-Colors and soft-looking adjectives come next. If you see **синій** or
-**синє** today, treat it as a preview word, not a new pattern to practice. The
-productive pattern here is still **-ий / -а / -е / -і**.
+Colors come in the next lesson. If you see **синій** or **синє** today, just
+recognize the word. For now, practice the endings **-ий / -а / -е / -і**.
 
 For **прикметники в множині**, the first A1 pattern is friendly: masculine,
 feminine, and neuter nouns all use **-і** in the plural. Ask **які?** and say
@@ -182,9 +181,8 @@ Cover the English and answer aloud:
 
 ### Пильнуй пастки
 
-Adjectives are a common interference zone. Keep Ukrainian on its own terms.
-Do not explain endings through another language, and do not trust look-alike
-words. Use the clean Ukrainian pair.
+Some adjectives are easy to confuse. Do not trust look-alike words. Learn the
+Ukrainian phrase in the right column.
 
 | Avoid | Use |
 | --- | --- |
@@ -204,9 +202,10 @@ One more sentence-frame trap: present-tense Ukrainian often has no visible
 
 ## Підсумок
 
-Оглядово: **якісні: великий, смачний** name qualities, while
-**відносні: український, вчорашній** connect a noun to a place, language, or
-time. You do not need the theory yet. You only need safe phrases:
+You may meet two grammar names. **Якісні** adjectives, such as **великий** and
+**смачний**, name qualities. **Відносні** adjectives, such as **український** and
+**вчорашній**, connect a noun to a place, language, or time. You do not need the
+theory yet. Learn these useful phrases:
 
 - **Добрий день.**
 - **смачна кава**
@@ -247,5 +246,5 @@ routine is more useful than memorizing a large table before you can use the
 phrases.
 
 Workbook practice will make the pattern automatic: choose the right question
-word, finish the adjective ending, match opposites, describe a room, and repair
-the adjective traps.
+word, finish the adjective ending, match opposites, describe a room, and correct
+common adjective mistakes.

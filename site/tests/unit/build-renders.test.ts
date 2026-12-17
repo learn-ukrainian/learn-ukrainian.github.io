@@ -27,6 +27,49 @@ const STARLIGHT_DIR = join(__dirname, '..', '..');
 const BUILD_RECORD = process.env.FRONTEND_BUILD_RECORD;
 const RAW_ADMONITION_RE = /:::(info|tip|caution|note|danger|warning)/g;
 
+/** Live lessons whose text once showed learners notes meant for lesson authors. */
+const LEARNER_PROSE_PAGES = [
+  'a1-v1/a1-finale',
+  'a1-v1/at-the-cafe',
+  'a1-v1/health',
+  'a1-v1/hey-friend',
+  'a1-v1/linking-ideas',
+  'a1-v1/my-morning',
+  'a1-v1/please-do-this',
+  'a1-v1/what-is-it-like',
+  'a1-v1/when-and-where',
+  'a1-v1/where-from',
+  'a1-v1/where-is-it',
+  'b1/society-and-media',
+];
+
+/** Wording that speaks to the lesson author or reports the build, never to the learner. */
+const AUTHOR_PROSE_RES = [
+  /\bVERIFY\b/,
+  /\bthe learner('s)?\b/i,
+  /\b(A1|beginner|active) production\b/i,
+  /\bA1 (boundary|integration module)\b/i,
+  /\brecognition[- ]only\b/i,
+  /\b(behind|from|uses) the plan\b|\bplan (scene|reference)\b|\bplan-(backed|cited)\b/i,
+  /\bsource[- ](index|registry)\b|Локальне джерело/i,
+  /\bdecoloni[sz]ed (language|grammar) habit\b/i,
+  /\bdo not (explain|describe|teach)\b[^.]*\b(Russian|(an)?other language)\b/i,
+];
+
+/** Text a reader sees: no comments, scripts, styles or attributes. */
+function visibleText(html: string): string {
+  // A space before each tag keeps the words of neighbouring blocks apart; <link> would load CSS.
+  const spaced = html.replace(/<link\b[^>]*>/g, '').replace(/</g, ' <');
+  const doc = new DOMParser().parseFromString(spaced, 'text/html');
+  doc.querySelectorAll('script, style, template').forEach((node) => node.remove());
+  return (doc.body.textContent ?? '').replace(/\s+/g, ' ');
+}
+
+function authorProseIn(html: string): string[] {
+  const text = visibleText(html);
+  return AUTHOR_PROSE_RES.flatMap((re) => text.match(re)?.[0] ?? []);
+}
+
 function collectHtmlFiles(dir: string): string[] {
   if (!existsSync(dir)) return [];
 
@@ -181,5 +224,37 @@ describe('Astro build renders all pages', () => {
 
     expect(rawMatches).toEqual([]);
     expect(renderedAdmonitionCount).toBeGreaterThan(0);
+  });
+
+  // Defect class: notes for lesson authors, or a VERIFY marker, published as lesson text.
+  it.each(LEARNER_PROSE_PAGES)('shows learners no author-only prose on /%s/', (page) => {
+    const file = join(STARLIGHT_DIR, 'dist', page, 'index.html');
+    expect(existsSync(file), `missing ${file}`).toBe(true);
+    const html = readFileSync(file, 'utf-8');
+
+    // The lesson and Resources panels must be in the text that is checked.
+    expect((html.match(/class="lu-tab-panel"/g) || []).length).toBeGreaterThan(1);
+    expect(visibleText(html).length).toBeGreaterThan(2000);
+    expect(authorProseIn(html)).toEqual([]);
+  });
+
+  // Held-out wording: none of these sentences was ever on a page.
+  it.each([
+    ['an instruction about the learner', '<p>Here the learner should repeat the line twice.</p>'],
+    ['framing through Russian', '<p>Do not teach this ending by way of Russian cases.</p>'],
+    ['a planning note', '<aside><p>Recognition-only</p><p>Read it once.</p></aside>'],
+    ['a source-process note', '<li>Source index pass for two textbooks.</li>'],
+    ['an exposed VERIFY marker', '<p>The stress is on the first syllable. VERIFY</p>'],
+  ])('detects %s in rendered text', (_kind, html) => {
+    expect(authorProseIn(html)).not.toEqual([]);
+  });
+
+  it.each([
+    ['a hidden VERIFY comment', '<p>Я знаю, де кафе.</p><!-- VERIFY: source="textbook" -->'],
+    ['a learner speaking in a dialogue', '<td>Learner: I am from Canada. I am learning Ukrainian.</td>'],
+    ['advice addressed to the learner', '<p>You do not need to explain every ending. Make a plan for tomorrow.</p>'],
+    ['a spelling note', '<p>Avoid the Russian-imperial spelling <b>Kiev</b>.</p>'],
+  ])('accepts %s', (_kind, html) => {
+    expect(authorProseIn(html)).toEqual([]);
   });
 });

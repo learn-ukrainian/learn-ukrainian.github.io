@@ -4,8 +4,7 @@
 <!-- bad_form_audit bad_form_patterns_found=11 marked_with_bad_tags=11 remaining_unmarked=0 -->
 <!-- activity_split_audit level=A1 inline_n=4 workbook_n=6 inline_range=[4,6] workbook_range=[6,9] split_valid=true -->
 
-A1.7 begins with a very common Ukrainian habit: when you speak **to** a
-person, the name or role often has a calling form.
+Ukrainian has a very common habit: when you speak **to** a person, the name or role often has a calling form.
 
 You already know how to talk **about** people:
 
@@ -30,8 +29,8 @@ By the end, you can:
 - choose the reliable A1 endings **-о**, **-е**, and **-ю**;
 - avoid copied or shortened forms that do not fit standard Ukrainian address.
 
-Keep this lesson practical. You are not learning a full case lecture. You are
-learning what to say when you want a real person to look at you.
+This lesson is practical. You are learning what to say when you want a real
+person to look at you.
 
 :::tip[Fast check]
 If the person should answer you, use the calling form: **Олено! Тарасе!
@@ -145,14 +144,12 @@ At A1, use a small set of trusted address patterns.
 | masculine **-й** or soft sound | **Андрій**, **дідусь**, **вчитель** | **Андрію**, **дідусю**, **вчителю** |
 | friend phrase | **друг** | **друже** |
 
-You do not need to explain every Ukrainian name. You need to notice the common
-shape and use the common line. If you are speaking to the person, choose the
-calling form.
+You do not need a rule for every Ukrainian name. Notice the common pattern and
+use it. If you are speaking to the person, choose the calling form.
 
-:::note[A1 boundary]
-Treat **ходи сюди**, **ходімо**, and **Будьте обережні** as ready phrases here.
-The next module teaches polite commands more directly; this module's job is the
-address form before the phrase.
+:::note[Ready phrases]
+Learn **ходи сюди**, **ходімо**, and **Будьте обережні** as ready phrases for now.
+The next lesson teaches polite commands. Here, focus on how you call the person.
 :::
 
 <!-- INJECT_ACTIVITY: act-3 -->
@@ -239,18 +236,18 @@ With **пан** and **пані**, keep the line short and respectful: **Добр
 пане Іване!** or **Пані Оксано, ось меню.**
 :::
 
-At A1, do not build long formal titles or patronymics. Recognize that
-**Володимире Олексійовичу** exists, but do not drill it here. Your active
-goal is the useful daily line: **пане Іване**, **пані Оксано**.
+You may also hear a first name with a patronymic, such as **Володимире
+Олексійовичу**. For now, you only need to recognize it. For every day, learn
+**пане Іване** and **пані Оксано**.
 
-Also keep the adjective simple if it appears before the address. Say
-**Шановний пане Іване!**, not a changed adjective form. This is useful for
-recognition, but the everyday A1 path is shorter: **Добрий день, пане Іване!**
+In a formal greeting, you may see an adjective first: **Шановний пане Іване!**
+Here **шановний** keeps its dictionary form. For every day, the shorter
+**Добрий день, пане Іване!** is enough.
 
 ### Типові помилки
 
-The main learner error is using the dictionary form when speaking directly to
-someone. Repair it immediately:
+The most common mistake is using the dictionary form when you speak directly to
+someone. Use the calling form instead:
 
 | Problem | Use |
 | --- | --- |
@@ -261,29 +258,27 @@ someone. Repair it immediately:
 | <bad>Шановному пане Іване!</bad> | **Шановний пане Іване!** |
 | <bad>Я є Джон.</bad> | **Мене звати Джон.** |
 
-The last line is not a vocative ending. It is a familiar introduction repair:
-use **Мене звати...** for "My name is...". A greeting lesson often brings this
-back because learners meet names and address at the same time.
+The last line is not about calling forms. It is a reminder for introductions:
+use **Мене звати...** for "My name is...".
 
-Keep this A1 lesson active, not encyclopedic:
+Practice these calling forms:
 
-- use **Олено**, **Маріє**, **мамо**, **подруго** for the common feminine
-  address shapes here;
-- use **Тарасе**, **Іване**, **брате**, **пане** for the common masculine
-  hard-consonant shapes here;
-- use **Андрію**, **Сергію**, **дідусю**, **вчителю** for the soft or **-й**
-  shapes here;
-- keep **друг -> друже** as a memorized friend-address phrase.
+- **Олено**, **Маріє**, **мамо**, **подруго** for common feminine names and
+  words;
+- **Тарасе**, **Іване**, **брате**, **пане** for masculine names and words with a
+  hard final consonant;
+- **Андрію**, **Сергію**, **дідусю**, **вчителю** for masculine names and words
+  with **-й** or a soft ending;
+- **друг -> друже** as a phrase to memorize.
 
-For Ukrainian cultural and decolonized language, use standard Ukrainian names
-and address phrases. Say **Маріє** for **Марія** in a neutral address, and use
+Use standard Ukrainian names when you speak to people. Say **Маріє** for **Марія** in a neutral address, and use
 **Марійко** only when the relationship is close and the diminutive fits. Say
 **Світлано** for **Світлана**. Say **тітко Світлано** or **дядьку Петре** when
-the family role is part of the address. Avoid copied non-Ukrainian name shapes
-and clipped family calls.
+the family role is part of the address. Say family words in full: **мамо**,
+**тату**, **бабусю**.
 
-:::caution[Clean Ukrainian choices]
-Use Ukrainian etiquette words cleanly:
+:::caution[Choose the Ukrainian word]
+Use these Ukrainian words:
 
 - **«Добрий день»**, not <bad>«Здрастуйте»</bad> or
   <bad>«Здравствуйте»</bad>.
@@ -319,24 +314,21 @@ Self-check:
 - Is the address a phrase you already know? Use it whole:
   **мамо**, **тату**, **друже**, **пане**, **пані**.
 
-Keep the clean Ukrainian etiquette set in the same place as your address
-forms: **«Добрий день»**, **«До побачення»**, **«тато»**, and
+Learn these words together with the calling forms: **«Добрий день»**, **«До побачення»**, **«тато»**, and
 **«прізвище»**.
 
-Next module adds small polite commands and requests. That will pair naturally
-with address forms: **Олено, зроби це, будь ласка.** For now, keep the command
-simple and focus on the address: **Олено! Тарасе! Друже! Мамо!**
+The next lesson adds short polite commands and requests: **Олено, зроби це, будь
+ласка.** For now, focus on calling people: **Олено! Тарасе! Друже! Мамо!**
 
 <span id="repair-hey-friend-interference"></span>
 
-### Ремонти
+### Виправляємо помилки
 
-| Problem | Use |
+| When you want to... | Say |
 | --- | --- |
-| dictionary name as address | use **Олено, привіт! / Тарасе, ходи сюди!** |
-| friend addressed with the dictionary word | use **Гей, друже!** |
-| clipped family call | use **Мамо, де телефон?** |
-| borrowed name shape for Марія | use **Маріє** or close **Марійко** |
-| borrowed name shape for Світлана | use **Світлано** |
-| missing double address | use **пане Іване / пані Оксано** |
-| over-explaining at A1 | learn **Олено**, **Тарасе**, **Андрію**, **мамо**, **друже** as useful calling forms |
+| call someone by name | **Олено, привіт! / Тарасе, ходи сюди!** |
+| call a friend | **Гей, друже!** |
+| call your mom | **Мамо, де телефон?** |
+| call **Марія** | **Маріє**, or **Марійко** if you are close |
+| call **Світлана** | **Світлано** |
+| use **пан** or **пані** with a name | **пане Іване / пані Оксано** |

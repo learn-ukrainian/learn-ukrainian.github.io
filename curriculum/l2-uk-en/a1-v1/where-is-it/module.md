@@ -15,8 +15,8 @@ By the end, you can:
 
 ## Діалоги
 
-Start with a fast call-and-response. The grammar appears because each answer
-reuses one useful question: **Де?**
+Start with a fast call-and-response. Every answer replies to the same useful
+question: **Де?**
 
 ```text
 Олена: Де Олена?
@@ -166,14 +166,10 @@ With countries and cities in static place answers, choose **в/у**:
 | **в кафе** | **на вокзалі** |
 | **у Києві** | **на Хрещатику** |
 
-There is no disrespectful shortcut for country names. Say **в Україні** and
-**бути в Україні**. Avoid the imperial formula with **на** for the country.
-This is grammar, usage, and respect for Ukraine's sovereignty at the same time.
+For the country, say **в Україні** and **бути в Україні**. Avoid the imperial
+wording with **на** for the country. Choosing **в** is a matter of grammar, usage,
+and respect for Ukraine's sovereignty at the same time.
 For cities, use **в/у**: **у Києві**, **у Львові**, **в Одесі**.
-
-Do not explain Ukrainian locative through Russian grammar terms, and do not
-describe Ukrainian sounds by comparing them to Russian sounds. This lesson uses
-Ukrainian questions, Ukrainian examples, and Ukrainian place phrases.
 
 <!-- INJECT_ACTIVITY: act-4 -->
 
@@ -212,9 +208,9 @@ Keep these phrases ready:
 | in Ukraine | **в Україні** |
 | in Kyiv | **у Києві** |
 
-Common repairs:
+Common mistakes:
 
-| Learner line | Better line |
+| Common mistake | Better line |
 | --- | --- |
 | Я живу в Київ. | **Я живу в Києві.** |
 | Книга столі. | **Книга на столі.** |

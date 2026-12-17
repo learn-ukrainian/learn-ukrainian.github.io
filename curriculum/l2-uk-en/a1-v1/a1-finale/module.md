@@ -4,9 +4,8 @@
 <!-- bad_form_audit bad_form_patterns_found=5 marked_with_bad_tags=5 remaining_unmarked=0 -->
 <!-- activity_split_audit level=A1 inline_n=4 workbook_n=6 inline_range=[4,6] workbook_range=[6,9] split_valid=true -->
 
-Привіт! This is the final A1 integration module. It does **not** introduce new
-grammar. You will use the tools you already have for one complete day in a
-Ukrainian city.
+Привіт! This is the final A1 lesson. It has **no** new grammar. You will use the phrases
+you already know for one complete day in a Ukrainian city.
 
 The task is simple: speak clearly in short A1 lines.
 
@@ -18,12 +17,12 @@ The task is simple: speak clearly in short A1 lines.
 | talk about tomorrow | **Завтра я буду...** |
 | ask in the city | **Вибачте, як дістатися до...?** |
 | buy or order | **Будь ласка... Скільки коштує?** |
-| repair | **Повторіть, будь ласка. Повільніше, будь ласка.** |
+| ask someone to repeat or slow down | **Повторіть, будь ласка. Повільніше, будь ласка.** |
 | ask for help | **Мені потрібна допомога.** |
 | stay in touch | **Ось мій номер. Напиши мені.** |
 
-:::tip[A1 boundary]
-Keep the speech short. Use known phrases, known time words, and the compound
+:::tip[Keep it short]
+Speak in short sentences. Use known phrases, known time words, and the compound
 future **буду / будемо + infinitive**.
 :::
 
@@ -53,8 +52,8 @@ Support after the Ukrainian lines:
 | **Сто двадцять гривень.** | One hundred twenty hryvnias. |
 | **Дякую. До побачення.** | Thank you. Goodbye. |
 
-This morning scene repeats many earlier skills: greeting, food, numbers, money,
-and polite phrases. It also uses time naturally:
+This morning scene brings back many things you know: greetings, food, numbers,
+money, and polite phrases. You can also talk about different times:
 
 - **Я прокинувся / прокинулася** - past.
 - **Зараз я йду** - present.
@@ -86,8 +85,8 @@ Support after the Ukrainian lines:
 | **Повторіть, будь ласка.** | Please repeat. |
 | **Червона лінія. Одна станція.** | The red line. One station. |
 
-The repair phrase is not a failure. It is an A1 success: you keep the
-conversation open.
+Asking someone to repeat is not a failure. It is an A1 success: you keep the
+conversation going.
 
 <!-- INJECT_ACTIVITY: act-2 -->
 
@@ -148,8 +147,8 @@ Support after the Ukrainian lines:
 | **Олена: Ходімо обідати.** | Olena: Let's go have lunch. |
 | **Учень: Добре. Я хочу борщ і воду.** | Learner: Good. I want borshch and water. |
 
-This is integrated A1 speech. You do not explain grammar. You choose the phrase
-that fits the situation.
+You do not need to think about grammar rules here. Choose the phrase that fits
+the situation.
 
 <!-- INJECT_ACTIVITY: act-3 -->
 
@@ -264,9 +263,9 @@ Support after the Ukrainian lines:
 | **Подруга: Чудовий план. А що ти будеш робити щодня?** | Friend: Great plan. And what will you do every day? |
 | **Учень: Я буду говорити українською щодня і читати короткі тексти.** | Learner: I will speak Ukrainian every day and read short texts. |
 
-### Repair final A1 lines
+### Common mistakes
 
-In the finale, repair the line before you continue. Keep the clear A1 phrase.
+Before you write your own story, check these common mistakes.
 
 | Avoid | Use |
 | --- | --- |
@@ -293,7 +292,7 @@ Use this frame:
 9. **Зараз я...**
 10. **Завтра я буду...**
 
-Short signpost: A2 will help you speak and read longer connected texts. For
-today, the win is A1: clear short speech in real situations.
+A2 will help you speak and read longer connected texts. For today, enjoy what you
+can do at A1: speak clearly and briefly in real situations.
 
 Вітаю. Це початок, і це вже багато.

@@ -32,11 +32,11 @@ When **що**, **де**, or **коли** connects two parts of a sentence, write
 before it: **Я знаю, де кафе.**
 :::
 
-:::caution[A1 boundary]
-Your active frames are short: **Я знаю, що...**, **Я знаю, де...**,
-**Скажи, коли...**. Forms such as **звідки**, **відколи**, and **поки** appear
-only as recognition repairs here. Later time markers such as **щойно**,
-**тільки**, and **як тільки** are also for recognition only in this module.
+:::caution[What to practice now]
+Practice these short frames: **Я знаю, що...**, **Я знаю, де...**,
+**Скажи, коли...**. You will also see **звідки**, **відколи**, **поки**,
+**щойно**, **тільки**, and **як тільки**. For now, you only need to recognize
+them.
 :::
 
 ## Діалоги
@@ -72,8 +72,7 @@ The dialogue repeats three useful frames:
 - **Я думаю, що...**
 
 Each frame lets you ask for a detail without starting a new separate sentence.
-The learner task is not to name every grammar term. The learner task is to make
-one clear A1 sentence.
+You do not need to name every grammar term. Just make one clear sentence.
 
 ### Гість шукає будинок
 
@@ -97,14 +96,14 @@ Support after the Ukrainian lines:
 | **Гість: Я бачу будинок, що стоїть біля дерева.** | Guest: I see the building that stands near the tree. |
 | **Олена: Так, це мій будинок. Заходь!** | Olena: Yes, that is my building. Come in! |
 
-This scene keeps the place words concrete: **фонтан**, **парк**, **будинок**,
+The dialogue uses words for real places and things: **фонтан**, **парк**, **будинок**,
 **дерево**, **вулиця**. Notice that **де** can point to a place, and **що** can
 point to a thing:
 
 - **Я не знаю, де парк.**
 - **Будинок, що стоїть біля дерева.**
 
-The second sentence is a recognition pattern. You do not need to create many
+For now, just recognize the second sentence. You do not need to create many
 sentences like this yet. It helps you read and hear the word **що** when it
 connects a description to a noun.
 
@@ -128,8 +127,8 @@ Support after the Ukrainian lines:
 | **Іван: Скажи йому, коли зустріч у кафе.** | Ivan: Tell him when the meeting at the cafe is. |
 | **Марія: Добре. Я кажу йому, що ти хочеш зустрітися.** | Mariia: Good. I tell him that you want to meet. |
 
-This is a real communication pattern: people share a fact, ask for a place, and
-ask for a time. The whole module is built around those three needs:
+In real conversations, people share a fact, ask for a place, and ask for a time.
+This lesson gives you one word for each need:
 
 - **what is true** - **що**;
 - **where it is** - **де**;
@@ -221,7 +220,7 @@ Connectors sit inside a longer sentence and join two parts:
 The first part tells us the action: **знаю**, **не знаю**, **скажи**, **думаю**,
 **каже**. The connector then gives the detail.
 
-### Later time words: recognition only
+### Time words to recognize
 
 You may also see short time markers such as **щойно**, **тільки**, and
 **як тільки**. They help answer **коли?** in later sentence work:
@@ -230,29 +229,28 @@ You may also see short time markers such as **щойно**, **тільки**, an
 - **тільки** - only / just;
 - **як тільки** - as soon as.
 
-For active A1 production here, keep using **коли**: **Скажи, коли урок.** The
-later words above are useful to recognize, not to build long sentences yet.
+For now, keep using **коли** in your own sentences: **Скажи, коли урок.** You only
+need to recognize the other words.
 
-### A1 repair habit
+### Common mistakes
 
 Many English speakers write the Ukrainian sentence like English:
 
-| Learner sentence | Better Ukrainian |
+| Common mistake | Better Ukrainian |
 | --- | --- |
 | <bad>Я знаю де Київ.</bad> | **Я знаю, де Київ.** |
 | <bad>Скажи коли урок.</bad> | **Скажи, коли урок.** |
 | <bad>Я думаю що це добре.</bad> | **Я думаю, що це добре.** |
 | <bad>Куди ти живеш?</bad> | **Де ти живеш?** |
 | <bad>Я знаю, що кафе?</bad> | **Ти знаєш, де кафе?** |
-| <bad>Звідки ти чекаєш?</bad> | Recognize **Відколи ти чекаєш?** as the time-point repair. |
+| <bad>Звідки ти чекаєш?</bad> | **Відколи ти чекаєш?** |
 | <bad>Він спитав коли ми прийдемо.</bad> | **Він спитав, коли ми прийдемо.** |
-| <bad>Я буду тут до того часу поки ти не прийдеш.</bad> | Recognize the simpler repair: **Я буду тут, поки ти не прийдеш.** |
-| <bad>Він читає з тих пір.</bad> | Recognize **Він читає відтоді.** as the short repair. |
+| <bad>Я буду тут до того часу поки ти не прийдеш.</bad> | **Я буду тут, поки ти не прийдеш.** |
+| <bad>Він читає з тих пір.</bad> | **Він читає відтоді.** |
 
-The last repair matters because **що** is not a universal question word. Use
-**де** for a place and **коли** for a time. The rows with **відколи**,
-**поки**, and **відтоді** are recognition-only; do not make them active A1
-production targets.
+Remember that **що** does not ask about a place or a time. Use **де** for a place
+and **коли** for a time. For now, you only need to recognize the rows with
+**відколи** (since when), **поки** (until), and **відтоді** (since then).
 
 <span id="підсумок"></span>
 
@@ -281,24 +279,21 @@ Keep the detail short. A good A1 sentence is:
 - **Я не знаю, де магазин.**
 - **Скажи, коли зустріч.**
 
-An overloaded A1 sentence is not the goal. Do not add long legal, academic, or
-later-level explanations. First make the basic connector habit automatic.
+You do not need long sentences yet. First make these short ones automatic.
 
-Keep the decolonized language habit from earlier modules too. Do not explain
-Ukrainian place or time words through Russian. Use Ukrainian names and Ukrainian
-forms: **Київ**, **Харків**, **синьо-жовтий прапор**, **Добрий день**, **До
+Keep using the Ukrainian names and phrases you know: **Київ**, **Харків**, **синьо-жовтий прапор**, **Добрий день**, **До
 побачення**.
 
 <span id="repair-when-and-where-interference"></span>
 
-### Ремонти
+### Виправляємо помилки
 
-Use this mini-checklist:
+Use this short checklist:
 
-| Check | Repair |
+| Check | What to do |
 | --- | --- |
 | Did I forget the comma? | Add it before **що**, **де**, or **коли**. |
 | Did I use **куди** for a static place? | Use **де**. |
 | Did I use **що** for a place? | Use **де**. |
 | Did I use **що** for a time? | Use **коли**. |
-| Is the second part too long? | Make it short and A1. |
+| Is the second part too long? | Make it shorter. |

@@ -4,11 +4,11 @@
 <!-- <bad_form_audit>bad_form_patterns_found=13 marked_with_bad_tags=13 remaining_unmarked=0</bad_form_audit> -->
 <!-- <activity_split_audit>level=A1 inline_n=4 workbook_n=6 inline_range=[4,6] workbook_range=[6,9] split_valid=true</activity_split_audit> -->
 
-This module turns the food words and direct-object forms from M36-M37 into a
-real cafe visit. You will greet the server, read a small menu, order food or
+This lesson turns the food words and direct-object forms from lessons 36 and 37
+into a real cafe visit. You will greet the server, read a small menu, order food or
 drink, answer **Вам тут чи із собою?**, pay, and leave politely.
 
-The cafe patterns are phrases first:
+Learn these cafe lines as whole phrases:
 
 - **Мені каву, будь ласка.**
 - **Дайте, будь ласка, борщ.**
@@ -27,13 +27,13 @@ By the end, you can:
 - answer format and size questions with phrases: **із собою**,
   **велику каву**, **маленьку каву**;
 - ask for the bill and pay with **карткою** or **готівкою**;
-- choose the course cafe forms instead of repair forms such as **<!-- bad -->счет<!-- /bad -->**,
+- choose the cafe words taught here instead of forms such as **<!-- bad -->счет<!-- /bad -->**,
   **<!-- bad -->на винос<!-- /bad -->**, and
   **<!-- bad -->пірожене<!-- /bad -->**.
 
 :::caution
-Treat **велику каву** and **маленьку каву** as whole ordering phrases. This is
-not an adjective-declension lesson.
+Learn **велику каву** and **маленьку каву** as whole ordering phrases. You do
+not need the adjective endings yet.
 :::
 
 ## Діалоги
@@ -62,16 +62,15 @@ Support after the Ukrainian lines:
 | Клієнт: Каву з молоком. | Customer: Coffee with milk. |
 | Офіціантка: Добре, одну хвилинку. | Server: One moment. |
 
-The greeting is **Добрий день!** in a neutral public-service scene. Depending
-on the time, **Доброго ранку!** and **Добрий вечір!** are also normal. If you need
+**Добрий день!** is a neutral greeting in a cafe. Depending on the time, **Доброго ранку!** and **Добрий вечір!** are also normal. If you need
 attention, use **перепрошую** or **вибачте**. Do not call a server
 **<!-- bad -->жіночко<!-- /bad -->** or **<!-- bad -->молодий чоловіче<!-- /bad -->**.
 Those are not respectful cafe forms. A simple **перепрошую** is enough.
 
-The order uses M37 directly: **мені борщ**, **мені хліб**, **каву з молоком**.
+The order uses the direct-object forms from lesson 37: **мені борщ**, **мені хліб**, **каву з молоком**.
 Masculine inanimate **борщ** and **хліб** stay the same; feminine **кава**
-appears as **каву**. At A1, the goal is not a full case chart. The goal is a
-usable cafe line.
+appears as **каву**. You do not need a full case chart yet. You need a
+line you can use in a cafe.
 
 :::tip
 First quick win: **Мені каву, будь ласка** is already a complete cafe order.
@@ -104,8 +103,8 @@ Support after the Ukrainian lines:
 
 In many Ukrainian cafes, the bill does not always arrive automatically. Ask:
 **Рахунок, будь ласка.** You can pay **карткою** or **готівкою**. A common tip
-is about ten percent, but it is not automatic and not a grammar point. The safe
-praise line is **Дуже смачно було!** or **Все було дуже смачно!**
+is about ten percent, but it is not automatic. To praise the food, say
+**Дуже смачно було!** or **Все було дуже смачно!**
 
 ### Кава із собою
 
@@ -131,7 +130,7 @@ Support after the Ukrainian lines:
 | Гість: Ні, дякую. | Guest: No, thank you. |
 | Бариста: З вас сімдесят п'ять гривень. | Barista: That will be seventy-five hryvnias. |
 
-The course form is **кава із собою**, not
+Say **кава із собою**, not
 **<!-- bad -->кава на винос<!-- /bad -->**. The question **Вам тут чи із
 собою?** is a modern cafe phrase. Answer with **тут, будь ласка** or
 **із собою, будь ласка**.
@@ -155,7 +154,7 @@ Use these frames for **замовлення**. They are polite, short, and usefu
 | choice | **Я буду ___. / Я хочу ___.** | **Я буду салат. / Я хочу каву.** |
 | another item | **Ще одну ___.** | **Ще одну каву, будь ласка.** |
 
-The blank is normally the direct object from M37. This is why **кава** becomes
+The blank is normally the direct object from lesson 37. This is why **кава** becomes
 **каву** and **вода** becomes **воду**:
 
 ```text
@@ -188,8 +187,8 @@ Ask these menu questions as whole lines:
 - **Є вегетаріанське меню?**
 
 For size, stay with the cafe phrases **велику каву** and **маленьку каву**.
-Do not stop to explain adjective endings here. The learner needs to hear and
-use the complete order:
+You do not need to work out the adjective endings now. Read the complete order
+aloud:
 
 ```text
 Велику каву, будь ласка.
@@ -265,9 +264,9 @@ You may hear very fast cafe speech, but your practice form is the full phrase:
 **Вам тут чи із собою?** Answer **із собою, будь ласка** or
 **тут, будь ласка**.
 
-Keep shared food words such as **вода**, **молоко**, and **меню** inside
-Ukrainian. They do not need comparison to another language. Ukrainian cafe
-speech has its own etiquette and rhythm.
+You will need **вода**, **молоко**, and **меню** in almost every cafe. Learn them
+inside complete lines: **Можна воду?**, **Каву з молоком, будь ласка.**,
+**Можна меню?**
 
 :::tip
 If the exchange feels fast, answer with one safe line: **Із собою, будь ласка**,
@@ -276,10 +275,10 @@ If the exchange feels fast, answer with one safe line: **Із собою, буд
 
 <span id="repair-at-the-cafe-interference"></span>
 
-### Кав'ярні ремонти
+### Виправляємо помилки
 
-Use the course cafe forms. The left column shows forms to repair in this module;
-the right column gives the standard line to practice.
+The left column shows forms to avoid. Practice the Ukrainian words in the right
+column.
 
 | Avoid | Use |
 | --- | --- |
@@ -291,8 +290,8 @@ the right column gives the standard line to practice.
 | **<!-- bad -->трубочка<!-- /bad -->** for a drinking straw | **соломинка** |
 | **<!-- bad -->чашку кофе<!-- /bad -->** | **чашку кави** |
 
-The phrase **кава із собою** is the clean order. You may hear other forms in
-the world, but this course gives you the Ukrainian standard to use.
+When you order coffee to go, say **кава із собою**. You may hear other forms, but
+use the ones in the right column.
 
 ## Підсумок
 
