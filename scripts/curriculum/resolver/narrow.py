@@ -29,6 +29,14 @@ from scripts.curriculum.evidence.word_records import is_formula
 from .inputs import Allowlist
 from .tokenize import Token, lookup_form
 
+# VESUM supplies rare plural accusative rows for these spellings. The checked
+# ULIF paradigms (брат #1 and сестра́ #2) give браті́в and се́сте́р in that slot.
+# Bind the exclusions to those exact ULIF rows so a changed paradigm is checked anew.
+_RARE_ACCUSATIVE_ULIF_PINS = {
+    ("брат", "брати"): "70754b2155cda0f417c527d10fde1c865af99f482c3c626842ebf38b9f850878",
+    ("сестра", "сестри"): "c977f5cb6a0eaafc6ae220c4620a1b653858db7f1ee496dec8567dacdf5abe87",
+}
+
 
 @dataclass(frozen=True)
 class Candidate:
@@ -55,6 +63,21 @@ class FormulaEntry:
 def learner_usable(form: dict[str, Any]) -> bool:
     markers = {m["marker"] if isinstance(m, dict) else m for m in form.get("markers") or []}
     return form.get("learner") is True and not markers & evidence_codes.EXCLUDING_MARKERS
+
+
+def _candidate_usable(record: dict[str, Any], form: dict[str, Any]) -> bool:
+    if not learner_usable(form):
+        return False
+    if form.get("stress_source") != "pending" or form.get("tags") != "noun:anim:p:v_zna:rare":
+        return True
+    checked_pin = _RARE_ACCUSATIVE_ULIF_PINS.get((str(record.get("lemma", "")), form["form"]))
+    pin = record.get("ulif")
+    return not (
+        checked_pin is not None
+        and isinstance(pin, dict)
+        and pin.get("source") == "ulif"
+        and pin.get("row_sha256") == checked_pin
+    )
 
 
 def capitalised_lemma(record: dict[str, Any]) -> bool:
@@ -107,7 +130,7 @@ class FormIndex:
                     compiled_formulas.append(entry)
                 continue
             for form in record.get("forms") or []:
-                target = self.usable if learner_usable(form) else self.marked
+                target = self.usable if _candidate_usable(record, form) else self.marked
                 target.setdefault(lookup_form(form["form"]), []).append(Candidate(record_id, record, form))
         self.formulas: tuple[FormulaEntry, ...] = tuple(compiled_formulas)
 
@@ -140,7 +163,7 @@ class FormIndex:
             for form in part_rec.get("forms") or []:
                 if lookup_form(form["form"]) == expected_lookup:
                     cand = Candidate(record_id, part_rec, form)
-                    (usable_cands if learner_usable(form) else marked_cands).append(cand)
+                    (usable_cands if _candidate_usable(part_rec, form) else marked_cands).append(cand)
             compiled_parts.append(
                 FormulaPart(
                     lookup=expected_lookup,

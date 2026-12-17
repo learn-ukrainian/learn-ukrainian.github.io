@@ -1,7 +1,4 @@
-"""Synthetic group: every class and code of the resolver on invented words.
-
-These prove codes, not the language boundary; the real-data group does that.
-"""
+"""Resolver behavior on fixture records, including the pinned ULIF exclusions."""
 
 from __future__ import annotations
 
@@ -156,6 +153,53 @@ def test_pending_stress(sources):
         apply_answers(batch, {"answers": [{"id": "Q-001", "record": "W-11"}]}, "synthetic-seat")["Q-001"]["record"]
         == "W-11"
     )
+
+
+@pytest.mark.parametrize(
+    ("lemma", "spelling", "pin_sha", "known_forms", "expected_class"),
+    [
+        (
+            "брат",
+            "брати",
+            "70754b2155cda0f417c527d10fde1c865af99f482c3c626842ebf38b9f850878",
+            [("noun:anim:p:v_naz", "брати́"), ("noun:anim:p:v_kly", "брати́")],
+            codes.RESOLVED,
+        ),
+        (
+            "сестра",
+            "сестри",
+            "c977f5cb6a0eaafc6ae220c4620a1b653858db7f1ee496dec8567dacdf5abe87",
+            [("noun:anim:f:v_rod", "сестри́"), ("noun:anim:p:v_naz", "се́стри")],
+            codes.STRESS_OPEN,
+        ),
+    ],
+)
+def test_unattested_rare_reading_does_not_block_pinned_ulif_forms(
+    sources, lemma, spelling, pin_sha, known_forms, expected_class
+):
+    rare_tag = "noun:anim:p:v_zna:rare"
+    rare = form(spelling, rare_tag, None)
+    noun = record(10, lemma, "noun", [*(form(spelling, tag, stress) for tag, stress in known_forms), rare])
+    noun["ulif"] = {"source": "ulif", "row_sha256": pin_sha}
+    doc = document(unit(spelling))
+    allowed = allowlist([noun])
+    stream = resolve(doc, allowed, sources)
+    (token,) = stream.tokens
+    assert token["class"] == expected_class
+    assert not stream.failures
+    assert {(tag, r["stressed"]) for r in token["readings"] for tag in r["forms"]} == set(known_forms)
+    if expected_class == codes.STRESS_OPEN:
+        (question,) = build_questions(stream, doc, allowed)["questions"]
+        assert question["blocking"]
+        assert {candidate["stressed"] for candidate in question["candidates"]} == {stress for _, stress in known_forms}
+
+    noun["ulif"]["row_sha256"] = "0" * 64
+    assert resolve(doc, allowlist([noun]), sources).tokens[0]["class"] == codes.PENDING_STRESS
+
+    noun["ulif"]["row_sha256"] = pin_sha
+    rare.update(stressed=known_forms[0][1], stress_source="ulif")
+    (token,) = resolve(doc, allowlist([noun]), sources).tokens
+    assert any(rare_tag in reading["forms"] for reading in token["readings"])
 
 
 def test_six_records_are_too_many(sources):
