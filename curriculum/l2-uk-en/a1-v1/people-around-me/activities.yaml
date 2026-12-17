@@ -226,20 +226,20 @@ workbook:
         explanation: 'Лікар becomes лікаря.'
   - type: true-false
     title: Animate accusative checks
-    instruction: Decide whether each statement fits the lesson.
+    instruction: "Mark each statement about direct objects true or false."
     items:
       - statement: 'Кого? is the question for people and animals as direct objects.'
         answer: true
         explanation: 'Use кого? for animate direct objects.'
       - statement: 'Я бачу хліб keeps хліб unchanged.'
         answer: true
-        explanation: 'Хліб is an inanimate masculine noun in this A1 pattern.'
+        explanation: "Хліб names a thing. In this sentence it has the same form as when you name it on its own."
       - statement: 'Я бачу брата changes брат because брат is a male person.'
         answer: true
         explanation: 'Male animate nouns change in this object position.'
       - statement: 'Мама becomes маму, like кава becomes каву.'
         answer: true
-        explanation: 'The feminine object ending is familiar from M37.'
+        explanation: "Мама and кава both change their final -а to -у when used as direct objects."
       - statement: 'Дерево answers хто? in Ukrainian grammar.'
         answer: false
         explanation: 'Дерево answers що?'
@@ -367,7 +367,7 @@ workbook:
         explanation: Познайомлю кого? takes the object pronoun тебе.
   - type: error-correction
     title: Repair people-around-me interference
-    instruction: Choose the clean Ukrainian repair.
+    instruction: "Choose the version with the correct form for the person you see, know or introduce."
     anchor_id: repair-people-around-me-interference
     items:
       - sentence: Я бачу мій брат.

@@ -136,7 +136,7 @@ inline:
 workbook:
   - type: true-false
     title: Check the past form
-    instruction: Decide whether each sentence uses the expected A1 past ending.
+    instruction: "Mark each sentence true if the past-tense verb agrees with who did the action."
     items:
       - statement: 'Олена читала книжку.'
         answer: true

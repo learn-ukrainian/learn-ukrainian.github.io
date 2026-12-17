@@ -31,7 +31,7 @@ inline:
             correct: false
           - text: Який?
             correct: false
-        explanation: Фото is neuter in this lesson, so ask Яке?
+        explanation: "Фото is neuter, so use Яке? to ask what it is like."
       - prompt: кімната
         options:
           - text: Яка?
@@ -91,7 +91,7 @@ inline:
           - е
           - а
           - ий
-        explanation: Фото is neuter in this lesson.
+        explanation: "Фото is neuter, so the adjective ends in -е here."
       - sentence: дорог__ телефон
         answer: ий
         options:
@@ -133,7 +133,7 @@ inline:
           - і
           - а
           - е
-        explanation: Plural A1 phrases use нові.
+        explanation: "When you describe more than one, use the plural нові."
   - id: act-3
     type: group-sort
     title: Сортуй фрази
@@ -183,7 +183,7 @@ inline:
 workbook:
   - type: quiz
     title: Модель речення
-    instruction: Choose the natural A1 sentence.
+    instruction: "Choose the description whose words match the thing named in the prompt."
     items:
       - prompt: "Ось книга. Обери речення про неї."
         options:
@@ -431,7 +431,7 @@ workbook:
             correct: false
           - text: Фото старий.
             correct: false
-        explanation: Фото is neuter in this lesson.
+        explanation: "Фото is neuter, so use старе to describe it."
       - source: A cheap postcard
         options:
           - text: дешева листівка

@@ -51,7 +51,7 @@ case lesson.
 Покупець: Ось, будь ласка.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -89,7 +89,7 @@ with that question and point politely.
 Працівниця: Так, ось цей - вісімдесят дев'ять гривень.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -117,7 +117,7 @@ Keep it practical with everyday goods: **У вас є молоко?**,
 Касирка: Дякую. Гарного дня!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -196,7 +196,7 @@ Use these location questions:
 А є дешевша вода?
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -246,7 +246,7 @@ A complete shopping visit can sound like this:
 Дякую. До побачення!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -280,7 +280,7 @@ Self-check:
 
 <span id="repair-shopping-interference"></span>
 
-### Ремонти
+### Виправляємо помилки
 
 Use these repairs in shopping scenes:
 

@@ -352,9 +352,9 @@ workbook:
       - statement: 'Їдьте на метро tells the transport method.'
         answer: true
         explanation: 'На метро is a fixed transport phrase.'
-      - statement: 'До міста is the A1 route phrase after до.'
+      - statement: "Місто changes to міста after до."
         answer: true
-        explanation: 'Use the whole route phrase до міста.'
+        explanation: "До takes the genitive form міста."
       - statement: '<!-- bad -->Остановка<!-- /bad --> is the course word for a transport stop.'
         answer: false
         explanation: 'Use зупинка.'
@@ -417,7 +417,7 @@ workbook:
           - Як дістатися до бібліотеки?
           - Як дістатися до бібліотека?
           - Як дістатися в бібліотеці?
-        explanation: Use the whole A1 route phrase до бібліотеки.
+        explanation: "After до, use бібліотеки to name the destination."
   - type: match-up
     title: Route question pairs
     instruction: Match each short city question with the answer type it needs.

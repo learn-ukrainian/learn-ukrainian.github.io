@@ -36,7 +36,7 @@ you are practicing the question word, not long explanations.
 Том: Вранці.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -64,7 +64,7 @@ negative answer.
 Оля: Тому що вона все знає!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -94,7 +94,7 @@ short because the question word is the focus.
 Перехожий: Сьогодні.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

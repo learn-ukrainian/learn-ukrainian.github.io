@@ -77,7 +77,7 @@ Read the story aloud. It combines the whole A1.6 day.
 Анна каже: Смачного!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -196,7 +196,7 @@ This is the A1.6 contrast: **Я люблю борщ** but **Я люблю бра
 Анна: Ти знаєш мого брата?
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -224,7 +224,7 @@ Support after the Ukrainian lines:
 Олена: Дайте нам, будь ласка, ще одну склянку води.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -246,7 +246,7 @@ Support after the Ukrainian lines:
 Олена: Гаразд, до зустрічі!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -279,7 +279,7 @@ inside this checkpoint. Finish A1.6 by making the food-shopping story smooth.
 
 <span id="repair-checkpoint-food-shopping-interference"></span>
 
-### Ремонти
+### Виправляємо помилки
 
 | Problem | Use |
 | --- | --- |

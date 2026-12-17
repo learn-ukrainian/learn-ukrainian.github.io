@@ -266,35 +266,35 @@ workbook:
         explanation: "Explicit ви selects скажіть. Скажи switches to ти; книжкою is a noun and cannot supply the request predicate."
   - type: true-false
     title: Request checks
-    instruction: Decide whether each statement fits this A1 lesson.
+    instruction: "Mark each statement about commands or requests true or false."
     items:
       - statement: 'Будь ласка makes a command or request more polite.'
         answer: true
         explanation: 'Add будь ласка for polite requests.'
-      - statement: 'Читай and читайте are both useful A1 command forms.'
+      - statement: "Читай and читайте can both tell someone to read."
         answer: true
         explanation: 'Читай is ти; читайте is ви.'
-      - statement: 'The active A1 target is every imperative person and number.'
+      - statement: "Читай and читайте both address the same person in the same way."
         answer: false
-        explanation: 'This module actively uses only ти and ви forms.'
+        explanation: "Use читай with ти. Use читайте with ви, whether you are speaking politely to one person or to a group."
       - statement: 'Дайте рахунок, будь ласка is a polite cafe request.'
         answer: true
         explanation: 'Use дайте with a server.'
-      - statement: 'Будь ласка, читати текст is the target request form.'
+      - statement: "Будь ласка, читати текст uses a command form of “read.”"
         answer: false
         explanation: 'Use читай or читайте, not the infinitive.'
-      - statement: 'Давай is not used here as a shortcut for building Ukrainian imperatives.'
+      - statement: "Читай and читайте can stand on their own as requests to read."
         answer: true
         explanation: 'Use the Ukrainian command form itself.'
-      - statement: 'Поставь is the Ukrainian spelling target.'
+      - statement: "The command постав needs a soft sign at the end."
         answer: false
         explanation: 'Use постав.'
       - statement: 'Олено, прочитай, будь ласка combines address and request.'
         answer: true
-        explanation: 'Address plus command plus будь ласка is a good A1 pattern.'
+        explanation: "Олено calls to the person, прочитай tells her what to do, and будь ласка makes the request polite."
   - type: match-up
     title: Infinitive to request pair
-    instruction: Match the infinitive with the two useful A1 request forms.
+    instruction: "Match each infinitive with its command forms for ти and ви."
     pairs:
       - left: 'читати'
         right: 'читай / читайте'
@@ -390,7 +390,7 @@ workbook:
         explanation: The main action uses an inflected imperative. The other action verbs are indicative or infinitive forms; the politeness phrase stays unchanged.
   - type: match-up
     title: Repair imperative interference
-    instruction: Match each learner mistake with the Ukrainian repair.
+    instruction: "Match each sentence with the version that uses the right command form."
     pairs:
       - left: 'Олено, ти читайте текст.'
         right: 'Олено, ти читай текст.'
@@ -423,7 +423,7 @@ workbook:
       - sentence: 'Хай він працювати.'
         error: 'працювати'
         correction: 'працює'
-        explanation: 'After хай, recognize the finite verb repair.'
+        explanation: "After хай він, use працює. It agrees with він."
       - sentence: 'Поставь книгу на стіл.'
         error: 'Поставь'
         correction: 'Постав'
@@ -431,8 +431,8 @@ workbook:
       - sentence: 'Доповіди керівнику.'
         error: 'Доповіди'
         correction: 'Доповідай'
-        explanation: 'Recognize the fixed repair Доповідай.'
+        explanation: "Доповідай is the ти command form of доповідати."
       - sentence: 'Читаємте разом!'
         error: 'Читаємте'
         correction: 'Читаймо'
-        explanation: 'Use the fixed recognition repair Читаймо разом!.'
+        explanation: "Читаймо invites a group that includes you to read together."

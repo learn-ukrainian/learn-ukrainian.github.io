@@ -136,7 +136,7 @@ Read the story aloud. It combines the whole A1.6 day.
 Анна каже: Смачного!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -259,7 +259,7 @@ This is the A1.6 contrast: **Я люблю борщ** but **Я люблю бра
 Анна: Ти знаєш мого брата?
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -287,7 +287,7 @@ Support after the Ukrainian lines:
 Олена: Дайте нам, будь ласка, ще одну склянку води.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -309,7 +309,7 @@ Support after the Ukrainian lines:
 Олена: Гаразд, до зустрічі!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -342,7 +342,7 @@ inside this checkpoint. Finish A1.6 by making the food-shopping story smooth.
 
 <span id="repair-checkpoint-food-shopping-interference"></span>
 
-### Ремонти
+### Виправляємо помилки
 
 | Problem | Use |
 | --- | --- |
@@ -382,7 +382,7 @@ inside this checkpoint. Finish A1.6 by making the food-shopping story smooth.
 
 ### Food-shopping checks
 
-<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Борщ is presented as a Ukrainian cultural food form.", "isTrue": true, "explanation": "The checkpoint keeps борщ in Ukrainian cultural context."}, {"statement": "Вареники з картоплею is treated as a useful food phrase.", "isTrue": true, "explanation": "Use the phrase as a memorized expression here."}, {"statement": "Adding -а to борщ is not the A1.6 target form.", "isTrue": true, "explanation": "Use Я люблю борщ."}, {"statement": "Мені каву з молоком, будь ласка is a cafe order.", "isTrue": true, "explanation": "It is the ordering frame from M38."}, {"statement": "Скільки коштують помідори? asks a price for plural tomatoes.", "isTrue": true, "explanation": "Plural помідори takes коштують."}, {"statement": "Я знаю брата uses кого? for a person.", "isTrue": true, "explanation": "The person form is брата."}, {"statement": "Смачного! is a natural line when serving guests.", "isTrue": true, "explanation": "Use Смачного! before eating."}, {"statement": "This checkpoint starts A1.7 phone and email content.", "isTrue": false, "explanation": "A1.7 comes next; this checkpoint closes A1.6."}]`)} instruction={"Decide whether each statement fits A1.6."} isUkrainian={false} />
+<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Борщ is the Ukrainian word for borshch.", "isTrue": true, "explanation": "You can name the dish by itself or use it in an order."}, {"statement": "Вареники з картоплею are dumplings with potato filling.", "isTrue": true, "explanation": "З картоплею tells you what is inside the dumplings."}, {"statement": "In Я люблю борщ, the word борщ keeps the same form as in Це борщ.", "isTrue": true, "explanation": "Use Я люблю борщ."}, {"statement": "Мені каву з молоком, будь ласка is a cafe order.", "isTrue": true, "explanation": "Use Мені каву to ask for coffee and будь ласка to make the request polite."}, {"statement": "Скільки коштують помідори? asks a price for plural tomatoes.", "isTrue": true, "explanation": "Plural помідори takes коштують."}, {"statement": "Я знаю брата uses кого? for a person.", "isTrue": true, "explanation": "The person form is брата."}, {"statement": "Смачного! is a natural line when serving guests.", "isTrue": true, "explanation": "Use Смачного! before eating."}, {"statement": "Скільки коштують помідори? asks how many tomatoes there are.", "isTrue": false, "explanation": "This question asks what the tomatoes cost. Скільки помідорів? asks how many tomatoes there are."}]`)} instruction={"Mark each statement about food, ordering or shopping true or false."} isUkrainian={false} />
 
 ### Build food-shopping lines
 
@@ -402,7 +402,7 @@ inside this checkpoint. Finish A1.6 by making the food-shopping story smooth.
 
 ### Repair A1.6 interference
 
-<Quiz client:only='react' questions={JSON.parse(`[{"question": "Repair: Я хочу вода.", "options": [{"text": "Я хочу воду.", "correct": true}, {"text": "Я хочу вода.", "correct": false}, {"text": "Я хочу водою.", "correct": false}], "explanation": "Use the direct-object form or the memorized service phrase."}, {"question": "Repair: Я люблю борща.", "options": [{"text": "Я люблю борщ.", "correct": true}, {"text": "Я люблю борща.", "correct": false}, {"text": "Я люблю борщу.", "correct": false}], "explanation": "Борщ stays борщ as a food object."}, {"question": "Repair: Смачний кава.", "options": [{"text": "Смачна кава.", "correct": true}, {"text": "Смачний кава.", "correct": false}, {"text": "Смачне кава.", "correct": false}], "explanation": "Кава is feminine: смачна кава."}, {"question": "Repair: Я хочу їда.", "options": [{"text": "Я хочу їсти.", "correct": true}, {"text": "Я хочу їда.", "correct": false}, {"text": "Я хочу їси.", "correct": false}], "explanation": "Хотіти can take the infinitive їсти."}, {"question": "Офіціант: Як вас звати? Що вам принести? Джон: ___", "options": [{"text": "Мене звати Джон, дайте меню.", "correct": true}, {"text": "Мені звати Джон, дайте меню.", "correct": false}, {"text": "Я є Джон і я маю меню.", "correct": false}], "explanation": "The key gives a name and requests the menu. Мені has the wrong case with звати; the possession statement я маю меню does not answer the server’s request for what to bring."}, {"question": "У кафе двоє офіціантів. Джон звертається до обох: ___", "options": [{"text": "Дайте, будь ласка, рахунок.", "correct": true}, {"text": "Дай, будь ласка, рахунок.", "correct": false}, {"text": "Дайте мені рахунком.", "correct": false}], "explanation": "Дайте addresses both servers. Дай is singular and cannot address both; рахунком is instrumental instead of the direct object рахунок after дайте."}, {"question": "Київ. На ціннику написано «20 ₴». Я плачу й кажу: ___", "options": [{"text": "Я плачу гривнями.", "correct": true}, {"text": "Я плачу рублями.", "correct": false}, {"text": "Я плачу гривень.", "correct": false}], "explanation": "The price is denominated in hryvnias, so Я плачу гривнями fits. Рублями names another currency, not this price’s unit; гривень is genitive rather than the payment instrumental."}]`)} instruction={"Pick the A1.6 sentence you would actually say."} isUkrainian={false} />
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Repair: Я хочу вода.", "options": [{"text": "Я хочу воду.", "correct": true}, {"text": "Я хочу вода.", "correct": false}, {"text": "Я хочу водою.", "correct": false}], "explanation": "Use the direct-object form or the memorized service phrase."}, {"question": "Repair: Я люблю борща.", "options": [{"text": "Я люблю борщ.", "correct": true}, {"text": "Я люблю борща.", "correct": false}, {"text": "Я люблю борщу.", "correct": false}], "explanation": "Борщ stays борщ as a food object."}, {"question": "Repair: Смачний кава.", "options": [{"text": "Смачна кава.", "correct": true}, {"text": "Смачний кава.", "correct": false}, {"text": "Смачне кава.", "correct": false}], "explanation": "Кава is feminine: смачна кава."}, {"question": "Repair: Я хочу їда.", "options": [{"text": "Я хочу їсти.", "correct": true}, {"text": "Я хочу їда.", "correct": false}, {"text": "Я хочу їси.", "correct": false}], "explanation": "Хотіти can take the infinitive їсти."}, {"question": "Офіціант: Як вас звати? Що вам принести? Джон: ___", "options": [{"text": "Мене звати Джон, дайте меню.", "correct": true}, {"text": "Мені звати Джон, дайте меню.", "correct": false}, {"text": "Я є Джон і я маю меню.", "correct": false}], "explanation": "The key gives a name and requests the menu. Мені has the wrong case with звати; the possession statement я маю меню does not answer the server’s request for what to bring."}, {"question": "У кафе двоє офіціантів. Джон звертається до обох: ___", "options": [{"text": "Дайте, будь ласка, рахунок.", "correct": true}, {"text": "Дай, будь ласка, рахунок.", "correct": false}, {"text": "Дайте мені рахунком.", "correct": false}], "explanation": "Дайте addresses both servers. Дай is singular and cannot address both; рахунком is instrumental instead of the direct object рахунок after дайте."}, {"question": "Київ. На ціннику написано «20 ₴». Я плачу й кажу: ___", "options": [{"text": "Я плачу гривнями.", "correct": true}, {"text": "Я плачу рублями.", "correct": false}, {"text": "Я плачу гривень.", "correct": false}], "explanation": "The price is denominated in hryvnias, so Я плачу гривнями fits. Рублями names another currency, not this price’s unit; гривень is genitive rather than the payment instrumental."}]`)} instruction={"Choose the sentence you would use to talk about food, order or shop."} isUkrainian={false} />
 
 </TabItem>
 <TabItem label="Resources">
@@ -410,11 +410,11 @@ inside this checkpoint. Finish A1.6 by making the food-shopping story smooth.
 :::info[🎧 🔗 External Resources]
 
 **🔗 Online resources:**
-- 🔗 [Ukrainian Course: Nouns in the Accusative Case](https://www.ukrainiancourse.com/grammar-tables/nouns-in-the-accusative-case/) — Reference already used in A1.6; M41 keeps it as review of direct-object forms.
-- 🔗 [Ukrainian Lessons Podcast Episode 11 lesson notes](https://www.ukrainianlessons.com/wp-content/uploads/2017/05/ULP-1-11-Lesson-Notes.pdf) — Accepted A1.6 food and cafe source reused from M38; supports ordering language without adding new checkpoint content.
-- 🔗 [Ukrainian Lessons Podcast Episode 12](https://www.ukrainianlessons.com/episode12/) — Accepted A1.6 food and drink source reused from M36 and M38.
-- 🔗 [Ukrainian Lessons Podcast Episode 31](https://www.ukrainianlessons.com/episode31/) — Accepted A1.6 shopping source reused from M39 for prices and payment.
-- 🔗 [ULP Season 1 episode index - Episode 33](https://www.ukrainianlessons.com/season1/) — Accepted M40 index source for animate accusative review around people.
+- 🔗 [Ukrainian Course: Nouns in the Accusative Case](https://www.ukrainiancourse.com/grammar-tables/nouns-in-the-accusative-case/) — Review the forms for things you eat, drink or buy.
+- 🔗 [Ukrainian Lessons Podcast Episode 11 lesson notes](https://www.ukrainianlessons.com/wp-content/uploads/2017/05/ULP-1-11-Lesson-Notes.pdf) — Hear how to place an order in a cafe.
+- 🔗 [Ukrainian Lessons Podcast Episode 12](https://www.ukrainianlessons.com/episode12/) — Review food and drink vocabulary and ordering expressions.
+- 🔗 [Ukrainian Lessons Podcast Episode 31](https://www.ukrainianlessons.com/episode31/) — Review how to ask about prices and pay for a purchase.
+- 🔗 [ULP Season 1 episode index - Episode 33](https://www.ukrainianlessons.com/season1/) — Review the direct-object forms used when talking about people.
 :::
 
 </TabItem>

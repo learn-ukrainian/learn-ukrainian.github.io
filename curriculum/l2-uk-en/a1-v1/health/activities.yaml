@@ -2,7 +2,7 @@ inline:
   - id: act-1
     type: fill-in
     title: Complete the health phrase
-    instruction: Choose the word that completes the A1 phrase.
+    instruction: "Choose the word that completes each phrase about symptoms or asking for help."
     items:
       - sentence: 'У мене болить ___.'
         answer: 'голова'
@@ -111,7 +111,7 @@ inline:
 workbook:
   - type: true-false
     title: Phrase-level health check
-    instruction: Decide whether the sentence is a clear A1 health phrase.
+    instruction: "Mark each phrase true if it correctly expresses a symptom or asks for help."
     items:
       - statement: 'У мене болить горло.'
         answer: true
@@ -124,7 +124,7 @@ workbook:
         explanation: 'This is a fixed symptom phrase.'
       - statement: 'Я хворий.'
         answer: true
-        explanation: 'This is a plain A1 way for a male speaker to say he is ill.'
+        explanation: "Хворий is the masculine form for saying you are ill."
       - statement: 'Мені потрібен лікар.'
         answer: true
         explanation: 'This is the help phrase.'
@@ -202,7 +202,7 @@ workbook:
         explanation: 'Повільніше asks someone to speak more slowly.'
   - type: quiz
     title: Repair health phrases
-    instruction: Choose the natural Ukrainian repair.
+    instruction: "Choose the wording that expresses the symptom or request correctly."
     items:
       - prompt: 'Repair: У мене болить рукою.'
         options:
@@ -264,7 +264,7 @@ workbook:
         explanation: 'Use Повторіть, будь ласка.'
   - type: error-correction
     title: Repair health phrases
-    instruction: Keep the speaker, the singular body part and the named illness or professional. Correct the form using a plain A1 health phrase.
+    instruction: "Correct the form while keeping the same speaker, body part, illness or person they need."
     items:
       - sentence: 'У мене болять голова.'
         error: 'болять'

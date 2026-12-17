@@ -162,7 +162,7 @@ Write the comma before **що**, **де**, and **коли** when they connect tw
 Олена: З Новим роком! Веселих свят!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -198,7 +198,7 @@ This dialogue integrates the unit:
 Усі: З Днем Незалежності України!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

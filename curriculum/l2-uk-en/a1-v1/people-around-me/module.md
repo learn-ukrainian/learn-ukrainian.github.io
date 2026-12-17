@@ -43,7 +43,7 @@ do not turn the page into a full declension table.
 Олена: Ходімо, я тебе познайомлю!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -74,7 +74,7 @@ First useful people question: **Кого ти бачиш?** Answer with one pers
 Ірина: Він дуже добрий. Я чекаю його зараз.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -100,7 +100,7 @@ Here the people are not only family. You can talk about **вчительку**,
 Наречена: Це наречений.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -174,7 +174,7 @@ For **Люди навколо мене**, use **бачити**, **знати**, 
 Я шукаю подругу.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -262,7 +262,7 @@ Use Ukrainian people words and greetings: **тато**, **мама**, **пріз
 
 <span id="repair-people-around-me-interference"></span>
 
-### Ремонти
+### Виправляємо помилки
 
 Repair these common learner forms:
 

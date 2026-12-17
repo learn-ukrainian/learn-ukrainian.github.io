@@ -22,7 +22,7 @@ inline:
           - text: Так, це одна сестра.
             correct: false
         explanation: У мене є... відповідає за себе.
-      - prompt: Ти відповідаєш ні короткою A1-фразою. — You answer no with a short A1 phrase.
+      - prompt: "Ти відповідаєш «ні». — You want to give a short answer meaning “no.”"
         options:
           - text: Ні.
             correct: true
@@ -30,7 +30,7 @@ inline:
             correct: false
           - text: Ні є брат.
             correct: false
-        explanation: На A1 тримай заперечну відповідь простою.
+        explanation: "Ні — коротка відповідь на запитання."
       - prompt: Ти питаєш, як його звати. — You ask what his name is.
         options:
           - text: Як його звати?

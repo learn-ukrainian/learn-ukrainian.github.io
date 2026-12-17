@@ -54,7 +54,7 @@ them.
 Тарас: Добре. Тоді о шостій біля кафе.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -85,7 +85,7 @@ You do not need to name every grammar term. Just make one clear sentence.
 Олена: Так, це мій будинок. Заходь!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -117,7 +117,7 @@ connects a description to a noun.
 Марія: Добре. Я кажу йому, що ти хочеш зустрітися.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

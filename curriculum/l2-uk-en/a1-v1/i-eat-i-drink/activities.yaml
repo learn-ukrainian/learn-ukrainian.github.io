@@ -63,7 +63,7 @@ inline:
   - id: act-2
     type: quiz
     title: Choose the food line
-    instruction: Pick the natural A1 line.
+    instruction: "Choose the words that complete each line about eating or drinking."
     items:
       - prompt: "Я п'ю цю..."
         options:
@@ -222,7 +222,7 @@ workbook:
           - 'яблуко -> яблуко'
   - type: true-false
     title: Direct object checks
-    instruction: Decide whether each statement fits the A1 rule.
+    instruction: "Mark each statement about food and drink phrases true or false."
     items:
       - statement: "Я п'ю каву is correct."
         answer: true
@@ -242,7 +242,7 @@ workbook:
       - statement: 'Він їст суп is correct.'
         answer: false
         explanation: 'Use він їсть with the soft sign.'
-      - statement: 'Я хочу пити is a safe A1 line.'
+      - statement: "Я хочу пити expresses a wish to drink."
         answer: true
         explanation: 'Хотіти can take an infinitive.'
       - statement: 'Я хочу воду is also possible.'

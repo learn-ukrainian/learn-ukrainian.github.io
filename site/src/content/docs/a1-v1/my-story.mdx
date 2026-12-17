@@ -99,7 +99,7 @@ Use the compound future only: **я буду жити**, **вона буде пр
 Данило: Далі я буду працювати тут і буду вчити мову.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -133,7 +133,7 @@ Notice that the dialogue does not explain new cases. It uses ready A1 phrases:
 Марія: Я буду бачити нові міста і буду писати короткі історії.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -167,7 +167,7 @@ For A1, that is enough. A good story is clear, not long.
 Онука: Чудова історія!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -327,7 +327,7 @@ One final model:
 Мене звати Марко. Я народився у Львові. Раніше я жив з родиною. Зараз я живу в Києві і працюю в школі. Я вивчаю українську, тому що люблю цю мову. Далі я буду подорожувати і буду говорити українською щодня.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -367,7 +367,7 @@ and **далі**.
 
 ### A1 story check
 
-<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Раніше я жив у Варшаві.", "isTrue": true, "explanation": "Раніше plus past жив is a clear past sentence."}, {"statement": "Зараз я буду живу в Києві.", "isTrue": false, "explanation": "Do not put буду before a present form. Use Зараз я живу."}, {"statement": "Далі я буду подорожувати.", "isTrue": true, "explanation": "Буду + infinitive is the A1 future pattern."}, {"statement": "Мене звати Софія.", "isTrue": true, "explanation": "This is the normal A1 name phrase."}, {"statement": "Мене звати Софію.", "isTrue": false, "explanation": "With Мене звати, the name here is nominative Софія, not accusative Софію."}]`)} instruction={"Decide whether the sentence stays in the A1 story frame."} isUkrainian={false} />
+<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Раніше я жив у Варшаві.", "isTrue": true, "explanation": "Раніше plus past жив is a clear past sentence."}, {"statement": "Зараз я буду живу в Києві.", "isTrue": false, "explanation": "Do not put буду before a present form. Use Зараз я живу."}, {"statement": "Далі я буду подорожувати.", "isTrue": true, "explanation": "Буду + подорожувати tells what you will do in the future."}, {"statement": "Мене звати Софія.", "isTrue": true, "explanation": "Use Мене звати and then give the name, Софія."}, {"statement": "Мене звати Софію.", "isTrue": false, "explanation": "With Мене звати, the name here is nominative Софія, not accusative Софію."}]`)} instruction={"Mark each sentence true if the words fit together and false if there is an error."} isUkrainian={false} />
 
 ### Choose story lines
 
@@ -379,7 +379,7 @@ and **далі**.
 
 ### Repair the story
 
-<Quiz client:only='react' questions={JSON.parse(`[{"question": "— Де ти живеш? — ___", "options": [{"text": "Зараз я живу в Києві.", "correct": true}, {"text": "Зараз я живеш у Києві.", "correct": false}, {"text": "Зараз я буду живу в Києві.", "correct": false}], "explanation": "Я agrees with живу. Живеш agrees with ти; буду живу incorrectly combines two personal forms."}, {"question": "— Що ти будеш робити далі? — ___", "options": [{"text": "Далі я буду працювати.", "correct": true}, {"text": "Далі я працював.", "correct": false}, {"text": "Далі я працюю учора.", "correct": false}], "explanation": "Буду + infinitive is the A1 future."}, {"question": "Which is the natural name sentence?", "options": [{"text": "Мене звати Данило.", "correct": true}, {"text": "Мене звати Данилу.", "correct": false}, {"text": "Я звати Данило.", "correct": false}], "explanation": "Use the phrase Мене звати..."}]`)} instruction={"Choose the better A1 sentence."} isUkrainian={false} />
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "— Де ти живеш? — ___", "options": [{"text": "Зараз я живу в Києві.", "correct": true}, {"text": "Зараз я живеш у Києві.", "correct": false}, {"text": "Зараз я буду живу в Києві.", "correct": false}], "explanation": "Я agrees with живу. Живеш agrees with ти; буду живу incorrectly combines two personal forms."}, {"question": "— Що ти будеш робити далі? — ___", "options": [{"text": "Далі я буду працювати.", "correct": true}, {"text": "Далі я працював.", "correct": false}, {"text": "Далі я працюю учора.", "correct": false}], "explanation": "Use буду plus the infinitive to talk about what you will do later."}, {"question": "Which is the natural name sentence?", "options": [{"text": "Мене звати Данило.", "correct": true}, {"text": "Мене звати Данилу.", "correct": false}, {"text": "Я звати Данило.", "correct": false}], "explanation": "Use the phrase Мене звати..."}]`)} instruction={"Choose the sentence that fits each prompt."} isUkrainian={false} />
 
 ### Say your story
 
@@ -395,7 +395,7 @@ and **далі**.
 :::info[🎧 🔗 External Resources]
 
 **🔗 Online resources:**
-- 🔗 **State Standard 2024, §4.2.4.1** — for combining past, present, and future in short communicative narratives.
+- 🔗 **State Standard 2024, §4.2.4.1** — Review how to move between past, present and future when telling a short story.
 :::
 
 </TabItem>

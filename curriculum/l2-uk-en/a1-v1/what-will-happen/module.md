@@ -43,7 +43,7 @@ In this A1 pattern, change only **бути**: **буду**, **будеш**, **б
 Олена: Так, ми будемо гуляти в парку.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -78,7 +78,7 @@ The question uses the same pattern:
 Олена: Наступного тижня ми будемо працювати багато.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -113,7 +113,7 @@ one future pattern: **будеш + infinitive**.
 Ворожка: Будеш щасливий. А якщо ти жінка: будеш щаслива.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

@@ -158,7 +158,7 @@ inline:
   - id: act-3
     type: match-up
     title: Називний -> місцевий
-    instruction: Match each dictionary form with the A1 place phrase.
+    instruction: "Match each place name with the phrase that tells where someone or something is."
     pairs:
       - left: 'школа'
         right: 'в школі'
@@ -309,21 +309,21 @@ workbook:
         explanation: У Київ is direction; static city location is у Києві.
   - type: true-false
     title: Locative guardrails
-    instruction: Decide whether the statement matches this lesson.
+    instruction: "Mark each statement about describing a location true or false."
     items:
       - statement: 'Місцевий відмінок usually answers Де?'
         answer: true
-        explanation: This module uses locative for static place.
+        explanation: "Use the locative to tell where something stays or happens."
       - statement: 'The helper questions are на/у кому? на/у чому?'
         answer: true
-        explanation: These are the A1 helper questions for the locative case.
+        explanation: "Ask на кому? or у кому? for a person and на чому? or у чому? for a thing."
       - statement: 'Static city location can use direction forms such as у Київ.'
         answer: false
         explanation: 'Use в/у plus locative with cities: у Києві, у Львові.'
       - statement: 'The respectful country phrase is в Україні.'
         answer: true
         explanation: Use в Україні for Ukraine.
-      - statement: 'Я живу в Київ is a finished A1 locative sentence.'
+      - statement: "Я живу в Київ correctly says where I live."
         answer: false
         explanation: 'The place form is Києві: Я живу в Києві.'
       - statement: 'На пошті is a common traditional phrase.'
@@ -331,7 +331,7 @@ workbook:
         explanation: Learn пошта together with на пошті.
   - type: error-correction
     title: Repair locative forms
-    instruction: Choose the natural Ukrainian repair for each learner sentence.
+    instruction: "Choose the version that uses the correct form for the place or destination."
     items:
       - sentence: Я живу в Київ.
         error: Київ

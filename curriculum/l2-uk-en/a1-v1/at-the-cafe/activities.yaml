@@ -210,7 +210,7 @@ inline:
 workbook:
   - type: true-false
     title: Cafe culture checks
-    instruction: Decide whether each statement fits the module.
+    instruction: "Mark each statement true or false. Think about what you would say or hear in a cafe."
     items:
       - statement: 'Рахунок, будь ласка asks for the bill.'
         answer: true
@@ -322,7 +322,7 @@ workbook:
           - До побачення!
   - type: match-up
     title: Cafe repair pairs
-    instruction: Match the repair form with the course cafe form.
+    instruction: "Match each expression on the left with the one you would use in a Ukrainian cafe."
     pairs:
       - left: счет
         right: рахунок
@@ -386,7 +386,7 @@ workbook:
         explanation: Карткою expresses the payment method.
   - type: error-correction
     title: Repair cafe interference
-    instruction: Choose the clean Ukrainian repair.
+    instruction: "Choose the wording that makes each cafe exchange work."
     anchor_id: repair-at-the-cafe-interference
     items:
       - sentence: Мені кава, будь ласка.

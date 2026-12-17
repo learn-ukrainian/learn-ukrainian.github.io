@@ -26,7 +26,7 @@ a location word, and one practical action.
 Аліна: Будь ласка!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -57,7 +57,7 @@ The second dialogue is about a neighborhood.
 Аліна: Парк близько. Він тут, біля бібліотеки.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

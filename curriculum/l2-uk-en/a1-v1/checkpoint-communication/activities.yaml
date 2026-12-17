@@ -273,12 +273,12 @@ workbook:
       - statement: 'Будь ласка can soften a request.'
         answer: true
         explanation: 'It keeps the tone polite.'
-      - statement: 'Що, де, коли should stay in short A1 frames here.'
+      - statement: "Що can introduce a fact, де a place, and коли a time."
         answer: true
-        explanation: 'Short details are the target.'
+        explanation: "When you add a detail to what someone knows, use що for the fact, де for its place or коли for its time."
   - type: match-up
     title: Tool to checkpoint skill
-    instruction: Match each ready phrase to the A1.7 skill it proves.
+    instruction: "Match each phrase with what it does in the conversation."
     pairs:
       - left: 'Маріє, принеси листівки.'
         right: 'calling form plus request'

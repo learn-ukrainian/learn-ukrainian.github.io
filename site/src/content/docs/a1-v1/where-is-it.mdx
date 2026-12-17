@@ -88,7 +88,7 @@ question: **Де?**
 Марко: Вона на дивані!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -113,7 +113,7 @@ question with practical place phrases.
 Сусід: Пошта на площі. Ми кажемо: я на пошті.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -146,7 +146,7 @@ The next dialogue connects city, street, building, and floor.
 Марко: В офісі, на другому поверсі.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -210,7 +210,7 @@ word **Київ**. To describe exact place, the word must fit the place phrase:
 
 ### Називний -> місцевий
 
-<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "школа", "right": "в школі"}, {"left": "робота", "right": "на роботі"}, {"left": "банк", "right": "у банку"}, {"left": "магазин", "right": "у магазині"}, {"left": "вулиця", "right": "на вулиці"}, {"left": "місто", "right": "у місті"}, {"left": "пошта", "right": "на пошті"}, {"left": "Київ", "right": "у Києві"}]`)} instruction={"Match each dictionary form with the A1 place phrase."} isUkrainian={false} />
+<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "школа", "right": "в школі"}, {"left": "робота", "right": "на роботі"}, {"left": "банк", "right": "у банку"}, {"left": "магазин", "right": "у магазині"}, {"left": "вулиця", "right": "на вулиці"}, {"left": "місто", "right": "у місті"}, {"left": "пошта", "right": "на пошті"}, {"left": "Київ", "right": "у Києві"}]`)} instruction={"Match each place name with the phrase that tells where someone or something is."} isUkrainian={false} />
 
 ## В чи на?
 
@@ -292,7 +292,7 @@ Now answer three real questions:
 Де найближча аптека?
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -340,11 +340,11 @@ the next module, **Моє місто**.
 
 ### Locative guardrails
 
-<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Місцевий відмінок usually answers Де?", "isTrue": true, "explanation": "This module uses locative for static place."}, {"statement": "The helper questions are на/у кому? на/у чому?", "isTrue": true, "explanation": "These are the A1 helper questions for the locative case."}, {"statement": "Static city location can use direction forms such as у Київ.", "isTrue": false, "explanation": "Use в/у plus locative with cities: у Києві, у Львові."}, {"statement": "The respectful country phrase is в Україні.", "isTrue": true, "explanation": "Use в Україні for Ukraine."}, {"statement": "Я живу в Київ is a finished A1 locative sentence.", "isTrue": false, "explanation": "The place form is Києві: Я живу в Києві."}, {"statement": "На пошті is a common traditional phrase.", "isTrue": true, "explanation": "Learn пошта together with на пошті."}]`)} instruction={"Decide whether the statement matches this lesson."} isUkrainian={false} />
+<TrueFalse client:only='react' items={JSON.parse(`[{"statement": "Місцевий відмінок usually answers Де?", "isTrue": true, "explanation": "Use the locative to tell where something stays or happens."}, {"statement": "The helper questions are на/у кому? на/у чому?", "isTrue": true, "explanation": "Ask на кому? or у кому? for a person and на чому? or у чому? for a thing."}, {"statement": "Static city location can use direction forms such as у Київ.", "isTrue": false, "explanation": "Use в/у plus locative with cities: у Києві, у Львові."}, {"statement": "The respectful country phrase is в Україні.", "isTrue": true, "explanation": "Use в Україні for Ukraine."}, {"statement": "Я живу в Київ correctly says where I live.", "isTrue": false, "explanation": "The place form is Києві: Я живу в Києві."}, {"statement": "На пошті is a common traditional phrase.", "isTrue": true, "explanation": "Learn пошта together with на пошті."}]`)} instruction={"Mark each statement about describing a location true or false."} isUkrainian={false} />
 
 ### Repair locative forms
 
-<ErrorCorrection client:only='react' instruction="Choose the natural Ukrainian repair for each learner sentence." items={JSON.parse(`[{"sentence": "Я живу в Київ.", "errorWord": "Київ", "correctForm": "Києві", "options": ["Києві", "Київ", "Я живу у Київ."], "explanation": "Static city location needs the locative form Києві."}, {"sentence": "Книга столі.", "errorWord": "столі", "correctForm": "на столі", "options": ["на столі", "столі", "в стіл"], "explanation": "Ukrainian locative place phrases normally need a preposition."}, {"sentence": "Я на пошта.", "errorWord": "пошта", "correctForm": "пошті", "options": ["пошті", "пошта", "Я до пошті."], "explanation": "Use the common place phrase на пошті."}, {"sentence": "— Куди він іде? — Він іде в школі.", "errorWord": "школі", "correctForm": "школу", "options": ["школу", "школі", "— Куди він іде? — Він іде школа."], "explanation": "The question куди? requests a destination. A locative phrase can describe where movement happens, but it does not answer this destination question."}]`)} isUkrainian={false} />
+<ErrorCorrection client:only='react' instruction="Choose the version that uses the correct form for the place or destination." items={JSON.parse(`[{"sentence": "Я живу в Київ.", "errorWord": "Київ", "correctForm": "Києві", "options": ["Києві", "Київ", "Я живу у Київ."], "explanation": "Static city location needs the locative form Києві."}, {"sentence": "Книга столі.", "errorWord": "столі", "correctForm": "на столі", "options": ["на столі", "столі", "в стіл"], "explanation": "Ukrainian locative place phrases normally need a preposition."}, {"sentence": "Я на пошта.", "errorWord": "пошта", "correctForm": "пошті", "options": ["пошті", "пошта", "Я до пошті."], "explanation": "Use the common place phrase на пошті."}, {"sentence": "— Куди він іде? — Він іде в школі.", "errorWord": "школі", "correctForm": "школу", "options": ["школу", "школі", "— Куди він іде? — Він іде школа."], "explanation": "The question куди? requests a destination. A locative phrase can describe where movement happens, but it does not answer this destination question."}]`)} isUkrainian={false} />
 
 </TabItem>
 <TabItem label="Resources">

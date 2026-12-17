@@ -29,7 +29,7 @@ useful question is **Як дістатися до готелю?**
 Друг: Зупинка ось там. Автобус номер сім.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -57,7 +57,7 @@ The second dialogue is at a station.
 Касир: О дев'ятій ранку. Колія третя.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

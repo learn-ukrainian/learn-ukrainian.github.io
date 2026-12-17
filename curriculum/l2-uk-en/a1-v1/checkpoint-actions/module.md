@@ -73,7 +73,7 @@ Read this checkpoint text aloud. It uses A1.3 action material from Modules
 Нарешті я дивлюся фільм.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -173,7 +173,7 @@ all seven question words, negatives, and a morning routine in one scene.
 Марина: Українською. Тоді ми готуємо і говоримо українською.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -223,7 +223,7 @@ can look like this:
 Коли ти можеш говорити?
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

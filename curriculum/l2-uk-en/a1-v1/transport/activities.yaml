@@ -278,15 +278,15 @@ workbook:
         explanation: Праворуч matches the stated position on the right.
   - type: true-false
     title: Transport culture
-    instruction: Decide whether the statement fits the lesson.
+    instruction: "Mark each statement about transport words and phrases true or false."
     items:
       - statement: 'Добрий день is a natural polite opening.'
         answer: true
         explanation: 'Use Добрий день in transport dialogues.'
-      - statement: 'Квиток is the lesson word for ticket.'
+      - statement: "Квиток means “ticket.”"
         answer: true
         explanation: 'Use квиток.'
-      - statement: 'Зупинка is the lesson word for stop.'
+      - statement: "Зупинка means a stop where you can get on or off."
         answer: true
         explanation: 'Use зупинка.'
       - statement: 'Один квиток до Львова, будь ласка is a natural ticket line.'

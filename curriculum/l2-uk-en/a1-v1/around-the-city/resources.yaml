@@ -2,19 +2,19 @@
   role: vocabulary article
   source_ref: "Ukrainian Lessons"
   url: https://www.ukrainianlessons.com/vocabulary-town/
-  notes: "Mapped ULP article for A1 city-place vocabulary."
+  notes: "Learn the Ukrainian names for places around town."
 - title: "Directions in Ukrainian"
   role: directions article
   source_ref: "Ukrainian Lessons"
   url: https://www.ukrainianlessons.com/vocabulary-directions/
-  notes: "Mapped ULP article for direction words and asking routes."
+  notes: "Review the words you can use to ask for and give directions."
 - title: "ULP 1-18 | Directions in Ukrainian"
   role: podcast lesson
   source_ref: "Ukrainian Lessons Podcast"
   url: https://www.ukrainianlessons.com/episode18/
-  notes: "Mapped ULP listening support for asking and understanding directions."
+  notes: "Listen to examples of asking for and giving directions."
 - title: "ULP 1-20 | My favorite city in Ukrainian"
   role: podcast review
   source_ref: "Ukrainian Lessons Podcast"
   url: https://www.ukrainianlessons.com/episode20/
-  notes: "Mapped ULP review episode for city description."
+  notes: "Listen to someone describe their city, then try describing yours."

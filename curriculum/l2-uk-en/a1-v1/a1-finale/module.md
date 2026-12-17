@@ -41,7 +41,7 @@ You wake up in Kyiv on the last day of A1.
 Дякую. До побачення.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -74,7 +74,7 @@ After breakfast, you need transport.
 Червона лінія. Одна станція.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -113,7 +113,7 @@ Now you are in the city center. You can describe what you see and do.
 Продавець: Так, можна.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -136,7 +136,7 @@ Later you meet a new friend, Олена.
 Учень: Добре. Я хочу борщ і воду.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -167,7 +167,7 @@ In the evening, you can talk about the whole day and make simple plans.
 Учень: Так, біля метро є ресторан.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -229,7 +229,7 @@ You can now handle short everyday exchanges.
 Студент 1: Дякую. Напиши мені. До зустрічі на А2!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -252,7 +252,7 @@ Support after the Ukrainian lines:
 Учень: Я буду говорити українською щодня і читати короткі тексти.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

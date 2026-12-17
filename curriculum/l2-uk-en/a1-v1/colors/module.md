@@ -44,7 +44,7 @@ At a small flower market, Natalka is choosing a bouquet:
 Наталка: Так, дякую. У синю стрічку.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -157,7 +157,7 @@ Liza and Dmytro are planning what to wear:
 Дмитро: Ні, білий светр сьогодні не треба.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -260,7 +260,7 @@ Try it with three things near you:
 Небо блакитне.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

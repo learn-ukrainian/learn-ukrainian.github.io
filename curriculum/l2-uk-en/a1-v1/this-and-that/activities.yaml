@@ -325,7 +325,7 @@ workbook:
         explanation: Телефон is masculine.
   - type: fill-in
     title: Корисні фрази
-    instruction: Choose the safe A1 phrase.
+    instruction: "Choose the word for “this” or “that” that fits each phrase."
     items:
       - sentence: Я хочу ___ книгу.
         answer: цю

@@ -29,7 +29,7 @@ First listen for the movement verb. **Іти** usually means going on foot.
 Степан: Добре. До зустрічі в кафе!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -56,7 +56,7 @@ The second dialogue is about travel between cities.
 Степан: Добре, до побачення!
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |

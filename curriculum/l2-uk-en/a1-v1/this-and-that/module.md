@@ -30,7 +30,7 @@ far shelf.
 Консультант: Ця — дев'ятсот гривень.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
@@ -53,7 +53,7 @@ In a room, the same grammar works without prices:
 Ірина: Добре, дякую.
 ```
 
-Support after the Ukrainian lines:
+English translation:
 
 | Українська | English support |
 | --- | --- |
