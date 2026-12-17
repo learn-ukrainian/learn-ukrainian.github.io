@@ -163,6 +163,17 @@ def _resolve_manifest_path(custom_path: str | Path | None = None) -> Path | None
     return None
 
 
+def _stress(variant: dict[str, Any], lemma: str, stored: Any) -> dict[str, Any]:
+    """Stress of the first variant. The stored IPA stays only when it belongs to the same stressed form."""
+    form = variant.get("headword", lemma)
+    same = isinstance(stored, dict) and stored.get("form") == form
+    return {
+        "form": form,
+        "source": variant.get("stress", {}).get("source", "ukrainian-word-stress"),
+        "ipa": (variant.get("pronunciation") or {}).get("ipa") or (stored.get("ipa") if same else None),
+    }
+
+
 def apply_heteronyms(
     db_path: Path | None = None,
     manifest_path: Path | None = None,
@@ -201,11 +212,7 @@ def apply_heteronyms(
                     payload["soviet_colonization_context"] = primary_het["soviet_colonization_context"]
 
                 if "enrichment" in payload and isinstance(payload["enrichment"], dict):
-                    payload["enrichment"]["stress"] = {
-                        "form": primary_het.get("headword", lemma),
-                        "source": primary_het.get("stress", {}).get("source", "ukrainian-word-stress"),
-                        "ipa": (primary_het.get("pronunciation") or {}).get("ipa"),
-                    }
+                    payload["enrichment"]["stress"] = _stress(primary_het, lemma, payload["enrichment"].get("stress"))
                 if "sections" in primary_het:
                     if "sections" not in payload or not isinstance(payload["sections"], dict):
                         payload["sections"] = {}
@@ -253,11 +260,7 @@ def apply_heteronyms(
                             e["soviet_colonization_context"] = primary_het["soviet_colonization_context"]
 
                         if "enrichment" in e and isinstance(e["enrichment"], dict):
-                            e["enrichment"]["stress"] = {
-                                "form": primary_het.get("headword", lemma),
-                                "source": primary_het.get("stress", {}).get("source", "ukrainian-word-stress"),
-                                "ipa": (primary_het.get("pronunciation") or {}).get("ipa"),
-                            }
+                            e["enrichment"]["stress"] = _stress(primary_het, lemma, e["enrichment"].get("stress"))
                         if "sections" in primary_het:
                             if "sections" not in e or not isinstance(e["sections"], dict):
                                 e["sections"] = {}

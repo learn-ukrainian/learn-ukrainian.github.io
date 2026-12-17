@@ -58,7 +58,8 @@ def test_apply_heteronyms_to_db(tmp_path: Path):
     ]
     for slug, head, gloss, heritage, syns in initial_records:
         sec = {"synonyms": syns} if syns else {}
-        p = {"lemma": slug, "url_slug": slug, "gloss": gloss, "heritage_status": {"classification": heritage}, "sections": sec}
+        p = {"lemma": slug, "url_slug": slug, "gloss": gloss, "heritage_status": {"classification": heritage}, "sections": sec,
+             "enrichment": {"stress": {"form": "за́мок", "ipa": "stored IPA of за́мок"}}}
         conn.execute("INSERT INTO article_payloads VALUES (?, 1, ?, 1)", (slug, json.dumps(p)))
         conn.execute("INSERT INTO articles VALUES (?, ?, 'noun', ?, ?)", (slug, head, gloss, heritage))
     conn.commit()
@@ -90,6 +91,9 @@ def test_apply_heteronyms_to_db(tmp_path: Path):
     z_payload = json.loads(z_row[0])
     assert len(z_payload["heteronyms"]) == 2
     assert z_payload["display_head"] == "за́мок"
+    # The stored IPA stays with its own stressed form and is not given to another one.
+    assert z_payload["enrichment"]["stress"]["ipa"] == "stored IPA of за́мок"
+    assert g_payload["enrichment"]["stress"]["ipa"] is None
     z_art = cur.execute("SELECT display_head, gloss FROM articles WHERE slug = 'замок'").fetchone()
     assert z_art == ("за́мок", "castle / lock")
 
@@ -400,10 +404,15 @@ ULIF_SOURCE = source_heteronyms.ULIF_LABEL
 
 
 def _ulif(*heads: str, status: str = "ok") -> str:
-    """A ``query_ulif_records`` reply with one record per stressed headword."""
+    """A ``query_ulif_records`` reply with one entry per stressed headword; without any, an answered miss or an outage."""
     entries = [{"canonical_headword": head, "grammatical_label": "іменник чоловічого роду", "status": status,
                 "verified": status == "ok", "sections": {}} for head in heads]
-    return json.dumps({"records": [{"word": "fixture", "status": status, "entries": entries}]})
+    return json.dumps({"records": [{"word": "fixture", "status": status, "entries": entries,
+                                    "authoritative": status == "not_found"}], "local_copy": {"complete": True}})
+
+
+def _in_vesum(definition: str) -> list[str]:
+    return []
 
 
 def _vts(text: str) -> dict[str, str]:
@@ -483,6 +492,7 @@ def test_vts_noun_sense_keeps_its_grammar_label_and_adverb_form_is_left_out() ->
 def test_vts_article_with_unreadable_homonym_numbers_gives_no_meaning() -> None:
     """Defect: numbered homonyms that cannot be told apart are attached to a guessed stress."""
     assert source_heteronyms.parse_vts(_vts("замок I з`амок-мка, ч. Житло. III зам`ок-мка, ч. Пристрій."), "замок") == []
+    assert source_heteronyms.parse_vts(_vts("замок I з`амок-мка, ч. Житло. II зам`ку, присл. Пристрій."), "замок") == []
     assert source_heteronyms.parse_vts(None, "замок") == []
 
 
@@ -499,11 +509,11 @@ def test_group_is_shown_only_with_two_confirmed_and_different_variants() -> None
     heads = ["а́тлас", "атла́с"]
     both = _vts("атлас I `атлас-у, ч. Збірник карт. II атл`ас-у, ч. Шовкова тканина.")
     replies = {"ulif": _ulif(*heads), "sum20": "No official СУМ-20 entries"}
-    kept, held = source_heteronyms.check_group("атлас", heads, replies, both)
+    kept, held = source_heteronyms.check_group("атлас", heads, replies, both, _in_vesum)
     assert [entry["definition_cards"][0]["definitions"] for entry in kept] == [["Збірник карт."], ["Шовкова тканина."]]
     assert held == {}
 
-    kept, held = source_heteronyms.check_group("атлас", heads, {**replies, "ulif": _ulif("а́тлас")}, both)
+    kept, held = source_heteronyms.check_group("атлас", heads, {**replies, "ulif": _ulif("а́тлас")}, both, _in_vesum)
     assert kept == []
     assert {variant["headword"]: variant["reason"] for variant in held["variants"]} == {
         "а́тлас": "confirmed, but the group is held",
@@ -512,23 +522,62 @@ def test_group_is_shown_only_with_two_confirmed_and_different_variants() -> None
 
     # A usage label or a trailing sense number does not tell a learner the two words apart.
     same = _vts("атлас I `атлас-у, ч., розм. Дія за знач. атласити. II атл`ас-у, ч. Дія за знач. атласити 1-3).")
-    kept, held = source_heteronyms.check_group("атлас", heads, replies, same)
+    kept, held = source_heteronyms.check_group("атлас", heads, replies, same, _in_vesum)
     assert kept == [] and "does not tell the stresses apart" in held["reason"]
 
-    kept, held = source_heteronyms.check_group("атлас", heads, replies, None)
+    kept, held = source_heteronyms.check_group("атлас", heads, replies, None, _in_vesum)
     assert kept == [] and held["stressed_headwords_found"]["vts"] == "no stored article"
+
+
+def test_definition_with_a_word_outside_vesum_is_not_shown(monkeypatch) -> None:
+    """Defect: a Russianism in the wording of a dictionary is shown to a learner as Ukrainian."""
+    server = source_heteronyms.Sources()
+    absent = {"гвоздь", "рожево-синій"}
+    monkeypatch.setattr(server, "call", lambda tool, arguments: "\n".join(
+        f"- **{word}** — {'NOT FOUND' if word.lower() in absent else 'FOUND (1 analysis)'}" for word in arguments["words"]))
+    assert server.missing("Рожево-синій, у знач. ім. Зменш. до гвоздь II.") == ["гвоздь"]
+
+    heads = ["а́тлас", "атла́с"]
+    replies = {"ulif": _ulif(*heads), "sum20": "No official СУМ-20 entries"}
+    vts = _vts("атлас I `атлас-у, ч. 1》 Гвоздь у стіні. 2》 Частина цієї речі. 3》 Збірник карт. II атл`ас-у, ч. Шовкова тканина.")
+    kept, held = source_heteronyms.check_group("атлас", heads, replies, vts, server.missing)
+    assert [entry["definition_cards"][0]["definitions"] for entry in kept] == [["Збірник карт."], ["Шовкова тканина."]]
+
+    vts = _vts("атлас I `атлас-у, ч. Гвоздь у стіні. II атл`ас-у, ч. Шовкова тканина.")
+    kept, held = source_heteronyms.check_group("атлас", heads, replies, vts, server.missing)
+    assert kept == [] and held["variants"][0]["reason"].endswith("ВЕСУМ does not have: Гвоздь")
+
+    monkeypatch.setattr(server, "call", lambda tool, arguments: "database is not ready")
+    with pytest.raises(source_heteronyms.LookupUnavailable):
+        server.missing("Новий текст.")
+
+
+def test_every_word_of_every_shown_definition_was_found_in_vesum() -> None:
+    """Defect: an edit or a new definition brings a word that nobody looked up in ВЕСУМ (#8964)."""
+    found = set(json.loads(source_heteronyms.HELD_PATH.read_text(encoding="utf-8"))["words_found_in_vesum"])
+    shown = {word for entries in enrich_heteronyms.CURATED_HETERONYMS.values() for entry in entries
+             for card in entry["definition_cards"] for text in card["definitions"]
+             for word in source_heteronyms.checked_words(text)}
+    assert shown == found
+    assert not {"гвоздь", "захоплюючий", "розових", "зазнайство", "Судорожно"} & shown
 
 
 def test_unavailable_dictionary_is_an_error_not_a_miss(tmp_path: Path, monkeypatch, capsys) -> None:
     """Defect: an outage is recorded as "not in the dictionary", so confirmed pairs vanish from the page."""
     with pytest.raises(source_heteronyms.LookupUnavailable):
         source_heteronyms.parse_ulif(_ulif("а́тлас", status="unavailable"))
+    with pytest.raises(source_heteronyms.LookupUnavailable):
+        source_heteronyms.parse_ulif(_ulif(status="unavailable"))
+    assert source_heteronyms.parse_ulif(_ulif(status="not_found")) == []
+    with pytest.raises(source_heteronyms.LookupUnavailable):
+        source_heteronyms.parse_sum20("")
     assert source_heteronyms.parse_ulif(_ulif("Гвоздик", status="not_found")) == []
 
     server = source_heteronyms.Sources()
-    monkeypatch.setattr(server, "call", lambda tool, arguments: "No official СУМ-20 entries")
-    with pytest.raises(source_heteronyms.LookupUnavailable):
-        server.lookup("замок")
+    for reply in ("No official СУМ-20 entries", "**СУМ-20 mirror entries for 'атлас'**\n\n**АТЛАС** — mirror"):
+        monkeypatch.setattr(server, "call", lambda tool, arguments, reply=reply: reply)
+        with pytest.raises(source_heteronyms.LookupUnavailable):
+            server.lookup("замок")
 
     kept, held, export = (tmp_path / name for name in ("kept.json", "held.json", "vts.jsonl"))
     kept.write_text(json.dumps({"замок": [{"headword": "за́мок"}]}), encoding="utf-8")

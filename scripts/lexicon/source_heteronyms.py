@@ -10,8 +10,10 @@ files. The ВТС file is an export of our own ``slovnyk_me_entries`` rows
 
 A variant is kept when its stressed form is a headword of ULIF or СУМ-20 and
 СУМ-20 or ВТС defines that same stressed headword. Its text is cut word for word
-from that dictionary. A group is shown when at least two kept variants differ in
-meaning. Everything else goes to the held file with its reason and searches.
+from that dictionary. A definition with a word that ВЕСУМ does not have is left
+out, because ВТС prints some Russianisms. A group is shown when at least two kept
+variants differ in meaning. Everything else goes to the held file with its reason
+and searches.
 
 A lookup that fails or is unavailable stops the run before either file changes;
 it is never counted as a miss.
@@ -27,6 +29,7 @@ import sys
 import time
 import unicodedata
 import urllib.request
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -35,7 +38,7 @@ KEPT_PATH = HERE / "curated_heteronyms.json"
 HELD_PATH = HERE / "curated_heteronyms_held.json"
 SERVER_URL = "http://127.0.0.1:8766/mcp"
 ACUTE = "\u0301"
-CONTROL_WORD = "атлас"  # СУМ-20 must still find this word before a miss is believed.
+CONTROL_WORD = "атлас"  # СУМ-20 and ВЕСУМ must find this word before a miss is believed.
 ULIF_LABEL = "«Словники України» (Український мовно-інформаційний фонд НАН України)"
 SOURCE_LABELS = {"sum20": "СУМ-20", "vts": "ВТС"}
 POS = {"іменник": "noun", "дієслово": "verb", "прикметник": "adj", "прислівник": "adv"}
@@ -48,6 +51,10 @@ USAGE = ("анат|арх|архіт|астр|біол|бот|бухг|вет|в
 LABEL = rf"(?:(?:{USAGE})\.|рідко\.?|рідше\.?)"
 GRAMMAR = r"(?:(?:ч|ж|с|мн|док|недок|перех|неперех|безос|прикм|присл|присудк|сл|невідм|перев)\.|без додатка|і|-)"
 LABELS_AT_END = re.compile(rf"(?:(?<![\w-])(?:{LABEL}|{GRAMMAR})[\s,]*)+$")
+# Dictionary abbreviations inside a definition; СУМ-20 cuts the last full stop of "і т. ін.".
+ABBREVIATED = re.compile(rf"(?<!\w)(?:{LABEL}|(?:абстр|вигот|дієприкм|жін|ім|ін|мин|однокр|перев|пестл|прикм|прот|теп|ч)\.|ін$)",
+                         re.IGNORECASE)
+POINTS_BACK = re.compile(r"\bц(?:ей|я|е|і|ього|ієї|их|ьому|ій|ю|им|ією|ими)\b", re.IGNORECASE)
 MAX_SENSES = 3
 MAX_LABEL = 70
 
@@ -61,6 +68,7 @@ class Sources:
 
     def __init__(self, url: str = SERVER_URL) -> None:
         self.url, self.session, self.calls = url, "", 0
+        self.vesum: dict[str, bool] = {}
 
     def _rpc(self, method: str, params: dict[str, Any] | None, *, notify: bool = False) -> dict[str, Any]:
         self.calls += 1
@@ -79,7 +87,7 @@ class Sources:
         if notify:
             return {}
         if not text.lstrip().startswith("{"):
-            text = [line[5:] for line in text.splitlines() if line.startswith("data:")][-1]
+            text = re.findall(r"^data:(.*)$", text, re.MULTILINE)[-1]
         payload: dict[str, Any] = json.loads(text)
         if "error" in payload or payload["result"].get("isError"):
             raise OSError(f"server error: {str(payload)[:200]}")
@@ -106,19 +114,38 @@ class Sources:
     def lookup(self, lemma: str) -> dict[str, str]:
         """Read ULIF and СУМ-20."""
         sum20 = self.call("query_sum20", {"word": lemma})
-        if sum20.startswith("No ") and self.call("query_sum20", {"word": CONTROL_WORD}).startswith("No "):
-            raise LookupUnavailable(f"query_sum20: the control word {CONTROL_WORD} is missing too")
+        if not parse_sum20(sum20) and not parse_sum20(self.call("query_sum20", {"word": CONTROL_WORD})):
+            raise LookupUnavailable(f"query_sum20: no official article for the control word {CONTROL_WORD} either")
         return {"ulif": self.call("query_ulif_records", {"words": [lemma], "detail": "compact"}), "sum20": sum20}
+
+    def missing(self, definition: str) -> list[str]:
+        """Words of a definition that ВЕСУМ does not have. A joined word may be there in parts."""
+        words = checked_words(definition)
+        asked = {form for word in words for part in (word, *word.split("-")) for form in (part, part.lower())}
+        if new := sorted(asked - set(self.vesum)):
+            reply = self.call("verify_words", {"words": [CONTROL_WORD, *new]})
+            answers = dict(re.findall(r"^- \*\*(.+?)\*\* — (FOUND|NOT FOUND)", reply, re.MULTILINE))
+            if set(answers) != {CONTROL_WORD, *new} or answers[CONTROL_WORD] != "FOUND":
+                raise LookupUnavailable(f"verify_words gave no full answer for: {definition}")
+            self.vesum.update({word: answer == "FOUND" for word, answer in answers.items()})
+
+        def known(word: str) -> bool:
+            return self.vesum[word] or self.vesum[word.lower()]
+
+        return [word for word in words if not known(word) and not ("-" in word and all(map(known, word.split("-"))))]
 
 
 def read_vts(path: Path) -> dict[str, dict[str, str]]:
     """Read the stored ВТС articles and check each text against its hash."""
     rows = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
-        row = json.loads(line)
-        if hashlib.sha256(row["text"].encode()).hexdigest() != row["content_sha256"]:
-            raise LookupUnavailable(f"ВТС file: the text of {row['word']} does not match its hash")
-        rows[row["word"]] = row
+    with path.open(encoding="utf-8") as lines:
+        for line in lines:
+            row = json.loads(line)
+            if hashlib.sha256(row["text"].encode()).hexdigest() != row["content_sha256"]:
+                raise LookupUnavailable(f"ВТС file: the text of {row['word']} does not match its hash")
+            rows[row["word"]] = row
+    if not rows:
+        raise LookupUnavailable("ВТС file: no articles")
     return rows
 
 
@@ -129,9 +156,11 @@ def plain(text: str) -> str:
 
 def parse_ulif(reply: str) -> list[dict[str, Any]]:
     """Return headword, grammar label and forms table of every ULIF record."""
-    record = json.loads(reply)["records"][0]
-    entries = [entry for entry in record.get("entries", []) if entry["status"] != "not_found"]
-    if (entries or record["status"] == "ok") and not all(entry["verified"] for entry in entries):
+    payload = json.loads(reply)
+    record = payload["records"][0]
+    entries = [entry for entry in record["entries"] if entry["status"] != "not_found"]
+    answered = all(entry["verified"] for entry in entries) if record["entries"] else record.get("authoritative") is True
+    if payload["local_copy"]["complete"] is not True or not answered:
         raise LookupUnavailable(f"ULIF answered {record['status']} for {record['word']}")
     return [{"head": unicodedata.normalize("NFC", entry["canonical_headword"]),
              "label": entry["grammatical_label"],
@@ -145,6 +174,8 @@ def parse_sum20(reply: str) -> list[dict[str, Any]]:
     The server prints the labels of a sense and of its sub-senses together, so a
     labelled sense cannot be quoted faithfully: such an article only gives its stress.
     """
+    if not reply.startswith(("**Official СУМ-20 ", "**СУМ-20 mirror ", "No official ")):
+        raise LookupUnavailable(f"СУМ-20 gave an unknown answer: {reply[:80]!r}")
     articles = []
     for block in re.split(r"\n\n(?=\*\*)", reply)[1:]:
         head = re.match(r"\*\*([^*]+)\*\* \(", block)
@@ -194,12 +225,13 @@ def parse_vts(row: dict[str, str] | None, lemma: str) -> list[dict[str, Any]]:
     entry = row["text"].partition(" Джерело:")[0]
     heads = [(m, name) for m in re.finditer(r"(?<!\S)(?:([IVX]+)\s+)?([А-ЯІЇЄҐа-яіїєґ'’`\u0301-]+)", entry)
              if (name := _headword(m[2], lemma))]
-    if len(heads) == 1 and not heads[0][0][1] and re.search(r"(?<!\S)I\s+-", entry):
-        return []  # One headword before several numbered homonyms: their meanings cannot be told apart.
+    numbers = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
     if len(heads) > 1 or (heads and heads[0][0][1]):
         heads = [(m, name) for m, name in heads if m[1]]
-        if [m[1] for m, _ in heads] != ["I", "II", "III", "IV", "V", "VI", "VII"][:len(heads)]:
+        if [m[1] for m, _ in heads] != numbers[:len(heads)]:
             return []
+    if heads and re.search(rf"(?<!\S){numbers[len(heads)]}\s+(?!\d)", entry):
+        return []  # One more numbered homonym has no readable headword: its meaning would join the one before it.
     homonyms = []
     for number, (head, name) in enumerate(heads):
         end = heads[number + 1][0].start() if number + 1 < len(heads) else None
@@ -242,6 +274,12 @@ def _words(definition: str) -> list[str]:
     return re.findall(r"[\w\u0301]+", re.sub(rf"^(?:{LABEL},?\s*)+", "", definition))
 
 
+def checked_words(definition: str) -> list[str]:
+    """Words that ВЕСУМ must have: all but dictionary abbreviations and Roman numbers."""
+    text = ABBREVIATED.sub(" ", definition.replace(ACUTE, ""))
+    return [word for word in re.findall(r"[^\W\d_]+(?:[-'’ʼ][^\W\d_]+)*", text) if not re.fullmatch("[IVX]+", word)]
+
+
 def is_distinct(entry: dict[str, Any], others: list[dict[str, Any]]) -> bool:
     """True when one definition says more than every definition of the other stresses."""
     def texts(items: list[dict[str, Any]]) -> list[list[str]]:
@@ -256,7 +294,8 @@ def has_stress(head: str, found: dict[str, list[dict[str, Any]]]) -> bool:
     return any(part["head"] == head for name in ("ulif", "sum20") for part in found[name])
 
 
-def check_variant(head: str, found: dict[str, list[dict[str, Any]]]) -> tuple[dict[str, Any] | None, str]:
+def check_variant(head: str, found: dict[str, list[dict[str, Any]]],
+                  missing: Callable[[str], list[str]]) -> tuple[dict[str, Any] | None, str]:
     """Return the sourced entry of one stressed headword, or the reason it is held."""
     records = [record for record in found["ulif"] if record["head"] == head]
     stress = ULIF_LABEL if records else SOURCE_LABELS["sum20"]
@@ -264,8 +303,19 @@ def check_variant(head: str, found: dict[str, list[dict[str, Any]]]) -> tuple[di
         both = any(record["head"].count(ACUTE) > 1 for record in found["ulif"])
         return None, ("ULIF prints two stresses in one headword" if both
                       else "stressed form is not a headword in ULIF or СУМ-20")
+    unknown: list[str] = []
     for name in ("sum20", "vts"):
-        parts = [part for part in found[name] if part["head"] == head and part["definitions"]]
+        parts = []
+        for part in (part for part in found[name] if part["head"] == head):
+            texts, left_out = [], False
+            for text in part["definitions"]:
+                faults = missing(text)
+                unknown, left_out = unknown + faults, left_out or bool(faults)
+                # "Fruit of this plant" says nothing once the definition of the plant is left out.
+                if not faults and not (left_out and POINTS_BACK.search(text)):
+                    texts.append(text)
+            if texts:
+                parts.append({**part, "definitions": texts})
         if parts:
             cards = [{"id": f"{name}-{number}", "source": SOURCE_LABELS[name], "source_url": part["url"],
                       "definitions": part["definitions"]} for number, part in enumerate(parts, 1)]
@@ -276,14 +326,19 @@ def check_variant(head: str, found: dict[str, list[dict[str, Any]]]) -> tuple[di
                     "stress": {"form": head, "source": stress}, "morphology": _morphology(records),
                     "definition_cards": cards, "examples": [],
                     "sections": {"synonyms": None, "antonyms": None}}, ""
+    if unknown:
+        return None, f"every definition has a word that ВЕСУМ does not have: {', '.join(dict.fromkeys(unknown))}"
     return None, "СУМ-20 and ВТС give no definition under this stressed form"
 
 
-def check_group(lemma: str, heads: list[str], replies: dict[str, str], vts: dict[str, str] | None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def check_group(lemma: str, heads: list[str], replies: dict[str, str], vts: dict[str, str] | None,
+                missing: Callable[[str], list[str]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Return the shown entries and the held record of one group. Either may be empty."""
     found = {"ulif": parse_ulif(replies["ulif"]), "sum20": parse_sum20(replies["sum20"]),
              "vts": parse_vts(vts, lemma)}
-    checked = [(head, *(check_variant(head, found) if head not in heads[:number] else
+    # One request for all words of the group; the single questions below are then answered from memory.
+    missing("\n".join(text for name in ("sum20", "vts") for part in found[name] for text in part["definitions"]))
+    checked = [(head, *(check_variant(head, found, missing) if head not in heads[:number] else
                         (None, "the group already has this stressed headword")))
                for number, head in enumerate(heads)]
     kept = [entry for _, entry, _ in checked if entry]
@@ -339,7 +394,7 @@ def main() -> int:
                 if saved:
                     saved.write_text(json.dumps(replies, ensure_ascii=False), encoding="utf-8")
             ulif_copies.add(json.loads(replies["ulif"])["local_copy"]["source_fingerprint"])
-            shown, left = check_group(lemma, heads, replies, vts.get(lemma))
+            shown, left = check_group(lemma, heads, replies, vts.get(lemma), server.missing)
             if shown:
                 kept[lemma] = shown
             if left:
@@ -348,9 +403,13 @@ def main() -> int:
         print(f"UNAVAILABLE, nothing written: {error}", file=sys.stderr)
         return 1
     searches = {"ulif": "query_ulif_records(lemma)", "sum20": "query_sum20(lemma), official articles only",
-                "vts": "stored slovnyk_me_entries row of the lemma, dictionary_slug vts"}
+                "vts": "stored slovnyk_me_entries row of the lemma, dictionary_slug vts",
+                "vesum": "verify_words(words of each definition)"}
+    words = sorted({word for entries in kept.values() for entry in entries for card in entry["definition_cards"]
+                    for text in card["definitions"] for word in checked_words(text)})
     inputs = {"ulif_source_fingerprint": sorted(ulif_copies), "vts_file_sha256": hashlib.sha256(args.vts.read_bytes()).hexdigest()}
-    for path, data in ((KEPT_PATH, kept), (HELD_PATH, {"searches": searches, "inputs": inputs, "groups": held})):
+    for path, data in ((KEPT_PATH, kept), (HELD_PATH, {"searches": searches, "inputs": inputs, "groups": held,
+                                                         "words_found_in_vesum": words})):
         path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     held_count = sum(len(group["variants"]) for group in held.values())
     print(f"checked {len(groups)} groups, {sum(map(len, groups.values()))} variants; "
