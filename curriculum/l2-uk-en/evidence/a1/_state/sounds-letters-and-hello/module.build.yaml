@@ -1,7 +1,7 @@
 complete: true
 lessons:
 - layer: null
-  manifest_sha256: 8c11452f82f3828b03d27cb2d9d5345ba43ff6c9ddbbda8b2aa06e025fa48921
+  manifest_sha256: 5719263d63b3e78812aaf16cd37ccf9aa8a3428f74b2027f351b1e6b5465e050
   n: 1
   passed: true
   passed_through: 12
