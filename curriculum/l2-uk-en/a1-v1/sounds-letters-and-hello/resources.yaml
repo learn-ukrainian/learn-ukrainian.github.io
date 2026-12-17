@@ -1,19 +1,19 @@
 - title: Большакова, буквар 1 клас, p. 24
   role: textbook
-  chunk_id: 1-klas-bukvar-bolshakova-2018-1_s0023
   notes: "Listen for vowel and consonant sounds as you read the verses aloud."
-- title: Захарійчук, буквар 1 клас (НУШ 2025), p. 13
+  source_ref: "Большакова та Пристінська, буквар 1 клас, 2018, part 1, p. 24"
+- title: "Захарійчук, буквар 1 клас (НУШ 2025), symbol key"
   role: textbook
   chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0002
   notes: "Use the sound chart to tell vowel sounds, hard consonants and soft consonants apart."
 - title: Заболотний 5 клас, p. 83
   role: textbook
-  chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0084
+  chunk_id: "5-klas-ukrmova-zabolotnyi-2023_s0062"
   notes: "Compare what you hear and say with the letters you see and write."
 - title: Літвінова 5 клас, p. 130
   role: textbook
-  chunk_id: 5-klas-ukrmova-litvinova-2022_s0135
-  notes: "Review how to tell a sound from the letter used to write it."
+  notes: "Review how Ukrainian letters represent sounds, then try putting the words in alphabetical order."
+  source_ref: "Літвінова Grade 5, 2022, p. 130, Позначення звуків на письмі. Алфавіт"
 - title: ULP Season 1, Episode 1 — Informal Greetings
   role: podcast
   url: https://www.ukrainianlessons.com/episode1/
@@ -23,11 +23,6 @@
   url: https://www.youtube.com/watch?v=ksXIXj7CXwc
   channel: Ukrainian Lessons
   notes: "Watch and listen to the letters of the Ukrainian alphabet."
-- title: Anna Ohoiko — Ukrainian alphabet pronunciation playlist
-  role: youtube
-  url: https://www.youtube.com/playlist?list=PLpkSIXDyaJi3mlJlKXWKhdiJZj67fPXQV
-  channel: Ukrainian Lessons
-  notes: "Choose a letter to hear how it is pronounced."
 - title: Anna Ohoiko — Letter А pronunciation
   role: youtube
   url: https://www.youtube.com/watch?v=hvB3VpcR3ZE
