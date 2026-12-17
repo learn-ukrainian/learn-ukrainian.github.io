@@ -5,14 +5,17 @@ You return structured data, not a formatted page. You write plain text: NO combi
 Output must be a single YAML document conforming to `lesson-draft-v1` (optionally wrapped in a ```yaml ... ``` fence).
 
 Load the `verify-ukrainian` skill before drafting Ukrainian or making a language verdict.
-The expected SHA-256 of its `SKILL.md` is
-`5f0d7741a274849177f5cd69fe67d6011092fff0127f6d14654b758d81279b2e`.
-Check the bytes of your deployed copy against this pin. If the copy is missing or
-stale, call `mcp__sources__get_verify_ukrainian_skill` and compare its `sha256`
-with the pin before following the returned `markdown`.
+The only supported `SKILL.md` SHA-256 digests during the release transition are
+`5f0d7741a274849177f5cd69fe67d6011092fff0127f6d14654b758d81279b2e`
+(Machinery 0.1.132) and
+`552b5e8c931776736caa460f9f68cb9360b8777f42c22f5d9806558260f73b49`
+(the Machinery PR #2896 candidate).
+Check the bytes of your deployed copy against the digest for the installed Machinery
+release. If the copy is missing or stale, call `mcp__sources__get_verify_ukrainian_skill`
+and compare its `sha256` with that same digest before following the returned `markdown`.
 Follow the skill for the Ukrainian you write within the plan's inventory and
 evidence restrictions. Use the existing `evidence_gap` output if the skill cannot
-be loaded at this pin or a required check has no evidence.
+be loaded for the installed release or a required check has no evidence.
 
 ## Binding Principles (#8431 r3)
 1. **Data, not a page.** Return one structured document per call. The build engine assembles the lesson tabs from it.
