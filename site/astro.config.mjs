@@ -7,6 +7,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import { retired as retiredBiographies } from './src/data/bio/retired.mjs';
 import remarkDirective from 'remark-directive';
 import remarkGfm from 'remark-gfm';
 import {
@@ -38,6 +39,7 @@ const starlightNodeModules = realpathSync(fileURLToPath(new URL('./node_modules'
 // redirect sources out of the sitemap.
 const docsRoot = fileURLToPath(new URL('./src/content/docs', import.meta.url));
 const redirects = {
+  ...Object.fromEntries(retiredBiographies.map((slug) => [`/bio/${slug}`, '/bio/'])),
   '/lexicon/practice': '/practice/',
   '/words-of-the-day/practice': '/practice/',
   '/lexicon/проєк': '/lexicon/проєкт/',

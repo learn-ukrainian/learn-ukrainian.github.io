@@ -28,7 +28,8 @@ LEVEL_STATUS_FILE = PROJECT_ROOT / "docs" / "l2-uk-en" / "level-status.yaml"
 
 # Core levels and specialized tracks
 CORE_LEVELS = ["a1", "a2", "b1", "b2", "c1", "c2"]
-SPECIALIZED_TRACKS = ["hist", "bio", "istorio", "lit", "oes", "ruth"]
+# The Trail Post file route owns /bio/, including its index.
+SPECIALIZED_TRACKS = ["hist", "istorio", "lit", "oes", "ruth"]
 
 # Levels whose landing (and module pages) scripts/build/build_arc_landing.py
 # generates from the accepted arc (#8397). Keep in step with
@@ -44,7 +45,6 @@ LEVEL_NAMES_UK = {
     "c1": "C1 - Просунутий",
     "c2": "C2 - Досконалий",
     "hist": "HIST - Історія України",
-    "bio": "BIO - Біографії українців",
     "istorio": "ISTORIO - Історіографія",
     "lit": "LIT - Українська література",
     "oes": "OES - Давньоруська мова",
@@ -60,7 +60,6 @@ LEVEL_NAMES_EN = {
     "c1": "Advanced",
     "c2": "Mastery",
     "hist": "History Track",
-    "bio": "Biography Track",
     "istorio": "Historiography Track",
     "lit": "Literature Track",
     "oes": "Old East Slavic Track",
@@ -244,7 +243,7 @@ import Home from '@site/src/components/Home';
 # Sidebar positions for _category.json
 LEVEL_POSITIONS = {
     "a1": 2, "a2": 3, "b1": 4, "b2": 5, "c1": 6, "c2": 7,
-    "hist": 8, "bio": 9, "istorio": 10,
+    "hist": 8, "istorio": 10,
     "lit": 11, "oes": 12, "ruth": 13,
 }
 
@@ -257,7 +256,6 @@ CATEGORY_DESCRIPTIONS = {
     "c1": "Stylistics, folk culture, literature, and advanced language. {n} modules for proficient users.",
     "c2": "Stylistic perfection and professional specialization. {n} modules for complete mastery.",
     "hist": "Ukrainian history from Trypillia to modern independence. {n} modules at B2 level.",
-    "bio": "Notable Ukrainians through history — poets, scientists, warriors, artists. {n} biographical modules.",
     "istorio": "Primary sources, historiography, and analytical history. {n} modules at academic level.",
     "lit": "Ukrainian literature from Kotliarevsky to contemporary authors. {n} modules.",
     "oes": "Old East Slavic historical linguistics and primary sources X-XIII century. {n} modules.",
@@ -270,7 +268,6 @@ CATEGORY_LABELS = {
     "b1": "B1 - Intermediate", "b2": "B2 - Upper-Intermediate",
     "c1": "C1 - Advanced", "c2": "C2 - Mastery",
     "hist": "HIST - Історія України",
-    "bio": "BIO - Біографії українців",
     "istorio": "ISTORIO - Історіографія",
     "lit": "LIT - Literature",
     "oes": "OES - Old East Slavic",

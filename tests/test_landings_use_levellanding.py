@@ -146,7 +146,7 @@ def test_b2_landing_matches_generated_curriculum_state() -> None:
     assert actual == expected, "Run `.venv/bin/python scripts/generate_landing_pages.py --track b2`."
 
 
-@pytest.mark.parametrize("track", ["c1", "bio", "folk"])
+@pytest.mark.parametrize("track", ["c1", "folk"])
 @pytest.mark.needs_sparse_tree("site/src/content", "curriculum")
 def test_count_landing_matches_generated_curriculum_state(track: str) -> None:
     curriculum = yaml.safe_load((PROJECT_ROOT / "curriculum" / "l2-uk-en" / "curriculum.yaml").read_text("utf-8"))
@@ -154,6 +154,14 @@ def test_count_landing_matches_generated_curriculum_state(track: str) -> None:
     actual = (DOCS_ROOT / track / "index.mdx").read_text(encoding="utf-8")
 
     assert actual == expected, f"Run `.venv/bin/python scripts/generate_landing_pages.py --track {track}`."
+
+
+@pytest.mark.needs_sparse_tree("site/src/content", "curriculum")
+def test_bio_generator_cannot_recreate_the_retired_course_index() -> None:
+    curriculum = yaml.safe_load((PROJECT_ROOT / "curriculum" / "l2-uk-en" / "curriculum.yaml").read_text("utf-8"))
+    assert curriculum["levels"]["bio"]["modules"]
+    assert generate_landing_pages.generate_landing_page("bio", curriculum) == ""
+    assert not (DOCS_ROOT / "bio" / "index.mdx").exists()
 
 
 def _tracks_with_modules() -> list[str]:
@@ -173,6 +181,12 @@ def _tracks_with_modules() -> list[str]:
 @pytest.mark.needs_sparse_tree("site/src/content", "site/src/data")
 def test_track_landing_module_count_matches_curriculum_stats(track: str) -> None:
     stats = json.loads(STATS_PATH.read_text(encoding="utf-8"))
+    if track == "bio":
+        # The catalogue lists published biographies independently of course module counts.
+        landing = (ROUTER_PATH.parent / "bio" / "index.astro").read_text(encoding="utf-8")
+        assert "<TrailPostShell" in landing
+        assert "moduleCount" not in landing
+        return
     text = (DOCS_ROOT / track / "index.mdx").read_text(encoding="utf-8")
 
     module_count = re.search(r"\bmoduleCount=\{(\d+)\}", text)

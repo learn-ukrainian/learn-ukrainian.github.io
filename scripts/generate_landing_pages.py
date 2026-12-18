@@ -73,12 +73,6 @@ TRACK_CONFIG = {
         "uk_sub": "History Track",
         "word_target": 4000,
     },
-    "bio": {
-        "title": "BIO - Біографії",
-        "uk_title": "BIO - Біографії",
-        "uk_sub": "Biography Track",
-        "word_target": 4000,
-    },
     "lit": {
         "title": "LIT - Українська література",
         "uk_title": "LIT - Українська література",
@@ -308,6 +302,11 @@ def validate_module_groups(level: str, modules: list[str], groups: list[dict]) -
 
 def generate_landing_page(level: str, curriculum: dict) -> str:
     """Generate landing page MDX for a track."""
+    if level == "bio":
+        # The public catalogue is a file route with per-person publication gates.
+        print("Skipping BIO - landing served by site/src/pages/bio/index.astro")
+        return ""
+
     level_data = curriculum.get("levels", {}).get(level, {})
     modules = level_data.get("modules", [])
     groups = level_data.get("groups", [])

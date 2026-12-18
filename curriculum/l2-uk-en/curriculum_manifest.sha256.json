@@ -15225,30 +15225,6 @@
       "sha256": "e4012056c3481f090404d4e102b90b3801dac5bfd8286c92de222777019f6795"
     },
     {
-      "path": "site/src/content/docs/bio/andrii-malyshko.mdx",
-      "sha256": "2c6c8a9471be99ff7689317ef2d96fe467375ae32362bc861bc5e0babfa2c5aa"
-    },
-    {
-      "path": "site/src/content/docs/bio/index.mdx",
-      "sha256": "0b7d0ed6636c4e1d97aee9251618ebd32276fe062fd26f35b95d051411937b4b"
-    },
-    {
-      "path": "site/src/content/docs/bio/oleksandr-bilash.mdx",
-      "sha256": "67c937fbc4ea37dc06b2799a38a1a867aaea1f12873f444026300bea9f91b196"
-    },
-    {
-      "path": "site/src/content/docs/bio/platon-maiboroda.mdx",
-      "sha256": "543b39e12830b5420f105efdd5ee59fc6a78e24862ebcc360589e915b52fb904"
-    },
-    {
-      "path": "site/src/content/docs/bio/raisa-kyrychenko.mdx",
-      "sha256": "21e4c501464e5d1bca44db6721b6bae58d8dc2075d1125af2382450e97f183a7"
-    },
-    {
-      "path": "site/src/content/docs/bio/yevhen-stankovych.mdx",
-      "sha256": "c06cd6c888c5cfde09e1732d5dbe3fcc56ab6d1508c168277f0e370ce13fe454"
-    },
-    {
       "path": "site/src/content/docs/c1/index.mdx",
       "sha256": "74baef470598bc4de626e91a040c1dbe4f4489a512aa85471ac7eae16d749c53"
     },

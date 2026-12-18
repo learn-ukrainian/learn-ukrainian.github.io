@@ -1,0 +1,1582 @@
+[
+ {
+  "n": 1,
+  "name": "Ольга (Princess Olha)"
+ },
+ {
+  "n": 2,
+  "name": "Святослав (Prince Sviatoslav)"
+ },
+ {
+  "n": 3,
+  "name": "Володимир Великий (Volodymyr the Great)"
+ },
+ {
+  "n": 4,
+  "name": "Ярослав Мудрий (Yaroslav the Wise)"
+ },
+ {
+  "n": 5,
+  "name": "Анна Ярославна (Anna Yaroslavna)"
+ },
+ {
+  "n": 6,
+  "name": "Володимир Мономах (Volodymyr Monomakh)"
+ },
+ {
+  "n": 7,
+  "name": "Нестор (Nestor the Chronicler)"
+ },
+ {
+  "n": 8,
+  "name": "Роман Мстиславич (Roman Mstyslavych)"
+ },
+ {
+  "n": 9,
+  "name": "Михайло Чернігівський (Mykhailo of Chernihiv)"
+ },
+ {
+  "n": 10,
+  "name": "Данило Галицький (Danylo of Halych)"
+ },
+ {
+  "n": 11,
+  "name": "Лев Данилович (Lev Danylovych)"
+ },
+ {
+  "n": 12,
+  "name": "Юрій Львович (Yurii Lvovych)"
+ },
+ {
+  "n": 13,
+  "name": "Костянтин Іванович Острозький (Kostiantyn Ivanovych Ostrozkyi)"
+ },
+ {
+  "n": 14,
+  "name": "Роксолана (Roxolana)"
+ },
+ {
+  "n": 15,
+  "name": "Остафій Дашкович (Ostafii Dashkovych)"
+ },
+ {
+  "n": 16,
+  "name": "Дмитро Вишневецький (Dmytro Vyshnevetskyi)"
+ },
+ {
+  "n": 17,
+  "name": "Костянтин-Василь Острозький (Kostiantyn-Vasyl Ostrozkyi)"
+ },
+ {
+  "n": 18,
+  "name": "Криштоф Косинський (Kryshtof Kosynskyi)"
+ },
+ {
+  "n": 19,
+  "name": "Йов Борецький (Iov Boretskyi)"
+ },
+ {
+  "n": 20,
+  "name": "Северин Наливайко (Severyn Nalyvaiko)"
+ },
+ {
+  "n": 21,
+  "name": "Григорій Лобода (Hryhorii Loboda)"
+ },
+ {
+  "n": 22,
+  "name": "Мелетій Смотрицький (Meletii Smotrytskyi)"
+ },
+ {
+  "n": 23,
+  "name": "Петро Сагайдачний (Petro Sahaidachnyi)"
+ },
+ {
+  "n": 24,
+  "name": "Петро Могила (Petro Mohyla)"
+ },
+ {
+  "n": 25,
+  "name": "Сильвестр Косів (Sylvestr Kosiv)"
+ },
+ {
+  "n": 26,
+  "name": "Михайло Дорошенко (Mykhailo Doroshenko)"
+ },
+ {
+  "n": 27,
+  "name": "Тарас Федорович (Taras Fedorovych)"
+ },
+ {
+  "n": 28,
+  "name": "Іван Сулима (Ivan Sulyma)"
+ },
+ {
+  "n": 29,
+  "name": "Павло Павлюк (Pavlo Pavliuk)"
+ },
+ {
+  "n": 30,
+  "name": "Яків Острянин (Yakiv Ostrianyn)"
+ },
+ {
+  "n": 31,
+  "name": "Дмитро Гуня (Dmytro Hunia)"
+ },
+ {
+  "n": 32,
+  "name": "Богдан Хмельницький (Bohdan Khmelnytskyi)"
+ },
+ {
+  "n": 33,
+  "name": "Іван Богун (Ivan Bohun)"
+ },
+ {
+  "n": 35,
+  "name": "Іван Виговський (Ivan Vyhovskyi)"
+ },
+ {
+  "n": 36,
+  "name": "Юрій Немирич (Yurii Nemyrych)"
+ },
+ {
+  "n": 37,
+  "name": "Яким Сомко (Yakym Somko)"
+ },
+ {
+  "n": 38,
+  "name": "Юрій Хмельницький (Yurii Khmelnytskyi)"
+ },
+ {
+  "n": 39,
+  "name": "Павло Тетеря (Pavlo Teteria)"
+ },
+ {
+  "n": 40,
+  "name": "Іван Брюховецький (Ivan Briukhovetskyi)"
+ },
+ {
+  "n": 41,
+  "name": "Іван Сірко (Ivan Sirko)"
+ },
+ {
+  "n": 42,
+  "name": "Петро Дорошенко (Petro Doroshenko)"
+ },
+ {
+  "n": 43,
+  "name": "Михайло Ханенко (Mykhailo Khanenko)"
+ },
+ {
+  "n": 44,
+  "name": "Дем’ян Многогрішний (Demian Mnohohrishnyi)"
+ },
+ {
+  "n": 45,
+  "name": "Іван Самойлович (Ivan Samoilovych)"
+ },
+ {
+  "n": 46,
+  "name": "Семен Палій (Semen Palii)"
+ },
+ {
+  "n": 47,
+  "name": "Іван Мазепа (Ivan Mazepa)"
+ },
+ {
+  "n": 48,
+  "name": "Іван Скоропадський (Ivan Skoropadskyi)"
+ },
+ {
+  "n": 49,
+  "name": "Кость Гордієнко (Kost Hordiienko)"
+ },
+ {
+  "n": 50,
+  "name": "Пилип Орлик (Pylyp Orlyk)"
+ },
+ {
+  "n": 51,
+  "name": "Павло Полуботок (Pavlo Polubotok)"
+ },
+ {
+  "n": 52,
+  "name": "Данило Апостол (Danylo Apostol)"
+ },
+ {
+  "n": 53,
+  "name": "Кирило Розумовський (Kyrylo Rozumovskyi)"
+ },
+ {
+  "n": 54,
+  "name": "Петро Калнишевський (Petro Kalnyshevskyi)"
+ },
+ {
+  "n": 55,
+  "name": "Григорій Сковорода (Hryhorii Skovoroda)"
+ },
+ {
+  "n": 56,
+  "name": "Максим Березовський (Maksym Berezovskyi)"
+ },
+ {
+  "n": 57,
+  "name": "Дмитро Бортнянський (Dmytro Bortnianskyi)"
+ },
+ {
+  "n": 58,
+  "name": "Іван Котляревський (Ivan Kotliarevskyi)"
+ },
+ {
+  "n": 59,
+  "name": "Григорій Квітка-Основ’яненко (Hryhorii Kvitka-Osnovianenko)"
+ },
+ {
+  "n": 60,
+  "name": "Семен Гулак-Артемовський (Semen Hulak-Artemovskyi)"
+ },
+ {
+  "n": 61,
+  "name": "Тарас Шевченко (Taras Shevchenko)"
+ },
+ {
+  "n": 62,
+  "name": "Пантелеймон Куліш (Panteleimon Kulish)"
+ },
+ {
+  "n": 63,
+  "name": "Ганна Барвінок (Hanna Barvinok)"
+ },
+ {
+  "n": 64,
+  "name": "Марко Вовчок (Marko Vovchok)"
+ },
+ {
+  "n": 65,
+  "name": "Олександр Потебня (Oleksandr Potebnia)"
+ },
+ {
+  "n": 66,
+  "name": "Іван Нечуй-Левицький (Ivan Nechui-Levytskyi)"
+ },
+ {
+  "n": 67,
+  "name": "Марко Кропивницький (Marko Kropyvnytskyi)"
+ },
+ {
+  "n": 68,
+  "name": "Михайло Старицький (Mykhailo Starytskyi)"
+ },
+ {
+  "n": 69,
+  "name": "Михайло Драгоманов (Mykhailo Drahomanov)"
+ },
+ {
+  "n": 70,
+  "name": "Микола Лисенко (Mykola Lysenko)"
+ },
+ {
+  "n": 71,
+  "name": "Іван Пулюй (Ivan Puliui)"
+ },
+ {
+  "n": 72,
+  "name": "Олена Пчілка (Olena Pchilka)"
+ },
+ {
+  "n": 74,
+  "name": "Марія Заньковецька (Mariia Zankovetska)"
+ },
+ {
+  "n": 75,
+  "name": "Наталія Кобринська (Nataliia Kobrynska)"
+ },
+ {
+  "n": 76,
+  "name": "Іван Франко (Ivan Franko)"
+ },
+ {
+  "n": 77,
+  "name": "Євген Чикаленко (Yevhen Chykalenko)"
+ },
+ {
+  "n": 78,
+  "name": "Борис Грінченко (Borys Hrinchenko)"
+ },
+ {
+  "n": 79,
+  "name": "Ольга Кобилянська (Olha Kobylianska)"
+ },
+ {
+  "n": 80,
+  "name": "Володимир Вернадський (Volodymyr Vernadskyi)"
+ },
+ {
+  "n": 81,
+  "name": "Володимир Самійленко (Volodymyr Samiilenko)"
+ },
+ {
+  "n": 82,
+  "name": "Кирило Трильовський (Kyrylo Trylovskyi)"
+ },
+ {
+  "n": 83,
+  "name": "Михайло Коцюбинський (Mykhailo Kotsiubynskyi)"
+ },
+ {
+  "n": 84,
+  "name": "Андрей Шептицький (Andrei Sheptytskyi)"
+ },
+ {
+  "n": 85,
+  "name": "Іван Липа (Ivan Lypa)"
+ },
+ {
+  "n": 86,
+  "name": "Софія Окуневська (Sofiia Okunevska)"
+ },
+ {
+  "n": 87,
+  "name": "Михайло Грушевський (Mykhailo Hrushevskyi)"
+ },
+ {
+  "n": 88,
+  "name": "Микола Василенко (Mykola Vasylenko)"
+ },
+ {
+  "n": 89,
+  "name": "Людмила Старицька-Черняхівська (Liudmyla Starytska-Cherniakhivska)"
+ },
+ {
+  "n": 90,
+  "name": "Марія Вояківська-Грушевська (Mariia Voiakivska-Hrushevska)"
+ },
+ {
+  "n": 91,
+  "name": "Євген Патон (Yevhen Paton)"
+ },
+ {
+  "n": 92,
+  "name": "Юліан Бачинський (Yulian Bachynskyi)"
+ },
+ {
+  "n": 93,
+  "name": "Агатангел Кримський (Ahatanhel Krymskyi)"
+ },
+ {
+  "n": 94,
+  "name": "Леся Українка (Lesia Ukrainka)"
+ },
+ {
+  "n": 95,
+  "name": "Василь Стефаник (Vasyl Stefanyk)"
+ },
+ {
+  "n": 96,
+  "name": "Соломія Крушельницька (Solomiia Krushelnytska)"
+ },
+ {
+  "n": 97,
+  "name": "Микола Міхновський (Mykola Mikhnovskyi)"
+ },
+ {
+  "n": 98,
+  "name": "Олександр Греков (Oleksandr Hrekov)"
+ },
+ {
+  "n": 99,
+  "name": "Микола Леонтович (Mykola Leontovych)"
+ },
+ {
+  "n": 100,
+  "name": "Гнат Хоткевич (Hnat Khotkevych)"
+ },
+ {
+  "n": 101,
+  "name": "Казимир Малевич (Kazymyr Malevych)"
+ },
+ {
+  "n": 102,
+  "name": "Симон Петлюра (Symon Petliura)"
+ },
+ {
+  "n": 103,
+  "name": "Олександр Богомазов (Oleksandr Bohomazov)"
+ },
+ {
+  "n": 104,
+  "name": "Іван Огієнко (Ivan Ohiienko)"
+ },
+ {
+  "n": 105,
+  "name": "Михайло Бойчук (Mykhailo Boichuk)"
+ },
+ {
+  "n": 106,
+  "name": "В’ячеслав Липинський (Viacheslav Lypynskyi)"
+ },
+ {
+  "n": 107,
+  "name": "Дмитро Донцов (Dmytro Dontsov)"
+ },
+ {
+  "n": 108,
+  "name": "Петро Болбочан (Petro Bolbochan)"
+ },
+ {
+  "n": 109,
+  "name": "Наталія Полонська-Василенко (Nataliia Polonska-Vasylenko)"
+ },
+ {
+  "n": 110,
+  "name": "Валентина Радзимовська (Valentyna Radzymovska)"
+ },
+ {
+  "n": 111,
+  "name": "Лесь Курбас (Les Kurbas)"
+ },
+ {
+  "n": 112,
+  "name": "Олександр Архипенко (Oleksandr Arkhypenko)"
+ },
+ {
+  "n": 113,
+  "name": "Ольга Басараб (Olha Basarab)"
+ },
+ {
+  "n": 114,
+  "name": "Микола Зеров (Mykola Zerov)"
+ },
+ {
+  "n": 115,
+  "name": "Олекса Слісаренко (Oleksa Slisarenko)"
+ },
+ {
+  "n": 116,
+  "name": "Павло Филипович (Pavlo Fylypovych)"
+ },
+ {
+  "n": 117,
+  "name": "Євген Коновалець (Yevhen Konovalets)"
+ },
+ {
+  "n": 118,
+  "name": "Йосиф Сліпий (Yosyf Slipyi)"
+ },
+ {
+  "n": 119,
+  "name": "Мілена Рудницька (Milena Rudnytska)"
+ },
+ {
+  "n": 120,
+  "name": "Микола Куліш (Mykola Kulish)"
+ },
+ {
+  "n": 121,
+  "name": "Олена Степанів (Olena Stepaniv)"
+ },
+ {
+  "n": 124,
+  "name": "Олександр Довженко (Oleksandr Dovzhenko)"
+ },
+ {
+  "n": 125,
+  "name": "Анатоль Петрицький (Anatol Petrytskyi)"
+ },
+ {
+  "n": 126,
+  "name": "Борис Лятошинський (Borys Liatoshynskyi)"
+ },
+ {
+  "n": 127,
+  "name": "Майк Йогансен (Maik Yohansen)"
+ },
+ {
+  "n": 128,
+  "name": "Василь Вишиваний (Vasyl Vyshyvanyi)"
+ },
+ {
+  "n": 130,
+  "name": "Клавдія Латишева (Klavdiia Latysheva)"
+ },
+ {
+  "n": 133,
+  "name": "Євген Плужник (Yevhen Pluzhnyk)"
+ },
+ {
+  "n": 134,
+  "name": "Григорій Косинка (Hryhorii Kosynka)"
+ },
+ {
+  "n": 135,
+  "name": "Катерина Білокур (Kateryna Bilokur)"
+ },
+ {
+  "n": 136,
+  "name": "Юрій Липа (Yurii Lypa)"
+ },
+ {
+  "n": 137,
+  "name": "Валер’ян Підмогильний (Valerian Pidmohylnyi)"
+ },
+ {
+  "n": 138,
+  "name": "Гео Шкурупій (Heo Shkurupii)"
+ },
+ {
+  "n": 140,
+  "name": "Олена Теліга (Olena Teliha)"
+ },
+ {
+  "n": 141,
+  "name": "Олег Антонов (Oleh Antonov)"
+ },
+ {
+  "n": 142,
+  "name": "Роман Шухевич (Roman Shukhevych)"
+ },
+ {
+  "n": 144,
+  "name": "Юрій Шевельов (Yurii Shevelov)"
+ },
+ {
+  "n": 145,
+  "name": "Богдан-Ігор Антонич (Bohdan-Ihor Antonych)"
+ },
+ {
+  "n": 146,
+  "name": "Марія Примаченко (Mariia Prymachenko)"
+ },
+ {
+  "n": 148,
+  "name": "Петро Вескляров (дід Панас) (Petro Veskliarov, called Grandfather Panas)"
+ },
+ {
+  "n": 149,
+  "name": "Микола Амосов (Mykola Amosov)"
+ },
+ {
+  "n": 150,
+  "name": "Василь Кук (Vasyl Kuk)"
+ },
+ {
+  "n": 152,
+  "name": "Олесь Гончар (Oles Honchar)"
+ },
+ {
+  "n": 153,
+  "name": "Василь Сухомлинський (Vasyl Sukhomlynskyi)"
+ },
+ {
+  "n": 154,
+  "name": "Катерина Ющенко (Kateryna Yushchenko)"
+ },
+ {
+  "n": 155,
+  "name": "Микола Погрібний (Mykola Pohribnyi)"
+ },
+ {
+  "n": 156,
+  "name": "Левко Лук’яненко (Levko Lukianenko)"
+ },
+ {
+  "n": 157,
+  "name": "Євген Сверстюк (Yevhen Sverstiuk)"
+ },
+ {
+  "n": 158,
+  "name": "Алла Горська (Alla Horska)"
+ },
+ {
+  "n": 159,
+  "name": "Дмитро Павличко (Dmytro Pavlychko)"
+ },
+ {
+  "n": 160,
+  "name": "Ліна Костенко (Lina Kostenko)"
+ },
+ {
+  "n": 161,
+  "name": "Іван Дзюба (Ivan Dziuba)"
+ },
+ {
+  "n": 162,
+  "name": "Любомир Гузар (Liubomyr Huzar)"
+ },
+ {
+  "n": 163,
+  "name": "Василь Симоненко (Vasyl Symonenko)"
+ },
+ {
+  "n": 164,
+  "name": "В’ячеслав Чорновіл (Viacheslav Chornovil)"
+ },
+ {
+  "n": 165,
+  "name": "Василь Стус (Vasyl Stus)"
+ },
+ {
+  "n": 166,
+  "name": "Іван Миколайчук (Ivan Mykolaichuk)"
+ },
+ {
+  "n": 167,
+  "name": "Богдан Ступка (Bohdan Stupka)"
+ },
+ {
+  "n": 168,
+  "name": "Наталя Яковенко (Natalia Yakovenko)"
+ },
+ {
+  "n": 169,
+  "name": "Ніна Матвієнко (Nina Matviienko)"
+ },
+ {
+  "n": 170,
+  "name": "Мирослав Маринович (Myroslav Marynovych)"
+ },
+ {
+  "n": 171,
+  "name": "Володимир Івасюк (Volodymyr Ivasiuk)"
+ },
+ {
+  "n": 172,
+  "name": "Леонід Каденюк (Leonid Kadeniuk)"
+ },
+ {
+  "n": 173,
+  "name": "Василь Шкляр (Vasyl Shkliar)"
+ },
+ {
+  "n": 174,
+  "name": "Юрій Винничук (Yurii Vynnychuk)"
+ },
+ {
+  "n": 175,
+  "name": "Квітка Цісик (Kvitka Cisyk)"
+ },
+ {
+  "n": 176,
+  "name": "Сергій Плохій (Serhii Plokhii)"
+ },
+ {
+  "n": 177,
+  "name": "Галина Пагутяк (Halyna Pahutiak)"
+ },
+ {
+  "n": 178,
+  "name": "Марія Матіос (Mariia Matios)"
+ },
+ {
+  "n": 179,
+  "name": "Оксана Забужко (Oksana Zabuzhko)"
+ },
+ {
+  "n": 180,
+  "name": "Ярослав Грицак (Yaroslav Hrytsak)"
+ },
+ {
+  "n": 181,
+  "name": "Юрій Андрухович (Yurii Andrukhovych)"
+ },
+ {
+  "n": 182,
+  "name": "Віталій Портников (Vitalii Portnykov)"
+ },
+ {
+  "n": 183,
+  "name": "Тарас Прохасько (Taras Prokhasko)"
+ },
+ {
+  "n": 184,
+  "name": "Кузьма Скрябін (Kuzma Skriabin)"
+ },
+ {
+  "n": 186,
+  "name": "Сергій Жадан (Serhii Zhadan)"
+ },
+ {
+  "n": 187,
+  "name": "Володимир Вакуленко (Volodymyr Vakulenko)"
+ },
+ {
+  "n": 188,
+  "name": "Олег Сенцов (Oleh Sentsov)"
+ },
+ {
+  "n": 189,
+  "name": "Юрій Руф (Yurii Ruf)"
+ },
+ {
+  "n": 190,
+  "name": "Олександра Матвійчук (Oleksandra Matviichuk)"
+ },
+ {
+  "n": 191,
+  "name": "Катерина Гандзюк (Kateryna Handziuk)"
+ },
+ {
+  "n": 192,
+  "name": "Вікторія Амеліна (Viktoriia Amelina)"
+ },
+ {
+  "n": 193,
+  "name": "Максим Кривцов (Maksym Kryvtsov)"
+ },
+ {
+  "n": 194,
+  "name": "Ілля Чернілевський (Illia Chernilevskyi)"
+ },
+ {
+  "n": 195,
+  "name": "Андрій Пільщиков (Andrii Pilshchykov)"
+ },
+ {
+  "n": 196,
+  "name": "Дмитро Коцюбайло (Dmytro Kotsiubailo)"
+ },
+ {
+  "n": 197,
+  "name": "Роман Ратушний (Roman Ratushnyi)"
+ },
+ {
+  "n": 198,
+  "name": "Андрій Чайковський (Andrii Chaikovskyi)"
+ },
+ {
+  "n": 199,
+  "name": "Ірина Вільде (Iryna Vilde)"
+ },
+ {
+  "n": 200,
+  "name": "Мойсей Фішбейн (Moisei Fishbein)"
+ },
+ {
+  "n": 201,
+  "name": "Олег Ольжич (Oleh Olzhych)"
+ },
+ {
+  "n": 202,
+  "name": "Анатолій Дімаров (Anatolii Dimarov)"
+ },
+ {
+  "n": 203,
+  "name": "Михайль Семенко (Mykhail Semenko)"
+ },
+ {
+  "n": 204,
+  "name": "Володимир Свідзінський (Volodymyr Svidzinskyi)"
+ },
+ {
+  "n": 205,
+  "name": "Михайло Драй-Хмара (Mykhailo Drai-Khmara)"
+ },
+ {
+  "n": 206,
+  "name": "Микола Вороний (Mykola Voronyi)"
+ },
+ {
+  "n": 207,
+  "name": "Михайло Яловий (Mykhailo Yalovyi)"
+ },
+ {
+  "n": 208,
+  "name": "Григорій Епік (Hryhorii Epik)"
+ },
+ {
+  "n": 209,
+  "name": "Валер’ян Поліщук (Valerian Polishchuk)"
+ },
+ {
+  "n": 210,
+  "name": "Олекса Влизько (Oleksa Vlyzko)"
+ },
+ {
+  "n": 211,
+  "name": "Марко Вороний (Marko Voronyi)"
+ },
+ {
+  "n": 214,
+  "name": "Софія Налепинська-Бойчук (Sofiia Nalepynska-Boichuk)"
+ },
+ {
+  "n": 215,
+  "name": "Павло Грабовський (Pavlo Hrabovskyi)"
+ },
+ {
+  "n": 216,
+  "name": "Микола Костомаров (Mykola Kostomarov)"
+ },
+ {
+  "n": 217,
+  "name": "Іван Карпенко-Карий (Ivan Karpenko-Karyi)"
+ },
+ {
+  "n": 218,
+  "name": "Панас Мирний (Panas Myrnyi)"
+ },
+ {
+  "n": 219,
+  "name": "Іван Манжура (Ivan Manzhura)"
+ },
+ {
+  "n": 220,
+  "name": "Леонід Глібов (Leonid Hlibov)"
+ },
+ {
+  "n": 221,
+  "name": "Олександр Олесь (Oleksandr Oles)"
+ },
+ {
+  "n": 222,
+  "name": "Володимир Винниченко (Volodymyr Vynnychenko)"
+ },
+ {
+  "n": 223,
+  "name": "Іван Багряний (Ivan Bahrianyi)"
+ },
+ {
+  "n": 224,
+  "name": "Тодось Осьмачка (Todos Osmachka)"
+ },
+ {
+  "n": 225,
+  "name": "Василь Королів-Старий (Vasyl Koroliv-Staryi)"
+ },
+ {
+  "n": 226,
+  "name": "Євген Маланюк (Yevhen Malaniuk)"
+ },
+ {
+  "n": 227,
+  "name": "Юрій Клен (Yurii Klen)"
+ },
+ {
+  "n": 228,
+  "name": "Юрій Дараган (Yurii Darahan)"
+ },
+ {
+  "n": 229,
+  "name": "Наталя Лівицька-Холодна (Natalia Livytska-Kholodna)"
+ },
+ {
+  "n": 230,
+  "name": "Леонід Мосендз (Leonid Mosendz)"
+ },
+ {
+  "n": 231,
+  "name": "Оксана Лятуринська (Oksana Liaturynska)"
+ },
+ {
+  "n": 232,
+  "name": "Василь Барка (Vasyl Barka)"
+ },
+ {
+  "n": 234,
+  "name": "Ігор Костецький (Ihor Kostetskyi)"
+ },
+ {
+  "n": 235,
+  "name": "Докія Гуменна (Dokiia Humenna)"
+ },
+ {
+  "n": 237,
+  "name": "Михайло Орест (Mykhailo Orest)"
+ },
+ {
+  "n": 238,
+  "name": "Богдан Бойчук (Bohdan Boichuk)"
+ },
+ {
+  "n": 239,
+  "name": "Юрій Тарнавський (Yurii Tarnavskyi)"
+ },
+ {
+  "n": 240,
+  "name": "Емма Андієвська (Emma Andiievska)"
+ },
+ {
+  "n": 241,
+  "name": "Богдан Рубчак (Bohdan Rubchak)"
+ },
+ {
+  "n": 242,
+  "name": "Віра Вовк (Vira Vovk)"
+ },
+ {
+  "n": 243,
+  "name": "Омелян Пріцак (Omelian Pritsak)"
+ },
+ {
+  "n": 244,
+  "name": "Дмитро Чижевський (Dmytro Chyzhevskyi)"
+ },
+ {
+  "n": 245,
+  "name": "Юрій Лавріненко (Yurii Lavrinenko)"
+ },
+ {
+  "n": 246,
+  "name": "Олекса Воропай (Oleksa Voropai)"
+ },
+ {
+  "n": 247,
+  "name": "Павло Тичина (Pavlo Tychyna)"
+ },
+ {
+  "n": 248,
+  "name": "Максим Рильський (Maksym Rylskyi)"
+ },
+ {
+  "n": 249,
+  "name": "Володимир Сосюра (Volodymyr Sosiura)"
+ },
+ {
+  "n": 250,
+  "name": "Юрій Яновський (Yurii Yanovskyi)"
+ },
+ {
+  "n": 251,
+  "name": "Остап Вишня (Ostap Vyshnia)"
+ },
+ {
+  "n": 253,
+  "name": "Зінаїда Тулуб (Zinaida Tulub)"
+ },
+ {
+  "n": 254,
+  "name": "Олександр Ковінька (Oleksandr Kovinka)"
+ },
+ {
+  "n": 255,
+  "name": "Євген Гуцало (Yevhen Hutsalo)"
+ },
+ {
+  "n": 256,
+  "name": "Микола Руденко (Mykola Rudenko)"
+ },
+ {
+  "n": 257,
+  "name": "Іван Світличний (Ivan Svitlychnyi)"
+ },
+ {
+  "n": 258,
+  "name": "Григір Тютюнник (Hryhir Tiutiunnyk)"
+ },
+ {
+  "n": 259,
+  "name": "Іван Драч (Ivan Drach)"
+ },
+ {
+  "n": 260,
+  "name": "Микола Вінграновський (Mykola Vinhranovskyi)"
+ },
+ {
+  "n": 261,
+  "name": "Опанас Заливаха (Opanas Zalyvakha)"
+ },
+ {
+  "n": 262,
+  "name": "Стефанія Шабатура (Stefaniia Shabatura)"
+ },
+ {
+  "n": 263,
+  "name": "Борис Антоненко-Давидович (Borys Antonenko-Davydovych)"
+ },
+ {
+  "n": 264,
+  "name": "Юрій Бадзьо (Yurii Badzo)"
+ },
+ {
+  "n": 265,
+  "name": "Олекса Тихий (Oleksa Tykhyi)"
+ },
+ {
+  "n": 266,
+  "name": "Василь Голобородько (Vasyl Holoborodko)"
+ },
+ {
+  "n": 267,
+  "name": "Сергій Параджанов (Serhii Paradzhanov)"
+ },
+ {
+  "n": 268,
+  "name": "Валерій Марченко (Valerii Marchenko)"
+ },
+ {
+  "n": 269,
+  "name": "Юрій Литвин (Yurii Lytvyn)"
+ },
+ {
+  "n": 270,
+  "name": "Леонід Плющ (Leonid Pliushch)"
+ },
+ {
+  "n": 271,
+  "name": "Ніна Строката (Nina Strokata)"
+ },
+ {
+  "n": 272,
+  "name": "Ігор Калинець (Ihor Kalynets)"
+ },
+ {
+  "n": 273,
+  "name": "Ірина Калинець (Iryna Kalynets)"
+ },
+ {
+  "n": 274,
+  "name": "Надія Світлична (Nadiia Svitlychna)"
+ },
+ {
+  "n": 275,
+  "name": "Святослав Караванський (Sviatoslav Karavanskyi)"
+ },
+ {
+  "n": 276,
+  "name": "Михайло Горинь (Mykhailo Horyn)"
+ },
+ {
+  "n": 277,
+  "name": "Богдан Горинь (Bohdan Horyn)"
+ },
+ {
+  "n": 278,
+  "name": "Оксана Мешко (Oksana Meshko)"
+ },
+ {
+  "n": 279,
+  "name": "Юрій Шухевич (Yurii Shukhevych)"
+ },
+ {
+  "n": 280,
+  "name": "Данило Шумук (Danylo Shumuk)"
+ },
+ {
+  "n": 281,
+  "name": "Іван Кандиба (Ivan Kandyba)"
+ },
+ {
+  "n": 282,
+  "name": "Василь Овсієнко (Vasyl Ovsiienko)"
+ },
+ {
+  "n": 283,
+  "name": "Валентин Мороз (Valentyn Moroz)"
+ },
+ {
+  "n": 284,
+  "name": "Лесь Танюк (Les Taniuk)"
+ },
+ {
+  "n": 285,
+  "name": "Віктор Зарецький (Viktor Zaretskyi)"
+ },
+ {
+  "n": 286,
+  "name": "Веніамін Кушнір (Veniamin Kushnir)"
+ },
+ {
+  "n": 287,
+  "name": "Василь Сліпак (Vasyl Slipak)"
+ },
+ {
+  "n": 288,
+  "name": "Олександр Мацієвський (Oleksandr Matsiievskyi)"
+ },
+ {
+  "n": 289,
+  "name": "Володимир Рибак (Volodymyr Rybak)"
+ },
+ {
+  "n": 290,
+  "name": "Макс Левін (Maks Levin)"
+ },
+ {
+  "n": 291,
+  "name": "Ірина Цибух (Iryna Tsybukh)"
+ },
+ {
+  "n": 292,
+  "name": "Вікторія Рощина (Viktoriia Roshchyna)"
+ },
+ {
+  "n": 293,
+  "name": "Станіслав Асєєв (Stanislav Asieiev)"
+ },
+ {
+  "n": 294,
+  "name": "Владислав Єсипенко (Vladyslav Yesypenko)"
+ },
+ {
+  "n": 295,
+  "name": "Геннадій Афанасьєв (Hennadii Afanasiev)"
+ },
+ {
+  "n": 296,
+  "name": "Віктор Гурняк (Viktor Hurniak)"
+ },
+ {
+  "n": 297,
+  "name": "Гліб Бабич (Hlib Babych)"
+ },
+ {
+  "n": 298,
+  "name": "Ігор Козловський (Ihor Kozlovskyi)"
+ },
+ {
+  "n": 299,
+  "name": "Степан Бандера (Stepan Bandera)"
+ },
+ {
+  "n": 300,
+  "name": "Ярослав Стецько (Yaroslav Stetsko)"
+ },
+ {
+  "n": 301,
+  "name": "Андрій Мельник (Andrii Melnyk)"
+ },
+ {
+  "n": 302,
+  "name": "Дмитро Клячківський (Dmytro Kliachkivskyi)"
+ },
+ {
+  "n": 303,
+  "name": "Юрій Тютюнник (Yurii Tiutiunnyk)"
+ },
+ {
+  "n": 304,
+  "name": "Августин Волошин (Avhustyn Voloshyn)"
+ },
+ {
+  "n": 305,
+  "name": "Лев Ребет (Lev Rebet)"
+ },
+ {
+  "n": 306,
+  "name": "Катерина Зарицька (Kateryna Zarytska)"
+ },
+ {
+  "n": 307,
+  "name": "Петро Федун-Полтава (Petro Fedun-Poltava)"
+ },
+ {
+  "n": 308,
+  "name": "Михайло Кравчук (Mykhailo Kravchuk)"
+ },
+ {
+  "n": 309,
+  "name": "Степан Рудницький (Stepan Rudnytskyi)"
+ },
+ {
+  "n": 310,
+  "name": "Дмитро Яворницький (Dmytro Yavornytskyi)"
+ },
+ {
+  "n": 311,
+  "name": "Катерина Грушевська (Kateryna Hrushevska)"
+ },
+ {
+  "n": 312,
+  "name": "Василь Барвінський (Vasyl Barvinskyi)"
+ },
+ {
+  "n": 313,
+  "name": "Олександр Кошиць (Oleksandr Koshyts)"
+ },
+ {
+  "n": 314,
+  "name": "Василь Кричевський (Vasyl Krychevskyi)"
+ },
+ {
+  "n": 315,
+  "name": "Іван Гончар (Ivan Honchar)"
+ },
+ {
+  "n": 316,
+  "name": "Іван Падалка (Ivan Padalka)"
+ },
+ {
+  "n": 317,
+  "name": "Василь Седляр (Vasyl Sedliar)"
+ },
+ {
+  "n": 318,
+  "name": "Ніл Хасевич (Nil Khasevych)"
+ },
+ {
+  "n": 319,
+  "name": "Данило Щербаківський (Danylo Shcherbakivskyi)"
+ },
+ {
+  "n": 320,
+  "name": "Василь Липківський (Vasyl Lypkivskyi)"
+ },
+ {
+  "n": 321,
+  "name": "Миколай Чарнецький (Mykolai Charnetskyi)"
+ },
+ {
+  "n": 322,
+  "name": "Василь Величковський (Vasyl Velychkovskyi)"
+ },
+ {
+  "n": 323,
+  "name": "Йосафат Коциловський (Yosafat Kotsylovskyi)"
+ },
+ {
+  "n": 324,
+  "name": "Григорій Хомишин (Hryhorii Khomyshyn)"
+ },
+ {
+  "n": 325,
+  "name": "Микита Будка (Mykyta Budka)"
+ },
+ {
+  "n": 326,
+  "name": "Климентій Шептицький (Klymentii Sheptytskyi)"
+ },
+ {
+  "n": 327,
+  "name": "Іван Зятик (Ivan Ziatyk)"
+ },
+ {
+  "n": 328,
+  "name": "Зиновій Ковалик (Zynovii Kovalyk)"
+ },
+ {
+  "n": 329,
+  "name": "Теодор Ромжа (Teodor Romzha)"
+ },
+ {
+  "n": 330,
+  "name": "Петро Вергун (Petro Verhun)"
+ },
+ {
+  "n": 331,
+  "name": "Мустафа Джемілєв (Mustafa Dzhemilev)"
+ },
+ {
+  "n": 332,
+  "name": "Наріман Джелял (Nariman Dzhelial)"
+ },
+ {
+  "n": 335,
+  "name": "Лук’ян Кобилиця (Lukian Kobylytsia)"
+ },
+ {
+  "n": 336,
+  "name": "Максим Залізняк (Maksym Zalizniak)"
+ },
+ {
+  "n": 337,
+  "name": "Іван Ґонта (Ivan Gonta)"
+ },
+ {
+  "n": 339,
+  "name": "Євген Петрушевич (Yevhen Petrushevych)"
+ },
+ {
+  "n": 340,
+  "name": "Марко Безручко (Marko Bezruchko)"
+ },
+ {
+  "n": 341,
+  "name": "Дмитро Вітовський (Dmytro Vitovskyi)"
+ },
+ {
+  "n": 342,
+  "name": "Олександр Лотоцький (Oleksandr Lototskyi)"
+ },
+ {
+  "n": 343,
+  "name": "Борис Мартос (Borys Martos)"
+ },
+ {
+  "n": 344,
+  "name": "Володимир Чехівський (Volodymyr Chekhivskyi)"
+ },
+ {
+  "n": 345,
+  "name": "Софія Русова (Sofiia Rusova)"
+ },
+ {
+  "n": 346,
+  "name": "Христина Алчевська (Khrystyna Alchevska)"
+ },
+ {
+  "n": 347,
+  "name": "Михайло Туган-Барановський (Mykhailo Tuhan-Baranovskyi)"
+ },
+ {
+  "n": 348,
+  "name": "Сергій Єфремов (Serhii Yefremov)"
+ },
+ {
+  "n": 349,
+  "name": "Іван Стешенко (Ivan Steshenko)"
+ },
+ {
+  "n": 350,
+  "name": "Надія Суровцова (Nadiia Surovtsova)"
+ },
+ {
+  "n": 351,
+  "name": "Дмитро Дорошенко (Dmytro Doroshenko)"
+ },
+ {
+  "n": 352,
+  "name": "Микола Аркас (Mykola Arkas)"
+ },
+ {
+  "n": 353,
+  "name": "Олександр Барвінський (Oleksandr Barvinskyi)"
+ },
+ {
+  "n": 354,
+  "name": "Павло Чубинський (Pavlo Chubynskyi)"
+ },
+ {
+  "n": 355,
+  "name": "Маркіян Шашкевич (Markiian Shashkevych)"
+ },
+ {
+  "n": 356,
+  "name": "Олександр Кониський (Oleksandr Konyskyi)"
+ },
+ {
+  "n": 357,
+  "name": "Федір Вовк (Fedir Vovk)"
+ },
+ {
+  "n": 358,
+  "name": "Володимир Гнатюк (Volodymyr Hnatiuk)"
+ },
+ {
+  "n": 359,
+  "name": "Філарет Колесса (Filaret Kolessa)"
+ },
+ {
+  "n": 360,
+  "name": "Климент Квітка (Klyment Kvitka)"
+ },
+ {
+  "n": 361,
+  "name": "Микола Лукаш (Mykola Lukash)"
+ },
+ {
+  "n": 362,
+  "name": "Григорій Кочур (Hryhorii Kochur)"
+ },
+ {
+  "n": 363,
+  "name": "Лариса Масенко (Larysa Masenko)"
+ },
+ {
+  "n": 364,
+  "name": "Іван Лисяк-Рудницький (Ivan Lysiak-Rudnytskyi)"
+ },
+ {
+  "n": 365,
+  "name": "Юрій Луцький (Yurii Lutskyi)"
+ },
+ {
+  "n": 366,
+  "name": "Володимир Єрмоленко (Volodymyr Yermolenko)"
+ },
+ {
+  "n": 367,
+  "name": "Станіслав Людкевич (Stanislav Liudkevych)"
+ },
+ {
+  "n": 368,
+  "name": "Кирило Стеценко (Kyrylo Stetsenko)"
+ },
+ {
+  "n": 369,
+  "name": "Левко Ревуцький (Levko Revutskyi)"
+ },
+ {
+  "n": 370,
+  "name": "Анатолій Кос-Анатольський (Anatolii Kos-Anatolskyi)"
+ },
+ {
+  "n": 372,
+  "name": "Платон Майборода (Platon Maiboroda)"
+ },
+ {
+  "n": 373,
+  "name": "Дмитро Гнатюк (Dmytro Hnatiuk)"
+ },
+ {
+  "n": 374,
+  "name": "Олександр Білаш (Oleksandr Bilash)"
+ },
+ {
+  "n": 375,
+  "name": "Анатолій Солов’яненко (Anatolii Solovianenko)"
+ },
+ {
+  "n": 376,
+  "name": "Мирослав Скорик (Myroslav Skoryk)"
+ },
+ {
+  "n": 377,
+  "name": "Євген Станкович (Yevhen Stankovych)"
+ },
+ {
+  "n": 378,
+  "name": "Раїса Кириченко (Raisa Kyrychenko)"
+ },
+ {
+  "n": 379,
+  "name": "Іван Карабиць (Ivan Karabyts)"
+ },
+ {
+  "n": 380,
+  "name": "Микола Садовський (Mykola Sadovskyi)"
+ },
+ {
+  "n": 381,
+  "name": "Панас Саксаганський (Panas Saksahanskyi)"
+ },
+ {
+  "n": 382,
+  "name": "Георгій Нарбут (Heorhii Narbut)"
+ },
+ {
+  "n": 383,
+  "name": "Олександр Мурашко (Oleksandr Murashko)"
+ },
+ {
+  "n": 384,
+  "name": "Федір Кричевський (Fedir Krychevskyi)"
+ },
+ {
+  "n": 385,
+  "name": "Олена Кульчицька (Olena Kulchytska)"
+ },
+ {
+  "n": 386,
+  "name": "Олекса Новаківський (Oleksa Novakivskyi)"
+ },
+ {
+  "n": 387,
+  "name": "Іван Труш (Ivan Trush)"
+ },
+ {
+  "n": 388,
+  "name": "Михайло Жук (Mykhailo Zhuk)"
+ },
+ {
+  "n": 389,
+  "name": "Софія Яблонська (Sofiia Yablonska)"
+ },
+ {
+  "n": 390,
+  "name": "Богдан Лепкий (Bohdan Lepkyi)"
+ },
+ {
+  "n": 391,
+  "name": "Улас Самчук (Ulas Samchuk)"
+ },
+ {
+  "n": 392,
+  "name": "Андріан Кащенко (Andrian Kashchenko)"
+ },
+ {
+  "n": 393,
+  "name": "Роман Іваничук (Roman Ivanychuk)"
+ },
+ {
+  "n": 394,
+  "name": "Павло Загребельний (Pavlo Zahrebelnyi)"
+ },
+ {
+  "n": 395,
+  "name": "Валерій Шевчук (Valerii Shevchuk)"
+ },
+ {
+  "n": 396,
+  "name": "Всеволод Нестайко (Vsevolod Nestaiko)"
+ },
+ {
+  "n": 397,
+  "name": "Володимир Рутківський (Volodymyr Rutkivskyi)"
+ },
+ {
+  "n": 398,
+  "name": "Іван Малкович (Ivan Malkovych)"
+ },
+ {
+  "n": 399,
+  "name": "Олесь Бердник (Oles Berdnyk)"
+ },
+ {
+  "n": 400,
+  "name": "Наталена Королева (Natalena Koroleva)"
+ },
+ {
+  "n": 401,
+  "name": "Михайло Стельмах (Mykhailo Stelmakh)"
+ },
+ {
+  "n": 402,
+  "name": "Юрій Щербак (Yurii Shcherbak)"
+ },
+ {
+  "n": 403,
+  "name": "Віра Агеєва (Vira Aheieva)"
+ },
+ {
+  "n": 404,
+  "name": "Тамара Гундорова (Tamara Hundorova)"
+ },
+ {
+  "n": 405,
+  "name": "Оксана Кісь (Oksana Kis)"
+ },
+ {
+  "n": 406,
+  "name": "Микола Рябчук (Mykola Riabchuk)"
+ },
+ {
+  "n": 407,
+  "name": "Ірина Цілик (Iryna Tsilyk)"
+ },
+ {
+  "n": 408,
+  "name": "Наталія Ворожбит (Nataliia Vorozhbyt)"
+ },
+ {
+  "n": 409,
+  "name": "Артем Чех (Artem Chekh)"
+ },
+ {
+  "n": 411,
+  "name": "Самійло Кішка (Samiilo Kishka, hetman, captive on a galley)"
+ },
+ {
+  "n": 412,
+  "name": "Юрій Дрогобич (Yurii Drohobych, scholar, rector in Bologna)"
+ },
+ {
+  "n": 413,
+  "name": "Артем Ведель (Artem Vedel, composer)"
+ },
+ {
+  "n": 414,
+  "name": "Михайлина Коцюбинська (Mykhailyna Kotsiubynska, literary scholar, dissident)"
+ },
+ {
+  "n": 415,
+  "name": "Омелян Ковч (Omelian Kovch, priest)"
+ },
+ {
+  "n": 416,
+  "name": "Номан Челебіджіхан (Noman Çelebicihan, Crimean Tatar leader)"
+ },
+ {
+  "n": 417,
+  "name": "Борис Тен (Borys Ten, translator)"
+ }
+]

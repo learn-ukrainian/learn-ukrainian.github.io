@@ -1,0 +1,23 @@
+---
+import type { Story } from './story';
+interface Props { family: Story['family'] }
+const { family } = Astro.props;
+const rows = [family.before, family.beside, family.after];
+---
+<div class="tree">
+  {rows.map((row, i) => <div>
+    {row.map((member, j) => member.note ?
+      <a href={'#kin-' + i + '-' + j}>{member.name}</a> : <strong>{member.name}</strong>)}
+  </div>)}
+</div>
+{rows.map((row, i) => row.map((member, j) => member.note &&
+  <div id={'kin-' + i + '-' + j} set:html={member.note} />))}
+<style>
+  .tree{display:grid;gap:1.65rem;position:relative;margin:0 0 1.5rem;text-align:center;font:700 1.04rem/1.3 var(--serif)}
+  .tree:before{content:'';position:absolute;inset:1rem 50%;border-left:2px solid var(--period)}
+  .tree>div{display:flex;position:relative;gap:.5rem}
+  .tree>div:before{content:'';position:absolute;top:50%;width:100%;border-top:2px solid var(--period)}
+  .tree :is(a,strong){flex:1;z-index:1;display:grid;place-items:center;min-height:3.5rem;padding:.3rem;border:1px solid var(--rule);border-radius:.5rem;background:var(--surface)}
+  .tree strong{background:var(--text);color:var(--bg)}
+  @media(max-width:480px){.tree{font-size:.93rem}}
+</style>
