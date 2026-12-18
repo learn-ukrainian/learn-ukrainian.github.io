@@ -21,6 +21,9 @@
 > seats before implementation) and rule 7 (module acceptance). A2–B2 rules stay in force until
 > separately approved.
 
+> **Quality path (owner decision 2026-12-18).** §8 separates the North Star pieces from the normal
+> build path: which reviews, scores and owner decisions each needs before work advances.
+
 ## 1. What the build orchestrator inherits
 
 | Layer | Artifact | State on `main` (verify with the tool) |
@@ -116,3 +119,30 @@ Calibration outputs of the pilot, recorded on #8425: the share of tokens that ne
 - The grammar checker (writer contract §7 row 10) is undecided by design: it is decided from real drafts.
 - The arc data carries structured inventory for letters only; grammar and vocabulary scope in rule 5 of the plan schema stay `not_checked` until the arc gains columns (after the first plans).
 - Harness gap #8456 (Codex read-only cannot call the MCP) blocks Codex as a review seat until answered.
+
+## 8. North Star pieces and the normal build path (owner decision, 2026-12-18)
+
+Authority: owner decision of 2026-12-18, 09:28–09:31 UTC (`message_b2a8854a5b1640008f3e5c864faa43d4`), as corrected at 09:35 UTC (`message_5718d31495374917b24ec82102eb4097`), with the content convergence rule (`message_506d13b6576d4afaa377e37dbd36c6bd`). A **North Star** here is a finished representative piece that shows the quality the rest of its group must reach. It is not the mission document [`docs/north-star.md`](../north-star.md). This section nominates no pieces and starts no build.
+
+**Selecting North Stars.** Each group nominates four to six pieces, never more than six, spread across the group's progression and its lesson kinds (first, ordinary, review, culture). The owner approves the selection before any of them is built. There are four groups now:
+
+| Group | When its pieces are selected | Limits |
+| --- | --- | --- |
+| A1 | Before its pieces are built | Nominations account for the bands that `IMMERSION_POLICIES` and `compute_immersion_band()` define in `scripts/curriculum/pedagogy_config.py`, including the change to Ukrainian-only default labels from lesson 35 under its readiness rule (label boundary: `site/src/trail-post/reader/a1-band.ts`) |
+| Biographies | Before its pieces are built | Starts with the four designated pieces; up to two more can be added |
+| History | When its build starts, after the first four biographies | Four to six |
+| Folk | When its build starts, after history and biographies | Four to six |
+
+Any other level or seminar group needs explicit owner planning before it nominates pieces. Word cards follow the vocabulary of the A1 North Stars and have no group of their own.
+
+**Passing a North Star.** All of these are required, with the owner's read last:
+
+1. Three fresh first-time readers, all from model families other than the writer's, score the piece against a fixed written scale. The median is at least 9/10, and no stop is reported by two readers.
+2. An independent Ukrainian language review with the `sources` tools passes.
+3. The owner reads the piece and accepts it.
+
+A passed piece is frozen. It changes only as a new version, and it is rechecked when the writer rules change.
+
+**The normal build path.** Every other piece gets the standard source check, one cross-family Ukrainian reviewer and one first-time reader. It goes to the full panel of three readers when its reader scores it below 8 or stops on something the sources answer. Every tenth piece also goes to the full panel as a sample.
+
+**Content review rounds (both paths).** Review continues while rounds keep closing findings, up to a temporary ceiling of six rounds. The ledger returns to the CTO at once when two consecutive rounds leave the same finding open, or when a fix introduces a new blocker or major finding. Scope stays closed after round one, and `sources` evidence and reviewer independence are required at the same head as the verdict. If the recorder refuses an eligible content extension, that goes to the CTO. The machinery review policy (the `review-loop` skill's `references/policy.md` in the installed release), the fix-loop budgets in [`fresh-build-review-contracts.md`](fresh-build-review-contracts.md) and the landing, publication and acceptance rules of §3 stay in force.
