@@ -719,6 +719,7 @@
     font: 400 1rem/1.45 var(--sans);
     margin: 0.6rem 0;
   }
+  .front small,
   .real small,
   .record small {
     display: block;
