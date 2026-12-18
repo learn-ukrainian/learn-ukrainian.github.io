@@ -762,23 +762,13 @@ def _parse_section1_histories(
     """Parse L1–L8 word histories directly from plans/a1-plan-v4.md, applying claude-cto rulings C3/C4/C6."""
     histories: dict[int, dict] = {}
 
-    # Lesson 1: table Short exchange (use_alone), C3 check-in/reply (use_with_model), Words to read (recognise).
+    # Lesson 1: table Short exchange (use_alone) and Words to read (recognise). The conversation is whatever
+    # the Short exchange cell prints; the letters-first opener (C-11882) teaches no check-in words, so nothing
+    # beyond the plan text is added here.
     l1_words: dict[str, dict] = {}
     l1_row_line, l1_cells = s1_table_rows[1]
     for w in _extract_uk_words(l1_cells[3]):
         _merge_history_entry(l1_words, form=w, tier="use_alone", source=source_rel, line=l1_row_line)
-    l1_conv = _find_bullet_line(detail_blocks[1], "- **Conversation:**")
-    if l1_conv is None:
-        raise ArcGenerationError("Lesson 1 detail missing '- **Conversation:**' line")
-    for w in ("як", "справи", "добре"):
-        _merge_history_entry(
-            l1_words,
-            form=w,
-            tier="use_with_model",
-            source=source_rel,
-            line=l1_conv[0],
-            ruling=CTO_RULING_2026_12_16,
-        )
     l1_read = _find_bullet_line(detail_blocks[1], "- **Words to read:**")
     if l1_read is None:
         raise ArcGenerationError("Lesson 1 detail missing '- **Words to read:**' line")

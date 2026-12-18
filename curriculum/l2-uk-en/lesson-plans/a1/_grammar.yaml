@@ -192,9 +192,16 @@
   introduced_at:
     position: 1
     lesson: first-letters-first-words
+  superseded_by: G-a1-034
 - id: G-a1-033
   point: Possessive forms for my match the family noun rather than the speaker and are learned as whole masculine,
     feminine and plural pairs before systematic gender agreement.
   introduced_at:
     position: 12
     lesson: my-family
+- id: G-a1-034
+  point: Sounds join into syllables and words using twelve taught letters; a first greeting is read and learned as a
+    whole spoken phrase.
+  introduced_at:
+    position: 1
+    lesson: first-letters-first-words

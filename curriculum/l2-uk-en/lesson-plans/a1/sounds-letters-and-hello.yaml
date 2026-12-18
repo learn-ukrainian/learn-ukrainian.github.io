@@ -101,9 +101,9 @@ lessons:
       - Р
       sounds: []
     grammar:
-    - id: G-a1-032
-      point: Sounds join into syllables and words using twelve taught letters; greetings, check-ins and name
-        exchanges are learned as whole spoken phrases.
+    - id: G-a1-034
+      point: Sounds join into syllables and words using twelve taught letters; a first greeting is read and learned
+        as a whole spoken phrase.
       evidence:
       - T-101
       - T-102
@@ -224,7 +224,7 @@ lessons:
       - М
       - Т
       grammar:
-      - G-a1-032
+      - G-a1-034
       vocabulary: []
     uses:
       grammar: []
@@ -271,7 +271,7 @@ lessons:
       vocabulary: []
     uses:
       grammar:
-      - G-a1-032
+      - G-a1-034
       vocabulary: []
     evidence:
     - T-102
@@ -309,7 +309,7 @@ lessons:
       - W-074
     uses:
       grammar:
-      - G-a1-032
+      - G-a1-034
       vocabulary: []
     evidence:
     - T-109
@@ -337,7 +337,7 @@ lessons:
     kind: practice
     uses:
       grammar:
-      - G-a1-032
+      - G-a1-034
       vocabulary: []
     evidence:
     - T-110
@@ -365,7 +365,7 @@ lessons:
     kind: recap
     uses:
       grammar:
-      - G-a1-032
+      - G-a1-034
       vocabulary: []
     evidence:
     - T-110

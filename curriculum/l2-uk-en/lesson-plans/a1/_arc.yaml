@@ -38,21 +38,6 @@ positions:
       tier: use_alone
       source: plans/a1-plan-v4.md
       line: 71
-    - form: як
-      tier: use_with_model
-      source: plans/a1-plan-v4.md
-      line: 187
-      ruling: 'ruling: claude-cto 2026-12-16'
-    - form: справи
-      tier: use_with_model
-      source: plans/a1-plan-v4.md
-      line: 187
-      ruling: 'ruling: claude-cto 2026-12-16'
-    - form: добре
-      tier: use_with_model
-      source: plans/a1-plan-v4.md
-      line: 187
-      ruling: 'ruling: claude-cto 2026-12-16'
     - form: мама
       tier: recognise
       source: plans/a1-plan-v4.md
