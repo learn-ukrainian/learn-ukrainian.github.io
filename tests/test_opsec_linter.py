@@ -1,14 +1,227 @@
 import copy
+import hashlib
+import io
 import json
 import os
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 import pytest
 
 from scripts.audit import lint_opsec_leaks as opsec_linter
 from scripts.audit.lint_opsec_leaks import check_content, current_publication_pr
+
+SEED_PATH = "docs/citation-seeds/example.json"
+LAB_ADDRESS = "10." + "23.45.67"
+LAB_TEXT = f"start\nservice: {LAB_ADDRESS}\r\nend\n"
+LAB_REPO = "example/project"
+LAB_PROOF = "scripts/labs/proofs/example.json"
+LAB_URI = f"lab-run://51/{LAB_PROOF}/b7s3/stdout"
+
+
+@pytest.fixture
+def lab_seed(monkeypatch, pushed_range):
+    """Synthetic lab-pilot archive and GitHub responses, independent of the scanned copy."""
+    git, _, _ = pushed_range
+    git("remote", "add", "origin", f"https://github.com/{LAB_REPO}.git")
+
+    def build(text=LAB_TEXT, stream="stdout", *, duplicate=False):
+        def digest(data):
+            return hashlib.sha256(data).hexdigest()
+
+        def output(value):
+            return {"text": value, "sha256": digest(value.encode())}
+
+        observation = {"command": "example", "exit_status": 0, "stdout": output(""), "stderr": output("")}
+        observation[stream] = output(text)
+        row = json.dumps(observation).encode()
+        workflow = ".github/workflows/lab-pilot.yml"
+        index = {
+            "schema": "kubedojo.lab_run.v1", "repository": LAB_REPO, "run_id": 41,
+            "workflow_path": workflow, "run_attempt": 2, "job_id": 31,
+            "proof": LAB_PROOF, "statements": {"b7s3": digest(row)},
+        }
+        index_bytes = json.dumps(index).encode()
+        manifest = f"{digest(index_bytes)}  example/index.json\n"
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr("manifest.sha256", manifest)
+            archive.writestr("example/index.json", index_bytes)
+            archive.writestr("example/b7s3.json", row)
+            if duplicate:
+                with pytest.warns(UserWarning, match="Duplicate name"):
+                    archive.writestr("example/b7s3.json", row)
+        raw = buf.getvalue()
+        archive_digest = f"sha256:{digest(raw)}"
+        uri = LAB_URI.removesuffix("stdout") + stream
+        seed = {
+            "schema_version": 2,
+            "lab_runs": {"51": {"archive_digest": archive_digest, "manifest": manifest, "proofs": {LAB_PROOF: index}}},
+            "sources": {uri: {
+                "retrieval_uri": uri,
+                "lab_run": {"artifact_id": 51, "proof": LAB_PROOF, "statement": "b7s3", "scope": stream},
+                "observation": observation,
+            }},
+        }
+        repo = {"id": 21, "full_name": LAB_REPO, "private": False, "visibility": "public"}
+        responses = {
+            "": repo,
+            "/actions/artifacts/51": {
+                "id": 51, "name": f"lab-run-v1-2-31-{digest(manifest.encode())}",
+                "expired": False, "size_in_bytes": len(raw), "digest": archive_digest,
+                "workflow_run": {"id": 41, "repository_id": 21, "head_repository_id": 21},
+            },
+            "/actions/runs/41/attempts/2": {
+                "id": 41, "path": workflow, "conclusion": "success", "run_attempt": 2,
+                "repository": repo.copy(), "head_repository": repo.copy(),
+            },
+            "/actions/jobs/31": {
+                "id": 31, "run_id": 41, "run_attempt": 2, "conclusion": "success",
+                "runner_group_id": 0, "runner_group_name": "GitHub Actions",
+            },
+            "/actions/artifacts/51/zip": raw,
+        }
+
+        def fetch(endpoint):
+            assert endpoint.startswith(f"repos/{LAB_REPO}")
+            result = responses[endpoint.removeprefix(f"repos/{LAB_REPO}")]
+            if isinstance(result, Exception):
+                raise result
+            return result if isinstance(result, bytes) else json.dumps(result).encode()
+
+        monkeypatch.setattr(opsec_linter, "_lab_api", fetch)
+        return seed, responses
+
+    return build
+
+
+@pytest.mark.parametrize("stream", ["stdout", "stderr"])
+def test_identical_hosted_stream_passes_commit_range(lab_seed, pushed_range, stream):
+    seed, _ = lab_seed(stream=stream)
+    git, path, base = pushed_range
+    target = path.parents[1] / SEED_PATH
+    target.parent.mkdir()
+    target.write_text(json.dumps(seed, indent=2))
+    git("add", SEED_PATH)
+    git("commit", "-m", "record lab")
+    assert opsec_linter.main(["--commit-range", f"{base}..HEAD"]) == 0
+
+
+@pytest.mark.parametrize(("altered", "reason"), [
+    pytest.param(LAB_TEXT.replace("start", "other"), "stream bytes differ", id="altered-stream"),
+    pytest.param(LAB_TEXT.rstrip(), "stream bytes differ", id="partial-prefix"),
+    pytest.param(LAB_TEXT.removeprefix("start"), "stream bytes differ", id="partial-suffix"),
+    pytest.param(LAB_TEXT + "more", "stream bytes differ", id="partial-extra-output"),
+    pytest.param(LAB_TEXT.replace("\r\n", "\n"), "stream bytes differ", id="newline-normalization"),
+])
+def test_refuse_altered_or_partial_stream_even_with_updated_local_hash(lab_seed, altered, reason):
+    seed, _ = lab_seed()
+    out = seed["sources"][LAB_URI]["observation"]["stdout"]
+    out.update(text=altered, sha256=hashlib.sha256(altered.encode()).hexdigest())
+    assert check_content(json.dumps(seed), SEED_PATH) == [
+        (1, LAB_ADDRESS, f"RFC 1918 Private IPv4 address ({reason})")
+    ]
+
+
+def test_refuse_address_outside_stream_even_when_identical_on_same_line(lab_seed):
+    seed, _ = lab_seed()
+    seed["sources"]["copied"] = {"text": LAB_TEXT}
+    seed["notes"] = [LAB_ADDRESS, {"text": LAB_TEXT}]
+    assert check_content(json.dumps(seed), SEED_PATH) == [
+        (1, LAB_ADDRESS, "RFC 1918 Private IPv4 address (outside recorded stream)")
+    ] * 3
+
+
+def test_refuse_valid_record_copied_to_another_checkout(lab_seed, pushed_range):
+    seed, _ = lab_seed()
+    git, _, _ = pushed_range
+    git("remote", "set-url", "origin", "git@github.com:example/different.git")
+    assert check_content(json.dumps(seed), SEED_PATH) == [
+        (1, LAB_ADDRESS, "RFC 1918 Private IPv4 address (another repository)")
+    ]
+
+
+@pytest.mark.parametrize(("field", "reason"), [
+    ("statement", "invalid stream reference"),
+    ("manifest", "invalid lab manifest"),
+    ("run_id", "invalid lab statement"),
+    ("command", "observation differs"),
+])
+def test_refuse_stream_rebound_to_different_evidence(lab_seed, field, reason):
+    seed, _ = lab_seed()
+    source = seed["sources"][LAB_URI]
+    run = seed["lab_runs"]["51"]
+    if field == "statement":
+        source["lab_run"][field] = "b1s2"
+    elif field == "manifest":
+        run[field] = ""
+    elif field == "run_id":
+        run["proofs"][LAB_PROOF][field] = 42
+    else:
+        source["observation"][field] = "another command"
+    assert check_content(json.dumps(seed), SEED_PATH) == [
+        (1, LAB_ADDRESS, f"RFC 1918 Private IPv4 address ({reason})")
+    ]
+
+
+@pytest.mark.parametrize(("endpoint", "replacement", "reason"), [
+    pytest.param("", {"private": True}, "repository is not public", id="private-repository"),
+    pytest.param("", {"visibility": "internal"}, "repository is not public", id="internal-repository"),
+    pytest.param("/actions/runs/41/attempts/2", {"repository": {"id": 22}},
+                 "run from another or private repository", id="other-repository"),
+    pytest.param("/actions/runs/41/attempts/2", {"head_repository": {"id": 22}},
+                 "run from another or private repository", id="fork"),
+    pytest.param("/actions/jobs/31", {"runner_group_id": 4}, "unverified hosted lab job", id="self-hosted"),
+    pytest.param("/actions/jobs/31", {"run_id": 42}, "unverified hosted lab job", id="other-run"),
+    pytest.param("/actions/artifacts/51", {"expired": True}, "expired artifact", id="expired-artifact"),
+    pytest.param("/actions/artifacts/51", {"id": 52}, "wrong artifact", id="wrong-artifact"),
+    pytest.param("/actions/artifacts/51", subprocess.CalledProcessError(1, ["gh"]),
+                 "artifact missing or unavailable", id="missing-artifact"),
+    pytest.param("/actions/artifacts/51/zip", subprocess.TimeoutExpired(["gh"], 15),
+                 "hosted proof unavailable", id="network-timeout"),
+    pytest.param("/actions/artifacts/51/zip", b"truncated", "artifact digest mismatch", id="bad-download"),
+    pytest.param("/actions/jobs/31", b"{}", "invalid hosted proof", id="missing-job-data"),
+])
+def test_refuse_unproven_lab_artifact(lab_seed, endpoint, replacement, reason):
+    seed, responses = lab_seed()
+    if isinstance(replacement, dict):
+        responses[endpoint].update(replacement)
+    else:
+        responses[endpoint] = replacement
+    assert check_content(json.dumps(seed), SEED_PATH) == [
+        (1, LAB_ADDRESS, f"RFC 1918 Private IPv4 address ({reason})")
+    ]
+
+
+def test_refuse_duplicate_archive_member_and_ambiguous_json(lab_seed):
+    seed, _ = lab_seed(duplicate=True)
+    assert "ambiguous archive" in check_content(json.dumps(seed), SEED_PATH)[0][2]
+    seed, _ = lab_seed()
+    ambiguous = '{"sources": {}, ' + json.dumps(seed)[1:]
+    assert check_content(ambiguous, SEED_PATH) == [(1, LAB_ADDRESS, "RFC 1918 Private IPv4 address")]
+
+
+def test_verified_stream_still_scans_other_rules_and_unrelated_paths(lab_seed):
+    raw = "44." + "45.46.47"
+    seed, _ = lab_seed(LAB_TEXT + "address: " + raw + " passwordless " + "SSH")
+    content = json.dumps(seed)
+    assert [r for _, _, r in check_content(content, SEED_PATH)] == [
+        "Raw IPv4 address", "Raw SSH auth method disclosure",
+    ]
+    assert len(check_content(content, "docs/runbooks/publication.txt")) == 3
+
+
+def test_invalid_utf8_cannot_disappear_before_proof(lab_seed, pushed_range):
+    seed, _ = lab_seed()
+    git, path, base = pushed_range
+    target = path.parents[1] / SEED_PATH
+    target.parent.mkdir()
+    target.write_bytes(json.dumps(seed).encode().replace(b"start", b"st\xffart"))
+    git("add", SEED_PATH)
+    git("commit", "-m", "malformed stream")
+    assert opsec_linter.main(["--commit-range", f"{base}..HEAD"]) == 1
 
 
 @pytest.fixture
