@@ -32,23 +32,24 @@ changelog:
   open writer steps/activities under Change 3.'
 - '36.0 (2026-12-18): Letters-first sequence approved by the owner (C-11882, card #13989). Six parts start from
   no Ukrainian: four letters to a first blend and worked word; the other eight blending letters with modelled
-  examples; three supported greeting letters for the greeting word; a two-turn readable greeting (dialogue in
-  s4); supported blending rehearsal; the unaided first reading attempt on the nine held-out items. The full
-  meeting, check-in, name exchange and register contrast, and the five-action conversation check, move to a
-  later qualifying point; the supported pass through all 33 letters moves to Lesson 2.
-  Independent advisory corrections before the plan review: the worked blend of W-101 joins its two different
-  syllables; every letter has a model heard in an existing recording (W-359 and W-364 join the worked words), and
-  words without a recording promise none; recordings play whole and the page says where to listen; the first attempt
-  scores letter sounds in order, not stress or meaning, and reports transfer for the eleven letters its items
-  contain. Bound plan review corrections: spoken syllable splits, one rule for softness in scoring, a greeting
-  exchange that checks recognition in print before the spoken answer, and a worked tongue cue for softer consonants
-  that have no recording. Sound carriers (CTO ruling on the first lesson): each not yet readable example word
-  appears only in the introduction of its letter with that letter marked; rehearsal and feedback play words the
-  learner can read; the recorded phrase V-102 leaves the lesson. Rendered-lesson corrections: five
-  independent recognition choices, feedback after every first spoken answer, letter recordings kept out of the
-  reference tabs, and a pack record for the State Standard model of the greeting. The recognition choices become
-  unscored rehearsal; two recordings of the greeting not heard before carry the spoken answer and one choice of
-  meaning.'
+  examples; three supported greeting letters for the greeting word; a two-turn readable greeting (dialogue in s4);
+  supported blending rehearsal; the unaided first reading attempt on the nine held-out items. The full meeting,
+  check-in, name exchange and register contrast, and the five-action conversation check, move to a later qualifying
+  point; the supported pass through all 33 letters moves to Lesson 2. Independent advisory corrections before the plan
+  review: the worked blend of W-101 joins its two different syllables; every letter has a model heard in an existing
+  recording (W-359 and W-364 join the worked words), and words without a recording promise none; recordings play whole
+  and the page says where to listen; the first attempt scores letter sounds in order, not stress or meaning, and
+  reports transfer for the eleven letters its items contain. Bound plan review corrections: spoken syllable splits,
+  one rule for softness in scoring, a greeting exchange that checks recognition in print before the spoken answer, and
+  a worked tongue cue for softer consonants that have no recording. Sound carriers (CTO ruling on the first lesson):
+  each not yet readable example word appears only in the introduction of its letter with that letter marked; rehearsal
+  and feedback play words the learner can read; the recorded phrase V-102 leaves the lesson. Rendered-lesson
+  corrections: five independent recognition choices, feedback after every first spoken answer, letter recordings kept
+  out of the reference tabs, and a pack record for the State Standard model of the greeting. The exchange, the
+  recognition choices and the spoken try are unscored practice on the page; following and answering a greeting are
+  checked after the lesson, with the lesson closed, on two recordings the lesson never plays. Review basis: the review
+  reads the pack named in its own input list. Until a review approves the plan, evidence_ref keeps the hash of the
+  last promoted pack; promotion then sets it to the reviewed pack.'
 arc_ref:
   level: a1
   position: 1
@@ -72,12 +73,12 @@ lessons:
     twelve-letter blending set that the first attempt draws on, and Lessons 2, 3 and 5 give В, И and П their
     systematic teaching. «Привіт» is here as an attested first greeting (T-109, ULP 1-01); the PULS level list has no
     entry for it, and the State Standard 2024 has it in an A1 model for a short written message («Привіт із Києва»,
-    section 1.3.1.1; S-104). Part 4 is a two-turn readable greeting. Part 5 rehearses, with support, every reading
-    pattern the first attempt uses, on teaching examples only: open syllables (ма, мо, та, то, су, лу, но, не, ка,
-    ра), softening before і (лі, мі, сі, кі), closed words (кіт, сік), two-syllable words (мама, тато, літак), a
-    three-syllable word (молоко), words with two consonants together (сумка, метро) and, as a longer supported
-    example, «сестра» with three (стр), plus pointing to a letter from its sound. Part 6 is the unaided first reading
-    attempt.
+    section 1.3.1.1; the evidence pack quotes it directly, S-104, lines 348-351 of the standard text). Part 4 is a
+    two-turn readable greeting. Part 5 rehearses, with support, every reading pattern the first attempt uses, on
+    teaching examples only: open syllables (ма, мо, та, то, су, лу, но, не, ка, ра), softening before і (лі, мі, сі,
+    кі), closed words (кіт, сік), two-syllable words (мама, тато, літак), a three-syllable word (молоко), words with
+    two consonants together (сумка, метро) and, as a longer supported example, «сестра» with three (стр), plus
+    pointing to a letter from its sound. Part 6 is the unaided first reading attempt.
 
     The check-in, the name exchange, the formal meeting and the ти/ви register contrast are not in this
     lesson: their words contain letters that are not taught yet. The five-action conversation check (A1 plan,
@@ -150,6 +151,30 @@ lessons:
     and then the last sound of «ананас»; «ла», the letter л in print, said hard, that is, without the lift of the
     tongue shown in s2, and the а of «мама» (V-133); «море», split мо-ре, the м of «мама», the last sound of «тато»
     (V-134), the р of «сестра» (V-135), and the letter е in print. The learner then reads the marked items again.
+
+    After-lesson greeting check (not printed on the learner page): whether the learner follows and answers the
+    greeting (A1 plan, Pilot item 5) is recorded after the lesson, not on the page. First the learner closes the
+    lesson, its workbook and all its tabs. Until both first answers are written down, no Ukrainian print, gloss,
+    model, script, coaching or hint is available. An observer plays two recordings of «Привіт» that the lesson never
+    plays and no tab offers: V-162, then V-161, both from ULP 1-01 and both in the evidence pack with their listening
+    records. The permitted aids are the same for everyone: plain English instructions, up to two plays of each
+    recording and, for V-161 only, three English meanings to choose from, those of «тато», «Привіт» and «мама»,
+    without the Ukrainian words. V-162 plays as a friend's greeting; the observer asks in English for an answer aloud
+    and does not name the word. Then V-161 plays and the learner chooses what the word means; the question mentions
+    neither a friend nor a greeting. The spoken answer comes first, so the English meanings cannot help it. The
+    observer writes down both first answers before any feedback. Only then does the observer show «Привіт!», say what
+    to compare, as in s4, and play both recordings again for a second try. Second tries are written down apart and
+    never replace the first answers.
+
+    After-lesson greeting results: two, reported apart from each other and from the nine-item reading result. Answered
+    comes from the first spoken answer to V-162; a «Привіт» the observer can recognise counts, and a hard в or a
+    misplaced stress is a separate pronunciation note. Followed comes from the first choice for V-161. Opening the
+    lesson, seeing or hearing a gloss or a model, a third play, or any help or feedback before an answer is
+    assistance: that answer is written down as assisted and does not count as an unaided success. A blank answer, or
+    stopping because it is too hard, counts as a failure. Every learner who starts stays in the count, so assistance
+    never makes the group smaller. One choice among three meanings can be a lucky guess, so followed is one
+    observation and not proof of the skill. Eligibility, exclusions and reporting follow the A1 plan, "Who counts in
+    the pilot".
   inventory:
     phonetics:
       letters:
@@ -414,8 +439,6 @@ lessons:
     - V-101
     - V-133
     - V-134
-    - V-161
-    - V-162
     practice: []
     needs: []
   - id: s5
@@ -548,13 +571,7 @@ lessons:
       is the В sound for reading «Привіт».
   - evidence: V-101
     use: Standalone Anna Ohoiko recording of «Привіт.» (0.0 to 0.71 s), played for the whole word in s3, as the
-      matching recording for both lines of the two-turn greeting in s4, and in the unscored rehearsal there.
-  - evidence: V-161
-    use: A different recording of «Привіт» from ULP 1-01 (323.6 to 324.6 s), heard for the first time in the scored
-      choice of s4 and offered nowhere earlier.
-  - evidence: V-162
-    use: A different recording of «Привіт» from ULP 1-01 (259.4 to 259.98 s), heard for the first time as the friend's
-      greeting the learner answers in s4 and offered nowhere earlier.
+      matching recording for both lines of the two-turn greeting in s4, and in the unscored practice there.
   - evidence: V-136
     use: Standalone Anna Ohoiko recording of the held-out word «місто» (0.0 to 0.65 s), played only after the
       first reading attempt is recorded.
@@ -573,22 +590,12 @@ lessons:
       the same three words. The page says that a word can play again, so the words already used never give the next
       answer away. The learner makes all five first choices before any answer is shown. Then the page gives the word
       in each recording and the sounds to listen for, and the learner plays any missed recording and chooses again.
-      The rehearsal uses recordings the learner already knows, so it gives no result. The scored part uses two other
-      recordings of «Привіт», V-162 and V-161, both from ULP 1-01. They play nowhere earlier in the lesson, and
-      Vocabulary and Resources do not offer them. First the learner scrolls until the printed words are off the
-      screen. V-162 plays as a friend's greeting; the page asks in English for an answer aloud and does not name or
-      print the word. Then V-161 plays, and the learner chooses what it means from the English meanings of «тато»,
-      «Привіт» and «мама»; the Ukrainian words are not printed with the choice. The question is neutral: it does not
-      mention a friend or a greeting, so only the recording tells the answer. The learner may play each recording
-      twice before answering. The spoken answer comes before the choice, so the English meanings cannot help it, and
-      neither answer is corrected before both are given. Then, right or wrong, the page always shows «Привіт!» and
-      says what to compare: п at the start, the softer в before і, more force on the second syllable, and т at the
-      end. Both recordings play once more and the learner chooses and answers again. Write down two results,
-      separately from the reading result in s6: answered, from the first spoken answer to V-162, and followed, from
-      the first choice for V-161. One choice among three meanings can be a lucky guess, so followed is one observation
-      and not proof of the skill. Rehearsal choices and second tries are written down apart and never replace these
-      results. The page itself does not record or judge the answers and does not lock the Check button: an observer
-      writes down both first answers, and an answer given after its feedback was opened is marked as no result.
+      The rehearsal uses recordings the learner already knows, so it gives no result. Last comes a spoken try, also
+      not scored: Olena's line plays once more (V-101), with the print still in view, and the learner answers aloud as
+      John. Then, right or wrong, the page always shows «Привіт!» and says what to compare: п at the start, the softer
+      в before і, more force on the second syllable, and т at the end. The learner may play the line and answer again.
+      This step gives no result for following or answering a greeting. Both are checked after the lesson, with the
+      lesson closed, as the rationale sets out.
     setting: Two friends meeting informally.
     speakers:
     - name: Олена
@@ -608,8 +615,6 @@ lessons:
     - V-101
     - V-133
     - V-134
-    - V-161
-    - V-162
   practice:
     vocabulary: core
     stress:
