@@ -1,5 +1,5 @@
 lessons:
-- entry_sha256: 320afbb62e7c80336eeee20363a1b6e20ef7b8e56144cde831c252b2d73bbd58
+- entry_sha256: 10d2036ac83b76a9c6fa76e2dbc55513e733c3cf49ff7c17672c164d7f06f5a3
   n: 1
   records:
   - id: S-101
@@ -57,9 +57,9 @@ lessons:
   - id: V-132
     sha256: 9bcbde98376ddebd3e2eaab6d1aab6cda645a2f939ea093c2ce736fccfc1d883
   - id: V-133
-    sha256: 93ac08eb26e57ff64865d76349ce86b424adb62d2f4db93da5e80462cb2e5cb4
+    sha256: a0976f7c6d2abc0333fad3d3b8b5955758906d3ea8458ef4bd203b5aedbafcd7
   - id: V-134
-    sha256: 1d33d955d78737a1580c983f39b3fc158418b83a1593dcdd79cbc0e998079dba
+    sha256: 3760d248e5ea9a8827541d981bac7476f24bb400136de034bb15baff1251ddf1
   - id: V-135
     sha256: 190dd8cf0f0e1f35525345796f1f56e3e79e12aecd7e5c315c6e108c14812550
   - id: V-136
@@ -72,6 +72,10 @@ lessons:
     sha256: 4c033d405bb2fbedb2eda0cb4a2a0ed574f227c88fbf5ec5f698610f0fa71f99
   - id: V-160
     sha256: 325fcb22c0e6914ec4ce9a519d5c388a8e4cb4afe8ce2e441a835a4f70ea81c5
+  - id: V-161
+    sha256: 7f4e9146fa06c889b34a83b0fd59d9424acc2e3f005f1043db6abfbb5d7c4b93
+  - id: V-162
+    sha256: 89c19fa1c308839122582c5fe0a7e50416cfdfe6226344ab12bb955ed30edbd8
   - id: W-074
     sha256: 64b1058c9e89c4eb0eefbff6fac830d4a118e87bf464a3f9784de256a9776cae
   - id: W-081

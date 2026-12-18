@@ -46,7 +46,9 @@ changelog:
   appears only in the introduction of its letter with that letter marked; rehearsal and feedback play words the
   learner can read; the recorded phrase V-102 leaves the lesson. Rendered-lesson corrections: five
   independent recognition choices, feedback after every first spoken answer, letter recordings kept out of the
-  reference tabs, and a pack record for the State Standard model of the greeting.'
+  reference tabs, and a pack record for the State Standard model of the greeting. The recognition choices become
+  unscored rehearsal; two recordings of the greeting not heard before carry the spoken answer and one choice of
+  meaning.'
 arc_ref:
   level: a1
   position: 1
@@ -412,6 +414,8 @@ lessons:
     - V-101
     - V-133
     - V-134
+    - V-161
+    - V-162
     practice: []
     needs: []
   - id: s5
@@ -543,8 +547,14 @@ lessons:
     use: Anna Ohoiko alphabet recording for letter В with «валіза» (0.0 to 2.13 s); the first sound of «валіза»
       is the В sound for reading «Привіт».
   - evidence: V-101
-    use: Standalone Anna Ohoiko recording of «Привіт.» (0.0 to 0.71 s), played for the whole word in s3 and as
-      the matching recording for both lines of the two-turn greeting in s4.
+    use: Standalone Anna Ohoiko recording of «Привіт.» (0.0 to 0.71 s), played for the whole word in s3, as the
+      matching recording for both lines of the two-turn greeting in s4, and in the unscored rehearsal there.
+  - evidence: V-161
+    use: A different recording of «Привіт» from ULP 1-01 (323.6 to 324.6 s), heard for the first time in the scored
+      choice of s4 and offered nowhere earlier.
+  - evidence: V-162
+    use: A different recording of «Привіт» from ULP 1-01 (259.4 to 259.98 s), heard for the first time as the friend's
+      greeting the learner answers in s4 and offered nowhere earlier.
   - evidence: V-136
     use: Standalone Anna Ohoiko recording of the held-out word «місто» (0.0 to 0.65 s), played only after the
       first reading attempt is recorded.
@@ -557,19 +567,27 @@ lessons:
       carry the stress mark from the word store, and each line plays the matching recording V-101, in Anna Ohoiko's
       voice. One English gloss, "Hi!", comes below the whole exchange, not beside the lines. Every letter in both
       lines was taught in s1 to s3. Earlier knowledge: the sound, print and meaning of «Привіт» from s3. First the
-      exchange plays and the learner reads along; nothing is scored. Then three taught words stand on the page without
-      meanings: «мама», «Привіт» and «тато». Five recordings play one at a time, in this order: V-133, V-101, V-134,
-      V-101, V-133. Each time the learner chooses the word just heard from the same three words. The page says that a
-      word can play again, so the words already used never give the next answer away. The learner makes all five first
-      choices before any answer is shown. Then the page gives the word in each recording and the sounds to listen for,
-      and the learner plays any missed recording and chooses again. The greeting is followed when the first choice is
-      «Привіт» for both plays of V-101 and for no other recording. Next the learner scrolls until the printed words
-      are off the screen, V-101 plays as a friend's greeting, and the learner's own turn is left open: the learner
-      answers aloud with «Привіт!». After that first answer, right or wrong, the page always shows «Привіт!» and says
-      what to compare: п at the start, the softer в before і, more force on the second syllable, and т at the end. The
-      greeting plays once more and the learner answers again. Write down two results, followed and answered, from the
-      five first choices and the first spoken answer only, separately from the reading result in s6. Second tries are
-      written down apart and never replace them.
+      exchange plays and the learner reads along; nothing is scored. Then comes a rehearsal, also not scored: three
+      taught words stand on the page without meanings: «мама», «Привіт» and «тато». Five recordings play one at a
+      time, in this order: V-133, V-101, V-134, V-101, V-133. Each time the learner chooses the word just heard from
+      the same three words. The page says that a word can play again, so the words already used never give the next
+      answer away. The learner makes all five first choices before any answer is shown. Then the page gives the word
+      in each recording and the sounds to listen for, and the learner plays any missed recording and chooses again.
+      The rehearsal uses recordings the learner already knows, so it gives no result. The scored part uses two other
+      recordings of «Привіт», V-162 and V-161, both from ULP 1-01. They play nowhere earlier in the lesson, and
+      Vocabulary and Resources do not offer them. First the learner scrolls until the printed words are off the
+      screen. V-162 plays as a friend's greeting; the page asks in English for an answer aloud and does not name or
+      print the word. Then V-161 plays, and the learner chooses what it means from the English meanings of «тато»,
+      «Привіт» and «мама»; the Ukrainian words are not printed with the choice. The question is neutral: it does not
+      mention a friend or a greeting, so only the recording tells the answer. The learner may play each recording
+      twice before answering. The spoken answer comes before the choice, so the English meanings cannot help it, and
+      neither answer is corrected before both are given. Then, right or wrong, the page always shows «Привіт!» and
+      says what to compare: п at the start, the softer в before і, more force on the second syllable, and т at the
+      end. Both recordings play once more and the learner chooses and answers again. Write down two results,
+      separately from the reading result in s6: answered, from the first spoken answer to V-162, and followed, from
+      the first choice for V-161. One choice among three meanings can be a lucky guess, so followed is one observation
+      and not proof of the skill. Rehearsal choices and second tries are written down apart and never replace these
+      results.
     setting: Two friends meeting informally.
     speakers:
     - name: Олена
@@ -589,6 +607,8 @@ lessons:
     - V-101
     - V-133
     - V-134
+    - V-161
+    - V-162
   practice:
     vocabulary: core
     stress:

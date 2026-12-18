@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: ebbb7f48f60f0da342d0568a42833268df154119
+  mcp_commit: e5d093d3f17af8b42d3a61675bd76416fad521a1
   overrides_sha256: 2d777b2f4f6b948e46aa1654f5c7b8febe87b865a34a25a23198ab092647bcba
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: 78f97febaf858dae1e203670839a44db97a1ae376eb47d0d398c819d6eeb9fd5
@@ -1129,7 +1129,10 @@ videos:
     - W-081
   title: мама (mum)
   url: https://www.buzzsprout.com/1370836/episodes/5566324-ulp-1-06-talking-about-family-in-ukrainian-i-have.mp3#t=292.75,293.43
-  use: Recorded reading word «мама» from ULP 1-06 (clip 12-w03, 292.75 to 293.43 s).
+  use: 'Recorded reading word «мама» from ULP 1-06 (clip 12-w03, 292.75 to 293.43 s). Independent listening check by gpt-6.3-astra
+    on the publisher MP3 (source sha256 bec9378963f27b18efe0bef97d6a002dcdcd40ccc1f9d68c01cbb9038eb32848, 9329759 bytes),
+    clip sha256 d74c704edc0afb68bbca6e411fd8f5655170609d8583d62ce0690fcf0a8b1a51 as mono 16 kHz PCM WAV: both syllables of
+    «мама» are audible. Review result sha256 6cbc3e152e19415b400d0bba4fd690689cd279ec564903a4a4b6cb29fc03500f.'
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/episode6/
@@ -1147,7 +1150,10 @@ videos:
     - W-101
   title: тато (dad)
   url: https://www.buzzsprout.com/1370836/episodes/5566324-ulp-1-06-talking-about-family-in-ukrainian-i-have.mp3#t=303.5,304.08
-  use: Recorded reading word «тато» from ULP 1-06 (clip 12-w04, 303.5 to 304.08 s).
+  use: 'Recorded reading word «тато» from ULP 1-06 (clip 12-w04, 303.5 to 304.08 s). Independent listening check by gpt-6.3-astra
+    on the publisher MP3 (source sha256 bec9378963f27b18efe0bef97d6a002dcdcd40ccc1f9d68c01cbb9038eb32848, 9329759 bytes),
+    clip sha256 ade2d39e278f76e3e2207e5d5e9dc03cdaea062ff366220b8b409e4fbff6308d as mono 16 kHz PCM WAV: both different syllables
+    of «тато» are audible, in order. Review result sha256 6cbc3e152e19415b400d0bba4fd690689cd279ec564903a4a4b6cb29fc03500f.'
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-essential/
@@ -1609,3 +1615,47 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3
   use: Supported alphabet pass recording for letter Я with example word «я́блуко» (apple) by Anna Ohoiko (0.0 to 2.19 s) —
     л before у is hard [л].
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode1/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-18'
+    final_url: https://audio.buzzsprout.com/qi0j2h3y3s6dmxszxl2kkkaqpqs9?response-content-disposition=inline
+    http_status: 200
+  id: V-161
+  models:
+    letters: []
+    segment: 323.6–324.6
+    words:
+    - W-074
+  title: Привіт (Hi)
+  url: https://www.buzzsprout.com/1370836/episodes/5566339-ulp-1-01-informal-greetings-in-ukrainian.mp3#t=323.6,324.6
+  use: 'Recording of «Привіт» from ULP 1-01, the repeat-after-me section (323.6 to 324.6 s); a different take from V-101.
+    Independent listening check by gpt-6.3-astra on the publisher MP3 (source sha256 28608bcfcb9e5b8e35fe7b0346985ebf246149470c87b4880528d6a37bff6b57,
+    12446429 bytes), clip sha256 9fbb34b360aad9a05cdf7412a660e30062f90edd08f1f54c8833686fa16adfc6 as mono 16 kHz PCM WAV:
+    «Приві́т» with a clear stressed і in the second syllable, slower and longer than V-101, no intelligible neighbouring speech
+    or music. Review result sha256 e5cd21bf3c2d0163c7359e50087805118a592d17531ff4bd68463eb7c1c7a2b9.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode1/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-18'
+    final_url: https://audio.buzzsprout.com/qi0j2h3y3s6dmxszxl2kkkaqpqs9?response-content-disposition=inline
+    http_status: 200
+  id: V-162
+  models:
+    letters: []
+    segment: 259.4–259.98
+    words:
+    - W-074
+  title: Привіт (Hi)
+  url: https://www.buzzsprout.com/1370836/episodes/5566339-ulp-1-01-informal-greetings-in-ukrainian.mp3#t=259.4,259.98
+  use: 'Recording of «Привіт» from ULP 1-01, the park dialogue, second exchange (259.4 to 259.98 s); a different take from
+    V-101. Independent listening check by gpt-6.3-astra on the publisher MP3 (source sha256 28608bcfcb9e5b8e35fe7b0346985ebf246149470c87b4880528d6a37bff6b57,
+    12446429 bytes), clip sha256 4131ef564caf9783e5b77aa0cc723e11cbfc604a647dade62cd19a689d357576 as mono 16 kHz PCM WAV:
+    «Приві́т» with a clear stressed і in the second syllable, brisker than V-101, slight background noise at the opening,
+    no intelligible neighbouring speech or music. Review result sha256 e5cd21bf3c2d0163c7359e50087805118a592d17531ff4bd68463eb7c1c7a2b9.'
