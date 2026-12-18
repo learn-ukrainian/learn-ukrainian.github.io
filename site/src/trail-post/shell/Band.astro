@@ -1,0 +1,11 @@
+---
+import type { A1OrnamentId } from '../art/motifs';
+interface Props { mark: A1OrnamentId; beat: 1 | 5 | 8 }
+const { mark, beat } = Astro.props;
+const widths = { 1: [46,46,46,46,46], 5: [28,59,32,59,28], 8: [44,34,27,34,44] }[beat];
+---
+<svg class="band" viewBox="0 0 300 80" aria-hidden="true">
+  {widths.map((size, i) => <use href={'#tp-m-' + mark} width={size} height={size}
+    x={150 + (i - 2) * 55 - size/2}
+    y={40 - size/2 + (size < 40 ? (i % 2 ? 10 : -10) : 0)} />)}
+</svg>

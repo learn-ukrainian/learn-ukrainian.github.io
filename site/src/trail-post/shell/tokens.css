@@ -1,0 +1,76 @@
+[data-trail-post] {
+  color-scheme: light;
+  --lu-bg: #faf5e8;
+  --lu-page-bg: #faf5e8;
+  --lu-surface: #fffdf6;
+  --lu-surface-raised: #fffdf6;
+  --lu-surface-muted: #f3e7d2;
+  --lu-header-bg: #fffdf6;
+  --lu-text: #123b35;
+  --lu-text-muted: #465e57;
+  --lu-primary: #a1341c;
+  --lu-accent: #a2351c;
+  --lu-on-accent: #fffdf6;
+  --lu-on-primary: #fffdf6;
+  --lu-on-primary-fill: #fffdf6;
+  --lu-state-correct-fg: #13604f;
+  --lu-state-wrong-fg: #a1341c;
+  --lu-border: #616d61;
+  --tp-rule: #c9c3aa;
+  --tp-focus: #1146bf;
+  --tp-shadow: #6c481920;
+  --tp-stamp-paper: #fff1cf;
+  --tp-stamp-ink: #472a23;
+  --tp-serif: Georgia, 'Times New Roman', 'Noto Sans', serif;
+  --tp-sans: Arial, 'Noto Sans', sans-serif;
+}
+[data-trail-post][data-theme='dark'] {
+  color-scheme: dark;
+  --lu-bg: #10232b;
+  --lu-page-bg: #10232b;
+  --lu-surface: #19333b;
+  --lu-surface-raised: #19333b;
+  --lu-surface-muted: #264550;
+  --lu-header-bg: #19333b;
+  --lu-text: #fff2d6;
+  --lu-text-muted: #c0d4cd;
+  --lu-primary: #ffb886;
+  --lu-accent: #ffb786;
+  --lu-on-accent: #12222d;
+  --lu-on-primary: #12222d;
+  --lu-on-primary-fill: #12222d;
+  --lu-state-correct-fg: #a2e8c2;
+  --lu-state-wrong-fg: #ffb886;
+  --lu-border: #a3b8b2;
+  --tp-rule: #506364;
+  --tp-focus: #ffe343;
+  --tp-shadow: rgba(0, 0, 0, 0.35);
+  --tp-stamp-paper: #fff1cf;
+  --tp-stamp-ink: #472a23;
+}
+@media (prefers-color-scheme: dark) {
+  [data-trail-post]:not([data-theme='light']) {
+    color-scheme: dark;
+    --lu-bg: #10232b;
+    --lu-page-bg: #10232b;
+    --lu-surface: #19333b;
+    --lu-surface-raised: #19333b;
+    --lu-surface-muted: #264550;
+    --lu-header-bg: #19333b;
+    --lu-text: #fff2d6;
+    --lu-text-muted: #c0d4cd;
+    --lu-primary: #ffb886;
+    --lu-accent: #ffb786;
+    --lu-on-accent: #12222d;
+    --lu-on-primary: #12222d;
+    --lu-on-primary-fill: #12222d;
+    --lu-state-correct-fg: #a2e8c2;
+    --lu-state-wrong-fg: #ffb886;
+    --lu-border: #a3b8b2;
+    --tp-rule: #506364;
+    --tp-focus: #ffe343;
+    --tp-shadow: rgba(0, 0, 0, 0.35);
+    --tp-stamp-paper: #fff1cf;
+    --tp-stamp-ink: #472a23;
+  }
+}

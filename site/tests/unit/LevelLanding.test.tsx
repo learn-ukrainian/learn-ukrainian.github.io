@@ -108,7 +108,6 @@ function landingInput(track: string) {
 describe('LevelLanding rendered from the committed track landings', () => {
   const tracks = [
     { track: 'c1', level: 'C1' },
-    { track: 'bio', level: 'BIO' },
     { track: 'folk', level: 'FOLK' },
   ];
 
@@ -124,7 +123,7 @@ describe('LevelLanding rendered from the committed track landings', () => {
     });
   }
 
-  for (const track of ['bio', 'folk']) {
+  for (const track of ['folk']) {
     it(`${track} landing keeps available modules as real links`, () => {
       const { moduleCount, items } = landingInput(track);
       render(<LevelLanding level={track.toUpperCase()} moduleCount={moduleCount} modules={[{ unit: 'All', items }]} />);

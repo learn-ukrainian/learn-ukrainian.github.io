@@ -1,0 +1,112 @@
+// Test-only Astro project. Nothing under src/pages imports this module. The real
+// catalog has no environment variable, URL or build mode that can expose a draft.
+import { execFileSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+export function buildFixture() {
+  const root = mkdtempSync(join(tmpdir(), 'trail-post-stories-'));
+  symlinkSync(resolve('node_modules'), join(root, 'node_modules'), 'dir');
+  for (const path of [
+    'pages/bio',
+    'data/bio/retired.mjs',
+    'data/bio/entries/danylo-romanovych',
+    'data/arc-a1.json',
+    'trail-post',
+    'lib/a1-entry.ts',
+    'lib/public-tracks.ts',
+    'lib/public-tracks.mjs',
+    'lib/i18n',
+  ]) {
+    cpSync(join('src', path), join(root, 'src', path), { recursive: true });
+  }
+  const data = join(root, 'src/data/bio');
+  const first = join(data, 'entries/danylo-romanovych');
+  const second = join(data, 'entries/fixture');
+  const save = (path, value) => writeFileSync(path, JSON.stringify(value));
+  const original = JSON.parse(readFileSync(join(first, 'entry.json'), 'utf8'));
+  save(join(first, 'entry.json'), { ...original, published: true });
+  mkdirSync(second);
+  // Use the supplied licensed photographs, with their credits. All story data
+  // below are test labels, not claims about a second historical person.
+  const [opening, picture] = original.pictures;
+  for (const { file } of [opening, picture]) {
+    for (const suffix of ['.webp', '@2x.webp'])
+      cpSync(join(first, file + suffix), join(second, file + suffix));
+  }
+  const paragraph = (n, label) => ({
+    n,
+    text: [label, { word: 0, label: 'слова' }],
+    evidence: '<strong>Evidence ' + n + '</strong>',
+  });
+  const relative = (name) => ({ name, note: '<p>' + name + '</p>' });
+  save(join(second, 'entry.json'), {
+    published: true,
+    person: 900,
+    title: 'Test reader',
+    role: 'Fixture',
+    period: 'II',
+    era: 'pine',
+    duration: '2 parts',
+    opening,
+    chapters: [
+      { number: 'I', title: 'First part', paragraphs: [paragraph(7, 'First ')] },
+      { number: 'II', title: 'Last part', paragraphs: [paragraph(23, 'Other ')] },
+    ],
+    maps: [
+      '<svg class="geo" viewBox="0 0 360 292" aria-hidden="true"><g data-place="42"><circle class="pin" cx="70" cy="85" r="4"/><text x="80" y="85">A</text></g><g data-place="53"><circle class="pin" cx="210" cy="150" r="4"/><text x="220" y="150">B</text></g></svg>',
+    ],
+    stops: [
+      { paragraph: 7, pin: 42, town: 'A', date: 'I', map: 0, approx: false },
+      { paragraph: 23, pin: 53, town: 'B', date: 'II', map: 0, approx: true },
+    ],
+    glossary: [{ word: 'Test term', meaning: 'Test meaning', source: 'Test source' }],
+    years: [{ paragraph: 23, date: 'II', event: 'A turning point', link: 'Last part' }],
+    family: {
+      before: [relative('Before')],
+      beside: [{ name: 'Test reader', note: '' }],
+      after: [relative('After')],
+    },
+    world: ['World event'],
+    witness: ['<p>First-hand account</p>'],
+    unknown: '<p>Open question</p>',
+    sourceIntro: 'Test references',
+    sources: [
+      { id: 'ev1', title: 'Evidence', body: [] },
+      { id: 'credit', title: 'Credits', body: [] },
+    ],
+    pictures: [picture],
+    visit: ['<p>Visit</p>'],
+    media: ['<p>Recording</p>'],
+    sentence: ['Keep this sentence.'],
+    attribution: 'Attribution',
+    next: { title: 'Next person', body: ['<p>Next story</p>'] },
+    exercises: [
+      '<section><h2>Exercise</h2><button data-reveal aria-expanded="false" aria-controls="extra">Reveal</button><p id="extra">Answer</p></section>',
+    ],
+  });
+  save(join(data, 'people.json'), [
+    { n: 10, name: original.title },
+    { n: 900, name: 'Test reader' },
+    { n: 980, name: 'Future reader' },
+  ]);
+  save(join(data, 'timeline.json'), {
+    published: true,
+    dates: [10, 900, 980].map((n) => ({
+      n,
+      years: 'Test years ' + n,
+      source: 'https://example.org/' + n,
+      checked: true,
+      period: n === 10 ? 'Test I' : 'Test II',
+      tone: n === 10 ? 'ochre' : 'pine',
+    })),
+  });
+  execFileSync(resolve('node_modules/.bin/astro'), ['build'], { cwd: root, stdio: 'pipe' });
+  return root;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  console.log(join(buildFixture(), 'dist'));
+}

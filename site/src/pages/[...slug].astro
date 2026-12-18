@@ -291,15 +291,17 @@ const searchItems: SearchItem[] = [
 
 export async function getStaticPaths() {
   const normalizeDocId = (id: string) => id.replace(/\.mdx?$/, '').replace(/\/index$/, '');
-  const publicLessonPrefixes = new Set(PUBLIC_TRACK_IDS);
+  // File routes own these sections, including their landing pages.
+  const dedicated = new Set(['bio']);
+  const publicLessonPrefixes = new Set(PUBLIC_TRACK_IDS.filter((id) => !dedicated.has(id)));
   const hiddenDocs = new Set(['a1-v1/review-clears-needs-human']);
-  const configuredTracks = [...PUBLIC_TRACK_IDS];
+  const configuredTracks = [...publicLessonPrefixes];
   const pathDocs = await getCollection('docs');
   const landingDocsByPathTrack = new Map<string, DocsEntry>();
   const docs = pathDocs.filter((entry) => {
     const id = normalizeDocId(entry.id);
     const track = id.split('/')[0];
-    if (!isPublicTrack(track)) return false;
+    if (!isPublicTrack(track) || dedicated.has(track)) return false;
     if (id !== 'index' && id === track) {
       landingDocsByPathTrack.set(track, entry);
       return false;

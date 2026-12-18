@@ -1,0 +1,47 @@
+---
+import type { Period } from './story';
+interface Props { periods: Period[] }
+const { periods } = Astro.props;
+---
+<div class="periods">
+  <label class="only-js">Пошук за іменем <input type="search" autocomplete="off" /></label>
+  {periods.map(({ label, rows, tone }) => (
+    <section data-era={tone}>
+      <h2>{label}</h2>
+      <ol>
+        {rows.map(row => (
+          <li>
+            <span>{row.years}</span>
+            <div>{row.href ? <a href={row.href}>{row.name}</a> : <>{row.name} <small>Незабаром</small></>}</div>
+            <a href={row.source}>Джерело</a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</div>
+<script>
+  for (const list of document.querySelectorAll('.periods')) {
+    const field = list.querySelector('input')!;
+    field.addEventListener('input', () => {
+      const term = field.value.trim().toLocaleLowerCase('uk');
+      for (const section of list.querySelectorAll('section')) {
+        for (const row of section.querySelectorAll('li')) {
+          row.hidden = !row.querySelector('div')!.textContent.toLocaleLowerCase('uk').includes(term);
+        }
+        section.hidden = !section.querySelector('li:not([hidden])');
+      }
+    });
+  }
+</script>
+<style>
+  .periods { margin-block: 2rem; }
+  input { font:inherit; color:inherit; background:var(--surface); border:1px solid var(--border); padding:.5rem; border-radius:.5rem; max-width:100%; }
+  h2 { margin-top:2rem; padding:1rem; border-left:.35rem solid var(--period); color:var(--period); background:color-mix(in srgb,var(--period) 9%,var(--surface)); }
+  ol { padding:0 1rem; margin:0; }
+  li {display:grid;grid-template-columns:minmax(9rem,1fr) 3fr auto; align-items:baseline;gap:1rem; padding:1rem 0;border-bottom:1px solid var(--rule)}
+  span {color:var(--period);font-weight:700}
+  div > a {font-weight:700}
+  small, li > a {font-size:.9rem;color:var(--soft)}
+  @media(max-width:650px){li{grid-template-columns:1fr auto; gap:.3rem}li div{grid-column:1/-1;grid-row:2}}
+</style>

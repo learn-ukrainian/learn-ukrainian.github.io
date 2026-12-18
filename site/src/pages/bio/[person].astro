@@ -1,0 +1,10 @@
+---
+import { loadPublished } from '../../trail-post/bio/catalog';
+import { section } from '../../trail-post/bio/section';
+import StoryReader from '../../trail-post/shell/StoryReader.astro';
+
+export function getStaticPaths() {
+  return loadPublished().map(story => ({ params: { person: story.slug }, props: { story } }));
+}
+---
+<StoryReader story={Astro.props.story} section={section} />

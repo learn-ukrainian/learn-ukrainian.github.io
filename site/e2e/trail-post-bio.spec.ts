@@ -1,0 +1,267 @@
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Page } from '@playwright/test';
+import { expect, test } from './support/hardened-browser.mjs';
+import { buildFixture } from '../src/trail-post/bio/build-fixture.mjs';
+import { retired } from '../src/data/bio/retired.mjs';
+
+const read = (file: string) => readFileSync(file, 'utf8');
+const hash = (file: string) => createHash('sha256').update(readFileSync(file)).digest('hex');
+const sizes = [390, 1280];
+const themes = ['light', 'dark'] as const;
+
+async function checkPage(page: Page, theme: string) {
+  await expect(page.locator('html[data-trail-post]')).toHaveAttribute('data-theme', theme);
+  await expect(page.locator('body')).toHaveCSS(
+    'background-color',
+    theme === 'dark' ? 'rgb(16, 35, 43)' : 'rgb(250, 245, 232)',
+  );
+  expect(
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      return document.documentElement.scrollWidth <= innerWidth;
+    }),
+  ).toBe(true);
+  await expect(
+    page.locator('script[src^="http"],link[href*="fonts.google"],img[src^="data:"]'),
+  ).toHaveCount(0);
+}
+
+test('retired pages redirect without inbound links, sitemap entries or inline search records', async ({
+  page,
+}) => {
+  const sitemap = readdirSync('dist')
+    .filter((name) => /^sitemap.*\.xml$/.test(name))
+    .map((name) => read(join('dist', name)))
+    .join('');
+  expect(sitemap).toContain('/bio/</loc>');
+  await page.goto('/search/');
+  const search = JSON.parse((await page.locator('[data-search-items]').textContent()) ?? 'null');
+  expect(search).toContainEqual(expect.objectContaining({ href: '/bio/' }));
+  const html = readdirSync('dist', { recursive: true, encoding: 'utf8' })
+    .filter((file) => file.endsWith('.html'))
+    .map((file) => read(join('dist', file)));
+  const inbound = html.flatMap((content) =>
+    [...content.matchAll(/href=["'](\/bio\/[^"'?#]*)/g)].map((m) => m[1]),
+  );
+  for (const slug of retired) {
+    const path = '/bio/' + slug;
+    expect(sitemap).not.toContain(path);
+    expect(JSON.stringify(search)).not.toContain(path);
+    expect(inbound).not.toContain(path + '/');
+    expect(inbound).not.toContain(path);
+    await page.goto(path + '/');
+    await expect(page).toHaveURL(/\/bio\/$/);
+    await expect(page.locator('main h1')).toHaveText('Життєписи');
+  }
+});
+
+test('public output cannot leak draft story text, fixture assets or unchecked timeline data', async ({
+  page,
+}) => {
+  const directory = 'src/data/bio/entries';
+  const drafts = new Set<string>();
+  const signals = ['/bio/fixture/', 'Future reader'];
+  for (const slug of readdirSync(directory)) {
+    const folder = join(directory, slug);
+    const entry = JSON.parse(read(join(folder, 'entry.json')));
+    if (entry.published === true) continue;
+    signals.push(slug, entry.chapters[0].title);
+    for (const name of readdirSync(folder).filter((file) => file.endsWith('.webp'))) {
+      drafts.add(hash(join(folder, name)));
+    }
+  }
+  const leaks: string[] = [];
+  for (const file of readdirSync('dist', { recursive: true, encoding: 'utf8' })) {
+    const path = join('dist', file);
+    if (/\.webp$/i.test(file) && drafts.has(hash(path))) leaks.push(file);
+    if (!/\.(?:html|css|m?js|xml|svg|json)$/i.test(file)) continue;
+    const source = read(path);
+    for (const signal of signals) {
+      if (file.includes(signal) || source.includes(signal))
+        leaks.push(file + ' contains ' + signal);
+    }
+  }
+  expect(leaks).toEqual([]);
+  await page.goto('/bio/');
+  const html = await page.content();
+  expect(html).not.toMatch(/data-trail-post-preview|Private preview|noindex/);
+  const timeline = JSON.parse(read('src/data/bio/timeline.json'));
+  await expect(page.locator('.periods li')).toHaveCount(
+    timeline.published ? timeline.dates.length : 0,
+  );
+  await page.goto('/search/');
+  const index = await page.locator('[data-search-items]').textContent();
+  for (const signal of signals) expect(index).not.toContain(signal);
+});
+
+for (const width of sizes)
+  for (const theme of themes) {
+    test(
+      'public section keeps readable theme, artwork and navigation at ' + width + ' ' + theme,
+      async ({ page }) => {
+        await page.setViewportSize({ width, height: 850 });
+        await page.goto('/bio/?theme=' + theme);
+        await checkPage(page, theme);
+        const scene = page.locator('.scene');
+        await expect(scene).toHaveAttribute(
+          'src',
+          theme === 'dark' ? /songbook-night\./ : /songbook\./,
+        );
+        await expect(page.locator('.guide .band')).toHaveCount(3);
+        await page.locator('.site-menu summary').click();
+        await expect(page.locator('.site-menu a[href="/bio/"]')).toBeVisible();
+        await page.keyboard.press('Escape');
+        await page.locator('#theme').click();
+        await expect(scene).toHaveAttribute(
+          'src',
+          theme === 'dark' ? /songbook\./ : /songbook-night\./,
+        );
+        await page.reload();
+        await checkPage(page, theme === 'dark' ? 'light' : 'dark');
+      },
+    );
+  }
+
+test.describe('isolated static rendering of the same routes with published records', () => {
+  test.describe.configure({ mode: 'default' });
+  let root: string;
+  // Do not write to the certified dist, even temporarily. Only files actually built
+  // by Astro in the isolated project are served, on the same allowed test origin.
+  const files = new Map<string, string>();
+  test.beforeAll(() => {
+    test.setTimeout(120_000);
+    root = buildFixture();
+    const dist = join(root, 'dist');
+    for (const file of readdirSync(dist, { recursive: true, encoding: 'utf8' })) {
+      if (/\.(?:html|css|js|webp|svg|woff2?)$/.test(file)) {
+        files.set('/' + file.replace(/index\.html$/, ''), join(dist, file));
+      }
+    }
+  });
+  test.afterAll(() => {
+    if (root) rmSync(root, { recursive: true });
+  });
+  test.beforeEach(async ({ page, baseURL }) => {
+    await page.route(
+      (url) => url.origin === baseURL && files.has(url.pathname),
+      (route) => route.fulfill({ path: files.get(new URL(route.request().url()).pathname)! }),
+    );
+  });
+
+  test('periods retain unlinked people, sources and working finished links', async ({ page }) => {
+    await page.goto('/bio/');
+    await expect(page.locator('.periods section')).toHaveCount(2);
+    await expect(page.locator('.periods li')).toHaveCount(3);
+    await expect(page.locator('.periods li a[href^="https:"]')).toHaveCount(3);
+    await expect(page.locator('.periods li div a')).toHaveCount(2);
+    await page.locator('.periods input').fill('Future');
+    await expect(page.locator('.periods li:visible')).toHaveCount(1);
+    await expect(page.locator('.periods li:visible div a')).toHaveCount(0);
+    await page.locator('.periods input').fill('Test reader');
+    await page.locator('.periods li:visible div a').click();
+    await expect(page.locator('h1')).toHaveText('Test reader');
+  });
+
+  for (const width of sizes)
+    for (const theme of themes)
+      for (const slug of ['danylo-romanovych', 'fixture']) {
+        test(
+          'data-driven reader, map, dictionary, notes and exercises at ' +
+            width +
+            ' ' +
+            theme +
+            ' ' +
+            slug,
+          async ({ page }) => {
+            const first = slug !== 'fixture';
+            const errors: string[] = [];
+            page.on('pageerror', (error) => errors.push(error.message));
+            await page.setViewportSize({ width, height: 850 });
+            await page.goto('/bio/' + slug + '/?theme=' + theme);
+            await checkPage(page, theme);
+            await expect(page.locator('h1')).toHaveText(first ? 'Данило Романович' : 'Test reader');
+            await expect(page.locator('.chapter')).toHaveCount(first ? 9 : 2);
+            await expect(page.locator('.par')).toHaveCount(first ? 68 : 2);
+            await expect(page.locator('.dates li')).toHaveCount(first ? 12 : 1);
+            await expect(page.locator('.tree a')).toHaveCount(first ? 6 : 2);
+            for (const part of [
+              '.front',
+              '#atlas',
+              '#world',
+              '#witness',
+              '#sources',
+              '#media',
+              '#now',
+              '.sentence',
+              '#next',
+              '#practice',
+            ]) {
+              await expect(page.locator(part)).toHaveCount(1);
+            }
+            await expect(page.locator('details[open]')).toHaveCount(0);
+            const images = page.locator('main img');
+            await expect(images).toHaveCount(first ? 4 : 2);
+            for (const image of await images.all()) {
+              await expect(image).toHaveAttribute('loading', 'lazy');
+              await expect(image).toHaveAttribute('srcset', /\.webp 1x, .+@2x\.webp 2x/);
+              await image.scrollIntoViewIfNeeded();
+              await image.evaluate((img: HTMLImageElement) => img.decode());
+              expect(
+                await image.evaluate(
+                  (img: HTMLImageElement) => img.naturalWidth === Number(img.getAttribute('width')),
+                ),
+              ).toBe(true);
+            }
+            await page.locator('#remember').check();
+            await page.locator('.word').first().click();
+            await expect(page.locator('#dictionary b')).toHaveText(first ? 'княги́ня' : 'Test term');
+            await expect(page.locator('#dictionary p')).toHaveText(
+              first ? 'Дружина князя.' : 'Test meaning',
+            );
+            await page.keyboard.press('Escape');
+            await page.locator('.fn').first().click();
+            await expect(page.locator('#proof .excerpt')).toContainText(
+              first ? 'Л 0032' : 'Evidence 7',
+            );
+            await page.keyboard.press('Escape');
+            await page.locator('#years > summary').click();
+            await page.locator('.dates a').first().click();
+            await expect(page).toHaveURL(first ? /#a2$/ : /#a23$/);
+            await page.evaluate(
+              (id) => {
+                location.hash = id;
+              },
+              first ? 'a30' : 'a7',
+            );
+            await expect(page.locator('#town')).toHaveText(first ? 'Волга' : 'A');
+            if (width === 390) await page.locator('.maphead').click();
+            await expect(page.locator('[data-map]:visible .active')).toHaveAttribute(
+              'data-place',
+              first ? '31' : '42',
+            );
+            await expect(page.locator('#resume')).toHaveAttribute('href', first ? '#ch5' : '#ch1');
+            if (width === 390) await page.locator('.maphead').click();
+            await page.locator('#contents').click();
+            await page.locator('#index a[href="#practice"]').click();
+            await expect(page.locator('#practice')).toHaveAttribute('open', '');
+            if (first) {
+              await page.locator('#practice .card').first().click();
+              await expect(page.locator('#a-n0')).toBeVisible();
+              await page.locator('#t-b').click();
+              await expect(page.locator('#p-b')).toBeVisible();
+              await page.locator('#more').click();
+              await expect(page.locator('#vasylko')).toBeVisible();
+              await page.locator('#lean button').last().click();
+              await expect(page.locator('#end')).toBeVisible();
+            } else {
+              await page.locator('[data-reveal]').click();
+              await expect(page.locator('#extra')).toBeVisible();
+            }
+            await checkPage(page, theme);
+            expect(errors).toEqual([]);
+          },
+        );
+      }
+});

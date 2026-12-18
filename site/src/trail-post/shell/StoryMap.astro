@@ -1,0 +1,26 @@
+---
+import type { Story } from './story';
+interface Props { maps: Story['maps']; stops: Story['stops'] }
+const { maps, stops } = Astro.props;
+---
+<aside id="atlas" class="only-js" data-stops={JSON.stringify(stops)}>
+  <div id="map">
+    <button class="maphead" aria-controls="panel" aria-expanded="true">
+      <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+        <path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" />
+      </svg>
+      <b>Карта</b><span id="town"></span><span class="chev" aria-hidden="true">⌄</span>
+    </button>
+    <div id="panel">
+      {maps.map(map => <div data-map set:html={map} />)}
+      <div class="mapcaption"><a id="era" href="#years"></a>
+        <small>Межі умовні<span id="approx"> · Місце приблизне</span></small>
+      </div>
+      <div class="arrows">
+        <button id="prev" aria-label="Попередня частина">←</button>
+        <a id="chapterlink"></a>
+        <button id="nextCh" aria-label="Наступна частина">→</button>
+      </div>
+    </div>
+  </div>
+</aside>

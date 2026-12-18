@@ -1,0 +1,6 @@
+---
+import type { Story } from './story';
+interface Props { parts: Story['sentence'] }
+const { parts } = Astro.props;
+---
+<p>{parts.map(part => typeof part === 'string' ? part : <button class="word" data-word={part.word} aria-haspopup="dialog">{part.label}</button>)}</p>

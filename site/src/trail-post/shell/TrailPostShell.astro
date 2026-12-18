@@ -1,0 +1,113 @@
+---
+import '@fontsource/noto-sans/400.css';
+import '@fontsource/noto-sans/400-italic.css';
+import '@fontsource/noto-sans/600.css';
+import '@fontsource/noto-sans/700.css';
+import './tokens.css';
+import './shell.css';
+import { CHROME_STRINGS } from '../../lib/i18n/chrome';
+import { buildOrnamentSpriteMarkup, type A1OrnamentId } from '../art/motifs';
+import { buildTrailPostMenuDestinations, buildTrailPostFooterLinks } from '../frame/route-scope';
+import { TRAIL_POST_STRINGS as labels } from '../strings';
+
+interface Props {
+  title: string;
+  section: { href: string; name: string };
+  marks?: A1OrnamentId[];
+}
+
+const { title, section, marks = [] } = Astro.props;
+const path = Astro.url.pathname;
+const menu = buildTrailPostMenuDestinations(path);
+menu.splice(menu.findIndex(item => item.href === '/readings/'), 0, {
+  href: '/bio/', uk: CHROME_STRINGS.uk['level.bio.name'], active: path.startsWith('/bio/'),
+});
+const links = buildTrailPostFooterLinks(path);
+---
+<!doctype html>
+<html lang="uk" data-trail-post data-section={section.href}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://learn-ukrainian.goatcounter.com; font-src 'self'; connect-src 'self' https://learn-ukrainian.goatcounter.com; object-src 'none'; base-uri 'self';" />
+    <title>{title} · {labels.courseTitleSuffix.uk}</title>
+    <link rel="icon" href="/favicon.svg" />
+    <script is:inline>
+      if (window.top !== window.self) {
+        document.documentElement.hidden = true;
+        try { window.top.location = window.location.href; } catch { /* Remain hidden. */ }
+      }
+      (() => {
+        const root = document.documentElement;
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        const valid = value => value === 'dark' || value === 'light';
+        let choice = new URLSearchParams(location.search).get('theme');
+        try {
+          if (valid(choice)) localStorage.setItem('lu-theme', choice);
+          else choice = localStorage.getItem('lu-theme');
+        } catch { /* Session-only theme. */ }
+        const apply = () => {
+          root.dataset.theme = valid(choice) ? choice : system.matches ? 'dark' : 'light';
+        };
+        apply();
+        root.classList.add('js');
+        system.addEventListener('change', apply);
+        document.addEventListener('DOMContentLoaded', () => {
+          document.querySelector('#theme').onclick = () => {
+            choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            apply();
+            const url = new URL(location.href);
+            if (url.searchParams.has('theme')) {
+              url.searchParams.delete('theme');
+              history.replaceState(history.state, '', url);
+            }
+            try { localStorage.setItem('lu-theme', choice); } catch { /* Session-only theme. */ }
+          };
+          const menu = document.querySelector('.site-menu');
+          document.addEventListener('click', event => {
+            if (!menu.contains(event.target)) menu.open = false;
+          });
+          document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && menu.open) {
+              menu.open = false;
+              menu.querySelector('summary').focus();
+            }
+          });
+        });
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <Fragment set:html={buildOrnamentSpriteMarkup(['lozenge', ...marks])} />
+    <a class="skip" href="#main">{labels.content.uk}</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="brand" href={section.href}>
+          <svg aria-hidden="true" viewBox="0 0 64 64"><use href="#tp-m-lozenge" /></svg>
+          {section.name}
+        </a>
+        <div class="tools">
+          <slot name="tools" />
+          <button id="theme" class="only-js" type="button">
+            <span class="sun" aria-label={labels.day.uk} role="img">☀</span>
+            <span class="moon" aria-label={labels.night.uk} role="img">☾</span>
+          </button>
+          <details class="site-menu">
+            <summary><span aria-hidden="true">☰</span><span>{CHROME_STRINGS.uk['nav.menu']}</span></summary>
+            <nav aria-label={CHROME_STRINGS.uk['nav.menu']}>
+              {menu.map(item => <a href={item.href} aria-current={item.active ? 'page' : undefined}>{item.uk}</a>)}
+            </nav>
+          </details>
+        </div>
+      </div>
+      <slot name="progress" />
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="wrap site-footer">
+      <a href={section.href}>{section.name}</a>
+      {links.map(item => <a href={item.href}>{item.uk}</a>)}
+    </footer>
+  </body>
+</html>
