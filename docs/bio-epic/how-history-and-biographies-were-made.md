@@ -1,0 +1,143 @@
+# How the History Lessons and Biographies Were Made
+
+This note answers how the history lessons and biographies were built from the repository's
+first commit on 2025-11-28 through 2026-12-18, and records the single-biography process as
+of 2026-12-18.
+
+History came first; biographies came later. The legacy biography track and empty history plans
+are scheduled for removal under `#13929`, so this page cites Git commits rather than legacy
+file paths that will vanish.
+
+## Short Version (for People Who Ask)
+
+> Each life is written from real historical sources, never Russian ones. Readers from three
+> different AI families test it blind for clarity, a separate model checks every sentence
+> against its source, and a Ukrainian editor reads it last. A person approves it before it
+> goes live.
+
+## Timeline: 2025-11-28 to 2026-12-18
+
+Every period below cites at least one commit that resolves on `main`.
+
+| Period | Milestone | Commits |
+| --- | --- | --- |
+| 2025-11-28 | Repository starts as `curricula-opus` (same repo) | `704a44d376` |
+| 2025-11-30 | First course plans; biographies only planned entries | `6d87019a9f` |
+| 2025-12-24 – 2025-12-25 | 65-module biography block moves B2 to C1; first stand-alone bio lesson and C1 template | `54cb3f746f`, `7f02facce8` |
+| 2025-12-30 – 2025-12-31 | B2 history sequence (lessons 71–106) written | `b14ffdceb2`, `f60416f1df` |
+| 2026-01-14 – 2026-01-18 | Dedicated `b2-hist` and `c1-bio` tracks, chronological reorder, `c1-hist` plan | `37899a0efa`, `e426b51348`, `3f8e622de2` |
+| 2026-02-27 – 2026-02-28 | Tracks renamed (`bio`, `hist`, `istoriohrafiia`); Gemini batch bio builds | `74c33b6180`, `fecb312801`, `f45d5220c0`, `c7f45674df` |
+| 2026-03 – 2026-04 | V6 plan conversion, artifact clean-ups, 12 research-only seminar tracks archived | `e1b357570a`, `be67f1a2f8`, `eb31032451` |
+| 2026-05 – 2026-07 | Gap audit, decolonization checklist, readiness gates, epic `#4431`, seminar pilots | `78c1ee5963`, `b437e812ef`, `50fd757606`, `2e18d29411` |
+| 2026-08 – 2026-11 | Quiet period; light maintenance on audit fixtures and gates | `d2b18a5ae8`, `ba3c393142` |
+| 2026-12-18 | Rewritten story reader opens; Danylo Romanovych and Vasyl Stus published | `b2ffeb0a1c`, `2706154ae9`, `30205da12e`, `2e1929a5f9`, `2a4d428782` |
+
+### Late 2025: History First, Biographies Planned
+
+- **2025-11-28 (`704a44d376`) — Same repository from day one.**
+  The project started with the initial `curricula-opus` setup commit. There is no separate
+  older repository; all history and biography work sits in this Git history.
+- **2025-11-30 (`6d87019a9f`) — Biographies only as planned entries.**
+  The first draft B1, B2, and C1 course plans included history overviews and named
+  biographical topics (including Taras Shevchenko, Lesia Ukrainka, and Ivan Franko inside
+  literature blocks), without stand-alone biography lessons yet.
+- **2025-12-24 (`54cb3f746f`) — Biography block moves from B2 to C1.**
+  A curriculum rebalance moved the planned 65-module biography block out of B2 and into C1.
+- **2025-12-25 (`7f02facce8`) — First stand-alone biography lesson and template.**
+  The first stand-alone biography lesson (on Hryhorii Kvitka-Osnovianenko, under the
+  literature track) landed alongside the first C1 biography module template.
+- **2025-12-30 and 2025-12-31 (`b14ffdceb2`, `f60416f1df`) — Written content begins with B2 history.**
+  The substantial written content in late 2025 was the B2 history sequence, lessons 71–106:
+  a chronological run from the Trypillian civilization (`b14ffdceb2`, lessons 71–74) through
+  the Vistovtsi and neoclassicists (`f60416f1df`, lessons 75–106). A few person-centred
+  lessons sat inside that history line: Ivan Mazepa I–III, Hryhorii Skovoroda, Taras
+  Shevchenko, Ivan Franko and Lesia Ukrainka (with Borys Hrinchenko), and Mykhailo
+  Hrushevskyi.
+
+### January to April 2026: Separate Tracks, Renames, and Archival
+
+- **2026-01-14 (`37899a0efa`) — Dedicated tracks.**
+  History and biography modules moved out of general B2 and C1 into their own `b2-hist` and
+  `c1-bio` tracks.
+- **2026-01-16 and 2026-01-18 (`e426b51348`, `3f8e622de2`) — Expansion and chronological order.**
+  `c1-bio` expanded through modules 96–101 (`e426b51348`). Two days later, `c1-bio` was
+  reordered chronologically by birth date into 100 modules and the `c1-hist` curriculum plan
+  (80 modules) was added (`3f8e622de2`).
+- **2026-02-27 (`74c33b6180`, `fecb312801`, `f45d5220c0`) — Track renames.**
+  The tracks dropped their CEFR prefixes: `c1-bio` became `bio` (`74c33b6180`), `b2-hist`
+  became `hist` (`fecb312801`), and `c1-hist` became `istoriohrafiia` (`f45d5220c0`).
+- **2026-02-28 (`c7f45674df`) — Early Gemini batch builds.**
+  A Gemini batch run built early `bio` module drafts and re-ran track audits.
+- **2026-03 to 2026-04 (`e1b357570a`, `be67f1a2f8`, `eb31032451`) — Clean-ups and seminar archival.**
+  In March, 1,086 seminar plans were converted to the V6 format (`e1b357570a`, 2026-03-22)
+  and legacy build artifacts were cleared for fresh rebuilds (`be67f1a2f8`, 2026-03-27).
+  On 2026-04-14 (`eb31032451`), twelve seminar tracks holding only legacy research and
+  discovery outputs — including `bio` and `istorio`, with zero shipped lesson files — were
+  archived during the transition to a wiki-backed seminar pipeline.
+
+### May to November 2026: Seminar Preparation, Audits, and Pause
+
+- **2026-05 to 2026-07 (`78c1ee5963`, `b437e812ef`, `50fd757606`, `2e18d29411`) — Heavy seminar-version work.**
+  Efforts focused on source grounding, audits, and quality gates for the seminar biography
+  track:
+  - A 130-figure biography gap audit and a 10-section decolonization checklist
+    (`78c1ee5963`, 2026-05-26).
+  - An expansion readiness matrix and prompt quality gate (`b437e812ef`, 2026-06-29).
+  - Epic `#4431` ("History and biographies, era by era") opened on 2026-07-05.
+  - A fail-closed biography readiness ledger (`50fd757606`, 2026-07-10) and seminar pilot
+    builds with calibrated LLM scoring (`2e18d29411`, 2026-07-19).
+- **2026-08 to 2026-11 (`d2b18a5ae8`, `ba3c393142`) — Quiet period.**
+  Active biography drafting paused while work focused on core infrastructure and lower-level
+  tracks. Only small maintenance landed on biography checks: isolating BIO/LIT audit test
+  fixtures (`d2b18a5ae8`, 2026-10-24) and retiring the dossier word-count gate
+  (`ba3c393142`, 2026-10-31).
+
+### December 2026: Story Format Reaches the Site
+
+- **2026-12-18 (`b2ffeb0a1c`, `2706154ae9`, `30205da12e`, `2e1929a5f9`, `2a4d428782`) — Rewritten story version goes live.**
+  Instead of shipping the older seminar-module layout, biographies moved to a dedicated
+  story reader in Trail Post with a gated catalogue (`b2ffeb0a1c`) and a checked timeline
+  preview of 395 figures (`2706154ae9`).
+- The first two published lives went live the same day:
+  - **Danylo Romanovych** opened the biography section (`30205da12e`).
+  - **Vasyl Stus** was added hidden first (`2e1929a5f9`), then switched on as the second
+    published life with links to published biographies on the home page (`2a4d428782`).
+- Removal of the superseded biography track and empty history plans is tracked in `#13929`.
+
+## How One Biography Is Made
+
+*Snapshot as of 2026-12-18. This process is actively evolving and will change.*
+
+1. **Sources first.**
+   Letters, memoirs, documents, and scholarly work for the person are collected before
+   writing starts. Russian-language sources are never used.
+2. **Writing.**
+   One model writes the life as a true story for adult readers (B2–C1), with every sentence
+   carrying a note that names its source. Danylo Romanovych's writer was picked through a
+   blind contest of three writers; Vasyl Stus was written by GPT-6.3 Astra.
+3. **Blind readers.**
+   Three models from different companies read only the text, each playing a reader —
+   including one playing someone raised abroad in a Ukrainian family without Ukrainian
+   schooling — and mark where they got lost, lost interest, or felt the text sounded
+   translated, preachy, or cold. Vasyl Stus took four rounds.
+4. **Fact check after every rewrite.**
+   A model from another company checks each sentence against its cited source. The last
+   check focuses on newly added text.
+5. **Ukrainian editor.**
+   A final independent reader reads the whole text as a demanding Ukrainian editor.
+6. **The page.**
+   Map and timeline, sources beside the story, a small dictionary with stress marks, and
+   pictures with author and licence; screenshots are checked.
+7. **Into the site, hidden.**
+   The checked text goes into the site data word for word, with tests, and a model from a
+   different family reviews it before merge.
+8. **Owner look.**
+   The owner inspects screenshots and says go; then the biography is switched on, published,
+   and checked live.
+
+## Verification Notes
+
+- Every commit SHA above can be verified on `main` with `git cat-file -e <sha>` and
+  `git show -s --date=short --format="%h %ad %s" <sha>`.
+- Legacy track and audit file paths are deliberately omitted here so that the removal under
+  `#13929` leaves this history note accurate and path-free.
