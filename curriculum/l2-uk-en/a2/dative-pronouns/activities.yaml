@@ -135,7 +135,7 @@ workbook:
     explanation: Показати кому? - їм.
   - statement: "Тобі потрібно відпочити."
     correct: true
-    explanation: Потрібно кому? - тобі.
+    explanation: Потрібно кому? — тобі.
 - type: error-correction
   title: Виправ форму
   instruction: Оберіть правильний варіант речення.

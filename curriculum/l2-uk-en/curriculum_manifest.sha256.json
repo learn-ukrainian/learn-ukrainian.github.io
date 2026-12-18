@@ -882,7 +882,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-bridge/activities.yaml",
-      "sha256": "19358b0847159aec0a62d210a00cf3369a84a8bc5f59e133484a3cd0136cc055"
+      "sha256": "b23febbe7ff935540fc5e8aa4c0e287802793422553bcb85de85112420170a7d"
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-bridge/module.md",
@@ -1202,7 +1202,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/dative-pronouns/activities.yaml",
-      "sha256": "ab18e01d25c34189cd74de242cc5b8d9040a99122e1ef68053af80514004c563"
+      "sha256": "8b10090b0cfe865270ced625670450be0fa4e25aed15385083b800316c7af9ad"
     },
     {
       "path": "curriculum/l2-uk-en/a2/dative-pronouns/module.md",
@@ -1330,7 +1330,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/genitive-intro/activities.yaml",
-      "sha256": "c1cdf9d9d54c9ce0d73c44e32005596918d45d57009237bc12a41068f791fbff"
+      "sha256": "def335bcff7742727ac5fb38a8b31bf7d57170362bf2aa713985ce0847f7ac1f"
     },
     {
       "path": "curriculum/l2-uk-en/a2/genitive-intro/module.md",
@@ -1794,7 +1794,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/real-conditionals/activities.yaml",
-      "sha256": "e6d2567c7c51632c87f0a92ac1b792a5ce041def60c1db8063df3767d09ae030"
+      "sha256": "869ac9624381e7fb4e716703fede62bbffa52acac13f822235b1bea63f3d90ad"
     },
     {
       "path": "curriculum/l2-uk-en/a2/real-conditionals/module.md",
@@ -1890,7 +1890,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/synthetic-future/activities.yaml",
-      "sha256": "39001a58b8522166b1450349ff99bcd1481480443919621ce102d48b19926e05"
+      "sha256": "29d62eecbe9c442f31b04f53ace2d02f9500d476a3aa8ab9ab8500f7cf9934c2"
     },
     {
       "path": "curriculum/l2-uk-en/a2/synthetic-future/module.md",
@@ -14190,7 +14190,7 @@
     },
     {
       "path": "site/src/content/docs/a2/a2-bridge.mdx",
-      "sha256": "0cefbe1e2ca974c426b808a4a2e4b6c7ed7616c271f84fa3fd5afef4382ea309"
+      "sha256": "29e87dce196a42aab8606f36b895cb704d81abed962ef2ba9b3d18b94dab1029"
     },
     {
       "path": "site/src/content/docs/a2/a2-comprehensive-review.mdx",
@@ -14270,7 +14270,7 @@
     },
     {
       "path": "site/src/content/docs/a2/dative-pronouns.mdx",
-      "sha256": "d50ec931caf4a16ec68463772c5c5f574176b74812fc18ed64e6a8ad4fbd14cf"
+      "sha256": "c2e22c7b969d50b24df869fddee4091e734992b615d8cebc61464964001f9875"
     },
     {
       "path": "site/src/content/docs/a2/dative-verbs.mdx",
@@ -14302,7 +14302,7 @@
     },
     {
       "path": "site/src/content/docs/a2/genitive-intro.mdx",
-      "sha256": "7747e950750497d7ca7335aaccde7838a999901031ea18e3bde319e9cb502633"
+      "sha256": "63f804458a6301c0a28c64b071697b5abd0a7ad78559d463565a0ca212606be5"
     },
     {
       "path": "site/src/content/docs/a2/genitive-plural.mdx",
@@ -14422,7 +14422,7 @@
     },
     {
       "path": "site/src/content/docs/a2/real-conditionals.mdx",
-      "sha256": "37b4bba9860080b352226a4596dd66d14fe02f04d1a624d76f7d3427fe3238dd"
+      "sha256": "1fb4427c561d96554109a5d579e925261dae132d98ce7e756cbe11865e791d98"
     },
     {
       "path": "site/src/content/docs/a2/relative-clauses.mdx",
@@ -14446,7 +14446,7 @@
     },
     {
       "path": "site/src/content/docs/a2/synthetic-future.mdx",
-      "sha256": "e1c7187abf620afeb5d2130c436c1e77dfc1b307ea02531f885be4b8341110a4"
+      "sha256": "69db92bbeaec135f41a0e9bb3c2ab2908c5549bc2b156d2e27aa171a906a6f2a"
     },
     {
       "path": "site/src/content/docs/a2/telling-stories-and-travel.mdx",
