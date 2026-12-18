@@ -27,12 +27,15 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections.abc import Sequence
 from importlib.resources import files
 from pathlib import Path
 
 import pytest
 from lu_machinery.agent_runtime import npm_guard
 from lu_machinery.common.scratch import ensure_scratch_root
+
+_HAS_FETCH_GUARD = hasattr(npm_guard, "fetch_refusal")
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 # The installed release's shims, guard and interpreter library. Layouts copy them into a
@@ -224,7 +227,7 @@ READ_ONLY = [
     ["-C", "site", "run", "build"],
     ["-w", "site", "run", "build"],
     ["--prefix=site", "run", "build"],
-    ["--loglevel=warn", "test"],
+    ["test", "--loglevel=warn"],
     ["--version"],
     ["-v"],
     ["--help"],
@@ -232,7 +235,7 @@ READ_ONLY = [
     ["--version", "ci"],
     ["install", "--help"],
     ["ci", "-h"],
-    ["exec", "eslint", "--version"],
+    ["exec", "--version"],
 ]
 
 # Read-only in npm but not provably so without npm's tables: refused, with a reason.
@@ -248,6 +251,16 @@ FALSE_REFUSALS = {
     "exec-after-bare-option": (["--json", "exec", "vitest"], "`--json` is refused"),
 }
 
+# Exact npm argument vectors in EQUIVALENTS / FALSE_REFUSALS / ANYTHING that
+# C-12064 fetch_refusal intercepts in every directory (including real node_modules)
+# because `x` or `exec` appears as a candidate subcommand.
+C12064_PRE_LINK_NPM_ARGS: frozenset[tuple[str, ...]] = frozenset(
+    {
+        ("--cache", "x", "inst"),
+        ("--json", "exec", "vitest"),
+    }
+)
+
 # The retired Claude npx fallback stays refused even with its former settings and prompt.
 CLAUDE_FALLBACK = [
     "@anthropic-ai/claude-code@latest",
@@ -261,24 +274,24 @@ CLAUDE_FALLBACK = [
     "Fix the build: run npm ci, then /usr/bin/npm install and yarn add x.",
 ]
 
-# npx and npm exec running an allowlisted program: they run an existing binary
-# or fetch one into npm's own cache, never rewriting node_modules.
+# Safe local-bin npx and npm exec calls running an allowlisted program with
+# --no / --no-install (C-12064): they execute the local node_modules/.bin
+# binary without fetching remote packages or rewriting node_modules.
 LAUNCHES = [
-    ("npm", ["--prefix", "site", "exec", "--", "vitest", "run"]),
-    ("npm", ["--prefix", "site", "exec", "--", "vitest", "run", "-t", "adds it"]),
-    ("npm", ["--prefix", "site", "exec", "--", "tsc", "--noEmit"]),
-    ("npm", ["--prefix", "site", "exec", "--", "playwright", "test", "e2e/atlas-practice.spec.ts"]),
-    ("npm", ["--prefix=site", "exec", "--yes", "--no-fund", "--", "tsc", "--noEmit"]),
-    ("npm", ["-C", "site", "x", "vitest", "run"]),
-    ("npx", ["playwright", "--version"]),
-    ("npx", ["playwright", "test", "ui-policy"]),
-    ("npx", ["vitest"]),
-    ("npx", ["vitest", "-c", "vitest.config.ts"]),
-    ("npx", ["vitest@3", "run", "--reporter=verbose"]),
-    ("npx", ["./node_modules/.bin/vitest", "run"]),
-    ("npx", ["-y", "--no-fund", "--", "vitest", "run"]),
+    ("npm", ["--prefix", "site", "exec", "--no", "--", "vitest", "run"]),
+    ("npm", ["--prefix", "site", "exec", "--no", "--", "vitest", "run", "-t", "adds it"]),
+    ("npm", ["--prefix", "site", "exec", "--no", "--", "tsc", "--noEmit"]),
+    ("npm", ["--prefix", "site", "exec", "--no", "--", "playwright", "test", "e2e/atlas-practice.spec.ts"]),
+    ("npm", ["--prefix=site", "exec", "--no-install", "--no-fund", "--", "tsc", "--noEmit"]),
+    ("npm", ["-C", "site", "x", "--no", "--", "vitest", "run"]),
+    ("npx", ["--no", "--", "playwright", "--version"]),
+    ("npx", ["--no", "--", "playwright", "test", "ui-policy"]),
+    ("npx", ["--no", "--", "vitest"]),
+    ("npx", ["--no", "--", "vitest", "-c", "vitest.config.ts"]),
+    ("npx", ["--no-install", "vitest", "run", "--reporter=verbose"]),
+    ("npx", ["--no-install", "--no-fund", "--", "vitest", "run"]),
     ("npx", ["--no", "--", "tsc", "--noEmit"]),
-    ("npx", ["--yes", "markdownlint-cli2", "docs/README.md"]),
+    ("npx", ["--no", "--", "markdownlint-cli2", "docs/README.md"]),
 ]
 
 CLAUDE_NPX_REFUSALS = {
@@ -297,62 +310,176 @@ REVIEW_SHELL_CALLS = {
     "npx-call-eq": ("npx", [f"--call={ESCAPED_NPM_CI}"]),
 }
 
-# npx and npm exec reaching a package manager through a shell, an interpreter,
-# a package option or shell text: refused without reading any of the text.
-LAUNCH_REFUSALS = {
-    **{
-        f"review-{case}": (tool, args, "is refused: as its own options")
-        for case, (tool, args) in REVIEW_SHELL_CALLS.items()
-    },
-    "npx-sh-c": ("npx", ["sh", "-c", "npm ci"], "`sh` is not on the allowlist"),
-    "npx-bash-c": ("npx", ["bash", "-c", "npm ci"], "`bash` is not on the allowlist"),
-    "exec-bash-c": ("npm", ["exec", "--", "bash", "-c", "n\\pm c\\i"], "`bash` is not on the allowlist"),
-    "npx-dash-c": ("npx", ["dash", "-c", "npm ci"], "`dash` is not on the allowlist"),
-    "npx-node-e": ("npx", ["node", "-e", "require('child_process').execSync('npm ci')"], "`node` is not on"),
-    "npx-env-npm-ci": ("npx", ["env", "npm", "ci"], "`env` is not on the allowlist"),
-    "exec-env-npm-ci": ("npm", ["exec", "--", "env", "npm", "ci"], "`env` is not on the allowlist"),
-    "npx-python": ("npx", ["python3", "-c", "import os; os.system('npm ci')"], "`python3` is not on"),
-    "npx-p-npm": ("npx", ["-p", "npm", "npm", "ci"], "`-p` is refused"),
-    "npx-package-eq": ("npx", ["--package=npm@10", "npm", "ci"], "`--package` is refused"),
-    "npx-yes-npm-ci": ("npx", ["--yes", "npm", "ci"], "`npm` is not on the allowlist"),
-    "npx-npm-ci": ("npx", ["npm", "ci"], "`npm` is not on the allowlist"),
-    "npx-npx": ("npx", ["npx", "pnpm"], "`npx` is not on the allowlist"),
-    "npx-npm-version-spec": ("npx", ["npm@10", "install"], "`npm@10` is not on the allowlist"),
-    "npx-absolute-npm": ("npx", ["/usr/bin/npm", "ci"], "`/usr/bin/npm` is not on the allowlist"),
-    "npx-escaped-npm": ("npx", ["/usr/bin/n\\pm", "c\\i"], "`/usr/bin/n\\pm` is not on the allowlist"),
-    "npx-quoted-npm": ("npx", ["'npm'", "ci"], "`'npm'` is not on the allowlist"),
-    "npx-ansi-c-quoted": ("npx", ["-c", "$'\\x6epm' ci"], "`-c` is refused"),
-    "npx-parameter-expansion": ("npx", ["-c", "x=npm; ${x} ci"], "`-c` is refused"),
-    "npx-command-substitution": ("npx", ["--call", "$(printf npm) ci"], "`--call` is refused"),
-    "npx-eval": ("npx", ["-c", "eval 'n''pm ci'"], "`-c` is refused"),
-    "npx-shell-option": ("npx", ["--shell=/bin/sh", "vitest"], "`--shell` is refused"),
-    "npx-script-shell": ("npx", ["--script-shell", "/usr/bin/npm", "vitest"], "`--script-shell` is refused"),
-    "npx-node-options": ("npx", ["--node-options=--require=./x.js", "vitest"], "`--node-options` is refused"),
-    "npx-unknown-option": ("npx", ["--loglevel", "silent", "vitest"], "`--loglevel` is refused"),
-    "npx-terminator-then-shell": ("npx", ["--", "sh", "-c", "npm ci"], "`sh` is not on the allowlist"),
-    "npx-alias-spec": ("npx", ["vitest@npm:pnpm"], "`vitest@npm:pnpm` is not on the allowlist"),
-    "npx-git-spec": ("npx", ["github:someone/vitest"], "`github:someone/vitest` is not on the allowlist"),
-    "npx-foreign-scope": ("npx", ["@someone/vitest"], "`@someone/vitest` is not on the allowlist"),
-    "npx-script-extension": ("npx", ["./tools/pnpm.cjs", "store", "path"], "`./tools/pnpm.cjs` is not on"),
-    "npx-corepack": ("npx", ["corepack", "pnpm", "i"], "`corepack` is not on the allowlist"),
-    "npx-yarn": ("npx", ["yarn"], "`yarn` is not on the allowlist"),
-    "npx-bun": ("npx", ["bun", "x", "vite"], "`bun` is not on the allowlist"),
-    "npx-deno": ("npx", ["deno", "run", "npm:npm", "ci"], "`deno` is not on the allowlist"),
-    "npx-version-then-pnpm": ("npx", ["--version", "pnpm", "install"], "`--version` is refused"),
-    "npx-allowed-program-install-word": ("npx", ["vitest", "install"], "`install` is an install word"),
-    "npx-allowed-program-names-npm": ("npx", ["vitest", "--config=/usr/bin/npm"], "`--config=/usr/bin/npm` names a"),
-    "npx-prefix-swallows-option": ("npx", ["--prefix", "-c", "npm ci"], "`--prefix` must be followed"),
-    "exec-pnpm-install": ("npm", ["exec", "--", "pnpm", "install"], "`pnpm` is not on the allowlist"),
-    "exec-package-npm": ("npm", ["exec", "--package=npm", "--", "npm", "ci"], "`--package` is refused"),
-    "x-npm-ci": ("npm", ["x", "npm", "ci"], "`npm` is not on the allowlist"),
-    "exec-call-after-program": ("npm", ["exec", "vitest", "-c", "npm ci"], "`-c` is refused"),
-    "exec-call-before-subcommand": ("npm", ["-c", "npm ci", "exec", "vitest"], "`-c` is refused"),
-    "exec-without-program": ("npm", ["exec"], "npm exec names no program"),
-    "exec-after-read-only-word": ("npm", ["--json", "exec", "run", "-c", "npm ci"], "`--json` is refused"),
+# Outward-link allowlist & program-argument refusals (#9460): pass --no -- with a
+# local node_modules/.bin/<tool> present so both 0.1.137 and C-12064 reach the
+# linked-worktree allowlist / argument check and refuse with #9460.
+# Tuple: (tool, args, expected_reason, extra_local_bin_to_populate_or_None).
+LINK_ALLOWLIST_LAUNCH_REFUSALS: dict[str, tuple[str, list[str], str, str | None]] = {
+    "npx-sh-c": ("npx", ["--no", "--", "sh", "-c", "npm ci"], "`sh` is not on the allowlist", "sh"),
+    "npx-bash-c": ("npx", ["--no", "--", "bash", "-c", "npm ci"], "`bash` is not on the allowlist", "bash"),
+    "exec-bash-c": (
+        "npm",
+        ["exec", "--no", "--", "bash", "-c", "n\\pm c\\i"],
+        "`bash` is not on the allowlist",
+        "bash",
+    ),
+    "npx-dash-c": ("npx", ["--no", "--", "dash", "-c", "npm ci"], "`dash` is not on the allowlist", "dash"),
+    "npx-node-e": (
+        "npx",
+        ["--no", "--", "node", "-e", "require('child_process').execSync('npm ci')"],
+        "`node` is not on",
+        "node",
+    ),
+    "npx-env-npm-ci": ("npx", ["--no", "--", "env", "npm", "ci"], "`env` is not on the allowlist", "env"),
+    "exec-env-npm-ci": ("npm", ["exec", "--no", "--", "env", "npm", "ci"], "`env` is not on the allowlist", "env"),
+    "npx-python": (
+        "npx",
+        ["--no", "--", "python3", "-c", "import os; os.system('npm ci')"],
+        "`python3` is not on",
+        "python3",
+    ),
+    "npx-npm-ci": ("npx", ["--no", "--", "npm", "ci"], "`npm` is not on the allowlist", "npm"),
+    "npx-npx": ("npx", ["--no", "--", "npx", "pnpm"], "`npx` is not on the allowlist", "npx"),
+    "npx-corepack": ("npx", ["--no", "--", "corepack", "pnpm", "i"], "`corepack` is not on the allowlist", "corepack"),
+    "npx-yarn": ("npx", ["--no", "--", "yarn"], "`yarn` is not on the allowlist", "yarn"),
+    "npx-bun": ("npx", ["--no", "--", "bun", "x", "vite"], "`bun` is not on the allowlist", "bun"),
+    "npx-deno": ("npx", ["--no", "--", "deno", "run", "npm:npm", "ci"], "`deno` is not on the allowlist", "deno"),
+    "exec-pnpm-install": ("npm", ["exec", "--no", "--", "pnpm", "install"], "`pnpm` is not on the allowlist", "pnpm"),
+    "x-npm-ci": ("npm", ["x", "--no", "--", "npm", "ci"], "`npm` is not on the allowlist", "npm"),
+    "npx-allowed-program-install-word": (
+        "npx",
+        ["--no", "--", "vitest", "install"],
+        "`install` is an install word",
+        None,
+    ),
+    "npx-allowed-program-names-npm": (
+        "npx",
+        ["--no", "--", "vitest", "--config=/usr/bin/npm"],
+        "`--config=/usr/bin/npm` names a",
+        None,
+    ),
     "exec-prefix-install-word": (
         "npm",
-        ["--prefix", "site", "exec", "--", "vitest", "ci"],
+        ["--prefix", "site", "exec", "--no", "--", "vitest", "ci"],
         "`ci` is an install word",
+        None,
+    ),
+}
+
+# Pre-link option, spec, and bare-call refusals: refused by C-12064 fetch_refusal
+# before the outward-link check when present, and by the #9460 guard on 0.1.137.
+# Tuple: (tool, args, legacy_reason, fetch_reason).
+PRE_LINK_LAUNCH_REFUSALS: dict[str, tuple[str, list[str], str, str]] = {
+    **{
+        f"review-{case}": (tool, args, "is refused: as its own options", "is refused: as its own options")
+        for case, (tool, args) in REVIEW_SHELL_CALLS.items()
+    },
+    "npx-p-npm": ("npx", ["-p", "npm", "npm", "ci"], "`-p` is refused", "`-p` is refused"),
+    "npx-package-eq": ("npx", ["--package=npm@10", "npm", "ci"], "`--package` is refused", "`--package` is refused"),
+    "npx-yes-npm-ci": ("npx", ["--yes", "npm", "ci"], "`npm` is not on the allowlist", "`--yes` is refused"),
+    "npx-npm-version-spec": (
+        "npx",
+        ["npm@10", "install"],
+        "`npm@10` is not on the allowlist",
+        "`npm@10` is not a bare local binary name",
+    ),
+    "npx-absolute-npm": (
+        "npx",
+        ["/usr/bin/npm", "ci"],
+        "`/usr/bin/npm` is not on the allowlist",
+        "`/usr/bin/npm` is not a bare local binary name",
+    ),
+    "npx-escaped-npm": (
+        "npx",
+        ["/usr/bin/n\\pm", "c\\i"],
+        "`/usr/bin/n\\pm` is not on the allowlist",
+        "`/usr/bin/n\\pm` is not a bare local binary name",
+    ),
+    "npx-quoted-npm": (
+        "npx",
+        ["'npm'", "ci"],
+        "`'npm'` is not on the allowlist",
+        "`'npm'` is not a bare local binary name",
+    ),
+    "npx-ansi-c-quoted": ("npx", ["-c", "$'\\x6epm' ci"], "`-c` is refused", "`-c` is refused"),
+    "npx-parameter-expansion": ("npx", ["-c", "x=npm; ${x} ci"], "`-c` is refused", "`-c` is refused"),
+    "npx-command-substitution": ("npx", ["--call", "$(printf npm) ci"], "`--call` is refused", "`--call` is refused"),
+    "npx-eval": ("npx", ["-c", "eval 'n''pm ci'"], "`-c` is refused", "`-c` is refused"),
+    "npx-shell-option": ("npx", ["--shell=/bin/sh", "vitest"], "`--shell` is refused", "`--shell` is refused"),
+    "npx-script-shell": (
+        "npx",
+        ["--script-shell", "/usr/bin/npm", "vitest"],
+        "`--script-shell` is refused",
+        "`--script-shell` is refused",
+    ),
+    "npx-node-options": (
+        "npx",
+        ["--node-options=--require=./x.js", "vitest"],
+        "`--node-options` is refused",
+        "`--node-options` is refused",
+    ),
+    "npx-unknown-option": (
+        "npx",
+        ["--loglevel", "silent", "vitest"],
+        "`--loglevel` is refused",
+        "`--loglevel` is refused",
+    ),
+    "npx-terminator-then-shell": (
+        "npx",
+        ["--", "sh", "-c", "npm ci"],
+        "`sh` is not on the allowlist",
+        "requires `--no` or `--no-install`",
+    ),
+    "npx-alias-spec": (
+        "npx",
+        ["vitest@npm:pnpm"],
+        "`vitest@npm:pnpm` is not on the allowlist",
+        "`vitest@npm:pnpm` is not a bare local binary name",
+    ),
+    "npx-git-spec": (
+        "npx",
+        ["github:someone/vitest"],
+        "`github:someone/vitest` is not on the allowlist",
+        "`github:someone/vitest` is not a bare local binary name",
+    ),
+    "npx-foreign-scope": (
+        "npx",
+        ["@someone/vitest"],
+        "`@someone/vitest` is not on the allowlist",
+        "`@someone/vitest` is not a bare local binary name",
+    ),
+    "npx-script-extension": (
+        "npx",
+        ["./tools/pnpm.cjs", "store", "path"],
+        "`./tools/pnpm.cjs` is not on",
+        "`./tools/pnpm.cjs` is not a bare local binary name",
+    ),
+    "npx-version-then-pnpm": (
+        "npx",
+        ["--version", "pnpm", "install"],
+        "`--version` is refused",
+        "`--version` is refused",
+    ),
+    "npx-prefix-swallows-option": (
+        "npx",
+        ["--prefix", "-c", "npm ci"],
+        "`--prefix` must be followed",
+        "`--prefix` must be followed",
+    ),
+    "exec-package-npm": (
+        "npm",
+        ["exec", "--package=npm", "--", "npm", "ci"],
+        "`--package` is refused",
+        "`--package` is refused",
+    ),
+    "exec-call-after-program": ("npm", ["exec", "vitest", "-c", "npm ci"], "`-c` is refused", "`-c` is refused"),
+    "exec-call-before-subcommand": ("npm", ["-c", "npm ci", "exec", "vitest"], "`-c` is refused", "`-c` is refused"),
+    "exec-without-program": ("npm", ["exec"], "npm exec names no program", "npm exec names no program"),
+    "exec-after-read-only-word": (
+        "npm",
+        ["--json", "exec", "run", "-c", "npm ci"],
+        "`--json` is refused",
+        "`--json` is refused",
     ),
 }
 
@@ -406,6 +533,19 @@ def _private_checkout(tmp_path: Path, prefix: str) -> Path:
     return Path(tempfile.mkdtemp(prefix=prefix, dir=tmp_path))
 
 
+def _populate_local_bins(node_modules_dir: Path, names: Sequence[str]) -> None:
+    """Create dummy local executables under ``<node_modules>/.bin/<name>``."""
+    bin_dir = node_modules_dir / ".bin"
+    bin_dir.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        target = bin_dir / name
+        target.write_text(
+            '#!/usr/bin/env bash\nprintf "local-bin:%s:%s\\n" "$(basename "$0")" "$*"\n',
+            encoding="utf-8",
+        )
+        target.chmod(0o755)
+
+
 def _scratch_checkouts(tmp_path: Path, name: str = "task") -> tuple[Path, Path]:
     """A real primary checkout with real node_modules and a dispatch git worktree named ``name``."""
     primary = _private_checkout(tmp_path, "primary-")
@@ -416,6 +556,7 @@ def _scratch_checkouts(tmp_path: Path, name: str = "task") -> tuple[Path, Path]:
         folder.mkdir(parents=True)
         (folder / SENTINEL).write_text("keep\n", encoding="utf-8")
         (folder / "dep").mkdir()
+        _populate_local_bins(folder, sorted(npm_guard.EXEC_PROGRAMS))
 
     worktree = primary / ".worktrees" / "dispatch" / "agent" / name
     _git(primary, "worktree", "add", "-q", "--detach", str(worktree))
@@ -541,6 +682,7 @@ def _make_real(layout: dict[str, Path]) -> None:
         link.unlink()
         link.mkdir()
         (link / "local.txt").write_text("local\n", encoding="utf-8")
+        _populate_local_bins(link, sorted(npm_guard.EXEC_PROGRAMS))
 
 
 def _run(
@@ -579,6 +721,13 @@ def _assert_refused(layout: dict[str, Path], proc: subprocess.CompletedProcess[s
     assert proc.returncode == 1, proc.stderr
     assert "refused" in proc.stderr and "#9460" in proc.stderr
     assert "unlink " in proc.stderr and "Safe alternative" in proc.stderr
+    assert _fake_calls(layout) == []
+    assert _sentinels_intact(layout)
+
+
+def _assert_fetch_refused(layout: dict[str, Path], proc: subprocess.CompletedProcess[str]) -> None:
+    assert proc.returncode == 1, proc.stderr
+    assert "refused" in proc.stderr and "(C-12064)" in proc.stderr
     assert _fake_calls(layout) == []
     assert _sentinels_intact(layout)
 
@@ -644,7 +793,13 @@ def test_destructive_command_through_symlink_is_refused(layout, command, locatio
 @pytest.mark.parametrize("command", EQUIVALENTS, ids=" ".join)
 @pytest.mark.parametrize("relative_cwd", [".", "site"])
 def test_equivalent_tree_writers_through_symlink_are_refused(layout, command, relative_cwd):
-    _assert_refused(layout, _run(layout, "npm", command, layout["worktree"] / relative_cwd))
+    """Defect class: npm aliases or option-prefixed tree writers bypass outward-link or C-12064 refusal."""
+    cwd = layout["worktree"] / relative_cwd
+    proc = _run(layout, "npm", command, cwd)
+    if _HAS_FETCH_GUARD and tuple(command) in C12064_PRE_LINK_NPM_ARGS:
+        _assert_fetch_refused(layout, proc)
+    else:
+        _assert_refused(layout, proc)
 
 
 @pytest.mark.parametrize("case", sorted(REVIEW_BYPASSES))
@@ -667,26 +822,56 @@ def test_global_installs_are_refused_while_the_link_exists(layout, case):
 
 
 @pytest.mark.parametrize(
-    "tool,args,reason",
-    [pytest.param(*values, id=case) for case, values in sorted(LAUNCH_REFUSALS.items())]
+    "tool,args,legacy_reason,fetch_reason,local_bin,is_pre_link",
+    [
+        pytest.param(tool, args, reason, reason, local_bin, False, id=case)
+        for case, (tool, args, reason, local_bin) in sorted(LINK_ALLOWLIST_LAUNCH_REFUSALS.items())
+    ]
     + [
-        pytest.param("npx", args, f"`{args[0]}` is not on the allowlist", id=case)
+        pytest.param(tool, args, legacy_reason, fetch_reason, None, True, id=case)
+        for case, (tool, args, legacy_reason, fetch_reason) in sorted(PRE_LINK_LAUNCH_REFUSALS.items())
+    ]
+    + [
+        pytest.param(
+            "npx",
+            args,
+            f"`{args[0]}` is not on the allowlist",
+            f"`{args[0]}` is not a bare local binary name",
+            None,
+            True,
+            id=case,
+        )
         for case, args in CLAUDE_NPX_REFUSALS.items()
     ],
 )
 @pytest.mark.parametrize("relative_cwd", [".", "site"])
-def test_npx_and_npm_exec_outside_the_closed_rule_are_refused(layout, tool, args, reason, relative_cwd):
+def test_npx_and_npm_exec_outside_the_closed_rule_are_refused(
+    layout, tool, args, legacy_reason, fetch_reason, local_bin, is_pre_link, relative_cwd
+):
+    """Defect class: disallowed npx/npm exec options, specs, non-allowlisted bins, or install args bypass the shim guard."""
+    if local_bin is not None:
+        _populate_local_bins(layout["primary"] / "node_modules", [local_bin])
+        _populate_local_bins(layout["primary"] / "site" / "node_modules", [local_bin])
     proc = _run(layout, tool, args, layout["worktree"] / relative_cwd)
-    _assert_refused(layout, proc)
-    assert reason in proc.stderr
-    assert "only run allowlisted programs" in proc.stderr
+    if is_pre_link and _HAS_FETCH_GUARD:
+        _assert_fetch_refused(layout, proc)
+        assert fetch_reason in proc.stderr
+    else:
+        _assert_refused(layout, proc)
+        assert legacy_reason in proc.stderr
+        assert "only run allowlisted programs" in proc.stderr
 
 
 @pytest.mark.parametrize("case", sorted(FALSE_REFUSALS))
 def test_unclassifiable_read_only_calls_are_refused_with_the_reason(layout, case):
+    """Defect class: unclassifiable or option-prefixed npm calls silently pass through instead of refusing with a reason."""
     args, reason = FALSE_REFUSALS[case]
-    proc = _run(layout, "npm", args, layout["worktree"])
-    _assert_refused(layout, proc)
+    cwd = layout["worktree"]
+    proc = _run(layout, "npm", args, cwd)
+    if _HAS_FETCH_GUARD and tuple(args) in C12064_PRE_LINK_NPM_ARGS:
+        _assert_fetch_refused(layout, proc)
+    else:
+        _assert_refused(layout, proc)
     assert reason in proc.stderr
 
 
@@ -736,6 +921,7 @@ def test_run_script_calling_npm_ci_is_refused_through_path(layout):
 @pytest.mark.parametrize("args", READ_ONLY, ids=lambda value: " ".join(value) or "bare")
 @pytest.mark.parametrize("relative_cwd", [".", "site"])
 def test_read_only_calls_pass_through_in_a_protected_worktree(layout, args, relative_cwd):
+    """Defect class: safe read-only npm calls and exact early exits are wrongly blocked in a protected worktree."""
     cwd = layout["worktree"] / relative_cwd
     early = any(flag in args for flag in ("--version", "-v", "--help", "-h"))
     proc = _run(layout, "npm", args, cwd, {"FAKE_NPM_EXIT": "7"})
@@ -754,8 +940,38 @@ def _launch_id(value):
 @pytest.mark.parametrize("tool,args", LAUNCHES, ids=_launch_id)
 @pytest.mark.parametrize("relative_cwd", [".", "site"])
 def test_npx_and_npm_exec_launching_a_tool_pass_through(layout, tool, args, relative_cwd):
-    """Arguments, stdin, stdout, stderr and the exit code reach the real tool unchanged."""
+    """Defect class: safe --no/--no-install local-bin npx/npm exec calls are blocked or alter args, stdio, or exit code."""
     _assert_forwarded_unchanged(layout, tool, args, layout["worktree"] / relative_cwd)
+
+
+@pytest.mark.parametrize(
+    "relative_bin",
+    ["node_modules/.bin/vitest", "site/node_modules/.bin/vitest"],
+    ids=["root-local-bin", "site-local-bin"],
+)
+def test_direct_local_bin_execution_keeps_shim_guard_enforced(layout, relative_bin):
+    """Defect class: directly executing node_modules/.bin/<tool> bypasses the npm shim when the tool invokes npm ci."""
+    worktree = layout["worktree"]
+    local_bin = worktree / relative_bin
+    local_bin.write_text("#!/usr/bin/env bash\nexec npm ci\n", encoding="utf-8")
+    local_bin.chmod(0o755)
+    env = {
+        "PATH": os.pathsep.join([str(layout["shim_dir"]), str(layout["fake_bin"]), "/usr/bin", "/bin"]),
+        "HOME": str(layout["tmp"]),
+        "FAKE_NPM_LOG": str(layout["log"]),
+        "FAKE_NPM_SAFE_ROOT": str(layout["tmp"]),
+    }
+    proc = subprocess.run(
+        [str(local_bin)],
+        cwd=worktree,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=60,
+    )
+    _assert_refused(layout, proc)
+    assert "agent npm shim refused `npm ci`" in proc.stderr
 
 
 def test_claude_adapter_requires_native_binary(layout, monkeypatch):
@@ -817,9 +1033,13 @@ ANYTHING = [
 
 @pytest.mark.parametrize("args", ANYTHING, ids=" ".join)
 def test_any_call_passes_through_with_real_node_modules(layout, args):
+    """Defect class: real worktree-local node_modules wrongly blocks non-exec npm calls or bypasses C-12064 fetch_refusal."""
     _make_real(layout)
     cwd = layout["worktree"]
     proc = _run(layout, "npm", args, cwd, {"FAKE_NPM_EXIT": "5"})
+    if _HAS_FETCH_GUARD and tuple(args) in C12064_PRE_LINK_NPM_ARGS:
+        _assert_fetch_refused(layout, proc)
+        return
     early = any(flag in args for flag in ("--version", "-v", "--help", "-h"))
     if _assert_unresolved_prefix_refused(layout, proc, "npm", args, cwd):
         return
@@ -1053,7 +1273,7 @@ def test_shim_never_resolves_itself_as_the_real_tool(layout):
         ("npx", ["-c", "tool run build"], False),
         ("npm", ["exec"], False),
         ("npm", ["--json", "exec", "ls"], False),
-        ("npx", ["vitest", "--reporter=verbose"], True),
+        ("npx", ["--no", "--", "vitest", "--reporter=verbose"], True),
         ("npx", ["--package=npm@10", "tool"], False),
         ("npx", ["-c=npm ci"], False),
         ("npx", ["NPM"], False),
@@ -1062,21 +1282,21 @@ def test_shim_never_resolves_itself_as_the_real_tool(layout):
         ("npx", ["pnpm.exe"], False),
         ("npx", ["npm:pnpm@9"], False),
         ("npx", ["vitest", "--save=install"], False),
-        ("npx", ["---", "vitest", "-c", "x"], True),
-        ("npx", ["--prefix", "site", "vitest"], True),
-        ("npx", ["-C=site", "vitest"], True),
+        ("npx", ["--no", "--", "vitest", "-c", "x"], True),
+        ("npx", ["--prefix", "site", "--no", "--", "vitest"], True),
+        ("npx", ["-C=site", "--no", "--", "vitest"], True),
         ("npx", ["--prefix"], False),
         ("npx", ["--no-install", "vitest"], True),
         ("npx", ["--no-fund", "vitest"], False),
-        ("npx", ["--no-fund", "--yes", "vitest"], True),
+        ("npx", ["--no-fund", "--no-install", "--", "vitest"], True),
         ("npx", ["@anthropic-ai/claude-code@latest"], False),
         ("npx", ["@anthropic-ai/claude-code/../npm"], False),
         ("npx", ["@anthropic-ai/claude-code@npm:npm"], False),
         ("npx", ["vitest@"], False),
-        ("npm", ["--no-fund", "exec", "--", "vitest"], True),
+        ("npm", ["exec", "--no-fund", "--no", "--", "vitest"], True),
         ("npm", ["--no", "exec", "--", "vitest"], False),
-        ("npm", ["exec", "--", "vitest", "-c", "npm ci"], True),
-        ("npm", ["exec", "vitest", "--", "-c", "npm ci"], True),
+        ("npm", ["exec", "--no", "--", "vitest", "-c", "npm ci"], True),
+        ("npm", ["exec", "--no-install", "vitest", "--", "-c", "npm ci"], True),
         ("npm", ["exec", "--", "tool", "audit", "fix"], False),
         ("npm", ["run", "x", "ci"], False),
         ("npm", ["run", "x"], True),
@@ -1085,7 +1305,123 @@ def test_shim_never_resolves_itself_as_the_real_tool(layout):
     ids=lambda value: value if isinstance(value, str) else (" ".join(value) if isinstance(value, list) else str(value)),
 )
 def test_refusal_reason(tool, args, allowed):
+    """Defect class: npm_guard.refusal_reason misclassifies safe local-bin/read-only calls or allows unsafe exec/install forms."""
     assert (npm_guard.refusal_reason(tool, args) is None) is allowed
+
+
+# --- C-12064 pre-link fetch guard & cache isolation (when supported) -----------
+
+
+@pytest.mark.skipif(not _HAS_FETCH_GUARD, reason="requires C-12064 fetch_refusal in npm_guard")
+@pytest.mark.parametrize("worktree_mode", ["linked", "plain"])
+@pytest.mark.parametrize(
+    "tool,args,expected_reason",
+    [
+        pytest.param("npx", ["vitest"], "requires `--no` or `--no-install`", id="bare-npx"),
+        pytest.param("npm", ["exec", "--", "vitest"], "requires `--no` or `--no-install`", id="bare-npm-exec"),
+        pytest.param("npm", ["x", "vitest"], "requires `--no` or `--no-install`", id="bare-npm-x"),
+        pytest.param("npm", ["exe", "vitest"], "requires `--no` or `--no-install`", id="bare-npm-exe"),
+        pytest.param("npx", ["-y", "--no-fund", "--", "vitest", "run"], "`-y` is refused", id="npx-short-yes"),
+        pytest.param(
+            "npm",
+            ["--prefix=site", "exec", "--yes", "--no-fund", "--", "tsc", "--noEmit"],
+            "`--yes` is refused",
+            id="exec-long-yes",
+        ),
+        pytest.param(
+            "npx",
+            ["--no", "--", "vitest@3", "run"],
+            "`vitest@3` is not a bare local binary name",
+            id="npx-version-spec",
+        ),
+        pytest.param(
+            "npx",
+            ["--no", "--", "@scope/vitest"],
+            "`@scope/vitest` is not a bare local binary name",
+            id="npx-scoped-spec",
+        ),
+        pytest.param(
+            "npx",
+            ["--no", "--", "./node_modules/.bin/vitest", "run"],
+            "`./node_modules/.bin/vitest` is not a bare local binary name",
+            id="npx-path-spec",
+        ),
+        pytest.param("npx", ["---", "vitest", "-c", "x"], "`---` is refused", id="npx-triple-dash"),
+        pytest.param("npm", ["exec", "eslint", "--version"], "`--version` is refused", id="exec-3arg-version"),
+        pytest.param(
+            "npm",
+            ["create", "remote-app"],
+            "fetches and executes a remote initializer package",
+            id="npm-create-remote",
+        ),
+    ],
+)
+def test_c12064_fetch_guard_refuses_unsafe_exec_in_plain_and_linked_worktrees(
+    layout, worktree_mode, tool, args, expected_reason
+):
+    """Defect class: bare npx/npm exec without --no, -y/--yes, version/scoped/path specs, or remote initializers fetch remote packages (C-12064)."""
+    if worktree_mode == "plain":
+        _make_real(layout)
+    proc = _run(layout, tool, args, layout["worktree"])
+    _assert_fetch_refused(layout, proc)
+    assert f"agent {tool} shim refused" in proc.stderr
+    assert expected_reason in proc.stderr
+
+
+@pytest.mark.skipif(not _HAS_FETCH_GUARD, reason="requires C-12064 fetch_refusal in npm_guard")
+@pytest.mark.parametrize("worktree_mode", ["linked", "plain"])
+@pytest.mark.parametrize(
+    "tool,args",
+    [
+        pytest.param("npx", ["--no", "--", "vitest", "run"], id="npx-missing-bin"),
+        pytest.param("npm", ["--prefix", "site", "exec", "--no", "--", "vitest", "run"], id="exec-prefix-missing-bin"),
+    ],
+)
+def test_c12064_missing_local_bin_is_refused(layout, worktree_mode, tool, args):
+    """Defect class: npx/npm exec with --no -- <allowlisted-tool> passes through when node_modules/.bin/<tool> is absent (C-12064)."""
+    if worktree_mode == "plain":
+        _make_real(layout)
+    for owner in (layout["primary"], layout["worktree"]):
+        (owner / "node_modules" / ".bin" / "vitest").unlink(missing_ok=True)
+        (owner / "site" / "node_modules" / ".bin" / "vitest").unlink(missing_ok=True)
+    proc = _run(layout, tool, args, layout["worktree"])
+    _assert_fetch_refused(layout, proc)
+    assert "no local `node_modules/.bin/vitest` found" in proc.stderr
+
+
+@pytest.mark.skipif(not _HAS_FETCH_GUARD, reason="requires C-12064 fetch_refusal in npm_guard")
+def test_c12064_nopt_equals_option_before_subcommand_refused_in_linked_worktree(layout):
+    """Defect class: --opt=word before an npm subcommand splits under nopt and bypasses the linked-worktree guard (C-12064)."""
+    for args in (["--loglevel=warn", "test"], ["--yes=ci", "ls"]):
+        proc = _run(layout, "npm", args, layout["worktree"])
+        _assert_refused(layout, proc)
+
+
+@pytest.mark.skipif(not _HAS_FETCH_GUARD, reason="requires C-12064 fetch_refusal in npm_guard")
+def test_c12064_shim_isolates_exec_cache_and_preserves_non_exec_cache(layout):
+    """Defect class: approved exec calls inherit ambient npm_config_cache/NPM_CONFIG_CACHE or non-exec npm calls lose their cache (C-12064)."""
+    for name in ("npm", "npx"):
+        (layout["fake_bin"] / name).write_text(
+            '#!/usr/bin/env bash\nprintf "%s|%s\\n" "${npm_config_cache-unset}" "${NPM_CONFIG_CACHE-unset}"\n',
+            encoding="utf-8",
+        )
+    ambient = str(layout["tmp"] / "ambient-cache")
+    for tool, args in (
+        ("npx", ["--no", "--", "tsc", "--noEmit"]),
+        ("npm", ["--prefix", "site", "exec", "--no", "--", "tsc", "--noEmit"]),
+    ):
+        proc = _run(
+            layout,
+            tool,
+            args,
+            layout["worktree"],
+            {"npm_config_cache": ambient, "NPM_CONFIG_CACHE": ambient},
+        )
+        assert proc.returncode == 0, proc.stderr
+        assert proc.stdout == "/dev/null/npx-disabled|unset\n"
+    proc = _run(layout, "npm", ["run", "build"], layout["worktree"], {"NPM_CONFIG_CACHE": ambient})
+    assert proc.returncode == 0, proc.stderr
+    assert proc.stdout == f"unset|{ambient}\n"
 
 
 def test_outward_links_reports_the_symlink_and_its_target(layout):
@@ -1319,15 +1655,27 @@ def _run_path(layout: dict[str, Path], tool_path: Path, args: list[str], cwd: Pa
     return subprocess.run(
         [str(tool_path), *args], cwd=cwd, env=env, capture_output=True, text=True, check=False, timeout=60
     )
-NPX_REFUSALS = {case: value[1:] for case, value in LAUNCH_REFUSALS.items() if value[0] == "npx"}
+NPX_REFUSALS: dict[str, tuple[list[str], str, str, str | None, bool]] = {
+    **{
+        case: (args, reason, reason, local_bin, False)
+        for case, (tool, args, reason, local_bin) in LINK_ALLOWLIST_LAUNCH_REFUSALS.items()
+        if tool == "npx"
+    },
+    **{
+        case: (args, legacy_reason, fetch_reason, None, True)
+        for case, (tool, args, legacy_reason, fetch_reason) in PRE_LINK_LAUNCH_REFUSALS.items()
+        if tool == "npx"
+    },
+}
 
 
 def test_npx_wrapper_runs_its_sibling_shim_whatever_path_says(layout):
-    """The sibling npm shim is found by physical path, so a real npm first on PATH is never reached unguarded."""
+    """Defect class: npx wrapper looks up npm via PATH instead of physical sibling, reaching unguarded real npm."""
+    _populate_local_bins(layout["primary"] / "node_modules", ["sh"])
     proc = _run_path(
         layout,
         layout["shim_dir"] / "npx",
-        ["sh", "-c", "npm ci"],
+        ["--no", "--", "sh", "-c", "npm ci"],
         layout["worktree"],
         {"PATH": f"{layout['fake_bin']}:{layout['shim_dir']}:/usr/bin:/bin"},
     )
@@ -1387,9 +1735,13 @@ def test_copied_npx_beside_anything_but_the_guarded_shim_fails_closed(layout, si
 
 
 def test_copied_npx_beside_the_guarded_shim_works_as_before(layout):
+    """Defect class: copied npx beside the guarded npm shim fails to refuse destructive calls or blocks --version."""
     npx = _copied_npx(layout, "shim")
     proc = _run_path(layout, npx, NPX_DESTROYER, layout["worktree"])
-    _assert_refused(layout, proc)
+    if _HAS_FETCH_GUARD:
+        _assert_fetch_refused(layout, proc)
+    else:
+        _assert_refused(layout, proc)
     assert "agent npx shim refused" in proc.stderr
     proc = _run_path(layout, npx, ["--version"], layout["worktree"])
     _assert_passed_through(layout, proc, "npx", ["--version"], layout["worktree"], 0)
@@ -1411,20 +1763,26 @@ def test_hostile_shim_tool_value_leaves_the_npm_shim_as_npm(layout, value):
 
 @pytest.mark.parametrize("case", sorted(NPX_REFUSALS))
 def test_shim_tool_npx_on_the_npm_shim_is_still_guarded_as_npx(layout, case):
-    """Choosing npx through the variable only selects npx, which the guard checks as npx."""
-    args, reason = NPX_REFUSALS[case]
+    """Defect class: setting AGENT_SHIM_TOOL=npx on the npm shim bypasses npx guard refusal."""
+    args, legacy_reason, fetch_reason, local_bin, is_pre_link = NPX_REFUSALS[case]
+    if local_bin is not None:
+        _populate_local_bins(layout["primary"] / "node_modules", [local_bin])
     proc = _run(layout, "npm", args, layout["worktree"], {"AGENT_SHIM_TOOL": "npx"})
-    _assert_refused(layout, proc)
-    assert reason in proc.stderr and "agent npx shim refused" in proc.stderr
+    if is_pre_link and _HAS_FETCH_GUARD:
+        _assert_fetch_refused(layout, proc)
+        assert fetch_reason in proc.stderr and "agent npx shim refused" in proc.stderr
+    else:
+        _assert_refused(layout, proc)
+        assert legacy_reason in proc.stderr and "agent npx shim refused" in proc.stderr
 
 
 @pytest.mark.parametrize("tool,extra_env", [("npx", {}), ("npm", {"AGENT_SHIM_TOOL": "npx"})], ids=str)
 def test_real_tool_never_inherits_the_shim_tool_variable(layout, tool, extra_env):
-    """An inner `npm` run by the real npx must see itself as npm, so the variable is dropped."""
+    """Defect class: AGENT_SHIM_TOOL leaks into the real npx child process so an inner npm runs as npx."""
     (layout["fake_bin"] / "npx").write_text(
         '#!/usr/bin/env bash\nprintf "%s\\n" "${AGENT_SHIM_TOOL-unset}"\n', encoding="utf-8"
     )
-    proc = _run(layout, tool, ["vitest"], layout["worktree"], extra_env)
+    proc = _run(layout, tool, ["--no", "--", "vitest"], layout["worktree"], extra_env)
     assert (proc.returncode, proc.stdout) == (0, "unset\n"), proc.stderr
 
 
