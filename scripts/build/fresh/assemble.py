@@ -202,6 +202,7 @@ from scripts.build.fresh.listening import (
     SCORED_LISTENING_RESOURCE_TITLE,
     closing_reading,
     is_adapt_audio,
+    letter_carriers,
     printed_closing_reading_answer,
     printed_listening_target,
     scored_listening_urls,
@@ -1079,6 +1080,17 @@ def plan_quote_units(
     return frozenset(admitted)
 
 
+def _shared_dialogue_english(dialogue: dict[str, Any]) -> list[Any]:
+    """The one English line that serves a trial exchange whose turns are all the same words, else ``[]``.
+
+    The writer still supplies English for every turn. Identical turns need it printed once, below the exchange.
+    """
+    texts = [line.get("text") for line in dialogue.get("lines") or [] if isinstance(line, dict)]
+    english = dialogue.get("translation_en") or []
+    same = len(texts) > 1 and len(english) == len(texts) and len(set(texts)) == 1 and len(set(english)) == 1
+    return english[:1] if same and str(english[0]).strip() else []
+
+
 def assemble_expanded_document(
     draft: dict[str, Any],
     plan: dict[str, Any],
@@ -1421,7 +1433,8 @@ def assemble_expanded_document(
                                 span_text,
                                 source="writer_prose",
                             )
-                for line_idx, line in enumerate((dial.get("translation_en") or []) if include_english else []):
+                shared = _shared_dialogue_english(dial) if trial is not None else []
+                for line_idx, line in enumerate((shared or dial.get("translation_en") or []) if include_english else []):
                     add_unit(
                         "urok",
                         step_id,
@@ -1943,7 +1956,10 @@ def assemble_expanded_document(
     incidental_items = vocab_inv.get("incidental", [])
 
     reading = closing_reading(lesson_entry, pack, words_store, [u["text"] for u in _trial_recap_print(trial, units)])
-    seen_vocab = set(ear_only_words | reading.word_ids)
+    carrier_words, carrier_urls = (
+        letter_carriers(draft, lesson_entry, pack, words_store, known_letters) if trial is not None else (frozenset(), frozenset())
+    )
+    seen_vocab = set(ear_only_words | reading.word_ids | carrier_words)
     for c in core_items:
         if isinstance(c, dict):
             wid = c.get("evidence")
@@ -1971,7 +1987,7 @@ def assemble_expanded_document(
         lesson_entry, pack, repo_root=repo_root,
         adapt_letters=resursy_adapt_letters, adapt_word_ids=adapt_word_ids, words_store=words_store,
         scored_urls=scored_listening_urls(lesson_entry, pack, draft, words_store),
-        held_out_urls=reading.urls | reading.source_urls,
+        held_out_urls=reading.urls | reading.source_urls | carrier_urls,
         trial=trial is not None,
     )
     for cid, clip in ear_vocabulary_entries(
@@ -3233,7 +3249,9 @@ def _render_urok_markdown(
                         f"dialogue.translation_en has {len(translations)} English lines for {len(lines)} dialogue turns",
                         layer="writer",
                     )
-                translations = translations if include_english else []
+                shared = _shared_dialogue_english(dial) if pair_dialogue_english else []
+                translations = (shared or translations) if include_english else []
+                english_by_turn = pair_dialogue_english and not shared
                 payload: list[str | _UnitFragment] = [DIALOGUE_BOX_PAYLOAD_PREFIX, "["]
                 for line_idx, line in enumerate(lines):
                     if not isinstance(line, dict):
@@ -3250,7 +3268,7 @@ def _render_urok_markdown(
                         )
                     )
                     payload.append('"')
-                    if pair_dialogue_english and translations:
+                    if english_by_turn and translations:
                         payload.append(',"translationEn":"')
                         payload.extend(
                             block_fragments(
@@ -3267,7 +3285,7 @@ def _render_urok_markdown(
                 for header_line in dialogue_box_header_lines("Dialogue" if adapt else DIALOGUE_BOX_DEFAULT_TITLE):
                     w.line(header_line)
                 w.line(*payload)
-                if translations and not pair_dialogue_english:
+                if translations and not english_by_turn:
                     # Reuse DialogueBox's English support prop, after all Ukrainian
                     # exchanges. Each translation keeps its own unit location.
                     english_payload: list[str | _UnitFragment] = ["  en={JSON.parse('\""]
@@ -3738,12 +3756,15 @@ def check_9_stress_and_render(
     adapt = INPUT_HASH in draft.get("inputs", {})
     recap_print = _trial_recap_print(trial, expanded_doc.get("units", []))
     closing_answers = closing_reading(lesson_entry, pack, words_store, [unit["text"] for unit in recap_print])
+    carrier_words, carrier_urls = (
+        letter_carriers(draft, lesson_entry, pack, words_store, known_letters) if trial is not None else (frozenset(), frozenset())
+    )
 
     slovnyk_entries = build_slovnyk_entries(
         lesson_entry,
         words_store,
         stream,
-        ear_only_words=ear_only_words | closing_answers.word_ids,
+        ear_only_words=ear_only_words | closing_answers.word_ids | carrier_words,
         formula_prints=stressed_formula_prints(stressed_doc),
     )
     vocab_items = [item for _wid, item in slovnyk_entries]
@@ -3857,7 +3878,7 @@ def check_9_stress_and_render(
         lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root,
         adapt_letters=cumulative if (adapt and not trial_print) else None, adapt_word_ids=adapt_word_ids, words_store=words_store,
         scored_urls=scored_urls,
-        held_out_urls=closing_answers.urls | closing_answers.source_urls,
+        held_out_urls=closing_answers.urls | closing_answers.source_urls | carrier_urls,
         trial=trial is not None,
     )
     external_resources: dict[str, list[dict[str, Any]]] = {}

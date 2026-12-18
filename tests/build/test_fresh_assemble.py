@@ -3529,7 +3529,7 @@ def test_numeric_options_share_declared_drill_range():
         options(short, [2, 2, 2])
 
 
-@pytest.mark.parametrize("trial_case", ["nontrial", "paired", "too_few", "too_many", "absent"])
+@pytest.mark.parametrize("trial_case", ["nontrial", "paired", "shared", "too_few", "too_many", "absent"])
 def test_dialogue_line_audio_keeps_bounds_and_credit_on_the_matching_line(
     tmp_path: Path, monkeypatch, trial_case
 ):
@@ -3615,10 +3615,14 @@ def test_dialogue_line_audio_keeps_bounds_and_credit_on_the_matching_line(
     if trial_case != "nontrial":
         trial = A1TrialLesson(
             "sample-slug", 1, "opener", "trial.yaml", "0" * 64, "fixture", "after the trial",
-            print_with_support=trial_case == "paired", planned_word_tiers=False,
+            print_with_support=trial_case in {"paired", "shared"}, planned_word_tiers=False,
             writer_step_freedom=False, reviewer_judges_structure=False,
         )
-    if trial_case == "too_few":
+    if trial_case == "shared":
+        # Every turn says the same words, so the same English would otherwise print under each of them.
+        translations = ["Hi!"] * 3
+        draft_audio["dialogue"]["translation_en"] = translations.copy()
+    elif trial_case == "too_few":
         draft_audio["dialogue"]["translation_en"].pop()
     elif trial_case == "too_many":
         draft_audio["dialogue"]["translation_en"].append("Extra line")
@@ -3671,7 +3675,7 @@ def test_dialogue_line_audio_keeps_bounds_and_credit_on_the_matching_line(
         ]
     else:
         assert all("translationEn" not in ex for ex in exchanges)
-    assert props.get("en") == ("\n".join(translations) if trial_case == "nontrial" else None)
+    assert props.get("en") == {"nontrial": "\n".join(translations), "shared": "Hi!"}.get(trial_case)
     assert [ex["audioUrl"] for ex in exchanges] == [
         "/audio/a1/l1-line1.mp3",
         "/audio/a1/l1-line2.mp3",
@@ -3688,6 +3692,23 @@ def test_dialogue_line_audio_keeps_bounds_and_credit_on_the_matching_line(
     assert [ex["audioSourceUrl"] for ex in exchanges] == [
         clip1["audio_source"]["url"], clip2["audio_source"]["url"], clip3["audio_source"]["url"],
     ]
+
+    if trial_case == "shared":
+        # Different words keep English under every turn, even when the English is the same, and still refuse without it.
+        draft_audio["dialogue"]["lines"][1]["text"] = "Слава!"
+        for english, code in ((translations, None), (["Hi!", "", "Hi!"], "a1_trial_dialogue_translation_missing")):
+            draft_audio["dialogue"]["translation_en"] = english
+            exp, prov = assemble_expanded_document(
+                draft_audio, plan, pack, words, "a1", "sample-slug", 1, repo_root=tmp_path, trial=trial
+            )
+            result = check_9_stress_and_render(
+                exp, draft_audio, plan, pack, words, {"tokens": []}, "a1", "sample-slug", 1,
+                repo_root=tmp_path, provenance_doc=prov, trial=trial,
+            )
+            assert result.code == code, result.to_dict()
+            if code is None:
+                assert result.artifacts["mdx"].count('"translationEn":"Hi!"') == 3
+        return
 
     # Check 9 also fails closed and names the line if a recording becomes unavailable after Check 5.
     (audio_dir / "l1-line2.mp3").unlink()

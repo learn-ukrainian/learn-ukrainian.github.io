@@ -449,6 +449,84 @@ def test_closing_read_keeps_bounded_publisher_model_and_cues_behind_check(tmp_pa
         materialize_activities(draft, lesson, pack, words, trial=True)
 
 
+def test_letter_carrier_prints_and_plays_only_beside_its_letter(tmp_path, monkeypatch):
+    """Defect class: an unreadable example word returns in Vocabulary or Resources without its letter cue."""
+    from scripts.build.fresh.a1_trial import A1TrialLesson
+
+    # A carrier, a readable letter word, an ordinary word, and a carrier no step plays.
+    models = {1: ("яблуко", ["Я", "Л"]), 2: ("мала", ["Л"]), 3: ("риба", []), 4: ("морква", ["М"])}
+    records = [make_word_record(n, lemma, gloss_en=f"gloss {n}") for n, (lemma, _letters) in models.items()]
+    words = make_words_store(words=records)
+    clips = []
+    for number, (_lemma, letters) in models.items():
+        url = f"https://example.test/clip-{number}.mp3"
+        clip = make_video_record(number, url, "Publisher")
+        clip.update(
+            models={"letters": letters, "words": [f"W-{number}"], "segment": "0.0–1.5"},
+            checked={"http_status": 200, "content_type": "audio/mpeg", "final_url": url, "date": "2026-12-18"},
+            audio_source={"author": "Speaker", "url": "https://example.test/source"},
+        )
+        clips.append(clip)
+    pack = make_pack(videos=clips)
+    lesson = make_plan_lesson(
+        1,
+        [{"id": "s1", "kind": "teach", "evidence": [],
+          "introduces": {"letters": ["А", "М", "Л"], "grammar": [], "vocabulary": []}}],
+        incidental_words=records,
+        videos=[{"evidence": clip["id"], "use": "Hear it."} for clip in clips],
+    )
+    letters = frozenset("амл")
+    lesson["inventory"]["phonetics"] = {"letters": ["А", "М", "Л"], "sounds": []}
+    plan = {"arc_ref": {"position": 1}, "lessons": [lesson]}
+    spelled = "{{uk:я}}{{uk:б}}**{{uk:л}}**{{uk:у}}{{uk:к}}{{uk:о}}"
+    draft = make_draft(steps=[{"id": "s1", "blocks": [
+        {"kind": "video", "ref": "V-1", "lead_in": spelled},
+        {"kind": "video", "ref": "V-2"},
+        {"kind": "video", "ref": "V-3"},
+    ]}])
+    trial = A1TrialLesson("sample-slug", 1, "opener", "trial.yaml", "digest", "test", "review", True, True, True, True)
+    seed_publication_registry(tmp_path)
+    monkeypatch.setattr(assemble, "planned_state", lambda *a, **kw: SimpleNamespace(
+        letters={}, cumulative_core_count=0, waiver=None,
+    ))
+    monkeypatch.setattr(lesson_lock, "check_lesson_lock", lambda *a, **kw: (True, ""))
+    monkeypatch.setattr(
+        lesson_lock, "compute_lesson_lock", lambda *a, **kw: {"lessons": [{"n": 1, "entry_sha256": "0" * 64}]},
+    )
+
+    def tabs(trial, known_letters=letters):
+        expanded, provenance = assemble.assemble_expanded_document(
+            draft, plan, pack, words, "a1", "sample-slug", 1, trial=trial, repo_root=tmp_path, known_letters=known_letters,
+        )
+        result = assemble.check_9_stress_and_render(
+            expanded, draft, plan, pack, words, {"tokens": []}, "a1", "sample-slug", 1,
+            trial=trial, repo_root=tmp_path, provenance_doc=provenance, known_letters=known_letters,
+        )
+        assert result.passed, result.to_dict()
+        mdx = result.artifacts["mdx"]
+        return mdx, *(
+            mdx.split(f'<TabItem label="{label}">', 1)[1].split("</TabItem>", 1)[0]
+            for label in ("Урок — Lesson", "Словник — Vocabulary", "Ресурси — Resources")
+        )
+
+    mdx, taught, vocabulary, resources = tabs(trial)
+    assert "яб**л**уко" in taught
+    player = next(line for line in taught.splitlines() if "clip-1.mp3" in line)
+    assert player.startswith("<ClipPlayer ") and "audioStart={0.0} audioEnd={1.5}" in player
+    assert assemble.component_props_from_jsx(player)["sourceUrl"] == "https://example.test/source"
+    # One player on the whole page, and no printed word or gloss outside the introduction.
+    assert mdx.count(clips[0]["url"]) == 1
+    assert "яблуко" not in mdx and "gloss 1" not in mdx
+    # A readable letter word, an ordinary word and a recording no step plays keep both entries.
+    for number in (2, 3, 4):
+        assert models[number][0] in vocabulary
+        assert clips[number - 1]["url"] in resources
+
+    # Once its letters are taught the same word is ordinary vocabulary. Other lessons never change.
+    for page in (tabs(trial, frozenset("амлябуко")), tabs(None)):
+        assert "яблуко" in page[2] and clips[0]["url"] in page[3]
+
+
 def test_scored_clip_title_hidden_on_resources():
     """A learner cannot read a scored answer in a Resources link, whichever route binds its clip.
 
