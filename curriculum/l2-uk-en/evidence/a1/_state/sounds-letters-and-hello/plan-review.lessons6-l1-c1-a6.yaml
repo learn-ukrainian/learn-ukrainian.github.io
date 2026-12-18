@@ -1,0 +1,74 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: lessons6-l1-c1
+  attempt_id: lessons6-l1-c1-a6
+  manifest_sha256: b5b10c75bb009bc91cd6c4d18c28525847c67d8302d676503f18f412874e7f0a
+  previous_attempt_id: null
+reviewer:
+  resolved_model: gpt-6
+  harness: codex
+  family: openai
+  prompt_sha256: "53d1fea92fd5013b96342f3b031d6a3871de4d219907f559d9fa4e9ed7b1e1d3"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-01
+  evidence_fit:
+  - F-02
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    field: dialogue.situation
+    quote: First the learner scrolls until the printed words are off the screen.
+  - lesson: 1
+    field: dialogue.situation
+    quote: an answer given after its feedback was opened is marked as no result.
+  dimension: activity
+  severity: MAJOR
+  claim: The first-attempt protocol in plans/a1-plan-v4.md and plans/general-plan-v4.md
+    §6 requires answer-bearing aids to be unavailable during scoring. Scrolling leaves
+    the taught print, gloss, and model accessible above the task. The observer invalidates
+    attempts only when feedback opens. A learner can return to the model and still
+    receive a first-attempt result. The ULP 1-01 gloss “Hi! — Привіт!” in search_text
+    chunk ulp-1-00-lesson-notes_l0001_w001 confirms that the teaching gloss supplies
+    the scored meaning directly. Present both scored prompts with only the permitted
+    aids, record both first responses before revealing feedback, and treat any access
+    to the teaching model or gloss during the attempt as assistance.
+  evidence:
+    receipt: rr-458bc5617bcfb5f0374a
+- id: F-02
+  status: active
+  locations:
+  - field: evidence_ref.sha256
+    quote: a428211f2dc00adfbf5a85879c11a916ca4b7d91eb83e2564bccbea44b074fc6
+  dimension: evidence_gap
+  severity: MINOR
+  claim: The supplied strict pack verification covers 721f25fc38b4f1b6fb011ff95a3798eea592b83f34f5f714e0f6be6883fbb14f.
+    That hash differs from the plan's evidence reference. The local State Standard
+    §1.3.1.1 contains the written greeting in S-104. The ledgered search_text call
+    returned “unknown source_file” for the Standard, and search_resources found no
+    Standard catalogue record. The pack owner needs to reconcile the plan reference
+    with the verified pack and attach the matching report.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-4eef2e8801f940ab296c
+      outcome: error
+    - receipt: rr-b53b01dac802b8ded1dc
+      outcome: no_hits
+  could_be_a_gate: yes — compare the plan evidence hash with the verified pack hash
