@@ -55,7 +55,7 @@ arc_ref:
   position: 1
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml
-  sha256: a428211f2dc00adfbf5a85879c11a916ca4b7d91eb83e2564bccbea44b074fc6
+  sha256: e4d7b005b1ee50b20fef0d1ee1b4a68bd87c5a757b8df5e7191f61a0cb67c284
 lessons:
 - n: 1
   slug: first-letters-first-words
