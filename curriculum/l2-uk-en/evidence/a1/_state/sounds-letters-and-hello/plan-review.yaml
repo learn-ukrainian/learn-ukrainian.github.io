@@ -1,8 +1,8 @@
 access: full
-attempt_id: lessons6-l1-c1-a6
-harness: codex
-manifest_sha256: b5b10c75bb009bc91cd6c4d18c28525847c67d8302d676503f18f412874e7f0a
-reviewer_family: openai
-reviewer_model: gpt-6.2-sol
-validated_at: '2026-12-18T12:24:27+00:00'
+attempt_id: lessons6-l1-c1-a7
+harness: agy
+manifest_sha256: 9e997ec12859fc6d53ec455eb500d63235f7057c569890b9de89331752fa3765
+reviewer_family: google
+reviewer_model: gemini-4-neon-high
+validated_at: '2026-12-18T12:55:06+00:00'
 verdict: REVISE
