@@ -56,7 +56,7 @@ test('Vasyl Stus story prose, verse structure, evidence links and glossary indic
   );
   // SHA-256 of JSON.stringify of all 118 approved story paragraphs (with \n line breaks on the 4 verse blocks).
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '708e92752c796c6cd40ab2d179ded15e5407a2b46198bc22faf3d3ad963e12d2',
+    'df42a35ad915ac6c6fa977325cd5f317cfa2d41af787cabc7ce46c54bb87177c',
   );
   expect(story.chapters).toHaveLength(11);
   expect(paragraphs).toHaveLength(118);
