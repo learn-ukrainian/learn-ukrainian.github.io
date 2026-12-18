@@ -824,6 +824,8 @@ standard:
   lines: 596-596
 - id: S-103
   lines: 571-572
+- id: S-104
+  lines: 348-351
 unsupported:
 - claim: No confirmed free recording models the exact primer CV/VC/CVC combinations required to be heard in lesson
     3 s1 and lesson 5 s1, or the W-084/W-085 and before-І contrasts in lessons 4 s2 and 5 s2. The letter videos

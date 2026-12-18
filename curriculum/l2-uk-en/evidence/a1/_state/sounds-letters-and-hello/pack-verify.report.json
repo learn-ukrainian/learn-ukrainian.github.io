@@ -5,7 +5,7 @@
     "examples_count": 0,
     "exercises_count": 1,
     "notes_count": 0,
-    "standard_count": 3,
+    "standard_count": 4,
     "texts_count": 14,
     "unsupported_open_count": 0,
     "unsupported_resolved_count": 1,
@@ -17,11 +17,11 @@
   "not_checked": [],
   "pack": {
     "path": "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml",
-    "sha256": "26ba037ab3c6213321d375d785853224d421a205c71302184a617c1bf97eb6ef"
+    "sha256": "0db0de9723e78f8b849d4cfd23eb6e56a92e591273025e340dbac12fd79ff7b7"
   },
   "pack_lock": {
     "path": "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock",
-    "sha256": "7cae2da499831fec960b434aabcc0357ea4bc0fad4510864a0e7caceab44f57e"
+    "sha256": "2b1d0cc8ff6e07306ccf6ebdb099501b17d24591fb8b0aa955cbd78e04d7e859"
   },
   "report_schema": 1,
   "reports": [],

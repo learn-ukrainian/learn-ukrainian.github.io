@@ -1,9 +1,11 @@
 lessons:
-- entry_sha256: 0aff4740afcd265fd15cce7f4c412fdf474874fe2a99a8bbcc73ba7957e1c52e
+- entry_sha256: 320afbb62e7c80336eeee20363a1b6e20ef7b8e56144cde831c252b2d73bbd58
   n: 1
   records:
   - id: S-101
     sha256: f0612e2b61f4fd08bbb10d2200ce558c89779bfc19c8e552aabf13cabe286adb
+  - id: S-104
+    sha256: c1c7f969bcadd9902ff391f94e5dd878106873831f04a7c2732f84c2f1ccc843
   - id: T-101
     sha256: 41f6d065c0e5cc5c87300692651be8fdff616c6a79ea49e362e3ae8e11ef43fb
   - id: T-102
