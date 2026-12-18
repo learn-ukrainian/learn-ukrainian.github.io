@@ -237,9 +237,9 @@ const en = {
   // Readings (Хрестоматія) landing
   'readings.eyebrow': 'Reference · Primary sources',
   'readings.subtitle':
-    'The full original texts the seminars teach from. Lessons study excerpts and link here for the complete work.',
+    'The primary-source anthology is being rebuilt from verified Ukrainian editions.',
   'readings.intro':
-    'A reference library of primary sources — the complete original texts the seminars study in excerpts. Every text is public domain, reproduced verbatim with its source cited. Lessons in any track link here for the full work.',
+    'The earlier reading pages were retired with the old folklore course. A new anthology (Хрестоматія) is in preparation from named, verified Ukrainian editions.',
   'readings.searchLabel': 'Search the reading reference',
   'readings.searchPlaceholder': 'Search a text, genre, or author…',
   'readings.empty': 'No matches. Try another word.',
@@ -652,9 +652,9 @@ const uk: Record<ChromeKey, string> = {
 
   'readings.eyebrow': 'Довідник · Першоджерела',
   'readings.subtitle':
-    'Повні оригінальні тексти, з яких викладають семінари. Уроки опрацьовують уривки й посилаються сюди на повний твір.',
+    'Хрестоматію першоджерел перебудовуємо на основі перевірених українських видань.',
   'readings.intro':
-    'Довідкова бібліотека першоджерел — повні оригінальні тексти, які семінари вивчають уривками. Кожен текст у суспільному надбанні, відтворений дослівно із зазначеним джерелом. Уроки будь-якого напряму посилаються сюди на повний твір.',
+    'Попередні сторінки для читання знято разом зі старим курсом фольклору. Нову хрестоматію готуємо на основі вивірених українських видань.',
   'readings.searchLabel': 'Шукати у хрестоматії',
   'readings.searchPlaceholder': 'Шукайте текст, жанр або автора…',
   'readings.empty': 'Немає збігів. Спробуйте інше слово.',

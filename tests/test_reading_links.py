@@ -46,7 +46,7 @@ def _write_reading(
         ("«Як ще не було початку світа»", "як ще не було початку світа"),
         ("ЯК ЩЕ НЕ БУЛО ПОЧАТКУ СВІТА", "як ще не було початку світа"),
         ("сві́та", "світа"),
-        ("koliadka-yak-shche-ne-bulo", "koliadka yak shche ne bulo"),
+        ("fixture-cosmogonic-carol", "fixture cosmogonic carol"),
         ("  “When the world had no beginning”  ", "when the world had no beginning"),
     ],
 )
@@ -79,7 +79,7 @@ def test_plan_readings_block_is_integrity_gated(monkeypatch):
     monkeypatch.setattr(
         core,
         "reading_href_for",
-        lambda slug: f"/readings/{slug}/" if slug == "koliadka-yak-shche-ne-bulo" else None,
+        lambda slug: f"/readings/{slug}/" if slug == "fixture-cosmogonic-carol" else None,
     )
 
     out = core._format_plan_readings_for_mdx(
@@ -88,7 +88,7 @@ def test_plan_readings_block_is_integrity_gated(monkeypatch):
                 "title": "«Як ще не було початку світа»",
                 "title_en": "When the world had no beginning",
                 "genre": "Колядка",
-                "reading_slug": "koliadka-yak-shche-ne-bulo",
+                "reading_slug": "fixture-cosmogonic-carol",
             },
             {
                 "title": "Broken",
@@ -99,7 +99,7 @@ def test_plan_readings_block_is_integrity_gated(monkeypatch):
     )
 
     assert "**Тексти для читання**" in out
-    assert "/readings/koliadka-yak-shche-ne-bulo/" in out
+    assert "/readings/fixture-cosmogonic-carol/" in out
     assert "Колядка" in out
     assert "When world had no beginning" not in out
     assert "Broken" not in out

@@ -58,7 +58,7 @@ references is deleted (census at `6a75676ebe7`, PR body of the cleanup). The
 | `direct-enrich.md` | `scripts/build/build_module_direct.py` |
 | `phase-2-content.md` | usage example in `scripts/generate_mdx/fill_template.py` |
 | `phase-A-seminar.md`, `phase-A-meta-only.md` | linked from `docs/best-practices/context-engineering.md` |
-| `phase-D1-structured-review.md`, `review-structured.md` | named as reviewer-rubric files to edit in `docs/folk-epic/seminar-quality-gate-design.md` |
+| `phase-D1-structured-review.md`, `review-structured.md` | structured reviewer-rubric templates for seminar quality gates |
 | `v6-write.md`, `v6-review.md` | retirement pointers for documentation links (`docs/SCRIPTS.md`) |
 
 ## Delimiter Convention

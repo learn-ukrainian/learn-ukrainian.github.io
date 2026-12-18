@@ -47,10 +47,6 @@ fragments:
     path: agents_extensions/shared/prompt-contracts/fragments/curriculum-lifecycle-seminar-bio.md
     section: family-policy
     includes: [contract.base]
-  track.seminar-folk:
-    path: agents_extensions/shared/prompt-contracts/fragments/curriculum-lifecycle-seminar-folk.md
-    section: family-policy
-    includes: [contract.base]
   family.seminar:
     path: agents_extensions/shared/prompt-contracts/fragments/curriculum-lifecycle-seminar.md
     section: family-policy
@@ -80,9 +76,6 @@ variants:
   seminar-bio:
     family: seminar
     roots: [track.seminar-bio]
-  seminar-folk:
-    family: seminar
-    roots: [track.seminar-folk]
   seminar-generic:
     family: seminar
     roots: [family.seminar]

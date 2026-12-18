@@ -44,7 +44,7 @@ A comprehensive Ukrainian language curriculum with 1,778 modules across 22 track
 | [**ISTORIO**](https://learn-ukrainian.github.io/istorio/) | 136 | Advanced historiography -- primary sources, imperial mechanisms |
 | [**BIO**](https://learn-ukrainian.github.io/bio/) | 180 | Notable Ukrainians through history |
 | [**LIT**](https://learn-ukrainian.github.io/lit/) | 232 | Ukrainian classics and literary analysis |
-| [**FOLK**](https://learn-ukrainian.github.io/folk/) | 27 | Folk Culture -- music, crafts, traditions, mythology |
+| [**FOLK**](https://learn-ukrainian.github.io/folk/) | in preparation | Folk Culture -- music, crafts, traditions, mythology |
 | [**OES**](https://learn-ukrainian.github.io/oes/) | 102 | Old East Slavic -- historical linguistics (X--XIII century) |
 | [**RUTH**](https://learn-ukrainian.github.io/ruth/) | 115 | Ruthenian -- Middle Ukrainian (XIV--XVIII century) |
 

@@ -116,7 +116,7 @@ def _write_live_canary(tmp_path: Path) -> Path:
 
 def _capture_module(tmp_path: Path) -> tuple[Path, llm_reviewer_dispatch.DispatchResult]:
     repo = tmp_path / "repo"
-    module_dir = repo / "curriculum/l2-uk-en/folk/demo"
+    module_dir = repo / "curriculum" / "l2-uk-en" / "folk" / "demo"
     module_dir.mkdir(parents=True)
     for name, text in {
         "module.md": "# Модуль\n\nВеснянки — це особливий жанр обрядових пісень.\n",

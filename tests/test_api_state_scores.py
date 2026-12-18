@@ -1,7 +1,7 @@
 """Tests for the /api/state/scores endpoints + the llm_qg score reader.
 
 The scores view is how the user watches the seminar quality-gate prototype
-converge to >=8 (docs/folk-epic/seminar-quality-gate-design.md). It reads
+converge to >=8. It reads
 per-module ``llm_qg.json`` (``.aggregate`` + ``.dimensions``) plus the audit
 status cache, and must degrade gracefully when a module has not been scored.
 """

@@ -33,7 +33,7 @@ class TestLoadLocalData:
             yaml.dump(data, f, allow_unicode=True)
 
         with patch("wiki.enrichment.PROJECT_ROOT", tmp_path):
-            chunks = _load_local_data("folk", "zahadky")
+            chunks = _load_local_data("folk", "riddle-zahadk-demo")
         assert len(chunks) == 1
         assert "камінь" in chunks[0]["text"]
 

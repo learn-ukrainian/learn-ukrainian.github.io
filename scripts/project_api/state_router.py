@@ -358,7 +358,7 @@ def module_scores(track: str, ctx: MonitorContext = Depends(get_ctx)):
     """Per-module status + LLM-QG aggregate + per-dimension scores for a track.
 
     The view the user watches the seminar quality-gate prototype converge with
-    (docs/folk-epic/seminar-quality-gate-design.md). Source of truth:
+    (seminar quality-gate design). Source of truth:
     ``curriculum/l2-uk-en/<track>/<slug>/llm_qg.json`` (``.aggregate`` +
     ``.dimensions``) plus the audit status cache. Always fresh (small reads, no
     cache) so polling during a build reflects the latest round.

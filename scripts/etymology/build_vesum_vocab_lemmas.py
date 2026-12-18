@@ -287,13 +287,14 @@ def build_vesum_vocab_lemmas(
     finally:
         conn.close()
 
+    vesum_label = f"data/{vesum_db.name}" if vesum_db.is_absolute() else str(vesum_db)
     return {
         "version": VERSION,
         "generated_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "source": {
             "content_root": str(content_root),
             "manifest": str(manifest_path),
-            "vesum_db": str(vesum_db),
+            "vesum_db": vesum_label,
             "mdx_files": source_files,
         },
         "stats": {

@@ -13,8 +13,8 @@
 ```yaml
 # ✅ CORRECT — activity-v2 schema format
 version: "1.0"
-module: koliadky-shchedrivky
-level: folk
+module: passive-voice-system
+level: b2
 
 inline:
   - id: reading-comprehension

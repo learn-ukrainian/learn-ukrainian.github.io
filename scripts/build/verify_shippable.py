@@ -17,9 +17,9 @@ build-time gates alone.
 
 Usage:
     python -m scripts.build.verify_shippable <level> <slug>
-    python -m scripts.build.verify_shippable folk narodna-kultura-yak-systema
-    python -m scripts.build.verify_shippable folk dumy --module-dir DIR --plan PLAN
-    python -m scripts.build.verify_shippable folk kalendarna-obriadovist-zvychai --astro-build
+    python -m scripts.build.verify_shippable a2 dative-nouns
+    python -m scripts.build.verify_shippable b2 passive-voice-system --module-dir DIR --plan PLAN
+    python -m scripts.build.verify_shippable a2 dative-nouns --astro-build
 
 Default render check compiles the page with the site's Astro MDX toolchain and
 evaluates JSON islands in Node (``scripts.build.mdx_render_gate``).
@@ -580,7 +580,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         description="Verify deterministic shippability of V7 modules or fresh lessons.\nUse after authoring; this does not run a writer or replace cross-family review.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="Examples:\n  .venv/bin/python -m scripts.build.verify_shippable folk narodna-kultura-yak-systema\n"
+        epilog="Examples:\n  .venv/bin/python -m scripts.build.verify_shippable a2 dative-nouns\n"
         "  .venv/bin/python -m scripts.build.verify_shippable a1 sounds-letters-and-hello --fresh\n"
         "  .venv/bin/python -m scripts.build.verify_shippable a1 sounds-letters-and-hello --fresh --through-lesson 1\n"
         "Outputs: human or JSON gate report; temporary assembled MDX. --astro-build writes a build log.\n"

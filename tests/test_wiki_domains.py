@@ -24,7 +24,11 @@ def test_resolve_write_domain_uses_seminar_track_domains() -> None:
     assert resolve_write_domain("lit-war", "poetry") == "literature/works"
 
 
-def test_resolve_write_domain_uses_folk_slug_subdomains() -> None:
-    assert resolve_write_domain("folk", "koliadky-shchedrivky") == "folk/ritual"
-    assert resolve_write_domain("folk", "prykazky-ta-pryslivia") == "folk/short-forms"
+def test_resolve_write_domain_uses_folk_slug_subdomains(monkeypatch) -> None:
+    import wiki.domains as domains
+
+    monkeypatch.setitem(domains.FOLK_DOMAIN_MAP, "fixture-ritual-topic", "folk/ritual")
+    monkeypatch.setitem(domains.FOLK_DOMAIN_MAP, "fixture-short-topic", "folk/short-forms")
+    assert resolve_write_domain("folk", "fixture-ritual-topic") == "folk/ritual"
+    assert resolve_write_domain("folk", "fixture-short-topic") == "folk/short-forms"
     assert resolve_write_domain("folk", "unmapped-folk-topic") == "folk"

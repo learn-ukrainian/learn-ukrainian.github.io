@@ -1845,26 +1845,45 @@ def test_live_runner_youtube_link_becomes_component_and_lead_in_unit_keeps_its_l
     _assert_spans_partition_units(prov)
 
 
-@pytest.mark.needs_sparse_tree("site/src/content")
 def test_live_runner_readings_block_insertion_keeps_unit_locations(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     # generate_mdx inserts the reading list in front of the Lesson content; every unit after
     # it is verified at its shifted location.
+    from scripts.generate_mdx import reading_links
     from scripts.generate_mdx.reading_links import reading_href_for
 
-    href = reading_href_for("duma-marusia-bohuslavka")
-    assert href, "hosted reading fixture missing"
+    readings_dir = tmp_path / "readings"
+    readings_dir.mkdir()
+    (readings_dir / "fixture-epic-ballad.mdx").write_text(
+        "---\n"
+        'title: "Зразкова дума"\n'
+        'genre: "Дума"\n'
+        'tracks: ["lit"]\n'
+        'excerpt: "Короткий опис"\n'
+        'source: "Тестове видання"\n'
+        "public_domain: true\n"
+        "published: true\n"
+        "canonical: true\n"
+        "---\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(reading_links, "_DEFAULT_READINGS_DIR", readings_dir)
+    reading_links._load_index.cache_clear()
+    reading_links._load_titles.cache_clear()
+
+    href = reading_href_for("fixture-epic-ballad")
+    assert href == "/readings/fixture-epic-ballad/", "hosted reading fixture missing"
     draft, plan, pack, words = _fixture()
     plan["lessons"][0]["reading_passages"] = [
-        {"title": "Маруся Богуславка", "reading_slug": "duma-marusia-bohuslavka", "genre": "дума"}
+        {"title": "Зразкова дума", "reading_slug": "fixture-epic-ballad", "genre": "дума"}
     ]
     validate_fixture_plan(plan)
     report, _state, _ = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)
     assert report["passed"] is True, report
     mdx, prov = _page_and_provenance(tmp_path)
     lesson = _lesson_tab(mdx)
-    block = f"**Тексти для читання**\n\n- [Маруся Богуславка]({href}) — дума"
+    block = f"**Тексти для читання**\n\n- [Зразкова дума]({href}) — дума"
     assert block in lesson
     prose = _spans_by_unit(prov)[("urok", "s1", None, None, 0)]
     assert [s["text"] for s in prose] == [("сло́во " * 11).rstrip()]

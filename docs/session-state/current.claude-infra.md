@@ -30,7 +30,7 @@
 
 ## Lane boundaries
 - Infra/code only. Do NOT touch the folk/seminar content lane
-  (`.agent/claude-thread-handoff.md`, `docs/folk-epic/`) or any track's content.
+  (`.agent/claude-thread-handoff.md`) or any track's content.
 - Keep the main checkout read-only for committed work; use dispatch worktrees.
 - Shared git identity across agents is expected — judge work by content + lane, never flag
   identity collisions (it is noise the user does not want).

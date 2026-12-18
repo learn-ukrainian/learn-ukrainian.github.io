@@ -10,7 +10,8 @@ from scripts.curriculum.quality.thresholds import seminar_promote_floors_for
 
 pytestmark = pytest.mark.reads_content
 
-SLUG = "koliadky-shchedrivky"
+TRACK = "folk"
+SLUG = "fixture-winter-rituals"
 
 
 def _write_module(repo_root: Path, *, track: str = "folk", slug: str = SLUG) -> Path:
@@ -76,7 +77,7 @@ def test_enrolled_below_floor_sidecar_exits_nonzero(
             "--repo-root",
             str(repo_root),
             "--changed-file",
-            f"curriculum/l2-uk-en/folk/{SLUG}/module.md",
+            f"curriculum/l2-uk-en/{TRACK}/{SLUG}/module.md",
         ]
     )
 
@@ -90,9 +91,9 @@ def test_enrolled_below_floor_sidecar_exits_nonzero(
 @pytest.mark.parametrize(
     "changed_path",
     [
-        f"site/src/content/docs/folk/{SLUG}.mdx",
-        f"curriculum/l2-uk-en/folk/{SLUG}/module.md",
-        f"curriculum/l2-uk-en/folk/{SLUG}/promote_quality.json",
+        f"site/src/content/docs/{TRACK}/{SLUG}.mdx",
+        f"curriculum/l2-uk-en/{TRACK}/{SLUG}/module.md",
+        f"curriculum/l2-uk-en/{TRACK}/{SLUG}/promote_quality.json",
     ],
 )
 def test_enrolled_passing_sidecar_exits_zero_from_each_trigger_shape(
@@ -148,7 +149,7 @@ def test_enrolled_source_without_deployed_mdx_is_not_gated(
             "--repo-root",
             str(repo_root),
             "--changed-file",
-            "curriculum/l2-uk-en/folk/unbuilt-folk/module.md",
+            f"curriculum/l2-uk-en/{TRACK}/unbuilt-topic/module.md",
         ]
     )
 

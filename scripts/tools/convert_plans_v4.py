@@ -391,15 +391,12 @@ def convert_one(track: str, slug: str, tmpl: dict, reference_plan: str,
 
 
 def load_reference_plan() -> str:
-    """Load a FOLK v4 plan as reference."""
-    ref_path = PLANS_ROOT / "folk" / "dumy-lytsarski.yaml"
-    if not ref_path.exists():
-        folk_plans = list((PLANS_ROOT / "folk").glob("*.yaml"))
-        if folk_plans:
-            ref_path = folk_plans[0]
-        else:
-            return "(No reference plan available)"
-    return ref_path.read_text(encoding="utf-8")
+    """Load a seminar v4 plan as reference."""
+    for track in ("lit", "c1", "b2"):
+        plans = sorted((PLANS_ROOT / track).glob("*.yaml"))
+        if plans:
+            return plans[0].read_text(encoding="utf-8")
+    return "(No reference plan available)"
 
 
 def main():

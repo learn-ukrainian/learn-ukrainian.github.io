@@ -283,6 +283,7 @@ describe('Astro build renders all pages', () => {
   it('renders directive admonitions instead of raw directive markers', () => {
     const htmlFiles = [
       ...collectHtmlFiles(join(STARLIGHT_DIR, 'dist', 'a1')),
+      ...collectHtmlFiles(join(STARLIGHT_DIR, 'dist', 'a1-v1')),
       ...collectHtmlFiles(join(STARLIGHT_DIR, 'dist', 'folk')),
     ];
     if (htmlFiles.length === 0) return;
@@ -399,4 +400,35 @@ describe('Astro build renders all pages', () => {
       await app.close();
     }
   }, 60_000);
+
+  // Defect class: retired folk lesson or reading URLs 404 instead of redirecting
+  // to /folk/ or /readings/ in the static build (#13928, #14078).
+  it('emits meta-refresh redirects for every retired folk and reading slug', () => {
+    const legacy = JSON.parse(
+      readFileSync(join(STARLIGHT_DIR, 'src', 'data', 'folk-legacy-redirects.json'), 'utf-8'),
+    ) as { folk: string[]; readings: string[] };
+
+    const folkIndex = join(STARLIGHT_DIR, 'dist', 'folk', 'index.html');
+    expect(existsSync(folkIndex), `missing ${folkIndex}`).toBe(true);
+    const readingsIndex = join(STARLIGHT_DIR, 'dist', 'readings', 'index.html');
+    expect(existsSync(readingsIndex), `missing ${readingsIndex}`).toBe(true);
+    const readingsHtml = readFileSync(readingsIndex, 'utf-8');
+    expect(readingsHtml).not.toContain('data-reading');
+
+    for (const slug of legacy.folk) {
+      const target = join(STARLIGHT_DIR, 'dist', 'folk', slug, 'index.html');
+      expect(existsSync(target), `missing folk redirect stub: ${target}`).toBe(true);
+      const html = readFileSync(target, 'utf-8');
+      expect(html).toContain('http-equiv="refresh"');
+      expect(html).toContain('url=/folk/');
+    }
+
+    for (const slug of legacy.readings) {
+      const target = join(STARLIGHT_DIR, 'dist', 'readings', slug, 'index.html');
+      expect(existsSync(target), `missing reading redirect stub: ${target}`).toBe(true);
+      const html = readFileSync(target, 'utf-8');
+      expect(html).toContain('http-equiv="refresh"');
+      expect(html).toContain('url=/readings/');
+    }
+  });
 });

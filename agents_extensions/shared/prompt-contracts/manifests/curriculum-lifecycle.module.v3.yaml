@@ -62,10 +62,6 @@ fragments:
     path: agents_extensions/shared/prompt-contracts/fragments/curriculum-lifecycle-seminar-lit-v1-2.md
     section: track-policy
     includes: [family.seminar]
-  track.seminar-folk:
-    path: agents_extensions/shared/prompt-contracts/fragments/curriculum-lifecycle-seminar-folk-v1-2.md
-    section: track-policy
-    includes: [family.seminar]
   track.seminar-oes:
     path: agents_extensions/shared/prompt-contracts/fragments/curriculum-lifecycle-seminar-oes-v1-2.md
     section: track-policy
@@ -108,9 +104,6 @@ variants:
   seminar-lit:
     family: seminar
     roots: [track.seminar-lit]
-  seminar-folk:
-    family: seminar
-    roots: [track.seminar-folk]
   seminar-oes:
     family: seminar
     roots: [track.seminar-oes]

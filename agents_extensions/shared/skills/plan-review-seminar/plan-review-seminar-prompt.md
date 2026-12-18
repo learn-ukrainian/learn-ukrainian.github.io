@@ -131,7 +131,7 @@ For every word in `vocabulary_hints.required` and `vocabulary_hints.recommended`
 
 #### FOLK (Folklore / Folk Culture)
 
-- [ ] Apply `docs/folk-epic/FOLK-FRAMING-STANDARD.md` as a hard gate.
+- [ ] Apply the FOLK framing standard as a hard gate.
 - [ ] No pagan-core / Christian-shell framing. Christian heritage is not a veneer over a hidden pagan essence.
 - [ ] No occult, demonology-as-belief, or magic-as-core explanatory frame in teacher prose.
 - [ ] Cosmogonic, demonological, or magic vocabulary appears only with source discipline and framing caveats, never as the module thesis.

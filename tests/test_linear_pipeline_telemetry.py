@@ -138,9 +138,9 @@ def test_resources_artifact_rejects_internal_wiki_urls() -> None:
             "resources.yaml",
             [
                 {
-                    "title": "Wiki: folk/kupalo",
+                    "title": "Wiki: seminar/demo",
                     "role": "reading",
-                    "url": "wiki/folk/kupalo.md",
+                    "url": "wiki/periods/demo.md",
                     "notes": "прочитай локальний огляд теми",
                 }
             ],

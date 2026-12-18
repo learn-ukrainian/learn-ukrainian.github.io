@@ -1590,10 +1590,10 @@ def build_parser() -> argparse.ArgumentParser:
         ),
         epilog=(
             "Examples:\n"
-            "  .venv/bin/python scripts/build/v7_build.py folk narodna-kultura-yak-systema --dry-run\n"
-            "  .venv/bin/python scripts/build/v7_build.py folk narodna-kultura-yak-systema --worktree\n"
-            "  .venv/bin/python scripts/build/v7_build.py folk narodna-kultura-yak-systema --writer gemini-tools\n"
-            "  .venv/bin/python scripts/build/v7_build.py folk narodna-kultura-yak-systema --writer codex-tools --telemetry-out audit/v7-folk-narodna/codex.write.jsonl\n"
+            "  .venv/bin/python scripts/build/v7_build.py a2 dative-nouns --dry-run\n"
+            "  .venv/bin/python scripts/build/v7_build.py a2 dative-nouns --worktree\n"
+            "  .venv/bin/python scripts/build/v7_build.py a2 dative-nouns --writer gemini-tools\n"
+            "  .venv/bin/python scripts/build/v7_build.py a2 dative-nouns --writer codex-tools --telemetry-out audit/v7-a2-dative/codex.write.jsonl\n"
             "  .venv/bin/python scripts/build/v7_build.py b1-pro intro --out /tmp/v7-intro\n\n"
             "Core A1 (a1, a1-v1 and any level whose base level is a1) is refused, with or without --upgrade or "
             "--dry-run: A1 lessons are built by the fresh engine (scripts.build.fresh), never from the legacy "

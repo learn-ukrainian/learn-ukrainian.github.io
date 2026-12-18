@@ -170,51 +170,9 @@ class GenerationSummary:
 QuoteVerifier = Callable[[PrimaryReadingCandidate, CorpusText], VerificationResult]
 
 
-CURATED_METADATA: dict[str, dict[str, Any]] = {
-    "koliadka-yak-shche-ne-bulo": {
-        "title": "«Як ще не було початку світа» (космогонічна колядка)",
-        "title_en": "\"When the world had no beginning\" (cosmogonic carol)",
-        "genre": "Колядка",
-        "order": 20,
-    },
-    "duma-marusia-bohuslavka": {
-        "title": "Дума про Марусю Богуславку",
-        "title_en": "The Duma of Marusia Bohuslavka",
-        "genre": "Дума",
-        "order": 10,
-    },
-    "shchedrivka-oi-syvaia-ta-i-zozulechka": {
-        "title": "«Ой сивая та і зозулечка» (щедрівка з тріадою світил)",
-        "title_en": "\"Oh, the grey cuckoo\" (shchedrivka with a triad of lights)",
-        "genre": "Щедрівка",
-        "collector": "корпус ukrlib-narod-dumy; збирач не зазначений",
-        "year": "традиційний текст; корпусна дата 1600",
-        "period": "Зимова календарна обрядовість",
-        "excerpt": (
-            "Щедрівка з образом саду й трьох теремів: місяць відповідає "
-            "господареві, сонце — господині, а дрібні зірки — дітям."
-        ),
-        "source": (
-            "Народна творчість; корпус ukrlib-narod-dumy. Текст у суспільному "
-            "надбанні; подано дослівно за корпусним записом — архаїчні й "
-            "діалектні форми збережено."
-        ),
-        "intro": (
-            "Це **повний текст** щедрівки «Ой сивая та і зозулечка», яку "
-            "розбирають у модулі {links}. Тут збережено корпусний запис із "
-            "рефреном і приміткою до його повторення."
-        ),
-        "order": 30,
-    },
-}
+CURATED_METADATA: dict[str, dict[str, Any]] = {}
 
-SLUG_ALIASES: dict[str, str] = {
-    "народна творчість::як ще не було початку світа": "koliadka-yak-shche-ne-bulo",
-    "народна творчість::дума про марусю богуславку": "duma-marusia-bohuslavka",
-    "народна творчість::ой сивая та і зозулечка": "shchedrivka-oi-syvaia-ta-i-zozulechka",
-    "народна творчість::ой сивая та і зозуленька": "shchedrivka-oi-syvaia-ta-i-zozulechka",
-    "стус в::як добре що смерті не боюсь я": "stus-yak-dobre-te-shcho-smerti",
-}
+SLUG_ALIASES: dict[str, str] = {}
 
 
 def parse_primary_readings(module_dir: Path) -> list[PrimaryReadingCandidate]:

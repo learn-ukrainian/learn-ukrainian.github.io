@@ -89,8 +89,8 @@ qualification manifests; `layerb_shadow` verifies all of them.
 
 ```bash
 .venv/bin/python scripts/audit/qg_shadow_run.py \
-  --module-dir curriculum/l2-uk-en/folk/vesnianky-hayivky \
-  --level folk \
+  --module-dir curriculum/l2-uk-en/b2/passive-voice-system \
+  --level b2 \
   --author-family claude \
   --canary-artifact seminar=PATH_TO_PASSING_CANARY.json \
   --max-cost-usd 1.00 \
