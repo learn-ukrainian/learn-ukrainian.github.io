@@ -2,7 +2,7 @@ arc_schema: 1
 level: a1
 source:
   path: plans/a1-plan-v4.md
-  sha256: 445a6c2375349c5e3fcfaafabb5ea4669a1c1353338a41f86088271ec0d3b833
+  sha256: d3a46d12a34354ff29200f8bada69f030f5de2ae8cf079c8d0d88a6ae953c520
   section_details:
   - path: plans/a1-plan-v4-section-2.md
     sha256: 61cd5c585e71e7270a162fd1b833575a6b60d754d0ff51164d09c7b89287a885
@@ -13,7 +13,7 @@ positions:
   title_uk: Перші літери, перші слова
   plan_line: 71
   est_lessons: 1
-  job: blend taught letters and carry a first greeting, check-in and name exchange
+  job: blend taught letters and read and answer a first greeting
   inventory_text: 'Letters for blending (12): А О У Е І М Н Т К Л С Р'
   phase: A1.1
   skills_text: —
@@ -38,78 +38,70 @@ positions:
       tier: use_alone
       source: plans/a1-plan-v4.md
       line: 71
-    - form: мене
-      tier: use_alone
-      source: plans/a1-plan-v4.md
-      line: 71
-    - form: звати
-      tier: use_alone
-      source: plans/a1-plan-v4.md
-      line: 71
     - form: як
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 183
+      line: 187
       ruling: 'ruling: claude-cto 2026-12-16'
     - form: справи
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 183
+      line: 187
       ruling: 'ruling: claude-cto 2026-12-16'
     - form: добре
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 183
+      line: 187
       ruling: 'ruling: claude-cto 2026-12-16'
     - form: мама
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 187
+      line: 188
       careful_mark: true
     - form: тато
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 187
+      line: 188
       careful_mark: true
     - form: сестра
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 187
+      line: 188
       careful_mark: true
     - form: метро
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 187
+      line: 188
       careful_mark: true
     - form: місто
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 187
+      line: 188
       careful_mark: true
     - form: молоко
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 187
+      line: 188
       careful_mark: true
     - form: море
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 187
+      line: 188
       careful_mark: true
     - form: кіт
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 187
+      line: 188
       careful_mark: true
     - form: ніс
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 187
+      line: 188
       careful_mark: true
     - form: сік
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 187
+      line: 188
       careful_mark: true
 - position: 2
   slug: whole-alphabet
@@ -131,68 +123,68 @@ positions:
     - form: вибачте
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 194
+      line: 195
       careful_mark: true
     - form: де
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 194
+      line: 195
       careful_mark: true
     - form: там
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 194
+      line: 195
       careful_mark: true
     - form: дякую
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 194
+      line: 195
       careful_mark: true
     - form: он
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 193
+      line: 194
       careful_mark: true
     - form: банк
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 195
+      line: 196
     - form: парк
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 195
+      line: 196
     - form: музей
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 195
+      line: 196
     - form: театр
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 195
+      line: 196
     - form: аптека
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 195
+      line: 196
     - form: пошта
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 195
+      line: 196
     - form: таксі
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 195
+      line: 196
     - form: телефон
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 195
+      line: 196
     - form: кава
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 195
+      line: 196
     - form: чай
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 195
+      line: 196
 - position: 3
   slug: vowels-and-stress
   title_uk: Голосні й наголос
@@ -211,73 +203,73 @@ positions:
     - form: як
       tier: use_alone
       source: plans/a1-plan-v4.md
-      line: 203
+      line: 204
       ruling: 'ruling: claude-cto 2026-12-16'
     - form: справи
       tier: use_alone
       source: plans/a1-plan-v4.md
-      line: 203
+      line: 204
       ruling: 'ruling: claude-cto 2026-12-16'
     - form: добре
       tier: use_alone
       source: plans/a1-plan-v4.md
-      line: 203
+      line: 204
       ruling: 'ruling: claude-cto 2026-12-16'
     - form: теж
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 203
+      line: 204
       careful_mark: true
     - form: повторіть
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 203
+      line: 204
       careful_mark: true
     - form: будь
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 203
+      line: 204
       ruling: 'ruling: claude-cto 2026-12-16'
     - form: ласка
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 203
+      line: 204
       ruling: 'ruling: claude-cto 2026-12-16'
     - form: а
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 202
+      line: 203
       careful_mark: true
     - form: в
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 202
+      line: 203
       careful_mark: true
     - form: тебе
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 202
+      line: 203
       careful_mark: true
     - form: замок
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 201
+      line: 202
     - form: кіт
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 204
+      line: 205
     - form: кит
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 204
+      line: 205
     - form: дім
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 204
+      line: 205
     - form: дим
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 204
+      line: 205
 - position: 4
   slug: ya-yu-ye-yi
   title_uk: Я, ю, є, ї
@@ -302,64 +294,64 @@ positions:
     - form: я
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 212
+      line: 213
       careful_mark: true
     - form: ні
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 212
+      line: 213
       careful_mark: true
     - form: так
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 212
+      line: 213
       careful_mark: true
     - form: потім
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 212
+      line: 213
       careful_mark: true
     - form: моя
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 213
+      line: 214
     - form: яблуко
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 213
+      line: 214
     - form: Україна
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 213
+      line: 214
     - form: Київ
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 213
+      line: 214
     - form: Львів
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 213
+      line: 214
     - form: Одеса
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 213
+      line: 214
     - form: Харків
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 213
+      line: 214
     - form: Європа
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 213
+      line: 214
     - form: це
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 211
+      line: 212
       ruling: 'ruling: claude-cto 2026-12-16'
     - form: Тернопіль
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 211
+      line: 212
       careful_mark: true
 - position: 5
   slug: voiced-and-voiceless
@@ -393,62 +385,62 @@ positions:
     - form: чай
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 221
+      line: 222
       ruling: 'ruling: claude-cto 2026-12-16'
     - form: кава
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 221
+      line: 222
       ruling: 'ruling: claude-cto 2026-12-16'
     - form: вода
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 221
+      line: 222
     - form: сік
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 221
+      line: 222
     - form: чорний
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 221
+      line: 222
     - form: зелений
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 221
+      line: 222
     - form: прошу
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 221
+      line: 222
     - form: хліб
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 222
+      line: 223
     - form: борщ
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 222
+      line: 223
     - form: джем
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 222
+      line: 223
     - form: дзвоник
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 222
+      line: 223
     - form: гриб
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 222
+      line: 223
     - form: чи
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 220
+      line: 221
       careful_mark: true
     - form: підземний
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 219
+      line: 220
 - position: 6
   slug: soft-consonants-and-soft-sign
   title_uk: М'які приголосні, м'який знак
@@ -467,47 +459,47 @@ positions:
     - form: добрий
       tier: use_alone
       source: plans/a1-plan-v4.md
-      line: 230
+      line: 231
     - form: день
       tier: use_alone
       source: plans/a1-plan-v4.md
-      line: 230
+      line: 231
     - form: доброго
       tier: use_alone
       source: plans/a1-plan-v4.md
-      line: 230
+      line: 231
     - form: ранку
       tier: use_alone
       source: plans/a1-plan-v4.md
-      line: 230
+      line: 231
     - form: вечір
       tier: use_alone
       source: plans/a1-plan-v4.md
-      line: 230
+      line: 231
     - form: до
       tier: use_alone
       source: plans/a1-plan-v4.md
-      line: 230
+      line: 231
     - form: побачення
       tier: use_alone
       source: plans/a1-plan-v4.md
-      line: 230
+      line: 231
     - form: на
       tier: use_alone
       source: plans/a1-plan-v4.md
-      line: 230
+      line: 231
     - form: все
       tier: use_alone
       source: plans/a1-plan-v4.md
-      line: 230
+      line: 231
     - form: добре
       tier: use_alone
       source: plans/a1-plan-v4.md
-      line: 230
+      line: 231
     - form: сьогодні
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 230
+      line: 231
       careful_mark: true
 - position: 7
   slug: apostrophe-and-numbers-0-10
@@ -526,101 +518,101 @@ positions:
     - form: нуль
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 238
+      line: 239
       careful_mark: true
     - form: один
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 238
+      line: 239
       careful_mark: true
     - form: два
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 238
+      line: 239
       careful_mark: true
     - form: три
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 238
+      line: 239
       careful_mark: true
     - form: чотири
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 238
+      line: 239
       careful_mark: true
     - form: п'ять
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 238
+      line: 239
       careful_mark: true
     - form: шість
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 238
+      line: 239
       careful_mark: true
     - form: сім
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 238
+      line: 239
       careful_mark: true
     - form: вісім
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 238
+      line: 239
       careful_mark: true
     - form: дев'ять
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 238
+      line: 239
       careful_mark: true
     - form: десять
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 238
+      line: 239
       careful_mark: true
     - form: номер
       tier: use_with_model
       source: plans/a1-plan-v4.md
-      line: 238
+      line: 239
       careful_mark: true
     - form: сім'я
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 239
+      line: 240
     - form: ім'я
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 239
+      line: 240
     - form: м'ясо
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 239
+      line: 240
     - form: м'яч
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 239
+      line: 240
     - form: комп'ютер
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 239
+      line: 240
     - form: який
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 237
+      line: 238
       careful_mark: true
     - form: у
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 237
+      line: 238
       careful_mark: true
     - form: з'їсти
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 236
+      line: 237
     - form: свято
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 236
+      line: 237
 - position: 8
   slug: review-reading
   title_uk: 'Повторення: читаю!'
@@ -638,17 +630,22 @@ positions:
     - form: вас
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 246
+      line: 247
+      careful_mark: true
+    - form: звати
+      tier: recognise
+      source: plans/a1-plan-v4.md
+      line: 247
       careful_mark: true
     - form: Ярина
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 246
+      line: 247
       careful_mark: true
     - form: Бойко
       tier: recognise
       source: plans/a1-plan-v4.md
-      line: 246
+      line: 247
       careful_mark: true
 - position: 9
   slug: who-am-i

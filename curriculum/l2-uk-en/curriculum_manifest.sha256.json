@@ -5702,7 +5702,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml",
-      "sha256": "a49b1c5e6a75e7e5e146f1e03d6c4e21284082f26bb06dc1470c7784a8409282"
+      "sha256": "8ae2f4ae4d64776a634746ae2dfe4ba5385cd1113d2f0679417c8e69d741eeb9"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml",
@@ -5738,7 +5738,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml",
-      "sha256": "b0304d7b58e91c4129f3bc5ec4a7a728ce51387986451bea8879bff65b7fc635"
+      "sha256": "c57057e8cca717dc97bd86a67528121b724b534210ab088a09fa2ae15cbc899d"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml",
@@ -5778,7 +5778,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml",
-      "sha256": "7dfcd7006b746e12df9f6cbd6bd8140ca112c28457d4e1ab4383c740da278f21"
+      "sha256": "ce985e070589e748e0b10637e8b0fc71ca10691ffa3f779108908c42316ddcf0"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml",
