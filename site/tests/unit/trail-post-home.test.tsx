@@ -180,12 +180,13 @@ describe('Trail Post A1 home data, art, and frame contracts', () => {
       '/words-of-the-day/',
       '/practice/',
       '/lexicon/',
-      '/readings/',
+      '/bio/',
       '/search/',
       'https://github.com/learn-ukrainian/learn-ukrainian.github.io',
     ]) {
       expect(menuHrefs).toContain(required);
     }
+    expect(menuHrefs).not.toContain('/readings/');
 
     const headerLinks = buildTrailPostHeaderLinks('/a1-v1/');
     expect(headerLinks.find((item) => item.href === '/a1-v1/')?.active).toBe(true);
