@@ -67,7 +67,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 from urllib.parse import quote, unquote, urlsplit
 
 import requests
@@ -8944,6 +8944,7 @@ def project_stage_a(inputs: Path, output: Path) -> None:
         printed_morphology,
         validate_named_definitions,
     )
+    from scripts.lexicon.sum20_store import Sum20StoreError, open_sources
 
     def load(name: str, digest: str) -> Any:
         return json.loads(verify_digest((inputs / name).read_bytes(), digest, name))
@@ -8972,10 +8973,11 @@ def project_stage_a(inputs: Path, output: Path) -> None:
     kept = []
     audit: dict[str, Any] = {s: {"reason": "removed"} for s in baseline.keys() - routes.keys()}
     try:
-        source_db = SOURCES_DB.resolve()
-        if source_db.stem != review["inherited_controls"]["source_generation"]:
-            raise LookupUnavailable("Stage A source generation mismatch")
-        with closing(cast(SQLiteConnection, _open_readonly(source_db))) as conn:
+        with closing(open_sources(os.environ.get("SOURCES_DB_PATH"), repository_root=ROOT)) as conn:
+            # Check SQLite's connected main database, not the selector before open.
+            connected = _db_cache_key(conn)
+            if not connected or Path(connected).name != f"{review['inherited_controls']['source_generation']}.db":
+                raise LookupUnavailable("Stage A source generation mismatch")
             generation = conn.execute("SELECT state, source_fingerprint FROM ulif_forms_build").fetchone()
             if not generation or tuple(generation) != ("complete", ULIF_FINGERPRINT):
                 raise LookupUnavailable("Stage A requires the complete reviewed ULIF generation")
@@ -9043,7 +9045,7 @@ def project_stage_a(inputs: Path, output: Path) -> None:
                     row["reason"] = "outside_unnamed_inventory"
                 validate_named_definitions(entry)
                 kept.append(entry)
-    except (OSError, sqlite3.Error, json.JSONDecodeError) as exc:
+    except (OSError, sqlite3.Error, json.JSONDecodeError, Sum20StoreError) as exc:
         raise LookupUnavailable("Stage A dictionary unavailable") from exc
     if pending_holds:
         raise ValueError(f"unaccounted Stage A review holds: {sorted(pending_holds)}")

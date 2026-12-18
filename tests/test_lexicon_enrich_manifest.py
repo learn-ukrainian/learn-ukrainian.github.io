@@ -7771,22 +7771,35 @@ def test_stage_a_never_falls_through_a_held_short_hint_or_mixes_homonyms(stage_a
     assert lookup(db, "амперметр", "noun", None)[1:] == (None, "unbound_lemma_form")
 
 
-@pytest.mark.parametrize("failure", [None, "generation", "unmatched_hold", "changed_review"])
+@pytest.mark.parametrize("failure", [
+    None, "generation", "redirected_connection", "missing_store", "source_outage", "unmatched_hold", "changed_review",
+])
 def test_stage_a_writer_cannot_inherit_a_mismatched_table_or_lose_held_routes(stage_a_store, tmp_path, monkeypatch, failure):
     import hashlib
     import subprocess
     from unittest.mock import patch
 
     from scripts.audit import ukrainian_data_overview as overview
-    from scripts.lexicon import source_heteronyms
+    from scripts.lexicon import source_heteronyms, sum20_store
 
-    db = tmp_path / "source.sqlite"
+    db = tmp_path / "source.db"
     stage_a_store.execute("CREATE TABLE ulif_forms_build(state,source_fingerprint)")
     stage_a_store.execute("INSERT INTO ulif_forms_build VALUES('complete',?)", (overview.ULIF_FINGERPRINT,))
     stage_a_store.commit()
     with sqlite3.connect(db) as fixture:
         stage_a_store.backup(fixture)
-    monkeypatch.setattr(enrich_manifest_module, "SOURCES_DB", db)
+    monkeypatch.delenv("SOURCES_DB_PATH", raising=False)
+    selected = tmp_path / "missing.db" if failure == "missing_store" else db
+    monkeypatch.setenv("LU_SOURCES_DB", str(selected))
+    if failure == "redirected_connection":
+        # An identical build fingerprint cannot vouch for a different main database.
+        other = tmp_path / "other.db"
+        other.write_bytes(db.read_bytes())
+        reader = sum20_store.open_readonly
+        monkeypatch.setattr(sum20_store, "open_readonly", lambda path: reader(other))
+    elif failure == "source_outage":
+        with sqlite3.connect(db) as fixture:
+            fixture.execute("DROP TABLE ulif_forms_build")
     monkeypatch.setattr(enrich_manifest_module, "verify_word", lambda word: word == "амперметр")
     group = tmp_path / "groups.json"
     group.write_text(json.dumps({"group": [
@@ -7850,11 +7863,18 @@ def test_stage_a_writer_cannot_inherit_a_mismatched_table_or_lose_held_routes(st
         subprocess.CompletedProcess([], 0, stdout=b'[[null],[null],["ammeter"],["old translation"],["old translation"]]'),
     ]) as run:
         if failure:
-            error = source_heteronyms.LookupUnavailable if failure == "generation" else ValueError
-            message = "generation mismatch" if failure == "generation" else "unaccounted Stage A review holds"
+            error = source_heteronyms.LookupUnavailable
+            message = "dictionary unavailable"
+            if failure in {"generation", "redirected_connection"}:
+                message = "generation mismatch"
+            elif failure == "unmatched_hold":
+                error = ValueError
+                message = "unaccounted Stage A review holds"
             with pytest.raises(error, match=message):
                 enrich_manifest_module.main(argv)
             assert not output.exists() and not output.with_suffix(".census.json").exists()
+            if failure == "missing_store":
+                assert not selected.exists()
             return
         assert enrich_manifest_module.main(argv) == 0
     assert json.loads(run.call_args.kwargs["input"])[0][1] == "old"
