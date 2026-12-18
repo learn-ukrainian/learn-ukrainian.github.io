@@ -287,6 +287,21 @@ def is_pointer_only(text: str) -> bool:
     ))
 
 
+def paradigm_payload(raw: str) -> dict[str, Any]:
+    try:
+        section = json.loads(raw)
+    except (ValueError, TypeError) as exc:
+        raise LookupUnavailable("Unreadable paradigm section") from exc
+    if not isinstance(section, dict):
+        raise LookupUnavailable("Invalid paradigm section")
+    rows = section.get("rows")
+    if not isinstance(rows, list) or not all(
+        isinstance(row, list) and all(isinstance(cell, str) for cell in row) for row in rows
+    ) or not isinstance(section.get("raw_html", ""), str):
+        raise LookupUnavailable("Invalid paradigm section")
+    return section
+
+
 def checked_reading(conn: Any, lemma: str, pos: str, stress: str | None) -> tuple[dict[str, Any] | None, str]:
     """Bind to the current printed table, even when the derived form index is stale."""
     key = plain(lemma).replace("’", "'").replace("ʼ", "'")
@@ -317,7 +332,7 @@ def checked_reading(conn: Any, lemma: str, pos: str, stress: str | None) -> tupl
         # An invariable adverb has only the printed header. For inflected
         # entries require the actual head in its citation-form row.
         slot = "інфінітив" if pos == "verb" else "називний"
-        table = json.loads(tables[0][1])["rows"] if len(tables) == 1 else []
+        table = paradigm_payload(tables[0][1])["rows"] if len(tables) == 1 else []
         if not (pos == "adv" and not tables) and not any(
             row and row[0].lower() == slot and any(head in cell.split(", ") for cell in row[1:])
             for row in table
@@ -344,7 +359,7 @@ def printed_morphology(conn: Any, reading: dict[str, Any]) -> dict[str, Any] | N
     ).fetchone()
     if not result:
         raise LookupUnavailable("Bound paradigm section unavailable")
-    payload = json.loads(result[0])
+    payload = paradigm_payload(result[0])
     tables = BeautifulSoup(payload.get("raw_html") or "", "html.parser").find_all("table")
     if len(tables) != 1:
         return None

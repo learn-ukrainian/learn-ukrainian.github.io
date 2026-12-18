@@ -8861,7 +8861,7 @@ def stage_a_reading(
 def _stage_a_sides(
     conn: SQLiteConnection, lemma: str, sides: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    from scripts.lexicon.source_heteronyms import make_side
+    from scripts.lexicon.source_heteronyms import make_side, paradigm_payload
 
     result, audit = [], []
     for side in sides:
@@ -8874,7 +8874,7 @@ def _stage_a_sides(
                 "SELECT payload_json FROM ulif_dictua_sections WHERE entry_id=? AND kind='paradigm'",
                 (reading["entry_id"],),
             ).fetchall()
-            rows = json.loads(tables[0][0])["rows"] if len(tables) == 1 else []
+            rows = paradigm_payload(tables[0][0])["rows"] if len(tables) == 1 else []
             clean = make_side(head, [{**reading, "meaning": "", "rows": rows}], [])
             if clean["morphology"] != side["morphology"]:
                 clean.pop("morphology")

@@ -131,7 +131,7 @@
       },
       {
         "path": "scripts/lexicon/enrich_manifest.py",
-        "sha256": "54f68b3265a18d4ed37b8c57324ce094182bca367a49e7fe072cc262b3808f40"
+        "sha256": "079216d0ce16f68d45b439506c80353323fab2dd93fcfbe05baecc60c5800c7c"
       },
       {
         "path": "scripts/lexicon/esum_garbled.py",
@@ -331,7 +331,7 @@
       },
       {
         "path": "scripts/lexicon/source_heteronyms.py",
-        "sha256": "66d7150b1600841083e6af4779d067c81e5fd30e62d854c701cd3144315bce94"
+        "sha256": "7248966b9894c9ace3a3bd48118ea3c92911f48e6d5b973c79e99b4d25ccd793"
       },
       {
         "path": "scripts/lexicon/sum20_lookup.py",
