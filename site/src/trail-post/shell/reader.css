@@ -841,6 +841,8 @@
       top: var(--nav);
     }
     #map {
+      position: relative;
+      overflow: visible;
       max-width: 100%;
       box-shadow: 0 3px 6px #0001;
     }
@@ -853,7 +855,11 @@
       max-height: 38vh;
     }
     #panel {
-      border-top: 1px solid var(--rule);
+      position: absolute;
+      inset: 100% -1px auto;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 0 0 12px 12px;
     }
     .start {
       gap: 0.7rem;
@@ -981,7 +987,7 @@
       overflow-anchor: none;
     }
     #panel {
-      max-height: calc(100dvh - 118px);
+      max-height: calc(100dvh - var(--nav) - 100% - 2px);
       overflow: auto;
       overscroll-behavior: contain;
     }

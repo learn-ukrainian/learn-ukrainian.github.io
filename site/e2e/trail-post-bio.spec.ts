@@ -168,7 +168,7 @@ test.describe('isolated static rendering of the same routes with published recor
     for (const theme of themes)
       for (const slug of ['danylo-romanovych', 'fixture']) {
         test(
-          'data-driven reader, map, dictionary, notes and exercises at ' +
+          'changing story data does not break map tracking, dictionary, bookmarks or exercises at ' +
             width +
             ' ' +
             theme +

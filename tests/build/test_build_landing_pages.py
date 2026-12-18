@@ -13,7 +13,7 @@ import yaml
 from scripts.build import build_landing_pages as gen
 
 REPO = Path(__file__).resolve().parents[2]
-NON_ARC = ('a2', 'b1', 'b2', 'c1', 'c2', 'hist', 'bio', 'istorio', 'lit', 'oes', 'ruth')
+NON_ARC = ('a2', 'b1', 'b2', 'c1', 'c2', 'hist', 'istorio', 'lit', 'oes', 'ruth')
 OUTPUTS = {f'{level}/index.mdx' for level in NON_ARC} | {'index.mdx'}
 
 
@@ -33,10 +33,10 @@ def producer(tmp_path, monkeypatch):
     status = tmp_path / 'docs/l2-uk-en/level-status.yaml'
     status.parent.mkdir(parents=True)
     curriculum.mkdir(parents=True)
-    configs = {level: {'planned': 4, 'description': 'Fixture description'} for level in (*NON_ARC, 'a1')}
+    configs = {level: {'planned': 4, 'description': 'Fixture description'} for level in (*NON_ARC, 'a1', 'bio')}
     status.write_text(yaml.safe_dump(configs), encoding='utf-8')
     manifest = {'version': '1.0', 'levels': {}}
-    for level in (*NON_ARC, 'a1'):
+    for level in (*NON_ARC, 'a1', 'bio'):
         manifest['levels'][level] = {
             'type': 'core' if level in gen.CORE_LEVELS else 'track',
             'modules': ['first', 'checkpoint-second', 'third', 'fourth'],
@@ -75,6 +75,16 @@ def producer(tmp_path, monkeypatch):
     gen.manifest_utils.clear_manifest_cache()
 
 
+def test_bio_sources_do_not_regenerate_or_claim_the_trail_post_index(producer):
+    index = gen.DOCS_DIR / 'bio/index.mdx'
+    assert gen.main() == 0
+    assert not index.exists()
+    index.write_text('outside generator ownership', encoding='utf-8')
+    assert gen.main(['--check']) == 0
+    assert gen.main() == 0
+    assert index.read_text(encoding='utf-8') == 'outside generator ownership'
+
+
 def test_default_derivation_and_fresh_check(producer, capsys):
     pages = gen.generated_pages(gen.load_level_status())
     assert {str(path.relative_to(gen.DOCS_DIR)) for path in pages} == OUTPUTS
@@ -103,7 +113,7 @@ def test_default_derivation_and_fresh_check(producer, capsys):
     before = snapshot(producer)
     assert gen.main(['--check']) == 0
     assert snapshot(producer) == before
-    assert '12 non-arc landing/intro pages are current' in capsys.readouterr().out
+    assert '11 non-arc landing/intro pages are current' in capsys.readouterr().out
 
 
 @pytest.mark.parametrize('target', ['a2/index.mdx', 'hist/index.mdx', 'index.mdx'])
@@ -288,7 +298,7 @@ def test_cli_help_misuse_fresh_stale_and_default(producer, entry):
     assert generated.returncode == 0, generated.stderr
     before = snapshot(producer)
     fresh = subprocess.run([*command, '--check'], cwd=producer, capture_output=True, text=True, check=False, timeout=60)
-    assert fresh.returncode == 0 and '12 non-arc' in fresh.stdout
+    assert fresh.returncode == 0 and '11 non-arc' in fresh.stdout
     assert snapshot(producer) == before
     path = gen.DOCS_DIR / 'hist/index.mdx'
     path.write_bytes(b'stale fixture\n')

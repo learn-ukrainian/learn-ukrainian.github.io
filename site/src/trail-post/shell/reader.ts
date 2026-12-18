@@ -105,7 +105,6 @@ export function initReader() {
   const stops: Story['stops'] = JSON.parse(atlas.dataset.stops!);
   const positions = stops.map((stop) => byId('a' + stop.paragraph));
   const article = select('article');
-  const header = select('.mast');
   const maps = document.querySelectorAll<HTMLElement>('[data-map]');
   const prev = select<HTMLButtonElement>('#prev');
   const next = select<HTMLButtonElement>('#nextCh');
@@ -115,10 +114,8 @@ export function initReader() {
   let queued = false;
   function track() {
     queued = false;
-    const y =
-      header.offsetHeight +
-      (narrow.matches ? select('.maphead').offsetHeight : 0) +
-      Math.min(innerHeight * 0.16, 125);
+    // Match fragment navigation, allowing for fractional layout pixels rounded by scrolling.
+    const y = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 1;
     const rect = article.getBoundingClientRect();
     const progress = (y - rect.top) / Math.max(1, rect.height - innerHeight + y);
     byId('progress').style.width = Math.max(0, Math.min(1, progress)) * 100 + '%';
