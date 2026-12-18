@@ -2,7 +2,7 @@ arc_schema: 1
 level: a1
 source:
   path: plans/a1-plan-v4.md
-  sha256: 03cbdbe64748273f0104ed6f3fbdde7dce9dfd5d4b32f9feebda190ab10d23d7
+  sha256: bb41ae3c865293107ca60ce53976de3cceebc12bc0668b3c940e84ba801425ee
   section_details:
   - path: plans/a1-plan-v4-section-2.md
     sha256: 61cd5c585e71e7270a162fd1b833575a6b60d754d0ff51164d09c7b89287a885
