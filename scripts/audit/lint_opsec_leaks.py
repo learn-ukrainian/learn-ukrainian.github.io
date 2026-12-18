@@ -11,6 +11,7 @@ Forbidden items:
 3. Raw SSH password-less auth method disclosure
 
 Safe exclusions:
+- RFC 1918 matches inside exact, live-verified public lab-pilot streams only
 - Loopback / Localhost (127.0.0.1, 0.0.0.0)
 - Standard Public DNS Resolvers (1.1.1.1, 1.0.0.1, 8.8.8.8, 8.8.4.4, 9.9.9.9, 4.2.2.2)
 - Standard RFC 5737 Documentation IPs (e.g. 203.0.113.7, 198.51.100.4)
@@ -19,6 +20,8 @@ Safe exclusions:
 from __future__ import annotations
 
 import argparse
+import hashlib
+import io
 import json
 import os
 import re
@@ -26,7 +29,11 @@ import subprocess
 import sys
 import time
 import unicodedata
+import zipfile
+import zlib
+from collections.abc import Iterator
 from contextlib import contextmanager
+from functools import lru_cache
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -208,11 +215,203 @@ def check_private_tracker_citations(content: str, filename: str) -> list[tuple[i
     return findings
 
 
+def _unique_object(pairs: list[tuple[str, object]]) -> dict:
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("ambiguous JSON")
+    return obj
+
+
+def _string_paths(value: object, path: tuple = ()) -> Iterator[tuple]:
+    """Yield every JSON string in wire order, including object keys."""
+    if isinstance(value, dict):
+        for key, child in value.items():
+            yield ()  # key
+            yield from _string_paths(child, (*path, key))
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            yield from _string_paths(child, (*path, index))
+    elif isinstance(value, str):
+        yield path
+
+
+def _lab_api(endpoint: str) -> bytes:
+    return subprocess.run(
+        ["gh", "api", "--hostname", "github.com", endpoint],
+        capture_output=True, check=True, timeout=15, cwd=REPO_ROOT,
+    ).stdout
+
+
+class _ProofRefused(ValueError):
+    """Fixed, safe reason. Never print data from Git, gh, the archive or the seed."""
+
+
+def _lab_repository() -> str:
+    # The dispatcher sets GIT_DIR and GIT_WORK_TREE to the checkout being scanned.
+    origin = publication_git("remote", "get-url", "--all", "origin").removesuffix("\n")
+    match = re.fullmatch(
+        r"(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)"
+        r"([a-zA-Z0-9-]+/[a-zA-Z0-9_][a-zA-Z0-9_.-]*?)(?:\.git)?", origin,
+    )
+    if not match or publication_git("remote", "get-url", "--push", "--all", "origin") != origin + "\n":
+        raise _ProofRefused("unverified repository")
+    return match[1]
+
+
+_LAB_WORKFLOW = ".github/workflows/lab-pilot.yml"
+
+
+@lru_cache(maxsize=2)
+def _hosted_artifact(repository: str, artifact_id: int) -> tuple[bytes, str, str, int, int, int]:
+    """Share successful downloads within a scan. Never cache a submitted proof or verdict."""
+    repo = f"repos/{repository}"
+    public = json.loads(_lab_api(repo))
+    if public["private"] is not False or public["visibility"] != "public" or public["full_name"] != repository:
+        raise _ProofRefused("repository is not public")
+    endpoint = f"{repo}/actions/artifacts/{artifact_id}"
+    try:
+        artifact = json.loads(_lab_api(endpoint))
+    except subprocess.CalledProcessError:
+        raise _ProofRefused("artifact missing or unavailable") from None
+    if artifact["expired"] is not False:
+        raise _ProofRefused("expired artifact")
+    workflow = artifact["workflow_run"]
+    if artifact["id"] != artifact_id:
+        raise _ProofRefused("wrong artifact")
+    if workflow["repository_id"] != public["id"] or workflow["head_repository_id"] != public["id"]:
+        raise _ProofRefused("artifact from another repository")
+    name = re.fullmatch(r"lab-run-v1-([1-9][0-9]*)-([1-9][0-9]*)-([a-f0-9]{64})", artifact["name"])
+    if not name or not 0 < artifact["size_in_bytes"] <= 16 * 1024 * 1024:
+        raise _ProofRefused("invalid lab artifact")
+    attempt, job_id = int(name[1]), int(name[2])
+    run_id = workflow["id"]
+    if type(run_id) is not int or run_id <= 0:
+        raise _ProofRefused("invalid run")
+    run = json.loads(_lab_api(f"{repo}/actions/runs/{run_id}/attempts/{attempt}"))
+    if any(run[key]["id"] != public["id"] or run[key]["full_name"] != repository
+           or run[key]["private"] is not False for key in ("repository", "head_repository")):
+        raise _ProofRefused("run from another or private repository")
+    branch = public["default_branch"]
+    if (not isinstance(branch, str) or not branch or run["head_branch"] != branch
+            or workflow["head_branch"] != branch or run["event"] not in ("push", "schedule")):
+        raise _ProofRefused("untrusted lab workflow ref or event")
+    job = json.loads(_lab_api(f"{repo}/actions/jobs/{job_id}"))
+    if (run["id"] != run_id or run["run_attempt"] != attempt or run["path"] != _LAB_WORKFLOW
+            or job["id"] != job_id or job["run_id"] != run_id or job["run_attempt"] != attempt
+            or job["runner_group_id"] != 0 or job["runner_group_name"] != "GitHub Actions"
+            or job["conclusion"] != "success" or run["conclusion"] != "success"):
+        raise _ProofRefused("unverified hosted lab job")
+
+    raw = _lab_api(f"{endpoint}/zip")
+    if len(raw) != artifact["size_in_bytes"] or artifact["digest"] != "sha256:" + hashlib.sha256(raw).hexdigest():
+        raise _ProofRefused("artifact digest mismatch")
+    return raw, artifact["digest"], name[3], run_id, attempt, job_id
+
+
+def _hosted_lab_record(repository: str, artifact_id: int, proof: str, statement: str, local: dict) -> dict:
+    """Bind each submitted manifest, index and statement to the verified archive."""
+    raw, digest, manifest_digest, run_id, attempt, job_id = _hosted_artifact(repository, artifact_id)
+    if local["archive_digest"] != digest:
+        raise _ProofRefused("artifact digest mismatch")
+    directory = Path(proof).stem
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        if len(set(archive.namelist())) != len(archive.infolist()):
+            raise _ProofRefused("ambiguous archive")
+
+        def member(path: str) -> bytes:
+            info = archive.getinfo(path)
+            if info.file_size > 4 * 1024 * 1024 or info.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+                raise _ProofRefused("unsupported archive member")
+            return archive.read(info)
+
+        manifest = member("manifest.sha256")
+        index_bytes = member(f"{directory}/index.json")
+        row = member(f"{directory}/{statement}.json")
+    if (manifest != local["manifest"].encode() or hashlib.sha256(manifest).hexdigest() != manifest_digest
+            or f"{hashlib.sha256(index_bytes).hexdigest()}  {directory}/index.json".encode() not in manifest.splitlines()):
+        raise _ProofRefused("invalid lab manifest")
+    index = json.loads(index_bytes, object_pairs_hook=_unique_object)
+    if (index != local["proofs"][proof] or index["schema"] != "kubedojo.lab_run.v1" or index["repository"] != repository
+            or index["proof"] != proof or index["run_id"] != run_id or index["job_id"] != job_id
+            or index["workflow_path"] != _LAB_WORKFLOW or index["run_attempt"] != attempt
+            or index["statements"][statement] != hashlib.sha256(row).hexdigest()):
+        raise _ProofRefused("invalid lab statement")
+    record = json.loads(row, object_pairs_hook=_unique_object)
+    if not isinstance(record, dict):
+        raise _ProofRefused("invalid lab record")
+    return record
+
+
+def _verify_lab_stream(seed: dict, uri: str, stream: str, text: str) -> None:
+    source = seed["sources"][uri]
+    ref = source["lab_run"]
+    artifact_id, proof, statement = ref["artifact_id"], ref["proof"], ref["statement"]
+    if (type(artifact_id) is not int or artifact_id <= 0
+            or not re.fullmatch(r"scripts/labs/proofs/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.json", proof)
+            or not re.fullmatch(r"b[1-9][0-9]*[sv][1-9][0-9]*", statement)
+            or ref["scope"] != stream or source["retrieval_uri"] != uri
+            or uri != f"lab-run://{artifact_id}/{proof}/{statement}/{stream}"):
+        raise _ProofRefused("invalid stream reference")
+    repository = _lab_repository()
+    local = seed["lab_runs"][str(artifact_id)]
+    index = local["proofs"][proof]
+    if index["repository"] != repository:
+        raise _ProofRefused("another repository")
+    hosted = _hosted_lab_record(repository, artifact_id, proof, statement, local)
+    if text.encode() != hosted[stream]["text"].encode():
+        raise _ProofRefused("stream bytes differ")
+    if source["observation"] != hosted:
+        raise _ProofRefused("observation differs")
+
+
+def _is_seed(filename: str) -> bool:
+    return re.fullmatch(r"docs/citation-seeds/[^/]+\.json", filename) is not None
+
+
+def _lab_positions(content: str, filename: str) -> dict[int, str]:
+    """Map private address offsets to proof verdicts. Only an empty reason permits a match."""
+    if not _is_seed(filename) or "lab-run://" not in content:
+        return {}
+    positions = {}
+    try:
+        seed = json.loads(content, object_pairs_hook=_unique_object)
+        if seed["schema_version"] != 2:
+            return {}
+        # Walk the *original* string tokens. Reserialization or a search for the
+        # value could also excuse a copy in prose, even on the same line.
+        decoder = json.JSONDecoder()
+        end = 0
+        for path in _string_paths(seed):
+            start = content.index('"', end)
+            text, end = decoder.raw_decode(content, start)
+            if (len(path) != 5 or path[0] != "sources" or path[2] != "observation"
+                    or path[3] not in ("stdout", "stderr") or path[4] != "text"):
+                continue
+            offsets = [m.start() for m in _IPV4_RE.finditer(content, start + 1, end - 1)
+                       if is_rfc1918(*map(int, m["ip"].split(".")[:2]))]
+            if not offsets:
+                continue
+            try:
+                _verify_lab_stream(seed, path[1], path[3], text)
+                reason = ""
+            except _ProofRefused as exc:
+                reason = str(exc)
+            except (OSError, subprocess.SubprocessError, RuntimeError, zipfile.BadZipFile, zlib.error, EOFError):
+                reason = "hosted proof unavailable"
+            except (KeyError, TypeError, ValueError, AttributeError):
+                reason = "invalid hosted proof"
+            positions.update(dict.fromkeys(offsets, reason))
+    except (KeyError, TypeError, ValueError, RecursionError):
+        return {}
+    return positions
+
+
 def check_content(
     content: str,
     filename: str,
     *,
     include_infrastructure: bool = True,
+    exact_blob: bool = True,
 ) -> list[tuple[int, str, str]]:
     """Scan string content line by line for OPSEC leaks.
 
@@ -222,7 +421,17 @@ def check_content(
     if not include_infrastructure:
         return check_personal_identifiers(content, filename)
 
+    # Keep the existing lossy scan for malformed files, but never trust a stream
+    # after discarding bytes, or a disk fallback for a missing Git blob.
+    if _is_seed(filename) and re.search(r"[\udc80-\udcff]", content):
+        content = content.encode(errors="surrogateescape").decode(errors="ignore")
+        exact_blob = False
     lines = content.splitlines()
+    lab_positions = _lab_positions(content, filename) if exact_blob else {}
+    line_starts = [0]
+    if lab_positions:
+        for part in content.splitlines(keepends=True):
+            line_starts.append(line_starts[-1] + len(part))
 
     is_linter_itself = filename.replace("\\", "/").endswith("lint_opsec_leaks.py")
 
@@ -240,9 +449,14 @@ def check_content(
             if all(p.isdigit() and 0 <= int(p) <= 255 for p in parts):
                 p0, p1, p2, p3 = (int(x) for x in parts)
 
-                # RFC 1918 private IPs are ALWAYS flagged
                 if is_rfc1918(p0, p1):
-                    findings.append((idx, ip_str, "RFC 1918 Private IPv4 address"))
+                    reason = "RFC 1918 Private IPv4 address"
+                    if lab_positions:
+                        refusal = lab_positions.get(line_starts[idx - 1] + match.start(), "outside recorded stream")
+                        if not refusal:
+                            continue
+                        reason += f" ({refusal})"
+                    findings.append((idx, ip_str, reason))
                     continue
 
                 # Skip RFC 5737 documentation blocks (192.0.2.x, 198.51.100.x, 203.0.113.x)
@@ -280,7 +494,7 @@ def get_git_content(rel_path: str, rev: str = "") -> str | None:
             check=True,
             timeout=DEFAULT_GIT_TIMEOUT_SECONDS,
         )
-        return res.stdout.decode("utf-8", errors="ignore")
+        return res.stdout.decode("utf-8", errors="surrogateescape" if _is_seed(rel_path) else "ignore")
     except (subprocess.CalledProcessError, UnicodeDecodeError, subprocess.TimeoutExpired):
         return None
 
@@ -671,6 +885,7 @@ def scan_publication_event(event_file: str) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    _hosted_artifact.cache_clear()
     parser = argparse.ArgumentParser(
         description="Lint committed or staged files for OPSEC leaks.\nUse commit ranges to check historical content before publication.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -753,6 +968,7 @@ def main(argv: list[str] | None = None) -> int:
 
     for rel_path, rev_target in selected:
         content = get_git_content(rel_path, rev=rev_target)
+        exact_blob = content is not None
 
         if content is None:
             if commit_range:
@@ -775,6 +991,7 @@ def main(argv: list[str] | None = None) -> int:
             content,
             rel_path,
             include_infrastructure=not args.public_identifiers,
+            exact_blob=exact_blob,
         )
 
         if findings:
