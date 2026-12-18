@@ -6,6 +6,7 @@ import { atlasPracticeHref } from "../lib/lexicon/atlas-practice-link";
 import { safeHref } from "../lib/lexicon/safe-url";
 import {
   buildFutureTenseNumbers,
+  projectStressReading,
   articleAttribution,
   translationAttributions,
   buildWordAtlasArticleView,
@@ -113,55 +114,29 @@ function getEffectiveHeteronymRecord(
   baseRecord: EntryRecord,
   heteronym: LexiconEntry,
 ): EntryRecord {
-  const baseEntry = baseRecord.entry;
-  const baseEnrichment: Partial<Record<keyof Enrichment, unknown>> =
-    typeof baseEntry.enrichment === "object" && baseEntry.enrichment !== null
-      ? Object.fromEntries(Object.entries(baseEntry.enrichment))
-      : {};
-  const heteronymEnrichment: Partial<Record<keyof Enrichment, unknown>> =
-    typeof heteronym.enrichment === "object" && heteronym.enrichment !== null
-      ? Object.fromEntries(Object.entries(heteronym.enrichment))
-      : {};
-  const baseSections =
-    typeof baseEntry.sections === "object" && baseEntry.sections !== null
-      ? baseEntry.sections
-      : {};
-  const heteronymSections =
-    typeof heteronym.sections === "object" && heteronym.sections !== null
-      ? heteronym.sections
-      : {};
-
-  const effectiveEntry: LexiconEntry = {
-    ...baseEntry,
+  // Only the route belongs to all readings. Even a raw, pre-adapter parent
+  // can carry quotations, translations and relations at several depths.
+  const own = (heteronym.enrichment ?? {}) as Enrichment;
+  const entry = {
     ...heteronym,
-    lemma: heteronym.headword || heteronym.lemma || baseEntry.lemma,
-    gloss: heteronym.gloss !== undefined ? heteronym.gloss : baseEntry.gloss,
-    pos: heteronym.pos !== undefined ? heteronym.pos : baseEntry.pos,
-    pronunciation: heteronym.pronunciation !== undefined ? heteronym.pronunciation : baseEntry.pronunciation,
-    heritage_status: heteronym.heritage_status !== undefined ? heteronym.heritage_status : baseEntry.heritage_status,
-    distinction_note: heteronym.distinction_note !== undefined ? heteronym.distinction_note : baseEntry.distinction_note,
-    sections: heteronym.sections !== undefined ? { ...baseSections, ...heteronymSections } : baseEntry.sections,
-    soviet_colonization_context: heteronym.soviet_colonization_context,
+    lemma: heteronym.headword || heteronym.lemma,
+    url_slug: baseRecord.slug,
+    entry_type: "lemma",
+    gloss: heteronym.gloss ?? null,
     enrichment: {
-      ...baseEnrichment,
-      ...heteronymEnrichment,
-      meaning:
-        heteronym.meaning !== undefined
-          ? heteronym.meaning
-          : heteronymEnrichment.meaning,
-      definition_cards:
-        heteronym.definition_cards !== undefined
-          ? heteronym.definition_cards
-          : heteronymEnrichment.definition_cards,
-      stress: heteronym.stress ?? heteronymEnrichment.stress ?? baseEnrichment.stress,
-      cefr: heteronym.cefr !== undefined ? (heteronym.cefr ? { level: heteronym.cefr } : null) : baseEnrichment.cefr,
-      morphology: heteronym.morphology ?? heteronymEnrichment.morphology ?? baseEnrichment.morphology,
-      examples: heteronym.examples ?? heteronymEnrichment.examples ?? baseEnrichment.examples,
+      ...own,
+      meaning: heteronym.meaning === undefined ? own.meaning : heteronym.meaning,
+      definition_cards: heteronym.definition_cards === undefined ? own.definition_cards : heteronym.definition_cards,
+      stress: heteronym.stress === undefined ? own.stress : heteronym.stress,
+      cefr: heteronym.cefr === undefined ? own.cefr : heteronym.cefr ? { level: heteronym.cefr } : null,
+      morphology: heteronym.morphology === undefined ? own.morphology : heteronym.morphology,
+      examples: heteronym.examples === undefined ? own.examples : heteronym.examples,
     },
   };
   return {
-    ...baseRecord,
-    entry: effectiveEntry,
+    slug: baseRecord.slug, kind: baseRecord.kind, entry,
+    aliases: [], relations: [], provenance: [],
+    renderContext: { practiceLevels: [], componentLinks: [] },
   };
 }
 
@@ -488,6 +463,7 @@ function WordAtlasArticleBody({
                     ) : (
                       <span className="src-pill">{card.source_pill ?? card.source}</span>
                     )}
+                    {card.id.startsWith("ulif-") && <span>Коротко</span>}
                     {card.note && <span>{card.note}</span>}
                   </div>
                   <div className="def-text">
@@ -506,7 +482,7 @@ function WordAtlasArticleBody({
                 renderable.enrichedMeaning && enrichment?.meaning && (
                 <div className="def-card sum20">
                   <div className="def-source">
-                    <span className="src-pill">{enrichment.meaning.source || "СУМ-20"}</span>
+                    <span className="src-pill">{enrichment.meaning.source}</span>
                     <span>словникове тлумачення</span>
                   </div>
                   <div className="def-text">
@@ -1471,7 +1447,7 @@ export default function WordAtlasArticle({
   partnerParadigm: propPartnerParadigm,
   children,
 }: WordAtlasArticleProps) {
-  const heteronyms = getEffectiveHeteronyms(record);
+  const heteronyms = getEffectiveHeteronyms(record)?.map(projectStressReading);
   const hasHeteronyms = Boolean(heteronyms && heteronyms.length > 1);
 
   return (
@@ -1528,7 +1504,6 @@ export default function WordAtlasArticle({
             generatedAt,
             manifestVersion,
             atlasLinkCatalog,
-            propPartnerParadigm ?? partnerRecord,
           );
           return (
             <div

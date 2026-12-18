@@ -38,6 +38,7 @@ from scripts.atlas.word_card_certification import (
     certified_inventory,
     guard_card_inventory,
 )
+from scripts.lexicon.source_heteronyms import validate_named_definitions
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY_ROOT = ROOT / "registry"
@@ -374,7 +375,7 @@ def is_public_route_payload(entry: dict[str, Any]) -> bool:
 
 
 def _insert_manifest_metadata(cur: sqlite3.Cursor, manifest: dict[str, Any]) -> None:
-    for key in ("version", "generated_at"):
+    for key in ("version", "generated_at", "stage_a_descriptions"):
         value = manifest.get(key)
         if value is not None:
             cur.execute(
@@ -413,6 +414,7 @@ def migrate_manifest(
     }
     for entry in manifest.get("entries", []):
         projected, report = withhold_legacy_soviet_citations(entry)
+        validate_named_definitions(projected, manifest.get("stage_a_descriptions"))
         entries.append(projected)
         withholding["entries_touched"] += report["entries_touched"]
         withholding["citations_withheld"] += report["citations_withheld"]

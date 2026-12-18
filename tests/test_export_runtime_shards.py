@@ -1736,3 +1736,33 @@ def _json_loads_outcome(doc: bytes) -> tuple:
     except (ValueError, ArithmeticError, RecursionError):
         return ("invalid",)
     return ("ok", json.dumps(dataclasses.asdict(expected), sort_keys=True))
+
+
+def test_unattributed_definition_in_existing_database_cannot_reach_runtime_pointer(tmp_path):
+    db = _make_source_db(tmp_path / "source.db")
+    with sqlite3.connect(db) as conn:
+        slug, raw = conn.execute("SELECT slug, payload_json FROM article_payloads WHERE is_public_route=1 LIMIT 1").fetchone()
+        entry = json.loads(raw)
+        entry["enrichment"]["definition_cards"] = [{"id": "sum20", "definitions": ["probe"]}]
+        conn.execute("UPDATE article_payloads SET payload_json=? WHERE slug=?", (json.dumps(entry), slug))
+    out = tmp_path / "runtime"
+    with pytest.raises(ExportError, match="unnamed Atlas definition"):
+        _export(db, out)
+    assert not (out / "atlas/current.json").exists()
+
+
+@pytest.mark.parametrize("target", ["search", "payload"])
+def test_unapproved_gloss_after_migration_cannot_reach_stage_a_search_or_article(tmp_path, target):
+    db = _make_source_db(tmp_path / "source.db")
+    with sqlite3.connect(db) as conn:
+        conn.execute("INSERT INTO manifest_metadata VALUES ('stage_a_descriptions', '{}')")
+        # No approved descriptions in this fixture.
+        conn.execute("UPDATE articles SET gloss=NULL")
+        if target == "search":
+            conn.execute("UPDATE articles SET gloss='стяг'")
+        else:
+            conn.execute("UPDATE article_payloads SET payload_json=json_set(payload_json,'$.gloss','стяг')")
+    out = tmp_path / "runtime"
+    with pytest.raises(ExportError, match="unapproved Atlas"):
+        _export(db, out)
+    assert not (out / "atlas/current.json").exists()

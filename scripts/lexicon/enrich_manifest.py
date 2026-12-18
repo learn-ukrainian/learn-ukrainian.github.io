@@ -8778,6 +8778,255 @@ def apply_cached_synsets(manifest: dict[str, Any]) -> int:
     return added
 
 
+def _screen_stage_a(lemma: str, pos: str, text: str) -> str:
+    """Check the printed words without rewriting the quotation."""
+    from scripts.audit.sum11_sovietization_scan import classify_entry
+    from scripts.lexicon.source_heteronyms import is_pointer_only, plain
+    from scripts.verification.vesum import verify_words
+
+    if not text.strip() or is_pointer_only(text) or _xref_target_lemmas(text, lemma):
+        return "pointer_only"
+    if (classify_entry(text, "")[0] or cites_soviet_dictionary_outside_context(text)
+            or "усуспільнення засобів виробництва" in plain(text) or "авангардна роль" in plain(text)):
+        return "soviet_framing"
+    body = plain(text)
+    if "давньоруськ" in body:
+        return "needs_historical_context"
+    if re.fullmatch(r"\((?:(?:у|в|за|з) [^;–—]+|.*фразеологічн.*|.*фразеологізм.*)\)", body):
+        return "usage_without_meaning"
+    # Usage abbreviations are printed labels, not inflected vocabulary.
+    prose = re.sub(r"(?<!\w)(?:перев|арх|діал|заст|розм|рідко|спец|спорт|літ|мед|мат|метеор|муз|хім|признач|знач|стос)\.", "", body)
+    tokens = re.findall(r"[^\W\d_]+(?:[’ʼ'-][^\W\d_]+)*", prose)
+    if not tokens or re.search("[a-zыэёъ]", body):
+        return "unsupported_wording"
+    words = verify_words([lemma, *tokens])
+    if not any(row["lemma"] == lemma and row["pos"] == pos for row in words[lemma]):
+        return "vesum_head_or_pos"
+    if not all(words.values()):
+        return "vesum_word"
+    named = set(CURATED_CALQUES) | set(SENSE_RESTRICTED_CALQUES) | set(PHRASAL_CALQUES)
+    named.update(_get_heritage_pairs_data()[0])
+    if (named.intersection(words) or any(row["lemma"] in named for rows in words.values() for row in rows)
+            or any(" " in phrase and f" {phrase} " in f" {' '.join(tokens)} " for phrase in named)):
+        return "named_calque"
+    return ""
+
+
+def stage_a_reading(
+    conn: sqlite3.Connection, lemma: str, pos: str, stress: str | None,
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str]:
+    """Return a secure reading, its optional card and one mutually exclusive disposition."""
+    from scripts.lexicon.source_heteronyms import (
+        ULIF_LABEL,
+        ULIF_URL,
+        LookupUnavailable,
+        checked_reading,
+        definition_digest,
+        official_gap,
+        qualify_register,
+    )
+
+    try:
+        tag = {"adjective": "adj", "adverb": "adv"}.get(pos, pos)
+        reading, reason = checked_reading(conn, lemma, tag, stress)
+        if not reading:
+            return None, None, reason
+        text = reading["meaning"]
+        if not isinstance(text, str):
+            return reading, None, "missing_ulif_field"
+        card: dict[str, Any] | None
+        if text.strip():
+            card = {"id": "ulif-short", "source": ULIF_LABEL, "source_url": ULIF_URL, "definitions": [text]}
+        else:
+            card, reason = official_gap(conn, reading)
+            if not card:
+                return reading, None, reason
+        if reason := _screen_stage_a(lemma, tag, card["definitions"][0]):
+            return reading, None, reason
+        if reason := qualify_register(conn, reading, card):
+            return reading, None, reason
+        card["binding"] = {key: value for key, value in reading.items() if key != "meaning"}
+        card["binding"].update(pos=pos, ulif_gap=not text.strip())
+        card["projection_sha256"] = definition_digest(card)
+        return reading, card, card["id"]
+    except (OSError, sqlite3.Error, ValueError, TypeError, KeyError) as exc:
+        raise LookupUnavailable(f"Stage A source read failed for {lemma}") from exc
+
+
+def _stage_a_sides(
+    conn: sqlite3.Connection, lemma: str, sides: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    from scripts.lexicon.source_heteronyms import make_side
+
+    result, audit = [], []
+    for side in sides:
+        head, pos = side["headword"], side["pos"]
+        reading, card, reason = stage_a_reading(conn, lemma, pos, head)
+        # Rebuild the table from that entry alone, even when its meaning is held.
+        clean = {"headword": head, "pos": pos, "gloss": None, "definition_cards": []}
+        if reading:
+            tables = conn.execute(
+                "SELECT payload_json FROM ulif_dictua_sections WHERE entry_id=? AND kind='paradigm'",
+                (reading["entry_id"],),
+            ).fetchall()
+            rows = json.loads(tables[0][0])["rows"] if len(tables) == 1 else []
+            clean = make_side(head, [{**reading, "meaning": "", "rows": rows}], [])
+            if clean["morphology"] != side["morphology"]:
+                clean.pop("morphology")
+            if card:
+                clean["definition_cards"] = [card]
+                clean["short_label"] = card["definitions"][0]
+        result.append(clean)
+        audit.append({"head": head, "reason": reason, "card": card})
+    return result, audit
+
+
+def _stage_a_descriptions(entries: list[dict[str, Any]]) -> None:
+    """Apply the same English / editorial-note exceptions as both site adapters."""
+    import subprocess
+
+    # Compile the site's TypeScript once, without writing a build or starting a server.
+    script = r"""
+import {readFileSync} from "node:fs";
+import {withholdUnsourcedDescription} from "./src/lib/lexicon/unsourced-description.ts";
+import {preserveEsumWitness} from "./src/lib/lexicon/heritage-severity.ts";
+const rows = JSON.parse(readFileSync(0, "utf8"));
+process.stdout.write(JSON.stringify(rows.map(([lemma, gloss, status]) => {
+  const kept = withholdUnsourcedDescription(gloss);
+  if (kept === gloss || preserveEsumWitness(status, lemma, gloss) === status) return [kept];
+  // The reader's witness is a Symbol and cannot survive JSON. Keep only the
+  // single matching token needed to re-verify the named attestation.
+  const token = gloss.split(/[^\p{L}\u0301'’ʼ-]+/u).find(word => preserveEsumWitness(status, lemma, word) !== status);
+  if (!token) throw new Error("Missing ESUM referent for " + lemma);
+  return [kept, token];
+})));
+"""
+    site = ROOT / "site"
+    bundle = subprocess.run(
+        [site / "node_modules/.bin/esbuild", "--bundle", "--minify", "--platform=node", "--format=cjs"],
+        cwd=site, input=script.encode(), stdout=subprocess.PIPE, check=True, timeout=120,
+    )
+    rows = [(e["lemma"], e.get("gloss"), e.get("heritage_status")) for e in entries]
+    output = subprocess.run(
+        ["node", "-e", bundle.stdout], cwd=site, check=True, stdout=subprocess.PIPE, timeout=120,
+        input=json.dumps(rows, ensure_ascii=False).encode(),
+    )
+    for entry, (gloss, *referent) in zip(entries, json.loads(output.stdout), strict=True):
+        if gloss != entry.get("gloss"):
+            entry["gloss"] = gloss
+        if referent:
+            entry["heritage_status"]["esum_referent"] = referent[0]
+
+
+def project_stage_a(inputs: Path, output: Path) -> None:
+    """Reconcile the pinned public archive and author manifest before normal Atlas hydration."""
+    from contextlib import closing
+
+    from scripts.atlas.atlas_db import is_public_route_payload
+    from scripts.audit.ukrainian_data_overview import (
+        ULIF_FINGERPRINT,
+        active_atlas,
+        cyrillic_majority,
+        pinned,
+        verify_digest,
+    )
+    from scripts.lexicon.manifest_io import write_manifest
+    from scripts.lexicon.source_heteronyms import (
+        KEPT_PATH,
+        ULIF_LABEL,
+        LookupUnavailable,
+        description_digest,
+        validate_named_definitions,
+    )
+
+    def load(name: str, digest: str) -> Any:
+        return json.loads(verify_digest((inputs / name).read_bytes(), digest, name))
+
+    join = load("atlas-stage-a-route-reconcile.json", "50724c36bacb0578f62efed95ebbadc539047f56cdd01c6303997400202ee46d")
+    decisions = load("atlas-stage-a-per-slug-disposition.json", "34bd48490582d5459486e9adfc92e8096be9f6abb6773baf86c72bff6ddffd3c")
+    leads = load("atlas-stage-a-official-leads.json", "7c85851239e3fa0df850e0047d1ddf1fb412ac9089ffa2a255c35a5fed370d39")
+    reviewed = {row["slug"]: row for row in decisions["rows"]}
+    official = {row["slug"]: row["sources"] for row in leads["rows"]}
+    manifest = load("manifest.json", join["manifest_sha256"])
+    pinned(inputs, "atlas.zip")
+    baseline = {r["slug"]: (r["kind"], cyrillic_majority(r["entry"].get("gloss"))) for r in active_atlas(inputs)}
+    entries = [e for e in manifest["entries"] if is_public_route_payload(e)]
+    routes = {e["url_slug"]: "form_route" if e.get("form_of") else "article" for e in entries}
+    added = {s: routes[s] for s in routes.keys() - baseline.keys()}
+    if (len(routes) != len(entries) or len(baseline) != join["live_total"] or len(routes) != join["candidate_total"]
+            or added != {row["slug"]: row["kind"] for row in join["candidate_only"]}
+            or baseline.keys() - routes.keys() != {row["slug"] for row in join["live_only"]}
+            or any(routes[s] != baseline[s][0] for s in routes.keys() & baseline.keys())
+            or reviewed.keys() != {s for s, kind in added.items() if kind == "article"}):
+        raise ValueError("Stage A population mismatch")
+    _stage_a_descriptions(entries)
+    groups = json.loads(KEPT_PATH.read_text(encoding="utf-8"))
+    kept = []
+    audit: dict[str, Any] = {s: {"reason": "removed"} for s in baseline.keys() - routes.keys()}
+    try:
+        with closing(_open_readonly(SOURCES_DB)) as conn:
+            generation = conn.execute("SELECT state, source_fingerprint FROM ulif_forms_build").fetchone()
+            if not generation or tuple(generation) != ("complete", ULIF_FINGERPRINT):
+                raise LookupUnavailable("Stage A requires the complete reviewed ULIF generation")
+            if not verify_word("амперметр") or not conn.execute(
+                "SELECT 1 FROM sum20_articles WHERE wordid=1031 AND quarantine_reason=''"
+            ).fetchone():
+                raise LookupUnavailable("Stage A source control missing")
+            for entry in entries:
+                slug, lemma = entry["url_slug"], entry["lemma"]
+                row = audit[slug] = {"kind": routes[slug], "source": entry.get("primary_source")}
+                if slug in added:
+                    decision = reviewed.get(slug)
+                    if not decision:
+                        row["reason"] = "held_form_route"
+                        continue
+                    if slug not in official:
+                        row["reason"] = decision["disposition"]
+                        row["heldReasons"] = decision.get("heldReasons", [])
+                        continue
+                if routes[slug] == "form_route":
+                    row["reason"] = "form_route"
+                elif slug in groups:
+                    sides, evidence = _stage_a_sides(conn, lemma, groups[slug])
+                    entry["heteronyms"] = sides
+                    row.update(reason="stress_group", readings=evidence)
+                elif slug in official or baseline[slug][1]:
+                    block = entry.setdefault("enrichment", {})
+                    stress = (block.get("stress") or {}).get("form")
+                    pos = entry.get("pos")
+                    reading, card, reason = stage_a_reading(conn, lemma, pos, stress)
+                    row.update(reason=reason, card=card)
+                    if slug in official:
+                        source = {item["tool"]: item for item in official[slug]}
+                        if (not card or card["id"] != "sum20-official"
+                                or card["source_url"] not in source["query_sum20"]["locator"]
+                                or source["query_sum20"]["output"].split("\n1. ")[-1] != card["definitions"][0]
+                                or f"entry_id={card['binding']['entry_id']} " not in source["query_ulif_records"]["locator"]):
+                            raise ValueError(f"unverified Stage A candidate: {slug}")
+                        # Newly admitted articles have no grandfathered modern dictionary cards.
+                        entry.pop("definition_cards", None)
+                        block.pop("meaning", None)
+                        block["definition_cards"] = [
+                            c for c in block.get("definition_cards") or [] if c["id"] == "grinchenko"
+                        ]
+                    if card and reading:
+                        block["stress"] = {"form": reading["head"], "source": ULIF_LABEL}
+                        # Keep previously named support; never promote the legacy gloss as a definition.
+                        block["definition_cards"] = [card, *(block.get("definition_cards") or [])]
+                else:
+                    row["reason"] = "outside_unnamed_inventory"
+                validate_named_definitions(entry)
+                kept.append(entry)
+    except (OSError, sqlite3.Error, json.JSONDecodeError) as exc:
+        raise LookupUnavailable("Stage A dictionary unavailable") from exc
+    manifest["entries"] = kept
+    manifest["stage_a_descriptions"] = {
+        e["url_slug"]: description_digest(e["gloss"]) for e in kept if e.get("gloss")
+    }
+    write_manifest(output, manifest)
+    write_manifest(output.with_suffix(".census.json"), audit)
+
+
 def build_parser() -> argparse.ArgumentParser:
     """CLI parser for enrich_manifest (``#5393`` argv guard)."""
     parser = argparse.ArgumentParser(
@@ -8798,6 +9047,7 @@ def build_parser() -> argparse.ArgumentParser:
             "  # Run full enrichment (rewrites lexicon-manifest.json)\n"
             "  .venv/bin/python scripts/lexicon/enrich_manifest.py --write\n\n"
             "Outputs (only with --write):\n"
+            "  Stage A: --output candidate.json and candidate.census.json (private, no publication)\n"
             "  Cache-only flags: --output candidate only; no hydration or network\n"
             "  site/src/data/lexicon-manifest.json  — rewritten with enrichment blocks\n"
             "  site/src/data/lexicon-manifest.fingerprint.json  — refreshed fingerprint\n"
@@ -8824,6 +9074,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--usage-notes-cache-only",
         action="store_true",
         help="Fill only empty usage notes from local v4 caches, without network access (default: full enrichment).",
+    )
+    parser.add_argument(
+        "--stage-a-inputs", type=Path,
+        help="Build a private candidate from atlas.zip, manifest.json and sealed Stage A review inputs in DIR. Requires --output.",
     )
     for section in ("proverbs", "synsets", "hub"):
         parser.add_argument(
@@ -8853,6 +9107,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     cache_only = (
         args.usage_notes_cache_only or args.proverbs_cache_only or args.synsets_cache_only or args.hub_cache_only
     )
+    if args.stage_a_inputs is not None:
+        if not args.write or cache_only or not args.output or args.output.exists() or args.output.with_suffix(".census.json").exists():
+            parser.error("--stage-a-inputs requires --write and a new --output without cache-only flags")
+        project_stage_a(args.stage_a_inputs, args.output)
+        return 0
     if args.output and not cache_only:
         parser.error("--output requires a cache-only flag")
     if not args.write:

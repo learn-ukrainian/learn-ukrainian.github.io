@@ -7668,3 +7668,139 @@ def test_cache_publication_failure_preserves_previously_valid_rows(monkeypatch, 
         json.loads(path.read_text())["lookups"]["vts"], "vts", "sample"
     )
     assert list(tmp_path.iterdir()) == [path]
+
+
+@pytest.fixture
+def stage_a_store(monkeypatch):
+    """A checked ULIF lemma with an official fallback, without reading host stores."""
+    import hashlib
+
+    from scripts.verification import vesum
+
+    conn = sqlite3.connect(":memory:")
+    conn.executescript("""
+        CREATE TABLE ulif_dictua_entries(id, homonym_index, canonical_headword, grammatical_label,
+            sense_gloss, response_sha256, status, homonym_checked, normalized_query);
+        CREATE TABLE ulif_dictua_sections(id, entry_id, kind, payload_json);
+        CREATE TABLE sum20_articles(id, wordid, stressed_headword, pos, grammar, official_url,
+            content_sha256, article_html, normalized_lookup_key, quarantine_reason);
+        INSERT INTO ulif_dictua_sections VALUES(1,17014,'paradigm','{"rows":[["називний","амперме́тр",""]]}');
+    """)
+    conn.execute("INSERT INTO ulif_dictua_entries VALUES(17014,1,'амперме́тр','іменник чоловічого роду',"
+                 "'',?,'ok',1,'амперметр')", ("a" * 64,))
+    html = ('<article><div class="ENTRY"><div class="WORD">АМПЕРМЕ́ТР</div>'
+            '<div class="LPART"><b>,</b> а, <i>ч.</i></div><div class="INTF">'
+            '<div class="FORMULA">Прилад, яким вимірюють силу електричного струму</div>.</div></div></article>')
+    conn.execute("INSERT INTO sum20_articles VALUES(1,1031,'АМПЕРМЕ́ТР','ч.','а, ч.',"
+                 "'https://sum20ua.com/?wordid=1031',?,?,'амперметр','')",
+                 (hashlib.sha256(html.encode()).hexdigest(), html))
+    vocabulary = set(["амперметр", "прилад", "яким", "вимірюють", "силу", "електричного", "струму", "відпуск", "термічна", "обробка", "сталі"])
+    monkeypatch.setattr(vesum, "verify_words", lambda words: {
+        w: [{"lemma": w, "pos": "noun"}] if w in vocabulary else [] for w in words
+    })
+    try:
+        yield conn
+    finally:
+        conn.close()
+
+
+def test_stage_a_preserves_the_printed_gap_definition_and_refuses_quarantine_or_changed_source(stage_a_store):
+    from scripts.lexicon.source_heteronyms import LookupUnavailable, validate_named_definitions
+
+    db = stage_a_store
+    _, card, reason = enrich_manifest_module.stage_a_reading(db, "амперметр", "noun", "амперме́тр")
+    assert reason == "sum20-official"
+    assert card["definitions"] == ["Прилад, яким вимірюють силу електричного струму"]
+    assert card["source"] == "СУМ-20" and card["source_url"] == "https://sum20ua.com/?wordid=1031"
+    assert card["binding"]["ulif_gap"] and card["binding"]["entry_id"] == 17014
+    entry = {"lemma": "амперметр", "pos": "noun", "enrichment": {
+        "stress": {"form": "амперме́тр"}, "definition_cards": [card],
+    }}
+    validate_named_definitions(entry)
+    with pytest.raises(ValueError, match="unbound"):
+        validate_named_definitions({**entry, "pos": "verb"})
+    card["definitions"][0] += " changed"
+    with pytest.raises(ValueError, match="changed"):
+        validate_named_definitions(entry)
+    db.execute("UPDATE sum20_articles SET quarantine_reason='withdrawn'")
+    assert enrich_manifest_module.stage_a_reading(db, "амперметр", "noun", None)[1:] == (None, "no_official_article")
+    db.execute("UPDATE sum20_articles SET quarantine_reason='', content_sha256='invalid'")
+    with pytest.raises(LookupUnavailable):
+        enrich_manifest_module.stage_a_reading(db, "амперметр", "noun", None)
+
+
+def test_stage_a_never_falls_through_a_held_short_hint_or_mixes_homonyms(stage_a_store):
+    db = stage_a_store
+    lookup = enrich_manifest_module.stage_a_reading
+    db.execute("UPDATE ulif_dictua_entries SET sense_gloss='(прилад)'")
+    _, card, reason = lookup(db, "амперметр", "noun", None)
+    assert reason == "ulif-short" and card["definitions"] == ["(прилад)"]
+    assert not card["binding"]["ulif_gap"]
+    for text, hold in [("(від: вало́к)", "pointer_only"), ("(радянський)", "soviet_framing"),
+                       ("(unattested)", "unsupported_wording"), ("(невідоме)", "vesum_word")]:
+        db.execute("UPDATE ulif_dictua_entries SET sense_gloss=?", (text,))
+        assert lookup(db, "амперметр", "noun", None)[1:] == (None, hold)
+    assert lookup(db, "амперметр", "verb", None)[1] is None
+    assert lookup(db, "амперметр", "noun", "а́мперметр")[1] is None
+    db.execute("INSERT INTO ulif_dictua_entries SELECT * FROM ulif_dictua_entries")
+    assert lookup(db, "амперметр", "noun", None)[1:] == (None, "ambiguous_reading")
+    db.execute("""UPDATE ulif_dictua_sections SET payload_json='{"rows":[["родовий","амперме́тр",""]]}'""")
+    assert lookup(db, "амперметр", "noun", None)[1:] == (None, "unbound_lemma_form")
+
+
+def test_stage_a_unavailable_sources_are_never_counted_as_misses(stage_a_store):
+    from scripts.lexicon.source_heteronyms import LookupUnavailable
+
+    stage_a_store.execute("DROP TABLE ulif_dictua_sections")
+    with pytest.raises(LookupUnavailable, match="source read failed"):
+        enrich_manifest_module.stage_a_reading(stage_a_store, "амперметр", "noun", None)
+
+
+def test_stage_a_holds_the_entire_pointer_stratum_but_preserves_embedded_references():
+    from scripts.lexicon.source_heteronyms import KEPT_PATH, POINTER, is_pointer_only
+
+    pointers = [(slug, text) for slug, sides in json.loads(KEPT_PATH.read_text()).items()
+                for side in sides for card in side["definition_cards"] for text in card["definitions"]
+                if POINTER.fullmatch(text)]
+    assert (len(pointers), len({slug for slug, _ in pointers})) == (60, 42)
+    assert all(is_pointer_only(text) for _, text in pointers)
+    assert is_pointer_only("Дія за знач. абстрагува́ти і абстрагува́тися.")
+    assert not is_pointer_only("Дія за знач. анулюва́ти; скасування")
+    assert not is_pointer_only("(від: мі́на - снаряд)")
+
+
+def test_stage_a_preserves_printed_usage_and_holds_multiple_official_senses(stage_a_store):
+    import hashlib
+
+    db = stage_a_store
+    html = db.execute("SELECT article_html FROM sum20_articles").fetchone()[0]
+    html = html.replace("<i>ч.</i>", "<i>ч.</i>, <i>спец.</i>")
+
+    def lookup(source):
+        db.execute("UPDATE sum20_articles SET grammar='а, ч., спец.', article_html=?, content_sha256=?",
+                   (source, hashlib.sha256(source.encode()).hexdigest()))
+        return enrich_manifest_module.stage_a_reading(db, "амперметр", "noun", None)[1:]
+
+    card, reason = lookup(html)
+    assert reason == "sum20-official"
+    assert card["definitions"] == ["спец. Прилад, яким вимірюють силу електричного струму"]
+    second = '<div class="INTN"><div class="FORMULA">Прилад</div>.</div>'
+    assert lookup(html.replace("</div></article>", second + "</div></article>")) == (None, "official_sense_count")
+
+
+def test_stage_a_register_is_never_borrowed_from_a_neighbour_or_another_sense(stage_a_store):
+    db = stage_a_store
+    db.execute("UPDATE ulif_dictua_entries SET sense_gloss='(прилад)'")
+
+    def lookup(text):
+        group = {"text": text, "terms": [{"text": "ПРИ́ЛАД"}]}
+        db.execute("DELETE FROM ulif_dictua_sections WHERE kind='synonyms'")
+        db.execute("INSERT INTO ulif_dictua_sections VALUES(2,17014,'synonyms',?)", (json.dumps(group),))
+        return enrich_manifest_module.stage_a_reading(db, "амперметр", "noun", None)[1:]
+
+    assert "note" not in lookup("ПРИ́ЛАД розм ., АМПЕРМЕ́ТР , З'АМПЕРМЕ́ТР заст .")[0]
+    card, _ = lookup("ПРИ́ЛАД , АМПЕРМЕ́ТР [ ВАРІАНТ ] заст .")
+    assert card["note"] == "заст." and card["register_section"] == 2
+    assert card["definitions"] == ["(прилад)"]
+    db.execute("UPDATE ulif_dictua_entries SET sense_gloss='(прилад; обробка)'")
+    assert lookup("ПРИ́ЛАД , АМПЕРМЕ́ТР розм .") == (None, "unresolved_register_scope")
