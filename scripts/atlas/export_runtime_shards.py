@@ -547,7 +547,16 @@ class EntryReplay:
         descriptions = conn.execute(
             "SELECT value_json FROM manifest_metadata WHERE key='stage_a_descriptions'"
         ).fetchone()
-        self._descriptions = json.loads(descriptions[0]) if descriptions else None
+        self._descriptions = None
+        if descriptions is not None:
+            try:
+                self._descriptions = json.loads(descriptions[0])
+            except (TypeError, ValueError) as exc:
+                raise ExportError("Unreadable Stage A description inventory") from exc
+            if not isinstance(self._descriptions, dict) or not all(
+                isinstance(digest, str) for digest in self._descriptions.values()
+            ):
+                raise ExportError("Invalid Stage A description inventory")
         self.withholding: dict[str, Any] = {
             "stage": "export", "entries_touched": 0, "citations_withheld": 0, "by_section": {},
             "clauses_withheld": 0, "items_withheld": 0, "items_kept": 0, "gate_notes_removed": 0,

@@ -7771,6 +7771,92 @@ def test_stage_a_never_falls_through_a_held_short_hint_or_mixes_homonyms(stage_a
     assert lookup(db, "амперметр", "noun", None)[1:] == (None, "unbound_lemma_form")
 
 
+def test_stage_a_writer_cannot_inherit_a_mismatched_table_or_lose_held_routes(stage_a_store, tmp_path, monkeypatch):
+    import hashlib
+    import subprocess
+    from unittest.mock import patch
+
+    from scripts.audit import ukrainian_data_overview as overview
+    from scripts.lexicon import source_heteronyms
+
+    db = tmp_path / "source.sqlite"
+    stage_a_store.execute("CREATE TABLE ulif_forms_build(state,source_fingerprint)")
+    stage_a_store.execute("INSERT INTO ulif_forms_build VALUES('complete',?)", (overview.ULIF_FINGERPRINT,))
+    stage_a_store.commit()
+    with sqlite3.connect(db) as fixture:
+        stage_a_store.backup(fixture)
+    monkeypatch.setattr(enrich_manifest_module, "SOURCES_DB", db)
+    monkeypatch.setattr(enrich_manifest_module, "verify_word", lambda word: word == "амперметр")
+    group = tmp_path / "groups.json"
+    group.write_text(json.dumps({"group": [
+        {"headword": "амперме́тр", "pos": "noun", "morphology": {"source": "other reading"}},
+        {"headword": "амперметр", "pos": "noun", "morphology": {"source": "other reading"}},
+    ]}))
+    monkeypatch.setattr(source_heteronyms, "KEPT_PATH", group)
+    entries = [
+        {"url_slug": "group", "lemma": "амперметр", "gloss": "old"},
+        {"url_slug": "held", "lemma": "held"},
+        {"url_slug": "амперметр", "lemma": "амперметр", "pos": "noun", "gloss": "ammeter",
+         "enrichment": {"meaning": {"definitions": ["stale"]}}},
+    ]
+    leads = [{"tool": "query_ulif_records", "locator": "entry_id=17014 homonym_index=1"},
+             {"tool": "query_sum20", "locator": "https://sum20ua.com/?wordid=1031",
+              "output": "**АМПЕРМЕ́ТР** (ч.)\n1. Прилад, яким вимірюють силу електричного струму"}]
+    added = [{"slug": e["url_slug"], "kind": "article"} for e in entries[1:]]
+    inputs = {
+        "manifest.json": {"entries": entries},
+        "atlas-stage-a-route-reconcile.json": {"live_total": 1, "candidate_total": 3, "live_only": [],
+                                               "candidate_only": added, "manifest_sha256": "fixture"},
+        "atlas-stage-a-per-slug-disposition.json": {"rows": [
+            {"slug": "held", "disposition": "withhold"}, {"slug": "амперметр", "disposition": "approved"}]},
+        "atlas-stage-a-official-leads.json": {"rows": [{"slug": "амперметр", "sources": leads}]},
+    }
+    for name, value in inputs.items():
+        (tmp_path / name).write_text(json.dumps(value))
+    # Substitute only the private snapshot and the site process boundary.
+    (tmp_path / "atlas.zip").write_bytes(b"fixture")
+    verify = overview.verify_digest
+    sealed = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in tmp_path.iterdir() if p.is_file()}
+    monkeypatch.setattr(overview, "verify_digest", lambda data, digest, name: verify(data, sealed[name], name))
+    monkeypatch.setattr(overview, "active_atlas", lambda path: [{"slug": "group", "kind": "article", "entry": {}}])
+    output = tmp_path / "candidate.json"
+    argv = ["--write", "--stage-a-inputs", str(tmp_path), "--output", str(output)]
+    with patch.object(subprocess, "run", side_effect=[
+        subprocess.CompletedProcess([], 0, stdout=b"bundle"),
+        subprocess.CompletedProcess([], 0, stdout=b'[[null],[null],["ammeter"]]'),
+    ]) as run:
+        assert enrich_manifest_module.main(argv) == 0
+    assert json.loads(run.call_args.kwargs["input"])[0][1] == "old"
+    result = json.loads(output.read_text())
+    group_entry, official = result["entries"]
+    assert group_entry["gloss"] is None
+    first, second = group_entry["heteronyms"]
+    assert "morphology" not in first and "morphology" not in second
+    assert first["definition_cards"] and not second["definition_cards"]
+    assert "meaning" not in official["enrichment"]
+    assert official["enrichment"]["definition_cards"][0]["wordid"] == 1031
+    assert result["stage_a_descriptions"] == {"амперметр": source_heteronyms.description_digest("ammeter")}
+    census = json.loads(output.with_suffix(".census.json").read_text())
+    assert {s: row["reason"] for s, row in census.items()} == {
+        "group": "stress_group", "held": "withhold", "амперметр": "sum20-official",
+    }
+    with pytest.raises(SystemExit) as refused:
+        enrich_manifest_module.main(argv)
+    assert refused.value.code == 2 and json.loads(output.read_text()) == result
+
+
+@pytest.mark.parametrize("raw", ["{", "[]", "{}", '{"rows":[null]}'])
+def test_malformed_paradigm_sections_raise_a_typed_source_stop(stage_a_store, raw):
+    from scripts.lexicon.source_heteronyms import LookupUnavailable, printed_morphology
+
+    reading, _, _ = enrich_manifest_module.stage_a_reading(stage_a_store, "амперметр", "noun", None)
+    stage_a_store.execute("UPDATE ulif_dictua_sections SET payload_json=?", (raw,))
+    with pytest.raises(LookupUnavailable, match="paradigm section"):
+        printed_morphology(stage_a_store, reading)
+    with pytest.raises(LookupUnavailable, match="paradigm section"):
+        enrich_manifest_module.stage_a_reading(stage_a_store, "амперметр", "noun", None)
+
+
 def test_stage_a_unavailable_sources_are_never_counted_as_misses(stage_a_store):
     from scripts.lexicon.source_heteronyms import LookupUnavailable
 

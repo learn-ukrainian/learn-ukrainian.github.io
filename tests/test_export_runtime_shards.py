@@ -1751,6 +1751,17 @@ def test_unattributed_definition_in_existing_database_cannot_reach_runtime_point
     assert not (out / "atlas/current.json").exists()
 
 
+@pytest.mark.parametrize("raw", ["{", "null", "[]", '{"slug":1}'])
+def test_invalid_description_inventory_stops_export_before_writing_a_pointer(tmp_path, raw):
+    db = _make_source_db(tmp_path / "source.db")
+    with sqlite3.connect(db) as conn:
+        conn.execute("INSERT INTO manifest_metadata VALUES ('stage_a_descriptions', ?)", (raw,))
+    out = tmp_path / "runtime"
+    with pytest.raises(ExportError, match="Stage A description inventory"):
+        _export(db, out)
+    assert not (out / "atlas/current.json").exists()
+
+
 @pytest.mark.parametrize("target", ["search", "payload"])
 def test_unapproved_gloss_after_migration_cannot_reach_stage_a_search_or_article(tmp_path, target):
     db = _make_source_db(tmp_path / "source.db")
