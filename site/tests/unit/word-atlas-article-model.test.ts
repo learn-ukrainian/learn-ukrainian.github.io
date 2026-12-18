@@ -2839,3 +2839,65 @@ print(json.dumps(build_new_atlas_entry("fixture phrase", "noun", 'first / second
     expect(html).not.toContain("avoid: next");
   });
 });
+
+describe("public-track course_usage filtering (#13929)", () => {
+  test("renders course_usage only for public tracks and hides retired or non-public tracks (defect class: hidden_track_course_usage_rendered)", () => {
+    const props = articleProps({
+      lemma: "дума",
+      url_slug: "дума",
+      gloss: "duma; thought",
+      pos: "noun",
+      entry_type: "lemma",
+      primary_source: "built_vocabulary",
+      course_usage: [
+        { track: "folk", module_num: 14, slug: "istorychni-pisni", context: "built_vocabulary" },
+        { track: "c1", module_num: 2, slug: "advanced-rhetoric", context: "built_vocabulary" },
+        { track: "oes", module_num: 1, slug: "kyivan-rus", context: "built_vocabulary" },
+        { track: "bio", module_num: 1, slug: "vasyl-stus", context: "content_backfill" },
+        { track: "a1", module_num: 3, slug: "greetings", context: "built_vocabulary" },
+      ],
+    });
+    const model = buildWordAtlasArticleView(props.record, props.generatedAt, props.manifestVersion);
+    expect(model.courseUsage.map((row) => `${row.track}/${row.slug}`)).toEqual([
+      "a1/greetings",
+      "bio/vasyl-stus",
+    ]);
+    expect(model.renderable.course).toBe(true);
+    expect(model.sourceList).toContain("curriculum_vocabulary");
+
+    const doc = new DOMParser().parseFromString(renderWordAtlasArticle(props), "text/html");
+    const cards = Array.from(doc.querySelectorAll(".used-in-card"));
+    expect(cards).toHaveLength(2);
+    const hrefs = cards.map((card) => card.querySelector("a")?.getAttribute("href"));
+    expect(hrefs).toEqual(["/a1/greetings/", "/bio/vasyl-stus/"]);
+    for (const forbidden of ["/folk/", "/c1/", "/oes/", "istorychni-pisni", "advanced-rhetoric", "kyivan-rus"]) {
+      expect(doc.body.innerHTML).not.toContain(forbidden);
+    }
+  });
+
+  test("omits course_usage section and curriculum_vocabulary source when all usages belong to hidden tracks (defect class: hidden_track_course_usage_rendered)", () => {
+    const props = articleProps({
+      lemma: "кобзар",
+      url_slug: "кобзар",
+      gloss: "kobzar",
+      pos: "noun",
+      entry_type: "lemma",
+      primary_source: "built_vocabulary",
+      course_usage: [
+        { track: "folk", module_num: 12, slug: "kobzarstvo-lirnytstvo", context: "built_vocabulary" },
+        { track: "c2", module_num: 5, slug: "stylistics", context: "content_backfill" },
+      ],
+    });
+    const model = buildWordAtlasArticleView(props.record, props.generatedAt, props.manifestVersion);
+    expect(model.courseUsage).toEqual([]);
+    expect(model.renderable.course).toBe(false);
+    expect(model.sourceList).not.toContain("curriculum_vocabulary");
+    expect(model.articleOverview.find((card) => card.id === "course")?.ready).toBe(false);
+
+    const doc = new DOMParser().parseFromString(renderWordAtlasArticle(props), "text/html");
+    expect(doc.querySelectorAll(".used-in-card")).toHaveLength(0);
+    expect(doc.body.textContent).not.toContain("У курсі — модулі");
+    expect(doc.body.innerHTML).not.toContain("/folk/");
+    expect(doc.body.innerHTML).not.toContain("/c2/");
+  });
+});
