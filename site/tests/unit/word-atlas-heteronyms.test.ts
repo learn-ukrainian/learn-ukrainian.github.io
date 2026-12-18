@@ -730,3 +730,54 @@ describe("bindHeteronymHandlers interactive client wiring (#8022)", () => {
     expect(getHeteronymFragment(entries[2], 2, entries)).toBe("важни́ця");
   });
 });
+
+describe("source boundaries on stress tabs (#14025)", () => {
+  test("a raw parent's historical card, English and origin cannot pass into either reading (F5)", () => {
+    const record: EntryRecord = {
+      slug: "замок", kind: "article", aliases: [], relations: [], provenance: [],
+      renderContext: { practiceLevels: [], componentLinks: [] },
+      entry: {
+        lemma: "замок", url_slug: "замок", gloss: "lock, castle", pos: "noun",
+        definition_cards: [{
+          id: "sum11", source: "СУМ-11", definitions: ["PARENT_QUOTE"],
+          excerpt: "PARENT_QUOTE", distortion_note: "PARENT_NOTE", red_flag: true,
+        }],
+        enrichment: {
+          translation: { en: ["PARENT_ENGLISH"], source: "parent" },
+          etymology: { text: "PARENT_ORIGIN", source: "parent" },
+          morphology: { form_count: 81, forms: [{ form: "PARENT_FORM" }] },
+        },
+        heteronyms: [
+          { lemma: "замок", url_slug: "замок", headword: "за́мок", gloss: null,
+            enrichment: { meaning: { source: "СУМ-20", definitions: ["OWN"] } },
+            morphology: { pos: "noun", form_count: 0, paradigm: { kind: "noun",
+              cases: { називний: { singular: "за́мок", plural: "за́мки" } } } } },
+          { lemma: "замок", url_slug: "замок", headword: "замо́к", gloss: null,
+            morphology: { pos: "noun", form_count: 81, paradigm: { kind: "other" } } },
+        ],
+      },
+    };
+    const html = renderWordAtlasArticle({ record, generatedAt: "test", manifestVersion: "1" });
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    expect(doc.body.textContent).not.toMatch(/PARENT_|lock, castle/);
+    const [populated, held] = doc.querySelectorAll(".atlas-heteronym-panel");
+    expect(populated.textContent).toContain("OWN");
+    expect(populated.querySelectorAll(".paradigm-table td.form")).toHaveLength(14);
+    expect(populated.textContent).toContain("2 форми");
+    expect(held.textContent).not.toMatch(/OWN|81 форм/);
+    expect(held.querySelector(".def-card, .paradigm-table")).toBeNull();
+  });
+
+  test("a pointer-only ULIF fallback has no definition or tab hint, but keeps its stress", () => {
+    const record: EntryRecord = {
+      slug: "валковий", kind: "article", aliases: [], relations: [], provenance: [],
+      renderContext: { practiceLevels: [], componentLinks: [] },
+      entry: { lemma: "валковий", url_slug: "валковий", gloss: null },
+    };
+    const html = renderWordAtlasArticle({ record, generatedAt: "test", manifestVersion: "1" });
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    expect(doc.querySelectorAll(".atlas-heteronym-tab")).toHaveLength(2);
+    expect(doc.body.textContent).not.toContain("від:");
+    expect(doc.querySelector(".def-card")).toBeNull();
+  });
+});

@@ -2125,6 +2125,16 @@ describe("usage-label scope on entry pages (#9603)", () => {
     const view = buildWordAtlasArticleView(props.record, "test", "test");
     expect(view.statusBadges).toContainEqual({ className: "archaic", label: "Історизм · ЕСУМ, т. 5, с. 580", title: "ЕСУМ, т. 5, с. 580" });
     expect(view.styleNotes.join(" ")).not.toContain("історизм");
+    // Dropping an uncredited description must not drop an independently named witness.
+    const record = props.record;
+    const withoutDescription = (esum_referent: string) => buildWordAtlasArticleView({
+      ...record, entry: {
+        ...record.entry, gloss: null,
+        heritage_status: { ...record.entry.heritage_status as object, esum_referent },
+      },
+    }, "test", "test");
+    expect(withoutDescription("управитель").statusBadges).toEqual(view.statusBadges);
+    expect(withoutDescription("unrelated").statusBadges).not.toEqual(view.statusBadges);
   });
 
   test("платівка: an unlabelled СУМ-20 card outweighs the ЕСУМ (заст.) marker, which stays a sourced note", () => {
@@ -2838,4 +2848,14 @@ print(json.dumps(build_new_atlas_entry("fixture phrase", "noun", 'first / second
     expect(term?.textContent).toBe("примітка Атласу: радять «next»; обсяг застереження не встановлено Джерело: невідоме · Книга невідома");
     expect(html).not.toContain("avoid: next");
   });
+});
+
+test("an unnamed meaning cannot borrow the official dictionary label", () => {
+  const props = articleProps({
+    lemma: "амперметр", url_slug: "амперметр", gloss: null, entry_type: "lemma",
+    enrichment: { meaning: { definitions: ["UNNAMED"], source: " " },
+      definition_cards: [{ id: "sum20", definitions: ["NO_SOURCE"], source: "" }] },
+  });
+  const html = renderWordAtlasArticle(props);
+  expect(html).not.toMatch(/UNNAMED|NO_SOURCE/);
 });

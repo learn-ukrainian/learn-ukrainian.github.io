@@ -327,3 +327,37 @@ def test_curated_aliases_loaded(tmp_path):
     aliases = dict(conn.execute("SELECT alias, target_slug FROM aliases WHERE source = 'curated'").fetchall())
     assert aliases == {"проєк": "проєкт", "proiek": "проєкт"}
     conn.close()
+
+
+@pytest.mark.parametrize("nested", [False, True])
+def test_unnamed_meaning_is_rejected_before_replacing_the_database(tmp_path, nested):
+    manifest = _manifest(tmp_path)
+    data = json.loads(manifest.read_text())
+    target = data["entries"][0]
+    if nested:
+        target["heteronyms"] = [{"headword": "пра́пор", "definition_cards": [{"definitions": ["probe"]}]}]
+    else:
+        target["enrichment"]["meaning"]["source"] = " "
+    manifest.write_text(json.dumps(data))
+    db = tmp_path / "atlas.db"
+    db.write_bytes(b"untouched")
+    with pytest.raises(ValueError, match="unnamed Atlas definition"):
+        atlas_db.migrate_manifest(manifest, db)
+    assert db.read_bytes() == b"untouched"
+
+
+def test_stage_a_rejects_restored_anonymous_gloss_even_beside_a_sourced_meaning(tmp_path):
+    from scripts.lexicon.source_heteronyms import description_digest
+
+    manifest = _manifest(tmp_path)
+    data = json.loads(manifest.read_text())
+    data["stage_a_descriptions"] = {
+        e["url_slug"]: description_digest(e["gloss"]) for e in data["entries"] if e.get("gloss")
+    }
+    manifest.write_text(json.dumps(data))
+    db = tmp_path / "atlas.db"
+    assert atlas_db.migrate_manifest(manifest, db)["articles"] == 3
+    data["entries"][0]["gloss"] = "стяг"
+    manifest.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="unapproved Atlas description"):
+        atlas_db.migrate_manifest(manifest, db)
