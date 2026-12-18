@@ -40,9 +40,11 @@ changelog:
   later qualifying point; the supported pass through all 33 letters moves to Lesson 2.
   Independent advisory corrections before the plan review: the worked blend of W-101 joins its two different
   syllables; every letter has a model heard in an existing recording (W-359 and W-364 join the worked words), and
-  words without a recording promise none; recordings play whole and the page says where to listen; the first
-  attempt scores letter sounds in order, not stress or meaning, and reports transfer for the eleven letters its
-  items contain.'
+  words without a recording promise none; recordings play whole and the page says where to listen; the first attempt
+  scores letter sounds in order, not stress or meaning, and reports transfer for the eleven letters its items
+  contain. Bound plan review corrections: spoken syllable splits, one rule for softness in scoring, a greeting
+  exchange that checks recognition in print before the spoken answer, and a worked tongue cue for softer consonants
+  that have no recording.'
 arc_ref:
   level: a1
   position: 1
@@ -65,11 +67,13 @@ lessons:
     before the learner tries it. Part 3 teaches П, И and В with print and sound so that «Привіт» is readable before
     the learner is asked to follow or answer it. These three are supported greeting letters; they are not part of the
     twelve-letter blending set that the first attempt draws on, and Lessons 2, 3 and 5 give В, И and П their
-    systematic teaching. Part 4 is a two-turn readable greeting. Part 5 rehearses, with support, every reading pattern
-    the first attempt uses, on teaching examples only: open syllables (ма, мо, та, то, су, лу, но, не, ка, ра),
-    softening before і (лі, мі, сі, кі), closed words (кіт, сік), two-syllable words (мама, тато, літак), a
-    three-syllable word (молоко) and words with two consonants together (сумка, метро, сестра), plus pointing to a
-    letter from its sound. Part 6 is the unaided first reading attempt.
+    systematic teaching. «Привіт» is here as an attested first greeting (T-109, ULP 1-01); the PULS level list has no
+    entry for it, and the State Standard 2024 uses it in an A1 model phrase («Привіт із Києва»). Part 4 is a two-turn
+    readable greeting. Part 5 rehearses, with support, every reading pattern the first attempt uses, on teaching
+    examples only: open syllables (ма, мо, та, то, су, лу, но, не, ка, ра), softening before і (лі, мі, сі, кі),
+    closed words (кіт, сік), two-syllable words (мама, тато, літак), a three-syllable word (молоко), words with two
+    consonants together (сумка, метро) and, as a longer supported example, «сестра» with three (стр), plus pointing to
+    a letter from its sound. Part 6 is the unaided first reading attempt.
 
     The check-in, the name exchange, the formal meeting and the ти/ви register contrast are not in this
     lesson: their words contain letters that are not taught yet. The five-action conversation check (A1 plan,
@@ -87,9 +91,12 @@ lessons:
     (V-130). Whole-word recordings exist for «мама», «тато», «літак», «сумка», «сестра» (V-135) and «Привіт» (V-101);
     in V-130 and V-131 the word follows the letter name. «Кіт», «сік», «молоко» and «метро», and the syllables «мі»,
     «сі», «кі», have no recording in the evidence pack. They are worked on the page from letters already heard, and
-    the page offers no audio button and no "listen to this word" line for them. The cue words that carry a letter
-    sound (such as «морква» and «ножиці») are heard with their English meaning; the learner is not asked to read them,
-    because many contain letters not taught yet.
+    the page offers no audio button and no "listen to this word" line for them. For the softer consonant in «сік»,
+    «кіт», «сі», «кі» and «мі» the page gives the tongue cue worked out in s2, which follows the textbook description
+    of softening: the middle of the tongue lifts further towards the hard palate, fully for с, л and н and only partly
+    for к and м (Гороф’янюк and others, 2021, p. 13; T-114, T-115). The cue words that carry a letter sound (such as
+    «морква» and «ножиці») are heard with their English meaning; the learner is not asked to read them, because many
+    contain letters not taught yet.
 
     First-attempt protocol (not printed on the learner page): the nine held-out items in s6.task.learner_reads are the
     syllables «ну, ні, на, нан, нун» (T-110) and «ла» (T-111) and the words «ніс» (T-111), «море» (T-112) and «місто»
@@ -301,9 +308,14 @@ lessons:
       the last sound of «Добрий день» (hello, V-102); the whole phrase plays, the learner listens for its end, and
       reading the phrase comes later. Three worked words built only from taught letters have whole-word recordings:
       «лі-так» (V-130), «сум-ка» (V-131), and «се-стра» (sister, V-135), where consonants stand together. Four more
-      words are worked on the page from letters already heard, with the meaning beside them: «кіт» (cat) and «сік»
-      (juice), with the softer consonant before і, then «мо-ло-ко» (milk) and «ме-тро» (metro). These four have no
-      word recording and the page does not offer one.
+      words are worked on the page from letters already heard, with the meaning beside them. For «сік» (juice) and
+      «кіт» (cat) the page first shows how to make the softer consonant: say the consonant while the middle of the
+      tongue lifts towards the roof of the mouth. The learner tries this on л and н, comparing with «літак» (V-130)
+      and the end of «Добрий день» (V-102). In «сік», the learner starts from the first sound of «сумка» (V-131),
+      lifts the middle of the tongue for soft [с′], goes on to і for сі, and adds к. In «кіт», the learner starts from
+      the first sound of «книжка» (V-129), lifts the middle of the tongue a little, because к before і is only partly
+      softened ([к’]), goes on to і for кі, and adds т. Then come «мо-ло-ко» (milk) and «ме-тро» (metro). These four
+      have no word recording and the page does not offer one.
     introduces:
       letters:
       - У
@@ -378,6 +390,8 @@ lessons:
     - T-106
     - T-109
     - V-101
+    - V-133
+    - V-134
     practice: []
     needs: []
   - id: s5
@@ -545,10 +559,13 @@ lessons:
       carry the stress mark from the word store, and each line plays the matching recording V-101, in Anna Ohoiko's
       voice. One English gloss, "Hi!", comes below the whole exchange, not beside the lines. Every letter in both
       lines was taught in s1 to s3. Earlier knowledge: the sound, print and meaning of «Привіт» from s3. First the
-      learner follows the exchange, pointing to each line as it plays. Then the printed lines are hidden, V-101 plays
-      as a friend's greeting, and the learner's own turn is left open: the learner answers aloud with «Привіт!». Write
-      down two results, followed and answered, separately from the reading result in s6. The model can be shown again
-      after the answer.
+      exchange plays and the learner reads along; nothing is scored. Then the printed lines are hidden and three
+      taught words stand on the page without meanings: «мама», «Привіт» and «тато». Their recordings (V-133, V-101,
+      V-134) play one at a time in a mixed order that does not start with the greeting, and the learner points to the
+      word just heard. The greeting is followed when the learner points to «Привіт» for V-101. Then the three words
+      are hidden too, V-101 plays as a friend's greeting, and the learner's own turn is left open: the learner answers
+      aloud with «Привіт!». Write down two results, followed and answered, separately from the reading result in s6.
+      The model can be shown again after the answer.
     setting: Two friends meeting informally.
     speakers:
     - name: Олена
@@ -566,6 +583,8 @@ lessons:
     - T-106
     - T-109
     - V-101
+    - V-133
+    - V-134
   practice:
     vocabulary: core
     stress:
