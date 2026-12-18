@@ -20,7 +20,9 @@ RUN wget -q -O pocketbase.zip "https://proxy.golang.org/ganigeorgiev.com/pocketb
 FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 ARG PB_VERSION
 COPY --from=build /out/ /usr/local/bin/
-RUN addgroup -g 10001 pocketbase \
+# The pinned Alpine image predates the BusyBox fix for CVE-2026-124747.
+RUN apk add --no-cache 'busybox>=1.38.0-r12' 'busybox-binsh>=1.38.0-r12' 'ssl_client>=1.38.0-r12' \
+    && addgroup -g 10001 pocketbase \
     && adduser -D -H -u 10001 -G pocketbase pocketbase \
     && mkdir /pb_data \
     && chown 10001:10001 /pb_data
