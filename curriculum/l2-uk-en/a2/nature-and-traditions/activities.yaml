@@ -145,7 +145,6 @@ inline:
   - id: act-4
     type: true-false
     title: Обережно про традиції
-    instruction: Визначте, чи речення звучить коректно.
     items:
       - statement: "У нашій родині на Різдво готують кутю."
         answer: true

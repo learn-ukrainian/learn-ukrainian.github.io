@@ -882,7 +882,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-bridge/activities.yaml",
-      "sha256": "b23febbe7ff935540fc5e8aa4c0e287802793422553bcb85de85112420170a7d"
+      "sha256": "77df1447c34d1503dbdf77f6ece9fc88de025327f3147754b596418fd0ab3c0a"
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-bridge/module.md",
@@ -1314,7 +1314,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/genitive-dates-numbers/activities.yaml",
-      "sha256": "79489723510495c76e2b19c729854cf21c86c24c6f20c655172937012aac8872"
+      "sha256": "d98fd8579af8fe8bfc3b58afff6c75976d9d07640c159d96623b7ece3ef7adc1"
     },
     {
       "path": "curriculum/l2-uk-en/a2/genitive-dates-numbers/module.md",
@@ -1682,7 +1682,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/nature-and-traditions/activities.yaml",
-      "sha256": "d0c34d2c2226c0ce6a97de4d30472bcdf5476faae0fef3c3ba46b084ee466580"
+      "sha256": "d4c04ae4cf6354fa63b8c14163b0b692f737c1f9a5160129f0416240e15b7a2e"
     },
     {
       "path": "curriculum/l2-uk-en/a2/nature-and-traditions/module.md",
@@ -14190,7 +14190,7 @@
     },
     {
       "path": "site/src/content/docs/a2/a2-bridge.mdx",
-      "sha256": "29e87dce196a42aab8606f36b895cb704d81abed962ef2ba9b3d18b94dab1029"
+      "sha256": "0875873669c5c31c9b1a38975cf6e1a3b2430df4ad712e1bece730613748516d"
     },
     {
       "path": "site/src/content/docs/a2/a2-comprehensive-review.mdx",
@@ -14298,7 +14298,7 @@
     },
     {
       "path": "site/src/content/docs/a2/genitive-dates-numbers.mdx",
-      "sha256": "af37abcf08f1b4d0eda5a773c5d2889913328a2588364536cc2d21043e81788a"
+      "sha256": "c88790ca20e42097cde7e11630823d92e9bfb595f26f873cb9c864c58cd9c958"
     },
     {
       "path": "site/src/content/docs/a2/genitive-intro.mdx",
@@ -14394,7 +14394,7 @@
     },
     {
       "path": "site/src/content/docs/a2/nature-and-traditions.mdx",
-      "sha256": "da1834ff3961e48dc7566a42f25b47885d78ce2a6113a49382a853d1d49da54c"
+      "sha256": "ff2e08eb6dfbe0dc2ff8ce054c60c8118b9237d97f65934db68a8dba751dee79"
     },
     {
       "path": "site/src/content/docs/a2/numerals-and-cases.mdx",
