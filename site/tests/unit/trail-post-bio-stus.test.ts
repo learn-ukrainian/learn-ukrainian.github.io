@@ -56,7 +56,7 @@ test('Vasyl Stus story prose, verse structure, evidence links and glossary indic
   );
   // SHA-256 of JSON.stringify of all 118 approved story paragraphs (with \n line breaks on the 4 verse blocks).
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '07e869423d4087ba12e92e2dd42795a1019db17f04a7a4fb85bb7ec305c57085',
+    '708e92752c796c6cd40ab2d179ded15e5407a2b46198bc22faf3d3ad963e12d2',
   );
   expect(story.chapters).toHaveLength(11);
   expect(paragraphs).toHaveLength(118);
@@ -64,6 +64,11 @@ test('Vasyl Stus story prose, verse structure, evidence links and glossary indic
     [26, 40, 47, 58],
   );
   expect(story.glossary).toHaveLength(12);
+  expect(story.glossary.find((entry) => entry.word === 'вахта')).toEqual({
+    word: 'вахта',
+    meaning: 'Прохідна табору.',
+    source: 'Ярослав Гомза, «Спогади»',
+  });
   expect(story.stops).toHaveLength(38);
   expect(story.years).toHaveLength(17);
   expect(story.years.at(-1)?.date).toBe('1990');
