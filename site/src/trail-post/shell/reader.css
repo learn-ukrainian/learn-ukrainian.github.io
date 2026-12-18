@@ -427,6 +427,53 @@
   .par p {
     max-width: none;
   }
+  .par.verse p {
+    margin-left: 1em;
+    font-style: italic;
+    line-height: 1.55;
+  }
+  .verse span {
+    display: block;
+    padding-left: 1em;
+    text-indent: -1em;
+  }
+  .verse .word {
+    text-indent: 0;
+  }
+  .people {
+    padding: 0;
+    list-style: none;
+  }
+  .people li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .people li:last-child {
+    border: 0;
+  }
+  .people strong {
+    color: var(--primary);
+    font: 700 1.24rem var(--serif);
+  }
+  .real.portrait img {
+    aspect-ratio: auto;
+    object-fit: contain;
+    max-width: 360px;
+    margin-inline: auto;
+  }
+  #proof .excerpt p {
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 520px) {
+    .par.verse p {
+      font-size: 1.06rem;
+      margin-left: 0;
+    }
+    .verse .fn {
+      font-size: 0.67rem;
+      width: 18px;
+    }
+  }
   .chapter:first-child .par:nth-child(3) p:first-letter {
     float: left;
     color: var(--primary);

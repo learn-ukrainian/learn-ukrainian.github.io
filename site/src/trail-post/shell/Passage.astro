@@ -1,6 +1,26 @@
 ---
 import type { Story } from './story';
-interface Props { parts: Story['sentence'] }
-const { parts } = Astro.props;
+interface Props { parts: Story['sentence']; verse?: boolean }
+const { parts, verse } = Astro.props;
+type Part = Story['sentence'][number];
+const lines: Part[][] = [];
+if (verse) {
+  let line: Part[] = [];
+  for (const part of parts) {
+    if (typeof part === 'string') {
+      const pieces = part.split('\n');
+      pieces.forEach((piece, i) => {
+        if (i > 0) {
+          lines.push(line);
+          line = [];
+        }
+        if (piece) line.push(piece);
+      });
+    } else {
+      line.push(part);
+    }
+  }
+  if (line.length) lines.push(line);
+}
 ---
-<p>{parts.map(part => typeof part === 'string' ? part : <button class="word" data-word={part.word} aria-haspopup="dialog">{part.label}</button>)}</p>
+{verse ? <p>{lines.map(line => <span>{line.map(part => typeof part === 'string' ? part : <button class="word" data-word={part.word} aria-haspopup="dialog">{part.label}</button>)}</span>)}</p> : <p>{parts.map(part => typeof part === 'string' ? part : <button class="word" data-word={part.word} aria-haspopup="dialog">{part.label}</button>)}</p>}

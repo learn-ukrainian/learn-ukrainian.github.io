@@ -16,8 +16,38 @@ const picture = z.object({
   credit: text,
 });
 const relatives = z.array(z.object({ name: text, note: z.string() }));
-const paragraph = z.object({ n: z.int().positive(), text: passages, evidence: text });
 const blocks = z.array(text).nonempty();
+const family = z
+  .object({
+    before: relatives.default([]),
+    beside: relatives.default([]),
+    after: relatives.default([]),
+    list: blocks.optional(),
+  })
+  .refine((f) => Boolean(f.list) !== f.before.length + f.beside.length + f.after.length > 0, {
+    message: 'Family needs either tree rows or a list',
+  });
+const paragraph = z
+  .object({
+    n: z.int().positive(),
+    text: passages,
+    verse: z.literal(true).optional(),
+    evidence: text.optional(),
+    evidenceRefs: z.array(text).nonempty().optional(),
+  })
+  .refine((p) => Boolean(p.evidence) !== Boolean(p.evidenceRefs), {
+    message: 'Paragraph needs either evidence or evidenceRefs',
+  });
+const year = z
+  .object({
+    paragraph: index.optional(),
+    date: text,
+    event: text,
+    link: text.optional(),
+  })
+  .refine((y) => (y.paragraph === undefined) === (y.link === undefined), {
+    message: 'Year link and paragraph must appear together',
+  });
 
 export const storySchema = z.object({
   title: text,
@@ -50,16 +80,17 @@ export const storySchema = z.object({
     )
     .nonempty(),
   glossary: z.array(z.object({ word: text, meaning: text, source: text })).nonempty(),
-  years: z.array(z.object({ paragraph: index, date: text, event: text, link: text })).nonempty(),
-  family: z.object({ before: relatives, beside: relatives, after: relatives }),
-  world: blocks,
+  years: z.array(year).nonempty(),
+  family,
+  world: blocks.optional(),
   witness: blocks,
   unknown: text,
   sourceIntro: text,
   sources: z.array(z.object({ id: text, title: text, body: z.array(text) })).nonempty(),
   pictures: z.array(picture),
   visit: blocks,
-  media: blocks,
+  media: blocks.optional(),
+  reading: blocks.optional(),
   sentence: passages,
   attribution: text,
   exercises: blocks,
@@ -81,8 +112,23 @@ export function validateReferences(story: Story) {
   for (const part of [...paragraphs.flatMap((p) => p.text), ...story.sentence]) {
     if (typeof part !== 'string' && !story.glossary[part.word]) throw new Error('Missing word');
   }
-  for (const event of [...story.stops, ...story.years]) {
+  for (const event of story.stops) {
     if (!numbers.includes(event.paragraph)) throw new Error('Missing story target');
+  }
+  for (const event of story.years) {
+    if (event.paragraph !== undefined && !numbers.includes(event.paragraph))
+      throw new Error('Missing story target');
+  }
+  const evidenceIds = new Set<string>();
+  for (const source of story.sources) {
+    for (const block of source.body) {
+      for (const match of block.matchAll(/\bid="e([^"]+)"/g)) evidenceIds.add(match[1]);
+    }
+  }
+  for (const p of paragraphs) {
+    for (const ref of p.evidenceRefs ?? []) {
+      if (!evidenceIds.has(ref)) throw new Error('Missing evidence target: ' + ref);
+    }
   }
   let previous = -1;
   for (const stop of story.stops) {

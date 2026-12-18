@@ -46,9 +46,21 @@ function initDialogs() {
   for (const link of document.querySelectorAll<HTMLAnchorElement>('.fn')) {
     link.onclick = (event) => {
       event.preventDefault();
-      const evidence = byId(link.hash.slice(1)).querySelector('span')!;
-      select('.excerpt').replaceChildren(evidence.cloneNode(true));
-      show(select<HTMLDialogElement>('#proof'));
+      const proof = select<HTMLDialogElement>('#proof');
+      const excerpt = select('.excerpt');
+      if (link.dataset.e) {
+        const notes = link.dataset.e.split(',').map((id) => {
+          const clone = byId('e' + id).cloneNode(true) as HTMLElement;
+          clone.removeAttribute('id');
+          return clone;
+        });
+        excerpt.replaceChildren(...notes);
+        proof.querySelector<HTMLAnchorElement>(':scope > a')!.href = link.hash;
+      } else {
+        const evidence = byId(link.hash.slice(1)).querySelector('span')!;
+        excerpt.replaceChildren(evidence.cloneNode(true));
+      }
+      show(proof);
     };
   }
 }
