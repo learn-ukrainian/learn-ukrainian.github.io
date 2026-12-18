@@ -98,6 +98,33 @@ test('photographs retain both display densities and their licence with no oversi
   }
 });
 
+test('catalog names exclude Latin transcriptions even outside the timeline', () => {
+  expect(people.filter(({ name }) => /\p{Script=Latin}/u.test(name))).toEqual([]);
+});
+
+test('the checked timeline keeps every person and source exactly once in chronological order', () => {
+  const groups = buildTimeline(people, { ...schedule, published: true }, []);
+  expect(groups).toHaveLength(6);
+  expect(groups.flatMap(({ rows }) => rows)).toHaveLength(395);
+  const names = new Map(people.map(({ n, name }) => [n, name]));
+  for (const { label, rows } of groups) {
+    const expected = schedule.dates
+      .filter(({ period }) => period === label)
+      .map(({ n, years, source }) => {
+        // Use the earliest full year, ignoring ordinal numbers in qualifiers.
+        const candidates = years
+          .split(/\D+/)
+          .map(Number)
+          .filter((year) => year >= 100);
+        const start = n === 27 ? 1601 : Math.min(...candidates);
+        expect(Number.isFinite(start)).toBe(true);
+        return { name: names.get(n), years, source, start };
+      })
+      .sort((a, b) => a.start - b.start);
+    expect(rows).toEqual(expected.map(({ name, years, source }) => ({ name, years, source })));
+  }
+});
+
 test('unverified dates, partial lists and duplicate IDs cannot reach the people timeline', () => {
   const entries = [
     { person: 10, slug: 'one' },
@@ -106,7 +133,7 @@ test('unverified dates, partial lists and duplicate IDs cannot reach the people 
   const dates = people
     .map(({ n }) => ({
       n,
-      years: 'fixture ' + n,
+      years: 'fixture ' + (1000 + n),
       source: 'https://example.org/' + n,
       checked: true,
       period: n < 100 ? 'A' : 'B',
@@ -127,7 +154,7 @@ test('unverified dates, partial lists and duplicate IDs cannot reach the people 
   expect(groups.map((g) => g.tone)).toEqual(['pine', 'indigo']);
   const rows = groups.flatMap((g) => g.rows);
   expect(rows.map((r) => [r.name, r.years, r.source])).toEqual(
-    people.map(({ n, name }) => [name, 'fixture ' + n, 'https://example.org/' + n]),
+    people.map(({ n, name }) => [name, 'fixture ' + (1000 + n), 'https://example.org/' + n]),
   );
   expect(rows.flatMap((r) => (r.href ? [r.href] : []))).toEqual(['/bio/one/', '/bio/last/']);
 });

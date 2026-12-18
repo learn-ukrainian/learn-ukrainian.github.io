@@ -47,6 +47,14 @@ const dates = z.array(
   }),
 );
 
+function firstYear(years: string) {
+  const year = years.match(/\d{3,4}/);
+  if (year) return Number(year[0]);
+  // The only century-only interval starts in 1601. Keep the label approximate.
+  if (years.includes('1-й пол. XVII ст.')) return 1601;
+  return Infinity;
+}
+
 export function buildTimeline(
   people: { n: number; name: string }[],
   schedule: unknown,
@@ -72,6 +80,9 @@ export function buildTimeline(
     if (group.tone !== date.tone) throw new Error('Conflicting period colours');
     group.rows.push({ name, years: date.years, source: date.source, href: links.get(n) });
     periods.set(date.period, group);
+  }
+  for (const { rows } of periods.values()) {
+    rows.sort((a, b) => firstYear(a.years) - firstYear(b.years));
   }
   return [...periods.values()];
 }

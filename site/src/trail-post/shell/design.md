@@ -39,5 +39,6 @@ period and tone. Preserve uncertainty in the years label. Unfinished lives get
 a source link only. Changes under site/src/data require manual Pages certification.
 
 For visual checks run `node src/trail-post/bio/build-fixture.mjs` from site.
-It prints an isolated output directory with two stories and synthetic timeline
-labels. Never deploy that directory. The regular site build has no draft mode.
+It prints an isolated output directory with Danylo and the complete timeline.
+Browser tests use synthetic readers in a separate fixture. Never deploy either
+directory. The regular site build has no draft mode.
