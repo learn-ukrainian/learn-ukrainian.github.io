@@ -2325,6 +2325,8 @@ def compile_card(
     own_forms = {f["form"] for f in forms} if name else {f["form"].lower() for f in forms if is_clean(f["tags"])}
     card_id = homonym["card_id"] if homonym else selection["card_id"]
     dict_identity = {k: block.get(k) for k in ("source", "id", "sha256", "partition", "redirect")}
+    if homonym is not None and homonym["dictionary"]["partition"] == "article" and block["state"] == "bound":
+        dict_identity["source_label"] = block["source_label"]
     if block.get("source_note"):
         dict_identity["source_note"] = block["source_note"]
     identity = {

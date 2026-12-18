@@ -9896,3 +9896,84 @@ def test_tatoeba_decide_replay_rejects_reused_review_and_book_wins_in_either_ord
     partial = {**ex, "text": book[:-1], "at": "tatoeba:11105487 [0:18]"}
     assert replay([partial])[1] == ["tatoeba_whole_sentence_required"]
     readers.sources.close()
+
+
+def test_explicit_article_replays_only_the_reviewed_row_and_definition(tmp_path: Path, monkeypatch) -> None:
+    """An unnumbered VTS binding must neither fall back to the mirror nor lose the exact source pin."""
+    readers, words_doc, *_ = _make_zamok_binding_fixture()
+    row = words_doc["rows"][0]
+    cid = row["card_id"]
+    text = "замок замо́к -мка́, ч. Пристрій для замикання дверей ключем. Джерело: ВТС"
+    src = {"table": "slovnyk_me_entries", "id": 45, "sha256": sources.text_sha256(text)}
+    forms = [
+        {"id": 1, "form": "замок", "stressed": "замо́к", "tags": ["s", "v_naz"], "variant": 1},
+        {"id": 2, "form": "замка", "stressed": "замка́", "tags": ["s", "v_rod"], "variant": 1},
+    ]
+    monkeypatch.setattr(readers, "ulif_forms", lambda uid: forms if uid == 76793 else [], raising=False)
+    readers._vts["замок"] = [{**src, "article_text": text}]
+    target = {**src, "partition": "article"}
+    binding = {
+        "entry": 128973,
+        "ulif": [{"ulif_entry_id": 76793, "sense_gloss": "", "headword": "замо́к"}],
+        "dictionary": target,
+    }
+
+    def decide(pick, review):
+        picks = tmp_path / "picks.json"
+        reviews = tmp_path / "reviews.json"
+        picks.write_text(json.dumps({"rows": [{"card_id": cid, "binding": pick}]}))
+        reviews.write_text(json.dumps({"rows": [{"card_id": cid, "binding": review}]}))
+        return decisions.decide(
+            picks,
+            reviews,
+            tmp_path / "out.json",
+            readers,
+            words_doc,
+            picked_by_override={"model": "gemini-4-neon-high", "task": "pick"},
+            approved_by_override={"model": "gpt-6.2-sol", "task": "review"},
+            picks_sha256=hashlib.sha256(picks.read_bytes()).hexdigest(),
+            root=tmp_path,
+        )
+
+    doc, skipped = decide(binding, binding)
+    assert not skipped
+    saved = doc["bindings"][cid]
+    assert saved["dictionary"] == target
+
+    def resolve(candidate):
+        return build._resolve_verified_binding(candidate, cid, cid, row["word"], row["entry"], readers)
+
+    resolved, reason = resolve(saved)
+    assert resolved is not None and reason is None
+    card = build.compile_word_card(readers, row, resolved, {}, {})
+    assert card is not None
+    identity = card["identity"]["dictionary"]
+    assert identity["source"] == src["table"]
+    assert identity["source_label"] == "ВТС (slovnyk.me)"
+    assert identity["id"] == 45 and identity["sha256"] == src["sha256"]
+    assert identity["partition"] == "article"
+    [sense] = card["senses"]
+    assert sense["definition"] == text[23:60]
+    assert sense["definition_locator"] == "slovnyk_me_entries:45 [23:60]"
+
+    unpinned = {k: v for k, v in target.items() if k != "sha256"}
+    for bad in (None, {**binding, "dictionary": unpinned}, {**binding, "dictionary": {**target, "sha256": "0" * 64}}):
+        for pair in ((bad, binding), (binding, bad)):
+            rejected, reasons = decide(*pair)
+            assert not rejected["bindings"] and reasons
+
+    for bad_target, error in (
+        (None, "binding_dictionary_entry_missing"),
+        ({**target, "id": 46}, "binding_dictionary_entry_missing"),
+        ({**target, "table": "sum20_articles"}, "binding_dictionary_entry_missing"),
+        (unpinned, "binding_dictionary_digest_mismatch"),
+        ({**target, "sha256": "0" * 64}, "binding_dictionary_digest_mismatch"),
+        ({**target, "partition": "IX"}, "binding_malformed"),
+    ):
+        assert resolve({**saved, "dictionary": bad_target}) == (None, error)
+    assert resolve({**saved, "dictionary_sha256": "0" * 64}) == (None, "binding_dictionary_digest_mismatch")
+    assert resolve({**saved, "partition": "IX", "dictionary": {**target, "partition": "IX"}}) == (
+        None,
+        "binding_partition_missing:IX",
+    )
+    assert resolve({**saved, "decided_by": saved["decided_by"][:1]}) == (None, "binding_review_not_independent")

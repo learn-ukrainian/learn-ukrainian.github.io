@@ -419,6 +419,9 @@ def _normalize_binding_input(raw: Any) -> tuple[dict[str, Any] | None, str | Non
     if not (dict_top_sha_ok and vesum_sha_ok and entry_sha_ok and build_sha_ok and hom_key_ok):
         return None, "binding_malformed"
 
+    # "article" alone cannot identify a row. Both inputs must pin it independently.
+    if partition == "article" and (not dictionary or not (dictionary.get("sha256") or dict_top_sha)):
+        return None, "binding_malformed"
     if entry is None and not ulif and partition is None:
         return None, "binding_malformed"
 
@@ -1159,6 +1162,10 @@ def decide(
                 raw_dict_spec = pick_b["dictionary"] or rev_b["dictionary"]
                 if raw_dict_spec is not None:
                     candidate_binding["dictionary"] = {k: v for k, v in raw_dict_spec.items() if k != "sha256"}
+                    if pick_b["partition"] == "article":
+                        candidate_binding["dictionary_sha256"] = raw_dict_spec.get("sha256") or pick_b.get(
+                            "dictionary_sha256"
+                        )
                 hom_key = pick_b.get("homonym_key") or rev_b.get("homonym_key")
                 if hom_key:
                     candidate_binding["homonym_key"] = hom_key
