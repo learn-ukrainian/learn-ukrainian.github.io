@@ -251,6 +251,16 @@ FALSE_REFUSALS = {
     "exec-after-bare-option": (["--json", "exec", "vitest"], "`--json` is refused"),
 }
 
+# Exact npm argument vectors in EQUIVALENTS / FALSE_REFUSALS / ANYTHING that
+# C-12064 fetch_refusal intercepts in every directory (including real node_modules)
+# because `x` or `exec` appears as a candidate subcommand.
+C12064_PRE_LINK_NPM_ARGS: frozenset[tuple[str, ...]] = frozenset(
+    {
+        ("--cache", "x", "inst"),
+        ("--json", "exec", "vitest"),
+    }
+)
+
 # The retired Claude npx fallback stays refused even with its former settings and prompt.
 CLAUDE_FALLBACK = [
     "@anthropic-ai/claude-code@latest",
@@ -786,7 +796,7 @@ def test_equivalent_tree_writers_through_symlink_are_refused(layout, command, re
     """Defect class: npm aliases or option-prefixed tree writers bypass outward-link or C-12064 refusal."""
     cwd = layout["worktree"] / relative_cwd
     proc = _run(layout, "npm", command, cwd)
-    if _HAS_FETCH_GUARD and npm_guard.fetch_refusal("npm", command, cwd=cwd) is not None:
+    if _HAS_FETCH_GUARD and tuple(command) in C12064_PRE_LINK_NPM_ARGS:
         _assert_fetch_refused(layout, proc)
     else:
         _assert_refused(layout, proc)
@@ -858,7 +868,7 @@ def test_unclassifiable_read_only_calls_are_refused_with_the_reason(layout, case
     args, reason = FALSE_REFUSALS[case]
     cwd = layout["worktree"]
     proc = _run(layout, "npm", args, cwd)
-    if _HAS_FETCH_GUARD and npm_guard.fetch_refusal("npm", args, cwd=cwd) is not None:
+    if _HAS_FETCH_GUARD and tuple(args) in C12064_PRE_LINK_NPM_ARGS:
         _assert_fetch_refused(layout, proc)
     else:
         _assert_refused(layout, proc)
@@ -939,22 +949,29 @@ def test_npx_and_npm_exec_launching_a_tool_pass_through(layout, tool, args, rela
     ["node_modules/.bin/vitest", "site/node_modules/.bin/vitest"],
     ids=["root-local-bin", "site-local-bin"],
 )
-def test_direct_local_bin_execution_works_without_npx(layout, relative_bin):
-    """Defect class: direct execution of node_modules/.bin/<tool> fails or mutates shared node_modules in a protected worktree."""
+def test_direct_local_bin_execution_keeps_shim_guard_enforced(layout, relative_bin):
+    """Defect class: directly executing node_modules/.bin/<tool> bypasses the npm shim when the tool invokes npm ci."""
     worktree = layout["worktree"]
+    local_bin = worktree / relative_bin
+    local_bin.write_text("#!/usr/bin/env bash\nexec npm ci\n", encoding="utf-8")
+    local_bin.chmod(0o755)
+    env = {
+        "PATH": os.pathsep.join([str(layout["shim_dir"]), str(layout["fake_bin"]), "/usr/bin", "/bin"]),
+        "HOME": str(layout["tmp"]),
+        "FAKE_NPM_LOG": str(layout["log"]),
+        "FAKE_NPM_SAFE_ROOT": str(layout["tmp"]),
+    }
     proc = subprocess.run(
-        [str(worktree / relative_bin), "run", "--reporter=verbose"],
+        [str(local_bin)],
         cwd=worktree,
-        env={"PATH": "/usr/bin:/bin", "HOME": str(layout["tmp"])},
+        env=env,
         capture_output=True,
         text=True,
         check=False,
         timeout=60,
     )
-    assert proc.returncode == 0, proc.stderr
-    assert proc.stdout == "local-bin:vitest:run --reporter=verbose\n"
-    assert _fake_calls(layout) == []
-    assert _sentinels_intact(layout)
+    _assert_refused(layout, proc)
+    assert "agent npm shim refused `npm ci`" in proc.stderr
 
 
 def test_claude_adapter_requires_native_binary(layout, monkeypatch):
@@ -1020,7 +1037,7 @@ def test_any_call_passes_through_with_real_node_modules(layout, args):
     _make_real(layout)
     cwd = layout["worktree"]
     proc = _run(layout, "npm", args, cwd, {"FAKE_NPM_EXIT": "5"})
-    if _HAS_FETCH_GUARD and npm_guard.fetch_refusal("npm", args, cwd=cwd) is not None:
+    if _HAS_FETCH_GUARD and tuple(args) in C12064_PRE_LINK_NPM_ARGS:
         _assert_fetch_refused(layout, proc)
         return
     early = any(flag in args for flag in ("--version", "-v", "--help", "-h"))
