@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
@@ -8,6 +8,7 @@ import { expect, test } from 'vitest';
 import { buildTimeline, catalog, imagesFor, loadPublished } from '../../src/trail-post/bio/catalog';
 import { retired } from '../../src/data/bio/retired.mjs';
 import people from '../../src/data/bio/people.json';
+import series from '../../src/data/bio/series.json';
 import schedule from '../../src/data/bio/timeline.json';
 import original from '../../src/data/bio/entries/danylo-romanovych/entry.json';
 import { storySchema, validateReferences } from '../../src/trail-post/shell/story';
@@ -157,4 +158,65 @@ test('unverified dates, partial lists and duplicate IDs cannot reach the people 
     people.map(({ n, name }) => [name, 'fixture ' + (1000 + n), 'https://example.org/' + n]),
   );
   expect(rows.flatMap((r) => (r.href ? [r.href] : []))).toEqual(['/bio/one/', '/bio/last/']);
+});
+
+test('published readers always lead to the next published title and route in series order', () => {
+  const temp = mkdtempSync(join(tmpdir(), 'bio-series-'));
+  const record = (person: number, published = true) => {
+    const folder = join(temp, 'life-' + person);
+    mkdirSync(folder, { recursive: true });
+    writeFileSync(
+      join(folder, 'entry.json'),
+      JSON.stringify({
+        ...original,
+        published,
+        person,
+        title: 'Life ' + person,
+      }),
+    );
+  };
+  const check = (entries: ReturnType<typeof loadPublished>, expected: number[]) => {
+    expect(entries.map((e) => e.person)).toEqual(expected);
+    entries.forEach((entry, i) => {
+      const after = entries[i + 1];
+      if (!after) expect(entry.next).toBeUndefined();
+      else {
+        expect(entry.next?.title).toBe(after.title);
+        expect(entry.next?.href).toBe('/bio/' + after.slug + '/');
+        if (entry.person === 10 && after.person === 55) {
+          expect(createHash('sha256').update(JSON.stringify(entry.next?.body)).digest('hex')).toBe(
+            'c0e4c23f5f5e35261d222d6c7564b2270a20105dd6bbbfcadc4a02a88168fb17',
+          );
+        } else expect(entry.next?.body).toBeUndefined();
+      }
+    });
+  };
+  try {
+    const published = readdirSync('src/data/bio/entries')
+      .map((slug) =>
+        JSON.parse(readFileSync(join('src/data/bio/entries', slug, 'entry.json'), 'utf8')),
+      )
+      .filter((e) => e.published)
+      .map((e) => e.person);
+    check(
+      catalog().entries,
+      series.order.filter((id) => published.includes(id)),
+    );
+    record(10);
+    record(76);
+    check(loadPublished(temp), [10, 76]);
+    record(55);
+    check(loadPublished(temp), [10, 55, 76]);
+    const reorder = (order: number[]) => loadPublished(temp, { ...series, order });
+    check(reorder([55, 10, 76]), [55, 10, 76]);
+    check(reorder([10, 76, 55]), [10, 76, 55]);
+    record(76, false);
+    check(reorder([10, 76, 55]), [10, 55]);
+    record(55, false);
+    check(loadPublished(temp), [10]);
+    expect(() => reorder([55])).toThrow(/life-10.*10.*series/);
+    expect(() => reorder([10, 10])).toThrow(/Duplicate.*series/);
+  } finally {
+    rmSync(temp, { recursive: true });
+  }
 });

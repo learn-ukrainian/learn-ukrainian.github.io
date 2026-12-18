@@ -9,8 +9,28 @@ const entry = storySchema.extend({ published: z.literal(true), person: z.int().p
 type Biography = z.infer<typeof entry> & { slug: string };
 const read = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'));
 
-export function loadPublished(directory = join(root, 'entries')) {
-  const published: Biography[] = [];
+const personId = z.int().positive();
+const seriesSchema = z.object({
+  order: z.array(personId),
+  passages: z
+    .array(
+      z.object({
+        from: personId,
+        to: personId,
+        body: z.array(z.string().min(1)).nonempty(),
+      }),
+    )
+    .default([]),
+});
+
+export function loadPublished(
+  directory = join(root, 'entries'),
+  series = read(join(root, 'series.json')),
+) {
+  const { order, passages } = seriesSchema.parse(series);
+  const listed = new Set(order);
+  if (listed.size !== order.length) throw new Error('Duplicate person in biography series');
+  const published = new Map<number, Biography>();
   for (const slug of readdirSync(directory).sort()) {
     const data = read(join(directory, slug, 'entry.json'));
     if (z.object({ published: z.boolean() }).parse(data).published !== true) continue;
@@ -19,10 +39,24 @@ export function loadPublished(directory = join(root, 'entries')) {
     }
     const story = entry.parse(data);
     validateReferences(story);
-    if (published.some((item) => item.person === story.person)) throw new Error('Duplicate person');
-    published.push({ ...story, slug });
+    if (!listed.has(story.person)) {
+      throw new Error(
+        'Published biography ' + slug + ' (' + story.person + ') missing from series.json',
+      );
+    }
+    if (published.has(story.person)) throw new Error('Duplicate person');
+    published.set(story.person, { ...story, slug });
   }
-  return published.sort((a, b) => a.person - b.person);
+  const entries = order.flatMap((id) => published.get(id) ?? []);
+  return entries.map((story, i) => {
+    const after = entries[i + 1];
+    const next = after && {
+      title: after.title,
+      href: '/bio/' + after.slug + '/',
+      body: passages.find((p) => p.from === story.person && p.to === after.person)?.body,
+    };
+    return { ...story, next };
+  });
 }
 
 export function imagesFor(story: Biography) {

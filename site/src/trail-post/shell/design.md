@@ -31,6 +31,17 @@ ev1 and credit collect paragraph evidence and licences automatically.
 Rich blocks are trusted repository-authored fragments, like the source
 edition. Keep scripts, event handlers, remote embeds and styles out of them.
 
+Put the stable person number in `site/src/data/bio/series.json` under `order`
+at the intended reading position. Reserve numbers before writing if useful.
+Unwritten lives and drafts are skipped. A duplicate number or a published life
+outside the order stops the build. The first published life starts the series.
+Each reader links to the following published life by its current title and slug.
+
+For an optional transition, append an object to `passages` in the same file.
+Use `from` and `to` for the two person numbers and `body` for an array of rich
+blocks. The passage appears only when those lives are consecutive in that
+direction after filtering. Leave headings and links to the reader template.
+
 Start with published set to false. Only after editorial approval and a
 Ukrainian reader's sign-off change that entry's flag to true. The same list
 drives links, pages and picture endpoints. The separate timeline.json switch
