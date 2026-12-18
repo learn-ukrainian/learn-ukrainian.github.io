@@ -150,12 +150,43 @@ test.describe('isolated static rendering of the same routes with published recor
     );
   });
 
+  test('contents and closing links follow the published series without carrying a passage forward', async ({
+    page,
+  }) => {
+    await page.goto('/bio/');
+    await page.locator('.read').click();
+    await expect(page).toHaveURL(/\/bio\/danylo-romanovych\/$/);
+    for (const [slug, title, paragraphs] of [
+      ['middle', 'Григорій Сковорода', 3],
+      ['fixture', 'Test reader', 0],
+    ] as const) {
+      const href = '/bio/' + slug + '/';
+      const link = page.locator('#next h2 a');
+      await expect(link).toHaveText('Далі — ' + title);
+      await expect(link).toHaveAttribute('href', href);
+      await expect(page.locator('#next p')).toHaveCount(paragraphs);
+      await page.locator('#contents').click();
+      const contents = page.locator('#index a[href^="/bio/"]');
+      await expect(contents).toHaveText('Далі — ' + title);
+      await expect(contents).toHaveAttribute('href', href);
+      if (paragraphs) await contents.click();
+      else {
+        await page.keyboard.press('Escape');
+        await link.click();
+      }
+      await expect(page.locator('h1')).toHaveText(title);
+    }
+    await expect(
+      page.locator('#next, #index a[href^="/bio/"], #index a[href="#next"]'),
+    ).toHaveCount(0);
+  });
+
   test('periods retain unlinked people, sources and working finished links', async ({ page }) => {
     await page.goto('/bio/');
     await expect(page.locator('.periods section')).toHaveCount(2);
-    await expect(page.locator('.periods li')).toHaveCount(3);
-    await expect(page.locator('.periods li a[href^="https:"]')).toHaveCount(3);
-    await expect(page.locator('.periods li div a')).toHaveCount(2);
+    await expect(page.locator('.periods li')).toHaveCount(4);
+    await expect(page.locator('.periods li a[href^="https:"]')).toHaveCount(4);
+    await expect(page.locator('.periods li div a')).toHaveCount(3);
     await page.locator('.periods input').fill('Future');
     await expect(page.locator('.periods li:visible')).toHaveCount(1);
     await expect(page.locator('.periods li:visible div a')).toHaveCount(0);
@@ -195,11 +226,11 @@ test.describe('isolated static rendering of the same routes with published recor
               '#media',
               '#now',
               '.sentence',
-              '#next',
               '#practice',
             ]) {
               await expect(page.locator(part)).toHaveCount(1);
             }
+            await expect(page.locator('#next')).toHaveCount(first ? 1 : 0);
             await expect(page.locator('details[open]')).toHaveCount(0);
             const images = page.locator('main img');
             await expect(images).toHaveCount(first ? 4 : 2);

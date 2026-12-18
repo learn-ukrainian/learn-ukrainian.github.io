@@ -62,11 +62,12 @@ export const storySchema = z.object({
   media: blocks,
   sentence: passages,
   attribution: text,
-  next: z.object({ title: text, body: blocks }),
   exercises: blocks,
 });
 
-export type Story = z.infer<typeof storySchema>;
+export type Story = z.infer<typeof storySchema> & {
+  next?: { title: string; href: string; body?: string[] };
+};
 export type Period = {
   label: string;
   tone: z.infer<typeof tone>;

@@ -12,6 +12,7 @@ export function buildFixture({ realTimeline = false } = {}) {
   for (const path of [
     'pages/bio',
     'data/bio/retired.mjs',
+    'data/bio/series.json',
     'data/bio/entries/danylo-romanovych',
     'data/arc-a1.json',
     'trail-post',
@@ -94,19 +95,29 @@ function addTestReaders(data, first, original, save) {
     media: ['<p>Recording</p>'],
     sentence: ['Keep this sentence.'],
     attribution: 'Attribution',
-    next: { title: 'Next person', body: ['<p>Next story</p>'] },
     exercises: [
       '<section><h2>Exercise</h2><button data-reveal aria-expanded="false" aria-controls="extra">Reveal</button><p id="extra">Answer</p></section>',
     ],
   });
+  const seriesPath = join(data, 'series.json');
+  const series = JSON.parse(readFileSync(seriesPath, 'utf8'));
+  save(seriesPath, { ...series, order: [10, 55, 900] });
+  const title = JSON.parse(readFileSync('src/data/bio/people.json', 'utf8')).find(
+    (p) => p.n === 55,
+  ).name;
+  const middle = join(data, 'entries/middle');
+  cpSync(second, middle, { recursive: true });
+  const fixture = JSON.parse(readFileSync(join(second, 'entry.json'), 'utf8'));
+  save(join(middle, 'entry.json'), { ...fixture, person: 55, title });
   save(join(data, 'people.json'), [
     { n: 10, name: original.title },
+    { n: 55, name: title },
     { n: 900, name: 'Test reader' },
     { n: 980, name: 'Future reader' },
   ]);
   save(join(data, 'timeline.json'), {
     published: true,
-    dates: [10, 900, 980].map((n) => ({
+    dates: [10, 55, 900, 980].map((n) => ({
       n,
       years: 'Test years ' + n,
       source: 'https://example.org/' + n,
