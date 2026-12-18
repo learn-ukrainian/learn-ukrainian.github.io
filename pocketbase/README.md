@@ -59,8 +59,10 @@ docker compose up --build
 Same result: PocketBase on `127.0.0.1:8090`, repo migration + hook mounted
 read-only, state in the `pb_data` volume.
 
-The [Dockerfile](Dockerfile) pins the Alpine 3.25.1 image by digest. The build
-verifies the PocketBase v0.43.1 source archive's SHA-256 checksum and builds it with
+The [Dockerfile](Dockerfile) pins the Alpine 3.25.1 image by digest. The runtime
+stage upgrades `busybox`, `busybox-binsh` and `ssl_client` to 1.38.0-r12 or later
+from Alpine's signed 3.25 repositories to fix CVE-2026-124747.
+The build verifies the PocketBase v0.43.1 source archive's SHA-256 checksum and builds it with
 `golang.org/x/net` v0.64.0.
 Return to the published binary once a PocketBase release includes `golang.org/x/net` v0.64.0 or later.
 
